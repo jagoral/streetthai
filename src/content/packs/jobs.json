@@ -1,0 +1,811 @@
+{
+  "id": "jobs",
+  "automatedChecksPassed": true,
+  "spotCheck": null,
+  "isWhole": true,
+  "wordSet": {
+    "title": "Jobs",
+    "note": "Say bpen, to be, in front of the job: bpen kruu, I'm a teacher. To call people, say pîi.",
+    "endsOn": "im-a-teacher"
+  },
+  "phrases": [],
+  "prices": [],
+  "dishes": [],
+  "words": [
+    {
+      "id": "word-teacher",
+      "status": "generated",
+      "meaning": "teacher",
+      "lines": {
+        "male": {
+          "thai": "ครู",
+          "syllables": [
+            {
+              "soundSpelling": "kruu",
+              "tone": "mid",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["teacher"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/jobs/word-teacher-male-dea30c720671.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.18],
+              "ends": [0.6],
+              "length": 0.86
+            }
+          }
+        },
+        "female": {
+          "thai": "ครู",
+          "syllables": [
+            {
+              "soundSpelling": "kruu",
+              "tone": "mid",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["teacher"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/jobs/word-teacher-female-7b75a983cd64.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.12],
+              "ends": [0.6],
+              "length": 0.81
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "word-student",
+      "status": "generated",
+      "meaning": "student (at a university)",
+      "lines": {
+        "male": {
+          "thai": "นักศึกษา",
+          "syllables": [
+            {
+              "soundSpelling": "nák",
+              "tone": "high",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "sʉ̀k",
+              "tone": "low",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "sǎa",
+              "tone": "rising",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["student"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/jobs/word-student-male-c4066d86d799.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.16, 0.34, 0.58],
+              "ends": [0.34, 0.58, 0.92],
+              "length": 1.15
+            }
+          }
+        },
+        "female": {
+          "thai": "นักศึกษา",
+          "syllables": [
+            {
+              "soundSpelling": "nák",
+              "tone": "high",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "sʉ̀k",
+              "tone": "low",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "sǎa",
+              "tone": "rising",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["student"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/jobs/word-student-female-2dc1c4b291d8.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.16, 0.42, 0.68],
+              "ends": [0.42, 0.68, 1.08],
+              "length": 1.33
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "word-doctor",
+      "status": "generated",
+      "meaning": "doctor",
+      "lines": {
+        "male": {
+          "thai": "หมอ",
+          "syllables": [
+            {
+              "soundSpelling": "mɔ̌ɔ",
+              "tone": "rising",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["doctor"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/jobs/word-doctor-male-8ad813ef5b48.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.18],
+              "ends": [0.64],
+              "length": 0.91
+            }
+          }
+        },
+        "female": {
+          "thai": "หมอ",
+          "syllables": [
+            {
+              "soundSpelling": "mɔ̌ɔ",
+              "tone": "rising",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["doctor"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/jobs/word-doctor-female-362a17a67c18.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.18],
+              "ends": [0.68],
+              "length": 0.89
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "word-nurse",
+      "status": "generated",
+      "meaning": "nurse",
+      "lines": {
+        "male": {
+          "thai": "พยาบาล",
+          "syllables": [
+            {
+              "soundSpelling": "pá",
+              "tone": "high",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "yaa",
+              "tone": "mid",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "baan",
+              "tone": "mid",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["nurse"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/jobs/word-nurse-male-5bd74820814a.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.18, 0.3, 0.52],
+              "ends": [0.28, 0.52, 0.92],
+              "length": 1.15
+            }
+          }
+        },
+        "female": {
+          "thai": "พยาบาล",
+          "syllables": [
+            {
+              "soundSpelling": "pá",
+              "tone": "high",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "yaa",
+              "tone": "mid",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "baan",
+              "tone": "mid",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["nurse"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/jobs/word-nurse-female-1691a9cb1a67.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.12, 0.24, 0.46],
+              "ends": [0.24, 0.46, 0.94],
+              "length": 1.07
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "word-engineer",
+      "status": "generated",
+      "meaning": "engineer",
+      "lines": {
+        "male": {
+          "thai": "วิศวกร",
+          "syllables": [
+            {
+              "soundSpelling": "wít",
+              "tone": "high",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "sà",
+              "tone": "low",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "wá",
+              "tone": "high",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "gɔɔn",
+              "tone": "mid",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["engineer"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/jobs/word-engineer-male-9bd1ba6dff4a.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.18, 0.32, 0.54, 0.62],
+              "ends": [0.32, 0.52, 0.62, 1.12],
+              "length": 1.28
+            }
+          }
+        },
+        "female": {
+          "thai": "วิศวกร",
+          "syllables": [
+            {
+              "soundSpelling": "wít",
+              "tone": "high",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "sà",
+              "tone": "low",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "wá",
+              "tone": "high",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "gɔɔn",
+              "tone": "mid",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["engineer"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/jobs/word-engineer-female-05edfdefe247.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.14, 0.3, 0.52, 0.74],
+              "ends": [0.3, 0.46, 0.62, 1.16],
+              "length": 1.28
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "word-programmer",
+      "status": "generated",
+      "meaning": "programmer",
+      "lines": {
+        "male": {
+          "thai": "โปรแกรมเมอร์",
+          "syllables": [
+            {
+              "soundSpelling": "bproo",
+              "tone": "mid",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "grɛm",
+              "tone": "mid",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "mə̂ə",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["programmer"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/jobs/word-programmer-male-b41198b3dbd3.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.16, 0.32, 0.66],
+              "ends": [0.32, 0.66, 1.04],
+              "length": 1.31
+            }
+          }
+        },
+        "female": {
+          "thai": "โปรแกรมเมอร์",
+          "syllables": [
+            {
+              "soundSpelling": "bproo",
+              "tone": "mid",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "grɛm",
+              "tone": "mid",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "mə̂ə",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["programmer"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/jobs/word-programmer-female-accb8236a6c6.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.08, 0.26, 0.58],
+              "ends": [0.26, 0.58, 1.12],
+              "length": 1.31
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "word-designer",
+      "status": "generated",
+      "meaning": "designer",
+      "lines": {
+        "male": {
+          "thai": "นักออกแบบ",
+          "syllables": [
+            {
+              "soundSpelling": "nák",
+              "tone": "high",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "ɔ̀ɔk",
+              "tone": "low",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "bɛ̀ɛp",
+              "tone": "low",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["designer"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/jobs/word-designer-male-8a409214abdf.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.16, 0.46, 0.7],
+              "ends": [0.44, 0.7, 1.08],
+              "length": 1.33
+            }
+          }
+        },
+        "female": {
+          "thai": "นักออกแบบ",
+          "syllables": [
+            {
+              "soundSpelling": "nák",
+              "tone": "high",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "ɔ̀ɔk",
+              "tone": "low",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "bɛ̀ɛp",
+              "tone": "low",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["designer"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/jobs/word-designer-female-3d7787652f86.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.14, 0.46, 0.7],
+              "ends": [0.44, 0.7, 1.2],
+              "length": 1.31
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "word-job-cook",
+      "status": "generated",
+      "meaning": "cook (in a restaurant)",
+      "lines": {
+        "male": {
+          "thai": "กุ๊ก",
+          "syllables": [
+            {
+              "soundSpelling": "gúk",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["cook"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/jobs/word-job-cook-male-2d27f95cd661.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.16],
+              "ends": [0.52],
+              "length": 0.73
+            }
+          }
+        },
+        "female": {
+          "thai": "กุ๊ก",
+          "syllables": [
+            {
+              "soundSpelling": "gúk",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["cook"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/jobs/word-job-cook-female-9af13f9a8be3.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.1],
+              "ends": [0.5],
+              "length": 0.73
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "word-driver",
+      "status": "generated",
+      "meaning": "driver",
+      "lines": {
+        "male": {
+          "thai": "คนขับรถ",
+          "syllables": [
+            {
+              "soundSpelling": "kon",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kàp",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "rót",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["person", "drive", "vehicle"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/jobs/word-driver-male-2577d88a0c55.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.18, 0.48, 0.78],
+              "ends": [0.48, 0.74, 1.08],
+              "length": 1.18
+            }
+          }
+        },
+        "female": {
+          "thai": "คนขับรถ",
+          "syllables": [
+            {
+              "soundSpelling": "kon",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kàp",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "rót",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["person", "drive", "vehicle"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/jobs/word-driver-female-da3c83a2235f.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.12, 0.46, 0.78],
+              "ends": [0.44, 0.74, 0.98],
+              "length": 1.02
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "word-photographer",
+      "status": "generated",
+      "meaning": "photographer",
+      "lines": {
+        "male": {
+          "thai": "ช่างภาพ",
+          "syllables": [
+            {
+              "soundSpelling": "châng",
+              "tone": "falling",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "pâap",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["photographer"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/jobs/word-photographer-male-168a1ad05723.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.16, 0.52],
+              "ends": [0.52, 0.98],
+              "length": 1.18
+            }
+          }
+        },
+        "female": {
+          "thai": "ช่างภาพ",
+          "syllables": [
+            {
+              "soundSpelling": "châng",
+              "tone": "falling",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "pâap",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["photographer"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/jobs/word-photographer-female-d5dbb92993f9.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.16, 0.52],
+              "ends": [0.52, 0.94],
+              "length": 1.07
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "word-company-employee",
+      "status": "generated",
+      "meaning": "company employee",
+      "lines": {
+        "male": {
+          "thai": "พนักงานบริษัท",
+          "syllables": [
+            {
+              "soundSpelling": "pá",
+              "tone": "high",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "nák",
+              "tone": "high",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "ngaan",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "bɔɔ",
+              "tone": "mid",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "rí",
+              "tone": "high",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "sàt",
+              "tone": "low",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["employee", "company"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/jobs/word-company-employee-male-bfa0c22d730c.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.16, 0.26, 0.52, 0.8, 0.88, 1.06],
+              "ends": [0.24, 0.52, 0.8, 0.86, 1.04, 1.28],
+              "length": 1.36
+            }
+          }
+        },
+        "female": {
+          "thai": "พนักงานบริษัท",
+          "syllables": [
+            {
+              "soundSpelling": "pá",
+              "tone": "high",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "nák",
+              "tone": "high",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "ngaan",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "bɔɔ",
+              "tone": "mid",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "rí",
+              "tone": "high",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "sàt",
+              "tone": "low",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["employee", "company"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/jobs/word-company-employee-female-5a196daf0e23.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.1, 0.2, 0.46, 0.78, 0.84, 1.04],
+              "ends": [0.2, 0.44, 0.78, 0.84, 1.04, 1.24],
+              "length": 1.28
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "word-business-owner",
+      "status": "generated",
+      "meaning": "business owner",
+      "lines": {
+        "male": {
+          "thai": "เจ้าของธุรกิจ",
+          "syllables": [
+            {
+              "soundSpelling": "jâo",
+              "tone": "falling",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "kɔ̌ɔng",
+              "tone": "rising",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "tú",
+              "tone": "high",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "rá",
+              "tone": "high",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "gìt",
+              "tone": "low",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["owner", "business"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/jobs/word-business-owner-male-1f541961ac57.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.18, 0.42, 0.72, 0.82, 1],
+              "ends": [0.4, 0.72, 0.82, 0.98, 1.18],
+              "length": 1.36
+            }
+          }
+        },
+        "female": {
+          "thai": "เจ้าของธุรกิจ",
+          "syllables": [
+            {
+              "soundSpelling": "jâo",
+              "tone": "falling",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "kɔ̌ɔng",
+              "tone": "rising",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "tú",
+              "tone": "high",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "rá",
+              "tone": "high",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "gìt",
+              "tone": "low",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["owner", "business"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/jobs/word-business-owner-female-70bcb928eab1.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.1, 0.4, 0.7, 0.82, 1],
+              "ends": [0.36, 0.7, 0.8, 0.98, 1.22],
+              "length": 1.28
+            }
+          }
+        }
+      }
+    }
+  ],
+  "buildUps": []
+}

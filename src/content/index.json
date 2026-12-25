@@ -965,7 +965,7 @@
     "id": "reactions",
     "automatedChecksPassed": true,
     "spotCheck": null,
-    "isWhole": false,
+    "isWhole": true,
     "topic": {
       "title": "Everyday reactions",
       "access": "pass",
@@ -980,7 +980,15 @@
         {
           "id": "nats-news",
           "title": "Nat's news",
-          "phrases": ["oh-no", "what-a-pity", "no-worries", "you-can-do-it", "congratulations"]
+          "phrases": [
+            "oh-no",
+            "what-a-pity",
+            "sorry-for-your-loss",
+            "no-worries",
+            "didnt-mean-to",
+            "you-can-do-it",
+            "congratulations"
+          ]
         },
         {
           "id": "making-up-your-minds",
@@ -1108,6 +1116,17 @@
         "cue": "Your favourite noodle shop has closed for good."
       },
       {
+        "id": "sorry-for-your-loss",
+        "status": "generated",
+        "meaning": "I'm so sorry for your loss.",
+        "tones": {
+          "male": "rising",
+          "female": "rising"
+        },
+        "replies": 0,
+        "cue": "A friend tells you that their grandmother has died."
+      },
+      {
         "id": "no-worries",
         "status": "generated",
         "meaning": "No worries!",
@@ -1117,6 +1136,16 @@
         },
         "replies": 0,
         "cue": "Nat spills a little coffee and says sorry."
+      },
+      {
+        "id": "didnt-mean-to",
+        "status": "generated",
+        "meaning": "I didn't mean to.",
+        "tones": {
+          "male": "falling",
+          "female": "falling"
+        },
+        "replies": 2
       },
       {
         "id": "you-can-do-it",
@@ -1457,6 +1486,202 @@
         "tones": {
           "male": "rising",
           "female": "rising"
+        },
+        "replies": 2
+      }
+    ],
+    "words": [],
+    "prices": [],
+    "dishes": [],
+    "buildUps": []
+  },
+  {
+    "id": "weather",
+    "automatedChecksPassed": true,
+    "spotCheck": null,
+    "isWhole": true,
+    "topic": {
+      "title": "The weather",
+      "access": "pass",
+      "story": "You ask Nat about the weather. It is hot and very sunny, then the sky turns dark. You wait together for the rain to stop, and then it is nice and cool.",
+      "cultureNotes": [],
+      "scenes": [
+        {
+          "id": "whats-the-weather-like",
+          "title": "What's the weather like?",
+          "phrases": [
+            "weather-today",
+            "very-sunny",
+            "very-windy",
+            "hotter-than-yesterday",
+            "like-rainy-season"
+          ]
+        },
+        {
+          "id": "the-rain",
+          "title": "The rain",
+          "phrases": [
+            "rain-today",
+            "going-to-rain",
+            "its-raining",
+            "have-an-umbrella",
+            "wait-until-rain-stops",
+            "rain-has-stopped",
+            "nice-and-cool"
+          ]
+        }
+      ],
+      "bestKnown": "its-raining",
+      "strokes": {
+        "male": [
+          {
+            "tone": "rising",
+            "joinsNext": false
+          },
+          {
+            "tone": "low",
+            "joinsNext": false
+          },
+          {
+            "tone": "high",
+            "joinsNext": false
+          }
+        ],
+        "female": [
+          {
+            "tone": "rising",
+            "joinsNext": false
+          },
+          {
+            "tone": "low",
+            "joinsNext": false
+          },
+          {
+            "tone": "falling",
+            "joinsNext": false
+          }
+        ]
+      },
+      "hasPreviewAudio": true
+    },
+    "phrases": [
+      {
+        "id": "weather-today",
+        "status": "generated",
+        "meaning": "What's the weather like today?",
+        "tones": {
+          "male": "mid",
+          "female": "mid"
+        },
+        "replies": 2
+      },
+      {
+        "id": "very-sunny",
+        "status": "generated",
+        "meaning": "It's very sunny.",
+        "tones": {
+          "male": "low",
+          "female": "low"
+        },
+        "replies": 2
+      },
+      {
+        "id": "very-windy",
+        "status": "generated",
+        "meaning": "It's very windy.",
+        "tones": {
+          "male": "mid",
+          "female": "mid"
+        },
+        "replies": 2
+      },
+      {
+        "id": "hotter-than-yesterday",
+        "status": "generated",
+        "meaning": "It's hotter than yesterday.",
+        "tones": {
+          "male": "high",
+          "female": "high"
+        },
+        "replies": 2
+      },
+      {
+        "id": "like-rainy-season",
+        "status": "generated",
+        "meaning": "I like the rainy season.",
+        "tones": {
+          "male": "falling",
+          "female": "falling"
+        },
+        "replies": 2
+      },
+      {
+        "id": "rain-today",
+        "status": "generated",
+        "meaning": "Is it going to rain today?",
+        "tones": {
+          "male": "mid",
+          "female": "mid"
+        },
+        "replies": 2
+      },
+      {
+        "id": "going-to-rain",
+        "status": "generated",
+        "meaning": "It's going to rain.",
+        "tones": {
+          "male": "rising",
+          "female": "rising"
+        },
+        "replies": 2
+      },
+      {
+        "id": "its-raining",
+        "status": "generated",
+        "meaning": "It's raining.",
+        "tones": {
+          "male": "rising",
+          "female": "rising"
+        },
+        "replies": 2
+      },
+      {
+        "id": "have-an-umbrella",
+        "status": "generated",
+        "meaning": "Do you have an umbrella?",
+        "tones": {
+          "male": "mid",
+          "female": "mid"
+        },
+        "replies": 2
+      },
+      {
+        "id": "wait-until-rain-stops",
+        "status": "generated",
+        "meaning": "Let's wait until the rain stops.",
+        "tones": {
+          "male": "mid",
+          "female": "mid"
+        },
+        "replies": 2
+      },
+      {
+        "id": "rain-has-stopped",
+        "status": "generated",
+        "meaning": "The rain has stopped.",
+        "tones": {
+          "male": "rising",
+          "female": "rising"
+        },
+        "replies": 2
+      },
+      {
+        "id": "nice-and-cool",
+        "status": "generated",
+        "meaning": "The weather is nice and cool.",
+        "tones": {
+          "male": "mid",
+          "female": "mid"
         },
         "replies": 2
       }
@@ -2344,7 +2569,7 @@
     "id": "shopping",
     "automatedChecksPassed": true,
     "spotCheck": null,
-    "isWhole": false,
+    "isWhole": true,
     "topic": {
       "title": "Paying and shopping",
       "access": "pass",
@@ -2382,6 +2607,7 @@
           "phrases": [
             "where-atm",
             "change-for-thousand",
+            "write-it-down",
             "pay-by-card",
             "bill-in-a-restaurant",
             "split-bill",
@@ -2582,6 +2808,16 @@
         "replies": 2
       },
       {
+        "id": "write-it-down",
+        "status": "generated",
+        "meaning": "Please write it down for me.",
+        "tones": {
+          "male": "rising",
+          "female": "rising"
+        },
+        "replies": 2
+      },
+      {
         "id": "pay-by-card",
         "status": "generated",
         "meaning": "Do you take cards?",
@@ -2664,7 +2900,7 @@
     "id": "fruit",
     "automatedChecksPassed": true,
     "spotCheck": null,
-    "isWhole": false,
+    "isWhole": true,
     "topic": {
       "title": "Fruit",
       "access": "pass",
@@ -2685,6 +2921,7 @@
             "kilo-of-mangoes",
             "ripe-for-today",
             "cut-it-for-me",
+            "cut-it-up",
             "watermelon-shake"
           ]
         }
@@ -2830,6 +3067,16 @@
         "replies": 2
       },
       {
+        "id": "cut-it-up",
+        "status": "generated",
+        "meaning": "Please cut it up for me.",
+        "tones": {
+          "male": "low",
+          "female": "low"
+        },
+        "replies": 2
+      },
+      {
         "id": "watermelon-shake",
         "status": "generated",
         "meaning": "One watermelon shake, please.",
@@ -2877,6 +3124,215 @@
         }
       }
     ]
+  },
+  {
+    "id": "colours-clothes",
+    "automatedChecksPassed": true,
+    "spotCheck": null,
+    "isWhole": true,
+    "topic": {
+      "title": "Colours and clothes",
+      "access": "pass",
+      "story": "Two rows on, you and Nat both need a shirt for the temple. You cannot agree on a colour. The first one is too small, and the red one wins.",
+      "cultureNotes": [],
+      "scenes": [
+        {
+          "id": "pick-a-colour",
+          "title": "Pick a colour",
+          "phrases": [
+            "which-looks-better",
+            "dont-like-this-colour",
+            "like-the-blue-one",
+            "other-colours",
+            "have-it-in-black"
+          ]
+        },
+        {
+          "id": "try-it-on",
+          "title": "Try it on",
+          "phrases": [
+            "try-it-on",
+            "try-this-shirt",
+            "too-tight",
+            "have-a-bigger-one",
+            "suits-you",
+            "the-red-one"
+          ]
+        }
+      ],
+      "bestKnown": "have-a-bigger-one",
+      "strokes": {
+        "male": [
+          {
+            "tone": "mid",
+            "joinsNext": false
+          },
+          {
+            "tone": "low",
+            "joinsNext": false
+          },
+          {
+            "tone": "low",
+            "joinsNext": false
+          },
+          {
+            "tone": "high",
+            "joinsNext": false
+          },
+          {
+            "tone": "high",
+            "joinsNext": false
+          },
+          {
+            "tone": "high",
+            "joinsNext": false
+          }
+        ],
+        "female": [
+          {
+            "tone": "mid",
+            "joinsNext": false
+          },
+          {
+            "tone": "low",
+            "joinsNext": false
+          },
+          {
+            "tone": "low",
+            "joinsNext": false
+          },
+          {
+            "tone": "high",
+            "joinsNext": false
+          },
+          {
+            "tone": "high",
+            "joinsNext": false
+          },
+          {
+            "tone": "high",
+            "joinsNext": false
+          }
+        ]
+      },
+      "hasPreviewAudio": true
+    },
+    "phrases": [
+      {
+        "id": "which-looks-better",
+        "status": "generated",
+        "meaning": "Which one looks better?",
+        "tones": {
+          "male": "mid",
+          "female": "mid"
+        },
+        "replies": 2
+      },
+      {
+        "id": "dont-like-this-colour",
+        "status": "generated",
+        "meaning": "I don't like this colour.",
+        "tones": {
+          "male": "falling",
+          "female": "falling"
+        },
+        "replies": 2
+      },
+      {
+        "id": "like-the-blue-one",
+        "status": "generated",
+        "meaning": "I like the blue one.",
+        "tones": {
+          "male": "falling",
+          "female": "falling"
+        },
+        "replies": 2
+      },
+      {
+        "id": "other-colours",
+        "status": "generated",
+        "meaning": "Do you have other colours?",
+        "tones": {
+          "male": "mid",
+          "female": "mid"
+        },
+        "replies": 2
+      },
+      {
+        "id": "have-it-in-black",
+        "status": "generated",
+        "meaning": "Do you have it in black?",
+        "tones": {
+          "male": "mid",
+          "female": "mid"
+        },
+        "replies": 2
+      },
+      {
+        "id": "try-it-on",
+        "status": "generated",
+        "meaning": "Can I try it on?",
+        "tones": {
+          "male": "mid",
+          "female": "mid"
+        },
+        "replies": 2
+      },
+      {
+        "id": "try-this-shirt",
+        "status": "generated",
+        "meaning": "Can I try this shirt on?",
+        "tones": {
+          "male": "rising",
+          "female": "rising"
+        },
+        "replies": 2
+      },
+      {
+        "id": "too-tight",
+        "status": "generated",
+        "meaning": "It's too small.",
+        "tones": {
+          "male": "high",
+          "female": "high"
+        },
+        "replies": 2
+      },
+      {
+        "id": "have-a-bigger-one",
+        "status": "generated",
+        "meaning": "Do you have a bigger one?",
+        "tones": {
+          "male": "mid",
+          "female": "mid"
+        },
+        "replies": 2
+      },
+      {
+        "id": "suits-you",
+        "status": "generated",
+        "meaning": "It suits you!",
+        "tones": {
+          "male": "low",
+          "female": "low"
+        },
+        "replies": 2
+      },
+      {
+        "id": "the-red-one",
+        "status": "generated",
+        "meaning": "The red one, please.",
+        "tones": {
+          "male": "mid",
+          "female": "mid"
+        },
+        "replies": 2
+      }
+    ],
+    "words": [],
+    "prices": [],
+    "dishes": [],
+    "buildUps": []
   },
   {
     "id": "getting-around",
@@ -3924,7 +4380,7 @@
     "id": "home",
     "automatedChecksPassed": true,
     "spotCheck": null,
-    "isWhole": false,
+    "isWhole": true,
     "topic": {
       "title": "Home and deliveries",
       "access": "pass",
@@ -3945,18 +4401,25 @@
         {
           "id": "something-is-broken",
           "title": "Something is broken",
-          "phrases": ["aircon-not-cold", "no-hot-water", "internet-down"]
+          "phrases": [
+            "aircon-not-cold",
+            "no-hot-water",
+            "water-leaking",
+            "toilet-blocked",
+            "internet-down"
+          ]
         },
         {
           "id": "getting-it-repaired",
           "title": "Getting it repaired",
-          "phrases": ["aircon-technician", "room-512", "time-tomorrow"]
+          "phrases": ["aircon-technician", "room-512", "time-tomorrow", "works-now"]
         },
         {
           "id": "rent-keys-laundry",
           "title": "Rent, keys and laundry",
           "phrases": [
             "how-much-a-month",
+            "electricity-bill",
             "stay-another-month",
             "rent-transferred",
             "lost-my-key",
@@ -4110,6 +4573,26 @@
         "replies": 2
       },
       {
+        "id": "water-leaking",
+        "status": "generated",
+        "meaning": "The water is leaking.",
+        "tones": {
+          "male": "high",
+          "female": "high"
+        },
+        "replies": 2
+      },
+      {
+        "id": "toilet-blocked",
+        "status": "generated",
+        "meaning": "The toilet is blocked.",
+        "tones": {
+          "male": "falling",
+          "female": "falling"
+        },
+        "replies": 2
+      },
+      {
         "id": "internet-down",
         "status": "generated",
         "meaning": "The internet is down.",
@@ -4150,12 +4633,32 @@
         "replies": 2
       },
       {
+        "id": "works-now",
+        "status": "generated",
+        "meaning": "It works now. Thank you!",
+        "tones": {
+          "male": "high",
+          "female": "high"
+        },
+        "replies": 2
+      },
+      {
         "id": "how-much-a-month",
         "status": "generated",
         "meaning": "How much is it per month?",
         "tones": {
           "male": "mid",
           "female": "mid"
+        },
+        "replies": 2
+      },
+      {
+        "id": "electricity-bill",
+        "status": "generated",
+        "meaning": "How much is the electricity bill?",
+        "tones": {
+          "male": "falling",
+          "female": "falling"
         },
         "replies": 2
       },
@@ -4459,7 +4962,7 @@
     "id": "plans",
     "automatedChecksPassed": true,
     "spotCheck": null,
-    "isWhole": false,
+    "isWhole": true,
     "topic": {
       "title": "Plans with friends",
       "access": "pass",
@@ -4487,6 +4990,7 @@
             "where-are-you-now",
             "in-front-of-7-eleven",
             "sorry-im-late",
+            "one-pad-thai",
             "cheers",
             "what-did-you-do-yesterday"
           ]
@@ -4658,6 +5162,16 @@
         "replies": 2
       },
       {
+        "id": "one-pad-thai",
+        "status": "generated",
+        "meaning": "One pad thai, please.",
+        "tones": {
+          "male": "low",
+          "female": "low"
+        },
+        "replies": 2
+      },
+      {
         "id": "cheers",
         "status": "generated",
         "meaning": "Cheers!",
@@ -4757,6 +5271,207 @@
         }
       }
     ]
+  },
+  {
+    "id": "sea",
+    "automatedChecksPassed": true,
+    "spotCheck": null,
+    "isWhole": true,
+    "topic": {
+      "title": "A day by the sea",
+      "access": "pass",
+      "story": "You and Nat take the first bus to the sea. You swim, rent a mat and sit on the sand. Then you take a small boat to an island.",
+      "cultureNotes": [],
+      "scenes": [
+        {
+          "id": "on-the-beach",
+          "title": "On the beach",
+          "phrases": [
+            "sea-is-beautiful",
+            "can-you-swim",
+            "lets-go-swimming",
+            "water-is-cold",
+            "one-mat",
+            "shower-here"
+          ]
+        },
+        {
+          "id": "the-boat",
+          "title": "The boat",
+          "phrases": [
+            "how-much-boat",
+            "how-many-islands",
+            "where-get-on-boat",
+            "when-boat-back",
+            "are-we-going-now"
+          ]
+        }
+      ],
+      "bestKnown": "lets-go-swimming",
+      "strokes": {
+        "male": [
+          {
+            "tone": "mid",
+            "joinsNext": false
+          },
+          {
+            "tone": "falling",
+            "joinsNext": true
+          },
+          {
+            "tone": "high",
+            "joinsNext": false
+          },
+          {
+            "tone": "mid",
+            "joinsNext": false
+          },
+          {
+            "tone": "high",
+            "joinsNext": false
+          }
+        ],
+        "female": [
+          {
+            "tone": "mid",
+            "joinsNext": false
+          },
+          {
+            "tone": "falling",
+            "joinsNext": true
+          },
+          {
+            "tone": "high",
+            "joinsNext": false
+          },
+          {
+            "tone": "mid",
+            "joinsNext": false
+          },
+          {
+            "tone": "falling",
+            "joinsNext": false
+          }
+        ]
+      },
+      "hasPreviewAudio": true
+    },
+    "phrases": [
+      {
+        "id": "sea-is-beautiful",
+        "status": "generated",
+        "meaning": "The sea is so beautiful!",
+        "tones": {
+          "male": "high",
+          "female": "high"
+        },
+        "replies": 2
+      },
+      {
+        "id": "can-you-swim",
+        "status": "generated",
+        "meaning": "Can you swim?",
+        "tones": {
+          "male": "falling",
+          "female": "falling"
+        },
+        "replies": 2
+      },
+      {
+        "id": "lets-go-swimming",
+        "status": "generated",
+        "meaning": "Let's go swimming!",
+        "tones": {
+          "male": "mid",
+          "female": "mid"
+        },
+        "replies": 2
+      },
+      {
+        "id": "water-is-cold",
+        "status": "generated",
+        "meaning": "The water is so cold!",
+        "tones": {
+          "male": "high",
+          "female": "high"
+        },
+        "replies": 2
+      },
+      {
+        "id": "one-mat",
+        "status": "generated",
+        "meaning": "One mat, please.",
+        "tones": {
+          "male": "rising",
+          "female": "rising"
+        },
+        "replies": 2
+      },
+      {
+        "id": "shower-here",
+        "status": "generated",
+        "meaning": "Is there a shower here?",
+        "tones": {
+          "male": "mid",
+          "female": "mid"
+        },
+        "replies": 2
+      },
+      {
+        "id": "how-much-boat",
+        "status": "generated",
+        "meaning": "How much is the boat?",
+        "tones": {
+          "male": "falling",
+          "female": "falling"
+        },
+        "replies": 2
+      },
+      {
+        "id": "how-many-islands",
+        "status": "generated",
+        "meaning": "How many islands do we visit?",
+        "tones": {
+          "male": "mid",
+          "female": "mid"
+        },
+        "replies": 2
+      },
+      {
+        "id": "where-get-on-boat",
+        "status": "generated",
+        "meaning": "Where do I get on the boat?",
+        "tones": {
+          "male": "falling",
+          "female": "falling"
+        },
+        "replies": 2
+      },
+      {
+        "id": "when-boat-back",
+        "status": "generated",
+        "meaning": "What time does the boat come back?",
+        "tones": {
+          "male": "mid",
+          "female": "mid"
+        },
+        "replies": 2
+      },
+      {
+        "id": "are-we-going-now",
+        "status": "generated",
+        "meaning": "Is the boat leaving now?",
+        "tones": {
+          "male": "mid",
+          "female": "mid"
+        },
+        "replies": 2
+      }
+    ],
+    "words": [],
+    "prices": [],
+    "dishes": [],
+    "buildUps": []
   },
   {
     "id": "visiting",
@@ -6181,6 +6896,7 @@
       "title": "Colours",
       "note": "The colours show how your voice moves, not the meaning. Every name starts with sǐi, “colour”.",
       "endsOn": "the-red-one",
+      "saidWordId": "word-red",
       "hasPreviewAudio": true,
       "specialLetters": ["ʉ", "ɛ", "ə"]
     },
@@ -7314,6 +8030,7 @@
       "title": "Weather and nature",
       "note": "For strong sunshine, people say dɛ̀ɛt. For a cold drink, they say yen, not nǎao.",
       "endsOn": "its-raining",
+      "saidWordId": "word-rain",
       "hasPreviewAudio": true,
       "specialLetters": ["ɛ", "ɔ"]
     },
@@ -7397,6 +8114,86 @@
     "buildUps": []
   },
   {
+    "id": "clothes",
+    "automatedChecksPassed": true,
+    "spotCheck": null,
+    "isWhole": true,
+    "wordSet": {
+      "title": "Clothes",
+      "note": "Wear a swimsuit only on the beach or at a pool. Put on a shirt before you go to a shop.",
+      "endsOn": "try-this-shirt",
+      "saidWordId": "word-shirt",
+      "hasPreviewAudio": true,
+      "specialLetters": ["ʉ", "ɛ", "ɔ"]
+    },
+    "phrases": [],
+    "words": [
+      {
+        "id": "word-shirt",
+        "status": "generated",
+        "meaning": "shirt",
+        "isVoiced": true
+      },
+      {
+        "id": "word-trousers",
+        "status": "generated",
+        "meaning": "trousers",
+        "isVoiced": true
+      },
+      {
+        "id": "word-skirt",
+        "status": "generated",
+        "meaning": "skirt",
+        "isVoiced": true
+      },
+      {
+        "id": "word-dress",
+        "status": "generated",
+        "meaning": "dress",
+        "isVoiced": true
+      },
+      {
+        "id": "word-shoes",
+        "status": "generated",
+        "meaning": "shoes",
+        "isVoiced": true
+      },
+      {
+        "id": "word-sandals",
+        "status": "generated",
+        "meaning": "sandals",
+        "isVoiced": true
+      },
+      {
+        "id": "word-hat",
+        "status": "generated",
+        "meaning": "hat",
+        "isVoiced": true
+      },
+      {
+        "id": "word-bag-to-carry",
+        "status": "generated",
+        "meaning": "bag",
+        "isVoiced": true
+      },
+      {
+        "id": "word-belt",
+        "status": "generated",
+        "meaning": "belt",
+        "isVoiced": true
+      },
+      {
+        "id": "word-swimsuit",
+        "status": "generated",
+        "meaning": "swimsuit",
+        "isVoiced": true
+      }
+    ],
+    "prices": [],
+    "dishes": [],
+    "buildUps": []
+  },
+  {
     "id": "tastes",
     "automatedChecksPassed": true,
     "spotCheck": null,
@@ -7472,6 +8269,7 @@
     "wordSet": {
       "title": "Thai dishes",
       "endsOn": "one-pad-thai",
+      "saidWordId": "word-pad-thai",
       "hasPreviewAudio": true,
       "specialLetters": ["ɛ", "ɔ"]
     },
@@ -7609,6 +8407,98 @@
         "id": "word-ice",
         "status": "generated",
         "meaning": "ice",
+        "isVoiced": true
+      }
+    ],
+    "prices": [],
+    "dishes": [],
+    "buildUps": []
+  },
+  {
+    "id": "jobs",
+    "automatedChecksPassed": true,
+    "spotCheck": null,
+    "isWhole": true,
+    "wordSet": {
+      "title": "Jobs",
+      "note": "Say bpen, to be, in front of the job: bpen kruu, I'm a teacher. To call people, say pîi.",
+      "endsOn": "im-a-teacher",
+      "saidWordId": "word-teacher",
+      "hasPreviewAudio": true,
+      "specialLetters": ["ʉ", "ɛ", "ɔ", "ə"]
+    },
+    "phrases": [],
+    "words": [
+      {
+        "id": "word-teacher",
+        "status": "generated",
+        "meaning": "teacher",
+        "isVoiced": true
+      },
+      {
+        "id": "word-student",
+        "status": "generated",
+        "meaning": "student (at a university)",
+        "isVoiced": true
+      },
+      {
+        "id": "word-doctor",
+        "status": "generated",
+        "meaning": "doctor",
+        "isVoiced": true
+      },
+      {
+        "id": "word-nurse",
+        "status": "generated",
+        "meaning": "nurse",
+        "isVoiced": true
+      },
+      {
+        "id": "word-engineer",
+        "status": "generated",
+        "meaning": "engineer",
+        "isVoiced": true
+      },
+      {
+        "id": "word-programmer",
+        "status": "generated",
+        "meaning": "programmer",
+        "isVoiced": true
+      },
+      {
+        "id": "word-designer",
+        "status": "generated",
+        "meaning": "designer",
+        "isVoiced": true
+      },
+      {
+        "id": "word-job-cook",
+        "status": "generated",
+        "meaning": "cook (in a restaurant)",
+        "isVoiced": true
+      },
+      {
+        "id": "word-driver",
+        "status": "generated",
+        "meaning": "driver",
+        "isVoiced": true
+      },
+      {
+        "id": "word-photographer",
+        "status": "generated",
+        "meaning": "photographer",
+        "isVoiced": true
+      },
+      {
+        "id": "word-company-employee",
+        "status": "generated",
+        "meaning": "company employee",
+        "isVoiced": true
+      },
+      {
+        "id": "word-business-owner",
+        "status": "generated",
+        "meaning": "business owner",
         "isVoiced": true
       }
     ],

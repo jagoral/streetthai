@@ -2526,7 +2526,7 @@
       "id": "short-rest",
       "status": "generated",
       "meaning": "Can I rest for a moment?",
-      "tip": "Say bpɛ́p nʉng smoothly as one chunk for a moment, and keep the final mái high so it sounds like a polite question.",
+      "tip": "Say it between rounds.",
       "lines": {
         "male": {
           "thai": "พักแป๊บนึงได้ไหมครับ",
@@ -2540,7 +2540,7 @@
             {
               "soundSpelling": "bpɛ́p",
               "tone": "high",
-              "joinsNext": false
+              "joinsNext": true
             },
             {
               "soundSpelling": "nʉng",
@@ -2563,6 +2563,7 @@
               "joinsNext": false
             }
           ],
+          "wordMeanings": ["rest", "a moment", "can", "or not?"],
           "clip": {
             "url": "https://audio.streetthai.app/preview/thin-slice/short-rest-male-12e7aea10cd8.mp3",
             "source": "preview",
@@ -2585,7 +2586,7 @@
             {
               "soundSpelling": "bpɛ́p",
               "tone": "high",
-              "joinsNext": false
+              "joinsNext": true
             },
             {
               "soundSpelling": "nʉng",
@@ -2608,6 +2609,7 @@
               "joinsNext": false
             }
           ],
+          "wordMeanings": ["rest", "a moment", "can", "or not?"],
           "clip": {
             "url": "https://audio.streetthai.app/preview/thin-slice/short-rest-female-7e7f6f22f0eb.mp3",
             "source": "preview",
@@ -2698,12 +2700,17 @@
           }
         },
         {
-          "meaning": "Just a little longer, okay?",
+          "meaning": "Just a little more first, okay?",
           "lines": {
             "male": {
-              "thai": "อีกนิดเดียวนะครับ",
+              "thai": "ซ้อมอีกนิดเดียวก่อนนะครับ",
               "particle": "kráp",
               "syllables": [
+                {
+                  "soundSpelling": "sɔ́ɔm",
+                  "tone": "high",
+                  "joinsNext": false
+                },
                 {
                   "soundSpelling": "ìik",
                   "tone": "low",
@@ -2712,11 +2719,16 @@
                 {
                   "soundSpelling": "nít",
                   "tone": "high",
-                  "joinsNext": false
+                  "joinsNext": true
                 },
                 {
                   "soundSpelling": "diao",
                   "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "gɔ̀ɔn",
+                  "tone": "low",
                   "joinsNext": false
                 },
                 {
@@ -2730,20 +2742,26 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["train", "some more", "just a little", "first", "okay?"],
               "clip": {
-                "url": "https://audio.streetthai.app/preview/thin-slice/short-rest-reply-2-male-e104642377d3.mp3",
+                "url": "https://audio.streetthai.app/preview/muay-thai/short-rest-reply-2-male-5781b351bb28.mp3",
                 "source": "preview",
                 "timing": {
-                  "starts": [0.1, 0.4, 0.7, 1.02, 1.2],
-                  "ends": [0.4, 0.64, 1.02, 1.2, 1.5],
-                  "length": 1.8
+                  "starts": [0.34, 0.74, 0.96, 1.22, 1.54, 1.78, 1.94],
+                  "ends": [0.74, 0.96, 1.18, 1.54, 1.78, 1.92, 2.2],
+                  "length": 2.4
                 }
               }
             },
             "female": {
-              "thai": "อีกนิดเดียวนะคะ",
+              "thai": "ซ้อมอีกนิดเดียวก่อนนะคะ",
               "particle": "ká",
               "syllables": [
+                {
+                  "soundSpelling": "sɔ́ɔm",
+                  "tone": "high",
+                  "joinsNext": false
+                },
                 {
                   "soundSpelling": "ìik",
                   "tone": "low",
@@ -2752,11 +2770,16 @@
                 {
                   "soundSpelling": "nít",
                   "tone": "high",
-                  "joinsNext": false
+                  "joinsNext": true
                 },
                 {
                   "soundSpelling": "diao",
                   "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "gɔ̀ɔn",
+                  "tone": "low",
                   "joinsNext": false
                 },
                 {
@@ -2770,13 +2793,14 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["train", "some more", "just a little", "first", "okay?"],
               "clip": {
-                "url": "https://audio.streetthai.app/preview/thin-slice/short-rest-reply-2-female-542c7cb250fc.mp3",
+                "url": "https://audio.streetthai.app/preview/muay-thai/short-rest-reply-2-female-37640608215c.mp3",
                 "source": "preview",
                 "timing": {
-                  "starts": [0.12, 0.42, 0.68, 1.06, 1.22],
-                  "ends": [0.42, 0.68, 1.04, 1.22, 1.48],
-                  "length": 1.75
+                  "starts": [0.28, 0.66, 0.88, 1.1, 1.44, 1.68, 1.82],
+                  "ends": [0.66, 0.88, 1.08, 1.44, 1.68, 1.82, 2.06],
+                  "length": 2.32
                 }
               }
             }

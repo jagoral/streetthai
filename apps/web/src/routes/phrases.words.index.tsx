@@ -2,8 +2,6 @@ import { createFileRoute, redirect } from "@tanstack/react-router";
 import { useLayoutEffect } from "react";
 import { useAccess } from "../billing/access-store.ts";
 import { useListAccess } from "../billing/last-access.ts";
-import { readSetSearch } from "../features/saved/list-search.parse.ts";
-import { useSetOrigin } from "../features/saved/use-list-name.ts";
 import type { RowCard } from "../features/phrases/phrase-row.tsx";
 import { accessSections } from "../features/topics/access-sections.ts";
 import { WordSetOnDesktop } from "../features/words/word-set-on-desktop.tsx";
@@ -12,7 +10,6 @@ import { WordsScreen } from "../features/words/words-screen.tsx";
 import { ByWidth } from "../stage/by-width.tsx";
 
 export const Route = createFileRoute("/phrases/words/")({
-  validateSearch: readSetSearch,
   loader: ({ context: { content } }) => {
     if (content.wordSets.length === 0) throw redirect({ to: "/phrases", replace: true });
   },
@@ -37,15 +34,13 @@ const noWords: readonly RowCard[] = [];
 
 function WordsOnPhone() {
   const { access, content, focusReturn, lastAccess, listScroll } = Route.useRouteContext();
-  const from = useSetOrigin();
   useLayoutEffect(() => listScroll.follow(wordsList), [listScroll]);
   return (
     <WordsScreen
       sets={content.wordSets}
       access={useListAccess(useAccess(access), lastAccess)}
-      from={from}
       focusReturn={focusReturn}
-      onBack={() => listScroll.returnTo(from ?? "phrases")}
+      onBack={() => listScroll.returnTo("phrases")}
     />
   );
 }

@@ -28,7 +28,7 @@ export function useSetBehind(
   return set && { id: set.id, title: set.title, ...originSearch(from) };
 }
 
-/** Where the Word Set, or the list of them, was opened. The first render does not know it either. */
+/** Where the Word Set was opened. The first render does not know it either. */
 export function useSetOrigin(): SetOrigin | undefined {
   const from = useSearch({ strict: false, select: (search) => readSetSearch(search).from });
   return useHydrated() ? from : undefined;

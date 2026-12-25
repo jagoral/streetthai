@@ -8,7 +8,6 @@ import { ScreenFrame } from "../../components/screen-frame.tsx";
 import type { FocusReturn } from "../../lib/focus-return.ts";
 import { cn } from "../../lib/utils.ts";
 import { isPlainClick } from "../../stage/list-stage.tsx";
-import type { SetOrigin } from "../saved/list-search.ts";
 import { accessSections } from "../topics/access-sections.ts";
 import { ListSection } from "../topics/topics-tab.tsx";
 import { SetRow } from "./set-row.tsx";
@@ -19,8 +18,6 @@ export interface WordsScreenProps {
   sets: readonly WordSetSummary[];
   /** The last access this device knew, or `undefined` when it knows nothing: then no set has a lock. */
   access: ListAccess | undefined;
-  /** Where the Learner came from, unless it is Phrases. Back leads there. */
-  from: SetOrigin | undefined;
   focusReturn: FocusReturn;
   /** Hears a tap on the arrow back. */
   onBack?: () => void;
@@ -30,19 +27,19 @@ export interface WordsScreenProps {
  * Every Word Set on a phone, the free ones first. Sets that need the Thailand Pass stand under their own
  * heading with a lock, and open too. With paid access all of them stand in one list.
  */
-export function WordsScreen({ sets, access, from, focusReturn, onBack }: WordsScreenProps) {
+export function WordsScreen({ sets, access, focusReturn, onBack }: WordsScreenProps) {
   return (
     <ScreenFrame
       slot="words"
       headerClassName="px-3"
       header={
         <Link
-          to={from === "home" ? "/" : "/phrases"}
+          to="/phrases"
           resetScroll={false}
           onClick={(event) => {
             if (isPlainClick(event)) onBack?.();
           }}
-          aria-label={from === "home" ? "Back to Home" : "Back to Phrases"}
+          aria-label="Back to Phrases"
           className={iconButtonClassName}
         >
           <Chevron direction="back" className="size-5.5" />
@@ -64,7 +61,6 @@ export function WordsScreen({ sets, access, from, focusReturn, onBack }: WordsSc
                 isPaid={isPaid}
                 isLocked={isPaid && access !== undefined}
                 list={wordsList}
-                from={from}
                 focusReturn={focusReturn}
               />
             ))}

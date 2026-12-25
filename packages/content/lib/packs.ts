@@ -51,6 +51,13 @@ const committedPackEntries: readonly PackEntry[] = [
     },
   },
   {
+    id: "weather",
+    async load() {
+      const module = await import("../../../src/content/packs/weather.json");
+      return module.default;
+    },
+  },
+  {
     id: "about-me",
     async load() {
       const module = await import("../../../src/content/packs/about-me.json");
@@ -82,6 +89,13 @@ const committedPackEntries: readonly PackEntry[] = [
     id: "fruit",
     async load() {
       const module = await import("../../../src/content/packs/fruit.json");
+      return module.default;
+    },
+  },
+  {
+    id: "colours-clothes",
+    async load() {
+      const module = await import("../../../src/content/packs/colours-clothes.json");
       return module.default;
     },
   },
@@ -131,6 +145,13 @@ const committedPackEntries: readonly PackEntry[] = [
     id: "plans",
     async load() {
       const module = await import("../../../src/content/packs/plans.json");
+      return module.default;
+    },
+  },
+  {
+    id: "sea",
+    async load() {
+      const module = await import("../../../src/content/packs/sea.json");
       return module.default;
     },
   },
@@ -310,6 +331,13 @@ const committedPackEntries: readonly PackEntry[] = [
     },
   },
   {
+    id: "clothes",
+    async load() {
+      const module = await import("../../../src/content/packs/clothes.json");
+      return module.default;
+    },
+  },
+  {
     id: "tastes",
     async load() {
       const module = await import("../../../src/content/packs/tastes.json");
@@ -327,6 +355,13 @@ const committedPackEntries: readonly PackEntry[] = [
     id: "on-the-table",
     async load() {
       const module = await import("../../../src/content/packs/on-the-table.json");
+      return module.default;
+    },
+  },
+  {
+    id: "jobs",
+    async load() {
+      const module = await import("../../../src/content/packs/jobs.json");
       return module.default;
     },
   },

@@ -1,6 +1,6 @@
 import type { Voice } from "@streetthai/content";
 import { createFileRoute, useHydrated } from "@tanstack/react-router";
-import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useAccess } from "../../billing/access-store.ts";
 import { useAwaitsPaidAccess } from "../../billing/last-access.ts";
 import { loadHomeContent } from "../../features/home/home-content.ts";
@@ -103,20 +103,8 @@ function LandingStates({ content, onStart }: LandingStatesProps) {
 const states: readonly (Voice | undefined)[] = [undefined, "male", "female"];
 
 function HomePage() {
-  const {
-    audio,
-    slower,
-    db,
-    content,
-    places,
-    clock,
-    focusReturn,
-    stage,
-    soundsMark,
-    listScroll,
-    ...context
-  } = Route.useRouteContext();
-  useLayoutEffect(() => listScroll.follow("home"), [listScroll]);
+  const { audio, slower, db, content, places, clock, focusReturn, stage, soundsMark, ...context } =
+    Route.useRouteContext();
   const access = useAccess(context.access);
   const { voice, choose } = useLearnerVoiceChoice(db);
   const source = {
