@@ -9,10 +9,12 @@ Returns one inline <svg> (inline attributes only: no classes, filters, masks, id
 Drawings live in food.py, words and tips in traits.py, sizes and motion in README.md."""
 import os,sys
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
-import food,traits
+import food,more,traits
 
 NAMES={'holy-basil':'basil','omelette-rice':'omelette','papaya-salad':'papaya','pad-thai':'padthai','grilled-chicken':'chicken','boat-noodles':'noodle','chicken-satay':'satay','tom-kha':'tomkha',
  'tom-yum':'tomyum','green-curry':'curry','panang-curry':'panang','khao-soi':'khaosoi','pad-see-ew':'padseeew','mango-sticky-rice':'stickyrice','watermelon-shake':'shake','mango-smoothie':'mangoshake'}
+# Drawn only as the app orders them: no choices, words or tips yet, and no picture with any card or diet (more.py).
+PLAIN={'massaman-curry':'massaman','chicken-rice':'mangai','fried-rice':'friedrice','pork-leg-rice':'khamoo','grilled-pork-sticks':'mooping','chicken-biryani':'mokgai','rice-porridge':'jok','tom-yum-noodles':'tomyumnoodles','iced-tea':'icedtea'}
 SPICE={'no chili':0,'less spicy':1,'medium spicy':2,'very spicy':3}
 MEAT=('minced pork','crispy pork','chicken','beef','shrimp','seafood','fish','tofu')
 USUAL={'chicken':'chicken','noodle':'beef','satay':'chicken','tomkha':'chicken','tomyum':'shrimp','curry':'chicken','panang':'pork','khaosoi':'chicken','padseeew':'pork'}   # the only meat drawn in these dishes
@@ -89,6 +91,7 @@ def dish_art(name,size,dark=True,allergy=(),diet=(),**choices):
     choices, in the words of the order: meat, spice ('no chili' | 'less spicy' | 'medium spicy' | 'very spicy'), extras (list), ice ('no ice' | 'less ice' | 'normal ice'),
     and True/False for nuts and shrimp (papaya salad, pad thai), egg (pad thai, pad see ew), on_rice (holy basil).
     allergy: names of the ticked cards. diet: what is ticked in What suits you. A word this file does not know returns ''."""
+    if name in PLAIN:return '' if allergy or diet or choices else more.art(PLAIN[name],size,dark).replace('<svg ','<svg aria-hidden="true" ',1)
     d=NAMES.get(name)
     if not d:return ''
     k=_picks(d,(allergy,) if isinstance(allergy,str) else allergy,(diet,) if isinstance(diet,str) else diet,dict(choices))

@@ -10,6 +10,10 @@ for name in NAMES:
     for z in(72,88,104,120):
         for dk in(0,1):
             s=dish_art(name,z,dk);want(s.startswith('<svg aria-hidden') and not re.search(r'class=|filter|mask|clip-path|<image|url\(|<style| id=|NaN|None',s) and s.count('<g')==s.count('</g>'),f'{name} {z}: unsafe or empty')
+for name in PLAIN:
+    for z,dk in itertools.product((72,88),(0,1)):
+        s=dish_art(name,z,dk);want(s.startswith('<svg aria-hidden') and not re.search(r'class=|filter|mask|clip-path|<image|url\(|<style| id=|NaN|None',s) and s.count('<g')==s.count('</g>'),f'{name} {z}: unsafe or empty')
+    want(not any(dish_art(name,88,1,**k) for k in(dict(allergy=(PEANUT,)),dict(diet=('Vegetarian',)),dict(diet=('Lighter food, often healthier',)),dict(spice='no chili'),dict(meat='beef'))),name+': a picture with a card, a diet or a choice')
 for dk,z in itertools.product((0,1),(72,104)):
     seen={}
     for m,sp,e in itertools.product(MEAT,SPICE,([],['a fried egg'],['Thai omelette'],['a fried egg','Thai omelette'])):
@@ -42,7 +46,7 @@ want('Ice' not in P(dish_art('watermelon-shake',120,1,ice='no ice')),'ice in no 
 src=open('check.py').read();i=src.index('T={1:');j=src.index('def parts');ns={'math':__import__('math')};exec('bad=[];'+src[i:j],ns)
 for dk in(0,1):
     H=set()
-    for name in NAMES:H|=set(re.findall(r'#[0-9a-f]{6}',dish_art(name,120,dk)))
+    for name in (*NAMES,*PLAIN):H|=set(re.findall(r'#[0-9a-f]{6}',dish_art(name,120,dk)+dish_art(name,72,dk)))
     for m in MEAT:H|=set(re.findall(r'#[0-9a-f]{6}',dish_art('holy-basil',120,dk,meat=m,spice='very spicy',extras=['Thai omelette'])))
     for h in H:
         for t,c in ns['T'][dk].items():

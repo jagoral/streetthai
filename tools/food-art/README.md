@@ -1,10 +1,11 @@
 # Food pictures
 
-Sixteen dishes and drinks as inline SVG, drawn in code. No image files, no generated pictures.
+Dishes and drinks as inline SVG, drawn in code. No image files, no generated pictures.
 
-**In the app:** the Food list on a phone shows twelve of them. `python3 app.py`, then `bun fmt`, writes them to `apps/web/src/features/food/pictures/`, one file per dish with the drawings for 88 and 72, and the colours of both themes in `colours.css`. The other screens do not show pictures yet.
+**In the app:** the Food list on a phone shows 19 of them. `python3 app.py`, then `bun fmt`, writes them to `apps/web/src/features/food/pictures/`, one file per dish with the drawings for 88 and 72, and the colours of both themes in `colours.css`. The other screens do not show pictures yet.
 
 - `DISHES` in `app.py` says which drawing belongs to which dish of the app. The drawing must show what the order names: pad thai has shrimp because the order asks for it, and boat noodles have no picture because the order is with pork and the drawing has beef.
+- Khao man gai and joke are drawn (`chicken-rice`, `rice-porridge`) but not shown: newcomers scored them 8.3 and 7.9 at 72 px, under the lowest score of 8.5.
 - **The app has no allergy or diet setting yet.** The change that adds one must also hide these pictures when any card or diet is on.
 
 | File | What it is |
@@ -13,6 +14,7 @@ Sixteen dishes and drinks as inline SVG, drawn in code. No image files, no gener
 | `art.py` | `dish_art(name, size, dark, **choices)`: the only function screens need. Also `words(name)` and `tip(name)`. |
 | `food.py` | The drawings and both palettes. Change pictures here. |
 | `app.py` | Writes the pictures that the app loads. |
+| `more.py` | Dishes drawn only for the Food list. They have no choices, words or tips yet, and `dish_art` gives no picture of them with any allergy card, diet or choice. |
 | `traits.py` | One sentence, up to three traits and one tip per dish. |
 | `check.py`, `check_art.py` | The checks. Run both in this folder after any change. |
 

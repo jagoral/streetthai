@@ -10,6 +10,8 @@
   --dish-herb: #9dae5e;
   --dish-sprout: #fffef2;
   --dish-sprout2: #c3c78e;
+  --dish-gap: #c9d5e6;
+  --dish-glass: #8fa3c0;
 }
 
 .dark {
@@ -23,4 +25,6 @@
   --dish-herb: #aebd74;
   --dish-sprout: #f7f6e6;
   --dish-sprout2: #d9dcb4;
+  --dish-gap: #bdbdc9;
+  --dish-glass: #b9b9c6;
 }
