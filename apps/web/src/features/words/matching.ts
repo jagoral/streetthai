@@ -56,8 +56,9 @@ export function matchText(text: string): Matching | undefined {
 /**
  * Every word of `text` that carries its meaning, in any order, as in "where is the toilet". It is for a text
  * that nothing has as it stands. No word that carries meaning is left out: a result for a part of "allergic
- * to shrimp" would look like an answer. What somebody does not want fits only behind a "no", and all else only
- * where no "no" stands before it, so that "egg no" finds no order with an egg.
+ * to shrimp" would look like an answer. One word alone fits no piece of an extra text: "i am cold"
+ * is not "cold drink". What somebody does not want fits only behind a "no", and all else only where no "no"
+ * stands before it, so that "egg no" finds no order with an egg.
  */
 export function matchWords(text: string): Matching | undefined {
   const typed = wordsOf(text);
@@ -78,6 +79,7 @@ export function matchWords(text: string): Matching | undefined {
     (word === last && word.length > 2 && has(english, word));
   const fits = (english: string, extra: readonly string[] = []) => {
     if (extra.includes(whole)) return true;
+    const pieces = looked.length > 1 ? extra : extra.filter((part) => !part.includes(" "));
     const clauses = clausesOf(english);
     return looked.every((word) => {
       if (word === no) return clauses.some((clause) => hasWhole(clause, no));
@@ -87,7 +89,7 @@ export function matchWords(text: string): Matching | undefined {
           const [before = "", ...after] = clause.split(` ${no} `);
           return isIn(isRefused ? after.join(" ") : before, word);
         }) ||
-        (!isRefused && extra.some((part) => isIn(part, word)))
+        (!isRefused && pieces.some((part) => isIn(part, word)))
       );
     });
   };
@@ -177,8 +179,8 @@ export const smallWords: ReadonlySet<string> = new Set(
     "i you he she it we they me us my your our this that these those there here",
     "is are am was were be do does did have has had can could will would shall should may must",
     "what where when who which how much many",
-    "want need like get find go look looking take bring give show make buy eat drink",
-    "nearest closest near nearby please",
+    "want need like get find go look looking take bring give show make buy eat",
+    "nearest closest near nearby please so very",
   ].flatMap((line) => line.split(" ")),
 );
 
