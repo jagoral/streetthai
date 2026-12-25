@@ -20,12 +20,11 @@ const sizes = [
 
 const storageKey = "streetthai.english-first.v1";
 
-useAppPage("english-first-test");
+useAppPage("english-first-test", [390, 844]);
 
 beforeEach(async () => {
   localStorage.removeItem(storageKey);
   await resetZoom();
-  await page.viewport(390, 844);
 });
 
 test.each(sizes)("on %s the English comes before each Thai word", async (_name, width, height) => {

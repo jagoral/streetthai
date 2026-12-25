@@ -26,11 +26,7 @@ const afterPass: AppSetup = {
 };
 const unknown: AppSetup = { signedInAs: learner, neverAnswers: true };
 
-useAppPage("topics-test");
-
-beforeEach(async () => {
-  await page.viewport(390, 844);
-});
+useAppPage("topics-test", [390, 844]);
 
 describe("the list on a phone", () => {
   test("without a Pass the free Topics stand first, and the others have a lock and open too", async () => {

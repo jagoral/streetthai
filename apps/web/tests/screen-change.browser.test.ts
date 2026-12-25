@@ -1,4 +1,4 @@
-import { afterEach, expect, test } from "vitest";
+import { afterEach, beforeEach, expect, test } from "vitest";
 import { cdp, page } from "vitest/browser";
 import {
   browserHasShown,
@@ -9,8 +9,11 @@ import {
   type ScreenChange,
 } from "../src/lib/screen-change.ts";
 
-afterEach(async () => {
+beforeEach(async () => {
   await page.viewport(414, 896);
+});
+
+afterEach(async () => {
   await setMotion("reduce");
 });
 

@@ -1,5 +1,5 @@
 import { designTokens } from "@streetthai/ui";
-import { beforeEach, expect, test } from "vitest";
+import { expect, test } from "vitest";
 import { page, userEvent } from "vitest/browser";
 import type { DbConnection } from "../src/db/use-street-thai-db.ts";
 import { mountApp, useAppPage } from "./app-harness.tsx";
@@ -15,11 +15,7 @@ import {
   swipeToNext,
 } from "./screen-checks.ts";
 
-useAppPage("saved-phone-test");
-
-beforeEach(async () => {
-  await page.viewport(360, 740);
-});
+useAppPage("saved-phone-test", [360, 740]);
 
 test("Save keeps the phrase on the device, and the first one says where, once per device", async () => {
   const local = new Map<string, string>();

@@ -1,6 +1,6 @@
 import type { Voice } from "@streetthai/content";
 import { useState } from "react";
-import { beforeEach, expect, test } from "vitest";
+import { expect, test } from "vitest";
 import { page, userEvent } from "vitest/browser";
 import { ClipPlaybackError } from "../src/audio/audio-player.ts";
 import { createSlowerStore } from "../src/audio/slower-store.ts";
@@ -29,11 +29,7 @@ import { FakeAudioPlayer } from "./fake-audio-player.ts";
 import { FakeRideMotion } from "./fake-ride-motion.ts";
 import { pageReady } from "./page-changed.ts";
 
-useRidePage();
-
-beforeEach(async () => {
-  await page.viewport(390, 844);
-});
+useRidePage([390, 844]);
 
 test("Next prepares the clip in the tap, and the step plays once its new word stands", async () => {
   const { audio, motion } = await open("can");

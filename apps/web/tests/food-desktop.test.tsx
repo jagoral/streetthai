@@ -1,7 +1,7 @@
 import { particles, voices, type Dish, type Voice } from "@streetthai/content";
 import { useParams } from "@tanstack/react-router";
 import { useState } from "react";
-import { beforeEach, expect, test } from "vitest";
+import { expect, test } from "vitest";
 import { cdp, page, userEvent } from "vitest/browser";
 import { ClipPlaybackError } from "../src/audio/audio-player.ts";
 import { createSlowerStore } from "../src/audio/slower-store.ts";
@@ -25,11 +25,7 @@ const dishes = packDishes();
 const [first, second] = dishes;
 if (first === undefined || second === undefined) throw new Error("the pack has no dishes");
 
-useRidePage();
-
-beforeEach(async () => {
-  await page.viewport(1280, 800);
-});
+useRidePage([1280, 800]);
 
 test("every order breaks into the dish and how many plates, the same in Sound Spelling and Thai", () => {
   const numbers = new Set(["nʉ̀ng", "hâa"]);

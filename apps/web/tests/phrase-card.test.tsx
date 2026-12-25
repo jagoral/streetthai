@@ -2,7 +2,7 @@ import { type TopicPhrase } from "@streetthai/content";
 import { allPhrases } from "./all-phrases.ts";
 import { designTokens, designTokensCss, tones, type Tone } from "@streetthai/ui";
 import { useParams } from "@tanstack/react-router";
-import { afterEach, beforeAll, describe, expect, test } from "vitest";
+import { afterEach, beforeAll, beforeEach, describe, expect, test } from "vitest";
 import { page, userEvent } from "vitest/browser";
 import globalCss from "../src/styles.css?inline";
 import { ClipPlaybackError } from "../src/audio/audio-player.ts";
@@ -39,13 +39,16 @@ beforeAll(async () => {
   await loadFonts();
 });
 
+beforeEach(async () => {
+  await page.viewport(414, 896);
+});
+
 afterEach(async () => {
   for (const routes of mounted.splice(0)) {
     routes.unmount();
   }
   await resetZoom();
   document.documentElement.classList.remove("dark");
-  await page.viewport(414, 896);
 });
 
 test("a Topic lists its Phrase Cards and each row opens /phrases/$id", async () => {

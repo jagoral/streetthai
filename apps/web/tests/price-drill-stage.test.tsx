@@ -1,5 +1,5 @@
 import type { PriceItem } from "@streetthai/content";
-import { beforeEach, expect, test } from "vitest";
+import { expect, test } from "vitest";
 import { page, userEvent } from "vitest/browser";
 import { ClipPlaybackError } from "../src/audio/audio-player.ts";
 import { PriceDrillStage } from "../src/features/price-drill/price-drill-stage.tsx";
@@ -14,11 +14,7 @@ import { boxOf, expectReadable, expectTargets, settle } from "./screen-checks.ts
 
 const prices = packPrices();
 
-useRidePage();
-
-beforeEach(async () => {
-  await page.viewport(1280, 800);
-});
+useRidePage([1280, 800]);
 
 test("the first price waits silently, and gives nothing about the answer away", async () => {
   const { audio } = mountDrill();

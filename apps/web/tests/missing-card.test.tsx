@@ -1,5 +1,5 @@
 import { createContentCatalog, libraryFrom } from "@streetthai/content";
-import { beforeEach, expect, test } from "vitest";
+import { expect, test } from "vitest";
 import { page, userEvent } from "vitest/browser";
 import { placesKey } from "../src/features/topics/places.ts";
 import { mountApp, useAppPage } from "./app-harness.tsx";
@@ -7,11 +7,7 @@ import { daysAfter, learner } from "./billing-harness.ts";
 import { frozenPacks } from "./frozen-pack.ts";
 import { framesPassed } from "./screen-checks.ts";
 
-useAppPage("streetthai-missing-card-test");
-
-beforeEach(async () => {
-  await page.viewport(1280, 800);
-});
+useAppPage("streetthai-missing-card-test", [1280, 800]);
 
 test("Play on Home says when the card of a paid phrase does not load, and plays it once it does", async () => {
   const network = { isOffline: true };

@@ -1,6 +1,6 @@
 import type { Voice } from "@streetthai/content";
 import { useState } from "react";
-import { beforeEach, expect, test } from "vitest";
+import { expect, test } from "vitest";
 import { page } from "vitest/browser";
 import { ClipPlaybackError } from "../src/audio/audio-player.ts";
 import { createSlowerStore } from "../src/audio/slower-store.ts";
@@ -28,11 +28,7 @@ import { FakeRideMotion } from "./fake-ride-motion.ts";
 import { pageReady } from "./page-changed.ts";
 import { free } from "./topic-page.tsx";
 
-useRidePage();
-
-beforeEach(async () => {
-  await page.viewport(1280, 800);
-});
+useRidePage([1280, 800]);
 
 test("Space plays and stops, and Enter does what the button Next does, with the glide and the sound", async () => {
   const { audio, motion } = await open("can");

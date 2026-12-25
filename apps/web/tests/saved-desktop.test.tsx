@@ -1,15 +1,11 @@
-import { beforeEach, expect, onTestFinished, test } from "vitest";
+import { expect, onTestFinished, test } from "vitest";
 import { cdp, page, userEvent } from "vitest/browser";
 import { watchPointerFocus } from "../src/lib/pointer-focus.ts";
 import { mountApp, useAppPage } from "./app-harness.tsx";
 import { learner } from "./billing-harness.ts";
 import { boxOf, expectNoOverlap, expectReadable, settle } from "./screen-checks.ts";
 
-useAppPage("saved-desktop-test");
-
-beforeEach(async () => {
-  await page.viewport(1280, 800);
-});
+useAppPage("saved-desktop-test", [1280, 800]);
 
 test("Save is as wide on as off, left of Show to Local, and its message stands under it", async () => {
   const app = await mountApp("/phrases/how-much");

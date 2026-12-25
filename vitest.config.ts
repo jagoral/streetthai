@@ -1,6 +1,7 @@
 import tailwindcss from "@tailwindcss/vite";
 import { playwright } from "@vitest/browser-playwright";
 import { configDefaults, defineConfig } from "vitest/config";
+import { StuckSuiteReporter } from "./tools/vitest/stuck-suite-reporter.ts";
 import { SuiteBudgetReporter } from "./tools/vitest/suite-budget-reporter.ts";
 
 const exclude = [
@@ -17,6 +18,7 @@ export default defineConfig({
     reporters: [
       ...configDefaults.reporters,
       new SuiteBudgetReporter({ budgetMs: 60_000, shardBudgetMs: 90_000 }),
+      new StuckSuiteReporter({ quietMs: 75_000 }),
     ],
     projects: [
       {

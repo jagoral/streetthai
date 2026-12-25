@@ -1,4 +1,4 @@
-import { afterEach, expect, test } from "vitest";
+import { afterEach, beforeEach, expect, test } from "vitest";
 import { page, userEvent } from "vitest/browser";
 import { ClipPlaybackError } from "../src/audio/audio-player.ts";
 import {
@@ -12,10 +12,13 @@ import { resetZoom, zoomText } from "./zoom-text.ts";
 
 useLandingStyles();
 
+beforeEach(async () => {
+  await page.viewport(414, 896);
+});
+
 afterEach(async () => {
   document.documentElement.classList.remove("dark");
   await resetZoom();
-  await page.viewport(414, 896);
 });
 
 const kráp = page.getByRole("button", { name: "kráp", exact: true });

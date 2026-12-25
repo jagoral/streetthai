@@ -24,11 +24,10 @@ const withPass: AppSetup = {
 };
 const freeName = "Listen to prices. Free. Pick the price you hear";
 
-useAppPage("listen-to-prices-test");
+useAppPage("listen-to-prices-test", [390, 640]);
 
 beforeEach(async () => {
   await resetZoom();
-  await page.viewport(390, 640);
 });
 
 describe("in Phrases", () => {

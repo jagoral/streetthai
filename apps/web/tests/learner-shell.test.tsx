@@ -1,5 +1,5 @@
 import { designTokens, designTokensCss } from "@streetthai/ui";
-import { afterEach, beforeAll, expect, test } from "vitest";
+import { afterEach, beforeAll, beforeEach, expect, test } from "vitest";
 import { cdp, page } from "vitest/browser";
 import { AppFrame, AppShell, LearnerShell } from "../src/components/app-shell.tsx";
 import globalCss from "../src/styles.css?inline";
@@ -22,11 +22,14 @@ beforeAll(async () => {
   await loadFonts();
 });
 
+beforeEach(async () => {
+  await page.viewport(414, 896);
+});
+
 afterEach(async () => {
   for (const routes of mounted.splice(0)) {
     routes.unmount();
   }
-  await page.viewport(414, 896);
   await cdp().send("Emulation.setSafeAreaInsetsOverride", { insets: {} });
   await cdp().send("Emulation.setEmulatedMedia", {
     features: [{ name: "prefers-reduced-motion", value: "reduce" }],

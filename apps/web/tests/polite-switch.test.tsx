@@ -38,10 +38,9 @@ if (firstReply === undefined || firstPrice === undefined) throw new Error("the p
 
 const openings: Opening[] = [];
 
-useRidePage();
+useRidePage([1280, 800]);
 
 beforeEach(async () => {
-  await page.viewport(1280, 800);
   await setReducedMotion("no-preference");
   openings.length = 0;
   document.addEventListener("animationstart", record);

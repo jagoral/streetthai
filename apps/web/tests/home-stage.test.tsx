@@ -1,6 +1,6 @@
 import type { PhraseSummary } from "@streetthai/content";
 import { useState } from "react";
-import { afterEach, beforeEach, expect, test } from "vitest";
+import { afterEach, expect, test } from "vitest";
 import { page, userEvent } from "vitest/browser";
 import { ClipPlaybackError } from "../src/audio/audio-player.ts";
 import { createSlowerStore } from "../src/audio/slower-store.ts";
@@ -28,11 +28,7 @@ import { boxOf, expectReadable, settle } from "./screen-checks.ts";
 
 const content = await loadHomeContent(frozenCatalog);
 
-useRidePage();
-
-beforeEach(async () => {
-  await page.viewport(1280, 800);
-});
+useRidePage([1280, 800]);
 
 afterEach(() => {
   document.documentElement.style.removeProperty("font-size");
