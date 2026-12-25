@@ -98,6 +98,23 @@ test("a question about what is there finds no dish, because a description does n
   expect(phraseIds("is there wifi")).toEqual(["wifi-password"]);
 });
 
+test("every other spelling finds exactly the dishes it stands for", () => {
+  const owners = Map.groupBy(
+    Object.entries(extraDishWords).flatMap(([slug, words]) =>
+      words.map((word) => ({ slug, word })),
+    ),
+    ({ word }) => word,
+  );
+  expect([...owners.keys()].map((word) => [word, slugs(word).toSorted()])).toEqual(
+    [...owners].map(([word, dish]) => [word, dish.map(({ slug }) => slug).toSorted()]),
+  );
+  const shared = [...owners].flatMap(([word, { length }]) => (length > 1 ? [word] : []));
+  expect(shared.toSorted()).toEqual(["guay teow", "kuai tiao", "kuay teow", "tom yam", "tomyam"]);
+  expect(Object.keys(extraDishWords).toSorted()).toEqual(dishes.map(({ slug }) => slug).toSorted());
+  expect(slugs("one pad krapow please")).toEqual(["pad-kra-pao"]);
+  expect(slugs("Som Tum")).toEqual(["som-tam"]);
+});
+
 test("every dish is the first dish for its own name", () => {
   expect(dishes.filter(({ name, slug }) => slugs(name)[0] !== slug)).toEqual([]);
 });
@@ -128,9 +145,8 @@ test("every phrase is the first result for its own meaning", () => {
   expect(later.map(({ meaning }) => meaning)).toEqual([]);
 });
 
-test("every extra word finds its phrase or dish", () => {
+test("every extra word finds its phrase", () => {
   expect(missed(extraWords, phraseIds)).toEqual([]);
-  expect(missed(extraDishWords, slugs)).toEqual([]);
 });
 
 test("a search about an allergy finds nothing, because no result is an answer to it", () => {

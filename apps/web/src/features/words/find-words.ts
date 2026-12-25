@@ -102,14 +102,14 @@ function dishesFor(
   matching: Matching | undefined,
 ): readonly DishSummary[] {
   if (matching?.hasDishes !== true) return [];
-  const { fits, rank } = matching;
+  const { fits, isOneOf, rank } = matching;
   const rankOf = ({ name, description }: DishSummary) =>
     fits(name) ? rank(name) : behindNames + rank(description);
-  return dishes
-    .filter((dish) =>
-      fits(textOf(dish), [asOneWord(dish.name), ...(extraDishWords[dish.slug] ?? [])]),
-    )
-    .toSorted((one, other) => rankOf(one) - rankOf(other));
+  const spelled = dishes.filter((dish) => isOneOf(spellingsOf(dish)));
+  const found = dishes.filter((dish) => fits(textOf(dish), spellingsOf(dish)));
+  return (spelled.length > 0 ? spelled : found).toSorted(
+    (one, other) => rankOf(one) - rankOf(other),
+  );
 }
 
 /** "Two pad thai" is about the dish, but "three nights" is not about two. */
@@ -123,6 +123,11 @@ const behindNames = 100;
 /** "Som tam. Sweet, sour and spicy green papaya salad" */
 function textOf({ name, description }: DishSummary): string {
   return `${name}. ${description}`;
+}
+
+/** What else people type for a dish, which is searched and never shown. */
+function spellingsOf({ slug, name }: DishSummary): readonly string[] {
+  return [asOneWord(name), ...(extraDishWords[slug] ?? [])];
 }
 
 /** "somtam", as many people type the name of a dish. */

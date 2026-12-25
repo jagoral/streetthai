@@ -4,6 +4,8 @@ import { otherWordsFor } from "./other-words.ts";
 export interface Matching {
   /** Whether the text fits, or one of its extra words, which are searched and never shown. */
   fits(english: string, extra?: readonly string[]): boolean;
+  /** Whether the text is one of the extra words, and nothing more. */
+  isOneOf(extra: readonly string[]): boolean;
   /** Whether the text has what is looked for as whole words. */
   isNamed(english: string): boolean;
   /** Whether a phrase may be a result, which it may not when it would look like an answer. */
@@ -49,6 +51,7 @@ export function matchText(text: string): Matching | undefined {
       extra.some((word) => forms.includes(word) || (wanted.length >= 5 && word.startsWith(wanted))),
     isNamed: (english) =>
       [...forms, ...others.flatMap(withPlurals)].some((form) => hasWhole(english, form)),
+    isOneOf: (extra) => extra.includes(wanted),
     hasPhrases: true,
     hasDishes: true,
     isAside: (english) => rank(english) >= onlyExplained,
@@ -97,6 +100,7 @@ export function matchWords(text: string): Matching | undefined {
   return {
     fits,
     isNamed: (english) => fits(english),
+    isOneOf: (extra) => extra.includes(whole),
     hasPhrases: !asksWhatIsInside.test(typed.join(" ")),
     hasDishes: !asksWhatIsInside.test(typed.join(" ")) && !asksWhatIsThere.test(typed.join(" ")),
     isAside: (english) => !fits(english.replaceAll(/\(.*?\)/g, "")),
