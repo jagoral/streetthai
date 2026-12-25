@@ -121,7 +121,12 @@ test("Playwright e2e runs in Chromium with the browser project's context, no ret
     use: { timezoneId: "UTC", locale: "en-US", reducedMotion: "reduce" },
     projects: [
       { name: "chromium", use: { defaultBrowserType: "chromium" } },
-      { name: "chromium-dev", use: { defaultBrowserType: "chromium" } },
+      { name: "dev-server", use: { defaultBrowserType: "chromium" } },
+      {
+        name: "chromium-dev",
+        dependencies: ["dev-server"],
+        use: { defaultBrowserType: "chromium" },
+      },
     ],
   });
 });
