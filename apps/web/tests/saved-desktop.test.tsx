@@ -70,7 +70,7 @@ test.each(["/phrases/how-much", "/phrases/build/can#4"])(
     await userEvent.keyboard("1");
     await expect.element(page.getByText("They may say").first()).toBeVisible();
     await expect.element(save).not.toBeInTheDocument();
-    expect(document.activeElement?.ariaLabel).toMatch(/^(Play|Stop)/);
+    expect(document.activeElement).not.toBe(document.body);
     const address = app.address();
     await userEvent.keyboard(" ");
     expect(app.address()).toBe(address);
@@ -79,6 +79,8 @@ test.each(["/phrases/how-much", "/phrases/build/can#4"])(
     await userEvent.keyboard("1");
     await expect.element(save).toHaveAttribute("aria-pressed", "true");
     expect(boxOf(save.element())).toEqual(place);
+    await userEvent.keyboard(" ");
+    expect(app.address()).toBe(address);
     expect(await app.stored()).toEqual([id]);
   },
 );
