@@ -27,7 +27,8 @@ test("a word that begins with the letters comes first, and one that fits only in
     id: meaning,
     meaning,
   }));
-  const found = fruits && findWords({ sets: [{ ...fruits, words }], phrases: [], topics }, "co");
+  const found =
+    fruits && findWords({ sets: [{ ...fruits, words }], phrases: [], topics, dishes: [] }, "co");
   expect(found?.words.map(({ word }) => word.meaning)).toEqual([
     "coconut",
     "black coffee",
@@ -42,7 +43,8 @@ test("a set with the text in its name goes first when no word has the text itsel
   if (fruits === undefined) throw new Error("the library has no fruits");
   const words = [{ id: "cool", meaning: "air conditioner" }];
   const named = (title: string, text: string) =>
-    findWords({ sets: [{ ...fruits, title, words }], phrases: [], topics }, text)?.setsFirst;
+    findWords({ sets: [{ ...fruits, title, words }], phrases: [], topics, dishes: [] }, text)
+      ?.setsFirst;
   expect(named("Everyday actions", "ac")).toBe(false);
   expect(["country", "countries"].map((text) => named("Countries", text))).toEqual([true, true]);
 });
@@ -67,13 +69,13 @@ test("it finds phrases too, each with its Topic, the ones that begin with the le
     { ...first, id: "shake", meaning: "One watermelon shake, please." },
     { ...first, id: "gone", meaning: "Booked out", topicId: "a Topic that is not here" },
   ];
-  const look = (text: string) => findWords({ sets: [], phrases: some, topics }, text);
+  const look = (text: string) => findWords({ sets: [], phrases: some, topics, dishes: [] }, text);
   expect(look("book")?.phrases.map(({ phrase }) => phrase.id)).toEqual(["book", "booking"]);
   expect(look("booking")?.phrases).toEqual([{ phrase: some[0], topic }]);
   expect(look("shake")?.phrases.map(({ phrase }) => phrase.id)).toEqual(["shake"]);
   const water = ["Watermelon", "plain water", "Water"].map((meaning) => ({ ...first, meaning }));
   expect(
-    findWords({ sets: [], phrases: water, topics }, "water")?.phrases.map(
+    findWords({ sets: [], phrases: water, topics, dishes: [] }, "water")?.phrases.map(
       (one) => one.phrase.meaning,
     ),
   ).toEqual(["Water", "plain water", "Watermelon"]);
@@ -89,18 +91,18 @@ test("another English word for the same thing finds it too, after what has the w
   if (first === undefined) throw new Error("the library has no phrases");
   const look = (text: string, meanings: readonly string[]) =>
     findWords(
-      { sets: [], phrases: meanings.map((meaning) => ({ ...first, meaning })), topics },
+      { sets: [], phrases: meanings.map((meaning) => ({ ...first, meaning })), topics, dishes: [] },
       text,
     )?.phrases.map(({ phrase }) => phrase.meaning);
   const rooms = ["Where is the restroom?", "The toilet is blocked."];
   expect(look("toilet", rooms)).toEqual(rooms.toReversed());
   const paid = { ...first, meaning: "The toilet is blocked.", access: "pass" as const };
   const free = { ...first, meaning: "Where is the restroom?", access: "free" as const };
-  const found = findWords({ sets: [], phrases: [paid, free], topics }, "toilet");
+  const found = findWords({ sets: [], phrases: [paid, free], topics, dishes: [] }, "toilet");
   expect(found?.phrases.map(({ phrase }) => phrase)).toEqual([free, paid]);
   const business = { ...first, meaning: "business owner", access: "free" as const };
   const bus = { ...first, meaning: "bus", access: "pass" as const };
-  const exact = findWords({ sets: [], phrases: [business, bus], topics }, "bus");
+  const exact = findWords({ sets: [], phrases: [business, bus], topics, dishes: [] }, "bus");
   expect(exact?.phrases.map(({ phrase }) => phrase)).toEqual([bus, business]);
   expect(look("bathr", rooms)).toEqual(["Where is the restroom?"]);
   expect(look("bat", rooms)).toEqual([]);
@@ -145,7 +147,7 @@ test("from 20 sets the names of the Topics stand over them, the free ones first,
 });
 
 function find(text: string) {
-  const found = findWords({ sets, phrases: [], topics }, text);
+  const found = findWords({ sets, phrases: [], topics, dishes: [] }, text);
   return (
     found && {
       words: found.words.map(({ word }) => word.meaning),
@@ -155,11 +157,11 @@ function find(text: string) {
 }
 
 function isSetFirst(text: string) {
-  return findWords({ sets, phrases: [], topics }, text)?.setsFirst;
+  return findWords({ sets, phrases: [], topics, dishes: [] }, text)?.setsFirst;
 }
 
-const nothing = { words: [], sets: [], phrases: [] };
+const nothing = { words: [], sets: [], phrases: [], dishes: [] };
 
 function count(text: string): string {
-  return countFound(findWords({ sets, phrases: [], topics }, text) ?? nothing);
+  return countFound(findWords({ sets, phrases: [], topics, dishes: [] }, text) ?? nothing);
 }

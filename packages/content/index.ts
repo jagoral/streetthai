@@ -25,6 +25,7 @@ export {
   type BestKnownLine,
   type BuildUpSummary,
   type ContentCatalog,
+  type DishSummary,
   type LoadedBuildUp,
   type LoadedTopic,
   type PhraseSummary,

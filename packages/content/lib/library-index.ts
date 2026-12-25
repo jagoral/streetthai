@@ -4,6 +4,7 @@ import { firstConversationFrom } from "./first-conversation.ts";
 import { lineWords, matchWords, saysWords, type LineWord } from "./line-words.ts";
 import {
   buildUpSchema,
+  dishSchema,
   mostReplies,
   packTopicSchema,
   packWordSetSchema,
@@ -75,7 +76,8 @@ const indexedPackSchema = z.strictObject({
   /** `isVoiced` says that both voices have a clip of the word. */
   words: z.array(z.strictObject({ id, status, meaning: z.string().min(1), isVoiced: z.boolean() })),
   prices: z.array(z.strictObject({ id, status })),
-  dishes: z.array(z.strictObject({ slug: id, status })),
+  /** The English of a dish, so that a search finds it without its pack. */
+  dishes: z.array(dishSchema.pick({ slug: true, status: true, name: true, description: true })),
   /** Whether both voices have a clip of every line that the first conversation needs. */
   holdsFirstConversation: z.literal(true).optional(),
   /** Only those whose every step is published with a clip in both voices. */
@@ -134,7 +136,12 @@ export function indexOf(packs: readonly StudioPack[]): LibraryIndex {
         isVoiced: isVoiced(word),
       })),
       prices: prices.map((price) => ({ id: price.id, status: price.status })),
-      dishes: dishes.map((dish) => ({ slug: dish.slug, status: dish.status })),
+      dishes: dishes.map(({ slug, status: review, name, description }) => ({
+        slug,
+        status: review,
+        name,
+        description,
+      })),
       ...(pack.id === conversationTopic && isWholeConversation
         ? { holdsFirstConversation: true as const }
         : {}),

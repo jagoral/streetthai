@@ -43,6 +43,9 @@ export interface PhraseSummary {
   readonly cue?: string;
 }
 
+/** What the app knows about a dish of Food without loading its pack. Every dish is free. */
+export type DishSummary = Pick<Dish, "slug" | "name" | "description">;
+
 /** What the app knows about a Topic without loading its pack. */
 export interface TopicSummary {
   readonly id: string;
@@ -160,7 +163,8 @@ export interface ContentCatalog {
   readonly phrases: readonly PhraseSummary[];
   /** Every Word Set with sound, in the order of the Topics. */
   readonly wordSets: readonly WordSetSummary[];
-  readonly dishCount: number;
+  /** Every dish of Food. */
+  readonly dishes: readonly DishSummary[];
   readonly priceCount: number;
   /** Whether this build has every word of the Sound Spelling intro, each with both clips. */
   readonly hasSoundIntro: boolean;
@@ -346,7 +350,9 @@ export function createContentCatalog(
     topics,
     phrases: [...phrases.values()],
     wordSets,
-    dishCount: admitted.flatMap(({ dishes }) => dishes.filter(shows)).length,
+    dishes: admitted.flatMap((pack) =>
+      pack.dishes.filter(shows).map(({ slug, name, description }) => ({ slug, name, description })),
+    ),
     priceCount: admitted.flatMap(({ prices }) => prices.filter(shows)).length,
     fullerVersion: (id) => phrases.get(fullerIds.get(id) ?? ""),
     loadTopic,
