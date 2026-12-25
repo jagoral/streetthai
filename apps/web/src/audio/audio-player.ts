@@ -20,6 +20,14 @@ export interface AudioPlayer {
    */
   play(url: string, options?: PlayOptions): Promise<void>;
   /**
+   * Starts the clip at `url` without sound, for a `play` of the same clip a moment later, which then turns
+   * the sound on from the beginning. Call it in the tap: phones let sound start only there. It stops what
+   * plays and reports nothing, not even a clip that cannot load. Anything else the player is asked to do
+   * ends it. A browser that pauses the clip as the sound comes on has refused it: that `play` rejects with
+   * a `NotAllowedError`.
+   */
+  prepare(url: string, options?: PlayOptions): void;
+  /**
    * Plays only the part of a clip between two media times, such as one word, as `PartPlayer` does. It
    * ends a clip that plays. `clipTime` stays `undefined`.
    */
@@ -90,6 +98,35 @@ export function createHtmlAudioPlayer(
     }
   }
 
+  let prepared: PreparedClip | undefined;
+
+  function open(url: string, playbackRate: number): HTMLAudioElement {
+    element ??= createElement();
+    parts.stop();
+    element.pause();
+    finishCurrent?.();
+    element.muted = false;
+    element.loop = false;
+    element.defaultPlaybackRate = playbackRate;
+    const hasSound = element.error === null && element.readyState >= element.HAVE_CURRENT_DATA;
+    if (heldUrl === url && hasSound) {
+      element.playbackRate = playbackRate;
+      element.currentTime = 0;
+    } else {
+      heldUrl = url;
+      element.src = inMemory.get(url) ?? url;
+    }
+    return element;
+  }
+
+  function stop(): void {
+    parts.stop();
+    prepared = undefined;
+    currentClip = undefined;
+    finishCurrent?.();
+    element?.pause();
+  }
+
   return {
     load(url) {
       const loading = loads.get(url) ?? keepInMemory(url);
@@ -97,34 +134,32 @@ export function createHtmlAudioPlayer(
       return loading;
     },
     async play(url, { playbackRate = 1 } = {}) {
-      element ??= createElement();
-      const audio = element;
-      parts.stop();
-      audio.pause();
-      finishCurrent?.();
-      audio.defaultPlaybackRate = playbackRate;
-      const hasSound = audio.error === null && audio.readyState >= audio.HAVE_CURRENT_DATA;
-      if (heldUrl === url && hasSound) {
-        audio.playbackRate = playbackRate;
-        audio.currentTime = 0;
-      } else {
-        heldUrl = url;
-        audio.src = inMemory.get(url) ?? url;
-      }
+      const waiting = prepared?.url === url && isRunning(prepared.audio) ? prepared : undefined;
+      prepared = undefined;
+      const audio = waiting?.audio ?? open(url, playbackRate);
       const listening = new AbortController();
-      currentClip = listening.signal;
+      const { signal } = listening;
+      currentClip = signal;
       const finished = new Promise<void>((resolve, reject) => {
-        const { signal } = listening;
         finishCurrent = resolve;
-        const finishWhenPaused = () => {
-          if (audio.paused) resolve();
+        const end = () => {
+          if (audio.ended && !audio.muted) resolve();
         };
-        audio.addEventListener("ended", finishWhenPaused, { signal });
-        audio.addEventListener("pause", finishWhenPaused, { signal });
+        audio.addEventListener("ended", end, { signal });
+        const pause = () => {
+          if (!audio.paused) return;
+          if (waiting === undefined || audio.ended) resolve();
+          else reject(new DOMException("The browser paused the clip.", "NotAllowedError"));
+        };
+        audio.addEventListener("pause", pause, { signal });
         audio.addEventListener("error", () => reject(new ClipPlaybackError(url)), { signal });
       });
+      if (waiting !== undefined) {
+        audio.playbackRate = playbackRate;
+        soundFromStart(audio, signal);
+      }
       try {
-        await Promise.all([audio.play(), finished]);
+        await Promise.all([waiting?.started ?? audio.play(), finished]);
       } catch (error) {
         const reason = error instanceof DOMException ? error.name : undefined;
         if (reason === "NotSupportedError") throw new ClipPlaybackError(url, { cause: error });
@@ -133,24 +168,52 @@ export function createHtmlAudioPlayer(
         listening.abort();
       }
     },
-    playPart(url, part) {
+    prepare(url, { playbackRate = 1 } = {}) {
+      const audio = open(url, playbackRate);
       currentClip = undefined;
+      finishCurrent = undefined;
+      audio.muted = true;
+      audio.loop = true;
+      const started = audio.play();
+      started.catch(() => {});
+      prepared = { url, audio, started };
+    },
+    playPart(url, part) {
+      prepared = undefined;
+      currentClip = undefined;
+      finishCurrent?.();
       element?.pause();
       parts.play(url, part);
     },
-    stop() {
-      parts.stop();
-      currentClip = undefined;
-      element?.pause();
-    },
+    stop,
     setPlaybackRate(playbackRate) {
       if (element === undefined || currentClip?.aborted !== false) return;
       element.playbackRate = playbackRate;
     },
     clipTime() {
-      if (element === undefined || currentClip?.aborted !== false) return undefined;
+      if (element === undefined || element.muted || currentClip?.aborted !== false)
+        return undefined;
       const { currentTime: position, duration: length, playbackRate: speed } = element;
       return Number.isFinite(length) && length > 0 ? { position, length, speed } : undefined;
     },
   };
+}
+
+interface PreparedClip {
+  readonly url: string;
+  readonly audio: HTMLAudioElement;
+  /** Settles as the browser answers the silent start. */
+  readonly started: Promise<void>;
+}
+
+function isRunning({ paused, error }: HTMLAudioElement): boolean {
+  return !paused && error === null;
+}
+
+/** A seek takes a moment, and until it ends the clip could still sound from the middle. */
+function soundFromStart(audio: HTMLAudioElement, signal: AbortSignal): void {
+  audio.addEventListener("seeked", () => (audio.muted = false), { once: true, signal });
+  audio.currentTime = 0;
+  audio.loop = false;
+  if (!audio.seeking) audio.muted = false;
 }

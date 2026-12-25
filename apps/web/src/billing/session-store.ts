@@ -60,13 +60,20 @@ export function createSessionStore(storage?: SessionStorage): SessionStore {
 }
 
 /**
- * Creates a browser session store backed by `localStorage` when running on the client.
+ * Creates a browser session store backed by `localStorage` when running on the client. When the browser
+ * blocks it, a session lasts until the app closes.
  */
-export function createBrowserSessionStore(): SessionStore {
+export function createBrowserSessionStore(
+  openStorage: () => SessionStorage = () => window.localStorage,
+): SessionStore {
   if (typeof window === "undefined") {
     return createSessionStore();
   }
-  return createSessionStore(window.localStorage);
+  try {
+    return createSessionStore(openStorage());
+  } catch {
+    return createSessionStore();
+  }
 }
 
 const SESSION_STORAGE_KEY = "streetthai.session.v1";

@@ -1,5 +1,6 @@
 import type { Stroke } from "@streetthai/content";
 import { toneStrokePath, toneStrokePoint, type Tone } from "@streetthai/ui";
+import { useVoiced } from "../../components/device-marks.tsx";
 import { RidingBall } from "../../components/tone-syllables.tsx";
 import { cn } from "../../lib/utils.ts";
 import type { BallRide } from "../../ride/use-ball-ride.ts";
@@ -28,6 +29,7 @@ export interface LineStrokesProps {
 
 /** A line as its tone strokes alone, without words, every syllable equally long. */
 export function LineStrokes({ strokes, look, locked = false, ride }: LineStrokesProps) {
+  const voiced = useVoiced();
   const { length, line, ring } = look;
   const count = strokes.length;
   const width = Math.min(line, Math.max(4, 78 / count));
@@ -38,7 +40,12 @@ export function LineStrokes({ strokes, look, locked = false, ride }: LineStrokes
   const [first] = strokes;
 
   return (
-    <span aria-hidden="true" data-slot="line-strokes" className="@container block w-full">
+    <span
+      {...voiced}
+      aria-hidden="true"
+      data-slot="line-strokes"
+      className="@container block w-full"
+    >
       <span
         ref={ride?.phrase}
         data-ride={ride?.phase}

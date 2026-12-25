@@ -5,6 +5,7 @@ import {
   Scripts,
   createRootRouteWithContext,
   useHydrated,
+  useRouterState,
 } from "@tanstack/react-router";
 import { useEffect, type ReactNode } from "react";
 import type { ContentCatalog } from "@streetthai/content";
@@ -19,9 +20,13 @@ import type { Clock } from "../billing/clock.ts";
 import type { LastAccess } from "../billing/last-access.ts";
 import type { PaddleCheckoutAdapter } from "../billing/paddle-adapter.ts";
 import { AppFrame } from "../components/app-shell.tsx";
+import { politeMark } from "../components/device-marks.tsx";
 import { ThemeProvider } from "../components/theme-provider.tsx";
 import type { DbConnection } from "../db/use-street-thai-db.ts";
 import { RailAccount } from "../features/account/rail-account.tsx";
+import { landingPhrases } from "../features/landing/landing-content.ts";
+import { landingPaths } from "../features/landing/landing-marks.tsx";
+import { useLearner } from "../features/learner/use-learner-voice.ts";
 import type { FirstSave } from "../features/saved/first-save.ts";
 import type { SavedStore } from "../features/saved/saved-store.ts";
 import type { PlaceStore } from "../features/topics/places.ts";
@@ -82,19 +87,44 @@ export const Route = createRootRouteWithContext<RouterContext>()({
   component: RootComponent,
 });
 
+/** Whether this page stands without the rail and the tab bar, because nobody has pressed Start here. */
+function useIsBeforeStart(): boolean {
+  const { db, content } = Route.useRouteContext();
+  const { hasStarted } = useLearner(db);
+  const path = useRouterState({
+    select: ({ location }) => location.pathname.replace(/(?<=.)\/$/, ""),
+  });
+  return !hasStarted && landingPaths.has(path) && landingPhrases(content).first !== undefined;
+}
+
+/** Reads the marks of the device again when another tab changes them, or the browser's Back shows this page. */
+function refreshWhenBack(page: Window, refresh: () => void): () => void {
+  const listening = new AbortController();
+  const { signal } = listening;
+  page.addEventListener("storage", refresh, { signal });
+  page.addEventListener("pageshow", refresh, { signal });
+  return () => listening.abort();
+}
+
 interface RootDocumentProps {
   children: ReactNode;
 }
 
 function RootDocument({ children }: RootDocumentProps) {
   const hydrated = useHydrated();
+  const isBeforeStart = useIsBeforeStart();
   return (
-    <html lang="en" data-hydrated={hydrated} suppressHydrationWarning>
+    <html
+      lang="en"
+      data-hydrated={hydrated}
+      data-landing={isBeforeStart ? "" : undefined}
+      suppressHydrationWarning
+    >
       <head>
         <HeadContent />
       </head>
       <body>
-        <ThemeProvider>{children}</ThemeProvider>
+        <ThemeProvider beforePaint={politeMark}>{children}</ThemeProvider>
         <Scripts />
       </body>
     </html>
@@ -106,6 +136,7 @@ function RootComponent() {
     Route.useRouteContext();
   useEffect(registerServiceWorker, [registerServiceWorker]);
   useEffect(() => void saved.load(), [saved]);
+  useEffect(() => refreshWhenBack(window, db.learner.refresh), [db]);
   useEffect(
     () => watchPresses(window, { sounds: clickSounds, setting: clickSoundsSetting }),
     [clickSounds, clickSoundsSetting],

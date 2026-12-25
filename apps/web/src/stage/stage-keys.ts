@@ -10,7 +10,8 @@ export const stageKeyEvent = "stagekey";
  * The keys of a list and its stage. They are off in the rail, in fields and in dialogs, with Ctrl, Alt
  * or Cmd held, and while a key is held down. Space and Enter belong to the button or link that has the
  * focus, unless it is inside `[data-stage-keys]`, as a list row is. A dialog with that mark leaves the
- * keys on. Space on a radio button that is already chosen would do nothing, so the stage takes it. `takes` can leave a key alone at the moment it is pressed.
+ * keys on. Space on a radio button or a polite word that is already chosen would do nothing, so
+ * the stage takes it. `takes` can leave a key alone at the moment it is pressed.
  */
 export function useStageKeys(keys: StageKeys, takes: (key: string) => boolean = () => true): void {
   const current = useRef({ keys, takes });
@@ -18,17 +19,30 @@ export function useStageKeys(keys: StageKeys, takes: (key: string) => boolean = 
     current.current = { keys, takes };
   });
   useEffect(() => {
+    let isOnChosenWord = false;
+    const look = ({ key, target }: KeyboardEvent) => {
+      const word = target instanceof Element ? target.closest("[data-chosen-word]") : null;
+      isOnChosenWord = key === " " && word !== null;
+    };
     const press = (event: KeyboardEvent) => {
       const { key } = event;
       const action = current.current.keys[key];
-      if (action === undefined || !isForStage(event) || !current.current.takes(key)) return;
+      if (
+        action === undefined ||
+        !(isOnChosenWord || isForStage(event)) ||
+        !current.current.takes(key)
+      )
+        return;
       event.preventDefault();
       if (event.repeat) return;
       window.dispatchEvent(new CustomEvent(stageKeyEvent, { detail: key }));
       action();
     };
-    document.addEventListener("keydown", press);
-    return () => document.removeEventListener("keydown", press);
+    const listening = new AbortController();
+    const { signal } = listening;
+    document.addEventListener("keydown", look, { capture: true, signal });
+    document.addEventListener("keydown", press, { signal });
+    return () => listening.abort();
   }, []);
 }
 

@@ -21,8 +21,14 @@ export interface ClipPlayback {
   readonly status: ClipPlaybackStatus;
   /** Plays the clip, or stops it when it is playing. The latest tap always wins. */
   readonly toggle: () => void;
-  /** Stops the clip when it is playing. */
+  /** Stops the clip when it is playing, or prepared. */
   readonly stop: () => void;
+  /**
+   * Starts a clip without sound inside a tap, by default this one, so that `toggle` or `autoPlay` can turn
+   * the sound on a moment later (`AudioPlayer.prepare`). The clip that plays stops and does not count as
+   * heard. Give the `url` that the tap leads to when the next render changes it.
+   */
+  readonly prepare: (url?: string) => void;
   /** `AudioPlayer.clipTime` of this clip, `undefined` while another clip or none plays. */
   readonly clipTime: () => ClipReading | undefined;
 }
@@ -39,11 +45,13 @@ export function useClipPlayback({
   onEnd,
 }: ClipPlaybackOptions): ClipPlayback {
   const current = useRef<Run | undefined>(undefined);
+  const prepared = useRef<Run | undefined>(undefined);
   const rate = useRef(playbackRate);
   const ended = useRef(onEnd);
   const [shown, setShown] = useState<ShownStatus>({ url, status: "idle" });
 
   const stop = useCallback(() => {
+    release(audio, prepared);
     if (!ownsPlayer(audio, current)) return;
     release(audio, current);
     setShown({ url, status: "idle" });
@@ -54,6 +62,19 @@ export function useClipPlayback({
     if (ownsPlayer(audio, current)) stop();
     else start({ audio, url, playbackRate: rate.current, current, show: setShown, ended });
   }, [audio, url, stop]);
+
+  const prepare = useCallback(
+    (next = url) => {
+      if (next === undefined) return;
+      release(audio, current);
+      setShown({ url, status: "idle" });
+      const run = { url: next };
+      prepared.current = run;
+      lastStartedRuns.set(audio, run);
+      audio.prepare(next, { playbackRate: rate.current });
+    },
+    [audio, url],
+  );
 
   const clipTime = useCallback(
     () =>
@@ -83,7 +104,9 @@ export function useClipPlayback({
     return () => release(audio, current);
   }, [audio, url, autoPlay]);
 
-  return { status: shown.url === url ? shown.status : "idle", toggle, stop, clipTime };
+  useEffect(() => () => release(audio, prepared), [audio]);
+
+  return { status: shown.url === url ? shown.status : "idle", toggle, stop, prepare, clipTime };
 }
 
 const lastStartedRuns = new WeakMap<AudioPlayer, Run>();

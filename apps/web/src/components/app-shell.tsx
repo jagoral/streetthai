@@ -31,7 +31,7 @@ export function AppFrame({ foot, children }: AppFrameProps) {
   return (
     <>
       <SideRail foot={foot} />
-      <div className="lg:pl-24">{children}</div>
+      <div className="lg:pl-24 landing:pl-0">{children}</div>
     </>
   );
 }
@@ -42,12 +42,15 @@ export function AppFrame({ foot, children }: AppFrameProps) {
  */
 export function LearnerShell() {
   return (
-    <div data-learner-shell="" className="group/shell lg:[--tab-clear:--spacing(8)]">
+    <div
+      data-learner-shell=""
+      className="group/shell lg:[--tab-clear:--spacing(8)] landing:[--tab-clear:0px]"
+    >
       <Outlet />
       <div
         aria-hidden="true"
         data-slot="tab-fade"
-        className="pointer-events-none fixed inset-x-0 bottom-0 z-30 h-[calc(var(--tab-clear)+16px)] bg-linear-to-b from-transparent to-background to-88% lg:hidden"
+        className="pointer-events-none fixed inset-x-0 bottom-0 z-30 h-[calc(var(--tab-clear)+16px)] bg-linear-to-b from-transparent to-background to-88% lg:hidden landing:hidden"
       />
       <TabBar />
     </div>

@@ -1,0 +1,43 @@
+import { firstPhraseTitle } from "./first-phrase.ts";
+import { expect, test } from "./network-guard.ts";
+
+test.use({ viewport: { width: 390, height: 844 }, isNew: true });
+
+test("a stranger chooses their polite word, starts, and finds Home with it, also offline", async ({
+  page,
+  context,
+}) => {
+  const path = new URL("../src/content/fixtures/fixture-clip.mp3", import.meta.url).pathname;
+  await context.route("https://audio.streetthai.app/**", (route) =>
+    route.fulfill({ contentType: "audio/mpeg", path }),
+  );
+  await page.goto("/");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Speak everyday Thai");
+  await expect(page.locator("html")).toHaveAttribute("data-hydrated", "true");
+  await expect(page.getByRole("navigation", { name: "Main" })).toHaveCount(0);
+
+  const clip = context.waitForEvent("request", {
+    predicate: (request) => request.url().endsWith(".mp3"),
+  });
+  await page.getByRole("button", { name: "kâ", exact: true }).click();
+  await clip;
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText(firstPhraseTitle());
+
+  await page.getByRole("link", { name: "Privacy" }).click();
+  await expect(page.getByRole("heading", { level: 1, name: "Privacy" })).toBeVisible();
+  await expect(page.getByRole("navigation", { name: "Main" })).toHaveCount(0);
+  await page.goBack();
+  await page.getByRole("button", { name: "Start" }).click();
+  await expect(page.getByRole("navigation", { name: "Main" })).toBeVisible();
+  await expect(page.getByRole("heading", { level: 1, name: "StreetThai" })).toBeFocused();
+  expect(new URL(page.url()).pathname).toBe("/");
+
+  await page.evaluate(async () => {
+    await navigator.serviceWorker.ready;
+  });
+  await context.setOffline(true);
+  await page.reload();
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("StreetThai");
+  await page.getByRole("link", { name: /^Start: / }).click();
+  await expect(page.locator('[data-slot="tone-syllables"]').first()).toContainText("kâ");
+});

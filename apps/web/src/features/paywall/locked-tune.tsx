@@ -1,4 +1,5 @@
 import { toneStrokePath } from "@streetthai/ui";
+import { useVoiced } from "../../components/device-marks.tsx";
 import type { OfferLead } from "./offer-lead.ts";
 
 export interface LockedTuneProps {
@@ -10,8 +11,10 @@ export interface LockedTuneProps {
  * equally wide, up to 44px each and narrower when they would not fit one row.
  */
 export function LockedTune({ strokes }: LockedTuneProps) {
+  const voiced = useVoiced();
   return (
     <div
+      {...voiced}
       aria-hidden="true"
       data-slot="locked-tune"
       className="flex h-[34px] pt-[9.5px] text-stroke-locked"

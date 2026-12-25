@@ -22,7 +22,7 @@ export function SideRail({ foot }: SideRailProps) {
   return (
     <nav
       aria-label="Main"
-      className="fixed inset-y-0 left-0 z-40 hidden w-24 flex-col items-center gap-3 overflow-x-hidden overflow-y-auto border-r border-border bg-background py-5 [scrollbar-width:none] lg:flex"
+      className="fixed inset-y-0 left-0 z-40 hidden w-24 flex-col items-center gap-3 overflow-x-hidden overflow-y-auto border-r border-border bg-background py-5 [scrollbar-width:none] lg:flex landing:hidden"
     >
       <RailLogo />
       <ul className="flex flex-col gap-2">

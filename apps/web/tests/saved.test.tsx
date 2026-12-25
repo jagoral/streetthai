@@ -514,7 +514,7 @@ function refusing(own: DbConnection, disk: FullDisk): DbConnection {
       },
     };
   };
-  return { open, current: () => own.current() };
+  return { open, current: () => own.current(), learner: own.learner };
 }
 
 function unlessFull<Result>(disk: FullDisk, write: () => Promise<Result>): Promise<Result> {

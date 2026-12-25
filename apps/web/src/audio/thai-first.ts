@@ -25,6 +25,10 @@ export function putThaiFirst(player: AudioPlayer, sounds: ClickSounds): ThaiFirs
         played.then(end, end);
         return played;
       },
+      prepare(url, options) {
+        current = undefined;
+        player.prepare(url, options);
+      },
       playPart(url, part) {
         current = undefined;
         player.playPart(url, part);
