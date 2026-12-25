@@ -3661,6 +3661,50 @@
         }
       ],
       "date": "2026-12-25"
+    },
+    {
+      "textHash": "af040192f9b170f109e91699d0308f2b2c326f45bc6701f387d2cca417411b62",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "I eat jay (strict Thai-Chinese vegetarian/vegan food). Natural spoken Thai.",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "Over there is a jay (strict vegetarian/vegan) restaurant/shop. Natural spoken Thai.",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "There is no jay (strict vegetarian/vegan) food / We don't have jay food. Natural spoken Thai.",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-25"
+    },
+    {
+      "textHash": "af040192f9b170f109e91699d0308f2b2c326f45bc6701f387d2cca417411b62",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "กินเจครับ",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "อันนี้เจค่ะ",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "ไม่มีเจค่ะ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-25"
     }
   ],
   "eaten-already": [
@@ -27270,6 +27314,30 @@
           "first": "วันพฤหัส",
           "marks": "22222",
           "problem": null
+        }
+      ],
+      "date": "2026-12-25"
+    },
+    {
+      "textHash": "329d9cc8c782a1c49a022d5caf4c324092cb9ca65f4b7871f07756a367a8323f",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "Thursday. Natural single word; no polite ending needed.",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-25"
+    },
+    {
+      "textHash": "329d9cc8c782a1c49a022d5caf4c324092cb9ca65f4b7871f07756a367a8323f",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "วันพฤหัส",
+          "marks": "22212",
+          "problem": "In everyday speech people shorten Thursday and drop the last part of the formal word."
         }
       ],
       "date": "2026-12-25"
