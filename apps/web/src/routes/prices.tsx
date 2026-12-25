@@ -23,14 +23,20 @@ function PriceDrillPage() {
   const { audio, listScroll, stage } = Route.useRouteContext();
   const opened = useOpenedIn();
   useTitleFocusAfter();
-  const exit: PricesExit = {
-    link: pricesBack(opened),
-    onLeave: () => listScroll.returnTo(listOf(opened)),
+  const link = pricesBack(opened);
+  const list = listOf(opened);
+  const onPhone: PricesExit = { link, onLeave: () => listScroll.returnTo(list) };
+  const onDesktop: PricesExit = {
+    link,
+    onLeave: (by) => {
+      if (list === "phrases") stage.leftList = { name: "prices", by };
+      else stage.backTo = list;
+    },
   };
   return (
     <ByWidth
-      phone={<PriceDrillScreen prices={prices} audio={audio} exit={exit} />}
-      desktop={<PriceDrillStage prices={prices} audio={audio} memory={stage} exit={exit} />}
+      phone={<PriceDrillScreen prices={prices} audio={audio} exit={onPhone} />}
+      desktop={<PriceDrillStage prices={prices} audio={audio} memory={stage} exit={onDesktop} />}
     />
   );
 }

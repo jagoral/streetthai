@@ -21,7 +21,8 @@ export function ExitLink({ exit, onClick, ...link }: ExitLinkProps) {
       {...link}
       onClick={(event) => {
         onClick?.(event);
-        if (!event.defaultPrevented && isPlainClick(event)) exit.onLeave();
+        if (event.defaultPrevented || !isPlainClick(event)) return;
+        exit.onLeave(event.detail === 0 ? "key" : "click");
       }}
     />
   );

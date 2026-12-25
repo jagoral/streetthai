@@ -75,9 +75,15 @@ test("a mouse click on Save leaves the focus on the row, so Space still plays", 
     .toHaveAttribute("aria-pressed", "false");
 });
 
-test("the Saved row is a Tab stop of its own, before the Topics and outside Up and Down", async () => {
+test("the rows over the Topics are Tab stops of their own, outside Up and Down", async () => {
   await mountApp("/topics/first-days", { saved: ["how-much"] });
-  await expect.poll(stops).toEqual(["Saved, 1 phrase", "First days, 15 phrases, open"]);
+  await expect
+    .poll(stops)
+    .toEqual([
+      "Saved, 1 phrase",
+      "Listen to prices. Free. Pick the price you hear",
+      "First days, 15 phrases, open",
+    ]);
   await userEvent.keyboard("{ArrowUp}");
   await expect.element(row("First days, 15 phrases, open")).toBeVisible();
 });

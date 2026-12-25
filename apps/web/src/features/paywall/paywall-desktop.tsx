@@ -37,6 +37,8 @@ export interface PaywallDesktopFrameProps {
   clickSoundsSetting: ClickSoundsSetting;
   topics: readonly TopicSummary[];
   sets: readonly WordSetSummary[];
+  /** Whether the list of Topics leads to Listen to prices. */
+  hasPrices: boolean;
   /** The locked Word Set that led here. */
   set?: WordSetSummary | undefined;
   topic?: TopicSummary | undefined;
@@ -170,6 +172,7 @@ function OfferPane({
   clickSoundsSetting,
   topics,
   sets,
+  hasPrices,
   set,
   topic,
   phrase,
@@ -212,6 +215,7 @@ function OfferPane({
         memory={memory}
         savedCount={saved?.rows?.length}
         sets={sets}
+        hasPrices={hasPrices}
         onReopen={onClose}
         waiting={waiting}
       />

@@ -14,7 +14,11 @@ import { openerIn } from "../../lib/focus-return.ts";
 import { cn } from "../../lib/utils.ts";
 import { KeyHint } from "../../stage/stage-controls.tsx";
 import { useStageKeys } from "../../stage/stage-keys.ts";
+import type { StageMemory } from "../../stage/stage-memory.ts";
+import { useStageScroll } from "../../stage/stage-scroll.ts";
 import { useStageWindow } from "../../stage/stage-window.ts";
+import { PricesRow } from "../price-drill/prices-row.tsx";
+import { originSearch } from "../saved/list-search.ts";
 import { hasPicture, TopicPicture } from "../topics/topic-picture.tsx";
 import { seePass } from "../topics/topic-words.ts";
 import { PlayAllButton } from "./play-all-button.tsx";
@@ -24,7 +28,9 @@ import { WaitingWordRow } from "./word-row.tsx";
 import { ClosingRow, Hint, LettersLink, SetNote, WordRows } from "./word-set-parts.tsx";
 import type { WordSetScreenProps } from "./word-set-screen.tsx";
 
-export type WordSetStageProps = Omit<WordSetScreenProps, "topic" | "hasPrices" | "onBack">;
+export interface WordSetStageProps extends Omit<WordSetScreenProps, "topic" | "onBack"> {
+  memory: StageMemory;
+}
 
 /**
  * One Word Set on a desktop stage: its words in two columns that read down and then across, with Play all
@@ -35,18 +41,20 @@ export function WordSetStage({
   set,
   words,
   from,
+  hasPrices = false,
   access,
   audio,
   clock,
   voice,
   motion,
   focusReturn,
+  memory,
 }: WordSetStageProps) {
   const navigate = useNavigate();
   const window = useStageWindow();
   const gate = phraseGate(set, access);
   const state = gate === "open" ? words.state : gate;
-  const scroller = useRef<HTMLDivElement>(null);
+  const scroller = useStageScroll(wordsOf(set.id), memory);
   const page = useRef<HTMLDivElement>(null);
   const hint = useRef<HTMLParagraphElement>(null);
   const act = useRef<HTMLButtonElement>(null);
@@ -201,6 +209,19 @@ export function WordSetStage({
               ),
             )}
           </ul>
+        )}
+        {hasPrices && (state === "ready" || isWaiting) && (
+          <div data-slot="ways-on" className="-mx-4 grid grid-cols-2 gap-x-2 pt-2.5 pb-8">
+            <div className="@container col-start-2">
+              <PricesRow
+                access={access}
+                list={wordsOf(set.id)}
+                search={{ set: set.id, ...originSearch(from) }}
+                focusReturn={focusReturn}
+                onStage
+              />
+            </div>
+          </div>
         )}
       </div>
 

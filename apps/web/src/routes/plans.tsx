@@ -110,6 +110,7 @@ function Paywall() {
       phrase={phrase}
       topics={content.topics}
       sets={content.wordSets}
+      hasPrices={content.priceCount > 0}
       set={set}
       topic={topic}
       accessStore={access}

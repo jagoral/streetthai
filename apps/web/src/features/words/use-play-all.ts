@@ -283,7 +283,7 @@ export function rowsOf(page: HTMLElement | null): readonly HTMLElement[] {
   return page === null ? [] : [...page.querySelectorAll<HTMLElement>('[data-slot="word-row"]')];
 }
 
-/** The row that opens the phrase, with the way to an exercise under it. The first one wins the room. */
+/** The ways on after the words. On a phone the row that opens the phrase stands first and wins the room. */
 function waysOnOf(page: HTMLElement | null): HTMLElement | null | undefined {
   return page?.querySelector<HTMLElement>('[data-slot="ways-on"]');
 }

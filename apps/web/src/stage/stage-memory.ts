@@ -12,8 +12,8 @@ export interface StageMemory {
   replyVoice: Voice | undefined;
   /** The id of the row that was open last in each list, by its name. */
   readonly lastOpen: Map<string, string>;
-  /** The id of the Topic the Learner has just gone back to, for the moment in which its stage opens. */
-  backToTopic: string | undefined;
+  /** The Topic or Word Set the Learner has just gone back to, by its list, for the moment in which its stage opens. */
+  backTo: string | undefined;
   /** Which list the Learner has just left for Phrases, and how, for the moment in which Phrases opens. */
   leftList: LeftList | undefined;
   /** Whether the words of a phrase stand over their meanings. Off when the app opens. */
@@ -50,7 +50,7 @@ export function createStageMemory(): StageMemory {
     scrolled: new Map(),
     replyVoice: undefined,
     lastOpen: new Map(),
-    backToTopic: undefined,
+    backTo: undefined,
     leftList: undefined,
     wordByWord: false,
     repliesOf: undefined,
