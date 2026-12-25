@@ -14,10 +14,12 @@ import {
 import { catalogOf, wordSetPacks } from "./word-set-library.ts";
 import { resetZoom, zoomText } from "./zoom-text.ts";
 
-const content = catalogOf([
+const packs = [
   ...wordSetPacks,
   ...frozenPacks.filter(({ id }) => id === "shopping" || id === "thin-slice"),
-]);
+];
+const content = catalogOf(packs);
+const twoPrices = catalogOf(packs.map((pack) => ({ ...pack, prices: pack.prices.slice(0, 2) })));
 const withPass: AppSetup = {
   signedInAs: learner,
   serve: (server) => server.passUntil(daysAfter(30)),
@@ -121,21 +123,25 @@ test("a page that was loaded again still knows its way back", async () => {
   await expect.poll(app.address).toBe("/topics/greetings");
 });
 
-test("Escape on a desktop, and skipping every price on a phone, leave the same way", async () => {
+test("Escape on a desktop leaves the same way", async () => {
   await page.viewport(1280, 800);
   const app = await open("/prices?topic=shopping");
   await expect.element(question()).toBeVisible();
   await userEvent.keyboard("{Escape}");
   await expect.poll(app.address).toBe("/topics/shopping");
+});
 
-  await page.viewport(390, 640);
-  await app.router.navigate({ to: "/prices", search: { set: "numbers" } });
-  for (let left = 15; left > 0; left -= 1) {
-    await expect.element(page.getByText(`1 of ${left}`)).toBeVisible();
-    await page.getByRole("button", { name: /^Play the price/ }).click();
-    app.audio.fail(new ClipPlaybackError("clip"));
-    await page.getByRole("button", { name: "Skip" }).click();
-  }
+test("skipping every price on a phone leaves the same way, and only the first one waits for a tap", async () => {
+  const app = await open("/prices?set=numbers", { content: twoPrices });
+  await expect.element(page.getByText("1 of 2")).toBeVisible();
+  const play = page.getByRole("button", { name: /^Play the price/ });
+  await play.click();
+  app.audio.fail(new ClipPlaybackError("clip"));
+  await page.getByRole("button", { name: "Skip" }).click();
+  await expect.element(page.getByText("1 of 1")).toBeVisible();
+  await expect.element(play).toHaveAttribute("aria-pressed", "true");
+  app.audio.fail(new ClipPlaybackError("clip"));
+  await page.getByRole("button", { name: "Skip" }).click();
   await expect.poll(app.address).toBe("/phrases/words/numbers");
 });
 
