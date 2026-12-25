@@ -203,7 +203,8 @@ export function ListRow({
       }}
       className={cn(
         listStageRowClassName,
-        open && "bg-tab-pill hover:bg-tab-pill dark:hover:bg-tab-pill forced-colors:outline-1",
+        open &&
+          "bg-tab-pill hover:bg-tab-pill dark:hover:bg-tab-pill forced-colors:outline-1 forced-colors:focus-visible:outline-2",
         open && !isTopic && "font-medium",
         (quiet || (locked && !open)) && "text-muted-foreground",
         isTopic && "gap-2 text-ui-note leading-5.5 grand:text-ui-lead",

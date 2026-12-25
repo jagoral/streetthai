@@ -886,7 +886,12 @@ html[data-hydrated="false"]:has([data-early][data-pressed]) body::after {
   }
 
   .phrase-row-arrow {
-    @apply touch-control relative flex size-11 shrink-0 items-center justify-center rounded-full text-muted-foreground transition-[scale] duration-120 ease-settle active:scale-96 motion-reduce:active:scale-100;
+    @apply touch-control flex size-11 shrink-0 items-center justify-center rounded-full text-muted-foreground;
+  }
+
+  /** The arrow of a row that plays. Alone it is the link of the whole row, which any `scale` would shrink. */
+  .phrase-row-arrow-beside-play {
+    @apply relative transition-[scale] duration-120 ease-settle active:scale-96 motion-reduce:active:scale-100;
   }
 
   .stage-list-row {

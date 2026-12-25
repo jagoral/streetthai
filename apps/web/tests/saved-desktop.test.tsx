@@ -1,5 +1,5 @@
 import { beforeEach, expect, onTestFinished, test } from "vitest";
-import { page, userEvent } from "vitest/browser";
+import { cdp, page, userEvent } from "vitest/browser";
 import { watchPointerFocus } from "../src/lib/pointer-focus.ts";
 import { mountApp, useAppPage } from "./app-harness.tsx";
 import { learner } from "./billing-harness.ts";
@@ -67,6 +67,19 @@ test("the Saved row is a Tab stop of its own, before the Topics and outside Up a
   await expect.poll(stops).toEqual(["Saved, 1 phrase", "First days, 15 phrases, open"]);
   await userEvent.keyboard("{ArrowUp}");
   await expect.element(row("First days, 15 phrases, open")).toBeVisible();
+});
+
+test("in forced colours the open row has a line, and a thicker one while it has the focus", async () => {
+  onTestFinished(() => emulateForcedColours("none"));
+  await emulateForcedColours("active");
+  await mountApp("/topics/first-days");
+  await expect.element(row("First days, 15 phrases, open")).toBeVisible();
+  const { activeElement } = document;
+  if (activeElement instanceof HTMLElement) activeElement.blur();
+  expect(openRowLine()).toBe("1px");
+  await userEvent.keyboard("{ArrowDown}");
+  await expect.poll(() => openRow() === document.activeElement).toBe(true);
+  expect(openRowLine()).toBe("2px");
 });
 
 test("Saved opens the last saved phrase, goes through locked rows, and Escape returns to its row", async () => {
@@ -293,6 +306,19 @@ function stops(): readonly (string | null)[] {
   return [...(document.querySelector("main .overflow-y-auto")?.querySelectorAll("a") ?? [])]
     .filter(({ tabIndex }) => tabIndex === 0)
     .map(({ ariaLabel }) => ariaLabel);
+}
+
+async function emulateForcedColours(value: "active" | "none"): Promise<void> {
+  await cdp().send("Emulation.setEmulatedMedia", {
+    features: [
+      { name: "prefers-reduced-motion", value: "reduce" },
+      { name: "forced-colors", value },
+    ],
+  });
+}
+
+function openRowLine(): string {
+  return getComputedStyle(openRow() ?? document.body).outlineWidth;
 }
 
 function openRow(): Element | null {

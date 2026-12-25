@@ -82,7 +82,7 @@ test("the page of a paid Topic has its text and no Sound Spelling, and no Topic 
   expect(problems).toEqual([]);
 });
 
-test("a free Topic has room for 40 phrases, so the page never decides how many it has", () => {
+test("the page of a free Topic stays under its ceiling with 40 phrases", () => {
   const tooSmall = topics
     .filter(({ access }) => access === "free")
     .flatMap(({ id, scenes }) => {

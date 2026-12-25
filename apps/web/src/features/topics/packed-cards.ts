@@ -23,6 +23,14 @@ export type PackedClip = readonly [
   timing?: readonly [starts: readonly number[], ends: readonly number[], length: number],
 ];
 
+/** Thrown when a syllable holds the space or the hyphen that ends a syllable in a packed line. */
+export class UnpackableSpellingError extends Error {
+  constructor(soundSpelling: string) {
+    super(`"${soundSpelling}" is one syllable, so its Sound Spelling has no space and no hyphen.`);
+    this.name = "UnpackableSpellingError";
+  }
+}
+
 export function packCard({ id, meaning, lines }: RowCard): PackedCard {
   return [id, meaning, packLine(lines.male), packLine(lines.female)];
 }
@@ -36,6 +44,7 @@ const packedSyllable = /(.)([^ -]+)([ -])/gu;
 function packLine({ syllables, clip }: SpokenLine): PackedLine {
   const text = syllables
     .map(({ tone, soundSpelling, joinsNext }) => {
+      if (/[ -]/.test(soundSpelling)) throw new UnpackableSpellingError(soundSpelling);
       return `${tone.charAt(0)}${soundSpelling}${joinsNext ? "-" : " "}`;
     })
     .join("");

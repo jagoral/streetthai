@@ -153,7 +153,7 @@ export const PhraseRow = memo(function PhraseRow({
         aria-label={`Open: ${card.meaning}`}
         className={cn(
           "phrase-row-arrow",
-          !playable && "static after:absolute after:inset-0",
+          playable ? "phrase-row-arrow-beside-play" : "after:absolute after:inset-0",
           playable && !active && "pointer-events-none opacity-0 focus-visible:opacity-100",
         )}
       >
