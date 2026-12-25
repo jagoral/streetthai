@@ -3,6 +3,10 @@
     "characters": 1975,
     "credits": 947
   },
+  "about-me 2026-12-25T10:31:42.236Z": {
+    "characters": 1042,
+    "credits": 490
+  },
   "coffee 2026-12-25T09:45:03.932Z": {
     "characters": 480,
     "credits": 252
@@ -83,6 +87,10 @@
     "characters": 1573,
     "credits": 754
   },
+  "fruit 2026-12-25T10:32:33.280Z": {
+    "characters": 113,
+    "credits": 53
+  },
   "fruits 2026-12-25T09:46:21.873Z": {
     "characters": 540,
     "credits": 282
@@ -115,6 +123,10 @@
     "characters": 1728,
     "credits": 818
   },
+  "home 2026-12-25T10:32:10.766Z": {
+    "characters": 473,
+    "credits": 226
+  },
   "hotel 2026-12-25T09:07:37.583Z": {
     "characters": 1684,
     "credits": 794
@@ -143,6 +155,10 @@
     "characters": 457,
     "credits": 225
   },
+  "jobs 2026-12-25T10:30:58.864Z": {
+    "characters": 638,
+    "credits": 326
+  },
   "joining-words 2026-12-25T10:04:41.899Z": {
     "characters": 386,
     "credits": 196
@@ -154,6 +170,10 @@
   "muay-thai 2026-12-25T08:39:42.971Z": {
     "characters": 1342,
     "credits": 652
+  },
+  "muay-thai 2026-12-25T10:23:52.935Z": {
+    "characters": 66,
+    "credits": 31
   },
   "numbers 2026-12-25T09:12:54.002Z": {
     "characters": 860,
@@ -239,9 +259,17 @@
     "characters": 2047,
     "credits": 980
   },
+  "sea 2026-12-25T10:30:26.796Z": {
+    "characters": 339,
+    "credits": 165
+  },
   "shopping 2026-12-25T08:28:18.477Z": {
     "characters": 1643,
     "credits": 794
+  },
+  "shopping 2026-12-25T10:32:27.391Z": {
+    "characters": 51,
+    "credits": 24
   },
   "sound-spelling-intro 2026-12-25T07:57:42.380Z": {
     "characters": 686,
@@ -327,6 +355,10 @@
     "characters": 50,
     "credits": 24
   },
+  "weather 2026-12-25T10:29:46.556Z": {
+    "characters": 1276,
+    "credits": 610
+  },
   "weather-and-nature 2026-12-25T10:04:14.422Z": {
     "characters": 618,
     "credits": 320
@@ -351,8 +383,8 @@
     "characters": 63,
     "credits": 30
   },
-  "muay-thai 2026-12-25T10:23:52.935Z": {
-    "characters": 66,
-    "credits": 31
+  "clothes 2026-12-25T10:32:58.200Z": {
+    "characters": 607,
+    "credits": 305
   }
 }

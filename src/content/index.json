@@ -1496,6 +1496,202 @@
     "buildUps": []
   },
   {
+    "id": "weather",
+    "automatedChecksPassed": true,
+    "spotCheck": null,
+    "isWhole": true,
+    "topic": {
+      "title": "The weather",
+      "access": "pass",
+      "story": "You ask Nat about the weather. It is hot and very sunny, then the sky turns dark. You wait together for the rain to stop, and then it is nice and cool.",
+      "cultureNotes": [],
+      "scenes": [
+        {
+          "id": "whats-the-weather-like",
+          "title": "What's the weather like?",
+          "phrases": [
+            "weather-today",
+            "very-sunny",
+            "very-windy",
+            "hotter-than-yesterday",
+            "like-rainy-season"
+          ]
+        },
+        {
+          "id": "the-rain",
+          "title": "The rain",
+          "phrases": [
+            "rain-today",
+            "going-to-rain",
+            "its-raining",
+            "have-an-umbrella",
+            "wait-until-rain-stops",
+            "rain-has-stopped",
+            "nice-and-cool"
+          ]
+        }
+      ],
+      "bestKnown": "its-raining",
+      "strokes": {
+        "male": [
+          {
+            "tone": "rising",
+            "joinsNext": false
+          },
+          {
+            "tone": "low",
+            "joinsNext": false
+          },
+          {
+            "tone": "high",
+            "joinsNext": false
+          }
+        ],
+        "female": [
+          {
+            "tone": "rising",
+            "joinsNext": false
+          },
+          {
+            "tone": "low",
+            "joinsNext": false
+          },
+          {
+            "tone": "falling",
+            "joinsNext": false
+          }
+        ]
+      },
+      "hasPreviewAudio": true
+    },
+    "phrases": [
+      {
+        "id": "weather-today",
+        "status": "generated",
+        "meaning": "What's the weather like today?",
+        "tones": {
+          "male": "mid",
+          "female": "mid"
+        },
+        "replies": 2
+      },
+      {
+        "id": "very-sunny",
+        "status": "generated",
+        "meaning": "It's very sunny.",
+        "tones": {
+          "male": "low",
+          "female": "low"
+        },
+        "replies": 2
+      },
+      {
+        "id": "very-windy",
+        "status": "generated",
+        "meaning": "It's very windy.",
+        "tones": {
+          "male": "mid",
+          "female": "mid"
+        },
+        "replies": 2
+      },
+      {
+        "id": "hotter-than-yesterday",
+        "status": "generated",
+        "meaning": "It's hotter than yesterday.",
+        "tones": {
+          "male": "high",
+          "female": "high"
+        },
+        "replies": 2
+      },
+      {
+        "id": "like-rainy-season",
+        "status": "generated",
+        "meaning": "I like the rainy season.",
+        "tones": {
+          "male": "falling",
+          "female": "falling"
+        },
+        "replies": 2
+      },
+      {
+        "id": "rain-today",
+        "status": "generated",
+        "meaning": "Is it going to rain today?",
+        "tones": {
+          "male": "mid",
+          "female": "mid"
+        },
+        "replies": 2
+      },
+      {
+        "id": "going-to-rain",
+        "status": "generated",
+        "meaning": "It's going to rain.",
+        "tones": {
+          "male": "rising",
+          "female": "rising"
+        },
+        "replies": 2
+      },
+      {
+        "id": "its-raining",
+        "status": "generated",
+        "meaning": "It's raining.",
+        "tones": {
+          "male": "rising",
+          "female": "rising"
+        },
+        "replies": 2
+      },
+      {
+        "id": "have-an-umbrella",
+        "status": "generated",
+        "meaning": "Do you have an umbrella?",
+        "tones": {
+          "male": "mid",
+          "female": "mid"
+        },
+        "replies": 2
+      },
+      {
+        "id": "wait-until-rain-stops",
+        "status": "generated",
+        "meaning": "Let's wait until the rain stops.",
+        "tones": {
+          "male": "mid",
+          "female": "mid"
+        },
+        "replies": 2
+      },
+      {
+        "id": "rain-has-stopped",
+        "status": "generated",
+        "meaning": "The rain has stopped.",
+        "tones": {
+          "male": "rising",
+          "female": "rising"
+        },
+        "replies": 2
+      },
+      {
+        "id": "nice-and-cool",
+        "status": "generated",
+        "meaning": "The weather is nice and cool.",
+        "tones": {
+          "male": "mid",
+          "female": "mid"
+        },
+        "replies": 2
+      }
+    ],
+    "words": [],
+    "prices": [],
+    "dishes": [],
+    "buildUps": []
+  },
+  {
     "id": "about-me",
     "automatedChecksPassed": true,
     "spotCheck": null,
@@ -7564,6 +7760,7 @@
       "title": "Weather and nature",
       "note": "For strong sunshine, people say dɛ̀ɛt. For a cold drink, they say yen, not nǎao.",
       "endsOn": "its-raining",
+      "saidWordId": "word-rain",
       "hasPreviewAudio": true,
       "specialLetters": ["ɛ", "ɔ"]
     },
