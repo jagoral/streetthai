@@ -24,6 +24,7 @@ import { Route as TabsSettingsRouteImport } from './routes/_tabs/settings'
 import { Route as ApiSplatRouteImport } from './routes/api/$'
 import { Route as FoodSlugRouteImport } from './routes/food.$slug'
 import { Route as PhrasesIdRouteImport } from './routes/phrases.$id'
+import { Route as PhrasesAppShellRouteImport } from './routes/phrases.app-shell'
 import { Route as SettingsAccountRouteImport } from './routes/settings.account'
 import { Route as SettingsHelpRouteImport } from './routes/settings.help'
 import { Route as SettingsPassRouteImport } from './routes/settings.pass'
@@ -109,6 +110,11 @@ const PhrasesIdRoute = PhrasesIdRouteImport.update({
   path: '/phrases/$id',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PhrasesAppShellRoute = PhrasesAppShellRouteImport.update({
+  id: '/phrases/app-shell',
+  path: '/phrases/app-shell',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const SettingsAccountRoute = SettingsAccountRouteImport.update({
   id: '/settings/account',
   path: '/settings/account',
@@ -175,6 +181,7 @@ export interface FileRoutesByFullPath {
   '/api/$': typeof ApiSplatRoute
   '/food/$slug': typeof FoodSlugRoute
   '/phrases/$id': typeof PhrasesIdRouteWithChildren
+  '/phrases/app-shell': typeof PhrasesAppShellRoute
   '/settings/account': typeof SettingsAccountRoute
   '/settings/help': typeof SettingsHelpRoute
   '/settings/pass': typeof SettingsPassRoute
@@ -199,6 +206,7 @@ export interface FileRoutesByTo {
   '/settings': typeof TabsSettingsRoute
   '/api/$': typeof ApiSplatRoute
   '/food/$slug': typeof FoodSlugRoute
+  '/phrases/app-shell': typeof PhrasesAppShellRoute
   '/settings/account': typeof SettingsAccountRoute
   '/settings/help': typeof SettingsHelpRoute
   '/settings/pass': typeof SettingsPassRoute
@@ -226,6 +234,7 @@ export interface FileRoutesById {
   '/api/$': typeof ApiSplatRoute
   '/food/$slug': typeof FoodSlugRoute
   '/phrases/$id': typeof PhrasesIdRouteWithChildren
+  '/phrases/app-shell': typeof PhrasesAppShellRoute
   '/settings/account': typeof SettingsAccountRoute
   '/settings/help': typeof SettingsHelpRoute
   '/settings/pass': typeof SettingsPassRoute
@@ -255,6 +264,7 @@ export interface FileRouteTypes {
     | '/api/$'
     | '/food/$slug'
     | '/phrases/$id'
+    | '/phrases/app-shell'
     | '/settings/account'
     | '/settings/help'
     | '/settings/pass'
@@ -279,6 +289,7 @@ export interface FileRouteTypes {
     | '/settings'
     | '/api/$'
     | '/food/$slug'
+    | '/phrases/app-shell'
     | '/settings/account'
     | '/settings/help'
     | '/settings/pass'
@@ -305,6 +316,7 @@ export interface FileRouteTypes {
     | '/api/$'
     | '/food/$slug'
     | '/phrases/$id'
+    | '/phrases/app-shell'
     | '/settings/account'
     | '/settings/help'
     | '/settings/pass'
@@ -330,6 +342,7 @@ export interface RootRouteChildren {
   ApiSplatRoute: typeof ApiSplatRoute
   FoodSlugRoute: typeof FoodSlugRoute
   PhrasesIdRoute: typeof PhrasesIdRouteWithChildren
+  PhrasesAppShellRoute: typeof PhrasesAppShellRoute
   SettingsAccountRoute: typeof SettingsAccountRoute
   SettingsHelpRoute: typeof SettingsHelpRoute
   SettingsPassRoute: typeof SettingsPassRoute
@@ -443,6 +456,13 @@ declare module '@tanstack/react-router' {
       path: '/phrases/$id'
       fullPath: '/phrases/$id'
       preLoaderRoute: typeof PhrasesIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/phrases/app-shell': {
+      id: '/phrases/app-shell'
+      path: '/phrases/app-shell'
+      fullPath: '/phrases/app-shell'
+      preLoaderRoute: typeof PhrasesAppShellRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/settings/account': {
@@ -574,6 +594,7 @@ const rootRouteChildren: RootRouteChildren = {
   ApiSplatRoute: ApiSplatRoute,
   FoodSlugRoute: FoodSlugRoute,
   PhrasesIdRoute: PhrasesIdRouteWithChildren,
+  PhrasesAppShellRoute: PhrasesAppShellRoute,
   SettingsAccountRoute: SettingsAccountRoute,
   SettingsHelpRoute: SettingsHelpRoute,
   SettingsPassRoute: SettingsPassRoute,
