@@ -7459,6 +7459,119 @@
       }
     },
     {
+      "id": "building-numbers",
+      "title": "Building numbers",
+      "nativeReads": "sample",
+      "isTestOnly": false,
+      "items": [
+        {
+          "kind": "word",
+          "id": "word-thirty-five",
+          "situation": "The Word Set \"Building numbers\"",
+          "intent": "Say \"thirty-five\" on its own.",
+          "sentence": "statement",
+          "notes": [
+            "35 is “three ten five”. The one at the end of 11 and 21 has a word of its own."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "word-forty-five",
+          "situation": "The Word Set \"Building numbers\"",
+          "intent": "Say \"forty-five\" on its own.",
+          "sentence": "statement",
+          "notes": [
+            "35 is “three ten five”. The one at the end of 11 and 21 has a word of its own."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "word-sixty",
+          "situation": "The Word Set \"Building numbers\"",
+          "intent": "Say \"sixty\" on its own.",
+          "sentence": "statement",
+          "notes": [
+            "35 is “three ten five”. The one at the end of 11 and 21 has a word of its own."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "word-hundred-and-twenty",
+          "situation": "The Word Set \"Building numbers\"",
+          "intent": "Say \"a hundred and twenty\" on its own.",
+          "sentence": "statement",
+          "notes": [
+            "35 is “three ten five”. The one at the end of 11 and 21 has a word of its own."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "word-eleven",
+          "situation": "The Word Set \"Building numbers\"",
+          "intent": "Say \"eleven\" on its own.",
+          "sentence": "statement",
+          "notes": [
+            "35 is “three ten five”. The one at the end of 11 and 21 has a word of its own."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "word-twelve",
+          "situation": "The Word Set \"Building numbers\"",
+          "intent": "Say \"twelve\" on its own.",
+          "sentence": "statement",
+          "notes": [
+            "35 is “three ten five”. The one at the end of 11 and 21 has a word of its own."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "word-twenty-one",
+          "situation": "The Word Set \"Building numbers\"",
+          "intent": "Say \"twenty-one\" on its own.",
+          "sentence": "statement",
+          "notes": [
+            "35 is “three ten five”. The one at the end of 11 and 21 has a word of its own."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "word-hundred-and-fifty",
+          "situation": "The Word Set \"Building numbers\"",
+          "intent": "Say \"a hundred and fifty\" on its own.",
+          "sentence": "statement",
+          "notes": [
+            "35 is “three ten five”. The one at the end of 11 and 21 has a word of its own."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "word-twelve-hundred",
+          "situation": "The Word Set \"Building numbers\"",
+          "intent": "Say \"one thousand two hundred\" on its own.",
+          "sentence": "statement",
+          "notes": [
+            "35 is “three ten five”. The one at the end of 11 and 21 has a word of its own."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "word-twelve-thousand",
+          "situation": "The Word Set \"Building numbers\"",
+          "intent": "Say \"twelve thousand\" on its own.",
+          "sentence": "statement",
+          "notes": [
+            "35 is “three ten five”. The one at the end of 11 and 21 has a word of its own."
+          ]
+        }
+      ],
+      "buildUps": [],
+      "wordSet": {
+        "note": "35 is “three ten five”. The one at the end of 11 and 21 has a word of its own.",
+        "endsOn": "how-much"
+      }
+    },
+    {
       "id": "countries",
       "title": "Countries",
       "nativeReads": "sample",
