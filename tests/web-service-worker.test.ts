@@ -30,18 +30,22 @@ test("the built service worker precaches the root tabs, the client chunks and th
 
 test("the phone stores the card data of every pack, and the pages of free phrases alone", () => {
   const precached = new Set(precacheUrls());
-  const { phrases } = createContentCatalog("internal", committedLibrary);
+  const { phrases, topics } = createContentCatalog("internal", committedLibrary);
   const wrong = phrases.filter(
     ({ id, access }) =>
       precached.has(`phrases/${id}`) !== (access === "free") ||
       !existsSync(join(publicDir, "phrases", id, "index.html")),
   );
   assert.deepEqual(wrong, [], "every phrase has a page on the server");
-  const paid = phrases.filter(({ access }) => access === "pass").map(({ id }) => id);
+  const buildUps = topics.flatMap(({ scenes }) => scenes.flatMap((scene) => scene.buildUps));
+  const paid = [
+    ...phrases.filter(({ access }) => access === "pass").map(({ id }) => `phrases/${id}`),
+    ...buildUps.filter(({ access }) => access === "pass").map(({ id }) => `phrases/build/${id}`),
+  ];
   assert.deepEqual(
-    paid.filter((id) => precached.has(`phrases/${id}/replies`)),
+    paid.flatMap((route) => [route, `${route}/replies`]).filter((route) => precached.has(route)),
     [],
-    "the replies of a Pass phrase have no stored page either",
+    "no page of paid content is stored",
   );
   assert.ok(precached.has("phrases/app-shell"), "one page stands in for those left out");
 
