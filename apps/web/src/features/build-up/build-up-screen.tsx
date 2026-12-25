@@ -7,6 +7,7 @@ import { soundStarts as appSoundStarts, type SoundStart } from "../../audio/soun
 import { iconButtonClassName } from "../../components/action-class.ts";
 import { Chevron } from "../../components/chevron.tsx";
 import { ClipError } from "../../components/play-button.tsx";
+import { SaidAfterSound } from "../../components/said-after-sound.tsx";
 import { ScreenFrame } from "../../components/screen-frame.tsx";
 import { TextRuler } from "../../components/text-ruler.tsx";
 import { asTitle } from "../../lib/as-title.ts";
@@ -18,6 +19,7 @@ import { useLargeLine } from "../phrases/use-large-line.ts";
 import { PhraseMoreSheet } from "../phrases/phrase-more-sheet.tsx";
 import type { StageMemory } from "../../stage/stage-memory.ts";
 import type { PhraseVoices } from "../phrases/phrase-voices.tsx";
+import { saidLine } from "../phrases/stage-cards.tsx";
 import { SaveButton, SaveMessage } from "../saved/save-button.tsx";
 import type { PhraseSave } from "../saved/use-saved.tsx";
 import { SentenceEnds } from "./sentence-ends.tsx";
@@ -311,6 +313,11 @@ export function BuildUpScreen({
             onWidths={meanings.onWidths}
           />
         </div>
+        <SaidAfterSound
+          text={said && saidLine({ who: "They may say", meaning: said.meaning })}
+          hasSound={large.line.clip !== undefined}
+          isSounding={large.playback.status === "playing"}
+        />
         <StepVoice
           text={`${spokenStep(words, step)} ${names.main}.`}
           step={step}

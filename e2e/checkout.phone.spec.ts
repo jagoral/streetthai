@@ -17,8 +17,9 @@ test("on a phone a locked Topic leads to the Paywall, and buying the Thailand Pa
   await page.getByRole("link", { name: /^Paying and shopping, .*, locked$/ }).click();
   await page.getByRole("link", { name: "See the Thailand Pass" }).click();
 
-  await expect(page.getByRole("heading", { level: 1, name: "90-Day Thailand Pass" })).toBeVisible();
-  await expect(page.getByText("Paying and shopping", { exact: true })).toBeFocused();
+  const title = page.getByRole("heading", { level: 1, name: "90-Day Thailand Pass" });
+  await expect(title).toBeFocused();
+  await expect(title).toHaveAccessibleDescription("Paying and shopping");
   await expect(page.getByText("PADDLE.NET* STREETTHAI")).toBeVisible();
 
   const buyButton = page.getByRole("button", { name: "Get the Pass - $19.99" });

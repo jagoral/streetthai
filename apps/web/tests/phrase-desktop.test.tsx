@@ -20,7 +20,7 @@ import { FakeRideMotion } from "./fake-ride-motion.ts";
 import { frozenCatalog } from "./frozen-pack.ts";
 import type { MountedRoutes } from "./router-harness.tsx";
 import { free, paid } from "./topic-page.tsx";
-import { expectReadable, rgb, settle } from "./screen-checks.ts";
+import { expectReadable, rgb, saidAfterSound, settle } from "./screen-checks.ts";
 
 const howMuch = phraseCard("how-much");
 
@@ -99,6 +99,22 @@ test("1 puts what they may say in the large place and plays it, and 1 again trad
   await userEvent.keyboard("1");
   await expect.element(heading(howMuch.meaning)).toBeVisible();
   expect(audio.started.at(-1)).toBe(howMuch.lines.male.clip?.url);
+});
+
+test("a screen reader hears who says the large line, after its Thai and not over it", async () => {
+  const { audio } = mount("how-much");
+  const [reply] = howMuch.replyVariants;
+  await expect.element(heading(howMuch.meaning)).toBeVisible();
+  for (const [who, meaning] of [
+    ["They may say", reply?.meaning ?? ""],
+    ["You say", howMuch.meaning],
+  ] as const) {
+    await userEvent.keyboard("1");
+    await expect.element(heading(meaning)).toBeVisible();
+    expect(saidAfterSound()).toBe("");
+    audio.finish();
+    await expect.poll(saidAfterSound).toBe(`${who}: ${asTitle(meaning)}`);
+  }
 });
 
 test("a click and Down keep the focus on the open row", async () => {

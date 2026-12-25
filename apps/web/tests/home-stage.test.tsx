@@ -25,7 +25,8 @@ import { FakeAudioPlayer } from "./fake-audio-player.ts";
 import { FakeRideMotion } from "./fake-ride-motion.ts";
 import { homeSource } from "./home-source.ts";
 import { frozenCatalog } from "./frozen-pack.ts";
-import { boxOf, expectReadable, settle } from "./screen-checks.ts";
+import { asTitle } from "../src/lib/as-title.ts";
+import { boxOf, expectReadable, saidAfterSound, settle } from "./screen-checks.ts";
 
 const content = await loadHomeContent(frozenCatalog);
 
@@ -161,6 +162,31 @@ test("Enter held down on Previous goes back once", async () => {
   await userEvent.keyboard("{Enter>5/}");
   await expect.element(phrase(second.meaning)).toBeVisible();
   await expect.element(previousPhrase()).toHaveFocus();
+});
+
+test("a screen reader hears the name of the phrase that Next brought, after its Thai and not over it", async () => {
+  const { audio } = mountHome();
+  const [, second, third] = frozenCatalog.phrases;
+  await expect.element(phrase("Not spicy, please.")).toBeVisible();
+  expect(saidAfterSound()).toBe("");
+  const next = page.getByRole("button", { name: "Next phrase" });
+  for (const [place, shown] of [
+    [2, second],
+    [3, third],
+  ] as const) {
+    if (shown === undefined) throw new Error("the library is too small");
+    await next.click();
+    await expect.element(phrase(shown.meaning)).toBeVisible();
+    await expect.poll(() => audio.started).toHaveLength(place - 1);
+    expect(saidAfterSound()).toBe("");
+    audio.finish();
+    await expect.poll(saidAfterSound).toBe(`Phrase ${place} of 5: ${asTitle(shown.meaning)}`);
+  }
+  await page.getByRole("button", { name: "Previous phrase" }).click();
+  expect(saidAfterSound()).toBe("");
+  await expect.poll(() => audio.started).toHaveLength(3);
+  audio.finish();
+  await expect.poll(saidAfterSound).toBe(`Phrase 2 of 5: ${asTitle(second?.meaning ?? "")}`);
 });
 
 test("a phrase counts as opened once it plays, and the ball stays with it", async () => {

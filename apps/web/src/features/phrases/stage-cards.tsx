@@ -2,6 +2,7 @@ import { useVoiced } from "../../components/device-marks.tsx";
 import type { PhraseCard, PhraseLine, SpokenLine, VendorLine, Voice } from "@streetthai/content";
 import { fitLine, largestFitting, lineSize } from "@streetthai/ui";
 import { useLayoutEffect, useRef, type RefObject } from "react";
+import { asTitle } from "../../lib/as-title.ts";
 import { prefersReducedMotion } from "../../lib/reduced-motion.ts";
 import { KeyHint } from "../../stage/stage-controls.tsx";
 import { largestWords, stageWidth } from "../../stage/stage-frame.tsx";
@@ -80,6 +81,11 @@ export function cardWordSize(
       least === undefined || size === undefined ? undefined : Math.min(least, size),
     largest,
   );
+}
+
+/** What a screen reader hears when another line becomes the large one. */
+export function saidLine({ who, meaning }: Pick<StageLine, "who" | "meaning">): string {
+  return `${who}: ${asTitle(meaning)}`;
 }
 
 /** Says that a line has Preview Audio. */

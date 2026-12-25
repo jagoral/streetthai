@@ -49,6 +49,13 @@ describe("the offer of a locked phrase", () => {
     expect(calls).toEqual([]);
   });
 
+  test("a screen reader hears that the Pass page opened, and what for", async () => {
+    await mountDesktopPaywall({ phrase: locked });
+    await expect
+      .poll(() => document.querySelector('[data-slot="said-on-arrival"]')?.textContent)
+      .toBe(`90-Day Thailand Pass. ${locked.meaning}`);
+  });
+
   test("shows no offer and no lock until the server has answered", async () => {
     const answer = Promise.withResolvers<void>();
     await mountDesktopPaywall({
