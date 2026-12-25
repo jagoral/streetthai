@@ -1,6 +1,10 @@
 import type { ReactNode } from "react";
 import { cn } from "../lib/utils.ts";
 
+/** A header that stays at the top while its screen scrolls under it. Pass it as `headerClassName`. */
+export const stayingHeaderClassName =
+  "sticky top-[env(safe-area-inset-top,0px)] z-10 bg-background scroll-fade-top before:absolute before:inset-x-0 before:bottom-full before:h-[env(safe-area-inset-top,0px)] before:bg-background";
+
 export interface ScreenFrameProps {
   slot: string;
   header?: ReactNode;

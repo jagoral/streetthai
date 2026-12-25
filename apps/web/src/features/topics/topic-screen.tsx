@@ -6,20 +6,21 @@ import {
   type Voice,
   type WordSetSummary,
 } from "@streetthai/content";
-import { Link, useHydrated } from "@tanstack/react-router";
+import { Link, useHydrated, useNavigate } from "@tanstack/react-router";
 import { Fragment, useId, useState, type ReactNode } from "react";
 import type { AudioPlayer } from "../../audio/audio-player.ts";
 import type { ListAccess } from "../../billing/last-access.ts";
-import { iconButtonClassName } from "../../components/action-class.ts";
+import { textPressClassName } from "../../components/action-class.ts";
 import { Chevron } from "../../components/chevron.tsx";
 import { DeviceMarks, hiddenForPlace } from "../../components/device-marks.tsx";
-import { ScreenFrame } from "../../components/screen-frame.tsx";
+import { ScreenFrame, stayingHeaderClassName } from "../../components/screen-frame.tsx";
 import { cn } from "../../lib/utils.ts";
 import { asTitle } from "../../lib/as-title.ts";
 import { openerIn, type FocusReturn, useOpener } from "../../lib/focus-return.ts";
 import { carryChange } from "../../lib/screen-change.ts";
 import type { RideMotion } from "../../ride/ride-motion.ts";
 import { isPlainClick } from "../../stage/list-stage.tsx";
+import { useStageKeys } from "../../stage/stage-keys.ts";
 import type { StageMemory } from "../../stage/stage-memory.ts";
 import { conversationTopic } from "@streetthai/content";
 import { ConversationRow } from "../conversation/conversation-row.tsx";
@@ -60,15 +61,16 @@ export interface TopicScreenProps {
   focusReturn: FocusReturn;
   /** Keeps which row played or was opened last, for the way back. */
   memory: Pick<StageMemory, "lastOpen">;
-  /** Hears a tap on the arrow back to Phrases. */
+  /** Hears that the Learner goes back to Phrases, by the way at the top or with Escape. */
   onBack?: () => void;
 }
 
 /**
  * A Topic on a phone, a pushed screen: the line it is best known by, its story, its culture notes and its
- * Scenes, whose phrases play in place. Start opens the next phrase. In a locked Topic everything can be
- * read and nothing plays; its rows and its button lead to the Thailand Pass. While the app does not know
- * the Learner's access, a paid Topic shows its text alone.
+ * Scenes, whose phrases play in place. The way back to Phrases stays at the top, and Escape takes it too.
+ * Start opens the next phrase. In a locked Topic everything can be read and nothing plays; its rows and its
+ * button lead to the Thailand Pass. While the app does not know the Learner's access, a paid Topic shows its
+ * text alone.
  */
 export function TopicScreen({
   topic,
@@ -86,6 +88,7 @@ export function TopicScreen({
   memory,
   onBack,
 }: TopicScreenProps) {
+  const navigate = useNavigate();
   const gate = phraseGate(topic, access);
   const first = topic.scenes[0]?.phrases[0]?.id;
   const list = phrasesOf(topic.id);
@@ -102,6 +105,13 @@ export function TopicScreen({
     line: gate === "open" ? cardOf(topic.bestKnown.id)?.lines[voice] : undefined,
     cards,
     motion,
+  });
+
+  useStageKeys({
+    Escape: () => {
+      onBack?.();
+      void navigate(toPhrases);
+    },
   });
 
   const row = (phrase: PhraseSummary) => {
@@ -130,18 +140,19 @@ export function TopicScreen({
   return (
     <ScreenFrame
       slot="topic"
-      headerClassName="px-3"
+      headerClassName={cn(stayingHeaderClassName, "px-3")}
       header={
         <Link
-          to="/phrases"
-          resetScroll={false}
+          {...toPhrases}
           onClick={(event) => {
             if (isPlainClick(event)) onBack?.();
           }}
           aria-label="Back to Phrases"
-          className={iconButtonClassName}
+          aria-keyshortcuts="Escape"
+          className="flex min-h-11 items-center gap-1 rounded-full pr-4 pl-2.75 text-ui-lead font-medium touch-control transition-[scale,background-color] duration-120 ease-settle active:scale-96 active:bg-muted motion-reduce:active:scale-100"
         >
-          <Chevron direction="back" className="size-5.5" />
+          <Chevron direction="back" className="size-5.5 shrink-0" />
+          Phrases
         </Link>
       }
       footerClassName="pointer-events-none bg-linear-to-b from-transparent to-background to-30% pt-11 pr-[max(24px,env(safe-area-inset-right,0px))] pb-[max(24px,env(safe-area-inset-bottom,0px))] pl-[max(24px,env(safe-area-inset-left,0px))]"
@@ -226,26 +237,36 @@ export function TopicScreen({
         {act?.isFinished === true && (
           <div data-slot="topic-finished" className="flex items-start gap-2 pt-6 pb-3.5">
             <Tick className="-ml-1 size-6 shrink-0" />
-            {act.isAllFinished ? (
-              <FinishedNote
-                topics={topics}
-                hasPaidAccess={access?.hasPaidAccess}
-                wayToTopics={{ from: list, focusReturn }}
-                title="p"
-                className="min-w-0 flex-1"
-                titleClassName="text-ui-lead font-medium"
-                textClassName="pt-1 text-ui-md"
-              />
-            ) : (
-              <div className="min-w-0 flex-1">
-                <p className="text-ui-lead font-medium text-pretty">
-                  You have finished “{topic.title}”
-                </p>
-                <p className="pt-1 text-ui-md text-muted-foreground">
-                  You can repeat it, and it stays finished.
-                </p>
-              </div>
-            )}
+            <div className="min-w-0 flex-1">
+              {act.isAllFinished ? (
+                <FinishedNote
+                  topics={topics}
+                  hasPaidAccess={access?.hasPaidAccess}
+                  wayToTopics={{ from: list, focusReturn }}
+                  title="p"
+                  titleClassName="text-ui-lead font-medium"
+                  textClassName="pt-1 text-ui-md"
+                />
+              ) : (
+                <>
+                  <p className="text-ui-lead font-medium text-pretty">
+                    You have finished “{topic.title}”
+                  </p>
+                  <p className="pt-1 text-ui-md text-muted-foreground">
+                    You can repeat it, and it stays finished.
+                  </p>
+                </>
+              )}
+              <Link
+                to="/"
+                className={cn(
+                  textPressClassName,
+                  "touch-control mt-1 inline-flex min-h-11 items-center text-ui-md font-medium underline underline-offset-4",
+                )}
+              >
+                Go to Home
+              </Link>
+            </div>
           </div>
         )}
       </div>
@@ -357,6 +378,8 @@ function TextRow({ phrase }: TextRowProps) {
     </li>
   );
 }
+
+const toPhrases = { to: "/phrases", resetScroll: false } as const;
 
 /** The way back from the last phrase brings the message under it into sight too. */
 const lastRowShowsMessage = "[&>section:last-of-type_li:last-child_a]:scroll-mb-80";
