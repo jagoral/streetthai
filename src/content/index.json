@@ -1624,7 +1624,8 @@
             "very-sunny",
             "very-windy",
             "hotter-than-yesterday",
-            "like-rainy-season"
+            "like-rainy-season",
+            "not-going-if-it-rains"
           ]
         },
         {
@@ -1726,6 +1727,16 @@
         "replies": 2
       },
       {
+        "id": "not-going-if-it-rains",
+        "status": "generated",
+        "meaning": "If it rains, I'm not going.",
+        "tones": {
+          "male": "falling",
+          "female": "falling"
+        },
+        "replies": 2
+      },
+      {
         "id": "rain-today",
         "status": "generated",
         "meaning": "Is it going to rain today?",
@@ -1815,7 +1826,13 @@
         {
           "id": "your-stay",
           "title": "Your stay in Thailand",
-          "phrases": ["here-a-week", "staying-another-month", "live-near-here", "came-alone"]
+          "phrases": [
+            "here-a-week",
+            "staying-another-month",
+            "live-near-here",
+            "came-alone",
+            "came-for-the-food"
+          ]
         },
         {
           "id": "getting-to-know-you",
@@ -1834,6 +1851,7 @@
           "phrases": [
             "speak-a-little-thai",
             "not-that-good-yet",
+            "difficult-but-fun",
             "said-that-right",
             "like-thailand"
           ]
@@ -1943,6 +1961,16 @@
         "replies": 2
       },
       {
+        "id": "came-for-the-food",
+        "status": "generated",
+        "meaning": "I came because I like Thai food.",
+        "tones": {
+          "male": "mid",
+          "female": "mid"
+        },
+        "replies": 2
+      },
+      {
         "id": "im-thirty",
         "status": "generated",
         "meaning": "I'm thirty.",
@@ -2009,6 +2037,16 @@
         "tones": {
           "male": "mid",
           "female": "mid"
+        },
+        "replies": 2
+      },
+      {
+        "id": "difficult-but-fun",
+        "status": "generated",
+        "meaning": "It's difficult, but it's fun.",
+        "tones": {
+          "male": "falling",
+          "female": "falling"
         },
         "replies": 2
       },
@@ -2167,7 +2205,14 @@
         {
           "id": "how-do-you-feel",
           "title": "How do you feel?",
-          "phrases": ["im-happy", "im-bored", "im-sleepy", "a-little-sad", "are-you-tired"]
+          "phrases": [
+            "im-happy",
+            "im-bored",
+            "im-sleepy",
+            "a-little-sad",
+            "are-you-tired",
+            "tired-so-going-home"
+          ]
         }
       ],
       "bestKnown": "like-it-a-lot",
@@ -2358,6 +2403,16 @@
         "id": "are-you-tired",
         "status": "generated",
         "meaning": "Are you tired?",
+        "tones": {
+          "male": "low",
+          "female": "low"
+        },
+        "replies": 2
+      },
+      {
+        "id": "tired-so-going-home",
+        "status": "generated",
+        "meaning": "I'm tired, so I'm going home now.",
         "tones": {
           "male": "low",
           "female": "low"
