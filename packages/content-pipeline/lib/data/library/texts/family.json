@@ -1,4 +1,8 @@
 {
+  "word-aunt": {
+    "meaning": "aunt (older than your parent)",
+    "line": "ป้า=bpâa:f=aunt"
+  },
   "word-child": {
     "meaning": "child (son or daughter)",
     "line": "ลูก=lûuk:f=child"
@@ -15,6 +19,14 @@
     "meaning": "mother",
     "line": "แม่=mɛ̂ɛ:f=mother"
   },
+  "word-mothers-father": {
+    "meaning": "grandfather (mother's side)",
+    "line": "ตา=dtaa:m=mother's_father"
+  },
+  "word-mothers-mother": {
+    "meaning": "grandmother (mother's side)",
+    "line": "ยาย=yaai:m=mother's_mother"
+  },
   "word-older-brother": {
     "meaning": "older brother",
     "line": "พี่ชาย=pîi:f-chaai:m=older_brother"
@@ -26,6 +38,10 @@
   "word-partner": {
     "meaning": "partner",
     "line": "แฟน=fɛɛn:m=partner"
+  },
+  "word-uncle": {
+    "meaning": "uncle (older than your parent)",
+    "line": "ลุง=lung:m=uncle"
   },
   "word-wife": {
     "meaning": "wife",

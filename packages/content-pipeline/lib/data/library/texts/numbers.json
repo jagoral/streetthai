@@ -11,6 +11,10 @@
     "meaning": "four",
     "line": "สี่=sìi:l=four"
   },
+  "word-half": {
+    "meaning": "half",
+    "line": "ครึ่ง=krʉ̂ng:f=half"
+  },
   "word-hundred": {
     "meaning": "hundred",
     "line": "ร้อย=rɔ́ɔi:h=hundred"
@@ -34,6 +38,10 @@
   "word-ten": {
     "meaning": "ten",
     "line": "สิบ=sìp:l=ten"
+  },
+  "word-ten-thousand": {
+    "meaning": "ten thousand",
+    "line": "หมื่น=mʉ̀ʉn:l=ten_thousand"
   },
   "word-thousand": {
     "meaning": "thousand",
