@@ -7154,6 +7154,74 @@
     "buildUps": []
   },
   {
+    "id": "drinks",
+    "automatedChecksPassed": true,
+    "spotCheck": null,
+    "isWhole": true,
+    "wordSet": {
+      "title": "Drinks",
+      "note": "Nám and a fruit make a drink: nám-sôm, orange juice, and nám-má-práao, coconut water.",
+      "endsOn": "get-some-water",
+      "saidWordId": "word-water",
+      "hasPreviewAudio": true,
+      "specialLetters": []
+    },
+    "phrases": [],
+    "words": [
+      {
+        "id": "word-water",
+        "status": "generated",
+        "meaning": "water",
+        "isVoiced": true
+      },
+      {
+        "id": "word-coconut-water",
+        "status": "generated",
+        "meaning": "coconut water",
+        "isVoiced": true
+      },
+      {
+        "id": "word-orange-juice",
+        "status": "generated",
+        "meaning": "orange juice",
+        "isVoiced": true
+      },
+      {
+        "id": "word-lime-juice",
+        "status": "generated",
+        "meaning": "lime juice",
+        "isVoiced": true
+      },
+      {
+        "id": "word-soft-drink",
+        "status": "generated",
+        "meaning": "soft drink, such as cola",
+        "isVoiced": true
+      },
+      {
+        "id": "word-soda-water",
+        "status": "generated",
+        "meaning": "soda water",
+        "isVoiced": true
+      },
+      {
+        "id": "word-beer",
+        "status": "generated",
+        "meaning": "beer",
+        "isVoiced": true
+      },
+      {
+        "id": "word-wine",
+        "status": "generated",
+        "meaning": "wine",
+        "isVoiced": true
+      }
+    ],
+    "prices": [],
+    "dishes": [],
+    "buildUps": []
+  },
+  {
     "id": "fruits",
     "automatedChecksPassed": true,
     "spotCheck": null,
