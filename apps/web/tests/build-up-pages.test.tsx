@@ -1,10 +1,10 @@
 import type { ContentCatalog } from "@streetthai/content";
 import { beforeEach, expect, test } from "vitest";
-import { page } from "vitest/browser";
+import { page, userEvent } from "vitest/browser";
 import { placesKey } from "../src/features/topics/places.ts";
 import { mountApp, useAppPage } from "./app-harness.tsx";
 import { daysAfter, learner } from "./billing-harness.ts";
-import { buildUpCatalog } from "./build-up-library.ts";
+import { buildUpCatalog, meantReplyCatalog } from "./build-up-library.ts";
 import { frozenCatalog } from "./frozen-pack.ts";
 
 const content = buildUpCatalog;
@@ -102,11 +102,20 @@ test("Back from the replies returns to the last step, which counts as heard, and
   await expect.poll(app.address).toBe("/topics/first-days");
 });
 
-test("More on the page of the replies shows the sentence word by word", async () => {
-  await mountApp("/phrases/build/can/replies", { content });
+test("More on the page of the replies explains the large line word by word, theirs or yours", async () => {
+  await mountApp("/phrases/build/can/replies", { content: meantReplyCatalog });
   await expect.element(back).toBeVisible();
-  click(page.getByRole("button", { name: "More" }).element());
-  await expect.element(page.getByRole("button", { name: "Word by word" })).toBeVisible();
+  const more = page.getByRole("button", { name: "More" });
+  const opener = page.getByRole("button", { name: "Word by word" });
+  click(more.element());
+  await expect.element(opener).toBeVisible();
+  click(opener.element());
+  await expect.element(page.getByRole("list", { name: /^They may say: / })).toBeVisible();
+  await userEvent.keyboard("{Escape}");
+  await expect.element(opener).not.toBeInTheDocument();
+  click(page.getByRole("button", { name: /^Play: Can I pay by scanning/ }).element());
+  click(more.element());
+  await expect.element(page.getByRole("list", { name: /^You say: / })).toBeVisible();
 });
 
 test("replies that were opened directly lead back to the last step without a second entry", async () => {
