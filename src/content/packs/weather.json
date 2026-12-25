@@ -180,6 +180,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["hot", "very"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/weather/weather-today-reply-1-male-6a0cde233ff1.mp3",
                 "source": "preview",
@@ -210,6 +211,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["hot", "very"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/weather/weather-today-reply-1-female-dc2fcb7d20e9.mp3",
                 "source": "preview",
@@ -255,6 +257,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["cool", "comfortable", "good"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/weather/weather-today-reply-2-male-435e68970831.mp3",
                 "source": "preview",
@@ -295,6 +298,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["cool", "comfortable", "good"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/weather/weather-today-reply-2-female-5e7cc213b610.mp3",
                 "source": "preview",
@@ -422,6 +426,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["right", "hot", "very", "too"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/weather/very-sunny-reply-1-male-f79acc15a132.mp3",
                 "source": "preview",
@@ -462,6 +467,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["right", "hot", "very", "too"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/weather/very-sunny-reply-1-female-8dbac844e9c1.mp3",
                 "source": "preview",
@@ -517,6 +523,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["go", "sit", "in", "place", "shade", "together"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/weather/very-sunny-reply-2-male-ea5cd8f27423.mp3",
                 "source": "preview",
@@ -567,6 +574,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["go", "sit", "in", "place", "shade", "together"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/weather/very-sunny-reply-2-female-4086b1ad92f2.mp3",
                 "source": "preview",
@@ -694,6 +702,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["hold", "hat", "in place", "okay?"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/weather/very-windy-reply-1-male-b6658ecb05a5.mp3",
                 "source": "preview",
@@ -734,6 +743,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["hold", "hat", "in place", "okay?"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/weather/very-windy-reply-1-female-1f5e7845b254.mp3",
                 "source": "preview",
@@ -779,6 +789,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["close", "window", "a little"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/weather/very-windy-reply-2-male-f90bdfa060ec.mp3",
                 "source": "preview",
@@ -819,6 +830,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["close", "window", "a little"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/weather/very-windy-reply-2-female-705ed4cf76df.mp3",
                 "source": "preview",
@@ -961,6 +973,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["right", "hot", "more", "a lot", "really"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/weather/hotter-than-yesterday-reply-1-male-2f632cdd61c7.mp3",
                 "source": "preview",
@@ -1006,6 +1019,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["right", "hot", "more", "a lot", "really"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/weather/hotter-than-yesterday-reply-1-female-8bda2301e797.mp3",
                 "source": "preview",
@@ -1061,6 +1075,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["I", "think", "hot", "equal", "each other", "okay?"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/weather/hotter-than-yesterday-reply-2-male-e5199421ad4c.mp3",
                 "source": "preview",
@@ -1111,6 +1126,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["I", "think", "hot", "equal", "each other", "okay?"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/weather/hotter-than-yesterday-reply-2-female-58e0c4632dd7.mp3",
                 "source": "preview",
@@ -1248,6 +1264,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["like", "also", "not", "hot", "good"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/weather/like-rainy-season-reply-1-male-7209ca61495f.mp3",
                 "source": "preview",
@@ -1298,6 +1315,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["like", "also", "not", "hot", "good"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/weather/like-rainy-season-reply-1-female-9bda17d2ee73.mp3",
                 "source": "preview",
@@ -1353,6 +1371,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["I", "like", "season", "cold", "much", "more"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/weather/like-rainy-season-reply-2-male-45063ba1d10c.mp3",
                 "source": "preview",
@@ -1403,6 +1422,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["I", "like", "season", "cold", "much", "more"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/weather/like-rainy-season-reply-2-female-9c3337e20f3d.mp3",
                 "source": "preview",
@@ -1565,6 +1585,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["think", "that", "not", "fall", "okay?"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/weather/rain-today-reply-1-male-e0e561f57a38.mp3",
                 "source": "preview",
@@ -1610,6 +1631,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["think", "that", "not", "fall", "okay?"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/weather/rain-today-reply-1-female-323b5704f839.mp3",
                 "source": "preview",
@@ -1660,6 +1682,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["may", "will", "fall", "in the evening"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/weather/rain-today-reply-2-male-adf064ee50ed.mp3",
                 "source": "preview",
@@ -1705,6 +1728,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["may", "will", "fall", "in the evening"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/weather/rain-today-reply-2-female-5272d664960d.mp3",
                 "source": "preview",
@@ -1842,6 +1866,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["enter", "inside", "together"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/weather/going-to-rain-reply-1-male-b6b05f7f107e.mp3",
                 "source": "preview",
@@ -1882,6 +1907,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["enter", "inside", "together"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/weather/going-to-rain-reply-1-female-ddc9cd39c694.mp3",
                 "source": "preview",
@@ -1927,6 +1953,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["fall", "not", "long time", "softens"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/weather/going-to-rain-reply-2-male-533b0c432b97.mp3",
                 "source": "preview",
@@ -1967,6 +1994,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["fall", "not", "long time", "softens"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/weather/going-to-rain-reply-2-female-1ebb218c3798.mp3",
                 "source": "preview",
@@ -2084,6 +2112,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["wait", "a moment", "or not?"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/weather/its-raining-reply-1-male-26ef8bbfb740.mp3",
                 "source": "preview",
@@ -2124,6 +2153,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["wait", "a moment", "or not?"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/weather/its-raining-reply-1-female-9a9e99b4ad89.mp3",
                 "source": "preview",
@@ -2164,6 +2194,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["have", "umbrella", "or not?"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/weather/its-raining-reply-2-male-89d0bfc22d3f.mp3",
                 "source": "preview",
@@ -2199,6 +2230,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["have", "umbrella", "or not?"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/weather/its-raining-reply-2-female-b1d3b597d386.mp3",
                 "source": "preview",
@@ -2311,6 +2343,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["have"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/weather/have-an-umbrella-reply-1-male-98bdf6a5a380.mp3",
                 "source": "preview",
@@ -2336,6 +2369,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["have"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/weather/have-an-umbrella-reply-1-female-3090ad11ac1a.mp3",
                 "source": "preview",
@@ -2396,6 +2430,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["not", "have", "but", "in a moment", "then", "stop", "already"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/weather/have-an-umbrella-reply-2-male-28b2866e3508.mp3",
                 "source": "preview",
@@ -2451,6 +2486,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["not", "have", "but", "in a moment", "then", "stop", "already"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/weather/have-an-umbrella-reply-2-female-b01453be243b.mp3",
                 "source": "preview",
@@ -2593,6 +2629,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["good", "also"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/weather/wait-until-rain-stops-reply-1-male-975681f5d0c0.mp3",
                 "source": "preview",
@@ -2628,6 +2665,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["good", "also"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/weather/wait-until-rain-stops-reply-1-female-a277ac28e4ae.mp3",
                 "source": "preview",
@@ -2673,6 +2711,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["near", "will", "stop", "now"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/weather/wait-until-rain-stops-reply-2-male-8beb29560c86.mp3",
                 "source": "preview",
@@ -2713,6 +2752,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["near", "will", "stop", "now"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/weather/wait-until-rain-stops-reply-2-female-967a927ec477.mp3",
                 "source": "preview",
@@ -2835,6 +2875,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["in that case", "go", "together"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/weather/rain-has-stopped-reply-1-male-e35ac8618dc6.mp3",
                 "source": "preview",
@@ -2870,6 +2911,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["in that case", "go", "together"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/weather/rain-has-stopped-reply-1-female-a076b8db94fb.mp3",
                 "source": "preview",
@@ -2905,6 +2947,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["good", "so"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/weather/rain-has-stopped-reply-2-male-e4ecc7126794.mp3",
                 "source": "preview",
@@ -2935,6 +2978,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["good", "so"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/weather/rain-has-stopped-reply-2-female-8bcb5c643beb.mp3",
                 "source": "preview",
@@ -3082,6 +3126,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["right", "comfortable", "very"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/weather/nice-and-cool-reply-1-male-7987222e792c.mp3",
                 "source": "preview",
@@ -3122,6 +3167,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["right", "comfortable", "very"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/weather/nice-and-cool-reply-1-female-31c1873388b0.mp3",
                 "source": "preview",
@@ -3162,6 +3208,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["not", "hot", "at all"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/weather/nice-and-cool-reply-2-male-b8889bd12988.mp3",
                 "source": "preview",
@@ -3197,6 +3244,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["not", "hot", "at all"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/weather/nice-and-cool-reply-2-female-059dc92555c4.mp3",
                 "source": "preview",
