@@ -5,10 +5,6 @@ test("a polite particle chosen offline is still selected after an offline reload
   page,
   context,
 }) => {
-  const clip = new URL("../src/content/fixtures/fixture-clip.mp3", import.meta.url).pathname;
-  await context.route("https://audio.streetthai.app/**", (route) =>
-    route.fulfill({ contentType: "audio/mpeg", path: clip }),
-  );
   await page.goto("/");
   await expect(page.locator("html")).toHaveAttribute("data-hydrated", "true");
   await page.waitForFunction(() => navigator.serviceWorker.controller !== null);

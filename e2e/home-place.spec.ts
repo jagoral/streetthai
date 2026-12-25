@@ -10,10 +10,6 @@ test("Start and Play on Home lead to a clip, and Home goes on after the last ope
   const { topicId, scenes, titleOf } = firstTopic();
   const [first, second] = scenes;
   if (first === undefined || second === undefined) throw new Error("Home needs two Scenes");
-  const path = new URL("../src/content/fixtures/fixture-clip.mp3", import.meta.url).pathname;
-  await page.route("https://audio.streetthai.app/**", (route) =>
-    route.fulfill({ contentType: "audio/mpeg", path }),
-  );
   await page.goto("/");
   await expect(page.locator("html")).toHaveAttribute("data-hydrated", "true");
   const scene = page.getByRole("heading", { level: 2 });
@@ -22,7 +18,16 @@ test("Start and Play on Home lead to a clip, and Home goes on after the last ope
   await expect(
     page.getByRole("heading", { level: 1, name: titleOf(first.phrases[0]) }),
   ).toBeVisible();
-  const clip = page.waitForRequest("https://audio.streetthai.app/**");
+  const clip = page.evaluate(
+    () =>
+      new Promise<void>((resolve) => {
+        const play = HTMLMediaElement.prototype.play;
+        HTMLMediaElement.prototype.play = function playAndTell(this: HTMLMediaElement) {
+          resolve();
+          return play.call(this);
+        };
+      }),
+  );
   await page.getByRole("button", { name: "Play your line" }).click();
   await clip;
   await expect(page.getByRole("alert")).toHaveCount(0);

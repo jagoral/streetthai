@@ -3,16 +3,22 @@ import type { AudioPlayer, ClipReading, PlayOptions } from "../src/audio/audio-p
 import type { ClipPart } from "../src/audio/part-player.ts";
 
 /**
- * An in-memory AudioPlayer: records every clip URL it was asked to play and every stop, and keeps
+ * An in-memory AudioPlayer: records every clip URL it was asked to load or play and every stop, and keeps
  * the current clip playing until `finish()`, `stop()` or `fail()` ends it. No time passes: the clip
  * time is `undefined` until the test sets it with `setClipTime()`, and again once the clip is over.
  * `speed` is the speed the current or last clip was asked to play at.
  */
 export class FakeAudioPlayer implements AudioPlayer {
+  readonly loaded: string[] = [];
   readonly started: string[] = [];
   readonly parts: ClipPart[] = [];
   stops = 0;
   speed = 1;
+
+  load(url: string): Promise<void> {
+    this.loaded.push(url);
+    return Promise.resolve();
+  }
 
   play(url: string, { playbackRate = 1 }: PlayOptions = {}): Promise<void> {
     this.#end();

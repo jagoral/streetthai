@@ -28,8 +28,8 @@ export interface ClipPlayback {
 }
 
 /**
- * Plays one Audio Clip and follows its status. Changing the clip or leaving the screen stops it, and
- * a clip that another one replaced becomes idle.
+ * Loads one Audio Clip when the screen shows it, plays it and follows its status. Changing the clip
+ * or leaving the screen stops it, and a clip that another one replaced becomes idle.
  */
 export function useClipPlayback({
   audio,
@@ -69,6 +69,10 @@ export function useClipPlayback({
     rate.current = playbackRate;
     if (ownsPlayer(audio, current)) audio.setPlaybackRate(playbackRate);
   }, [audio, playbackRate]);
+
+  useEffect(() => {
+    if (url !== undefined) void audio.load(url);
+  }, [audio, url]);
 
   useEffect(() => {
     if (autoPlay && url !== undefined) {
