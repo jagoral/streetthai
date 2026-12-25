@@ -171,7 +171,7 @@
   },
   "very-windy": {
     "meaning": "It's very windy.",
-    "tip": "Say it before a boat trip. To ask if the boat still goes, say rʉa bpai mái.",
+    "tip": "To ask if the boat still goes, say rʉa bpai mái.",
     "line": "ลม=lom:m=wind แรง=rɛɛng:m=strong มาก=mâak:f=very *",
     "replies": [
       {
@@ -192,14 +192,14 @@
     "line": "น้ำ=náam:h=water เย็น=yen:m=cold จัง=jang:m=so *",
     "replies": [
       {
-        "meaning": "You'll get used to it.",
+        "meaning": "Yes, it's very cold!",
         "question": false,
-        "line": "เดี๋ยว=dǐao:r ก็=gɔ̂ɔ:f ชิน=chin:m *"
+        "line": "ใช่=châi:f _ เย็น=yen:m มาก=mâak:f *"
       },
       {
-        "meaning": "Really? It's nice!",
+        "meaning": "I think it's nice.",
         "question": false,
-        "line": "จริง=jing:m เหรอ=rə̌ə:r _ กำลัง=gam:m-lang:m ดี=dii:m เลย=ləəi:m *"
+        "line": "กำลัง=gam:m-lang:m ดี=dii:m เลย=ləəi:m *"
       }
     ]
   },

@@ -52,7 +52,7 @@ export const sea: MapTopic = {
           id: "very-windy",
           meaning: "It's very windy.",
           intent: "Say that the wind is strong: wind, strong, very.",
-          hint: "The tip, in exactly these words: Say it before a boat trip. To ask if the boat still goes, say rʉa bpai mái.",
+          hint: "Keep the line, the Word Meanings and the replies. The tip, in exactly these words: To ask if the boat still goes, say rʉa bpai mái.",
           sentence: "statement",
           to: "friend",
           verbs: [],
@@ -113,12 +113,12 @@ export const sea: MapTopic = {
           meaning: "The water is so cold!",
           intent:
             "Say that the sea is cold when you put a foot in: water, cold to the touch, and the friendly word jang (so, really), because without it the line is only the name for cold water.",
-          hint: "The tip, in exactly these words: Yen is cold to the touch, and pleasantly cool in the air. When you feel cold yourself, say nǎao.",
+          hint: "Keep the line, the Word Meanings and the tip. The first reply only agrees: cold, very. The second reply: just right, nice, without the word for really. No advice.",
           sentence: "statement",
           to: "friend",
           verbs: [],
           warnings: [],
-          replies: ["You'll get used to it.", "Really? It's nice!"],
+          replies: ["Yes, it's very cold!", "I think it's nice."],
         },
         {
           id: "one-mat",

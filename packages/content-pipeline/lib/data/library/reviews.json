@@ -15617,6 +15617,27 @@
       ],
       "better": null,
       "date": "2026-12-25"
+    },
+    {
+      "textHash": "345c6ba78a5827552cd08cd9d5d1f6198f660458b5f0b7be35c4833a8bfc6676",
+      "backTranslation": {
+        "line": "The wind is very strong.",
+        "replies": ["Hold on to your hat.", "The boat might not go out, you know."]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 1
+      },
+      "problems": [
+        "The tip asks about the boat with the verb for 'go', but the second reply uses the verb for 'go out, depart', which is the usual one for a boat leaving in bad weather. The tip's question also has no polite particle and does not carry the 'still' in its English. Use the reply's verb in the tip."
+      ],
+      "better": null,
+      "date": "2026-12-25"
     }
   ],
   "wait-a-moment": [
@@ -16026,6 +16047,27 @@
         "consistency": 2
       },
       "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    },
+    {
+      "textHash": "bbffc81e38c760abd64cb11e617dbb5a0fc038dfcd930f1c49e929360eb8c168",
+      "backTranslation": {
+        "line": "The water is so cold!",
+        "replies": ["Yes, it's very cold.", "It's just right."]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [
+        "The English of the second reply, 'I think it's nice', is loose: the Thai says 'It's just right' and has no 'I think'."
+      ],
       "better": null,
       "date": "2026-12-25"
     }
