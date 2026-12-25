@@ -95,7 +95,7 @@ describe("line by line", () => {
     const heard = said(after(nice, "pressed", "landed", "paused"));
     expect([heard.hasPaused, plain(heard)]).toEqual([
       true,
-      "Now say all of it. To hear it slowly, press Slower.",
+      "Now say all of it. Press Play to hear it again, or Slower to hear it slowly.",
     ]);
   });
 

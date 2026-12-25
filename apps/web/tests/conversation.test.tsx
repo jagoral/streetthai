@@ -178,7 +178,7 @@ describe("the ball and the voice", () => {
     };
     expect(await hear("Play")).toBe(1);
     expect(document.querySelector("#conversation-note")?.textContent).toBe(
-      "Now say all of it. To hear it slowly, press Slower.",
+      "Now say all of it. Press Play to hear it again, or Slower to hear it slowly.",
     );
     expect(await hear("Slower")).toBe(0.75);
     await expect.element(slower).toHaveAttribute("aria-pressed", "false");
