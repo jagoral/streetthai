@@ -7,7 +7,6 @@ export const streetTitle = "The street in the dark";
 export const ballWords: Readonly<Record<StreetBall, string>> = {
   start: "Touch the ball",
   again: "Hear Lek again",
-  on: "Go on",
   thank: "Thank Lek",
   begin: "Begin",
   say: "Say it aloud, then touch the ball",

@@ -50,11 +50,25 @@ export function streetWords({ syllables }: Pick<StreetLine, "syllables">): reado
 
 export type StreetWord = readonly StreetSyllable[];
 
+/** A short line is one row. A long one breaks once, between two words, where both rows are about as long. */
+export function streetRows(line: Pick<StreetLine, "syllables">): readonly StreetRow[] {
+  const words = streetWords(line);
+  const half = line.syllables.length / 2;
+  if (half <= 2.5) return [words];
+  const breaks = words.slice(1).map((_, index) => {
+    const first = words.slice(0, index + 1);
+    return { rows: [first, words.slice(index + 1)], off: Math.abs(first.flat().length - half) };
+  });
+  return breaks.reduce((best, next) => (next.off < best.off ? next : best)).rows;
+}
+
+export type StreetRow = readonly StreetWord[];
+
 const sources = {
   eaten: {
     by: "lek",
     phrase: "eaten-yet",
-    lights: ["spoons", "rice", "umbrella", "cart-front", "tube"],
+    lights: ["spoon", "plate", "table", "table", "tube"],
   },
   hungry: {
     by: "learner",
@@ -66,7 +80,7 @@ const sources = {
     by: "lek",
     phrase: "not-yet-hungry",
     reply: 1,
-    lights: ["gate", "case", "case", "shutter", "window"],
+    lights: ["case", "case", "case", "case", "window"],
   },
   order: {
     by: "learner",
@@ -79,7 +93,7 @@ const sources = {
     lights: ["table", "plate", "plate", "stools"],
   },
   here: { by: "lek", phrase: "menu-please", reply: 0, lights: ["plate", "lamp"] },
-  thanks: { by: "learner", phrase: "thank-you", lights: ["cart", "apron", "lane"] },
+  thanks: { by: "learner", phrase: "thank-you", lights: ["apron", "apron", "lane"] },
 } as const satisfies Readonly<Record<string, LineSource>>;
 
 interface LineSource {

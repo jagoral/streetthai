@@ -3,6 +3,7 @@ import type { Glow } from "./street-glow.ts";
 import { streetLamps, streetLights, type StreetLight } from "./street-lights.ts";
 import {
   streetPlaces,
+  type StreetPart,
   type StreetPartName,
   type StreetPlace,
   type StreetPlaceName,
@@ -18,8 +19,10 @@ export interface StreetFrame {
   /** The middle of what is seen, 0 to 1 of the picture, and how much larger than the window it is. */
   readonly look: StreetLook;
   readonly cat: StreetCat;
-  /** Steam over the rice, the wok and the plate, 0 to 1. */
-  readonly steam: readonly [rice: number, wok: number, plate: number];
+  /** Steam over the wok and the plate, 0 to 1. */
+  readonly steam: readonly [wok: number, plate: number];
+  /** How high the fire burns, 0 to 1. */
+  readonly fire: number;
   /** How far down the words hang, 0 to 1 of the window. The lane is dark behind them. */
   readonly words: number;
   /** The ball in CSS px from the top left. */
@@ -89,20 +92,18 @@ export function createStreetRenderer(
   const whole = layersOf(gl, place.size, count);
   const wholeHue = pictureOf(gl);
   const parts: Readonly<Record<StreetPartName, Part>> = {
-    close: { file: "c", hue: pictureOf(gl), layerOf: place.closeLights },
-    served: { file: "b", hue: pictureOf(gl), layerOf: everyLight },
-    stolen: { file: "e", hue: pictureOf(gl), layerOf: everyLight },
+    close: { file: "c", hue: pictureOf(gl), layerOf: place.parts.close.lights },
+    served: { file: "b", hue: pictureOf(gl), layerOf: place.parts.served.lights },
+    stolen: { file: "e", hue: pictureOf(gl), layerOf: place.parts.stolen.lights },
   };
-  const closeLayer = new Int32Array(
-    streetLights.map((_, index) => place.closeLights.indexOf(index)),
-  );
+  const closeLayer = layersIn(place.parts.close);
+  const servedLayer = layersIn(place.parts.served);
   const targets = [targetOf(gl), targetOf(gl), targetOf(gl), targetOf(gl)] as const;
   const loads = new Map<string, Promise<void>>();
   const listening = new AbortController();
   const light = new Float32Array(count * 4);
   const pool = new Float32Array(count * 4);
   const shape = place.size[0] / place.size[1];
-  const flame = streetLights.indexOf("flame");
   let size: readonly [number, number] = [1, 1];
   let smallSize: readonly [number, number] = [1, 1];
   let scale = 1;
@@ -142,14 +143,15 @@ export function createStreetRenderer(
       gl.uniform1i(at(`${id}Hue`), 3 + index * 2);
       gl.uniform4fv(
         at(`${id}At`),
-        isWhole(parts[id]) || id !== "close" ? place.parts[id] : nowhere,
+        isWhole(parts[id]) || id !== "close" ? place.parts[id].at : nowhere,
       );
     }
     gl.uniform1iv(at("closeLayer"), closeLayer);
+    gl.uniform1iv(at("servedLayer"), servedLayer);
     gl.uniform4fv(at("view"), view);
     gl.uniform4fv(at("light"), light);
     gl.uniform4fv(at("pool"), pool);
-    gl.uniform4f(at("wok"), place.wok[0], place.wok[1], 0.16, flame);
+    gl.uniform3f(at("wok"), place.wok[0], place.wok[1], 0.13);
     gl.uniform2f(
       at("state"),
       isWhole(parts.served) ? frame.served : 0,
@@ -171,6 +173,7 @@ export function createStreetRenderer(
     gl.uniform1f(at("lid"), frame.cat.lid);
     gl.uniform1f(at("shape"), shape);
     gl.uniform1f(at("words"), frame.words);
+    gl.uniform1f(at("fire"), frame.fire);
     gl.uniform1f(at("time"), frame.seconds % 600);
   };
 
@@ -250,17 +253,14 @@ export function createStreetRenderer(
       gl.uniform1i(full.at("near"), 8);
       gl.uniform1i(full.at("far"), 9);
       gl.uniform2f(full.at("size"), ...size);
-      const { rice, wok, plate } = place;
+      const { wok, plate } = place;
       gl.uniform4fv(full.at("steam"), [
-        ...rice,
-        0.16,
-        frame.steam[0],
         ...wok,
         0.24,
-        frame.steam[1],
+        frame.steam[0],
         ...plate,
         0.13,
-        frame.steam[2],
+        frame.steam[1],
       ]);
       const { ball } = frame;
       gl.uniform3f(full.at("ball"), ball.x * scale, ball.y * scale, ball.radius * scale);
@@ -304,7 +304,10 @@ interface Part {
 
 const partNames = ["close", "served", "stolen"] as const satisfies readonly StreetPartName[];
 
-const everyLight = streetLights.map((_, index) => index);
+/** For each light, its layer in a part, or -1. */
+function layersIn({ lights }: StreetPart): Int32Array {
+  return new Int32Array(streetLights.map((_, index) => lights.indexOf(index)));
+}
 
 /** A box outside of the picture. */
 const nowhere = [-2, -2, -1, -1] as const;

@@ -10,15 +10,15 @@ const point = z.tuple([z.number(), z.number()]);
 
 const box = z.tuple([z.number(), z.number(), z.number(), z.number()]);
 
+const part = z.object({ at: box, lights: z.array(z.number()) });
+
 const eyes = z.tuple([point, point]);
 
 const placeSchema = z.object({
   size: point,
-  parts: z.object({ close: box, served: box, stolen: box }),
-  closeLights: z.array(z.number()),
+  parts: z.object({ close: part, served: part, stolen: part }),
   at: z.array(point),
   wok: point,
-  rice: point,
   plate: point,
   eyes: z.object({ floor: eyes, stool: eyes, thief: eyes }),
   eye: z.number(),

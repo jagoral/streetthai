@@ -13,6 +13,7 @@ import {
 import {
   loadStreetTalks,
   streetOrder,
+  streetRows,
   streetWords,
   type StreetLineId,
 } from "../src/features/street/street-talk.ts";
@@ -34,6 +35,14 @@ test("Lek has the voice that the Learner does not have", () => {
   expect(male.here.url).not.toBe(female.here.url);
 });
 
+test("the order is practised in two rows, every other line in one", () => {
+  for (const line of Object.values(male)) {
+    const rows = streetRows(line);
+    expect(rows.flat()).toEqual(streetWords(line));
+    expect(rows).toHaveLength(line.id === "order" ? 2 : 1);
+  }
+});
+
 test("the words of a line are all of its syllables, in order", () => {
   for (const line of Object.values(male)) expect(streetWords(line).flat()).toEqual(line.syllables);
 });
@@ -41,19 +50,20 @@ test("the words of a line are all of its syllables, in order", () => {
 test("both pictures know where each light falls", () => {
   for (const place of Object.values(streetPlaces)) {
     expect(place.at).toHaveLength(streetLights.length);
-    for (const index of place.closeLights) expect(streetLights[index]).toBeDefined();
+    for (const { lights } of Object.values(place.parts))
+      for (const index of lights) expect(streetLights[index]).toBeDefined();
   }
 });
 
 test("a syllable lights its thing within two frames, and nothing else", () => {
   const glow = createStreetGlow({ moves: true });
   const line = male.eaten;
-  const rice = line.syllables.find(({ light }) => light === "rice");
-  if (rice === undefined) throw new RangeError("rice is in the line");
-  const step = () => glow.step(1 / 60, { line, at: rice.from + 0.02, loudness: 1 });
+  const plate = line.syllables.find(({ light }) => light === "plate");
+  if (plate === undefined) throw new RangeError("the plate is in the line");
+  const step = () => glow.step(1 / 60, { line, at: plate.from + 0.02, loudness: 1 });
   step();
   step();
-  expect(glow.glows.get("rice")?.level).toBeGreaterThan(0.6);
+  expect(glow.glows.get("plate")?.level).toBeGreaterThan(0.6);
   expect(glow.glows.get("tube")?.level).toBe(0);
 });
 
@@ -67,7 +77,7 @@ test("a rising tone ends higher than it dips, a falling tone ends lower than it 
     return glow.glows.get(light)?.lift ?? 0;
   };
   expect(liftAt("hungry", "cat", 0.98)).toBeLessThan(liftAt("hungry", "cat", 0.5));
-  expect(liftAt("eaten", "rice", 0.98)).toBeGreaterThan(liftAt("eaten", "rice", 0.2));
+  expect(liftAt("eaten", "plate", 0.98)).toBeGreaterThan(liftAt("eaten", "plate", 0.2));
 });
 
 test("without movement, light only comes and goes", () => {
@@ -102,6 +112,23 @@ test("no line shows its words before it was heard", async () => {
   expect(early).toEqual([]);
 });
 
+test("an answer shows its meaning only after it was heard, and keeps it", async () => {
+  const { said, story, stop } = open();
+  const early: StreetLineId[] = [];
+  let most = 0;
+  await play(story, (view) => {
+    if (view.stage !== "choose") return { type: "ball" };
+    const heard = view.heard ?? [];
+    early.push(...heard.filter((id) => !said.includes(id)));
+    most = Math.max(most, heard.length);
+    if (heard.length < view.answers.length) return { type: "hear", id: fitting(view.answers) };
+    return { type: "answer", id: fitting(view.answers) };
+  });
+  stop();
+  expect(early).toEqual([]);
+  expect(most).toBe(2);
+});
+
 test("an answer that does not fit is heard, explained, and then leaves the choice", async () => {
   const { said, story, stop } = open();
   let missed: StreetLineId | undefined;
@@ -125,7 +152,7 @@ function open() {
     async say(line) {
       said.push(line);
     },
-    async sayWord() {},
+    async sayWords() {},
     stopVoice() {},
     async sleep() {},
     dimTo() {},

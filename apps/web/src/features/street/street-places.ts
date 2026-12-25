@@ -6,18 +6,21 @@ import { readStreetPlace } from "./street-places.parse.ts";
 export interface StreetPlace {
   readonly size: Point;
   /** The parts of the picture that have pictures of their own. */
-  readonly parts: Readonly<Record<StreetPartName, Box>>;
-  /** The lights of the close picture, as places in `streetLights`. The others are too weak there to matter. */
-  readonly closeLights: readonly number[];
+  readonly parts: Readonly<Record<StreetPartName, StreetPart>>;
   /** The thing of each light, in the order of `streetLights`. */
   readonly at: readonly Point[];
   readonly wok: Point;
-  readonly rice: Point;
   readonly plate: Point;
   /** The eyes of the cat before the food, beside the food, and with the egg. */
   readonly eyes: Readonly<Record<CatPlace, readonly [Point, Point]>>;
   /** How large an eye of the cat is, in heights of the picture. */
   readonly eye: number;
+}
+
+export interface StreetPart {
+  readonly at: Box;
+  /** Its lights, as places in `streetLights`. The others are too weak there to matter. */
+  readonly lights: readonly number[];
 }
 
 /** `close` is sharper, for a look from near. `served` has the food, `stolen` has the cat with the egg. */

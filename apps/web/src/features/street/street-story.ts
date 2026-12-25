@@ -1,4 +1,4 @@
-import type { StreetLine, StreetLineId } from "./street-talk.ts";
+import { streetRows, type StreetLine, type StreetLineId } from "./street-talk.ts";
 
 /** What the screen shows and offers at one moment of the story. */
 export interface StreetView {
@@ -11,6 +11,10 @@ export interface StreetView {
   /** Whether the Learner hears for the first time how lines are heard again and said. */
   readonly isFirst?: boolean;
   readonly answers: readonly StreetLineId[];
+  /** The answers that were heard. Only these show what they mean. */
+  readonly heard?: readonly StreetLineId[];
+  /** The row of a long line that is said alone. */
+  readonly row?: number;
   /** The answer that did not fit. */
   readonly missed?: StreetLineId;
   /** What the ball does now. Without it, the ball waits. */
@@ -29,23 +33,29 @@ export type StreetStage =
   | "theft"
   | "end";
 
-export type StreetBall = "start" | "again" | "on" | "thank" | "begin" | "say" | "restart";
+export type StreetBall = "start" | "again" | "thank" | "begin" | "say" | "restart";
 
 /** What the Learner does. */
 export type StreetAct =
   | { readonly type: "ball" }
   | { readonly type: "answer"; readonly id: StreetLineId }
-  /** Hears a line on the page again, or one of its words. */
-  | { readonly type: "hear"; readonly id: StreetLineId; readonly word?: number }
+  | HearAct
   /** Asks for the words of the own line in the dark. */
   | { readonly type: "help" };
+
+/** Hears a line on the page again, or one of its words. */
+export interface HearAct {
+  readonly type: "hear";
+  readonly id: StreetLineId;
+  readonly word?: number;
+}
 
 /** What the story needs from the lane. Tests pass their own. */
 export interface StreetScene {
   /** Says a line. As its last syllable sounds, the look goes to `next`. */
   say(line: StreetLineId, next?: StreetGaze): Promise<void>;
-  /** Says one word of a line. */
-  sayWord(line: StreetLineId, word: number): Promise<void>;
+  /** Says only some words of a line, from `first` to `last`. */
+  sayWords(line: StreetLineId, first: number, last: number): Promise<void>;
   stopVoice(): void;
   sleep(milliseconds: number): Promise<void>;
   /** How bright the things of earlier lines stay, 0 to 1. */
@@ -61,7 +71,7 @@ export interface StreetScene {
 }
 
 /** Where the Learner looks: at the whole lane, or at one thing from near. */
-export type StreetGaze = "lane" | "food" | "cat" | "plate";
+export type StreetGaze = "lane" | "food" | "cat" | "table" | "plate";
 
 /** `robbed` once the cat has taken the egg. */
 export type StreetTable = "empty" | "served" | "robbed";
@@ -82,8 +92,9 @@ const turns = {
 
 /** What a line is about, where that is one thing. */
 const gazes: Partial<Record<StreetLineId, StreetGaze>> = {
-  eaten: "food",
+  eaten: "table",
   hungry: "cat",
+  what: "food",
   order: "food",
   here: "plate",
 };
@@ -97,7 +108,7 @@ const quiet: StreetView = { stage: "dark", isRead: false, answers: [] };
 
 export function createStreetStory(
   lane: StreetScene,
-  lines: Readonly<Record<StreetLineId, Pick<StreetLine, "by">>>,
+  lines: Readonly<Record<StreetLineId, Pick<StreetLine, "by" | "syllables">>>,
 ): StreetStory {
   let view: StreetView = { ...quiet, ball: "start" };
   const watching = new Set<() => void>();
@@ -111,12 +122,21 @@ export function createStreetStory(
     new Promise<StreetAct>((resolve) => {
       waiting = resolve;
     });
+  const hear = ({ id, word }: HearAct) => {
+    if (word !== undefined) return lane.sayWords(id, word, word);
+    return view.row === undefined ? lane.say(id) : sayRow(id, view.row);
+  };
+  const sayRow = (id: StreetLineId, row: number) => {
+    const rows = streetRows(lines[id]);
+    const first = rows.slice(0, row).flat().length;
+    return lane.sayWords(id, first, first + (rows[row]?.length ?? 1) - 1);
+  };
+
   /** Waits for the ball. Until then, lines can be heard again and words can be shown. */
   const ball = async () => {
     for (;;) {
       const act = await nextAct();
-      if (act.type === "hear")
-        void (act.word === undefined ? lane.say(act.id) : lane.sayWord(act.id, act.word));
+      if (act.type === "hear") void hear(act);
       if (act.type === "help") show({ ...view, isRead: true });
       if (act.type !== "ball") continue;
       lane.stopVoice();
@@ -130,24 +150,8 @@ export function createStreetStory(
     lane.dimTo(dim);
     lane.lookAt(near ?? "lane");
     show({ ...quiet, ...more, stage: "listen", line });
-    await lane.sleep(near === undefined ? 260 : 900);
+    await lane.sleep(near === undefined ? 260 : 650);
     await lane.say(line, line === "order" || line === "here" ? undefined : "lane");
-  }
-
-  /** Plays answers one after the other, or until the Learner does something. */
-  async function hearAnswers(
-    offered: StreetView,
-    unheard: readonly StreetLineId[],
-    heard: AbortSignal,
-  ) {
-    for (const line of unheard) {
-      if (heard.aborted) return;
-      show({ ...offered, line });
-      await lane.say(line);
-      lane.forget(line);
-      if (!heard.aborted) await lane.sleep(420);
-    }
-    if (!heard.aborted) show(offered);
   }
 
   async function choose(asked: StreetLineId, { answers, fits }: Turn) {
@@ -156,15 +160,32 @@ export function createStreetStory(
       stage: "choose",
       answered: asked,
       answers,
+      heard: [],
       ball: "again",
     };
+
+    /** Plays answers one after the other, or until the Learner does something. Each one then shows its meaning. */
+    const hearAnswers = async (unheard: readonly StreetLineId[], stopped: AbortSignal) => {
+      for (const line of unheard) {
+        if (stopped.aborted) return;
+        show({ ...offered, line });
+        await lane.say(line);
+        lane.forget(line);
+        if (stopped.aborted) return;
+        offered = { ...offered, heard: [...(offered.heard ?? []), line] };
+        show({ ...offered, line });
+        await lane.sleep(700);
+      }
+      if (!stopped.aborted) show(offered);
+    };
+
     let unheard: readonly StreetLineId[] = answers;
     for (;;) {
       const hearing = new AbortController();
       const next = nextAct();
       lane.lookAt("lane");
-      lane.dimTo(0.07);
-      void hearAnswers(offered, unheard, hearing.signal);
+      lane.dimTo(0.05);
+      void hearAnswers(unheard, hearing.signal);
       const act = await next;
       hearing.abort();
       lane.stopVoice();
@@ -186,7 +207,19 @@ export function createStreetStory(
   }
 
   async function read(line: StreetLineId, more: Partial<StreetView> = {}) {
-    show({ ...quiet, stage: "read", line, isRead: true, ball: "on", ...more });
+    show({ ...quiet, stage: "read", line, isRead: true, ball: "say", ...more });
+    await ball();
+  }
+
+  /** A long line first row by row, then whole. */
+  async function practise(line: StreetLineId) {
+    for (const row of streetRows(lines[line]).keys()) {
+      show({ ...quiet, stage: "read", line, isRead: true, row, ball: "say" });
+      void sayRow(line, row);
+      await ball();
+    }
+    show({ ...quiet, stage: "read", line, isRead: true, ball: "say" });
+    void lane.say(line);
     await ball();
   }
 
@@ -201,10 +234,9 @@ export function createStreetStory(
     lane.cook(1);
     show({ ...quiet, stage: "cook", line: "order", isRead: true });
     await lane.sleep(2600);
-    lane.cook(0.5);
-    lane.dimTo(0.3);
-    await read("order");
     lane.cook(0);
+    lane.dimTo(0.12);
+    await practise("order");
     lane.dimTo(0.08);
     show({ ...quiet, stage: "listen" });
     await lane.sleep(900);

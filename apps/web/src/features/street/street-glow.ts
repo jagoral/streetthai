@@ -98,7 +98,7 @@ export function createStreetGlow({ moves }: StreetGlowOptions): StreetGlow {
           glow.level += (loud - glow.level) * eased(seconds, loud > glow.level ? 70 : 14);
           glow.colour = mixed(
             glow.colour,
-            mixed(toneLight[tone], white, lamp.own),
+            mixed(toneLight[tone], lamp.colour, lamp.own),
             eased(seconds, 60),
           );
           glow.pool = lamp.pool;
@@ -131,8 +131,6 @@ export function createStreetGlow({ moves }: StreetGlowOptions): StreetGlow {
 
 /** How far a tone moves its light, in heights of the picture. */
 const travel = 0.14;
-
-const white: Colour = [1, 0.96, 0.9];
 
 /** The share of the way to go in `seconds`, the same on fast and slow screens. */
 function eased(seconds: number, speed: number): number {

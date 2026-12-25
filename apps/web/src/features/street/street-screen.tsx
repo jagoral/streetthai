@@ -34,6 +34,8 @@ export function StreetScreen({ talks, voice, clock, random, onLeave }: StreetScr
         const chosen = answers[Number(event.key) - 1];
         if (event.key === "Escape") onLeave();
         else if (chosen !== undefined) act({ type: "answer", id: chosen });
+        else if ((event.key === "Enter" || event.key === " ") && event.target === document.body)
+          act({ type: "ball" });
       },
       { signal: listening.signal },
     );
@@ -88,7 +90,7 @@ interface TopProps {
 /** What hangs in the dark over the lane: a line, or a few words. */
 function Top({ street, talks }: TopProps) {
   const { view, talk, act, followLine } = street;
-  const { stage, line, isRead, isFirst, answered, answers, missed } = view;
+  const { stage, line, isRead, isFirst, answered, answers, missed, row } = view;
   const heading = headingOf(view, talk);
   if (stage === "end")
     return (
@@ -137,6 +139,7 @@ function Top({ street, talks }: TopProps) {
         hasWords={isRead}
         follow={followLine(line)}
         isWaiting
+        row={row}
         {...(stage === "read" && {
           onWord: (word: number) => act({ type: "hear", id: line, word }),
         })}
@@ -146,18 +149,10 @@ function Top({ street, talks }: TopProps) {
       )}
       {isRead && <p className="street-meaning street-come">{said.meaning}</p>}
       {missed !== undefined && <p className="street-text street-come">{missedWords[missed]}</p>}
-      {stage === "read" && missed === undefined && said.by === "learner" && (
+      {isFirst === true && stage === "read" && (
         <p className="street-text street-come">
-          {isFirst === true
-            ? "Tap a word to hear it alone. Then say the line aloud."
-            : "Say it aloud."}
-          {isFirst === true && (
-            <>
-              {" "}
-              Men say <PoliteWord line={talks.male[line]} />. Women say{" "}
-              <PoliteWord line={talks.female[line]} />.
-            </>
-          )}
+          Tap a word to hear it alone. Men say <PoliteWord line={talks.male[line]} />. Women say{" "}
+          <PoliteWord line={talks.female[line]} />.
         </p>
       )}
       {stage === "read" && (
@@ -179,7 +174,7 @@ interface AnswersProps {
 
 /** The answers as voices. Their things in the lane show what they say. */
 function Answers({ street: { view, talk, act, followLine } }: AnswersProps) {
-  const { answers, line } = view;
+  const { answers, line, heard = [] } = view;
   return (
     <ul className="street-answers">
       {answers.map((id, index) => (
@@ -202,7 +197,7 @@ function Answers({ street: { view, talk, act, followLine } }: AnswersProps) {
           <button
             type="button"
             className="street-choose"
-            aria-label={`Answer ${index + 1}: ${spokenLine(talk[id])}`}
+            aria-label={`Answer ${index + 1}: ${heard.includes(id) ? talk[id].meaning : "listen first"}`}
             onClick={() => act({ type: "answer", id })}
           >
             <StreetToneLine
@@ -212,6 +207,9 @@ function Answers({ street: { view, talk, act, followLine } }: AnswersProps) {
               follow={followLine(id)}
               isWaiting
             />
+            {heard.includes(id) && (
+              <span className="street-small street-come">{talk[id].meaning}</span>
+            )}
           </button>
         </li>
       ))}

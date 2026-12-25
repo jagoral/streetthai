@@ -23,6 +23,10 @@ export interface StreetSound {
 export interface StreetSoundOptions {
   readonly createContext?: () => AudioContext;
   readonly loadClip?: (url: string) => Promise<ArrayBuffer>;
+  /** Waits for some time. */
+  readonly sleep: (milliseconds: number) => Promise<void>;
+  /** The time in milliseconds, for a line without sound. */
+  readonly now: () => number;
   /** From 0 to 1, for the noise of the oil and the echo of the walls. */
   readonly random: () => number;
 }
@@ -37,6 +41,8 @@ export class StreetSoundError extends Error {
 export function createStreetSound({
   createContext = () => new AudioContext({ latencyHint: "interactive" }),
   loadClip = fetchClip,
+  sleep,
+  now,
   random,
 }: StreetSoundOptions): StreetSound {
   let room: Room | undefined;
@@ -78,55 +84,51 @@ export function createStreetSound({
     async say(line, part) {
       stop();
       const asked = Symbol(line.id);
-      const waiting: Playing = { asked, line, startsAt: Number.POSITIVE_INFINITY, finish() {} };
-      playing = waiting;
-      const { sound, loudness } = await clipOf(line.url).catch(() => clipOf(line.url));
-      if (playing?.asked !== asked) return;
-      const { context, voices } = opened();
-      const source = new AudioBufferSourceNode(context, { buffer: sound });
-      const side = new StereoPannerNode(context, { pan: line.by === "lek" ? -0.35 : 0.1 });
-      const edge = new GainNode(context);
-      source.connect(edge).connect(side).connect(voices);
-      const opensAt = context.currentTime + 0.05;
-      const from = part === undefined ? 0 : Math.max(0, part.from - 0.03);
-      const startsAt = opensAt - from;
       const finished = Promise.withResolvers<void>();
-      source.addEventListener("ended", () => {
-        if (playing?.asked === asked) playing = undefined;
-        side.disconnect();
-        finished.resolve();
-      });
-      playing = {
-        asked,
-        line,
-        startsAt,
-        loudness,
-        ...(part !== undefined && { part }),
-        finish() {
-          source.stop();
-          finished.resolve();
-        },
-      };
-      if (part === undefined) source.start(opensAt);
-      else {
-        const length = part.to - from + 0.05;
-        edge.gain.setValueAtTime(0, opensAt);
-        edge.gain.linearRampToValueAtTime(1, opensAt + 0.02);
-        edge.gain.setValueAtTime(1, opensAt + length - 0.05);
-        edge.gain.linearRampToValueAtTime(0, opensAt + length);
-        source.start(opensAt, from, length);
+      const isCurrent = () => playing?.asked === asked;
+      playing = { asked, line, finish: finished.resolve };
+      const { sound, loudness } = await clipOf(line.url).catch(() => clipOf(line.url));
+      const { context, voices } = opened();
+      if (context.state !== "running") await Promise.race([context.resume(), sleep(300)]);
+      if (!isCurrent()) return;
+      const from = part === undefined ? 0 : Math.max(0, part.from - 0.03);
+      const length = (part === undefined ? sound.duration : part.to + 0.05) - from;
+      const heardPart = { asked, line, loudness, ...(part !== undefined && { part }) };
+      const beganAt = now();
+      if (context.state === "running") {
+        const { source, startsAt } = started({ context, voices, sound, line, from, length });
+        const late = context.outputLatency || context.baseLatency || 0;
+        playing = {
+          ...heardPart,
+          position: () => context.currentTime - late - startsAt + from,
+          finish() {
+            source.stop();
+            finished.resolve();
+          },
+        };
+        source.addEventListener("ended", () => finished.resolve());
+      } else {
+        playing = {
+          ...heardPart,
+          position: () => (now() - beganAt) / 1000 + from,
+          finish: finished.resolve,
+        };
       }
-      await finished.promise;
+      const isSilent = context.state !== "running";
+      await Promise.race([finished.promise, sleep(length * 1000 + (isSilent ? 0 : 1500))]);
+      if (isCurrent()) playing = undefined;
     },
     heard() {
-      if (playing?.loudness === undefined || room === undefined) return undefined;
-      const { context } = room;
-      const at = context.currentTime - (context.outputLatency || context.baseLatency || 0);
-      const seconds = at - playing.startsAt;
-      const { line, part } = playing;
-      if (seconds < (part?.from ?? 0)) return undefined;
-      const loudness = playing.loudness[Math.floor(seconds * 100)] ?? 0;
-      return { line, at: seconds, loudness, ...(part !== undefined && { part }) };
+      if (playing?.position === undefined || playing.loudness === undefined) return undefined;
+      const { line, part, loudness } = playing;
+      const at = playing.position();
+      if (at < (part?.from ?? 0)) return undefined;
+      return {
+        line,
+        at,
+        loudness: loudness[Math.floor(at * 100)] ?? 0,
+        ...(part !== undefined && { part }),
+      };
     },
     sizzle(level) {
       const { context, oil } = opened();
@@ -149,11 +151,44 @@ interface Clip {
 interface Playing {
   readonly asked: symbol;
   readonly line: StreetLine;
-  readonly startsAt: number;
   readonly part?: LinePart;
-  /** For each 10 ms, 0 to 1. Without it, the clip still loads. */
+  /** Where the voice is in the clip, in seconds. Without it, the clip still loads. */
+  readonly position?: () => number;
+  /** For each 10 ms, 0 to 1. */
   readonly loudness?: readonly number[];
   finish(): void;
+}
+
+interface Start {
+  readonly context: AudioContext;
+  readonly voices: AudioNode;
+  readonly sound: AudioBuffer;
+  readonly line: StreetLine;
+  readonly from: number;
+  readonly length: number;
+}
+
+interface Started {
+  readonly source: AudioBufferSourceNode;
+  readonly startsAt: number;
+}
+
+/** Starts a clip, or a part of it with soft edges. Lek stands a little to the left. */
+function started({ context, voices, sound, line, from, length }: Start): Started {
+  const source = new AudioBufferSourceNode(context, { buffer: sound });
+  const side = new StereoPannerNode(context, { pan: line.by === "lek" ? -0.35 : 0.1 });
+  const edge = new GainNode(context);
+  source.connect(edge).connect(side).connect(voices);
+  source.addEventListener("ended", () => side.disconnect());
+  const startsAt = context.currentTime + 0.05;
+  if (length < sound.duration) {
+    edge.gain.setValueAtTime(0, startsAt);
+    edge.gain.linearRampToValueAtTime(1, startsAt + 0.02);
+    edge.gain.setValueAtTime(1, startsAt + length - 0.05);
+    edge.gain.linearRampToValueAtTime(0, startsAt + length);
+  }
+  source.start(startsAt, from, length);
+  return { source, startsAt };
 }
 
 interface Room {

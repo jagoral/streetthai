@@ -2,7 +2,7 @@ import { toneStrokePath } from "@streetthai/ui";
 import { useEffect, useRef, type CSSProperties, type ReactNode } from "react";
 import { cn } from "../../lib/utils.ts";
 import { toneText } from "../../components/tone-syllables.tsx";
-import { streetWords, type StreetLine, type StreetWord } from "./street-talk.ts";
+import { streetRows, streetWords, type StreetLine, type StreetWord } from "./street-talk.ts";
 
 export interface StreetToneLineProps {
   line: StreetLine;
@@ -15,6 +15,8 @@ export interface StreetToneLineProps {
   follow?: ((draw: StrokeDrawer) => () => void) | undefined;
   /** Makes each word a button that hears it alone. */
   onWord?: (word: number) => void;
+  /** The only row that is said now. The other one steps back. */
+  row?: number | undefined;
 }
 
 /** Shows how much of each syllable was heard, in the order of the line. Empty while the line is silent. */
@@ -31,6 +33,7 @@ export function StreetToneLine({
   isWaiting = false,
   follow,
   onWord,
+  row: said,
 }: StreetToneLineProps) {
   const row = useRef<HTMLSpanElement>(null);
   const wasHeard = useRef(!isWaiting);
@@ -54,7 +57,7 @@ export function StreetToneLine({
   }, [follow, line]);
 
   const words = streetWords(line);
-  const rows = size === "large" ? rowsOf(words) : [words];
+  const rows = size === "large" ? streetRows(line) : [words];
   const widths = rows.map((of) => widthOf(of, hasWords));
   const room: LineRoom = {
     "--street-row": Math.max(...widths).toFixed(2),
@@ -69,8 +72,12 @@ export function StreetToneLine({
       data-size={size}
       style={room}
     >
-      {rows.map((of) => (
-        <span key={of[0]?.[0]?.from} className="flex">
+      {rows.map((of, index) => (
+        <span
+          key={of[0]?.[0]?.from}
+          className="street-row flex"
+          data-back={said === undefined || said === index ? undefined : ""}
+        >
           {of.map((word) => (
             <Word
               key={word[0]?.from}
@@ -139,16 +146,6 @@ function spokenWord(word: StreetWord): string {
 interface LineRoom extends CSSProperties {
   readonly "--street-row": string;
   readonly "--street-line": string;
-}
-
-/** One row, or two for a line of more than five syllables. */
-function rowsOf(words: readonly StreetWord[]): readonly (readonly StreetWord[])[] {
-  if (words.flat().length <= 5) return [words];
-  const breaks = words.slice(1).map((_, index) => {
-    const rows = [words.slice(0, index + 1), words.slice(index + 1)] as const;
-    return { rows, widest: Math.max(...rows.map((of) => widthOf(of, true))) };
-  });
-  return breaks.reduce((best, next) => (next.widest < best.widest ? next : best)).rows;
 }
 
 /** About how wide words are, in sizes of their letters. */

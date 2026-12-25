@@ -15,11 +15,12 @@ uniform sampler2D wholeHue, closeHue, servedHue, stolenHue;
 uniform vec4 closeAt, servedAt, stolenAt, view;
 uniform vec4 light[${lights}];
 uniform vec4 pool[${lights}];
-uniform int closeLayer[${lights}];
-uniform vec4 wok, head;
+uniform int closeLayer[${lights}], servedLayer[${lights}];
+uniform vec3 wok;
+uniform vec4 head;
 uniform vec4 eyes[2];
 uniform vec2 state;
-uniform float shape, time, lid, words;
+uniform float shape, time, lid, words, fire;
 float hash(vec2 p) {
   vec3 q = fract(p.xyx * .1031);
   q += dot(q, q.yzx + 33.33);
@@ -46,14 +47,14 @@ vec3 shares;
 float lash;
 float lit(vec2 u, int i) {
   float a = 0.;
-  if (shares.y < 1.) {
+  if (shares.y < 1. || servedLayer[i] < 0) {
     float near = closeLayer[i] < 0 ? 0. : shares.x;
     if (near < 1.) a = bright(texture(whole, vec3(u, i)).r);
     if (near > 0.) a = mix(a, bright(texture(close, vec3(inBox(u, closeAt), closeLayer[i])).r), near);
   }
-  if (shares.y > 0.) {
-    float b = shares.z < 1. ? bright(texture(served, vec3(inBox(u, servedAt), i)).r) : 0.;
-    if (shares.z > 0.) b = mix(b, bright(texture(stolen, vec3(inBox(u, stolenAt), i)).r), shares.z);
+  if (shares.y > 0. && servedLayer[i] >= 0) {
+    float b = shares.z < 1. ? bright(texture(served, vec3(inBox(u, servedAt), servedLayer[i])).r) : 0.;
+    if (shares.z > 0.) b = mix(b, bright(texture(stolen, vec3(inBox(u, stolenAt), servedLayer[i])).r), shares.z);
     a = mix(a, b, shares.y);
   }
   return a;
@@ -82,29 +83,31 @@ vec2 catAt(vec2 u) {
   }
   return u;
 }
+vec3 flames(vec2 u) {
+  vec2 p = (u - wok.xy) * vec2(shape, 1) / wok.z;
+  p.y = -p.y;
+  if (fire < .02 || p.y < -.12 || p.y > 1.3 || abs(p.x) > .62) return vec3(0);
+  float rise = time * 1.9;
+  float sway = (noise(vec2(p.y * 2.2 - rise, 3.)) - .5) * .30 * max(0., p.y);
+  float x = abs(p.x + sway);
+  float curls = noise(vec2(p.x * 7., p.y * 4.2 - rise * 1.6)) * .6 + noise(vec2(p.x * 15. + 4., p.y * 8.5 - rise * 2.6)) * .4;
+  float wide = .40 * sqrt(max(0., 1. - p.y / (.45 + .70 * fire))) * (1. - .30 * p.y);
+  float body = 1. - x / max(.001, wide) + (curls - .52) * (.9 + 1.7 * max(0., p.y));
+  float heat = smoothstep(0., .85, body) * smoothstep(-.10, .02, p.y + .16 * (1. - x * 2.4));
+  heat *= 1. - .55 * smoothstep(.3, 1.1, p.y);
+  return heat * smoothstep(.12, .75, fire) * (vec3(1.5, .34, .03) + vec3(1.5, 1.25, .30) * heat * heat + vec3(.7, .9, .75) * pow(heat, 7.));
+}
 vec3 laneAt(vec2 u) {
   shares = vec3(share(u, closeAt), state.x * share(u, servedAt), state.y * share(u, stolenAt));
-  vec2 fromWok = (u - wok.xy + vec2(0, wok.z * .4)) * vec2(shape, 1) / wok.z;
-  float fire = smoothstep(1., .35, length(fromWok * vec2(3.1, 1.)));
-  vec3 sum = vec3(0), flames = vec3(0);
+  vec3 sum = vec3(0);
   for (int i = 0; i < ${lights}; i++) {
     if (light[i].x + light[i].y + light[i].z < .003) continue;
     float a = lit(u, i);
-    if (i == int(wok.w)) {
-      float up = clamp((wok.y - u.y) / wok.z, 0., 1.) * fire;
-      vec2 at = u + vec2((noise(vec2(u.x * 26., u.y * 34. + time * 7.)) - .5) * .034 / shape, (noise(vec2(u.x * 19. + 7., time * 5.)) - .5) * .05) * up;
-      float heat = lit(at, i) * light[i].r * fire;
-      float h = clamp(log(max(heat, 1.)) / 3.2, 0., 1.);
-      vec3 tongue = vec3(1.5 + 1.6 * h, .30 + 1.35 * pow(h, 1.4), .03 + .5 * h * h * h);
-      if (heat > 1.2) flames = tongue * min(1., light[i].r * 1.6);
-      else sum += light[i].rgb * min(a, .6);
-      continue;
-    }
     vec2 d = (u - pool[i].xy) * vec2(shape, 1);
     float round = exp(-dot(d, d) / (pool[i].z * pool[i].z));
     sum += light[i].rgb * a * mix(1., round, light[i].a);
   }
-  return sum * hueAt(u) + flames;
+  return sum * hueAt(u) + flames(u);
 }
 vec3 behindWords(vec3 c, float y) {
   c *= mix(.24, 1., smoothstep(.05, .27, y));
@@ -143,7 +146,7 @@ export const laneFragment = (lights: number) => `#version 300 es
 ${lane(lights)}
 uniform sampler2D near, far;
 uniform vec2 size;
-uniform vec4 steam[3];
+uniform vec4 steam[2];
 uniform vec3 ball;
 out vec4 colour;
 void main() {
@@ -156,7 +159,7 @@ void main() {
   close *= close * 5.;
   wide *= wide * 5.;
   c += close * .13 + wide * .16;
-  for (int i = 0; i < 3; i++) {
+  for (int i = 0; i < 2; i++) {
     float up = (steam[i].y - u.y) / steam[i].z;
     if (steam[i].w <= 0. || up <= 0. || up >= 1.) continue;
     float x = (u.x - steam[i].x) * shape - .012 * sin(up * 7. - time * 1.1 + float(i)) * up;
