@@ -4,7 +4,7 @@ Every picture is drawn in Python and written as SVG, so it stays sharp at every 
 
 | File | What it is |
 |---|---|
-| `pictures.py` | The drawings. `TOPICS`, `WORD_SETS` and `WAYS_IN` (the ways in to Phrases: Prices by ear and Words) name them by id. |
+| `pictures.py` | The drawings. `TOPICS`, `WORD_SETS` and `WAYS_IN` (the ways in to Phrases: Prices by ear, Answers by ear and Words) name them by id. |
 | `parts.py` | The colours that differ by theme, the four grounds and short names for SVG shapes. |
 | `check.py` | The rules a picture must keep. |
 | `sheet.py` | Writes `sheet.html`: every picture at the sizes of the app, light and dark. |
