@@ -1,0 +1,620 @@
+{
+  "id": "foods",
+  "automatedChecksPassed": true,
+  "spotCheck": null,
+  "isWhole": true,
+  "wordSet": {
+    "title": "Common foods",
+    "endsOn": "holy-basil-and-egg"
+  },
+  "phrases": [],
+  "prices": [],
+  "dishes": [],
+  "words": [
+    {
+      "id": "word-rice",
+      "status": "generated",
+      "meaning": "rice",
+      "lines": {
+        "male": {
+          "thai": "ข้าว",
+          "syllables": [
+            {
+              "soundSpelling": "kâao",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["rice"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/sound-spelling-intro/intro-rice-male-47c0a96884b1.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.4],
+              "ends": [0.9],
+              "length": 1.18
+            }
+          }
+        },
+        "female": {
+          "thai": "ข้าว",
+          "syllables": [
+            {
+              "soundSpelling": "kâao",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["rice"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/sound-spelling-intro/intro-rice-female-e5c9dd5504f6.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.16],
+              "ends": [0.76],
+              "length": 0.94
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "word-sticky-rice",
+      "status": "generated",
+      "meaning": "sticky rice",
+      "lines": {
+        "male": {
+          "thai": "ข้าวเหนียว",
+          "syllables": [
+            {
+              "soundSpelling": "kâao",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "nǐao",
+              "tone": "rising",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["rice", "sticky"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/foods/word-sticky-rice-male-6d82a61a3e7b.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.36, 0.66],
+              "ends": [0.66, 1.14],
+              "length": 1.41
+            }
+          }
+        },
+        "female": {
+          "thai": "ข้าวเหนียว",
+          "syllables": [
+            {
+              "soundSpelling": "kâao",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "nǐao",
+              "tone": "rising",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["rice", "sticky"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/foods/word-sticky-rice-female-3f9f289dc047.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.14, 0.44],
+              "ends": [0.44, 0.94],
+              "length": 1.15
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "word-noodles",
+      "status": "generated",
+      "meaning": "noodles",
+      "lines": {
+        "male": {
+          "thai": "ก๋วยเตี๋ยว",
+          "syllables": [
+            {
+              "soundSpelling": "gǔai",
+              "tone": "rising",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "dtǐao",
+              "tone": "rising",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["noodles"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/foods/word-noodles-male-2e62f2b99f82.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.52, 0.68],
+              "ends": [0.68, 1.22],
+              "length": 1.44
+            }
+          }
+        },
+        "female": {
+          "thai": "ก๋วยเตี๋ยว",
+          "syllables": [
+            {
+              "soundSpelling": "gǔai",
+              "tone": "rising",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "dtǐao",
+              "tone": "rising",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["noodles"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/foods/word-noodles-female-8dd677c59aad.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.08, 0.26],
+              "ends": [0.26, 0.88],
+              "length": 1.1
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "word-egg",
+      "status": "generated",
+      "meaning": "egg",
+      "lines": {
+        "male": {
+          "thai": "ไข่",
+          "syllables": [
+            {
+              "soundSpelling": "kài",
+              "tone": "low",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["egg"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/sound-spelling-intro/intro-egg-male-03e548324708.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.36],
+              "ends": [0.86],
+              "length": 1.07
+            }
+          }
+        },
+        "female": {
+          "thai": "ไข่",
+          "syllables": [
+            {
+              "soundSpelling": "kài",
+              "tone": "low",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["egg"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/sound-spelling-intro/intro-egg-female-a8de69fad976.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.1],
+              "ends": [0.66],
+              "length": 0.84
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "word-pork",
+      "status": "generated",
+      "meaning": "pork",
+      "lines": {
+        "male": {
+          "thai": "หมู",
+          "syllables": [
+            {
+              "soundSpelling": "mǔu",
+              "tone": "rising",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["pork"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/foods/word-pork-male-a99de5b52fbd.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.38],
+              "ends": [0.82],
+              "length": 1.1
+            }
+          }
+        },
+        "female": {
+          "thai": "หมู",
+          "syllables": [
+            {
+              "soundSpelling": "mǔu",
+              "tone": "rising",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["pork"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/foods/word-pork-female-14567383540e.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.28],
+              "ends": [0.84],
+              "length": 1.07
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "word-chicken",
+      "status": "generated",
+      "meaning": "chicken",
+      "lines": {
+        "male": {
+          "thai": "ไก่",
+          "syllables": [
+            {
+              "soundSpelling": "gài",
+              "tone": "low",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["chicken"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/sound-spelling-intro/intro-chicken-male-c37898839b23.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.38],
+              "ends": [0.76],
+              "length": 1.02
+            }
+          }
+        },
+        "female": {
+          "thai": "ไก่",
+          "syllables": [
+            {
+              "soundSpelling": "gài",
+              "tone": "low",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["chicken"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/sound-spelling-intro/intro-chicken-female-7804f8a44e96.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.08],
+              "ends": [0.5],
+              "length": 0.68
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "word-beef",
+      "status": "generated",
+      "meaning": "beef",
+      "lines": {
+        "male": {
+          "thai": "เนื้อ",
+          "syllables": [
+            {
+              "soundSpelling": "nʉ́a",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["beef"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/foods/word-beef-male-4720a6ccdeeb.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.34],
+              "ends": [0.9],
+              "length": 1.18
+            }
+          }
+        },
+        "female": {
+          "thai": "เนื้อ",
+          "syllables": [
+            {
+              "soundSpelling": "nʉ́a",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["beef"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/foods/word-beef-female-b50b14c12850.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.18],
+              "ends": [0.66],
+              "length": 0.86
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "word-fish",
+      "status": "generated",
+      "meaning": "fish",
+      "lines": {
+        "male": {
+          "thai": "ปลา",
+          "syllables": [
+            {
+              "soundSpelling": "bplaa",
+              "tone": "mid",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["fish"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/foods/word-fish-male-0a6a0abf647d.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.46],
+              "ends": [0.92],
+              "length": 1.2
+            }
+          }
+        },
+        "female": {
+          "thai": "ปลา",
+          "syllables": [
+            {
+              "soundSpelling": "bplaa",
+              "tone": "mid",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["fish"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/foods/word-fish-female-31bb4f5b2999.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.1],
+              "ends": [0.58],
+              "length": 0.86
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "word-shrimp",
+      "status": "generated",
+      "meaning": "shrimp",
+      "lines": {
+        "male": {
+          "thai": "กุ้ง",
+          "syllables": [
+            {
+              "soundSpelling": "gûng",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["shrimp"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/foods/word-shrimp-male-3d546effdbb8.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.4],
+              "ends": [0.78],
+              "length": 1.02
+            }
+          }
+        },
+        "female": {
+          "thai": "กุ้ง",
+          "syllables": [
+            {
+              "soundSpelling": "gûng",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["shrimp"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/foods/word-shrimp-female-ca9b0168987d.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.1],
+              "ends": [0.5],
+              "length": 0.76
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "word-vegetables",
+      "status": "generated",
+      "meaning": "vegetables",
+      "lines": {
+        "male": {
+          "thai": "ผัก",
+          "syllables": [
+            {
+              "soundSpelling": "pàk",
+              "tone": "low",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["vegetables"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/foods/word-vegetables-male-f5abfc9573ec.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.5],
+              "ends": [0.9],
+              "length": 1.07
+            }
+          }
+        },
+        "female": {
+          "thai": "ผัก",
+          "syllables": [
+            {
+              "soundSpelling": "pàk",
+              "tone": "low",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["vegetables"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/foods/word-vegetables-female-fe145ade1bda.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.18],
+              "ends": [0.62],
+              "length": 0.78
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "word-curry",
+      "status": "generated",
+      "meaning": "curry",
+      "lines": {
+        "male": {
+          "thai": "แกง",
+          "syllables": [
+            {
+              "soundSpelling": "gɛɛng",
+              "tone": "mid",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["curry"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/foods/word-curry-male-fdd80eb108d0.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.42],
+              "ends": [0.94],
+              "length": 1.15
+            }
+          }
+        },
+        "female": {
+          "thai": "แกง",
+          "syllables": [
+            {
+              "soundSpelling": "gɛɛng",
+              "tone": "mid",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["curry"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/foods/word-curry-female-80eb6ac2803c.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.08],
+              "ends": [0.66],
+              "length": 0.84
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "word-bread",
+      "status": "generated",
+      "meaning": "bread",
+      "lines": {
+        "male": {
+          "thai": "ขนมปัง",
+          "syllables": [
+            {
+              "soundSpelling": "kà",
+              "tone": "low",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "nǒm",
+              "tone": "rising",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "bpang",
+              "tone": "mid",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["bread"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/foods/word-bread-male-6832560df172.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.38, 0.54, 0.94],
+              "ends": [0.48, 0.92, 1.26],
+              "length": 1.44
+            }
+          }
+        },
+        "female": {
+          "thai": "ขนมปัง",
+          "syllables": [
+            {
+              "soundSpelling": "kà",
+              "tone": "low",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "nǒm",
+              "tone": "rising",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "bpang",
+              "tone": "mid",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["bread"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/foods/word-bread-female-ad2b0435bda1.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.14, 0.22, 0.7],
+              "ends": [0.22, 0.68, 1.08],
+              "length": 1.23
+            }
+          }
+        }
+      }
+    }
+  ],
+  "buildUps": []
+}

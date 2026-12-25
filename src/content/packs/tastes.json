@@ -1,0 +1,403 @@
+{
+  "id": "tastes",
+  "automatedChecksPassed": true,
+  "spotCheck": null,
+  "isWhole": true,
+  "wordSet": {
+    "title": "Tastes",
+    "note": "Delicious is always praise. To the cook, some of the others can sound like a complaint.",
+    "endsOn": "too-spicy"
+  },
+  "phrases": [],
+  "prices": [],
+  "dishes": [],
+  "words": [
+    {
+      "id": "word-spicy",
+      "status": "generated",
+      "meaning": "spicy",
+      "lines": {
+        "male": {
+          "thai": "เผ็ด",
+          "syllables": [
+            {
+              "soundSpelling": "pèt",
+              "tone": "low",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["spicy"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/tastes/word-spicy-male-9eb1033aa694.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.48],
+              "ends": [0.92],
+              "length": 1.1
+            }
+          }
+        },
+        "female": {
+          "thai": "เผ็ด",
+          "syllables": [
+            {
+              "soundSpelling": "pèt",
+              "tone": "low",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["spicy"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/tastes/word-spicy-female-b99301cedc36.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.08],
+              "ends": [0.62],
+              "length": 0.81
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "word-sweet",
+      "status": "generated",
+      "meaning": "sweet",
+      "lines": {
+        "male": {
+          "thai": "หวาน",
+          "syllables": [
+            {
+              "soundSpelling": "wǎan",
+              "tone": "rising",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["sweet"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/tastes/word-sweet-male-a71aeed0d337.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.44],
+              "ends": [0.96],
+              "length": 1.23
+            }
+          }
+        },
+        "female": {
+          "thai": "หวาน",
+          "syllables": [
+            {
+              "soundSpelling": "wǎan",
+              "tone": "rising",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["sweet"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/tastes/word-sweet-female-dacd81e73f34.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.22],
+              "ends": [0.76],
+              "length": 0.97
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "word-sour",
+      "status": "generated",
+      "meaning": "sour",
+      "lines": {
+        "male": {
+          "thai": "เปรี้ยว",
+          "syllables": [
+            {
+              "soundSpelling": "bprîao",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["sour"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/tastes/word-sour-male-55586de92bb6.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.34],
+              "ends": [0.82],
+              "length": 1.04
+            }
+          }
+        },
+        "female": {
+          "thai": "เปรี้ยว",
+          "syllables": [
+            {
+              "soundSpelling": "bprîao",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["sour"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/tastes/word-sour-female-7b4e233d3870.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.08],
+              "ends": [0.58],
+              "length": 0.73
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "word-salty",
+      "status": "generated",
+      "meaning": "salty",
+      "lines": {
+        "male": {
+          "thai": "เค็ม",
+          "syllables": [
+            {
+              "soundSpelling": "kem",
+              "tone": "mid",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["salty"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/tastes/word-salty-male-59f6b3713a67.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.38],
+              "ends": [0.86],
+              "length": 1.15
+            }
+          }
+        },
+        "female": {
+          "thai": "เค็ม",
+          "syllables": [
+            {
+              "soundSpelling": "kem",
+              "tone": "mid",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["salty"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/tastes/word-salty-female-39f6bceccb01.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.1],
+              "ends": [0.62],
+              "length": 0.81
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "word-bitter",
+      "status": "generated",
+      "meaning": "bitter",
+      "lines": {
+        "male": {
+          "thai": "ขม",
+          "syllables": [
+            {
+              "soundSpelling": "kǒm",
+              "tone": "rising",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["bitter"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/tastes/word-bitter-male-c428fdae7ae7.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.42],
+              "ends": [0.82],
+              "length": 1.1
+            }
+          }
+        },
+        "female": {
+          "thai": "ขม",
+          "syllables": [
+            {
+              "soundSpelling": "kǒm",
+              "tone": "rising",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["bitter"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/tastes/word-bitter-female-2c1617dc9d73.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.44],
+              "ends": [0.9],
+              "length": 1.1
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "word-bland",
+      "status": "generated",
+      "meaning": "bland",
+      "lines": {
+        "male": {
+          "thai": "จืด",
+          "syllables": [
+            {
+              "soundSpelling": "jʉ̀ʉt",
+              "tone": "low",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["bland"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/tastes/word-bland-male-cd784bf6d898.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.52],
+              "ends": [1.06],
+              "length": 1.23
+            }
+          }
+        },
+        "female": {
+          "thai": "จืด",
+          "syllables": [
+            {
+              "soundSpelling": "jʉ̀ʉt",
+              "tone": "low",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["bland"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/tastes/word-bland-female-1c8a30a4f9aa.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.12],
+              "ends": [0.74],
+              "length": 0.89
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "word-oily",
+      "status": "generated",
+      "meaning": "oily, rich",
+      "lines": {
+        "male": {
+          "thai": "มัน",
+          "syllables": [
+            {
+              "soundSpelling": "man",
+              "tone": "mid",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["oily, rich"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/tastes/word-oily-male-f0d74426d427.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.5],
+              "ends": [0.84],
+              "length": 1.15
+            }
+          }
+        },
+        "female": {
+          "thai": "มัน",
+          "syllables": [
+            {
+              "soundSpelling": "man",
+              "tone": "mid",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["oily, rich"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/tastes/word-oily-female-a3a6edb80ac4.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.4],
+              "ends": [0.8],
+              "length": 1.02
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "word-tasty",
+      "status": "generated",
+      "meaning": "delicious",
+      "lines": {
+        "male": {
+          "thai": "อร่อย",
+          "syllables": [
+            {
+              "soundSpelling": "à",
+              "tone": "low",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "rɔ̀i",
+              "tone": "low",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["delicious"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/tastes/word-tasty-male-a1bd27a2c1ac.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.36, 0.46],
+              "ends": [0.44, 0.86],
+              "length": 1.1
+            }
+          }
+        },
+        "female": {
+          "thai": "อร่อย",
+          "syllables": [
+            {
+              "soundSpelling": "à",
+              "tone": "low",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "rɔ̀i",
+              "tone": "low",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["delicious"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/tastes/word-tasty-female-59c0c9ccba26.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.12, 0.2],
+              "ends": [0.2, 0.68],
+              "length": 0.89
+            }
+          }
+        }
+      }
+    }
+  ],
+  "buildUps": []
+}

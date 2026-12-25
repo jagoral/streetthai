@@ -1,0 +1,745 @@
+{
+  "id": "family",
+  "automatedChecksPassed": true,
+  "spotCheck": null,
+  "isWhole": true,
+  "wordSet": {
+    "title": "Family",
+    "note": "Bpâa and lung also address people older than your parents. If you are not sure, say pîi.",
+    "endsOn": "younger-brother"
+  },
+  "phrases": [],
+  "prices": [],
+  "dishes": [],
+  "words": [
+    {
+      "id": "word-mother",
+      "status": "generated",
+      "meaning": "mother",
+      "lines": {
+        "male": {
+          "thai": "แม่",
+          "syllables": [
+            {
+              "soundSpelling": "mɛ̂ɛ",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["mother"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/family/word-mother-male-fd829881a00f.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.48],
+              "ends": [0.92],
+              "length": 1.15
+            }
+          }
+        },
+        "female": {
+          "thai": "แม่",
+          "syllables": [
+            {
+              "soundSpelling": "mɛ̂ɛ",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["mother"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/family/word-mother-female-acd030ea355f.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.46],
+              "ends": [1.08],
+              "length": 1.25
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "word-father",
+      "status": "generated",
+      "meaning": "father",
+      "lines": {
+        "male": {
+          "thai": "พ่อ",
+          "syllables": [
+            {
+              "soundSpelling": "pɔ̂ɔ",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["father"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/family/word-father-male-92b0b5751cda.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.38],
+              "ends": [0.84],
+              "length": 1.1
+            }
+          }
+        },
+        "female": {
+          "thai": "พ่อ",
+          "syllables": [
+            {
+              "soundSpelling": "pɔ̂ɔ",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["father"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/family/word-father-female-4330834e09ad.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.12],
+              "ends": [0.68],
+              "length": 0.86
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "word-older-brother",
+      "status": "generated",
+      "meaning": "older brother",
+      "lines": {
+        "male": {
+          "thai": "พี่ชาย",
+          "syllables": [
+            {
+              "soundSpelling": "pîi",
+              "tone": "falling",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "chaai",
+              "tone": "mid",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["older brother"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/family/word-older-brother-male-50c5ed02218a.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.44, 0.72],
+              "ends": [0.72, 1.1],
+              "length": 1.38
+            }
+          }
+        },
+        "female": {
+          "thai": "พี่ชาย",
+          "syllables": [
+            {
+              "soundSpelling": "pîi",
+              "tone": "falling",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "chaai",
+              "tone": "mid",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["older brother"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/family/word-older-brother-female-c35dc1ca0973.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.12, 0.4],
+              "ends": [0.4, 0.86],
+              "length": 1.07
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "word-older-sister",
+      "status": "generated",
+      "meaning": "older sister",
+      "lines": {
+        "male": {
+          "thai": "พี่สาว",
+          "syllables": [
+            {
+              "soundSpelling": "pîi",
+              "tone": "falling",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "sǎao",
+              "tone": "rising",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["older sister"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/family/word-older-sister-male-20a2fb93a7dd.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.44, 0.74],
+              "ends": [0.74, 1.12],
+              "length": 1.36
+            }
+          }
+        },
+        "female": {
+          "thai": "พี่สาว",
+          "syllables": [
+            {
+              "soundSpelling": "pîi",
+              "tone": "falling",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "sǎao",
+              "tone": "rising",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["older sister"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/family/word-older-sister-female-dd5bf4f7ab72.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.12, 0.4],
+              "ends": [0.4, 0.84],
+              "length": 0.99
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "word-younger-brother",
+      "status": "generated",
+      "meaning": "younger brother",
+      "lines": {
+        "male": {
+          "thai": "น้องชาย",
+          "syllables": [
+            {
+              "soundSpelling": "nɔ́ɔng",
+              "tone": "high",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "chaai",
+              "tone": "mid",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["younger brother"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/family/word-younger-brother-male-6f8a31edd1a4.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.42, 0.76],
+              "ends": [0.74, 1.14],
+              "length": 1.33
+            }
+          }
+        },
+        "female": {
+          "thai": "น้องชาย",
+          "syllables": [
+            {
+              "soundSpelling": "nɔ́ɔng",
+              "tone": "high",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "chaai",
+              "tone": "mid",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["younger brother"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/family/word-younger-brother-female-627c1264e067.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.16, 0.5],
+              "ends": [0.5, 1],
+              "length": 1.2
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "word-younger-sister",
+      "status": "generated",
+      "meaning": "younger sister",
+      "lines": {
+        "male": {
+          "thai": "น้องสาว",
+          "syllables": [
+            {
+              "soundSpelling": "nɔ́ɔng",
+              "tone": "high",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "sǎao",
+              "tone": "rising",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["younger sister"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/family/word-younger-sister-male-2903c3aafee0.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.42, 0.78],
+              "ends": [0.78, 1.18],
+              "length": 1.44
+            }
+          }
+        },
+        "female": {
+          "thai": "น้องสาว",
+          "syllables": [
+            {
+              "soundSpelling": "nɔ́ɔng",
+              "tone": "high",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "sǎao",
+              "tone": "rising",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["younger sister"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/family/word-younger-sister-female-97556eb12b4f.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.18, 0.52],
+              "ends": [0.52, 0.98],
+              "length": 1.12
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "word-husband",
+      "status": "generated",
+      "meaning": "husband",
+      "lines": {
+        "male": {
+          "thai": "สามี",
+          "syllables": [
+            {
+              "soundSpelling": "sǎa",
+              "tone": "rising",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "mii",
+              "tone": "mid",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["husband"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/family/word-husband-male-f7dd57f2809b.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.44, 0.74],
+              "ends": [0.66, 1.04],
+              "length": 1.28
+            }
+          }
+        },
+        "female": {
+          "thai": "สามี",
+          "syllables": [
+            {
+              "soundSpelling": "sǎa",
+              "tone": "rising",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "mii",
+              "tone": "mid",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["husband"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/family/word-husband-female-dd2ad03454d7.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.22, 0.58],
+              "ends": [0.5, 1.02],
+              "length": 1.25
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "word-wife",
+      "status": "generated",
+      "meaning": "wife",
+      "lines": {
+        "male": {
+          "thai": "ภรรยา",
+          "syllables": [
+            {
+              "soundSpelling": "pan",
+              "tone": "mid",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "rá",
+              "tone": "high",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "yaa",
+              "tone": "mid",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["wife"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/family/word-wife-male-3353cdaba3af.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.34, 0.62, 0.7],
+              "ends": [0.62, 0.64, 0.94],
+              "length": 1.23
+            }
+          }
+        },
+        "female": {
+          "thai": "ภรรยา",
+          "syllables": [
+            {
+              "soundSpelling": "pan",
+              "tone": "mid",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "rá",
+              "tone": "high",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "yaa",
+              "tone": "mid",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["wife"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/family/word-wife-female-8489fb8a18b3.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.12, 0.28, 0.54],
+              "ends": [0.28, 0.46, 0.96],
+              "length": 1.2
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "word-partner",
+      "status": "generated",
+      "meaning": "partner",
+      "lines": {
+        "male": {
+          "thai": "แฟน",
+          "syllables": [
+            {
+              "soundSpelling": "fɛɛn",
+              "tone": "mid",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["partner"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/family/word-partner-male-664e0884f586.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.38],
+              "ends": [0.92],
+              "length": 1.15
+            }
+          }
+        },
+        "female": {
+          "thai": "แฟน",
+          "syllables": [
+            {
+              "soundSpelling": "fɛɛn",
+              "tone": "mid",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["partner"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/family/word-partner-female-388462994c47.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.22],
+              "ends": [0.88],
+              "length": 0.99
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "word-child",
+      "status": "generated",
+      "meaning": "child (son or daughter)",
+      "lines": {
+        "male": {
+          "thai": "ลูก",
+          "syllables": [
+            {
+              "soundSpelling": "lûuk",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["child"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/family/word-child-male-d3cbab0d3fef.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.48],
+              "ends": [0.98],
+              "length": 1.15
+            }
+          }
+        },
+        "female": {
+          "thai": "ลูก",
+          "syllables": [
+            {
+              "soundSpelling": "lûuk",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["child"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/family/word-child-female-871230c66c97.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.22],
+              "ends": [0.82],
+              "length": 0.91
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "word-aunt",
+      "status": "generated",
+      "meaning": "aunt (older than your parent)",
+      "lines": {
+        "male": {
+          "thai": "ป้า",
+          "syllables": [
+            {
+              "soundSpelling": "bpâa",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["aunt"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/family/word-aunt-male-a37bfeeb0bec.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.46],
+              "ends": [0.86],
+              "length": 1.12
+            }
+          }
+        },
+        "female": {
+          "thai": "ป้า",
+          "syllables": [
+            {
+              "soundSpelling": "bpâa",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["aunt"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/family/word-aunt-female-9642f831f55b.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.1],
+              "ends": [0.62],
+              "length": 0.86
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "word-uncle",
+      "status": "generated",
+      "meaning": "uncle (older than your parent)",
+      "lines": {
+        "male": {
+          "thai": "ลุง",
+          "syllables": [
+            {
+              "soundSpelling": "lung",
+              "tone": "mid",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["uncle"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/family/word-uncle-male-14b6854ea535.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.44],
+              "ends": [0.8],
+              "length": 0.99
+            }
+          }
+        },
+        "female": {
+          "thai": "ลุง",
+          "syllables": [
+            {
+              "soundSpelling": "lung",
+              "tone": "mid",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["uncle"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/family/word-uncle-female-a6e1ba49a571.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.3],
+              "ends": [0.72],
+              "length": 0.94
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "word-mothers-mother",
+      "status": "generated",
+      "meaning": "grandmother (mother's side)",
+      "lines": {
+        "male": {
+          "thai": "ยาย",
+          "syllables": [
+            {
+              "soundSpelling": "yaai",
+              "tone": "mid",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["mother's mother"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/family/word-mothers-mother-male-d1f4512ad19f.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.5],
+              "ends": [0.96],
+              "length": 1.2
+            }
+          }
+        },
+        "female": {
+          "thai": "ยาย",
+          "syllables": [
+            {
+              "soundSpelling": "yaai",
+              "tone": "mid",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["mother's mother"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/family/word-mothers-mother-female-bd58458a8926.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.24],
+              "ends": [0.76],
+              "length": 1.02
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "word-mothers-father",
+      "status": "generated",
+      "meaning": "grandfather (mother's side)",
+      "lines": {
+        "male": {
+          "thai": "ตา",
+          "syllables": [
+            {
+              "soundSpelling": "dtaa",
+              "tone": "mid",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["mother's father"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/family/word-mothers-father-male-45d3588abc56.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.44],
+              "ends": [0.78],
+              "length": 1.1
+            }
+          }
+        },
+        "female": {
+          "thai": "ตา",
+          "syllables": [
+            {
+              "soundSpelling": "dtaa",
+              "tone": "mid",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["mother's father"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/family/word-mothers-father-female-3d9474c8b12b.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.1],
+              "ends": [0.62],
+              "length": 0.94
+            }
+          }
+        }
+      }
+    }
+  ],
+  "buildUps": []
+}

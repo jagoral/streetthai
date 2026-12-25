@@ -3,6 +3,14 @@
     "characters": 1975,
     "credits": 947
   },
+  "coffee 2026-12-25T09:45:03.932Z": {
+    "characters": 480,
+    "credits": 252
+  },
+  "colours-clothes 2026-12-25T09:53:16.618Z": {
+    "characters": 1473,
+    "credits": 695
+  },
   "counting-words 2026-12-25T09:39:25.056Z": {
     "characters": 507,
     "credits": 253
@@ -14,6 +22,14 @@
   "countries 2026-12-25T09:38:27.148Z": {
     "characters": 631,
     "credits": 314
+  },
+  "days 2026-12-25T09:46:57.873Z": {
+    "characters": 884,
+    "credits": 440
+  },
+  "days 2026-12-25T09:50:46.453Z": {
+    "characters": 168,
+    "credits": 72
   },
   "errands 2026-12-25T09:27:22.011Z": {
     "characters": 1859,
@@ -27,9 +43,25 @@
     "characters": 61,
     "credits": 36
   },
+  "family 2026-12-25T09:44:38.296Z": {
+    "characters": 734,
+    "credits": 379
+  },
+  "family 2026-12-25T09:49:54.074Z": {
+    "characters": 19,
+    "credits": 12
+  },
   "first-days 2026-12-25T07:57:11.453Z": {
     "characters": 811,
     "credits": 397
+  },
+  "foods 2026-12-25T09:45:20.687Z": {
+    "characters": 508,
+    "credits": 262
+  },
+  "foods 2026-12-25T09:50:05.355Z": {
+    "characters": 22,
+    "credits": 13
   },
   "free-time 2026-12-25T09:28:16.814Z": {
     "characters": 2100,
@@ -38,6 +70,14 @@
   "fruit 2026-12-25T08:38:18.309Z": {
     "characters": 1573,
     "credits": 754
+  },
+  "fruits 2026-12-25T09:46:21.873Z": {
+    "characters": 540,
+    "credits": 282
+  },
+  "fruits 2026-12-25T09:50:39.588Z": {
+    "characters": 23,
+    "credits": 12
   },
   "getting-around 2026-12-25T08:29:31.483Z": {
     "characters": 2719,
@@ -58,6 +98,18 @@
   "hotel 2026-12-25T09:07:37.583Z": {
     "characters": 1684,
     "credits": 794
+  },
+  "hotel 2026-12-25T09:53:01.576Z": {
+    "characters": 382,
+    "credits": 178
+  },
+  "in-your-room 2026-12-25T09:48:04.858Z": {
+    "characters": 680,
+    "credits": 344
+  },
+  "in-your-room 2026-12-25T09:51:30.802Z": {
+    "characters": 44,
+    "credits": 24
   },
   "introducing-yourself 2026-12-25T07:44:46.338Z": {
     "characters": 2363,
@@ -91,6 +143,14 @@
     "characters": 23,
     "credits": 12
   },
+  "on-the-table 2026-12-25T09:46:04.495Z": {
+    "characters": 497,
+    "credits": 245
+  },
+  "on-the-table 2026-12-25T09:50:27.603Z": {
+    "characters": 23,
+    "credits": 13
+  },
   "opinions 2026-12-25T09:26:06.954Z": {
     "characters": 1975,
     "credits": 966
@@ -102,6 +162,22 @@
   "out-and-about 2026-12-25T08:33:55.388Z": {
     "characters": 2490,
     "credits": 1185
+  },
+  "places-in-town 2026-12-25T09:47:24.280Z": {
+    "characters": 616,
+    "credits": 318
+  },
+  "places-in-town 2026-12-25T09:51:03.206Z": {
+    "characters": 22,
+    "credits": 12
+  },
+  "places-in-town 2026-12-25T09:52:08.519Z": {
+    "characters": 57,
+    "credits": 27
+  },
+  "places-in-town 2026-12-25T09:52:46.293Z": {
+    "characters": 42,
+    "credits": 20
   },
   "plans 2026-12-25T08:37:09.937Z": {
     "characters": 2385,
@@ -147,6 +223,10 @@
     "characters": 440,
     "credits": 236
   },
+  "speaking-and-thinking 2026-12-25T09:48:27.449Z": {
+    "characters": 472,
+    "credits": 252
+  },
   "special-days 2026-12-25T09:30:53.672Z": {
     "characters": 1519,
     "credits": 726
@@ -159,9 +239,29 @@
     "characters": 192,
     "credits": 98
   },
+  "tastes 2026-12-25T09:45:39.939Z": {
+    "characters": 521,
+    "credits": 256
+  },
+  "tastes 2026-12-25T09:50:15.186Z": {
+    "characters": 80,
+    "credits": 37
+  },
+  "tastes 2026-12-25T09:51:59.342Z": {
+    "characters": 28,
+    "credits": 15
+  },
+  "times 2026-12-25T09:46:41.640Z": {
+    "characters": 496,
+    "credits": 250
+  },
   "transport 2026-12-25T09:06:48.228Z": {
     "characters": 1785,
     "credits": 857
+  },
+  "transport 2026-12-25T09:52:54.566Z": {
+    "characters": 67,
+    "credits": 35
   },
   "visiting 2026-12-25T09:30:09.153Z": {
     "characters": 1874,
@@ -174,5 +274,17 @@
   "when-and-how-often 2026-12-25T09:41:32.269Z": {
     "characters": 42,
     "credits": 22
+  },
+  "where-things-are 2026-12-25T09:47:42.689Z": {
+    "characters": 652,
+    "credits": 331
+  },
+  "where-things-are 2026-12-25T09:51:10.239Z": {
+    "characters": 63,
+    "credits": 30
+  },
+  "places-in-town 2026-12-25T09:54:19.194Z": {
+    "characters": 22,
+    "credits": 12
   }
 }

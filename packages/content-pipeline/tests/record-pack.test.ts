@@ -323,6 +323,7 @@ describe("saysTheSame", () => {
     expect(saysTheSame("เปิดแอร์ ได้ไหมคะ", "เปิดแอร์ได้มั้ยคะ?")).toBe(true);
     expect(saysTheSame("ชนแก้วครับ", "ชลแก้วครับ")).toBe(true);
     expect(saysTheSame("คำว่า เก้า", "คำว่าก้าว")).toBe(true);
+    expect(saysTheSame("ส้อม", "ซ่อม")).toBe(true);
   });
 
   test("tells particles, tone marks and missing words apart", () => {

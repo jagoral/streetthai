@@ -1,0 +1,760 @@
+{
+  "id": "places-in-town",
+  "automatedChecksPassed": true,
+  "spotCheck": null,
+  "isWhole": true,
+  "wordSet": {
+    "title": "Places in town",
+    "endsOn": "where-bus-stop"
+  },
+  "phrases": [],
+  "prices": [],
+  "dishes": [],
+  "words": [
+    {
+      "id": "word-market",
+      "status": "generated",
+      "meaning": "market",
+      "lines": {
+        "male": {
+          "thai": "ตลาด",
+          "syllables": [
+            {
+              "soundSpelling": "dtà",
+              "tone": "low",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "làat",
+              "tone": "low",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["market"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/places-in-town/word-market-male-ec465e7fc863.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.4, 0.58],
+              "ends": [0.46, 0.94],
+              "length": 1.1
+            }
+          }
+        },
+        "female": {
+          "thai": "ตลาด",
+          "syllables": [
+            {
+              "soundSpelling": "dtà",
+              "tone": "low",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "làat",
+              "tone": "low",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["market"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/places-in-town/word-market-female-80252280b214.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.08, 0.32],
+              "ends": [0.12, 0.7],
+              "length": 0.76
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "word-temple",
+      "status": "generated",
+      "meaning": "temple",
+      "lines": {
+        "male": {
+          "thai": "วัด",
+          "syllables": [
+            {
+              "soundSpelling": "wát",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["temple"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/places-in-town/word-temple-male-79454064b818.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.54],
+              "ends": [0.9],
+              "length": 1.15
+            }
+          }
+        },
+        "female": {
+          "thai": "วัด",
+          "syllables": [
+            {
+              "soundSpelling": "wát",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["temple"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/places-in-town/word-temple-female-67ac384f3d90.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.26],
+              "ends": [0.68],
+              "length": 0.86
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "word-restaurant",
+      "status": "generated",
+      "meaning": "restaurant",
+      "lines": {
+        "male": {
+          "thai": "ร้านอาหาร",
+          "syllables": [
+            {
+              "soundSpelling": "ráan",
+              "tone": "high",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "aa",
+              "tone": "mid",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "hǎan",
+              "tone": "rising",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["shop", "food"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/places-in-town/word-restaurant-male-5d3d3ab590f7.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.5, 0.78, 0.94],
+              "ends": [0.78, 0.92, 1.34],
+              "length": 1.54
+            }
+          }
+        },
+        "female": {
+          "thai": "ร้านอาหาร",
+          "syllables": [
+            {
+              "soundSpelling": "ráan",
+              "tone": "high",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "aa",
+              "tone": "mid",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "hǎan",
+              "tone": "rising",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["shop", "food"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/places-in-town/word-restaurant-female-3f216388f0dd.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.22, 0.52, 0.7],
+              "ends": [0.52, 0.68, 1.14],
+              "length": 1.31
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "word-shop",
+      "status": "generated",
+      "meaning": "shop",
+      "lines": {
+        "male": {
+          "thai": "ร้าน",
+          "syllables": [
+            {
+              "soundSpelling": "ráan",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["shop"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/places-in-town/word-shop-male-69b026ec2403.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.42],
+              "ends": [0.88],
+              "length": 1.12
+            }
+          }
+        },
+        "female": {
+          "thai": "ร้าน",
+          "syllables": [
+            {
+              "soundSpelling": "ráan",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["shop"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/places-in-town/word-shop-female-6c8c58e35fbe.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.24],
+              "ends": [0.72],
+              "length": 0.94
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "word-bank",
+      "status": "generated",
+      "meaning": "bank",
+      "lines": {
+        "male": {
+          "thai": "ธนาคาร",
+          "syllables": [
+            {
+              "soundSpelling": "tá",
+              "tone": "high",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "naa",
+              "tone": "mid",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "kaan",
+              "tone": "mid",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["bank"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/places-in-town/word-bank-male-3138b5854919.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.42, 0.52, 0.76],
+              "ends": [0.5, 0.74, 1.26],
+              "length": 1.44
+            }
+          }
+        },
+        "female": {
+          "thai": "ธนาคาร",
+          "syllables": [
+            {
+              "soundSpelling": "tá",
+              "tone": "high",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "naa",
+              "tone": "mid",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "kaan",
+              "tone": "mid",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["bank"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/places-in-town/word-bank-female-fa32203f98fe.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.1, 0.26, 0.48],
+              "ends": [0.22, 0.46, 1],
+              "length": 1.15
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "word-post-office",
+      "status": "generated",
+      "meaning": "post office",
+      "lines": {
+        "male": {
+          "thai": "ไปรษณีย์",
+          "syllables": [
+            {
+              "soundSpelling": "bprai",
+              "tone": "mid",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "sà",
+              "tone": "low",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "nii",
+              "tone": "mid",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["post office"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/places-in-town/word-post-office-male-f5280a65fee4.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.36, 0.66, 0.82],
+              "ends": [0.66, 0.76, 1.16],
+              "length": 1.36
+            }
+          }
+        },
+        "female": {
+          "thai": "ไปรษณีย์",
+          "syllables": [
+            {
+              "soundSpelling": "bprai",
+              "tone": "mid",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "sà",
+              "tone": "low",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "nii",
+              "tone": "mid",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["post office"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/places-in-town/word-post-office-female-4f6a6399cff1.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.06, 0.4, 0.5],
+              "ends": [0.4, 0.5, 0.98],
+              "length": 1.23
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "word-school",
+      "status": "generated",
+      "meaning": "school",
+      "lines": {
+        "male": {
+          "thai": "โรงเรียน",
+          "syllables": [
+            {
+              "soundSpelling": "roong",
+              "tone": "mid",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "rian",
+              "tone": "mid",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["school"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/places-in-town/word-school-male-2ee1afa6631d.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.46, 0.76],
+              "ends": [0.76, 1.24],
+              "length": 1.41
+            }
+          }
+        },
+        "female": {
+          "thai": "โรงเรียน",
+          "syllables": [
+            {
+              "soundSpelling": "roong",
+              "tone": "mid",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "rian",
+              "tone": "mid",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["school"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/places-in-town/word-school-female-9b83116a768a.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.14, 0.48],
+              "ends": [0.46, 1],
+              "length": 1.2
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "word-hotel",
+      "status": "generated",
+      "meaning": "hotel",
+      "lines": {
+        "male": {
+          "thai": "โรงแรม",
+          "syllables": [
+            {
+              "soundSpelling": "roong",
+              "tone": "mid",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "rɛɛm",
+              "tone": "mid",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["hotel"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/places-in-town/word-hotel-male-6594a71e7a47.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.46, 0.76],
+              "ends": [0.74, 1.2],
+              "length": 1.41
+            }
+          }
+        },
+        "female": {
+          "thai": "โรงแรม",
+          "syllables": [
+            {
+              "soundSpelling": "roong",
+              "tone": "mid",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "rɛɛm",
+              "tone": "mid",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["hotel"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/places-in-town/word-hotel-female-036d8e1c970f.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.12, 0.44],
+              "ends": [0.42, 0.98],
+              "length": 1.12
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "word-airport",
+      "status": "generated",
+      "meaning": "airport",
+      "lines": {
+        "male": {
+          "thai": "สนามบิน",
+          "syllables": [
+            {
+              "soundSpelling": "sà",
+              "tone": "low",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "nǎam",
+              "tone": "rising",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "bin",
+              "tone": "mid",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["airport"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/places-in-town/word-airport-male-bcbcb6109da8.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.44, 0.58, 0.96],
+              "ends": [0.52, 0.96, 1.26],
+              "length": 1.44
+            }
+          }
+        },
+        "female": {
+          "thai": "สนามบิน",
+          "syllables": [
+            {
+              "soundSpelling": "sà",
+              "tone": "low",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "nǎam",
+              "tone": "rising",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "bin",
+              "tone": "mid",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["airport"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/places-in-town/word-airport-female-c515a348ce92.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.24, 0.36, 0.76],
+              "ends": [0.32, 0.76, 1.1],
+              "length": 1.33
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "word-train-station",
+      "status": "generated",
+      "meaning": "train station",
+      "lines": {
+        "male": {
+          "thai": "สถานีรถไฟ",
+          "syllables": [
+            {
+              "soundSpelling": "sà",
+              "tone": "low",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "tǎa",
+              "tone": "rising",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "nii",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "rót",
+              "tone": "high",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "fai",
+              "tone": "mid",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["station", "train"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/places-in-town/word-train-station-male-cc3bcfb21a69.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.42, 0.52, 0.84, 1.12, 1.34],
+              "ends": [0.52, 0.82, 1.04, 1.34, 1.68],
+              "length": 1.91
+            }
+          }
+        },
+        "female": {
+          "thai": "สถานีรถไฟ",
+          "syllables": [
+            {
+              "soundSpelling": "sà",
+              "tone": "low",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "tǎa",
+              "tone": "rising",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "nii",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "rót",
+              "tone": "high",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "fai",
+              "tone": "mid",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["station", "train"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/places-in-town/word-train-station-female-0c0c3fe7c7e3.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.18, 0.32, 0.64, 0.9, 1.16],
+              "ends": [0.28, 0.6, 0.84, 1.16, 1.58],
+              "length": 1.78
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "word-bus-stop",
+      "status": "generated",
+      "meaning": "bus stop",
+      "lines": {
+        "male": {
+          "thai": "ป้ายรถเมล์",
+          "syllables": [
+            {
+              "soundSpelling": "bpâai",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "rót",
+              "tone": "high",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "mee",
+              "tone": "mid",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["stop", "bus"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/places-in-town/word-bus-stop-male-04775e0d7fce.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.36, 0.64, 0.86],
+              "ends": [0.64, 0.86, 1.18],
+              "length": 1.44
+            }
+          }
+        },
+        "female": {
+          "thai": "ป้ายรถเมล์",
+          "syllables": [
+            {
+              "soundSpelling": "bpâai",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "rót",
+              "tone": "high",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "mee",
+              "tone": "mid",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["stop", "bus"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/places-in-town/word-bus-stop-female-2a020eac2e47.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.1, 0.4, 0.58],
+              "ends": [0.38, 0.58, 1.02],
+              "length": 1.25
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "word-beach",
+      "status": "generated",
+      "meaning": "beach",
+      "lines": {
+        "male": {
+          "thai": "ชายหาด",
+          "syllables": [
+            {
+              "soundSpelling": "chaai",
+              "tone": "mid",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "hàat",
+              "tone": "low",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["beach"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/places-in-town/word-beach-male-a61f783a657c.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.54, 0.98],
+              "ends": [0.98, 1.36],
+              "length": 1.41
+            }
+          }
+        },
+        "female": {
+          "thai": "ชายหาด",
+          "syllables": [
+            {
+              "soundSpelling": "chaai",
+              "tone": "mid",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "hàat",
+              "tone": "low",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["beach"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/places-in-town/word-beach-female-d84b6ebed718.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.18, 0.68],
+              "ends": [0.64, 1.2],
+              "length": 1.33
+            }
+          }
+        }
+      }
+    }
+  ],
+  "buildUps": []
+}
