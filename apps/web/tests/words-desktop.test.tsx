@@ -37,6 +37,17 @@ test("Up and Down in the list go from set to set in silence and add no step to B
   await expect.poll(app.address).toBe("/phrases");
 });
 
+test("Enter on the row of another set opens that set, and plays nothing", async () => {
+  const app = await open("/phrases/words/numbers");
+  await expect.element(button("Play all")).toBeVisible();
+  const row = link("Fruit, 11 words, locked").element();
+  if (row instanceof HTMLElement) row.focus();
+  await userEvent.keyboard("{Enter}");
+  await expect.poll(app.address).toBe("/phrases/words/fruits");
+  await expect.element(link("Fruit, 11 words, locked, open")).toHaveFocus();
+  expect(app.audio.started).toEqual([]);
+});
+
 test.each(["Escape", "the arrow"])("%s leads back to Phrases and to its row", async (way) => {
   const app = await open("/phrases");
   await link("Words. 4 sets, 1 free").click();

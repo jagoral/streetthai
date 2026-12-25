@@ -181,7 +181,10 @@ export interface ListRowProps {
   open: boolean;
   /** Whether Tab stops at the row, which is the open one unless said otherwise. */
   tabStop?: boolean;
-  /** Whether Enter on the row belongs to the stage, as Space and the arrows do. Without it Enter opens the row. */
+  /**
+   * Whether Enter on the open row belongs to the stage, as Space and the arrows do. Without it, and on any
+   * other row, Enter opens the row.
+   */
   takesStageKeys?: boolean;
   /** Ends a title that does not fit in an ellipsis, as for an email address. */
   oneLine?: boolean;
@@ -243,7 +246,7 @@ export function ListRow({
       aria-current={open ? "true" : undefined}
       aria-keyshortcuts={takesStageKeys ? "ArrowUp ArrowDown" : undefined}
       tabIndex={tabStop ? 0 : -1}
-      data-stage-keys={takesStageKeys ? "" : undefined}
+      data-stage-keys={takesStageKeys ? (open ? "" : "not-enter") : undefined}
       data-open={open ? "" : undefined}
       data-practice={playsThai ? "" : undefined}
       onClick={(event) => {
