@@ -138,10 +138,23 @@ describe("the ways in", () => {
     await expect.element(link("Words")).not.toBeInTheDocument();
   });
 
-  test("a set whose picture is not drawn has the sign of Word Sets in the lists", async () => {
-    await open("/phrases/words");
-    await expect.element(link("Numbers, 14 words")).toBeVisible();
-    expect(document.querySelectorAll('[data-slot="set-sign"] svg')).toHaveLength(4);
+  test("a set has its picture in the list, or the sign of Word Sets while it is not drawn", async () => {
+    const packs = wordSetPacks.map((pack) =>
+      pack.id === "colours" ? { ...pack, id: "not-drawn" } : pack,
+    );
+    await open("/phrases/words", { content: catalogOf(packs) });
+    for (const [name, slot] of [
+      ["Numbers, 14 words", "topic-picture"],
+      ["Colours, 10 words, locked", "set-sign"],
+    ] as const) {
+      await expect.element(link(name)).toBeVisible();
+      const slots = [...link(name).element().querySelectorAll("[data-slot]")].map((element) =>
+        element.getAttribute("data-slot"),
+      );
+      expect(slots.filter((found) => found === "topic-picture" || found === "set-sign")).toEqual([
+        slot,
+      ]);
+    }
   });
 });
 

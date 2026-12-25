@@ -8,7 +8,7 @@ Every picture is drawn in Python and written as SVG, so it stays sharp at every 
 | `parts.py` | The colours that differ by theme, the four grounds and short names for SVG shapes. |
 | `check.py` | The rules a picture must keep. |
 | `sheet.py` | Writes `sheet.html`: every picture at the sizes of the app, light and dark. |
-| `export.py` | Writes one file per Topic, `files.ts` and `colours.css` into the app. |
+| `export.py` | Writes one file per Topic and Word Set, `files.ts` and `colours.css` into the app. |
 
 ## Draw the next picture in six steps
 
@@ -17,7 +17,7 @@ Every picture is drawn in Python and written as SVG, so it stays sharp at every 
 3. **Write a function in `pictures.py`** that returns the drawing and its ground. It takes `lo=True` for the small drawing: leave out details, make what stays larger, and keep the same scene. Add it to `TOPICS` or `WORD_SETS` under its id.
 4. **Run `python3 check.py`, then `python3 sheet.py`** and open the sheet. Look at 44 px first: a picture that needs 112 px to be understood is not done. Compare it with all the others.
 5. **Score it with the `expert-loop` skill:** average 9.0, no score under 8.5, and one reader who has not seen the titles.
-6. **Run `python3 export.py`.** It also lists the new file in `files.ts`, so no other code changes. A Topic without a file shows a plain coloured square. Pictures in `WORD_SETS` stay here until the app has a screen of Word Sets.
+6. **Run `python3 export.py`.** It also lists the new file in `files.ts`, so no other code changes. A Topic without a file shows a plain coloured square, and a Word Set shows the sign of Word Sets.
 
 ## Every picture keeps these rules
 

@@ -318,6 +318,38 @@ def bubble(w,h,f,tail='left'):
     "a chat bubble with its tail at the lower left or right corner"
     d=P(f'M12 0H{w-12}C{w-4} 0 {w} 4 {w} 12V{h-12}C{w} {h-4} {w-4} {h} {w-12} {h}H26C22 {h+9} 14 {h+13} 4 {h+14}C9 {h+9} 11 {h+4} 11 {h}C4 {h} 0 {h-4} 0 {h-12}V12C0 4 4 0 12 0Z',f)
     return d if tail=='left' else T(f'translate({w} 0) scale(-1 1)',d)
+def cat_head(lo=False):
+    F,F1,F2='#93a2b8','#76869f','#d3dbe6'
+    ear=P('M-29 4C-33 -11 -34 -21 -32 -28C-31.500 -30.500 -29 -31 -27 -29.500C-20 -26 -11 -22 -5 -17Z',F)+P('M-26 -8C-28 -14 -28.500 -19 -28 -22.500C-23 -20.500 -18 -18 -14 -15.500Z','#e8aca0')
+    o=ear+T('scale(-1 1)',ear)+P('M-29 2C-29 -13 -17 -20 0 -20S29 -13 29 2C29 17 15 26 0 26S-29 17 -29 2Z',F)+P('M9 -19.200C22 -16.500 29 -9 29 2C29 17 15 26 0 26C13 21 19 12 18.500 0C18 -9 14 -15 9 -19.200Z',F1)
+    o+=E(-6,13.500,8.500,7,F2)+E(6,13.500,8.500,7,F2)
+    for x in(-13,13):o+=(C(x,0,9.200,'#ffffff')+C(x,0,6.600,'#b9d36a') if not lo else C(x,0,8.500,'#d9ec9f'))+E(x+.5,0,3.500,5.200,'#1d2430')+(C(x-1.200,-2.300,1.500,'#ffffff') if not lo else '')
+    glass=''.join(C(x,0,9.400,'none').replace('/>',' stroke="#35506f" stroke-width="2.800"/>') for x in(-13,13))
+    return o+glass+S('M-4 -1.500C-2 -3.500 2 -3.500 4 -1.500','#35506f',2.800)+P('M-4 8.500H4C5 10.500 2 13 0 13S-5 10.500 -4 8.500Z','#d9705c')+S('M0 13V15M-5.500 15C-4.500 18 -1 18 0 15C1 18 4.500 18 5.500 15','#5d6b82',1.600)
+def about_me(lo=False):
+    "a cat with glasses thinks of the facts of its life: a home, a flight and a birthday"
+    o=P('M24 160C27 139 48 131 80 131S133 139 136 160Z',RED)+P('M104 133C124 137 134 145 136 160H116C118 150 114 140 104 133Z',RED2)+P('M64 133L80 150L96 133L90 128H70Z','#ffffff')+P('M80 150L96 133L90 128L80 135Z',V('w2'))
+    cloud=lambda f:P('M26 66C11 66 4 56 8 45C3 32 13 21 26 21C32 9 48 4 62 8C74 1 94 2 102 9C116 5 131 11 135 22C148 23 156 34 152 45C156 56 149 66 134 66Z',f)
+    o+=T('translate(0 3.500)',cloud(V('w2')))+cloud('#ffffff')+E(132,78,6.500,5.500,'#ffffff')+E(126,90,4,3.500,'#ffffff')
+    o+=T('translate(78 109) scale(1.200)',cat_head(lo))
+    house=P('M0 -20L23 1H17V18H-17V1H-23Z',GRN)+P('M0 -20L23 1H-23Z',RED)+R(-5.500,4,11,14,'#f6e3c4')
+    cake=P('M-20 4C-20 0 -18 -2 -14 -2H14C18 -2 20 0 20 4V18H-20Z','#f4ab95')+P('M-20 6C-15 12 -12 6 -7 10C-2 13 2 6 7 10C12 13 15 6 20 6V4C20 0 18 -2 14 -2H-14C-18 -2 -20 0 -20 4Z',RED)+''.join(R(x-1.700,-12,3.400,10,BLU2,1)+P(f'M{x} -21C{x+4} -17 {x+3.500} -12.500 {x} -12.500S{x-3.500} -17 {x} -21Z',YEL) for x in(-8,8))
+    plane=T('rotate(-35)',P('M-20 -3.500H8C15 -3.500 21 -1.500 21 0S15 3.500 8 3.500H-20C-22 3.500 -22 -3.500 -20 -3.500Z',BLU2)+P('M0 0L-9 -19H-3L10 0L-3 19H-9Z',BLU)+P('M-17 0L-22 -9H-17.500L-11.500 0L-17.500 9H-22Z',BLU))
+    at=lambda x,y,k,d:T(f'translate({x} {y}) scale({k})',d)
+    if lo:return o+at(44,42,1.180,house)+at(114,43,1.180,cake),'lilac'
+    return o+at(37,42,.900,house)+at(80,34,.920,plane)+at(123,43,.900,cake),'lilac'
+def special_days(lo=False):
+    "two presents with bows, and three balloons tied to the large one"
+    o=floor(124)+E(80,147,68,5,V('sh'))
+    o+=S('M101 60C101 68 95 72 86 73M121 76C114 84 98 82 86 75M139 58C140 88 104 92 86 77',V('b2'),1.800)
+    ball=lambda x,y,k,c,c1,c2:T(f'translate({x} {y}) scale({k})',P('M0 24L-4.500 29H4.500Z',c1),E(0,0,19,24,c),P('M8 -21.700C15 -17 19 -9 19 0C19 13 11 24 0 24C9 17 13 8 13 -3C13 -11 11 -17 8 -21.700Z',c1),'' if lo else E(-7,-10,3,6,c2,20))
+    o+=ball(139,32,.900,BLU,BLU2,BLU3)+ball(101,35,.950,YEL,YEL2,YEL3)+ball(121,50,.950,GRN3,'#8aa548','#c9da8f')
+    bow=lambda c,c1:P('M59 60C44 62 24 56 26 42C28 28 48 36 59 58Z',c)+P('M59 60C74 62 94 56 92 42C90 28 70 36 59 58Z',c)+P('M56 55C46 54 33 51 34 43C36 37 48 43 56 55ZM62 55C72 54 85 51 84 43C82 37 70 43 62 55Z',c1)+R(51,51,16,14,c,5)
+    o+=R(12,80,72,66,'#e9836b',5)+P('M72 80H79C82 80 84 82 84 85V141C84 144 82 146 79 146H72Z','#cf6650')+R(7,65,82,19,'#f4ab95',5)+P('M77 65H84C87 65 89 67 89 70V79C89 82 87 84 84 84H77Z','#e9836b')
+    o+=R(40,65,16,81,YEL)+P('M50 65H56V146H50Z',YEL2)+T('translate(-11 4)',bow(YEL,YEL2))
+    o+=R(97,111,50,35,BLU,4)+P('M138 111H143C146 111 147 113 147 115V142C147 145 145 146 143 146H138Z',BLU2)+R(93,100,58,14,BLU3,4)+P('M142 100H147C150 100 151 102 151 104V110C151 113 149 114 147 114H142Z',BLU)
+    o+=R(116,100,12,46,'#ffffff')+P('M124 100H128V146H124Z',V('w2'))+T('translate(84.500 61.500) scale(.635)',bow('#ffffff',V('w2')))
+    return o,'lilac'
 def sea(lo=False):
     "a wooden long-tail boat on clear water under a limestone rock"
     o=C(30,32,13,YEL)
@@ -447,5 +479,103 @@ def opinions(lo=False):
     unsure=C(0,0,19,YEL)+P('M8 -17.300C17 -13 20.500 -4 18.500 4C16 13 9 18.500 0 19C8 14 12.500 8 12.500 -1C12.500 -8 11 -13 8 -17.300Z',YEL2)+C(-6.500,-4,2.700,eye)+C(6.500,-4,2.700,eye)+S('M-8 8C-5 5 -3 11 0 8S5 5 8 8',eye,3)+S('M-11 -11L-4 -9.500M4 -12L11 -13',eye,2.400)
     o+=T('translate(10 12)',bubble(60,48,BLU2,'right')+T('translate(30 24)',happy))+T('translate(90 12)',bubble(60,48,'#e9836b')+T('translate(30 24)',unsure))
     return o,'leaf'
-TOPICS={'sea':sea,'transport':transport,'hotel':hotel,'free-time':free_time,'visiting':visiting,'errands':errands,'opinions':opinions,'greetings':greetings,'getting-around':getting_around,'shopping':shopping,'first-days':first_days,'introducing-yourself':introducing,'street-food':street_food,'out-and-about':out_and_about,'home':home,'muay-thai':muay_thai,'reactions':reactions,'fruit':fruit_topic,'colours-clothes':clothes,'plans':plans,'health':health}
-WORD_SETS={'fruits':fruit_set}
+def numbers_set(lo=False):
+    "a counting frame: one, two, three and four beads are counted off, without a single digit"
+    o=floor(132)+E(80,147,62,4.500,V('sh'))
+    o+=R(18,18,124,126,'#b07c4c',9)+P('M133 18C138 18 142 22 142 27V135C142 140 138 144 133 144H130V18Z','#8f6038')+R(30,30,100,102,V('w'),4)
+    rows=((RED,RED2),(YEL,YEL2),(BLU,BLU2),(GRN3,'#8aa548')) if not lo else((RED,RED2),(YEL,YEL2),(BLU,BLU2))
+    n=5 if not lo else 4;w=16.500 if not lo else 19
+    for m,(c,c1) in enumerate(rows):
+        y=43+m*25.300 if not lo else 48+m*33
+        o+=R(30,y-1.500,100,3,V('b2'))
+        for k in range(n):
+            x=32+k*w if k<=m else 128-(n-k)*w
+            o+=E(x+w/2,y,w/2-.6,10 if not lo else 13.500,c)+('' if lo else P(f'M{x+w*.62:.1f} {y-9.600:.1f}C{x+w*1.050:.1f} {y-6:.1f} {x+w*1.050:.1f} {y+6:.1f} {x+w*.62:.1f} {y+9.600:.1f}C{x+w*.8:.1f} {y+4:.1f} {x+w*.8:.1f} {y-4:.1f} {x+w*.62:.1f} {y-9.600:.1f}Z',c1))
+    return o,'blue'
+def countries_set(lo=False):
+    "a globe on its stand, and a plane that flies round it"
+    o=''
+    o+=R(72,120,12,20,'#8f6038')+P('M50 148C50 140 60 137 78 137S106 140 106 148Z','#b07c4c')
+    o+=S('M104 26C128 50 128 92 100 112C84 124 62 124 46 114','#b07c4c',7)
+    o+=C(74,68,47,'#8fc3dc')+P('M92 24.500C112 33 121 50 121 68C121 95 100 115 74 115C98 104 108 88 107 64C106 46 101 34 92 24.500Z','#6aa7c6')
+    o+=P('M40 36C52 24 68 20 78 24C84 30 74 36 76 44C70 52 60 48 58 58C50 64 44 56 34 60C28 54 34 42 40 36Z',GRN3)+P('M66 66C76 60 90 64 96 74C96 86 86 90 82 102C74 104 72 92 68 84C62 80 60 70 66 66Z',GRN3)+P('M98 40C106 40 113 48 114 56C108 60 100 56 98 50Z',GRN3)
+    if not lo:o+=P('M34 86C42 84 48 92 46 100C40 98 34 92 34 86Z',GRN3)
+    o=floor(134)+E(66,148,38,4,V('sh'))+T('translate(-4 14.800) scale(.900)',o)
+    pl=P('M-20 -3.500H8C15 -3.500 21 -1.500 21 0S15 3.500 8 3.500H-20C-22 3.500 -22 -3.500 -20 -3.500Z',BLU2)+P('M0 0L-9 -19H-3L10 0L-3 19H-9Z',RED)+P('M-17 0L-22 -9H-17.500L-11.500 0L-17.500 9H-22Z',RED)
+    return o+T(f'translate({130 if not lo else 127} {30 if not lo else 32}) rotate(-35) scale({1.080 if not lo else 1.250})',pl),'leaf'
+def duck(big=True,lo=False):
+    c,c1=('#ffffff',V('w2')) if big else(YEL,YEL2)
+    d=P('M-34 4C-20 10 -6 2 0 -8C-8 -18 -4 -36 12 -36C27 -36 34 -24 30 -13C28 -6 32 0 32 8C32 22 18 28 2 28C-18 28 -32 20 -34 4Z',c)+P('M30 -13C28 -6 32 0 32 8C32 22 18 28 2 28C-18 28 -32 20 -34 4C-26 22 18 22 22 2C22 -6 26 -10 30 -13Z',c1)
+    d+=P('M29 -26L45 -21C45 -17 38 -15 30 -16Z','#e0944a')+C(18,-24,3 if not lo else 4,'#33201c')
+    return d+('' if lo else P('M-18 6C-8 4 4 4 12 8C8 18 -10 20 -18 6Z',c1))
+def family_set(lo=False):
+    "two ducks and their ducklings on a pond"
+    o=R(0,104,160,56,'#6fb7c4')+R(0,104,160,5,'#a5d6dc')
+    o+=E(52,118,34,4,'#4f98a8')+T('translate(50 84) scale(1.150)',duck(True,lo).replace("#ffffff",'#d9b48a').replace(V('w2'),'#b98d60'))
+    o+=E(100,127,40,5,'#4f98a8')+T('translate(98 90) scale(1.280)',duck(True,lo))
+    if not lo:o+=E(118,150,17,2.500,'#4f98a8')+E(76,150,17,2.500,'#4f98a8')+E(34,150,17,2.500,'#4f98a8')+''.join(T(f'translate({x} 136) scale(.520)',duck(False)) for x in(118,76,34))
+    else:o+=T('translate(36 126) scale(.780)',duck(False,True))+T('translate(100 134) scale(.780)',duck(False,True))
+    return o,'blue'
+def foods_set(lo=False):
+    "a plate of rice with a fried egg on top, a shrimp and green vegetables"
+    o=floor(118)+E(80,142,58,6,V('sh'))
+    o+=E(80,112,70,29,BLU)+E(80,108,70,29,BLU3)+E(80,107,57,22,'#e3edf7')
+    slice_=lambda x,y,k:T(f'translate({x} {y}) scale({k})',E(0,0,14,11,GRN),E(0,-1,11.500,8.800,'#dcebb4'),'' if lo else E(-4,-2,1.600,1.100,'#a6bf5f')+E(3.500,-3,1.600,1.100,'#a6bf5f')+E(0,2.500,1.600,1.100,'#a6bf5f'))
+    o+=slice_(130,108,1)+slice_(116,116,1.050)+slice_(99,120,1.050) if not lo else slice_(126,111,1.250)+slice_(104,118,1.250)
+    o+=P('M26 110C24 84 38 62 62 62S100 84 98 110C92 122 32 122 26 110Z','#ffffff')+P('M78 66C92 74 99 92 98 110C95 116 80 119 62 119C82 108 88 86 78 66Z',V('w2'))
+    egg='M22 76C18 66 26 57 38 58C42 48 56 50 62 50C72 46 84 50 86 58C98 58 106 68 99 77C101 88 92 98 86 92C82 86 76 84 70 87C64 98 54 96 50 88C42 84 38 92 31 90C23 88 20 82 22 76Z'
+    o+=T('translate(0 2.200)',P(egg,'#d9a650'))+P(egg,'#ffffff')+E(61,69,16,12.500,YEL2)+E(60,67.500,15.500,12,YEL)+E(54,63,4.500,2.800,YEL3,-20)
+    sh=P('M97 70C91 48 98 30 115 28C130 26 140 37 138 50C131 45 123 43 119 49C115 56 118 64 121 71C124 81 101 84 97 70Z','#f58a70')+P('M138 50C131 45 123 43 119 49C115 56 118 64 121 71C122.500 77 116 80 110 79C114 72 108 62 109 53C110 40 126 36 138 50Z','#d9705c')+E(143,56,5,10,RED,-38)+E(133,61,5,10,RED,10)
+    sh+='' if lo else S('M97 60L106 57M98 46L108 48M106 34L113 41M119 29L121 38','#fbd0c2',2.600)
+    return o+T('translate(118 90) rotate(38) scale(.860) translate(-117 -54)',sh),'rose'
+def coffee_set(lo=False):
+    "a cup of coffee with a leaf in the foam, and a glass of iced Thai tea"
+    o=floor(126)+E(80,146,64,5,V('sh'))
+    g=P('M0 0H36L32 78C31.500 82 29 84 25 84H11C7 84 4.500 82 4 78Z',V('w2'))+P('M.900 18H35.100L32 78C31.500 82 29 84 25 84H11C7 84 4.500 82 4 78Z','#d9713c')+P('M.900 18H35.100L34 36C26 42 22 32 15 38C10 42 5 40 2 37Z','#fbe3cb')+P('M28 40C30 41 32.500 38.500 34 36L32 78C31.500 82 29 84 25 84H19C24 80 26.500 66 28 40Z','#c4603a')
+    g+=R(6,24,11,11,'#ffffff',3,' transform="rotate(-12 11 29)" opacity=".75"')+R(18,42,11,11,'#f3b48c',3,' transform="rotate(14 23 47)"')+R(8,54,10,10,'#f3b48c',3,' transform="rotate(-10 13 59)"')+R(-2,-3,40,6,V('w'),3)
+    o+=S('M134 58L142 22',GRN,5)+T('translate(113 58)',g)
+    c=E(52,140,48,8,V('w2'))+E(52,137,48,8,V('w'))
+    c+=S('M88 92C108 88 110 118 82 118',V('w'),9)+P('M8 78H96C96 112 84 136 66 136H38C20 136 8 112 8 78Z','#ffffff')+P('M80 78H96C96 112 84 136 66 136H52C70 130 80 110 80 78Z',V('w2'))
+    c+=E(52,78,44,13,V('w2'))+E(52,78,39,10,'#a8633a')
+    c+=P('M52 70C64 71 74 75 76 79C70 85 60 86 52 86S34 85 28 79C30 75 40 71 52 70Z','#f6e3c4')+('' if lo else S('M34 79H70M46 75L42 79L46 83M56 74.500L52 79L56 84M64 76L61 79L64 82','#a8633a',1.800))
+    steam=P('M0 0C-8 -10 8 -16 0 -30C12 -18 -2 -12 4 0Z',V('w'))
+    o+=T('translate(2 6) scale(.960)',c)+T('translate(42 64) scale(1.100)',steam)+T('translate(66 62) scale(1)',steam)
+    return o,'lilac'
+def colours_set(lo=False):
+    "a painter's palette with six colours and a brush"
+    o=T('translate(3 5)',P('M78 22C116 18 146 40 146 74C146 98 128 104 112 102C98 100 92 110 98 120C104 132 94 142 78 142C40 142 12 116 12 82C12 48 42 26 78 22Z','#b07c4c'))+P('M78 20C116 16 146 38 146 72C146 96 128 102 112 100C98 98 92 108 98 118C104 130 94 140 78 140C40 140 12 114 12 80C12 46 42 24 78 20Z','#efcf9c')
+    o+=C(72,112,11.500,'#b07c4c')+C(73,113.500,9.500,'var(--g0)')
+    blob=lambda x,y,k,a,c:T(f'translate({x} {y}) rotate({a}) scale({k})',P('M-11 -5C-8 -13 3 -13 8 -9C14 -6 13 3 10 7C5 13 -2 9 -7 10C-14 9 -14 1 -11 -5Z',c))
+    dots=((34,90,1,0,'#ffffff'),(33,63,1,60,YEL),(50,41,1,130,'#eea268'),(76,33,1,20,RED),(103,36,1,200,'#8d7cc4'),(124,54,1,80,BLU),(127,81,1,300,GRN3),(44,115,.900,40,INK)) if not lo else((36,88,1.300,0,'#ffffff'),(38,54,1.300,60,YEL),(68,37,1.300,20,RED),(102,42,1.300,200,BLU),(122,72,1.300,300,GRN3))
+    o+=''.join(blob(*q) for q in dots)
+    b=R(-4,-58,8,62,RED,3)+R(-5,2,10,14,V('b2'))+P('M-6 16H6C9 28 4 38 0 44C-4 38 -9 28 -6 16Z',V('k2'))
+    return o+T('translate(132 112) rotate(38) scale(1.050)',b),'rose'
+def times_set(lo=False):
+    "an alarm clock, between the sun and the moon"
+    o=floor(130)+E(80,147,46,4.500,V('sh'))
+    o+=S('M52 132L42 146M108 132L118 146',V('k2'),8)+S('M66 28C70 18 90 18 94 28',V('k2'),6)
+    bell=P('M-20 10C-20 -6 -12 -14 0 -14S20 -6 20 10Z',YEL)+P('M8 -11.500C16 -8 20 0 20 10H10C12 2 12 -6 8 -11.500Z',YEL2)
+    o+=T('translate(48 38) rotate(-38)',bell)+T('translate(112 38) rotate(38)',bell)
+    o+=C(80,88,54,BLU)+P('M98 37C120 46 134 66 134 88C134 118 110 142 80 142C106 132 120 112 120 84C120 64 112 48 98 37Z',BLU2)+C(80,88,43,'#ffffff')
+    o+=''.join(R(-2,-38,4,8,'#8197b8',1.500,f' transform="translate(80 88) rotate({a})"') for a in range(0,360,30 if not lo else 90))
+    o+=S('M80 88L62 72M80 88L104 74',INK,6)+C(80,88,5.500,RED)
+    return o,'lilac'
+def days_set(lo=False):
+    "a week on a desk calendar: seven days in seven colours, and today has a ring round it"
+    o=floor(128)+E(80,146,66,5,V('sh'))
+    o+=P('M30 40L14 144H40L52 40ZM130 40L146 144H120L108 40Z','#8f6038')
+    o+=R(12,34,136,98,V('w2'),10)+R(12,30,136,96,'#ffffff',10)+P('M22 30H138C144 30 148 34 148 40V54H12V40C12 34 16 30 22 30Z',BLU)
+    o+=''.join(R(x,20,6,20,V('k2'),3) for x in((34,56,78,100,122) if not lo else (40,77,114)))
+    c=(YEL,'#f4a9b8',GRN3,'#eea268',BLU3,'#8d7cc4',RED)
+    if lo:
+        for k in range(7):
+            x,y=(24+k*30,62) if k<4 else (39+(k-4)*30,93)
+            o+=R(x,y,24,25,c[k],6)
+        return o,'leaf'
+    for k in range(7):
+        x,y=(25+k*29,62) if k<4 else (39.500+(k-4)*29,93)
+        o+=R(x,y,23,25,c[k],5)
+    o+=S('M71 73L75.500 78L83 68' if False else 'M88.500 74.500L93 79.500L101 69','#ffffff',4)
+    return o,'leaf'
+TOPICS={'about-me':about_me,'special-days':special_days,'sea':sea,'transport':transport,'hotel':hotel,'free-time':free_time,'visiting':visiting,'errands':errands,'opinions':opinions,'greetings':greetings,'getting-around':getting_around,'shopping':shopping,'first-days':first_days,'introducing-yourself':introducing,'street-food':street_food,'out-and-about':out_and_about,'home':home,'muay-thai':muay_thai,'reactions':reactions,'fruit':fruit_topic,'colours-clothes':clothes,'plans':plans,'health':health}
+WORD_SETS={'fruits':fruit_set,'numbers':numbers_set,'countries':countries_set,'family':family_set,'foods':foods_set,'coffee':coffee_set,'colours':colours_set,'times':times_set,'days':days_set}

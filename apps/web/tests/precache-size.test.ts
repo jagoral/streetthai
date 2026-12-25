@@ -17,7 +17,7 @@ const pictureDir = join(import.meta.dirname, "../src/features/topics/pictures");
  * page gets an allowance of its own, as a Build-up has for its two pages and its row in the lists of its
  * Topic; `fixed` stays. The Sound Spelling intro has one for its page and its code. A Word Set has one for
  * its page, its pack and its row, and `wordList` is for their list and their code. Each picture of a Topic
- * has one too, because Topics get their pictures one batch at a time, and no picture may be larger than it.
+ * or a Word Set has one too, because the pictures come one batch at a time, and none may be larger than it.
  */
 const ceiling = {
   raw: {

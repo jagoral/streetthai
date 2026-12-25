@@ -21,7 +21,7 @@ export function TopicPicture({ topic, drawing, className }: TopicPictureProps) {
     <svg
       aria-hidden="true"
       data-slot="topic-picture"
-      className={cn("shrink-0", file === undefined && plainGround(topic), className)}
+      className={cn("shrink-0", file === undefined && "bg-picture-blue", className)}
     >
       {file !== undefined && <use href={`${file}#${drawing}`} />}
     </svg>
@@ -32,12 +32,3 @@ export function TopicPicture({ topic, drawing, className }: TopicPictureProps) {
 export function hasPicture(id: string): boolean {
   return pictureFiles[id] !== undefined;
 }
-
-function plainGround(topic: string): string {
-  return plainGrounds.find(({ topics }) => topics.includes(topic))?.className ?? "bg-picture-blue";
-}
-
-/** The Topics whose picture is not drawn yet: each has another colour than the Topics beside it in the list. */
-const plainGrounds: readonly { className: string; topics: readonly string[] }[] = [
-  { className: "bg-picture-lilac", topics: ["about-me", "special-days"] },
-];
