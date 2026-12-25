@@ -82,6 +82,7 @@ test("the ball rides a dish once while the pointer rests on it, also when the fo
   await cdp().send("Emulation.setEmulatedMedia", {
     features: [{ name: "prefers-reduced-motion", value: "no-preference" }],
   });
+  await cdp().send("Animation.setPlaybackRate", { playbackRate: 0 });
   try {
     mount("/food");
     const link = menuLink("Pad Thai");
@@ -95,6 +96,7 @@ test("the ball rides a dish once while the pointer rests on it, also when the fo
     await userEvent.keyboard("{ArrowDown}{ArrowDown}");
     expect(ride()).toBe(started);
   } finally {
+    await cdp().send("Animation.setPlaybackRate", { playbackRate: 1 });
     await cdp().send("Emulation.setEmulatedMedia", {
       features: [{ name: "prefers-reduced-motion", value: "reduce" }],
     });
