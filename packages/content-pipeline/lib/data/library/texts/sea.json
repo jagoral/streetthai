@@ -1,0 +1,240 @@
+{
+  "are-we-going-now": {
+    "meaning": "Is the boat leaving now?",
+    "tip": "Ask once, with a smile. Listen for a number and naa-tii, minutes.",
+    "line": "เรือ=rʉa:m=boat จะ=jà:l=will ออก=ɔ̀ɔk:l=leave หรือ=rʉ̌ʉ:r=or ยัง=yang:m=not_yet *",
+    "replies": [
+      {
+        "meaning": "Yes, please get on.",
+        "question": false,
+        "line": "จะ=jà:l ออก=ɔ̀ɔk:l แล้ว=lɛ́ɛo:h _ ขึ้น=kʉ̂n:f เรือ=rʉa:m เลย=ləəi:m *"
+      },
+      {
+        "meaning": "In five minutes.",
+        "question": false,
+        "line": "อีก=ìik:l ห้า=hâa:f นาที=naa:m-tii:m *"
+      }
+    ]
+  },
+  "can-you-swim": {
+    "meaning": "Can you swim?",
+    "tip": "Bpen here means know how to. If a friend asks you, answer bpen, I can, or mâi bpen, I can't.",
+    "line": "ว่ายน้ำ=wâai:f-náam:h=swim เป็น=bpen:m=know_how ไหม=mái:h=or_not? *",
+    "replies": [
+      {
+        "meaning": "Yes, a little.",
+        "question": false,
+        "line": "เป็น=bpen:m นิดหน่อย=nít:h-nɔ̀i:l *"
+      },
+      {
+        "meaning": "No, I can't.",
+        "question": false,
+        "line": "ไม่=mâi:f เป็น=bpen:m *"
+      }
+    ]
+  },
+  "going-to-rain": {
+    "meaning": "It's going to rain.",
+    "tip": "Point at the dark sky as you say it. Once it starts, say fǒn dtòk, it's raining.",
+    "line": "ฝน=fǒn:r=rain จะ=jà:l=will ตก=dtòk:l=fall แล้ว=lɛ́ɛo:h=now *",
+    "replies": [
+      {
+        "meaning": "Let's go inside.",
+        "question": false,
+        "line": "เข้า=kâo:f ข้างใน=kâang:f-nai:m กัน=gan:m *"
+      },
+      {
+        "meaning": "It won't be long.",
+        "question": false,
+        "line": "ตก=dtòk:l ไม่=mâi:f นาน=naan:m หรอก=rɔ̀ɔk:l *"
+      }
+    ]
+  },
+  "have-an-umbrella": {
+    "meaning": "Do you have an umbrella?",
+    "tip": "In a shop it asks if they sell umbrellas.",
+    "line": "มี=mii:m=have ร่ม=rôm:f=umbrella ไหม=mái:h=or_not? *",
+    "replies": [
+      {
+        "meaning": "Yes, here you are.",
+        "question": false,
+        "line": "มี=mii:m _ นี่=nîi:f *"
+      },
+      {
+        "meaning": "No, but it will stop soon.",
+        "question": false,
+        "line": "ไม่=mâi:f มี=mii:m _ แต่=dtɛ̀ɛ:l เดี๋ยว=dǐao:r ก็=gɔ̂ɔ:f หยุด=yùt:l แล้ว=lɛ́ɛo:h *"
+      }
+    ]
+  },
+  "how-much-boat": {
+    "meaning": "How much is the boat?",
+    "tip": "You may hear kon lá, per person, or mǎo lam, for the whole boat.",
+    "line": "ค่า=kâa:f=cost เรือ=rʉa:m=boat เท่าไหร่=tâo:f-rài:l=how_much *",
+    "replies": [
+      {
+        "meaning": "Three hundred baht each.",
+        "question": false,
+        "line": "คน=kon:m ละ=lá:h สาม=sǎam:r ร้อย=rɔ́ɔi:h บาท=bàat:l *"
+      },
+      {
+        "meaning": "Two thousand for the whole boat.",
+        "question": false,
+        "line": "เหมา=mǎo:r ลำ=lam:m สอง=sɔ̌ɔng:r พัน=pan:m *"
+      }
+    ]
+  },
+  "its-raining": {
+    "meaning": "It's raining.",
+    "tip": "For heavy rain, say fǒn dtòk nàk, it's raining hard.",
+    "line": "ฝน=fǒn:r=rain ตก=dtòk:l=fall *",
+    "replies": [
+      {
+        "meaning": "Shall we wait a bit?",
+        "question": true,
+        "line": "รอ=rɔɔ:m แป๊บนึง=bpɛ́p:h-nʉng:m ไหม=mái:h *"
+      },
+      {
+        "meaning": "Do you have an umbrella?",
+        "question": true,
+        "line": "มี=mii:m ร่ม=rôm:f ไหม=mái:h *"
+      }
+    ]
+  },
+  "lets-go-swimming": {
+    "meaning": "Let's go swimming!",
+    "tip": "Bpai ... gan means let's go and do it. Put any activity in the middle.",
+    "line": "ไป=bpai:m=go ว่ายน้ำ=wâai:f-náam:h=swim กัน=gan:m=together *",
+    "replies": [
+      {
+        "meaning": "Let's go!",
+        "question": false,
+        "line": "ไป=bpai:m กัน=gan:m เลย=ləəi:m *"
+      },
+      {
+        "meaning": "You go first.",
+        "question": false,
+        "line": "ไป=bpai:m ก่อน=gɔ̀ɔn:l เลย=ləəi:m *"
+      }
+    ]
+  },
+  "nice-and-cool": {
+    "meaning": "The weather is nice and cool.",
+    "tip": "Say it when the heat is gone, for example after rain. If you feel cold, the word is nǎao, cold.",
+    "line": "อากาศ=aa:m-gàat:l=weather เย็น=yen:m=cool สบาย=sà:l-baai:m=comfortable *",
+    "replies": [
+      {
+        "meaning": "Yes, it feels good.",
+        "question": false,
+        "line": "ใช่=châi:f _ สบาย=sà:l-baai:m มาก=mâak:f *"
+      },
+      {
+        "meaning": "It's not hot at all.",
+        "question": false,
+        "line": "ไม่=mâi:f ร้อน=rɔ́ɔn:h เลย=ləəi:m *"
+      }
+    ]
+  },
+  "one-mat": {
+    "meaning": "One mat, please.",
+    "tip": "Say sʉ̀a, mat, low from the start; sʉ̂a with a falling voice means shirt. For a chair, say kɔ̌ɔ gâo-îi dtua nʉng.",
+    "line": "ขอ=kɔ̌ɔ:r=may_I_have เสื่อ=sʉ̀a:l=mat ผืน=pʉ̌ʉn:r=flat_piece นึง=nʉng:m=one *",
+    "replies": [
+      {
+        "meaning": "Fifty baht.",
+        "question": false,
+        "line": "ห้าสิบ=hâa:f-sìp:l บาท=bàat:l *"
+      },
+      {
+        "meaning": "Would you like an umbrella too?",
+        "question": true,
+        "line": "เอา=ao:m ร่ม=rôm:f ด้วย=dûai:f ไหม=mái:h *"
+      }
+    ]
+  },
+  "sea-is-beautiful": {
+    "meaning": "The sea is so beautiful!",
+    "tip": "Swap tá-lee, sea, for anything you find beautiful, such as wát, temple.",
+    "line": "ทะเล=tá:h-lee:m=sea สวย=sǔai:r=beautiful มาก=mâak:f=very *",
+    "replies": [
+      {
+        "meaning": "It really is!",
+        "question": false,
+        "line": "สวย=sǔai:r จริง=jing:m ๆ=jing:m _ *"
+      },
+      {
+        "meaning": "Let's take a photo.",
+        "question": false,
+        "line": "ถ่าย=tàai:l รูป=rûup:f กัน=gan:m *"
+      }
+    ]
+  },
+  "very-windy": {
+    "meaning": "It's very windy.",
+    "tip": "To ask if the boat still goes, say rʉa bpai mái.",
+    "line": "ลม=lom:m=wind แรง=rɛɛng:m=strong มาก=mâak:f=very *",
+    "replies": [
+      {
+        "meaning": "Hold on to your hat!",
+        "question": false,
+        "line": "จับ=jàp:l หมวก=mùak:l ไว้=wái:h นะ=ná:h *"
+      },
+      {
+        "meaning": "The boat may not go.",
+        "question": false,
+        "line": "เรือ=rʉa:m อาจ=àat:l จะ=jà:l ไม่=mâi:f ออก=ɔ̀ɔk:l นะ=ná:h *"
+      }
+    ]
+  },
+  "water-is-cold": {
+    "meaning": "The water is so cold!",
+    "tip": "Yen is cold to the touch, and pleasantly cool in the air. When you feel cold yourself, say nǎao.",
+    "line": "น้ำ=náam:h=water เย็น=yen:m=cold จัง=jang:m=so *",
+    "replies": [
+      {
+        "meaning": "Yes, it's very cold!",
+        "question": false,
+        "line": "ใช่=châi:f _ เย็น=yen:m มาก=mâak:f *"
+      },
+      {
+        "meaning": "I think it's nice.",
+        "question": false,
+        "line": "กำลัง=gam:m-lang:m ดี=dii:m เลย=ləəi:m *"
+      }
+    ]
+  },
+  "when-boat-back": {
+    "meaning": "What time does the boat come back?",
+    "tip": "Ask this before you pay, so that you know how long you can stay.",
+    "line": "เรือ=rʉa:m=boat กลับ=glàp:l=go_back กี่โมง=gìi:l-moong:m=what_time *",
+    "replies": [
+      {
+        "meaning": "At four in the afternoon.",
+        "question": false,
+        "line": "สี่=sìi:l โมง=moong:m เย็น=yen:m *"
+      },
+      {
+        "meaning": "After lunch.",
+        "question": false,
+        "line": "หลัง=lǎng:r อาหาร=aa:m-hǎan:r เที่ยง=tîang:f *"
+      }
+    ]
+  },
+  "where-get-on-boat": {
+    "meaning": "Where do I get on the boat?",
+    "tip": "If there is more than one boat, show your ticket or the name of the island as you ask.",
+    "line": "ขึ้น=kʉ̂n:f=get_on เรือ=rʉa:m=boat ตรงไหน=dtrong:m-nǎi:r=where *",
+    "replies": [
+      {
+        "meaning": "From that pier.",
+        "question": false,
+        "line": "ที่=tîi:f ท่าเรือ=tâa:f-rʉa:m นั้น=nán:h *"
+      },
+      {
+        "meaning": "Right here on the beach.",
+        "question": false,
+        "line": "ตรง=dtrong:m ชายหาด=chaai:m-hàat:l นี้=níi:h เลย=ləəi:m *"
+      }
+    ]
+  }
+}
