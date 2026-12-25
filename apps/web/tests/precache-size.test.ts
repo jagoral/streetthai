@@ -162,9 +162,15 @@ test("the page of a free Topic stays under its ceiling with 40 phrases", () => {
 });
 
 test("no phrase page is larger than its ceiling, however many phrases there are", () => {
-  const tooLarge = pages
-    .filter(({ access, html }) => Buffer.byteLength(html) > largestPage[access])
-    .map(({ route, html }) => `${route}: ${Buffer.byteLength(html)}`);
+  const sizes = pages.map(({ access, route, html }) => ({
+    access,
+    route,
+    bytes: Buffer.byteLength(html),
+  }));
+  noteLargestFreePage(sizes.filter(({ access }) => access === "free"));
+  const tooLarge = sizes
+    .filter(({ access, bytes }) => bytes > largestPage[access])
+    .map(({ route, bytes }) => `${route}: ${bytes}`);
   expect(tooLarge).toEqual([]);
 });
 
@@ -226,6 +232,25 @@ test("the app a Learner installs stays under its ceiling", () => {
   expect(size.raw).toBeLessThanOrEqual(allowed(ceiling.raw));
   expect(size.compressed).toBeLessThanOrEqual(allowed(ceiling.compressed));
 });
+
+interface PageSize {
+  readonly route: string;
+  readonly bytes: number;
+}
+
+/**
+ * Shows the room under the ceiling as a note on the CI run, which `gh run view` prints too. Two PRs that
+ * both fit alone can be too large together, so compare it with the note of the last run on main.
+ */
+function noteLargestFreePage(free: readonly PageSize[]): void {
+  const [largest] = free.toSorted((one, other) => other.bytes - one.bytes);
+  if (largest === undefined) return;
+  const { route, bytes } = largest;
+  const room = largestPage.free - bytes;
+  console.log(
+    `::notice title=Largest free phrase page::${route} has ${bytes} bytes of ${largestPage.free}, room for ${room} more.`,
+  );
+}
 
 /** Every line of a phrase, with those of its replies. */
 async function linesOf(id: string): Promise<readonly VendorLine[]> {
