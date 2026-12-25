@@ -7,10 +7,13 @@ import khaoKhaMoo from "./khao-kha-moo.svg?url&no-inline";
 import khaoMokGai from "./khao-mok-gai.svg?url&no-inline";
 import khaoPad from "./khao-pad.svg?url&no-inline";
 import khaoSoi from "./khao-soi.svg?url&no-inline";
+import larbMoo from "./larb-moo.svg?url&no-inline";
 import mangoStickyRice from "./mango-sticky-rice.svg?url&no-inline";
 import massamanCurry from "./massaman-curry.svg?url&no-inline";
 import mooPing from "./moo-ping.svg?url&no-inline";
+import namTokMoo from "./nam-tok-moo.svg?url&no-inline";
 import padKraPao from "./pad-kra-pao.svg?url&no-inline";
+import padPakBoong from "./pad-pak-boong.svg?url&no-inline";
 import padSeeEw from "./pad-see-ew.svg?url&no-inline";
 import padThai from "./pad-thai.svg?url&no-inline";
 import panangCurry from "./panang-curry.svg?url&no-inline";
@@ -30,10 +33,13 @@ export const dishPictureFiles: Readonly<Record<string, string>> = {
   "khao-mok-gai": khaoMokGai,
   "khao-pad": khaoPad,
   "khao-soi": khaoSoi,
+  "larb-moo": larbMoo,
   "mango-sticky-rice": mangoStickyRice,
   "massaman-curry": massamanCurry,
   "moo-ping": mooPing,
+  "nam-tok-moo": namTokMoo,
   "pad-kra-pao": padKraPao,
+  "pad-pak-boong": padPakBoong,
   "pad-see-ew": padSeeEw,
   "pad-thai": padThai,
   "panang-curry": panangCurry,
