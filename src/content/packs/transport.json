@@ -26,6 +26,7 @@
         "phrases": [
           "get-past",
           "take-my-seat",
+          "help-you-carry",
           "getting-off-here",
           "there-yet",
           "tell-me-when-there"
@@ -1795,6 +1796,272 @@
                   "starts": [0.24, 0.38, 0.6, 1.68, 1.9, 2.06, 2.22, 2.42],
                   "ends": [0.38, 0.6, 1, 1.9, 2.06, 2.22, 2.42, 2.66],
                   "length": 2.87
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "help-you-carry",
+      "status": "generated",
+      "meaning": "Can I help you carry that?",
+      "tip": "Point at the bag as you ask, and wait for the answer before you touch it.",
+      "lines": {
+        "male": {
+          "thai": "ให้ช่วยถือไหมครับ",
+          "particle": "kráp",
+          "syllables": [
+            {
+              "soundSpelling": "hâi",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "chûai",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "tʉ̌ʉ",
+              "tone": "rising",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "mái",
+              "tone": "high",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kráp",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["let me", "help", "carry", "or not?"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/transport/help-you-carry-male-33abf1e1f6e8.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.24, 0.62, 1.06, 1.3, 1.46],
+              "ends": [0.62, 1.06, 1.3, 1.46, 1.76],
+              "length": 1.99
+            }
+          }
+        },
+        "female": {
+          "thai": "ให้ช่วยถือไหมคะ",
+          "particle": "ká",
+          "syllables": [
+            {
+              "soundSpelling": "hâi",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "chûai",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "tʉ̌ʉ",
+              "tone": "rising",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "mái",
+              "tone": "high",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "ká",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["let me", "help", "carry", "or not?"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/transport/help-you-carry-female-52fccf2eb54e.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.22, 0.54, 0.96, 1.2, 1.4],
+              "ends": [0.52, 0.96, 1.2, 1.4, 1.64],
+              "length": 1.88
+            }
+          }
+        }
+      },
+      "replyVariants": [
+        {
+          "meaning": "Thank you so much.",
+          "lines": {
+            "male": {
+              "thai": "ขอบคุณมากครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "kɔ̀ɔp",
+                  "tone": "low",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "kun",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "mâak",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["thank you", "very much"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/transport/take-my-seat-reply-1-male-6cbd1124c7fa.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.22, 0.52, 0.82, 1.16],
+                  "ends": [0.52, 0.78, 1.16, 1.5],
+                  "length": 1.75
+                }
+              }
+            },
+            "female": {
+              "thai": "ขอบคุณมากค่ะ",
+              "particle": "kâ",
+              "syllables": [
+                {
+                  "soundSpelling": "kɔ̀ɔp",
+                  "tone": "low",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "kun",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "mâak",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kâ",
+                  "tone": "falling",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["thank you", "very much"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/transport/take-my-seat-reply-1-female-c6b05d08d693.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.14, 0.48, 0.8, 1.2],
+                  "ends": [0.48, 0.8, 1.2, 1.54],
+                  "length": 1.8
+                }
+              }
+            }
+          }
+        },
+        {
+          "meaning": "It's all right, it's not heavy.",
+          "lines": {
+            "male": {
+              "thai": "ไม่เป็นไร ไม่หนักครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "mâi",
+                  "tone": "falling",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "bpen",
+                  "tone": "mid",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "rai",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "mâi",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "nàk",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["never mind", "not", "heavy"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/transport/help-you-carry-reply-2-male-1e8ad2d08d64.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.28, 0.46, 0.66, 1.78, 1.98, 2.26],
+                  "ends": [0.46, 0.66, 1.04, 1.98, 2.26, 2.54],
+                  "length": 2.74
+                }
+              }
+            },
+            "female": {
+              "thai": "ไม่เป็นไร ไม่หนักค่ะ",
+              "particle": "kâ",
+              "syllables": [
+                {
+                  "soundSpelling": "mâi",
+                  "tone": "falling",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "bpen",
+                  "tone": "mid",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "rai",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "mâi",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "nàk",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kâ",
+                  "tone": "falling",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["never mind", "not", "heavy"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/transport/help-you-carry-reply-2-female-f41f6a6f27e2.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.2, 0.38, 0.6, 1.78, 2, 2.34],
+                  "ends": [0.38, 0.6, 1.08, 2, 2.32, 2.58],
+                  "length": 2.74
                 }
               }
             }

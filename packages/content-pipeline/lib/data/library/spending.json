@@ -143,6 +143,10 @@
     "characters": 2100,
     "credits": 1025
   },
+  "free-time 2026-12-25T18:35:08.678Z": {
+    "characters": 172,
+    "credits": 81
+  },
   "free-time-activities 2026-12-25T15:11:24.503Z": {
     "characters": 46,
     "credits": 24
@@ -158,6 +162,10 @@
   "fruit 2026-12-25T10:32:33.280Z": {
     "characters": 113,
     "credits": 53
+  },
+  "fruit 2026-12-25T18:39:47.214Z": {
+    "characters": 138,
+    "credits": 67
   },
   "fruits 2026-12-25T09:46:21.873Z": {
     "characters": 540,
@@ -210,6 +218,10 @@
   "hotel 2026-12-25T09:53:01.576Z": {
     "characters": 382,
     "credits": 178
+  },
+  "hotel 2026-12-25T18:40:02.036Z": {
+    "characters": 285,
+    "credits": 133
   },
   "i-you-we 2026-12-25T18:06:51.712Z": {
     "characters": 221,
@@ -475,6 +487,10 @@
     "characters": 67,
     "credits": 35
   },
+  "transport 2026-12-25T18:39:55.017Z": {
+    "characters": 109,
+    "credits": 52
+  },
   "transport-words 2026-12-25T10:02:28.081Z": {
     "characters": 712,
     "credits": 355
@@ -531,8 +547,8 @@
     "characters": 63,
     "credits": 30
   },
-  "free-time 2026-12-25T18:35:08.678Z": {
-    "characters": 172,
-    "credits": 81
+  "special-days 2026-12-25T18:40:11.220Z": {
+    "characters": 136,
+    "credits": 63
   }
 }
