@@ -1170,6 +1170,7 @@
             "phrases": [
               "oh-no",
               "what-a-pity",
+              "sorry-for-your-loss",
               "no-worries",
               "didnt-mean-to",
               "you-can-do-it",
@@ -1279,6 +1280,20 @@
           "notes": [
             "The line means: What a pity!",
             "Said to: A Thai friend, such as Nat. Address: Their nickname."
+          ]
+        },
+        {
+          "kind": "phrase",
+          "id": "sorry-for-your-loss",
+          "situation": "Everyday reactions, Nat's news",
+          "intent": "Tell a friend that you feel for them when somebody has died or something very sad has happened: feel sad, too, softener (sǐa-jai dûai ná). Quiet and sincere.",
+          "sentence": "statement",
+          "replies": 0,
+          "cue": "A friend tells you that their grandmother has died.",
+          "notes": [
+            "The line means: I'm so sorry for your loss.",
+            "Said to: A Thai friend, such as Nat. Address: Their nickname.",
+            "From an earlier review: Keep the line and the Word Meanings. The tip, in exactly these words: Say it quietly, and do not smile. At a funeral, put your palms together (a wai) as you say it."
           ]
         },
         {
@@ -6406,6 +6421,210 @@
       "buildUps": []
     },
     {
+      "id": "special-days",
+      "title": "Special days",
+      "about": {
+        "access": "pass",
+        "story": "It is Lek's birthday, and Nat has a cake. You give Lek a small present and take a photo together. Then everybody talks about the next holiday, Songkran in April.",
+        "cultureNotes": [],
+        "scenes": [
+          {
+            "id": "good-wishes",
+            "title": "Good wishes",
+            "phrases": [
+              "happy-birthday",
+              "happy-new-year",
+              "happy-songkran",
+              "dont-splash-me",
+              "good-luck",
+              "get-well-soon"
+            ]
+          },
+          {
+            "id": "a-party",
+            "title": "A party",
+            "phrases": [
+              "when-is-your-birthday",
+              "my-birthday-in-may",
+              "this-is-a-present",
+              "hope-you-like-it",
+              "photo-together"
+            ]
+          }
+        ],
+        "bestKnown": "happy-birthday"
+      },
+      "nativeReads": "sample",
+      "isTestOnly": false,
+      "items": [
+        {
+          "kind": "phrase",
+          "id": "happy-birthday",
+          "situation": "Special days, Good wishes",
+          "intent": "Wish a friend a happy birthday, in the words everybody uses.",
+          "sentence": "statement",
+          "replies": 2,
+          "notes": [
+            "The line means: Happy birthday!",
+            "Said to: A Thai friend, such as Nat. Address: Their nickname.",
+            "They may reply: Thank you so much!",
+            "They may reply: You remembered!"
+          ]
+        },
+        {
+          "kind": "phrase",
+          "id": "happy-new-year",
+          "situation": "Special days, Good wishes",
+          "intent": "Greet somebody at New Year: the usual greeting, year, new.",
+          "sentence": "statement",
+          "replies": 2,
+          "notes": [
+            "The line means: Happy New Year!",
+            "Said to: A Thai friend, such as Nat. Address: Their nickname.",
+            "They may reply: Happy New Year to you too!",
+            "They may reply: Are you going anywhere?",
+            "From an earlier review: Keep the line, the Word Meanings and the second reply. The first reply returns the wish with chên-gan, as in 'nice to meet you too'. The tip, in exactly these words: Sà-wàt-dii is hello, but here it is a good wish. People say it on the first of January and again at Songkran."
+          ]
+        },
+        {
+          "kind": "phrase",
+          "id": "happy-songkran",
+          "situation": "Special days, Good wishes",
+          "intent": "Greet somebody at Songkran, the Thai New Year in April: happy, the day of Songkran.",
+          "sentence": "statement",
+          "replies": 2,
+          "notes": [
+            "The line means: Happy Songkran!",
+            "Said to: A Thai friend, such as Nat. Address: Their nickname.",
+            "They may reply: Happy Songkran!",
+            "They may reply: Let's go out together.",
+            "From an earlier review: The tip may say when Songkran is: 13 to 15 April. No claim about water or safety."
+          ]
+        },
+        {
+          "kind": "phrase",
+          "id": "dont-splash-me",
+          "situation": "Special days, Good wishes",
+          "intent": "Ask people in the street at Songkran not to throw water at you: don't, splash, softener (yàa sàat ná).",
+          "sentence": "statement",
+          "replies": 2,
+          "notes": [
+            "The line means: Please don't splash me!",
+            "Said to: A stranger. Address: Older sibling when you need to get their attention.",
+            "They may reply: OK, you can pass.",
+            "They may reply: Just a little!",
+            "From an earlier review: The tip, in exactly these words: Say it with a smile, and hold up your phone or bag to show why."
+          ]
+        },
+        {
+          "kind": "phrase",
+          "id": "good-luck",
+          "situation": "Special days, Good wishes",
+          "intent": "Wish somebody luck before an exam or a new job: luck, good.",
+          "sentence": "statement",
+          "replies": 2,
+          "notes": [
+            "The line means: Good luck!",
+            "Said to: A Thai friend, such as Nat. Address: Their nickname.",
+            "They may reply: Thank you!",
+            "They may reply: I'm a bit nervous.",
+            "From an earlier review: Keep the line, the Word Meanings and the replies. The tip, in exactly these words: Say it before an exam or a new job. People also say chôok dii when they say goodbye."
+          ]
+        },
+        {
+          "kind": "phrase",
+          "id": "get-well-soon",
+          "situation": "Special days, Good wishes",
+          "intent": "Wish a friend who has a cold that they feel better soon: recover, quickly. Only the wish, no advice and nothing about medicine.",
+          "sentence": "statement",
+          "replies": 2,
+          "notes": [
+            "The line means: Get well soon!",
+            "Said to: A Thai friend, such as Nat. Address: Their nickname.",
+            "They may reply: Thank you.",
+            "They may reply: I feel better already.",
+            "From an earlier review: Keep the line, the Word Meanings and the replies. The tip, in exactly these words: Hǎai also means missing, but here it means that an illness goes away. It fits a friend and an older person."
+          ]
+        },
+        {
+          "kind": "phrase",
+          "id": "when-is-your-birthday",
+          "situation": "Special days, A party",
+          "intent": "Ask a friend for the date of their birthday: birthday, when. The short everyday question.",
+          "sentence": "question",
+          "replies": 2,
+          "notes": [
+            "The line means: When is your birthday?",
+            "Said to: A Thai friend, such as Nat. Address: Their nickname.",
+            "They may reply: It's in May.",
+            "They may reply: It's tomorrow!",
+            "From an earlier review: Keep the line, the Word Meanings and the replies. The tip, in exactly these words: To answer, say wan-gə̀ət dʉan, birthday month, and then the name of the month."
+          ]
+        },
+        {
+          "kind": "phrase",
+          "id": "my-birthday-in-may",
+          "situation": "Special days, A party",
+          "intent": "Say in which month your birthday is: birthday, month, May.",
+          "sentence": "statement",
+          "replies": 2,
+          "notes": [
+            "The line means: My birthday is in May.",
+            "Said to: A Thai friend, such as Nat. Address: Their nickname.",
+            "They may reply: Mine too!",
+            "They may reply: That's next month!",
+            "What a Learner swaps in: any word from the Word Set Months",
+            "From an earlier review: The tip, in exactly these words: Put your own month in place of May. You find the months in the Word Set Months."
+          ]
+        },
+        {
+          "kind": "phrase",
+          "id": "this-is-a-present",
+          "situation": "Special days, A party",
+          "intent": "Hand over a birthday present: this, present, or the shortest warm way people say it.",
+          "sentence": "statement",
+          "replies": 2,
+          "notes": [
+            "The line means: This is a present.",
+            "Said to: A Thai friend, such as Nat. Address: Their nickname.",
+            "They may reply: For me? Thank you!",
+            "They may reply: Can I open it?",
+            "From an earlier review: Keep the line, the Word Meanings and the replies. The tip, in exactly these words: Give the present with both hands. Some people open it later, not in front of you."
+          ]
+        },
+        {
+          "kind": "phrase",
+          "id": "hope-you-like-it",
+          "situation": "Special days, A party",
+          "intent": "Say it as you give the present: hope, like. As short as people say it.",
+          "sentence": "statement",
+          "replies": 2,
+          "notes": [
+            "The line means: I hope you like it.",
+            "Said to: A Thai friend, such as Nat. Address: Their nickname.",
+            "They may reply: I love it!",
+            "They may reply: It's beautiful!"
+          ]
+        },
+        {
+          "kind": "phrase",
+          "id": "photo-together",
+          "situation": "Special days, A party",
+          "intent": "Invite friends to be in one photo with you: take a photo, together.",
+          "sentence": "statement",
+          "replies": 2,
+          "notes": [
+            "The line means: Let's take a photo together!",
+            "Said to: A Thai friend, such as Nat. Address: Their nickname.",
+            "They may reply: Yes! Come closer.",
+            "They may reply: One more!",
+            "From an earlier review: Keep the line, the Word Meanings and the replies. The tip, in exactly these words: Gan, together, makes it an invitation. To ask people you have just met, say tàai rûup dûai-gan dâai mái, can we take a photo together."
+          ]
+        }
+      ],
+      "buildUps": []
+    },
+    {
       "id": "health",
       "title": "Health and help",
       "about": {
@@ -7354,6 +7573,20 @@
           "situation": "The Word Set \"Common foods\"",
           "intent": "Say \"vegetables\" on its own.",
           "sentence": "statement"
+        },
+        {
+          "kind": "word",
+          "id": "word-curry",
+          "situation": "The Word Set \"Common foods\"",
+          "intent": "Say \"curry\" on its own.",
+          "sentence": "statement"
+        },
+        {
+          "kind": "word",
+          "id": "word-bread",
+          "situation": "The Word Set \"Common foods\"",
+          "intent": "Say \"bread\" on its own.",
+          "sentence": "statement"
         }
       ],
       "buildUps": [],
@@ -7811,6 +8044,27 @@
           "id": "word-weekend",
           "situation": "The Word Set \"Days\"",
           "intent": "Say \"weekend\" on its own.",
+          "sentence": "statement"
+        },
+        {
+          "kind": "word",
+          "id": "word-this-week",
+          "situation": "The Word Set \"Days\"",
+          "intent": "Say \"this week\" on its own.",
+          "sentence": "statement"
+        },
+        {
+          "kind": "word",
+          "id": "word-next-week",
+          "situation": "The Word Set \"Days\"",
+          "intent": "Say \"next week\" on its own.",
+          "sentence": "statement"
+        },
+        {
+          "kind": "word",
+          "id": "word-next-month",
+          "situation": "The Word Set \"Days\"",
+          "intent": "Say \"next month\" on its own.",
           "sentence": "statement"
         }
       ],
@@ -9986,6 +10240,272 @@
       "wordSet": {
         "note": "People eat rice with a spoon and a fork. A large bowl for noodles is chaam.",
         "endsOn": "less-ice"
+      }
+    },
+    {
+      "id": "months",
+      "title": "Months",
+      "nativeReads": "sample",
+      "isTestOnly": false,
+      "items": [
+        {
+          "kind": "word",
+          "id": "word-january",
+          "situation": "The Word Set \"Months\"",
+          "intent": "Say \"January\" on its own.",
+          "sentence": "statement",
+          "notes": [
+            "In speech, people often leave out the ending: mee-sǎa for April, prʉ́t-sà-paa for May."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "word-february",
+          "situation": "The Word Set \"Months\"",
+          "intent": "Say \"February\" on its own.",
+          "sentence": "statement",
+          "notes": [
+            "In speech, people often leave out the ending: mee-sǎa for April, prʉ́t-sà-paa for May."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "word-march",
+          "situation": "The Word Set \"Months\"",
+          "intent": "Say \"March\" on its own.",
+          "sentence": "statement",
+          "notes": [
+            "In speech, people often leave out the ending: mee-sǎa for April, prʉ́t-sà-paa for May."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "word-april",
+          "situation": "The Word Set \"Months\"",
+          "intent": "Say \"April\" on its own.",
+          "sentence": "statement",
+          "notes": [
+            "In speech, people often leave out the ending: mee-sǎa for April, prʉ́t-sà-paa for May."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "word-may",
+          "situation": "The Word Set \"Months\"",
+          "intent": "Say \"May\" on its own.",
+          "sentence": "statement",
+          "notes": [
+            "In speech, people often leave out the ending: mee-sǎa for April, prʉ́t-sà-paa for May."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "word-june",
+          "situation": "The Word Set \"Months\"",
+          "intent": "Say \"June\" on its own.",
+          "sentence": "statement",
+          "notes": [
+            "In speech, people often leave out the ending: mee-sǎa for April, prʉ́t-sà-paa for May."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "word-july",
+          "situation": "The Word Set \"Months\"",
+          "intent": "Say \"July\" on its own.",
+          "sentence": "statement",
+          "notes": [
+            "In speech, people often leave out the ending: mee-sǎa for April, prʉ́t-sà-paa for May."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "word-august",
+          "situation": "The Word Set \"Months\"",
+          "intent": "Say \"August\" on its own.",
+          "sentence": "statement",
+          "notes": [
+            "In speech, people often leave out the ending: mee-sǎa for April, prʉ́t-sà-paa for May."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "word-september",
+          "situation": "The Word Set \"Months\"",
+          "intent": "Say \"September\" on its own.",
+          "sentence": "statement",
+          "notes": [
+            "In speech, people often leave out the ending: mee-sǎa for April, prʉ́t-sà-paa for May."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "word-october",
+          "situation": "The Word Set \"Months\"",
+          "intent": "Say \"October\" on its own.",
+          "sentence": "statement",
+          "notes": [
+            "In speech, people often leave out the ending: mee-sǎa for April, prʉ́t-sà-paa for May."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "word-november",
+          "situation": "The Word Set \"Months\"",
+          "intent": "Say \"November\" on its own.",
+          "sentence": "statement",
+          "notes": [
+            "In speech, people often leave out the ending: mee-sǎa for April, prʉ́t-sà-paa for May."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "word-december",
+          "situation": "The Word Set \"Months\"",
+          "intent": "Say \"December\" on its own.",
+          "sentence": "statement",
+          "notes": [
+            "In speech, people often leave out the ending: mee-sǎa for April, prʉ́t-sà-paa for May."
+          ]
+        }
+      ],
+      "buildUps": [],
+      "wordSet": {
+        "note": "In speech, people often leave out the ending: mee-sǎa for April, prʉ́t-sà-paa for May.",
+        "endsOn": "my-birthday-in-may"
+      }
+    },
+    {
+      "id": "jobs",
+      "title": "Jobs",
+      "nativeReads": "sample",
+      "isTestOnly": false,
+      "items": [
+        {
+          "kind": "word",
+          "id": "word-teacher",
+          "situation": "The Word Set \"Jobs\"",
+          "intent": "Say \"teacher\" on its own.",
+          "sentence": "statement",
+          "notes": [
+            "Say bpen, to be, in front of the job: bpen kruu, I'm a teacher. To call people, say pîi."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "word-student",
+          "situation": "The Word Set \"Jobs\"",
+          "intent": "Say \"student (at a university)\" on its own.",
+          "sentence": "statement",
+          "notes": [
+            "Say bpen, to be, in front of the job: bpen kruu, I'm a teacher. To call people, say pîi."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "word-doctor",
+          "situation": "The Word Set \"Jobs\"",
+          "intent": "Say \"doctor\" on its own.",
+          "sentence": "statement",
+          "notes": [
+            "Say bpen, to be, in front of the job: bpen kruu, I'm a teacher. To call people, say pîi."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "word-nurse",
+          "situation": "The Word Set \"Jobs\"",
+          "intent": "Say \"nurse\" on its own.",
+          "sentence": "statement",
+          "notes": [
+            "Say bpen, to be, in front of the job: bpen kruu, I'm a teacher. To call people, say pîi."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "word-engineer",
+          "situation": "The Word Set \"Jobs\"",
+          "intent": "Say \"engineer\" on its own.",
+          "sentence": "statement",
+          "notes": [
+            "Say bpen, to be, in front of the job: bpen kruu, I'm a teacher. To call people, say pîi."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "word-programmer",
+          "situation": "The Word Set \"Jobs\"",
+          "intent": "Say \"programmer\" on its own.",
+          "sentence": "statement",
+          "notes": [
+            "Say bpen, to be, in front of the job: bpen kruu, I'm a teacher. To call people, say pîi."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "word-designer",
+          "situation": "The Word Set \"Jobs\"",
+          "intent": "Say \"designer\" on its own.",
+          "sentence": "statement",
+          "notes": [
+            "Say bpen, to be, in front of the job: bpen kruu, I'm a teacher. To call people, say pîi."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "word-job-cook",
+          "situation": "The Word Set \"Jobs\"",
+          "intent": "Say \"cook (in a restaurant)\" on its own.",
+          "sentence": "statement",
+          "notes": [
+            "Say bpen, to be, in front of the job: bpen kruu, I'm a teacher. To call people, say pîi."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "word-driver",
+          "situation": "The Word Set \"Jobs\"",
+          "intent": "Say \"driver\" on its own.",
+          "sentence": "statement",
+          "notes": [
+            "Say bpen, to be, in front of the job: bpen kruu, I'm a teacher. To call people, say pîi."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "word-photographer",
+          "situation": "The Word Set \"Jobs\"",
+          "intent": "Say \"photographer\" on its own.",
+          "sentence": "statement",
+          "notes": [
+            "Say bpen, to be, in front of the job: bpen kruu, I'm a teacher. To call people, say pîi."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "word-company-employee",
+          "situation": "The Word Set \"Jobs\"",
+          "intent": "Say \"company employee\" on its own.",
+          "sentence": "statement",
+          "notes": [
+            "Say bpen, to be, in front of the job: bpen kruu, I'm a teacher. To call people, say pîi."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "word-business-owner",
+          "situation": "The Word Set \"Jobs\"",
+          "intent": "Say \"business owner\" on its own.",
+          "sentence": "statement",
+          "notes": [
+            "Say bpen, to be, in front of the job: bpen kruu, I'm a teacher. To call people, say pîi."
+          ]
+        }
+      ],
+      "buildUps": [],
+      "wordSet": {
+        "note": "Say bpen, to be, in front of the job: bpen kruu, I'm a teacher. To call people, say pîi.",
+        "endsOn": "im-a-teacher"
       }
     },
     {

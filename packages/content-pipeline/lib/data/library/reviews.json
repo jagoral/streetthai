@@ -3570,6 +3570,29 @@
       "date": "2026-12-24"
     }
   ],
+  "dont-splash-me": [
+    {
+      "textHash": "6e04449d4c54f992c86aec196413ff80384d728d373976614819ce7488c64d36",
+      "backTranslation": {
+        "line": "Please don't splash me. / Don't throw water, please. (Water is not named; it is understood from the situation, such as Songkran.)",
+        "replies": ["OK, go ahead (you can go on through).", "It's only a little bit."]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 1,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [
+        "It is a bare 'don't' to strangers. The softener helps and people do say it, but without a smile it can sound like an order; a line that starts with a polite request is safer."
+      ],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
   "dont-think-so": [
     {
       "textHash": "a02482d0f4b4f133ac9a7a192e1c1a607a5d2e32eadd984988723bffb20e25fb",
@@ -4683,6 +4706,27 @@
       "date": "2026-12-25"
     }
   ],
+  "get-well-soon": [
+    {
+      "textHash": "5afaf1fb1624240dadbf75e91175f5efe5d76cfdfb69f42760b6872f4d83cef4",
+      "backTranslation": {
+        "line": "Get well soon.",
+        "replies": ["Thank you.", "I'm better now. / It's already got better."]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
   "getting-off-here": [
     {
       "textHash": "9f28c98f8b6479b44a0274a91a6e4d96366edaf6be9187662778a23345a1a2c4",
@@ -4869,6 +4913,27 @@
       "date": "2026-12-25"
     }
   ],
+  "good-luck": [
+    {
+      "textHash": "756e65f3336cfcccd44de938b9647d78c5e15c32995b325b1426b2518a49568e",
+      "backTranslation": {
+        "line": "Good luck.",
+        "replies": ["Thank you.", "I'm a little nervous / a little excited."]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
   "green-curry": [
     {
       "textHash": "df667ec3c832b15ec4aea9b74cc20a2daeab40dfc645189095893803446244f3",
@@ -4888,6 +4953,74 @@
       "problems": [],
       "better": null,
       "date": "2026-12-24"
+    }
+  ],
+  "happy-birthday": [
+    {
+      "textHash": "5bf82b04fa4d3ed486ac71a6c5c0f1b775951955825f7177b63869c1d7de5b33",
+      "backTranslation": {
+        "line": "Happy birthday.",
+        "replies": [
+          "Thank you so much.",
+          "You even remembered! (No subject is said; with the flat polite ending it can also sound like 'I remember it too', so it is slightly unclear.)"
+        ]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 1,
+        "consistency": 2
+      },
+      "problems": [
+        "Reply 2 is meant as a surprised 'You remembered!', but it ends flatly and has no surprised question word, so it can sound like 'I remember it too'. It needs the surprised 'really?' ending."
+      ],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
+  "happy-new-year": [
+    {
+      "textHash": "d90984e6c3148badb106aee4ad2596fe30d801b31e8548199d4677cc7d1f451d",
+      "backTranslation": {
+        "line": "Happy New Year.",
+        "replies": ["Happy New Year to you too.", "Are you going away anywhere?"]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
+  "happy-songkran": [
+    {
+      "textHash": "a9cf511d8539d5b292a93c0a2697e980f05b15e9fa4f9d5e2d055d7a31cd4fdf",
+      "backTranslation": {
+        "line": "Happy Songkran (Thai New Year).",
+        "replies": ["Happy Songkran.", "Let's go out and have fun together, OK?"]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
     }
   ],
   "have-a-bigger-one": [
@@ -5635,6 +5768,29 @@
         "consistency": 2
       },
       "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
+  "hope-you-like-it": [
+    {
+      "textHash": "a1910f4781892d6913cdde822f04e0c3dafd764dee45645aa627d2b2007f1a96",
+      "backTranslation": {
+        "line": "I hope you like it.",
+        "replies": ["I like it very much.", "It's so pretty!"]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 1,
+        "consistency": 2
+      },
+      "problems": [
+        "Both replies (I love it, It's beautiful) only work once the present is open, but the tip says to say the line while handing it over, when the listener has not seen it yet. One reply should fit an unopened present."
+      ],
       "better": null,
       "date": "2026-12-25"
     }
@@ -8898,6 +9054,29 @@
       "date": "2026-12-24"
     }
   ],
+  "my-birthday-in-may": [
+    {
+      "textHash": "02947b752e146b3de819ab0f1ae933c342d91800a3d61b9a83e8db6f64687c76",
+      "backTranslation": {
+        "line": "My birthday is in May. (No subject is said; it is understood as the speaker's own birthday.)",
+        "replies": ["Same here! / Mine too!", "That's next month already, you know."]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 1,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [
+        "In speech people often use a shorter line: 'born in May', with the short form of the month name. The full month name is correct but a little formal."
+      ],
+      "better": "เกิดเดือนพฤษภาครับ",
+      "date": "2026-12-25"
+    }
+  ],
   "my-name-sam": [
     {
       "textHash": "b4f37c06b300cf248bdd6d344d307c144a135abd57ffa75ae4b122a5aad7a34a",
@@ -10698,6 +10877,27 @@
       "problems": [
         "The card says \"of us\", but the Thai only says \"take a photo for me/us\"; it does not say who is in the picture. The situation makes it clear, so this is a small gap."
       ],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
+  "photo-together": [
+    {
+      "textHash": "cef021b3a5d9759a20070ff145aecae08b0df3d75ffea2a4aeb597d2ebb71ab4",
+      "backTranslation": {
+        "line": "Let's take a photo together.",
+        "replies": ["Sure, come in closer.", "One more picture."]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
       "better": null,
       "date": "2026-12-25"
     }
@@ -12868,6 +13068,48 @@
       "date": "2026-12-24"
     }
   ],
+  "sorry-for-your-loss": [
+    {
+      "textHash": "5bc599de3ad4f80ff870ca439b4c8bcb1317db11a48c3e30a43c793b9a98d566",
+      "backTranslation": {
+        "line": "I'm sorry for your loss. / I'm so sorry (to hear that) - said for a death or other sad news.",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 1
+      },
+      "problems": [
+        "The tip tells the learner to wai while saying this, but the scene is a friend telling you the news. A wai suits a funeral or an older person; between friends of the same age it is unusual."
+      ],
+      "better": null,
+      "date": "2026-12-25"
+    },
+    {
+      "textHash": "512d55ca31cb65d38368252fa4228fcccd52ca8c3aa2c7c074866da3ce61f3e7",
+      "backTranslation": {
+        "line": "I'm so sorry for your loss. (Said by a man; gentle condolences, also used for other sad news, like \"I'm sorry to hear that\".)",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
   "sorry-im-late": [
     {
       "textHash": "ca07e494d92be67358a48c5dd00a681986d3cb139b34fb03d67eea6fceafa6b7",
@@ -14117,6 +14359,29 @@
       },
       "problems": [],
       "better": null,
+      "date": "2026-12-25"
+    }
+  ],
+  "this-is-a-present": [
+    {
+      "textHash": "2dc66657266be60d7a793447bbd64853fc989cb3f1dc961935704ad0337e5490",
+      "backTranslation": {
+        "line": "Here's a present. / This is a gift (for you).",
+        "replies": ["For me? Thank you!", "May I open it and have a look?"]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 1,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [
+        "The word for 'this' is not needed when you are handing the present over; just 'a present' with the polite particle is shorter and as warm."
+      ],
+      "better": "ของขวัญครับ",
       "date": "2026-12-25"
     }
   ],
@@ -17123,6 +17388,27 @@
       "date": "2026-12-25"
     }
   ],
+  "when-is-your-birthday": [
+    {
+      "textHash": "72dd057cde44ad4473263d473daa8f2bf0b119cf90b1f00c7509c7697e510e2a",
+      "backTranslation": {
+        "line": "When is your birthday?",
+        "replies": ["In May.", "It's tomorrow!"]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
   "when-next-one": [
     {
       "textHash": "302bdb93b43ca5d5defc18d47e3276fd4c8b9826df38857d85e0885f9159ce7e",
@@ -17860,11 +18146,53 @@
       "date": "2026-12-25"
     }
   ],
+  "word-april": [
+    {
+      "textHash": "f0e28b18d78fa3da68f98a504e88b1b1722c67cc2caf5b401a241e412acb0b94",
+      "backTranslation": {
+        "line": "April.",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
   "word-arm": [
     {
       "textHash": "c228e48a12762ce9ffdae65b87a1368d01f392e64e021fccc51b5f633a8055ab",
       "backTranslation": {
         "line": "Arm",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
+  "word-august": [
+    {
+      "textHash": "36b32112da102be8d8585735b1235c00747e72db92b0f69b3e787150bf455778",
+      "backTranslation": {
+        "line": "August.",
         "replies": []
       },
       "scores": {
@@ -18469,6 +18797,27 @@
       "date": "2026-12-25"
     }
   ],
+  "word-bread": [
+    {
+      "textHash": "0788020ae57ee34fb05f21863023a00651bf7612860e08dcd2c8214273a01e3c",
+      "backTranslation": {
+        "line": "Bread.",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
   "word-bus": [
     {
       "textHash": "b79b83e08767f39c4c7c2966ad95a3ed2dc37ef7564374a3246794f74176483b",
@@ -18495,6 +18844,27 @@
       "textHash": "6b1191aefa5dc56c78bf6e80d12014c6023346005ca785ce7aaf2148d1bbe590",
       "backTranslation": {
         "line": "bus stop",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
+  "word-business-owner": [
+    {
+      "textHash": "8ef1ce03b159cbc1202072ff8521ef9ac7bc8370a18528dbb8ed3efe60f87e0b",
+      "backTranslation": {
+        "line": "Business owner.",
         "replies": []
       },
       "scores": {
@@ -18832,6 +19202,27 @@
       "date": "2026-12-25"
     }
   ],
+  "word-company-employee": [
+    {
+      "textHash": "8bf90808a783b6962b317221e59bdf11c6d4ce0d005aec6266e7628ee616b80b",
+      "backTranslation": {
+        "line": "Company employee / office worker.",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
   "word-condensed-milk": [
     {
       "textHash": "2ba4d977ccd037e27bcdc2bdb4aa21a91ec7848ffd5f88173774a14c0f16ffe9",
@@ -19087,6 +19478,27 @@
       "date": "2026-12-25"
     }
   ],
+  "word-curry": [
+    {
+      "textHash": "5caa755949a27a24a4653721a6ff2f68b55b5c4bd52cadb1903ef0be977b7512",
+      "backTranslation": {
+        "line": "Curry (also a Thai soup-like curry dish).",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
   "word-dark-blue": [
     {
       "textHash": "23cd20602f2669046889d56f019fce2882bab917a3f8baaa29f7cf4b024faee4",
@@ -19106,6 +19518,50 @@
       "problems": [],
       "better": null,
       "date": "2026-12-24"
+    }
+  ],
+  "word-december": [
+    {
+      "textHash": "c897c854a568e7002fb4cfa436f01424e5091ee0f882854417965caa1839fddb",
+      "backTranslation": {
+        "line": "December.",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
+  "word-designer": [
+    {
+      "textHash": "548cde064a72ef13c0f259c532f71132b7f4f4597e0f946037c100cfadadb558",
+      "backTranslation": {
+        "line": "Designer.",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [
+        "The word is correct, but in everyday Bangkok speech many people use the English loanword for designer."
+      ],
+      "better": null,
+      "date": "2026-12-25"
     }
   ],
   "word-difficult": [
@@ -19614,6 +20070,27 @@
       "date": "2026-12-25"
     }
   ],
+  "word-doctor": [
+    {
+      "textHash": "eaa75b6513faef9ad03d355815a59e9b9fe9ba5ffb2182924339398124ce4554",
+      "backTranslation": {
+        "line": "Doctor.",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
   "word-door": [
     {
       "textHash": "c361ac6d649af9d7a076fcd8210c6cbe96c36009f1794e2759637fb0e4fea1c1",
@@ -19661,6 +20138,27 @@
       "textHash": "74107ea4bb51d7d3821fe6b9f3a99e61ce5bbbb5a148f7bef76bfe4b282baef9",
       "backTranslation": {
         "line": "A dress",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
+  "word-driver": [
+    {
+      "textHash": "fd1263aecad276fcf69ce3bdbd9859a7aec1bb61ab304bb4ea8266a6ef352e8e",
+      "backTranslation": {
+        "line": "Driver.",
         "replies": []
       },
       "scores": {
@@ -19803,6 +20301,27 @@
       "date": "2026-12-24"
     }
   ],
+  "word-engineer": [
+    {
+      "textHash": "55a79c0dfc21bc89be1607e60d74e7696bbed29636d508146ec6d8a0ef8a6664",
+      "backTranslation": {
+        "line": "Engineer.",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
   "word-everyone": [
     {
       "textHash": "78087b003433d28b458f1ce57de54b3b696362a3b0afe08ff0d9c87a0358b789",
@@ -19829,6 +20348,25 @@
       "textHash": "705fedfa3af95ea5fa27dd67d80c51101fb2523dfaf3749b7b42b515626e9820",
       "backTranslation": {
         "line": "excited (can also mean nervous with anticipation)",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    },
+    {
+      "textHash": "f8b8facd4f5822437c35e036f61919acf5f1b3a5ea744a01812985f6ac51092b",
+      "backTranslation": {
+        "line": "Excited / nervous.",
         "replies": []
       },
       "scores": {
@@ -19948,6 +20486,27 @@
       "problems": [],
       "better": null,
       "date": "2026-12-24"
+    }
+  ],
+  "word-february": [
+    {
+      "textHash": "24bb1a52c62f4292ff81d777cd4a583130b8a2f1b709115b70f9d9f7d2cd66c5",
+      "backTranslation": {
+        "line": "February.",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
     }
   ],
   "word-finger": [
@@ -21004,6 +21563,27 @@
       "date": "2026-12-25"
     }
   ],
+  "word-january": [
+    {
+      "textHash": "bbec91770cba4b08bf29f605bee6c0ec4074366c13cef5881ba73db31634a790",
+      "backTranslation": {
+        "line": "January.",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
   "word-japan": [
     {
       "textHash": "10280aaa9f69eb4283b40b2e593f6cba9e10ddb2cba20e592bd54eec839a4791",
@@ -21023,6 +21603,69 @@
       "problems": [],
       "better": null,
       "date": "2026-12-24"
+    }
+  ],
+  "word-job-cook": [
+    {
+      "textHash": "9abcc4eb30cdae3bea3e4cb627e5b61f6a355129574864a5c231a03f403d9fd7",
+      "backTranslation": {
+        "line": "Cook (in a restaurant).",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
+  "word-july": [
+    {
+      "textHash": "5e23b4bc4419986f22465029126cc358a2b4e997da7908eb23ada24b7890d3c1",
+      "backTranslation": {
+        "line": "July.",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
+  "word-june": [
+    {
+      "textHash": "3377164f936f7efb4b2e294f6758c6e42aefffcb17c757aa5b0d48ca778f5ff0",
+      "backTranslation": {
+        "line": "June.",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
     }
   ],
   "word-key": [
@@ -21340,6 +21983,27 @@
       "date": "2026-12-24"
     }
   ],
+  "word-march": [
+    {
+      "textHash": "96a6a8c7b1d7eedef6062ad86218ac3f82d798b5b6af9df46c3d55d7f7e7e557",
+      "backTranslation": {
+        "line": "March.",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
   "word-market": [
     {
       "textHash": "1c2026a915da5572dd837d0a96749bbdb83b91cc1e3809c3d0da788c37f08012",
@@ -21366,6 +22030,27 @@
       "textHash": "1df67caa1fe23ae686a3a452427658e9162ddbd545eeb4b989c95ac61f2f61e4",
       "backTranslation": {
         "line": "Massaman curry",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
+  "word-may": [
+    {
+      "textHash": "f9edd2bdcb184b7b5d5b8f0e9f9de8a1d1bd6812903465c48b633175f702a870",
+      "backTranslation": {
+        "line": "May (the month).",
         "replies": []
       },
       "scores": {
@@ -21636,6 +22321,27 @@
       "date": "2026-12-25"
     }
   ],
+  "word-next-month": [
+    {
+      "textHash": "75addaeca4e2ccbe0d7c598e98cab96e1d1837298c69d9eba28a3da19d29f7f5",
+      "backTranslation": {
+        "line": "Next month.",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
   "word-next-to": [
     {
       "textHash": "97ba039fdc7c56418cbc977edd0abd52a3c17c6acfd1aedbd8e5219c2bb4f580",
@@ -21654,6 +22360,29 @@
       },
       "problems": [
         "The Word Meanings show \"next to\" twice, because the word is doubled in Thai. That reads like a mistake; the card should show it once or explain the doubling."
+      ],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
+  "word-next-week": [
+    {
+      "textHash": "d26aeb7939f9e677bf7cfadc35f9f7849ea0f84a9009169b38d2b8f575072ce8",
+      "backTranslation": {
+        "line": "Next week. (Can also be heard as 'next Sunday'.)",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [
+        "The word for week is also the everyday word for Sunday, so on its own this can be heard as 'next Sunday'. The card does not say so."
       ],
       "better": null,
       "date": "2026-12-25"
@@ -21764,11 +22493,74 @@
       "date": "2026-12-25"
     }
   ],
+  "word-november": [
+    {
+      "textHash": "7d2a4947309ba6d20d21dce5a8ee1550a713eaec6bc798509cfd58324adda1bc",
+      "backTranslation": {
+        "line": "November.",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
   "word-now": [
     {
       "textHash": "958de0b5f9de8df0480d5cf51b7541d464e97df73b8a582561570e8a8494a09e",
       "backTranslation": {
         "line": "now; right now",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
+  "word-nurse": [
+    {
+      "textHash": "00c59abbdef29f4bedf9f1e56dc5c69ce85c2f4d4560826f2161e2560d8f88be",
+      "backTranslation": {
+        "line": "Nurse.",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
+  "word-october": [
+    {
+      "textHash": "898c429287f89821a66fc527618683cc5c0220e1ff732b35112d0b793162f60a",
+      "backTranslation": {
+        "line": "October.",
         "replies": []
       },
       "scores": {
@@ -22227,6 +23019,27 @@
       "date": "2026-12-24"
     }
   ],
+  "word-photographer": [
+    {
+      "textHash": "0783babe5051a7cd209763f93c824d2fe1125d6ae41b94798af55cf488c070cd",
+      "backTranslation": {
+        "line": "Photographer.",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
   "word-pillow": [
     {
       "textHash": "f11b1ca67831f0b20ded2fdb563c838e5d7485981981ef93d35d5ebb39e0a989",
@@ -22358,6 +23171,27 @@
       "textHash": "794827db5806381d98462bf6cdc1fb3f4e7ec96fcce9636e7672dc9569593018",
       "backTranslation": {
         "line": "post office; the post",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
+  "word-programmer": [
+    {
+      "textHash": "55512bc0f05591c2cac9f3a7fe52410e50e72acc10407da2b9e26620c8acfaf9",
+      "backTranslation": {
+        "line": "Programmer.",
         "replies": []
       },
       "scores": {
@@ -22715,6 +23549,27 @@
       "textHash": "0057996a8fe709283c550f62fb7d677675abca14637e2a29206ab9eb8f39a42d",
       "backTranslation": {
         "line": "The sea",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
+  "word-september": [
+    {
+      "textHash": "1c02a7d75050cfd5bb01dfae02c1357c728a0f18b0a01cd9bbddb858882fe98c",
+      "backTranslation": {
+        "line": "September.",
         "replies": []
       },
       "scores": {
@@ -23361,6 +24216,27 @@
       "date": "2026-12-25"
     }
   ],
+  "word-student": [
+    {
+      "textHash": "4aaad5c888d9959d80af555cda271d14eb7a3ae747d474ab3a0b36f3f257535f",
+      "backTranslation": {
+        "line": "University student.",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
   "word-sugar": [
     {
       "textHash": "d620fc80df1604b5ee6064c6b006de3edb099a2917f629788c96da75879bd0e4",
@@ -23576,6 +24452,27 @@
       "textHash": "f104f45a2945371f14b877e858094db6820a00acfcda8955a6a1dbc932f4193c",
       "backTranslation": {
         "line": "taxi",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
+  "word-teacher": [
+    {
+      "textHash": "aad61a0ee1f5c9484122387bc401ce5d95e75d03e074f029df949bafd3c2fd00",
+      "backTranslation": {
+        "line": "Teacher.",
         "replies": []
       },
       "scores": {
@@ -23821,6 +24718,29 @@
         "consistency": 2
       },
       "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
+  "word-this-week": [
+    {
+      "textHash": "8d68c346853ae7062f1006f9ed9821360b5382107a4c31c14d577cd5cda59f05",
+      "backTranslation": {
+        "line": "This week. (Can also be heard as 'this Sunday'.)",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [
+        "The word for week is also the everyday word for Sunday, so on its own this can be heard as 'this Sunday'. The card does not say so."
+      ],
       "better": null,
       "date": "2026-12-25"
     }

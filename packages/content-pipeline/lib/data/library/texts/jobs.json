@@ -1,0 +1,50 @@
+{
+  "word-business-owner": {
+    "meaning": "business owner",
+    "line": "เจ้าของ=jâo:f-kɔ̌ɔng:r=owner ธุรกิจ=tú:h-rá:h-gìt:l=business"
+  },
+  "word-company-employee": {
+    "meaning": "company employee",
+    "line": "พนักงาน=pá:h-nák:h-ngaan:m=employee บริษัท=bɔɔ:m-rí:h-sàt:l=company"
+  },
+  "word-designer": {
+    "meaning": "designer",
+    "line": "นักออกแบบ=nák:h-ɔ̀ɔk:l-bɛ̀ɛp:l=designer"
+  },
+  "word-doctor": {
+    "meaning": "doctor",
+    "line": "หมอ=mɔ̌ɔ:r=doctor"
+  },
+  "word-driver": {
+    "meaning": "driver",
+    "line": "คน=kon:m=person ขับ=kàp:l=drive รถ=rót:h=vehicle"
+  },
+  "word-engineer": {
+    "meaning": "engineer",
+    "line": "วิศวกร=wít:h-sà:l-wá:h-gɔɔn:m=engineer"
+  },
+  "word-job-cook": {
+    "meaning": "cook (in a restaurant)",
+    "line": "กุ๊ก=gúk:h=cook"
+  },
+  "word-nurse": {
+    "meaning": "nurse",
+    "line": "พยาบาล=pá:h-yaa:m-baan:m=nurse"
+  },
+  "word-photographer": {
+    "meaning": "photographer",
+    "line": "ช่างภาพ=châng:f-pâap:f=photographer"
+  },
+  "word-programmer": {
+    "meaning": "programmer",
+    "line": "โปรแกรมเมอร์=bproo:m-grɛɛm:m-mə̂ə:f=programmer"
+  },
+  "word-student": {
+    "meaning": "student (at a university)",
+    "line": "นักศึกษา=nák:h-sʉ̀k:l-sǎa:r=student"
+  },
+  "word-teacher": {
+    "meaning": "teacher",
+    "line": "ครู=kruu:m=teacher"
+  }
+}

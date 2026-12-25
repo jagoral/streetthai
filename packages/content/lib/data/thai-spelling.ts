@@ -91,6 +91,7 @@ export const irregularSyllables: Readonly<Record<string, readonly string[]>> = {
   gra: ["ร"],
   grit: ["กฤษ"],
   maat: ["มารถ"],
+  prʉt: ["พฤศ", "พฤษ"],
   rʉ: ["ฤ"],
   too: ["โทร"],
 };

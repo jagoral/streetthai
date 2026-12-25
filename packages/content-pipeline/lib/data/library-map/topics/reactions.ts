@@ -104,6 +104,19 @@ export const reactions: MapTopic = {
           cue: "Your favourite noodle shop has closed for good.",
         },
         {
+          id: "sorry-for-your-loss",
+          meaning: "I'm so sorry for your loss.",
+          intent:
+            "Tell a friend that you feel for them when somebody has died or something very sad has happened: feel sad, too, softener (sǐa-jai dûai ná). Quiet and sincere.",
+          hint: "Keep the line and the Word Meanings. The tip, in exactly these words: Say it quietly, and do not smile. At a funeral, put your palms together (a wai) as you say it.",
+          sentence: "statement",
+          to: "friend",
+          verbs: [],
+          warnings: [],
+          replies: [],
+          cue: "A friend tells you that their grandmother has died.",
+        },
+        {
           id: "no-worries",
           meaning: "No worries!",
           intent: 'The famous easy "never mind" after someone says sorry or thanks you.',

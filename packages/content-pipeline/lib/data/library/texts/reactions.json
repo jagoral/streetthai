@@ -110,6 +110,12 @@
     "line": "เก่ง=gèng:l=skilled จัง=jang:m=so *",
     "replies": []
   },
+  "sorry-for-your-loss": {
+    "meaning": "I'm so sorry for your loss.",
+    "tip": "Say it quietly, and do not smile. At a funeral, put your palms together (a wai) as you say it.",
+    "line": "เสียใจ=sǐa:r-jai:m=feel_sad ด้วย=dûai:f=with_you นะ=ná:h=softens *",
+    "replies": []
+  },
   "thats-right": {
     "meaning": "That's right!",
     "tip": "Use it when someone checks a fact about you, such as your name or your country, and has it right.",

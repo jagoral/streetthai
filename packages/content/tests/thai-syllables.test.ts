@@ -37,6 +37,8 @@ test.each([
     "cháat páat sà bpɔ̀ɔt",
     "ชาร์จ|พาส|ส|ปอร์ต",
   ],
+  ["ฤ closed by ษ in May", "พฤษภาคม", "prʉ́t sà paa kom", "พฤษ|ษ|ภา|คม"],
+  ["ฤ closed by ศ in November", "พฤศจิกายน", "prʉ́t sà jì gaa yon", "พฤศ|ศ|จิ|กา|ยน"],
   ["a silent ร์ in a syllable without a stop", "วอร์ม", "wɔɔm", "วอร์ม"],
   ["a long vowel said short", "ช่างกลาง", "châng glaang", "ช่าง|กลาง"],
   ["two silent letters", "จันทร์", "jan", "จันทร์"],

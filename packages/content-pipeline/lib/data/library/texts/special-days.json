@@ -1,0 +1,189 @@
+{
+  "dont-splash-me": {
+    "meaning": "Please don't splash me!",
+    "tip": "Say it with a smile, and hold up your phone or bag to show why.",
+    "line": "อย่า=yàa:l=do_not สาด=sàat:l=splash นะ=ná:h=okay? *",
+    "replies": [
+      {
+        "meaning": "OK, you can pass.",
+        "question": false,
+        "line": "ได้=dâai:f _ ไป=bpai:m ได้=dâai:f เลย=ləəi:m *"
+      },
+      {
+        "meaning": "Just a little!",
+        "question": false,
+        "line": "นิดเดียว=nít:h-diao:m เอง=eeng:m *"
+      }
+    ]
+  },
+  "get-well-soon": {
+    "meaning": "Get well soon!",
+    "tip": "Hǎai also means missing, but here it means that an illness goes away. It fits a friend and an older person.",
+    "line": "หาย=hǎai:r=get_well เร็ว=reo:m=quickly ๆ=reo:m=quickly _ นะ=ná:h=softens *",
+    "replies": [
+      {
+        "meaning": "Thank you.",
+        "question": false,
+        "line": "ขอบคุณ=kɔ̀ɔp:l-kun:m *"
+      },
+      {
+        "meaning": "I feel better already.",
+        "question": false,
+        "line": "ดี=dii:m ขึ้น=kʉ̂n:f แล้ว=lɛ́ɛo:h *"
+      }
+    ]
+  },
+  "good-luck": {
+    "meaning": "Good luck!",
+    "tip": "Say it before an exam or a new job. People also say chôok dii when they say goodbye.",
+    "line": "โชค=chôok:f=luck ดี=dii:m=good นะ=ná:h=softens *",
+    "replies": [
+      {
+        "meaning": "Thank you!",
+        "question": false,
+        "line": "ขอบคุณ=kɔ̀ɔp:l-kun:m *"
+      },
+      {
+        "meaning": "I'm a bit nervous.",
+        "question": false,
+        "line": "ตื่นเต้น=dtʉ̀ʉn:l-dtên:f นิดหน่อย=nít:h-nɔ̀i:l *"
+      }
+    ]
+  },
+  "happy-birthday": {
+    "meaning": "Happy birthday!",
+    "tip": "It fits a friend and an older person, and you can say it or write it.",
+    "line": "สุขสันต์=sùk:l-sǎn:r=happy วันเกิด=wan:m-gə̀ət:l=birthday *",
+    "replies": [
+      {
+        "meaning": "Thank you so much!",
+        "question": false,
+        "line": "ขอบคุณ=kɔ̀ɔp:l-kun:m มาก=mâak:f เลย=ləəi:m *"
+      },
+      {
+        "meaning": "You remembered!",
+        "question": false,
+        "line": "จำ=jam:m ได้=dâai:f ด้วย=dûai:f *"
+      }
+    ]
+  },
+  "happy-new-year": {
+    "meaning": "Happy New Year!",
+    "tip": "Sà-wàt-dii is hello, but here it is a good wish. People say it on the first of January and again at Songkran.",
+    "line": "สวัสดี=sà:l-wàt:l-dii:m=hello ปี=bpii:m=year ใหม่=mài:l=new *",
+    "replies": [
+      {
+        "meaning": "Happy New Year to you too!",
+        "question": false,
+        "line": "สวัสดี=sà:l-wàt:l-dii:m ปี=bpii:m ใหม่=mài:l เช่นกัน=chên:f-gan:m *"
+      },
+      {
+        "meaning": "Are you going anywhere?",
+        "question": true,
+        "line": "ไป=bpai:m เที่ยว=tîao:f ไหน=nǎi:r ไหม=mái:h *"
+      }
+    ]
+  },
+  "happy-songkran": {
+    "meaning": "Happy Songkran!",
+    "tip": "Songkran is from 13 to 15 April. You can also say sà-wàt-dii bpii mài, happy new year.",
+    "line": "สุขสันต์=sùk:l-sǎn:r=happy วัน=wan:m=day สงกรานต์=sǒng:r-graan:m=Songkran *",
+    "replies": [
+      {
+        "meaning": "Happy Songkran!",
+        "question": false,
+        "line": "สุขสันต์=sùk:l-sǎn:r วัน=wan:m สงกรานต์=sǒng:r-graan:m *"
+      },
+      {
+        "meaning": "Let's go out together.",
+        "question": false,
+        "line": "ไป=bpai:m เที่ยว=tîao:f ด้วยกัน=dûai:f-gan:m นะ=ná:h *"
+      }
+    ]
+  },
+  "hope-you-like-it": {
+    "meaning": "I hope you like it.",
+    "tip": "Say it as you give the present. It fits a friend and an older person.",
+    "line": "หวัง=wǎng:r=hope ว่า=wâa:f=that จะ=jà:l=will ชอบ=chɔ̂ɔp:f=like นะ=ná:h=softens *",
+    "replies": [
+      {
+        "meaning": "I love it!",
+        "question": false,
+        "line": "ชอบ=chɔ̂ɔp:f มาก=mâak:f เลย=ləəi:m *"
+      },
+      {
+        "meaning": "It's beautiful!",
+        "question": false,
+        "line": "สวย=sǔai:r จัง=jang:m *"
+      }
+    ]
+  },
+  "my-birthday-in-may": {
+    "meaning": "My birthday is in May.",
+    "tip": "Put your own month in place of May. You find the months in the Word Set Months.",
+    "line": "วันเกิด=wan:m-gə̀ət:l=birthday เดือน=dʉan:m=month พฤษภาคม=prʉ́t:h-sà:l-paa:m-kom:m=May *",
+    "replies": [
+      {
+        "meaning": "Mine too!",
+        "question": false,
+        "line": "เหมือนกัน=mʉ̌an:r-gan:m เลย=ləəi:m *"
+      },
+      {
+        "meaning": "That's next month!",
+        "question": false,
+        "line": "เดือน=dʉan:m หน้า=nâa:f แล้ว=lɛ́ɛo:h นะ=ná:h *"
+      }
+    ]
+  },
+  "photo-together": {
+    "meaning": "Let's take a photo together!",
+    "tip": "Gan, together, makes it an invitation. To ask people you have just met, say tàai rûup dûai-gan dâai mái, can we take a photo together.",
+    "line": "ถ่าย=tàai:l=take รูป=rûup:f=photo กัน=gan:m=together *",
+    "replies": [
+      {
+        "meaning": "Yes! Come closer.",
+        "question": false,
+        "line": "ได้=dâai:f เลย=ləəi:m _ เข้า=kâo:f มา=maa:m ใกล้=glâi:f ๆ=glâi:f _ *"
+      },
+      {
+        "meaning": "One more!",
+        "question": false,
+        "line": "อีก=ìik:l รูป=rûup:f นึง=nʉng:m *"
+      }
+    ]
+  },
+  "this-is-a-present": {
+    "meaning": "This is a present.",
+    "tip": "Give the present with both hands. Some people open it later, not in front of you.",
+    "line": "นี่=nîi:f=this ของขวัญ=kɔ̌ɔng:r-kwǎn:r=present *",
+    "replies": [
+      {
+        "meaning": "For me? Thank you!",
+        "question": false,
+        "line": "ให้=hâi:f เรา=rao:m เหรอ=rə̌ə:r _ ขอบคุณ=kɔ̀ɔp:l-kun:m นะ=ná:h *"
+      },
+      {
+        "meaning": "Can I open it?",
+        "question": true,
+        "line": "เปิด=bpə̀ət:l ดู=duu:m ได้=dâai:f ไหม=mái:h *"
+      }
+    ]
+  },
+  "when-is-your-birthday": {
+    "meaning": "When is your birthday?",
+    "tip": "To answer, say wan-gə̀ət dʉan, birthday month, and then the name of the month.",
+    "line": "วันเกิด=wan:m-gə̀ət:l=birthday เมื่อไหร่=mʉ̂a:f-rài:l=when *",
+    "replies": [
+      {
+        "meaning": "It's in May.",
+        "question": false,
+        "line": "เดือน=dʉan:m พฤษภาคม=prʉ́t:h-sà:l-paa:m-kom:m *"
+      },
+      {
+        "meaning": "It's tomorrow!",
+        "question": false,
+        "line": "พรุ่งนี้=prûng:f-níi:h เลย=ləəi:m *"
+      }
+    ]
+  }
+}

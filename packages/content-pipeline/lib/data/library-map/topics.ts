@@ -20,6 +20,7 @@ import { hotel } from "./topics/hotel.ts";
 import { freeTime } from "./topics/free-time.ts";
 import { sea } from "./topics/sea.ts";
 import { visiting } from "./topics/visiting.ts";
+import { specialDays } from "./topics/special-days.ts";
 import type { MapTopic } from "./types.ts";
 
 /** The Topics in the order Learners see them (TOM-109 R10). */
@@ -44,6 +45,7 @@ export const topics: readonly MapTopic[] = [
   plans,
   sea,
   visiting,
+  specialDays,
   health,
   muayThai,
 ];
