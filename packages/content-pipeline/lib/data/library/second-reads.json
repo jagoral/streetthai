@@ -5,14 +5,17 @@
       "reader": "street",
       "lines": [
         {
+          "first": "แล้วพี่ล่ะครับ",
           "marks": "22222",
           "problem": null
         },
         {
+          "first": "สบายดีค่ะ",
           "marks": "22222",
           "problem": null
         },
         {
+          "first": "สบายดีค่ะ",
           "marks": "22222",
           "problem": null
         }
@@ -24,14 +27,17 @@
       "reader": "gemini",
       "lines": [
         {
+          "first": "And what about you?",
           "marks": "22222",
           "problem": null
         },
         {
+          "first": "My name is Bee.",
           "marks": "22222",
           "problem": null
         },
         {
+          "first": "I'm from Chiang Mai.",
           "marks": "22222",
           "problem": null
         }
@@ -45,14 +51,17 @@
       "reader": "street",
       "lines": [
         {
+          "first": "มาจากอังกฤษครับ",
           "marks": "22222",
           "problem": null
         },
         {
+          "first": "อ๋อ อังกฤษเหรอคะ",
           "marks": "22222",
           "problem": null
         },
         {
+          "first": "มาเที่ยวเหรอคะ",
           "marks": "22222",
           "problem": null
         }
@@ -64,14 +73,17 @@
       "reader": "gemini",
       "lines": [
         {
+          "first": "I'm from England.",
           "marks": "22222",
           "problem": null
         },
         {
+          "first": "Is it cold there?",
           "marks": "22222",
           "problem": null
         },
         {
+          "first": "Have you been living here long?",
           "marks": "22222",
           "problem": null
         }
@@ -85,14 +97,17 @@
       "reader": "street",
       "lines": [
         {
+          "first": "เป็นครูครับ",
           "marks": "22222",
           "problem": null
         },
         {
+          "first": "สอนวิชาอะไรคะ",
           "marks": "22222",
           "problem": null
         },
         {
+          "first": "สอนอะไรคะ",
           "marks": "22222",
           "problem": null
         }
@@ -104,14 +119,17 @@
       "reader": "gemini",
       "lines": [
         {
+          "first": "I'm a teacher.",
           "marks": "22222",
           "problem": null
         },
         {
+          "first": "What do you teach?",
           "marks": "22222",
           "problem": null
         },
         {
+          "first": "Do you teach in Thailand?",
           "marks": "22222",
           "problem": null
         }
@@ -122,9 +140,10 @@
   "intro-already": [
     {
       "textHash": "b64f8d80d9234f99f6e8f19d2b2facc285b9a48f30cb10bb8c5d19e4c777b37b",
-      "reader": "gemini",
+      "reader": "street",
       "lines": [
         {
+          "first": "แล้ว",
           "marks": "22222",
           "problem": null
         }
@@ -133,9 +152,10 @@
     },
     {
       "textHash": "b64f8d80d9234f99f6e8f19d2b2facc285b9a48f30cb10bb8c5d19e4c777b37b",
-      "reader": "street",
+      "reader": "gemini",
       "lines": [
         {
+          "first": "already, or then / and then",
           "marks": "22222",
           "problem": null
         }
@@ -146,9 +166,10 @@
   "intro-baht": [
     {
       "textHash": "f218c635f9a0382dcd8b2ecef308ca16bf6e70ec4b30b310ef3964851bbc5724",
-      "reader": "gemini",
+      "reader": "street",
       "lines": [
         {
+          "first": "บาท",
           "marks": "22222",
           "problem": null
         }
@@ -157,9 +178,10 @@
     },
     {
       "textHash": "f218c635f9a0382dcd8b2ecef308ca16bf6e70ec4b30b310ef3964851bbc5724",
-      "reader": "street",
+      "reader": "gemini",
       "lines": [
         {
+          "first": "baht (Thai currency)",
           "marks": "22222",
           "problem": null
         }
@@ -170,9 +192,10 @@
   "intro-card": [
     {
       "textHash": "84d868c89d69fa7b7c9a57f236131aa5d8a1756469a7df8d9f786e3509e654a3",
-      "reader": "gemini",
+      "reader": "street",
       "lines": [
         {
+          "first": "บัตร",
           "marks": "22222",
           "problem": null
         }
@@ -181,9 +204,36 @@
     },
     {
       "textHash": "84d868c89d69fa7b7c9a57f236131aa5d8a1756469a7df8d9f786e3509e654a3",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "card, ticket, or pass",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-25"
+    }
+  ],
+  "intro-chicken": [
+    {
+      "textHash": "d7e86e0dea3399f5fd9f8c4a48f399ee6be29710431a27a1a479e657ad0329d2",
       "reader": "street",
       "lines": [
         {
+          "first": "ไก่",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-25"
+    },
+    {
+      "textHash": "d7e86e0dea3399f5fd9f8c4a48f399ee6be29710431a27a1a479e657ad0329d2",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "chicken",
           "marks": "22222",
           "problem": null
         }
@@ -194,20 +244,48 @@
   "intro-cut-as-in-surgery": [
     {
       "textHash": "56dc54f81428d62075d3f5ab9ad9418ead1e77237d3bc7b9a76627356d9ba4a8",
-      "reader": "gemini",
+      "reader": "street",
       "lines": [
         {
-          "marks": "12222",
-          "problem": "On its own ผ่า primarily means to split or cut open (like fruit or wood), whereas surgery is normally ผ่าตัด and only shortened to ผ่า in context."
+          "first": "ผ่า",
+          "marks": "22222",
+          "problem": null
         }
       ],
       "date": "2026-12-25"
     },
     {
       "textHash": "56dc54f81428d62075d3f5ab9ad9418ead1e77237d3bc7b9a76627356d9ba4a8",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "to split, to cleave, to cut open, or to operate on (surgically)",
+          "marks": "12222",
+          "problem": "On its own ผ่า primarily means to split or cut open (like fruit or wood), whereas surgery is normally ผ่าตัด and only shortened to ผ่า in context."
+        }
+      ],
+      "date": "2026-12-25"
+    }
+  ],
+  "intro-egg": [
+    {
+      "textHash": "9ca1f37d975e06df7f43c20788cd3a5b226ad04c043ba6d082e5bdc483da3e80",
       "reader": "street",
       "lines": [
         {
+          "first": "ไข่",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-25"
+    },
+    {
+      "textHash": "9ca1f37d975e06df7f43c20788cd3a5b226ad04c043ba6d082e5bdc483da3e80",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "egg, or to lay an egg",
           "marks": "22222",
           "problem": null
         }
@@ -218,9 +296,10 @@
   "intro-exchange": [
     {
       "textHash": "59af0b202ac2033a2b9b55a2b7e1ed428659a742a0e1205a7776b3142adc2e15",
-      "reader": "gemini",
+      "reader": "street",
       "lines": [
         {
+          "first": "แลก",
           "marks": "22222",
           "problem": null
         }
@@ -229,9 +308,10 @@
     },
     {
       "textHash": "59af0b202ac2033a2b9b55a2b7e1ed428659a742a0e1205a7776b3142adc2e15",
-      "reader": "street",
+      "reader": "gemini",
       "lines": [
         {
+          "first": "to exchange, to swap, to trade",
           "marks": "22222",
           "problem": null
         }
@@ -242,9 +322,10 @@
   "intro-forest": [
     {
       "textHash": "f9bbadbdcd19eaa72bb2a4c323a1097dc9b373bc5f525b1a1f44cbadc1876530",
-      "reader": "gemini",
+      "reader": "street",
       "lines": [
         {
+          "first": "ป่า",
           "marks": "22222",
           "problem": null
         }
@@ -253,9 +334,10 @@
     },
     {
       "textHash": "f9bbadbdcd19eaa72bb2a4c323a1097dc9b373bc5f525b1a1f44cbadc1876530",
-      "reader": "street",
+      "reader": "gemini",
       "lines": [
         {
+          "first": "forest, woods, jungle, or wild (as a modifier)",
           "marks": "22222",
           "problem": null
         }
@@ -266,9 +348,10 @@
   "intro-return": [
     {
       "textHash": "72d7bf9cd818e74b8b1cec839aae7323e96c0ea2f263c22394e65f7acaa67464",
-      "reader": "gemini",
+      "reader": "street",
       "lines": [
         {
+          "first": "คืน",
           "marks": "22222",
           "problem": null
         }
@@ -277,9 +360,36 @@
     },
     {
       "textHash": "72d7bf9cd818e74b8b1cec839aae7323e96c0ea2f263c22394e65f7acaa67464",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "night, or to return / give back",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-25"
+    }
+  ],
+  "intro-rice": [
+    {
+      "textHash": "02d625411d37378e8f48ee924c6bdce7bbf66cf09c9cf9622ed111a2ca610f85",
       "reader": "street",
       "lines": [
         {
+          "first": "ข้าว",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-25"
+    },
+    {
+      "textHash": "02d625411d37378e8f48ee924c6bdce7bbf66cf09c9cf9622ed111a2ca610f85",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "rice (cooked rice, rice grain, or a meal)",
           "marks": "22222",
           "problem": null
         }
@@ -290,9 +400,10 @@
   "intro-shoulder": [
     {
       "textHash": "a0f2827ca33c49a1e5c36476888e5e3117f4222dc6f47ea06b4c940cebc19fe6",
-      "reader": "gemini",
+      "reader": "street",
       "lines": [
         {
+          "first": "บ่า",
           "marks": "22222",
           "problem": null
         }
@@ -301,9 +412,10 @@
     },
     {
       "textHash": "a0f2827ca33c49a1e5c36476888e5e3117f4222dc6f47ea06b4c940cebc19fe6",
-      "reader": "street",
+      "reader": "gemini",
       "lines": [
         {
+          "first": "upper shoulder (top slope of the shoulder), or to overflow/surge as a verb",
           "marks": "22222",
           "problem": null
         }
@@ -314,9 +426,10 @@
   "intro-tell": [
     {
       "textHash": "030d945bb0e2bfa39a670112c44443813c431684c1cff64922fdc164e6bd4528",
-      "reader": "gemini",
+      "reader": "street",
       "lines": [
         {
+          "first": "บอก",
           "marks": "22222",
           "problem": null
         }
@@ -325,9 +438,10 @@
     },
     {
       "textHash": "030d945bb0e2bfa39a670112c44443813c431684c1cff64922fdc164e6bd4528",
-      "reader": "street",
+      "reader": "gemini",
       "lines": [
         {
+          "first": "to tell, to inform",
           "marks": "22222",
           "problem": null
         }
@@ -338,9 +452,10 @@
   "intro-white": [
     {
       "textHash": "550fbc5c2f836dcfb644d35697a5e62c64c25834f28999ba8fbfebec95b801e7",
-      "reader": "gemini",
+      "reader": "street",
       "lines": [
         {
+          "first": "ขาว",
           "marks": "22222",
           "problem": null
         }
@@ -349,9 +464,10 @@
     },
     {
       "textHash": "550fbc5c2f836dcfb644d35697a5e62c64c25834f28999ba8fbfebec95b801e7",
-      "reader": "street",
+      "reader": "gemini",
       "lines": [
         {
+          "first": "white (color, or fair-skinned)",
           "marks": "22222",
           "problem": null
         }
@@ -362,9 +478,10 @@
   "intro-you-to-a-close-friend": [
     {
       "textHash": "9ee61b1d230ad9fa85397be44a630979025a01879406b0b4a081f0f24483b525",
-      "reader": "gemini",
+      "reader": "street",
       "lines": [
         {
+          "first": "แก",
           "marks": "22222",
           "problem": null
         }
@@ -373,9 +490,10 @@
     },
     {
       "textHash": "9ee61b1d230ad9fa85397be44a630979025a01879406b0b4a081f0f24483b525",
-      "reader": "street",
+      "reader": "gemini",
       "lines": [
         {
+          "first": "you (casual/intimate/peer-to-peer), or she/her",
           "marks": "22222",
           "problem": null
         }
@@ -389,14 +507,17 @@
       "reader": "street",
       "lines": [
         {
+          "first": "ผมอยู่ที่นี่ครับ",
           "marks": "22222",
           "problem": null
         },
         {
+          "first": "อยู่มานานหรือยังคะ",
           "marks": "22222",
           "problem": null
         },
         {
+          "first": "อยู่แถวไหนคะ",
           "marks": "22222",
           "problem": null
         }
@@ -408,14 +529,17 @@
       "reader": "gemini",
       "lines": [
         {
+          "first": "I live here.",
           "marks": "22222",
           "problem": null
         },
         {
+          "first": "Oh, how long have you been living here?",
           "marks": "22222",
           "problem": null
         },
         {
+          "first": "Do you like it here?",
           "marks": "22222",
           "problem": null
         }
@@ -429,14 +553,17 @@
       "reader": "street",
       "lines": [
         {
+          "first": "ชื่อแซมครับ",
           "marks": "22222",
           "problem": null
         },
         {
+          "first": "ยินดีที่ได้รู้จักค่ะ",
           "marks": "22222",
           "problem": null
         },
         {
+          "first": "ยินดีที่ได้รู้จักค่ะ",
           "marks": "22222",
           "problem": null
         }
@@ -448,14 +575,17 @@
       "reader": "gemini",
       "lines": [
         {
+          "first": "My name is Sam.",
           "marks": "22222",
           "problem": null
         },
         {
+          "first": "Sam, right? Nice to meet you.",
           "marks": "22222",
           "problem": null
         },
         {
+          "first": "Where are you from?",
           "marks": "22222",
           "problem": null
         }
@@ -469,14 +599,17 @@
       "reader": "street",
       "lines": [
         {
+          "first": "ยินดีที่ได้รู้จักครับ",
           "marks": "22222",
           "problem": null
         },
         {
+          "first": "ยินดีเช่นกันค่ะ",
           "marks": "22222",
           "problem": null
         },
         {
+          "first": "เช่นกันค่ะ",
           "marks": "22222",
           "problem": null
         }
@@ -488,14 +621,17 @@
       "reader": "gemini",
       "lines": [
         {
+          "first": "Nice to meet you.",
           "marks": "22222",
           "problem": null
         },
         {
+          "first": "Likewise.",
           "marks": "22222",
           "problem": null
         },
         {
+          "first": "Is this your first time in Thailand?",
           "marks": "22222",
           "problem": null
         }
@@ -509,14 +645,17 @@
       "reader": "street",
       "lines": [
         {
+          "first": "มาเที่ยวครับ",
           "marks": "22222",
           "problem": null
         },
         {
+          "first": "เที่ยวให้สนุกนะคะ",
           "marks": "22222",
           "problem": null
         },
         {
+          "first": "เที่ยวให้สนุกนะคะ",
           "marks": "22222",
           "problem": null
         }
@@ -528,14 +667,17 @@
       "reader": "gemini",
       "lines": [
         {
+          "first": "I'm here on vacation.",
           "marks": "22222",
           "problem": null
         },
         {
+          "first": "Where have you been so far?",
           "marks": "22222",
           "problem": null
         },
         {
+          "first": "When are you going back?",
           "marks": "22222",
           "problem": null
         }
@@ -545,56 +687,21 @@
   ],
   "retired": [
     {
-      "textHash": "de07d561ecff0e7190af181768765f25039392c96cae2fbc02f9764f0e9b4d6a",
-      "reader": "street",
-      "lines": [
-        {
-          "marks": "22222",
-          "problem": null
-        },
-        {
-          "marks": "12122",
-          "problem": "ดูไม่ออกเลย alone is vague about what one cannot tell; ดูไม่ออกเลยว่าเกษียณแล้ว or ยังดูไม่แก่เลย is clearer."
-        },
-        {
-          "marks": "22222",
-          "problem": null
-        }
-      ],
-      "date": "2026-12-25"
-    },
-    {
-      "textHash": "de07d561ecff0e7190af181768765f25039392c96cae2fbc02f9764f0e9b4d6a",
-      "reader": "gemini",
-      "lines": [
-        {
-          "marks": "22222",
-          "problem": null
-        },
-        {
-          "marks": "22222",
-          "problem": null
-        },
-        {
-          "marks": "22222",
-          "problem": null
-        }
-      ],
-      "date": "2026-12-25"
-    },
-    {
       "textHash": "8c37f7499194dddbb344099ccb780c821fef0c3459b272e04aca4ef7c083c0a1",
       "reader": "street",
       "lines": [
         {
+          "first": "เกษียณแล้วครับ",
           "marks": "22222",
           "problem": null
         },
         {
+          "first": "อ๋อ สบายเลยนะครับ",
           "marks": "22222",
           "problem": null
         },
         {
+          "first": "เมื่อก่อนทำงานอะไรครับ",
           "marks": "22222",
           "problem": null
         }
@@ -606,14 +713,17 @@
       "reader": "gemini",
       "lines": [
         {
+          "first": "(I'm / you're / they've) already retired (polite, subject omitted)",
           "marks": "22222",
           "problem": null
         },
         {
+          "first": "(You) don't look like you've reached retirement age at all (polite)",
           "marks": "22122",
           "problem": "Leaving out ยัง makes this sound slightly unnatural in everyday speech, where Thai people would more naturally say ดูยังไม่ถึงวัยเกษียณเลย or ดูไม่เหมือนคนวัยเกษียณเลย."
         },
         {
+          "first": "Then (you) must have a lot of free time, right? (polite)",
           "marks": "22222",
           "problem": null
         }
@@ -627,14 +737,17 @@
       "reader": "street",
       "lines": [
         {
+          "first": "เรียนอยู่ครับ",
           "marks": "22222",
           "problem": null
         },
         {
+          "first": "เรียนอะไรคะ",
           "marks": "22222",
           "problem": null
         },
         {
+          "first": "เรียนอะไรคะ",
           "marks": "22122",
           "problem": "เรียนปีไหน is usually เรียนปีอะไรแล้ว or อยู่ปีไหน; a small wording point."
         }
@@ -646,14 +759,17 @@
       "reader": "gemini",
       "lines": [
         {
+          "first": "I'm currently studying.",
           "marks": "22222",
           "problem": null
         },
         {
+          "first": "What are you studying?",
           "marks": "22222",
           "problem": null
         },
         {
+          "first": "What year are you in?",
           "marks": "22222",
           "problem": null
         }
@@ -667,14 +783,17 @@
       "reader": "street",
       "lines": [
         {
+          "first": "ทำงานอะไรครับ",
           "marks": "22222",
           "problem": null
         },
         {
+          "first": "เป็นครูค่ะ",
           "marks": "22222",
           "problem": null
         },
         {
+          "first": "เป็นหมอค่ะ",
           "marks": "22222",
           "problem": null
         }
@@ -686,14 +805,17 @@
       "reader": "gemini",
       "lines": [
         {
+          "first": "What do you do for work?",
           "marks": "22222",
           "problem": null
         },
         {
+          "first": "I'm a nurse.",
           "marks": "22222",
           "problem": null
         },
         {
+          "first": "I sell clothes at the market.",
           "marks": "22222",
           "problem": null
         }
@@ -707,14 +829,17 @@
       "reader": "street",
       "lines": [
         {
+          "first": "ชื่ออะไรครับ",
           "marks": "22222",
           "problem": null
         },
         {
+          "first": "เรียกว่าพี่แอนก็ได้ค่ะ",
           "marks": "22222",
           "problem": null
         },
         {
+          "first": "ชื่อนกค่ะ",
           "marks": "22222",
           "problem": null
         }
@@ -726,14 +851,17 @@
       "reader": "gemini",
       "lines": [
         {
+          "first": "What's your name?",
           "marks": "22222",
           "problem": null
         },
         {
+          "first": "My name is Bee.",
           "marks": "22222",
           "problem": null
         },
         {
+          "first": "My name is Bee. What about you?",
           "marks": "22222",
           "problem": null
         }
@@ -747,14 +875,17 @@
       "reader": "street",
       "lines": [
         {
+          "first": "มาจากไหนครับ",
           "marks": "22222",
           "problem": null
         },
         {
+          "first": "มาจากอังกฤษค่ะ",
           "marks": "22222",
           "problem": null
         },
         {
+          "first": "คนไทยค่ะ",
           "marks": "22222",
           "problem": null
         }
@@ -766,86 +897,17 @@
       "reader": "gemini",
       "lines": [
         {
+          "first": "Where are you from?",
           "marks": "22222",
           "problem": null
         },
         {
+          "first": "I'm from Chiang Mai.",
           "marks": "22222",
           "problem": null
         },
         {
-          "marks": "22222",
-          "problem": null
-        }
-      ],
-      "date": "2026-12-25"
-    }
-  ],
-  "word-chicken": [
-    {
-      "textHash": "d7e86e0dea3399f5fd9f8c4a48f399ee6be29710431a27a1a479e657ad0329d2",
-      "reader": "gemini",
-      "lines": [
-        {
-          "marks": "22222",
-          "problem": null
-        }
-      ],
-      "date": "2026-12-25"
-    },
-    {
-      "textHash": "d7e86e0dea3399f5fd9f8c4a48f399ee6be29710431a27a1a479e657ad0329d2",
-      "reader": "street",
-      "lines": [
-        {
-          "marks": "22222",
-          "problem": null
-        }
-      ],
-      "date": "2026-12-25"
-    }
-  ],
-  "word-egg": [
-    {
-      "textHash": "9ca1f37d975e06df7f43c20788cd3a5b226ad04c043ba6d082e5bdc483da3e80",
-      "reader": "gemini",
-      "lines": [
-        {
-          "marks": "22222",
-          "problem": null
-        }
-      ],
-      "date": "2026-12-25"
-    },
-    {
-      "textHash": "9ca1f37d975e06df7f43c20788cd3a5b226ad04c043ba6d082e5bdc483da3e80",
-      "reader": "street",
-      "lines": [
-        {
-          "marks": "22222",
-          "problem": null
-        }
-      ],
-      "date": "2026-12-25"
-    }
-  ],
-  "word-rice": [
-    {
-      "textHash": "02d625411d37378e8f48ee924c6bdce7bbf66cf09c9cf9622ed111a2ca610f85",
-      "reader": "gemini",
-      "lines": [
-        {
-          "marks": "22222",
-          "problem": null
-        }
-      ],
-      "date": "2026-12-25"
-    },
-    {
-      "textHash": "02d625411d37378e8f48ee924c6bdce7bbf66cf09c9cf9622ed111a2ca610f85",
-      "reader": "street",
-      "lines": [
-        {
+          "first": "I'm from Bangkok. And what about you?",
           "marks": "22222",
           "problem": null
         }
@@ -859,14 +921,17 @@
       "reader": "street",
       "lines": [
         {
+          "first": "ทำงานบริษัทครับ",
           "marks": "22222",
           "problem": null
         },
         {
+          "first": "ทำตำแหน่งอะไรคะ",
           "marks": "22222",
           "problem": null
         },
         {
+          "first": "ทำบริษัทอะไรคะ",
           "marks": "22222",
           "problem": null
         }
@@ -878,14 +943,17 @@
       "reader": "gemini",
       "lines": [
         {
+          "first": "I work at a company.",
           "marks": "22222",
           "problem": null
         },
         {
+          "first": "What does the company do?",
           "marks": "22222",
           "problem": null
         },
         {
+          "first": "What area is the company in?",
           "marks": "22222",
           "problem": null
         }
@@ -899,14 +967,17 @@
       "reader": "street",
       "lines": [
         {
+          "first": "ทำงานออนไลน์ครับ",
           "marks": "22222",
           "problem": null
         },
         {
+          "first": "ทำงานอะไรคะ",
           "marks": "22222",
           "problem": null
         },
         {
+          "first": "ทำเกี่ยวกับอะไรคะ",
           "marks": "22122",
           "problem": "งานแบบไหน alone is slightly clipped; people say ทำงานแบบไหน or งานอะไร."
         }
@@ -918,14 +989,17 @@
       "reader": "gemini",
       "lines": [
         {
+          "first": "I work online.",
           "marks": "22222",
           "problem": null
         },
         {
+          "first": "How nice, you can work from anywhere.",
           "marks": "22222",
           "problem": null
         },
         {
+          "first": "What kind of work?",
           "marks": "22222",
           "problem": null
         }

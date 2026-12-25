@@ -4,6 +4,7 @@ import {
   ApprovedLibrary,
   cardLines,
   cardsOf,
+  countedLine,
   libraryItems,
   nativeList,
   nativePage,
@@ -87,8 +88,8 @@ export function reviewed(library: Library, scores = fullScores): Library {
   return {
     ...secondRead(library),
     evidence: {
-      ...library.evidence,
       words: { ...ownReadings(library), ...library.evidence.words },
+      lines: { ...ownCounts(library), ...library.evidence.lines },
     },
     reviews: { ...library.reviews, ...Object.fromEntries(reviews) },
   };
@@ -103,7 +104,10 @@ export function secondRead(
   const reads = libraryItems(library).flatMap(({ id, hash, card }) => {
     if (hash === undefined || card === undefined) return [];
     const replies = "replyVariants" in card ? card.replyVariants : [];
-    const lines = [{ marks, problem }, ...replies.map(() => ({ marks: "22222", problem: null }))];
+    const { male } = "slug" in card ? card.sentences : card.lines;
+    const first = male?.thai ?? "nothing";
+    const fine = { marks: "22222", first, problem: null };
+    const lines = [{ marks, first, problem }, ...replies.map(() => fine)];
     const readers = Object.keys(secondReaders).map((reader) => ({
       textHash: hash,
       reader: reader === "gemini" ? ("gemini" as const) : ("street" as const),
@@ -113,6 +117,16 @@ export function secondRead(
     return [[id, [...(library.secondReads[id] ?? []), ...readers]] as const];
   });
   return { ...library, secondReads: { ...library.secondReads, ...Object.fromEntries(reads) } };
+}
+
+/** Subtitles that hold no line of the library. */
+function ownCounts(library: Library): Library["evidence"]["lines"] {
+  const lines = libraryItems(library).flatMap(({ card }) =>
+    card === undefined ? [] : cardLines(card).map(({ line }) => countedLine(line)),
+  );
+  return Object.fromEntries(
+    lines.map((line) => [line, { whole: 0, within: 0, commonerOrder: null }]),
+  );
 }
 
 /** A dictionary that spells every word as the library does. */

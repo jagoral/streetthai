@@ -88,9 +88,14 @@ export {
 export { recordTopic, type RecordedTopic, type Recorder } from "./lib/record-library.ts";
 export { gatherEvidence, type EvidenceSources } from "./lib/gather-evidence.ts";
 export { secondReaders, secondReadRules } from "./lib/data/second-readers.ts";
-export { linesToRead, takeSecondReads, type LineToRead } from "./lib/second-reads.ts";
+export {
+  linesToRead,
+  SharedCodeError,
+  takeSecondReads,
+  type LineToRead,
+} from "./lib/second-reads.ts";
 export { saidWords, type SaidWord } from "./lib/said-words.ts";
-export { evidenceDoubts } from "./lib/word-evidence.ts";
+export { countedLine, evidenceDoubts } from "./lib/word-evidence.ts";
 export type { Evidence } from "./lib/parse/evidence.ts";
 export { aiApprovals } from "./lib/ai-approvals.ts";
 export { toneEvidence } from "./lib/data/tone-evidence.ts";

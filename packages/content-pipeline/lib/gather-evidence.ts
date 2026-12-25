@@ -1,11 +1,10 @@
-import { particleScript } from "@streetthai/content";
 import { libraryItems } from "./library-item.ts";
 import type { Library } from "./library.ts";
 import { cardLines } from "./map-lines.ts";
 import { parseDictionaryLine, type Evidence } from "./parse/evidence.ts";
 import { saidWords } from "./said-words.ts";
 import { subtitleUse } from "./subtitle-counts.ts";
-import { lookups } from "./word-evidence.ts";
+import { countedWords, lookups } from "./word-evidence.ts";
 
 /** The two sources, each read line by line. */
 export interface EvidenceSources {
@@ -18,22 +17,19 @@ export async function gatherEvidence(
   library: Library,
   { dictionary, subtitles }: EvidenceSources,
 ): Promise<Evidence> {
-  const spoken = libraryItems(library).flatMap(({ card }) =>
-    card === undefined ? [] : cardLines(card).map(({ line }) => saidWords(line)),
+  const said = libraryItems(library).flatMap(({ card }) =>
+    card === undefined ? [] : cardLines(card).map(({ line }) => line),
   );
-  const words = new Set(spoken.flat().map(({ thai }) => thai));
-  const wanted = new Set(spoken.flat().flatMap(lookups));
+  const spoken = said.flatMap(saidWords);
+  const words = new Set(spoken.map(({ thai }) => thai));
+  const wanted = new Set(spoken.flatMap(lookups));
   const readings = new Map<string, Set<string>>();
   for await (const entry of dictionary) {
     const [word, found] = parseDictionaryLine(entry);
     if (!wanted.has(word) || found.length === 0) continue;
     readings.set(word, new Set([...(readings.get(word) ?? []), ...found]));
   }
-  const particles = new Set<string>(Object.values(particleScript));
-  const lines = await subtitleUse(
-    spoken.map((line) => line.map(({ thai }) => thai).filter((thai) => !particles.has(thai))),
-    subtitles,
-  );
+  const lines = await subtitleUse(said.map(countedWords), subtitles);
   return {
     words: Object.fromEntries(
       [...wanted]

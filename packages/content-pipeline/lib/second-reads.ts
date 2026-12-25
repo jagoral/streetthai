@@ -4,20 +4,35 @@ import { isWanted, libraryItems, type LibraryItem } from "./library-item.ts";
 import type { Library } from "./library.ts";
 import { cardLines, type LibraryCard } from "./map-lines.ts";
 import { ExportRefusedError } from "./parse/library-records.ts";
-import { parseSecondReadAnswer, type SecondRead } from "./parse/second-reads.ts";
+import {
+  checkedSecondReads,
+  lostPoints,
+  parseSecondReadAnswer,
+  type SecondRead,
+} from "./parse/second-reads.ts";
 import { ownerPage } from "./review-page-data.ts";
 import { situationOf } from "./reviewer-desk.ts";
 import { isAboutAllergy } from "./safety.ts";
+import { lineKey } from "./subtitle-counts.ts";
+import { hashOf } from "./text-hash.ts";
 
 export type SecondReaderId = SecondRead["reader"];
 
-/** A line as a second reader gets it. The code names the exact text, so an old answer fits no new one. */
+/** A line as a second reader gets it. The code names the item and its exact text, so an old answer fits no new one. */
 export interface LineToRead {
   readonly code: string;
   readonly thai: string;
   readonly situation: string;
   readonly intent: string;
   readonly meaning: string;
+}
+
+/** Thrown when two lines would get one code, so an answer could reach the wrong item. */
+export class SharedCodeError extends Error {
+  constructor(code: string) {
+    super(`Two lines have the code ${code}.`);
+    this.name = "SharedCodeError";
+  }
 }
 
 /** The lines of some Topics that `reader` has not read. A line on an allergy is never among them. */
@@ -29,7 +44,7 @@ export function linesToRead(
   const entries = new Map(
     ownerPage(library).topics.flatMap(({ items }) => items.map((entry) => [entry.id, entry])),
   );
-  return readable(library).flatMap(({ item, card, hash }) => {
+  const lines = readable(library).flatMap(({ item, card, hash }) => {
     const entry = entries.get(item.id);
     if (entry === undefined || !topicIds.includes(item.topic.id)) return [];
     if (item.secondReads.some((read) => read.reader === reader)) return [];
@@ -37,42 +52,52 @@ export function linesToRead(
     const situation = situationOf(item.brief);
     const said = meaning ?? intent;
     return thaiOf(card).map((thai, index) => {
-      const code = codeOf(hash, index);
+      const code = codeOf(item.id, hash, index);
       if (index === 0) return { code, thai, situation, intent, meaning: said };
       const asked = `An answer the learner may hear after "${said}"`;
       const reply = entry.replies[index - 1]?.meaning ?? "";
       return { code, thai, situation, intent: asked, meaning: reply };
     });
   });
+  const codes = lines.map(({ code }) => code);
+  const shared = codes.find((code, index) => codes.indexOf(code) !== index);
+  if (shared !== undefined) throw new SharedCodeError(shared);
+  return lines;
 }
 
 /**
- * Adds the marks of a second reader to the exact texts they read. An answer that names an unknown text,
- * or leaves out a line of an item, is refused as a whole.
+ * Adds the answer of a second reader to the exact texts they read. One that names an unknown text,
+ * leaves out a line of an item, or reads a text again is refused as a whole, so nobody can ask until a
+ * failed text passes.
  */
 export function takeSecondReads(library: Library, file: string): Library["secondReads"] {
-  const { reader, date, marks, problems } = parseSecondReadAnswer(file);
+  const { reader, date, marks, firsts, problems } = parseSecondReadAnswer(file);
   const reads = new Map(Object.entries(library.secondReads));
-  const left = new Set([...Object.keys(marks), ...Object.keys(problems)]);
+  const left = new Set([marks, firsts, problems].flatMap((each) => Object.keys(each)));
   const faults: string[] = [];
   for (const { item, card, hash } of readable(library)) {
-    const codes = thaiOf(card).map((_, index) => codeOf(hash, index));
+    const codes = thaiOf(card).map((_, index) => codeOf(item.id, hash, index));
     if (!codes.some((code) => left.has(code))) continue;
+    if (item.secondReads.some((read) => read.reader === reader)) {
+      faults.push(`${item.id}: this reader has read this text.`);
+    }
     const lines = codes.flatMap((code) => {
       left.delete(code);
       const given = marks[code];
-      const problem = problems[code] ?? null;
-      if (given === undefined) faults.push(`${item.id}: ${code} has no marks.`);
-      if (given !== undefined && losesPoints(given) !== (problem !== null)) {
-        faults.push(`${item.id}: ${code} needs a problem exactly when it loses a point.`);
+      const first = firsts[code];
+      if (given === undefined || first === undefined) {
+        faults.push(`${item.id}: ${code} has no marks or no first answer.`);
+        return [];
       }
-      return given === undefined ? [] : [{ marks: given, problem }];
+      return [{ marks: given, first, problem: problems[code] ?? null }];
     });
     reads.set(item.id, [...(reads.get(item.id) ?? []), { textHash: hash, reader, lines, date }]);
   }
   faults.push(...[...left].map((code) => `${code} is no text of the library now.`));
   if (faults.length > 0) throw new ExportRefusedError(faults);
-  return Object.fromEntries([...reads].toSorted(([one], [other]) => (one < other ? -1 : 1)));
+  return checkedSecondReads(
+    Object.fromEntries([...reads].toSorted(([one], [other]) => (one < other ? -1 : 1))),
+  );
 }
 
 /** What the second readers hold against a text. */
@@ -85,32 +110,34 @@ export interface SecondReadDoubts {
  * A line fails for any 0 and for two points lost. One reader that fails it is enough: readers who
  * disagree are never settled by a majority.
  */
-export function secondReadDoubts({ secondReads }: LibraryItem): SecondReadDoubts {
+export function secondReadDoubts({ card, secondReads }: LibraryItem): SecondReadDoubts {
   const serious: string[] = [];
   const small: string[] = [];
-  for (const [reader, { name }] of Object.entries(secondReaders)) {
-    const read = secondReads.find((each) => each.reader === reader);
-    if (read === undefined) serious.push(`${name} has not read this text.`);
-    for (const [index, { marks, problem }] of (read?.lines ?? []).entries()) {
-      if (problem === null) continue;
+  if (card === undefined) return { serious, small };
+  const ours = thaiOf(card);
+  for (const [reader, { name, firstFile }] of Object.entries(secondReaders)) {
+    const lines = secondReads.find((each) => each.reader === reader)?.lines ?? [];
+    if (lines.length !== ours.length) serious.push(`${name} has not read this text.`);
+    for (const [index, { marks, problem, first }] of lines.entries()) {
       const said = `${name}, ${index === 0 ? "line" : `reply ${index}`}: ${problem}`;
       if (marks.includes("0") || lostPoints(marks) >= 2) serious.push(said);
-      else small.push(said);
+      else if (problem !== null) small.push(said);
+      if (firstFile === "situations" && index === 0 && !saysOurs(first, card)) {
+        small.push(`${name} would say "${first}".`);
+      }
     }
   }
   return { serious, small };
 }
 
-function losesPoints(marks: string): boolean {
-  return lostPoints(marks) > 0;
+/** Whether a line has the words of the card in either voice. Its particle and spaces do not count. */
+function saysOurs(thai: string, card: LibraryCard): boolean {
+  const { male, female } = "slug" in card ? card.sentences : card.lines;
+  return [male, female].some((line) => line !== undefined && lineKey(line.thai) === lineKey(thai));
 }
 
-function lostPoints(marks: string): number {
-  return [...marks].reduce((lost, mark) => lost + 2 - Number(mark), 0);
-}
-
-function codeOf(hash: string, line: number): string {
-  return `${hash.slice(0, 6)}.${line}`;
+function codeOf(id: string, hash: string, line: number): string {
+  return `${hashOf({ id, hash }).slice(0, 6)}.${line}`;
 }
 
 interface ReadableText {

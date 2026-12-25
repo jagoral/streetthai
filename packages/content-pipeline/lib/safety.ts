@@ -33,7 +33,7 @@ export function safetyDoubts(
       ];
 }
 
-/** Whether a card is about an allergy. No model writes, reads or approves one. */
+/** Whether a card is about an allergy. AI never approves one, and no second reader gets one. */
 export function isAboutAllergy(card: LibraryCard): boolean {
   return (
     allergyWords.test(englishOf(card)) ||

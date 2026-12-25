@@ -39,7 +39,7 @@ export interface LibraryItem extends BriefedItem {
   readonly review: Review | undefined;
   /** What the dictionary and the subtitles say, for all items together. */
   readonly evidence: Library["evidence"];
-  /** The latest reading of this text by each second reader. */
+  /** What each second reader said about this text. */
   readonly secondReads: readonly SecondRead[];
   /** The native verdict on this text. */
   readonly native: NativeVerdict | undefined;
