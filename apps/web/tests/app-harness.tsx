@@ -18,6 +18,7 @@ import { startedKey } from "../src/db/learner-voice-store.ts";
 import type { DbConnection } from "../src/db/use-street-thai-db.ts";
 import { createFirstSave } from "../src/features/saved/first-save.ts";
 import { createSavedStore } from "../src/features/saved/saved-store.ts";
+import { createConversationStore } from "../src/features/conversation/conversation-store.ts";
 import { createSoundsMark } from "../src/features/sounds/sounds-mark.ts";
 import { createPlaceStore } from "../src/features/topics/places.ts";
 import { createEnglishFirst } from "../src/features/words/english-first.ts";
@@ -26,6 +27,7 @@ import { createListScroll } from "../src/lib/list-scroll.ts";
 import { Route as rootRoute, type RouterContext } from "../src/routes/__root.tsx";
 import { Route as tabsRoute } from "../src/routes/_tabs.tsx";
 import { Route as homeRoute } from "../src/routes/_tabs/index.tsx";
+import { Route as helloRoute } from "../src/routes/hello.tsx";
 import { Route as phrasesRoute } from "../src/routes/_tabs/phrases.tsx";
 import { Route as buildUpStepsRoute } from "../src/routes/phrases.build.$id.index.tsx";
 import { Route as buildUpRepliesRoute } from "../src/routes/phrases.build.$id.replies.tsx";
@@ -169,6 +171,7 @@ export async function mountApp(path: string, setup: AppSetup = {}): Promise<Moun
     listScroll: createListScroll(),
     stage: createStageMemory(),
     soundsMark: createSoundsMark(() => localStorage),
+    conversationStore: createConversationStore(() => localStorage),
   };
   const router = createRouter({
     routeTree,
@@ -222,6 +225,7 @@ function joinRoutes() {
   place(savedRoute, rootRoute, { id: "/saved", path: "/saved" });
   place(helpRoute, rootRoute, { id: "/settings/help", path: "/settings/help" });
   place(soundsRoute, rootRoute, { id: "/sounds", path: "/sounds" });
+  place(helloRoute, rootRoute, { id: "/hello", path: "/hello" });
   place(topicRoute, rootRoute, { id: "/topics/$id", path: "/topics/$id" });
   return rootRoute.addChildren([
     tabsRoute.addChildren([homeRoute, phrasesRoute]),
@@ -235,6 +239,7 @@ function joinRoutes() {
     helpRoute,
     soundsRoute,
     topicRoute,
+    helloRoute,
   ]);
 }
 

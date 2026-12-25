@@ -50,6 +50,8 @@ test.each([
   ["/plans", "/terms", ["push"]],
   ["/terms", "/plans", ["pop"]],
   ["/", "/sounds", ["push"]],
+  ["/", "/hello", ["push"]],
+  ["/hello", "/topics/introducing-yourself", ["pop"]],
   ["/phrases/hello", "/sounds", ["push"]],
   ["/sounds", "/phrases/hello", ["pop"]],
   ["/settings/help", "/sounds", ["push"]],

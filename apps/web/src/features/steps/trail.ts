@@ -26,8 +26,20 @@ export interface TrailStops {
   readonly end: number;
 }
 
+/** The lengths of the strokes, in px. */
+export interface TrailSize {
+  readonly stroke: number;
+  readonly gap: number;
+  readonly high: number;
+}
+
+export const usualTrail: TrailSize = { stroke: 26, gap: 8, high: 12 };
+
 /** Joins the strokes of the steps into one line. */
-export function trailOf(tones: readonly Tone[]): Trail {
+export function trailOf(
+  tones: readonly Tone[],
+  { stroke: strokeWide, gap, high }: TrailSize = usualTrail,
+): Trail {
   const drawn = tones.map((tone, index) => {
     const from = index * (strokeWide + gap);
     const at = (progress: number): Spot => {
@@ -45,7 +57,8 @@ export function trailOf(tones: readonly Tone[]): Trail {
     const before = drawn[index - 1]?.at(1);
     if (before === undefined) path += `M${start.x} ${start.y}`;
     else {
-      const curve = `C${before.x + 5} ${before.y} ${start.x - 5} ${start.y} ${start.x} ${start.y}`;
+      const bend = gap * 0.625;
+      const curve = `C${before.x + bend} ${before.y} ${start.x - bend} ${start.y} ${start.x} ${start.y}`;
       links.push(`M${before.x} ${before.y}${curve}`);
       path += curve;
       along += lengthOf((share) => ({
@@ -69,9 +82,6 @@ export function trailOf(tones: readonly Tone[]): Trail {
   };
 }
 
-const strokeWide = 26;
-const gap = 8;
-const high = 12;
 const parts = 16;
 
 interface Spot {

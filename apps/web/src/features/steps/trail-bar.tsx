@@ -4,16 +4,19 @@ import { cn } from "../../lib/utils.ts";
 import { keepFocus } from "../../stage/stage-keys.ts";
 import { toneStroke } from "../../stage/tone-stroke.ts";
 import { hiddenForStep } from "./place-mark.tsx";
-import { trailOf, type TrailStep } from "./trail.ts";
+import { trailOf, usualTrail, type TrailSize, type TrailStep } from "./trail.ts";
 
 export interface TrailBarProps {
   /** What the strokes stand for. */
   label?: string;
   steps: readonly TrailStep[];
+  /** The lengths of the strokes, for a page of many steps. The same object on every render. */
+  size?: TrailSize;
   step: number;
   /** Whether the clip of the open step was heard, so its stroke has its colour. */
   isHeard: boolean;
-  onStep: (step: number) => void;
+  /** Goes back to a step. Without it the strokes only say how far the Learner is. */
+  onStep?: ((step: number) => void) | undefined;
   /** Whether the app knows which step is open. */
   isSettled?: boolean;
   /** Whether something else has its place for a moment. */
@@ -29,6 +32,7 @@ export interface TrailBarProps {
 export function TrailBar({
   label = "Steps",
   steps,
+  size = usualTrail,
   step,
   isHeard,
   onStep,
@@ -36,7 +40,14 @@ export function TrailBar({
   isAway = false,
   className,
 }: TrailBarProps) {
-  const trail = useMemo(() => trailOf(steps.map(({ tone }) => tone)), [steps]);
+  const trail = useMemo(
+    () =>
+      trailOf(
+        steps.map(({ tone }) => tone),
+        size,
+      ),
+    [size, steps],
+  );
   const { width, height, starts, stroke, links, path, stops } = trail;
   const at = stops[step]?.[isHeard ? "end" : "start"] ?? 0;
   const reach = (width - stroke) / Math.max(1, steps.length - 1);
@@ -50,6 +61,7 @@ export function TrailBar({
   return (
     <nav
       ref={nav}
+      role={onStep === undefined ? "img" : undefined}
       aria-label={label}
       data-slot="trail"
       data-settled={isSettled}
@@ -97,28 +109,30 @@ export function TrailBar({
           offsetRotate: "0deg",
         }}
       />
-      <ol className="absolute inset-0">
-        {steps.map(({ name }, index) => {
-          const place = { left: (starts[index] ?? 0) + stroke / 2 - reach / 2, width: reach };
-          return (
-            <li key={index} className="absolute inset-y-0" style={place}>
-              {index <= step ? (
-                <button
-                  type="button"
-                  aria-label={name}
-                  aria-current={index === step ? "step" : undefined}
-                  aria-disabled={index === step}
-                  onMouseDown={keepFocus}
-                  onClick={() => index < step && onStep(index)}
-                  className="size-full rounded-full touch-control aria-disabled:cursor-default"
-                />
-              ) : (
-                <span className="sr-only">{name}</span>
-              )}
-            </li>
-          );
-        })}
-      </ol>
+      {onStep !== undefined && (
+        <ol className="absolute inset-0">
+          {steps.map(({ name }, index) => {
+            const place = { left: (starts[index] ?? 0) + stroke / 2 - reach / 2, width: reach };
+            return (
+              <li key={index} className="absolute inset-y-0" style={place}>
+                {index <= step ? (
+                  <button
+                    type="button"
+                    aria-label={name}
+                    aria-current={index === step ? "step" : undefined}
+                    aria-disabled={index === step}
+                    onMouseDown={keepFocus}
+                    onClick={() => index < step && onStep(index)}
+                    className="size-full rounded-full touch-control aria-disabled:cursor-default"
+                  />
+                ) : (
+                  <span className="sr-only">{name}</span>
+                )}
+              </li>
+            );
+          })}
+        </ol>
+      )}
     </nav>
   );
 }

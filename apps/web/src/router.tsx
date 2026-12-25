@@ -20,6 +20,7 @@ import { BUILD_MODE } from "./build-mode.ts";
 import { AppErrorView } from "./components/app-error-view.tsx";
 import { PageNotFound } from "./components/page-problem.tsx";
 import { createDbConnection } from "./db/use-street-thai-db.ts";
+import { createConversationStore } from "./features/conversation/conversation-store.ts";
 import { createFirstSave } from "./features/saved/first-save.ts";
 import { createSavedStore } from "./features/saved/saved-store.ts";
 import { createSoundsMark } from "./features/sounds/sounds-mark.ts";
@@ -81,6 +82,7 @@ export function getRouter() {
     listScroll: createListScroll(),
     stage: createStageMemory(),
     soundsMark: createSoundsMark(() => window.localStorage),
+    conversationStore: createConversationStore(() => window.localStorage),
   };
   const screenChange = typeof window === "undefined" ? undefined : createScreenChange(window);
   const router = createRouter({
