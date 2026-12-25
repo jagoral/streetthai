@@ -141,11 +141,6 @@ export function PhraseStage({
     <StageFrame
       controls={
         <>
-          {save !== undefined && (
-            <div className="mr-2 flex">
-              <StageSave save={save} />
-            </div>
-          )}
           {hasMeanings && (
             <Toggle
               data-option=""
@@ -159,6 +154,7 @@ export function PhraseStage({
               Word by word
             </Toggle>
           )}
+          {save !== undefined && <StageSave save={save} />}
           <ThaiWindow
             trigger={
               <button
@@ -263,7 +259,7 @@ export function PhraseStage({
           save && (
             <SaveMessage
               save={save}
-              className="ml-auto w-103.75 min-w-max snug:w-118.25 grand:w-117.25"
+              className="ml-auto w-106.75 min-w-max snug:w-122.75 grand:w-125.25"
             />
           )
         }

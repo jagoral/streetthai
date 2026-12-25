@@ -178,10 +178,8 @@ export function BuildUpStage({
       <StageFrame
         controls={
           <>
-            <div {...arrives} className="flex gap-1">
-              <div className="mr-2 flex">
-                <StageSave save={save} />
-              </div>
+            <div {...arrives} className="flex gap-2">
+              <StageSave save={save} />
               <ThaiWindow
                 trigger={
                   <button

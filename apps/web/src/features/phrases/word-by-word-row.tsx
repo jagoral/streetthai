@@ -102,12 +102,12 @@ function Words({ words, clip, audio }: WordsProps) {
   }, []);
 
   return (
-    <div className="px-4 pt-1.5 pb-2 @min-[320px]:px-6">
+    <div className="px-4 pt-1.5 pb-5 @min-[320px]:px-6">
       <div ref={space} className="relative">
         <TextRuler texts={texts} className={meaningType} onWidths={setMeanings} />
         <ul
           aria-label="Word by word"
-          className="flex flex-wrap items-start gap-y-3 font-sound font-semibold"
+          className="flex flex-wrap items-start gap-y-7 font-sound font-semibold"
           style={{ ...toneLineStyle(size, gaps), columnGap: wordByWordGap }}
         >
           {words.map((word) => {

@@ -77,6 +77,46 @@ test("on a desktop W puts the meanings under the strokes, moves nothing up or do
   await expect.poll(meanings).toEqual([]);
 });
 
+test.each([1024, 1280, 1920])(
+  "in a window %i wide the switch stands first, and nothing touches or moves when a reply is large",
+  async (width) => {
+    await page.viewport(width, 800);
+    await mountApp(scan, { content: buildUpCatalog });
+    const show = page.getByRole("button", { name: "Show to Local" });
+    const save = page.getByRole("button", { name: "Save phrase" });
+    await expect.element(row).toBeVisible();
+    const lefts = () => [row, save, show].map((one) => boxOf(one.element()).left);
+    const before = lefts();
+    expect(before).toEqual(before.toSorted((one, other) => one - other));
+
+    await userEvent.keyboard("1");
+    const label = page.getByText("Their voice", { exact: true });
+    await expect.element(label).toBeVisible();
+    expect(lefts()).toEqual(before);
+    expect(boxOf(label.element()).left - boxOf(show.element()).right).toBeGreaterThanOrEqual(16);
+  },
+);
+
+test("on a phone a meaning is nearer to its own stroke than to the row of words below it", async () => {
+  await page.viewport(320, 640);
+  await mountApp("/phrases/eaten-yet", { content: buildUpCatalog });
+  await more.click();
+  await row.click();
+  await expect.element(words.getByRole("button").first()).toBeVisible();
+  const boxes = words
+    .getByRole("listitem")
+    .elements()
+    .map((one) => boxOf(one));
+  const tops = [...new Set(boxes.map(({ top }) => Math.round(top)))];
+  expect(tops.length).toBeGreaterThan(1);
+  const meaning = words.getByRole("button").first().element().lastElementChild;
+  const stroke = words.element().querySelector("svg");
+  if (meaning === null || stroke === null) throw new Error("no word stands in the sheet");
+  const toStroke = boxOf(meaning).top - boxOf(stroke).bottom;
+  const toNextRow = (tops[1] ?? 0) - boxOf(meaning).bottom;
+  expect(toNextRow).toBeGreaterThan(toStroke);
+});
+
 function meanings(): readonly (string | null)[] {
   return [...document.querySelectorAll('[data-slot="word-meaning"]')].map((one) => one.textContent);
 }
