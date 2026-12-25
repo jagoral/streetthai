@@ -30,8 +30,8 @@ permissions:
   contents: read
 
 jobs:
-  whole-map:
-    name: The app with every phrase of the map
+  static:
+    name: "Every phrase: types, lint, build, bun test and flows"
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -42,8 +42,21 @@ jobs:
       - uses: actions/setup-node@v6
         with:
           node-version-file: .nvmrc
+      - uses: actions/cache@v4
+        with:
+          path: ~/.bun/install/cache
+          key: bun-${{ runner.os }}-${{ hashFiles('bun.lock') }}
+          restore-keys: bun-${{ runner.os }}-
       - run: bun install --frozen-lockfile
-      - run: bun x playwright install chromium
+      - id: playwright
+        run: echo "version=$(bun x playwright --version | cut -d' ' -f2)" >> "$GITHUB_OUTPUT"
+      - id: playwright-cache
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-${{ steps.playwright.outputs.version }}
+      - if: steps.playwright-cache.outputs.cache-hit != 'true'
+        run: bun x playwright install chromium
       - run: bun tools/library-size/fill-library.ts
       - run: echo "STARTED=$(date +%s)" >> "$GITHUB_ENV"
       - run: bun x turbo run typecheck lint build
@@ -51,10 +64,58 @@ jobs:
       - run: >-
           bun tools/bun/suite-budget.ts --test-name-pattern
           '^(?!.*(a live build stops while a free Topic is missing|exactly these everyday phrases are free|Learners have every item from before the map|has a complete list for the native speaker)).*$'
-      - run: bun x vitest run --project node --project browser
+      - run: bun x vitest run --project node
       - run: bun run test:e2e
       - run: |
           took=$(( $(date +%s) - STARTED ))
-          echo "Checks with the whole map took $took s after setup, of 150 s. A PR may take 180 s, and setup takes up to 30 s." >> "$GITHUB_STEP_SUMMARY"
+          echo "Types, lint, build, bun test and flows with the whole map took $took s after setup, of 120 s." >> "$GITHUB_STEP_SUMMARY"
           echo "Checks took $took s"
-          test "$took" -le 150
+          test "$took" -le 120
+
+  # Vitest fails a part that takes over 90 s (`tools/vitest/suite-budget-reporter.ts`), as in ci.yml.
+  browser:
+    name: "Every phrase: browser tests, part ${{ matrix.part }} of 2"
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [1, 2]
+    steps:
+      - uses: actions/checkout@v6
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version-file: package.json
+      - uses: actions/setup-node@v6
+        with:
+          node-version-file: .nvmrc
+      - uses: actions/cache@v4
+        with:
+          path: ~/.bun/install/cache
+          key: bun-${{ runner.os }}-${{ hashFiles('bun.lock') }}
+          restore-keys: bun-${{ runner.os }}-
+      - run: bun install --frozen-lockfile
+      - uses: actions/cache/restore@v4
+        with:
+          path: node_modules/.vite
+          key: vite-${{ runner.os }}-${{ hashFiles('bun.lock', 'vitest.config.ts') }}
+      - id: playwright
+        run: echo "version=$(bun x playwright --version | cut -d' ' -f2)" >> "$GITHUB_OUTPUT"
+      - id: playwright-cache
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-${{ steps.playwright.outputs.version }}
+      - if: steps.playwright-cache.outputs.cache-hit != 'true'
+        run: bun x playwright install chromium
+      - run: bun tools/library-size/fill-library.ts
+      - run: bun run test:browser --shard=${{ matrix.part }}/2
+
+  whole-map:
+    name: The app with every phrase of the map
+    needs: [static, browser]
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - run: test '${{ needs.static.result }} ${{ needs.browser.result }}' = 'success success'
