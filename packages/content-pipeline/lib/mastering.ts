@@ -83,4 +83,6 @@ const pcm = ["-f", "s16le", "-ar", String(sampleRate), "-ac", "1"];
 const mp3Output =
   "-ac 1 -c:a libmp3lame -b:a 128k -id3v2_version 3 -write_xing 0 -f mp3 pipe:1".split(" ");
 const trimStart = "silenceremove=start_periods=1:start_threshold=-50dB:start_silence=0.05";
-const trimSilence = `${trimStart},areverse,${trimStart},areverse`;
+/** Loudness is measured in blocks of 0.4 seconds, so a shorter word has none. */
+const longEnough = "apad=whole_dur=0.6";
+const trimSilence = `${trimStart},areverse,${trimStart},areverse,${longEnough}`;

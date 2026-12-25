@@ -143,6 +143,17 @@ describe("recordPack", () => {
       expect(pack.automatedChecksPassed).toBe(true);
     });
 
+    test("that the voice says wrongly there has a sentence of its own", async () => {
+      const [politely] = oneOfEach.words;
+      if (politely === undefined) throw new TypeError("no word");
+      const low = { soundSpelling: "hòk", tone: "low", joinsNext: false } as const;
+      const said = { thai: "หก", syllables: [low] };
+      const six = { male: said, female: said };
+      const { run, spoken } = recorder();
+      await run({ ...wordOnly, pack: { ...oneOfEach, words: [{ ...politely, lines: six }] } });
+      expect(spoken).toEqual(["สี่ ห้า ... หก 1", "สี่ ห้า ... หก 1"]);
+    });
+
     test.each([
       ["the sentence was heard with another word", { hear: () => "คำว่า อื่น" }],
       ["there is no pause before it", { pause: 0.05 }],
@@ -311,11 +322,13 @@ describe("saysTheSame", () => {
     expect(saysTheSame("เช็กบิลหน่อยครับ", "เช็คบิลหน่อยครับ")).toBe(true);
     expect(saysTheSame("เปิดแอร์ ได้ไหมคะ", "เปิดแอร์ได้มั้ยคะ?")).toBe(true);
     expect(saysTheSame("ชนแก้วครับ", "ชลแก้วครับ")).toBe(true);
+    expect(saysTheSame("คำว่า เก้า", "คำว่าก้าว")).toBe(true);
   });
 
   test("tells particles, tone marks and missing words apart", () => {
     expect(saysTheSame("จอดค่ะ", "จอดคะ")).toBe(false);
     expect(saysTheSame("ข้าว", "ขาว")).toBe(false);
+    expect(saysTheSame("หก", "หอก")).toBe(false);
     expect(saysTheSame("จอดตลาดครับ", "จอดตลาด")).toBe(false);
   });
 });

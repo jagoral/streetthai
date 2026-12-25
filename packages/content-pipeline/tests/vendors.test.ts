@@ -106,6 +106,16 @@ test("raises the gain until the limited clip measures -16 LUFS, and tags it as A
   }
 });
 
+test("makes a very short word long enough to be measured", async () => {
+  const trims: string[] = [];
+  const master = createMaster(async (args) => {
+    if (args.some((arg) => arg.includes("silenceremove"))) trims.push(args.join(" "));
+    return { stdout: new Uint8Array(88_200), stderr: '{ "input_i" : "-16", "input_tp" : "-3" }' };
+  });
+  await master(new Uint8Array([1]));
+  expect(trims).toEqual([expect.stringMatching(/areverse,apad=whole_dur=0\.6 /)]);
+});
+
 test("refuses a silent clip, which has no finite loudness", async () => {
   const master = createMaster(async () => ({
     stdout: new Uint8Array(2),
