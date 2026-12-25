@@ -120,6 +120,18 @@ export const fruit: MapTopic = {
           replies: ["Sure, one moment.", "Ten baht more."],
         },
         {
+          id: "cut-it-up",
+          meaning: "Please cut it up for me.",
+          intent:
+            "At a fruit stall, ask the seller to cut the fruit you have chosen into pieces, ready to eat. Three short words: cut up, for me, a little.",
+          hint: "The tip, in exactly these words: Say it after you have chosen the fruit. To have it peeled and cut, say bpɔ̀ɔk lɛ́ɛo hàn hâi nɔ̀i.",
+          sentence: "statement",
+          to: "seller",
+          verbs: [],
+          warnings: [],
+          replies: ["Sure, one moment.", "Big pieces or small ones?"],
+        },
+        {
           id: "watermelon-shake",
           meaning: "One watermelon shake, please.",
           intent: "Order one fruit shake.",

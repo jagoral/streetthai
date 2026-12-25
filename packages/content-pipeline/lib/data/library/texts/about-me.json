@@ -198,6 +198,23 @@
       }
     ]
   },
+  "what-to-call-you": {
+    "meaning": "What should I call you?",
+    "tip": "Dii, good, at the end asks what would be best. If they put pîi, older brother or sister, first, keep it.",
+    "line": "ให้=hâi:f=let_me เรียก=rîak:f=call ว่า=wâa:f=as อะไร=à:l-rai:m=what ดี=dii:m=good *",
+    "replies": [
+      {
+        "meaning": "Just call me Bee.",
+        "question": false,
+        "line": "เรียก=rîak:f บี=bii:m ก็=gɔ̂ɔ:f พอ=pɔɔ:m *"
+      },
+      {
+        "meaning": "Pîi Bee is fine.",
+        "question": false,
+        "line": "พี่=pîi:f บี=bii:m ก็=gɔ̂ɔ:f ได้=dâai:f *"
+      }
+    ]
+  },
   "younger-brother": {
     "meaning": "I have a younger brother.",
     "tip": "Swap in your own family, such as pîi-chaai for an older brother or nɔ́ɔng-sǎao for a younger sister.",

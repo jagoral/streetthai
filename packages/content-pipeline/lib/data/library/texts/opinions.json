@@ -1,0 +1,291 @@
+{
+  "because-its-fun": {
+    "meaning": "Because it's fun.",
+    "tip": "Prɔ́ means because. Put any short reason after it.",
+    "line": "เพราะ=prɔ́:h=because สนุก=sà:l-nùk:l=fun *",
+    "replies": [
+      {
+        "meaning": "Oh, I see.",
+        "question": false,
+        "line": "อ๋อ=ɔ̌ɔ:r _ เข้าใจ=kâo:f-jai:m แล้ว=lɛ́ɛo:h *"
+      },
+      {
+        "meaning": "Really?",
+        "question": true,
+        "line": "จริง=jing:m เหรอ=rə̌ə:r *"
+      }
+    ]
+  },
+  "dont-think-so": {
+    "meaning": "I don't think so.",
+    "tip": "Say it about a film or a plan, never about someone's cooking. To disagree more gently, say mâi nɛ̂ɛ-jai, I'm not sure.",
+    "line": "ไม่=mâi:f=not คิด=kít:h=think แบบนั้น=bɛ̀ɛp:l-nán:h=like_that นะ=ná:h=softens *",
+    "replies": [
+      {
+        "meaning": "Why not?",
+        "question": true,
+        "line": "ทำไม=tam:m-mai:m ล่ะ=lâ:f *"
+      },
+      {
+        "meaning": "I liked it.",
+        "question": false,
+        "line": "เรา=rao:m ชอบ=chɔ̂ɔp:f นะ=ná:h *"
+      }
+    ]
+  },
+  "i-remember": {
+    "meaning": "I remember.",
+    "tip": "For the opposite, say jam mâi dâai, I don't remember.",
+    "line": "จำ=jam:m=remember ได้=dâai:f=can *",
+    "replies": [
+      {
+        "meaning": "Very good!",
+        "question": false,
+        "line": "เก่ง=gèng:l มาก=mâak:f *"
+      },
+      {
+        "meaning": "What is it?",
+        "question": true,
+        "line": "อะไร=à:l-rai:m เหรอ=rə̌ə:r *"
+      }
+    ]
+  },
+  "its-difficult": {
+    "meaning": "It's difficult.",
+    "tip": "Let your voice drop on yâak. Said low from the start, yàak means want to.",
+    "line": "ยาก=yâak:f=difficult *",
+    "replies": [
+      {
+        "meaning": "You can do it!",
+        "question": false,
+        "line": "สู้=sûu:f ๆ=sûu:f _ นะ=ná:h *"
+      },
+      {
+        "meaning": "A little.",
+        "question": false,
+        "line": "นิดหน่อย=nít:h-nɔ̀i:l *"
+      }
+    ]
+  },
+  "its-easy": {
+    "meaning": "It's easy.",
+    "tip": "The opposite is yâak, difficult. Do not say it about something another person finds hard.",
+    "line": "ง่าย=ngâai:f=easy *",
+    "replies": [
+      {
+        "meaning": "Really?",
+        "question": true,
+        "line": "จริง=jing:m เหรอ=rə̌ə:r *"
+      },
+      {
+        "meaning": "You're good at it.",
+        "question": false,
+        "line": "เก่ง=gèng:l จัง=jang:m *"
+      }
+    ]
+  },
+  "its-good": {
+    "meaning": "It's good.",
+    "tip": "Use it for a film, a place or an idea. For food, say à-rɔ̀i, delicious.",
+    "line": "ดี=dii:m=good *",
+    "replies": [
+      {
+        "meaning": "I think so too.",
+        "question": false,
+        "line": "คิด=kít:h เหมือนกัน=mʉ̌an:r-gan:m *"
+      },
+      {
+        "meaning": "Really?",
+        "question": true,
+        "line": "จริง=jing:m เหรอ=rə̌ə:r *"
+      }
+    ]
+  },
+  "ive-forgotten": {
+    "meaning": "I've forgotten.",
+    "tip": "If you left something behind, name it after lʉʉm, as in lʉʉm gun-jɛɛ, I forgot my key.",
+    "line": "ลืม=lʉʉm:m=forget แล้ว=lɛ́ɛo:h=already *",
+    "replies": [
+      {
+        "meaning": "Never mind.",
+        "question": false,
+        "line": "ไม่เป็นไร=mâi:f-bpen:m-rai:m *"
+      },
+      {
+        "meaning": "I'll tell you again.",
+        "question": false,
+        "line": "เดี๋ยว=dǐao:r บอก=bɔ̀ɔk:l อีก=ìik:l ที=tii:m นะ=ná:h *"
+      }
+    ]
+  },
+  "just-joking": {
+    "meaning": "I'm just joking.",
+    "tip": "Smile as you say it. Use it with friends, not with an older person you have just met.",
+    "line": "ล้อเล่น=lɔ́ɔ:h-lên:f=joking *",
+    "replies": [
+      {
+        "meaning": "I almost believed you!",
+        "question": false,
+        "line": "เกือบ=gʉ̀ap:l เชื่อ=chʉ̂a:f แล้ว=lɛ́ɛo:h *"
+      },
+      {
+        "meaning": "So funny!",
+        "question": false,
+        "line": "ตลก=dtà:l-lòk:l มาก=mâak:f *"
+      }
+    ]
+  },
+  "let-me-think": {
+    "meaning": "Let me think for a moment.",
+    "tip": "Say it when you need a moment to find a Thai word.",
+    "line": "ขอ=kɔ̌ɔ:r=ask_to คิด=kít:h=think แป๊บนึง=bpɛ́p:h-nʉng:m=a_moment *",
+    "replies": [
+      {
+        "meaning": "Take your time.",
+        "question": false,
+        "line": "ไม่=mâi:f ต้อง=dtɔ̂ng:f รีบ=rîip:f นะ=ná:h *"
+      },
+      {
+        "meaning": "OK.",
+        "question": false,
+        "line": "โอเค=oo:m-kee:m *"
+      }
+    ]
+  },
+  "maybe": {
+    "meaning": "Maybe.",
+    "tip": "Say it when you have not decided yet. People may take it as a polite no.",
+    "line": "อาจ=àat:l=may จะ=jà:l=will *",
+    "replies": [
+      {
+        "meaning": "OK, let me know.",
+        "question": false,
+        "line": "โอเค=oo:m-kee:m _ บอก=bɔ̀ɔk:l ด้วย=dûai:f นะ=ná:h *"
+      },
+      {
+        "meaning": "Do come!",
+        "question": false,
+        "line": "มา=maa:m ให้=hâi:f ได้=dâai:f นะ=ná:h *"
+      }
+    ]
+  },
+  "not-sure": {
+    "meaning": "I'm not sure.",
+    "tip": "It is also a gentle way to disagree.",
+    "line": "ไม่=mâi:f=not แน่ใจ=nɛ̂ɛ:f-jai:m=sure *",
+    "replies": [
+      {
+        "meaning": "No problem.",
+        "question": false,
+        "line": "ไม่เป็นไร=mâi:f-bpen:m-rai:m *"
+      },
+      {
+        "meaning": "Let's ask Lek.",
+        "question": false,
+        "line": "ไป=bpai:m ถาม=tǎam:r พี่=pîi:f เล็ก=lék:h กัน=gan:m *"
+      }
+    ]
+  },
+  "not-the-same": {
+    "meaning": "It's not the same.",
+    "tip": "Mʉ̌an-gan is the word from me too. Here it means the same, and mâi in front makes it the opposite.",
+    "line": "ไม่=mâi:f=not เหมือนกัน=mʉ̌an:r-gan:m=the_same *",
+    "replies": [
+      {
+        "meaning": "How is it different?",
+        "question": true,
+        "line": "ต่าง=dtàang:l กัน=gan:m ยังไง=yang:m-ngai:m *"
+      },
+      {
+        "meaning": "That's right.",
+        "question": false,
+        "line": "ใช่=châi:f *"
+      }
+    ]
+  },
+  "not-very-good": {
+    "meaning": "It's not very good.",
+    "tip": "Say it about a film or a plan. Do not say it in front of the person who made or sells the thing.",
+    "line": "ไม่ค่อย=mâi:f-kɔ̂i:f=not_very ดี=dii:m=good *",
+    "replies": [
+      {
+        "meaning": "Why?",
+        "question": true,
+        "line": "ทำไม=tam:m-mai:m เหรอ=rə̌ə:r *"
+      },
+      {
+        "meaning": "I liked it.",
+        "question": false,
+        "line": "เรา=rao:m ชอบ=chɔ̂ɔp:f นะ=ná:h *"
+      }
+    ]
+  },
+  "think-so-too": {
+    "meaning": "I think so too.",
+    "tip": "Use it to agree with an opinion. For a feeling, such as being hungry, mʉ̌an-gan, me too, is enough.",
+    "line": "คิด=kít:h=think เหมือนกัน=mʉ̌an:r-gan:m=also *",
+    "replies": [
+      {
+        "meaning": "Great!",
+        "question": false,
+        "line": "ดี=dii:m เลย=ləəi:m *"
+      },
+      {
+        "meaning": "Shall we go again?",
+        "question": true,
+        "line": "ไป=bpai:m กัน=gan:m อีก=ìik:l ไหม=mái:h *"
+      }
+    ]
+  },
+  "what-does-this-mean": {
+    "meaning": "What does this mean?",
+    "tip": "Point at the word, or show it on your phone.",
+    "line": "อัน=an:m=thing นี้=níi:h=this แปล=bplɛɛ:m=mean ว่า=wâa:f=as อะไร=à:l-rai:m=what *",
+    "replies": [
+      {
+        "meaning": "It means exit.",
+        "question": false,
+        "line": "แปล=bplɛɛ:m ว่า=wâa:f ทางออก=taang:m-ɔ̀ɔk:l *"
+      },
+      {
+        "meaning": "It means no entry.",
+        "question": false,
+        "line": "แปล=bplɛɛ:m ว่า=wâa:f ห้าม=hâam:f เข้า=kâo:f *"
+      }
+    ]
+  },
+  "which-do-you-like": {
+    "meaning": "Which one do you like?",
+    "tip": "Point at the things as you ask. The answer is often an níi, this one.",
+    "line": "ชอบ=chɔ̂ɔp:f=like อัน=an:m=thing ไหน=nǎi:r=which *",
+    "replies": [
+      {
+        "meaning": "This one.",
+        "question": false,
+        "line": "อัน=an:m นี้=níi:h *"
+      },
+      {
+        "meaning": "I like them both.",
+        "question": false,
+        "line": "ชอบ=chɔ̂ɔp:f ทั้งคู่=táng:h-kûu:f เลย=ləəi:m *"
+      }
+    ]
+  },
+  "why": {
+    "meaning": "Why?",
+    "tip": "The rə̌ə at the end makes the question soft. Do not ask an older person why they decided something.",
+    "line": "ทำไม=tam:m-mai:m=why เหรอ=rə̌ə:r=softens *",
+    "replies": [
+      {
+        "meaning": "Because it's fun.",
+        "question": false,
+        "line": "เพราะ=prɔ́:h สนุก=sà:l-nùk:l *"
+      },
+      {
+        "meaning": "No reason.",
+        "question": false,
+        "line": "ไม่=mâi:f มี=mii:m อะไร=à:l-rai:m *"
+      }
+    ]
+  }
+}

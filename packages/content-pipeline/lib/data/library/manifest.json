@@ -1077,12 +1077,19 @@
           {
             "id": "nats-news",
             "title": "Nat's news",
-            "phrases": ["oh-no", "what-a-pity", "no-worries", "you-can-do-it", "congratulations"]
+            "phrases": [
+              "oh-no",
+              "what-a-pity",
+              "no-worries",
+              "didnt-mean-to",
+              "you-can-do-it",
+              "congratulations"
+            ]
           },
           {
             "id": "making-up-your-minds",
             "title": "Making up your minds",
-            "phrases": ["thats-right", "me-too", "ok-can-do", "up-to-you", "dont-know"]
+            "phrases": ["thats-right", "it-isnt", "me-too", "ok-can-do", "up-to-you", "dont-know"]
           }
         ],
         "bestKnown": "so-cute"
@@ -1201,6 +1208,21 @@
         },
         {
           "kind": "phrase",
+          "id": "didnt-mean-to",
+          "situation": "Everyday reactions, Nat's news",
+          "intent": "Apologise for an accident, such as stepping on a foot or knocking over a glass: sorry, not, on purpose.",
+          "sentence": "statement",
+          "replies": 2,
+          "notes": [
+            "The line means: Sorry, I didn't mean to.",
+            "Said to: A Thai friend, such as Nat. Address: Their nickname.",
+            "They may reply: Never mind.",
+            "They may reply: Are you OK?",
+            "From an earlier review: The tip, in exactly these words: Say it right away, for a small accident such as a spilled drink or a step on someone's foot."
+          ]
+        },
+        {
+          "kind": "phrase",
           "id": "you-can-do-it",
           "situation": "Everyday reactions, Nat's news",
           "intent": "Cheer someone on before or during something hard.",
@@ -1238,6 +1260,21 @@
             "The line means: That's right!",
             "Said to: A Thai friend, such as Nat. Address: Their nickname.",
             "From an earlier review: The tip has no grammar and no word this card does not teach. It says when to use it: someone checks a fact, such as your name or your country."
+          ]
+        },
+        {
+          "kind": "phrase",
+          "id": "it-isnt",
+          "situation": "Everyday reactions, Making up your minds",
+          "intent": "Say that something is not right, such as a wrong order or a wrong place: not, yes. The partner of 'That's right!'.",
+          "sentence": "statement",
+          "replies": 2,
+          "notes": [
+            "The line means: No, it isn't.",
+            "Said to: A Thai friend, such as Nat. Address: Their nickname.",
+            "They may reply: Oh, sorry!",
+            "They may reply: Which one, then?",
+            "From an earlier review: The tip, in exactly these words: Use it for a wrong name, a wrong order or a wrong place. With an older person, say kɔ̌ɔ-tôot, sorry, first."
           ]
         },
         {
@@ -1306,6 +1343,319 @@
       "buildUps": []
     },
     {
+      "id": "opinions",
+      "title": "What do you think?",
+      "about": {
+        "access": "pass",
+        "story": "You and Nat talk about a film you have both seen. Nat asks what you think, and why. Then a Thai word comes up that you had forgotten.",
+        "cultureNotes": [],
+        "scenes": [
+          {
+            "id": "yes-no-or-maybe",
+            "title": "Yes, no or maybe",
+            "phrases": [
+              "why",
+              "because-its-fun",
+              "think-so-too",
+              "dont-think-so",
+              "maybe",
+              "not-sure"
+            ]
+          },
+          {
+            "id": "good-or-bad",
+            "title": "Good or bad",
+            "phrases": [
+              "its-good",
+              "not-very-good",
+              "its-easy",
+              "its-difficult",
+              "not-the-same",
+              "which-do-you-like"
+            ]
+          },
+          {
+            "id": "words-and-meanings",
+            "title": "Words and meanings",
+            "phrases": [
+              "what-does-this-mean",
+              "i-remember",
+              "ive-forgotten",
+              "just-joking",
+              "let-me-think"
+            ]
+          }
+        ],
+        "bestKnown": "maybe"
+      },
+      "nativeReads": "sample",
+      "isTestOnly": false,
+      "items": [
+        {
+          "kind": "phrase",
+          "id": "why",
+          "situation": "What do you think?, Yes, no or maybe",
+          "intent": "Ask for the reason, in the soft everyday form: why, and the softening question word at the end.",
+          "sentence": "question",
+          "replies": 2,
+          "notes": [
+            "The line means: Why?",
+            "Said to: A Thai friend, such as Nat. Address: Their nickname.",
+            "They may reply: Because it's fun.",
+            "They may reply: No reason.",
+            "The wrong register can offend or mislead here.",
+            "How locals use it: A bare why can sound like a challenge, so people soften it.",
+            "From an earlier review: The Word Meaning of the last word is: softens. The tip, in exactly these words: The rə̌ə at the end makes the question soft. Do not ask an older person why they decided something."
+          ]
+        },
+        {
+          "kind": "phrase",
+          "id": "because-its-fun",
+          "situation": "What do you think?, Yes, no or maybe",
+          "intent": "Give a reason in two or three short words: because, fun.",
+          "sentence": "statement",
+          "replies": 2,
+          "notes": [
+            "The line means: Because it's fun.",
+            "Said to: A Thai friend, such as Nat. Address: Their nickname.",
+            "They may reply: Oh, I see.",
+            "They may reply: Really?",
+            "What a Learner swaps in: any short reason",
+            "From an earlier review: The tip, in exactly these words: Prɔ́ means because. Put any short reason after it."
+          ]
+        },
+        {
+          "kind": "phrase",
+          "id": "think-so-too",
+          "situation": "What do you think?, Yes, no or maybe",
+          "intent": "Agree with an opinion, in two short words: think, the same.",
+          "sentence": "statement",
+          "replies": 2,
+          "notes": [
+            "The line means: I think so too.",
+            "Said to: A Thai friend, such as Nat. Address: Their nickname.",
+            "They may reply: Great!",
+            "They may reply: Shall we go again?",
+            "From an earlier review: This is about an opinion. The tip, in exactly these words: Use it to agree with an opinion. For a feeling, such as being hungry, mʉ̌an-gan, me too, is enough."
+          ]
+        },
+        {
+          "kind": "phrase",
+          "id": "dont-think-so",
+          "situation": "What do you think?, Yes, no or maybe",
+          "intent": "Disagree gently with a friend's opinion. Short: not, think, like that.",
+          "sentence": "statement",
+          "replies": 2,
+          "notes": [
+            "The line means: I don't think so.",
+            "Said to: A Thai friend, such as Nat. Address: Their nickname.",
+            "They may reply: Why not?",
+            "They may reply: I liked it.",
+            "The wrong register can offend or mislead here.",
+            "How locals use it: With an older person, 'I'm not sure' is softer.",
+            "From an earlier review: The tip, in exactly these words: Say it about a film or a plan, never about someone's cooking. To disagree more gently, say mâi nɛ̂ɛ-jai, I'm not sure."
+          ]
+        },
+        {
+          "kind": "phrase",
+          "id": "maybe",
+          "situation": "What do you think?, Yes, no or maybe",
+          "intent": "Answer when you have not decided. One everyday word.",
+          "sentence": "statement",
+          "replies": 2,
+          "notes": [
+            "The line means: Maybe.",
+            "Said to: A Thai friend, such as Nat. Address: Their nickname.",
+            "They may reply: OK, let me know.",
+            "They may reply: Do come!",
+            "From an earlier review: Write the line as two words, may and will, as the reply on see-you-at-seven does. The first reply asks the learner to tell the friend later. The tip, in exactly these words: Say it when you have not decided yet. People may take it as a polite no."
+          ]
+        },
+        {
+          "kind": "phrase",
+          "id": "not-sure",
+          "situation": "What do you think?, Yes, no or maybe",
+          "intent": "Say that you do not know for certain. Two short words: not, sure.",
+          "sentence": "statement",
+          "replies": 2,
+          "notes": [
+            "The line means: I'm not sure.",
+            "Said to: A Thai friend, such as Nat. Address: Their nickname.",
+            "They may reply: No problem.",
+            "They may reply: Let's ask Lek.",
+            "From an earlier review: The tip, in exactly these words: It is also a gentle way to disagree."
+          ]
+        },
+        {
+          "kind": "phrase",
+          "id": "its-good",
+          "situation": "What do you think?, Good or bad",
+          "intent": "Give a good opinion of a film, a place or an idea. As short as people really say it. For food, people say delicious instead.",
+          "sentence": "statement",
+          "replies": 2,
+          "notes": [
+            "The line means: It's good.",
+            "Said to: A Thai friend, such as Nat. Address: Their nickname.",
+            "They may reply: I think so too.",
+            "They may reply: Really?",
+            "From an earlier review: The first reply uses the same Thai as the card 'I think so too': think, the same. The tip, in exactly these words: Use it for a film, a place or an idea. For food, say à-rɔ̀i, delicious."
+          ]
+        },
+        {
+          "kind": "phrase",
+          "id": "not-very-good",
+          "situation": "What do you think?, Good or bad",
+          "intent": "Give a mild bad opinion of a film: not, quite, good.",
+          "sentence": "statement",
+          "replies": 2,
+          "notes": [
+            "The line means: It's not very good.",
+            "Said to: A Thai friend, such as Nat. Address: Their nickname.",
+            "They may reply: Why?",
+            "They may reply: I liked it.",
+            "The wrong register can offend or mislead here.",
+            "How locals use it: People prefer 'not very good' to 'bad', because it is kinder.",
+            "From an earlier review: The tip, in exactly these words: Say it about a film or a plan. Do not say it in front of the person who made or sells the thing."
+          ]
+        },
+        {
+          "kind": "phrase",
+          "id": "its-easy",
+          "situation": "What do you think?, Good or bad",
+          "intent": "Say that something is easy, such as a game or a word.",
+          "sentence": "statement",
+          "replies": 2,
+          "notes": [
+            "The line means: It's easy.",
+            "Said to: A Thai friend, such as Nat. Address: Their nickname.",
+            "They may reply: Really?",
+            "They may reply: You're good at it.",
+            "From an earlier review: The tip, in exactly these words: The opposite is yâak, difficult. Do not say it about something another person finds hard."
+          ]
+        },
+        {
+          "kind": "phrase",
+          "id": "its-difficult",
+          "situation": "What do you think?, Good or bad",
+          "intent": "Say that something is difficult, such as reading Thai. The partner of 'It's easy'.",
+          "sentence": "statement",
+          "replies": 2,
+          "notes": [
+            "The line means: It's difficult.",
+            "Said to: A Thai friend, such as Nat. Address: Their nickname.",
+            "They may reply: You can do it!",
+            "They may reply: A little."
+          ]
+        },
+        {
+          "kind": "phrase",
+          "id": "not-the-same",
+          "situation": "What do you think?, Good or bad",
+          "intent": "Say that two things differ, such as two words that sound alike. Two short words: not, the same.",
+          "sentence": "statement",
+          "replies": 2,
+          "notes": [
+            "The line means: It's not the same.",
+            "Said to: A Thai friend, such as Nat. Address: Their nickname.",
+            "They may reply: How is it different?",
+            "They may reply: That's right.",
+            "From an earlier review: The tip, in exactly these words: Mʉ̌an-gan is the word from me too. Here it means the same, and mâi in front makes it the opposite."
+          ]
+        },
+        {
+          "kind": "phrase",
+          "id": "which-do-you-like",
+          "situation": "What do you think?, Good or bad",
+          "intent": "Ask a friend to choose between things on show. Short: like, which one.",
+          "sentence": "question",
+          "replies": 2,
+          "notes": [
+            "The line means: Which one do you like?",
+            "Said to: A Thai friend, such as Nat. Address: Their nickname.",
+            "They may reply: This one.",
+            "They may reply: I like them both.",
+            "From an earlier review: The tip, in exactly these words: Point at the things as you ask. The answer is often an níi, this one."
+          ]
+        },
+        {
+          "kind": "phrase",
+          "id": "what-does-this-mean",
+          "situation": "What do you think?, Words and meanings",
+          "intent": "Point at a word on a sign or a phone and ask what it means. Short: this, mean, what.",
+          "sentence": "question",
+          "replies": 2,
+          "notes": [
+            "The line means: What does this mean?",
+            "Said to: A Thai friend, such as Nat. Address: Their nickname.",
+            "They may reply: It means exit.",
+            "They may reply: It means no entry.",
+            "From an earlier review: The tip, in exactly these words: Point at the word, or show it on your phone."
+          ]
+        },
+        {
+          "kind": "phrase",
+          "id": "i-remember",
+          "situation": "What do you think?, Words and meanings",
+          "intent": "Say that a word or a face has come back to you: remember, can.",
+          "sentence": "statement",
+          "replies": 2,
+          "notes": [
+            "The line means: I remember.",
+            "Said to: A Thai friend, such as Nat. Address: Their nickname.",
+            "They may reply: Very good!",
+            "They may reply: What is it?",
+            "From an earlier review: The Word Meanings are remember and can. The tip, in exactly these words: For the opposite, say jam mâi dâai, I don't remember."
+          ]
+        },
+        {
+          "kind": "phrase",
+          "id": "ive-forgotten",
+          "situation": "What do you think?, Words and meanings",
+          "intent": "Say that you had it but it is gone: forget, already.",
+          "sentence": "statement",
+          "replies": 2,
+          "notes": [
+            "The line means: I've forgotten.",
+            "Said to: A Thai friend, such as Nat. Address: Their nickname.",
+            "They may reply: Never mind.",
+            "They may reply: I'll tell you again."
+          ]
+        },
+        {
+          "kind": "phrase",
+          "id": "just-joking",
+          "situation": "What do you think?, Words and meanings",
+          "intent": "Say it with a laugh when a friend takes your joke seriously. As short as people really say it.",
+          "sentence": "statement",
+          "replies": 2,
+          "notes": [
+            "The line means: I'm just joking.",
+            "Said to: A Thai friend, such as Nat. Address: Their nickname.",
+            "They may reply: I almost believed you!",
+            "They may reply: So funny!",
+            "A word-for-word translation goes wrong here.",
+            "From an earlier review: The tip, in exactly these words: Smile as you say it. Use it with friends, not with an older person you have just met."
+          ]
+        },
+        {
+          "kind": "phrase",
+          "id": "let-me-think",
+          "situation": "What do you think?, Words and meanings",
+          "intent": "Win time when a friend asks something: ask to, think, a moment.",
+          "sentence": "statement",
+          "replies": 2,
+          "notes": [
+            "The line means: Let me think for a moment.",
+            "Said to: A Thai friend, such as Nat. Address: Their nickname.",
+            "They may reply: Take your time.",
+            "They may reply: OK.",
+            "From an earlier review: The tip, in exactly these words: Say it when you need a moment to find a Thai word."
+          ]
+        }
+      ],
+      "buildUps": []
+    },
+    {
       "id": "about-me",
       "title": "About me",
       "about": {
@@ -1321,7 +1671,13 @@
           {
             "id": "getting-to-know-you",
             "title": "Getting to know you",
-            "phrases": ["im-thirty", "came-with-partner", "not-married-yet", "younger-brother"]
+            "phrases": [
+              "im-thirty",
+              "came-with-partner",
+              "what-to-call-you",
+              "not-married-yet",
+              "younger-brother"
+            ]
           },
           {
             "id": "your-thai",
@@ -1436,6 +1792,21 @@
             "The wrong register can offend or mislead here.",
             "How locals use it: This word fits any couple, married or not. Husband and wife are in the Family Word Set.",
             "What a Learner swaps in: husband, wife, friend or family"
+          ]
+        },
+        {
+          "kind": "phrase",
+          "id": "what-to-call-you",
+          "situation": "About me, Getting to know you",
+          "intent": "Ask a new friend, who may be older, which name to use. Polite and short; the friend answers with a nickname and often with older sibling in front.",
+          "sentence": "question",
+          "replies": 2,
+          "notes": [
+            "The line means: What should I call you?",
+            "Said to: Someone you have just met. Address: Their nickname once you know it. Before that, older sibling when unsure.",
+            "They may reply: Just call me Bee.",
+            "They may reply: Pîi Bee is fine.",
+            "From an earlier review: No word for you, unless the line needs it. The tip, in exactly these words: Dii, good, at the end asks what would be best. If they put pîi, older brother or sister, first, keep it."
           ]
         },
         {
@@ -1586,6 +1957,7 @@
             "title": "Sit down and choose",
             "phrases": [
               "eat-here",
+              "menu-please",
               "can-i-order",
               "whats-good",
               "want-to-try-this",
@@ -1641,6 +2013,20 @@
             "Said to: A food vendor, such as Lek. Address: Older sibling, or aunt or uncle for someone your parents' age.",
             "They may reply: What would you like?",
             "They may reply: Have a seat."
+          ]
+        },
+        {
+          "kind": "phrase",
+          "id": "menu-please",
+          "situation": "Street food and drinks, Sit down and choose",
+          "intent": "Ask for the menu after you sit down: ask for, menu, a little.",
+          "sentence": "statement",
+          "replies": 2,
+          "notes": [
+            "The line means: Can I have the menu, please?",
+            "Said to: A food vendor, such as Lek. Address: Older sibling, or aunt or uncle for someone your parents' age.",
+            "They may reply: Here you are.",
+            "They may reply: The menu is on the wall."
           ]
         },
         {
@@ -2038,6 +2424,7 @@
             "phrases": [
               "where-atm",
               "change-for-thousand",
+              "write-it-down",
               "pay-by-card",
               "bill-in-a-restaurant",
               "split-bill",
@@ -2271,6 +2658,21 @@
         },
         {
           "kind": "phrase",
+          "id": "write-it-down",
+          "situation": "Paying and shopping, Who is paying?",
+          "intent": "Hand over your phone or a piece of paper when you did not understand a price or an address: write, for me, a little.",
+          "sentence": "statement",
+          "replies": 2,
+          "notes": [
+            "The line means: Please write it down for me.",
+            "Said to: A market seller. Address: Older sibling, or aunt or uncle for someone your parents' age.",
+            "They may reply: Of course.",
+            "They may reply: Here you are.",
+            "From an earlier review: The tip, in exactly these words: Say it when you do not catch a price, a time or a number. Hand over your phone or some paper."
+          ]
+        },
+        {
+          "kind": "phrase",
           "id": "pay-by-card",
           "situation": "Paying and shopping, Who is paying?",
           "intent": "Paying at a cafe, restaurant or shop with a foreign Visa or Mastercard. Ask whether they take credit or debit cards.",
@@ -2382,6 +2784,7 @@
               "kilo-of-mangoes",
               "ripe-for-today",
               "cut-it-for-me",
+              "cut-it-up",
               "watermelon-shake"
             ]
           }
@@ -2526,6 +2929,21 @@
             "They may reply: Ten baht more.",
             "A word-for-word translation goes wrong here.",
             "From an earlier review: The tip, in exactly these words: Hand over the fruit as you ask. To have it cut up, say hàn hâi nɔ̀i."
+          ]
+        },
+        {
+          "kind": "phrase",
+          "id": "cut-it-up",
+          "situation": "Fruit, Buy by the kilo",
+          "intent": "At a fruit stall, ask the seller to cut the fruit you have chosen into pieces, ready to eat. Three short words: cut up, for me, a little.",
+          "sentence": "statement",
+          "replies": 2,
+          "notes": [
+            "The line means: Please cut it up for me.",
+            "Said to: A market seller. Address: Older sibling, or aunt or uncle for someone your parents' age.",
+            "They may reply: Sure, one moment.",
+            "They may reply: Big pieces or small ones?",
+            "From an earlier review: The tip, in exactly these words: Say it after you have chosen the fruit. To have it peeled and cut, say bpɔ̀ɔk lɛ́ɛo hàn hâi nɔ̀i."
           ]
         },
         {
@@ -3502,17 +3920,22 @@
             "phrases": [
               "aircon-not-cold",
               "no-hot-water",
-              "internet-down",
-              "aircon-technician",
-              "room-512",
-              "time-tomorrow"
+              "water-leaking",
+              "toilet-blocked",
+              "internet-down"
             ]
+          },
+          {
+            "id": "getting-it-repaired",
+            "title": "Getting it repaired",
+            "phrases": ["aircon-technician", "room-512", "time-tomorrow", "works-now"]
           },
           {
             "id": "rent-keys-laundry",
             "title": "Rent, keys and laundry",
             "phrases": [
               "how-much-a-month",
+              "electricity-bill",
               "stay-another-month",
               "rent-transferred",
               "lost-my-key",
@@ -3632,6 +4055,36 @@
         },
         {
           "kind": "phrase",
+          "id": "water-leaking",
+          "situation": "Home and deliveries, Something is broken",
+          "intent": "Report a leak in your room: water, leak.",
+          "sentence": "statement",
+          "replies": 2,
+          "notes": [
+            "The line means: The water is leaking.",
+            "Said to: The condo office, a technician or your landlord. Address: Older sibling, also in messages.",
+            "They may reply: Where is it leaking?",
+            "They may reply: I'll send a technician.",
+            "From an earlier review: The tip, in exactly these words: Take a photo of the leak and show it as you say this."
+          ]
+        },
+        {
+          "kind": "phrase",
+          "id": "toilet-blocked",
+          "situation": "Home and deliveries, Something is broken",
+          "intent": "Report a blocked toilet to the condo office: toilet, blocked.",
+          "sentence": "statement",
+          "replies": 2,
+          "notes": [
+            "The line means: The toilet is blocked.",
+            "Said to: The condo office, a technician or your landlord. Address: Older sibling, also in messages.",
+            "They may reply: I'll come and look.",
+            "They may reply: Which room are you in?",
+            "From an earlier review: The tip, in exactly these words: Sûam is the toilet itself, so use it only to report this problem. To ask for the restroom, say hɔ̂ng-náam."
+          ]
+        },
+        {
+          "kind": "phrase",
           "id": "internet-down",
           "situation": "Home and deliveries, Something is broken",
           "intent": "Report that the internet is not working.",
@@ -3648,7 +4101,7 @@
         {
           "kind": "phrase",
           "id": "aircon-technician",
-          "situation": "Home and deliveries, Something is broken",
+          "situation": "Home and deliveries, Getting it repaired",
           "intent": "Ask the condo office to get someone who can fix any fault: call, technician, for me, a little. No opening word for help.",
           "sentence": "statement",
           "replies": 2,
@@ -3663,7 +4116,7 @@
         {
           "kind": "phrase",
           "id": "room-512",
-          "situation": "Home and deliveries, Something is broken",
+          "situation": "Home and deliveries, Getting it repaired",
           "intent": "Answer \"Which room?\", the first thing every office asks. The digits are read one by one.",
           "sentence": "statement",
           "replies": 2,
@@ -3679,7 +4132,7 @@
         {
           "kind": "phrase",
           "id": "time-tomorrow",
-          "situation": "Home and deliveries, Something is broken",
+          "situation": "Home and deliveries, Getting it repaired",
           "intent": "Messaging a technician or landlord to arrange a visit. Ask \"What time works tomorrow?\"",
           "sentence": "question",
           "replies": 2,
@@ -3689,6 +4142,20 @@
             "They may reply: Is 10 a.m. okay?",
             "They may reply: Any time after noon is fine.",
             "How locals use it: You ask the technician when they can come."
+          ]
+        },
+        {
+          "kind": "phrase",
+          "id": "works-now",
+          "situation": "Home and deliveries, Getting it repaired",
+          "intent": "Thank the technician when the repair is done: can be used, already, and thank you.",
+          "sentence": "statement",
+          "replies": 2,
+          "notes": [
+            "The line means: It works now. Thank you!",
+            "Said to: The condo office, a technician or your landlord. Address: Older sibling, also in messages.",
+            "They may reply: You're welcome.",
+            "They may reply: Call me if it breaks again."
           ]
         },
         {
@@ -3704,6 +4171,21 @@
             "They may reply: Eight thousand baht.",
             "They may reply: Water and electricity are extra.",
             "How locals use it: For when you look at a new place."
+          ]
+        },
+        {
+          "kind": "phrase",
+          "id": "electricity-bill",
+          "situation": "Home and deliveries, Rent, keys and laundry",
+          "intent": "Ask the condo office what you must pay for electricity this month: electricity bill, how much.",
+          "sentence": "question",
+          "replies": 2,
+          "notes": [
+            "The line means: How much is the electricity bill?",
+            "Said to: The condo office, a technician or your landlord. Address: Older sibling, also in messages.",
+            "They may reply: Eight baht a unit.",
+            "They may reply: The bill hasn't come yet.",
+            "From an earlier review: Write the bill as two words, cost and electricity, as the reply on how-much-a-month does. The tip, in exactly these words: Ask this before you rent, too. The answer is often a price for each unit you use."
           ]
         },
         {
@@ -4602,7 +5084,7 @@
           "intent": "Say \"zero\" on its own.",
           "sentence": "statement",
           "notes": [
-            "Bigger numbers are built from these: 52 is \"five ten two\". Twenty has its own word, and a final one changes, as in 11 and 21."
+            "Bigger numbers are built from these: 52 is “five ten two”, but 20 has its own word."
           ]
         },
         {
@@ -4612,7 +5094,7 @@
           "intent": "Say \"one\" on its own.",
           "sentence": "statement",
           "notes": [
-            "Bigger numbers are built from these: 52 is \"five ten two\". Twenty has its own word, and a final one changes, as in 11 and 21."
+            "Bigger numbers are built from these: 52 is “five ten two”, but 20 has its own word."
           ]
         },
         {
@@ -4622,7 +5104,7 @@
           "intent": "Say \"two\" on its own.",
           "sentence": "statement",
           "notes": [
-            "Bigger numbers are built from these: 52 is \"five ten two\". Twenty has its own word, and a final one changes, as in 11 and 21."
+            "Bigger numbers are built from these: 52 is “five ten two”, but 20 has its own word."
           ]
         },
         {
@@ -4632,7 +5114,7 @@
           "intent": "Say \"three\" on its own.",
           "sentence": "statement",
           "notes": [
-            "Bigger numbers are built from these: 52 is \"five ten two\". Twenty has its own word, and a final one changes, as in 11 and 21."
+            "Bigger numbers are built from these: 52 is “five ten two”, but 20 has its own word."
           ]
         },
         {
@@ -4642,7 +5124,7 @@
           "intent": "Say \"four\" on its own.",
           "sentence": "statement",
           "notes": [
-            "Bigger numbers are built from these: 52 is \"five ten two\". Twenty has its own word, and a final one changes, as in 11 and 21."
+            "Bigger numbers are built from these: 52 is “five ten two”, but 20 has its own word."
           ]
         },
         {
@@ -4652,7 +5134,7 @@
           "intent": "Say \"five\" on its own.",
           "sentence": "statement",
           "notes": [
-            "Bigger numbers are built from these: 52 is \"five ten two\". Twenty has its own word, and a final one changes, as in 11 and 21."
+            "Bigger numbers are built from these: 52 is “five ten two”, but 20 has its own word."
           ]
         },
         {
@@ -4662,7 +5144,7 @@
           "intent": "Say \"six\" on its own.",
           "sentence": "statement",
           "notes": [
-            "Bigger numbers are built from these: 52 is \"five ten two\". Twenty has its own word, and a final one changes, as in 11 and 21."
+            "Bigger numbers are built from these: 52 is “five ten two”, but 20 has its own word."
           ]
         },
         {
@@ -4672,7 +5154,7 @@
           "intent": "Say \"seven\" on its own.",
           "sentence": "statement",
           "notes": [
-            "Bigger numbers are built from these: 52 is \"five ten two\". Twenty has its own word, and a final one changes, as in 11 and 21."
+            "Bigger numbers are built from these: 52 is “five ten two”, but 20 has its own word."
           ]
         },
         {
@@ -4682,7 +5164,7 @@
           "intent": "Say \"eight\" on its own.",
           "sentence": "statement",
           "notes": [
-            "Bigger numbers are built from these: 52 is \"five ten two\". Twenty has its own word, and a final one changes, as in 11 and 21."
+            "Bigger numbers are built from these: 52 is “five ten two”, but 20 has its own word."
           ]
         },
         {
@@ -4692,7 +5174,7 @@
           "intent": "Say \"nine\" on its own.",
           "sentence": "statement",
           "notes": [
-            "Bigger numbers are built from these: 52 is \"five ten two\". Twenty has its own word, and a final one changes, as in 11 and 21."
+            "Bigger numbers are built from these: 52 is “five ten two”, but 20 has its own word."
           ]
         },
         {
@@ -4702,7 +5184,7 @@
           "intent": "Say \"ten\" on its own.",
           "sentence": "statement",
           "notes": [
-            "Bigger numbers are built from these: 52 is \"five ten two\". Twenty has its own word, and a final one changes, as in 11 and 21."
+            "Bigger numbers are built from these: 52 is “five ten two”, but 20 has its own word."
           ]
         },
         {
@@ -4712,7 +5194,7 @@
           "intent": "Say \"twenty\" on its own.",
           "sentence": "statement",
           "notes": [
-            "Bigger numbers are built from these: 52 is \"five ten two\". Twenty has its own word, and a final one changes, as in 11 and 21."
+            "Bigger numbers are built from these: 52 is “five ten two”, but 20 has its own word."
           ]
         },
         {
@@ -4722,7 +5204,7 @@
           "intent": "Say \"hundred\" on its own.",
           "sentence": "statement",
           "notes": [
-            "Bigger numbers are built from these: 52 is \"five ten two\". Twenty has its own word, and a final one changes, as in 11 and 21."
+            "Bigger numbers are built from these: 52 is “five ten two”, but 20 has its own word."
           ]
         },
         {
@@ -4732,7 +5214,7 @@
           "intent": "Say \"thousand\" on its own.",
           "sentence": "statement",
           "notes": [
-            "Bigger numbers are built from these: 52 is \"five ten two\". Twenty has its own word, and a final one changes, as in 11 and 21."
+            "Bigger numbers are built from these: 52 is “five ten two”, but 20 has its own word."
           ]
         }
       ],
@@ -5151,70 +5633,100 @@
           "id": "word-black",
           "situation": "The Word Set \"Colours\"",
           "intent": "Say \"black\" on its own.",
-          "sentence": "statement"
+          "sentence": "statement",
+          "notes": [
+            "The colours show how your voice moves, not the meaning. Every name starts with sǐi, colour."
+          ]
         },
         {
           "kind": "word",
           "id": "word-white",
           "situation": "The Word Set \"Colours\"",
           "intent": "Say \"white\" on its own.",
-          "sentence": "statement"
+          "sentence": "statement",
+          "notes": [
+            "The colours show how your voice moves, not the meaning. Every name starts with sǐi, colour."
+          ]
         },
         {
           "kind": "word",
           "id": "word-red",
           "situation": "The Word Set \"Colours\"",
           "intent": "Say \"red\" on its own.",
-          "sentence": "statement"
+          "sentence": "statement",
+          "notes": [
+            "The colours show how your voice moves, not the meaning. Every name starts with sǐi, colour."
+          ]
         },
         {
           "kind": "word",
           "id": "word-dark-blue",
           "situation": "The Word Set \"Colours\"",
           "intent": "Say \"dark blue\" on its own.",
-          "sentence": "statement"
+          "sentence": "statement",
+          "notes": [
+            "The colours show how your voice moves, not the meaning. Every name starts with sǐi, colour."
+          ]
         },
         {
           "kind": "word",
           "id": "word-sky-blue",
           "situation": "The Word Set \"Colours\"",
           "intent": "Say \"sky blue\" on its own.",
-          "sentence": "statement"
+          "sentence": "statement",
+          "notes": [
+            "The colours show how your voice moves, not the meaning. Every name starts with sǐi, colour."
+          ]
         },
         {
           "kind": "word",
           "id": "word-green",
           "situation": "The Word Set \"Colours\"",
           "intent": "Say \"green\" on its own.",
-          "sentence": "statement"
+          "sentence": "statement",
+          "notes": [
+            "The colours show how your voice moves, not the meaning. Every name starts with sǐi, colour."
+          ]
         },
         {
           "kind": "word",
           "id": "word-yellow",
           "situation": "The Word Set \"Colours\"",
           "intent": "Say \"yellow\" on its own.",
-          "sentence": "statement"
+          "sentence": "statement",
+          "notes": [
+            "The colours show how your voice moves, not the meaning. Every name starts with sǐi, colour."
+          ]
         },
         {
           "kind": "word",
           "id": "word-orange-colour",
           "situation": "The Word Set \"Colours\"",
           "intent": "Say \"orange (colour)\" on its own.",
-          "sentence": "statement"
+          "sentence": "statement",
+          "notes": [
+            "The colours show how your voice moves, not the meaning. Every name starts with sǐi, colour."
+          ]
         },
         {
           "kind": "word",
           "id": "word-pink",
           "situation": "The Word Set \"Colours\"",
           "intent": "Say \"pink\" on its own.",
-          "sentence": "statement"
+          "sentence": "statement",
+          "notes": [
+            "The colours show how your voice moves, not the meaning. Every name starts with sǐi, colour."
+          ]
         },
         {
           "kind": "word",
           "id": "word-purple",
           "situation": "The Word Set \"Colours\"",
           "intent": "Say \"purple\" on its own.",
-          "sentence": "statement"
+          "sentence": "statement",
+          "notes": [
+            "The colours show how your voice moves, not the meaning. Every name starts with sǐi, colour."
+          ]
         }
       ],
       "buildUps": []
@@ -5231,9 +5743,7 @@
           "situation": "The Word Set \"Clock times\"",
           "intent": "Say \"seven in the morning\" on its own.",
           "sentence": "statement",
-          "notes": [
-            "Thais count the hours in their own way, so learn the times you need as whole words."
-          ]
+          "notes": ["Thais count the hours in their own way, so learn each time as one phrase."]
         },
         {
           "kind": "word",
@@ -5241,9 +5751,7 @@
           "situation": "The Word Set \"Clock times\"",
           "intent": "Say \"ten in the morning\" on its own.",
           "sentence": "statement",
-          "notes": [
-            "Thais count the hours in their own way, so learn the times you need as whole words."
-          ]
+          "notes": ["Thais count the hours in their own way, so learn each time as one phrase."]
         },
         {
           "kind": "word",
@@ -5251,9 +5759,7 @@
           "situation": "The Word Set \"Clock times\"",
           "intent": "Say \"noon\" on its own.",
           "sentence": "statement",
-          "notes": [
-            "Thais count the hours in their own way, so learn the times you need as whole words."
-          ]
+          "notes": ["Thais count the hours in their own way, so learn each time as one phrase."]
         },
         {
           "kind": "word",
@@ -5261,9 +5767,7 @@
           "situation": "The Word Set \"Clock times\"",
           "intent": "Say \"one in the afternoon\" on its own.",
           "sentence": "statement",
-          "notes": [
-            "Thais count the hours in their own way, so learn the times you need as whole words."
-          ]
+          "notes": ["Thais count the hours in their own way, so learn each time as one phrase."]
         },
         {
           "kind": "word",
@@ -5271,9 +5775,7 @@
           "situation": "The Word Set \"Clock times\"",
           "intent": "Say \"four in the afternoon\" on its own.",
           "sentence": "statement",
-          "notes": [
-            "Thais count the hours in their own way, so learn the times you need as whole words."
-          ]
+          "notes": ["Thais count the hours in their own way, so learn each time as one phrase."]
         },
         {
           "kind": "word",
@@ -5281,9 +5783,7 @@
           "situation": "The Word Set \"Clock times\"",
           "intent": "Say \"seven in the evening\" on its own.",
           "sentence": "statement",
-          "notes": [
-            "Thais count the hours in their own way, so learn the times you need as whole words."
-          ]
+          "notes": ["Thais count the hours in their own way, so learn each time as one phrase."]
         },
         {
           "kind": "word",
@@ -5291,9 +5791,7 @@
           "situation": "The Word Set \"Clock times\"",
           "intent": "Say \"eight in the evening\" on its own.",
           "sentence": "statement",
-          "notes": [
-            "Thais count the hours in their own way, so learn the times you need as whole words."
-          ]
+          "notes": ["Thais count the hours in their own way, so learn each time as one phrase."]
         },
         {
           "kind": "word",
@@ -5301,9 +5799,7 @@
           "situation": "The Word Set \"Clock times\"",
           "intent": "Say \"half past eight in the evening\" on its own.",
           "sentence": "statement",
-          "notes": [
-            "Thais count the hours in their own way, so learn the times you need as whole words."
-          ]
+          "notes": ["Thais count the hours in their own way, so learn each time as one phrase."]
         },
         {
           "kind": "word",
@@ -5311,9 +5807,7 @@
           "situation": "The Word Set \"Clock times\"",
           "intent": "Say \"midnight\" on its own.",
           "sentence": "statement",
-          "notes": [
-            "Thais count the hours in their own way, so learn the times you need as whole words."
-          ]
+          "notes": ["Thais count the hours in their own way, so learn each time as one phrase."]
         }
       ],
       "buildUps": []
@@ -5399,6 +5893,345 @@
           "id": "word-weekend",
           "situation": "The Word Set \"Days\"",
           "intent": "Say \"weekend\" on its own.",
+          "sentence": "statement"
+        }
+      ],
+      "buildUps": []
+    },
+    {
+      "id": "question-words",
+      "title": "Question words",
+      "nativeReads": "sample",
+      "isTestOnly": false,
+      "items": [
+        {
+          "kind": "word",
+          "id": "word-what",
+          "situation": "The Word Set \"Question words\"",
+          "intent": "Say \"what\" on its own.",
+          "sentence": "statement",
+          "notes": [
+            "The question word often stands at the end. After “how many”, add a counting word."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "word-where",
+          "situation": "The Word Set \"Question words\"",
+          "intent": "Say \"where\" on its own.",
+          "sentence": "statement",
+          "notes": [
+            "The question word often stands at the end. After “how many”, add a counting word."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "word-when",
+          "situation": "The Word Set \"Question words\"",
+          "intent": "Say \"when\" on its own.",
+          "sentence": "statement",
+          "notes": [
+            "The question word often stands at the end. After “how many”, add a counting word."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "word-who",
+          "situation": "The Word Set \"Question words\"",
+          "intent": "Say \"who\" on its own.",
+          "sentence": "statement",
+          "notes": [
+            "The question word often stands at the end. After “how many”, add a counting word."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "word-why-question",
+          "situation": "The Word Set \"Question words\"",
+          "intent": "Say \"why\" on its own.",
+          "sentence": "statement",
+          "notes": [
+            "The question word often stands at the end. After “how many”, add a counting word."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "word-how",
+          "situation": "The Word Set \"Question words\"",
+          "intent": "Say \"how\" on its own.",
+          "sentence": "statement",
+          "notes": [
+            "The question word often stands at the end. After “how many”, add a counting word."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "word-how-much",
+          "situation": "The Word Set \"Question words\"",
+          "intent": "Say \"how much\" on its own.",
+          "sentence": "statement",
+          "notes": [
+            "The question word often stands at the end. After “how many”, add a counting word."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "word-how-many",
+          "situation": "The Word Set \"Question words\"",
+          "intent": "Say \"how many (before a counting word)\" on its own.",
+          "sentence": "statement",
+          "notes": [
+            "The question word often stands at the end. After “how many”, add a counting word."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "word-which-one",
+          "situation": "The Word Set \"Question words\"",
+          "intent": "Say \"which one\" on its own.",
+          "sentence": "statement",
+          "notes": [
+            "The question word often stands at the end. After “how many”, add a counting word."
+          ]
+        }
+      ],
+      "buildUps": []
+    },
+    {
+      "id": "joining-words",
+      "title": "Joining words",
+      "nativeReads": "sample",
+      "isTestOnly": false,
+      "items": [
+        {
+          "kind": "word",
+          "id": "word-and",
+          "situation": "The Word Set \"Joining words\"",
+          "intent": "Say \"and\" on its own.",
+          "sentence": "statement",
+          "notes": ["Between two things, such as rice and egg, people usually say gàp."]
+        },
+        {
+          "kind": "word",
+          "id": "word-or",
+          "situation": "The Word Set \"Joining words\"",
+          "intent": "Say \"or\" on its own.",
+          "sentence": "statement",
+          "notes": ["Between two things, such as rice and egg, people usually say gàp."]
+        },
+        {
+          "kind": "word",
+          "id": "word-but",
+          "situation": "The Word Set \"Joining words\"",
+          "intent": "Say \"but\" on its own.",
+          "sentence": "statement",
+          "notes": ["Between two things, such as rice and egg, people usually say gàp."]
+        },
+        {
+          "kind": "word",
+          "id": "word-because",
+          "situation": "The Word Set \"Joining words\"",
+          "intent": "Say \"because\" on its own.",
+          "sentence": "statement",
+          "notes": ["Between two things, such as rice and egg, people usually say gàp."]
+        },
+        {
+          "kind": "word",
+          "id": "word-with-someone",
+          "situation": "The Word Set \"Joining words\"",
+          "intent": "Say \"with; and (between two things)\" on its own.",
+          "sentence": "statement",
+          "notes": ["Between two things, such as rice and egg, people usually say gàp."]
+        },
+        {
+          "kind": "word",
+          "id": "word-then-after-that",
+          "situation": "The Word Set \"Joining words\"",
+          "intent": "Say \"then (after that)\" on its own.",
+          "sentence": "statement",
+          "notes": ["Between two things, such as rice and egg, people usually say gàp."]
+        }
+      ],
+      "buildUps": []
+    },
+    {
+      "id": "everyday-actions",
+      "title": "Everyday actions",
+      "nativeReads": "sample",
+      "isTestOnly": false,
+      "items": [
+        {
+          "kind": "word",
+          "id": "word-do-go",
+          "situation": "The Word Set \"Everyday actions\"",
+          "intent": "Say \"go\" on its own.",
+          "sentence": "statement",
+          "notes": ["A Thai verb never changes. For drinks, people often say gin too."]
+        },
+        {
+          "kind": "word",
+          "id": "word-do-come",
+          "situation": "The Word Set \"Everyday actions\"",
+          "intent": "Say \"come\" on its own.",
+          "sentence": "statement",
+          "notes": ["A Thai verb never changes. For drinks, people often say gin too."]
+        },
+        {
+          "kind": "word",
+          "id": "word-do-eat",
+          "situation": "The Word Set \"Everyday actions\"",
+          "intent": "Say \"eat\" on its own.",
+          "sentence": "statement",
+          "notes": ["A Thai verb never changes. For drinks, people often say gin too."]
+        },
+        {
+          "kind": "word",
+          "id": "word-do-drink",
+          "situation": "The Word Set \"Everyday actions\"",
+          "intent": "Say \"drink\" on its own.",
+          "sentence": "statement",
+          "notes": ["A Thai verb never changes. For drinks, people often say gin too."]
+        },
+        {
+          "kind": "word",
+          "id": "word-do-buy",
+          "situation": "The Word Set \"Everyday actions\"",
+          "intent": "Say \"buy\" on its own.",
+          "sentence": "statement",
+          "notes": ["A Thai verb never changes. For drinks, people often say gin too."]
+        },
+        {
+          "kind": "word",
+          "id": "word-do-sit",
+          "situation": "The Word Set \"Everyday actions\"",
+          "intent": "Say \"sit\" on its own.",
+          "sentence": "statement",
+          "notes": ["A Thai verb never changes. For drinks, people often say gin too."]
+        },
+        {
+          "kind": "word",
+          "id": "word-do-walk",
+          "situation": "The Word Set \"Everyday actions\"",
+          "intent": "Say \"walk\" on its own.",
+          "sentence": "statement",
+          "notes": ["A Thai verb never changes. For drinks, people often say gin too."]
+        },
+        {
+          "kind": "word",
+          "id": "word-do-sleep",
+          "situation": "The Word Set \"Everyday actions\"",
+          "intent": "Say \"sleep\" on its own.",
+          "sentence": "statement",
+          "notes": ["A Thai verb never changes. For drinks, people often say gin too."]
+        },
+        {
+          "kind": "word",
+          "id": "word-do-wake-up",
+          "situation": "The Word Set \"Everyday actions\"",
+          "intent": "Say \"wake up\" on its own.",
+          "sentence": "statement",
+          "notes": ["A Thai verb never changes. For drinks, people often say gin too."]
+        },
+        {
+          "kind": "word",
+          "id": "word-do-work",
+          "situation": "The Word Set \"Everyday actions\"",
+          "intent": "Say \"work\" on its own.",
+          "sentence": "statement",
+          "notes": ["A Thai verb never changes. For drinks, people often say gin too."]
+        },
+        {
+          "kind": "word",
+          "id": "word-do-wait",
+          "situation": "The Word Set \"Everyday actions\"",
+          "intent": "Say \"wait\" on its own.",
+          "sentence": "statement",
+          "notes": ["A Thai verb never changes. For drinks, people often say gin too."]
+        }
+      ],
+      "buildUps": []
+    },
+    {
+      "id": "speaking-and-thinking",
+      "title": "Verbs for speaking and thinking",
+      "nativeReads": "sample",
+      "isTestOnly": false,
+      "items": [
+        {
+          "kind": "word",
+          "id": "word-do-know",
+          "situation": "The Word Set \"Verbs for speaking and thinking\"",
+          "intent": "Say \"know (a fact)\" on its own.",
+          "sentence": "statement"
+        },
+        {
+          "kind": "word",
+          "id": "word-do-think",
+          "situation": "The Word Set \"Verbs for speaking and thinking\"",
+          "intent": "Say \"think\" on its own.",
+          "sentence": "statement"
+        },
+        {
+          "kind": "word",
+          "id": "word-do-understand",
+          "situation": "The Word Set \"Verbs for speaking and thinking\"",
+          "intent": "Say \"understand\" on its own.",
+          "sentence": "statement"
+        },
+        {
+          "kind": "word",
+          "id": "word-do-remember",
+          "situation": "The Word Set \"Verbs for speaking and thinking\"",
+          "intent": "Say \"remember\" on its own.",
+          "sentence": "statement"
+        },
+        {
+          "kind": "word",
+          "id": "word-do-forget",
+          "situation": "The Word Set \"Verbs for speaking and thinking\"",
+          "intent": "Say \"forget\" on its own.",
+          "sentence": "statement"
+        },
+        {
+          "kind": "word",
+          "id": "word-do-ask",
+          "situation": "The Word Set \"Verbs for speaking and thinking\"",
+          "intent": "Say \"ask\" on its own.",
+          "sentence": "statement"
+        },
+        {
+          "kind": "word",
+          "id": "word-do-answer",
+          "situation": "The Word Set \"Verbs for speaking and thinking\"",
+          "intent": "Say \"answer\" on its own.",
+          "sentence": "statement"
+        },
+        {
+          "kind": "word",
+          "id": "word-do-tell",
+          "situation": "The Word Set \"Verbs for speaking and thinking\"",
+          "intent": "Say \"tell\" on its own.",
+          "sentence": "statement"
+        },
+        {
+          "kind": "word",
+          "id": "word-do-listen",
+          "situation": "The Word Set \"Verbs for speaking and thinking\"",
+          "intent": "Say \"listen\" on its own.",
+          "sentence": "statement"
+        },
+        {
+          "kind": "word",
+          "id": "word-do-read",
+          "situation": "The Word Set \"Verbs for speaking and thinking\"",
+          "intent": "Say \"read\" on its own.",
+          "sentence": "statement"
+        },
+        {
+          "kind": "word",
+          "id": "word-do-write",
+          "situation": "The Word Set \"Verbs for speaking and thinking\"",
+          "intent": "Say \"write\" on its own.",
           "sentence": "statement"
         }
       ],

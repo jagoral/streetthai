@@ -116,6 +116,18 @@ export const reactions: MapTopic = {
           cue: "Nat spills a little coffee and says sorry.",
         },
         {
+          id: "didnt-mean-to",
+          meaning: "Sorry, I didn't mean to.",
+          intent:
+            "Apologise for an accident, such as stepping on a foot or knocking over a glass: sorry, not, on purpose.",
+          hint: "The tip, in exactly these words: Say it right away, for a small accident such as a spilled drink or a step on someone's foot.",
+          sentence: "statement",
+          to: "friend",
+          verbs: [],
+          warnings: [],
+          replies: ["Never mind.", "Are you OK?"],
+        },
+        {
           id: "you-can-do-it",
           meaning: "You can do it!",
           intent: "Cheer someone on before or during something hard.",
@@ -155,6 +167,18 @@ export const reactions: MapTopic = {
           warnings: [],
           replies: [],
           cue: 'Nat asks, "You\'re learning Thai, right?"',
+        },
+        {
+          id: "it-isnt",
+          meaning: "No, it isn't.",
+          intent:
+            "Say that something is not right, such as a wrong order or a wrong place: not, yes. The partner of 'That's right!'.",
+          hint: "The tip, in exactly these words: Use it for a wrong name, a wrong order or a wrong place. With an older person, say kɔ̌ɔ-tôot, sorry, first.",
+          sentence: "statement",
+          to: "friend",
+          verbs: [],
+          warnings: [],
+          replies: ["Oh, sorry!", "Which one, then?"],
         },
         {
           id: "me-too",

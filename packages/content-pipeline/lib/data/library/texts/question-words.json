@@ -1,0 +1,38 @@
+{
+  "word-how": {
+    "meaning": "how",
+    "line": "ยังไง=yang:m-ngai:m=how"
+  },
+  "word-how-many": {
+    "meaning": "how many (before a counting word)",
+    "line": "กี่=gìi:l=how_many"
+  },
+  "word-how-much": {
+    "meaning": "how much",
+    "line": "เท่าไหร่=tâo:f-rài:l=how_much"
+  },
+  "word-what": {
+    "meaning": "what",
+    "line": "อะไร=à:l-rai:m=what"
+  },
+  "word-when": {
+    "meaning": "when",
+    "line": "เมื่อไหร่=mʉ̂a:f-rài:l=when"
+  },
+  "word-where": {
+    "meaning": "where",
+    "line": "ที่ไหน=tîi:f-nǎi:r=where"
+  },
+  "word-which-one": {
+    "meaning": "which one",
+    "line": "อัน=an:m=thing ไหน=nǎi:r=which"
+  },
+  "word-who": {
+    "meaning": "who",
+    "line": "ใคร=krai:m=who"
+  },
+  "word-why-question": {
+    "meaning": "why",
+    "line": "ทำไม=tam:m-mai:m=why"
+  }
+}

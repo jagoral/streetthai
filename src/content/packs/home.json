@@ -17,7 +17,12 @@
       {
         "id": "something-is-broken",
         "title": "Something is broken",
-        "phrases": ["aircon-not-cold", "aircon-technician", "time-tomorrow"]
+        "phrases": ["aircon-not-cold"]
+      },
+      {
+        "id": "getting-it-repaired",
+        "title": "Getting it repaired",
+        "phrases": ["aircon-technician", "time-tomorrow"]
       },
       {
         "id": "rent-keys-laundry",
