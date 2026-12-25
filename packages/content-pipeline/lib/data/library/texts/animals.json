@@ -1,0 +1,42 @@
+{
+  "word-ant": {
+    "meaning": "ant",
+    "line": "มด=mót:h=ant"
+  },
+  "word-bird": {
+    "meaning": "bird",
+    "line": "นก=nók:h=bird"
+  },
+  "word-cat": {
+    "meaning": "cat",
+    "line": "แมว=mɛɛo:m=cat"
+  },
+  "word-cockroach": {
+    "meaning": "cockroach",
+    "line": "แมลงสาบ=má:h-lɛɛng:m-sàap:l=cockroach"
+  },
+  "word-dog": {
+    "meaning": "dog",
+    "line": "หมา=mǎa:r=dog"
+  },
+  "word-elephant": {
+    "meaning": "elephant",
+    "line": "ช้าง=cháang:h=elephant"
+  },
+  "word-gecko": {
+    "meaning": "gecko (a small one on the wall)",
+    "line": "จิ้งจก=jîng:f-jòk:l=gecko"
+  },
+  "word-monkey": {
+    "meaning": "monkey",
+    "line": "ลิง=ling:m=monkey"
+  },
+  "word-mosquito": {
+    "meaning": "mosquito",
+    "line": "ยุง=yung:m=mosquito"
+  },
+  "word-snake": {
+    "meaning": "snake",
+    "line": "งู=nguu:m=snake"
+  }
+}

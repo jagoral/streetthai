@@ -1,5 +1,6 @@
 /** Written by tools/topic-art/export.py: the file of each Topic, Word Set and way in to Phrases that has a picture. */
 import aboutMe from "./about-me.svg?url&no-inline";
+import animals from "./animals.svg?url&no-inline";
 import answersByEar from "./answers-by-ear.svg?url&no-inline";
 import armsLegsBack from "./arms-legs-back.svg?url&no-inline";
 import buildingNumbers from "./building-numbers.svg?url&no-inline";
@@ -67,6 +68,7 @@ import words from "./words.svg?url&no-inline";
 
 export const pictureFiles: Readonly<Record<string, string>> = {
   "about-me": aboutMe,
+  animals,
   "answers-by-ear": answersByEar,
   "arms-legs-back": armsLegsBack,
   "building-numbers": buildingNumbers,
