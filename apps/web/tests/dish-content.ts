@@ -34,7 +34,7 @@ export function worstCaseDish(): Dish {
     status: "placeholder",
     name: card.meaning,
     description:
-      "Wide rice noodles stir-fried with dark soy sauce, morning glory and slow-cooked pork, in a thick and savory gravy that the stall keeps warm in a large steel pot",
+      "Wide rice noodles stir-fried with dark soy sauce, morning glory and slow-cooked pork, in a thick and savoury gravy that the stall keeps warm in a wide steel pot",
     sentences: { male: sentence(card.lines.male), female: sentence(card.lines.female) },
   };
 }
