@@ -94,7 +94,16 @@ describe("line by line", () => {
     const heard = said(after(nice, "pressed", "landed", "paused"));
     expect([heard.hasPaused, plain(heard)]).toEqual([
       true,
-      "Now say all of it. Play it again, and use Slower if you like.",
+      "Now say all of it. While Slower is on, Play says it slowly.",
+    ]);
+  });
+
+  test("the note says how to hear the longest line slowly, whether Slower is on or off", () => {
+    const heard = said(after(at({ part: "learn", key: "nice" }), "pressed", "landed", "paused"));
+    const noteWith = (isSlower: boolean) => noteOf(heard, step(heard), "male", isSlower)?.text;
+    expect([noteWith(false), noteWith(true)]).toEqual([
+      "To hear it slowly, turn on Slower and press Play.",
+      "Slower is on. Press Play to hear it slowly.",
     ]);
   });
 

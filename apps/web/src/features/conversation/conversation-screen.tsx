@@ -227,7 +227,12 @@ export function ConversationScreen({
 
   const isHelpOver = !isWide && look.isLow && hidesWords(run);
   const note = step && (
-    <NoteText run={run} note={noteOf(run, step, voice)} name={placeName} isWide={isWide} />
+    <NoteText
+      run={run}
+      note={noteOf(run, step, voice, isSlower)}
+      name={placeName}
+      isWide={isWide}
+    />
   );
   const showWords = hidesWords(run) && (
     <TextButton name={`${placeName}-show`} onClick={() => send({ type: "showed-words" })}>

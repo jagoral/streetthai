@@ -12,6 +12,10 @@ useRidePage([390, 844]);
 
 const landing = 600;
 
+function note(): string | null | undefined {
+  return document.querySelector("#conversation-note")?.textContent;
+}
+
 test("the whole way through: ten lines, the Learner's own lines, and Talk with Bee", async () => {
   const opened = await openConversation({ part: "learn", key: "hello" });
   const titles = [title()];
@@ -164,6 +168,19 @@ describe("the ball and the voice", () => {
     await act(() => audio.finish());
     await sayFirstWord();
     expect(audio.isHeld, "after that it plays in one go").toBe(false);
+  });
+
+  test("the longest line says how Slower works, before and after the tap", async () => {
+    const { audio, motion } = await openConversation({ part: "learn", key: "nice" });
+    await press("Play");
+    await glide(motion, 260);
+    await act(() => audio.finish());
+    const said = voice();
+    expect(note()).toBe("Now say all of it. To hear it slowly, turn on Slower and press Play.");
+    await press("Slower");
+    expect(note()).toBe("Now say all of it. Slower is on. Press Play to hear it slowly.");
+    expect(audio.started, "Slower itself plays nothing").toHaveLength(1);
+    expect(voice(), "a screen reader does not hear the whole line again").toBe(said);
   });
 
   test("with less motion the ball is there at once, and Bee speaks a moment later", async () => {
