@@ -239,7 +239,7 @@ export function TopicScreen({
                   You have finished “{topic.title}”.
                 </p>
                 <p className="pt-1 text-ui-md text-muted-foreground">
-                  You can repeat it at any time.
+                  You can repeat it, and it stays finished.
                 </p>
               </div>
             )}
