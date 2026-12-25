@@ -28,6 +28,8 @@ export interface MapPhrase {
   readonly localUse?: string;
   /** What a Learner swaps in for a fixed example. */
   readonly swapIn?: string;
+  /** The same line with another word in it, such as another country. Each has its own clip, and none is a phrase of the Topic. */
+  readonly variants?: readonly MapWord[];
 }
 
 export interface MapScene {
