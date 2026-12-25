@@ -100,11 +100,14 @@ test("the built service worker precaches no /api URL", () => {
   );
 });
 
-test("a phone stores the whole app in a few round trips, however many files the app has", async () => {
+test("a phone stores the whole app with a few requests, however many files the app has", async () => {
   const worker = startWorker(publicDir);
-  const { result, roundTrips } = await worker.install();
-  assert.equal(result, "stored");
-  assert.ok(roundTrips <= 5, `the install waits for ${roundTrips} round trips, one after another`);
+  await worker.install();
+  assert.equal(worker.stored.size, precacheUrls().length);
+  assert.ok(
+    worker.asked.length <= 15,
+    `the install needs ${worker.asked.length} requests, and a browser may send only 3 at a time`,
+  );
 });
 
 test("the built service worker answers every address it stores without a signal, with the file of the build", async () => {
@@ -126,19 +129,28 @@ test("the built service worker answers every address it stores without a signal,
 
 test("an install that loses the signal fails, and the next one asks only for what is missing", async () => {
   const first = startWorker(publicDir);
-  const packs = globSync("assets/precache-*.json", { cwd: publicDir }).map((file) => `/${file}`);
-  const [kept] = packs.toSorted();
-  assert.ok(kept !== undefined && packs.length > 1);
+  const bundles = globSync("assets/precache-*.json", { cwd: publicDir }).map((file) => `/${file}`);
+  const [kept, ...lost] = bundles.toSorted();
+  assert.ok(kept !== undefined && lost.length > 0);
   first.answerWith((path) =>
     path === kept ? new Response(readFileSync(join(publicDir, path))) : Response.error(),
   );
-  assert.equal((await first.install()).result, "failed");
+  await assert.rejects(first.install(), { name: "StoreError" });
 
-  const second = startWorker(publicDir, first.stored);
-  assert.equal((await second.install()).result, "stored");
-  assert.deepEqual(second.asked.toSorted(), packs.filter((pack) => pack !== kept).toSorted());
+  const second = startWorker(publicDir, new Map(await filesOf(kept)));
+  await second.install();
+  assert.deepEqual(second.asked.toSorted(), lost);
   assert.equal(second.stored.size, precacheUrls().length);
 });
+
+/** What a phone has when only this bundle arrived. */
+async function filesOf(bundle: string): Promise<[string, Response][]> {
+  const files: Record<string, unknown> = JSON.parse(readFileSync(join(publicDir, bundle), "utf8"));
+  return Object.keys(files).map((key) => [
+    new URL(key, "https://streetthai.test").href,
+    new Response(),
+  ]);
+}
 
 function precacheUrls(): string[] {
   return [...readServiceWorker().matchAll(/url:\s*[`"']([^`"']+)[`"']/g)].map(

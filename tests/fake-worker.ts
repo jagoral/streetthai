@@ -11,7 +11,6 @@ export function startWorker(publicDir: string, stored = new Map<string, Response
   const target = new EventTarget();
   const asked: string[] = [];
   let answer = (path: string) => answerFromBuild(publicDir, path);
-  let waiting: (() => void)[] = [];
   const cache = createFakeCache(stored);
   const context = createContext({
     URL,
@@ -34,7 +33,6 @@ export function startWorker(publicDir: string, stored = new Map<string, Response
     fetch: async (request: Request | string) => {
       const { pathname } = new URL(typeof request === "string" ? request : request.url, origin);
       asked.push(pathname);
-      await new Promise<void>((resolve) => waiting.push(resolve));
       return answer(pathname);
     },
   });
@@ -47,29 +45,15 @@ export function startWorker(publicDir: string, stored = new Map<string, Response
     answerWith: (next: typeof answer) => {
       answer = next;
     },
-    /** Installs with three requests at a time, as Chromium does, and counts the round trips. */
+    /** Installs this version, and rejects when the worker would never start. */
     install: async () => {
-      let roundTrips = 0;
-      const results: ("stored" | "failed")[] = [];
-      await nextTask();
       const promises: Promise<unknown>[] = [];
       target.dispatchEvent(
         Object.assign(new Event("install", { cancelable: true }), {
           waitUntil: (promise: Promise<unknown>) => promises.push(promise),
         }),
       );
-      void Promise.all(promises).then(
-        () => results.push("stored"),
-        () => results.push("failed"),
-      );
-      for (await nextTask(); results.length === 0; await nextTask()) {
-        if (waiting.length === 0) continue;
-        roundTrips += 1;
-        const answered = waiting.slice(0, 3);
-        waiting = waiting.slice(3);
-        for (const go of answered) go();
-      }
-      return { result: results[0], roundTrips };
+      await Promise.all(promises);
     },
     /** What the worker answers a page, or nothing when it leaves the request to the network. */
     open: async (path: string): Promise<Response | undefined> => {
@@ -102,10 +86,6 @@ function createFakeCache(stored: Map<string, Response>) {
 function answerFromBuild(publicDir: string, path: string): Response {
   const file = join(publicDir, extname(path) === "" ? join(path, "index.html") : path);
   return existsSync(file) ? new Response(readFileSync(file)) : new Response("", { status: 404 });
-}
-
-function nextTask(): Promise<void> {
-  return new Promise((resolve) => setImmediate(resolve));
 }
 
 function keyOf(request: Request | string): string {

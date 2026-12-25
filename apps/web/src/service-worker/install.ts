@@ -1,6 +1,6 @@
-import { storePacks, type Pack } from "./store-packs.ts";
+import { storeBundles, type Bundle } from "./store-bundles.ts";
 
-declare const PRECACHE_PACKS: readonly Pack[];
+declare const PRECACHE_BUNDLES: readonly Bundle[];
 
 interface InstallEvent extends Event {
   waitUntil(stored: Promise<void>): void;
@@ -15,8 +15,8 @@ addEventListener("install", (event) => {
   // SAFETY: a service worker gets an ExtendableEvent for "install", which the DOM types do not have.
   (event as InstallEvent).waitUntil(
     caches.open(`workbox-precache-v2-${origin}/`).then((cache) =>
-      storePacks({
-        packs: PRECACHE_PACKS,
+      storeBundles({
+        bundles: PRECACHE_BUNDLES,
         cache,
         origin,
         fetch: (address, init) => fetch(address, init),
