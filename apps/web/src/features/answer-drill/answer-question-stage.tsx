@@ -30,7 +30,7 @@ import { choiceState, choiceWords, PickNow, type ChoiceState } from "./answer-ch
 import { stagePill, stageQuiet, stageTitle } from "./answer-end-stage.tsx";
 import { lineOf, type AskedAnswer } from "./answer-run.ts";
 import { asks, choicesName, howItWorks, leadIn, spokenResult } from "./answers-words.ts";
-import { useSlowReplay } from "./use-slow-replay.ts";
+import { useSlowerEnd, useSlowReplay } from "./use-slow-replay.ts";
 import { CheckIcon } from "./check-icon.tsx";
 
 export interface AnswerQuestionStageProps {
@@ -86,6 +86,7 @@ export function AnswerQuestionStage({
     onEnd: heard.hear,
   });
   const hops = useHops({ playback, window, motion });
+  useSlowerEnd(slow, playback.status);
   const ride = useBallRide({ playback, line, motion });
   const meanings = useWordMeanings(line);
   const area = useRef<HTMLElement>(null);

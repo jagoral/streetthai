@@ -614,6 +614,63 @@
           }
         }
       }
+    },
+    {
+      "id": "word-breakfast",
+      "status": "generated",
+      "meaning": "breakfast",
+      "lines": {
+        "male": {
+          "thai": "ข้าวเช้า",
+          "syllables": [
+            {
+              "soundSpelling": "kâao",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "cháao",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["meal", "morning"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/foods/word-breakfast-male-ac117d08df0d.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.16, 0.5],
+              "ends": [0.5, 1.02],
+              "length": 1.2
+            }
+          }
+        },
+        "female": {
+          "thai": "ข้าวเช้า",
+          "syllables": [
+            {
+              "soundSpelling": "kâao",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "cháao",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["meal", "morning"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/foods/word-breakfast-female-e7287312b6c4.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.16, 0.54],
+              "ends": [0.48, 1.14],
+              "length": 1.31
+            }
+          }
+        }
+      }
     }
   ],
   "buildUps": []

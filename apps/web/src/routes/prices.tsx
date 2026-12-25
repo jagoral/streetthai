@@ -36,7 +36,7 @@ function PriceDrillPage() {
   };
   return (
     <ByWidth
-      phone={<PriceDrillScreen prices={prices} audio={audio} exit={onPhone} />}
+      phone={<PriceDrillScreen prices={prices} audio={audio} memory={stage} exit={onPhone} />}
       desktop={<PriceDrillStage prices={prices} audio={audio} memory={stage} exit={onDesktop} />}
     />
   );

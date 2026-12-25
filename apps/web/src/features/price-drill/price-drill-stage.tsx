@@ -58,6 +58,7 @@ export function PriceDrillStage({ prices, audio, memory, exit, motion }: PriceDr
     <PriceQuestionStage
       key={question.id}
       question={question}
+      prices={prices}
       line={vendorLine(prices, question, run.voice)}
       index={run.index}
       total={run.questions.length}

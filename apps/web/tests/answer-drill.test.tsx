@@ -103,7 +103,7 @@ test("a wrong pick says what they answered and what was picked", async () => {
   expect(mounted.missed.read()).toEqual([["where-toilet", meaning]]);
 });
 
-test("Slower comes after the pick, plays the answer slowly at once, and is off again at the next one", async () => {
+test("Slower comes after the pick, plays the answer slowly at once, and goes off when it ends", async () => {
   const mounted = mountAnswers();
   const { audio } = mounted;
   const slower = page.getByRole("button", { name: "Slower" });
@@ -121,6 +121,10 @@ test("Slower comes after the pick, plays the answer slowly at once, and is off a
   await slower.click();
   expect(audio.speed).toBe(0.75);
   expect(audio.started.slice(heard)).toEqual([clip, clip]);
+  audio.finish();
+  await expect.element(slower).toHaveAttribute("aria-pressed", "false");
+  await play().click();
+  expect(audio.speed).toBe(1);
   audio.finish();
   await next().click();
   await answer(mounted, true);

@@ -1,5 +1,5 @@
-import type { VendorLine, Voice } from "@streetthai/content";
-import { useEffect, useId, useRef, useState } from "react";
+import { numberWords, type PriceItem, type VendorLine, type Voice } from "@streetthai/content";
+import { useEffect, useId, useMemo, useRef, useState } from "react";
 import type { AudioPlayer } from "../../audio/audio-player.ts";
 import { useClipPlayback } from "../../audio/use-clip-playback.ts";
 import { CloseIcon } from "../../components/close-icon.tsx";
@@ -7,13 +7,23 @@ import { PlayButton } from "../../components/play-button.tsx";
 import { cn } from "../../lib/utils.ts";
 import { browserMotion, type RideMotion } from "../../ride/ride-motion.ts";
 import { useBallRide, type BallRide } from "../../ride/use-ball-ride.ts";
-import { KeyHint, StageChoice, StagePlayer, voiceOptions } from "../../stage/stage-controls.tsx";
+import {
+  KeyHint,
+  StageChoice,
+  StagePlayer,
+  StageSlower,
+  voiceOptions,
+} from "../../stage/stage-controls.tsx";
 import { useStageKeys } from "../../stage/stage-keys.ts";
 import { useStageWindow } from "../../stage/stage-window.ts";
 import { StageWords } from "../../stage/stage-words.tsx";
+import { useSlowerEnd, useSlowReplay } from "../answer-drill/use-slow-replay.ts";
 import { StageClipError } from "../phrases/phrase-stage.tsx";
+import { meantWords } from "../phrases/word-meanings.ts";
 import { ExitLink } from "./exit-link.tsx";
 import type { PricesExit } from "./prices-search.ts";
+import { numberSum } from "./number-sum.ts";
+import { PriceSum } from "./price-sum.tsx";
 import { Baht } from "./baht.tsx";
 import { bendLine } from "./bend-line.ts";
 import { HopLine, hopLine, useHops } from "./hop-line.tsx";
@@ -22,6 +32,8 @@ import { byWindow, rem } from "./price-sizes.ts";
 import { RunDashes } from "./run-dashes.tsx";
 
 export interface PriceQuestionStageProps {
+  /** Every price, which gives the full form of a number that was said short. */
+  prices: readonly PriceItem[];
   question: PriceQuestion;
   /** What the vendor says in `voice`. */
   line: VendorLine;
@@ -47,6 +59,7 @@ export interface PriceQuestionStageProps {
  * quiet and Next stands beside it, and nothing changes its place. Key it by the question.
  */
 export function PriceQuestionStage({
+  prices,
   question,
   line,
   index,
@@ -65,7 +78,21 @@ export function PriceQuestionStage({
   const window = useStageWindow();
   const [plays, setPlays] = useState(playAtOnce);
   const [isFresh, setIsFresh] = useState(false);
-  const playback = useClipPlayback({ audio, url: line.clip?.url, autoPlay: plays });
+  const slow = useSlowReplay();
+  const playback = useClipPlayback({
+    audio,
+    url: line.clip?.url,
+    ...slow.options,
+    autoPlay: plays || slow.options.autoPlay,
+  });
+  useSlowerEnd(slow, playback.status);
+  const { amount: answer } = question;
+  const sum = useMemo(() => numberSum(line, answer, prices), [answer, line, prices]);
+  const words = useMemo(() => meantWords(line), [line]);
+  const numbers = useMemo(() => {
+    const starts = new Set(numberWords(line).map(({ from }) => from));
+    return new Set(words.flatMap(({ from }, place) => (starts.has(from) ? [place] : [])));
+  }, [line, words]);
   const hops = useHops({ playback, window, motion });
   const ride = useBallRide({ playback, line, motion });
   const area = useRef<HTMLElement>(null);
@@ -98,6 +125,7 @@ export function PriceQuestionStage({
   function changeVoice(next: Voice) {
     bend.current?.();
     setPlays(!isAnswered);
+    slow.rest();
     onVoiceChange(next);
   }
 
@@ -186,16 +214,24 @@ export function PriceQuestionStage({
           style={{ minHeight: rem(hopLine(window).height) }}
         >
           {isAnswered ? (
-            <StageWords
-              syllables={line.syllables}
-              thai={line.thai}
-              largest={byWindow(window, [80, 92, 104, 104])}
-              largestInTwoRows={46}
-              smallest={28}
-              ride={isRight ? withoutFlight(ride) : ride}
-              centred
-              restsAtEnd={isRight}
-            />
+            <>
+              <StageWords
+                syllables={line.syllables}
+                thai={line.thai}
+                largest={byWindow(
+                  window,
+                  sum === undefined ? [80, 92, 104, 104] : [56, 68, 84, 92],
+                )}
+                largestInTwoRows={46}
+                smallest={28}
+                meanings={sum && words.map(({ meaning }) => meaning)}
+                marked={numbers}
+                ride={isRight ? withoutFlight(ride) : ride}
+                centred
+                restsAtEnd={isRight}
+              />
+              {sum !== undefined && <PriceSum sum={sum} onStage className="shrink-0 pb-4" />}
+            </>
           ) : (
             <HopLine window={window} hops={hops} />
           )}
@@ -230,6 +266,9 @@ export function PriceQuestionStage({
               />
             }
           >
+            {isAnswered && (
+              <StageSlower slower={slow.isSlower} onSlowerChange={slow.onSlowerChange} />
+            )}
             {isAnswered && (
               <button
                 type="button"

@@ -1,18 +1,29 @@
-import type { PriceItem, SpokenLine } from "@streetthai/content";
+import { lineWords, numberWords, type PriceItem, type SpokenLine } from "@streetthai/content";
 import { largestFitting, lineSize } from "@streetthai/ui";
-import { useEffect, useId, useRef, type KeyboardEvent, type RefObject } from "react";
+import {
+  useEffect,
+  useId,
+  useMemo,
+  useRef,
+  useState,
+  type KeyboardEvent,
+  type RefObject,
+} from "react";
 import type { AudioPlayer } from "../../audio/audio-player.ts";
 import type { ClipPlayback } from "../../audio/use-clip-playback.ts";
+import { TextRuler } from "../../components/text-ruler.tsx";
 import { RidingBall } from "../../components/tone-syllables.tsx";
 import { cn } from "../../lib/utils.ts";
 import type { RideMotion } from "../../ride/ride-motion.ts";
 import { useBallRide } from "../../ride/use-ball-ride.ts";
 import { useStageKeys } from "../../stage/stage-keys.ts";
 import { useStageWindow } from "../../stage/stage-window.ts";
-import { WordRow } from "../../stage/stage-words.tsx";
+import { markedType, WordRow } from "../../stage/stage-words.tsx";
 import { StageClipError } from "../phrases/phrase-stage.tsx";
 import { ExitLink } from "./exit-link.tsx";
 import type { PricesExit } from "./prices-search.ts";
+import { numberSum, type NumberSum } from "./number-sum.ts";
+import { PriceSum } from "./price-sum.tsx";
 import { Baht } from "./baht.tsx";
 import { formatBaht } from "./price-format.ts";
 import { useOneOfMany } from "./use-one-of-many.ts";
@@ -60,7 +71,7 @@ export function PriceResultsStage({
   const isMany = missed.length > 2;
   const listScrolls = isMany && !isLow;
   const inside = ((drillWidth(window) - 16) / 2 - 2 * byWindow(window, cardPadding)) * window.scale;
-  const words = missed.map(({ line }) => largestWord(line, inside, 60 * window.scale));
+  const words = missed.map(({ line }) => largestWord(line, inside, window.scale));
   const shared = Math.min(...words.filter((word) => word >= 20 * window.scale));
 
   useEffect(() => title.current?.focus({ preventScroll: true }), []);
@@ -154,6 +165,7 @@ export function PriceResultsStage({
                   <MissedCard
                     price={price}
                     line={price.line}
+                    sum={numberSum(price.line, price.question.amount, prices)}
                     word={Math.min(shared, words[place] ?? shared)}
                     playback={playbackOf(price.question.id)}
                     onToggle={() => toggle(price.question.id, price.line.clip?.url)}
@@ -259,6 +271,7 @@ function Score({ correct, total, size, text, gap, heading }: ScoreProps) {
 interface MissedCardProps {
   price: MissedPrice;
   line: SpokenLine;
+  sum: NumberSum | undefined;
   /** The word size in px. */
   word: number;
   playback: ClipPlayback;
@@ -269,6 +282,7 @@ interface MissedCardProps {
 function MissedCard({
   price: { question, picked },
   line,
+  sum,
   word,
   playback,
   onToggle,
@@ -277,11 +291,17 @@ function MissedCard({
   const ride = useBallRide({ playback, line, motion });
   const size = lineSize(word);
   const isPlaying = playback.status === "playing";
+  const window = useStageWindow();
+  const [widths, setWidths] = useState<readonly number[]>([]);
+  const numbers = useMemo(() => {
+    const starts = new Set(numberWords(line).map(({ from }) => from));
+    return lineWords(line).map(({ from, meaning = "" }) => (starts.has(from) ? meaning : ""));
+  }, [line]);
   return (
     <button
       type="button"
       data-practice=""
-      aria-label={`Play: It was ${question.amount} baht. You picked ${picked} baht.`}
+      aria-label={`Play: It was ${question.amount} baht. You picked ${picked} baht.${sum === undefined ? "" : ` ${sum.parts} = ${sum.amount}.`}`}
       aria-pressed={isPlaying}
       onClick={onToggle}
       className="flex w-full flex-col rounded-[1.75rem] bg-card px-5.5 pt-4.5 pb-3 text-left text-card-foreground transition-[scale,background-color] duration-120 ease-settle [--background:var(--card)] active:scale-98 snug:px-6.5 snug:pt-5.5 snug:pb-4 roomy:px-7 roomy:pt-6 roomy:pb-4.5 grand:px-8.5 grand:pt-7.5 grand:pb-6 focus-visible:-outline-offset-2 motion-reduce:active:scale-100"
@@ -317,15 +337,27 @@ function MissedCard({
         data-ride={ride.phase}
         className="relative mt-2 block snug:mt-2.5 roomy:mt-3.5 grand:mt-4.5"
       >
-        <WordRow syllables={line.syllables} size={size} ride={ride} isFirst={false} />
+        <TextRuler texts={numbers} className={markedType} onWidths={setWidths} />
+        <WordRow
+          syllables={line.syllables}
+          size={size}
+          ride={ride}
+          isFirst={false}
+          meanings={
+            sum && { texts: numbers, widths, marks: numbers.map(() => true), scale: window.scale }
+          }
+        />
         <RidingBall ride={ride} size={size} />
       </span>
+      {sum?.isOneWord === false && <PriceSum sum={sum} className="pt-1" />}
     </button>
   );
 }
 
-function largestWord({ syllables }: SpokenLine, width: number, largest: number): number {
-  return largestFitting(syllables, width, largest, smallestWord) ?? smallestWord;
+/** The largest word size in px that fits the card, with some room for number words with a wide meaning. */
+function largestWord(line: SpokenLine, inside: number, scale: number): number {
+  const width = inside - numberWords(line).length * 24 * scale;
+  return largestFitting(line.syllables, width, 60 * scale, smallestWord) ?? smallestWord;
 }
 
 const smallestWord = 14;
