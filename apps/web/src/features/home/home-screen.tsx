@@ -1,4 +1,4 @@
-import type { Voice } from "@streetthai/content";
+import type { TopicSummary, Voice } from "@streetthai/content";
 import { Link, useHydrated } from "@tanstack/react-router";
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, type RefObject } from "react";
 import { DeviceMarks, hiddenForPlace } from "../../components/device-marks.tsx";
@@ -12,6 +12,7 @@ import type { SceneSeen, StageMemory } from "../../stage/stage-memory.ts";
 import { SkippedNote } from "../conversation/skipped-note.tsx";
 import type { SoundsMark } from "../sounds/sounds-mark.ts";
 import { SoundsRow } from "../sounds/sounds-row.tsx";
+import { FinishedNote } from "../topics/finished-note.tsx";
 import type { NextPhrase } from "../topics/next-phrase.ts";
 import { TopicPicture } from "../topics/topic-picture.tsx";
 import { ScenePath } from "./scene-path.tsx";
@@ -39,7 +40,7 @@ export function HomeScreen({
   hasSkipped = false,
   ...source
 }: HomeScreenProps) {
-  const { next } = useNextOnHome(source);
+  const { next, isFinished } = useNextOnHome(source);
   return (
     <main className="mx-auto flex min-h-dvh max-w-120 flex-col sideways:max-w-180 bg-background pt-[env(safe-area-inset-top,0px)] pr-[max(24px,env(safe-area-inset-right,0px))] pb-(--tab-clear) pl-[max(24px,env(safe-area-inset-left,0px))] text-foreground">
       <DeviceMarks />
@@ -54,10 +55,13 @@ export function HomeScreen({
         <SceneOnHome
           key={sceneName(next)}
           next={next}
+          isFinished={isFinished}
           voice={voice}
           memory={memory}
           focusReturn={focusReturn}
           soundsMark={soundsMark}
+          topics={source.content.topics}
+          hasPaidAccess={source.hasPaidAccess}
           isWaiting={source.isWaiting}
         />
       )}
@@ -65,8 +69,10 @@ export function HomeScreen({
   );
 }
 
-interface SceneOnHomeProps extends Pick<HomeSource, "isWaiting"> {
+interface SceneOnHomeProps extends Pick<HomeSource, "isWaiting" | "hasPaidAccess"> {
   next: NextPhrase;
+  isFinished: boolean;
+  topics: readonly TopicSummary[];
   voice: Voice;
   memory: StageMemory;
   focusReturn: FocusReturn;
@@ -75,19 +81,24 @@ interface SceneOnHomeProps extends Pick<HomeSource, "isWaiting"> {
 
 function SceneOnHome({
   next,
+  isFinished,
+  topics,
+  hasPaidAccess,
   voice,
   memory,
   focusReturn,
   soundsMark,
   isWaiting,
 }: SceneOnHomeProps) {
-  const { topic, scene, phrase, index } = next;
+  const { topic, scene, phrase, index, isRepeat } = next;
   const [seen] = useState<SceneSeen | undefined>(memory.home);
   const name = sceneName(next);
   useEffect(() => {
     memory.home = { scene: name, index };
   }, [index, memory, name]);
   const meaning = asTitle(phrase.meaning);
+  const lead = isRepeat ? "Repeat from" : "Next";
+  const act = isRepeat ? "Repeat" : "Start";
   const opener = useOpener(focusReturn, openerIn("home", "start"));
   const start = useRef<HTMLAnchorElement>(null);
   const { ref: openerRef } = opener;
@@ -114,25 +125,63 @@ function SceneOnHome({
         seen !== undefined && seen.scene !== name && "motion-safe:animate-home-scene",
       )}
     >
-      <div className="flex shrink-0 flex-wrap items-center gap-x-4 gap-y-2 pt-2 tall:pt-4">
-        <TopicPicture
-          topic={topic.id}
-          drawing="large"
-          className="size-[80px] rounded-[20px] sideways:size-[56px] sideways:rounded-[16px] tall:size-[112px] tall:rounded-[28px]"
-        />
-        <div className="min-w-[min(100%,10rem)] flex-1">
-          <p className="text-ui-lead text-muted-foreground">{topic.title}</p>
-          <h2 id="home-scene" className="mt-0.5 text-ui-scene text-balance wrap-anywhere">
-            {scene.title}
-          </h2>
+      {isRepeat ? (
+        <div className="shrink-0 sideways:flex sideways:gap-4">
+          {isFinished && (
+            <FinishedNote
+              title="h2"
+              id="home-scene"
+              topics={topics}
+              hasPaidAccess={hasPaidAccess}
+              wayToTopics={{ from: "home", focusReturn }}
+              className="pt-2 short:pt-0 sideways:flex-5 sideways:pt-0 tall:pt-4"
+              titleClassName="text-ui-xl font-normal short:text-[20px] short:leading-[28px] sideways:text-ui-lead-lg sideways:font-medium tall:text-ui-scene"
+              textClassName="pt-2 text-ui-lead short:text-ui-md sideways:pt-0.5 sideways:text-ui-sm sideways:text-wrap"
+            />
+          )}
+          <div className="flex items-center gap-x-3 pt-5 short:pt-4 sideways:flex-3 sideways:pt-0 tall:pt-8">
+            <TopicPicture
+              topic={topic.id}
+              drawing="small"
+              className="size-[48px] rounded-[14px] tall:size-[64px] tall:rounded-[18px]"
+            />
+            <div className="min-w-0 flex-1">
+              <p className="text-ui-sm text-muted-foreground">{topic.title}</p>
+              <p
+                id={isFinished ? undefined : "home-scene"}
+                className="text-[20px] leading-[28px] tracking-[-0.01em] wrap-anywhere short:text-ui-lead-lg"
+              >
+                {scene.title}
+              </p>
+            </div>
+          </div>
         </div>
-      </div>
-      <p className="shrink-0 pt-3 text-ui-sm sideways:pt-1 tall:pt-5">
+      ) : (
+        <div className="flex shrink-0 flex-wrap items-center gap-x-4 gap-y-2 pt-2 tall:pt-4">
+          <TopicPicture
+            topic={topic.id}
+            drawing="large"
+            className="size-[80px] rounded-[20px] sideways:size-[56px] sideways:rounded-[16px] tall:size-[112px] tall:rounded-[28px]"
+          />
+          <div className="min-w-[min(100%,10rem)] flex-1">
+            <p className="text-ui-lead text-muted-foreground">{topic.title}</p>
+            <h2 id="home-scene" className="mt-0.5 text-ui-scene text-balance wrap-anywhere">
+              {scene.title}
+            </h2>
+          </div>
+        </div>
+      )}
+      <p
+        className={cn(
+          "shrink-0 pt-3 text-ui-sm sideways:pt-1 tall:pt-5",
+          isRepeat && "short:pt-2 sideways:pt-3",
+        )}
+      >
         <span aria-hidden="true">
-          <span className="text-muted-foreground">Next</span> {meaning}
+          <span className="text-muted-foreground">{lead}</span> {meaning}
         </span>
         <span className="sr-only">
-          {`Next: ${phrase.meaning} ${index + 1} of ${scene.phrases.length}.`}
+          {`${lead}: ${phrase.meaning} ${index + 1} of ${scene.phrases.length}.`}
         </span>
       </p>
       <div ref={path} className="flex flex-1 flex-col">
@@ -140,17 +189,20 @@ function SceneOnHome({
           scene={scene}
           voice={voice}
           next={index}
+          isRepeat={isRepeat}
           rides={seen !== undefined && seen.scene === name && seen.index < index}
         />
       </div>
-      <SoundsRow
-        mark={soundsMark}
-        start={start}
-        onHide={() => {
-          leavesFrom();
-          setRowHidden(true);
-        }}
-      />
+      {!isRepeat && (
+        <SoundsRow
+          mark={soundsMark}
+          start={start}
+          onHide={() => {
+            leavesFrom();
+            setRowHidden(true);
+          }}
+        />
+      )}
       <p role="status" className="sr-only">
         {isRowHidden && "You can find it in Help."}
       </p>
@@ -160,10 +212,10 @@ function SceneOnHome({
         viewTransition={carryChange}
         ref={startRef}
         onClick={opener.onClick}
-        aria-label={`Start: ${meaning}`}
+        aria-label={`${act}: ${meaning}`}
         className="screen-act flex min-h-16 shrink-0 items-center sideways:min-h-12 justify-center rounded-full bg-primary px-5 text-ui-lead font-medium text-primary-foreground transition-[scale] duration-120 ease-settle touch-control active:scale-96 motion-reduce:active:scale-100"
       >
-        Start
+        {act}
       </Link>
     </section>
   );

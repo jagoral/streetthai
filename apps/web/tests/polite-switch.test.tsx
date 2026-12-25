@@ -7,6 +7,7 @@ import { DishDesktop } from "../src/features/food/dish-desktop.tsx";
 import { HomeStage } from "../src/features/home/home-stage.tsx";
 import { PhraseStage } from "../src/features/phrases/phrase-stage.tsx";
 import { PriceDrillStage } from "../src/features/price-drill/price-drill-stage.tsx";
+import { createFocusReturn } from "../src/lib/focus-return.ts";
 import { createStageMemory } from "../src/stage/stage-memory.ts";
 import { StageWords } from "../src/stage/stage-words.tsx";
 import {
@@ -194,6 +195,7 @@ interface ScreenProps {
 function Home({ audio, motion }: ScreenProps) {
   const [voice, setVoice] = useState<Voice>("male");
   const [slower] = useState(createSlowerStore);
+  const [focusReturn] = useState(createFocusReturn);
   return (
     <HomeStage
       {...homeSource(topicCatalog)}
@@ -202,6 +204,7 @@ function Home({ audio, motion }: ScreenProps) {
       slower={slower}
       voice={voice}
       onVoiceChange={setVoice}
+      focusReturn={focusReturn}
       motion={motion}
     />
   );

@@ -13,7 +13,11 @@ export interface NextPhrase {
   readonly phrase: PhraseSummary;
   /** The place of the phrase in its Scene, which is how many phrases of the Scene are done. */
   readonly index: number;
+  /** Whether it was opened before. Then nothing where it comes from is left to open: all is finished. */
+  readonly isRepeat: boolean;
 }
+
+type Step = Omit<NextPhrase, "isRepeat">;
 
 /**
  * What Home shows. It goes on after the phrase that was opened for the first time last, into the next Scene
@@ -28,7 +32,7 @@ export function nextOnHome(
   hasPaidAccess: boolean,
 ): NextPhrase | undefined {
   const open = topics.filter(({ access }) => hasPaidAccess || access === "free");
-  return phraseToOpen(open.flatMap(phrasesIn), places);
+  return nextIn(open.flatMap(phrasesIn), places);
 }
 
 /** What follows on Home once `next` was opened. */
@@ -43,7 +47,7 @@ export function followingOnHome(
 
 /** What Start of a Topic opens. It goes through the Topic as Home goes through all of them. */
 export function startOfTopic(topic: TopicSummary, places: Places): NextPhrase | undefined {
-  return phraseToOpen(phrasesIn(topic), places);
+  return nextIn(phrasesIn(topic), places);
 }
 
 /** What a Build-up opens in the Scene it belongs to. It goes through the Scene as Home goes through all. */
@@ -63,6 +67,11 @@ export function topicOpenedLast(
   return walk[latestIn(walk, recent)]?.topic;
 }
 
+function nextIn(walk: readonly Step[], places: Places): NextPhrase | undefined {
+  const step = phraseToOpen(walk, places);
+  return step && { ...step, isRepeat: knownIn(places).has(step.phrase.id) };
+}
+
 /**
  * The first phrase of `walk` that was not opened yet, after the newest one that was, or else from its start.
  * When all were opened, it is the one after the phrase of `walk` that was opened last, and after the end the
@@ -70,9 +79,10 @@ export function topicOpenedLast(
  */
 function phraseToOpen<Item extends Pick<NextPhrase, "phrase">>(
   walk: readonly Item[],
-  { opened, recent }: Places,
+  places: Places,
 ): Item | undefined {
-  const known = new Set(opened.map((id) => currentPhraseId(id)));
+  const { opened, recent } = places;
+  const known = knownIn(places);
   const isNew = ({ phrase }: Item) => !known.has(phrase.id);
   return (
     walk.slice(latestIn(walk, opened) + 1).find(isNew) ??
@@ -82,6 +92,10 @@ function phraseToOpen<Item extends Pick<NextPhrase, "phrase">>(
   );
 }
 
+function knownIn({ opened }: Places): ReadonlySet<string> {
+  return new Set(opened.map((id) => currentPhraseId(id)));
+}
+
 /** Where the last of `ids` that is in `walk` stands there, or -1. */
 function latestIn(walk: readonly Pick<NextPhrase, "phrase">[], ids: readonly string[]): number {
   const indexes = new Map(walk.map(({ phrase }, index) => [phrase.id, index]));
@@ -89,7 +103,7 @@ function latestIn(walk: readonly Pick<NextPhrase, "phrase">[], ids: readonly str
   return latest === undefined ? -1 : (indexes.get(currentPhraseId(latest)) ?? -1);
 }
 
-function phrasesIn(topic: TopicSummary): readonly NextPhrase[] {
+function phrasesIn(topic: TopicSummary): readonly Step[] {
   return topic.scenes.flatMap((scene) =>
     scene.phrases.map((phrase, index) => ({ topic, scene, phrase, index })),
   );

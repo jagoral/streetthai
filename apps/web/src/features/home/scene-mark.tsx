@@ -9,10 +9,12 @@ export interface SceneMarkProps {
   voice: Voice;
   /** The place of the open phrase, where the ball stands. The strokes before it have their colour. */
   next: number;
+  /** Whether every phrase was opened before. Then all strokes keep their colour. */
+  isRepeat: boolean;
 }
 
 /** The phrases of a Scene as one small row of joined strokes, beside the name of the Scene. */
-export function SceneMark({ scene, voice, next }: SceneMarkProps) {
+export function SceneMark({ scene, voice, next, isRepeat }: SceneMarkProps) {
   const tones = scene.phrases.map((phrase) => phrase.tones[voice]);
   const width = tones.length * step - gap;
   const place = (index: number, y: number) => ({ x: index * step, y: y * high });
@@ -50,7 +52,7 @@ export function SceneMark({ scene, voice, next }: SceneMarkProps) {
               strokeWidth={4}
               className={cn(
                 "transition-[stroke] duration-200 ease-settle motion-reduce:transition-none",
-                index < next ? toneStroke[tone] : "stroke-stroke-locked",
+                isRepeat || index < next ? toneStroke[tone] : "stroke-stroke-locked",
               )}
             />
           </Fragment>

@@ -23,9 +23,10 @@ import { useStageWindow } from "../../stage/stage-window.ts";
 import { StageWords } from "../../stage/stage-words.tsx";
 import { useCardPlayback } from "../phrases/use-card-playback.ts";
 import { usePhraseCards } from "../phrases/use-phrase-cards.ts";
-import { openerIn } from "../../lib/focus-return.ts";
+import { openerIn, type FocusReturn } from "../../lib/focus-return.ts";
 import { SkippedNote } from "../conversation/skipped-note.tsx";
 import { SoundsLink, soundsTitle } from "../sounds/sounds-link.tsx";
+import { FinishedNote } from "../topics/finished-note.tsx";
 import { TopicPicture } from "../topics/topic-picture.tsx";
 import type { HomeContent } from "./home-content.ts";
 import { SceneMark } from "./scene-mark.tsx";
@@ -37,6 +38,7 @@ export interface HomeStageProps extends HomeSource, HomeContent {
   slower: SlowerStore;
   voice: Voice;
   onVoiceChange: (voice: Voice) => void;
+  focusReturn: FocusReturn;
   /** Whether the Learner has just skipped the first conversation. */
   hasSkipped?: boolean;
   motion?: RideMotion | undefined;
@@ -59,10 +61,11 @@ export function HomeStage({
   slower,
   voice,
   onVoiceChange,
+  focusReturn,
   hasSkipped = false,
   motion,
 }: HomeStageProps) {
-  const { next, following, open, goOn } = useNextOnHome({
+  const { next, isFinished, following, open, goOn } = useNextOnHome({
     content,
     places,
     hasPaidAccess,
@@ -142,11 +145,27 @@ export function HomeStage({
         />
       </header>
       {hasSkipped && <SkippedNote />}
+      {isFinished && (
+        <div data-settled={settled} className={cn("shrink-0 pt-6", hiddenForPlace)}>
+          <FinishedNote
+            topics={content.topics}
+            hasPaidAccess={hasPaidAccess}
+            wayToTopics={{ from: "home", focusReturn }}
+            title="h2"
+            titleClassName="text-ui-xl font-normal grand:text-ui-xl-wide grand:font-normal"
+            textClassName="pt-1 text-ui-lead"
+          />
+        </div>
+      )}
       {next !== undefined && (
         <>
           <div
             data-settled={settled}
-            className={cn("mt-[7.5vh] mb-5 flex shrink-0 items-center gap-4", hiddenForPlace)}
+            className={cn(
+              "mb-5 flex shrink-0 items-center gap-4",
+              isFinished ? "mt-[4vh]" : "mt-[7.5vh]",
+              hiddenForPlace,
+            )}
           >
             <TopicPicture
               topic={next.topic.id}
@@ -157,13 +176,21 @@ export function HomeStage({
               <p className="flex flex-wrap items-center gap-x-3.5 text-ui-sm grand:text-ui-md">
                 <span className="text-muted-foreground">{next.topic.title}</span>
                 <span>{next.scene.title}</span>
-                <SceneMark scene={next.scene} voice={voice} next={next.index} />
+                <SceneMark
+                  scene={next.scene}
+                  voice={voice}
+                  next={next.index}
+                  isRepeat={next.isRepeat}
+                />
                 <span className="sr-only">{`${next.index + 1} of ${next.scene.phrases.length}`}</span>
                 {line.clip?.source === "preview" && (
                   <span className="ml-auto text-muted-foreground">Preview Audio</span>
                 )}
               </p>
-              <h2 className="text-ui-title grand:text-ui-title-wide">{next.phrase.meaning}</h2>
+              <h2 className="text-ui-title grand:text-ui-title-wide">
+                {next.isRepeat && <span className="text-muted-foreground">Repeat from </span>}
+                {next.phrase.meaning}
+              </h2>
             </div>
           </div>
           <div
@@ -184,13 +211,17 @@ export function HomeStage({
           </div>
         </>
       )}
-      <p className="mb-7 shrink-0 text-ui-md text-muted-foreground tall:mb-10 grand:text-ui-lead-lg">
-        Each line shows how your voice moves. Each colour is one of the five tones.{" "}
-        <SoundsLink name={openerIn("home", "sounds")} className={soundsClassName}>
-          {soundsTitle}
-          <Chevron direction="forward" className="size-4" />
-        </SoundsLink>
-      </p>
+      {next?.isRepeat === true ? (
+        <div className="h-7 shrink-0" />
+      ) : (
+        <p className="mb-7 shrink-0 text-ui-md text-muted-foreground tall:mb-10 grand:text-ui-lead-lg">
+          Each line shows how your voice moves. Each colour is one of the five tones.{" "}
+          <SoundsLink name={openerIn("home", "sounds")} className={soundsClassName}>
+            {soundsTitle}
+            <Chevron direction="forward" className="size-4" />
+          </SoundsLink>
+        </p>
+      )}
       {next !== undefined && (
         <div className="flex shrink-0 items-center justify-between gap-4">
           <StagePlayer

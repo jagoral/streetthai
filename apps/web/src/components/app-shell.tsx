@@ -65,7 +65,7 @@ export function LearnerShell() {
       <div
         aria-hidden="true"
         data-slot="tab-fade"
-        className="pointer-events-none fixed inset-x-0 bottom-0 z-30 h-[calc(var(--tab-clear)+16px)] bg-linear-to-b from-transparent to-background to-88% lg:hidden landing:hidden"
+        className="pointer-events-none fixed inset-x-0 bottom-0 z-30 h-[calc(var(--tab-clear)+16px)] bg-linear-to-b from-transparent to-background to-88% sideways:h-(--tab-clear) lg:hidden landing:hidden"
       />
       <TabBar />
     </div>

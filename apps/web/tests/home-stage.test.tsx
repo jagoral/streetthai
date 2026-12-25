@@ -7,6 +7,7 @@ import { createSlowerStore } from "../src/audio/slower-store.ts";
 import { loadHomeContent } from "../src/features/home/home-content.ts";
 import { HomeStage } from "../src/features/home/home-stage.tsx";
 import type { PlaceStore } from "../src/features/topics/places.ts";
+import { createFocusReturn } from "../src/lib/focus-return.ts";
 import { StageWords } from "../src/stage/stage-words.tsx";
 import {
   centreOf,
@@ -237,6 +238,7 @@ function mountHome({ opened = [] }: HomeSetup = {}): MountedHome {
   const audio = new FakeAudioPlayer();
   const motion = new FakeRideMotion();
   const slower = createSlowerStore();
+  const focusReturn = createFocusReturn();
   mountPaths({
     initialPath: "/",
     routes: [
@@ -252,6 +254,7 @@ function mountHome({ opened = [] }: HomeSetup = {}): MountedHome {
               slower={slower}
               voice={voice}
               onVoiceChange={setVoice}
+              focusReturn={focusReturn}
               motion={motion}
             />
           );

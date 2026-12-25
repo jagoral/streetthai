@@ -91,12 +91,12 @@ describe("a Topic on a phone", () => {
     expect(app.audio.started).toEqual([]);
   });
 
-  test("Start opens the first phrase that is new, and goes through the Topic again once all are known", async () => {
+  test("Start opens the first phrase that is new, and once all are known the button leads on to the next Topic", async () => {
     const app = await open("/topics/greetings");
     for (const [opened, next] of [
       ["how-much", "Start: I'll take it to go, please"],
       ["takeaway", "Start: It was really delicious"],
-      ["delicious", "Start: How much is this?"],
+      ["delicious", "Next: The Topic first-days"],
     ] as const) {
       await app.router.navigate({ to: "/phrases/$id", params: { id: opened } });
       await link("Back to The Topic greetings").click();

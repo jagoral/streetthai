@@ -156,7 +156,7 @@ function HomePage() {
   const source = {
     content,
     places,
-    hasPaidAccess: access?.hasPaidAccess === true,
+    hasPaidAccess: access?.hasPaidAccess,
     isWaiting: useAwaitsPaidAccess(access, context.lastAccess, clock),
   };
   return (
@@ -181,6 +181,7 @@ function HomePage() {
           slower={slower}
           voice={voice}
           onVoiceChange={choose}
+          focusReturn={focusReturn}
         />
       }
     />

@@ -34,6 +34,7 @@ export function TopicPage({
   return (
     <TopicScreen
       topic={topicOfCards(phrases)}
+      topics={[topicOfCards(phrases)]}
       cardOf={(id) => (id === "best" ? bestCard(phrases) : phrases.find((card) => card.id === id))}
       voice={voice}
       access={access}

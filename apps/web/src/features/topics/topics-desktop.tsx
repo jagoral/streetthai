@@ -13,7 +13,7 @@ import { TopicsPane, type TopicsPaneProps } from "./topics-pane.tsx";
 
 export interface TopicsDesktopProps
   extends
-    Omit<TopicStageProps, "topic" | "sets" | "hasPrices">,
+    Omit<TopicStageProps, "topic" | "topics" | "sets" | "hasPrices">,
     Pick<TopicsPaneProps, "topics" | "savedCount"> {
   /** All Word Sets. A Topic shows its own ones. */
   sets: readonly WordSetSummary[];
@@ -70,6 +70,7 @@ export function TopicsDesktop({
           <TopicStage
             key={topic.id}
             topic={topic}
+            topics={topics}
             sets={sets.filter(({ topicId }) => topicId === topic.id)}
             hasPrices={hasPrices && topic.id === pricesTopic}
             memory={memory}

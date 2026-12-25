@@ -6,14 +6,16 @@ import { usePlaces, type PlaceStore } from "../topics/places.ts";
 export interface HomeSource {
   readonly content: ContentCatalog;
   readonly places: PlaceStore;
-  /** Without it, or while access is not known, Home stays in the free Topics. */
-  readonly hasPaidAccess: boolean;
+  /** Without it, or while it is `undefined` because it is not known, Home stays in the free Topics. */
+  readonly hasPaidAccess: boolean | undefined;
   /** Whether Home waits for the access. Until then it shows no Scene and opens nothing. */
   readonly isWaiting: boolean;
 }
 
 export interface NextOnHome {
   readonly next: NextPhrase | undefined;
+  /** Whether nothing new is left with the access of now. `next` can be a repeat from before it changed. */
+  readonly isFinished: boolean;
   /** What comes after it, so that its card can load ahead. */
   readonly following: NextPhrase | undefined;
   /** Remembers that the next phrase was opened here, and keeps it on the screen. */
@@ -29,13 +31,16 @@ export interface NextOnHome {
 export function useNextOnHome({
   content,
   places,
-  hasPaidAccess,
+  hasPaidAccess: access,
   isWaiting,
 }: HomeSource): NextOnHome {
+  const hasPaidAccess = access === true;
   const [held, setHeld] = useState<NextPhrase | undefined>(undefined);
   const known = usePlaces(places);
   const isHeld = held !== undefined && (hasPaidAccess || held.topic.access === "free");
-  const next = isHeld ? held : nextOnHome(content.topics, known, hasPaidAccess);
+  const current = nextOnHome(content.topics, known, hasPaidAccess);
+  const next = isHeld ? held : current;
+  const isFinished = next?.isRepeat === true && current?.isRepeat === true;
   const following = next && followingOnHome(content.topics, known, hasPaidAccess, next);
 
   const hold = useEffectEvent(() => {
@@ -56,5 +61,5 @@ export function useNextOnHome({
     places.open(phrase.phrase);
   }
 
-  return { next, following, open: () => show(next), goOn: () => show(following) };
+  return { next, isFinished, following, open: () => show(next), goOn: () => show(following) };
 }

@@ -6,13 +6,15 @@ import {
   type Voice,
   type WordSetSummary,
 } from "@streetthai/content";
-import { Link } from "@tanstack/react-router";
+import { Link, useHydrated } from "@tanstack/react-router";
 import { Fragment, useId, useState, type ReactNode } from "react";
 import type { AudioPlayer } from "../../audio/audio-player.ts";
 import type { ListAccess } from "../../billing/last-access.ts";
 import { iconButtonClassName } from "../../components/action-class.ts";
 import { Chevron } from "../../components/chevron.tsx";
+import { DeviceMarks, hiddenForPlace } from "../../components/device-marks.tsx";
 import { ScreenFrame } from "../../components/screen-frame.tsx";
+import { cn } from "../../lib/utils.ts";
 import { asTitle } from "../../lib/as-title.ts";
 import { openerIn, type FocusReturn, useOpener } from "../../lib/focus-return.ts";
 import { carryChange } from "../../lib/screen-change.ts";
@@ -25,18 +27,22 @@ import { BuildUpRow } from "../build-up/build-up-row.tsx";
 import { PhraseRow, PlainRow, lockedLabel, type RowCard } from "../phrases/phrase-row.tsx";
 import { PricesRow } from "../price-drill/prices-row.tsx";
 import { SetRow } from "../words/set-row.tsx";
+import { Tick } from "../steps/step-player.tsx";
 import { wordsTitle } from "../words/set-words.ts";
 import { BestLine, useBestLine, type BestLineSource } from "./best-line.tsx";
 import { CultureNotes } from "./culture-notes.tsx";
+import { FinishedNote } from "./finished-note.tsx";
 import type { StrokeLook } from "./line-strokes.tsx";
-import { startOfTopic } from "./next-phrase.ts";
 import type { Places } from "./places.ts";
+import { topicAct, type TopicAct } from "./topic-act.ts";
 import { TopicPicture } from "./topic-picture.tsx";
 import { TopicSize } from "./topic-size.tsx";
 import { buildUpKey, phrasesOf, seePass } from "./topic-words.ts";
 
 export interface TopicScreenProps {
   topic: TopicSummary;
+  /** All Topics. A finished one leads on into the next. */
+  topics: readonly TopicSummary[];
   /** The Word Sets of the Topic. */
   sets?: readonly WordSetSummary[];
   /** Whether the Topic leads to Listen to prices. */
@@ -66,6 +72,7 @@ export interface TopicScreenProps {
  */
 export function TopicScreen({
   topic,
+  topics,
   sets = [],
   hasPrices = false,
   cardOf,
@@ -82,7 +89,10 @@ export function TopicScreen({
   const gate = phraseGate(topic, access);
   const first = topic.scenes[0]?.phrases[0]?.id;
   const list = phrasesOf(topic.id);
-  const [lastPlayed, setLastPlayed] = useState(memory.lastOpen.get(list) ?? first);
+  const act = topicAct({ topic, topics, gate, access, places });
+  const isFinished = act?.isFinished === true;
+  const [lastPlayed, setLastPlayed] = useState(memory.lastOpen.get(list));
+  const activeId = lastPlayed ?? (isFinished ? undefined : first);
   const playIn = (id: string) => {
     memory.lastOpen.set(list, id);
     setLastPlayed(id);
@@ -109,7 +119,7 @@ export function TopicScreen({
         voice={voice}
         audio={audio}
         motion={motion}
-        active={phrase.id === lastPlayed}
+        active={phrase.id === activeId}
         onPlay={playIn}
         opener={openerIn(list, phrase.id)}
         focusReturn={focusReturn}
@@ -137,11 +147,12 @@ export function TopicScreen({
       footerClassName="pointer-events-none bg-linear-to-b from-transparent to-background to-30% pt-11 pr-[max(24px,env(safe-area-inset-right,0px))] pb-[max(24px,env(safe-area-inset-bottom,0px))] pl-[max(24px,env(safe-area-inset-left,0px))]"
       footer={
         <div className="flex min-h-16 *:pointer-events-auto">
-          <TopicAct topic={topic} gate={gate} places={places} focusReturn={focusReturn} />
+          <TopicButton topic={topic} gate={gate} act={act} focusReturn={focusReturn} />
         </div>
       }
     >
-      <div className="flex flex-1 flex-col px-6 pt-2">
+      <DeviceMarks />
+      <div className={cn("flex flex-1 flex-col px-6 pt-2", isFinished && lastRowShowsMessage)}>
         <BestLine
           topic={topic}
           voice={voice}
@@ -158,7 +169,7 @@ export function TopicScreen({
               {topic.title}
             </h1>
             <p className="flex flex-wrap items-center gap-x-3.5 pt-1 text-ui-sm text-muted-foreground">
-              <TopicSize topic={topic} gate={gate} />
+              <TopicSize topic={topic} gate={gate} isFinished={isFinished} />
             </p>
           </div>
         </div>
@@ -212,34 +223,60 @@ export function TopicScreen({
             </Section>
           </Fragment>
         ))}
+        {act?.isFinished === true && (
+          <div data-slot="topic-finished" className="flex items-start gap-2 pt-6 pb-3.5">
+            <Tick className="-ml-1 size-6 shrink-0" />
+            {act.isAllFinished ? (
+              <FinishedNote
+                topics={topics}
+                hasPaidAccess={access?.hasPaidAccess}
+                wayToTopics={{ from: list, focusReturn }}
+                title="p"
+                className="min-w-0 flex-1"
+                titleClassName="text-ui-lead font-medium"
+                textClassName="pt-1 text-ui-md"
+              />
+            ) : (
+              <div className="min-w-0 flex-1">
+                <p className="text-ui-lead font-medium text-pretty">
+                  You have finished “{topic.title}”
+                </p>
+                <p className="pt-1 text-ui-md text-muted-foreground">
+                  You can repeat it, and it stays finished.
+                </p>
+              </div>
+            )}
+          </div>
+        )}
       </div>
     </ScreenFrame>
   );
 }
 
-interface TopicActProps extends LockedTopicProps {
+interface TopicButtonProps extends LockedTopicProps {
   gate: PhraseGate;
-  places: Places;
+  act: TopicAct | undefined;
 }
 
-/** The one filled button of a Topic: Start, or the way to the Thailand Pass. */
-function TopicAct({ topic, gate, places, focusReturn }: TopicActProps) {
-  const next = startOfTopic(topic, places)?.phrase;
+/** The one filled button of a Topic: its way on, or the way to the Thailand Pass. */
+function TopicButton({ topic, gate, act, focusReturn }: TopicButtonProps) {
   const opener = useOpener(
     focusReturn,
     openerIn(phrasesOf(topic.id), gate === "locked" ? "pass" : "start"),
   );
-  if (gate === "open" && next !== undefined) {
+  const hydrated = useHydrated();
+  if (act !== undefined) {
     return (
       <Link
         to="/phrases/$id"
-        params={{ id: next.id }}
+        params={{ id: act.phrase.id }}
         viewTransition={carryChange}
         {...opener}
-        aria-label={`Start: ${asTitle(next.meaning)}`}
-        className={actClassName}
+        aria-label={act.name}
+        data-settled={hydrated}
+        className={cn(actClassName, hiddenForPlace)}
       >
-        Start
+        {act.text}
       </Link>
     );
   }
@@ -320,5 +357,8 @@ function TextRow({ phrase }: TextRowProps) {
     </li>
   );
 }
+
+/** The way back from the last phrase brings the message under it into sight too. */
+const lastRowShowsMessage = "[&>section:last-of-type_li:last-child_a]:scroll-mb-80";
 
 const screenStrokes: StrokeLook = { gap: 27, line: 13 };
