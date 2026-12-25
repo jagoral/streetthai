@@ -28,12 +28,25 @@ test("a tap without a signal keeps the open page and its place, and works once t
   await expect(page).toHaveURL("/phrases");
 });
 
-test("the arrow of a phrase keeps the Topic open without a signal", async ({ page, context }) => {
-  await open(page, "/topics/greetings");
-  await context.setOffline(true);
-  await tapInVain(page, () => page.locator('a[href^="/phrases/"]:visible').first().click());
+test("the arrow of a phrase keeps the Topic open without a signal, and the way back works", async ({
+  page,
+  context,
+}) => {
+  await open(page, "/phrases");
+  await page.locator('a[href="/topics/greetings"]').click();
   await expect(page).toHaveURL("/topics/greetings");
-  await expect(page.locator('a[href^="/phrases/"]:visible').first()).toBeVisible();
+  const phrase = page.locator('a[href^="/phrases/"]:visible').first();
+  await expect(phrase).toBeVisible();
+  await context.setOffline(true);
+  await tapInVain(page, () => phrase.click());
+  await expect(page).toHaveURL("/topics/greetings");
+  await expect(phrase).toBeVisible();
+  await page.goBack();
+  await expect(page).toHaveURL("/phrases");
+  await expect(page.getByRole("heading", { level: 1, name: "Phrases" })).toBeVisible();
+  await page.goForward();
+  await expect(page).toHaveURL("/topics/greetings");
+  await expect(phrase).toBeVisible();
 });
 
 test("a screen whose code a new release replaced loads the page anew, once", async ({ page }) => {
@@ -68,7 +81,7 @@ test("the latest tap wins, and the way back leaves a screen that still loads", a
   await topic.click();
   await asked;
   await page.goBack();
-  await expect(page).toHaveURL("/food");
+  await expect(page).toHaveURL("/phrases");
   await nav.getByRole("link", { name: "Settings" }).click();
   await expect(page).toHaveURL("/settings");
 
@@ -83,7 +96,7 @@ test("the latest tap wins, and the way back leaves a screen that still loads", a
   await page.goBack();
   await expect(page).toHaveURL("/settings");
   await page.goBack();
-  await expect(page).toHaveURL("/food");
+  await expect(page).toHaveURL("/phrases");
 });
 
 test("a sound that plays goes on when a tap without a signal opens nothing", async ({
