@@ -6,11 +6,14 @@ import type { ClipPart } from "../src/audio/part-player.ts";
  * An in-memory AudioPlayer: records every clip URL it was asked to play and every stop, and keeps
  * the current clip playing until `finish()`, `stop()` or `fail()` ends it. No time passes: the clip
  * time is `undefined` until the test sets it with `setClipTime()`, and again once the clip is over.
+ * `prepared` holds the clips that were started without sound, and `silent` the one that still runs so.
  * `speed` is the speed the current or last clip was asked to play at.
  */
 export class FakeAudioPlayer implements AudioPlayer {
   readonly started: string[] = [];
   readonly parts: ClipPart[] = [];
+  readonly prepared: string[] = [];
+  silent: string | undefined;
   stops = 0;
   speed = 1;
 
@@ -22,6 +25,13 @@ export class FakeAudioPlayer implements AudioPlayer {
       this.#resolveCurrent = resolve;
       this.#rejectCurrent = reject;
     });
+  }
+
+  prepare(url: string, { playbackRate = 1 }: PlayOptions = {}): void {
+    this.#end();
+    this.speed = playbackRate;
+    this.prepared.push(url);
+    this.silent = url;
   }
 
   playPart(_url: string, part: ClipPart): void {
@@ -61,6 +71,7 @@ export class FakeAudioPlayer implements AudioPlayer {
   #rejectCurrent: ((error: Error) => void) | undefined;
 
   #end(): void {
+    this.silent = undefined;
     this.#resolveCurrent?.();
     this.#clear();
   }

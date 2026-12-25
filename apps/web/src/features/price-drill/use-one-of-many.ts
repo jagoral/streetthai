@@ -38,5 +38,6 @@ const silent: ClipPlayback = {
   status: "idle",
   toggle: () => undefined,
   stop: () => undefined,
+  prepare: () => undefined,
   clipTime: () => undefined,
 };

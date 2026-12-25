@@ -33,7 +33,13 @@ export function useSilentRide(line: SpokenLine, motion: RideMotion): ClipPlaybac
   }, [length, motion, playing]);
 
   const clipTime = useCallback(() => reading.current, []);
-  return { status: playing ? "playing" : "idle", toggle: nothing, stop: nothing, clipTime };
+  return {
+    status: playing ? "playing" : "idle",
+    toggle: nothing,
+    stop: nothing,
+    prepare: nothing,
+    clipTime,
+  };
 }
 
 /** The line draws itself before the ball sets off, in ms. */
