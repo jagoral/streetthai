@@ -17,6 +17,7 @@ import { cn } from "../../lib/utils.ts";
 import type { RideMotion } from "../../ride/ride-motion.ts";
 import { isPlainClick } from "../../stage/list-stage.tsx";
 import type { StageMemory } from "../../stage/stage-memory.ts";
+import { DishPicture } from "../food/dish-picture.tsx";
 import { phraseLink } from "../phrases/phrase-link.ts";
 import { countFound, isNothing, type Found, type FoundPhrase } from "./find-words.ts";
 import { hasLanes, wordsList } from "./set-words.ts";
@@ -108,8 +109,8 @@ export function FoundWords({ found, source, playsPhrases = false, children }: Fo
     </FoundPart>
   );
   const dishes = found.dishes.length > 0 && (
-    <FoundPart heading="Food" note={undefined}>
-      <ul>
+    <FoundPart heading="Order food" note={undefined}>
+      <ul className="@container">
         {found.dishes.map(({ slug, name, description }) => (
           <SilentRow
             key={slug}
@@ -117,6 +118,7 @@ export function FoundWords({ found, source, playsPhrases = false, children }: Fo
             name={`dish/${slug}`}
             title={name}
             from={description}
+            picture={<DishPicture slug={slug} />}
             isLocked={false}
             focusReturn={focusReturn}
             hasArrow
@@ -302,6 +304,8 @@ interface SilentRowProps {
   title: string;
   /** The set or the Topic it is from. */
   from: string;
+  /** Its picture, which a dish may lack. The names stay under each other then. */
+  picture?: ReactNode;
   isLocked: boolean;
   focusReturn: FocusReturn;
   /** Whether it opens a phrase or a dish. */
@@ -317,6 +321,7 @@ function SilentRow({
   name,
   title,
   from,
+  picture,
   isLocked,
   focusReturn,
   hasArrow = false,
@@ -335,6 +340,11 @@ function SilentRow({
         aria-label={[title, from, ...(isLocked ? ["locked"] : [])].join(", ")}
         className="flex min-h-16 items-center rounded-[20px] py-2 pl-4 transition-colors duration-120 ease-settle wrap-anywhere touch-control hover:bg-muted active:bg-tab-pill"
       >
+        {picture !== undefined && (
+          <span className="mr-3 flex w-14 shrink-0 @max-[16rem]:hidden [&>svg]:size-14">
+            {picture}
+          </span>
+        )}
         <span className="flex min-w-0 flex-1 flex-col">
           <span className={cn("text-ui-lead", !hasArrow && "text-muted-foreground")}>{title}</span>
           <span className="text-ui-sm text-muted-foreground">{from}</span>

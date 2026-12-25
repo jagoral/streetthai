@@ -106,8 +106,8 @@ test.each([390, 1280])(
 );
 
 test.each([
-  ["over locked words", {}, ["Food", "Words"]],
-  ["under words that are open", withPass, ["Words", "Food"]],
+  ["over locked words", {}, ["Order food", "Words"]],
+  ["under words that are open", withPass, ["Words", "Order food"]],
 ])("dishes stand %s", async (_where, setup, order) => {
   await open({ ...setup, content: withDishes });
   await field().fill("coconut");
