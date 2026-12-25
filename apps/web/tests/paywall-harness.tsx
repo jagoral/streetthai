@@ -1,4 +1,4 @@
-import { loadFonts } from "./screen-checks.ts";
+import { loadFonts, type PageSize } from "./screen-checks.ts";
 import { resetZoom } from "./zoom-text.ts";
 import type { PhraseCard, TopicSummary } from "@streetthai/content";
 import { designTokensCss } from "@streetthai/ui";
@@ -40,7 +40,7 @@ const unmounts: (() => Promise<void>)[] = [];
 let dbName = "";
 
 /** Loads the styles and gives each test an empty database. Call it once per file, with its own name. */
-export function usePaywallPage(name: string): void {
+export function usePaywallPage(name: string, size: PageSize = [360, 780]): void {
   dbName = name;
 
   beforeAll(async () => {
@@ -51,7 +51,7 @@ export function usePaywallPage(name: string): void {
   });
 
   beforeEach(async () => {
-    await page.viewport(360, 780);
+    await page.viewport(...size);
     await clearTestDatabases(name);
   });
 
@@ -59,7 +59,6 @@ export function usePaywallPage(name: string): void {
     for (const unmount of unmounts.splice(0)) await unmount();
     await resetZoom();
     document.documentElement.classList.remove("dark");
-    await page.viewport(414, 896);
     await clearTestDatabases(name);
   });
 }

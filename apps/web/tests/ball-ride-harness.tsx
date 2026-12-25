@@ -22,6 +22,7 @@ import { packDishes } from "./dish-content.ts";
 import { pageReady } from "./page-changed.ts";
 import { PhraseCardPage } from "./phrase-card-page.tsx";
 import { mountRoutes, type MountedRoutes, type MountRoutesOptions } from "./router-harness.tsx";
+import type { PageSize } from "./screen-checks.ts";
 
 export const phrases = await allPhrases(frozenCatalog);
 export const firstSound = 0.01;
@@ -33,7 +34,7 @@ export const hop = 0.14;
 const mounted: MountedRoutes[] = [];
 
 /** Loads the styles and fonts, and clears the page after each test. Call it once per test file. */
-export function useRidePage(): void {
+export function useRidePage(size: PageSize = [360, 740]): void {
   beforeAll(async () => {
     const style = document.createElement("style");
     style.textContent = `${designTokensCss}${globalCss}`;
@@ -52,14 +53,13 @@ export function useRidePage(): void {
   });
 
   beforeEach(async () => {
-    await page.viewport(360, 740);
+    await page.viewport(...size);
   });
 
   afterEach(async () => {
     for (const routes of mounted.splice(0)) routes.unmount();
     await resetZoom();
     document.documentElement.classList.remove("dark");
-    await page.viewport(414, 896);
   });
 }
 

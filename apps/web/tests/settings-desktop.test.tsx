@@ -35,11 +35,10 @@ const dbName = "streetthai-settings-desktop-test";
 const takeaway = phraseCard("takeaway");
 const connections: DbConnection[] = [];
 
-useRidePage();
+useRidePage([1280, 800]);
 
 beforeEach(async () => {
   await clearTestDatabases(dbName);
-  await page.viewport(1280, 800);
 });
 
 afterEach(async () => {

@@ -8,11 +8,7 @@ import { ball, largeWords, openConversation, title, voice } from "./conversation
 import { oneCountry } from "./conversation-library.ts";
 import { FakeRideMotion } from "./fake-ride-motion.ts";
 
-useRidePage();
-
-beforeEach(async () => {
-  await page.viewport(390, 844);
-});
+useRidePage([390, 844]);
 
 const landing = 600;
 

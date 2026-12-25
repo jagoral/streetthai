@@ -1,7 +1,7 @@
 import { designTokens } from "@streetthai/ui";
 import { useParams } from "@tanstack/react-router";
 import { useState, type PropsWithChildren } from "react";
-import { beforeEach, expect, onTestFinished, test } from "vitest";
+import { expect, onTestFinished, test } from "vitest";
 import { page, userEvent } from "vitest/browser";
 import type { PhraseCard, Voice } from "@streetthai/content";
 import { ClipPlaybackError } from "../src/audio/audio-player.ts";
@@ -22,11 +22,7 @@ import { expectReadable, rgb, settle } from "./screen-checks.ts";
 
 const howMuch = phraseCard("how-much");
 
-useRidePage();
-
-beforeEach(async () => {
-  await page.viewport(1280, 800);
-});
+useRidePage([1280, 800]);
 
 test("the phrases of the Topic stand beside the open one, under their Scenes, as one stop for Tab", async () => {
   mount("how-much");

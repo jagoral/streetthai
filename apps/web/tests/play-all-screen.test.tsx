@@ -24,11 +24,10 @@ const setup: AppSetup = {
 /** How long the Learner has for a word of 1.2 seconds, in ms. */
 const clipPause = 2200;
 
-useAppPage("play-all-test");
+useAppPage("play-all-test", [390, 844]);
 
 beforeEach(async () => {
   await resetZoom();
-  await page.viewport(390, 844);
 });
 
 afterEach(() => setMotion("reduce"));

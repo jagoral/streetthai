@@ -1,5 +1,5 @@
 import { createContentCatalog, libraryFrom } from "@streetthai/content";
-import { beforeEach, expect, test } from "vitest";
+import { expect, test } from "vitest";
 import { page } from "vitest/browser";
 import { mountApp, useAppPage } from "./app-harness.tsx";
 import { channelsOf, paintedAt } from "./painted-picture.ts";
@@ -16,11 +16,7 @@ const content = createContentCatalog(
   ]),
 );
 
-useAppPage("topic-pictures-test");
-
-beforeEach(async () => {
-  await page.viewport(390, 844);
-});
+useAppPage("topic-pictures-test", [390, 844]);
 
 test("on a phone every Topic in the list has its small picture, a locked one too", async () => {
   await open("/phrases");

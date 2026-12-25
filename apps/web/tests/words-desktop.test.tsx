@@ -1,5 +1,5 @@
 import type { ContentCatalog } from "@streetthai/content";
-import { beforeEach, expect, test } from "vitest";
+import { expect, test } from "vitest";
 import { page, userEvent } from "vitest/browser";
 import { ClipPlaybackError } from "../src/audio/audio-player.ts";
 import { mountApp, useAppPage, type AppSetup, type MountedApp } from "./app-harness.tsx";
@@ -12,11 +12,7 @@ const withPass: AppSetup = {
   serve: (server) => server.passUntil(daysAfter(30)),
 };
 
-useAppPage("words-desktop-test");
-
-beforeEach(async () => {
-  await page.viewport(1280, 800);
-});
+useAppPage("words-desktop-test", [1280, 800]);
 
 test("Words opens the first set beside all others, and a click opens another at its own address", async () => {
   const app = await open("/phrases/words");

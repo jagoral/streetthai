@@ -54,7 +54,6 @@ afterEach(async () => {
   unmountAll();
   await resetZoom();
   document.documentElement.classList.remove("dark");
-  await page.viewport(414, 896);
 });
 
 test.each(["light", "dark"] as const)(

@@ -14,11 +14,10 @@ const content = catalogOf([
 const freeName = "Listen to prices. Free. Pick the price you hear";
 const numbers = "/phrases/words/numbers";
 
-useAppPage("listen-to-prices-desktop-test");
+useAppPage("listen-to-prices-desktop-test", [1280, 600]);
 
 beforeEach(async () => {
   await resetZoom();
-  await page.viewport(1280, 600);
 });
 
 describe("in the list of Phrases", () => {
