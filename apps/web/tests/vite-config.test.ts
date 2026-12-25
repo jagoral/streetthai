@@ -55,13 +55,17 @@ test("the PWA plugin generates a claiming Workbox service worker without manifes
   expect(["list", "utm_source", "phrase"].map(isIgnored)).toEqual([true, true, false]);
 });
 
-test("only an address under /phrases/ gets the page that stands in for one the phone does not store", () => {
+test("the page that stands in answers for the phrases of this version, and leaves the rest to the server", () => {
   const { navigateFallbackAllowlist } = pwaOptions.workbox;
   const standsIn = (path: string) => navigateFallbackAllowlist.some((one) => one.test(path));
-  const inside = ["/phrases/how-much", "/phrases/how-much/replies", "/phrases/build/eat"];
-  expect(inside.map(standsIn)).toEqual([true, true, true]);
-  const outside = ["/", "/phrases", "/phrases/", "/topics/shopping", "/api/v1/health", "/plans"];
-  expect(outside.map(standsIn)).toEqual(outside.map(() => false));
+  const known = prerenderedRoutes.filter((route) => route.startsWith("/phrases/"));
+  expect(known.length).toBeGreaterThan(1);
+  for (const suffix of ["", "/", "?list=saved"]) {
+    expect(known.filter((route) => !standsIn(`${route}${suffix}`))).toEqual([]);
+  }
+  const others = ["/", "/phrases", "/phrases/", "/topics/shopping", "/api/v1/health", "/plans"];
+  const addedLater = ["/phrases/added-later", ...known.map((route) => `${route}-too`)];
+  expect([...others, ...addedLater].filter(standsIn)).toEqual([]);
 });
 
 test("the nested index.html workaround keys index.html by route (/ and a/b) under a PLATFORM comment", async () => {

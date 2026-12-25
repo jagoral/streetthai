@@ -37,6 +37,12 @@ test("the phone stores the card data of every pack, and the pages of free phrase
       !existsSync(join(publicDir, "phrases", id, "index.html")),
   );
   assert.deepEqual(wrong, [], "every phrase has a page on the server");
+  const paid = phrases.filter(({ access }) => access === "pass").map(({ id }) => id);
+  assert.deepEqual(
+    paid.filter((id) => precached.has(`phrases/${id}/replies`)),
+    [],
+    "the replies of a Pass phrase have no stored page either",
+  );
   assert.ok(precached.has("phrases/app-shell"), "one page stands in for those left out");
 
   const packs = globSync("*.json", { cwd: join(repoRoot, "src/content/packs") });

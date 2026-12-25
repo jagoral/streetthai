@@ -34,9 +34,6 @@ test("without signal the address of a Pass phrase that was never open shows its 
   await expect(page.locator('[data-slot="tone-stroke"]').first()).toBeVisible();
   await expect(page).toHaveURL(`/phrases/${id}/replies`);
   expect(consoleProblems.filter((problem) => !problem.startsWith(noNetwork))).toEqual([]);
-
-  await openAddress(page, "/phrases/no-such-phrase");
-  await expect(page.getByRole("heading", { name: "This page isn't here" })).toBeVisible();
 });
 
 /** Opens an address as a link from another app does, and not through the router. */

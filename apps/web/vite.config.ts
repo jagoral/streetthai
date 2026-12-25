@@ -55,10 +55,20 @@ export const prerenderedRoutes: readonly string[] = [
  * The pages of Pass phrases, which the phone does not store: they are most of a large library, and their
  * card data, which it does store, is far smaller.
  */
-const pagesLeftOut: ReadonlySet<string> = new Set([
-  ...phrases.filter(({ access }) => access === "pass").map(({ id }) => `phrases/${id}`),
-  ...buildUps.filter(({ access }) => access === "pass").map(({ id }) => `phrases/build/${id}`),
-]);
+const pagesLeftOut: ReadonlySet<string> = new Set(
+  [
+    ...phrases.filter(({ access }) => access === "pass").map(({ id }) => `phrases/${id}`),
+    ...buildUps.filter(({ access }) => access === "pass").map(({ id }) => `phrases/build/${id}`),
+  ].flatMap((route) => [route, `${route}/replies`]),
+);
+
+/**
+ * The addresses `appShell` may stand in for: the phrase pages of this version. An installed app that is
+ * older than a phrase does not know it, so that address goes to the server.
+ */
+const phrasePages = new RegExp(
+  `^(?:${prerenderedRoutes.filter((route) => /^\/phrases\/./.test(route)).join("|")})/?(?:\\?|$)`,
+);
 
 /**
  * Gives the app the mode whose content was checked above. Vite also reads env files, which this config
@@ -109,7 +119,7 @@ export const pwaOptions = {
   workbox: {
     globPatterns: ["**/*.{js,css,html,png,svg,woff2,mp3}"],
     navigateFallback: appShell,
-    navigateFallbackAllowlist: [/^\/phrases\/./],
+    navigateFallbackAllowlist: [phrasePages],
     ignoreURLParametersMatching: [/^utm_/, /^fbclid$/, /^list$/],
     clientsClaim: true,
     skipWaiting: true,
@@ -119,7 +129,7 @@ export const pwaOptions = {
       async (entries) => ({
         manifest: entries
           .map((entry) => ({ ...entry, url: routeOf(entry.url) }))
-          .filter(({ url }) => !pagesLeftOut.has(url.replace(/\/replies$/, ""))),
+          .filter(({ url }) => !pagesLeftOut.has(url)),
         warnings: [],
       }),
     ],
