@@ -29,14 +29,16 @@ import { wordsTitle } from "../words/set-words.ts";
 import { BestLine, useBestLine, type BestLineSource } from "./best-line.tsx";
 import { CultureNotes } from "./culture-notes.tsx";
 import type { StrokeLook } from "./line-strokes.tsx";
-import { startOfTopic } from "./next-phrase.ts";
 import type { Places } from "./places.ts";
+import { topicAct, type TopicAct } from "./topic-act.ts";
 import { TopicPicture } from "./topic-picture.tsx";
 import { TopicSize } from "./topic-size.tsx";
 import { buildUpKey, phrasesOf, seePass } from "./topic-words.ts";
 
 export interface TopicScreenProps {
   topic: TopicSummary;
+  /** All Topics. A finished one leads on into the next. */
+  topics: readonly TopicSummary[];
   /** The Word Sets of the Topic. */
   sets?: readonly WordSetSummary[];
   /** Whether the Topic leads to Listen to prices. */
@@ -66,6 +68,7 @@ export interface TopicScreenProps {
  */
 export function TopicScreen({
   topic,
+  topics,
   sets = [],
   hasPrices = false,
   cardOf,
@@ -82,7 +85,10 @@ export function TopicScreen({
   const gate = phraseGate(topic, access);
   const first = topic.scenes[0]?.phrases[0]?.id;
   const list = phrasesOf(topic.id);
-  const [lastPlayed, setLastPlayed] = useState(memory.lastOpen.get(list) ?? first);
+  const act = topicAct({ topic, topics, gate, access, places });
+  const isFinished = act?.isFinished === true;
+  const [lastPlayed, setLastPlayed] = useState(memory.lastOpen.get(list));
+  const activeId = lastPlayed ?? (isFinished ? undefined : first);
   const playIn = (id: string) => {
     memory.lastOpen.set(list, id);
     setLastPlayed(id);
@@ -109,7 +115,7 @@ export function TopicScreen({
         voice={voice}
         audio={audio}
         motion={motion}
-        active={phrase.id === lastPlayed}
+        active={phrase.id === activeId}
         onPlay={playIn}
         opener={openerIn(list, phrase.id)}
         focusReturn={focusReturn}
@@ -137,7 +143,7 @@ export function TopicScreen({
       footerClassName="pointer-events-none bg-linear-to-b from-transparent to-background to-30% pt-11 pr-[max(24px,env(safe-area-inset-right,0px))] pb-[max(24px,env(safe-area-inset-bottom,0px))] pl-[max(24px,env(safe-area-inset-left,0px))]"
       footer={
         <div className="flex min-h-16 *:pointer-events-auto">
-          <TopicAct topic={topic} gate={gate} places={places} focusReturn={focusReturn} />
+          <TopicButton topic={topic} gate={gate} act={act} focusReturn={focusReturn} />
         </div>
       }
     >
@@ -158,7 +164,7 @@ export function TopicScreen({
               {topic.title}
             </h1>
             <p className="flex flex-wrap items-center gap-x-3.5 pt-1 text-ui-sm text-muted-foreground">
-              <TopicSize topic={topic} gate={gate} />
+              <TopicSize topic={topic} gate={gate} isFinished={isFinished} />
             </p>
           </div>
         </div>
@@ -212,34 +218,38 @@ export function TopicScreen({
             </Section>
           </Fragment>
         ))}
+        {isFinished && (
+          <p data-slot="topic-finished" className="pt-6 text-ui-lead">
+            You have finished this Topic. You can repeat it at any time.
+          </p>
+        )}
       </div>
     </ScreenFrame>
   );
 }
 
-interface TopicActProps extends LockedTopicProps {
+interface TopicButtonProps extends LockedTopicProps {
   gate: PhraseGate;
-  places: Places;
+  act: TopicAct | undefined;
 }
 
-/** The one filled button of a Topic: Start, or the way to the Thailand Pass. */
-function TopicAct({ topic, gate, places, focusReturn }: TopicActProps) {
-  const next = startOfTopic(topic, places)?.phrase;
+/** The one filled button of a Topic: its way on, or the way to the Thailand Pass. */
+function TopicButton({ topic, gate, act, focusReturn }: TopicButtonProps) {
   const opener = useOpener(
     focusReturn,
     openerIn(phrasesOf(topic.id), gate === "locked" ? "pass" : "start"),
   );
-  if (gate === "open" && next !== undefined) {
+  if (act !== undefined) {
     return (
       <Link
         to="/phrases/$id"
-        params={{ id: next.id }}
+        params={{ id: act.phrase.id }}
         viewTransition={carryChange}
         {...opener}
-        aria-label={`Start: ${asTitle(next.meaning)}`}
+        aria-label={act.name}
         className={actClassName}
       >
-        Start
+        {act.text}
       </Link>
     );
   }

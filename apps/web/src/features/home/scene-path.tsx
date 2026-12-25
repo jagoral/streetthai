@@ -9,6 +9,8 @@ export interface ScenePathProps {
   voice: Voice;
   /** The place of the next phrase, where the ball waits. The strokes before it have their colour. */
   next: number;
+  /** Whether every phrase was opened before. Then all strokes keep their colour, and only the ball moves. */
+  isRepeat: boolean;
   /** Lets the ball ride the stroke before the next one when the path appears, and colour it. */
   rides: boolean;
 }
@@ -17,12 +19,12 @@ export interface ScenePathProps {
  * The phrases of a Scene as one path: a stroke for each, in the tone of its first syllable, three in a
  * row and joined by thin links. On a phone held sideways the rows stand beside each other.
  */
-export function ScenePath({ scene, voice, next, rides }: ScenePathProps) {
+export function ScenePath({ scene, voice, next, isRepeat, rides }: ScenePathProps) {
   const tones = scene.phrases.map((phrase) => phrase.tones[voice]);
   const rows = Array.from({ length: Math.ceil(tones.length / perRow) }, (_, row) =>
     tones.slice(row * perRow, (row + 1) * perRow),
   );
-  const path = useRide(tones, next, rides);
+  const path = useRide({ tones, next, isRepeat, rides });
 
   return (
     <div
@@ -49,7 +51,7 @@ export function ScenePath({ scene, voice, next, rides }: ScenePathProps) {
                   >
                     {tone !== undefined && (
                       <>
-                        <PathStroke tone={tone} done={index < next} />
+                        <PathStroke tone={tone} done={isRepeat || index < next} />
                         {index === next && <PathBall tone={tone} slot="path-ball" />}
                         {rides && leavesRow(index, next) && (
                           <PathBall tone={tone} slot="path-ball-leaving" />
@@ -157,20 +159,22 @@ function PathBall({ tone, slot }: PathBallProps) {
   );
 }
 
+interface RidePlan extends Pick<ScenePathProps, "next" | "isRepeat" | "rides"> {
+  tones: readonly Tone[];
+}
+
 /** Plays the ride once, when the path appears. */
-function useRide(tones: readonly Tone[], next: number, rides: boolean) {
+function useRide(wanted: RidePlan) {
   const path = useRef<HTMLDivElement>(null);
-  const plan = useRef({ tones, next, rides });
+  const plan = useRef(wanted);
 
   useLayoutEffect(() => {
-    const { tones: all, next: to, rides: wanted } = plan.current;
+    const { tones: all, next: to, isRepeat, rides } = plan.current;
     const before = all[to - 1];
     const after = all[to];
-    if (!wanted || before === undefined || after === undefined || prefersReducedMotion()) return;
+    if (!rides || before === undefined || after === undefined || prefersReducedMotion()) return;
     const part = (slot: string) => path.current?.querySelector(`[data-slot="${slot}"]`);
-    const stroke = [...(path.current?.querySelectorAll('[data-slot="path-stroke-done"]') ?? [])].at(
-      -1,
-    );
+    const stroke = path.current?.querySelectorAll('[data-slot="path-stroke-done"]')[to - 1];
     const ball = part("path-ball");
     const leaving = part("path-ball-leaving");
     if (stroke === undefined || ball === null || ball === undefined) return;
@@ -201,17 +205,19 @@ function useRide(tones: readonly Tone[], next: number, rides: boolean) {
           }),
         ]
       : [ball.animate([...steps, { offset: 1, transform: "translate(0, 0)" }], ride)];
-    riding.push(
-      stroke.animate(
-        [
-          { offset: 0, clipPath: "inset(-200% 100% -200% -7px)" },
-          { offset: strokeShare, clipPath: "inset(-200% -7px -200% -7px)" },
-          { offset: 1, clipPath: "inset(-200% -7px -200% -7px)" },
-        ],
-        ride,
-      ),
-      stroke.animate({ opacity: [0, 0] }, { duration: ride.delay }),
-    );
+    if (!isRepeat) {
+      riding.push(
+        stroke.animate(
+          [
+            { offset: 0, clipPath: "inset(-200% 100% -200% -7px)" },
+            { offset: strokeShare, clipPath: "inset(-200% -7px -200% -7px)" },
+            { offset: 1, clipPath: "inset(-200% -7px -200% -7px)" },
+          ],
+          ride,
+        ),
+        stroke.animate({ opacity: [0, 0] }, { duration: ride.delay }),
+      );
+    }
     return () => {
       for (const animation of riding) animation.cancel();
     };

@@ -181,6 +181,7 @@ function HomePage() {
           slower={slower}
           voice={voice}
           onVoiceChange={choose}
+          focusReturn={focusReturn}
         />
       }
     />

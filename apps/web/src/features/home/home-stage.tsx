@@ -23,10 +23,11 @@ import { useStageWindow } from "../../stage/stage-window.ts";
 import { StageWords } from "../../stage/stage-words.tsx";
 import { useCardPlayback } from "../phrases/use-card-playback.ts";
 import { usePhraseCards } from "../phrases/use-phrase-cards.ts";
-import { openerIn } from "../../lib/focus-return.ts";
+import { openerIn, type FocusReturn } from "../../lib/focus-return.ts";
 import { SkippedNote } from "../conversation/skipped-note.tsx";
 import { SoundsLink, soundsTitle } from "../sounds/sounds-link.tsx";
 import { TopicPicture } from "../topics/topic-picture.tsx";
+import { FinishedNote } from "./finished-note.tsx";
 import type { HomeContent } from "./home-content.ts";
 import { SceneMark } from "./scene-mark.tsx";
 import { useNextOnHome, type HomeSource } from "./use-next-on-home.ts";
@@ -37,6 +38,7 @@ export interface HomeStageProps extends HomeSource, HomeContent {
   slower: SlowerStore;
   voice: Voice;
   onVoiceChange: (voice: Voice) => void;
+  focusReturn: FocusReturn;
   /** Whether the Learner has just skipped the first conversation. */
   hasSkipped?: boolean;
   motion?: RideMotion | undefined;
@@ -59,6 +61,7 @@ export function HomeStage({
   slower,
   voice,
   onVoiceChange,
+  focusReturn,
   hasSkipped = false,
   motion,
 }: HomeStageProps) {
@@ -142,11 +145,26 @@ export function HomeStage({
         />
       </header>
       {hasSkipped && <SkippedNote />}
+      {next?.isRepeat === true && (
+        <FinishedNote
+          id="home-finished"
+          topics={content.topics}
+          hasPaidAccess={hasPaidAccess}
+          focusReturn={focusReturn}
+          className="pt-3"
+          titleClassName="text-ui-lead-lg font-medium"
+          textClassName="pt-0.5 text-ui-md grand:text-ui-lead"
+        />
+      )}
       {next !== undefined && (
         <>
           <div
             data-settled={settled}
-            className={cn("mt-[7.5vh] mb-5 flex shrink-0 items-center gap-4", hiddenForPlace)}
+            className={cn(
+              "mb-5 flex shrink-0 items-center gap-4",
+              next.isRepeat ? "mt-[4vh]" : "mt-[7.5vh]",
+              hiddenForPlace,
+            )}
           >
             <TopicPicture
               topic={next.topic.id}
@@ -157,7 +175,12 @@ export function HomeStage({
               <p className="flex flex-wrap items-center gap-x-3.5 text-ui-sm grand:text-ui-md">
                 <span className="text-muted-foreground">{next.topic.title}</span>
                 <span>{next.scene.title}</span>
-                <SceneMark scene={next.scene} voice={voice} next={next.index} />
+                <SceneMark
+                  scene={next.scene}
+                  voice={voice}
+                  next={next.index}
+                  isRepeat={next.isRepeat}
+                />
                 <span className="sr-only">{`${next.index + 1} of ${next.scene.phrases.length}`}</span>
                 {line.clip?.source === "preview" && (
                   <span className="ml-auto text-muted-foreground">Preview Audio</span>

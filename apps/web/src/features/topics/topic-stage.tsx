@@ -31,14 +31,16 @@ import { wordsTitle } from "../words/set-words.ts";
 import { BestLine, useBestLine, type BestLineSource } from "./best-line.tsx";
 import { CultureNotes } from "./culture-notes.tsx";
 import type { StrokeLook } from "./line-strokes.tsx";
-import { startOfTopic } from "./next-phrase.ts";
 import type { Places } from "./places.ts";
+import { topicAct } from "./topic-act.ts";
 import { TopicPicture } from "./topic-picture.tsx";
 import { TopicSize } from "./topic-size.tsx";
 import { buildUpKey, phrasesOf, seePass } from "./topic-words.ts";
 
 export interface TopicStageProps {
   topic: TopicSummary;
+  /** All Topics. A finished one leads on into the next. */
+  topics: readonly TopicSummary[];
   /** The Word Sets of the Topic. They stand over its first Scene. */
   sets: readonly WordSetSummary[];
   /** Whether the Topic leads to Listen to prices. */
@@ -65,6 +67,7 @@ export interface TopicStageProps {
  */
 export function TopicStage({
   topic,
+  topics,
   sets,
   hasPrices = false,
   best: card,
@@ -83,12 +86,12 @@ export function TopicStage({
   const gate = phraseGate(topic, access);
   const line = gate === "open" ? card?.lines[voice] : undefined;
   const best = useBestLine({ audio, line, cards, motion });
-  const next = startOfTopic(topic, places)?.phrase;
+  const open = topicAct({ topic, topics, gate, access, places });
   const act =
     gate === "locked"
       ? ({ to: "/plans", search: { topic: topic.id } } as const)
-      : gate === "open" && next !== undefined
-        ? ({ to: "/phrases/$id", params: { id: next.id } } as const)
+      : open !== undefined
+        ? ({ to: "/phrases/$id", params: { id: open.phrase.id } } as const)
         : undefined;
   const passOpener = openerIn(phrasesOf(topic.id), "pass");
   useStageKeys({
@@ -149,15 +152,11 @@ export function TopicStage({
                   ref: (element) => focusReturn.returnFocus(passOpener, element),
                   onClick: () => focusReturn.opened(passOpener),
                 })}
-                aria-label={
-                  gate === "open" && next !== undefined
-                    ? `Start: ${asTitle(next.meaning)}`
-                    : undefined
-                }
+                aria-label={open?.name}
                 aria-keyshortcuts="Enter"
                 className="flex h-16 items-center rounded-full bg-primary px-10 text-ui-lead-lg font-medium text-primary-foreground transition-[scale] duration-120 ease-settle active:scale-98 motion-reduce:active:scale-100"
               >
-                {gate === "locked" ? seePass : "Start"}
+                {open?.text ?? seePass}
               </Link>
               <KeyHint>Enter</KeyHint>
             </>
@@ -171,7 +170,7 @@ export function TopicStage({
           <TopicPicture topic={topic.id} drawing="large" className="size-[160px] rounded-[32px]" />
           <div className="min-w-[min(100%,15rem)] flex-1">
             <p className="flex flex-wrap items-center gap-x-3.5 text-ui-sm text-muted-foreground grand:text-ui-md">
-              <TopicSize topic={topic} gate={gate} />
+              <TopicSize topic={topic} gate={gate} isFinished={open?.isFinished === true} />
             </p>
             <h2 className="pt-1 text-ui-xl font-medium text-balance grand:text-ui-xl-wide">
               {topic.title}

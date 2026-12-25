@@ -70,6 +70,7 @@ function TopicOnPhone() {
     <TopicScreen
       key={topic.id}
       topic={topic}
+      topics={content.topics}
       sets={content.wordSets.filter(({ topicId }) => topicId === topic.id)}
       hasPrices={topic.id === pricesTopic && content.priceCount > 0}
       cardOf={(id) => cards.find((card) => card.id === id) ?? loaded.cardOf(id)}
