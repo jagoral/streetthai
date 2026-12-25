@@ -23,6 +23,7 @@ import {
   retryMissed,
   skipAnswer,
   startRun,
+  wasJustMissed,
   type AnswerRun,
 } from "./answer-run.ts";
 import { answersTitle } from "./answers-words.ts";
@@ -91,7 +92,9 @@ function Drill({
     return onStage ? inVoice(asked, stageVoice) : asked;
   }
 
+  /** Keeps it at once, because the end asks which answers were just missed. */
   function goOn(next: AnswerRun) {
+    keepRun(memory, next);
     setPlaysNext(true);
     setRun(next);
   }
@@ -105,7 +108,10 @@ function Drill({
     if (question === undefined) return;
     if (!run.lastPicks.has(question.id)) {
       keepAsked(memory, question);
-      missed.record(question.id, question.meaning, meaning === question.meaning);
+      const isRight = meaning === question.meaning;
+      if (!isRight || !wasJustMissed(memory, question.id)) {
+        missed.record(question.id, question.meaning, isRight);
+      }
     }
     setRun(pickMeaning(run, meaning));
   }
@@ -163,7 +169,15 @@ function Drill({
     );
   }
   if (questions.length === 0) return <Waiting exit={exit} onStage={onStage} text={nothingToAsk} />;
-  const end = { run, audio, exit, onRetry: retry, onAgain: startAgain, motion };
+  const hasMore = newRun(voice).questions.length > 0;
+  const end = {
+    run,
+    audio,
+    exit,
+    onRetry: retry,
+    onAgain: hasMore ? startAgain : undefined,
+    motion,
+  };
   return onStage ? (
     <AnswerEndStage {...end} onClose={() => leave("key")} />
   ) : (

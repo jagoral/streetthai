@@ -10,7 +10,7 @@ import {
   quietLook,
 } from "../price-drill/price-question-screen.tsx";
 import type { PricesExit } from "../price-drill/prices-search.ts";
-import { countsOf, lineOf, missedAnswers, type AnswerRun } from "./answer-run.ts";
+import { answersToHear, countsOf, lineOf, missedAnswers, type AnswerRun } from "./answer-run.ts";
 import { comeBackNote, endTitle, moreAnswers } from "./answers-words.ts";
 import { keepOnDoubleTap, MissedAnswers, RunBars, unlessDoubleTap } from "./missed-answers.tsx";
 
@@ -20,8 +20,8 @@ export interface AnswerEndProps {
   exit: PricesExit;
   /** Asks the missed answers again. */
   onRetry: () => void;
-  /** Starts a new run. */
-  onAgain: () => void;
+  /** Starts a run with other answers. Without one it is not offered. */
+  onAgain: (() => void) | undefined;
   motion?: RideMotion | undefined;
 }
 
@@ -34,6 +34,7 @@ export function AnswerEndScreen({ run, audio, exit, onRetry, onAgain, motion }: 
   const title = useRef<HTMLHeadingElement>(null);
   const missed = missedAnswers(run);
   const isUnderstood = missed.length === 0;
+  const answers = answersToHear(run);
   const counts = countsOf(run);
   const note = comeBackNote(counts);
 
@@ -54,7 +55,9 @@ export function AnswerEndScreen({ run, audio, exit, onRetry, onAgain, motion }: 
             <ExitLink exit={exit} onClick={keepOnDoubleTap} className={pillLook}>
               Done
             </ExitLink>
-            <QuietButton onClick={unlessDoubleTap(onAgain)}>{moreAnswers}</QuietButton>
+            {onAgain !== undefined && (
+              <QuietButton onClick={unlessDoubleTap(onAgain)}>{moreAnswers}</QuietButton>
+            )}
           </>
         ) : (
           <>
@@ -72,13 +75,12 @@ export function AnswerEndScreen({ run, audio, exit, onRetry, onAgain, motion }: 
         </h1>
         {note !== undefined && <p className="pt-1 text-ui-md text-muted-foreground">{note}</p>}
         <p className="min-h-5 pt-1 text-ui-sm text-muted-foreground">
-          {missed.some(({ question }) => lineOf(question).clip?.source === "preview") &&
-            "Preview Audio"}
+          {answers.some((answer) => lineOf(answer).clip?.source === "preview") && "Preview Audio"}
         </p>
         <RunBars run={run} className="mt-6 h-2 gap-2" />
-        {!isUnderstood && (
+        {answers.length > 0 && (
           <div className="flex flex-1 flex-col justify-center py-6">
-            <MissedAnswers labelledBy={titleId} missed={missed} audio={audio} motion={motion} />
+            <MissedAnswers labelledBy={titleId} answers={answers} audio={audio} motion={motion} />
           </div>
         )}
       </div>

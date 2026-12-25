@@ -225,7 +225,7 @@ test("the end names the missed answers and asks them again", async () => {
     .toBeVisible();
   await answer(mounted);
   await next().click();
-  await expect.element(heading("You understood five at the first try")).toHaveFocus();
+  await expect.element(heading("You got all six, one after another try")).toHaveFocus();
 });
 
 test("Enter tries again and then leaves, but not right after the last Next", async () => {
@@ -246,7 +246,7 @@ test("Enter tries again and then leaves, but not right after the last Next", asy
   await expect.element(page.getByText("1 of 1")).toBeVisible();
   await answer(mounted);
   await userEvent.keyboard("{Enter}");
-  await expect.element(heading("You understood one at the first try")).toHaveFocus();
+  await expect.element(heading("You got all two, one after another try")).toHaveFocus();
   motion.advance();
   motion.advance(500);
   await userEvent.keyboard("{Enter}");

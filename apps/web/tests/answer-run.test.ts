@@ -2,6 +2,8 @@ import type { VendorLine } from "@streetthai/content";
 import { expect, test } from "vitest";
 import type { AnswerQuestion, Random } from "../src/features/answer-drill/answer-questions.ts";
 import {
+  answersToHear,
+  countsOf,
   heardBefore,
   inVoice,
   keepAsked,
@@ -14,6 +16,8 @@ import {
   retryMissed,
   skipAnswer,
   startRun,
+  stateOf,
+  wasJustMissed,
   type AnswerRun,
 } from "../src/features/answer-drill/answer-run.ts";
 import { createStageMemory } from "../src/stage/stage-memory.ts";
@@ -38,16 +42,46 @@ test("a pick stays, and Next opens the answer after it", () => {
 test("the end names the missed answers, and asks only them again, in the other voice", () => {
   const end = played(startRun(questions), ["right a", "wrong", "wrong"]);
   expect(openAnswer(end)).toBeUndefined();
-  expect(missedAnswers(end).map((missed) => [missed.index, missed.question.id])).toEqual([
-    [1, "b"],
-    [2, "c"],
-  ]);
+  expect(missedAnswers(end).map(({ id }) => id)).toEqual(["b", "c"]);
   const again = retryMissed(end, reversing());
   expect(again.round.ids).toEqual(["b", "c"]);
   expect(again.questions.map(({ voice }) => voice)).toEqual(["female", "female", "male"]);
   expect(openAnswer(again)?.choices).toEqual(["right b", "wrong"]);
   const second = played(again, ["right b", "wrong"]);
-  expect(missedAnswers(second).map((missed) => missed.question.id)).toEqual(["c"]);
+  expect(missedAnswers(second).map(({ id }) => id)).toEqual(["c"]);
+});
+
+test("after another try the end lists the same answers, and says which were right only then", () => {
+  const end = played(startRun(questions), ["right a", "wrong", "wrong"]);
+  expect(countsOf(end)).toEqual({ total: 3, missed: 2, comeBack: 2 });
+  const again = played(retryMissed(end, reversing()), ["right b", "wrong"]);
+  expect(answersToHear(again).map(({ id }) => id)).toEqual(["c"]);
+  expect(again.questions.map((one) => stateOf(again, one))).toEqual([
+    "understood",
+    "later",
+    "missed",
+  ]);
+  const last = played(retryMissed(again, reversing()), ["right c"]);
+  expect(countsOf(last)).toEqual({ total: 3, missed: 0, comeBack: 2 });
+  expect(answersToHear(last).map(({ id }) => id)).toEqual(["b", "c"]);
+});
+
+test("an answer missed in the run before is held back for one run", () => {
+  const memory = createStageMemory();
+  const missed = new Map([["b", "right b"]]);
+  const heldBack = () => heardBefore(memory, missed).get("b")?.isHeld;
+  expect(heldBack()).toBe(false);
+  const end = played(startRun(questions), ["right a", "wrong", "right c"]);
+  keepRun(memory, end);
+  expect([wasJustMissed(memory, "b"), wasJustMissed(memory, "a"), heldBack()]).toEqual([
+    true,
+    false,
+    true,
+  ]);
+  keepRun(memory, startRun(questions));
+  expect(heldBack()).toBe(true);
+  keepRun(memory, played(startRun(questions), ["right a", "right b", "right c"]));
+  expect(heldBack()).toBe(false);
 });
 
 test("a skipped answer leaves the run, unless it was missed before", () => {
@@ -57,7 +91,7 @@ test("a skipped answer leaves the run, unless it was missed before", () => {
     played(startRun(questions), ["wrong", "right b", "right c"]),
     reversing(),
   );
-  expect(missedAnswers(skipAnswer(again)).map((missed) => missed.question.id)).toEqual(["a"]);
+  expect(missedAnswers(skipAnswer(again)).map(({ id }) => id)).toEqual(["a"]);
 });
 
 test("an unfinished run is kept for the visit, a finished one is not", () => {
@@ -75,7 +109,7 @@ test("what was asked is remembered for the visit, the oldest first, with the mis
   keepAsked(memory, question("a", "other a"));
   expect([...heardBefore(memory, new Map([["c", "missed c"]]))]).toEqual([
     ["b", { meaning: "right b", isMissed: false }],
-    ["c", { meaning: "missed c", isMissed: true }],
+    ["c", { meaning: "missed c", isMissed: true, isHeld: false }],
     ["a", { meaning: "other a", isMissed: false }],
   ]);
   expect([...heardBefore(createStageMemory(), new Map())]).toEqual([]);

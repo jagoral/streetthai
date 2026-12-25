@@ -3,13 +3,13 @@ import { comeBackNote, endTitle } from "../src/features/answer-drill/answers-wor
 
 test.each([
   [0, 0, "You understood all six", undefined],
-  [2, 2, "Two to hear again", "The two you missed come back next time."],
-  [0, 1, "You understood five at the first try", "The one you missed comes back next time."],
-  [0, 5, "You understood one at the first try", "The five you missed come back next time."],
-  [1, 3, "One to hear again", "The three you missed come back next time."],
-  [0, 6, "You heard all six again", "They come back next time."],
+  [2, 2, "Two to hear again", undefined],
+  [1, 3, "One to hear again", undefined],
+  [0, 1, "You got all six, one after another try", "That one comes back later, to check."],
+  [0, 5, "You got all six, five after another try", "The five come back later, to check."],
+  [0, 6, "You got all six after another try", "They come back later, to check."],
 ])(
-  "with %i missed now and %i at the first try the end is honest",
+  "with %i missed now and %i missed at the first try the end is honest",
   (missed, comeBack, title, note) => {
     const counts = { total: 6, missed, comeBack };
     expect(endTitle(counts)).toBe(title);

@@ -34,13 +34,6 @@ export interface AnswerRound {
   readonly pick?: string | undefined;
 }
 
-export interface MissedAnswer {
-  /** Its place in the whole run. */
-  readonly index: number;
-  readonly question: AskedAnswer;
-  readonly picked: string;
-}
-
 /** Starts a run in which the voices take turns, a woman first. */
 export function startRun(questions: readonly AnswerQuestion[]): AnswerRun {
   return {
@@ -92,7 +85,7 @@ export function skipAnswer({ questions, round, ...run }: AnswerRun): AnswerRun {
 
 /** Asks only the missed answers again, each in the other voice and with its choices in another order. */
 export function retryMissed(run: AnswerRun, random: Random): AnswerRun {
-  const ids = missedAnswers(run).map(({ question }) => question.id);
+  const ids = missedAnswers(run).map(({ id }) => id);
   return {
     ...run,
     questions: run.questions.map((question) =>
@@ -114,11 +107,23 @@ export function inVoice(run: AnswerRun, voice: Voice): AnswerRun {
 }
 
 /** The answers of the whole run that were not understood yet. */
-export function missedAnswers({ questions, lastPicks }: AnswerRun): readonly MissedAnswer[] {
-  return questions.flatMap((question, index) => {
-    const picked = lastPicks.get(question.id);
-    return picked === undefined || picked === question.meaning ? [] : [{ index, question, picked }];
+export function missedAnswers({ questions, lastPicks }: AnswerRun): readonly AskedAnswer[] {
+  return questions.filter(({ id, meaning }) => {
+    const picked = lastPicks.get(id);
+    return picked !== undefined && picked !== meaning;
   });
+}
+
+/** What the end lists: the missed answers, or once they are all right, those that needed another try. */
+export function answersToHear(run: AnswerRun): readonly AskedAnswer[] {
+  const missed = missedAnswers(run);
+  return missed.length > 0 ? missed : run.questions.filter(({ id }) => run.comeBack.has(id));
+}
+
+/** How far an answer got: understood at the first try, right after another one, or still missed. */
+export function stateOf({ lastPicks, comeBack }: AnswerRun, { id, meaning }: AskedAnswer) {
+  if (!comeBack.has(id)) return "understood";
+  return lastPicks.get(id) === meaning ? "later" : "missed";
 }
 
 /** The numbers that the end tells. */
@@ -136,7 +141,9 @@ export function heardBefore(memory: StageMemory, missed: Missed): ReadonlyMap<st
   for (const [id, meaning] of askedBefore.get(memory) ?? []) {
     all.set(id, { meaning, isMissed: false });
   }
-  for (const [id, meaning] of missed) all.set(id, { meaning, isMissed: true });
+  for (const [id, meaning] of missed) {
+    all.set(id, { meaning, isMissed: true, isHeld: wasJustMissed(memory, id) });
+  }
   return all;
 }
 
@@ -148,10 +155,22 @@ export function keepAsked(memory: StageMemory, { id, meaning }: AnswerQuestion):
   askedBefore.set(memory, next);
 }
 
-/** Keeps an unfinished run for this visit. A finished one is forgotten, so the next starts at 1. */
+/**
+ * Keeps an unfinished run for this visit. A finished one is forgotten, so the next starts at 1, but for the
+ * answers it missed at the first try.
+ */
 export function keepRun(memory: StageMemory, run: AnswerRun): void {
-  if (openAnswer(run) === undefined) keptRuns.delete(memory);
-  else keptRuns.set(memory, run);
+  if (openAnswer(run) !== undefined) {
+    keptRuns.set(memory, run);
+    return;
+  }
+  keptRuns.delete(memory);
+  justMissed.set(memory, run.comeBack);
+}
+
+/** Whether the run that ended last missed this answer. Picking it right now would only show a good memory. */
+export function wasJustMissed(memory: StageMemory, id: string): boolean {
+  return justMissed.get(memory)?.has(id) === true;
 }
 
 export function keptRun(memory: StageMemory): AnswerRun | undefined {
@@ -161,3 +180,4 @@ export function keptRun(memory: StageMemory): AnswerRun | undefined {
 const otherVoice = { female: "male", male: "female" } as const satisfies Record<Voice, Voice>;
 const askedBefore = new WeakMap<StageMemory, ReadonlyMap<string, string>>();
 const keptRuns = new WeakMap<StageMemory, AnswerRun>();
+const justMissed = new WeakMap<StageMemory, ReadonlySet<string>>();

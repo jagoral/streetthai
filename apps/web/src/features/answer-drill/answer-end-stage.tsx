@@ -5,7 +5,7 @@ import { useStageKeys } from "../../stage/stage-keys.ts";
 import { afterTime } from "../price-drill/after-time.ts";
 import { ExitLink } from "../price-drill/exit-link.tsx";
 import type { AnswerEndProps } from "./answer-end-screen.tsx";
-import { countsOf, lineOf, missedAnswers } from "./answer-run.ts";
+import { answersToHear, countsOf, lineOf, missedAnswers } from "./answer-run.ts";
 import { comeBackNote, endTitle, moreAnswers } from "./answers-words.ts";
 import { keepOnDoubleTap, MissedAnswers, RunBars, unlessDoubleTap } from "./missed-answers.tsx";
 
@@ -31,6 +31,7 @@ export function AnswerEndStage({
   const title = useRef<HTMLHeadingElement>(null);
   const missed = missedAnswers(run);
   const isUnderstood = missed.length === 0;
+  const answers = answersToHear(run);
   const counts = countsOf(run);
   const note = comeBackNote(counts);
 
@@ -61,15 +62,15 @@ export function AnswerEndStage({
           <p className="pt-2 text-ui-lead text-muted-foreground grand:text-ui-lead-lg">{note}</p>
         )}
         <RunBars run={run} className="mt-8 h-5 gap-4 grand:h-6" />
-        {!isUnderstood && (
+        {answers.length > 0 && (
           <div className="flex flex-1 shrink-0 flex-col justify-center py-8">
             <p className="min-h-5 pb-3 text-ui-sm text-muted-foreground grand:text-ui-md">
-              {missed.some(({ question }) => lineOf(question).clip?.source === "preview") &&
+              {answers.some((answer) => lineOf(answer).clip?.source === "preview") &&
                 "Preview Audio"}
             </p>
             <MissedAnswers
               labelledBy={titleId}
-              missed={missed}
+              answers={answers}
               audio={audio}
               onStage
               motion={motion}
@@ -98,7 +99,7 @@ export function AnswerEndStage({
           </button>
         )}
         {done}
-        {isUnderstood && (
+        {isUnderstood && onAgain !== undefined && (
           <button
             type="button"
             data-practice=""

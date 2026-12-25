@@ -39,10 +39,13 @@ export interface HeardAnswer {
   readonly meaning: string;
   /** Whether the Learner picked another meaning. */
   readonly isMissed: boolean;
+  /** Whether it was missed in the run before, so the Learner still knows its meaning from the screen. */
+  readonly isHeld?: boolean;
 }
 
 /**
- * The questions of one run. A missed answer of an earlier run comes back first. After it come phrases with
+ * The questions of one run. A missed answer of an earlier run comes back first, but not in the run right
+ * after it. After it come phrases with
  * two clearly different answers, because both of them fit the phrase and only the ear can tell which one it
  * was. `starters`, in the
  * order of the library, fill a run that the phrases the Learner met cannot fill. When none of them is
@@ -54,7 +57,10 @@ export function answerQuestions(
   random: Random,
 ): AnswerQuestion[] {
   const metIds = new Set(met.map(({ id }) => id));
-  const isMissed = ({ id }: AskedPhrase) => heard.get(id)?.isMissed === true;
+  const isMissed = ({ id }: AskedPhrase) => {
+    const last = heard.get(id);
+    return last?.isMissed === true && last.isHeld !== true;
+  };
   const isNew = ({ id }: AskedPhrase) => !heard.has(id);
   const isEnough = met.filter(hasTwoAnswers).length >= runLength;
   const rest = starters.filter((it) => !metIds.has(it.id) && (!isEnough || isMissed(it)));
@@ -159,9 +165,10 @@ function questionFor({
   const open = answers.filter(({ meaning }) => !asked.has(meaning));
   const isLast = ({ meaning }: Answer) => meaning === last?.meaning;
   const answer =
-    last?.isMissed === true
+    last?.isMissed === true && last.isHeld !== true
       ? (open.find(isLast) ?? open[0])
-      : (open.find((one) => !isLast(one)) ?? (mayRepeat ? open[0] : undefined));
+      : (open.find((one) => !isLast(one)) ??
+        (mayRepeat && last?.isHeld !== true ? open[0] : undefined));
   if (answer === undefined) return undefined;
   const others = shuffled(
     pool.filter(({ phraseId }) => phraseId !== phrase.id),

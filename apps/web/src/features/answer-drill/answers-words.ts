@@ -51,23 +51,22 @@ export interface RunCounts {
 }
 
 /**
- * The title of the end. An answer that was understood only after its meaning stood on the screen does not
- * count as understood.
+ * The title of the end. It says "understood" only for the first try, because after it the meaning of the
+ * answer stood on the screen.
  */
 export function endTitle({ total, missed, comeBack }: RunCounts): string {
   if (missed > 0) return `${asTitle(inWords(missed))} to hear again`;
   if (comeBack === 0) return `You understood all ${inWords(total)}`;
-  if (comeBack === total) return `You heard all ${inWords(total)} again`;
-  return `You understood ${inWords(total - comeBack)} at the first try`;
+  const after = comeBack === total ? "" : `, ${inWords(comeBack)}`;
+  return `You got all ${inWords(total)}${after} after another try`;
 }
 
-/** What happens to the answers that were missed at the first try, or `undefined` when there are none. */
-export function comeBackNote({ total, comeBack }: RunCounts): string | undefined {
-  if (comeBack === 0) return undefined;
-  if (comeBack === total) return "They come back next time.";
-  return comeBack === 1
-    ? "The one you missed comes back next time."
-    : `The ${inWords(comeBack)} you missed come back next time.`;
+/** What happens to the answers that needed another try, or `undefined` when there are none or some are missed. */
+export function comeBackNote({ total, missed, comeBack }: RunCounts): string | undefined {
+  if (comeBack === 0 || missed > 0) return undefined;
+  if (comeBack === 1) return "That one comes back later, to check.";
+  const which = comeBack === total ? "They" : `The ${inWords(comeBack)}`;
+  return `${which} come back later, to check.`;
 }
 
 /** Starts another run. The questions are not the same. */
