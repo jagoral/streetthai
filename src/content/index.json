@@ -2900,7 +2900,7 @@
     "id": "fruit",
     "automatedChecksPassed": true,
     "spotCheck": null,
-    "isWhole": false,
+    "isWhole": true,
     "topic": {
       "title": "Fruit",
       "access": "pass",
@@ -2921,6 +2921,7 @@
             "kilo-of-mangoes",
             "ripe-for-today",
             "cut-it-for-me",
+            "cut-it-up",
             "watermelon-shake"
           ]
         }
@@ -3059,6 +3060,16 @@
         "id": "cut-it-for-me",
         "status": "generated",
         "meaning": "Please peel it for me.",
+        "tones": {
+          "male": "low",
+          "female": "low"
+        },
+        "replies": 2
+      },
+      {
+        "id": "cut-it-up",
+        "status": "generated",
+        "meaning": "Please cut it up for me.",
         "tones": {
           "male": "low",
           "female": "low"

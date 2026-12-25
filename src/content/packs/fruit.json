@@ -2,7 +2,7 @@
   "id": "fruit",
   "automatedChecksPassed": true,
   "spotCheck": null,
-  "isWhole": false,
+  "isWhole": true,
   "topic": {
     "title": "Fruit",
     "access": "pass",
@@ -23,6 +23,7 @@
           "kilo-of-mangoes",
           "ripe-for-today",
           "cut-it-for-me",
+          "cut-it-up",
           "watermelon-shake"
         ]
       }
@@ -2451,6 +2452,278 @@
                   "starts": [0.12, 0.62, 0.94, 1.32],
                   "ends": [0.6, 0.94, 1.32, 1.62],
                   "length": 1.83
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "cut-it-up",
+      "status": "generated",
+      "meaning": "Please cut it up for me.",
+      "tip": "Say it after you have chosen the fruit. To have it peeled and cut, say bpɔ̀ɔk lɛ́ɛo hàn hâi nɔ̀i.",
+      "lines": {
+        "male": {
+          "thai": "หั่นให้หน่อยครับ",
+          "particle": "kráp",
+          "syllables": [
+            {
+              "soundSpelling": "hàn",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "hâi",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "nɔ̀i",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kráp",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["cut up", "for me", "a little"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/fruit/cut-it-up-male-47d4be113cd9.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.26, 0.64, 0.82, 1.12],
+              "ends": [0.64, 0.82, 1.12, 1.46],
+              "length": 1.7
+            }
+          }
+        },
+        "female": {
+          "thai": "หั่นให้หน่อยค่ะ",
+          "particle": "kâ",
+          "syllables": [
+            {
+              "soundSpelling": "hàn",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "hâi",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "nɔ̀i",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kâ",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["cut up", "for me", "a little"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/fruit/cut-it-up-female-7d19c8f45ed4.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.2, 0.58, 0.78, 1.14],
+              "ends": [0.58, 0.78, 1.14, 1.42],
+              "length": 1.62
+            }
+          }
+        }
+      },
+      "replyVariants": [
+        {
+          "meaning": "Sure, one moment.",
+          "lines": {
+            "male": {
+              "thai": "ได้เลย รอแป๊บนะครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "dâai",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ləəi",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "rɔɔ",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "bpɛ́p",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ná",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/thin-slice/pay-together-reply-2-male-97c697d4c6b2.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.24, 0.5, 1.54, 1.72, 1.92, 2.04],
+                  "ends": [0.5, 0.88, 1.72, 1.92, 2.04, 2.26],
+                  "length": 2.4
+                }
+              }
+            },
+            "female": {
+              "thai": "ได้เลย รอแป๊บนะคะ",
+              "particle": "ká",
+              "syllables": [
+                {
+                  "soundSpelling": "dâai",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ləəi",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "rɔɔ",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "bpɛ́p",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ná",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ká",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/thin-slice/pay-together-reply-2-female-354dd1c6dc43.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.14, 0.44, 1.54, 1.72, 1.96, 2.12],
+                  "ends": [0.44, 0.92, 1.68, 1.96, 2.12, 2.36],
+                  "length": 2.56
+                }
+              }
+            }
+          }
+        },
+        {
+          "meaning": "Big pieces or small ones?",
+          "lines": {
+            "male": {
+              "thai": "ชิ้นใหญ่หรือชิ้นเล็กครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "chín",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "yài",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "rʉ̌ʉ",
+                  "tone": "rising",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "chín",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "lék",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/fruit/cut-it-up-reply-2-male-e665d6cb27b7.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.24, 0.6, 1.12, 1.42, 1.6, 1.9],
+                  "ends": [0.6, 1.02, 1.42, 1.6, 1.88, 2.16],
+                  "length": 2.25
+                }
+              }
+            },
+            "female": {
+              "thai": "ชิ้นใหญ่หรือชิ้นเล็กคะ",
+              "particle": "ká",
+              "syllables": [
+                {
+                  "soundSpelling": "chín",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "yài",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "rʉ̌ʉ",
+                  "tone": "rising",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "chín",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "lék",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ká",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/fruit/cut-it-up-reply-2-female-25553ad2152b.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.24, 0.56, 1.18, 1.52, 1.7, 2.02],
+                  "ends": [0.56, 1.08, 1.52, 1.7, 2.02, 2.26],
+                  "length": 2.46
                 }
               }
             }
