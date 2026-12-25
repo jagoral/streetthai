@@ -2,7 +2,7 @@ import { OpensSounds, soundsTitle, useSoundsOpener } from "../sounds/sounds-link
 import { openerIn } from "../../lib/focus-return.ts";
 import { Chevron } from "../../components/chevron.tsx";
 import type { PhraseCard } from "@streetthai/content";
-import { useLayoutEffect, useMemo, useRef, useState } from "react";
+import { useLayoutEffect, useRef, useState } from "react";
 import type { AudioPlayer } from "../../audio/audio-player.ts";
 import { useSlower, type SlowerStore } from "../../audio/slower-store.ts";
 import { useClipPlayback, type ClipPlayback } from "../../audio/use-clip-playback.ts";
@@ -31,7 +31,7 @@ import type { PhraseSave } from "../saved/use-saved.tsx";
 import type { PhraseVoices } from "./phrase-voices.tsx";
 import { LineCard, cardWordSize, previewNote, stageLines, useTrade } from "./stage-cards.tsx";
 import { VoiceSwitch } from "./voice-switch.tsx";
-import { meantWords } from "./word-meanings.ts";
+import { meantWords, useWordMeanings } from "./word-meanings.ts";
 
 export interface PhraseStageProps {
   card: PhraseCard;
@@ -58,9 +58,10 @@ export interface StagePlayback {
 
 /**
  * An open phrase on a desktop: the learner's line large, and what they may say as two cards. A card, or
- * its number key, trades places with the large line and plays. A reaction has no replies: its Cue stands
- * in their place, and says when to say it. The words, the cards and Play keep their
- * places from phrase to phrase. Key it by the phrase.
+ * its number key, trades places with the large line and plays. Word by word explains the large line, and
+ * is not there while that line has no Word Meanings; Play, or the card without a clip to play, then
+ * takes the focus it had. A reaction has no replies: its Cue stands in their place, and says when to
+ * say it. The words, the cards and Play keep their places from phrase to phrase. Key it by the phrase.
  */
 export function PhraseStage({
   card,
@@ -91,14 +92,12 @@ export function PhraseStage({
   const ride = useBallRide({ playback, line: large.line, motion });
   const stage = useRef<HTMLDivElement>(null);
   const foot = useRef<HTMLDivElement>(null);
+  const wordSwitch = useRef<HTMLButtonElement>(null);
   const trade = useTrade(stage);
   const [showsMeanings, setShowsMeanings] = useState(memory.wordByWord);
   const glideWords = useGlide(stage, '[data-slot="stage-syllable"]');
-  const meanings = useMemo(
-    () => meantWords(card.lines[chosen.voice]).map(({ meaning }) => meaning),
-    [card, chosen.voice],
-  );
-  const hasMeanings = meanings.length > 0;
+  const meanings = useWordMeanings(large.line);
+  const hasMeanings = meanings !== undefined;
   const { playing, toggle } = { playing: playback.status === "playing", toggle: playback.toggle };
 
   useLayoutEffect(() => onPlayback?.({ playing, toggle }), [onPlayback, playing, toggle]);
@@ -106,6 +105,14 @@ export function PhraseStage({
   function choose(index: number) {
     const picked = cards[index];
     if (picked === undefined) return;
+    const losesSwitch = meantWords(picked.line).length === 0;
+    if (losesSwitch && wordSwitch.current === document.activeElement) {
+      const hasPlay = url !== undefined && picked.line.clip !== undefined;
+      const next = hasPlay
+        ? foot.current?.querySelector("button")
+        : stage.current?.querySelectorAll<HTMLElement>('[data-trade="card"]')[index];
+      next?.focus({ preventScroll: true });
+    }
     setIsTipOpen(false);
     trade(index);
     setReply(picked.reply);
@@ -143,6 +150,7 @@ export function PhraseStage({
         <>
           {hasMeanings && (
             <Toggle
+              ref={wordSwitch}
               data-option=""
               aria-keyshortcuts="w"
               title="W"
@@ -272,7 +280,7 @@ export function PhraseStage({
             thai={large.line.thai}
             {...largestWords(window)}
             firstRow={firstRow}
-            meanings={showsMeanings && hasMeanings && reply === undefined ? meanings : undefined}
+            meanings={showsMeanings ? meanings : undefined}
             ride={url === undefined ? undefined : ride}
           />
         </div>
