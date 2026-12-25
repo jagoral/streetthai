@@ -41,6 +41,7 @@ export function Answers({
       onClickCapture={(event) => {
         if (!isOpen) event.stopPropagation();
       }}
+      data-glide={asksCountry ? "answers-country" : "answers-work"}
       data-enters=""
       className={cn("relative z-2 shrink-0", isWide ? "pb-4" : asksCountry ? "pb-5" : "pb-1.5")}
     >

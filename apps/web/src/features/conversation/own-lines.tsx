@@ -22,6 +22,10 @@ export interface OwnLinesProps {
   onDone: () => void;
 }
 
+/** The ground of what stays at the bottom of a phone. What scrolls under it fades out first. */
+export const footerClassName =
+  "bg-background before:pointer-events-none before:absolute before:inset-x-0 before:bottom-full before:h-5 before:bg-linear-to-t before:from-background before:to-transparent";
+
 /** What the Learner can now say about themselves. A tap on a line plays it. */
 export function OwnLines({
   isAfterTalk,
@@ -69,7 +73,7 @@ export function OwnLines({
         "relative z-3 flex flex-col gap-1",
         isWide
           ? "pt-8"
-          : "-mx-5 mt-auto bg-background px-5 min-[360px]:-mx-6 min-[360px]:px-6 pt-2 pb-1 before:pointer-events-none before:absolute before:inset-x-0 before:bottom-full before:h-5 before:bg-linear-to-t before:from-background before:to-transparent",
+          : cn("-mx-5 mt-auto px-5 min-[360px]:-mx-6 min-[360px]:px-6 pt-2 pb-1", footerClassName),
         hasFixedButtons && "sticky bottom-0",
       )}
     >

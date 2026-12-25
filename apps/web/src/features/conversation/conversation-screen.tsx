@@ -45,7 +45,7 @@ import {
 import { noChoices, type Choices } from "./conversation-steps.ts";
 import { fitConversationLine } from "./line-fit.ts";
 import { NameButtons, NameField } from "./name-field.tsx";
-import { OwnLines } from "./own-lines.tsx";
+import { footerClassName, OwnLines } from "./own-lines.tsx";
 import { SmallLine } from "./small-line.tsx";
 import { SmallPlayer } from "./small-player.tsx";
 import { useConversationFocus } from "./use-conversation-focus.ts";
@@ -428,8 +428,9 @@ export function ConversationScreen({
                 data-slot="conversation-player"
                 data-guarded={talk.isGuarded}
                 className={cn(
-                  "relative z-2 grid min-h-30 shrink-0 items-center",
-                  isWide && "justify-center",
+                  "relative grid min-h-30 shrink-0 items-center",
+                  isWide ? "z-2 justify-center" : cn("z-3", footerClassName),
+                  look.hasFixedButtons && "sticky bottom-0",
                 )}
                 style={isWide ? undefined : { marginInline: -look.pad }}
               >

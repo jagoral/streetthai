@@ -1,6 +1,7 @@
 import { beforeEach, describe, expect, test } from "vitest";
 import { page, userEvent } from "vitest/browser";
 import { ClipPlaybackError } from "../src/audio/audio-player.ts";
+import type { LandingMotion } from "../src/features/landing/landing-motion.ts";
 import { useRidePage } from "./ball-ride-harness.tsx";
 import { act, glide, key, press } from "./build-up-harness.tsx";
 import { ball, largeWords, openConversation, title, voice } from "./conversation-harness.tsx";
@@ -357,6 +358,18 @@ describe("the name", () => {
 });
 
 describe("the questions", () => {
+  test("a double tap on the arrow skips no line", async () => {
+    const { motion } = await openConversation({ part: "learn", key: "hello" });
+    await press("Next, without playing");
+    const line = title();
+    await glide(motion, 280);
+    await press("Next, without playing");
+    expect(title()).toBe(line);
+    await glide(motion, 200);
+    await press("Next, without playing");
+    expect(title()).not.toBe(line);
+  });
+
   test("a double tap on Next does not answer for the Learner", async () => {
     const { motion } = await openConversation({ part: "learn", key: "name" });
     await press("Next, without playing");
@@ -366,6 +379,28 @@ describe("the questions", () => {
     await glide(motion, 60);
     await pressText("India");
     expect(title()).toBe("I’m from India.");
+  });
+
+  test("the answers stay in sight when Bee stops speaking", async () => {
+    const faded: Element[] = [];
+    const wordMotion: LandingMotion = {
+      reduced: () => false,
+      animate(element, keyframes, options) {
+        if (keyframes[0]?.["opacity"] === 0) faded.push(element);
+        return element.animate(keyframes, { ...options, duration: 0, delay: 0 });
+      },
+    };
+    const { audio, motion } = await openConversation(
+      { part: "learn", key: "name" },
+      { wordMotion },
+    );
+    await press("Next, without playing");
+    const group = document.querySelector('[role="group"][data-question]');
+    expect(faded, "they come in once").toContain(group);
+    await glide(motion, landing);
+    faded.length = 0;
+    await act(() => audio.finish());
+    expect(faded).not.toContain(group);
   });
 
   test("wait for an answer, and the focus goes from Play to the title", async () => {
@@ -380,6 +415,7 @@ describe("the questions", () => {
     await pressText("Another country");
     expect(title()).toBe("I’m from the UK.");
     expect(document.activeElement?.ariaLabel).toBe("Play");
+    await glide(motion, 450);
     await press("Next, without playing");
     expect([title(), largeWords()]).toEqual(["I’m from …", ["maa", "jàak", "", "kráp"]]);
   });

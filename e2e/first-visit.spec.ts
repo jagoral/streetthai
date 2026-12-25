@@ -31,12 +31,11 @@ test("a stranger chooses their polite word, says a line to their neighbour, and 
   const title = page.getByRole("heading", { level: 1 });
   await expect(title).toHaveText("Hello!");
   await expect(page.getByRole("button", { name: "Next", exact: true })).toBeFocused();
-  await expect(page.locator('[data-slot="conversation-player"]')).toHaveAttribute(
-    "data-guarded",
-    "false",
-  );
+  const player = page.locator('[data-slot="conversation-player"]');
+  await expect(player).toHaveAttribute("data-guarded", "false");
   await page.getByRole("button", { name: "Next", exact: true }).click();
   await expect(title).toHaveText("My name’s Sam.");
+  await expect(player).toHaveAttribute("data-guarded", "false");
   await page.getByRole("button", { name: "Play", exact: true }).click();
   await expect(title).toHaveText("My name’s …");
   await page.getByRole("button", { name: "Skip" }).click();

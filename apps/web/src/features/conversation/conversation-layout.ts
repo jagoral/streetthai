@@ -15,7 +15,7 @@ export interface ConversationLayout {
   readonly meaningSize: number;
   /** `undefined` where the page is too narrow for the strokes. */
   readonly trail: TrailSize | undefined;
-  /** Whether the buttons under the Learner's lines stay at the bottom while the lines scroll. */
+  /** Whether the player, and the buttons under the Learner's lines, stay at the bottom while the page scrolls. */
   readonly hasFixedButtons: boolean;
 }
 
@@ -58,7 +58,7 @@ export function conversationLayout(
     line: {
       width: column,
       largest,
-      largestInTwoRows: 46,
+      largestInTwoRows: Math.round(Math.min(46, Math.max(32, 46 - (760 - height) * 0.07))),
       smallest: asks ? 20 : 34,
       least: 19,
       meaningHeight: 26,

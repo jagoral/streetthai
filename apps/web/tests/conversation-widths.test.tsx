@@ -55,6 +55,19 @@ test.for(cases)(
   },
 );
 
+test.for([
+  { width: 390, height: 664 },
+  { width: 375, height: 553 },
+  { width: 320, height: 568 },
+])("Play is in sight under a long line at $width x $height", async ({ width, height }) => {
+  await page.viewport(width, height);
+  await openConversation({ part: "learn", key: "nice" });
+  const { bottom } =
+    document.querySelector('[aria-label="Play"]')?.getBoundingClientRect() ?? new DOMRect();
+  expect(bottom).toBeGreaterThan(0);
+  expect(bottom).toBeLessThanOrEqual(height);
+});
+
 test("on the smallest desktop the countries stand in one row", async () => {
   await page.viewport(1024, 768);
   await openConversation({ part: "learn", key: "ask-country" }, { isWide: true });

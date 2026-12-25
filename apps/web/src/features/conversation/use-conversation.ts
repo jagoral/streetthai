@@ -1,5 +1,5 @@
 import type { FirstConversation, SpokenLine, Voice } from "@streetthai/content";
-import { useEffect, useLayoutEffect, useMemo, useReducer, useRef } from "react";
+import { useEffect, useLayoutEffect, useMemo, useReducer, useRef, useState } from "react";
 import type { AudioPlayer } from "../../audio/audio-player.ts";
 import { useSlower, type SlowerStore } from "../../audio/slower-store.ts";
 import type { SoundStart } from "../../audio/sound-start.ts";
@@ -64,7 +64,7 @@ export interface Conversation {
   readonly all: readonly ConversationStep[];
   readonly buttons: StepButtons;
   readonly names: ButtonNames;
-  /** Whether Next has just appeared and takes no tap yet. */
+  /** Whether the line or Next has just appeared and the player takes no tap yet. */
   readonly isGuarded: boolean;
   readonly clipTime: ClipPlayback["clipTime"];
   readonly pressMain: () => void;
@@ -169,6 +169,7 @@ export function useConversation({
 
   const buttons = conversationButtons(run);
   const isGuarded = useButtonGuard(buttons.main === "next" ? "next" : "stop", motion);
+  const isNewLine = useLineGuard(place, motion);
 
   function send(event: ConversationEvent): void {
     const next = conversationRun(run, event);
@@ -193,12 +194,15 @@ export function useConversation({
     all,
     buttons,
     names: namesOf(buttons),
-    isGuarded: isGuarded && buttons.main === "next",
+    isGuarded: isNewLine || (isGuarded && buttons.main === "next"),
     clipTime,
     pressMain() {
+      if (isNewLine) return;
       if (!isGuarded || buttons.main === "play") press(buttons.main);
     },
-    pressSide: () => press(buttons.side),
+    pressSide() {
+      if (!isNewLine) press(buttons.side);
+    },
     toggle: () => send({ type: "pressed" }),
     goOn() {
       if (isAsking(run) || (isGuarded && buttons.main === "next")) return;
@@ -215,6 +219,25 @@ export function useConversation({
     },
   };
 }
+
+/**
+ * Whether the page has just gone to another line. The second half of a double tap would skip that line, or
+ * play it before the Learner has seen it.
+ */
+function useLineGuard(place: Place, motion: RideMotion): boolean {
+  const last = useRef(place);
+  const [isNew, setNew] = useState(false);
+  useLayoutEffect(() => {
+    if (last.current === place) return;
+    last.current = place;
+    setNew(true);
+    return afterTime(motion, lineGuardTime, () => setNew(false));
+  }, [motion, place]);
+  return isNew;
+}
+
+/** In ms. */
+const lineGuardTime = 400;
 
 interface Lines {
   readonly step: ConversationStep | undefined;

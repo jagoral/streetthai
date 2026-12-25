@@ -46,6 +46,7 @@ test("what the Learner says about themselves stays on the device and is there ne
   await mountApp("/hello#5", { content, local });
   await answersOpen();
   await page.getByRole("button", { name: "The UK" }).click();
+  await playerOpen();
   await page.getByRole("button", { name: "Next, without playing" }).click();
   await seen("What do you do?");
   await answersOpen();
@@ -183,4 +184,13 @@ async function answersOpen(): Promise<void> {
   await expect
     .element(page.getByRole("group", { name: /^Choose your/ }))
     .toHaveAttribute("data-guarded", "false");
+}
+
+/** The player takes no tap right after a change of the line, so that a double tap skips none. */
+async function playerOpen(): Promise<void> {
+  await expect
+    .poll(() =>
+      document.querySelector('[data-slot="conversation-player"]')?.getAttribute("data-guarded"),
+    )
+    .toBe("false");
 }
