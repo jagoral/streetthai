@@ -85,15 +85,6 @@ export const phraseLineSchema = learnerLineSchema;
 
 export const dishSentenceSchema = learnerLineSchema;
 
-export const vendorLineSchema = z
-  .strictObject({
-    thai: z.string().trim().min(1),
-    particle: z.enum(particles).optional(),
-    syllables: z.array(syllableSchema).min(1),
-    clip: clipSchema.optional(),
-  })
-  .refine(timesEverySyllable, timesEverySyllableRule);
-
 /** A line of a single word or a Build-up step, which may stand without a polite particle. */
 export const wordLineSchema = z
   .strictObject({
@@ -105,6 +96,9 @@ export const wordLineSchema = z
   })
   .refine(timesEverySyllable, timesEverySyllableRule)
   .refine(meansEveryWord, meansEveryWordRule);
+
+/** A line of the other person. Not every reply has its Word Meanings yet. */
+export const vendorLineSchema = wordLineSchema;
 
 export const replyVariantSchema = z.strictObject({
   meaning: z.string().trim().min(1),
