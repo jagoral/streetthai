@@ -145,6 +145,23 @@ test("on a desktop an arrow during Play all says the word it chose, and Stop kee
   await expect.poll(() => audio.started.at(-1)).toBe(clipOf("word-banana"));
 });
 
+test("an arrow or a tap while Stop is read ends the silent clip of the first word", async () => {
+  await page.viewport(1280, 800);
+  const { audio, clock } = await openFruit();
+  await turnOn();
+  clock.hold();
+  await button("Play all").click();
+  expect(audio.silent).toBe(clipOf("word-mango"));
+  await userEvent.keyboard("{ArrowDown}");
+  await expect.poll(said).toBe("banana");
+  expect(audio.silent).toBeUndefined();
+  await button("Stop").click();
+  await button("Play all").click();
+  await page.getByRole("button", { name: /^pineapple/ }).click();
+  expect(audio.started).toEqual([clipOf("word-pineapple")]);
+  expect(audio.silent).toBeUndefined();
+});
+
 test("the choice is kept on this device", async () => {
   await openFruit();
   await turnOn();
