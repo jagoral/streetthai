@@ -310,6 +310,7 @@ describe("saysTheSame", () => {
   test("ignores spaces and punctuation, and accepts other spellings of the same sound", () => {
     expect(saysTheSame("เช็กบิลหน่อยครับ", "เช็คบิลหน่อยครับ")).toBe(true);
     expect(saysTheSame("เปิดแอร์ ได้ไหมคะ", "เปิดแอร์ได้มั้ยคะ?")).toBe(true);
+    expect(saysTheSame("ชนแก้วครับ", "ชลแก้วครับ")).toBe(true);
   });
 
   test("tells particles, tone marks and missing words apart", () => {

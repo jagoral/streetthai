@@ -32,10 +32,12 @@ export const allergyWord = "แพ้";
 /** Mai yamok, which says the syllable before it once more. */
 export const repeatMark = "ๆ";
 
+/** What a transcript may write for our words, because it is said in exactly the same way. */
 export const spokenVariants: readonly (readonly [heard: string, written: string])[] = [
   ["มั้ย", "ไหม"],
   ["นึง", "หนึ่ง"],
   ["เช็ค", "เช็ก"],
+  ["ชลแก้ว", "ชนแก้ว"],
 ];
 
 /**
