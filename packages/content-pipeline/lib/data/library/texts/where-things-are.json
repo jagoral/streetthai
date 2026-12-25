@@ -1,0 +1,50 @@
+{
+  "word-behind": {
+    "meaning": "behind",
+    "line": "ข้างหลัง=kâang:f-lǎng:r=behind"
+  },
+  "word-downstairs": {
+    "meaning": "downstairs",
+    "line": "ข้างล่าง=kâang:f-lâang:f=downstairs"
+  },
+  "word-here": {
+    "meaning": "here (this exact spot)",
+    "line": "ตรงนี้=dtrong:m-níi:h=here"
+  },
+  "word-in-front": {
+    "meaning": "in front; up ahead",
+    "line": "ข้างหน้า=kâang:f-nâa:f=in_front"
+  },
+  "word-inside": {
+    "meaning": "inside",
+    "line": "ข้างใน=kâang:f-nai:m=inside"
+  },
+  "word-left-side": {
+    "meaning": "left",
+    "line": "ซ้าย=sáai:h=left"
+  },
+  "word-next-to": {
+    "meaning": "next to",
+    "line": "ข้าง=kâang:f=next_to ๆ=kâang:f=next_to"
+  },
+  "word-opposite": {
+    "meaning": "opposite",
+    "line": "ตรงข้าม=dtrong:m-kâam:f=opposite"
+  },
+  "word-outside": {
+    "meaning": "outside",
+    "line": "ข้างนอก=kâang:f-nɔ̂ɔk:f=outside"
+  },
+  "word-over-there": {
+    "meaning": "over there",
+    "line": "ตรงโน้น=dtrong:m-nóon:h=over_there"
+  },
+  "word-right-side": {
+    "meaning": "right",
+    "line": "ขวา=kwǎa:r=right"
+  },
+  "word-upstairs": {
+    "meaning": "upstairs",
+    "line": "ข้างบน=kâang:f-bon:m=upstairs"
+  }
+}
