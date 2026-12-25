@@ -12344,7 +12344,7 @@
           "kind": "dish",
           "id": "som-tam",
           "name": "Som tam",
-          "description": "Sweet, sour and spicy green papaya salad"
+          "description": "Sweet, sour and spicy green papaya salad with dried shrimp"
         },
         {
           "kind": "dish",
@@ -12452,13 +12452,13 @@
           "kind": "dish",
           "id": "khao-kai-jiao",
           "name": "Khao kai jiao",
-          "description": "Thai omelette on rice"
+          "description": "Crispy Thai omelette of beaten egg, on rice"
         },
         {
           "kind": "dish",
           "id": "pad-pak-boong",
           "name": "Pad pak boong",
-          "description": "Morning glory stir-fried with garlic and chili in a savoury sauce"
+          "description": "Morning glory, a leafy green vegetable, stir-fried with garlic and chili in a savoury sauce"
         },
         {
           "kind": "dish",

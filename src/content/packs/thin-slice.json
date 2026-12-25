@@ -1752,7 +1752,7 @@
       "slug": "som-tam",
       "status": "generated",
       "name": "Som tam",
-      "description": "Sweet, sour and spicy green papaya salad",
+      "description": "Sweet, sour and spicy green papaya salad with dried shrimp",
       "sentences": {
         "male": {
           "thai": "ส้มตำไทยหนึ่งจานครับ",
@@ -3566,7 +3566,7 @@
       "slug": "khao-kai-jiao",
       "status": "generated",
       "name": "Khao kai jiao",
-      "description": "Thai omelette on rice",
+      "description": "Crispy Thai omelette of beaten egg, on rice",
       "sentences": {
         "male": {
           "thai": "ข้าวไข่เจียวหนึ่งจานครับ",
@@ -3664,7 +3664,7 @@
       "slug": "pad-pak-boong",
       "status": "generated",
       "name": "Pad pak boong",
-      "description": "Morning glory stir-fried with garlic and chili in a savoury sauce",
+      "description": "Morning glory, a leafy green vegetable, stir-fried with garlic and chili in a savoury sauce",
       "sentences": {
         "male": {
           "thai": "ผัดผักบุ้งหนึ่งจานครับ",
