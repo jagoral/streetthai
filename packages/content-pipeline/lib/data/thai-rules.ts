@@ -38,6 +38,7 @@ export const spokenVariants: readonly (readonly [heard: string, written: string]
   ["นึง", "หนึ่ง"],
   ["เช็ค", "เช็ก"],
   ["ชลแก้ว", "ชนแก้ว"],
+  ["ก้าว", "เก้า"],
 ];
 
 /**
@@ -45,3 +46,6 @@ export const spokenVariants: readonly (readonly [heard: string, written: string]
  * "the word …". No Learner hears it, because the recorder cuts it off.
  */
 export const wordOpening = "คำว่า";
+
+/** Words the voice says wrongly after that opening, and the one it says them right after. */
+export const otherWordOpenings: ReadonlyMap<string, string> = new Map([["หก", "สี่ ห้า"]]);

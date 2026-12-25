@@ -3,7 +3,7 @@ import type { Alignment, ClipAttempt, RecordingAdapters, Speech } from "./adapte
 import type { LinePlace, VoicedLine } from "./map-lines.ts";
 import type { EarlierReport } from "./parse/item-report.ts";
 import { LoudnessReportError } from "./parse/loudness.ts";
-import { wordOpening } from "./data/thai-rules.ts";
+import { otherWordOpenings, wordOpening } from "./data/thai-rules.ts";
 import { saysTheSame } from "./transcript.ts";
 
 /** Clips are mastered to this integrated loudness, in LUFS. */
@@ -68,7 +68,7 @@ async function makeClip(
 }
 
 function inSentence(word: string): string {
-  return `${wordOpening} ... ${word}`;
+  return `${otherWordOpenings.get(word) ?? wordOpening} ... ${word}`;
 }
 
 /** Listens to the whole sentence, because nobody can tell one short word alone, and keeps the word. */

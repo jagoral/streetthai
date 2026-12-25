@@ -3968,6 +3968,122 @@
     "buildUps": []
   },
   {
+    "id": "numbers",
+    "automatedChecksPassed": true,
+    "spotCheck": null,
+    "isWhole": true,
+    "wordSet": {
+      "title": "Numbers",
+      "note": "Bigger numbers are built from these: 52 is “five ten two”, but 20 has its own word.",
+      "endsOn": "table-for-two",
+      "saidWordId": "word-two",
+      "hasPreviewAudio": true,
+      "specialLetters": ["ʉ", "ɛ", "ɔ"]
+    },
+    "phrases": [],
+    "words": [
+      {
+        "id": "word-zero",
+        "status": "generated",
+        "meaning": "zero",
+        "isVoiced": true
+      },
+      {
+        "id": "word-one",
+        "status": "generated",
+        "meaning": "one",
+        "isVoiced": true
+      },
+      {
+        "id": "word-two",
+        "status": "generated",
+        "meaning": "two",
+        "isVoiced": true
+      },
+      {
+        "id": "word-three",
+        "status": "generated",
+        "meaning": "three",
+        "isVoiced": true
+      },
+      {
+        "id": "word-four",
+        "status": "generated",
+        "meaning": "four",
+        "isVoiced": true
+      },
+      {
+        "id": "word-five",
+        "status": "generated",
+        "meaning": "five",
+        "isVoiced": true
+      },
+      {
+        "id": "word-six",
+        "status": "generated",
+        "meaning": "six",
+        "isVoiced": true
+      },
+      {
+        "id": "word-seven",
+        "status": "generated",
+        "meaning": "seven",
+        "isVoiced": true
+      },
+      {
+        "id": "word-eight",
+        "status": "generated",
+        "meaning": "eight",
+        "isVoiced": true
+      },
+      {
+        "id": "word-nine",
+        "status": "generated",
+        "meaning": "nine",
+        "isVoiced": true
+      },
+      {
+        "id": "word-ten",
+        "status": "generated",
+        "meaning": "ten",
+        "isVoiced": true
+      },
+      {
+        "id": "word-twenty",
+        "status": "generated",
+        "meaning": "twenty",
+        "isVoiced": true
+      },
+      {
+        "id": "word-hundred",
+        "status": "generated",
+        "meaning": "hundred",
+        "isVoiced": true
+      },
+      {
+        "id": "word-thousand",
+        "status": "generated",
+        "meaning": "thousand",
+        "isVoiced": true
+      },
+      {
+        "id": "word-ten-thousand",
+        "status": "generated",
+        "meaning": "ten thousand",
+        "isVoiced": true
+      },
+      {
+        "id": "word-half",
+        "status": "generated",
+        "meaning": "half",
+        "isVoiced": true
+      }
+    ],
+    "prices": [],
+    "dishes": [],
+    "buildUps": []
+  },
+  {
     "id": "sound-spelling-intro",
     "automatedChecksPassed": true,
     "spotCheck": null,

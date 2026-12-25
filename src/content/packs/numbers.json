@@ -1,0 +1,779 @@
+{
+  "id": "numbers",
+  "automatedChecksPassed": true,
+  "spotCheck": null,
+  "isWhole": true,
+  "wordSet": {
+    "title": "Numbers",
+    "note": "Bigger numbers are built from these: 52 is “five ten two”, but 20 has its own word.",
+    "endsOn": "table-for-two"
+  },
+  "phrases": [],
+  "prices": [],
+  "dishes": [],
+  "words": [
+    {
+      "id": "word-zero",
+      "status": "generated",
+      "meaning": "zero",
+      "lines": {
+        "male": {
+          "thai": "ศูนย์",
+          "syllables": [
+            {
+              "soundSpelling": "sǔun",
+              "tone": "rising",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["zero"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/numbers/word-zero-male-7834b12c9bf2.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.38],
+              "ends": [0.88],
+              "length": 1.1
+            }
+          }
+        },
+        "female": {
+          "thai": "ศูนย์",
+          "syllables": [
+            {
+              "soundSpelling": "sǔun",
+              "tone": "rising",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["zero"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/numbers/word-zero-female-c9a6d7acb879.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.34],
+              "ends": [0.92],
+              "length": 1.07
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "word-one",
+      "status": "generated",
+      "meaning": "one",
+      "lines": {
+        "male": {
+          "thai": "หนึ่ง",
+          "syllables": [
+            {
+              "soundSpelling": "nʉ̀ng",
+              "tone": "low",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["one"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/numbers/word-one-male-c33c58e990ce.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.44],
+              "ends": [0.8],
+              "length": 1.07
+            }
+          }
+        },
+        "female": {
+          "thai": "หนึ่ง",
+          "syllables": [
+            {
+              "soundSpelling": "nʉ̀ng",
+              "tone": "low",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["one"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/numbers/word-one-female-6b63f8152871.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.22],
+              "ends": [0.64],
+              "length": 0.78
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "word-two",
+      "status": "generated",
+      "meaning": "two",
+      "lines": {
+        "male": {
+          "thai": "สอง",
+          "syllables": [
+            {
+              "soundSpelling": "sɔ̌ɔng",
+              "tone": "rising",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["two"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/numbers/word-two-male-22a7200a1e0c.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.52],
+              "ends": [0.92],
+              "length": 1.15
+            }
+          }
+        },
+        "female": {
+          "thai": "สอง",
+          "syllables": [
+            {
+              "soundSpelling": "sɔ̌ɔng",
+              "tone": "rising",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["two"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/numbers/word-two-female-bec401927839.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.26],
+              "ends": [0.66],
+              "length": 0.81
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "word-three",
+      "status": "generated",
+      "meaning": "three",
+      "lines": {
+        "male": {
+          "thai": "สาม",
+          "syllables": [
+            {
+              "soundSpelling": "sǎam",
+              "tone": "rising",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["three"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/numbers/word-three-male-9a75054fee97.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.58],
+              "ends": [1],
+              "length": 1.2
+            }
+          }
+        },
+        "female": {
+          "thai": "สาม",
+          "syllables": [
+            {
+              "soundSpelling": "sǎam",
+              "tone": "rising",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["three"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/numbers/word-three-female-26ad0dad279e.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.26],
+              "ends": [0.76],
+              "length": 0.94
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "word-four",
+      "status": "generated",
+      "meaning": "four",
+      "lines": {
+        "male": {
+          "thai": "สี่",
+          "syllables": [
+            {
+              "soundSpelling": "sìi",
+              "tone": "low",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["four"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/numbers/word-four-male-edce682080d9.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.56],
+              "ends": [0.86],
+              "length": 1.1
+            }
+          }
+        },
+        "female": {
+          "thai": "สี่",
+          "syllables": [
+            {
+              "soundSpelling": "sìi",
+              "tone": "low",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["four"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/numbers/word-four-female-03ff0f19e843.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.26],
+              "ends": [0.64],
+              "length": 0.84
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "word-five",
+      "status": "generated",
+      "meaning": "five",
+      "lines": {
+        "male": {
+          "thai": "ห้า",
+          "syllables": [
+            {
+              "soundSpelling": "hâa",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["five"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/numbers/word-five-male-4b7497cf4258.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.54],
+              "ends": [0.9],
+              "length": 1.18
+            }
+          }
+        },
+        "female": {
+          "thai": "ห้า",
+          "syllables": [
+            {
+              "soundSpelling": "hâa",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["five"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/numbers/word-five-female-94f7d54c1f19.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.3],
+              "ends": [0.78],
+              "length": 0.97
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "word-six",
+      "status": "generated",
+      "meaning": "six",
+      "lines": {
+        "male": {
+          "thai": "หก",
+          "syllables": [
+            {
+              "soundSpelling": "hòk",
+              "tone": "low",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["six"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/numbers/word-six-male-628cede2208a.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.46],
+              "ends": [0.68],
+              "length": 0.86
+            }
+          }
+        },
+        "female": {
+          "thai": "หก",
+          "syllables": [
+            {
+              "soundSpelling": "hòk",
+              "tone": "low",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["six"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/numbers/word-six-female-1097a17aa5d4.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.3],
+              "ends": [0.64],
+              "length": 0.76
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "word-seven",
+      "status": "generated",
+      "meaning": "seven",
+      "lines": {
+        "male": {
+          "thai": "เจ็ด",
+          "syllables": [
+            {
+              "soundSpelling": "jèt",
+              "tone": "low",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["seven"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/numbers/word-seven-male-8fdf4a6c06f3.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.52],
+              "ends": [0.9],
+              "length": 1.04
+            }
+          }
+        },
+        "female": {
+          "thai": "เจ็ด",
+          "syllables": [
+            {
+              "soundSpelling": "jèt",
+              "tone": "low",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["seven"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/numbers/word-seven-female-24cc2ffc85e4.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.08],
+              "ends": [0.32],
+              "length": 0.63
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "word-eight",
+      "status": "generated",
+      "meaning": "eight",
+      "lines": {
+        "male": {
+          "thai": "แปด",
+          "syllables": [
+            {
+              "soundSpelling": "bpɛ̀ɛt",
+              "tone": "low",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["eight"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/numbers/word-eight-male-43cb83bf033c.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.48],
+              "ends": [0.98],
+              "length": 1.15
+            }
+          }
+        },
+        "female": {
+          "thai": "แปด",
+          "syllables": [
+            {
+              "soundSpelling": "bpɛ̀ɛt",
+              "tone": "low",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["eight"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/numbers/word-eight-female-a6b4e39d051c.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.06],
+              "ends": [0.62],
+              "length": 0.76
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "word-nine",
+      "status": "generated",
+      "meaning": "nine",
+      "lines": {
+        "male": {
+          "thai": "เก้า",
+          "syllables": [
+            {
+              "soundSpelling": "gâao",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["nine"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/numbers/word-nine-male-01156dd59788.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.46],
+              "ends": [0.88],
+              "length": 1.04
+            }
+          }
+        },
+        "female": {
+          "thai": "เก้า",
+          "syllables": [
+            {
+              "soundSpelling": "gâao",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["nine"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/numbers/word-nine-female-52b879b02d97.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.1],
+              "ends": [0.64],
+              "length": 0.78
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "word-ten",
+      "status": "generated",
+      "meaning": "ten",
+      "lines": {
+        "male": {
+          "thai": "สิบ",
+          "syllables": [
+            {
+              "soundSpelling": "sìp",
+              "tone": "low",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["ten"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/numbers/word-ten-male-291bd412fa78.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.52],
+              "ends": [0.88],
+              "length": 1.04
+            }
+          }
+        },
+        "female": {
+          "thai": "สิบ",
+          "syllables": [
+            {
+              "soundSpelling": "sìp",
+              "tone": "low",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["ten"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/numbers/word-ten-female-ea617bd489d3.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.32],
+              "ends": [0.52],
+              "length": 0.55
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "word-twenty",
+      "status": "generated",
+      "meaning": "twenty",
+      "lines": {
+        "male": {
+          "thai": "ยี่สิบ",
+          "syllables": [
+            {
+              "soundSpelling": "yîi",
+              "tone": "falling",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "sìp",
+              "tone": "low",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["twenty"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/numbers/word-twenty-male-461d4d23dc72.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.4, 0.74],
+              "ends": [0.72, 1.08],
+              "length": 1.25
+            }
+          }
+        },
+        "female": {
+          "thai": "ยี่สิบ",
+          "syllables": [
+            {
+              "soundSpelling": "yîi",
+              "tone": "falling",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "sìp",
+              "tone": "low",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["twenty"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/numbers/word-twenty-female-3d3c7523413f.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.18, 0.52],
+              "ends": [0.5, 0.9],
+              "length": 0.99
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "word-hundred",
+      "status": "generated",
+      "meaning": "hundred",
+      "lines": {
+        "male": {
+          "thai": "ร้อย",
+          "syllables": [
+            {
+              "soundSpelling": "rɔ́ɔi",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["hundred"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/numbers/word-hundred-male-489bb1d1292b.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.5],
+              "ends": [0.94],
+              "length": 1.18
+            }
+          }
+        },
+        "female": {
+          "thai": "ร้อย",
+          "syllables": [
+            {
+              "soundSpelling": "rɔ́ɔi",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["hundred"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/numbers/word-hundred-female-872174677ca9.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.24],
+              "ends": [0.74],
+              "length": 0.97
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "word-thousand",
+      "status": "generated",
+      "meaning": "thousand",
+      "lines": {
+        "male": {
+          "thai": "พัน",
+          "syllables": [
+            {
+              "soundSpelling": "pan",
+              "tone": "mid",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["thousand"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/numbers/word-thousand-male-4b42e6be7956.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.4],
+              "ends": [0.86],
+              "length": 1.15
+            }
+          }
+        },
+        "female": {
+          "thai": "พัน",
+          "syllables": [
+            {
+              "soundSpelling": "pan",
+              "tone": "mid",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["thousand"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/numbers/word-thousand-female-a99fb61d44d9.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.12],
+              "ends": [0.64],
+              "length": 0.89
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "word-ten-thousand",
+      "status": "generated",
+      "meaning": "ten thousand",
+      "lines": {
+        "male": {
+          "thai": "หมื่น",
+          "syllables": [
+            {
+              "soundSpelling": "mʉ̀ʉn",
+              "tone": "low",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["ten thousand"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/numbers/word-ten-thousand-male-1174419eb1b4.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.4],
+              "ends": [0.88],
+              "length": 1.1
+            }
+          }
+        },
+        "female": {
+          "thai": "หมื่น",
+          "syllables": [
+            {
+              "soundSpelling": "mʉ̀ʉn",
+              "tone": "low",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["ten thousand"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/numbers/word-ten-thousand-female-7f289b73cc8f.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.22],
+              "ends": [0.78],
+              "length": 0.91
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "word-half",
+      "status": "generated",
+      "meaning": "half",
+      "lines": {
+        "male": {
+          "thai": "ครึ่ง",
+          "syllables": [
+            {
+              "soundSpelling": "krʉ̂ng",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["half"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/numbers/word-half-male-5e6b4710c86d.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.38],
+              "ends": [0.86],
+              "length": 1.07
+            }
+          }
+        },
+        "female": {
+          "thai": "ครึ่ง",
+          "syllables": [
+            {
+              "soundSpelling": "krʉ̂ng",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["half"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/numbers/word-half-female-8177ede251f0.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.12],
+              "ends": [0.58],
+              "length": 0.81
+            }
+          }
+        }
+      }
+    }
+  ],
+  "buildUps": []
+}
