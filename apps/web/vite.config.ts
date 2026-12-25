@@ -1,3 +1,4 @@
+import type { BuildMode } from "@streetthai/content";
 import { designTokens } from "@streetthai/ui";
 import tailwindcss from "@tailwindcss/vite";
 import { tanstackStart } from "@tanstack/react-start/plugin/vite";
@@ -120,6 +121,15 @@ export const pwaOptions = {
 } satisfies Partial<VitePWAOptions>;
 
 /**
+ * Tells search engines to list no page, file or API answer of a build that is not live, because staging
+ * and the PR previews show Thai that no native speaker has checked. A header works where robots.txt does
+ * not: an address that robots.txt blocks can still be listed.
+ */
+export function indexingRules(mode: BuildMode) {
+  return mode === "live" ? {} : { "/**": { headers: { "x-robots-tag": "noindex, nofollow" } } };
+}
+
+/**
  * Nitro options: the standalone `bun` server preset; every prerendered route is also a Nitro
  * prerender route rule; the service worker is generated after the prerender, before the server
  * bundle, so the server serves `sw.js` as a static file that browsers always revalidate.
@@ -127,6 +137,7 @@ export const pwaOptions = {
 export const nitroOptions = {
   preset: "bun",
   routeRules: {
+    ...indexingRules(BUILD_MODE),
     ...Object.fromEntries(prerenderedRoutes.map((path) => [path, { prerender: true }])),
     "/sw.js": { headers: { "cache-control": "no-cache" } },
   },
