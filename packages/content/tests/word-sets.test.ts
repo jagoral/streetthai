@@ -38,6 +38,15 @@ describe("the Word Sets of a build", () => {
     });
   });
 
+  test("a set knows the letters that English does not have, in the order of the intro", () => {
+    const words = [
+      word("word-sour", "sour", [{ soundSpelling: "sɔ̂m", tone: "falling" }]),
+      word("word-night", "night", [{ soundSpelling: "kʉʉn", tone: "mid" }]),
+    ];
+    const [set] = catalogOf([topicPack(), fruitSet({ words })]).wordSets;
+    expect(set?.specialLetters).toEqual(["ʉ", "ɔ"]);
+  });
+
   test("a set knows which of its words the phrase says", () => {
     expect(catalogOf([topicPack(), fruitSet()]).wordSets[0]?.saidWordId).toBe("word-mango");
   });

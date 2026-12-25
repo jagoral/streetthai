@@ -52,7 +52,7 @@ test("the PWA plugin generates a claiming Workbox service worker without manifes
   });
   const ignored = pwaOptions.workbox.ignoreURLParametersMatching;
   const isIgnored = (name: string) => ignored.some((pattern) => pattern.test(name));
-  expect(["list", "utm_source", "phrase"].map(isIgnored)).toEqual([true, true, false]);
+  expect(["list", "set", "utm_source", "phrase"].map(isIgnored)).toEqual([true, true, true, false]);
 });
 
 test("the page that stands in answers for the phrases of this version, and leaves the rest to the server", () => {
@@ -136,7 +136,7 @@ test("the app runs in the build mode whose content was checked, whatever an env 
   });
 });
 
-test("the four root tabs, the page that stands in for others, the Settings screens, every Topic page, loaded Phrase Card, exchange, Build-up and dish page, the complete Sound Spelling intro, the price drill and the legal pages are prerendered through both Nitro routeRules and tanstackStart pages", async () => {
+test("the four root tabs, the page that stands in for others, the Settings screens, every Topic page, loaded Phrase Card, exchange, Build-up, Word Set and dish page, the complete Sound Spelling intro, the price drill and the legal pages are prerendered through both Nitro routeRules and tanstackStart pages", async () => {
   const catalog = createContentCatalog(BUILD_MODE, committedLibrary);
   const topicPages = catalog.topics.map(({ id }) => `/topics/${id}`);
   const phraseCards = catalog.phrases.map(({ id }) => `/phrases/${id}`);
@@ -161,6 +161,8 @@ test("the four root tabs, the page that stands in for others, the Settings scree
     ...buildUps
       .filter(({ phrase }) => phrase.replies > 0)
       .map(({ id }) => `/phrases/build/${id}/replies`),
+    ...(catalog.wordSets.length === 0 ? [] : ["/phrases/words"]),
+    ...catalog.wordSets.map(({ id }) => `/phrases/words/${id}`),
     ...(catalog.hasSoundIntro ? ["/sounds"] : []),
     "/saved",
     "/food",
@@ -182,6 +184,7 @@ test("the four root tabs, the page that stands in for others, the Settings scree
   });
   const { filter } = tanstackStartOptions.prerender;
   expect(filter({ path: "/sounds" })).toBe(catalog.hasSoundIntro);
+  expect(filter({ path: "/phrases/words/" })).toBe(catalog.wordSets.length > 0);
   expect(filter({ path: "/plans" })).toBe(true);
   expect(nitroOptions.routeRules).toEqual({
     ...indexingRules(BUILD_MODE),

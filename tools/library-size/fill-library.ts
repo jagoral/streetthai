@@ -16,8 +16,10 @@ import {
   buildUps,
   introWords,
   topics,
+  wordSets,
   type MapPhrase,
   type MapWord,
+  type MapWordSet,
 } from "../../packages/content-pipeline/library-map.ts";
 
 /** Thrown when the command would overwrite the packs of the working copy it runs in. */
@@ -33,8 +35,9 @@ class WorkingCopyError extends Error {
 /**
  * Fills a checkout with a pack for every Topic of the library map, so its build has the size the app
  * will have. Each phrase of the map, and each step of its Build-ups, gets its own id, meaning and clip
- * addresses and the lines of a published card, its own if it has one, so nothing here is new Thai. So does each word of the
- * Sound Spelling intro. Every word of a line gets a Word Meaning of usual length. The result is measured and never committed.
+ * addresses and the lines of a published card, its own if it has one, so nothing here is new Thai. So does
+ * each word of the Sound Spelling intro and of each Word Set. Every word of a line gets a Word Meaning of
+ * usual length. The result is measured and never committed.
  */
 const repoRoot = resolve(import.meta.dirname, "../..");
 const root = resolve(process.argv[2] ?? repoRoot);
@@ -50,7 +53,7 @@ const published = await Promise.all(
 );
 const cards = published.flatMap(({ phrases }) => phrases);
 const withoutTopic = published.filter(({ topic }) => topic === undefined);
-const filled = [...topics.map(packOf), introPack(), ...withoutTopic];
+const filled = [...topics.map(packOf), ...wordSets.map(setPack), introPack(), ...withoutTopic];
 
 for (const name of names) await rm(join(packsFolder, name));
 for (const pack of filled) {
@@ -96,6 +99,20 @@ function packOf({ id, title, access, story, scenes, bestKnown }: (typeof topics)
       id: `build-up-${verb}`,
       steps: steps.map((step) => ("id" in step ? { word: step.id } : { phrase: step.phraseId })),
     })),
+  });
+}
+
+function setPack({ id, title, note, words, endsOnPhraseId }: MapWordSet) {
+  return parseStudioPack({
+    id,
+    isWhole: true,
+    automatedChecksPassed: true,
+    spotCheck: null,
+    wordSet: { title, ...(note === undefined ? {} : { note }), endsOn: endsOnPhraseId },
+    phrases: [],
+    prices: [],
+    dishes: [],
+    words: words.map(wordOf),
   });
 }
 

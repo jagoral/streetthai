@@ -30,7 +30,7 @@ test("the built service worker precaches the root tabs, the client chunks and th
 
 test("the phone stores the card data of every pack, and the pages of free phrases alone", () => {
   const precached = new Set(precacheUrls());
-  const { phrases, topics } = createContentCatalog("internal", committedLibrary);
+  const { phrases, topics, wordSets } = createContentCatalog("internal", committedLibrary);
   const wrong = phrases.filter(
     ({ id, access }) =>
       precached.has(`phrases/${id}`) !== (access === "free") ||
@@ -41,6 +41,7 @@ test("the phone stores the card data of every pack, and the pages of free phrase
   const paid = [
     ...phrases.filter(({ access }) => access === "pass").map(({ id }) => `phrases/${id}`),
     ...buildUps.filter(({ access }) => access === "pass").map(({ id }) => `phrases/build/${id}`),
+    ...wordSets.filter(({ access }) => access === "pass").map(({ id }) => `phrases/words/${id}`),
   ];
   assert.deepEqual(
     paid.flatMap((route) => [route, `${route}/replies`]).filter((route) => precached.has(route)),

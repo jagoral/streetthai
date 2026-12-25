@@ -1,0 +1,158 @@
+import type { Voice } from "@streetthai/content";
+import { memo, useId } from "react";
+import type { AudioPlayer } from "../../audio/audio-player.ts";
+import { useClipPlayback } from "../../audio/use-clip-playback.ts";
+import { ClipError } from "../../components/play-button.tsx";
+import { ToneSyllables } from "../../components/tone-syllables.tsx";
+import { cn } from "../../lib/utils.ts";
+import type { RideMotion } from "../../ride/ride-motion.ts";
+import { useBallRide } from "../../ride/use-ball-ride.ts";
+import type { RowCard } from "../phrases/phrase-row.tsx";
+import { rowLabel } from "./set-words.ts";
+import { swatches } from "./swatches.ts";
+
+export interface WordRowProps {
+  card: RowCard;
+  voice: Voice;
+  audio: AudioPlayer;
+  motion?: RideMotion | undefined;
+  /** Whether this row was the last one to play. Only that one says that its clip failed. */
+  isLast: boolean;
+  onPlay: (id: string) => void;
+  /** Whether the English and the Thai stand side by side where the screen has room for it. */
+  lanes: boolean;
+  /** Whether the Thai came after the page. It fades in then, and the English stays. */
+  isLate: boolean;
+}
+
+/**
+ * One word of a Word Set. A tap anywhere on the row plays it, and a second tap stops it. The row that plays
+ * has a white fill and a heavier English word. No ring waits on it, because every row plays.
+ */
+export const WordRow = memo(function WordRow({
+  card: { id, meaning, lines },
+  voice,
+  audio,
+  motion,
+  isLast,
+  onPlay,
+  lanes,
+  isLate,
+}: WordRowProps) {
+  const errorId = useId();
+  const line = lines[voice];
+  const playback = useClipPlayback({ audio, url: line.clip?.url });
+  const ride = useBallRide({ playback, line, motion });
+  const isPlayable = line.clip !== undefined;
+  const isPlaying = playback.status === "playing";
+  const hasFailed = isLast && playback.status === "failed";
+
+  return (
+    <li data-slot="word-row" className="relative px-4">
+      {isPlayable && (
+        <button
+          type="button"
+          data-practice=""
+          aria-label={rowLabel(meaning, line.syllables)}
+          aria-current={isPlaying || undefined}
+          aria-describedby={hasFailed ? errorId : undefined}
+          onClick={() => {
+            onPlay(id);
+            playback.toggle();
+          }}
+          className="word-row-play"
+        />
+      )}
+      <WordLanes id={id} lanes={lanes}>
+        <div aria-hidden={isPlayable || undefined} className="flex min-w-0 flex-col wrap-anywhere">
+          <EnglishWord meaning={meaning} isHeavy={isPlaying} />
+          {!isPlayable && <span className="text-ui-sm text-muted-foreground">No sound yet</span>}
+        </div>
+        <div
+          aria-hidden={isPlayable || undefined}
+          className={cn(
+            "min-w-0",
+            isLate && "transition-opacity duration-140 ease-settle starting:opacity-0",
+          )}
+        >
+          <ToneSyllables
+            syllables={line.syllables}
+            size="list"
+            ride={isPlayable && isLast ? ride : undefined}
+            ring={false}
+          />
+        </div>
+      </WordLanes>
+      {hasFailed && (
+        <div id={errorId} className="pointer-events-none relative pb-3">
+          <ClipError playback={playback} className="text-left text-pretty" />
+        </div>
+      )}
+    </li>
+  );
+});
+
+export interface WaitingWordRowProps {
+  id: string;
+  meaning: string;
+  /** The place of the word in its set, from which its block takes its length. */
+  index: number;
+}
+
+/** A word whose Thai is still loading. A block stands in its place, never a line, which would look like a tone. */
+export function WaitingWordRow({ id, meaning, index }: WaitingWordRowProps) {
+  return (
+    <li data-slot="waiting-word-row" className="px-4">
+      <WordLanes id={id} lanes>
+        <EnglishWord meaning={meaning} isHeavy={false} />
+        <span
+          aria-hidden="true"
+          className="mt-1 block h-5.5 max-w-full rounded-[8px] bg-secondary"
+          style={{ width: blockWidths[index % blockWidths.length] }}
+        />
+      </WordLanes>
+    </li>
+  );
+}
+
+interface WordLanesProps {
+  id: string;
+  lanes: boolean;
+  children: React.ReactNode;
+}
+
+function WordLanes({ id, lanes, children }: WordLanesProps) {
+  const swatch = swatches[id];
+  return (
+    <div className={cn("word-lanes", lanes && "word-lanes-beside", swatch && "word-lanes-swatch")}>
+      {swatch !== undefined && (
+        <span
+          aria-hidden="true"
+          data-slot="swatch"
+          className="size-8 rounded-[10px] border border-input forced-color-adjust-none"
+          style={{ backgroundColor: swatch }}
+        />
+      )}
+      {children}
+    </div>
+  );
+}
+
+interface EnglishWordProps {
+  meaning: string;
+  isHeavy: boolean;
+}
+
+/** The English word over an unseen heavier one, which keeps its room so that nothing wraps again. */
+function EnglishWord({ meaning, isHeavy }: EnglishWordProps) {
+  return (
+    <span className="grid text-ui-lead *:col-start-1 *:row-start-1">
+      <span aria-hidden="true" className="invisible font-semibold">
+        {meaning}
+      </span>
+      <span className={isHeavy ? "font-semibold" : undefined}>{meaning}</span>
+    </span>
+  );
+}
+
+const blockWidths = [118, 70, 126, 130, 106, 102, 108];

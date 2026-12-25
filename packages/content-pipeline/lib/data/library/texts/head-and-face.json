@@ -1,0 +1,38 @@
+{
+  "word-ear": {
+    "meaning": "ear",
+    "line": "หู=hǔu:r=ear"
+  },
+  "word-eye": {
+    "meaning": "eye",
+    "line": "ตา=dtaa:m=eye"
+  },
+  "word-face": {
+    "meaning": "face",
+    "line": "หน้า=nâa:f=face"
+  },
+  "word-hair": {
+    "meaning": "hair",
+    "line": "เส้นผม=sên:f-pǒm:r=hair"
+  },
+  "word-head": {
+    "meaning": "head",
+    "line": "หัว=hǔa:r=head"
+  },
+  "word-mouth": {
+    "meaning": "mouth",
+    "line": "ปาก=bpàak:l=mouth"
+  },
+  "word-neck": {
+    "meaning": "neck",
+    "line": "คอ=kɔɔ:m=neck"
+  },
+  "word-nose": {
+    "meaning": "nose",
+    "line": "จมูก=jà:l-mùuk:l=nose"
+  },
+  "word-tooth": {
+    "meaning": "tooth",
+    "line": "ฟัน=fan:m=tooth"
+  }
+}

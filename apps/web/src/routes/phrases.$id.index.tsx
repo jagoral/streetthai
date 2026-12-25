@@ -7,8 +7,10 @@ import { usePhraseCards } from "../features/phrases/use-phrase-cards.ts";
 import { usePhraseVoices } from "../features/phrases/phrase-voices.tsx";
 import { listSearch } from "../features/saved/list-search.ts";
 import { openRowBeside } from "../features/saved/saved-rows.ts";
+import { useSetBehind } from "../features/saved/use-list-name.ts";
 import { useSavedHere } from "../features/saved/use-saved.tsx";
 import { phrasesOf } from "../features/topics/topic-words.ts";
+import { wordsOf } from "../features/words/set-words.ts";
 
 export const Route = createFileRoute("/phrases/$id/")({ component: PhraseCardPage });
 
@@ -21,6 +23,7 @@ function PhraseCardPage() {
   const saved = useSavedHere();
   const { list } = saved;
   const navigate = useNavigate();
+  const set = useSetBehind(content.wordSets);
   const topic = content.topics.find(({ id }) => id === card.topicId);
   if (topic === undefined) return null;
   return (
@@ -28,6 +31,7 @@ function PhraseCardPage() {
       key={card.id}
       card={card}
       topic={topic}
+      set={set}
       audio={audio}
       slower={slower}
       voices={voices}
@@ -42,7 +46,9 @@ function PhraseCardPage() {
         })
       }
       saved={saved}
-      onBack={() => listScroll.returnTo(list ?? phrasesOf(topic.id))}
+      onBack={() =>
+        listScroll.returnTo(list ?? (set === undefined ? phrasesOf(topic.id) : wordsOf(set.id)))
+      }
     />
   );
 }

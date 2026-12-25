@@ -1,0 +1,42 @@
+{
+  "word-bag-to-carry": {
+    "meaning": "bag",
+    "line": "กระเป๋า=grà:l-bpǎo:r=bag"
+  },
+  "word-belt": {
+    "meaning": "belt",
+    "line": "เข็มขัด=kěm:r-kàt:l=belt"
+  },
+  "word-dress": {
+    "meaning": "dress",
+    "line": "ชุดกระโปรง=chút:h-grà:l-bproong:m=dress"
+  },
+  "word-hat": {
+    "meaning": "hat",
+    "line": "หมวก=mùak:l=hat"
+  },
+  "word-sandals": {
+    "meaning": "sandals",
+    "line": "รองเท้าแตะ=rɔɔng:m-táao:h-dtɛ̀:l=sandals"
+  },
+  "word-shirt": {
+    "meaning": "shirt",
+    "line": "เสื้อ=sʉ̂a:f=shirt"
+  },
+  "word-shoes": {
+    "meaning": "shoes",
+    "line": "รองเท้า=rɔɔng:m-táao:h=shoes"
+  },
+  "word-skirt": {
+    "meaning": "skirt",
+    "line": "กระโปรง=grà:l-bproong:m=skirt"
+  },
+  "word-swimsuit": {
+    "meaning": "swimsuit",
+    "line": "ชุดว่ายน้ำ=chút:h-wâai:f-náam:h=swimsuit"
+  },
+  "word-trousers": {
+    "meaning": "trousers",
+    "line": "กางเกง=gaang:m-geeng:m=trousers"
+  }
+}

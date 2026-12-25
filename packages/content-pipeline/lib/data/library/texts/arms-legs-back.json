@@ -1,0 +1,38 @@
+{
+  "word-arm": {
+    "meaning": "arm",
+    "line": "แขน=kɛ̌ɛn:r=arm"
+  },
+  "word-back": {
+    "meaning": "back",
+    "line": "หลัง=lǎng:r=back"
+  },
+  "word-finger": {
+    "meaning": "finger",
+    "line": "นิ้ว=níu:h=finger"
+  },
+  "word-foot": {
+    "meaning": "foot",
+    "line": "เท้า=táao:h=foot"
+  },
+  "word-hand": {
+    "meaning": "hand",
+    "line": "มือ=mʉʉ:m=hand"
+  },
+  "word-knee": {
+    "meaning": "knee",
+    "line": "เข่า=kào:l=knee"
+  },
+  "word-leg": {
+    "meaning": "leg",
+    "line": "ขา=kǎa:r=leg"
+  },
+  "word-shoulder": {
+    "meaning": "shoulder",
+    "line": "ไหล่=lài:l=shoulder"
+  },
+  "word-stomach": {
+    "meaning": "stomach",
+    "line": "ท้อง=tɔ́ɔng:h=stomach"
+  }
+}

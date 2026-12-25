@@ -1,0 +1,50 @@
+{
+  "word-cold-weather": {
+    "meaning": "cold (weather)",
+    "line": "หนาว=nǎao:r=feel_cold"
+  },
+  "word-flower": {
+    "meaning": "flower",
+    "line": "ดอกไม้=dɔ̀ɔk:l-máai:h=flower"
+  },
+  "word-hot-weather": {
+    "meaning": "hot",
+    "line": "ร้อน=rɔ́ɔn:h=hot"
+  },
+  "word-island": {
+    "meaning": "island",
+    "line": "เกาะ=gɔ̀:l=island"
+  },
+  "word-mountain": {
+    "meaning": "mountain",
+    "line": "ภูเขา=puu:m-kǎo:r=mountain"
+  },
+  "word-rain": {
+    "meaning": "rain",
+    "line": "ฝน=fǒn:r=rain"
+  },
+  "word-river": {
+    "meaning": "river",
+    "line": "แม่น้ำ=mɛ̂ɛ:f-náam:h=river"
+  },
+  "word-sea": {
+    "meaning": "sea",
+    "line": "ทะเล=tá:h-lee:m=sea"
+  },
+  "word-sun": {
+    "meaning": "sun",
+    "line": "พระอาทิตย์=prá:h-aa:m-tít:h=sun"
+  },
+  "word-tree": {
+    "meaning": "tree",
+    "line": "ต้นไม้=dtôn:f-máai:h=tree"
+  },
+  "word-waterfall": {
+    "meaning": "waterfall",
+    "line": "น้ำตก=nám:h-dtòk:l=waterfall"
+  },
+  "word-wind": {
+    "meaning": "wind",
+    "line": "ลม=lom:m=wind"
+  }
+}
