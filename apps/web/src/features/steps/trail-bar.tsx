@@ -2,7 +2,7 @@ import { toneStrokePath } from "@streetthai/ui";
 import { useLayoutEffect, useMemo, useRef } from "react";
 import { cn } from "../../lib/utils.ts";
 import { keepFocus } from "../../stage/stage-keys.ts";
-import { toneStroke } from "../../stage/tune-strokes.tsx";
+import { toneStroke } from "../../stage/tone-stroke.ts";
 import { hiddenForStep } from "./place-mark.tsx";
 import { trailOf, type TrailStep } from "./trail.ts";
 

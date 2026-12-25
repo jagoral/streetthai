@@ -2,7 +2,7 @@ import type { SceneSummary, Voice } from "@streetthai/content";
 import { toneStrokePath, toneStrokePoint } from "@streetthai/ui";
 import { Fragment } from "react";
 import { cn } from "../../lib/utils.ts";
-import { toneStroke } from "../../stage/tune-strokes.tsx";
+import { toneStroke } from "../../stage/tone-stroke.ts";
 
 export interface SceneMarkProps {
   scene: SceneSummary;

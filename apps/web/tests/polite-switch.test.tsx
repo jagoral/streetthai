@@ -199,8 +199,6 @@ function Home({ audio, motion }: ScreenProps) {
     <HomeStage
       {...homeSource(topicCatalog)}
       first={howMuch}
-      dish={undefined}
-      price={undefined}
       audio={audio}
       slower={slower}
       voice={voice}

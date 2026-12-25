@@ -1,5 +1,5 @@
-import { politeWords, type SpokenLine, type Syllable, type Voice } from "@streetthai/content";
-import { Link, useHydrated } from "@tanstack/react-router";
+import { politeWords, type SpokenLine, type Voice } from "@streetthai/content";
+import { useHydrated } from "@tanstack/react-router";
 import { useState, type ReactNode } from "react";
 import type { AudioPlayer } from "../../audio/audio-player.ts";
 import { useSlower, type SlowerStore } from "../../audio/slower-store.ts";
@@ -21,7 +21,6 @@ import {
 import { keepFocus, useStageKeys } from "../../stage/stage-keys.ts";
 import { useStageWindow } from "../../stage/stage-window.ts";
 import { StageWords } from "../../stage/stage-words.tsx";
-import { TuneStrokes } from "../../stage/tune-strokes.tsx";
 import { useCardPlayback } from "../phrases/use-card-playback.ts";
 import { usePhraseCards } from "../phrases/use-phrase-cards.ts";
 import { openerIn } from "../../lib/focus-return.ts";
@@ -43,8 +42,8 @@ export interface HomeStageProps extends HomeSource, HomeContent {
 /**
  * Home on a desktop: the next phrase of the Learner's Scene as large as the window allows, ready to play.
  * It counts as opened once it plays. Next phrase opens the one after it and plays it, on into the next
- * Scene and Topic. The polite word is the learner's saved one. Beside the player stand the two other ways
- * in: food and prices.
+ * Scene and Topic. The polite word is the learner's saved one. Play and Slower stand on the left, and
+ * Next phrase keeps its place on the right margin, also while a sound error shows.
  */
 export function HomeStage({
   content,
@@ -53,8 +52,6 @@ export function HomeStage({
   isWaiting,
   clock,
   first,
-  dish,
-  price,
   audio,
   slower,
   voice,
@@ -189,8 +186,8 @@ export function HomeStage({
           <Chevron direction="forward" className="size-4" />
         </SoundsLink>
       </p>
-      <div className="flex shrink-0 items-end justify-between">
-        {next !== undefined && (
+      {next !== undefined && (
+        <div className="flex shrink-0 items-center justify-between gap-4">
           <StagePlayer
             play={
               <PlayButton
@@ -202,34 +199,20 @@ export function HomeStage({
             }
           >
             <StageSlower slower={isSlower} onSlowerChange={slower.set} />
-            <button
-              type="button"
-              data-practice=""
-              onMouseDown={keepFocus}
-              onClick={openNext}
-              className="flex h-13 shrink-0 items-center gap-2 rounded-full bg-card pr-4 pl-5 text-ui-md font-medium text-card-foreground transition-[scale,background-color] duration-120 ease-settle hover:bg-muted active:scale-96 motion-reduce:active:scale-100"
-            >
-              Next phrase
-              <Chevron direction="forward" className="size-4.5" />
-            </button>
             <ClipError playback={openAndPlay} className="max-w-60 text-left" />
           </StagePlayer>
-        )}
-        <div className="ml-auto flex shrink-0 items-center gap-6 snug:gap-10">
-          <WayOn
-            to="/food"
-            label="Order street food"
-            sample={dish?.name}
-            syllables={dish?.sentences[voice].syllables}
-          />
-          <WayOn
-            to="/prices"
-            label="Practise prices"
-            sample={price && `฿${price.amount}`}
-            syllables={(price?.lines.male ?? price?.lines.female)?.syllables}
-          />
+          <button
+            type="button"
+            data-practice=""
+            onMouseDown={keepFocus}
+            onClick={openNext}
+            className="flex h-13 shrink-0 items-center gap-2 rounded-full bg-card pr-4 pl-5 text-ui-md font-medium text-card-foreground transition-[scale,background-color] duration-120 ease-settle hover:bg-muted active:scale-96 motion-reduce:active:scale-100"
+          >
+            Next phrase
+            <Chevron direction="forward" className="size-4.5" />
+          </button>
         </div>
-      </div>
+      )}
     </main>
   );
 }
@@ -247,40 +230,5 @@ function PoliteSound({ voice }: PoliteSoundProps): ReactNode {
     <span className="font-sound font-semibold text-foreground">
       {politeWords[voice].syllable.soundSpelling}
     </span>
-  );
-}
-
-interface WayOnProps {
-  to: "/food" | "/prices";
-  label: string;
-  /** A real dish or price, with the strokes of how it sounds. */
-  sample: string | undefined;
-  syllables: readonly Syllable[] | undefined;
-}
-
-function WayOn({ to, label, sample, syllables }: WayOnProps) {
-  const { width } = useStageWindow();
-  const tune =
-    width < 1200
-      ? { step: 13, height: 18, line: 5 }
-      : width < 1400
-        ? { step: 19, height: 24, line: 6.5 }
-        : { step: 24, height: 28, line: 8 };
-  return (
-    <Link to={to} aria-label={label} className="group/way flex flex-col gap-3 rounded-2xl py-1">
-      {sample !== undefined && (
-        <span aria-hidden="true" className="flex h-11 items-center gap-4">
-          <span className="text-ui-heading snug:text-ui-sample">{sample}</span>
-          {syllables !== undefined && <TuneStrokes syllables={syllables} {...tune} />}
-        </span>
-      )}
-      <span className="flex items-center gap-1 text-ui-lead font-medium">
-        {label}
-        <Chevron
-          direction="forward"
-          className="size-4.5 text-muted-foreground transition-[translate] duration-150 ease-settle group-hover/way:translate-x-0.5"
-        />
-      </span>
-    </Link>
   );
 }

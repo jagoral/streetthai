@@ -67,9 +67,6 @@ Every Home label says what happens when you tap it, in words a first-time learne
 │  │  [ Listen hands-free ]                               │ │
 │  │     Plays your phrases with pauses to repeat them.   │ │
 │  └──────────────────────────────────────────────────────┘ │
-│  [ Order street food ]         [ Practise prices ]        │
-│                                 Hear a vendor say a price,│
-│                                 pick the amount           │
 │  [ + Add a phrase ]                                       │
 │      Type it in English, or paste Thai from a chat        │
 │  ( Home  •  Phrases  •  Food  •  Settings )   glass tabs  │
@@ -88,7 +85,7 @@ Every Home label says what happens when you tap it, in words a first-time learne
 │    "What did your Kru say today, or one thing you wished  │
 │     you could say?"                                       │
 │    [ + Type English or paste Thai ]                       │
-│  [ Order street food ]         [ Pack 4: Condo & Grab ]   │
+│  [ Pack 4: Condo & Grab ]                                 │
 │  ( Home  •  Phrases  •  Food  •  Settings )   glass tabs  │
 └───────────────────────────────────────────────────────────┘
 ```
@@ -109,7 +106,7 @@ Every Home label says what happens when you tap it, in words a first-time learne
 
 **The device keeps the Learner's place.** It remembers the last phrase that stood large in each Topic, the last Topic and the last free one. A row that plays in a list does not count, and neither does a phrase opened from Saved. Home goes on after the last phrase, into the next Scene and the next Topic. Paid Topics follow only with paid access; without it, or while access is not known, Home stays in the free Topics and never sells. After the last phrase of all, it takes up a Topic that is not finished, or starts again. One function decides this, [`next-phrase.ts`](../../apps/web/src/features/topics/next-phrase.ts).
 
-**Desktop Home opens with the next phrase of the Scene.** The phrase stands ready and silent, with its Topic, its Scene and the strokes of the Scene above it. It counts as opened once it plays, and the ball stays with it. Next phrase opens the one after it and plays it, on into the next Scene. The polite word switch saves the choice for the whole app.
+**Desktop Home opens with the next phrase of the Scene.** The phrase stands ready and silent, with its Topic, its Scene and the strokes of the Scene above it. It counts as opened once it plays, and the ball stays with it. Next phrase opens the one after it and plays it, on into the next Scene. It keeps its place on the right margin, and Play and Slower stand on the left. Home leads to no other way to practise: Food is a tab, and **Word Sets** and Listen to prices stand in Phrases. The polite word switch saves the choice for the whole app.
 
 **Desktop Phrases is the Topics beside a stage.** The list keeps its own scroll. A click opens a Topic on the stage, and Up and Down go through all Topics in silence, locked ones too. `/phrases` opens the Topic that was open last, or else the one the Learner is in. Space plays the best-known line, Enter is Start, and a click on a phrase opens it and plays it. Beside an open phrase the list holds the phrases of its Topic under their Scenes: Up and Down stay in the Topic, its **Build-ups** included, and the arrow or Esc goes back to the Topics. The replies stand as cards under the phrase: 1 and 2 trade a card with the large words and play it, and the switch at the top then changes their voice instead of the polite word. Show to Local covers the whole window until Esc.
 

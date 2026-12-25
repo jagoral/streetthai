@@ -24,7 +24,7 @@ import { FakeAudioPlayer } from "./fake-audio-player.ts";
 import { FakeRideMotion } from "./fake-ride-motion.ts";
 import { homeSource } from "./home-source.ts";
 import { frozenCatalog } from "./frozen-pack.ts";
-import { expectReadable, settle } from "./screen-checks.ts";
+import { boxOf, expectReadable, settle } from "./screen-checks.ts";
 
 const content = await loadHomeContent(frozenCatalog);
 
@@ -157,15 +157,50 @@ test("a larger browser font breaks a long line where the same layout breaks at t
   expect([await rowsAt(16), await rowsAt(24)]).toEqual([2, 2]);
 });
 
-test("Home names its two ways on, and reads the line as Thai", async () => {
+test("Home has no link to Food or to the prices, and reads the line as Thai", async () => {
   mountHome();
   const main = page.getByRole("main");
-  await expect.element(main.getByRole("link", { name: "Order street food" })).toBeVisible();
-  const links = main.getByRole("link").elements();
-  expect(links.map((link) => link.getAttribute("href"))).toEqual(["/food", "/prices"]);
+  await expect.element(phrase("Not spicy, please.")).toBeVisible();
+  const ways = main
+    .getByRole("link")
+    .elements()
+    .map((link) => link.getAttribute("href"));
+  expect(ways).not.toContain("/food");
+  expect(ways).not.toContain("/prices");
   expect(main.element().querySelector('p[lang="th"]')?.textContent).toBe(
     firstPhrase().lines.male.thai,
   );
+});
+
+test.each([1024, 1280, 1920])(
+  "at %i px Next phrase stands at the right margin, also beside a sound error",
+  async (width) => {
+    await page.viewport(width, 800);
+    const { audio } = mountHome();
+    await expect.element(nextPhrase()).toBeVisible();
+    const before = boxOf(nextPhrase().element());
+    const margin = page.getByRole("group", { name: "Polite word" }).element();
+    expect(before.right).toBeCloseTo(boxOf(margin).right, 0);
+    await userEvent.keyboard(" ");
+    audio.fail(new ClipPlaybackError("clip"));
+    const error = page.getByRole("alert");
+    await expect.element(error).toBeVisible();
+    expect(boxOf(nextPhrase().element())).toEqual(before);
+    const slower = boxOf(page.getByRole("button", { name: "Slower" }).element());
+    expect(boxOf(error.element()).left).toBeGreaterThanOrEqual(slower.right);
+    expect(boxOf(error.element()).right).toBeLessThan(before.left);
+  },
+);
+
+test("Tab goes from Play to Slower to Next phrase", async () => {
+  mountHome();
+  await expect.element(phrase("Not spicy, please.")).toBeVisible();
+  const stop = play("Not spicy, please.").element();
+  if (stop instanceof HTMLElement) stop.focus();
+  await userEvent.keyboard("{Tab}");
+  await expect.element(page.getByRole("button", { name: "Slower" })).toHaveFocus();
+  await userEvent.keyboard("{Tab}");
+  await expect.element(nextPhrase()).toHaveFocus();
 });
 
 test.each([
@@ -252,4 +287,8 @@ function phrase(meaning: string) {
 
 function play(meaning: string) {
   return page.getByRole("button", { name: `Play: ${meaning}` });
+}
+
+function nextPhrase() {
+  return page.getByRole("button", { name: "Next phrase" });
 }

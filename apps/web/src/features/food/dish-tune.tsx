@@ -2,7 +2,7 @@ import type { Syllable } from "@streetthai/content";
 import { toneStrokePoint } from "@streetthai/ui";
 import { useLayoutEffect, useRef } from "react";
 import { prefersReducedMotion } from "../../lib/reduced-motion.ts";
-import { toneStroke } from "../../stage/tune-strokes.tsx";
+import { toneStroke } from "../../stage/tone-stroke.ts";
 
 export interface DishTuneProps {
   syllables: readonly Syllable[];
