@@ -16,7 +16,6 @@ import { LandingPage } from "../../features/landing/landing-page.tsx";
 import { useLearner, useLearnerVoiceChoice } from "../../features/learner/use-learner-voice.ts";
 import { useOpener } from "../../lib/focus-return.ts";
 import { ByWidth } from "../../stage/by-width.tsx";
-import { pageTitle } from "../../lib/page-title.ts";
 
 export const Route = createFileRoute("/_tabs/")({
   loader: async ({ context: { content } }) => {
@@ -26,10 +25,7 @@ export const Route = createFileRoute("/_tabs/")({
     ]);
     return { home, landing };
   },
-  head: () => ({
-    ...pageTitle("Home"),
-    links: [{ rel: "preconnect", href: "https://audio.streetthai.app" }],
-  }),
+  head: () => ({ links: [{ rel: "preconnect", href: "https://audio.streetthai.app" }] }),
   component: FirstPage,
 });
 

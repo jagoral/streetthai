@@ -16,7 +16,6 @@ const dish = first(await content.listDishes());
 
 /** Every page of the app, with an address of it and its name. A new page needs a line here and a title. */
 const pages: Readonly<Record<string, readonly [address: string, name: string]>> = {
-  "/": ["/", "Home"],
   "/phrases": ["/phrases", "Phrases"],
   "/food": ["/food", "Food"],
   "/settings": ["/settings", "Settings"],
@@ -49,6 +48,9 @@ const pages: Readonly<Record<string, readonly [address: string, name: string]>> 
   "/terms": ["/terms", "Terms of Service"],
 };
 
+/** Home is also the landing page, whose link people send to a friend, so it has only the name of the app. */
+const homeAndLanding = "/";
+
 /** Addresses that show no page: the API, and the frame that leads to the real address. */
 const withoutPage = ["/api/$", "/phrases/app-shell"];
 
@@ -57,11 +59,17 @@ test("every page has an address and a name here", () => {
   const paths = Object.values(routesById)
     .filter(({ id, fullPath }) => id !== "__root__" && id !== "/_tabs" && fullPath !== undefined)
     .map(({ fullPath }) => String(fullPath));
-  expect(paths.toSorted()).toEqual([...Object.keys(pages), ...withoutPage].toSorted());
+  expect(paths.toSorted()).toEqual(
+    [...Object.keys(pages), homeAndLanding, ...withoutPage].toSorted(),
+  );
 });
 
 test.each(Object.entries(pages))("%s has its own title", async (_path, [address, name]) => {
   expect(await titleAt(address)).toBe(`${name} · StreetThai`);
+});
+
+test("Home has only the name of the app", async () => {
+  expect(await titleAt(homeAndLanding)).toBe("StreetThai");
 });
 
 test("no title shows Thai, also not of something locked", async () => {
