@@ -355,3 +355,21 @@ test("before the last step nobody sees or hears that the sentence is complete", 
   await expect.element(page.getByRole("button", { name: /^Next/ }).first()).toBeVisible();
   await expect.element(page.getByText(/^The sentence is complete/)).not.toBeVisible();
 });
+
+test.each([
+  [320, 568],
+  [375, 553],
+])("at %i x %i “The sentence is complete.” stands over the player", async (width, height) => {
+  await page.viewport(width, height);
+  await mountApp("/phrases/build/can#4", { content });
+  const ends = page.getByText(/^The sentence is complete\./);
+  await expect.element(ends).toBeVisible();
+  const player = document.querySelector('[data-slot="screen-footer"]');
+  const replies = page.getByRole("group", { name: "What they may say back" }).element();
+  const underSentence = page
+    .getByText(/^Next: the phrases of/)
+    .element()
+    .getBoundingClientRect();
+  expect(underSentence.top).toBeLessThanOrEqual(player?.getBoundingClientRect().top ?? 0);
+  expect(underSentence.bottom).toBeLessThanOrEqual(replies.getBoundingClientRect().top);
+});

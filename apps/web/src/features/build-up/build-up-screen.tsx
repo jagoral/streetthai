@@ -171,7 +171,7 @@ export function BuildUpScreen({
               isSettled={isSettled}
               isAway={isLast && save.message !== undefined}
               className={cn(
-                "absolute left-1/2 -translate-x-1/2 transition-opacity duration-120 ease-settle",
+                "absolute left-1/2 -translate-x-1/2 max-[359px]:left-[calc(50%-10px)] transition-opacity duration-120 ease-settle",
                 isLast && save.message !== undefined && "pointer-events-none opacity-0",
               )}
             />
@@ -261,7 +261,10 @@ export function BuildUpScreen({
                             )}
                             {lines[voice].clip?.source === "preview" && <span>Preview Audio</span>}
                           </p>
-                          <Title tabIndex={-1} className="text-ui-xl text-balance outline-none">
+                          <Title
+                            tabIndex={-1}
+                            className="text-ui-xl text-balance outline-none short:text-ui-lg"
+                          >
                             {stepTitle(meaning)}
                           </Title>
                         </div>

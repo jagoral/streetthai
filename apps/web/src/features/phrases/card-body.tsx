@@ -29,7 +29,7 @@ export interface CardBodyProps {
   also?: ReactNode;
   /**
    * What stands under the replies, such as what ends with this phrase. On a short screen it stands above them,
-   * so that the player never hides it. On a page of steps the last step has it, always under the replies.
+   * so that the player never hides it. On a page of steps the last step has it.
    */
   foot?: ReactNode;
   /**
@@ -185,8 +185,7 @@ export function CardBody({
           data-slot="card-foot"
           data-arrives={steps?.last}
           className={cn(
-            "pt-5 text-center empty:hidden",
-            steps === undefined && "short:pt-0 short:pb-3",
+            "pt-5 text-center empty:hidden short:pt-1 short:pb-3",
             steps !== undefined &&
               !steps.isLast &&
               "pointer-events-none invisible absolute inset-x-6 bottom-0",
@@ -231,7 +230,7 @@ function ReplyRows({ card, voice, reply, isPlaying, onChoose, steps }: ReplyRows
       inert={isAway}
       className={cn(
         lineRowsClassName,
-        steps === undefined && afterFootClassName,
+        afterFootClassName,
         isAway && "pointer-events-none invisible absolute inset-x-6 bottom-0",
       )}
     >
