@@ -27,6 +27,7 @@ import { createSavedStore } from "./features/saved/saved-store.ts";
 import { createSoundsMark } from "./features/sounds/sounds-mark.ts";
 import { createPlaceStore } from "./features/topics/places.ts";
 import { createEnglishFirst } from "./features/words/english-first.ts";
+import { changeVersionCalmly, createSurroundings } from "./lib/change-version.ts";
 import { createFocusReturn } from "./lib/focus-return.ts";
 import { createListScroll } from "./lib/list-scroll.ts";
 import { createScreenChange, landScreen } from "./lib/screen-change.ts";
@@ -97,7 +98,12 @@ export function getRouter() {
     defaultNotFoundComponent: PageNotFound,
   });
   if (screenChange) router.subscribe("onRendered", landScreen);
-  if (typeof window !== "undefined") stayWithoutSignal(router, createConnection());
+  if (typeof window !== "undefined") {
+    stayWithoutSignal(router, createConnection());
+    const isBusy = () =>
+      context.audio.clipTime() !== undefined || document.querySelector("[role=dialog]") !== null;
+    changeVersionCalmly(router.history, createSurroundings(isBusy));
+  }
   return router;
 }
 
@@ -112,6 +118,9 @@ const loadDexieStorage = createClientOnlyFn(async () => {
   return getRxStorageDexie();
 });
 
+/** The plugin would reload the page as soon as a new version is stored. `changeVersionCalmly` waits. */
 const registerServiceWorker = createClientOnlyFn(() => {
-  void import("virtual:pwa-register").then(({ registerSW }) => registerSW({ immediate: true }));
+  void import("virtual:pwa-register").then(({ registerSW }) =>
+    registerSW({ immediate: true, onNeedReload: () => {} }),
+  );
 });
