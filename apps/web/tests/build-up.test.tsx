@@ -5,7 +5,8 @@ import { page, userEvent } from "vitest/browser";
 import { ClipPlaybackError } from "../src/audio/audio-player.ts";
 import { createSlowerStore } from "../src/audio/slower-store.ts";
 import type { SoundStart } from "../src/audio/sound-start.ts";
-import { BuildUpScreen, type OpenStep } from "../src/features/build-up/build-up-screen.tsx";
+import { BuildUpScreen } from "../src/features/build-up/build-up-screen.tsx";
+import type { OpenStep } from "../src/features/steps/use-open-step.ts";
 import { mountPaths, useRidePage } from "./ball-ride-harness.tsx";
 import {
   act,

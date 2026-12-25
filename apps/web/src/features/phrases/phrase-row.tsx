@@ -13,8 +13,7 @@ import { asTitle } from "../../lib/as-title.ts";
 import { cn } from "../../lib/utils.ts";
 import type { RideMotion } from "../../ride/ride-motion.ts";
 import { useBallRide } from "../../ride/use-ball-ride.ts";
-import { openerIn, type FocusReturn } from "../../lib/focus-return.ts";
-import { useOpener } from "../../lib/use-opener.ts";
+import { openerIn, type FocusReturn, useOpener } from "../../lib/focus-return.ts";
 import { listSearch, type PhraseListName } from "../saved/list-search.ts";
 import { passHeading } from "./pass-heading.ts";
 

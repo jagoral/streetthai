@@ -1,15 +1,16 @@
 import type { Voice } from "@streetthai/content";
 import { Link, useHydrated } from "@tanstack/react-router";
-import { useEffect, useState, type ReactNode } from "react";
+import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 import { DeviceMarks, hiddenForPlace } from "../../components/device-marks.tsx";
 import { LogoMark } from "../../components/logo-mark.tsx";
 import { NavGlyph } from "../../components/nav-items.tsx";
 import { asTitle } from "../../lib/as-title.ts";
-import { openerIn, type FocusReturn } from "../../lib/focus-return.ts";
+import { openerIn, type FocusReturn, useOpener } from "../../lib/focus-return.ts";
 import { carryChange } from "../../lib/screen-change.ts";
-import { useOpener } from "../../lib/use-opener.ts";
 import { cn } from "../../lib/utils.ts";
 import type { SceneSeen, StageMemory } from "../../stage/stage-memory.ts";
+import type { SoundsMark } from "../sounds/sounds-mark.ts";
+import { SoundsRow } from "../sounds/sounds-row.tsx";
 import type { NextPhrase } from "../topics/next-phrase.ts";
 import { ScenePath } from "./scene-path.tsx";
 import { useNextOnHome, type HomeSource } from "./use-next-on-home.ts";
@@ -18,6 +19,7 @@ export interface HomeScreenProps extends HomeSource {
   voice: Voice;
   memory: StageMemory;
   focusReturn: FocusReturn;
+  soundsMark: SoundsMark;
 }
 
 /**
@@ -25,7 +27,7 @@ export interface HomeScreenProps extends HomeSource {
  * phrase, one button that opens this phrase, and round shortcuts to Food and Prices. No Review,
  * hands-free, days left or time of day (ch.07 §1B).
  */
-export function HomeScreen({ voice, memory, focusReturn, ...source }: HomeScreenProps) {
+export function HomeScreen({ voice, memory, focusReturn, soundsMark, ...source }: HomeScreenProps) {
   const { next } = useNextOnHome(source);
   return (
     <main className="mx-auto flex min-h-dvh max-w-120 flex-col sideways:max-w-180 bg-background pt-[env(safe-area-inset-top,0px)] pr-[max(24px,env(safe-area-inset-right,0px))] pb-(--tab-clear) pl-[max(24px,env(safe-area-inset-left,0px))] text-foreground">
@@ -43,6 +45,7 @@ export function HomeScreen({ voice, memory, focusReturn, ...source }: HomeScreen
           voice={voice}
           memory={memory}
           focusReturn={focusReturn}
+          soundsMark={soundsMark}
           isWaiting={source.isWaiting}
         />
       )}
@@ -71,9 +74,17 @@ interface SceneOnHomeProps extends Pick<HomeSource, "isWaiting"> {
   voice: Voice;
   memory: StageMemory;
   focusReturn: FocusReturn;
+  soundsMark: SoundsMark;
 }
 
-function SceneOnHome({ next, voice, memory, focusReturn, isWaiting }: SceneOnHomeProps) {
+function SceneOnHome({
+  next,
+  voice,
+  memory,
+  focusReturn,
+  soundsMark,
+  isWaiting,
+}: SceneOnHomeProps) {
   const { topic, scene, phrase, index } = next;
   const [seen] = useState<SceneSeen | undefined>(memory.home);
   const name = sceneName(next);
@@ -82,6 +93,17 @@ function SceneOnHome({ next, voice, memory, focusReturn, isWaiting }: SceneOnHom
   }, [index, memory, name]);
   const meaning = asTitle(phrase.meaning);
   const opener = useOpener(focusReturn, openerIn("home", "start"));
+  const start = useRef<HTMLAnchorElement>(null);
+  const { ref: openerRef } = opener;
+  const startRef = useCallback(
+    (element: HTMLAnchorElement | null) => {
+      start.current = element;
+      openerRef(element);
+    },
+    [openerRef],
+  );
+  const [isRowHidden, setRowHidden] = useState(false);
+  useEffect(() => focusReturn.returnElsewhere("home", start.current), [focusReturn]);
 
   return (
     <section
@@ -112,11 +134,16 @@ function SceneOnHome({ next, voice, memory, focusReturn, isWaiting }: SceneOnHom
         next={index}
         rides={seen !== undefined && seen.scene === name && seen.index < index}
       />
+      <SoundsRow mark={soundsMark} start={start} onHide={() => setRowHidden(true)} />
+      <p role="status" className="sr-only">
+        {isRowHidden && "You can find it in Help."}
+      </p>
       <Link
         to="/phrases/$id"
         params={{ id: phrase.id }}
         viewTransition={carryChange}
-        {...opener}
+        ref={startRef}
+        onClick={opener.onClick}
         aria-label={`Start: ${meaning}`}
         className="screen-act flex min-h-16 shrink-0 items-center sideways:min-h-12 justify-center rounded-full bg-primary px-5 text-ui-lead font-medium text-primary-foreground transition-[scale] duration-120 ease-settle touch-control active:scale-96 motion-reduce:active:scale-100"
       >

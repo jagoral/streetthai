@@ -5,7 +5,7 @@ import { page } from "vitest/browser";
 import { ClipPlaybackError } from "../src/audio/audio-player.ts";
 import { createSlowerStore } from "../src/audio/slower-store.ts";
 import { BuildUpDesktop } from "../src/features/build-up/build-up-desktop.tsx";
-import type { OpenStep } from "../src/features/build-up/build-up-screen.tsx";
+import type { OpenStep } from "../src/features/steps/use-open-step.ts";
 import { createStageMemory, type StageMemory } from "../src/stage/stage-memory.ts";
 import { mountPaths, useRidePage } from "./ball-ride-harness.tsx";
 import {
@@ -73,6 +73,21 @@ test("a mouse click on a stroke at the top leaves the focus, so that the keys st
   expect(stroke.dispatchEvent(down), "the focus stays where it was").toBe(false);
   await key(" ");
   expect(audio.started).toHaveLength(1);
+});
+
+test("Enter goes on and on after a step back by keyboard", async () => {
+  const { motion } = await open("can");
+  await key("Enter");
+  await glide(motion, 700);
+  document.querySelector<HTMLElement>('[data-slot="trail"] button')?.focus();
+  await act(() => {
+    if (document.activeElement instanceof HTMLElement) document.activeElement.click();
+  });
+  for (const next of ["Can I?", "Can I pay?"]) {
+    await glide(motion, 700);
+    await key("Enter");
+    expect(title()).toBe(next);
+  }
 });
 
 test("a held Enter on a button of the player works once", async () => {

@@ -1,15 +1,8 @@
-import {
-  getRouteApi,
-  useHydrated,
-  useLocation,
-  useNavigate,
-  useRouter,
-} from "@tanstack/react-router";
-import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
+import { getRouteApi, useNavigate } from "@tanstack/react-router";
+import { useCallback, useEffect } from "react";
 import type { TopicSummary } from "@streetthai/content";
-import type { StageMemory } from "../../stage/stage-memory.ts";
+import { useOpenStep, type OpenStep } from "../steps/use-open-step.ts";
 import { startOfScene } from "../topics/next-phrase.ts";
-import type { OpenStep } from "./build-up-screen.tsx";
 
 export interface BuildUpPage {
   /** `undefined` when the content no longer has it. */
@@ -35,12 +28,17 @@ export function useBuildUpPage({ showsReplies }: BuildUpPageOptions): BuildUpPag
   const { content, places, stage } = pages.useRouteContext();
   const navigate = useNavigate();
   const { summary, steps } = buildUp;
+  const path = `/phrases/build/${summary.id}`;
+  const last = steps.length - 1;
   const { opensAt, key, keep } = useOpenStep({
-    id: summary.id,
+    path,
+    lastPath: showsReplies ? `${path}/replies` : undefined,
     steps: steps.length,
-    memory: stage,
-    showsReplies,
+    wasHeard: (step) => step === last && stage.repliesOf === summary.id,
   });
+  useEffect(() => {
+    stage.repliesOf = undefined;
+  }, [stage]);
   const topic = content.topics.find(({ id }) => id === summary.topicId);
   const scene = topic?.scenes.find(({ buildUps }) => buildUps.some(({ id }) => id === summary.id));
 
@@ -71,93 +69,6 @@ export function useBuildUpPage({ showsReplies }: BuildUpPageOptions): BuildUpPag
       void navigate({ to: "/phrases/$id", params: { id: phrase.id } });
     },
   };
-}
-
-interface OpenAddress {
-  readonly id: string;
-  readonly at: OpenStep;
-  /** Counts the times that somebody else than this page changed the step in the address. */
-  readonly visit: number;
-}
-
-interface UsedStepOptions extends BuildUpPageOptions {
-  readonly id: string;
-  readonly steps: number;
-  readonly memory: StageMemory;
-}
-
-interface UsedStep {
-  readonly opensAt: OpenStep | undefined;
-  readonly key: string;
-  /** Notes that the page itself puts this step into the address, and returns whether it has to. */
-  readonly keep: (hash: string) => boolean;
-}
-
-/**
- * Reads the step from the address, and again when another Build-up opens or somebody changes the step there.
- * A number that no step has leads to the nearest one, and the replies to the last. The page stays while the
- * next one loads, and the address is already the next one's then, so only its own addresses count.
- */
-function useOpenStep({ id, steps, memory, showsReplies }: UsedStepOptions): UsedStep {
-  const isHydrated = useHydrated();
-  const { history } = useRouter();
-  const ownAddress = useCallback(
-    ({ pathname, hash }: Address) => {
-      const path = pathname.replace(/\/$/, "");
-      const own = `/phrases/build/${id}`;
-      const isOwn = path === own || (showsReplies && path === `${own}/replies`);
-      return isOwn ? `${path}#${hash.replace(/^#/, "")}` : undefined;
-    },
-    [id, showsReplies],
-  );
-  const address = useLocation({ select: ownAddress });
-  const seen = useRef({ id, address });
-  const kept = useRef<string | undefined>(undefined);
-  const read = (visit: number): OpenAddress => ({ id, at: readStep(), visit });
-  const [opened, setOpened] = useState(() => (isHydrated ? read(0) : undefined));
-  const current = opened === undefined || opened.id === id ? opened : read(0);
-  if (current !== opened) setOpened(current);
-
-  function readStep(): OpenStep {
-    const { hash: asked, pathname } = history.location;
-    if (pathname.endsWith("/replies")) return { step: steps - 1, isHeard: true };
-    const step = Math.min(steps, Math.max(1, Number.parseInt(asked.slice(1), 10) || 1)) - 1;
-    return { step, isHeard: memory.repliesOf === id && step === steps - 1 };
-  }
-
-  useLayoutEffect(() => {
-    if (opened === undefined) setOpened(read(0));
-  }, [opened]);
-  useEffect(() => {
-    if (address === undefined) return;
-    const { current: last } = seen;
-    if (last.id === id && last.address === address) return;
-    seen.current = { id, address };
-    if (last.id === id && kept.current !== ownAddress(history.location))
-      setOpened((before) => before && read(before.visit + 1));
-  }, [address, history, id, ownAddress]);
-  useEffect(() => {
-    memory.repliesOf = undefined;
-  }, [memory]);
-
-  return {
-    opensAt: current?.at,
-    key: current === undefined ? "page" : `${id} ${current.visit}`,
-    keep: useCallback(
-      (hash: string) => {
-        const now = ownAddress(history.location);
-        if (now === undefined) return false;
-        kept.current = `/phrases/build/${id}#${hash}`;
-        return kept.current !== now;
-      },
-      [history, id, ownAddress],
-    ),
-  };
-}
-
-interface Address {
-  readonly pathname: string;
-  readonly hash: string;
 }
 
 const pages = getRouteApi("/phrases/build/$id");

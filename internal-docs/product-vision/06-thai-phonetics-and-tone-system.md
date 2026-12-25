@@ -22,7 +22,7 @@ Street-sign **RTGS** strips tones and vowel length, while ad-hoc spellings use `
 | **Zero / Glottal Initial** | *(vowel onset)* (**อ**) | silent onset | `อ` is a silent mid-class carrier for vowel-initial syllables (`ao` เอา, `à-rɔ̀i` อร่อย). |
 | **Unreleased Final Stops** | **`-p`**, **`-t`**, **`-k`** | stop-lip / stop-tongue | Close airflow cleanly at syllable end with zero breath puff (`kráp`, `pèt`, `bàat`, `yók`, `dtà-gìap`). |
 | **Glottal Stop After Short Open Vowels** | *(unwritten `ʔ`)* | sharp catch ("uh-oh") | Short open syllables (`ná`, `kâ`, `sà-`) end abruptly with a crisp glottal stop rather than trailing off. |
-| **Voiced Initial Stops** | **`b`** (บ), **`d`** (ด/ฎ) | **b**og, **d**og | Standard voiced `b`/`d`. |
+| **Voiced Initial Stops** | **`b`** (บ), **`d`** (ด/ฎ) | **b**ed, **d**og | Standard voiced `b`/`d`. |
 | **Initial `ng`** | **`ng`** (ง) | si**ng** (syllable start) | Drilled via true minimal pair vs. `n-` in Lesson 0 (`ngaan` งาน vs. `naan` นาน). |
 | **Affricates & Fricatives** | **`j`** (จ), **`ch`** (ฉ/ช/ฌ), **`s`** (ส/ศ/ษ/ซ), **`f`** (ฝ/ฟ), **`h`** (ห/ฮ) | **j**ar, **ch**at, **s**end, **f**og, **h**ave | `j` is unaspirated; `ch` is aspirated. |
 | **Sonorants** | **`m`** (ม), **`n`** (น/ณ), **`y`** (ย/ญ), **`r`** (ร), **`l`** (ล/ฬ), **`w`** (ว) | Standard English | Local Tips note colloquial Bangkok `r`→`l` or cluster drops (`kráp` → `káp`). |

@@ -1,13 +1,13 @@
 import { toneStrokePoint, type Tone } from "@streetthai/ui";
 
 export interface TrailStep {
-  readonly meaning: string;
-  /** The tone of the first new word. */
+  /** What a screen reader calls it, such as “Step 2, Can I?”. */
+  readonly name: string;
   readonly tone: Tone;
 }
 
-/** The strokes of the steps as one line at the top of a Build-up. All lengths are in px. */
-export interface StepTrail {
+/** The strokes of the steps as one line at the top of a page. All lengths are in px. */
+export interface Trail {
   readonly width: number;
   readonly height: number;
   /** Where the stroke of each step starts, and how wide it is. */
@@ -27,7 +27,7 @@ export interface TrailStops {
 }
 
 /** Joins the strokes of the steps into one line. */
-export function trailOf(tones: readonly Tone[]): StepTrail {
+export function trailOf(tones: readonly Tone[]): Trail {
   const drawn = tones.map((tone, index) => {
     const from = index * (strokeWide + gap);
     const at = (progress: number): Spot => {

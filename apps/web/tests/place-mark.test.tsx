@@ -1,5 +1,5 @@
 import { beforeEach, expect, onTestFinished, test } from "vitest";
-import { placeScript } from "../src/features/build-up/step-mark.tsx";
+import { placeScript } from "../src/features/steps/place-mark.tsx";
 
 beforeEach(() => {
   const { href } = location;

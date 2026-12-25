@@ -414,17 +414,17 @@ describe("on a desktop", () => {
     await expect.element(link("First days, 15 phrases, open")).toBeVisible();
     await app.router.navigate({ to: "/phrases/$id", params: { id: "stop-here" } });
     await expect.poll(app.address).toBe("/phrases/stop-here");
-    await expect.poll(() => openList().scrollTop).toBeGreaterThan(100);
+    await expect.poll(() => openSounds().scrollTop).toBeGreaterThan(100);
     await framesPassed();
-    const before = openList().scrollTop;
-    openList().scrollBy({ top: -8, behavior: "instant" });
+    const before = openSounds().scrollTop;
+    openSounds().scrollBy({ top: -8, behavior: "instant" });
     await framesPassed();
-    expect(openList().scrollTop).toBeLessThan(before);
+    expect(openSounds().scrollTop).toBeLessThan(before);
     app.router.history.back();
     await expect.element(link("First days, 15 phrases, open")).toBeInTheDocument();
     await framesPassed();
     const row = boxOf(link("First days, 15 phrases, open").element());
-    const box = boxOf(openList());
+    const box = boxOf(openSounds());
     expect([row.top >= box.top, row.bottom <= box.bottom]).toEqual([true, true]);
   });
 
@@ -626,7 +626,7 @@ function openStage(): Element {
 }
 
 /** The list that holds the open row. */
-function openList(): Element {
+function openSounds(): Element {
   return document.querySelector("[data-open]")?.closest(".overflow-y-auto") ?? document.body;
 }
 

@@ -1,5 +1,5 @@
 import type { PhraseCard, Voice } from "@streetthai/content";
-import { useRef, useState, type ReactNode } from "react";
+import { useCallback, useRef, useState, type ReactNode } from "react";
 import type { AudioPlayer } from "../../audio/audio-player.ts";
 import type { ClipPlayback } from "../../audio/use-clip-playback.ts";
 import { iconButtonClassName } from "../../components/action-class.ts";
@@ -14,8 +14,10 @@ import {
 } from "../../components/ui/bottom-sheet.tsx";
 import { Sheet } from "../../components/ui/sheet.tsx";
 import { asTitle } from "../../lib/as-title.ts";
+import { openerIn } from "../../lib/focus-return.ts";
 import { cn } from "../../lib/utils.ts";
 import type { StageMemory } from "../../stage/stage-memory.ts";
+import { OpensSounds, soundsTitle, useSoundsOpener } from "../sounds/sounds-link.tsx";
 import { WordByWordRow } from "./word-by-word-row.tsx";
 
 export interface PhraseMoreSheetProps {
@@ -54,6 +56,15 @@ export function PhraseMoreSheet({
   const [open, setOpen] = useState<"more" | "local" | undefined>(undefined);
   const button = useRef<HTMLButtonElement>(null);
   const line = card.lines[voice];
+  const sounds = useSoundsOpener(openerIn("more", card.id));
+  const soundsRef = sounds?.ref;
+  const buttonRef = useCallback(
+    (element: HTMLButtonElement | null) => {
+      button.current = element;
+      soundsRef?.(element);
+    },
+    [soundsRef],
+  );
 
   return (
     <>
@@ -61,7 +72,7 @@ export function PhraseMoreSheet({
         open={open === "more"}
         onOpenChange={(next) => setOpen(next ? "more" : undefined)}
       >
-        <BottomSheetTrigger ref={button} aria-label="More" className={iconButtonClassName}>
+        <BottomSheetTrigger ref={buttonRef} aria-label="More" className={iconButtonClassName}>
           <svg aria-hidden="true" viewBox="0 0 24 24" className="size-5.5" fill="currentColor">
             <circle cx="5.5" cy="12" r="2" />
             <circle cx="12" cy="12" r="2" />
@@ -82,6 +93,15 @@ export function PhraseMoreSheet({
                 </RowIcon>
               }
             />
+          )}
+          {sounds !== undefined && (
+            <OpensSounds onClick={sounds.onClick} className={cn(rowClassName, pressClassName)}>
+              <RowIcon>
+                <path d="M3.5 15c2.5-7 5.5-7 8.5-1.5s5.5 5 8.5-3.5" />
+              </RowIcon>
+              <span className="min-w-0 flex-1">{soundsTitle}</span>
+              <Chevron direction="forward" className="size-4.5 shrink-0 text-muted-foreground" />
+            </OpensSounds>
           )}
           <button
             type="button"

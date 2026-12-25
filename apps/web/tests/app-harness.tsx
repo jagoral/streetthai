@@ -18,6 +18,7 @@ import { startedKey } from "../src/db/learner-voice-store.ts";
 import type { DbConnection } from "../src/db/use-street-thai-db.ts";
 import { createFirstSave } from "../src/features/saved/first-save.ts";
 import { createSavedStore } from "../src/features/saved/saved-store.ts";
+import { createSoundsMark } from "../src/features/sounds/sounds-mark.ts";
 import { createPlaceStore } from "../src/features/topics/places.ts";
 import { createFocusReturn } from "../src/lib/focus-return.ts";
 import { createListScroll } from "../src/lib/list-scroll.ts";
@@ -33,6 +34,8 @@ import { Route as repliesRoute } from "../src/routes/phrases.$id.replies.tsx";
 import { Route as phraseRoute } from "../src/routes/phrases.$id.tsx";
 import { Route as plansRoute } from "../src/routes/plans.tsx";
 import { Route as savedRoute } from "../src/routes/saved.tsx";
+import { Route as helpRoute } from "../src/routes/settings.help.tsx";
+import { Route as soundsRoute } from "../src/routes/sounds.tsx";
 import { Route as topicRoute } from "../src/routes/topics.$id.tsx";
 import { createStageMemory } from "../src/stage/stage-memory.ts";
 import globalCss from "../src/styles.css?inline";
@@ -161,6 +164,7 @@ export async function mountApp(path: string, setup: AppSetup = {}): Promise<Moun
     focusReturn: createFocusReturn(),
     listScroll: createListScroll(),
     stage: createStageMemory(),
+    soundsMark: createSoundsMark(() => localStorage),
   };
   const router = createRouter({
     routeTree,
@@ -209,6 +213,8 @@ function joinRoutes() {
   place(buildUpRepliesRoute, buildUpRoute, { id: "/replies", path: "/replies" });
   place(plansRoute, rootRoute, { id: "/plans", path: "/plans" });
   place(savedRoute, rootRoute, { id: "/saved", path: "/saved" });
+  place(helpRoute, rootRoute, { id: "/settings/help", path: "/settings/help" });
+  place(soundsRoute, rootRoute, { id: "/sounds", path: "/sounds" });
   place(topicRoute, rootRoute, { id: "/topics/$id", path: "/topics/$id" });
   return rootRoute.addChildren([
     tabsRoute.addChildren([homeRoute, phrasesRoute]),
@@ -216,6 +222,8 @@ function joinRoutes() {
     buildUpRoute.addChildren([buildUpStepsRoute, buildUpRepliesRoute]),
     plansRoute,
     savedRoute,
+    helpRoute,
+    soundsRoute,
     topicRoute,
   ]);
 }

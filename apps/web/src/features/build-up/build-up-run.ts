@@ -1,4 +1,5 @@
 import type { ClipPlaybackStatus } from "../../audio/use-clip-playback.ts";
+import type { ButtonNames, StepButtons } from "../steps/step-buttons.ts";
 import type { GlideWay } from "./step-glide.ts";
 
 /** Where the Learner is in a Build-up, as far as the clip playback does not know it. */
@@ -14,8 +15,6 @@ export interface BuildUpRun {
   readonly move: StepMove;
   /** Which button played last, so the ball flies home to it. */
   readonly player: "main" | "side";
-  /** Whether Next and Stop have just changed into each other and take no tap yet. */
-  readonly isGuarded: boolean;
 }
 
 export interface StepMove {
@@ -37,19 +36,8 @@ export type BuildUpEvent =
   /** A finger took the words. */
   | { readonly type: "held" }
   | { readonly type: "settled" }
-  | { readonly type: "guarded" }
-  | { readonly type: "released" }
   /** Another voice says the words. */
   | { readonly type: "revoiced" };
-
-/** What the buttons of the player are. `next` on the side is the white arrow, which plays nothing. */
-export interface BuildUpButtons {
-  readonly main: "play" | "stop" | "next";
-  readonly side: "next" | "play" | "stop";
-}
-
-/** How long Next and Stop take no tap after they changed into each other, in ms. */
-export const guardTime = 300;
 
 export function openRun(step: number, isHeard = false): BuildUpRun {
   return {
@@ -59,7 +47,6 @@ export function openRun(step: number, isHeard = false): BuildUpRun {
     words: "still",
     move: { way: "at-once" },
     player: "main",
-    isGuarded: false,
   };
 }
 
@@ -101,16 +88,12 @@ export function buildUpRun(run: BuildUpRun, event: BuildUpEvent): BuildUpRun {
       return { ...run, words: "held" };
     case "settled":
       return run.words === "still" ? run : { ...run, words: "still" };
-    case "guarded":
-      return { ...run, isGuarded: true };
-    case "released":
-      return run.isGuarded ? { ...run, isGuarded: false } : run;
     case "revoiced":
       return { ...run, waits: undefined, heard: new Set() };
   }
 }
 
-export function buttonsOf(run: BuildUpRun, status: ClipPlaybackStatus): BuildUpButtons {
+export function buttonsOf(run: BuildUpRun, status: ClipPlaybackStatus): StepButtons {
   const sounds = status === "playing" || run.waits === "play";
   if (run.heard.has(run.step)) return { main: "next", side: sounds ? "stop" : "play" };
   if (sounds) return { main: "stop", side: "next" };
@@ -121,4 +104,14 @@ export function buttonsOf(run: BuildUpRun, status: ClipPlaybackStatus): BuildUpB
 /** Whether Next, the white arrow and Enter work. The finished sentence is seen before anyone leaves it. */
 export function canGoOn(run: BuildUpRun, steps: number): boolean {
   return run.step < steps - 1 || run.words === "still";
+}
+
+/** What the two buttons are called. On the last step Next leaves the Build-up, and says so. */
+export function buttonNames({ main, side }: StepButtons, isLast: boolean): ButtonNames {
+  const names = { play: "Play", stop: "Stop" } as const;
+  const next = isLast ? "Next, to the Scene" : undefined;
+  return {
+    main: main === "next" ? (next ?? "Next") : names[main],
+    side: side === "next" ? (next ?? "Next, without playing") : names[side],
+  };
 }

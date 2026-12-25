@@ -1,8 +1,14 @@
 import { useRef, type PointerEvent, type RefObject } from "react";
-import type { StepHand } from "./step-line.tsx";
 
-export interface StepSwipeOptions {
-  hand: RefObject<StepHand | null>;
+/** What a finger does with the words. */
+export interface SwipeHand {
+  drag(by: number, time: number): void;
+  /** Lets the words go back to where they were, from rest or with the speed of the finger. */
+  letGo(isAtRest: boolean): void;
+}
+
+export interface SwipeOptions {
+  hand: RefObject<SwipeHand | null>;
   step: number;
   steps: number;
   /** Whether the words wait for the finger to let go, for reduced motion. */
@@ -12,7 +18,7 @@ export interface StepSwipeOptions {
   onStep: (step: number) => void;
 }
 
-export interface StepSwipe {
+export interface SwipeHandlers {
   onPointerDown: (event: PointerEvent) => void;
   onPointerMove: (event: PointerEvent) => void;
   onPointerUp: (event: PointerEvent) => void;
@@ -20,17 +26,17 @@ export interface StepSwipe {
 }
 
 /**
- * A swipe that moves the words of a Build-up themselves. The first px do not count, a second finger is
+ * A swipe that moves the words of a step themselves. The first px do not count, a second finger is
  * ignored, and a drag that starts on the ring belongs to the ball.
  */
-export function useStepSwipe({
+export function useSwipe({
   hand,
   step,
   steps,
   reduced,
   onHold,
   onStep,
-}: StepSwipeOptions): StepSwipe {
+}: SwipeOptions): SwipeHandlers {
   const swipe = useRef<Swipe | undefined>(undefined);
 
   function follow(event: PointerEvent): Swipe | undefined {
@@ -75,7 +81,7 @@ export function useStepSwipe({
     const goesOn = isFlick ? current.speed * by > 0 : Math.abs(by) >= pointOfNoReturn;
     const next = by < 0 ? step + 1 : step - 1;
     if (event.type === "pointerup" && goesOn && next >= 0 && next < steps) onStep(next);
-    else if (!reduced()) hand.current?.letGo();
+    else if (!reduced()) hand.current?.letGo(current.speed === 0);
   }
 
   return {

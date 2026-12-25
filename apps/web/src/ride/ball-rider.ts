@@ -19,12 +19,20 @@ import { createVoiceClock } from "./voice-clock.ts";
  */
 export type BallPhase = "home" | "waiting" | "leaving" | "riding" | "returning";
 
+export type BallHome = "home" | "word";
+
 export interface BallRiderOptions {
   readonly line: SpokenLine;
   readonly clipTime: () => ClipReading | undefined;
   readonly stage: RideStage;
   readonly motion: RideMotion;
   readonly onPhase: (phase: BallPhase) => void;
+  /**
+   * Where the ball comes from and goes. `home`: the Play button. `word`: it fades in on the first stroke as
+   * soon as it is asked to play, also before the sound, and fades out where it is. Asked again on its way,
+   * it fades out there and in at the start. `home` without it.
+   */
+  readonly from?: BallHome;
   /** The learner carried the ball into this syllable. */
   readonly onEnter?: ((index: number) => void) | undefined;
 }
@@ -56,6 +64,7 @@ export function createBallRider({
   stage,
   motion,
   onPhase,
+  from: comesFrom = "home",
   onEnter,
 }: BallRiderOptions): BallRider {
   const { syllables } = line;
@@ -70,6 +79,9 @@ export function createBallRider({
   let step: Step | undefined;
   let landedAt: number | undefined;
   let carried: Carried | undefined;
+  let strength = 0;
+  let lastFrame: number | undefined;
+  let startsAgain = false;
 
   function enter(next: BallPhase): void {
     if (next === phase) return;
@@ -96,6 +108,10 @@ export function createBallRider({
       return;
     }
     const heard = playing ? momentAt(clock.at(time)) : undefined;
+    if (comesFrom === "word") {
+      fadeOnWord(view, heard, time);
+      return;
+    }
     if (heard !== undefined) {
       if (phase === "waiting" || phase === "returning") leave(heard.index);
       view.fill((index) => strokePath(syllables, heard, index));
@@ -103,6 +119,35 @@ export function createBallRider({
     if (phase === "leaving") growOnPhrase(view, heard ?? voice, time);
     if (phase === "riding" && heard !== undefined) ride(view, heard, time);
     if (phase === "returning") flyHome(view, time);
+  }
+
+  function fadeOnWord(view: RideView, heard: SyllableMoment | undefined, time: number): void {
+    const change = (time - (lastFrame ?? time)) / wordFadeTime;
+    lastFrame = time;
+    if (startsAgain) {
+      strength = Math.max(0, strength - change * 2);
+      view.fade(strength);
+      if (strength > 0) return;
+      startsAgain = false;
+      voice = { index: 0, progress: 0 };
+      enter("leaving");
+      return;
+    }
+    strength = reduced ? Number(playing) : strength + (playing ? change : -change);
+    if (strength <= 0 && !playing) {
+      view.fade(0);
+      enter("home");
+      return;
+    }
+    strength = Math.min(1, Math.max(0, strength));
+    view.fade(strength);
+    if (!playing) return;
+    if (heard !== undefined) {
+      voice = heard;
+      enter("riding");
+    }
+    view.fill((index) => strokePath(syllables, voice, index));
+    place(view, view.on(voice.index, reduced ? 0.5 : voice.progress));
   }
 
   function momentAt(clip: ClipTime | undefined): SyllableMoment | undefined {
@@ -236,14 +281,29 @@ export function createBallRider({
       playing = true;
       clock.restart();
       reduced = motion.reduced();
+      if (comesFrom === "word") {
+        startsAgain = phase !== "home" && !reduced;
+        if (!startsAgain) {
+          voice = { index: 0, progress: 0 };
+          if (phase === "home") [strength, lastFrame] = [0, undefined];
+          enter("leaving");
+        }
+        requestFrame();
+        return;
+      }
       if (phase === "home") enter("waiting");
       viewOf(stage)?.showRow(0, !reduced);
       requestFrame();
     },
     stop() {
       playing = false;
+      startsAgain = false;
       if (phase === "waiting") enter("home");
       if (phase !== "leaving" && phase !== "riding") return;
+      if (comesFrom === "word") {
+        enter(reduced ? "home" : "returning");
+        return;
+      }
       const view = viewOf(stage);
       if (view === undefined) {
         enter("home");
@@ -280,6 +340,7 @@ export function createBallRider({
 const flightTime = 340;
 const hopTime = 70;
 const growTime = 2 * hopTime;
+const wordFadeTime = 120;
 const flyingBall = 22;
 const resizeShare = 0.3;
 /** The least time a carried ball spends on a syllable that the finger runs past. */

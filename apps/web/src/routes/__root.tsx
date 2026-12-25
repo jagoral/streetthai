@@ -3,6 +3,7 @@ import {
   HeadContent,
   Outlet,
   Scripts,
+  useChildMatches,
   createRootRouteWithContext,
   useHydrated,
   useRouterState,
@@ -29,6 +30,7 @@ import { landingPaths } from "../features/landing/landing-marks.tsx";
 import { useLearner } from "../features/learner/use-learner-voice.ts";
 import type { FirstSave } from "../features/saved/first-save.ts";
 import type { SavedStore } from "../features/saved/saved-store.ts";
+import type { SoundsMark } from "../features/sounds/sounds-mark.ts";
 import type { PlaceStore } from "../features/topics/places.ts";
 import type { FocusReturn } from "../lib/focus-return.ts";
 import { offerLaunchImages } from "../lib/launch-image.ts";
@@ -56,6 +58,7 @@ export interface RouterContext {
   focusReturn: FocusReturn;
   listScroll: ListScroll;
   stage: StageMemory;
+  soundsMark: SoundsMark;
 }
 
 export const Route = createRootRouteWithContext<RouterContext>()({
@@ -143,8 +146,14 @@ function RootComponent() {
     () => watchPresses(window, { sounds: clickSounds, setting: clickSoundsSetting }),
     [clickSounds, clickSoundsSetting],
   );
+  const isWhole = useChildMatches({
+    select: (matches) => matches.some(({ routeId }) => routeId === "/sounds"),
+  });
   return (
-    <AppFrame foot={<RailAccount connection={db} billingApi={billingApi} clock={clock} />}>
+    <AppFrame
+      isWhole={isWhole}
+      foot={<RailAccount connection={db} billingApi={billingApi} clock={clock} />}
+    >
       <Outlet />
     </AppFrame>
   );

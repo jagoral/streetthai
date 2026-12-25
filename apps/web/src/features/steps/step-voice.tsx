@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState } from "react";
-import { spokenStep, type BuildUpWords } from "./step-words.ts";
 
 export interface StepVoiceProps {
-  words: BuildUpWords;
+  /** What the step says once it is quiet, with what the main button does now. */
+  text: string;
   step: number;
   /** Whether nothing plays, waits to play or moves. */
   isSilent: boolean;
@@ -10,12 +10,10 @@ export interface StepVoiceProps {
   hasFailed: boolean;
   /** Whether the step was heard, or is shown after another one, so that there is something to say. */
   isHeard: boolean;
-  /** What the main button does now. */
-  button: string;
 }
 
 /** Tells a screen reader about a step each time its clip has ended, or at once when no clip plays. */
-export function StepVoice({ words, step, isSilent, hasFailed, isHeard, button }: StepVoiceProps) {
+export function StepVoice({ text, step, isSilent, hasFailed, isHeard }: StepVoiceProps) {
   const [said, setSaid] = useState("");
   const told = useRef<number | undefined>(undefined);
   const first = useRef(step);
@@ -30,8 +28,8 @@ export function StepVoice({ words, step, isSilent, hasFailed, isHeard, button }:
     }
     if (isOpening || (hasFailed && !isHeard) || told.current === step) return;
     told.current = step;
-    setSaid(`${spokenStep(words, step)} ${button}.`);
-  }, [button, hasFailed, isHeard, isSilent, step, words]);
+    setSaid(text);
+  }, [hasFailed, isHeard, isSilent, step, text]);
 
   return (
     <p role="status" data-slot="step-voice" className="sr-only">

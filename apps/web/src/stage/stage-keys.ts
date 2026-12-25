@@ -54,6 +54,10 @@ export function keepFocus(event: MouseEvent): void {
   event.preventDefault();
 }
 
+/** Where a key belongs to something else. The strokes at the top of a page of steps leave the keys on. */
+const otherKeys = 'nav:not([data-slot="trail"]), input, textarea, select, [contenteditable]';
+/** The stroke of the open step, a button that does nothing. It keeps the focus after a step back. */
+const openStroke = '[data-slot="trail"] [aria-current="step"]';
 const pressesControls = new Set([" ", "Enter"]);
 
 /** Give it to a button that must not work again and again while its key is held, as `onKeyDown`. */
@@ -67,7 +71,8 @@ function isForStage(event: KeyboardEvent): boolean {
   const { target } = event;
   if (!(target instanceof Element)) return true;
   if (target.matches('input[type="radio"]')) return event.key === " " && target.matches(":checked");
-  if (target.closest("nav, input, textarea, select, [contenteditable]") !== null) return false;
+  if (target.closest(otherKeys) !== null) return false;
   if (!pressesControls.has(event.key)) return true;
+  if (target.closest(openStroke) !== null) return true;
   return target.closest("[data-stage-keys]") !== null || target.closest("a, button") === null;
 }

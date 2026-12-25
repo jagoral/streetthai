@@ -1,5 +1,11 @@
 import { paddleBuyerPortalUrl, supportEmail } from "../../legal/refund.ts";
-import { SettingsExternalRow, SettingsLegalRow } from "./settings-row.tsx";
+import { SoundsLink, soundsTitle } from "../sounds/sounds-link.tsx";
+import {
+  SettingsExternalRow,
+  SettingsLegalRow,
+  SettingsRowContent,
+  settingsRowClassName,
+} from "./settings-row.tsx";
 import { SettingsScreen } from "./settings-screen.tsx";
 
 /** Support, the legal pages, receipts and the font licences. */
@@ -8,6 +14,9 @@ export function HelpScreen() {
     <SettingsScreen slot="settings-help">
       <h1 className="pt-2 pb-3.5 text-ui-xl">Help and legal</h1>
       <div className="-mx-3">
+        <SoundsLink name="help-sounds" className={settingsRowClassName}>
+          <SettingsRowContent title={soundsTitle} />
+        </SoundsLink>
         <SettingsExternalRow
           href={`mailto:${supportEmail}`}
           title="Contact us"

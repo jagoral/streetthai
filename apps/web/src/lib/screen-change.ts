@@ -32,6 +32,17 @@ export function createScreenChange(page: Window): ScreenChange | undefined {
   return { types: phoneTypes };
 }
 
+/**
+ * Ends a running screen change at once. A touch does, because browsers give every tap during a view
+ * transition to the page and not to the button under the finger. A change that has not drawn its first frame
+ * answers with an `AbortError`, which is what was asked for.
+ */
+export function finishScreenChange(): void {
+  const change = document.activeViewTransition;
+  change?.ready.catch(() => {});
+  change?.skipTransition();
+}
+
 /** Prepares a new screen for its picture. Call it on the router's `onRendered`. */
 export function landScreen(): void {
   landWithTune();
@@ -88,14 +99,6 @@ function isReplies(path: string): boolean {
   return /^\/phrases\/(build\/)?[^/]+\/replies$/.test(path);
 }
 
-/**
- * Ends a running screen change at once. A touch does, because browsers give every tap during a view
- * transition to the page and not to the button under the finger.
- */
-function finishScreenChange(): void {
-  document.activeViewTransition?.skipTransition();
-}
-
 const tabs: readonly string[] = navItems.map(({ to }) => to);
 
 function phoneTypes({ fromLocation, toLocation }: Navigation): string[] | false {
@@ -111,13 +114,13 @@ function phoneTypes({ fromLocation, toLocation }: Navigation): string[] | false 
   return [...types, "tune", ...(to === "/" ? ["home"] : [])];
 }
 
-/** How many screens lie under this one. The Paywall and the legal pages open from any of the others. */
+/** How many screens lie under this one. The Paywall, the intro and the legal pages open from any other. */
 function depthOf(path: string): number {
   const at = trimmed(path);
   if (tabs.includes(at)) return 0;
   if (isPhrase(at)) return 2;
   if (isReplies(at)) return 3;
-  if (at === "/plans") return 4;
+  if (at === "/plans" || at === "/sounds") return 4;
   if (/^\/(privacy|terms|refund)$/.test(at)) return 5;
   return 1;
 }

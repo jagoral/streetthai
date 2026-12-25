@@ -2,6 +2,7 @@ import { ScriptOnce, useHydrated } from "@tanstack/react-router";
 import { useEffect } from "react";
 import { lastAccessKey } from "../billing/last-access.ts";
 import { politeWordKey } from "../db/learner-voice-store.ts";
+import { soundsMarkKey } from "../features/sounds/sounds-mark.ts";
 import { placesKey } from "../features/topics/places.ts";
 
 /**
@@ -38,6 +39,9 @@ export const hiddenForPlace = "in-data-[place]:data-[settled=false]:invisible";
 /** Hides what looks different to a Learner who has, or had, paid access. */
 export const hiddenForAccess = "in-data-[had-pass]:data-[settled=false]:invisible";
 
+/** Hides the row of the Sound Spelling intro on a device where it was finished or hidden. */
+export const hiddenForSounds = "in-data-[sounds]:hidden";
+
 /** Once nothing waits, because the browser would look for waiting parts again with every frame of the ball. */
 function dropPoliteMark(): void {
   const { dataset } = document.documentElement;
@@ -48,4 +52,4 @@ function dropPoliteMark(): void {
 const settledVoice: VoicedMark = {};
 const waitingVoice: VoicedMark = { "data-voiced": "" };
 
-const marks = `try{var d=document.documentElement.dataset;if(localStorage.getItem(${JSON.stringify(placesKey)}))d.place="";if(/"(paidUntil|endedAt)":"/.test(localStorage.getItem(${JSON.stringify(lastAccessKey)})||""))d.hadPass=""}catch(e){}`;
+const marks = `try{var d=document.documentElement.dataset;if(localStorage.getItem(${JSON.stringify(placesKey)}))d.place="";if(localStorage.getItem(${JSON.stringify(soundsMarkKey)}))d.sounds="";if(/"(paidUntil|endedAt)":"/.test(localStorage.getItem(${JSON.stringify(lastAccessKey)})||""))d.hadPass=""}catch(e){}`;
