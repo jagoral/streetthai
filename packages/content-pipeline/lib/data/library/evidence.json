@@ -753,6 +753,8 @@
     "อาจ": ["àat"],
     "อาด": ["àat"],
     "อาทิตย์": ["aa-tít"],
+    "อาบ": ["àap"],
+    "อาบน้ำ": ["àap-náam"],
     "อายุ": ["aa-yú"],
     "อาหาร": ["aa-hǎan"],
     "อิน": ["in"],
@@ -1841,6 +1843,11 @@
       "within": 225276,
       "commonerOrder": null
     },
+    "คิดว่าไม่ตกนะ": {
+      "whole": 0,
+      "within": 0,
+      "commonerOrder": null
+    },
     "คิดเหมือนกัน": {
       "whole": 6,
       "within": 462,
@@ -1939,6 +1946,11 @@
     "งั้นเอาพวกนี้ไปเลย": {
       "whole": 0,
       "within": 0,
+      "commonerOrder": null
+    },
+    "งั้นไปกัน": {
+      "whole": 24,
+      "within": 295,
       "commonerOrder": null
     },
     "งานยุ่ง": {
@@ -2141,6 +2153,11 @@
       "within": 177,
       "commonerOrder": null
     },
+    "ชอบหน้าฝน": {
+      "whole": 0,
+      "within": 0,
+      "commonerOrder": null
+    },
     "ชอบอะไรที่สุด": {
       "whole": 0,
       "within": 8,
@@ -2174,6 +2191,11 @@
     "ชอบเหมือนกัน": {
       "whole": 3,
       "within": 171,
+      "commonerOrder": null
+    },
+    "ชอบเหมือนกันไม่ร้อนดี": {
+      "whole": 0,
+      "within": 0,
       "commonerOrder": null
     },
     "ชอบไปเที่ยว": {
@@ -2391,6 +2413,11 @@
       "within": 1069,
       "commonerOrder": null
     },
+    "ดีจัง": {
+      "whole": 427,
+      "within": 4656,
+      "commonerOrder": null
+    },
     "ดีจังทำที่ไหนก็ได้": {
       "whole": 0,
       "within": 0,
@@ -2399,6 +2426,11 @@
     "ดีเลย": {
       "whole": 397,
       "within": 6889,
+      "commonerOrder": null
+    },
+    "ดีเหมือนกัน": {
+      "whole": 39,
+      "within": 971,
       "commonerOrder": null
     },
     "ดีแล้ว": {
@@ -3311,6 +3343,11 @@
       "within": 12,
       "commonerOrder": null
     },
+    "ปิดหน้าต่างหน่อย": {
+      "whole": 0,
+      "within": 14,
+      "commonerOrder": null
+    },
     "ป่า": {
       "whole": 23,
       "within": 15781,
@@ -3424,6 +3461,11 @@
     "ฝนตก": {
       "whole": 69,
       "within": 1403,
+      "commonerOrder": null
+    },
+    "ฝนหยุดแล้ว": {
+      "whole": 9,
+      "within": 17,
       "commonerOrder": null
     },
     "ฝรั่ง": {
@@ -3881,6 +3923,11 @@
       "within": 5,
       "commonerOrder": null
     },
+    "มีที่อาบน้ำไหม": {
+      "whole": 0,
+      "within": 0,
+      "commonerOrder": null
+    },
     "มีนาคม": {
       "whole": 48,
       "within": 349,
@@ -3897,6 +3944,11 @@
       "commonerOrder": null
     },
     "มีพักกี่คน": {
+      "whole": 0,
+      "within": 0,
+      "commonerOrder": null
+    },
+    "มียี่สิบบาท": {
       "whole": 0,
       "within": 0,
       "commonerOrder": null
@@ -3944,6 +3996,11 @@
     "มีอยู่ตรงนั้น": {
       "whole": 2,
       "within": 7,
+      "commonerOrder": null
+    },
+    "มีอยู่หลังร้าน": {
+      "whole": 0,
+      "within": 0,
       "commonerOrder": null
     },
     "มีอะไรก็บอกได้ตลอดนะ": {
@@ -4211,6 +4268,11 @@
       "within": 171,
       "commonerOrder": null
     },
+    "รอฝนหยุดก่อนนะ": {
+      "whole": 0,
+      "within": 0,
+      "commonerOrder": null
+    },
     "รอสักครู่นะ": {
       "whole": 207,
       "within": 520,
@@ -4346,9 +4408,19 @@
       "within": 14122,
       "commonerOrder": null
     },
+    "ร้อนกว่าเมื่อวาน": {
+      "whole": 0,
+      "within": 0,
+      "commonerOrder": null
+    },
     "ร้อนนะเอาน้ำไปด้วย": {
       "whole": 0,
       "within": 0,
+      "commonerOrder": null
+    },
+    "ร้อนมาก": {
+      "whole": 14,
+      "within": 451,
       "commonerOrder": null
     },
     "ร้อย": {
@@ -4511,6 +4583,11 @@
       "within": 21,
       "commonerOrder": null
     },
+    "วันนี้ฝนจะตกไหม": {
+      "whole": 0,
+      "within": 0,
+      "commonerOrder": null
+    },
     "วันนี้ร้อนจัง": {
       "whole": 0,
       "within": 8,
@@ -4519,6 +4596,11 @@
     "วันนี้หรือพรุ่งนี้": {
       "whole": 2,
       "within": 22,
+      "commonerOrder": null
+    },
+    "วันนี้อากาศเป็นยังไง": {
+      "whole": 0,
+      "within": 0,
       "commonerOrder": null
     },
     "วันนี้ไปไม่ได้": {
@@ -4844,6 +4926,11 @@
     "สามี": {
       "whole": 53,
       "within": 10775,
+      "commonerOrder": null
+    },
+    "สามเกาะ": {
+      "whole": 0,
+      "within": 0,
       "commonerOrder": null
     },
     "สายสาม": {
@@ -5636,6 +5723,11 @@
       "within": 46249,
       "commonerOrder": null
     },
+    "อาจจะตกตอนเย็น": {
+      "whole": 0,
+      "within": 0,
+      "commonerOrder": null
+    },
     "อาจจะสายนิดหนึ่งนะ": {
       "whole": 0,
       "within": 0,
@@ -5789,6 +5881,11 @@
     "เกาะ": {
       "whole": 20,
       "within": 5806,
+      "commonerOrder": null
+    },
+    "เกาะเดียว": {
+      "whole": 0,
+      "within": 2,
       "commonerOrder": null
     },
     "เกิดอะไรขึ้น": {
@@ -6521,12 +6618,27 @@
       "within": 21448,
       "commonerOrder": null
     },
+    "เย็นสบายดี": {
+      "whole": 1,
+      "within": 7,
+      "commonerOrder": null
+    },
     "เราชอบนะ": {
       "whole": 0,
       "within": 3,
       "commonerOrder": null
     },
+    "เราชอบหน้าหนาวมากกว่า": {
+      "whole": 0,
+      "within": 0,
+      "commonerOrder": null
+    },
     "เราว่ายากนะ": {
+      "whole": 0,
+      "within": 0,
+      "commonerOrder": null
+    },
+    "เราว่าร้อนเท่ากันนะ": {
       "whole": 0,
       "within": 0,
       "commonerOrder": null
@@ -6592,11 +6704,6 @@
       "commonerOrder": null
     },
     "เรือจะออกหรือยัง": {
-      "whole": 0,
-      "within": 0,
-      "commonerOrder": null
-    },
-    "เรืออาจจะไม่ออกนะ": {
       "whole": 0,
       "within": 0,
       "commonerOrder": null
@@ -6966,6 +7073,11 @@
       "within": 181,
       "commonerOrder": null
     },
+    "แดดแรงมาก": {
+      "whole": 0,
+      "within": 0,
+      "commonerOrder": null
+    },
     "แตงโม": {
       "whole": 19,
       "within": 369,
@@ -7271,6 +7383,11 @@
       "within": 19599,
       "commonerOrder": null
     },
+    "ใกล้จะหยุดแล้ว": {
+      "whole": 0,
+      "within": 0,
+      "commonerOrder": null
+    },
     "ใกล้ถึงแล้ว": {
       "whole": 33,
       "within": 154,
@@ -7290,6 +7407,16 @@
       "whole": 0,
       "within": 0,
       "commonerOrder": null
+    },
+    "ใช่ร้อนกว่าเยอะเลย": {
+      "whole": 0,
+      "within": 0,
+      "commonerOrder": null
+    },
+    "ใช่ร้อนมากด้วย": {
+      "whole": 0,
+      "within": 0,
+      "commonerOrder": "ร้อน ใช่ มาก ด้วย"
     },
     "ใช่สบายมาก": {
       "whole": 2,
@@ -7591,6 +7718,11 @@
       "within": 79,
       "commonerOrder": null
     },
+    "ไปกี่เกาะ": {
+      "whole": 0,
+      "within": 0,
+      "commonerOrder": null
+    },
     "ไปก่อนนะ": {
       "whole": 281,
       "within": 2221,
@@ -7650,6 +7782,11 @@
       "whole": 0,
       "within": 0,
       "commonerOrder": "ที่นี่ ไป เท่าไหร่"
+    },
+    "ไปนั่งในที่ร่มกัน": {
+      "whole": 0,
+      "within": 0,
+      "commonerOrder": null
     },
     "ไปรษณีย์": {
       "whole": 4,

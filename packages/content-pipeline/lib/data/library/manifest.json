@@ -1761,6 +1761,222 @@
       "buildUps": []
     },
     {
+      "id": "weather",
+      "title": "The weather",
+      "about": {
+        "access": "pass",
+        "story": "You ask Nat about the weather. It is hot and very sunny, then the sky turns dark. You wait together for the rain to stop, and then it is nice and cool.",
+        "cultureNotes": [],
+        "scenes": [
+          {
+            "id": "whats-the-weather-like",
+            "title": "What's the weather like?",
+            "phrases": [
+              "weather-today",
+              "very-sunny",
+              "very-windy",
+              "hotter-than-yesterday",
+              "like-rainy-season"
+            ]
+          },
+          {
+            "id": "the-rain",
+            "title": "The rain",
+            "phrases": [
+              "rain-today",
+              "going-to-rain",
+              "its-raining",
+              "have-an-umbrella",
+              "wait-until-rain-stops",
+              "rain-has-stopped",
+              "nice-and-cool"
+            ]
+          }
+        ],
+        "bestKnown": "its-raining"
+      },
+      "nativeReads": "sample",
+      "isTestOnly": false,
+      "items": [
+        {
+          "kind": "phrase",
+          "id": "weather-today",
+          "situation": "The weather, What's the weather like?",
+          "intent": "Ask a friend about the weather: today, weather, how is it. The shortest everyday question.",
+          "sentence": "question",
+          "replies": 2,
+          "notes": [
+            "The line means: What's the weather like today?",
+            "Said to: A Thai friend, such as Nat. Address: Their nickname.",
+            "They may reply: It's very hot.",
+            "They may reply: It's nice and cool."
+          ]
+        },
+        {
+          "kind": "phrase",
+          "id": "very-sunny",
+          "situation": "The weather, What's the weather like?",
+          "intent": "Say that the sunshine is strong: sunshine, strong, very. It has the same shape as the line about strong wind.",
+          "sentence": "statement",
+          "replies": 2,
+          "notes": [
+            "The line means: It's very sunny.",
+            "Said to: A Thai friend, such as Nat. Address: Their nickname.",
+            "They may reply: Yes, and it's very hot.",
+            "They may reply: Let's sit in the shade.",
+            "From an earlier review: Keep the line and the Word Meanings. Keep the tip and the second reply. The first reply agrees that it is very hot. No advice about health or the heat."
+          ]
+        },
+        {
+          "kind": "phrase",
+          "id": "very-windy",
+          "situation": "The weather, What's the weather like?",
+          "intent": "Say that the wind is strong: wind, strong, very.",
+          "sentence": "statement",
+          "replies": 2,
+          "notes": [
+            "The line means: It's very windy.",
+            "Said to: A Thai friend, such as Nat. Address: Their nickname.",
+            "They may reply: Hold on to your hat!",
+            "They may reply: Please close the window.",
+            "From an earlier review: Keep the line, the Word Meanings and the first reply. The second reply: close, window, with the softener nɔ̀i. Nothing about a boat or the sea, and no advice about danger. The tip, in exactly these words: For a pleasant, cool wind, say lom yen."
+          ]
+        },
+        {
+          "kind": "phrase",
+          "id": "hotter-than-yesterday",
+          "situation": "The weather, What's the weather like?",
+          "intent": "Compare two days: hot, more than, yesterday.",
+          "sentence": "statement",
+          "replies": 2,
+          "notes": [
+            "The line means: It's hotter than yesterday.",
+            "Said to: A Thai friend, such as Nat. Address: Their nickname.",
+            "They may reply: Yes, much hotter.",
+            "They may reply: I think it's the same.",
+            "From an earlier review: The tip shows that the word for 'more than' follows any describing word. No advice about health or the heat."
+          ]
+        },
+        {
+          "kind": "phrase",
+          "id": "like-rainy-season",
+          "situation": "The weather, What's the weather like?",
+          "intent": "Say which season you like: like, season, rain. The everyday word for season, not the formal one. The word for I may stay out.",
+          "sentence": "statement",
+          "replies": 2,
+          "notes": [
+            "The line means: I like the rainy season.",
+            "Said to: A Thai friend, such as Nat. Address: Their nickname.",
+            "They may reply: Me too. It's not hot.",
+            "They may reply: I like the cool season more.",
+            "From an earlier review: Keep the line and the Word Meanings. Keep the replies. The tip, in exactly these words: Thai often leaves out the word for I. The hot season is nâa rɔ́ɔn, and the cool season is nâa nǎao."
+          ]
+        },
+        {
+          "kind": "phrase",
+          "id": "rain-today",
+          "situation": "The weather, The rain",
+          "intent": "Ask a friend about today's rain: today, rain, will, fall, or not.",
+          "sentence": "question",
+          "replies": 2,
+          "notes": [
+            "The line means: Is it going to rain today?",
+            "Said to: A Thai friend, such as Nat. Address: Their nickname.",
+            "They may reply: I don't think so.",
+            "They may reply: Maybe this evening."
+          ]
+        },
+        {
+          "kind": "phrase",
+          "id": "going-to-rain",
+          "situation": "The weather, The rain",
+          "intent": "Look at the dark sky and warn a friend: rain, will, fall, in the way people say it.",
+          "sentence": "statement",
+          "replies": 2,
+          "notes": [
+            "The line means: It's going to rain.",
+            "Said to: A Thai friend, such as Nat. Address: Their nickname.",
+            "They may reply: Let's go inside.",
+            "They may reply: It won't be long."
+          ]
+        },
+        {
+          "kind": "phrase",
+          "id": "its-raining",
+          "situation": "The weather, The rain",
+          "intent": "Say that it is raining: rain, fall.",
+          "sentence": "statement",
+          "replies": 2,
+          "notes": [
+            "The line means: It's raining.",
+            "Said to: A Thai friend, such as Nat. Address: Their nickname.",
+            "They may reply: Shall we wait a bit?",
+            "They may reply: Do you have an umbrella?"
+          ]
+        },
+        {
+          "kind": "phrase",
+          "id": "have-an-umbrella",
+          "situation": "The weather, The rain",
+          "intent": "Ask a friend or a shop for an umbrella: have, umbrella, or not.",
+          "sentence": "question",
+          "replies": 2,
+          "notes": [
+            "The line means: Do you have an umbrella?",
+            "Said to: A Thai friend, such as Nat. Address: Their nickname.",
+            "They may reply: Yes, I do.",
+            "They may reply: No, but it will stop soon.",
+            "From an earlier review: Keep the line, the Word Meanings and the second reply. The first reply is only the word for have, with the polite word. The tip, in exactly these words: In a shop it asks if they sell umbrellas."
+          ]
+        },
+        {
+          "kind": "phrase",
+          "id": "wait-until-rain-stops",
+          "situation": "The weather, The rain",
+          "intent": "Suggest to a friend that you both wait: wait, rain, stop, first. The short everyday line.",
+          "sentence": "statement",
+          "replies": 2,
+          "notes": [
+            "The line means: Let's wait until the rain stops.",
+            "Said to: A Thai friend, such as Nat. Address: Their nickname.",
+            "They may reply: Good idea.",
+            "They may reply: It's about to stop.",
+            "From an earlier review: End the line with the soft word ná before the polite word, so that it is heard as a suggestion to a friend and not as 'I am waiting'. Keep the replies. The tip, in exactly these words: To ask your friend instead, say mái in place of ná: shall we wait until the rain stops?"
+          ]
+        },
+        {
+          "kind": "phrase",
+          "id": "rain-has-stopped",
+          "situation": "The weather, The rain",
+          "intent": "Say that the rain is over: rain, stop, already.",
+          "sentence": "statement",
+          "replies": 2,
+          "notes": [
+            "The line means: The rain has stopped.",
+            "Said to: A Thai friend, such as Nat. Address: Their nickname.",
+            "They may reply: Then let's go.",
+            "They may reply: Great!"
+          ]
+        },
+        {
+          "kind": "phrase",
+          "id": "nice-and-cool",
+          "situation": "The weather, The rain",
+          "intent": "Say that the weather is pleasantly cool: air, cool, comfortable. No word for today.",
+          "sentence": "statement",
+          "replies": 2,
+          "notes": [
+            "The line means: The weather is nice and cool.",
+            "Said to: A Thai friend, such as Nat. Address: Their nickname.",
+            "They may reply: Yes, it feels good.",
+            "They may reply: It's not hot at all.",
+            "From an earlier review: This is about the weather, not about a person who feels cold."
+          ]
+        }
+      ],
+      "buildUps": []
+    },
+    {
       "id": "about-me",
       "title": "About me",
       "about": {
@@ -5896,20 +6112,9 @@
       "title": "A day by the sea",
       "about": {
         "access": "pass",
-        "story": "You and Nat take the first bus to the sea. The sky is dark at first, then the sun comes out. You swim, and take a small boat to an island.",
+        "story": "You and Nat take the first bus to the sea. You swim, rent a mat and sit on the sand. Then you take a small boat to an island.",
         "cultureNotes": [],
         "scenes": [
-          {
-            "id": "whats-the-weather-like",
-            "title": "What's the weather like?",
-            "phrases": [
-              "its-raining",
-              "going-to-rain",
-              "nice-and-cool",
-              "very-windy",
-              "have-an-umbrella"
-            ]
-          },
           {
             "id": "on-the-beach",
             "title": "On the beach",
@@ -5918,13 +6123,20 @@
               "can-you-swim",
               "lets-go-swimming",
               "water-is-cold",
-              "one-mat"
+              "one-mat",
+              "shower-here"
             ]
           },
           {
             "id": "the-boat",
             "title": "The boat",
-            "phrases": ["how-much-boat", "where-get-on-boat", "when-boat-back", "are-we-going-now"]
+            "phrases": [
+              "how-much-boat",
+              "how-many-islands",
+              "where-get-on-boat",
+              "when-boat-back",
+              "are-we-going-now"
+            ]
           }
         ],
         "bestKnown": "lets-go-swimming"
@@ -5932,79 +6144,6 @@
       "nativeReads": "sample",
       "isTestOnly": false,
       "items": [
-        {
-          "kind": "phrase",
-          "id": "its-raining",
-          "situation": "A day by the sea, What's the weather like?",
-          "intent": "Say that it is raining: rain, fall.",
-          "sentence": "statement",
-          "replies": 2,
-          "notes": [
-            "The line means: It's raining.",
-            "Said to: A Thai friend, such as Nat. Address: Their nickname.",
-            "They may reply: Shall we wait a bit?",
-            "They may reply: Do you have an umbrella?"
-          ]
-        },
-        {
-          "kind": "phrase",
-          "id": "going-to-rain",
-          "situation": "A day by the sea, What's the weather like?",
-          "intent": "Look at the dark sky and warn a friend: rain, will, fall, in the way people say it.",
-          "sentence": "statement",
-          "replies": 2,
-          "notes": [
-            "The line means: It's going to rain.",
-            "Said to: A Thai friend, such as Nat. Address: Their nickname.",
-            "They may reply: Let's go inside.",
-            "They may reply: It won't be long."
-          ]
-        },
-        {
-          "kind": "phrase",
-          "id": "nice-and-cool",
-          "situation": "A day by the sea, What's the weather like?",
-          "intent": "Say that the weather is pleasantly cool: air, cool, comfortable. No word for today.",
-          "sentence": "statement",
-          "replies": 2,
-          "notes": [
-            "The line means: The weather is nice and cool.",
-            "Said to: A Thai friend, such as Nat. Address: Their nickname.",
-            "They may reply: Yes, it feels good.",
-            "They may reply: It's not hot at all.",
-            "From an earlier review: This is about the weather, not about a person who feels cold."
-          ]
-        },
-        {
-          "kind": "phrase",
-          "id": "very-windy",
-          "situation": "A day by the sea, What's the weather like?",
-          "intent": "Say that the wind is strong: wind, strong, very.",
-          "sentence": "statement",
-          "replies": 2,
-          "notes": [
-            "The line means: It's very windy.",
-            "Said to: A Thai friend, such as Nat. Address: Their nickname.",
-            "They may reply: Hold on to your hat!",
-            "They may reply: The boat may not go.",
-            "From an earlier review: Keep the line, the Word Meanings and the replies. The tip, in exactly these words: To ask if the boat still goes, say rʉa bpai mái."
-          ]
-        },
-        {
-          "kind": "phrase",
-          "id": "have-an-umbrella",
-          "situation": "A day by the sea, What's the weather like?",
-          "intent": "Ask a friend or a shop for an umbrella: have, umbrella, or not.",
-          "sentence": "question",
-          "replies": 2,
-          "notes": [
-            "The line means: Do you have an umbrella?",
-            "Said to: A Thai friend, such as Nat. Address: Their nickname.",
-            "They may reply: Yes, I do.",
-            "They may reply: No, but it will stop soon.",
-            "From an earlier review: Keep the line, the Word Meanings and the second reply. The first reply is only the word for have, with the polite word. The tip, in exactly these words: In a shop it asks if they sell umbrellas."
-          ]
-        },
         {
           "kind": "phrase",
           "id": "sea-is-beautiful",
@@ -6080,6 +6219,21 @@
         },
         {
           "kind": "phrase",
+          "id": "shower-here",
+          "situation": "A day by the sea, On the beach",
+          "intent": "Ask a seller on the beach where people wash off the salt: have, a place to shower, or not. No word for here: it is clear, and the line would have the same sound twice.",
+          "sentence": "question",
+          "replies": 2,
+          "notes": [
+            "The line means: Is there a shower here?",
+            "Said to: A market seller. Address: Older sibling, or aunt or uncle for someone your parents' age.",
+            "They may reply: Yes, it's behind the shop.",
+            "They may reply: Yes, twenty baht.",
+            "From an earlier review: Keep the line and the replies. The tip, in exactly these words: There is often a small charge, so ask tâo-rài, how much. For the restroom, say hɔ̂ng-náam."
+          ]
+        },
+        {
+          "kind": "phrase",
           "id": "how-much-boat",
           "situation": "A day by the sea, The boat",
           "intent": "Ask the price of a boat trip: boat, how much, or what people really say.",
@@ -6090,6 +6244,21 @@
             "Said to: A market seller. Address: Older sibling, or aunt or uncle for someone your parents' age.",
             "They may reply: Three hundred baht each.",
             "They may reply: Two thousand for the whole boat."
+          ]
+        },
+        {
+          "kind": "phrase",
+          "id": "how-many-islands",
+          "situation": "A day by the sea, The boat",
+          "intent": "Ask about a boat trip: go, how many, island.",
+          "sentence": "question",
+          "replies": 2,
+          "notes": [
+            "The line means: How many islands do we visit?",
+            "Said to: A market seller. Address: Older sibling, or aunt or uncle for someone your parents' age.",
+            "They may reply: Three islands.",
+            "They may reply: Only one island.",
+            "From an earlier review: The replies are only a number of islands, and where the boat goes. Nothing about the sea or safety."
           ]
         },
         {
