@@ -86,6 +86,7 @@ function PhraseOnDesktop() {
   const saved = useSavedHere();
   const set = useSetBehind(content.wordSets);
   const simple = useSimpleBehind(content, card.id);
+  const fuller = content.fullerVersion(card.id);
   const opensReplies = useAtReplies();
   if (phraseGate(card, access) === "locked") {
     const search = { phrase: card.id, ...listSearch(saved.list), ...simpleSearch(simple) };
@@ -105,6 +106,14 @@ function PhraseOnDesktop() {
       saved={saved}
       set={set}
       simple={simple}
+      fuller={
+        fuller && {
+          id: fuller.id,
+          meaning: fuller.meaning,
+          gate: phraseGate(fuller, access),
+          search: listSearch(saved.list, set),
+        }
+      }
     />
   );
 }

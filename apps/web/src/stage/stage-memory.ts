@@ -14,6 +14,8 @@ export interface StageMemory {
   readonly lastOpen: Map<string, string>;
   /** The Topic or Word Set the Learner has just gone back to, by its list, for the moment in which its stage opens. */
   backTo: string | undefined;
+  /** The simple phrase whose row "You can also say" takes the focus on the way back to it. */
+  returnsTo: ReturnPlace | undefined;
   /** Which list the Learner has just left for Phrases, and how, for the moment in which Phrases opens. */
   leftList: LeftList | undefined;
   /** What the Learner looks for in the field "Find a word". It is empty again in Phrases and in a Topic. */
@@ -29,6 +31,13 @@ export interface StageMemory {
 export interface LeftList {
   readonly name: "saved" | "words" | "prices";
   readonly by: "key" | "click";
+}
+
+export interface ReturnPlace {
+  /** The id of the simple phrase. */
+  readonly id: string;
+  /** Its step in the history, which the browser's Back opens again, or `undefined` for the next step. */
+  readonly step: number | undefined;
 }
 
 export interface SceneSeen {
@@ -53,6 +62,7 @@ export function createStageMemory(): StageMemory {
     replyVoice: undefined,
     lastOpen: new Map(),
     backTo: undefined,
+    returnsTo: undefined,
     leftList: undefined,
     findText: "",
     foundSets: new Map(),

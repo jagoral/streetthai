@@ -90,6 +90,10 @@ _Avoid_: gloss, word gloss, breakdown
 The first meeting with a neighbour, Bee, made of lines the **Topic** "Introducing yourself" already has: the **Learner** says hello, their name, their country and their work.
 _Avoid_: onboarding, tutorial, role-play, dialogue
 
+**Fuller Version**:
+The longer or more polite **Phrase Card** for the same need as a simple one, which the simple one leads to with the row "You can also say".
+_Avoid_: longer version, polite version, alternative
+
 **Build-up**:
 A short path from one Thai verb, a word at a time, to a full **Phrase Card**.
 _Avoid_: verb drill, exercise, pattern

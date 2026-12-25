@@ -46,7 +46,7 @@ export function listSearch(list: PhraseListName | undefined, set?: SetBehind): L
   };
 }
 
-/** The `search` of the longer version of `simple`, or an empty one when no simple phrase led there. */
+/** The `search` of the Fuller Version of `simple`, or an empty one when no simple phrase led there. */
 export function simpleSearch(simple: Pick<SimpleBehind, "id" | "search"> | undefined): ListSearch {
   return simple === undefined ? {} : { ...simple.search, simple: simple.id };
 }

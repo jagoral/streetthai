@@ -11,6 +11,7 @@ import { PaywallScreen } from "../features/paywall/paywall-screen.tsx";
 import { readListSearch } from "../features/saved/list-search.parse.ts";
 import { listSearch, simpleSearch, type ListSearch } from "../features/saved/list-search.ts";
 import { useListName, useSimpleBehind } from "../features/saved/use-list-name.ts";
+import { useReturnToRow } from "../features/phrases/also-say.tsx";
 import { SavedProvider, useSavedHere } from "../features/saved/use-saved.tsx";
 import { topicsList } from "../features/topics/topic-words.ts";
 
@@ -43,13 +44,14 @@ export const Route = createFileRoute("/plans")({
         replace: true,
       });
     }
+    if (phrase !== undefined) return { phrase: await content.getPhrase(phrase) };
     if (content.topics.find(({ id }) => id === topic)?.access === "free") {
       throw redirect({ to: "/topics/$id", params: { id: topic ?? "" }, replace: true });
     }
     if (content.wordSets.find(({ id }) => id === set)?.access === "free") {
       throw redirect({ to: "/phrases/words/$id", params: { id: set ?? "" }, replace: true });
     }
-    return { phrase: phrase === undefined ? undefined : await content.getPhrase(phrase) };
+    return { phrase: undefined };
   },
   component: PaywallPage,
 });
@@ -83,6 +85,7 @@ function Paywall() {
   const left = useRef<string | undefined>(undefined);
   const saved = useSavedHere();
   const simple = useSimpleBehind(content, phrase?.id);
+  useReturnToRow(simple, stage);
   const set = phrase === undefined ? content.wordSets.find(({ id }) => id === setId) : undefined;
   const topicId = phrase?.topicId ?? wantedTopic ?? set?.topicId;
   const found = content.topics.find(({ id }) => id === topicId);
@@ -124,7 +127,10 @@ function Paywall() {
       saved={saved}
       onClose={() => {
         if (history.canGoBack()) goBack();
-        else void navigate({ ...origin, replace: true });
+        else {
+          if (simple !== undefined) stage.returnsTo = { id: simple.id, step: undefined };
+          void navigate({ ...origin, replace: true });
+        }
       }}
       onOpenLead={() => {
         if (phrase === undefined) {

@@ -28,6 +28,7 @@ import { StageWords } from "../../stage/stage-words.tsx";
 import { ThaiWindow } from "../../stage/thai-window.tsx";
 import { SaveMessage, StageSave } from "../saved/save-button.tsx";
 import type { PhraseSave } from "../saved/use-saved.tsx";
+import { AlsoSay, alsoSaySlot, type FullerLink } from "./also-say.tsx";
 import type { PhraseVoices } from "./phrase-voices.tsx";
 import { LineCard, cardWordSize, previewNote, stageLines, useTrade } from "./stage-cards.tsx";
 import { VoiceSwitch } from "./voice-switch.tsx";
@@ -49,6 +50,8 @@ export interface PhraseStageProps {
   motion?: RideMotion | undefined;
   /** Always about the phrase, also while a reply stands large. Without it there is no Save. */
   save?: PhraseSave | undefined;
+  /** The Fuller Version of the phrase, which a row under the title leads to. */
+  fuller?: FullerLink | undefined;
 }
 
 export interface StagePlayback {
@@ -60,7 +63,8 @@ export interface StagePlayback {
  * An open phrase on a desktop: the learner's line large, and what they may say as two cards. A card, or
  * its number key, trades places with the large line and plays. Word by word explains the large line, and
  * is not there while that line has no Word Meanings; Play, or the card without a clip to play, then
- * takes the focus it had. A reaction has no replies: its Cue stands in their place, and says when to
+ * takes the focus it had. The row "You can also say" is there with the learner's line only, and loses the
+ * focus in the same way. A reaction has no replies: its Cue stands in their place, and says when to
  * say it. The words, the cards and Play keep their places from phrase to phrase. Key it by the phrase.
  */
 export function PhraseStage({
@@ -74,6 +78,7 @@ export function PhraseStage({
   onPlayback,
   motion,
   save,
+  fuller,
 }: PhraseStageProps) {
   const window = useStageWindow();
   const isSlower = useSlower(slower);
@@ -105,8 +110,9 @@ export function PhraseStage({
   function choose(index: number) {
     const picked = cards[index];
     if (picked === undefined) return;
-    const losesSwitch = meantWords(picked.line).length === 0;
-    if (losesSwitch && wordSwitch.current === document.activeElement) {
+    const focused = document.activeElement;
+    const losesSwitch = meantWords(picked.line).length === 0 && focused === wordSwitch.current;
+    if (losesSwitch || focused?.matches(`[data-slot="${alsoSaySlot}"]`) === true) {
       const hasPlay = url !== undefined && picked.line.clip !== undefined;
       const next = hasPlay
         ? foot.current?.querySelector("button")
@@ -135,6 +141,7 @@ export function PhraseStage({
 
   const sounds = useSoundsOpener(openerIn("tip", card.id));
   const isWide = window.width >= 1200;
+  const isLow = window.height < 780;
   const firstRow = reply === undefined ? card.firstRow : undefined;
   const cardWord = cardWordSize(lines, window, firstRow);
   const tip = (
@@ -263,6 +270,14 @@ export function PhraseStage({
         label={large.who}
         note={previewNote(large.line)}
         title={large.meaning}
+        row={
+          fuller && {
+            of: card.meaning,
+            isShown: reply === undefined,
+            content: <AlsoSay fuller={fuller} simple={card.id} memory={memory} isLow={isLow} />,
+            isBeside: isLow,
+          }
+        }
         message={
           save && (
             <SaveMessage

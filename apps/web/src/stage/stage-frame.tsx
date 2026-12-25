@@ -65,18 +65,36 @@ export interface StageHeadingProps {
   title: string;
   /** What stands right of the label for a moment, such as where a phrase was saved. */
   message?: ReactNode;
+  /** A row that belongs to one title. It keeps its space while another title shows. */
+  row?: HeadingRow | undefined;
+}
+
+export interface HeadingRow {
+  /** The title that the row belongs to. */
+  readonly of: string;
+  /** Whether that title shows now. */
+  readonly isShown: boolean;
+  readonly content: ReactNode;
+  /** Whether it stands beside the title when both fit, instead of under it. */
+  readonly isBeside: boolean;
 }
 
 /** The label and the title over the large words. Its place depends on the window alone. */
-export function StageHeading({ label, note, title, message }: StageHeadingProps) {
+export function StageHeading({ label, note, title, message, row }: StageHeadingProps) {
   return (
-    <div className="mb-4.5 flex shrink-0 flex-col gap-1">
+    <div
+      className={cn("flex shrink-0 flex-col gap-1", row?.isBeside === true ? "mb-3.25" : "mb-4.5")}
+    >
       <p className="flex items-center gap-3.5 text-ui-sm text-muted-foreground grand:text-ui-md">
         <span className="flex shrink-0 items-center gap-2.5 whitespace-nowrap">{label}</span>
         {note !== undefined && <span className="shrink-0">{note}</span>}
         {message}
       </p>
-      <h2 className="text-ui-xl font-medium grand:text-ui-xl-wide">{title}</h2>
+      {row === undefined ? (
+        <h2 className={titleClassName}>{title}</h2>
+      ) : (
+        <TitleWithRow title={title} row={row} />
+      )}
     </div>
   );
 }
@@ -109,5 +127,38 @@ export interface LargestWords {
   readonly largestInTwoRows: number;
 }
 
+interface TitleWithRowProps {
+  title: string;
+  row: HeadingRow;
+}
+
+/** The title that has the row decides how much space both take, also while another title shows. */
+function TitleWithRow({ title, row }: TitleWithRowProps) {
+  const { isShown } = row;
+  return (
+    <div className="grid grid-cols-1">
+      <div
+        aria-hidden={isShown ? undefined : true}
+        className={cn(
+          "col-start-1 row-start-1 flex flex-wrap items-baseline gap-x-7",
+          row.isBeside ? "gap-y-0" : "gap-y-1.5",
+          !isShown && "invisible",
+        )}
+      >
+        {isShown ? (
+          <h2 className={titleClassName}>{title}</h2>
+        ) : (
+          <p className={titleClassName}>{row.of}</p>
+        )}
+        <div className={row.isBeside ? "mt-0.5 mb-0.75 max-w-full" : "-mt-0.25 mb-1.25 basis-full"}>
+          {row.content}
+        </div>
+      </div>
+      {!isShown && <h2 className={cn(titleClassName, "col-start-1 row-start-1")}>{title}</h2>}
+    </div>
+  );
+}
+
+const titleClassName = "text-ui-xl font-medium grand:text-ui-xl-wide";
 const railWidth = 96;
 const widestStage = 1240;

@@ -1,29 +1,11 @@
-import { createContentCatalog, libraryFrom } from "@streetthai/content";
 import { expect, test } from "vitest";
 import { page, userEvent } from "vitest/browser";
 import { placesKey } from "../src/features/topics/places.ts";
+import { alsoSayCatalog } from "./also-say-library.ts";
 import { mountApp, useAppPage, type AppSetup } from "./app-harness.tsx";
 import { daysAfter, learner } from "./billing-harness.ts";
-import { topicOf } from "./topic-library.ts";
 
-const content = createContentCatalog(
-  "internal",
-  libraryFrom([
-    topicOf({
-      id: "greetings",
-      access: "free",
-      scenes: { meet: ["how-much", "takeaway", "delicious"] },
-      fullerVersions: { takeaway: "delicious" },
-    }),
-    topicOf({ id: "first-days", access: "free", scenes: { pay: ["pay-cash"] } }),
-    topicOf({
-      id: "shopping",
-      access: "pass",
-      scenes: { stall: ["split-bill", "pay-by-card"] },
-      fullerVersions: { "pay-by-card": "how-much" },
-    }),
-  ]),
-);
+const content = alsoSayCatalog;
 const withPass: AppSetup = {
   content,
   signedInAs: learner,

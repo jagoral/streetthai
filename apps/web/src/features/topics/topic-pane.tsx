@@ -26,7 +26,7 @@ export interface TopicPaneProps {
   onReplay?: (() => void) | undefined;
   /** The Word Set whose last row opened the phrase. Back leads there, until another phrase opens. */
   set?: (SetBehind & { readonly title: string }) | undefined;
-  /** The simple phrase that led to its longer version. Back leads there, until another phrase opens. */
+  /** The simple phrase that led to its Fuller Version. Back leads there, until another phrase opens. */
   simple?: SimpleBehind | undefined;
 }
 
@@ -57,7 +57,10 @@ export function TopicPane({
   ]);
   const back = wayBack(topic, set, simple);
   const goBack = () => {
-    if (simple !== undefined) return;
+    if (simple !== undefined) {
+      memory.returnsTo = { id: simple.id, step: undefined };
+      return;
+    }
     memory.backTo = set === undefined ? phrasesOf(topic.id) : wordsOf(set.id);
   };
   const step = useRowSteps(
