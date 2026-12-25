@@ -5,7 +5,7 @@ import type { Spending } from "./parse/spending.ts";
 import { hasGoodTake } from "./voicing.ts";
 
 /** What the owner allows the library to cost in ElevenLabs credits, all Topics and runs together. */
-export const creditLimit = 32_600;
+export const creditLimit = 67_500;
 
 /** Thrown before a call or a Topic that could pass `creditLimit`. Nothing is sent. */
 export class CreditLimitError extends Error {
