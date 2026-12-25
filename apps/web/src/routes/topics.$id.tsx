@@ -1,11 +1,13 @@
 import { phraseGate } from "@streetthai/content";
 import { createFileRoute, notFound } from "@tanstack/react-router";
-import { useLayoutEffect } from "react";
+import { useLayoutEffect, useMemo } from "react";
 import { useAccess } from "../billing/access-store.ts";
 import { useListAccess, useTopicAccess } from "../billing/last-access.ts";
 import { useLearnerVoice, useLearnerVoiceChoice } from "../features/learner/use-learner-voice.ts";
+import type { RowCard } from "../features/phrases/phrase-row.tsx";
 import { usePhraseCards } from "../features/phrases/use-phrase-cards.ts";
 import { useSavedRows } from "../features/saved/use-saved.tsx";
+import { packCard, unpackCard } from "../features/topics/packed-cards.ts";
 import { usePlaces } from "../features/topics/places.ts";
 import { loadTopicCards, phraseIds } from "../features/topics/topic-cards.ts";
 import { TopicScreen } from "../features/topics/topic-screen.tsx";
@@ -17,7 +19,7 @@ export const Route = createFileRoute("/topics/$id")({
   loader: async ({ params, context }) => {
     const topic = context.content.topics.find(({ id }) => id === params.id);
     if (topic === undefined) throw notFound();
-    return { cards: await loadTopicCards(context, topic) };
+    return { cards: (await loadTopicCards(context, topic)).map(packCard) };
   },
   component: TopicPage,
 });
@@ -34,9 +36,15 @@ function useTopic() {
   return topic;
 }
 
+/** The cards that came with the page. They stay the same objects, so a row draws again only when it changes. */
+function useOwnCards(): readonly RowCard[] {
+  const { cards } = Route.useLoaderData();
+  return useMemo(() => cards.map(unpackCard), [cards]);
+}
+
 function TopicOnPhone() {
   const topic = useTopic();
-  const { cards } = Route.useLoaderData();
+  const cards = useOwnCards();
   const {
     access: store,
     audio,
@@ -72,7 +80,7 @@ function TopicOnPhone() {
 
 function TopicOnDesktop() {
   const topic = useTopic();
-  const { cards } = Route.useLoaderData();
+  const cards = useOwnCards();
   const {
     access: store,
     audio,

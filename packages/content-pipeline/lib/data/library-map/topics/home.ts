@@ -103,6 +103,28 @@ export const home: MapTopic = {
           replies: ["Since when?", "I'll come and have a look."],
         },
         {
+          id: "water-leaking",
+          meaning: "The water is leaking.",
+          intent: "Report a leak in your room: water, leak.",
+          hint: "The tip, in exactly these words: Take a photo of the leak and show it as you say this.",
+          sentence: "statement",
+          to: "condo",
+          verbs: [],
+          warnings: [],
+          replies: ["Where is it leaking?", "I'll send a technician."],
+        },
+        {
+          id: "toilet-blocked",
+          meaning: "The toilet is blocked.",
+          intent: "Report a blocked toilet to the condo office: toilet, blocked.",
+          hint: "The tip, in exactly these words: Sûam is the toilet itself, so use it only to report this problem. To ask for the restroom, say hɔ̂ng-náam.",
+          sentence: "statement",
+          to: "condo",
+          verbs: [],
+          warnings: [],
+          replies: ["I'll come and look.", "Which room are you in?"],
+        },
+        {
           id: "internet-down",
           meaning: "The internet is down.",
           intent: "Report that the internet is not working.",
@@ -112,6 +134,12 @@ export const home: MapTopic = {
           warnings: ["word-for-word"],
           replies: ["The whole building is down.", "Try turning it off and on."],
         },
+      ],
+    },
+    {
+      id: "getting-it-repaired",
+      title: "Getting it repaired",
+      phrases: [
         {
           id: "aircon-technician",
           meaning: "Please call a technician for me.",
@@ -148,6 +176,17 @@ export const home: MapTopic = {
           replies: ["Is 10 a.m. okay?", "Any time after noon is fine."],
           localUse: "You ask the technician when they can come.",
         },
+        {
+          id: "works-now",
+          meaning: "It works now. Thank you!",
+          intent:
+            "Thank the technician when the repair is done: can be used, already, and thank you.",
+          sentence: "statement",
+          to: "condo",
+          verbs: [],
+          warnings: [],
+          replies: ["You're welcome.", "Call me if it breaks again."],
+        },
       ],
     },
     {
@@ -164,6 +203,18 @@ export const home: MapTopic = {
           warnings: [],
           replies: ["Eight thousand baht.", "Water and electricity are extra."],
           localUse: "For when you look at a new place.",
+        },
+        {
+          id: "electricity-bill",
+          meaning: "How much is the electricity bill?",
+          intent:
+            "Ask the condo office what you must pay for electricity this month: electricity bill, how much.",
+          hint: "Write the bill as two words, cost and electricity, as the reply on how-much-a-month does. The tip, in exactly these words: Ask this before you rent, too. The answer is often a price for each unit you use.",
+          sentence: "question",
+          to: "condo",
+          verbs: [],
+          warnings: [],
+          replies: ["Eight baht a unit.", "The bill hasn't come yet."],
         },
         {
           id: "stay-another-month",

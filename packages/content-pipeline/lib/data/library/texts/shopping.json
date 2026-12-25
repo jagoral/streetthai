@@ -295,5 +295,22 @@
         "line": "แถวนี้=tɛ̌ɛo:r-níi:h ไม่=mâi:f มี=mii:m *"
       }
     ]
+  },
+  "write-it-down": {
+    "meaning": "Please write it down for me.",
+    "tip": "Say it when you do not catch a price, a time or a number. Hand over your phone or some paper.",
+    "line": "เขียน=kǐan:r=write ให้=hâi:f=for_me หน่อย=nɔ̀i:l=a_little *",
+    "replies": [
+      {
+        "meaning": "Of course.",
+        "question": false,
+        "line": "ได้=dâai:f เลย=ləəi:m *"
+      },
+      {
+        "meaning": "Here you are.",
+        "question": false,
+        "line": "นี่=nîi:f *"
+      }
+    ]
   }
 }

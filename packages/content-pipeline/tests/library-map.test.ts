@@ -33,14 +33,14 @@ test("every recordable item has its own id", () => {
 });
 
 test("the library has the agreed size", () => {
-  expect(topics).toHaveLength(15);
+  expect(topics).toHaveLength(16);
   expect(phrases.length).toBeGreaterThanOrEqual(190);
-  expect(phrases.length).toBeLessThanOrEqual(245);
+  expect(phrases.length).toBeLessThanOrEqual(270);
   expect(buildUps).toHaveLength(8);
   expect(toneItems).toHaveLength(40);
   const words = wordSets.flatMap((set) => set.words);
   expect(words.length).toBeGreaterThanOrEqual(75);
-  expect(words.length).toBeLessThanOrEqual(100);
+  expect(words.length).toBeLessThanOrEqual(140);
 });
 
 test("the Sound Spelling intro has the words of its screens, and those that left it are proposed as cut", () => {
@@ -49,13 +49,12 @@ test("the Sound Spelling intro has the words of its screens, and those that left
   expect(ids).toEqual(soundIntroScreens.flat());
 });
 
-test("free Topics hold 10-19 phrases, Pass Topics 10-22, in Scenes of 4-7", () => {
+test("Topics hold 10-22 phrases in Scenes of 4-7", () => {
   const sizes = topics.map((topic) => ({
     id: topic.id,
-    most: topic.access === "free" ? 19 : 22,
     size: topic.scenes.reduce((sum, scene) => sum + scene.phrases.length, 0),
   }));
-  expect(sizes.filter(({ size, most }) => size < 10 || size > most)).toEqual([]);
+  expect(sizes.filter(({ size }) => size < 10 || size > 22)).toEqual([]);
   const wrongScenes = scenes.filter(({ phrases: { length } }) => length < 4 || length > 7);
   expect(wrongScenes.map(({ id }) => id)).toEqual([]);
 });

@@ -26,6 +26,16 @@ export const streetFood: MapTopic = {
           replies: ["What would you like?", "Have a seat."],
         },
         {
+          id: "menu-please",
+          meaning: "Can I have the menu, please?",
+          intent: "Ask for the menu after you sit down: ask for, menu, a little.",
+          sentence: "statement",
+          to: "vendor",
+          verbs: ["ask-for"],
+          warnings: [],
+          replies: ["Here you are.", "The menu is on the wall."],
+        },
+        {
           id: "can-i-order",
           meaning: "I'd like to order, please.",
           intent:

@@ -1,0 +1,46 @@
+{
+  "word-do-buy": {
+    "meaning": "buy",
+    "line": "ซื้อ=sʉ́ʉ:h=buy"
+  },
+  "word-do-come": {
+    "meaning": "come",
+    "line": "มา=maa:m=come"
+  },
+  "word-do-drink": {
+    "meaning": "drink",
+    "line": "ดื่ม=dʉ̀ʉm:l=drink"
+  },
+  "word-do-eat": {
+    "meaning": "eat",
+    "line": "กิน=gin:m=eat"
+  },
+  "word-do-go": {
+    "meaning": "go",
+    "line": "ไป=bpai:m=go"
+  },
+  "word-do-sit": {
+    "meaning": "sit",
+    "line": "นั่ง=nâng:f=sit"
+  },
+  "word-do-sleep": {
+    "meaning": "sleep",
+    "line": "นอน=nɔɔn:m=sleep"
+  },
+  "word-do-wait": {
+    "meaning": "wait",
+    "line": "รอ=rɔɔ:m=wait"
+  },
+  "word-do-wake-up": {
+    "meaning": "wake up",
+    "line": "ตื่น=dtʉ̀ʉn:l=wake_up"
+  },
+  "word-do-walk": {
+    "meaning": "walk",
+    "line": "เดิน=dəən:m=walk"
+  },
+  "word-do-work": {
+    "meaning": "work",
+    "line": "ทำงาน=tam:m-ngaan:m=work"
+  }
+}

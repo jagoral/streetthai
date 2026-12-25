@@ -2,7 +2,12 @@ import type { WordCard } from "@streetthai/content";
 import type { PhraseSize } from "@streetthai/ui";
 import type { ReactNode } from "react";
 import { useVoiced } from "../../components/device-marks.tsx";
-import { RidingBall, ToneSyllable, type ToneGaps } from "../../components/tone-syllables.tsx";
+import {
+  RidingBall,
+  ToneSyllable,
+  toneLineStyle,
+  type ToneGaps,
+} from "../../components/tone-syllables.tsx";
 import { cn } from "../../lib/utils.ts";
 import type { RideMotion } from "../../ride/ride-motion.ts";
 import { useBallRide } from "../../ride/use-ball-ride.ts";
@@ -63,7 +68,7 @@ export function SoundWord({
           "**:data-[slot=ball]:after:absolute **:data-[slot=ball]:after:inset-0 **:data-[slot=ball]:after:rounded-full **:data-[slot=ball]:after:bg-foreground **:data-[slot=ball]:after:opacity-0",
           "motion-safe:data-[to-repeat=true]:**:data-[slot=ball]:after:animate-your-turn",
         )}
-        style={{ fontSize: size.word, lineHeight: `${size.wordLineHeight}px` }}
+        style={toneLineStyle(size, wordGaps)}
       >
         {syllables.map((syllable, index) => (
           <ToneSyllable

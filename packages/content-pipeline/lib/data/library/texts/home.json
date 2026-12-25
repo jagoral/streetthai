@@ -50,6 +50,23 @@
       }
     ]
   },
+  "electricity-bill": {
+    "meaning": "How much is the electricity bill?",
+    "tip": "Ask this before you rent, too. The answer is often a price for each unit you use.",
+    "line": "ค่า=kâa:f=cost ไฟ=fai:m=electricity เท่าไหร่=tâo:f-rài:l=how_much *",
+    "replies": [
+      {
+        "meaning": "Eight baht a unit.",
+        "question": false,
+        "line": "หน่วย=nùai:l ละ=lá:h แปด=bpɛ̀ɛt:l บาท=bàat:l *"
+      },
+      {
+        "meaning": "The bill hasn't come yet.",
+        "question": false,
+        "line": "บิล=bin:m ยัง=yang:m ไม่=mâi:f มา=maa:m *"
+      }
+    ]
+  },
   "how-much-a-month": {
     "meaning": "How much is it per month?",
     "tip": "Swap dʉan, month, for wan, day, or aa-tít, week, to ask for a shorter stay.",
@@ -254,6 +271,23 @@
       }
     ]
   },
+  "toilet-blocked": {
+    "meaning": "The toilet is blocked.",
+    "tip": "Sûam is the toilet itself, so use it only to report this problem. To ask for the restroom, say hɔ̂ng-náam.",
+    "line": "ส้วม=sûam:f=toilet ตัน=dtan:m=blocked *",
+    "replies": [
+      {
+        "meaning": "I'll come and look.",
+        "question": false,
+        "line": "เดี๋ยว=dǐao:r ขึ้น=kʉ̂n:f ไป=bpai:m ดู=duu:m ให้=hâi:f นะ=ná:h *"
+      },
+      {
+        "meaning": "Which room are you in?",
+        "question": true,
+        "line": "อยู่=yùu:l ห้อง=hɔ̂ng:f ไหน=nǎi:r *"
+      }
+    ]
+  },
   "wait-a-moment": {
     "meaning": "Please wait a moment.",
     "tip": "Use it for a wait of a minute or two, such as when the rider calls and you are not ready.",
@@ -285,6 +319,40 @@
         "meaning": "Ready tomorrow evening.",
         "question": false,
         "line": "เสร็จ=sèt:l พรุ่งนี้=prûng:f-níi:h เย็น=yen:m นะ=ná:h *"
+      }
+    ]
+  },
+  "water-leaking": {
+    "meaning": "The water is leaking.",
+    "tip": "Take a photo of the leak and show it as you say this.",
+    "line": "น้ำ=náam:h=water รั่ว=rûa:f=leak *",
+    "replies": [
+      {
+        "meaning": "Where is it leaking?",
+        "question": true,
+        "line": "รั่ว=rûa:f ตรงไหน=dtrong:m-nǎi:r *"
+      },
+      {
+        "meaning": "I'll send a technician.",
+        "question": false,
+        "line": "เดี๋ยว=dǐao:r ส่ง=sòng:l ช่าง=châng:f ไป=bpai:m นะ=ná:h *"
+      }
+    ]
+  },
+  "works-now": {
+    "meaning": "It works now. Thank you!",
+    "tip": "Try it while the technician is still there, and say this once it works.",
+    "line": "ใช้=chái:h=use ได้=dâai:f=can แล้ว=lɛ́ɛo:h=now _ ขอบคุณ=kɔ̀ɔp:l-kun:m=thank_you *",
+    "replies": [
+      {
+        "meaning": "You're welcome.",
+        "question": false,
+        "line": "ยินดี=yin:m-dii:m *"
+      },
+      {
+        "meaning": "Call me if it breaks again.",
+        "question": false,
+        "line": "ถ้า=tâa:f เสีย=sǐa:r อีก=ìik:l โทร=too:m มา=maa:m นะ=ná:h *"
       }
     ]
   }

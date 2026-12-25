@@ -212,10 +212,8 @@ export function TopicStage({
   );
 }
 
-const rowClassName =
-  "-mx-3.5 flex min-h-9 items-center rounded-xl px-3.5 py-1 text-ui-note leading-5.5 wrap-anywhere pointer-coarse:min-h-11 grand:min-h-10 grand:text-ui-lead";
-const linkClassName =
-  "transition-colors duration-120 ease-settle select-none -outline-offset-2 hover:bg-muted active:bg-tab-pill dark:hover:bg-card";
+const rowClassName = "topic-stage-row";
+const linkClassName = "topic-stage-link";
 
 const stageStrokes: StrokeLook = { gap: 28, line: 14, ring: { width: 32, line: 6 } };
 

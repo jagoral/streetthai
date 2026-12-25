@@ -1,0 +1,46 @@
+{
+  "word-do-answer": {
+    "meaning": "answer",
+    "line": "ตอบ=dtɔ̀ɔp:l=answer"
+  },
+  "word-do-ask": {
+    "meaning": "ask",
+    "line": "ถาม=tǎam:r=ask"
+  },
+  "word-do-forget": {
+    "meaning": "forget",
+    "line": "ลืม=lʉʉm:m=forget"
+  },
+  "word-do-know": {
+    "meaning": "know (a fact)",
+    "line": "รู้=rúu:h=know"
+  },
+  "word-do-listen": {
+    "meaning": "listen",
+    "line": "ฟัง=fang:m=listen"
+  },
+  "word-do-read": {
+    "meaning": "read",
+    "line": "อ่าน=àan:l=read"
+  },
+  "word-do-remember": {
+    "meaning": "remember",
+    "line": "จำ=jam:m=remember"
+  },
+  "word-do-tell": {
+    "meaning": "tell",
+    "line": "บอก=bɔ̀ɔk:l=tell"
+  },
+  "word-do-think": {
+    "meaning": "think",
+    "line": "คิด=kít:h=think"
+  },
+  "word-do-understand": {
+    "meaning": "understand",
+    "line": "เข้าใจ=kâo:f-jai:m=understand"
+  },
+  "word-do-write": {
+    "meaning": "write",
+    "line": "เขียน=kǐan:r=write"
+  }
+}

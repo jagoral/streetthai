@@ -38,12 +38,10 @@ export function SideRail({ foot }: SideRailProps) {
 }
 
 /** The classes of an item in the rail: a `RailPill` behind its icon and its name. */
-export const railItemClassName =
-  "group/item relative isolate flex h-16 w-20 flex-col items-center justify-center gap-1 rounded-[1.375rem] text-ui-xs font-medium text-muted-foreground transition-colors duration-150 ease-settle select-none hover:text-foreground aria-[current=page]:font-semibold aria-[current=page]:text-foreground";
+export const railItemClassName = "rail-item group/item";
 
 /** The classes of the glyph in a rail item, which grows a little with its pill. */
-export const railGlyphClassName =
-  "size-6 transition-[scale] duration-300 ease-spring group-hover/item:scale-110 group-active/item:scale-95 motion-reduce:scale-100!";
+export const railGlyphClassName = "rail-glyph";
 
 export interface RailPillProps {
   /** Swells once past its size, for the item that has just opened. */
@@ -60,19 +58,10 @@ export function RailPill({ swelling = false }: RailPillProps) {
     <span
       data-rail-pill=""
       aria-hidden="true"
-      className={cn(
-        "absolute inset-0 -z-10 scale-85 overflow-hidden rounded-[inherit] bg-transparent transition-[background-color,scale] duration-300 ease-spring group-hover/item:scale-104 group-hover/item:bg-muted group-active/item:scale-97 group-active/item:duration-100 group-aria-[current=page]/item:scale-100 group-aria-[current=page]/item:bg-tab-pill group-hover/item:group-aria-[current=page]/item:scale-104 group-active/item:group-aria-[current=page]/item:scale-97 dark:group-hover/item:bg-card forced-colors:group-aria-[current=page]/item:outline-2 motion-reduce:scale-100!",
-        swelling && "motion-safe:animate-rail-swell",
-      )}
+      className={cn("rail-pill", swelling && "motion-safe:animate-rail-swell")}
     >
-      <span
-        data-rail-light=""
-        className="absolute inset-0 bg-[radial-gradient(circle_4rem_at_var(--light-x,50%)_var(--light-y,50%),color-mix(in_srgb,var(--ring)_24%,transparent),transparent)] opacity-0 transition-opacity duration-300 group-hover/item:opacity-100 dark:bg-[radial-gradient(circle_4rem_at_var(--light-x,50%)_var(--light-y,50%),#ffffff29,transparent)]"
-      />
-      <span
-        data-rail-bloom=""
-        className="absolute inset-0 bg-[radial-gradient(circle_5rem_at_var(--light-x,50%)_var(--light-y,50%),color-mix(in_srgb,var(--rail-glow)_70%,transparent),color-mix(in_srgb,var(--rail-glow)_25%,transparent))] opacity-0 transition-opacity duration-900 ease-out group-active/item:opacity-100 group-active/item:duration-75 dark:bg-[radial-gradient(circle_5rem_at_var(--light-x,50%)_var(--light-y,50%),color-mix(in_srgb,var(--rail-glow)_95%,transparent),color-mix(in_srgb,var(--rail-glow)_35%,transparent))]"
-      />
+      <span data-rail-light="" className="rail-light" />
+      <span data-rail-bloom="" className="rail-bloom" />
     </span>
   );
 }

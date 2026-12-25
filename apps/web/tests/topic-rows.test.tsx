@@ -225,6 +225,12 @@ test("a row without a clip has no Play, and the whole row opens its card", async
   expect(row?.querySelector("button")).toBeNull();
   const { left, top } = boxOf(row?.querySelector("p") ?? document.body);
   expect(document.elementFromPoint(left + 4, top + 4)).toBe(row?.querySelector("a"));
+
+  await page
+    .getByRole("listitem")
+    .first()
+    .click({ position: { x: 16, y: 16 } });
+  await expect.element(page.getByText(`card ${silent.id}`)).toBeVisible();
 });
 
 test("a second line that Start covers scrolls into view when its row plays", async () => {

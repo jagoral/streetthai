@@ -24,6 +24,23 @@
       }
     ]
   },
+  "cut-it-up": {
+    "meaning": "Please cut it up for me.",
+    "tip": "Say it after you have chosen the fruit. To have it peeled and cut, say bpɔ̀ɔk lɛ́ɛo hàn hâi nɔ̀i.",
+    "line": "หั่น=hàn:l=cut_up ให้=hâi:f=for_me หน่อย=nɔ̀i:l=a_little *",
+    "replies": [
+      {
+        "meaning": "Sure, one moment.",
+        "question": false,
+        "line": "ได้=dâai:f เลย=ləəi:m _ รอ=rɔɔ:m แป๊บ=bpɛ́p:h นะ=ná:h *"
+      },
+      {
+        "meaning": "Big pieces or small ones?",
+        "question": true,
+        "line": "ชิ้น=chín:h ใหญ่=yài:l หรือ=rʉ̌ʉ:r ชิ้น=chín:h เล็ก=lék:h *"
+      }
+    ]
+  },
   "is-it-sweet": {
     "meaning": "Is it sweet?",
     "tip": "To ask whether it is sour, swap wǎan for bprîao.",

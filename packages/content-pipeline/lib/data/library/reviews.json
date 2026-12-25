@@ -896,6 +896,27 @@
       "date": "2026-12-24"
     }
   ],
+  "because-its-fun": [
+    {
+      "textHash": "c32dc0584ead46dde808d285827c3c3b83e610ffd97a0ee0d33868fd057fa3c9",
+      "backTranslation": {
+        "line": "Because it's fun.",
+        "replies": ["Oh, I see now. / Ah, I understand.", "Really?"]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
   "bill-in-a-restaurant": [
     {
       "textHash": "bfabee012ccecad476210ab34800a20d3b47975574175b1ca69ac5a0db7793a4",
@@ -2722,6 +2743,27 @@
       "date": "2026-12-25"
     }
   ],
+  "cut-it-up": [
+    {
+      "textHash": "d73e88835e2b6ca8923e1d9ae15c23ddb7ab3d623511ebc6414ccebf76497c6f",
+      "backTranslation": {
+        "line": "Please cut it up for me. / Please slice it for me.",
+        "replies": ["Sure, just a moment.", "Big pieces or small pieces?"]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
   "delicious": [
     {
       "textHash": "39f1a00b527f714b1c64b7b5adf7ad3e1814981d8f89a8717477852273d4f4f0",
@@ -2760,6 +2802,29 @@
       "problems": [],
       "better": null,
       "date": "2026-12-24"
+    }
+  ],
+  "didnt-mean-to": [
+    {
+      "textHash": "9cad74310d9b814704b3029851703bc7aeea09e1377b84089f976c2c58f0404f",
+      "backTranslation": {
+        "line": "Sorry, I didn't mean to.",
+        "replies": ["It's okay. / No problem.", "Are you all right? / Is anything wrong?"]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 1,
+        "consistency": 2
+      },
+      "problems": [
+        "Reply 2 asks the person who apologises if they are OK. After stepping on a foot, one of the examples, the hurt person would not ask that. It fits only a spill or a bump."
+      ],
+      "better": null,
+      "date": "2026-12-25"
     }
   ],
   "didnt-order-this": [
@@ -2966,6 +3031,30 @@
       "problems": [],
       "better": null,
       "date": "2026-12-24"
+    }
+  ],
+  "dont-think-so": [
+    {
+      "textHash": "a02482d0f4b4f133ac9a7a192e1c1a607a5d2e32eadd984988723bffb20e25fb",
+      "backTranslation": {
+        "line": "I don't think so. / I don't think of it that way.",
+        "replies": [
+          "Why not? / Why is that?",
+          "I like it, though. (With \"rao\" this can also be \"we like it\".)"
+        ]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
     }
   ],
   "dont-understand": [
@@ -3199,6 +3288,50 @@
       },
       "problems": [
         "A shorter form is also very common in speech: the same line without the word for \"or\", with the polite word kept at the end. It is a little more casual, so the present line is still a good choice for an older listener."
+      ],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
+  "electricity-bill": [
+    {
+      "textHash": "002ceb33748df2880b17ae80252cd7470c0bab8b9157234508e242df86eaccb6",
+      "backTranslation": {
+        "line": "How much is the electricity bill?",
+        "replies": ["Eight baht per unit.", "The bill hasn't come yet."]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 1,
+        "consistency": 2
+      },
+      "problems": [
+        "The learner asks what to pay this month, but reply 1 gives a price per unit, not an amount. It fits the question before renting, which only the tip mentions. A total in baht would answer the stated question."
+      ],
+      "better": null,
+      "date": "2026-12-25"
+    },
+    {
+      "textHash": "20bc5394f1eccb7dabfd80dbbd8ec04e0a2c28a918f25b0549006fee53c2b97f",
+      "backTranslation": {
+        "line": "How much is the electricity (bill/charge)? (polite, male speaker)",
+        "replies": ["Eight baht per unit.", "The bill hasn't come yet."]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 1,
+        "consistency": 2
+      },
+      "problems": [
+        "The goal is to ask what to pay this month, but neither reply gives an amount: the first gives the price per unit, which fits the question before renting, and the second says the bill has not come. One reply should be a total in baht."
       ],
       "better": null,
       "date": "2026-12-25"
@@ -4846,6 +4979,27 @@
       "date": "2026-12-24"
     }
   ],
+  "i-remember": [
+    {
+      "textHash": "a4a8845bc4f62c5da65bbd95094bad25ebf016dda7c073a571ea7571565188df",
+      "backTranslation": {
+        "line": "I remember.",
+        "replies": ["Very good! / You're very good at it.", "What is it? / What?"]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
   "iced-coffee": [
     {
       "textHash": "fc62579923e53e403ab2c6ae0d9a62ca6d5ae7ca347e27fe8fcbf2434b5069c6",
@@ -5663,6 +5817,114 @@
       "date": "2026-12-24"
     }
   ],
+  "it-isnt": [
+    {
+      "textHash": "b049776f242b859fe9a460e137903d6667f610cbea31d5625d5e48af1fec2cde",
+      "backTranslation": {
+        "line": "No, it's not. / That's not it.",
+        "replies": ["Oh, sorry.", "Which one is it, then?"]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
+  "its-difficult": [
+    {
+      "textHash": "a92826c405bbb20005c1ce4863054c730a3ec2165ba87683743f8afada0f51a2",
+      "backTranslation": {
+        "line": "It's difficult.",
+        "replies": ["You can do it! / Keep going!", "A little bit."]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
+  "its-easy": [
+    {
+      "textHash": "037201187358a099b1d8396e9b551ee2d2c1143f1166f56c8b253470fcc6a680",
+      "backTranslation": {
+        "line": "It's easy.",
+        "replies": ["Really?", "You're so good at it!"]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
+  "its-good": [
+    {
+      "textHash": "2c259bc3123f580fce58182289a034c0fedf7236359b703acaa69753165b3f4c",
+      "backTranslation": {
+        "line": "It's good. / Good.",
+        "replies": ["I think so too. / I think the same.", "Really?"]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
+  "ive-forgotten": [
+    {
+      "textHash": "b6469672f7de3dbeb9e7452003e3c4aefc203c180001e834d3428437dd254552",
+      "backTranslation": {
+        "line": "I've forgotten. / I forgot.",
+        "replies": [
+          "It's okay. / No problem.",
+          "I'll tell you again in a moment. (Can also be \"I'll let you know later.\")"
+        ]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
   "joke": [
     {
       "textHash": "102725621ca345a4f04ddd7a59455d3efba8a8954c578f857a6f82763eca9748",
@@ -5682,6 +5944,27 @@
       "problems": [],
       "better": null,
       "date": "2026-12-24"
+    }
+  ],
+  "just-joking": [
+    {
+      "textHash": "bd761d195c6f07857d888200c34528c39d798508e6a6ea70ccb562b5380e4fef",
+      "backTranslation": {
+        "line": "I'm just kidding.",
+        "replies": ["I almost believed you.", "Very funny."]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
     }
   ],
   "just-looking": [
@@ -6354,6 +6637,27 @@
       "date": "2026-12-25"
     }
   ],
+  "let-me-think": [
+    {
+      "textHash": "494632c1b0c6fbba4280d9e0539af9648e27cb2c74b167028978c4b382c314cf",
+      "backTranslation": {
+        "line": "Let me think for a moment.",
+        "replies": ["No need to hurry.", "Okay."]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
   "lets-go-eat": [
     {
       "textHash": "9f7e77b2dfa884bc98a6d22762e72604780b10c69b29912f84ca1f869ad3985b",
@@ -6924,6 +7228,52 @@
       "date": "2026-12-24"
     }
   ],
+  "maybe": [
+    {
+      "textHash": "80e2fb0eb459a7c5c3826e99f20680169d7791c8f753c61482cc60eefc69e9e6",
+      "backTranslation": {
+        "line": "Maybe.",
+        "replies": ["Okay, let me know.", "Do make sure you come. / Try your best to come."]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    },
+    {
+      "textHash": "559404923f26d7e9a411b9d95f9a98ff913c4dcf12d6dccc2fbd21d5975d1e65",
+      "backTranslation": {
+        "line": "Maybe. (polite, male speaker)",
+        "replies": [
+          "OK, let me know, all right?",
+          "Do make sure you come, please. / Try your best to make it."
+        ]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 1
+      },
+      "problems": [
+        "The Word Meanings split one everyday word into \"may\" and \"will\". Together they do not read as \"maybe\", and the goal calls it one word. Gloss it as one word, \"maybe\".",
+        "The second reply only makes sense after an invitation, which the card implies in the tip but never states."
+      ],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
   "me-too": [
     {
       "textHash": "fbd4f08a0d0d14af24e651b4474bcae85cc4fd29a703eca38e8b7d07842c5b14",
@@ -7046,6 +7396,29 @@
       ],
       "better": "เผ็ดกลางๆ ครับ",
       "date": "2026-12-24"
+    }
+  ],
+  "menu-please": [
+    {
+      "textHash": "cffda64924dbd017caa85e58fd9e4b6e540f1aec0242ac0d0e217bceaab62e2f",
+      "backTranslation": {
+        "line": "Could I have the menu, please?",
+        "replies": ["Here you are.", "The menu is on the wall."]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 1,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [
+        "A shorter line without the softening word \"a little\" is common and still respectful with the polite particle."
+      ],
+      "better": "ขอเมนูครับ",
+      "date": "2026-12-25"
     }
   ],
   "moo-ping": [
@@ -7588,6 +7961,30 @@
       "date": "2026-12-24"
     }
   ],
+  "not-sure": [
+    {
+      "textHash": "acc58093a096e41ff912d9527ecca636f8e46d17d2c8d4b8d7a1da3513c481dd",
+      "backTranslation": {
+        "line": "I'm not sure.",
+        "replies": [
+          "It's okay. / No problem.",
+          "Let's go and ask Phi Lek (older brother/sister Lek)."
+        ]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
   "not-that-good-yet": [
     {
       "textHash": "86f531bb6adf9fe32966c41207794fef0552fd475de82dda72a410810b47320b",
@@ -7632,6 +8029,51 @@
       "backTranslation": {
         "line": "I'm not good at it yet.",
         "replies": ["You really are good.", "Just keep practising."]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
+  "not-the-same": [
+    {
+      "textHash": "584a2991f15a9b3f8fda640cd1d48a9ae4c075e6954af65b6e4b30819f7e56f4",
+      "backTranslation": {
+        "line": "They're not the same. / It's different.",
+        "replies": ["How are they different?", "Yes, that's right."]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
+  "not-very-good": [
+    {
+      "textHash": "7999ee2b0a0fe51b72f9c0dcab1ad60792fb33d9de9cf6186a28411b33b5ffad",
+      "backTranslation": {
+        "line": "It's not very good. / Not so good.",
+        "replies": [
+          "Why? / How come?",
+          "I like it, though. (With \"rao\" this can also be \"we like it\".)"
+        ]
       },
       "scores": {
         "meaning": 2,
@@ -11753,6 +12195,27 @@
       "date": "2026-12-24"
     }
   ],
+  "think-so-too": [
+    {
+      "textHash": "ec23b67347c5e3398ded2f1e4bf9d8e16acf310fb56aa3a032acc98038acf9f6",
+      "backTranslation": {
+        "line": "I think so too. / I think the same.",
+        "replies": ["Great.", "Shall we go again?"]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
   "ticket-to-chiang-mai": [
     {
       "textHash": "d82fd195b08d350eb018a77e55c5a60fc96025a21232f2f0f44834805f9ca424",
@@ -11932,6 +12395,30 @@
       "problems": [],
       "better": null,
       "date": "2026-12-24"
+    }
+  ],
+  "toilet-blocked": [
+    {
+      "textHash": "796715903ddbc7eb918c39e8b9d4d011000bcf84d7bf4aa80858f1a539db6ca4",
+      "backTranslation": {
+        "line": "The toilet is blocked.",
+        "replies": [
+          "I'll come up and have a look at it for you in a moment.",
+          "Which room are you in?"
+        ]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
     }
   ],
   "tom-kha-gai": [
@@ -13852,6 +14339,27 @@
       "date": "2026-12-25"
     }
   ],
+  "water-leaking": [
+    {
+      "textHash": "465ffaaeed77fe69f4eb8bf22063bb2c7aaaad4c8f1ce2dcba2901ca97c27772",
+      "backTranslation": {
+        "line": "There's a water leak. / Water is leaking.",
+        "replies": ["Where is it leaking?", "I'll send a repairman over shortly."]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
   "watermelon-shake": [
     {
       "textHash": "a442539ee7d316af795a9844ed3733f93b9a1c27a2c648bcca2eecc27bcae783",
@@ -13997,6 +14505,27 @@
       "date": "2026-12-25"
     }
   ],
+  "what-does-this-mean": [
+    {
+      "textHash": "c63b8462a4a68d4329df497ee793be814b5d5e1dde686dfa64552cad9072a4bd",
+      "backTranslation": {
+        "line": "What does this mean?",
+        "replies": ["It means \"exit\".", "It means \"no entry\"."]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
   "what-time": [
     {
       "textHash": "9aac522ab9e77deda2c6a48cd9856aafb6024dc3379c92efd67e206a761a00ef",
@@ -14098,6 +14627,51 @@
       "problems": [],
       "better": null,
       "date": "2026-12-24"
+    }
+  ],
+  "what-to-call-you": [
+    {
+      "textHash": "85959cfbf9a688fd86a8d002b37c9801039ed2a6642bb2b86efb40a2ab27cf32",
+      "backTranslation": {
+        "line": "What should I call you? (Literally \"What would be good to call [you / it]?\"; who or what is not stated.)",
+        "replies": [
+          "Just call me Bee. / Just \"Bee\" is enough.",
+          "You can call me Phi Bee (older brother/sister Bee)."
+        ]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 1
+      },
+      "problems": [
+        "Reply 2 is translated as \"Older sister Bee\", but the Thai title does not show gender and the reply ends with the male polite particle, so the speaker is a man. The translation should be \"older brother Bee\" or keep the title untranslated."
+      ],
+      "better": null,
+      "date": "2026-12-25"
+    },
+    {
+      "textHash": "e3bf138236798dd5f3b0bde4c69239aa2631e2d1872a6065fe997e120fa1c7ed",
+      "backTranslation": {
+        "line": "What should I call you? (polite, male speaker; literally \"What would be good to call [you]?\", with the person left unsaid)",
+        "replies": ["Just call me B (Bee).", "\"Phi B\" (older brother B) is fine too."]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
     }
   ],
   "whats-good": [
@@ -14509,6 +15083,27 @@
       "date": "2026-12-24"
     }
   ],
+  "which-do-you-like": [
+    {
+      "textHash": "d4c5c5305f2a09c753dff561a1742a6df92086cbf8abb59aff08c691faf80a39",
+      "backTranslation": {
+        "line": "Which one do you like?",
+        "replies": ["This one.", "I like both of them."]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
   "which-looks-better": [
     {
       "textHash": "b5f0bbbbc3c46d350e13ee9e315167fbe420defe86190735c9eeb3eff4a784c5",
@@ -14570,6 +15165,27 @@
       "date": "2026-12-24"
     }
   ],
+  "why": [
+    {
+      "textHash": "6404a5e1c6d8b2bf99c2753b657c7213a3e73caa5e7539c522c55ae97b2d9438",
+      "backTranslation": {
+        "line": "Why? / How come?",
+        "replies": ["Because it's fun.", "It's nothing. / Nothing."]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
   "wifi-password": [
     {
       "textHash": "e221556f19d8c55e89743f8dbf16c70ca58e8fc14a3b334f4073491371b01114",
@@ -14608,6 +15224,29 @@
       "problems": [],
       "better": null,
       "date": "2026-12-24"
+    }
+  ],
+  "word-and": [
+    {
+      "textHash": "7224d1ad43e305a596d4a4d133e56608bf924fa686539256d6bb05507f02ae1b",
+      "backTranslation": {
+        "line": "and",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 1,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [
+        "This word is correct but sounds formal or written. In everyday Bangkok speech people mostly join nouns with the word for \"with\" and add items with \"and then\". The card does not say so."
+      ],
+      "better": null,
+      "date": "2026-12-25"
     }
   ],
   "word-australia": [
@@ -14669,6 +15308,27 @@
       "problems": [],
       "better": null,
       "date": "2026-12-24"
+    }
+  ],
+  "word-because": [
+    {
+      "textHash": "315e93f80e2a042839416f40134ff7121988c30085b570606af9b06c7d19ab26",
+      "backTranslation": {
+        "line": "because (said alone it can also mean \"melodious, pleasant to hear\")",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
     }
   ],
   "word-beef": [
@@ -14753,6 +15413,27 @@
       "problems": [],
       "better": null,
       "date": "2026-12-24"
+    }
+  ],
+  "word-but": [
+    {
+      "textHash": "88af53ac372593836dae085e331c8b3526361f5d8fdc737d63f414bf9625fdb4",
+      "backTranslation": {
+        "line": "but",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
     }
   ],
   "word-canada": [
@@ -14900,6 +15581,470 @@
       "problems": [],
       "better": null,
       "date": "2026-12-24"
+    }
+  ],
+  "word-do-answer": [
+    {
+      "textHash": "39b3db63c18ef50e8ebeab86a4611e02a2c1a381a5f5abb4680b36407e90f90b",
+      "backTranslation": {
+        "line": "to answer, to reply",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
+  "word-do-ask": [
+    {
+      "textHash": "23a433f9390208f4c1ee28f92dc879f0092602dc9fd7325934387b337ed684fd",
+      "backTranslation": {
+        "line": "to ask (a question)",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
+  "word-do-buy": [
+    {
+      "textHash": "444d2f8e9eb11c7d278a3755d5d4aa3a463dd8fa3913da2419ce27417e5f930a",
+      "backTranslation": {
+        "line": "to buy",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
+  "word-do-come": [
+    {
+      "textHash": "e8561c945cd1ac6fcbdad37c2759c2e54c2c4e3041c722c87bfd35dcc03b1df7",
+      "backTranslation": {
+        "line": "to come",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
+  "word-do-drink": [
+    {
+      "textHash": "801594340fefcbf0d8f592d826a7523284bcc111a9b8e537916a494b283a4477",
+      "backTranslation": {
+        "line": "to drink",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 1,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [
+        "The word is correct but a little formal. In everyday speech people mostly use the word for \"eat\" for drinks too, and this word said alone often suggests alcohol. The card does not say so."
+      ],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
+  "word-do-eat": [
+    {
+      "textHash": "80a400d1ad53dacb87c6f631122e3b85283b1bcb7be0ecad36dc6855f640b8a4",
+      "backTranslation": {
+        "line": "to eat",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
+  "word-do-forget": [
+    {
+      "textHash": "475e5cbc2987a4b674782371e579e887326d354fbfdba517961947baeb8faece",
+      "backTranslation": {
+        "line": "to forget",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
+  "word-do-go": [
+    {
+      "textHash": "5822e59efe12b1a63f0832f78104baaa6237f4fd41d189cd82f48612df3c9f5e",
+      "backTranslation": {
+        "line": "to go",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
+  "word-do-know": [
+    {
+      "textHash": "e7c3285df20fb620f7b124e0043e3f554ddda25e8e9d85fdec24f76d11392af4",
+      "backTranslation": {
+        "line": "to know (a fact)",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
+  "word-do-listen": [
+    {
+      "textHash": "fe9883f51dc0b870ba757b5e1b152245cef3210c51e94fa65e1f982e27d6a7fb",
+      "backTranslation": {
+        "line": "to listen",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
+  "word-do-read": [
+    {
+      "textHash": "34a8f66e2df7991ad972e30e25d9749e1e78c7b55f9cf067d6cc5aae138b8b07",
+      "backTranslation": {
+        "line": "to read",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
+  "word-do-remember": [
+    {
+      "textHash": "90ca6681e2aa3ea54d9750a690b266592d9dcfcb94c96514dceced63c24937bd",
+      "backTranslation": {
+        "line": "to remember, to memorise",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
+  "word-do-sit": [
+    {
+      "textHash": "8060133a9e2241a944e866290fab7a299cef5f320593719c9903fb1e02f72f63",
+      "backTranslation": {
+        "line": "to sit",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
+  "word-do-sleep": [
+    {
+      "textHash": "a43816d4dd9bad5670fe303d6f5c977488d680c2d78d718de65d812f3bf178bc",
+      "backTranslation": {
+        "line": "to sleep, to lie down",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
+  "word-do-tell": [
+    {
+      "textHash": "030d945bb0e2bfa39a670112c44443813c431684c1cff64922fdc164e6bd4528",
+      "backTranslation": {
+        "line": "to tell, to say (to someone)",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
+  "word-do-think": [
+    {
+      "textHash": "1dabca3fde164d1091c8a6d80b2fad3522064483404377cc9441db5597b0a971",
+      "backTranslation": {
+        "line": "to think",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
+  "word-do-understand": [
+    {
+      "textHash": "4ff204352b0e7159519d7f2e43b1d221f0628fc83519cc69ac3dfbc11dcd2dd6",
+      "backTranslation": {
+        "line": "to understand",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
+  "word-do-wait": [
+    {
+      "textHash": "a76788dc49bdcf60ad0ce23e5be727ad85077a810090a790ca2cb3afee5c609e",
+      "backTranslation": {
+        "line": "to wait",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
+  "word-do-wake-up": [
+    {
+      "textHash": "12bf1560f60d35f51bf5e863a89a178a6dd75a75d673a26f291de3815c738e50",
+      "backTranslation": {
+        "line": "to wake up, to be awake",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
+  "word-do-walk": [
+    {
+      "textHash": "06fce7b241aae3d7842b03f2ea17e668706663bd9ee23cb64ec9f07efc530690",
+      "backTranslation": {
+        "line": "to walk",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
+  "word-do-work": [
+    {
+      "textHash": "c3200d7cada7bcd4d3455c088029d80f5f5dfc96d2e9afc9a72b89c96a33b04b",
+      "backTranslation": {
+        "line": "to work",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
+  "word-do-write": [
+    {
+      "textHash": "6492b1dc7273e2b4e2cf10790d473d74f69a2e7775f1428c4f0556dd5e18e8d1",
+      "backTranslation": {
+        "line": "to write",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
     }
   ],
   "word-durian": [
@@ -15301,6 +16446,69 @@
       "date": "2026-12-24"
     }
   ],
+  "word-how": [
+    {
+      "textHash": "dd45017c36e00ba7a8cd13816efa153671ee76bd61c85592f5e51885513c6680",
+      "backTranslation": {
+        "line": "how",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
+  "word-how-many": [
+    {
+      "textHash": "6c00ff915324a0ad66ce39c44a29a94585bafaf9cf6b5e2e19d45d1d03b75de8",
+      "backTranslation": {
+        "line": "how many (used before a classifier)",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
+  "word-how-much": [
+    {
+      "textHash": "5a8c053683eec4715ef0fb6b904ac86b6ae6a73d90ac7a0a01f24ba289f549e9",
+      "backTranslation": {
+        "line": "how much",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
   "word-hundred": [
     {
       "textHash": "eadeb7f540637bad80e85b5cd6bfe71e55c22dc281a37d33030f2abf5a45495e",
@@ -15698,6 +16906,27 @@
       "problems": [],
       "better": null,
       "date": "2026-12-24"
+    }
+  ],
+  "word-or": [
+    {
+      "textHash": "acb40cb3374b199e7b6c17240571a5464e98b827274ebc3f2836cc0022488d4a",
+      "backTranslation": {
+        "line": "or",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
     }
   ],
   "word-orange-colour": [
@@ -16328,6 +17557,29 @@
       "date": "2026-12-24"
     }
   ],
+  "word-then-after-that": [
+    {
+      "textHash": "6ab388ef6a03164565c9075c14cb502b78381cd2e5f0975cfbf3fb3d9f83ec61",
+      "backTranslation": {
+        "line": "and then; and also",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 1,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [
+        "The word means \"and then\" and is also very often used for \"and also\" when listing things. \"then (after that)\" gives only half of its everyday use."
+      ],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
   "word-thousand": [
     {
       "textHash": "5cb9e61643b0079646fadd9b801c4c61bd54f92f31437072a828d22cc59bfd76",
@@ -16580,6 +17832,90 @@
       "date": "2026-12-24"
     }
   ],
+  "word-what": [
+    {
+      "textHash": "cf9a6a93e4ddbbd73445be6ad31573eb4c76e8b0d798c0c9fa452da605338401",
+      "backTranslation": {
+        "line": "what",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
+  "word-when": [
+    {
+      "textHash": "d5038d612e824dd2660de8fb9741aefd0b9960fe9c6014720579684c43443f3d",
+      "backTranslation": {
+        "line": "when",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
+  "word-where": [
+    {
+      "textHash": "a03274d5be8cc51a2899000e44847328e6d81efb1a3657e1490f1d75b1c7a83a",
+      "backTranslation": {
+        "line": "where",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
+  "word-which-one": [
+    {
+      "textHash": "f55c6943810fb4878f0ca9ae2918efe0c457a3b294886892ba84f5c9ed4f92e9",
+      "backTranslation": {
+        "line": "which one",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
   "word-white": [
     {
       "textHash": "e1cb12e0a473f7769b2af3a7b689cb330fe47fcf35fa04bce4aa0d82f829c69c",
@@ -16601,6 +17937,48 @@
       "date": "2026-12-24"
     }
   ],
+  "word-who": [
+    {
+      "textHash": "3da0629b3b0f0934557b2292beaf26c0b0ebc2a9005f4ab0a3460efba42b75a5",
+      "backTranslation": {
+        "line": "who",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
+  "word-why-question": [
+    {
+      "textHash": "2aef9d895dbf4f2fb19a5969a55b6ae055e1f9b99222e29b110da6fd5326b665",
+      "backTranslation": {
+        "line": "why",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
   "word-wife": [
     {
       "textHash": "14b7a677deac999e30e21c1ab2e012e9658481fedc44d3b536318a78846488c7",
@@ -16620,6 +17998,27 @@
       "problems": [],
       "better": null,
       "date": "2026-12-24"
+    }
+  ],
+  "word-with-someone": [
+    {
+      "textHash": "327a5617929f8ed86015d2f6c0dd6f35cf01692df64b6d04c74bcf071da8bff9",
+      "backTranslation": {
+        "line": "with; and (joining nouns)",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
     }
   ],
   "word-yellow": [
@@ -16849,6 +18248,27 @@
       "date": "2026-12-25"
     }
   ],
+  "works-now": [
+    {
+      "textHash": "1bb8b4d25aa4bd84f55aa7625203266a0e02f9807f59d101937767e4aab16852",
+      "backTranslation": {
+        "line": "It works now, thank you.",
+        "replies": ["You're welcome. / My pleasure.", "If it breaks again, give us a call."]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
   "worn-out": [
     {
       "textHash": "0e2668a0e2280168cf38d4d4dd18a16d3b3384e26d00981ee2cd41fc353aea47",
@@ -16887,6 +18307,27 @@
       "problems": [],
       "better": null,
       "date": "2026-12-24"
+    }
+  ],
+  "write-it-down": [
+    {
+      "textHash": "7326e11f17bb3b1c98ff2d7b290ae8940b0a54c637f28ce406829c644070c087",
+      "backTranslation": {
+        "line": "Please write it down for me.",
+        "replies": ["Sure, go ahead. / Of course.", "Here you are."]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
     }
   ],
   "you-can-do-it": [

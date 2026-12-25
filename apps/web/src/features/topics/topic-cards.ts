@@ -1,4 +1,4 @@
-import type { ContentCatalog, TopicSummary } from "@streetthai/content";
+import type { ContentCatalog, SpokenLine, TopicSummary } from "@streetthai/content";
 import type { AccessStore } from "../../billing/access-store.ts";
 import type { Clock } from "../../billing/clock.ts";
 import type { RowCard } from "../phrases/phrase-row.tsx";
@@ -41,9 +41,17 @@ export async function loadRowCards(
   const cards = await Promise.all(ids.map((id) => content.getPhrase(id)));
   return cards
     .filter((card) => card !== undefined)
-    .map(({ id, meaning, lines }) => ({ id, meaning, lines }));
+    .map(({ id, meaning, lines }) => ({
+      id,
+      meaning,
+      lines: { male: spokenLine(lines.male), female: spokenLine(lines.female) },
+    }));
 }
 
 export function phraseIds({ scenes }: TopicSummary): readonly string[] {
   return scenes.flatMap(({ phrases }) => phrases.map(({ id }) => id));
+}
+
+function spokenLine({ syllables, clip }: SpokenLine): SpokenLine {
+  return clip === undefined ? { syllables } : { syllables, clip };
 }

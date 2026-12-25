@@ -180,6 +180,18 @@ export const shopping: MapTopic = {
           replies: ["Yes, I have change.", "Do you have a hundred?"],
         },
         {
+          id: "write-it-down",
+          meaning: "Please write it down for me.",
+          intent:
+            "Hand over your phone or a piece of paper when you did not understand a price or an address: write, for me, a little.",
+          hint: "The tip, in exactly these words: Say it when you do not catch a price, a time or a number. Hand over your phone or some paper.",
+          sentence: "statement",
+          to: "seller",
+          verbs: [],
+          warnings: [],
+          replies: ["Of course.", "Here you are."],
+        },
+        {
           id: "pay-by-card",
           meaning: "Do you take cards?",
           intent:
