@@ -152,7 +152,7 @@ export function TopicScreen({
       }
     >
       <DeviceMarks />
-      <div className="flex flex-1 flex-col px-6 pt-2">
+      <div className={cn("flex flex-1 flex-col px-6 pt-2", isFinished && lastRowShowsMessage)}>
         <BestLine
           topic={topic}
           voice={voice}
@@ -357,5 +357,8 @@ function TextRow({ phrase }: TextRowProps) {
     </li>
   );
 }
+
+/** The way back from the last phrase brings the message under it into sight too. */
+const lastRowShowsMessage = "[&>section:last-of-type_li:last-child_a]:scroll-mb-80";
 
 const screenStrokes: StrokeLook = { gap: 27, line: 13 };

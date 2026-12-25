@@ -210,6 +210,24 @@ describe("a finished Topic on a phone", () => {
     expect(app.address()).toBe("/phrases");
   });
 
+  test.each([
+    [390, 844],
+    [360, 640],
+    [320, 568],
+  ])("at %i x %i Done leads to the whole message, clear of the button", async (width, height) => {
+    await page.viewport(width, height);
+    const ids = freeIds(frozenCatalog);
+    await open(`/phrases/${ids.at(-1)}`, ids.slice(0, -1), { content: frozenCatalog });
+    await page.getByRole("link", { name: /^Done/ }).click();
+    const text = page.getByText(/^You can repeat them, and they stay finished/);
+    await expect.element(text).toBeVisible();
+    const foot = document.querySelector('[data-slot="screen-footer"]');
+    if (foot === null) throw new Error("The Topic has no button");
+    await expect
+      .poll(() => boxOf(foot).top - boxOf(text.element()).bottom)
+      .toBeGreaterThanOrEqual(0);
+  });
+
   test("while the access is not known it says nothing about all phrases", async () => {
     await open("/topics/greetings", everyFree, { signedInAs: learner, neverAnswers: true });
     await expect.element(page.getByText(topicDone)).toBeVisible();
@@ -269,6 +287,8 @@ describe("on a desktop", () => {
     const next = link("Next: The Topic first-days");
     await expect.element(next).toBeVisible();
     expect(boxOf(next.element()).height).toBe(64);
+    const key = page.getByText("Enter", { exact: true }).element();
+    expect(key.closest("[data-settled]")).toBe(next.element().closest("[data-settled]"));
     expect(page.getByText(allFree).elements()).toEqual([]);
   });
 

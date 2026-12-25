@@ -146,7 +146,10 @@ export function TopicStage({
         gate === "open" && <VoiceSwitch of="learner" voice={voice} onChange={onVoiceChange} />
       }
       foot={
-        <div className="flex h-16 items-center gap-3.5">
+        <div
+          data-settled={settled}
+          className={cn("flex h-16 items-center gap-3.5", hiddenForPlace)}
+        >
           {act !== undefined && (
             <>
               <Link
@@ -156,12 +159,8 @@ export function TopicStage({
                   onClick: () => focusReturn.opened(passOpener),
                 })}
                 aria-label={open?.name}
-                data-settled={settled}
                 aria-keyshortcuts="Enter"
-                className={cn(
-                  "flex h-16 items-center rounded-full bg-primary px-10 text-ui-lead-lg font-medium text-primary-foreground transition-[scale] duration-120 ease-settle active:scale-98 motion-reduce:active:scale-100",
-                  hiddenForPlace,
-                )}
+                className="flex h-16 items-center rounded-full bg-primary px-10 text-ui-lead-lg font-medium text-primary-foreground transition-[scale] duration-120 ease-settle active:scale-98 motion-reduce:active:scale-100"
               >
                 {open?.text ?? seePass}
               </Link>
