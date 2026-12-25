@@ -1,0 +1,26 @@
+/* Written by tools/food-art/app.py. */
+:root {
+  --dish-rim: #a3b5d0;
+  --dish-plate: #dfe7f2;
+  --dish-bowl: #8197b8;
+  --dish-spoon: #a9bad3;
+  --dish-white: #ffffff;
+  --dish-rice: #a9bad3;
+  --dish-rice2: #e6ebf3;
+  --dish-herb: #9dae5e;
+  --dish-sprout: #fffef2;
+  --dish-sprout2: #c3c78e;
+}
+
+.dark {
+  --dish-rim: #6a6a73;
+  --dish-plate: #2f2f34;
+  --dish-bowl: #4d4d55;
+  --dish-spoon: #dcdce4;
+  --dish-white: #f6f6f9;
+  --dish-rice: #cfcfd9;
+  --dish-rice2: #f3f3f6;
+  --dish-herb: #aebd74;
+  --dish-sprout: #f7f6e6;
+  --dish-sprout2: #d9dcb4;
+}

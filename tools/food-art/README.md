@@ -2,13 +2,17 @@
 
 Sixteen dishes and drinks as inline SVG, drawn in code. No image files, no generated pictures.
 
-**Not connected to the app.** The Food screens do not show these pictures yet. This folder keeps the drawings safe and is their source.
+**In the app:** the Food list on a phone shows twelve of them. `python3 app.py`, then `bun fmt`, writes them to `apps/web/src/features/food/pictures/`, one file per dish with the drawings for 88 and 72, and the colours of both themes in `colours.css`. The other screens do not show pictures yet.
+
+- `DISHES` in `app.py` says which drawing belongs to which dish of the app. The drawing must show what the order names: pad thai has shrimp because the order asks for it, and boat noodles have no picture because the order is with pork and the drawing has beef.
+- **The app has no allergy or diet setting yet.** The change that adds one must also hide these pictures when any card or diet is on.
 
 | File | What it is |
 |---|---|
 | `drawings/` | The usual version of every dish, light and dark. `python3 export.py` writes them again. |
 | `art.py` | `dish_art(name, size, dark, **choices)`: the only function screens need. Also `words(name)` and `tip(name)`. |
 | `food.py` | The drawings and both palettes. Change pictures here. |
+| `app.py` | Writes the pictures that the app loads. |
 | `traits.py` | One sentence, up to three traits and one tip per dish. |
 | `check.py`, `check_art.py` | The checks. Run both in this folder after any change. |
 

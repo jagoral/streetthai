@@ -1,12 +1,13 @@
 import { createContentCatalog, type PhraseAccess } from "@streetthai/content";
 import { committedLibrary } from "@streetthai/content/committed";
 import { existsSync, readdirSync, readFileSync } from "node:fs";
-import { join } from "node:path";
+import { basename, join } from "node:path";
 import { gzipSync } from "node:zlib";
 import { expect, test } from "vitest";
 
 const publicDir = join(import.meta.dirname, "../.output/public");
 const pictureDir = join(import.meta.dirname, "../src/features/topics/pictures");
+const dishPictureDir = join(import.meta.dirname, "../src/features/food/pictures");
 
 /**
  * What one install may download, in bytes. Each phrase may add its part of a pack and its row in the page
@@ -18,6 +19,7 @@ const pictureDir = join(import.meta.dirname, "../src/features/topics/pictures");
  * Topic; `fixed` stays. The Sound Spelling intro has one for its page and its code. A Word Set has one for
  * its page, its pack and its row, and `wordList` is for their list and their code. Each picture of a Topic
  * or a Word Set has one too, because the pictures come one batch at a time, and none may be larger than it.
+ * A picture of a dish has one for the average, and `largestDishPicture` is for each.
  */
 const ceiling = {
   raw: {
@@ -29,6 +31,7 @@ const ceiling = {
     wordList: 52_000,
     soundIntro: 170_000,
     picture: 12_500,
+    dishPicture: 21_000,
   },
   compressed: {
     fixed: 1_500_000,
@@ -39,8 +42,12 @@ const ceiling = {
     wordList: 12_000,
     soundIntro: 19_000,
     picture: 2_600,
+    dishPicture: 3_800,
   },
 } as const;
+
+/** The largest picture of a dish, in bytes: it shows each piece of the food, in two drawings. */
+const largestDishPicture = { raw: 35_000, compressed: 7_400 } as const;
 
 /** The largest page of a phrase, in bytes. The page of a free phrase also holds its phone layout. */
 const largestPage: Readonly<Record<PhraseAccess, number>> = {
@@ -152,20 +159,19 @@ test("the design tokens stand once, in the stylesheet, and in no page", () => {
   expect(having(".html")).toEqual([]);
 });
 
-test("every picture of a Topic is stored on the phone, and none is larger than its ceiling", () => {
-  const pictures = precachedUrls().filter(isPicture);
-  expect(pictures).toHaveLength(readdirSync(pictureDir).filter(isPicture).length);
-  const tooLarge = pictures.filter((url) => {
-    const file = builtFile(url);
-    return file.length > ceiling.raw.picture || gzipSync(file).length > ceiling.compressed.picture;
-  });
-  expect(tooLarge).toEqual([]);
+test("every picture is stored on the phone, and none is larger than its ceiling", () => {
+  const { topicPictures, dishPictures } = precachedPictures();
+  expect(topicPictures).toHaveLength(readdirSync(pictureDir).filter(isPicture).length);
+  expect(dishPictures).toHaveLength(readdirSync(dishPictureDir).filter(isPicture).length);
+  const topicCeiling = { raw: ceiling.raw.picture, compressed: ceiling.compressed.picture };
+  expect(topicPictures.filter(largerThan(topicCeiling))).toEqual([]);
+  expect(dishPictures.filter(largerThan(largestDishPicture))).toEqual([]);
 });
 
 test("the app a Learner installs stays under its ceiling", () => {
   const urls = precachedUrls();
   const files = urls.map(builtFile);
-  const pictures = urls.filter(isPicture).length;
+  const { topicPictures, dishPictures } = precachedPictures();
   const allowed = ({
     fixed,
     phrase,
@@ -175,10 +181,12 @@ test("the app a Learner installs stays under its ceiling", () => {
     wordList,
     soundIntro,
     picture,
+    dishPicture,
   }: Allowance) =>
     fixed +
     (hasSoundIntro ? soundIntro : 0) +
-    pictures * picture +
+    topicPictures.length * picture +
+    dishPictures.length * dishPicture +
     total(phrases.map(({ access }) => phrase[access])) +
     total(topics.map(({ access }) => topic[access])) +
     total(buildUps.map(({ access }) => buildUp[access])) +
@@ -204,10 +212,34 @@ interface Allowance {
   readonly wordList: number;
   readonly soundIntro: number;
   readonly picture: number;
+  readonly dishPicture: number;
+}
+
+interface FileSize {
+  readonly raw: number;
+  readonly compressed: number;
+}
+
+function largerThan(largest: FileSize): (url: string) => boolean {
+  return (url) => {
+    const file = builtFile(url);
+    return file.length > largest.raw || gzipSync(file).length > largest.compressed;
+  };
 }
 
 function isPicture(url: string): boolean {
   return url.endsWith(".svg");
+}
+
+/** The built name of a picture is its own name and a hash of eight characters. */
+function precachedPictures() {
+  const dishes = new Set(readdirSync(dishPictureDir).filter(isPicture));
+  const isDish = (url: string) => dishes.has(basename(url).replace(/-.{8}\.svg$/, ".svg"));
+  const pictures = precachedUrls().filter(isPicture);
+  return {
+    topicPictures: pictures.filter((url) => !isDish(url)),
+    dishPictures: pictures.filter(isDish),
+  };
 }
 
 function precachedUrls(): readonly string[] {
