@@ -1,4 +1,5 @@
-import { useCallback, type RefCallback } from "react";
+import { useCallback, type MouseEvent, type RefCallback } from "react";
+import { isPlainClick } from "../stage/list-stage.tsx";
 
 /** Remembers which controls opened the screens on the way here, so going back can focus them again. */
 export interface FocusReturn {
@@ -46,7 +47,8 @@ export function createFocusReturn(): FocusReturn {
 /** What a link needs to take the focus back when the Learner returns from the screen it opened. */
 export interface Opener {
   readonly ref: RefCallback<HTMLElement>;
-  readonly onClick: () => void;
+  /** A click that opens a new tab does not count, because the Learner stays here. */
+  readonly onClick: (event: MouseEvent) => void;
 }
 
 /**
@@ -58,5 +60,10 @@ export function useOpener(focusReturn: FocusReturn, name: string): Opener {
     (element: HTMLElement | null) => focusReturn.returnFocus(name, element),
     [focusReturn, name],
   );
-  return { ref, onClick: () => focusReturn.opened(name) };
+  return {
+    ref,
+    onClick: (event) => {
+      if (isPlainClick(event)) focusReturn.opened(name);
+    },
+  };
 }

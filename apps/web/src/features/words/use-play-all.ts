@@ -8,15 +8,20 @@ import {
   useRef,
   type RefObject,
 } from "react";
+import type { AudioPlayer } from "../../audio/audio-player.ts";
+import { useClipPlayback } from "../../audio/use-clip-playback.ts";
 import type { Clock } from "../../billing/clock.ts";
+import { useDeviceSwitch } from "../../lib/use-device-switch.ts";
 import { browserMotion, type RideMotion } from "../../ride/ride-motion.ts";
 import type { RowCard } from "../phrases/phrase-row.tsx";
+import type { EnglishFirst } from "./english-first.ts";
 import { distanceInto, GLIDE_MS, glideScroll } from "./glide-scroll.ts";
 import {
   noPlayAll,
   passedOver,
   pauseAfter,
   playAllAfter,
+  timeToSay,
   wordAfter,
   type PlayAll,
   type PlayAllEvent,
@@ -25,7 +30,9 @@ import {
 export interface PlayAllOptions {
   readonly cards: readonly RowCard[];
   readonly voice: Voice;
+  readonly audio: AudioPlayer;
   readonly clock: Pick<Clock, "sleep">;
+  readonly englishFirst: EnglishFirst;
   readonly motion?: RideMotion | undefined;
   /** Holds the word rows and the ways on after them. */
   readonly page: RefObject<HTMLElement | null>;
@@ -39,6 +46,8 @@ export interface PlayAllHere {
   readonly canPlay: boolean;
   /** "1 word did not play.", once it is through. */
   readonly message: string | undefined;
+  /** The English word that a screen reader says now, or nothing. It belongs in a polite live line. */
+  readonly said: string | undefined;
   /** Plays every word from the first one, or stops. */
   readonly toggle: () => void;
   /**
@@ -47,6 +56,8 @@ export interface PlayAllHere {
    * a key on the row itself it stays where the focus is.
    */
   readonly tapRow: (index: number, follows: boolean) => boolean;
+  /** Goes on from the row at `index`, which a key of the page chose, while Play all is on. */
+  readonly goTo: (index: number) => void;
   /** Marks the row at `index` in silence while Play all is on, as a held key does. */
   readonly aimAt: (index: number) => void;
   /** Scrolls the row at `index` into sight at once. */
@@ -64,17 +75,21 @@ export interface PlayAllHere {
 export function usePlayAll({
   cards,
   voice,
+  audio,
   clock,
+  englishFirst,
   motion = browserMotion,
   page,
   scroller,
 }: PlayAllOptions): PlayAllHere {
   const words = useMemo(
     () =>
-      cards.map(({ id, lines }) => {
+      cards.map(({ id, meaning, lines }) => {
         const { clip } = lines[voice];
         return {
           id,
+          meaning,
+          url: clip?.url,
           length: clip === undefined ? undefined : (clip.timing?.length ?? usualLength),
         };
       }),
@@ -85,6 +100,13 @@ export function usePlayAll({
     noPlayAll,
   );
   const { at, hasEnded } = state;
+  const step = at?.step;
+  const first = wordAfter(words, -1);
+  const { prepare: prepareFirst, stop: stopFirst } = useClipPlayback({
+    audio,
+    url: first === undefined ? undefined : words[first]?.url,
+  });
+  const isNamed = useDeviceSwitch(englishFirst);
   const follows = useRef(false);
   const stopGlide = useRef<() => void>(undefined);
 
@@ -119,13 +141,18 @@ export function usePlayAll({
 
   useEffect(() => {
     if (at === undefined || at.step === "sounding" || at.step === "aiming") return;
-    const { index, step, slides } = at;
+    const { index, slides } = at;
     let isCurrent = true;
-    const wait =
-      step === "turn" ? pauseAfter(words[index]?.length ?? 0) : slides ? GLIDE_MS : FADE_MS;
+    const { length = 0, meaning = "" } = words[index] ?? {};
+    const saying = englishFirst.isOn() ? timeToSay(meaning) : 0;
+    const wait = {
+      opening: timeToSay("Stop"),
+      arriving: Math.max(slides ? GLIDE_MS : FADE_MS, saying),
+      turn: pauseAfter(length),
+    }[at.step];
     void clock.sleep(wait).then(() => {
       if (!isCurrent) return;
-      if (step === "arriving") send({ type: "arrived" });
+      if (at.step !== "turn") send({ type: "arrived" });
       else {
         const next = wordAfter(words, index);
         const canSlide = !motion.reduced() && isNeighbour(rowsOf(page.current), index, next);
@@ -135,7 +162,12 @@ export function usePlayAll({
     return () => {
       isCurrent = false;
     };
-  }, [at, clock, motion, page, words]);
+  }, [at, clock, englishFirst, motion, page, words]);
+
+  const isBeforeTurn = step === "opening" || step === "arriving" || step === "sounding";
+  useEffect(() => {
+    if (!isBeforeTurn) stopFirst();
+  }, [isBeforeTurn, stopFirst]);
 
   const isOn = at !== undefined;
   const mayMove = isOn || hasEnded;
@@ -184,10 +216,11 @@ export function usePlayAll({
       return;
     }
     follows.current = true;
-    const first = wordAfter(words, -1);
     if (first !== undefined) glideTo(rowsOf(page.current)[first], middleBand);
-    send({ type: "start" });
-  }, [glideTo, isOn, page, words]);
+    const isOnNow = englishFirst.isOn();
+    if (isOnNow) prepareFirst();
+    send({ type: "start", isNamed: isOnNow });
+  }, [englishFirst, first, glideTo, isOn, page, prepareFirst]);
 
   const tapRow = useCallback((index: number, goesAlong: boolean) => {
     const { at: place } = now.current;
@@ -197,9 +230,17 @@ export function usePlayAll({
     }
     if (goesAlong) follows.current = true;
     const stops = index === place.index && place.step === "sounding";
-    send(stops ? { type: "stop" } : { type: "choose", index });
+    send(stops ? { type: "stop" } : { type: "choose", index, isNamed: false });
     return true;
   }, []);
+  const goTo = useCallback(
+    (index: number) => {
+      follows.current = true;
+      stopFirst();
+      send({ type: "choose", index, isNamed: englishFirst.isOn() });
+    },
+    [englishFirst, stopFirst],
+  );
   const aimAt = useCallback((index: number) => send({ type: "aim", index }), []);
   const showRow = useCallback(
     (index: number) => {
@@ -222,10 +263,12 @@ export function usePlayAll({
 
   return {
     state,
-    canPlay: wordAfter(words, -1) !== undefined,
+    canPlay: first !== undefined,
     message: passedOver(state, words),
+    said: isNamed && arrivesAt !== undefined ? words[arrivesAt]?.meaning : undefined,
     toggle,
     tapRow,
+    goTo,
     aimAt,
     showRow,
     onHeard,
@@ -283,7 +326,7 @@ export function rowsOf(page: HTMLElement | null): readonly HTMLElement[] {
   return page === null ? [] : [...page.querySelectorAll<HTMLElement>('[data-slot="word-row"]')];
 }
 
-/** The row that opens the phrase, with the way to an exercise under it. The first one wins the room. */
+/** The ways on after the words. On a phone the row that opens the phrase stands first and wins the room. */
 function waysOnOf(page: HTMLElement | null): HTMLElement | null | undefined {
   return page?.querySelector<HTMLElement>('[data-slot="ways-on"]');
 }

@@ -9,6 +9,12 @@ import { ListPane, ListRow, useRowSteps } from "../../stage/list-stage.tsx";
 import { useStageKeys } from "../../stage/stage-keys.ts";
 import type { StageMemory } from "../../stage/stage-memory.ts";
 import { Bookmark } from "../saved/bookmark.tsx";
+import {
+  pricesDetail,
+  pricesLabel,
+  pricesPicture,
+  pricesTitle,
+} from "../price-drill/prices-words.ts";
 import { savedLabel } from "../saved/saved-link.tsx";
 import { savedTitle } from "../saved/saved-words.ts";
 import { SetPicture } from "../words/set-picture.tsx";
@@ -30,6 +36,8 @@ export interface TopicsPaneProps {
   savedCount?: number | undefined;
   /** The Word Sets. The row that opens them shows from the first one on. */
   sets: readonly WordSetSummary[];
+  /** Whether there are prices, and so the row that opens Listen to prices. */
+  hasPrices: boolean;
   /** What a click on the open row does. Without it nothing happens. */
   onReopen?: (() => void) | undefined;
   /** Keeps every row still, as while a payment runs. */
@@ -38,8 +46,8 @@ export interface TopicsPaneProps {
 
 /**
  * The Topics left of the stage. A click opens a Topic and adds a step to Back. Up and Down open the next
- * one and replace the address, locked ones too. The rows that open Saved and the Word Sets stand first, and
- * the arrow keys pass them by.
+ * one and replace the address, locked ones too. The rows that open Saved, the Word Sets and
+ * Listen to prices stand first, and the arrow keys pass them by.
  */
 export function TopicsPane({
   topics,
@@ -49,12 +57,13 @@ export function TopicsPane({
   memory,
   savedCount = 0,
   sets,
+  hasPrices,
   onReopen,
   waiting = false,
 }: TopicsPaneProps) {
   const navigate = useNavigate();
   const scroller = useRef<HTMLDivElement>(null);
-  const hasWays = savedCount > 0 || sets.length > 0;
+  const hasWays = savedCount > 0 || sets.length > 0 || hasPrices;
   const ways = useWaysPlace(scroller, savedCount > 0, memory);
   const sections = accessSections(topics, access);
   const rows = sections.flatMap((section) => section.items);
@@ -116,6 +125,23 @@ export function TopicsPane({
               waiting={waiting}
             />
           )}
+          {hasPrices && (
+            <WayRow
+              name="prices"
+              link={{ to: "/prices" }}
+              label={pricesLabel(access)}
+              lead={
+                <TopicPicture
+                  topic={pricesPicture}
+                  drawing="small"
+                  className="mr-1 size-[44px] rounded-[12px]"
+                />
+              }
+              title={pricesTitle}
+              detail={pricesDetail(access)}
+              waiting={waiting}
+            />
+          )}
         </ul>
       )}
       <div data-settled={settled} className={cn("flex shrink-0 flex-col", hiddenForAccess)}>
@@ -174,9 +200,9 @@ export function TopicsPane({
 const rowStrokes: StrokeLook = { length: 19, gap: 11, line: 5, high: 11 };
 
 /**
- * Keeps the list in its place when the row of Saved comes or goes. When the Learner comes back from Saved or
- * the Word Sets, the row that opened them gets the focus, or the open row when nothing is saved any more.
- * After a key it also scrolls into sight, with its focus ring.
+ * Keeps the list in its place when the row of Saved comes or goes. When the Learner comes back from Saved,
+ * the Word Sets or Listen to prices, the row that opened them gets the focus, or the open row when that one is
+ * gone. After a key it also scrolls into sight, with its focus ring.
  */
 function useWaysPlace(
   scroller: RefObject<HTMLElement | null>,

@@ -6,14 +6,19 @@ import { hiddenForPlace } from "../../components/device-marks.tsx";
 import { cn } from "../../lib/utils.ts";
 import { ListStage } from "../../stage/list-stage.tsx";
 import { StageFrame } from "../../stage/stage-frame.tsx";
+import { pricesTopic } from "../price-drill/prices-words.ts";
 import { TopicStage, type TopicStageProps } from "./topic-stage.tsx";
 import { topicsList } from "./topic-words.ts";
 import { TopicsPane, type TopicsPaneProps } from "./topics-pane.tsx";
 
 export interface TopicsDesktopProps
-  extends Omit<TopicStageProps, "topic" | "sets">, Pick<TopicsPaneProps, "topics" | "savedCount"> {
+  extends
+    Omit<TopicStageProps, "topic" | "sets" | "hasPrices">,
+    Pick<TopicsPaneProps, "topics" | "savedCount"> {
   /** All Word Sets. A Topic shows its own ones. */
   sets: readonly WordSetSummary[];
+  /** Whether there are prices. The list leads to them, and so does the Topic about paying. */
+  hasPrices: boolean;
   /** The open Topic, or `undefined` when there are none. */
   topic: TopicSummary | undefined;
   /** What the list shows while the current access is not known. The stage waits for the current one. */
@@ -28,6 +33,7 @@ export function TopicsDesktop({
   topic,
   savedCount,
   sets,
+  hasPrices,
   listAccess,
   opensLast = false,
   memory,
@@ -50,6 +56,7 @@ export function TopicsDesktop({
           memory={memory}
           savedCount={savedCount}
           sets={sets}
+          hasPrices={hasPrices}
         />
       }
     >
@@ -64,6 +71,7 @@ export function TopicsDesktop({
             key={topic.id}
             topic={topic}
             sets={sets.filter(({ topicId }) => topicId === topic.id)}
+            hasPrices={hasPrices && topic.id === pricesTopic}
             memory={memory}
             {...stage}
           />

@@ -4,6 +4,7 @@ import { useAccess } from "../../billing/access-store.ts";
 import { useListAccess, useTopicAccess } from "../../billing/last-access.ts";
 import { useLearnerVoice } from "../learner/use-learner-voice.ts";
 import type { RowCard } from "../phrases/phrase-row.tsx";
+import { pricesSet } from "../price-drill/prices-words.ts";
 import { useSetOrigin } from "../saved/use-list-name.ts";
 import { useSetWords } from "./use-set-words.ts";
 import { WordsDesktop } from "./words-desktop.tsx";
@@ -22,6 +23,7 @@ export function WordSetOnDesktop({ set, first }: WordSetOnDesktopProps) {
     clock,
     content,
     db,
+    englishFirst,
     focusReturn,
     lastAccess,
     stage,
@@ -32,6 +34,7 @@ export function WordSetOnDesktop({ set, first }: WordSetOnDesktopProps) {
       sets={content.wordSets}
       set={set}
       from={useSetOrigin()}
+      hasPrices={set.id === pricesSet && content.priceCount > 0}
       topic={content.topics.find(({ id }) => id === set.topicId)}
       words={useSetWords({
         content,
@@ -45,6 +48,7 @@ export function WordSetOnDesktop({ set, first }: WordSetOnDesktopProps) {
       memory={stage}
       audio={audio}
       clock={clock}
+      englishFirst={englishFirst}
       voice={useLearnerVoice(db)}
       focusReturn={focusReturn}
     />

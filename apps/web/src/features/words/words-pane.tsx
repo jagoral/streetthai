@@ -10,6 +10,7 @@ import { KeyHint } from "../../stage/stage-controls.tsx";
 import { useStageKeys } from "../../stage/stage-keys.ts";
 import type { StageMemory } from "../../stage/stage-memory.ts";
 import { accessSections } from "../topics/access-sections.ts";
+import { phrasesOf } from "../topics/topic-words.ts";
 import { SetPicture } from "./set-picture.tsx";
 import { countSetWords, wordsList, wordsTitle } from "./set-words.ts";
 
@@ -64,7 +65,7 @@ export function WordsPane({
       : ({ to: "/topics/$id", params: { id: topicBehind.id }, resetScroll: false } as const);
   const goBack = (by: "key" | "click") => {
     if (topicBehind === undefined) memory.leftList = { name: "words", by };
-    else memory.backToTopic = topicBehind.id;
+    else memory.backTo = phrasesOf(topicBehind.id);
   };
   useEffect(() => {
     if (openId !== undefined) memory.lastOpen.set(wordsList, openId);

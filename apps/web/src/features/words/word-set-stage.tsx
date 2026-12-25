@@ -14,17 +14,24 @@ import { openerIn } from "../../lib/focus-return.ts";
 import { cn } from "../../lib/utils.ts";
 import { KeyHint } from "../../stage/stage-controls.tsx";
 import { useStageKeys } from "../../stage/stage-keys.ts";
+import type { StageMemory } from "../../stage/stage-memory.ts";
+import { useStageScroll } from "../../stage/stage-scroll.ts";
 import { useStageWindow } from "../../stage/stage-window.ts";
+import { PricesRow } from "../price-drill/prices-row.tsx";
+import { originSearch } from "../saved/list-search.ts";
 import { hasPicture, TopicPicture } from "../topics/topic-picture.tsx";
 import { seePass } from "../topics/topic-words.ts";
+import { EnglishFirstSwitch } from "./english-first-switch.tsx";
 import { PlayAllButton } from "./play-all-button.tsx";
 import { countSetWords, wordsOf, wordsTitle } from "./set-words.ts";
 import { rowsOf, usePlayAll, type PlayAllHere } from "./use-play-all.ts";
 import { WaitingWordRow } from "./word-row.tsx";
-import { ClosingRow, Hint, LettersLink, SetNote, WordRows } from "./word-set-parts.tsx";
+import { ClosingRow, Hint, LettersLink, SaidLine, SetNote, WordRows } from "./word-set-parts.tsx";
 import type { WordSetScreenProps } from "./word-set-screen.tsx";
 
-export type WordSetStageProps = Omit<WordSetScreenProps, "topic" | "hasPrices" | "onBack">;
+export interface WordSetStageProps extends Omit<WordSetScreenProps, "topic" | "onBack"> {
+  memory: StageMemory;
+}
 
 /**
  * One Word Set on a desktop stage: its words in two columns that read down and then across, with Play all
@@ -35,23 +42,35 @@ export function WordSetStage({
   set,
   words,
   from,
+  hasPrices = false,
   access,
   audio,
   clock,
+  englishFirst,
   voice,
   motion,
   focusReturn,
+  memory,
 }: WordSetStageProps) {
   const navigate = useNavigate();
   const window = useStageWindow();
   const gate = phraseGate(set, access);
   const state = gate === "open" ? words.state : gate;
-  const scroller = useRef<HTMLDivElement>(null);
+  const scroller = useStageScroll(wordsOf(set.id), memory);
   const page = useRef<HTMLDivElement>(null);
   const hint = useRef<HTMLParagraphElement>(null);
   const act = useRef<HTMLButtonElement>(null);
   const edges = useScrollEdges(scroller, words.cards);
-  const playAll = usePlayAll({ cards: words.cards, voice, clock, motion, page, scroller });
+  const playAll = usePlayAll({
+    cards: words.cards,
+    voice,
+    audio,
+    clock,
+    englishFirst,
+    motion,
+    page,
+    scroller,
+  });
   const isOn = playAll.state.at !== undefined;
   const isWaiting = state === "loading";
   const hasPlayAll = isWaiting || (state === "ready" && playAll.canPlay);
@@ -123,6 +142,7 @@ export function WordSetStage({
                 <span>Preview Audio</span>
               )}
               <span aria-live="polite">{playAll.message}</span>
+              <SaidLine playAll={playAll} />
             </p>
             <h2 className="text-ui-xl font-medium text-balance grand:text-ui-xl-wide">
               {set.title}
@@ -202,6 +222,19 @@ export function WordSetStage({
             )}
           </ul>
         )}
+        {hasPrices && (state === "ready" || isWaiting) && (
+          <div data-slot="ways-on" className="-mx-4 grid grid-cols-2 gap-x-2 pt-2.5 pb-8">
+            <div className="@container col-start-2">
+              <PricesRow
+                access={access}
+                list={wordsOf(set.id)}
+                search={{ set: set.id, ...originSearch(from) }}
+                focusReturn={focusReturn}
+                onStage
+              />
+            </div>
+          </div>
+        )}
       </div>
 
       <div
@@ -238,14 +271,19 @@ export function WordSetStage({
             ) : (
               hasPlayAll && (
                 <Act isWaiting={isWaiting}>
-                  <PlayAllButton
-                    ref={act}
-                    isOn={isOn}
-                    isWaiting={isWaiting}
-                    onToggle={playAll.toggle}
-                    shortcut="Enter"
-                    className="h-16 min-w-41 shrink-0 gap-2 pr-9 pl-7.5 text-ui-lead-lg"
-                  />
+                  <div className="relative shrink-0">
+                    {!isWaiting && (
+                      <EnglishFirstSwitch setting={englishFirst} className="focus:max-w-none" />
+                    )}
+                    <PlayAllButton
+                      ref={act}
+                      isOn={isOn}
+                      isWaiting={isWaiting}
+                      onToggle={playAll.toggle}
+                      shortcut="Enter"
+                      className="h-16 min-w-41 gap-2 pr-9 pl-7.5 text-ui-lead-lg"
+                    />
+                  </div>
                 </Act>
               )
             )}
@@ -346,7 +384,7 @@ function useScrollEdges(scroller: RefObject<HTMLElement | null>, content: unknow
 function useWordKeys(
   page: RefObject<HTMLElement | null>,
   stop: RefObject<HTMLElement | null>,
-  { state: { at, hasEnded }, tapRow, aimAt, showRow, onHeard }: PlayAllHere,
+  { state: { at, hasEnded }, goTo, aimAt, showRow, onHeard }: PlayAllHere,
   isReady: boolean,
 ): WordKeys {
   const [isStill, setIsStill] = useState(false);
@@ -373,7 +411,7 @@ function useWordKeys(
       showRow(index);
       aimAt(index);
     }
-    const plays = at === undefined ? () => button.click() : () => void tapRow(index, true);
+    const plays = at === undefined ? () => button.click() : () => goTo(index);
     land.current = isHeld ? plays : undefined;
     if (!isHeld) plays();
   };

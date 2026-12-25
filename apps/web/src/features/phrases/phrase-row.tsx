@@ -146,8 +146,8 @@ export const PhraseRow = memo(function PhraseRow({
         params={{ id: card.id }}
         search={listSearch(list)}
         ref={arrow.ref}
-        onClick={() => {
-          arrow.onClick();
+        onClick={(event) => {
+          arrow.onClick(event);
           onPlay(card.id);
         }}
         aria-label={`Open: ${card.meaning}`}

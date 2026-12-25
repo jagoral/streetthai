@@ -1,9 +1,6 @@
 import { politeWords } from "@streetthai/content";
 import { useNavigate, type LinkProps } from "@tanstack/react-router";
-import {
-  useClickSoundsSetting,
-  type ClickSoundsSetting,
-} from "../../audio/click-sounds-setting.ts";
+import type { ClickSoundsSetting } from "../../audio/click-sounds-setting.ts";
 import type { BillingApiClient } from "../../billing/api-client.ts";
 import type { Clock } from "../../billing/clock.ts";
 import {
@@ -14,7 +11,9 @@ import {
   useOfflineEntitlement,
   type EntitlementView,
 } from "../../billing/use-entitlement.ts";
+import { SwitchTrack } from "../../components/switch-track.tsx";
 import { useStreetThaiDb, type DbConnection } from "../../db/use-street-thai-db.ts";
+import { useDeviceSwitch } from "../../lib/use-device-switch.ts";
 import { cn } from "../../lib/utils.ts";
 import { ListPane, ListRow, listStageRowClassName, useRowSteps } from "../../stage/list-stage.tsx";
 import { keepFocus, useStageKeys } from "../../stage/stage-keys.ts";
@@ -108,7 +107,7 @@ interface ClickSoundsSwitchProps {
 }
 
 function ClickSoundsSwitch({ setting }: ClickSoundsSwitchProps) {
-  const isOn = useClickSoundsSetting(setting);
+  const isOn = useDeviceSwitch(setting);
   return (
     <button
       type="button"
@@ -119,20 +118,7 @@ function ClickSoundsSwitch({ setting }: ClickSoundsSwitchProps) {
       className={cn(listStageRowClassName, "justify-between text-left")}
     >
       Click sounds
-      <span
-        aria-hidden="true"
-        className={cn(
-          "flex h-6 w-10 shrink-0 rounded-full p-0.75 transition-colors duration-120 ease-settle forced-colors:outline-1",
-          isOn ? "bg-primary" : "bg-secondary",
-        )}
-      >
-        <span
-          className={cn(
-            "size-4.5 rounded-full transition-[translate,background-color] duration-120 ease-settle forced-colors:bg-[ButtonText]",
-            isOn ? "translate-x-4 bg-primary-foreground" : "bg-muted-foreground",
-          )}
-        />
-      </span>
+      <SwitchTrack isOn={isOn} />
     </button>
   );
 }

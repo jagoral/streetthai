@@ -59,6 +59,7 @@ function WordSetOnPhone({ set }: OpenSetProps) {
     clock,
     content,
     db,
+    englishFirst,
     focusReturn,
     lastAccess,
     listScroll,
@@ -83,6 +84,7 @@ function WordSetOnPhone({ set }: OpenSetProps) {
       access={useTopicAccess(access, lastAccess)}
       audio={audio}
       clock={clock}
+      englishFirst={englishFirst}
       voice={useLearnerVoice(db)}
       focusReturn={focusReturn}
       onBack={() => listScroll.returnTo(from === "topic" ? phrasesOf(set.topicId) : wordsList)}

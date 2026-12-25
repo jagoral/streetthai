@@ -106,6 +106,7 @@ function TopicOnDesktop() {
       topics={content.topics}
       topic={topic}
       sets={content.wordSets}
+      hasPrices={content.priceCount > 0}
       savedCount={useSavedRows(saved, content.phrases)?.length}
       listAccess={useListAccess(access, lastAccess)}
       access={useTopicAccess(access, lastAccess)}
