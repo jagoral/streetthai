@@ -54,16 +54,14 @@ export interface LibraryItem extends BriefedItem {
   readonly hasChanged: boolean;
 }
 
-/** Puts together the record of every item, in the order of the manifest. */
+/**
+ * Puts together the record of every item, in the order of the manifest. A library never changes, so its
+ * items are worked out once, however many questions are asked about them.
+ */
 export function libraryItems(library: Library): readonly LibraryItem[] {
-  const exceptions = [
-    ...fixedToneExceptions,
-    ...library.nativeVerdicts.flatMap(({ confirmedTones }) => confirmedTones),
-  ];
-  const published = new Map(library.published.flatMap(cardsOf));
-  return library.manifest.topics.flatMap((topic) =>
-    topic.items.map((brief) => libraryItem({ library, topic, brief, exceptions, published })),
-  );
+  const known = itemsOf.get(library) ?? allItems(library);
+  itemsOf.set(library, known);
+  return known;
 }
 
 /** Every card of a pack by its id, a dish by its slug. */
@@ -133,6 +131,19 @@ export function approvalBlockers(item: LibraryItem): readonly string[] {
   ];
 }
 
+const itemsOf = new WeakMap<Library, readonly LibraryItem[]>();
+
+function allItems(library: Library): readonly LibraryItem[] {
+  const exceptions = [
+    ...fixedToneExceptions,
+    ...library.nativeVerdicts.flatMap(({ confirmedTones }) => confirmedTones),
+  ];
+  const published = new Map(library.published.flatMap(cardsOf));
+  return library.manifest.topics.flatMap((topic) =>
+    topic.items.map((brief) => libraryItem({ library, topic, brief, exceptions, published })),
+  );
+}
+
 type NativeVerdicts = readonly NativeVerdict[];
 
 function isRefusedCard(id: string, card: LibraryCard, verdicts: NativeVerdicts): boolean {
@@ -166,6 +177,7 @@ function libraryItem(source: ItemSource): LibraryItem {
   const decision = library.decisions[brief.id];
   const ai = library.aiApprovals[brief.id];
   const isSameText = decision?.textHash === hash;
+  const tones = card === undefined ? [] : cardToneMismatches(card, exceptions);
   return {
     ...briefed,
     topic,
@@ -174,9 +186,11 @@ function libraryItem(source: ItemSource): LibraryItem {
     hash,
     textProblems,
     published,
-    tones: card === undefined ? [] : cardToneMismatches(card, exceptions),
+    tones,
     unprovenTones:
-      card === undefined ? [] : cardToneMismatches(card, [...exceptions, ...toneEvidence]),
+      card === undefined || tones.length === 0
+        ? []
+        : cardToneMismatches(card, [...exceptions, ...toneEvidence]),
     ai: ai?.textHash === hash ? ai : undefined,
     review: library.reviews[brief.id]?.findLast((review) => review.textHash === hash),
     evidence: library.evidence,
