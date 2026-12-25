@@ -105,10 +105,10 @@ test("noodles find every dish with noodles", () => {
 });
 
 test("every phrase is the first result for its own meaning", () => {
-  const missed = phrases.filter(
+  const later = phrases.filter(
     ({ meaning }) => find(meaning).phrases[0]?.phrase.meaning !== meaning,
   );
-  expect(missed.map(({ meaning }) => meaning)).toEqual([]);
+  expect(later.map(({ meaning }) => meaning)).toEqual([]);
 });
 
 test("every extra word finds its phrase or dish", () => {
