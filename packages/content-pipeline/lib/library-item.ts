@@ -38,7 +38,7 @@ export interface LibraryItem extends BriefedItem {
   readonly review: Review | undefined;
   /** The native verdict on this text. */
   readonly native: NativeVerdict | undefined;
-  /** Whether the native speaker refused this text, or its Thai or Sound Spelling under another tip. */
+  /** Whether the native speaker refused this text, or its main line under another tip or reply. */
   readonly isRefused: boolean;
   /** Whether the native speaker refused an earlier text of this item. */
   readonly wasRefused: boolean;
@@ -136,7 +136,7 @@ function isRefusedCard(id: string, card: LibraryCard, verdicts: NativeVerdicts):
   return (verdict !== undefined && nativeRefuses(verdict)) || saysRefused(id, card, verdicts);
 }
 
-/** Whether the last verdict on exactly this Thai and Sound Spelling was a "no" to one of them. */
+/** Whether the last verdict on exactly this main line was a "no" to its Thai or Sound Spelling. */
 function saysRefused(id: string, card: LibraryCard, verdicts: NativeVerdicts): boolean {
   const spoken = spokenHash(card);
   const marks = verdicts.findLast((each) => each.id === id && each.spokenHash === spoken)?.marks;

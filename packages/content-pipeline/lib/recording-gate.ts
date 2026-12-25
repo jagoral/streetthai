@@ -193,7 +193,7 @@ export class ApprovedLibrary {
   }
 }
 
-/** The library as the owner merged it, passed through the gate. Voice and publish read nothing else. */
+/** The library as it is merged on `main`, passed through the gate. Voice and publish read nothing else. */
 export async function approvedOnMain(root: string): Promise<ApprovedLibrary> {
   return ApprovedLibrary.open(await readLibrary(await mergedMain(root)));
 }

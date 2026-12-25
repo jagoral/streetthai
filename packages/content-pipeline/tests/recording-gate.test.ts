@@ -25,7 +25,9 @@ import {
   generatedDish,
   generatedPack,
   generatedPrice,
+  questionReply,
   textPack,
+  vendorReply,
 } from "./builders.ts";
 import {
   aiApproved,
@@ -150,10 +152,12 @@ describe("the recording gate", () => {
     ]);
   });
 
-  test("a native no to the Thai outlives a change of the tip", () => {
+  test("a native no to the Thai outlives a change of the tip and of the replies", () => {
     const written = { ...start, texts: new Map([["stop-here", generated()]]) };
     const refused = read(listed(reviewed(written)), { refused: ["stop-here"] });
-    const texts = new Map([["stop-here", generated({ tip: "Another tip." })]]);
+    const texts = new Map([
+      ["stop-here", generated({ tip: "Another tip.", replies: [questionReply, vendorReply] })],
+    ]);
     const other = reviewed({ ...refused, texts });
     const library = { ...other, aiApprovals: aiApprovals(other, day) };
     expect(library.aiApprovals["stop-here"]?.verdict).toBe("hold");
@@ -304,6 +308,21 @@ describe("recording reads only what the owner merged", () => {
       LibraryFileError,
     );
     expect(recorder.built).toEqual([]);
+  });
+
+  test("a Topic with one doubtful item is recorded without it, and the item is named", async () => {
+    const { root, commit, push } = await repository();
+    const approved = aiApproved({ ...start, published: [{ ...pack, dishes: [] }] });
+    await writeLibrary(root, decided(approved, "hold", ["stop-here"]));
+    commit();
+    push();
+    const { reports, held } = await recordTopic(root, "draft", fakeRecorder().create);
+    expect(held).toContainEqual({
+      id: "stop-here",
+      topicId: "draft",
+      reasons: ["The owner holds it."],
+    });
+    expect(reports.map(({ id }) => id)).toContain("baht-40");
   });
 
   test("an unknown Topic builds no recorder", async () => {

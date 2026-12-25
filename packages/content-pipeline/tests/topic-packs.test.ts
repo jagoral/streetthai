@@ -261,6 +261,11 @@ describe("a spot-check", () => {
     },
   );
 
+  test("survives the approval of a newer text that is not recorded yet", () => {
+    const newer = reviewed({ ...heard, texts: new Map([["go", generated()]]) });
+    expect(refreshed(decided(newer, "approve", ["go"]), "taxi").spotCheck).toEqual(passed);
+  });
+
   test("survives a cut phrase that waits for its replacement", () => {
     const cut = decided(withReplacement(heard), "cut", ["turn"]);
     expect(refreshed(cut, "taxi").spotCheck).toEqual(passed);

@@ -11,7 +11,7 @@ import { textHash } from "./text-hash.ts";
 
 /**
  * Why AI may not approve a card that could hurt somebody when it is wrong. A line on allergies is
- * never approved by AI. One on medicine or danger needs its facts checked in exactly this text.
+ * never approved by AI. One on health, medicine or danger needs its facts checked in exactly this text.
  */
 export function safetyDoubts(
   id: string,
