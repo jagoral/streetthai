@@ -55,6 +55,8 @@ export const toneEvidence: readonly ProvenTone[] = [
     tones: ["low", "high", "low", "mid", "mid"],
     source: wiktionary("กรกฎาคม", "gà-rá-gà-daa-kom"),
   },
+  { word: "เขา", tones: ["high"], source: wiktionary("เขา", "káo") },
+  { word: "ฉัน", tones: ["high"], source: wiktionary("ฉัน", "chán") },
   {
     word: "โปรแกรมเมอร์",
     tones: ["mid", "mid", "falling"],

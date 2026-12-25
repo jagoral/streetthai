@@ -144,6 +144,7 @@
     "จำ": ["jam"],
     "จืด": ["jʉ̀ʉt"],
     "จ่าย": ["jàai"],
+    "ฉัน": ["chǎn", "chán"],
     "ชน": ["chon", "chon-ná-"],
     "ชม": ["chom", "chɔɔ-mɔɔ"],
     "ชมพู": ["chom-puu"],
@@ -2136,6 +2137,11 @@
       "within": 95,
       "commonerOrder": null
     },
+    "ฉัน": {
+      "whole": 6895,
+      "within": 1222318,
+      "commonerOrder": null
+    },
     "ชนแก้ว": {
       "whole": 191,
       "within": 403,
@@ -3196,6 +3202,11 @@
       "within": 1530,
       "commonerOrder": null
     },
+    "น้อง": {
+      "whole": 24,
+      "within": 24395,
+      "commonerOrder": null
+    },
     "น้องชาย": {
       "whole": 118,
       "within": 5596,
@@ -3699,6 +3710,11 @@
     "พิมพ์มาได้ไหม": {
       "whole": 0,
       "within": 0,
+      "commonerOrder": null
+    },
+    "พี่": {
+      "whole": 5418,
+      "within": 104247,
       "commonerOrder": null
     },
     "พี่ชาย": {
@@ -6814,6 +6830,11 @@
     "เย็นสบายดี": {
       "whole": 1,
       "within": 7,
+      "commonerOrder": null
+    },
+    "เรา": {
+      "whole": 731,
+      "within": 549830,
       "commonerOrder": null
     },
     "เราชอบนะ": {

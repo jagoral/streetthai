@@ -23271,6 +23271,27 @@
       "date": "2026-12-25"
     }
   ],
+  "word-he-she-they": [
+    {
+      "textHash": "d7d78b2de7dc23c47d4097951a7102094a84c2eb5b1a358143b97b7db6119823",
+      "backTranslation": {
+        "line": "He, she. (also \"they\"; the same spelling can mean \"mountain\" or \"horn\", with another tone in speech)",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
   "word-head": [
     {
       "textHash": "8aedd20f190cf7fe3b8513c2cda25773afd48f2b260115c1938bcfdfb978086b",
@@ -23603,6 +23624,29 @@
       "problems": [],
       "better": null,
       "date": "2026-12-24"
+    }
+  ],
+  "word-i": [
+    {
+      "textHash": "cd1263370f73edbc462799225840ac5ef5da03280b639f18de559e6a9478df82",
+      "backTranslation": {
+        "line": "I, me. (said by a man, polite; the same word also means \"hair\")",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 1,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [
+        "The two versions are not equally polite. The word for a man is polite with anybody, while the word given for a woman is the plain, fairly casual one, which can sound a little abrupt to a stranger or an older person. It is acceptable with a polite ending, but the card should not suggest that it is the exact counterpart; women often leave \"I\" out instead."
+      ],
+      "better": null,
+      "date": "2026-12-25"
     }
   ],
   "word-ice": [
@@ -27934,6 +27978,27 @@
       "date": "2026-12-24"
     }
   ],
+  "word-we": [
+    {
+      "textHash": "75ce3e952c955fc027a7f347adfc3fb5f5877f81763c63b41a79bd33845ef351",
+      "backTranslation": {
+        "line": "We, us. (also a casual \"I\" among friends)",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
   "word-wednesday": [
     {
       "textHash": "2cc41ae628b657acb3b48f8b3b78934f7cf94bef18fef6715b01ddf467e5e04f",
@@ -28317,6 +28382,90 @@
       "textHash": "b99b2a6501343aaff2279ec1517fa4ae0de79ea46ea0624183f3ae9e96a31254",
       "backTranslation": {
         "line": "to do yoga",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
+  "word-you-older": [
+    {
+      "textHash": "63deb466df47e9d6a6f9813e927040b072d0a3bd8f219698dba28f7c80685b32",
+      "backTranslation": {
+        "line": "Older brother or sister. (also a polite, friendly \"you\" or \"I\" for somebody a little older)",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
+  "word-you-older-man": [
+    {
+      "textHash": "b1de97bedd69412b9183a3ee80fcc0e7b3d5e4cced54611564d9d8c249e2ae5c",
+      "backTranslation": {
+        "line": "Uncle. (the older brother of a parent; also a friendly \"you\" for a man about as old as one's parents or older)",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
+  "word-you-older-woman": [
+    {
+      "textHash": "2e2b41878bc7e120ed7532ca2bae7301232910b5b8319b8bc8c80d6c8aa9ebee",
+      "backTranslation": {
+        "line": "Aunt. (the older sister of a parent; also a friendly \"you\" for a woman about as old as one's parents or older)",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
+  "word-you-younger": [
+    {
+      "textHash": "bfda1f960864aff9577a9c7334886f037121d2f1308ee03107fd4cf42988817d",
+      "backTranslation": {
+        "line": "Younger brother or sister. (also a friendly \"you\" for somebody younger, such as a waiter)",
         "replies": []
       },
       "scores": {

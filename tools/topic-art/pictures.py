@@ -819,6 +819,29 @@ def rabbit(lo,plain=False):
 def head_set(lo=False):
     "a rabbit's head from the front: ears, eyes, a nose, a mouth and two teeth"
     return T('translate(80 100) scale(1.200)',rabbit(lo)),'rose'
+def frog_head(plain=False):
+    "a frog's head from the front: it talks and looks to the right; plain is the simple head for the bubble"
+    G,G1,e='#8fb04a','#7a9a3d','#33201c'
+    o=C(-15,-17,11,G)+C(15,-17,11,G)+P('M-31 4C-31 -12 -18 -19 0 -19S31 -12 31 4C31 18 18 25 0 25S-31 18 -31 4Z',G)
+    if plain:return o+''.join(C(x,-17,8,'#ffffff')+C(x,-16.500,5.400,e) for x in(-15,15))+S('M-12 6C-6 13 6 13 12 6',e,4)
+    o+=P('M18 -16C26 -12 31 -6 31 4C31 18 18 25 0 25C15 20 23 12 23 1C23 -6 21 -12 18 -16Z',G1)+''.join(C(x,-17,7.500,'#ffffff')+C(x+2.500,-16.500,4.600,e) for x in(-15,15))
+    return o+P('M-13 3H13C13 14 8 18.500 0 18.500S-13 14 -13 3Z','#7a2b2a')+P('M-9 14.500C-6 9.500 6 9.500 9 14.500C6.500 17.500 3.500 18.500 0 18.500S-6.500 17.500 -9 14.500Z','#f58a70')
+def panda_head(plain=False):
+    "a panda's head: it listens and turns to the left; plain is the simple head for the bubble, from the front"
+    B,e='#66708a','#33201c';t=0 if plain else -4
+    two=lambda x,y,w,c:S(f'M{t+x-11} {y}h.01M{t+x+11} {y}h.01',c,w)
+    o=S('M-20 -19h.01M20 -19h.01',B,20)+P('M-30 2C-30 -16 -17 -24 0 -24S30 -16 30 2C30 17 17 25 0 25S-30 17 -30 2Z','#ffffff')
+    if not plain:o+=P('M17 -21C25 -17 30 -9 30 2C30 17 17 25 0 25C15 20 22 12 22 0C22 -9 20 -16 17 -21Z','#dbe1ea')
+    o+=E(t-12,-1,7.500,9.500,B,24)+E(t+12,-1,7.500,9.500,B,-24)
+    o+=two(0,-2,9.200,'#ffffff')+two(0 if plain else -1.500,-2,6 if plain else 5.600,e)
+    return o+E(t,8.500,5,3.600,e)+S(f'M{t-6} 15C{t-3} 19 {t+3} 19 {t+6} 15',e,3.600 if plain else 3)
+def pronouns_set(lo=False):
+    "a frog says something to a panda, and its speech bubble shows both of them together"
+    chest=lambda c,c1:P('M-33 50C-33 30 -20 17 0 17S33 30 33 50Z',c)+P('M19 23C28.500 28 33 38 33 50H21C23 40 22.500 31 19 23Z',c1)
+    o=R(0,0,160,160,V('g2'))+T('translate(45 114) scale(1.040)',chest(YEL,YEL2),frog_head())+T('translate(115 114) scale(1.040)',chest('#4f98a8','#3d7f8e'),panda_head())
+    say=lambda f:P('M34 9H126C134 9 139 14 139 22V49C139 57 134 62 126 62H70C66 70 58 76 46 78C50 73 51 68 50 62H34C26 62 21 57 21 49V22C21 14 26 9 34 9Z',f)
+    o+=T('translate(0 3)',say(BLU))+say(BLU3)
+    return o+T('translate(55 38) scale(.680)',frog_head(True))+T('translate(105 36.500) scale(.680)',panda_head(True)),'lilac'
 def people_set(lo=False):
     "three friends dressed for the day: an elephant in a sun hat, a cat with glasses and a small rabbit with a school bag"
     o=P('M34 160C34 118 52 100 80 100S126 118 126 160Z',GRN3)+T('translate(80 68) scale(.800)',elephant(lo,None))
@@ -934,5 +957,5 @@ def words_way(lo=False):
     flower=''.join(E(0,-9,6,8,YEL).replace('/>',f' transform="rotate({a})"/>') for a in range(0,360,72))+C(0,0,5.500,'#ffffff')
     return c(-15,44,72,'#e9836b','#cf6650',T('translate(-11 -22) scale(1.050)',flower))+c(15,116,72,BLU,BLU2,T('translate(8 -25) scale(.450)',duck(False,lo)))+c(0,80,92,V('w'),V('w2'),T('translate(1.500 2) rotate(-14) scale(.960)',m)),'blue'
 TOPICS={'weather':weather,'about-me':about_me,'special-days':special_days,'sea':sea,'transport':transport,'hotel':hotel,'free-time':free_time,'visiting':visiting,'errands':errands,'opinions':opinions,'greetings':greetings,'getting-around':getting_around,'shopping':shopping,'first-days':first_days,'introducing-yourself':introducing,'street-food':street_food,'out-and-about':out_and_about,'home':home,'muay-thai':muay_thai,'reactions':reactions,'fruit':fruit_topic,'colours-clothes':clothes,'plans':plans,'health':health}
-WORD_SETS={'fruits':fruit_set,'numbers':numbers_set,'building-numbers':building_set,'countries':countries_set,'family':family_set,'foods':foods_set,'coffee':coffee_set,'drinks':drinks_set,'colours':colours_set,'times':times_set,'days':days_set,'question-words':question_set,'joining-words':joining_set,'useful-verbs':useful_set,'everyday-actions':actions_set,'speaking-and-thinking':speaking_set,'counting-words':counting_set,'transport-words':tuk_set,'places-in-town':places_set,'where-things-are':where_set,'toiletries':toiletries_set,'size-weight-age-speed':size_set,'good-bad-easy-difficult':good_bad_set,'in-your-room':room_set,'when-and-how-often':when_set,'feelings':feelings_set,'free-time-activities':activities_set,'people':people_set,'weather-and-nature':weather_set,'clothes':clothes_set,'head-and-face':head_set,'arms-legs-back':body_set,'tastes':tastes_set,'thai-dishes':dishes_set,'on-the-table':table_set,'months':months_set,'jobs':jobs_set}
+WORD_SETS={'fruits':fruit_set,'numbers':numbers_set,'building-numbers':building_set,'countries':countries_set,'family':family_set,'foods':foods_set,'coffee':coffee_set,'drinks':drinks_set,'colours':colours_set,'times':times_set,'days':days_set,'question-words':question_set,'joining-words':joining_set,'useful-verbs':useful_set,'everyday-actions':actions_set,'speaking-and-thinking':speaking_set,'counting-words':counting_set,'transport-words':tuk_set,'places-in-town':places_set,'where-things-are':where_set,'toiletries':toiletries_set,'size-weight-age-speed':size_set,'good-bad-easy-difficult':good_bad_set,'in-your-room':room_set,'when-and-how-often':when_set,'feelings':feelings_set,'free-time-activities':activities_set,'i-you-we':pronouns_set,'people':people_set,'weather-and-nature':weather_set,'clothes':clothes_set,'head-and-face':head_set,'arms-legs-back':body_set,'tastes':tastes_set,'thai-dishes':dishes_set,'on-the-table':table_set,'months':months_set,'jobs':jobs_set}
 WAYS_IN={'prices-by-ear':prices_by_ear,'answers-by-ear':answers_by_ear,'words':words_way}

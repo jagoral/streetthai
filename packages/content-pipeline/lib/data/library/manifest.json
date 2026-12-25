@@ -10433,6 +10433,89 @@
       }
     },
     {
+      "id": "i-you-we",
+      "title": "I, you, we",
+      "nativeReads": "sample",
+      "isTestOnly": false,
+      "items": [
+        {
+          "kind": "word",
+          "id": "word-i",
+          "situation": "The Word Set \"I, you, we\"",
+          "intent": "Say \"I\" on its own.",
+          "sentence": "statement",
+          "notes": [
+            "Thai often leaves out “I” and “you”. Not sure of an adult's age? Say pîi, not bpâa or lung."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "word-we",
+          "situation": "The Word Set \"I, you, we\"",
+          "intent": "Say \"we\" on its own.",
+          "sentence": "statement",
+          "notes": [
+            "Thai often leaves out “I” and “you”. Not sure of an adult's age? Say pîi, not bpâa or lung."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "word-you-older",
+          "situation": "The Word Set \"I, you, we\"",
+          "intent": "Say \"you (to somebody a little older)\" on its own.",
+          "sentence": "statement",
+          "notes": [
+            "Thai often leaves out “I” and “you”. Not sure of an adult's age? Say pîi, not bpâa or lung."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "word-you-younger",
+          "situation": "The Word Set \"I, you, we\"",
+          "intent": "Say \"you (to somebody younger)\" on its own.",
+          "sentence": "statement",
+          "notes": [
+            "Thai often leaves out “I” and “you”. Not sure of an adult's age? Say pîi, not bpâa or lung."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "word-you-older-man",
+          "situation": "The Word Set \"I, you, we\"",
+          "intent": "Say \"you (to a man about your parents' age)\" on its own.",
+          "sentence": "statement",
+          "notes": [
+            "Thai often leaves out “I” and “you”. Not sure of an adult's age? Say pîi, not bpâa or lung."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "word-you-older-woman",
+          "situation": "The Word Set \"I, you, we\"",
+          "intent": "Say \"you (to a woman about your parents' age)\" on its own.",
+          "sentence": "statement",
+          "notes": [
+            "Thai often leaves out “I” and “you”. Not sure of an adult's age? Say pîi, not bpâa or lung."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "word-he-she-they",
+          "situation": "The Word Set \"I, you, we\"",
+          "intent": "Say \"he, she, they\" on its own.",
+          "sentence": "statement",
+          "notes": [
+            "Thai often leaves out “I” and “you”. Not sure of an adult's age? Say pîi, not bpâa or lung."
+          ]
+        }
+      ],
+      "buildUps": [],
+      "wordSet": {
+        "note": "Thai often leaves out “I” and “you”. Not sure of an adult's age? Say pîi, not bpâa or lung.",
+        "endsOn": "this-is-my-friend"
+      }
+    },
+    {
       "id": "people",
       "title": "People",
       "nativeReads": "sample",
