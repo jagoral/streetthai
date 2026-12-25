@@ -69,6 +69,11 @@ export function useTheme(): ThemeState {
   return useContext(ThemeContext);
 }
 
+/** The theme the page is painted in, with `system` resolved. Call it in the browser only. */
+export function shownTheme(): "light" | "dark" {
+  return document.documentElement.classList.contains("dark") ? "dark" : "light";
+}
+
 const darkQuery = "(prefers-color-scheme: dark)";
 
 const ThemeContext = createContext<ThemeState>({ theme: "system", setTheme: () => {} });

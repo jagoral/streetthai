@@ -205,6 +205,8 @@ function themeCss(): string {
   const darkOverrides = declarations(designTokens.dark).filter(
     ([property, value]) => lightValues.get(property) !== value,
   );
+  const overridden = new Set(darkOverrides.map(([property]) => property));
+  const lightAgain = light.filter(([property]) => overridden.has(property));
   const semanticVariables = semanticDeclarations();
   const { text, space } = designTokens.light;
   const desktop = declarations({ text, space }).flatMap(([property, value]) =>
@@ -212,7 +214,7 @@ function themeCss(): string {
       ? [[property, `${Number.parseFloat(value) / defaultFontSize}rem`] as const]
       : [],
   );
-  return `:root{${cssBody([...light, ...semanticVariables])}}.dark{${cssBody([...darkOverrides, ...semanticVariables])}}@media (width >= 64rem){:root{${cssBody(desktop)}}}`;
+  return `:root{${cssBody([...light, ...semanticVariables])}}.light{${cssBody([...lightAgain, ...semanticVariables])}}.dark{${cssBody([...darkOverrides, ...semanticVariables])}}@media (width >= 64rem){:root{${cssBody(desktop)}}}`;
 }
 
 function semanticDeclarations(): readonly CssDeclaration[] {

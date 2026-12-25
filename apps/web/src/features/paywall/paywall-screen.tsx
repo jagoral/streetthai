@@ -7,6 +7,7 @@ import { ByWidth } from "../../stage/by-width.tsx";
 import type { StageMemory } from "../../stage/stage-memory.ts";
 import { SignInSheet } from "../account/sign-in-sheet.tsx";
 import type { PhraseSave, SavedHere } from "../saved/use-saved.tsx";
+import { CheckoutPopup } from "./checkout-popup.tsx";
 import type { OfferCounts } from "./offer.ts";
 import { PaywallDesktop, PaywallDesktopFrame } from "./paywall-desktop.tsx";
 import { PaywallPhone, PaywallPhoneFrame } from "./paywall-phone.tsx";
@@ -78,6 +79,7 @@ function PaywallContent(props: PaywallScreenProps) {
         clock={clock}
         onSignedIn={paywall.finishSignIn}
       />
+      <CheckoutPopup paywall={paywall} />
     </>
   );
 }

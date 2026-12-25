@@ -4,8 +4,8 @@ import type { Page } from "@playwright/test";
 export const issuedCode = "482913";
 
 /**
- * Gives a page a fake API, which signs anyone in with `issuedCode`, and a fake Paddle, whose checkout
- * is paid as soon as it opens. The list it returns fills with what was sent to Paddle.
+ * Gives a page a fake API, which signs anyone in with `issuedCode`, and a fake Paddle, whose form
+ * is one button that pays. The list it returns fills with what was sent to Paddle.
  */
 export async function fakeCheckout(page: Page): Promise<readonly FakePaddleOpenPayload[]> {
   const openedPayloads: FakePaddleOpenPayload[] = [];
@@ -155,16 +155,21 @@ export async function fakeCheckout(page: Page): Promise<readonly FakePaddleOpenP
         Checkout: {
           close: () => {},
           open: (payload: FakePaddleOpenPayload) => {
-            callback?.({ name: "checkout.loaded" });
-            const complete: unknown = Reflect.get(window, "__e2eCompletePaddleCheckout");
-            if (typeof complete === "function") {
+            const [frame] = document.getElementsByClassName(payload.settings.frameTarget);
+            const pay = document.createElement("button");
+            pay.textContent = "Pay $19.99";
+            pay.addEventListener("click", () => {
+              const complete: unknown = Reflect.get(window, "__e2eCompletePaddleCheckout");
+              if (typeof complete !== "function") return;
               void Promise.resolve(complete(payload)).then(() => {
                 callback?.({
                   name: "checkout.completed",
                   data: { transaction_id: "txn_e2e_pass_1" },
                 });
               });
-            }
+            });
+            frame?.append(pay);
+            callback?.({ name: "checkout.loaded" });
           },
         },
       },
@@ -191,6 +196,7 @@ export interface FakePaddleOpenPayload {
     readonly art16mConsentedAt: string;
     readonly legalTextDate: string;
   };
+  readonly settings: { readonly frameTarget: string };
 }
 
 interface FakePaddleEvent {

@@ -1,9 +1,10 @@
 import type { PhraseCard, TopicSummary } from "@streetthai/content";
 import { MS_PER_DAY, THAILAND_PASS_DAYS } from "@streetthai/entitlements/client";
 import type { ReactNode } from "react";
+import type { CheckoutTotals } from "../../billing/checkout-totals.ts";
 import { formatCalendarDate, remainingCalendarDays } from "../../billing/use-entitlement.ts";
 import { supportEmail } from "../../legal/refund.ts";
-import { STATEMENT_DESCRIPTOR, type OfferCounts } from "./offer.ts";
+import { PASS_PRICE, STATEMENT_DESCRIPTOR, type OfferCounts } from "./offer.ts";
 
 export const passName = "90-Day Thailand Pass";
 export const priceTerms = ["once, tax included.", "Never renews."] as const;
@@ -54,6 +55,29 @@ export function delayedWords(isExtending: boolean): DelayedWords {
     title: "Payment received",
     text: "This can take a few minutes. Check Settings.",
     note: `${isExtending ? "" : "You can keep using Free in the meantime. "}${receiptLine} The pass turns on by itself; you don't need to buy again.`,
+  };
+}
+
+export const formLoadingLine = "The payment form is loading.";
+export const processingLine = "Your payment is being processed.";
+
+export interface CheckoutWords {
+  /** When the bought Pass ends, and that it never renews. */
+  readonly ends: readonly [string, string];
+  readonly total: string;
+  /** What the price holds for tax, in one or two sentences, or none. */
+  readonly tax: readonly string[];
+}
+
+export function checkoutWords(
+  activeUntil: Date | null,
+  now: Date,
+  totals: CheckoutTotals | null,
+): CheckoutWords {
+  return {
+    ends: [`Ends on ${longDate.format(addPass(activeUntil ?? now))}.`, priceTerms[1]],
+    total: totals?.total ?? PASS_PRICE,
+    tax: taxWords(totals),
   };
 }
 
@@ -174,6 +198,25 @@ export const offerIcons = {
     <path d="M6 4.5h12a2.5 2.5 0 0 1 2.5 2.5v7a2.5 2.5 0 0 1-2.5 2.5h-6.5L7 20.5v-4H6a2.5 2.5 0 0 1-2.5-2.5V7A2.5 2.5 0 0 1 6 4.5z" />
   ),
 } as const satisfies Record<string, ReactNode>;
+
+const longDate = new Intl.DateTimeFormat("en-GB", {
+  day: "numeric",
+  month: "long",
+  year: "numeric",
+  timeZone: "UTC",
+});
+
+function taxWords(totals: CheckoutTotals | null): readonly string[] {
+  const tax = totals?.tax ?? { kind: "unknown" };
+  switch (tax.kind) {
+    case "unknown":
+      return ["Tax included."];
+    case "none":
+      return [];
+    case "known":
+      return [`Includes ${tax.amount} ${tax.name}.`, `${tax.beforeTax} before ${tax.name}.`];
+  }
+}
 
 function addPass(from: Date): Date {
   return new Date(from.getTime() + THAILAND_PASS_DAYS * MS_PER_DAY);

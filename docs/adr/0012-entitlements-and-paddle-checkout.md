@@ -5,7 +5,7 @@
 ```mermaid
 flowchart LR
   UI["Paywall + Sign-In sheet (apps/web)"] -->|"GET /api/v1/checkout/config"| CFG["Runtime Paddle config (packages/api)"]
-  UI -->|"art16mConsentedAt + custom_data.learnerId"| PDL["Paddle.js overlay"]
+  UI -->|"art16mConsentedAt + custom_data.learnerId"| PDL["Our popup with Paddle's inline form"]
   PDL -->|"checkout.completed (poll ~15s)"| ME["GET /api/v1/learner/entitlement"]
   PDL -->|"Signed HMAC webhook"| WH["POST /api/v1/webhooks/paddle (parse: none)"]
   WH -->|"1 DB txn: event_id + transaction_id dedupe"| ENT["packages/entitlements -> Neon Postgres"]
@@ -47,7 +47,18 @@ While offline, both **Thailand Pass** and **Subscription** retain paid **Entitle
 
 After `checkout.completed`, the client shows the *"Activating your pass"* state while polling `GET /api/v1/learner/entitlement` for about 15 seconds, then falls back to *"This can take a few minutes. Check Settings."* if the webhook is still in flight, because the app sends no email other than sign-in codes.
 
-Paddle reports a declined card as `checkout.payment.failed`, and only then does the Paywall say "You weren't charged". A `checkout.error` says nothing about the money, so the Paywall first polls the server for a pass and, when none arrives, asks the **Learner** to look for a Paddle receipt before paying again.
+## The payment form is Paddle's, inside our popup
+
+The Paywall opens a popup of our own, a sheet on a phone and a dialog on a desktop, and Paddle.js puts its one-page form inside it (`displayMode: "inline"`). Paddle's own overlay ignores the colours and corners saved in the Paddle account, so it cannot look like StreetThai. Card details stay in Paddle's frame, and its "Sold by Paddle" line is always shown whole. The frame has a light and a dark style, chosen when it opens, so the popup keeps the theme it opened with.
+
+- **The popup shows what Paddle charges.** The total, the tax and the price before tax come from Paddle's events. Until Paddle knows the tax, as before a ZIP code in the United States, the popup says "Tax included."
+- **Close always works.** Escape and a swipe wait while a payment runs in the form, and a press beside the popup does nothing.
+- **Closing while a payment may still go through asks the server.** Paddle sends no event when a **Learner** closes PayPal's window or cancels the bank's check. The popup therefore treats every started payment as open until Paddle says that it failed, or the **Learner** chooses another method.
+- **A form that does not load in 15 seconds closes the popup** with an error, and later events are ignored.
+
+These settings live in the Paddle account, not in the code, so sandbox and live each need them: the default payment link, the saved checkout styles, the product name "StreetThai", the price name "90-Day Thailand Pass", and a price that includes tax (`tax_mode: internal`). Without the last one, buyers in some countries pay more than the $19.99 on the Paywall.
+
+Paddle reports a declined card as `checkout.payment.failed`, and its form says so and stays open. Only then does the Paywall, after the popup closes, say "You weren't charged". A `checkout.error` says nothing about the money, so the Paywall first polls the server for a pass and, when none arrives, asks the **Learner** to look for a Paddle receipt before paying again.
 
 ## Runtime checkout config, sign-in handoff, and EU consent stay server-anchored
 
@@ -64,4 +75,4 @@ Paddle reports a declined card as `checkout.payment.failed`, and only then does 
 - **Legal pages promise only what works:** Terms, Refund and Privacy drop Google sign-in, the trial, one-tap cancel, in-app account deletion and the 24-month deletion email. Deletion is by email request, and a lawyer confirms that wording before live payments.
 - **No offline claim until clips are cached:** Home drops "Works offline" and the Paywall drops "offline practice", because the service worker does not store **Audio Clips**. **Offline Allowance** still applies but is not advertised.
 - **Deferred lifecycle controls:** The opt-in 7-day trial, 1-click Cancel, Day-80/358 reminder emails, the `Delete Account` cascade and any dedicated EU C-234/25 withdrawal flow wait until after Gate 4. One-click Cancel must exist before any screen offers a **Subscription**.
-- **Two-PR delivery for `TOM-71`:** PR 1 lands `specs/tla/Entitlements.tla`, `verify:entitlements`, `.github/workflows/verify.yml`, `packages/entitlements`, multi-schema Drizzle migrations, and the three `/api/v1` routes; PR 2 lands the RxDB **Offline Allowance** cache, minimal email-code Sign-In sheet, Paywall + Paddle.js overlay, Settings status, and Playwright checkout flow with an injected fake Paddle adapter.
+- **Two-PR delivery for `TOM-71`:** PR 1 lands `specs/tla/Entitlements.tla`, `verify:entitlements`, `.github/workflows/verify.yml`, `packages/entitlements`, multi-schema Drizzle migrations, and the three `/api/v1` routes; PR 2 lands the RxDB **Offline Allowance** cache, minimal email-code Sign-In sheet, Paywall + Paddle.js checkout, Settings status, and Playwright checkout flow with an injected fake Paddle adapter.

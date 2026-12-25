@@ -25,7 +25,12 @@ import { useIsDesktop } from "../../stage/stage-window.ts";
 import type { SignInReason } from "../account/sign-in-sheet.tsx";
 import { PASS_PRICE } from "./offer.ts";
 import { activatingLabel, checkingLabel } from "./paywall-words.tsx";
-import { usePassCheckout, type CheckoutMessage, type CheckoutPhase } from "./use-pass-checkout.ts";
+import {
+  usePassCheckout,
+  type CheckoutMessage,
+  type CheckoutPhase,
+  type PassCheckout,
+} from "./use-pass-checkout.ts";
 
 export interface PaywallOptions {
   readonly connection: DbConnection;
@@ -53,6 +58,8 @@ export interface Paywall {
   readonly session: LearnerSession | null;
   readonly phase: CheckoutPhase;
   readonly message: CheckoutMessage | null;
+  /** The popup with Paddle's form, open during the phase `paying`. */
+  readonly checkout: Pick<PassCheckout, "form" | "formFrame" | "close">;
   readonly now: Date;
   /** The access the offer was made for. While a payment runs it stays as it was. */
   readonly access: EntitlementView;
@@ -100,7 +107,8 @@ export function usePaywall({
   const session = useLearnerSession(billingApi.session);
   const cached = useOfflineEntitlement(db, clock);
   const isDesktop = useIsDesktop();
-  const { phase, message, start, fail } = usePassCheckout({ db, billingApi, paddle, clock });
+  const checkout = usePassCheckout({ db, billingApi, paddle, clock });
+  const { phase, message, start, fail } = checkout;
 
   const [soldOn, setSoldOn] = useState<EntitlementView | null>(null);
   const [consentedAt, setConsentedAt] = useState<string | null>(null);
@@ -114,7 +122,10 @@ export function usePaywall({
   const hintId = useId();
 
   const isBusy =
-    phase.kind === "opening" || phase.kind === "checking" || phase.kind === "activating";
+    phase.kind === "opening" ||
+    phase.kind === "paying" ||
+    phase.kind === "checking" ||
+    phase.kind === "activating";
   const isIdle = phase.kind === "idle";
   const access = isIdle || soldOn === null ? cached : soldOn;
   const now = clock.now();
@@ -159,7 +170,6 @@ export function usePaywall({
       shownExpiresAt: activeUntil,
       ...(answer === undefined ? {} : { access: answer }),
       onAccessFound: handleAccessFound,
-      onBackFromDecline: () => buyButton.current?.focus({ preventScroll: true }),
       onUnclear: () => setConsentedAt(null),
     });
   }
@@ -185,6 +195,7 @@ export function usePaywall({
     session,
     phase,
     message,
+    checkout,
     now,
     access,
     activeUntil,

@@ -4,7 +4,15 @@ import { supportEmail } from "../src/legal/refund.ts";
 import { legalTextDate } from "../src/legal/seller.ts";
 import { phraseCard } from "./ball-ride-harness.tsx";
 import { day0, daysAfter, learner, openTestConnection, signInCode } from "./billing-harness.ts";
-import { alert, buyWords, consent, mountPaywall, usePaywallPage } from "./paywall-harness.tsx";
+import {
+  alert,
+  buyWords,
+  checkout,
+  consent,
+  mountPaywall,
+  paysByCard,
+  usePaywallPage,
+} from "./paywall-harness.tsx";
 import { boxOf } from "./screen-checks.ts";
 
 const DB_NAME = "streetthai-paywall-test";
@@ -232,13 +240,14 @@ describe("buying", () => {
     await expect.element(page.getByRole("button", { name: buyWords })).toBeVisible();
   });
 
-  test("a declined card says nothing was charged and gives the focus to Try again", async () => {
+  test("a declined card stays in the form, and after Close the focus is on Try again", async () => {
     const { paddle } = await mountPaywall({ signedInAs: learner });
     await consent.click();
     await page.getByRole("button", { name: buyWords }).click();
-    await expect.poll(() => paddle.opened.length).toBe(1);
-    if (document.activeElement instanceof HTMLElement) document.activeElement.blur();
-    paddle.emit("checkout.payment_failed");
+    await expect.element(checkout).toBeVisible();
+    paddle.emit(paysByCard, "checkout.payment_failed");
+    await expect.element(checkout.getByRole("status")).toHaveTextContent("Tax included.");
+    await checkout.getByRole("button", { name: "Close" }).click();
 
     await expect
       .element(alert)
@@ -246,27 +255,13 @@ describe("buying", () => {
         "Payment didn't go through.You weren't charged.You can also use another card.",
       );
     const again = page.getByRole("button", { name: "Try again - $19.99" });
-    await expect.element(again).toBeVisible();
-    expect(document.activeElement).toBe(document.body);
-    paddle.emit("checkout.closed");
     await expect.element(again).toHaveFocus();
     await expect.element(consent).toBeChecked();
 
     await again.click();
     await expect.poll(() => paddle.opened.length).toBe(2);
+    await expect.element(checkout).toBeVisible();
     await expect.element(alert).not.toBeInTheDocument();
-  });
-
-  test("closing Paddle without paying leaves the offer as it was", async () => {
-    const { paddle } = await mountPaywall({ signedInAs: learner });
-    await consent.click();
-    await page.getByRole("button", { name: buyWords }).click();
-    await expect.poll(() => paddle.opened.length).toBe(1);
-    paddle.emit("checkout.closed");
-
-    await expect.element(page.getByRole("button", { name: buyWords })).toBeVisible();
-    await expect.element(alert).not.toBeInTheDocument();
-    await expect.element(consent).toBeChecked();
   });
 
   test("after a Paddle error it asks the server, then never claims nothing was charged", async () => {

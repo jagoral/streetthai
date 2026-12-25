@@ -36,6 +36,10 @@ test("a locked phrase opens the Paywall, and buying the Thailand Pass opens the 
   await page.getByRole("button", { name: "Send 6-digit code" }).click();
   await page.getByLabel("6-digit code").fill(issuedCode);
 
+  const checkout = page.getByRole("dialog", { name: "90-Day Thailand Pass" });
+  await expect(checkout.getByText("Your account is buyer@example.com.")).toBeVisible();
+  await checkout.getByRole("button", { name: "Pay $19.99" }).click();
+
   await expect(
     page.getByRole("heading", { level: 2, name: "Your 90-Day Thailand Pass is on" }),
   ).toBeFocused();
