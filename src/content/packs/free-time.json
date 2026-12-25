@@ -1,0 +1,3881 @@
+{
+  "id": "free-time",
+  "automatedChecksPassed": true,
+  "spotCheck": null,
+  "isWhole": true,
+  "topic": {
+    "title": "Free time",
+    "access": "pass",
+    "story": "Bee sits down with you while Nat orders. Bee asks what you like, whether you know Chiang Mai, and whether you are tired. You ask back, and make plans for the north.",
+    "cultureNotes": [],
+    "scenes": [
+      {
+        "id": "what-do-you-like",
+        "title": "What do you like?",
+        "phrases": [
+          "what-do-you-like-doing",
+          "like-cooking",
+          "like-music",
+          "dont-like-running",
+          "do-you-like-films",
+          "like-it-a-lot"
+        ]
+      },
+      {
+        "id": "have-you-ever",
+        "title": "Have you ever ...?",
+        "phrases": [
+          "ever-been-to-chiang-mai",
+          "yes-i-have",
+          "never-been",
+          "id-like-to-go",
+          "is-it-fun"
+        ]
+      },
+      {
+        "id": "how-do-you-feel",
+        "title": "How do you feel?",
+        "phrases": ["im-happy", "im-bored", "im-sleepy", "a-little-sad", "are-you-tired"]
+      }
+    ],
+    "bestKnown": "like-it-a-lot"
+  },
+  "phrases": [
+    {
+      "id": "what-do-you-like-doing",
+      "status": "generated",
+      "meaning": "What do you like to do?",
+      "tip": "To ask about days off, say wan yùt chɔ̂ɔp tam à-rai, what do you like to do on days off.",
+      "lines": {
+        "male": {
+          "thai": "ชอบทำอะไรครับ",
+          "particle": "kráp",
+          "syllables": [
+            {
+              "soundSpelling": "chɔ̂ɔp",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "tam",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "à",
+              "tone": "low",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "rai",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kráp",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["like", "do", "what"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/free-time/what-do-you-like-doing-male-63a1a43e2867.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.22, 0.66, 0.88, 0.96, 1.22],
+              "ends": [0.66, 0.88, 0.96, 1.22, 1.52],
+              "length": 1.65
+            }
+          }
+        },
+        "female": {
+          "thai": "ชอบทำอะไรคะ",
+          "particle": "ká",
+          "syllables": [
+            {
+              "soundSpelling": "chɔ̂ɔp",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "tam",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "à",
+              "tone": "low",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "rai",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "ká",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["like", "do", "what"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/free-time/what-do-you-like-doing-female-a9d373c9ee1a.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.2, 0.6, 0.82, 0.9, 1.2],
+              "ends": [0.58, 0.82, 0.9, 1.2, 1.46],
+              "length": 1.7
+            }
+          }
+        }
+      },
+      "replyVariants": [
+        {
+          "meaning": "I like cooking.",
+          "lines": {
+            "male": {
+              "thai": "ชอบทำอาหารครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "chɔ̂ɔp",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "tam",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "aa",
+                  "tone": "mid",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "hǎan",
+                  "tone": "rising",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/free-time/what-do-you-like-doing-reply-1-male-daac8bbe2d69.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.18, 0.62, 0.86, 1.02, 1.42],
+                  "ends": [0.62, 0.86, 1.02, 1.4, 1.74],
+                  "length": 1.96
+                }
+              }
+            },
+            "female": {
+              "thai": "ชอบทำอาหารค่ะ",
+              "particle": "kâ",
+              "syllables": [
+                {
+                  "soundSpelling": "chɔ̂ɔp",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "tam",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "aa",
+                  "tone": "mid",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "hǎan",
+                  "tone": "rising",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kâ",
+                  "tone": "falling",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/free-time/what-do-you-like-doing-reply-1-female-d2829aa8388a.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.2, 0.56, 0.8, 0.96, 1.38],
+                  "ends": [0.56, 0.8, 0.96, 1.38, 1.74],
+                  "length": 1.91
+                }
+              }
+            }
+          }
+        },
+        {
+          "meaning": "I like going out.",
+          "lines": {
+            "male": {
+              "thai": "ชอบไปเที่ยวครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "chɔ̂ɔp",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "bpai",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "tîao",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/free-time/what-do-you-like-doing-reply-2-male-b93123b66bf7.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.22, 0.58, 0.78, 1.28],
+                  "ends": [0.58, 0.78, 1.28, 1.6],
+                  "length": 1.83
+                }
+              }
+            },
+            "female": {
+              "thai": "ชอบไปเที่ยวค่ะ",
+              "particle": "kâ",
+              "syllables": [
+                {
+                  "soundSpelling": "chɔ̂ɔp",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "bpai",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "tîao",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kâ",
+                  "tone": "falling",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/free-time/what-do-you-like-doing-reply-2-female-9c3a92d7d266.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.22, 0.56, 0.74, 1.26],
+                  "ends": [0.54, 0.74, 1.26, 1.54],
+                  "length": 1.8
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "like-cooking",
+      "status": "generated",
+      "meaning": "I like cooking.",
+      "tip": "Put any activity after chɔ̂ɔp, like.",
+      "lines": {
+        "male": {
+          "thai": "ชอบทำอาหารครับ",
+          "particle": "kráp",
+          "syllables": [
+            {
+              "soundSpelling": "chɔ̂ɔp",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "tam",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "aa",
+              "tone": "mid",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "hǎan",
+              "tone": "rising",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kráp",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["like", "make", "food"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/free-time/like-cooking-male-712932cde9a2.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.26, 0.7, 0.94, 1.08, 1.48],
+              "ends": [0.7, 0.92, 1.08, 1.48, 1.82],
+              "length": 2.04
+            }
+          }
+        },
+        "female": {
+          "thai": "ชอบทำอาหารค่ะ",
+          "particle": "kâ",
+          "syllables": [
+            {
+              "soundSpelling": "chɔ̂ɔp",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "tam",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "aa",
+              "tone": "mid",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "hǎan",
+              "tone": "rising",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kâ",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["like", "make", "food"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/free-time/like-cooking-female-b7a3c1dd8b3c.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.2, 0.56, 0.8, 0.96, 1.38],
+              "ends": [0.56, 0.8, 0.94, 1.38, 1.72],
+              "length": 1.88
+            }
+          }
+        }
+      },
+      "replyVariants": [
+        {
+          "meaning": "What can you cook?",
+          "lines": {
+            "male": {
+              "thai": "ทำอะไรเป็นบ้างครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "tam",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "à",
+                  "tone": "low",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "rai",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "bpen",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "bâang",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/free-time/like-cooking-reply-1-male-cee6efd09736.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.12, 0.44, 0.52, 0.74, 1.08, 1.36],
+                  "ends": [0.42, 0.52, 0.74, 1.06, 1.36, 1.66],
+                  "length": 1.85
+                }
+              }
+            },
+            "female": {
+              "thai": "ทำอะไรเป็นบ้างคะ",
+              "particle": "ká",
+              "syllables": [
+                {
+                  "soundSpelling": "tam",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "à",
+                  "tone": "low",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "rai",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "bpen",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "bâang",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ká",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/free-time/like-cooking-reply-1-female-8aa3ae4cb994.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.16, 0.44, 0.52, 0.78, 1.08, 1.42],
+                  "ends": [0.44, 0.52, 0.78, 1.08, 1.42, 1.66],
+                  "length": 1.85
+                }
+              }
+            }
+          }
+        },
+        {
+          "meaning": "Me too!",
+          "lines": {
+            "male": {
+              "thai": "ชอบเหมือนกันครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "chɔ̂ɔp",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "mʉ̌an",
+                  "tone": "rising",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "gan",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/free-time/like-cooking-reply-2-male-3b89caf7fe62.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.22, 0.64, 0.94, 1.22],
+                  "ends": [0.64, 0.94, 1.22, 1.56],
+                  "length": 1.85
+                }
+              }
+            },
+            "female": {
+              "thai": "ชอบเหมือนกันค่ะ",
+              "particle": "kâ",
+              "syllables": [
+                {
+                  "soundSpelling": "chɔ̂ɔp",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "mʉ̌an",
+                  "tone": "rising",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "gan",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kâ",
+                  "tone": "falling",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/free-time/like-cooking-reply-2-female-c2af8048f290.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.22, 0.58, 0.88, 1.24],
+                  "ends": [0.58, 0.88, 1.24, 1.54],
+                  "length": 1.83
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "like-music",
+      "status": "generated",
+      "meaning": "I like listening to music.",
+      "tip": "You can name the kind at the end: pleeng tai is Thai songs.",
+      "lines": {
+        "male": {
+          "thai": "ชอบฟังเพลงครับ",
+          "particle": "kráp",
+          "syllables": [
+            {
+              "soundSpelling": "chɔ̂ɔp",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "fang",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "pleeng",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kráp",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["like", "listen", "song"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/free-time/like-music-male-9a29e5339bd6.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.24, 0.68, 0.92, 1.36],
+              "ends": [0.68, 0.88, 1.34, 1.68],
+              "length": 1.96
+            }
+          }
+        },
+        "female": {
+          "thai": "ชอบฟังเพลงค่ะ",
+          "particle": "kâ",
+          "syllables": [
+            {
+              "soundSpelling": "chɔ̂ɔp",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "fang",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "pleeng",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kâ",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["like", "listen", "song"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/free-time/like-music-female-8a4deeb6284e.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.18, 0.56, 0.76, 1.3],
+              "ends": [0.56, 0.76, 1.3, 1.68],
+              "length": 1.83
+            }
+          }
+        }
+      },
+      "replyVariants": [
+        {
+          "meaning": "What kind of music?",
+          "lines": {
+            "male": {
+              "thai": "เพลงแบบไหนครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "pleeng",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "bɛ̀ɛp",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "nǎi",
+                  "tone": "rising",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/free-time/like-music-reply-1-male-9e3d1e7c32bb.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.08, 0.56, 0.82, 1.14],
+                  "ends": [0.56, 0.82, 1.12, 1.42],
+                  "length": 1.54
+                }
+              }
+            },
+            "female": {
+              "thai": "เพลงแบบไหนคะ",
+              "particle": "ká",
+              "syllables": [
+                {
+                  "soundSpelling": "pleeng",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "bɛ̀ɛp",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "nǎi",
+                  "tone": "rising",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ká",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/free-time/like-music-reply-1-female-dc16ddd3d2be.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.08, 0.5, 0.78, 1.16],
+                  "ends": [0.5, 0.78, 1.14, 1.38],
+                  "length": 1.59
+                }
+              }
+            }
+          }
+        },
+        {
+          "meaning": "Do you like Thai songs?",
+          "lines": {
+            "male": {
+              "thai": "ชอบเพลงไทยไหมครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "chɔ̂ɔp",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "pleeng",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "tai",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "mái",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/free-time/like-music-reply-2-male-b495b516639f.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.2, 0.56, 0.92, 1.2, 1.38],
+                  "ends": [0.56, 0.92, 1.2, 1.38, 1.68],
+                  "length": 1.8
+                }
+              }
+            },
+            "female": {
+              "thai": "ชอบเพลงไทยไหมคะ",
+              "particle": "ká",
+              "syllables": [
+                {
+                  "soundSpelling": "chɔ̂ɔp",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "pleeng",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "tai",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "mái",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ká",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/free-time/like-music-reply-2-female-b2dfff549ea6.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.22, 0.54, 0.88, 1.2, 1.4],
+                  "ends": [0.54, 0.88, 1.2, 1.4, 1.66],
+                  "length": 1.85
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "dont-like-running",
+      "status": "generated",
+      "meaning": "I don't like running.",
+      "tip": "If a friend has just suggested it, say mâi-kɔ̂i chɔ̂ɔp, don't like much. It is softer.",
+      "lines": {
+        "male": {
+          "thai": "ไม่ชอบวิ่งครับ",
+          "particle": "kráp",
+          "syllables": [
+            {
+              "soundSpelling": "mâi",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "chɔ̂ɔp",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "wîng",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kráp",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["not", "like", "run"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/free-time/dont-like-running-male-1335d7898e8c.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.24, 0.52, 1.02, 1.38],
+              "ends": [0.52, 1, 1.38, 1.74],
+              "length": 1.91
+            }
+          }
+        },
+        "female": {
+          "thai": "ไม่ชอบวิ่งค่ะ",
+          "particle": "kâ",
+          "syllables": [
+            {
+              "soundSpelling": "mâi",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "chɔ̂ɔp",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "wîng",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kâ",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["not", "like", "run"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/free-time/dont-like-running-female-a0c562d008e6.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.16, 0.44, 0.9, 1.28],
+              "ends": [0.42, 0.9, 1.28, 1.58],
+              "length": 1.78
+            }
+          }
+        }
+      },
+      "replyVariants": [
+        {
+          "meaning": "Me neither!",
+          "lines": {
+            "male": {
+              "thai": "ไม่ชอบเหมือนกันครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "mâi",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "chɔ̂ɔp",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "mʉ̌an",
+                  "tone": "rising",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "gan",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/free-time/dont-like-running-reply-1-male-fd63106f7c5e.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.24, 0.54, 0.92, 1.16, 1.44],
+                  "ends": [0.52, 0.92, 1.16, 1.44, 1.74],
+                  "length": 1.99
+                }
+              }
+            },
+            "female": {
+              "thai": "ไม่ชอบเหมือนกันค่ะ",
+              "particle": "kâ",
+              "syllables": [
+                {
+                  "soundSpelling": "mâi",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "chɔ̂ɔp",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "mʉ̌an",
+                  "tone": "rising",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "gan",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kâ",
+                  "tone": "falling",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/free-time/dont-like-running-reply-1-female-340636a2bcec.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.18, 0.42, 0.8, 1.06, 1.36],
+                  "ends": [0.42, 0.78, 1.06, 1.36, 1.66],
+                  "length": 1.91
+                }
+              }
+            }
+          }
+        },
+        {
+          "meaning": "Why not?",
+          "lines": {
+            "male": {
+              "thai": "ทำไมล่ะครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "tam",
+                  "tone": "mid",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "mai",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "lâ",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/free-time/dont-like-running-reply-2-male-5afb1c6a5b01.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.14, 0.38, 0.66, 0.82],
+                  "ends": [0.38, 0.64, 0.82, 1.12],
+                  "length": 1.38
+                }
+              }
+            },
+            "female": {
+              "thai": "ทำไมล่ะคะ",
+              "particle": "ká",
+              "syllables": [
+                {
+                  "soundSpelling": "tam",
+                  "tone": "mid",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "mai",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "lâ",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ká",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/free-time/dont-like-running-reply-2-female-eb9b7a2b02a0.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.12, 0.36, 0.68, 0.86],
+                  "ends": [0.36, 0.66, 0.84, 1.16],
+                  "length": 1.41
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "do-you-like-films",
+      "status": "generated",
+      "meaning": "Do you like watching films?",
+      "tip": "People will often ask you chɔ̂ɔp aa-hǎan tai mái, do you like Thai food? Answer both with chɔ̂ɔp mâak, I like it a lot.",
+      "lines": {
+        "male": {
+          "thai": "ชอบดูหนังไหมครับ",
+          "particle": "kráp",
+          "syllables": [
+            {
+              "soundSpelling": "chɔ̂ɔp",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "duu",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "nǎng",
+              "tone": "rising",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "mái",
+              "tone": "high",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kráp",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["like", "watch", "film", "or not?"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/free-time/do-you-like-films-male-ebd3e9eb7167.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.24, 0.62, 0.78, 1, 1.2],
+              "ends": [0.6, 0.74, 1, 1.2, 1.48],
+              "length": 1.65
+            }
+          }
+        },
+        "female": {
+          "thai": "ชอบดูหนังไหมคะ",
+          "particle": "ká",
+          "syllables": [
+            {
+              "soundSpelling": "chɔ̂ɔp",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "duu",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "nǎng",
+              "tone": "rising",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "mái",
+              "tone": "high",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "ká",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["like", "watch", "film", "or not?"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/free-time/do-you-like-films-female-ef30af5f37da.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.22, 0.58, 0.76, 1, 1.18],
+              "ends": [0.58, 0.76, 1, 1.18, 1.42],
+              "length": 1.62
+            }
+          }
+        }
+      },
+      "replyVariants": [
+        {
+          "meaning": "I like it a lot.",
+          "lines": {
+            "male": {
+              "thai": "ชอบมากครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "chɔ̂ɔp",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "mâak",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/free-time/do-you-like-films-reply-1-male-184b5031ff7f.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.22, 0.74, 1.14],
+                  "ends": [0.7, 1.14, 1.56],
+                  "length": 1.85
+                }
+              }
+            },
+            "female": {
+              "thai": "ชอบมากค่ะ",
+              "particle": "kâ",
+              "syllables": [
+                {
+                  "soundSpelling": "chɔ̂ɔp",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "mâak",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kâ",
+                  "tone": "falling",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/free-time/do-you-like-films-reply-1-female-6ed99868522c.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.18, 0.68, 1.1],
+                  "ends": [0.66, 1.1, 1.44],
+                  "length": 1.65
+                }
+              }
+            }
+          }
+        },
+        {
+          "meaning": "Not much.",
+          "lines": {
+            "male": {
+              "thai": "ไม่ค่อยชอบครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "mâi",
+                  "tone": "falling",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "kɔ̂i",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "chɔ̂ɔp",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/free-time/do-you-like-films-reply-2-male-b2aa5b9c8e2a.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.28, 0.56, 0.9, 1.44],
+                  "ends": [0.56, 0.88, 1.44, 1.82],
+                  "length": 2.04
+                }
+              }
+            },
+            "female": {
+              "thai": "ไม่ค่อยชอบค่ะ",
+              "particle": "kâ",
+              "syllables": [
+                {
+                  "soundSpelling": "mâi",
+                  "tone": "falling",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "kɔ̂i",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "chɔ̂ɔp",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kâ",
+                  "tone": "falling",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/free-time/do-you-like-films-reply-2-female-8001d1e492b1.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.24, 0.5, 0.82, 1.36],
+                  "ends": [0.5, 0.82, 1.34, 1.62],
+                  "length": 1.91
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "like-it-a-lot",
+      "status": "generated",
+      "meaning": "I like it a lot.",
+      "tip": "To make it even stronger, add ləəi, really, at the end.",
+      "lines": {
+        "male": {
+          "thai": "ชอบมากครับ",
+          "particle": "kráp",
+          "syllables": [
+            {
+              "soundSpelling": "chɔ̂ɔp",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "mâak",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kráp",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["like", "very much"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/free-time/like-it-a-lot-male-d18343d2df4d.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.24, 0.74, 1.14],
+              "ends": [0.7, 1.14, 1.56],
+              "length": 1.85
+            }
+          }
+        },
+        "female": {
+          "thai": "ชอบมากค่ะ",
+          "particle": "kâ",
+          "syllables": [
+            {
+              "soundSpelling": "chɔ̂ɔp",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "mâak",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kâ",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["like", "very much"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/free-time/like-it-a-lot-female-4a6c2668a089.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.24, 0.72, 1.14],
+              "ends": [0.68, 1.14, 1.46],
+              "length": 1.7
+            }
+          }
+        }
+      },
+      "replyVariants": [
+        {
+          "meaning": "Me too!",
+          "lines": {
+            "male": {
+              "thai": "ชอบเหมือนกันครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "chɔ̂ɔp",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "mʉ̌an",
+                  "tone": "rising",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "gan",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/free-time/like-it-a-lot-reply-1-male-18cf7e3f88b4.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.22, 0.66, 0.94, 1.22],
+                  "ends": [0.64, 0.94, 1.22, 1.54],
+                  "length": 1.83
+                }
+              }
+            },
+            "female": {
+              "thai": "ชอบเหมือนกันค่ะ",
+              "particle": "kâ",
+              "syllables": [
+                {
+                  "soundSpelling": "chɔ̂ɔp",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "mʉ̌an",
+                  "tone": "rising",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "gan",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kâ",
+                  "tone": "falling",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/free-time/like-it-a-lot-reply-1-female-dad6541114c5.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.22, 0.58, 0.88, 1.24],
+                  "ends": [0.58, 0.88, 1.24, 1.54],
+                  "length": 1.83
+                }
+              }
+            }
+          }
+        },
+        {
+          "meaning": "What do you like best?",
+          "lines": {
+            "male": {
+              "thai": "ชอบอะไรที่สุดครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "chɔ̂ɔp",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "à",
+                  "tone": "low",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "rai",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "tîi",
+                  "tone": "falling",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "sùt",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/about-me/like-thailand-reply-1-male-ab31922872e5.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.22, 0.56, 0.64, 0.86, 1.06, 1.28],
+                  "ends": [0.56, 0.64, 0.86, 1.06, 1.28, 1.56],
+                  "length": 1.72
+                }
+              }
+            },
+            "female": {
+              "thai": "ชอบอะไรที่สุดคะ",
+              "particle": "ká",
+              "syllables": [
+                {
+                  "soundSpelling": "chɔ̂ɔp",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "à",
+                  "tone": "low",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "rai",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "tîi",
+                  "tone": "falling",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "sùt",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ká",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/about-me/like-thailand-reply-1-female-fa28a584583f.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.2, 0.56, 0.64, 0.9, 1.1, 1.36],
+                  "ends": [0.56, 0.64, 0.9, 1.1, 1.36, 1.64],
+                  "length": 1.8
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "ever-been-to-chiang-mai",
+      "status": "generated",
+      "meaning": "Have you ever been to Chiang Mai?",
+      "tip": "Swap in any other place.",
+      "lines": {
+        "male": {
+          "thai": "เคยไปเชียงใหม่ไหมครับ",
+          "particle": "kráp",
+          "syllables": [
+            {
+              "soundSpelling": "kəəi",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "bpai",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "chiang",
+              "tone": "mid",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "mài",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "mái",
+              "tone": "high",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kráp",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["ever", "go", "Chiang Mai", "or not?"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/free-time/ever-been-to-chiang-mai-male-4028aa098e69.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.12, 0.42, 0.6, 0.88, 1.1, 1.26],
+              "ends": [0.38, 0.6, 0.88, 1.1, 1.26, 1.56],
+              "length": 1.72
+            }
+          }
+        },
+        "female": {
+          "thai": "เคยไปเชียงใหม่ไหมคะ",
+          "particle": "ká",
+          "syllables": [
+            {
+              "soundSpelling": "kəəi",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "bpai",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "chiang",
+              "tone": "mid",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "mài",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "mái",
+              "tone": "high",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "ká",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["ever", "go", "Chiang Mai", "or not?"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/free-time/ever-been-to-chiang-mai-female-da2520946997.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.1, 0.38, 0.62, 0.98, 1.2, 1.42],
+              "ends": [0.38, 0.62, 0.96, 1.2, 1.42, 1.64],
+              "length": 1.83
+            }
+          }
+        }
+      },
+      "replyVariants": [
+        {
+          "meaning": "Yes, I have.",
+          "lines": {
+            "male": {
+              "thai": "เคยครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "kəəi",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/free-time/ever-been-to-chiang-mai-reply-1-male-edcbc0f7153b.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.12, 0.64],
+                  "ends": [0.64, 0.98],
+                  "length": 1.31
+                }
+              }
+            },
+            "female": {
+              "thai": "เคยค่ะ",
+              "particle": "kâ",
+              "syllables": [
+                {
+                  "soundSpelling": "kəəi",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kâ",
+                  "tone": "falling",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/free-time/ever-been-to-chiang-mai-reply-1-female-16f504551676.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.1, 0.68],
+                  "ends": [0.68, 0.98],
+                  "length": 1.15
+                }
+              }
+            }
+          }
+        },
+        {
+          "meaning": "Not yet.",
+          "lines": {
+            "male": {
+              "thai": "ยังไม่เคยครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "yang",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "mâi",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kəəi",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/free-time/ever-been-to-chiang-mai-reply-2-male-d3053dba8362.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.28, 0.54, 0.78, 1.28],
+                  "ends": [0.54, 0.78, 1.26, 1.6],
+                  "length": 1.78
+                }
+              }
+            },
+            "female": {
+              "thai": "ยังไม่เคยค่ะ",
+              "particle": "kâ",
+              "syllables": [
+                {
+                  "soundSpelling": "yang",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "mâi",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kəəi",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kâ",
+                  "tone": "falling",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/free-time/ever-been-to-chiang-mai-reply-2-female-adf4f4819a63.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.18, 0.4, 0.62, 1.14],
+                  "ends": [0.4, 0.62, 1.14, 1.4],
+                  "length": 1.62
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "yes-i-have",
+      "status": "generated",
+      "meaning": "Yes, I have.",
+      "tip": "Thai has no single word for yes here. You repeat kəəi, have done before, from the question.",
+      "lines": {
+        "male": {
+          "thai": "เคยครับ",
+          "particle": "kráp",
+          "syllables": [
+            {
+              "soundSpelling": "kəəi",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kráp",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["have before"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/free-time/yes-i-have-male-01df8a74e5ad.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.12, 0.66],
+              "ends": [0.66, 1],
+              "length": 1.33
+            }
+          }
+        },
+        "female": {
+          "thai": "เคยค่ะ",
+          "particle": "kâ",
+          "syllables": [
+            {
+              "soundSpelling": "kəəi",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kâ",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["have before"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/free-time/yes-i-have-female-4a7d4e0f50ad.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.1, 0.68],
+              "ends": [0.68, 0.98],
+              "length": 1.18
+            }
+          }
+        }
+      },
+      "replyVariants": [
+        {
+          "meaning": "Did you like it?",
+          "lines": {
+            "male": {
+              "thai": "ชอบไหมครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "chɔ̂ɔp",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "mái",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/free-time/yes-i-have-reply-1-male-6a358a54d0db.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.26, 0.62, 0.8],
+                  "ends": [0.62, 0.8, 1.14],
+                  "length": 1.41
+                }
+              }
+            },
+            "female": {
+              "thai": "ชอบไหมคะ",
+              "particle": "ká",
+              "syllables": [
+                {
+                  "soundSpelling": "chɔ̂ɔp",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "mái",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ká",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/free-time/yes-i-have-reply-1-female-6a52a30c257d.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.22, 0.58, 0.8],
+                  "ends": [0.58, 0.8, 1.06],
+                  "length": 1.28
+                }
+              }
+            }
+          }
+        },
+        {
+          "meaning": "How many times?",
+          "lines": {
+            "male": {
+              "thai": "กี่ครั้งแล้วครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "gìi",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráng",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "lɛ́ɛo",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/free-time/yes-i-have-reply-2-male-d86fc4741b39.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.16, 0.44, 0.78, 1],
+                  "ends": [0.44, 0.78, 0.98, 1.3],
+                  "length": 1.54
+                }
+              }
+            },
+            "female": {
+              "thai": "กี่ครั้งแล้วคะ",
+              "particle": "ká",
+              "syllables": [
+                {
+                  "soundSpelling": "gìi",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráng",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "lɛ́ɛo",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ká",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/free-time/yes-i-have-reply-2-female-396329cd8c66.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.12, 0.4, 0.74, 0.98],
+                  "ends": [0.38, 0.74, 0.96, 1.22],
+                  "length": 1.46
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "never-been",
+      "status": "generated",
+      "meaning": "No, never.",
+      "tip": "If you still plan to do it, say yang mâi kəəi, not yet.",
+      "lines": {
+        "male": {
+          "thai": "ไม่เคยครับ",
+          "particle": "kráp",
+          "syllables": [
+            {
+              "soundSpelling": "mâi",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kəəi",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kráp",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["not", "ever"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/free-time/never-been-male-702288c938e7.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.32, 0.6, 1.08],
+              "ends": [0.6, 1.06, 1.42],
+              "length": 1.65
+            }
+          }
+        },
+        "female": {
+          "thai": "ไม่เคยค่ะ",
+          "particle": "kâ",
+          "syllables": [
+            {
+              "soundSpelling": "mâi",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kəəi",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kâ",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["not", "ever"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/free-time/never-been-female-28b8710989fd.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.2, 0.5, 1.08],
+              "ends": [0.5, 1.08, 1.4],
+              "length": 1.65
+            }
+          }
+        }
+      },
+      "replyVariants": [
+        {
+          "meaning": "You should go!",
+          "lines": {
+            "male": {
+              "thai": "น่าจะลองไปนะครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "nâa",
+                  "tone": "falling",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "jà",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "lɔɔng",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "bpai",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ná",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/free-time/never-been-reply-1-male-84f5a2794dea.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.26, 0.56, 1.18, 1.48, 1.72, 1.88],
+                  "ends": [0.56, 1.18, 1.48, 1.72, 1.88, 2.14],
+                  "length": 2.3
+                }
+              }
+            },
+            "female": {
+              "thai": "น่าจะลองไปนะคะ",
+              "particle": "ká",
+              "syllables": [
+                {
+                  "soundSpelling": "nâa",
+                  "tone": "falling",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "jà",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "lɔɔng",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "bpai",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ná",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ká",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/free-time/never-been-reply-1-female-1c9c9bf5e880.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.2, 0.5, 0.7, 0.98, 1.28, 1.44],
+                  "ends": [0.5, 0.68, 0.98, 1.26, 1.44, 1.74],
+                  "length": 2.01
+                }
+              }
+            }
+          }
+        },
+        {
+          "meaning": "Do you want to go?",
+          "lines": {
+            "male": {
+              "thai": "อยากไปไหมครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "yàak",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "bpai",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "mái",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/free-time/never-been-reply-2-male-7db70269ee31.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.32, 0.68, 0.9, 1.08],
+                  "ends": [0.68, 0.9, 1.08, 1.42],
+                  "length": 1.62
+                }
+              }
+            },
+            "female": {
+              "thai": "อยากไปไหมคะ",
+              "particle": "ká",
+              "syllables": [
+                {
+                  "soundSpelling": "yàak",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "bpai",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "mái",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ká",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/free-time/never-been-reply-2-female-006c35bc9965.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.16, 0.52, 0.74, 0.96],
+                  "ends": [0.52, 0.74, 0.96, 1.22],
+                  "length": 1.46
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "id-like-to-go",
+      "status": "generated",
+      "meaning": "I'd like to go.",
+      "tip": "If you have been there and want to go back, say yàak bpai ìik, want to go again.",
+      "lines": {
+        "male": {
+          "thai": "อยากไปครับ",
+          "particle": "kráp",
+          "syllables": [
+            {
+              "soundSpelling": "yàak",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "bpai",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kráp",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["want to", "go"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/free-time/id-like-to-go-male-006362b50094.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.22, 0.7, 1.08],
+              "ends": [0.68, 1.08, 1.52],
+              "length": 1.85
+            }
+          }
+        },
+        "female": {
+          "thai": "อยากไปค่ะ",
+          "particle": "kâ",
+          "syllables": [
+            {
+              "soundSpelling": "yàak",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "bpai",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kâ",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["want to", "go"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/free-time/id-like-to-go-female-67e9558a61e7.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.14, 0.5, 0.92],
+              "ends": [0.5, 0.9, 1.28],
+              "length": 1.54
+            }
+          }
+        }
+      },
+      "replyVariants": [
+        {
+          "meaning": "Let's go together!",
+          "lines": {
+            "male": {
+              "thai": "ไปด้วยกันนะครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "bpai",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "dûai",
+                  "tone": "falling",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "gan",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ná",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/free-time/id-like-to-go-reply-1-male-6e4958327e48.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.18, 0.42, 0.66, 0.9, 1.08],
+                  "ends": [0.4, 0.66, 0.9, 1.06, 1.36],
+                  "length": 1.54
+                }
+              }
+            },
+            "female": {
+              "thai": "ไปด้วยกันนะคะ",
+              "particle": "ká",
+              "syllables": [
+                {
+                  "soundSpelling": "bpai",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "dûai",
+                  "tone": "falling",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "gan",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ná",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ká",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/free-time/id-like-to-go-reply-1-female-39e4445b8c70.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.06, 0.32, 0.58, 0.82, 1],
+                  "ends": [0.32, 0.56, 0.8, 1, 1.26],
+                  "length": 1.57
+                }
+              }
+            }
+          }
+        },
+        {
+          "meaning": "Go in winter.",
+          "lines": {
+            "male": {
+              "thai": "ไปหน้าหนาวนะครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "bpai",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "nâa",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "nǎao",
+                  "tone": "rising",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ná",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/free-time/id-like-to-go-reply-2-male-70f5ac8ac8b3.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.16, 0.44, 0.8, 1.2, 1.36],
+                  "ends": [0.36, 0.78, 1.2, 1.34, 1.6],
+                  "length": 1.75
+                }
+              }
+            },
+            "female": {
+              "thai": "ไปหน้าหนาวนะคะ",
+              "particle": "ká",
+              "syllables": [
+                {
+                  "soundSpelling": "bpai",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "nâa",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "nǎao",
+                  "tone": "rising",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ná",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ká",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/free-time/id-like-to-go-reply-2-female-55dbcfd3c9cb.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.08, 0.38, 0.74, 1.14, 1.32],
+                  "ends": [0.28, 0.74, 1.12, 1.32, 1.64],
+                  "length": 1.88
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "is-it-fun",
+      "status": "generated",
+      "meaning": "Is it fun?",
+      "tip": "Ask it about a place, a class or a film. For food, ask à-rɔ̀i mái, is it delicious?",
+      "lines": {
+        "male": {
+          "thai": "สนุกไหมครับ",
+          "particle": "kráp",
+          "syllables": [
+            {
+              "soundSpelling": "sà",
+              "tone": "low",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "nùk",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "mái",
+              "tone": "high",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kráp",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["fun", "or not?"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/free-time/is-it-fun-male-dda02d9f4959.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.28, 0.38, 0.78, 1],
+              "ends": [0.38, 0.78, 1, 1.3],
+              "length": 1.52
+            }
+          }
+        },
+        "female": {
+          "thai": "สนุกไหมคะ",
+          "particle": "ká",
+          "syllables": [
+            {
+              "soundSpelling": "sà",
+              "tone": "low",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "nùk",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "mái",
+              "tone": "high",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "ká",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["fun", "or not?"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/free-time/is-it-fun-female-41ef44b6f0fb.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.3, 0.4, 0.84, 1.08],
+              "ends": [0.4, 0.82, 1.08, 1.34],
+              "length": 1.62
+            }
+          }
+        }
+      },
+      "replyVariants": [
+        {
+          "meaning": "It's really fun.",
+          "lines": {
+            "male": {
+              "thai": "สนุกมากเลยครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "sà",
+                  "tone": "low",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "nùk",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "mâak",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ləəi",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/free-time/is-it-fun-reply-1-male-f5a4bb261378.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.24, 0.32, 0.86, 1.18, 1.44],
+                  "ends": [0.32, 0.82, 1.18, 1.42, 1.78],
+                  "length": 2.01
+                }
+              }
+            },
+            "female": {
+              "thai": "สนุกมากเลยค่ะ",
+              "particle": "kâ",
+              "syllables": [
+                {
+                  "soundSpelling": "sà",
+                  "tone": "low",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "nùk",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "mâak",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ləəi",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kâ",
+                  "tone": "falling",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/free-time/is-it-fun-reply-1-female-2967f18ef0b6.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.24, 0.42, 0.84, 1.18, 1.42],
+                  "ends": [0.32, 0.8, 1.16, 1.42, 1.74],
+                  "length": 1.96
+                }
+              }
+            }
+          }
+        },
+        {
+          "meaning": "Not so much.",
+          "lines": {
+            "male": {
+              "thai": "ไม่ค่อยสนุกครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "mâi",
+                  "tone": "falling",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "kɔ̂i",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "sà",
+                  "tone": "low",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "nùk",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/free-time/is-it-fun-reply-2-male-a65f52381d40.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.26, 0.52, 0.9, 1.04, 1.4],
+                  "ends": [0.52, 0.9, 0.98, 1.4, 1.74],
+                  "length": 2.04
+                }
+              }
+            },
+            "female": {
+              "thai": "ไม่ค่อยสนุกค่ะ",
+              "particle": "kâ",
+              "syllables": [
+                {
+                  "soundSpelling": "mâi",
+                  "tone": "falling",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "kɔ̂i",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "sà",
+                  "tone": "low",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "nùk",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kâ",
+                  "tone": "falling",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/free-time/is-it-fun-reply-2-female-b4f6c4ab9a0f.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.16, 0.44, 0.8, 0.92, 1.3],
+                  "ends": [0.44, 0.78, 0.86, 1.3, 1.62],
+                  "length": 1.91
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "im-happy",
+      "status": "generated",
+      "meaning": "I'm so glad!",
+      "tip": "Say it for good news or a nice surprise. It is not about being happy in life.",
+      "lines": {
+        "male": {
+          "thai": "ดีใจมากครับ",
+          "particle": "kráp",
+          "syllables": [
+            {
+              "soundSpelling": "dii",
+              "tone": "mid",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "jai",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "mâak",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kráp",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["glad", "very"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/free-time/im-happy-male-ba195bd324b5.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.3, 0.58, 0.96, 1.38],
+              "ends": [0.58, 0.94, 1.38, 1.72],
+              "length": 2.04
+            }
+          }
+        },
+        "female": {
+          "thai": "ดีใจมากค่ะ",
+          "particle": "kâ",
+          "syllables": [
+            {
+              "soundSpelling": "dii",
+              "tone": "mid",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "jai",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "mâak",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kâ",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["glad", "very"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/free-time/im-happy-female-db7cb9cd38cc.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.22, 0.5, 0.88, 1.38],
+              "ends": [0.44, 0.86, 1.38, 1.72],
+              "length": 1.93
+            }
+          }
+        }
+      },
+      "replyVariants": [
+        {
+          "meaning": "Me too!",
+          "lines": {
+            "male": {
+              "thai": "ดีใจเหมือนกันครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "dii",
+                  "tone": "mid",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "jai",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "mʉ̌an",
+                  "tone": "rising",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "gan",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/free-time/im-happy-reply-1-male-0de482eca3f1.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.3, 0.56, 0.84, 1.06, 1.34],
+                  "ends": [0.5, 0.82, 1.06, 1.34, 1.64],
+                  "length": 1.91
+                }
+              }
+            },
+            "female": {
+              "thai": "ดีใจเหมือนกันค่ะ",
+              "particle": "kâ",
+              "syllables": [
+                {
+                  "soundSpelling": "dii",
+                  "tone": "mid",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "jai",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "mʉ̌an",
+                  "tone": "rising",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "gan",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kâ",
+                  "tone": "falling",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/free-time/im-happy-reply-1-female-8f6a8d436df6.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.18, 0.36, 0.68, 0.96, 1.28],
+                  "ends": [0.36, 0.66, 0.96, 1.28, 1.6],
+                  "length": 1.85
+                }
+              }
+            }
+          }
+        },
+        {
+          "meaning": "What happened?",
+          "lines": {
+            "male": {
+              "thai": "มีอะไรเหรอครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "mii",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "à",
+                  "tone": "low",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "rai",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "rə̌ə",
+                  "tone": "rising",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/free-time/im-happy-reply-2-male-31316ed0fa66.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.36, 0.66, 0.74, 0.98, 1.16],
+                  "ends": [0.66, 0.74, 0.96, 1.16, 1.48],
+                  "length": 1.78
+                }
+              }
+            },
+            "female": {
+              "thai": "มีอะไรเหรอคะ",
+              "particle": "ká",
+              "syllables": [
+                {
+                  "soundSpelling": "mii",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "à",
+                  "tone": "low",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "rai",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "rə̌ə",
+                  "tone": "rising",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ká",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/free-time/im-happy-reply-2-female-002c968ee55c.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.26, 0.54, 0.66, 0.9, 1.16],
+                  "ends": [0.54, 0.66, 0.88, 1.16, 1.46],
+                  "length": 1.7
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "im-bored",
+      "status": "generated",
+      "meaning": "I'm bored.",
+      "tip": "Say it to a close friend, not to your host.",
+      "lines": {
+        "male": {
+          "thai": "เบื่อครับ",
+          "particle": "kráp",
+          "syllables": [
+            {
+              "soundSpelling": "bʉ̀a",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kráp",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["bored"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/free-time/im-bored-male-aead80ce6408.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.28, 0.78],
+              "ends": [0.78, 1.22],
+              "length": 1.65
+            }
+          }
+        },
+        "female": {
+          "thai": "เบื่อค่ะ",
+          "particle": "kâ",
+          "syllables": [
+            {
+              "soundSpelling": "bʉ̀a",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kâ",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["bored"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/free-time/im-bored-female-100065d4ebea.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.28, 0.82],
+              "ends": [0.8, 1.16],
+              "length": 1.52
+            }
+          }
+        }
+      },
+      "replyVariants": [
+        {
+          "meaning": "Shall we go out?",
+          "lines": {
+            "male": {
+              "thai": "ออกไปเที่ยวกันไหมครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "ɔ̀ɔk",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "bpai",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "tîao",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "gan",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "mái",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/free-time/im-bored-reply-1-male-4c94fd1427a7.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.1, 0.26, 0.4, 0.7, 0.82, 0.98],
+                  "ends": [0.26, 0.4, 0.7, 0.82, 0.98, 1.22],
+                  "length": 1.46
+                }
+              }
+            },
+            "female": {
+              "thai": "ออกไปเที่ยวกันไหมคะ",
+              "particle": "ká",
+              "syllables": [
+                {
+                  "soundSpelling": "ɔ̀ɔk",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "bpai",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "tîao",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "gan",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "mái",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ká",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/free-time/im-bored-reply-1-female-e8e7c9694f70.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.1, 0.3, 0.46, 0.78, 0.9, 1.1],
+                  "ends": [0.28, 0.46, 0.78, 0.9, 1.1, 1.32],
+                  "length": 1.54
+                }
+              }
+            }
+          }
+        },
+        {
+          "meaning": "Me too.",
+          "lines": {
+            "male": {
+              "thai": "เบื่อเหมือนกันครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "bʉ̀a",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "mʉ̌an",
+                  "tone": "rising",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "gan",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/free-time/im-bored-reply-2-male-a115d01574ce.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.24, 0.6, 0.86, 1.14],
+                  "ends": [0.6, 0.86, 1.14, 1.44],
+                  "length": 1.78
+                }
+              }
+            },
+            "female": {
+              "thai": "เบื่อเหมือนกันค่ะ",
+              "particle": "kâ",
+              "syllables": [
+                {
+                  "soundSpelling": "bʉ̀a",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "mʉ̌an",
+                  "tone": "rising",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "gan",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kâ",
+                  "tone": "falling",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/free-time/im-bored-reply-2-female-70437fc962e1.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.2, 0.56, 0.88, 1.26],
+                  "ends": [0.56, 0.88, 1.26, 1.52],
+                  "length": 1.83
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "im-sleepy",
+      "status": "generated",
+      "meaning": "I'm sleepy.",
+      "tip": "As a guest, add nít-nɔ̀i, a little, so that your host does not feel boring.",
+      "lines": {
+        "male": {
+          "thai": "ง่วงครับ",
+          "particle": "kráp",
+          "syllables": [
+            {
+              "soundSpelling": "ngûang",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kráp",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["sleepy"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/free-time/im-sleepy-male-92ccdef55de2.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.2, 0.8],
+              "ends": [0.8, 1.2],
+              "length": 1.52
+            }
+          }
+        },
+        "female": {
+          "thai": "ง่วงค่ะ",
+          "particle": "kâ",
+          "syllables": [
+            {
+              "soundSpelling": "ngûang",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kâ",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["sleepy"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/free-time/im-sleepy-female-b804d749fa2f.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.24, 0.84],
+              "ends": [0.84, 1.26],
+              "length": 1.54
+            }
+          }
+        }
+      },
+      "replyVariants": [
+        {
+          "meaning": "Go home and rest.",
+          "lines": {
+            "male": {
+              "thai": "กลับบ้านไปพักนะครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "glàp",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "bâan",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "bpai",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "pák",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ná",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/free-time/im-sleepy-reply-1-male-7eed0bef9e9a.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.1, 0.48, 0.74, 1, 1.3, 1.44],
+                  "ends": [0.48, 0.74, 0.96, 1.28, 1.44, 1.7],
+                  "length": 1.96
+                }
+              }
+            },
+            "female": {
+              "thai": "กลับบ้านไปพักนะคะ",
+              "particle": "ká",
+              "syllables": [
+                {
+                  "soundSpelling": "glàp",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "bâan",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "bpai",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "pák",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ná",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ká",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/free-time/im-sleepy-reply-1-female-69f7d91a07b4.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.1, 0.44, 0.72, 0.94, 1.24, 1.42],
+                  "ends": [0.44, 0.72, 0.94, 1.24, 1.42, 1.74],
+                  "length": 2.04
+                }
+              }
+            }
+          }
+        },
+        {
+          "meaning": "Would you like some coffee?",
+          "lines": {
+            "male": {
+              "thai": "เอากาแฟไหมครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "ao",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "gaa",
+                  "tone": "mid",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "fɛɛ",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "mái",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/free-time/im-sleepy-reply-2-male-a1c75aca900c.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.22, 0.52, 0.72, 1.04, 1.24],
+                  "ends": [0.52, 0.72, 1.04, 1.24, 1.54],
+                  "length": 1.67
+                }
+              }
+            },
+            "female": {
+              "thai": "เอากาแฟไหมคะ",
+              "particle": "ká",
+              "syllables": [
+                {
+                  "soundSpelling": "ao",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "gaa",
+                  "tone": "mid",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "fɛɛ",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "mái",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ká",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/free-time/im-sleepy-reply-2-female-d6568972efef.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.1, 0.34, 0.52, 0.76, 1.08],
+                  "ends": [0.34, 0.52, 0.76, 1.06, 1.32],
+                  "length": 1.59
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "a-little-sad",
+      "status": "generated",
+      "meaning": "I'm a little sad.",
+      "tip": "To say why, add prɔ́, because, and a short reason.",
+      "lines": {
+        "male": {
+          "thai": "เศร้านิดหน่อยครับ",
+          "particle": "kráp",
+          "syllables": [
+            {
+              "soundSpelling": "sâo",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "nít",
+              "tone": "high",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "nɔ̀i",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kráp",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["sad", "a little"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/free-time/a-little-sad-male-33ec4e9c5d5a.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.3, 0.66, 0.88, 1.2],
+              "ends": [0.66, 0.88, 1.2, 1.48],
+              "length": 1.83
+            }
+          }
+        },
+        "female": {
+          "thai": "เศร้านิดหน่อยค่ะ",
+          "particle": "kâ",
+          "syllables": [
+            {
+              "soundSpelling": "sâo",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "nít",
+              "tone": "high",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "nɔ̀i",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kâ",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["sad", "a little"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/free-time/a-little-sad-female-4fe451815655.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.22, 0.6, 0.82, 1.18],
+              "ends": [0.6, 0.82, 1.18, 1.44],
+              "length": 1.72
+            }
+          }
+        }
+      },
+      "replyVariants": [
+        {
+          "meaning": "What's the matter?",
+          "lines": {
+            "male": {
+              "thai": "เป็นอะไรเหรอครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "bpen",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "à",
+                  "tone": "low",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "rai",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "rə̌ə",
+                  "tone": "rising",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/free-time/a-little-sad-reply-1-male-433e9760cd39.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.1, 0.4, 0.5, 0.74, 0.96],
+                  "ends": [0.4, 0.5, 0.72, 0.94, 1.28],
+                  "length": 1.52
+                }
+              }
+            },
+            "female": {
+              "thai": "เป็นอะไรเหรอคะ",
+              "particle": "ká",
+              "syllables": [
+                {
+                  "soundSpelling": "bpen",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "à",
+                  "tone": "low",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "rai",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "rə̌ə",
+                  "tone": "rising",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ká",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/free-time/a-little-sad-reply-1-female-7a4c1ba23e77.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.06, 0.4, 0.5, 0.76, 1.02],
+                  "ends": [0.4, 0.5, 0.74, 1.02, 1.32],
+                  "length": 1.54
+                }
+              }
+            }
+          }
+        },
+        {
+          "meaning": "It's all right.",
+          "lines": {
+            "male": {
+              "thai": "ไม่เป็นไรนะครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "mâi",
+                  "tone": "falling",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "bpen",
+                  "tone": "mid",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "rai",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ná",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/free-time/a-little-sad-reply-2-male-6895f875010f.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.3, 0.52, 0.72, 1, 1.18],
+                  "ends": [0.52, 0.72, 1, 1.18, 1.5],
+                  "length": 1.8
+                }
+              }
+            },
+            "female": {
+              "thai": "ไม่เป็นไรนะคะ",
+              "particle": "ká",
+              "syllables": [
+                {
+                  "soundSpelling": "mâi",
+                  "tone": "falling",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "bpen",
+                  "tone": "mid",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "rai",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ná",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ká",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/free-time/a-little-sad-reply-2-female-2ce6ff3a01f1.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.2, 0.4, 0.62, 0.9, 1.08],
+                  "ends": [0.4, 0.62, 0.88, 1.08, 1.4],
+                  "length": 1.72
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "are-you-tired",
+      "status": "generated",
+      "meaning": "Are you tired?",
+      "tip": "Nʉ̀ai is tired after work or sport. If you need sleep, the word is ngûang, sleepy.",
+      "lines": {
+        "male": {
+          "thai": "เหนื่อยไหมครับ",
+          "particle": "kráp",
+          "syllables": [
+            {
+              "soundSpelling": "nʉ̀ai",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "mái",
+              "tone": "high",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kráp",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["tired", "or not?"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/free-time/are-you-tired-male-804904c984f0.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.26, 0.62, 0.82],
+              "ends": [0.62, 0.82, 1.14],
+              "length": 1.49
+            }
+          }
+        },
+        "female": {
+          "thai": "เหนื่อยไหมคะ",
+          "particle": "ká",
+          "syllables": [
+            {
+              "soundSpelling": "nʉ̀ai",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "mái",
+              "tone": "high",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "ká",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["tired", "or not?"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/free-time/are-you-tired-female-1e7cdfae3bd3.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.2, 0.56, 0.78],
+              "ends": [0.56, 0.76, 1.04],
+              "length": 1.36
+            }
+          }
+        }
+      },
+      "replyVariants": [
+        {
+          "meaning": "A little.",
+          "lines": {
+            "male": {
+              "thai": "นิดหน่อยครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "nít",
+                  "tone": "high",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "nɔ̀i",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/free-time/are-you-tired-reply-1-male-7de5dcb70faa.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.32, 0.62, 1],
+                  "ends": [0.62, 1, 1.34],
+                  "length": 1.65
+                }
+              }
+            },
+            "female": {
+              "thai": "นิดหน่อยค่ะ",
+              "particle": "kâ",
+              "syllables": [
+                {
+                  "soundSpelling": "nít",
+                  "tone": "high",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "nɔ̀i",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kâ",
+                  "tone": "falling",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/free-time/are-you-tired-reply-1-female-3179dcc78aa8.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.18, 0.46, 0.9],
+                  "ends": [0.44, 0.9, 1.24],
+                  "length": 1.54
+                }
+              }
+            }
+          }
+        },
+        {
+          "meaning": "Not at all!",
+          "lines": {
+            "male": {
+              "thai": "ไม่เหนื่อยเลยครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "mâi",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "nʉ̀ai",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ləəi",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/free-time/are-you-tired-reply-2-male-b31fd09ca23c.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.34, 0.56, 0.96, 1.2],
+                  "ends": [0.56, 0.96, 1.18, 1.54],
+                  "length": 1.83
+                }
+              }
+            },
+            "female": {
+              "thai": "ไม่เหนื่อยเลยค่ะ",
+              "particle": "kâ",
+              "syllables": [
+                {
+                  "soundSpelling": "mâi",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "nʉ̀ai",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ləəi",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kâ",
+                  "tone": "falling",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/free-time/are-you-tired-reply-2-female-0876ddc17d4d.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.18, 0.4, 0.84, 1.1],
+                  "ends": [0.4, 0.84, 1.1, 1.38],
+                  "length": 1.67
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "prices": [],
+  "dishes": [],
+  "words": [],
+  "buildUps": []
+}

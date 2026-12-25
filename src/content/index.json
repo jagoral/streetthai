@@ -1725,6 +1725,246 @@
     ]
   },
   {
+    "id": "free-time",
+    "automatedChecksPassed": true,
+    "spotCheck": null,
+    "isWhole": true,
+    "topic": {
+      "title": "Free time",
+      "access": "pass",
+      "story": "Bee sits down with you while Nat orders. Bee asks what you like, whether you know Chiang Mai, and whether you are tired. You ask back, and make plans for the north.",
+      "cultureNotes": [],
+      "scenes": [
+        {
+          "id": "what-do-you-like",
+          "title": "What do you like?",
+          "phrases": [
+            "what-do-you-like-doing",
+            "like-cooking",
+            "like-music",
+            "dont-like-running",
+            "do-you-like-films",
+            "like-it-a-lot"
+          ]
+        },
+        {
+          "id": "have-you-ever",
+          "title": "Have you ever ...?",
+          "phrases": [
+            "ever-been-to-chiang-mai",
+            "yes-i-have",
+            "never-been",
+            "id-like-to-go",
+            "is-it-fun"
+          ]
+        },
+        {
+          "id": "how-do-you-feel",
+          "title": "How do you feel?",
+          "phrases": ["im-happy", "im-bored", "im-sleepy", "a-little-sad", "are-you-tired"]
+        }
+      ],
+      "bestKnown": "like-it-a-lot",
+      "strokes": {
+        "male": [
+          {
+            "tone": "falling",
+            "joinsNext": false
+          },
+          {
+            "tone": "falling",
+            "joinsNext": false
+          },
+          {
+            "tone": "high",
+            "joinsNext": false
+          }
+        ],
+        "female": [
+          {
+            "tone": "falling",
+            "joinsNext": false
+          },
+          {
+            "tone": "falling",
+            "joinsNext": false
+          },
+          {
+            "tone": "falling",
+            "joinsNext": false
+          }
+        ]
+      },
+      "hasPreviewAudio": true
+    },
+    "phrases": [
+      {
+        "id": "what-do-you-like-doing",
+        "status": "generated",
+        "meaning": "What do you like to do?",
+        "tones": {
+          "male": "falling",
+          "female": "falling"
+        },
+        "replies": 2
+      },
+      {
+        "id": "like-cooking",
+        "status": "generated",
+        "meaning": "I like cooking.",
+        "tones": {
+          "male": "falling",
+          "female": "falling"
+        },
+        "replies": 2
+      },
+      {
+        "id": "like-music",
+        "status": "generated",
+        "meaning": "I like listening to music.",
+        "tones": {
+          "male": "falling",
+          "female": "falling"
+        },
+        "replies": 2
+      },
+      {
+        "id": "dont-like-running",
+        "status": "generated",
+        "meaning": "I don't like running.",
+        "tones": {
+          "male": "falling",
+          "female": "falling"
+        },
+        "replies": 2
+      },
+      {
+        "id": "do-you-like-films",
+        "status": "generated",
+        "meaning": "Do you like watching films?",
+        "tones": {
+          "male": "falling",
+          "female": "falling"
+        },
+        "replies": 2
+      },
+      {
+        "id": "like-it-a-lot",
+        "status": "generated",
+        "meaning": "I like it a lot.",
+        "tones": {
+          "male": "falling",
+          "female": "falling"
+        },
+        "replies": 2
+      },
+      {
+        "id": "ever-been-to-chiang-mai",
+        "status": "generated",
+        "meaning": "Have you ever been to Chiang Mai?",
+        "tones": {
+          "male": "mid",
+          "female": "mid"
+        },
+        "replies": 2
+      },
+      {
+        "id": "yes-i-have",
+        "status": "generated",
+        "meaning": "Yes, I have.",
+        "tones": {
+          "male": "mid",
+          "female": "mid"
+        },
+        "replies": 2
+      },
+      {
+        "id": "never-been",
+        "status": "generated",
+        "meaning": "No, never.",
+        "tones": {
+          "male": "falling",
+          "female": "falling"
+        },
+        "replies": 2
+      },
+      {
+        "id": "id-like-to-go",
+        "status": "generated",
+        "meaning": "I'd like to go.",
+        "tones": {
+          "male": "low",
+          "female": "low"
+        },
+        "replies": 2
+      },
+      {
+        "id": "is-it-fun",
+        "status": "generated",
+        "meaning": "Is it fun?",
+        "tones": {
+          "male": "low",
+          "female": "low"
+        },
+        "replies": 2
+      },
+      {
+        "id": "im-happy",
+        "status": "generated",
+        "meaning": "I'm so glad!",
+        "tones": {
+          "male": "mid",
+          "female": "mid"
+        },
+        "replies": 2
+      },
+      {
+        "id": "im-bored",
+        "status": "generated",
+        "meaning": "I'm bored.",
+        "tones": {
+          "male": "low",
+          "female": "low"
+        },
+        "replies": 2
+      },
+      {
+        "id": "im-sleepy",
+        "status": "generated",
+        "meaning": "I'm sleepy.",
+        "tones": {
+          "male": "falling",
+          "female": "falling"
+        },
+        "replies": 2
+      },
+      {
+        "id": "a-little-sad",
+        "status": "generated",
+        "meaning": "I'm a little sad.",
+        "tones": {
+          "male": "falling",
+          "female": "falling"
+        },
+        "replies": 2
+      },
+      {
+        "id": "are-you-tired",
+        "status": "generated",
+        "meaning": "Are you tired?",
+        "tones": {
+          "male": "low",
+          "female": "low"
+        },
+        "replies": 2
+      }
+    ],
+    "words": [],
+    "prices": [],
+    "dishes": [],
+    "buildUps": []
+  },
+  {
     "id": "street-food",
     "automatedChecksPassed": true,
     "spotCheck": null,
