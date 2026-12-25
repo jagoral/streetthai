@@ -3,7 +3,7 @@ import type { StageMemory } from "./stage-memory.ts";
 
 /**
  * Opens a stage where the Learner left it when they go back to it from a screen it opened. `list` names the
- * Topic or the Word Set on it. Any other way to the stage starts at the top.
+ * Topic or the Word Set on it. Any other way to the stage starts at the top, or where the focus is.
  */
 export function useStageScroll(
   list: string,
@@ -13,9 +13,16 @@ export function useStageScroll(
   useLayoutEffect(() => {
     const { current: stage } = scroller;
     if (stage === null) return;
-    const name = `stage/${list}`;
-    if (memory.backTo === list) stage.scrollTop = memory.scrolled.get(name) ?? 0;
-    else memory.scrolled.delete(name);
+    const name = stagePlace(list);
+    const place = memory.backTo === list ? memory.scrolled.get(name) : undefined;
+    if (place !== undefined) stage.scrollTop = place;
+    else {
+      memory.scrolled.delete(name);
+      const { activeElement } = document;
+      if (stage.contains(activeElement)) {
+        activeElement?.scrollIntoView({ block: "nearest", behavior: "instant" });
+      }
+    }
     queueMicrotask(() => {
       memory.backTo = undefined;
     });
@@ -24,4 +31,9 @@ export function useStageScroll(
     return () => stage.removeEventListener("scroll", remember);
   }, [list, memory]);
   return scroller;
+}
+
+/** The name under which `StageMemory.scrolled` keeps the place of the stage that `list` names. */
+export function stagePlace(list: string): string {
+  return `stage/${list}`;
 }

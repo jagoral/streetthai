@@ -374,6 +374,7 @@ function Phrases({ id, ...stage }: Omit<ScreenParts, "voice" | "onVoiceChange">)
       card={cards.find((card) => card.id === id) ?? phraseCard("how-much")}
       access={{ hasPaidAccess: false, passEndedAt: null }}
       voices={usePhraseVoices()}
+      focusReturn={createFocusReturn()}
       {...stage}
     />
   );

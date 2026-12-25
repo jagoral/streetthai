@@ -201,8 +201,20 @@ test("on a desktop the row stands over its Scene and in the list, where Up and D
     .toBeVisible();
   press("ArrowUp");
   await expect.poll(app.address).toBe("/phrases/build/can");
+  await expect.element(page.getByRole("heading", { level: 2, name: "Can" })).toBeVisible();
   press("Escape");
   await expect.poll(app.address).toBe("/topics/first-days");
+  await expect.element(row).toHaveFocus();
+  click(row.element());
+  await expect.element(page.getByRole("heading", { level: 2, name: "Can" })).toBeVisible();
+  press("ArrowDown");
+  await expect
+    .element(page.getByRole("heading", { level: 2, name: "How much is this?" }))
+    .toBeVisible();
+  press("Escape");
+  await expect
+    .element(page.getByRole("link", { name: "How much is this? Opened before." }))
+    .toHaveFocus();
 });
 
 test("on a desktop the address of the replies shows the last step with the first reply large", async () => {

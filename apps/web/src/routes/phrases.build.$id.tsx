@@ -92,7 +92,7 @@ function BuildUpOnPhone() {
 
 function BuildUpOnDesktop() {
   const { buildUp } = Route.useLoaderData();
-  const { access, audio, places, slower, stage } = Route.useRouteContext();
+  const { access, audio, focusReturn, places, slower, stage } = Route.useRouteContext();
   const here = usePlaces(places);
   const voices = usePhraseVoices();
   const { save } = useSavedHere();
@@ -108,6 +108,7 @@ function BuildUpOnDesktop() {
       places={here}
       access={known}
       memory={stage}
+      focusReturn={focusReturn}
       audio={audio}
       slower={slower}
       voices={voices}

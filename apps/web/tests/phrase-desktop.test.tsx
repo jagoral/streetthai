@@ -12,6 +12,7 @@ import { PhraseVoicesProvider, usePhraseVoices } from "../src/features/phrases/p
 import { PhrasesDesktop } from "../src/features/phrases/phrases-desktop.tsx";
 import { asTitle } from "../src/lib/as-title.ts";
 import { watchPointerFocus } from "../src/lib/pointer-focus.ts";
+import { createFocusReturn } from "../src/lib/focus-return.ts";
 import { createStageMemory, type StageMemory } from "../src/stage/stage-memory.ts";
 import { mountPaths, phraseCard, useRidePage } from "./ball-ride-harness.tsx";
 import { FakeAudioPlayer } from "./fake-audio-player.ts";
@@ -278,6 +279,7 @@ function mount(
         slower={slower}
         voices={usePhraseVoices()}
         memory={memory}
+        focusReturn={createFocusReturn()}
         motion={motion}
       />
     );

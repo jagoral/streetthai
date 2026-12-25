@@ -85,7 +85,15 @@ function PhraseOnPhone() {
 
 function PhraseOnDesktop() {
   const { card } = Route.useLoaderData();
-  const { access: store, content, audio, places, slower, stage } = Route.useRouteContext();
+  const {
+    access: store,
+    content,
+    audio,
+    focusReturn,
+    places,
+    slower,
+    stage,
+  } = Route.useRouteContext();
   const access = useAccess(store);
   const here = usePlaces(places);
   const topic = content.topics.find(({ id }) => id === card.topicId);
@@ -110,6 +118,7 @@ function PhraseOnDesktop() {
       slower={slower}
       voices={voices}
       memory={stage}
+      focusReturn={focusReturn}
       startWithReply={opensReplies ? 0 : undefined}
       saved={saved}
       set={set}
