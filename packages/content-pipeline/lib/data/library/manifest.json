@@ -10609,6 +10609,119 @@
       }
     },
     {
+      "id": "animals",
+      "title": "Animals",
+      "nativeReads": "sample",
+      "isTestOnly": false,
+      "items": [
+        {
+          "kind": "word",
+          "id": "word-dog",
+          "situation": "The Word Set \"Animals\"",
+          "intent": "Say \"dog\" on its own.",
+          "sentence": "statement",
+          "notes": [
+            "To count animals, say the animal, the number, then dtua. Two dogs are mǎa sɔ̌ɔng dtua."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "word-cat",
+          "situation": "The Word Set \"Animals\"",
+          "intent": "Say \"cat\" on its own.",
+          "sentence": "statement",
+          "notes": [
+            "To count animals, say the animal, the number, then dtua. Two dogs are mǎa sɔ̌ɔng dtua."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "word-bird",
+          "situation": "The Word Set \"Animals\"",
+          "intent": "Say \"bird\" on its own.",
+          "sentence": "statement",
+          "notes": [
+            "To count animals, say the animal, the number, then dtua. Two dogs are mǎa sɔ̌ɔng dtua."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "word-mosquito",
+          "situation": "The Word Set \"Animals\"",
+          "intent": "Say \"mosquito\" on its own.",
+          "sentence": "statement",
+          "notes": [
+            "To count animals, say the animal, the number, then dtua. Two dogs are mǎa sɔ̌ɔng dtua."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "word-ant",
+          "situation": "The Word Set \"Animals\"",
+          "intent": "Say \"ant\" on its own.",
+          "sentence": "statement",
+          "notes": [
+            "To count animals, say the animal, the number, then dtua. Two dogs are mǎa sɔ̌ɔng dtua."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "word-cockroach",
+          "situation": "The Word Set \"Animals\"",
+          "intent": "Say \"cockroach\" on its own.",
+          "sentence": "statement",
+          "notes": [
+            "To count animals, say the animal, the number, then dtua. Two dogs are mǎa sɔ̌ɔng dtua."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "word-gecko",
+          "situation": "The Word Set \"Animals\"",
+          "intent": "Say \"gecko (a small one on the wall)\" on its own.",
+          "sentence": "statement",
+          "notes": [
+            "To count animals, say the animal, the number, then dtua. Two dogs are mǎa sɔ̌ɔng dtua."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "word-snake",
+          "situation": "The Word Set \"Animals\"",
+          "intent": "Say \"snake\" on its own.",
+          "sentence": "statement",
+          "notes": [
+            "To count animals, say the animal, the number, then dtua. Two dogs are mǎa sɔ̌ɔng dtua."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "word-monkey",
+          "situation": "The Word Set \"Animals\"",
+          "intent": "Say \"monkey\" on its own.",
+          "sentence": "statement",
+          "notes": [
+            "To count animals, say the animal, the number, then dtua. Two dogs are mǎa sɔ̌ɔng dtua."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "word-elephant",
+          "situation": "The Word Set \"Animals\"",
+          "intent": "Say \"elephant\" on its own.",
+          "sentence": "statement",
+          "notes": [
+            "To count animals, say the animal, the number, then dtua. Two dogs are mǎa sɔ̌ɔng dtua."
+          ]
+        }
+      ],
+      "buildUps": [],
+      "wordSet": {
+        "note": "To count animals, say the animal, the number, then dtua. Two dogs are mǎa sɔ̌ɔng dtua.",
+        "endsOn": "so-cute"
+      }
+    },
+    {
       "id": "weather-and-nature",
       "title": "Weather and nature",
       "nativeReads": "sample",

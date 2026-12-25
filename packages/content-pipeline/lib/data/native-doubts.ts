@@ -16,4 +16,12 @@ export const nativeDoubts: readonly NativeDoubt[] = [
     doubt:
       "Two readers say that women seldom use this word for I with strangers. They leave it out, or say their nickname.",
   },
+  {
+    id: "word-orange-juice",
+    doubt: "The same word is also the vinegar on a noodle table.",
+  },
+  {
+    id: "word-breakfast",
+    doubt: "Hotels often write a more formal word on the breakfast card.",
+  },
 ];

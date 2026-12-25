@@ -20619,6 +20619,32 @@
       "date": "2026-12-25"
     }
   ],
+  "word-ant": [
+    {
+      "textHash": "a21c26efa51d0bf822f7f8020180f5a5ba78538b6adc10f7a7f80f9aef4ddef6",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "มด",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-25"
+    },
+    {
+      "textHash": "a21c26efa51d0bf822f7f8020180f5a5ba78538b6adc10f7a7f80f9aef4ddef6",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "ant; fine.",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-25"
+    }
+  ],
   "word-april": [
     {
       "textHash": "f0e28b18d78fa3da68f98a504e88b1b1722c67cc2caf5b401a241e412acb0b94",
@@ -21165,6 +21191,32 @@
       "date": "2026-12-25"
     }
   ],
+  "word-bird": [
+    {
+      "textHash": "3c1582df1df3409fca2151250355e889c169849499dc160123ee8e81a58b5e43",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "นก",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-25"
+    },
+    {
+      "textHash": "3c1582df1df3409fca2151250355e889c169849499dc160123ee8e81a58b5e43",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "bird; fine.",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-25"
+    }
+  ],
   "word-bitter": [
     {
       "textHash": "7766129e107205001296698624f1dd702fb2d1fe38bd8c7a5427dbd2147eda97",
@@ -21607,6 +21659,32 @@
       "date": "2026-12-25"
     }
   ],
+  "word-cat": [
+    {
+      "textHash": "c77af19f3869ca0d9f990e7c058d7144205441560fb9f73e36d574cf983e0926",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "แมว",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-25"
+    },
+    {
+      "textHash": "c77af19f3869ca0d9f990e7c058d7144205441560fb9f73e36d574cf983e0926",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "cat; fine.",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-25"
+    }
+  ],
   "word-chair": [
     {
       "textHash": "35cfe4e26d9d1a86b4ea8b2054cf2963a93b05e9db4aed64e72693a15912ff97",
@@ -21832,6 +21910,32 @@
       "lines": [
         {
           "first": "ปิด",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-25"
+    }
+  ],
+  "word-cockroach": [
+    {
+      "textHash": "7b63f460a3ea7ef09d66340b878d5e7f459575a6bed17d3298d3d81a5aa64524",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "แมลงสาบ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-25"
+    },
+    {
+      "textHash": "7b63f460a3ea7ef09d66340b878d5e7f459575a6bed17d3298d3d81a5aa64524",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "cockroach (standard spelling; often pronounced แมงสาบ in casual speech); fine.",
           "marks": "22222",
           "problem": null
         }
@@ -23445,6 +23549,32 @@
       "date": "2026-12-25"
     }
   ],
+  "word-dog": [
+    {
+      "textHash": "28f5090423286e0ec01c523e3381a6e563d70e53829c5e901b11e9206f4f9e9a",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "หมา",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-25"
+    },
+    {
+      "textHash": "28f5090423286e0ec01c523e3381a6e563d70e53829c5e901b11e9206f4f9e9a",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "dog (the everyday spoken word; formal word is สุนัข); fine.",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-25"
+    }
+  ],
   "word-door": [
     {
       "textHash": "c361ac6d649af9d7a076fcd8210c6cbe96c36009f1794e2759637fb0e4fea1c1",
@@ -23698,6 +23828,32 @@
       "lines": [
         {
           "first": "สองทุ่ม",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-25"
+    }
+  ],
+  "word-elephant": [
+    {
+      "textHash": "55998f1be02c110c66320a682ba28abe17677f4aa8330130ca5213d17f9b0c08",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "ช้าง",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-25"
+    },
+    {
+      "textHash": "55998f1be02c110c66320a682ba28abe17677f4aa8330130ca5213d17f9b0c08",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "elephant; fine.",
           "marks": "22222",
           "problem": null
         }
@@ -24524,6 +24680,32 @@
       "lines": [
         {
           "first": "อิ่ม",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-25"
+    }
+  ],
+  "word-gecko": [
+    {
+      "textHash": "6c961976446424f295b96ec6d38787be63d6c60a4b5653bb840383e18d838750",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "จิ้งจก",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-25"
+    },
+    {
+      "textHash": "6c961976446424f295b96ec6d38787be63d6c60a4b5653bb840383e18d838750",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "small house gecko / wall lizard (distinct from the large tokay gecko ตุ๊กแก); fine.",
           "marks": "22222",
           "problem": null
         }
@@ -26210,6 +26392,58 @@
       "lines": [
         {
           "first": "วันจันทร์",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-25"
+    }
+  ],
+  "word-monkey": [
+    {
+      "textHash": "50f732df2e6c9a82f1f5ef5ab91f77d1b49d0db8f2b8056d5e907d436fa8fc5a",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "ลิง",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-25"
+    },
+    {
+      "textHash": "50f732df2e6c9a82f1f5ef5ab91f77d1b49d0db8f2b8056d5e907d436fa8fc5a",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "monkey; fine.",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-25"
+    }
+  ],
+  "word-mosquito": [
+    {
+      "textHash": "65166389812f49383634daa5e4f1d1cc4955c77e9084643ea70dbe43a273af57",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "ยุง",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-25"
+    },
+    {
+      "textHash": "65166389812f49383634daa5e4f1d1cc4955c77e9084643ea70dbe43a273af57",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "mosquito; fine.",
           "marks": "22222",
           "problem": null
         }
@@ -28674,6 +28908,32 @@
       "lines": [
         {
           "first": "เล็ก",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-25"
+    }
+  ],
+  "word-snake": [
+    {
+      "textHash": "7757ede14c9b5412e961fafee9fa03ec9846a691252af04fc7161d99e25888eb",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "งู",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-25"
+    },
+    {
+      "textHash": "7757ede14c9b5412e961fafee9fa03ec9846a691252af04fc7161d99e25888eb",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "snake; fine.",
           "marks": "22222",
           "problem": null
         }
