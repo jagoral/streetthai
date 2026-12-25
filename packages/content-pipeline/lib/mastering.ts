@@ -1,6 +1,6 @@
 import { parseLoudness } from "./parse/loudness.ts";
 import { parsePauses } from "./parse/pauses.ts";
-import type { FirstHalf, Master, MasteredClip } from "./adapters.ts";
+import type { Master, MasteredClip, SplitAtPause } from "./adapters.ts";
 import { targetLufs } from "./voicing.ts";
 
 export interface FfmpegOutput {
@@ -58,7 +58,7 @@ export function createMaster(run: RunFfmpeg): Master {
 }
 
 /** Cuts a mastered clip, which starts and ends with sound, in the middle of its longest pause. */
-export function createHalver(run: RunFfmpeg): FirstHalf {
+export function createSplitter(run: RunFfmpeg): SplitAtPause {
   return async (mp3) => {
     const { stderr } = await run(
       ["-i", "pipe:0", "-af", "silencedetect=noise=-35dB:duration=0.12", "-f", "null", "-"],
@@ -69,8 +69,12 @@ export function createHalver(run: RunFfmpeg): FirstHalf {
     );
     if (pause === undefined) return undefined;
     const middle = ((pause.start + pause.end) / 2).toFixed(3);
-    const { stdout } = await run(["-i", "pipe:0", "-af", `atrim=end=${middle}`, ...mp3Output], mp3);
-    return stdout;
+    const [before, after] = await Promise.all(
+      [`atrim=end=${middle}`, `atrim=start=${middle}`].map((cut) =>
+        run(["-i", "pipe:0", "-af", cut, ...mp3Output], mp3),
+      ),
+    );
+    return before && after && { before: before.stdout, after: after.stdout };
   };
 }
 

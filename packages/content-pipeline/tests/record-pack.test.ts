@@ -13,7 +13,7 @@ import {
 import { generatedPack, textPack } from "./builders.ts";
 import { approvedOf } from "./library-builders.ts";
 
-interface Run extends Pick<RecordingRequest, "earlierReports"> {
+interface Run extends Pick<RecordingRequest, "earlierReports" | "only"> {
   readonly pack?: StudioPack;
 }
 
@@ -52,10 +52,13 @@ function recorder(script: Script = {}) {
       const { thai, seed } = JSON.parse(new TextDecoder().decode(mp3));
       return script.hear?.(thai, seed) ?? thai;
     },
-    async firstHalf(mp3) {
+    async splitAtPause(mp3) {
       const { thai, seed } = JSON.parse(new TextDecoder().decode(mp3));
       if (thai === script.withoutPause) return undefined;
-      return new TextEncoder().encode(JSON.stringify({ thai, seed: seed + 0.5 }));
+      const [before, after] = [seed + 0.5, seed + 0.25].map((part) =>
+        new TextEncoder().encode(JSON.stringify({ thai, seed: part })),
+      );
+      return before && after && { before, after };
     },
     async save(path, content) {
       drafts.set(path, content);
@@ -64,9 +67,15 @@ function recorder(script: Script = {}) {
   return {
     drafts,
     spoken,
-    run: ({ pack = phraseOnly, earlierReports = [] }: Run = {}) =>
+    run: ({ pack = phraseOnly, earlierReports = [], only }: Run = {}) =>
       recordPack(
-        { library: approvedOf(pack), topicId: pack.id, maxAttempts: 3, earlierReports },
+        {
+          library: approvedOf(pack),
+          topicId: pack.id,
+          maxAttempts: 3,
+          earlierReports,
+          ...(only && { only }),
+        },
         adapters,
       ),
   };
@@ -145,6 +154,45 @@ describe("recordPack", () => {
     const { reports } = await run();
     const takes = reports[0]?.takes["stop-here-female"];
     expect(takes?.map(({ problems }) => problems.length)).toEqual([1, 1, 1]);
+  });
+
+  describe("a single word", () => {
+    const wordOnly = { pack: oneOfEach, only: ["politely"] };
+    const word = oneOfEach.words[0]?.lines.male.thai ?? "";
+
+    test("is said at the end of a sentence, and only the part after the pause is kept", async () => {
+      const { run, spoken, drafts } = recorder();
+      const { pack, reports } = await run(wordOnly);
+      expect(spoken).toContain(`คำว่า ... ${word} 1`);
+      expect(new TextDecoder().decode(bytesOf(drafts, "clips/politely-male.mp3"))).toContain(
+        "1.25",
+      );
+      expect(reports[0]?.takes["politely-male"]).toEqual([
+        expect.objectContaining({ thai: word, problems: [], isFromSentence: true }),
+      ]);
+      expect(pack.automatedChecksPassed).toBe(true);
+    });
+
+    test.each([
+      ["the sentence was heard with another word", { hear: () => "คำว่า อื่น" }],
+      ["there is no pause before it", { withoutPause: `คำว่า ... ${word}` }],
+      ["it has the wrong loudness", { lufs: -19 }],
+    ])("is rejected when %s", async (_why, script) => {
+      const { run, drafts } = recorder(script);
+      const { pack, reports } = await run(wordOnly);
+      const problems = reports[0]?.takes["politely-male"]?.map((take) => take.problems.length);
+      expect(problems).toEqual([1, 1, 1]);
+      expect(drafts.has("clips/politely-male.mp3")).toBe(false);
+      expect(pack.words).toEqual([]);
+    });
+  });
+
+  test("records only the items of a sample", async () => {
+    const { run, spoken } = recorder();
+    const { pack, reports } = await run({ pack: oneOfEach, only: ["politely"] });
+    expect(reports.map(({ id }) => id)).toEqual(["politely"]);
+    expect(spoken).toHaveLength(2);
+    expect(pack.phrases).toEqual([]);
   });
 
   test("keeps an item out of the pack when its clips never pass", async () => {

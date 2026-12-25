@@ -18,6 +18,8 @@ export interface RecordingRequest {
   readonly maxAttempts: number;
   /** Reports of earlier runs that are not published yet; their good clips are used again. */
   readonly earlierReports?: readonly EarlierReport[];
+  /** Records only these items, for a sample to listen to. Such a draft cannot be published. */
+  readonly only?: readonly string[];
 }
 
 /** What it took to record one item. `failure` is null when every clip passed. */
@@ -39,16 +41,17 @@ export interface RecordedPack {
  * and one failing item never loses the others.
  */
 export async function recordPack(
-  { library, topicId, maxAttempts, earlierReports = [] }: RecordingRequest,
+  { library, topicId, maxAttempts, earlierReports = [], only }: RecordingRequest,
   adapters: RecordingAdapters,
 ): Promise<RecordedPack> {
-  const pack = await reuseClips(library.packOf(topicId), library.published);
+  const pack = onlyItems(await reuseClips(library.packOf(topicId), library.published), only);
   const reports: ItemReport[] = [];
 
   async function record<Item>(
     id: string,
     item: Item,
     mapLines: (item: Item, change: ChangeLine) => Promise<Item>,
+    isWord = false,
   ): Promise<Item | undefined> {
     const takes: Record<string, readonly ClipAttempt[]> = {};
     const earlierTakes = earlierReports.find((report) => report.id === id)?.takes ?? {};
@@ -56,7 +59,7 @@ export async function recordPack(
     let failure: string | null = null;
     try {
       recorded = await mapLines(item, (line, place) =>
-        voiceLine(line, place, { adapters, maxAttempts, takes, earlierTakes }),
+        voiceLine(line, place, { adapters, maxAttempts, takes, earlierTakes, isWord }),
       );
     } catch (error) {
       failure = error instanceof Error ? error.message : String(error);
@@ -71,7 +74,7 @@ export async function recordPack(
     Promise.all(pack.phrases.map((card) => record(card.id, card, mapPhraseLines))),
     Promise.all(pack.prices.map((item) => record(item.id, item, mapPriceLines))),
     Promise.all(pack.dishes.map((dish) => record(dish.slug, dish, mapDishLines))),
-    Promise.all(pack.words.map((word) => record(word.id, word, mapWordLines))),
+    Promise.all(pack.words.map((word) => record(word.id, word, mapWordLines, true))),
   ]);
   const recorded: StudioPack = {
     ...pack,
@@ -83,4 +86,15 @@ export async function recordPack(
   };
   await adapters.save("pack.json", `${JSON.stringify(recorded, null, 2)}\n`);
   return { pack: recorded, reports };
+}
+
+function onlyItems(pack: StudioPack, only: readonly string[] | undefined): StudioPack {
+  if (only === undefined) return pack;
+  return {
+    ...pack,
+    phrases: pack.phrases.filter(({ id }) => only.includes(id)),
+    prices: pack.prices.filter(({ id }) => only.includes(id)),
+    dishes: pack.dishes.filter(({ slug }) => only.includes(slug)),
+    words: pack.words.filter(({ id }) => only.includes(id)),
+  };
 }

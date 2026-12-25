@@ -37,3 +37,9 @@ export const spokenVariants: readonly (readonly [heard: string, written: string]
   ["นึง", "หนึ่ง"],
   ["เช็ค", "เช็ก"],
 ];
+
+/**
+ * What the voice says before a single word, so that the word is spoken once and can be recognised:
+ * "the word …". No Learner hears it, because the recorder cuts it off.
+ */
+export const wordOpening = "คำว่า";
