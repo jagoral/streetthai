@@ -192,9 +192,9 @@
     "line": "ชอบ=chɔ̂ɔp:f=like มาก=mâak:f=very_much *",
     "replies": [
       {
-        "meaning": "Really?",
-        "question": true,
-        "line": "จริง=jing:m เหรอ=rə̌ə:r *"
+        "meaning": "Me too!",
+        "question": false,
+        "line": "ชอบ=chɔ̂ɔp:f เหมือนกัน=mʉ̌an:r-gan:m *"
       },
       {
         "meaning": "What do you like best?",

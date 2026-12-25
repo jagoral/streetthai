@@ -276,11 +276,12 @@ export const streetFood: MapTopic = {
           meaning: "I'm so full!",
           intent:
             "Say happily that you cannot eat any more. It also turns down more food politely.",
+          hint: "Keep the line, the Word Meanings, the tip and the other reply exactly. Only the reply that asked 'Really?' changes: the recorded voice says that word wrongly, so do not use it.",
           sentence: "statement",
           to: "friend",
           verbs: [],
           warnings: [],
-          replies: ["Really? Just a bit more!", "Was it good?"],
+          replies: ["Have a little more!", "Was it good?"],
         },
       ],
     },
