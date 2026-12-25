@@ -9,8 +9,9 @@ import { useBuildUpPage } from "../features/build-up/use-build-up-page.ts";
 import { useLearnerVoiceChoice } from "../features/learner/use-learner-voice.ts";
 import { PhraseVoicesProvider, usePhraseVoices } from "../features/phrases/phrase-voices.tsx";
 import { SavedProvider, useSavedHere } from "../features/saved/use-saved.tsx";
-import { phrasesOf } from "../features/topics/topic-words.ts";
+import { buildUpName, phrasesOf } from "../features/topics/topic-words.ts";
 import { ByWidth } from "../stage/by-width.tsx";
+import { pageTitle } from "../lib/page-title.ts";
 
 export const Route = createFileRoute("/phrases/build/$id")({
   loader: async ({ params, context: { content } }) => {
@@ -19,6 +20,7 @@ export const Route = createFileRoute("/phrases/build/$id")({
     return { buildUp };
   },
   staleTime: Number.POSITIVE_INFINITY,
+  head: ({ loaderData }) => pageTitle(loaderData && buildUpName(loaderData.buildUp.summary)),
   component: BuildUpPages,
 });
 

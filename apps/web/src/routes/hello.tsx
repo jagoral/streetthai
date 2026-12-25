@@ -5,6 +5,8 @@ import { useLearnerVoice } from "../features/learner/use-learner-voice.ts";
 import { RoomMark } from "../features/sounds/room-mark.tsx";
 import { PlaceMark } from "../features/steps/place-mark.tsx";
 import { ByWidth } from "../stage/by-width.tsx";
+import { conversationTitle } from "../features/conversation/conversation-title.ts";
+import { pageTitle } from "../lib/page-title.ts";
 
 export const Route = createFileRoute("/hello")({
   loader: async ({ context: { content } }) => {
@@ -13,6 +15,7 @@ export const Route = createFileRoute("/hello")({
     return { conversation };
   },
   staleTime: Number.POSITIVE_INFINITY,
+  head: () => pageTitle(conversationTitle),
   component: ConversationOnAnyScreen,
 });
 

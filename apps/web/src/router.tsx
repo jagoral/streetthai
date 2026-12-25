@@ -33,6 +33,7 @@ import { createListScroll } from "./lib/list-scroll.ts";
 import { createScreenChange, landScreen } from "./lib/screen-change.ts";
 import { createConnection, stayWithoutSignal } from "./lib/stay-without-signal.ts";
 import { routeTree } from "./routeTree.gen.ts";
+import { focusNewTitles } from "./lib/title-focus.ts";
 import { createStageMemory } from "./stage/stage-memory.ts";
 import type { RouterContext } from "./routes/__root.tsx";
 
@@ -99,6 +100,7 @@ export function getRouter() {
   });
   if (screenChange) router.subscribe("onRendered", landScreen);
   if (typeof window !== "undefined") {
+    focusNewTitles(router);
     stayWithoutSignal(router, createConnection());
     const isSounding = () => context.audio.clipTime() !== undefined;
     changeVersionCalmly(router.history, createSurroundings(isSounding));

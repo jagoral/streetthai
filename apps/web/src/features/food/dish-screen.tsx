@@ -64,7 +64,9 @@ export function DishScreen({ dish, audio, voice, onVoiceChange, motion }: DishSc
     >
       <div className="flex flex-1 flex-col px-6">
         <div className="flex flex-col gap-2 pt-4">
-          <h1 className="text-ui-xl font-medium">{dish.name}</h1>
+          <h1 tabIndex={-1} className="text-ui-xl font-medium outline-none">
+            {dish.name}
+          </h1>
           {sentence.clip?.source === "preview" && (
             <p className="text-ui-sm text-muted-foreground">Preview Audio</p>
           )}

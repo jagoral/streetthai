@@ -1,0 +1,56 @@
+import type { ContentCatalog } from "@streetthai/content";
+import { createSlowerStore } from "../src/audio/slower-store.ts";
+import { createAccessStore } from "../src/billing/access-store.ts";
+import { createHttpBillingApiClient } from "../src/billing/api-client.ts";
+import { createSystemClock } from "../src/billing/clock.ts";
+import { createBrowserPaddleAdapter } from "../src/billing/paddle-adapter.ts";
+import { createSessionStore } from "../src/billing/session-store.ts";
+import { createDbConnection } from "../src/db/use-street-thai-db.ts";
+import { createConversationStore } from "../src/features/conversation/conversation-store.ts";
+import { createSoundsMark } from "../src/features/sounds/sounds-mark.ts";
+import { createFirstSave } from "../src/features/saved/first-save.ts";
+import { createMissedStore } from "../src/features/answer-drill/missed-store.ts";
+import { createSavedStore } from "../src/features/saved/saved-store.ts";
+import { createEnglishFirst } from "../src/features/words/english-first.ts";
+import { createFocusReturn } from "../src/lib/focus-return.ts";
+import { createListScroll } from "../src/lib/list-scroll.ts";
+import { createStageMemory } from "../src/stage/stage-memory.ts";
+import type { RouterContext } from "../src/routes/__root.tsx";
+import { FakeAudioPlayer } from "./fake-audio-player.ts";
+import { FakeClickSounds, clickSoundsSetting } from "./fake-click-sounds.ts";
+import { placeStore } from "./home-source.ts";
+
+/** What the loaders and titles of the pages need, on a device without a network or storage. */
+export function routerContext(content: ContentCatalog): RouterContext {
+  const db = createDbConnection({ loadStorage: offline });
+  const clock = createSystemClock();
+  const billingApi = createHttpBillingApiClient({ fetch: offline, session: createSessionStore() });
+  return {
+    db,
+    registerServiceWorker: () => {},
+    content,
+    audio: new FakeAudioPlayer(),
+    clickSounds: new FakeClickSounds(),
+    clickSoundsSetting: clickSoundsSetting(),
+    englishFirst: createEnglishFirst(() => window.localStorage),
+    slower: createSlowerStore(),
+    clock,
+    billingApi,
+    paddle: createBrowserPaddleAdapter(),
+    access: createAccessStore({ connection: db, billingApi, clock }),
+    lastAccess: { read: () => undefined },
+    saved: createSavedStore({ connection: db, clock }),
+    places: placeStore(),
+    missedAnswers: createMissedStore(() => window.localStorage),
+    firstSave: createFirstSave(() => window.localStorage),
+    focusReturn: createFocusReturn(),
+    listScroll: createListScroll(),
+    stage: createStageMemory(),
+    soundsMark: createSoundsMark(() => window.localStorage),
+    conversationStore: createConversationStore(() => window.localStorage),
+  };
+}
+
+function offline(): Promise<never> {
+  return Promise.reject(new Error("this test has no network or storage"));
+}

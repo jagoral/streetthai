@@ -118,7 +118,9 @@ function MenuFrame({ note, children }: MenuFrameProps) {
   return (
     <main className="flex h-dvh flex-col overflow-y-auto bg-background px-10 pt-8 text-foreground snug:px-14 grand:px-22">
       <header className="flex shrink-0 items-baseline gap-4">
-        <h1 className="text-ui-title">Food</h1>
+        <h1 tabIndex={-1} className="text-ui-title outline-none">
+          Food
+        </h1>
         {note !== undefined && (
           <p className="text-ui-md text-muted-foreground grand:text-ui-lead-lg">{note}</p>
         )}

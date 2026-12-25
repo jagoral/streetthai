@@ -98,7 +98,9 @@ function SavedRows({
     <div className="flex flex-col gap-6 px-6 pt-4">
       <div className="flex flex-col gap-2">
         <div className="flex flex-wrap items-baseline justify-between gap-x-3">
-          <h1 className="text-ui-xl font-medium">{savedTitle}</h1>
+          <h1 tabIndex={-1} className="text-ui-xl font-medium outline-none">
+            {savedTitle}
+          </h1>
           {isPreview && <p className="text-ui-sm text-muted-foreground">Preview Audio</p>}
         </div>
         {rows.length > 0 && <p className="text-ui-sm text-muted-foreground">{savedNotice}</p>}
@@ -145,7 +147,9 @@ function SavedRows({
 function NothingSaved() {
   return (
     <div className="flex flex-col px-6 pt-4">
-      <h1 className="text-ui-xl font-medium">{savedTitle}</h1>
+      <h1 tabIndex={-1} className="text-ui-xl font-medium outline-none">
+        {savedTitle}
+      </h1>
       <div className="flex flex-col items-center gap-7 pt-[min(11.875rem,22.5dvh)] text-center">
         <EmptyBookmark />
         <div className="flex max-w-57.5 flex-col gap-1 text-ui-lead">

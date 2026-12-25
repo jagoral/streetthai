@@ -6,8 +6,10 @@ import { formatCalendarDate, remainingCalendarDays } from "../../billing/use-ent
 import { supportEmail } from "../../legal/refund.ts";
 import { afterThePass, alwaysFree, type PassLine } from "./offer-words.ts";
 import { PASS_PRICE, STATEMENT_DESCRIPTOR, type OfferCounts } from "./offer.ts";
+import { passName } from "./pass-name.ts";
 
-export const passName = "90-Day Thailand Pass";
+export { passName };
+
 export const priceTerms = ["once, tax included.", "Never renews."] as const;
 export const audioLine = "Audio is a machine voice for now.";
 

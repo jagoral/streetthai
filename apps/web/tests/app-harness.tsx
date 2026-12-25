@@ -43,6 +43,7 @@ import { Route as savedRoute } from "../src/routes/saved.tsx";
 import { Route as helpRoute } from "../src/routes/settings.help.tsx";
 import { Route as soundsRoute } from "../src/routes/sounds.tsx";
 import { Route as topicRoute } from "../src/routes/topics.$id.tsx";
+import { focusNewTitles } from "../src/lib/title-focus.ts";
 import { createStageMemory } from "../src/stage/stage-memory.ts";
 import globalCss from "../src/styles.css?inline";
 import {
@@ -184,6 +185,7 @@ export async function mountApp(path: string, setup: AppSetup = {}): Promise<Moun
     history: createMemoryHistory({ initialEntries: [...before, path] }),
     scrollRestoration: true,
   });
+  focusNewTitles(router);
   const container = document.createElement("div");
   document.body.append(container);
   const root = createRoot(container);

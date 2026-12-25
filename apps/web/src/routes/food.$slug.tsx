@@ -3,6 +3,7 @@ import { DishDesktop } from "../features/food/dish-desktop.tsx";
 import { DishScreen } from "../features/food/dish-screen.tsx";
 import { useLearnerVoiceChoice } from "../features/learner/use-learner-voice.ts";
 import { ByWidth } from "../stage/by-width.tsx";
+import { pageTitle } from "../lib/page-title.ts";
 
 export const Route = createFileRoute("/food/$slug")({
   loader: async ({ params, context }) => {
@@ -10,6 +11,7 @@ export const Route = createFileRoute("/food/$slug")({
     if (dish === undefined) throw notFound();
     return { dish, dishes: await context.content.listDishes() };
   },
+  head: ({ loaderData }) => pageTitle(loaderData?.dish.name),
   component: DishPage,
 });
 

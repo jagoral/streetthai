@@ -16,6 +16,7 @@ import { TopicScreen } from "../features/topics/topic-screen.tsx";
 import { phrasesOf } from "../features/topics/topic-words.ts";
 import { TopicsDesktop } from "../features/topics/topics-desktop.tsx";
 import { ByWidth } from "../stage/by-width.tsx";
+import { pageTitle } from "../lib/page-title.ts";
 
 export const Route = createFileRoute("/topics/$id")({
   loader: async ({ params, context }) => {
@@ -23,6 +24,8 @@ export const Route = createFileRoute("/topics/$id")({
     if (topic === undefined) throw notFound();
     return { cards: (await loadTopicCards(context, topic)).map(packCard) };
   },
+  head: ({ params, match }) =>
+    pageTitle(match.context.content.topics.find(({ id }) => id === params.id)?.title),
   component: TopicPage,
 });
 

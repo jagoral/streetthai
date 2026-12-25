@@ -47,7 +47,9 @@ function Account({ connection, billingApi, clock }: AccountScreenProps) {
         </button>
       }
     >
-      <h1 className="pt-4 text-ui-xl">{session.email}</h1>
+      <h1 tabIndex={-1} className="pt-4 text-ui-xl outline-none">
+        {session.email}
+      </h1>
       <p className="pt-1.5 text-muted-foreground">Signed in with email</p>
       <p className="pt-6">Your pass is saved to your account, so it works on any phone.</p>
       <h2 className="pt-13 pb-1 text-ui-sm font-medium text-muted-foreground">Your rights</h2>

@@ -9,12 +9,14 @@ import {
 } from "../features/price-drill/prices-search.ts";
 import { phrasesOf } from "../features/topics/topic-words.ts";
 import { wordsOf } from "../features/words/set-words.ts";
-import { useTitleFocusAfter } from "../lib/title-focus.ts";
 import { ByWidth } from "../stage/by-width.tsx";
+import { pricesTitle } from "../features/price-drill/prices-words.ts";
+import { pageTitle } from "../lib/page-title.ts";
 
 export const Route = createFileRoute("/prices")({
   validateSearch: readPricesSearch,
   loader: ({ context }) => context.content.listPrices(),
+  head: () => pageTitle(pricesTitle),
   component: PriceDrillPage,
 });
 
@@ -22,7 +24,6 @@ function PriceDrillPage() {
   const prices = Route.useLoaderData();
   const { audio, listScroll, stage } = Route.useRouteContext();
   const opened = useOpenedIn();
-  useTitleFocusAfter();
   const link = pricesBack(opened);
   const list = listOf(opened);
   const onPhone: PricesExit = { link, onLeave: () => listScroll.returnTo(list) };

@@ -17,6 +17,7 @@ import { topicsList } from "../../features/topics/topic-words.ts";
 import { TopicsDesktop } from "../../features/topics/topics-desktop.tsx";
 import { TopicsTab } from "../../features/topics/topics-tab.tsx";
 import { ByWidth } from "../../stage/by-width.tsx";
+import { pageTitle } from "../../lib/page-title.ts";
 
 export const Route = createFileRoute("/_tabs/phrases")({
   loader: ({ context: { content } }) =>
@@ -24,6 +25,7 @@ export const Route = createFileRoute("/_tabs/phrases")({
       content,
       content.topics.slice(0, 1).map(({ bestKnown }) => bestKnown.id),
     ),
+  head: () => pageTitle("Phrases"),
   component: PhrasesPage,
 });
 

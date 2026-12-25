@@ -4,16 +4,18 @@ import { useAccess } from "../billing/access-store.ts";
 import { useListAccess } from "../billing/last-access.ts";
 import type { RowCard } from "../features/phrases/phrase-row.tsx";
 import { WordSetOnDesktop } from "../features/words/word-set-on-desktop.tsx";
-import { wordsList } from "../features/words/set-words.ts";
+import { wordsList, wordsTitle } from "../features/words/set-words.ts";
 import { useFoundWordsSource } from "../features/words/use-found-words-source.ts";
 import { wordSections } from "../features/words/word-sections.ts";
 import { WordsScreen } from "../features/words/words-screen.tsx";
 import { ByWidth } from "../stage/by-width.tsx";
+import { pageTitle } from "../lib/page-title.ts";
 
 export const Route = createFileRoute("/phrases/words/")({
   loader: ({ context: { content } }) => {
     if (content.wordSets.length === 0) throw redirect({ to: "/phrases", replace: true });
   },
+  head: () => pageTitle(wordsTitle),
   component: WordsPage,
 });
 
