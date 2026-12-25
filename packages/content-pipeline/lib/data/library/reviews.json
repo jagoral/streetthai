@@ -9991,6 +9991,27 @@
       "date": "2026-12-25"
     }
   ],
+  "mango-smoothie": [
+    {
+      "textHash": "a805263a36822f9e80499fa8369afab4f02cbc681ad6a9ec0c9a186cc263a705",
+      "backTranslation": {
+        "line": "One mango smoothie, please. (mango blended with ice; literally \"mango blended, one glass\"; an order; polite, male speaker)",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
   "mango-sticky-rice": [
     {
       "textHash": "b41278302b7036d247d5e56b36de78a9f80d4384ae18bd557a12380bc0dc39b0",

@@ -12599,6 +12599,12 @@
           "id": "thai-iced-tea",
           "name": "Thai iced tea",
           "description": "Iced milk tea, sweet and orange in colour"
+        },
+        {
+          "kind": "dish",
+          "id": "mango-smoothie",
+          "name": "Mango smoothie",
+          "description": "Cold, sweet drink of ripe mango blended with ice"
         }
       ],
       "buildUps": []
