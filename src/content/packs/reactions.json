@@ -2,7 +2,7 @@
   "id": "reactions",
   "automatedChecksPassed": true,
   "spotCheck": null,
-  "isWhole": false,
+  "isWhole": true,
   "topic": {
     "title": "Everyday reactions",
     "access": "pass",
@@ -17,7 +17,15 @@
       {
         "id": "nats-news",
         "title": "Nat's news",
-        "phrases": ["oh-no", "what-a-pity", "no-worries", "you-can-do-it", "congratulations"]
+        "phrases": [
+          "oh-no",
+          "what-a-pity",
+          "sorry-for-your-loss",
+          "no-worries",
+          "didnt-mean-to",
+          "you-can-do-it",
+          "congratulations"
+        ]
       },
       {
         "id": "making-up-your-minds",
@@ -573,6 +581,98 @@
       "replyVariants": []
     },
     {
+      "id": "sorry-for-your-loss",
+      "status": "generated",
+      "meaning": "I'm so sorry for your loss.",
+      "tip": "Say it quietly, and do not smile. At a funeral, put your palms together (a wai) as you say it.",
+      "lines": {
+        "male": {
+          "thai": "เสียใจด้วยนะครับ",
+          "particle": "kráp",
+          "syllables": [
+            {
+              "soundSpelling": "sǐa",
+              "tone": "rising",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "jai",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "dûai",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "ná",
+              "tone": "high",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kráp",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["feel sad", "with you", "softens"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/reactions/sorry-for-your-loss-male-1ff3ce423a46.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.24, 0.6, 0.92, 1.14, 1.3],
+              "ends": [0.6, 0.9, 1.14, 1.3, 1.6],
+              "length": 1.78
+            }
+          }
+        },
+        "female": {
+          "thai": "เสียใจด้วยนะคะ",
+          "particle": "ká",
+          "syllables": [
+            {
+              "soundSpelling": "sǐa",
+              "tone": "rising",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "jai",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "dûai",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "ná",
+              "tone": "high",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "ká",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["feel sad", "with you", "softens"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/reactions/sorry-for-your-loss-female-d5131db03c55.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.22, 0.54, 0.86, 1.08, 1.24],
+              "ends": [0.54, 0.84, 1.08, 1.24, 1.56],
+              "length": 1.85
+            }
+          }
+        }
+      },
+      "cue": "A friend tells you that their grandmother has died.",
+      "replyVariants": []
+    },
+    {
       "id": "no-worries",
       "status": "generated",
       "meaning": "No worries!",
@@ -653,6 +753,238 @@
       },
       "cue": "Nat spills a little coffee and says sorry.",
       "replyVariants": []
+    },
+    {
+      "id": "didnt-mean-to",
+      "status": "generated",
+      "meaning": "I didn't mean to.",
+      "tip": "First say kɔ̌ɔ-tôot, sorry, with the polite word. Then say this, for a small accident such as a spilled drink.",
+      "lines": {
+        "male": {
+          "thai": "ไม่ได้ตั้งใจครับ",
+          "particle": "kráp",
+          "syllables": [
+            {
+              "soundSpelling": "mâi",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "dâai",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "dtâng",
+              "tone": "falling",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "jai",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kráp",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["not", "did", "on purpose"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/reactions/didnt-mean-to-male-e65f517d3d8c.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.32, 0.54, 0.82, 1.12, 1.5],
+              "ends": [0.54, 0.8, 1.12, 1.5, 1.84],
+              "length": 2.09
+            }
+          }
+        },
+        "female": {
+          "thai": "ไม่ได้ตั้งใจค่ะ",
+          "particle": "kâ",
+          "syllables": [
+            {
+              "soundSpelling": "mâi",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "dâai",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "dtâng",
+              "tone": "falling",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "jai",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kâ",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["not", "did", "on purpose"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/reactions/didnt-mean-to-female-e626b01b5f8b.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.16, 0.38, 0.62, 0.92, 1.36],
+              "ends": [0.38, 0.62, 0.92, 1.36, 1.66],
+              "length": 1.91
+            }
+          }
+        }
+      },
+      "replyVariants": [
+        {
+          "meaning": "Never mind.",
+          "lines": {
+            "male": {
+              "thai": "ไม่เป็นไรครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "mâi",
+                  "tone": "falling",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "bpen",
+                  "tone": "mid",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "rai",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/greetings/sorry-reply-1-male-67e89d0554d0.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.32, 0.52, 0.76, 1.08],
+                  "ends": [0.52, 0.74, 1.08, 1.42],
+                  "length": 1.65
+                }
+              }
+            },
+            "female": {
+              "thai": "ไม่เป็นไรค่ะ",
+              "particle": "kâ",
+              "syllables": [
+                {
+                  "soundSpelling": "mâi",
+                  "tone": "falling",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "bpen",
+                  "tone": "mid",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "rai",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kâ",
+                  "tone": "falling",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/greetings/sorry-reply-1-female-483a18814007.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.24, 0.44, 0.68, 1.06],
+                  "ends": [0.44, 0.68, 1.06, 1.38],
+                  "length": 1.65
+                }
+              }
+            }
+          }
+        },
+        {
+          "meaning": "It's a small thing.",
+          "lines": {
+            "male": {
+              "thai": "เรื่องเล็กครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "rʉ̂ang",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "lék",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/reactions/didnt-mean-to-reply-2-male-700ae7f40938.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.2, 0.58, 0.96],
+                  "ends": [0.56, 0.96, 1.3],
+                  "length": 1.54
+                }
+              }
+            },
+            "female": {
+              "thai": "เรื่องเล็กค่ะ",
+              "particle": "kâ",
+              "syllables": [
+                {
+                  "soundSpelling": "rʉ̂ang",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "lék",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kâ",
+                  "tone": "falling",
+                  "joinsNext": false
+                }
+              ],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/reactions/didnt-mean-to-reply-2-female-2e8a21810370.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.14, 0.58, 1.04],
+                  "ends": [0.56, 1.04, 1.36],
+                  "length": 1.57
+                }
+              }
+            }
+          }
+        }
+      ]
     },
     {
       "id": "you-can-do-it",

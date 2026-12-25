@@ -965,7 +965,7 @@
     "id": "reactions",
     "automatedChecksPassed": true,
     "spotCheck": null,
-    "isWhole": false,
+    "isWhole": true,
     "topic": {
       "title": "Everyday reactions",
       "access": "pass",
@@ -980,7 +980,15 @@
         {
           "id": "nats-news",
           "title": "Nat's news",
-          "phrases": ["oh-no", "what-a-pity", "no-worries", "you-can-do-it", "congratulations"]
+          "phrases": [
+            "oh-no",
+            "what-a-pity",
+            "sorry-for-your-loss",
+            "no-worries",
+            "didnt-mean-to",
+            "you-can-do-it",
+            "congratulations"
+          ]
         },
         {
           "id": "making-up-your-minds",
@@ -1108,6 +1116,17 @@
         "cue": "Your favourite noodle shop has closed for good."
       },
       {
+        "id": "sorry-for-your-loss",
+        "status": "generated",
+        "meaning": "I'm so sorry for your loss.",
+        "tones": {
+          "male": "rising",
+          "female": "rising"
+        },
+        "replies": 0,
+        "cue": "A friend tells you that their grandmother has died."
+      },
+      {
         "id": "no-worries",
         "status": "generated",
         "meaning": "No worries!",
@@ -1117,6 +1136,16 @@
         },
         "replies": 0,
         "cue": "Nat spills a little coffee and says sorry."
+      },
+      {
+        "id": "didnt-mean-to",
+        "status": "generated",
+        "meaning": "I didn't mean to.",
+        "tones": {
+          "male": "falling",
+          "female": "falling"
+        },
+        "replies": 2
       },
       {
         "id": "you-can-do-it",
