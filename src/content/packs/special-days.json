@@ -159,6 +159,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["thank you", "very much", "really"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/greetings/thank-you-so-much-male-edd0308a0512.mp3",
                 "source": "preview",
@@ -199,6 +200,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["thank you", "very much", "really"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/greetings/thank-you-so-much-female-40fa4e56cad0.mp3",
                 "source": "preview",
@@ -239,6 +241,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["remember", "can", "too"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/special-days/happy-birthday-reply-2-male-182a9729c9ab.mp3",
                 "source": "preview",
@@ -274,6 +277,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["remember", "can", "too"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/special-days/happy-birthday-reply-2-female-d3ee39e231ed.mp3",
                 "source": "preview",
@@ -436,6 +440,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["hello", "year", "new", "likewise"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/special-days/happy-new-year-reply-1-male-11f91e9bd7f3.mp3",
                 "source": "preview",
@@ -491,6 +496,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["hello", "year", "new", "likewise"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/special-days/happy-new-year-reply-1-female-4524542a84e1.mp3",
                 "source": "preview",
@@ -536,6 +542,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["go", "sightsee", "where", "or not?"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/special-days/happy-new-year-reply-2-male-a13698fda329.mp3",
                 "source": "preview",
@@ -576,6 +583,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["go", "sightsee", "where", "or not?"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/special-days/happy-new-year-reply-2-female-c44bc4c3fcc4.mp3",
                 "source": "preview",
@@ -728,6 +736,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["happy", "day", "Songkran"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/special-days/happy-songkran-reply-1-male-19cbdff77874.mp3",
                 "source": "preview",
@@ -773,6 +782,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["happy", "day", "Songkran"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/special-days/happy-songkran-reply-1-female-9f84d5a17389.mp3",
                 "source": "preview",
@@ -823,6 +833,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["go", "sightsee", "together", "okay?"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/special-days/happy-songkran-reply-2-male-3c505996b7cd.mp3",
                 "source": "preview",
@@ -868,6 +879,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["go", "sightsee", "together", "okay?"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/special-days/happy-songkran-reply-2-female-68e67fe31d29.mp3",
                 "source": "preview",
@@ -995,6 +1007,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["can", "go", "can", "go ahead"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/special-days/dont-splash-me-reply-1-male-67699ccede5d.mp3",
                 "source": "preview",
@@ -1035,6 +1048,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["can", "go", "can", "go ahead"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/special-days/dont-splash-me-reply-1-female-0ad800011547.mp3",
                 "source": "preview",
@@ -1075,6 +1089,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["just a little", "only"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/special-days/dont-splash-me-reply-2-male-2a98206c0705.mp3",
                 "source": "preview",
@@ -1110,6 +1125,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["just a little", "only"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/special-days/dont-splash-me-reply-2-female-d9bf57142414.mp3",
                 "source": "preview",
@@ -1227,6 +1243,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["thank you"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/greetings/thank-you-male-be670d876822.mp3",
                 "source": "preview",
@@ -1257,6 +1274,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["thank you"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/greetings/thank-you-female-48b868ba198f.mp3",
                 "source": "preview",
@@ -1302,6 +1320,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["nervous", "a little"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/special-days/good-luck-reply-2-male-52d667a75f78.mp3",
                 "source": "preview",
@@ -1342,6 +1361,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["nervous", "a little"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/special-days/good-luck-reply-2-female-693477a6af14.mp3",
                 "source": "preview",
@@ -1469,6 +1489,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["thank you"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/greetings/thank-you-male-be670d876822.mp3",
                 "source": "preview",
@@ -1499,6 +1520,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["thank you"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/greetings/thank-you-female-48b868ba198f.mp3",
                 "source": "preview",
@@ -1539,6 +1561,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["good", "up", "already"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/special-days/get-well-soon-reply-2-male-0c7596e3fb3c.mp3",
                 "source": "preview",
@@ -1574,6 +1597,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["good", "up", "already"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/special-days/get-well-soon-reply-2-female-27ef37c31bd6.mp3",
                 "source": "preview",
@@ -1716,6 +1740,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["month", "May"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/special-days/when-is-your-birthday-reply-1-male-2b4bb106a514.mp3",
                 "source": "preview",
@@ -1761,6 +1786,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["month", "May"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/special-days/when-is-your-birthday-reply-1-female-826614db395f.mp3",
                 "source": "preview",
@@ -1801,6 +1827,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["tomorrow", "really"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/special-days/when-is-your-birthday-reply-2-male-6b2ebb7003e6.mp3",
                 "source": "preview",
@@ -1836,6 +1863,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["tomorrow", "really"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/special-days/when-is-your-birthday-reply-2-female-e2e5c2c55412.mp3",
                 "source": "preview",
@@ -1998,6 +2026,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["also", "really"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/special-days/my-birthday-in-may-reply-1-male-0105ccfa30e6.mp3",
                 "source": "preview",
@@ -2033,6 +2062,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["also", "really"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/special-days/my-birthday-in-may-reply-1-female-da475e70ef71.mp3",
                 "source": "preview",
@@ -2078,6 +2108,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["month", "next", "already", "okay?"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/special-days/my-birthday-in-may-reply-2-male-98a29789d4db.mp3",
                 "source": "preview",
@@ -2118,6 +2149,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["month", "next", "already", "okay?"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/special-days/my-birthday-in-may-reply-2-female-7b64ded10c37.mp3",
                 "source": "preview",
@@ -2255,6 +2287,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["for", "me", "is it", "thank you", "softens"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/special-days/this-is-a-present-reply-1-male-2a461325f45a.mp3",
                 "source": "preview",
@@ -2305,6 +2338,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["for", "me", "is it", "thank you", "softens"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/special-days/this-is-a-present-reply-1-female-fd9975418d37.mp3",
                 "source": "preview",
@@ -2350,6 +2384,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["open", "see", "can", "or not?"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/special-days/this-is-a-present-reply-2-male-eaec76c3d35f.mp3",
                 "source": "preview",
@@ -2390,6 +2425,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["open", "see", "can", "or not?"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/special-days/this-is-a-present-reply-2-female-f2d4a28e1199.mp3",
                 "source": "preview",
@@ -2532,6 +2568,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["like", "very much", "really"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/special-days/hope-you-like-it-reply-1-male-049d80107720.mp3",
                 "source": "preview",
@@ -2567,6 +2604,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["like", "very much", "really"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/special-days/hope-you-like-it-reply-1-female-233a0e368362.mp3",
                 "source": "preview",
@@ -2602,6 +2640,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["beautiful", "so"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/reactions/so-beautiful-male-3361f99c8250.mp3",
                 "source": "preview",
@@ -2632,6 +2671,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["beautiful", "so"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/reactions/so-beautiful-female-eed7bf9c0c4c.mp3",
                 "source": "preview",
@@ -2769,6 +2809,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["can", "go ahead", "move in", "come", "near", "near"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/special-days/photo-together-reply-1-male-3b866c127192.mp3",
                 "source": "preview",
@@ -2819,6 +2860,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["can", "go ahead", "move in", "come", "near", "near"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/special-days/photo-together-reply-1-female-6c8ebbca6723.mp3",
                 "source": "preview",
@@ -2859,6 +2901,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["another", "photo", "one"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/special-days/photo-together-reply-2-male-336a1d9c55bf.mp3",
                 "source": "preview",
@@ -2894,6 +2937,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["another", "photo", "one"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/special-days/photo-together-reply-2-female-fe6659f983c1.mp3",
                 "source": "preview",

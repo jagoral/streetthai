@@ -139,6 +139,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["be", "what"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/health/dont-feel-well-reply-1-male-1a0ce66815e6.mp3",
                 "source": "preview",
@@ -174,6 +175,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["be", "what"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/health/dont-feel-well-reply-1-female-617e27deb68f.mp3",
                 "source": "preview",
@@ -214,6 +216,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["have", "fever", "or not?"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/health/dont-feel-well-reply-2-male-227ac6791ae8.mp3",
                 "source": "preview",
@@ -249,6 +252,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["have", "fever", "or not?"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/health/dont-feel-well-reply-2-female-6fa69b0f64bd.mp3",
                 "source": "preview",
@@ -366,6 +370,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["starting from", "when"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/health/headache-reply-1-male-2012438f4bce.mp3",
                 "source": "preview",
@@ -406,6 +411,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["starting from", "when"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/health/headache-reply-1-female-0cfe288cd9ba.mp3",
                 "source": "preview",
@@ -451,6 +457,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["drink", "water", "enough", "or not?"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/health/headache-reply-2-male-ec8141bac7cd.mp3",
                 "source": "preview",
@@ -491,6 +498,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["drink", "water", "enough", "or not?"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/health/headache-reply-2-female-0fddf2edbe89.mp3",
                 "source": "preview",
@@ -608,6 +616,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["eat", "what", "before now"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/greetings/eaten-already-reply-1-male-53988601d125.mp3",
                 "source": "preview",
@@ -648,6 +657,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["eat", "what", "before now"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/greetings/eaten-already-reply-1-female-0ffad5e525b5.mp3",
                 "source": "preview",
@@ -688,6 +698,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["diarrhoea", "or not?"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/health/stomach-hurts-reply-2-male-c2791e698a9e.mp3",
                 "source": "preview",
@@ -723,6 +734,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["diarrhoea", "or not?"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/health/stomach-hurts-reply-2-female-ca5f276a80e2.mp3",
                 "source": "preview",
@@ -840,6 +852,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["ask to", "measure", "fever", "a little"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/health/have-a-fever-reply-1-male-0b5e8764fb2d.mp3",
                 "source": "preview",
@@ -880,6 +893,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["ask to", "measure", "fever", "a little"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/health/have-a-fever-reply-1-female-7ce865a6c51c.mp3",
                 "source": "preview",
@@ -930,6 +944,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["be", "until now", "how many", "day", "already"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/health/have-a-fever-reply-2-male-8e79fe6e8449.mp3",
                 "source": "preview",
@@ -975,6 +990,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["be", "until now", "how many", "day", "already"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/health/have-a-fever-reply-2-female-6c7b85cd9414.mp3",
                 "source": "preview",
@@ -1097,6 +1113,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["hurts", "very much", "or not?"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/health/it-hurts-here-reply-1-male-be732668a066.mp3",
                 "source": "preview",
@@ -1132,6 +1149,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["hurts", "very much", "or not?"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/health/it-hurts-here-reply-1-female-3c228431f3fc.mp3",
                 "source": "preview",
@@ -1172,6 +1190,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["fell over", "before now", "is it"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/health/it-hurts-here-reply-2-male-f3a87c0bc5d6.mp3",
                 "source": "preview",
@@ -1207,6 +1226,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["fell over", "before now", "is it"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/health/it-hurts-here-reply-2-female-0828a929019b.mp3",
                 "source": "preview",
@@ -1369,6 +1389,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["have", "eat", "item", "this", "okay?"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/health/medicine-for-this-reply-1-male-2f0bdf17b4b0.mp3",
                 "source": "preview",
@@ -1414,6 +1435,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["have", "eat", "item", "this", "okay?"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/health/medicine-for-this-reply-1-female-206c2decfa0f.mp3",
                 "source": "preview",
@@ -1464,6 +1486,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["should", "go", "see", "doctor", "okay?"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/health/medicine-for-this-reply-2-male-5fd176fe2ea7.mp3",
                 "source": "preview",
@@ -1509,6 +1532,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["should", "go", "see", "doctor", "okay?"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/health/medicine-for-this-reply-2-female-11ede43f8434.mp3",
                 "source": "preview",
@@ -1651,6 +1675,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["three", "times", "after", "food"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/health/how-many-times-a-day-reply-1-male-92378cb950a2.mp3",
                 "source": "preview",
@@ -1696,6 +1721,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["three", "times", "after", "food"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/health/how-many-times-a-day-reply-1-female-5cdf835b78a6.mp3",
                 "source": "preview",
@@ -1741,6 +1767,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["time", "single", "before", "sleep"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/health/how-many-times-a-day-reply-2-male-5e49ecb04258.mp3",
                 "source": "preview",
@@ -1781,6 +1808,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["time", "single", "before", "sleep"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/health/how-many-times-a-day-reply-2-female-4d5995fb0db7.mp3",
                 "source": "preview",
@@ -1913,6 +1941,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["most recently", "see", "where"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/health/lost-my-phone-reply-1-male-8364e38361d7.mp3",
                 "source": "preview",
@@ -1958,6 +1987,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["most recently", "see", "where"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/health/lost-my-phone-reply-1-female-627bcb75b1e5.mp3",
                 "source": "preview",
@@ -1998,6 +2028,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["in a moment", "help", "look for"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/health/lost-my-phone-reply-2-male-852e44c35b74.mp3",
                 "source": "preview",
@@ -2033,6 +2064,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["in a moment", "help", "look for"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/health/lost-my-phone-reply-2-female-2f5a626c6b86.mp3",
                 "source": "preview",
@@ -2170,6 +2202,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["OK", "OK", "sorry"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/health/leave-me-alone-reply-1-male-c2dc97920045.mp3",
                 "source": "preview",
@@ -2220,6 +2253,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["OK", "OK", "sorry"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/health/leave-me-alone-reply-1-female-704abd7b26a9.mp3",
                 "source": "preview",
@@ -2270,6 +2304,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["there is", "anything", "or", "not"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/health/leave-me-alone-reply-2-male-50a7ee3e34db.mp3",
                 "source": "preview",
@@ -2315,6 +2350,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["there is", "anything", "or", "not"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/health/leave-me-alone-reply-2-female-3bf5423356a4.mp3",
                 "source": "preview",
@@ -2427,6 +2463,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["hurts", "where"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/health/fell-off-scooter-reply-1-male-e868c7f73588.mp3",
                 "source": "preview",
@@ -2462,6 +2499,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["hurts", "where"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/health/fell-off-scooter-reply-1-female-7490beb6fd38.mp3",
                 "source": "preview",
@@ -2507,6 +2545,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["head", "hit", "or not?"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/health/fell-off-scooter-reply-2-male-d31ee3922991.mp3",
                 "source": "preview",
@@ -2547,6 +2586,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["head", "hit", "or not?"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/health/fell-off-scooter-reply-2-female-699e492660d2.mp3",
                 "source": "preview",
@@ -2781,6 +2821,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["in the middle of", "phone", "right now"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/health/call-the-police-reply-2-male-73044503a066.mp3",
                 "source": "preview",
@@ -2821,6 +2862,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["in the middle of", "phone", "right now"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/health/call-the-police-reply-2-female-ce1e9c33ad17.mp3",
                 "source": "preview",
