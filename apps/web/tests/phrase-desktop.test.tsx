@@ -66,7 +66,7 @@ test("a click opens a phrase, plays it, adds a step to Back and keeps the focus 
   expect(audio.started).toHaveLength(1);
 });
 
-test("Enter on the open row goes on as Down does, and plays the last phrase", async () => {
+test("Enter on the open row goes on as Down does, in silence, and stays on the last phrase", async () => {
   const { audio, router } = mount("how-much");
   await expect.element(row("How much is this?, open")).toBeVisible();
   const names = rowsOfTopic().map(({ title }) => title);
@@ -76,12 +76,10 @@ test("Enter on the open row goes on as Down does, and plays the last phrase", as
     await expect.element(row(`${name}, open`)).toHaveFocus();
     await expect.element(row(`${name}, open`)).toBeInViewport();
   }
+  await userEvent.keyboard("{Enter}");
+  await expect.element(row(`${names.at(-1)}, open`)).toHaveFocus();
   expect(audio.started).toEqual([]);
   expect(router.history.length).toBe(1);
-
-  await userEvent.keyboard("{Enter}");
-  expect(audio.started).toHaveLength(1);
-  await expect.element(row(`${names.at(-1)}, open`)).toHaveFocus();
 });
 
 test("Enter held down goes on once, also onto the last phrase", async () => {

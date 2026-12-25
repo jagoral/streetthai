@@ -124,7 +124,7 @@ test("Saved opens the last saved phrase, goes through locked rows, and Escape re
   await expect.element(row("Saved, 3 phrases")).toHaveFocus();
 });
 
-test("Enter on the open row goes on through Saved, also past a locked phrase, and plays the last one", async () => {
+test("Enter on the open row goes on through Saved, also past a locked phrase, and stays on the last one", async () => {
   const { audio } = await mountApp("/phrases/not-spicy?list=saved", {
     saved: ["how-much", "less-spicy", "not-spicy"],
   });
@@ -139,9 +139,9 @@ test("Enter on the open row goes on through Saved, also past a locked phrase, an
     await expect.poll(openAt).toBe(next);
     await expect.poll(() => document.activeElement?.ariaLabel).toBe(labels()[next]);
   }
-  expect(audio.started).toEqual([]);
   await userEvent.keyboard("{Enter}");
-  await expect.poll(() => audio.started).toHaveLength(1);
+  expect(openAt()).toBe(count - 1);
+  expect(audio.started).toEqual([]);
 });
 
 test("an open phrase that is not saved marks no row: the first takes the focus, and Down opens it", async () => {

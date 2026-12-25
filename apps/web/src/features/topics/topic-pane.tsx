@@ -51,7 +51,7 @@ export interface TopicPaneProps {
  * The phrases of one Topic beside the open one, under the names of their Scenes. A Build-up stands over the
  * Scene that it ends in. A click opens a phrase
  * and plays it. Up and Down open the next one silently and stay in the Topic. Enter on the row of the open
- * phrase goes on as Down does, and plays the last one. Escape and the arrow go
+ * phrase goes on as Down does. Escape and the arrow go
  * back to the Topic, or to the Word Set or the simple phrase that opened the phrase. In the Topic the focus
  * is on what opened the phrase, or on the row of the phrase that the Learner has moved on to.
  */
@@ -101,22 +101,20 @@ export function TopicPane({
   useEffect(() => {
     if (leadsToTopic && openId !== undefined) focusReturn.follow(phrasesOf(topic.id), openId);
   }, [focusReturn, leadsToTopic, openId, topic.id]);
-  const at = rows.findIndex(({ key }) => key === openId);
   const step = useRowSteps(
     rows,
-    at,
+    rows.findIndex(({ key }) => key === openId),
     ({ link }) => void navigate({ ...link, replace: true, resetScroll: false }),
   );
   useEffect(() => {
     memory.lastOpen.set(topicsList, topic.id);
   }, [memory, topic.id]);
   const isPhrase = topic.scenes.some(({ phrases }) => phrases.some(({ id }) => id === openId));
-  const goOn = at === rows.length - 1 ? () => onReplay?.() : () => step(1);
   useStageKeys(
     {
       ArrowDown: () => step(1),
       ArrowUp: () => step(-1),
-      Enter: isPhrase ? goOn : undefined,
+      Enter: isPhrase ? () => step(1) : undefined,
       Escape: () => {
         goBack();
         void navigate(back);
