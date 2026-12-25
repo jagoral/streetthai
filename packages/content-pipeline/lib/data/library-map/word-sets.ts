@@ -5,7 +5,7 @@ export const wordSets: readonly MapWordSet[] = [
     id: "numbers",
     title: "Numbers",
     endsOnPhraseId: "table-for-two",
-    note: "Bigger numbers are built from these: 52 is “five ten two”, but 20 has its own word.",
+    note: "52 is “five ten two”. In 20, two becomes yîi. One at the end becomes èt, as in 11, 21 and 31.",
     words: [
       { id: "word-zero", meaning: "zero" },
       { id: "word-one", meaning: "one" },
@@ -29,7 +29,7 @@ export const wordSets: readonly MapWordSet[] = [
     id: "building-numbers",
     title: "Building numbers",
     endsOnPhraseId: "how-much",
-    note: "35 is “three ten five”. The one at the end of 11 and 21 has a word of its own.",
+    note: "120 and 1,200 often start without “one”. In prices “ten” can go too: rɔ́ɔi yîi is 120.",
     words: [
       { id: "word-thirty-five", meaning: "thirty-five" },
       { id: "word-forty-five", meaning: "forty-five" },
