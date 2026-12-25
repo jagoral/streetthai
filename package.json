@@ -59,7 +59,8 @@
   },
   "type": "module",
   "scripts": {
-    "check": "turbo run typecheck lint fmt:check test:bun test:node test:browser",
+    "check": "bun run check:no-browser test:browser",
+    "check:no-browser": "turbo run typecheck lint fmt:check test:bun test:node",
     "build": "turbo run build",
     "start": "bun apps/web/scripts/start.ts",
     "fmt": "turbo run fmt && bun fmt --no-script . '!apps/**' '!packages/**' '!tests/**'",

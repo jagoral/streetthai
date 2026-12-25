@@ -38,6 +38,7 @@ A test becomes `*.node.test.ts` only when Bun cannot run it. One does today: `to
 
 - **One browser worker per CPU:** the `browser` project sets `maxWorkers: "100%"` over Vitest's default of one worker fewer, because browser tests spend much of their time waiting. Vitest rejects a run that mixes projects with different worker counts in one group, so `browser` also has its own `sequence.groupOrder`.
 - **A suite's total is the number its runner reports:** `bun test`'s own total and Vitest's `Duration`. `tools/bun/suite-budget.ts` and `tools/vitest/suite-budget-reporter.ts` fail a run whose total is over the budget in `AGENTS.md`.
+- **CI splits the browser suite over two machines:** the same suite takes 37 to 67 seconds depending on the processor GitHub hands out, so on one machine a healthy PR can fail its budget by chance. Each half has a budget of 40 seconds. The required check `bun run check` passes only when both halves and all other checks pass.
 
 ## What stays on Node
 

@@ -20,11 +20,30 @@ test("the suite budgets of AGENTS.md are wired into the commands that bun run ch
   const reporters = [config.test?.reporters].flat();
   const budgets = reporters.filter((reporter) => reporter instanceof SuiteBudgetReporter);
   expect(budgets.map(({ budgetMs }) => budgetMs)).toEqual([60_000]);
+  expect(budgets.map(({ shardBudgetMs }) => shardBudgetMs)).toEqual([40_000]);
 });
 
 test("the build, bun test and the browser suite run one after another, so none slows another down", () => {
   expect(turbo.tasks["//#test:bun"].dependsOn).toEqual(["@streetthai/web#build"]);
   expect(turbo.tasks["//#test:browser"].dependsOn).toEqual(["//#test:bun"]);
+});
+
+test("CI runs every part of bun run check, and its required check fails unless all of them pass", () => {
+  const ci = readFileSync(join(repoRoot, ".github/workflows/ci.yml"), "utf8");
+  expect(ci).toContain("      - run: bun run check:no-browser\n");
+  expect(ci).toContain("        part: [1, 2]\n");
+  expect(ci).toContain("      - run: bun run test:browser --shard=${{ matrix.part }}/2\n");
+  expect(ci).toContain(
+    [
+      "    name: bun run check",
+      "    needs: [static, browser]",
+      "    if: always()",
+      "    runs-on: ubuntu-latest",
+      "    timeout-minutes: 2",
+      "    steps:",
+      "      - run: test '${{ needs.static.result }} ${{ needs.browser.result }}' = 'success success'",
+    ].join("\n"),
+  );
 });
 
 test("OXLint bans focused, skipped and todo tests and fixed Playwright timeouts", () => {
