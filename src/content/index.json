@@ -4512,6 +4512,252 @@
     ]
   },
   {
+    "id": "visiting",
+    "automatedChecksPassed": true,
+    "spotCheck": null,
+    "isWhole": true,
+    "topic": {
+      "title": "Visiting a friend",
+      "access": "pass",
+      "story": "Nat invites you home for dinner. You take off your shoes at the door and give Nat some fruit. Nat has cooked too much food, and you leave late and very full.",
+      "cultureNotes": [],
+      "scenes": [
+        {
+          "id": "at-the-door",
+          "title": "At the door",
+          "phrases": [
+            "im-here",
+            "is-anyone-home",
+            "brought-you-something",
+            "this-is-my-friend",
+            "lovely-home"
+          ]
+        },
+        {
+          "id": "dinner-at-nats",
+          "title": "Dinner at Nat's",
+          "phrases": [
+            "can-i-help",
+            "smells-so-good",
+            "made-this-yourself",
+            "what-dish-is-this",
+            "just-a-little",
+            "some-more-please",
+            "thats-enough"
+          ]
+        },
+        {
+          "id": "time-to-go",
+          "title": "Time to go",
+          "phrases": [
+            "have-to-go-now",
+            "thank-you-for-today",
+            "come-and-visit-me",
+            "get-home-safely"
+          ]
+        }
+      ],
+      "bestKnown": "smells-so-good",
+      "strokes": {
+        "male": [
+          {
+            "tone": "rising",
+            "joinsNext": false
+          },
+          {
+            "tone": "falling",
+            "joinsNext": false
+          },
+          {
+            "tone": "high",
+            "joinsNext": false
+          }
+        ],
+        "female": [
+          {
+            "tone": "rising",
+            "joinsNext": false
+          },
+          {
+            "tone": "falling",
+            "joinsNext": false
+          },
+          {
+            "tone": "falling",
+            "joinsNext": false
+          }
+        ]
+      },
+      "hasPreviewAudio": true
+    },
+    "phrases": [
+      {
+        "id": "im-here",
+        "status": "generated",
+        "meaning": "I'm here.",
+        "tones": {
+          "male": "rising",
+          "female": "rising"
+        },
+        "replies": 2
+      },
+      {
+        "id": "is-anyone-home",
+        "status": "generated",
+        "meaning": "Is anyone home?",
+        "tones": {
+          "male": "mid",
+          "female": "mid"
+        },
+        "replies": 2
+      },
+      {
+        "id": "brought-you-something",
+        "status": "generated",
+        "meaning": "I've brought you something.",
+        "tones": {
+          "male": "mid",
+          "female": "mid"
+        },
+        "replies": 2
+      },
+      {
+        "id": "this-is-my-friend",
+        "status": "generated",
+        "meaning": "This is my friend.",
+        "tones": {
+          "male": "falling",
+          "female": "falling"
+        },
+        "replies": 2
+      },
+      {
+        "id": "lovely-home",
+        "status": "generated",
+        "meaning": "You have a lovely home.",
+        "tones": {
+          "male": "falling",
+          "female": "falling"
+        },
+        "replies": 2
+      },
+      {
+        "id": "can-i-help",
+        "status": "generated",
+        "meaning": "Can I help?",
+        "tones": {
+          "male": "falling",
+          "female": "falling"
+        },
+        "replies": 2
+      },
+      {
+        "id": "smells-so-good",
+        "status": "generated",
+        "meaning": "It smells so good!",
+        "tones": {
+          "male": "rising",
+          "female": "rising"
+        },
+        "replies": 2
+      },
+      {
+        "id": "made-this-yourself",
+        "status": "generated",
+        "meaning": "Did you make this yourself?",
+        "tones": {
+          "male": "mid",
+          "female": "mid"
+        },
+        "replies": 2
+      },
+      {
+        "id": "what-dish-is-this",
+        "status": "generated",
+        "meaning": "What is this dish called?",
+        "tones": {
+          "male": "mid",
+          "female": "mid"
+        },
+        "replies": 2
+      },
+      {
+        "id": "just-a-little",
+        "status": "generated",
+        "meaning": "Just a little, please.",
+        "tones": {
+          "male": "high",
+          "female": "high"
+        },
+        "replies": 2
+      },
+      {
+        "id": "some-more-please",
+        "status": "generated",
+        "meaning": "Could I have some more?",
+        "tones": {
+          "male": "rising",
+          "female": "rising"
+        },
+        "replies": 2
+      },
+      {
+        "id": "thats-enough",
+        "status": "generated",
+        "meaning": "That's enough, thank you.",
+        "tones": {
+          "male": "mid",
+          "female": "mid"
+        },
+        "replies": 2
+      },
+      {
+        "id": "have-to-go-now",
+        "status": "generated",
+        "meaning": "I have to go now.",
+        "tones": {
+          "male": "falling",
+          "female": "falling"
+        },
+        "replies": 2
+      },
+      {
+        "id": "thank-you-for-today",
+        "status": "generated",
+        "meaning": "Thank you so much for today.",
+        "tones": {
+          "male": "mid",
+          "female": "mid"
+        },
+        "replies": 2
+      },
+      {
+        "id": "come-and-visit-me",
+        "status": "generated",
+        "meaning": "Come and visit me too!",
+        "tones": {
+          "male": "mid",
+          "female": "mid"
+        },
+        "replies": 2
+      },
+      {
+        "id": "get-home-safely",
+        "status": "generated",
+        "meaning": "Get home safely!",
+        "tones": {
+          "male": "low",
+          "female": "low"
+        },
+        "replies": 2
+      }
+    ],
+    "words": [],
+    "prices": [],
+    "dishes": [],
+    "buildUps": []
+  },
+  {
     "id": "health",
     "automatedChecksPassed": true,
     "spotCheck": null,
