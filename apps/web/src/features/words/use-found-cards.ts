@@ -31,7 +31,7 @@ export function useFoundCards({
   memory: { foundSets },
   setIds,
 }: FoundCardsOptions): FoundCards {
-  const [came, setCame] = useState<Arrivals>({ wanted: "", sets: new Set() });
+  const [came, setCame] = useState<ReadonlySet<string>>(noSets);
   const [missing, setMissing] = useState<ReadonlySet<string>>(new Set());
   const [tries, setTries] = useState(0);
   const wanted = setIds.join(" ");
@@ -45,15 +45,13 @@ export function useFoundCards({
       };
       void content.loadWordSet(setId).then((words = []) => {
         foundSets.set(setId, words);
-        setCame((last) => ({
-          wanted,
-          sets: new Set(last.wanted === wanted ? last.sets : []).add(setId),
-        }));
+        setCame((last) => new Set(last).add(setId));
       }, fail);
       void clock.sleep(CARDS_TIMEOUT_MS).then(fail);
     }
     return () => {
       isCurrent = false;
+      setCame(noSets);
     };
   }, [clock, content, foundSets, tries, wanted]);
 
@@ -64,14 +62,10 @@ export function useFoundCards({
   const words = setIds.flatMap((id) => foundSets.get(id) ?? []);
   return {
     cards: new Map(words.map((card) => [card.id, card])),
-    late: came.wanted === wanted ? came.sets : new Set(),
+    late: came,
     failed: new Set(setIds.filter((id) => missing.has(id) && !foundSets.has(id))),
     retry,
   };
 }
 
-interface Arrivals {
-  /** The sets that were wanted when these came. */
-  readonly wanted: string;
-  readonly sets: ReadonlySet<string>;
-}
+const noSets: ReadonlySet<string> = new Set();

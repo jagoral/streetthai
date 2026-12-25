@@ -168,6 +168,19 @@ test("on the way back the Thai is there at once and the page has not moved", asy
   expect(boxOf(row.element())).toEqual(before);
 });
 
+test("only Thai that came late fades in, not a row that comes back with a letter less", async () => {
+  await open(withPass);
+  const orange = page.getByRole("button", { name: /^orange \(colour\)/ });
+  await field().fill("co");
+  await expect.element(orange).toBeVisible();
+  expect(fadesIn(orange.element())).toBe(true);
+  await field().fill("coc");
+  await expect.element(orange).not.toBeInTheDocument();
+  await field().fill("co");
+  await expect.element(orange).toBeVisible();
+  expect(fadesIn(orange.element())).toBe(false);
+});
+
 test("Back from a locked word gives the focus to it", async () => {
   const app = await open({ content: manySetsCatalog });
   await field().fill("coco");
@@ -328,6 +341,11 @@ function LonelyField() {
       <p>looks for {text}</p>
     </>
   );
+}
+
+function fadesIn(word: Element): boolean {
+  const thai = word.closest("li")?.querySelector(".word-lanes-thai");
+  return thai?.classList.contains("transition-opacity") === true;
 }
 
 function noop(): void {}

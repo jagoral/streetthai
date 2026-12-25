@@ -161,7 +161,7 @@ function FoundPart({ heading, ref, children }: FoundPartProps) {
         ref={ref}
         id={headingId}
         tabIndex={-1}
-        className="px-4 pb-1 text-ui-sm font-medium text-muted-foreground outline-none"
+        className="px-4 pb-1 text-ui-sm font-medium text-muted-foreground"
       >
         {heading}
       </h2>

@@ -59,7 +59,7 @@ export function WordField({ text, onChange, onKeyDown, onEnter, ref }: WordField
           } else onKeyDown?.(event);
         }}
         className={cn(
-          text === "" ? "pr-4" : "pr-12",
+          text === "" ? "pr-4 @max-[264px]:pr-1" : "pr-12",
           "min-h-12 w-full appearance-none rounded-full bg-card pl-12.5 @max-[264px]:pl-4 text-ui-lead text-card-foreground shadow-[inset_0_0_0_1px_var(--input)] outline-hidden transition-shadow duration-120 placeholder:text-muted-foreground focus:shadow-[inset_0_0_0_2px_var(--foreground)] forced-colors:border [&::-webkit-search-cancel-button]:hidden",
         )}
       />

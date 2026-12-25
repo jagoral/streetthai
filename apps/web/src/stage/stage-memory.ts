@@ -1,5 +1,4 @@
-import type { Voice } from "@streetthai/content";
-import type { RowCard } from "../features/phrases/phrase-row.tsx";
+import type { Voice, WordCard } from "@streetthai/content";
 
 /** What a screen leaves for the next one. In memory only, so a reload starts clean. */
 export interface StageMemory {
@@ -20,7 +19,7 @@ export interface StageMemory {
   /** What the Learner looks for in the field "Find a word". It is empty again in Phrases and in a Topic. */
   findText: string;
   /** The words of the sets that this field has loaded, by the id of the set. */
-  readonly foundSets: Map<string, readonly RowCard[]>;
+  readonly foundSets: Map<string, readonly WordCard[]>;
   /** Whether the words of a phrase stand over their meanings. Off when the app opens. */
   wordByWord: boolean;
   /** The Build-up whose replies were open last, so that its last step counts as heard on the way back. */
