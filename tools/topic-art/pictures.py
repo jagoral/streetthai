@@ -313,5 +313,139 @@ def health(lo=False):
     o+=T('translate(62 139) rotate(83) scale(.9)' if not lo else 'translate(66 134) rotate(80) scale(1.150)',P('M-7.500 -42C-7.500 -51 7.500 -51 7.500 -42V11C13 16 13 32 0 32S-13 16 -7.500 11Z',V('b2')),m)
     return o,'blue'
 # By the id of the Topic or the Word Set.
-TOPICS={'greetings':greetings,'getting-around':getting_around,'shopping':shopping,'first-days':first_days,'introducing-yourself':introducing,'street-food':street_food,'out-and-about':out_and_about,'home':home,'muay-thai':muay_thai,'reactions':reactions,'fruit':fruit_topic,'colours-clothes':clothes,'plans':plans,'health':health}
+INK='#1d3350'
+def bubble(w,h,f,tail='left'):
+    "a chat bubble with its tail at the lower left or right corner"
+    d=P(f'M12 0H{w-12}C{w-4} 0 {w} 4 {w} 12V{h-12}C{w} {h-4} {w-4} {h} {w-12} {h}H26C22 {h+9} 14 {h+13} 4 {h+14}C9 {h+9} 11 {h+4} 11 {h}C4 {h} 0 {h-4} 0 {h-12}V12C0 4 4 0 12 0Z',f)
+    return d if tail=='left' else T(f'translate({w} 0) scale(-1 1)',d)
+def sea(lo=False):
+    "a wooden long-tail boat on clear water under a limestone rock"
+    o=C(30,32,13,YEL)
+    r='M52 104C54 84 60 78 60 62C60 44 66 24 82 20C92 12 108 14 114 24C128 28 132 44 132 58C140 66 142 84 146 104Z'
+    o+=P(r,'#b9b3a8')+P('M114 24C128 28 132 44 132 58C140 66 142 84 146 104H116C122 78 108 52 114 24Z','#968f86')
+    o+=P('M60 56C62 38 68 23 82 20C92 12 108 14 114 24C124 26 129 34 131 46C124 42 120 48 113 42C106 50 98 40 92 46C84 40 78 50 72 46C68 48 64 50 60 56Z',GRN)+P('M114 24C124 26 129 34 131 46C124 42 120 48 113 42C115 36 113 30 114 24Z',GRN2)
+    if not lo:o+=S('M80 60V74M94 56V80M106 62V72','#968f86',3)
+    o+=P('M0 102H160V160H0Z','#6fb7c4')+P('M0 102H160V108H0Z','#a5d6dc')
+    # hull with a high front on the left
+    o+=S('M132 116L156 128',INK,3)+E(80,142,64,5,'#4f98a8')
+    o+=P('M4 70C2 100 14 142 48 142H116C130 142 138 132 140 118H40C24 114 16 96 14 71Z','#a8633a')+P('M4.500 92C8 116 26 127 44 127H138.500C136 135 128 142 116 142H48C22 142 8 118 4.500 92Z',RED)+P('M4 70L14 71C16 96 24 114 40 118H140L139.500 122.500H40C18 118 8 98 4 70Z','#e0a15e')
+    o+=R(58,88,3.500,31,'#6b4a3e')+R(88,88,3.500,31,'#6b4a3e')+R(118,88,3.500,31,'#6b4a3e')+P('M50 90C52 82 58 80 64 80H116C122 80 128 82 130 90Z',BLU)+P('M50 90H130L131 94H49Z',BLU2)
+    o+=R(128,108,12,10,INK,2.500)
+    if not lo:o+=R(18,150,26,3,'#a5d6dc',1.500)+R(96,152,34,3,'#a5d6dc',1.500)
+    return o,'blue'
+def transport(lo=False):
+    "a city bus at a pier, a river boat beside it and a train on a high track behind"
+    o=R(0,108,160,52,'#6fb7c4')+R(0,108,160,5,'#a5d6dc')
+    o+=R(118,50,12,60,V('b2'))+R(0,46,160,9,V('b'))
+    t=P('M0 16H132C146 16 154 26 156 46H0Z','#ffffff')+P('M0 34H154.500L156 46H0Z',BLU)
+    t+=''.join(R(x,21,14,11,INK,2) for x in((4,22,40,58,76,94,112) if not lo else (4,102)))+P('M135 21C142 22 146 26 148 32H135Z',INK)
+    o+=t
+    k=P('M60 100H158C156 116 148 124 134 124H60Z','#ffffff')+P('M60 112H153.500C149 120 143 124 134 124H60Z',GRN2)+R(60,80,78,20,'#f6e8cd')+P('M56 72H140C144 72 147 75 148 80H56Z',GRN)
+    k+=''.join(R(x,84,11,12,INK,2) for x in((94,109,124) if not lo else (102,120)))
+    o+=E(112,125,46,3.500,'#4f98a8')+k
+    if not lo:o+=R(122,134,26,3,'#a5d6dc',1.500)+R(110,146,18,3,'#a5d6dc',1.500)
+    o+=P('M0 136H98V160H0Z','#c9b79c')+P('M0 136H98V142H0Z','#e3d3b8')+E(50,145,46,4,'#a8916f')
+    c='#f6e8cd'
+    b=R(18,130,16,14,V('k'),4)+R(76,130,16,14,V('k'),4)
+    b+=P('M12 34C12 22 18 16 30 16H80C92 16 98 22 98 34V126C98 132 95 135 89 135H21C15 135 12 132 12 126Z',YEL)+P('M80 16C92 16 98 22 98 34V126C98 132 95 135 89 135H81C86 131 88 126 88 120V34C88 26 85 20 80 16Z',YEL2)
+    b=b.replace(YEL2,RED2).replace(YEL,RED)
+    b+=P('M12 86H98V110H12Z',c)+P('M88 86H98V110H88Z','#e0cba2')+R(20,38,70,42,INK,7)+P('M56 38H83C87 38 90 41 90 45V73C90 77 87 80 83 80H40Z','#35506f')+R(31,22,48,10,'#f9d58a',4)
+    b+=C(25,98,7,YEL3)+C(77,98,7,YEL3)+R(33,116,38,5,RED2,2.500)+R(14,124,82,8,V('b2'),4)
+    if not lo:b+=S('M44 72L54 58M70 72L80 58','#8197b8',2.600)+R(37,94,28,8,'#ffffff',2)
+    b=S('M7 48L16 42M103 48L94 42',V('k2'),3)+b+R(3,46,8,20,V('k2'),3.500)+R(99,46,8,20,V('k2'),3.500)
+    return o+T('translate(1 24) scale(.880)',b),'leaf'
+def hotel(lo=False):
+    "a made bed with two pillows and a swan folded from a towel"
+    o=floor(124)
+    o+=P('M14 62C14 40 28 30 50 30H110C132 30 146 40 146 62V120H14Z','#b07c4c')+P('M110 30C132 30 146 40 146 62V120H134V60C134 44 126 34 110 30Z','#8f6038')
+    o+=R(24,56,52,34,'#f9dc9c',12)+R(84,56,52,34,'#f9dc9c',12)+P('M24 78C40 84 60 84 76 78C76 86 71 90 64 90H36C29 90 24 86 24 78ZM84 78C100 84 120 84 136 78C136 86 131 90 124 90H96C89 90 84 86 84 78Z','#e6bf74')
+    o+=P('M8 96C8 88 14 84 22 84H138C146 84 152 88 152 96V140H8Z',BLU)+P('M8 120H152V140H8Z',BLU2)+R(12,138,10,12,'#8f6038',2)+R(138,138,10,12,'#8f6038',2)
+    # swan
+    s=P('M-30 22C-38 8 -30 -2 -18 -2C-4 -2 6 0 16 -4C26 -8 34 -14 40 -22C46 0 38 24 14 27H-18C-25 27 -28 26 -30 22Z','#ffffff')+P('M40 -22C46 0 38 24 14 27H-18C-25 27 -28 26 -30 22C0 24 30 12 40 -22Z',V('w2'))
+    s+=P('M-32 16C-42 2 -36 -10 -28 -18C-22 -24 -20 -30 -24 -34C-27 -37 -32 -36 -34 -32L-46 -27C-46 -38 -38 -46 -27 -45C-14 -44 -8 -32 -14 -20C-18 -12 -20 -6 -14 2Z','#ffffff')
+    if not lo:s+=S('M0 12C12 11 22 6 28 -2',V('w2'),2.600)
+    o+=T('translate(84 93) scale(.980)',s)
+    return o,'lilac'
+def rattan(lo):
+    "the woven rattan ball that Thai players kick over a net: six cane bands round a sphere, with small holes between them"
+    g=(1+5**.5)/2;n=(1+g*g)**.5;d=''
+    turn=lambda v,a,b:(lambda x,y,z:(x*math.cos(b)-y*math.sin(b),x*math.sin(b)+y*math.cos(b),z))(v[0],v[1]*math.cos(a)-v[2]*math.sin(a),v[1]*math.sin(a)+v[2]*math.cos(a))
+    for v in((0,1,g),(0,1,-g),(1,g,0),(1,-g,0),(g,0,1),(g,0,-1)):
+        x,y,z=turn([c/n for c in v],.32,.35)
+        if z<0:x,y,z=-x,-y,-z
+        w=math.hypot(x,y);a=math.degrees(math.atan2(y,x))
+        if w<.05:continue
+        r=19.200;p=(y/w*r,-x/w*r);q=(-p[0],-p[1])
+        d+='M%.1f %.1fA%.1f %.1f %.1f 0 0 %.1f %.1f'%(*p,r*z,r,a,*q)
+    d=d.replace(' 0 0 ',' 0 1 ')
+    rim=C(0,0,20,'none').replace('/>',' stroke="#c98f45" stroke-width="4"/>')
+    if lo:return C(0,0,21,'#6b4a3e')+S(d,'#e6b566',4.600)+rim
+    return C(0,0,21,'#6b4a3e')+S(d,'#a8763a',6)+S(d,'#efc67c',4.600)+S(d,'#c98f45',.9)+rim
+def free_time(lo=False):
+    "a guitar, headphones and a box of popcorn"
+    o=floor(126)+E(84,146,68,5,V('sh'))
+    g=R(-5,-92,10,60,'#8f6038',2)+P('M-8 -112H8L10 -92H-10Z','#a8633a')
+    g+=P('M0 -42C14 -42 21 -34 20 -22C19 -12 24 -8 28 2C34 20 22 36 0 36S-34 20 -28 2C-24 -8 -19 -12 -20 -22C-21 -34 -14 -42 0 -42Z','#e0944a')+P('M8 -41C17 -39 21 -32 20 -22C19 -12 24 -8 28 2C34 20 22 36 0 36C20 28 22 12 14 0C8 -10 14 -26 8 -41Z','#c4773a')
+    g+=C(0,-8,9.500,'#4a2f2a')+R(-11,14,22,5,'#4a2f2a',2)+S('M-2.600 -90V15M2.600 -90V15','#f6e3c4',1.400)
+    if not lo:g+=''.join(C(x,y,2.200,V('w2')) for x in(-11.500,11.500) for y in(-108,-99))
+    o+=T('translate(48 110) rotate(-7) scale(.900)',g)
+    k=P('M98 92H146L139 142C138.500 145 137 146 134 146H110C107 146 105.500 145 105 142Z','#ffffff')+P('M98 92H108L113 146H110C107 146 105.500 145 105 142ZM118 92H127L125 146H119ZM137 92H146L139 142C138.500 145 137 146 134 146H132Z',RED)
+    pop=''.join(C(x,y,r,'#fff3cf') for x,y,r in((104,88,9),(117,82,10),(131,83,10),(141,89,8),(111,76,8),(125,72,9),(136,77,7)))+C(120,80,3,YEL)+C(134,86,3,YEL)+C(108,86,3,YEL)
+    o+=T('translate(-2 -14) scale(1.060)',R(100,86,44,10,'#fff3cf')+pop+k)
+    o+=T('translate(85 125) scale(.980)',rattan(lo))
+    return o,'blue'
+def sandals(c,c1):
+    "a pair of flip-flops from above"
+    one=P('M0 -19C8 -19 11 -12 10 -4C9 4 8 8 8 13C8 19 5 22 0 22S-8 19 -8 13C-8 8 -9 4 -10 -4C-11 -12 -8 -19 0 -19Z',c)+S('M-7.500 3C-5 -5 -2 -9 0 -12C2 -9 5 -5 7.500 3',c1,3.600)
+    return T('translate(-12 0) rotate(-5)',one)+T('translate(12 0) rotate(5)',one)
+def visiting(lo=False):
+    "an open door with warm light, a table laid for a shared meal, and sandals left outside"
+    o=floor(116)+P('M15 12H113C116 12 118 14 118 17V117H10V17C10 14 12 12 15 12Z','#8f6038')+R(18,20,92,97,'#ffe9b0')+P('M18 98H110V117H18Z','#e6bf74')
+    if not lo:o+=R(24,27,27,25,'#ffffff',3)+R(27,30,9.200,19,'#a9d3e0')+R(38.800,30,9.200,19,'#a9d3e0')
+    m=P('M47 68C47 55 54 50 64 50S81 55 81 68Z','#ffffff')+P('M43 67H85C85 80 78 87 64 87S43 80 43 67Z',BLU)
+    m+=P('M23 77C25 66 41 66 43 77Z',GRN)+P('M20 76H45C45 83 41 87 32.500 87S20 83 20 76Z','#ffffff')+P('M85 77C87 66 103 66 105 77Z',RED)+P('M83 76H108C108 83 104 87 95.500 87S83 83 83 76Z','#ffffff')
+    o+=m if not lo else T('translate(-3.200 -4.350) scale(1.050)',m)
+    o+=R(20,86,88,8,'#a8633a',3.500)+R(29,94,7,16,'#6b4a3e')+R(92,94,7,16,'#6b4a3e')
+    o+=P('M110 20L143 11V130L110 117Z','#b07c4c')+P('M116 27L137 21V64L116 64ZM116 72H137V118L116 110Z','#8f6038')+C(118.500,68,3.200,YEL)
+    o+=T('translate(38 135) scale(1)',sandals(BLU2,'#ffffff'))+T('translate(92 135) scale(1)',sandals(RED,'#ffffff'))
+    return o,'leaf'
+def errands(lo=False):
+    "three shophouses side by side: a phone shop, a bank and a hairdresser's, each with its sign and awning"
+    o=floor(134)+R(6,140,148,5,V('sh'),2.500)
+    phone=R(-8,-15,16,30,INK,3.500)+R(-5.500,-11,11,21,'#a9d3e0',1)
+    card=R(-15,-10,30,20,GRN,3.500)+R(-15,-6,30,4.500,INK)+R(-11,2,8,4.500,YEL,1)
+    blade=P('M-2 1L2.500 -17C5 -13 5 -9 4 -6L2 2Z',V('b2'))
+    ring=lambda x:E(x,10,4.300,5,'none').replace('/>',f' stroke="{RED}" stroke-width="3.200"/>')
+    scis=T('rotate(20)',blade)+T('scale(-1 1) rotate(20)',blade)+S('M0 0L4.500 6M0 0L-4.500 6',RED,3.200)+ring(-6)+ring(6)
+    def shop(x,top,wall,wall2,aw,aw2,sign):
+        w=48;d=R(x,top,w,140-top,wall)+R(x+w-7,top,7,140-top,wall2)+R(x-1.500,top-5,w+3,7,'#ffffff',2)
+        d+=R(x+4,top+8,w-8,42,'#ffffff',6)+T(f'translate({x+w/2} {top+29}) scale({1.120 if not lo else 1.250})',sign)
+        y=92;n=4;q=w/n
+        d+=R(x+5,y+12,w-10,140-y-12,INK,2)+R(x+9,y+17,w-18,18,'#ffe9b0',1.500)
+        for m in range(n):
+            c=aw if m%2==0 else '#ffffff';l=x+m*q
+            d+=P(f'M{l:.1f} {y-4}H{l+q:.1f}V{y+11}C{l+q:.1f} {y+18} {l:.1f} {y+18} {l:.1f} {y+11}Z',c)
+        return d
+    o+=shop(8,34,'#f2b59f','#dd9780',RED,RED2,phone)+shop(56,22,'#a9c7de','#8bacc6',BLU2,BLU,card)+shop(104,34,'#f6d98a','#dfbd67',GRN,GRN2,scis)
+    return o,'rose'
+def durian(lo):
+    "a durian cut open: a spiky green husk and yellow flesh"
+    pts=[]
+    n=22 if not lo else 16
+    for i in range(n*2):
+        a=math.pi*i/n;r=1 if i%2 else (1.180,1.110,1.150)[i//2%3]
+        pts.append('%.1f %.1f'%(46*r*math.sin(a),-36*r*math.cos(a)))
+    o=R(-5,-54,10,18,'#8f6038',3)+P('M'+'L'.join(pts)+'Z',GRN)+E(0,1,36,27,'#f4ead0')
+    pod=lambda x,a:T(f'translate({x} 1) rotate({a})',E(0,0,13,21,YEL)+P('M4 -20C12 -17 14 -8 13 2C12 12 7 20 0 21C7 12 9 -6 4 -20Z',YEL2)+E(-5,-8,2.600,5,YEL3))
+    if not lo:o+=''.join(P('M-3 2L0 -4L3 2Z',GRN3,f' transform="translate({x} {y}) rotate({x*1.600})"') for x,y in((-24,-24),(-8,-31),(10,-30),(26,-22),(-40,-8),(41,-6),(-37,13),(38,14)))+''.join(P('M-3 -2L0 4L3 -2Z',GRN2,f' transform="translate({x} {y})"') for x,y in((-20,29),(0,33),(21,28)))
+    return o+pod(-16,8)+pod(16,-8)
+def opinions(lo=False):
+    "a durian, and two opinions about it: one loves it, one is not sure"
+    o=floor(122)+E(80,146,54,5,V('sh'))+T('translate(80 107) scale(1.060)',durian(lo))
+    eye='#33201c'
+    happy=C(0,0,19,YEL)+P('M8 -17.300C17 -13 20.500 -4 18.500 4C16 13 9 18.500 0 19C8 14 12.500 8 12.500 -1C12.500 -8 11 -13 8 -17.300Z',YEL2)+''.join(T(f'translate({x} -4) scale(.560)',P('M0 9C-8 3 -10 0 -10 -4C-10 -8 -7 -10 -4 -10C-2 -10 -.5 -8.500 0 -7C.5 -8.500 2 -10 4 -10C7 -10 10 -8 10 -4C10 0 8 3 0 9Z','#e2583e')) for x in(-7.500,7.500))+P('M-9 4H9C9 11 5 14 0 14S-9 11 -9 4Z','#7a2b2a')
+    unsure=C(0,0,19,YEL)+P('M8 -17.300C17 -13 20.500 -4 18.500 4C16 13 9 18.500 0 19C8 14 12.500 8 12.500 -1C12.500 -8 11 -13 8 -17.300Z',YEL2)+C(-6.500,-4,2.700,eye)+C(6.500,-4,2.700,eye)+S('M-8 8C-5 5 -3 11 0 8S5 5 8 8',eye,3)+S('M-11 -11L-4 -9.500M4 -12L11 -13',eye,2.400)
+    o+=T('translate(10 12)',bubble(60,48,BLU2,'right')+T('translate(30 24)',happy))+T('translate(90 12)',bubble(60,48,'#e9836b')+T('translate(30 24)',unsure))
+    return o,'leaf'
+TOPICS={'sea':sea,'transport':transport,'hotel':hotel,'free-time':free_time,'visiting':visiting,'errands':errands,'opinions':opinions,'greetings':greetings,'getting-around':getting_around,'shopping':shopping,'first-days':first_days,'introducing-yourself':introducing,'street-food':street_food,'out-and-about':out_and_about,'home':home,'muay-thai':muay_thai,'reactions':reactions,'fruit':fruit_topic,'colours-clothes':clothes,'plans':plans,'health':health}
 WORD_SETS={'fruits':fruit_set}

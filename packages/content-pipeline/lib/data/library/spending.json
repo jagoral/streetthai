@@ -51,6 +51,10 @@
     "characters": 2385,
     "credits": 1148
   },
+  "reactions 2026-12-25T09:06:16.193Z": {
+    "characters": 795,
+    "credits": 391
+  },
   "shopping 2026-12-25T08:28:18.477Z": {
     "characters": 1643,
     "credits": 794
@@ -67,12 +71,20 @@
     "characters": 182,
     "credits": 92
   },
+  "sound-spelling-intro 2026-12-25T08:42:46.275Z": {
+    "characters": 45,
+    "credits": 26
+  },
   "street-food 2026-12-25T08:26:54.687Z": {
     "characters": 2338,
     "credits": 1109
   },
-  "sound-spelling-intro 2026-12-25T08:42:46.275Z": {
-    "characters": 45,
-    "credits": 26
+  "transport 2026-12-25T09:06:48.228Z": {
+    "characters": 1785,
+    "credits": 857
+  },
+  "hotel 2026-12-25T09:07:37.583Z": {
+    "characters": 1684,
+    "credits": 794
   }
 }
