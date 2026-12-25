@@ -1,6 +1,6 @@
 import { soundWidths } from "./sound-widths.ts";
 import { phraseSizes } from "./tone-strokes.ts";
-import { fitLine, lineWidth, type LineSyllable } from "./word-line.ts";
+import { fitLine, lineWidth, spokenWords, type LineSyllable } from "./word-line.ts";
 
 /** One window the desktop is drawn for, with the room its stage leaves for the words, in px. */
 export interface StageWindow {
@@ -54,7 +54,7 @@ export function lineFaults(syllables: readonly LineSyllable[]): readonly string[
     ({ soundSpelling }) => soundSpelling.normalize("NFC").match(/\P{M}\p{M}*/gu) ?? [],
   );
   const unknown = [...new Set(letters)].filter((letter) => !soundWidths.has(letter));
-  const wide = wordsOf(syllables).filter(
+  const wide = spokenWords(syllables).filter(
     (word) => lineWidth(word) * phraseSizes.list.word > phoneRow,
   );
   return [
@@ -68,12 +68,3 @@ export function lineFaults(syllables: readonly LineSyllable[]): readonly string[
 
 const smallestReadable = 28;
 const phoneRow = 312;
-
-function wordsOf(syllables: readonly LineSyllable[]): readonly (readonly LineSyllable[])[] {
-  const words: LineSyllable[][] = [];
-  for (const [index, syllable] of syllables.entries()) {
-    if (syllables[index - 1]?.joinsNext === true) words.at(-1)?.push(syllable);
-    else words.push([syllable]);
-  }
-  return words;
-}

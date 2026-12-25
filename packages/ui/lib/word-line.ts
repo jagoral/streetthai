@@ -25,6 +25,17 @@ export interface FitLineOptions {
   readonly firstRow?: number | undefined;
   /** `home` has the thinner strokes of the one giant phrase on Home. */
   readonly look?: LineLook;
+  /** The meanings that stand under the strokes. They make the words smaller, never the rows more. */
+  readonly meanings?: MeaningsBelow | undefined;
+}
+
+export interface MeaningsBelow {
+  /** The width of the meaning of each word, in px. */
+  readonly widths: readonly number[];
+  /** The least space between two meanings, in px. */
+  readonly gap: number;
+  /** The height that a line of meanings adds to its row, in px. */
+  readonly height: number;
 }
 
 export interface FittedRow {
@@ -60,19 +71,61 @@ export function fitLine({
   smallest = 40,
   firstRow,
   look = "stage",
+  meanings,
 }: FitLineOptions): FittedLine {
   const oneRow = largestFitting(syllables, width, largest, smallest);
   if (oneRow !== undefined) {
+    const below = meanings?.height ?? 0;
+    const fits = (word: number) =>
+      lineSize(word, look).rowHeight + below <= room &&
+      (meanings === undefined || widthWithMeanings(syllables, word, meanings) <= width);
     let word = oneRow;
-    while (lineSize(word, look).rowHeight > room && word > leastInRoom) word -= 1;
+    while (!fits(word) && word > leastInRoom) word -= 1;
     const size = lineSize(word, look);
-    return { rows: [{ from: 0, to: syllables.length, size }], gap: 0, height: size.rowHeight };
+    const height = size.rowHeight + below;
+    return { rows: [{ from: 0, to: syllables.length, size }], gap: 0, height };
   }
   return twoRows(syllables, firstRow ?? middleBreak(syllables), {
     width,
     room,
     largest: Math.min(largest, largestInTwoRows),
+    meanings,
   });
+}
+
+/**
+ * How far each word moves the next one on, in px, when a meaning stands under it: its own width and the
+ * space after it, or more when its meaning is wider. The last word has nothing after it.
+ */
+export function wordAdvances(
+  syllables: readonly LineSyllable[],
+  word: number,
+  { widths, gap }: Pick<MeaningsBelow, "widths" | "gap">,
+  wordGap = lineWordGap * word,
+): readonly number[] {
+  const said = spokenWords(syllables);
+  return said.map((one, index) => {
+    const [wide, meaning] = [lineWidth(one) * word, widths[index] ?? 0];
+    const isLast = index === said.length - 1;
+    return isLast ? Math.max(wide, meaning) : Math.max(wide + wordGap, meaning + gap);
+  });
+}
+
+/** The width of a line on one row with a meaning under each word, in px. */
+export function widthWithMeanings(...line: Parameters<typeof wordAdvances>): number {
+  return wordAdvances(...line).reduce((total, advance) => total + advance, 0);
+}
+
+/** The syllables of a line, word by word. */
+export function spokenWords<Said extends LineSyllable>(
+  syllables: readonly Said[],
+): readonly (readonly Said[])[] {
+  const said: Said[][] = [];
+  for (const [index, syllable] of syllables.entries()) {
+    if (syllables[index - 1]?.joinsNext === true) said.at(-1)?.push(syllable);
+    else said.push([syllable]);
+  }
+  return said;
 }
 
 /** The largest whole word size from `largest` down to `smallest` at which the line fits one row. */
@@ -147,12 +200,13 @@ interface TwoRowSpace {
   readonly width: number;
   readonly room: number;
   readonly largest: number;
+  readonly meanings: MeaningsBelow | undefined;
 }
 
 function twoRows(
   syllables: readonly LineSyllable[],
   cut: number,
-  { width, room, largest }: TwoRowSpace,
+  { width, room, largest, meanings }: TwoRowSpace,
 ): FittedLine {
   const parts = [syllables.slice(0, cut), syllables.slice(cut)];
   const unused = parts.map((part) =>
@@ -164,16 +218,27 @@ function twoRows(
     return unused.map((share) => sized(word, drawn, share));
   };
   const widest = Math.max(...parts.map(lineWidth));
+  const below = 2 * (meanings?.height ?? 0);
+  const firstWords = spokenWords(parts[0] ?? []).length;
+  const fits = (at: number) =>
+    heightOf(sizesAt(at)) + below + at * 0.7 <= room &&
+    (meanings === undefined ||
+      parts.every((part, index) => {
+        const widths = index === 0 ? meanings.widths : meanings.widths.slice(firstWords);
+        return widthWithMeanings(part, at, { ...meanings, widths }) <= width;
+      }));
   let word = Math.max(leastInTwoRows, Math.min(largest, Math.floor(width / widest)));
-  while (word > leastInTwoRows && heightOf(sizesAt(word)) + word * 0.7 > room) word -= 1;
+  while (word > leastInTwoRows && !fits(word)) word -= 1;
   const sizes = sizesAt(word);
-  const gap = Math.round(Math.max(word * 0.7, Math.min(word * 1.1, room - heightOf(sizes) - 8)));
+  const gap = Math.round(
+    Math.max(word * 0.7, Math.min(word * 1.1, room - heightOf(sizes) - below - 8)),
+  );
   const rows = sizes.map((size, index) => ({
     from: index === 0 ? 0 : cut,
     to: index === 0 ? cut : syllables.length,
     size,
   }));
-  return { rows, gap, height: heightOf(sizes) + gap };
+  return { rows, gap, height: heightOf(sizes) + below + gap };
 }
 
 function heightOf(sizes: readonly PhraseSize[]): number {

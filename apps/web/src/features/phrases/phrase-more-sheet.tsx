@@ -1,5 +1,6 @@
 import type { PhraseCard, Voice } from "@streetthai/content";
 import { useRef, useState, type ReactNode } from "react";
+import type { AudioPlayer } from "../../audio/audio-player.ts";
 import type { ClipPlayback } from "../../audio/use-clip-playback.ts";
 import { iconButtonClassName } from "../../components/action-class.ts";
 import { Chevron } from "../../components/chevron.tsx";
@@ -14,9 +15,13 @@ import {
 import { Sheet } from "../../components/ui/sheet.tsx";
 import { asTitle } from "../../lib/as-title.ts";
 import { cn } from "../../lib/utils.ts";
+import type { StageMemory } from "../../stage/stage-memory.ts";
+import { WordByWordRow } from "./word-by-word-row.tsx";
 
 export interface PhraseMoreSheetProps {
   card: PhraseCard;
+  audio: AudioPlayer;
+  memory: StageMemory;
   /** The playback of the learner's own line, which Show to Local plays. */
   playback: ClipPlayback;
   voice: Voice;
@@ -31,13 +36,15 @@ export interface VoiceSetting {
 }
 
 /**
- * The More button of a Phrase Card and its sheet: Show to Local, which opens the Thai full screen, the
+ * The More button of a Phrase Card and its sheet: the phrase word by word, Show to Local, which opens the Thai full screen, the
  * voice of the learner's line, in the exchange also the voice of the other person, and the Tip. A tap on
  * a voice switches it in place. A clip that plays goes on while the sheet is open. Closing either sheet
  * gives the focus back to the button, and Show to Local keeps it while it is open.
  */
 export function PhraseMoreSheet({
   card,
+  audio,
+  memory,
   playback,
   voice,
   onVoiceChange,
@@ -62,6 +69,17 @@ export function PhraseMoreSheet({
         </BottomSheetTrigger>
         <BottomSheetContent finalFocus={() => (open === "local" ? false : button.current)}>
           <BottomSheetHeader title="More" />
+          <WordByWordRow
+            line={line}
+            audio={audio}
+            memory={memory}
+            className={cn(rowClassName, pressClassName)}
+            icon={
+              <RowIcon>
+                <path d="M4 7h5M12 7h8M4 17h9M16 17h4" />
+              </RowIcon>
+            }
+          />
           <button
             type="button"
             onClick={() => setOpen("local")}

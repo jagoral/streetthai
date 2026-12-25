@@ -341,7 +341,8 @@ async function mount(
   const audio = new FakeAudioPlayer();
   const slowerStore = createSlowerStore();
   const path = `/phrases/${phrase.id}`;
-  const shared = { card: phrase, audio, motion, slower: slowerStore };
+  const memory = createStageMemory();
+  const shared = { card: phrase, audio, motion, slower: slowerStore, memory };
   mountPaths({
     initialPath: screen === "card" ? path : `${path}/replies`,
     layout: VoicesLayout,

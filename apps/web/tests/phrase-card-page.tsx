@@ -10,8 +10,8 @@ import { createStageMemory } from "../src/stage/stage-memory.ts";
 export type PhraseCardPageProps = CardProps & Partial<LearnerVoiceProps>;
 
 /** Without `topic` the phrase stands in First days. */
-type CardProps = Omit<PhraseCardScreenProps, "voices" | "topic"> &
-  Partial<Pick<PhraseCardScreenProps, "topic">>;
+type CardProps = Omit<PhraseCardScreenProps, "voices" | "topic" | "memory"> &
+  Partial<Pick<PhraseCardScreenProps, "topic" | "memory">>;
 
 export interface LearnerVoiceProps {
   learnerVoice: Voice;
@@ -22,21 +22,26 @@ export interface LearnerVoiceProps {
 export function PhraseCardPage({
   learnerVoice = "male",
   onLearnerVoiceChange,
+  memory: given,
   ...card
 }: PhraseCardPageProps) {
   const [voice, setVoice] = useState(learnerVoice);
-  const [memory] = useState(createStageMemory);
+  const [own] = useState(createStageMemory);
+  const memory = given ?? own;
   const learner = onLearnerVoiceChange
     ? { voice: learnerVoice, choose: onLearnerVoiceChange }
     : { voice, choose: setVoice };
   return (
     <PhraseVoicesProvider learner={learner} memory={memory}>
-      <CardWithVoices {...card} />
+      <CardWithVoices {...card} memory={memory} />
     </PhraseVoicesProvider>
   );
 }
 
-function CardWithVoices({ topic = firstDays, ...card }: CardProps) {
+function CardWithVoices({
+  topic = firstDays,
+  ...card
+}: CardProps & Pick<PhraseCardScreenProps, "memory">) {
   return <PhraseCardScreen topic={topic} {...card} voices={usePhraseVoices()} />;
 }
 
