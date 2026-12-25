@@ -35,6 +35,11 @@ test("a word that begins with the letters comes first, and one that fits only in
   ]);
 });
 
+test("a set with the text in its name goes first when no word has the text itself", () => {
+  expect(["colour", "color", "colors", "fruits"].map(isSetFirst)).toEqual([true, true, true, true]);
+  expect(["co", "mango"].map(isSetFirst)).toEqual([false, false]);
+});
+
 test("the count leaves out a part without a result", () => {
   expect(["coc", "co", "blue", "fruit", "zz"].map(count)).toEqual([
     "1 word",
@@ -91,6 +96,13 @@ test("another English word for the same thing finds it too, after what has the w
   expect(look("toilets", rooms)).toHaveLength(2);
   expect(look("bookings", ["I have a booking."])).toHaveLength(1);
   expect(look("his", ["Hello!"])).toEqual([]);
+  expect(look("press", ["This is a present."])).toEqual([]);
+  expect(look("classes", ["A cooking class, please."])).toHaveLength(1);
+  expect(look("mangos", ["A mangosteen", "I like mango", "Two mangoes"])).toEqual([
+    "I like mango",
+    "Two mangoes",
+    "A mangosteen",
+  ]);
   expect(look("good", ["See you tomorrow."])).toEqual([]);
   expect(look("goodbye", ["See you tomorrow."])).toHaveLength(1);
   expect(look("i'l", ["I'll take two."])).toHaveLength(1);
@@ -128,6 +140,10 @@ function find(text: string) {
       sets: found.sets.map(({ title }) => title),
     }
   );
+}
+
+function isSetFirst(text: string) {
+  return findWords({ sets, phrases: [], topics }, text)?.setsFirst;
 }
 
 const nothing = { words: [], sets: [], phrases: [] };

@@ -47,8 +47,8 @@ export interface FoundWordsProps {
 
 /**
  * The result of the field "Find a word": the words, which play in place and say which set they are from, then
- * the sets, and then the phrases, which open and say which Topic they are from. The phrases go first when one of
- * them is open and no word is. What is locked shows no Thai and leads to the Thailand Pass, and a line under the
+ * the sets, and then the phrases, which open and say which Topic they are from. The sets go before the words
+ * when no word has the text itself. The phrases go first when one of them is open and nothing over them is. What is locked shows no Thai and leads to the Thailand Pass, and a line under the
  * first part with a lock says so.
  */
 export function FoundWords({ found, source, playsPhrases = false, children }: FoundWordsProps) {
@@ -71,7 +71,9 @@ export function FoundWords({ found, source, playsPhrases = false, children }: Fo
   }, []);
 
   const phraseGates = found.phrases.map(({ phrase }) => phraseGate(phrase, access));
-  const phrasesFirst = phraseGates.includes("open") && openSets.size === 0;
+  const setsFirst = found.setsFirst && found.sets.length > 0;
+  const phrasesFirst =
+    phraseGates.includes("open") && openSets.size === 0 && !(setsFirst && found.sets.some(isOpen));
   const isAnyLocked = (sets: readonly WordSetSummary[]) =>
     sets.some((set) => phraseGate(set, access) === "locked");
   const locked = [
@@ -79,7 +81,13 @@ export function FoundWords({ found, source, playsPhrases = false, children }: Fo
     ...(isAnyLocked(found.sets) ? ["sets"] : []),
     ...(phraseGates.includes("locked") ? ["phrases"] : []),
   ];
-  const firstLocked = phrasesFirst && locked.includes("phrases") ? "phrases" : locked[0];
+  const firstLocked = [
+    ...(phrasesFirst ? ["phrases"] : []),
+    ...(setsFirst ? ["sets"] : []),
+    "words",
+    "sets",
+    "phrases",
+  ].find((part) => locked.includes(part));
   const lockedParts = listFormat.format(locked);
   const lockLine = `${lockedParts.charAt(0).toUpperCase()}${lockedParts.slice(1)} with a lock need the paid Thailand Pass.`;
   const phrases = found.phrases.length > 0 && (
@@ -98,10 +106,16 @@ export function FoundWords({ found, source, playsPhrases = false, children }: Fo
       </ul>
     </FoundPart>
   );
+  const sets = found.sets.length > 0 && (
+    <FoundPart heading="Sets" note={firstLocked === "sets" ? lockLine : undefined}>
+      {children}
+    </FoundPart>
+  );
 
   return (
     <>
       {phrasesFirst && phrases}
+      {setsFirst && sets}
       {found.words.length > 0 && (
         <FoundPart
           heading="Words"
@@ -164,11 +178,7 @@ export function FoundWords({ found, source, playsPhrases = false, children }: Fo
           </ul>
         </FoundPart>
       )}
-      {found.sets.length > 0 && (
-        <FoundPart heading="Sets" note={firstLocked === "sets" ? lockLine : undefined}>
-          {children}
-        </FoundPart>
-      )}
+      {!setsFirst && sets}
       {!phrasesFirst && phrases}
     </>
   );

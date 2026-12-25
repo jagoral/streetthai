@@ -307,6 +307,13 @@ test("an open phrase stands over locked words, and one line says what the lock m
   expect(headings()).toEqual(["Phrases", "Words"]);
 });
 
+test("a set with the text in its name stands over a word that has it only in its explanation", async () => {
+  await open(withPass);
+  await field().fill("fruits");
+  await expect.element(page.getByRole("status")).toHaveTextContent("1 word, 1 set");
+  expect(headings()).toEqual(["Sets", "Words"]);
+});
+
 test("words stand first, then sets, then phrases", async () => {
   await open({ content: manySetsCatalog });
   await field().fill("mango");
