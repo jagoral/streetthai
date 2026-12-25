@@ -3427,7 +3427,7 @@
     "id": "hotel",
     "automatedChecksPassed": true,
     "spotCheck": null,
-    "isWhole": false,
+    "isWhole": true,
     "topic": {
       "title": "At a hotel",
       "access": "pass",
@@ -3453,7 +3453,7 @@
         {
           "id": "leaving",
           "title": "Leaving",
-          "phrases": ["leave-bag-here", "call-a-taxi"]
+          "phrases": ["checkout-time", "checking-out", "leave-bag-here", "call-a-taxi"]
         }
       ],
       "bestKnown": "have-a-room",
@@ -3585,6 +3585,26 @@
         "tones": {
           "male": "low",
           "female": "low"
+        },
+        "replies": 2
+      },
+      {
+        "id": "checkout-time",
+        "status": "generated",
+        "meaning": "What time is check-out?",
+        "tones": {
+          "male": "mid",
+          "female": "mid"
+        },
+        "replies": 2
+      },
+      {
+        "id": "checking-out",
+        "status": "generated",
+        "meaning": "I'd like to check out.",
+        "tones": {
+          "male": "rising",
+          "female": "rising"
         },
         "replies": 2
       },
