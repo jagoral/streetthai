@@ -492,6 +492,23 @@ describe("on a desktop", () => {
     await expect.poll(() => app.audio.started).toHaveLength(1);
   });
 
+  test.each([
+    ["The Topic first-days, 1 phrase", "/topics/first-days"],
+    ["The Topic shopping, 2 phrases, locked", "/topics/shopping"],
+  ])(
+    "Enter on the row %s opens that Topic, and Space still plays the open one",
+    async (name, path) => {
+      const app = await open("/topics/greetings");
+      await expect.element(link("Start: How much is this?")).toBeVisible();
+      focus(link(name).element());
+      await userEvent.keyboard(" ");
+      await expect.poll(() => app.audio.started).toHaveLength(1);
+      await userEvent.keyboard("{Enter}");
+      await expect.poll(app.address).toBe(path);
+      await expect.element(link(`${name}, open`)).toHaveFocus();
+    },
+  );
+
   test("in a locked Topic Space rests and Enter opens the Pass page beside the Topics", async () => {
     const app = await open("/topics/shopping");
     await expect.element(link("See the Thailand Pass")).toBeVisible();
@@ -643,6 +660,11 @@ function rowNames(): readonly (string | null)[] {
 
 function headings(level: number): readonly (string | null)[] {
   return [...document.querySelectorAll(`main h${level}`)].map(({ textContent }) => textContent);
+}
+
+function focus(element: Element): void {
+  if (!(element instanceof HTMLElement)) throw new Error("not a control");
+  element.focus();
 }
 
 function openStage(): Element {
