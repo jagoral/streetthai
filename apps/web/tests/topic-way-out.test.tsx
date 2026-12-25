@@ -34,6 +34,22 @@ test.each([
   await expect.poll(() => app.address()).toBe("/phrases");
 });
 
+test.each([
+  [390, 844],
+  [360, 640],
+  [320, 568],
+])("at %i x %i the finished message leads to Home, clear of the button", async (width, height) => {
+  await page.viewport(width, height);
+  const app = await finishTopic();
+  const home = page.getByRole("link", { name: "Go to Home" });
+  const foot = document.querySelector('[data-slot="screen-footer"] a');
+  if (foot === null) throw new Error("the Topic has no button");
+  await expect.poll(() => boxOf(foot).top - boxOf(home.element()).bottom).toBeGreaterThanOrEqual(0);
+  expect(boxOf(home.element()).height).toBeGreaterThanOrEqual(44);
+  await home.click();
+  await expect.poll(() => app.address()).toBe("/");
+});
+
 test("a row that the keyboard reaches from below stands clear of the bar", async () => {
   await finishTopic();
   const rows = [...document.querySelectorAll<HTMLElement>('[data-slot="phrase-row"] button')];

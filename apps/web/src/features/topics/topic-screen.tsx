@@ -10,6 +10,7 @@ import { Link, useHydrated } from "@tanstack/react-router";
 import { Fragment, useId, useState, type ReactNode } from "react";
 import type { AudioPlayer } from "../../audio/audio-player.ts";
 import type { ListAccess } from "../../billing/last-access.ts";
+import { textPressClassName } from "../../components/action-class.ts";
 import { Chevron } from "../../components/chevron.tsx";
 import { DeviceMarks, hiddenForPlace } from "../../components/device-marks.tsx";
 import { ScreenFrame, stayingHeaderClassName } from "../../components/screen-frame.tsx";
@@ -226,26 +227,36 @@ export function TopicScreen({
         {act?.isFinished === true && (
           <div data-slot="topic-finished" className="flex items-start gap-2 pt-6 pb-3.5">
             <Tick className="-ml-1 size-6 shrink-0" />
-            {act.isAllFinished ? (
-              <FinishedNote
-                topics={topics}
-                hasPaidAccess={access?.hasPaidAccess}
-                wayToTopics={{ from: list, focusReturn }}
-                title="p"
-                className="min-w-0 flex-1"
-                titleClassName="text-ui-lead font-medium"
-                textClassName="pt-1 text-ui-md"
-              />
-            ) : (
-              <div className="min-w-0 flex-1">
-                <p className="text-ui-lead font-medium text-pretty">
-                  You have finished “{topic.title}”
-                </p>
-                <p className="pt-1 text-ui-md text-muted-foreground">
-                  You can repeat it, and it stays finished.
-                </p>
-              </div>
-            )}
+            <div className="min-w-0 flex-1">
+              {act.isAllFinished ? (
+                <FinishedNote
+                  topics={topics}
+                  hasPaidAccess={access?.hasPaidAccess}
+                  wayToTopics={{ from: list, focusReturn }}
+                  title="p"
+                  titleClassName="text-ui-lead font-medium"
+                  textClassName="pt-1 text-ui-md"
+                />
+              ) : (
+                <>
+                  <p className="text-ui-lead font-medium text-pretty">
+                    You have finished “{topic.title}”
+                  </p>
+                  <p className="pt-1 text-ui-md text-muted-foreground">
+                    You can repeat it, and it stays finished.
+                  </p>
+                </>
+              )}
+              <Link
+                to="/"
+                className={cn(
+                  textPressClassName,
+                  "touch-control mt-1 inline-flex min-h-11 items-center text-ui-md font-medium underline underline-offset-4",
+                )}
+              >
+                Go to Home
+              </Link>
+            </div>
           </div>
         )}
       </div>
