@@ -125,7 +125,16 @@ export function StageWords({
         {thai}
       </p>
       {meanings !== undefined && (
-        <TextRuler texts={meanings} className={meaningType} onWidths={setMeaningWidths} />
+        <>
+          <ul aria-label="Word by word" className="sr-only">
+            {spokenWords(syllables).map((word, index) => (
+              <li key={index}>
+                {`${word.map(({ soundSpelling }) => soundSpelling).join("-")}: ${meanings[index] ?? ""}`}
+              </li>
+            ))}
+          </ul>
+          <TextRuler texts={meanings} className={meaningType} onWidths={setMeaningWidths} />
+        </>
       )}
       {line !== undefined && (
         <div

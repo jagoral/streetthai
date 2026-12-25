@@ -22,6 +22,7 @@ import {
   useTrade,
 } from "../phrases/stage-cards.tsx";
 import { VoiceSwitch } from "../phrases/voice-switch.tsx";
+import { useWordMeanings } from "../phrases/word-meanings.ts";
 import { SaveMessage, StageSave } from "../saved/save-button.tsx";
 import { fromTheStart } from "../steps/use-open-step.ts";
 import type { BuildUpScreenProps } from "./build-up-screen.tsx";
@@ -87,6 +88,8 @@ export function BuildUpStage({
   const { cards } = lines;
   const reply = lines.large.reply === undefined ? undefined : lines.large;
   const replyUrl = reply?.line.clip?.url;
+  const replyLine = reply?.line;
+  const replyMeanings = useWordMeanings(replyLine);
   const isSlower = useSlower(slower);
   const replyPlayback = useClipPlayback({
     audio,
@@ -301,6 +304,7 @@ export function BuildUpStage({
                 syllables={reply.line.syllables}
                 thai={reply.line.thai}
                 {...largestWords(window)}
+                meanings={replyMeanings}
                 ride={replyUrl === undefined ? undefined : replyRide}
               />
             )}
