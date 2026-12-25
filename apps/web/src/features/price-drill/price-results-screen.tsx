@@ -186,7 +186,7 @@ function MissedRow({
                 ring={isActive}
                 marked={numbers}
               />
-              {!sum.isOneWord && <PriceSum sum={sum} className="pt-2" />}
+              {!sum.isPlain && <PriceSum sum={sum} className="pt-2" />}
             </>
           )}
         </div>

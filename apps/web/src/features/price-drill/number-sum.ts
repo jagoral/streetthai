@@ -2,10 +2,10 @@ import { numberWords, type PriceItem, type VendorLine } from "@streetthai/conten
 
 /** How the words of a price make its amount. */
 export interface NumberSum {
-  /** Such as "one hundred + five", or "forty" for a number of one word. */
+  /** Such as "one hundred + five", or "four × ten" for a number of one word. */
   readonly parts: string;
-  /** Whether one word says the whole number, so that nothing has to be added up. */
-  readonly isOneWord: boolean;
+  /** Whether one word says the whole number, as "twenty" does, so that there is nothing to work out. */
+  readonly isPlain: boolean;
   /** The amount as digits, such as "1,200". */
   readonly amount: string;
   /** What a Learner could take for another amount. */
@@ -35,9 +35,10 @@ export function numberSum(
 ): NumberSum | undefined {
   const words = numberWords(line);
   if (words.length === 0) return undefined;
+  const product = timesTen(amount);
   const sum = {
-    parts: partsOf(amount).join(" + "),
-    isOneWord: words.length === 1,
+    parts: product ?? partsOf(amount).join(" + "),
+    isPlain: words.length === 1 && product === undefined,
     amount: digitsOf(amount),
   };
   const note = noteOf(words, amount, prices);
@@ -104,6 +105,13 @@ function partsOf(amount: number): readonly string[] {
     named(ones, Math.floor((amount % 1000) / 100), " hundred"),
     ...(rest === 11 ? ["eleven"] : [named(tens, Math.floor(rest / 10)), named(ones, rest % 10)]),
   ].filter((part) => part !== undefined);
+}
+
+/** "Four × ten" for 40, as Thai says every full ten from thirty on. */
+function timesTen(amount: number): string | undefined {
+  const count = amount / 10;
+  const name = count >= 3 && count <= 9 ? ones[count - 1] : undefined;
+  return name && `${name} × ten`;
 }
 
 function named(names: readonly string[], count: number, unit = ""): string | undefined {

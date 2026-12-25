@@ -2,12 +2,8 @@ import type { VendorLine, Voice } from "@streetthai/content";
 import type { StageMemory } from "../../stage/stage-memory.ts";
 import type { RunCounts } from "./answers-words.ts";
 import type { Missed } from "./missed-store.ts";
-import {
-  shuffled,
-  type AnswerQuestion,
-  type HeardAnswer,
-  type Random,
-} from "./answer-questions.ts";
+import { reordered, type Random } from "../../lib/shuffled.ts";
+import type { AnswerQuestion, HeardAnswer } from "./answer-questions.ts";
 
 /** An answer in the voice that says it now. */
 export interface AskedAnswer extends AnswerQuestion {
@@ -83,17 +79,24 @@ export function skipAnswer({ questions, round, ...run }: AnswerRun): AnswerRun {
   };
 }
 
-/** Asks only the missed answers again, each in the other voice and with its choices in another order. */
+/**
+ * Asks only the missed answers again in another order, each in the other voice and with its choices in other
+ * places.
+ */
 export function retryMissed(run: AnswerRun, random: Random): AnswerRun {
-  const ids = missedAnswers(run).map(({ id }) => id);
+  const missed = new Set(missedAnswers(run).map(({ id }) => id));
+  const ids = reordered(
+    [...new Set([...run.round.ids, ...missed])].filter((id) => missed.has(id)),
+    random,
+  );
   return {
     ...run,
     questions: run.questions.map((question) =>
-      ids.includes(question.id)
+      missed.has(question.id)
         ? {
             ...question,
             voice: otherVoice[question.voice],
-            choices: shuffled(question.choices, random),
+            choices: reordered(question.choices, random),
           }
         : question,
     ),

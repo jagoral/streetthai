@@ -10,6 +10,7 @@ import { FakeAudioPlayer } from "./fake-audio-player.ts";
 import { FakeRideMotion } from "./fake-ride-motion.ts";
 import { toPhrases } from "./prices-exit.ts";
 import { boxOf, expectNoHorizontalOverflow, expectReadable, settle } from "./screen-checks.ts";
+import { unmixed } from "./random-from.ts";
 
 useRidePage();
 
@@ -78,9 +79,9 @@ test("Slower plays the price slowly at once, and goes off when the clip ends", a
 });
 
 test("a phone goes on at the same price after another screen", async () => {
-  const { audio, routes } = mount();
+  const { audio, routes } = mount(14, 4);
   await hear(audio);
-  await page.getByRole("button", { name: "1500 baht" }).click();
+  await page.getByRole("button", { name: "14 baht", exact: true }).click();
   await page.getByRole("button", { name: "Next" }).click();
   await expect.element(page.getByText("2 of 4")).toBeVisible();
   await page.getByRole("link", { name: "Close" }).click();
@@ -92,7 +93,7 @@ test("a phone goes on at the same price after another screen", async () => {
 });
 
 test("the end explains each missed price", async () => {
-  const { audio } = mount(120, 1);
+  const { audio } = mount(120);
   await hear(audio);
   await page.getByRole("button", { name: "14 baht", exact: true }).click();
   await page.getByRole("button", { name: "Next" }).click();
@@ -113,13 +114,21 @@ test("105 is told apart from 150, and 100 from 101", async () => {
   }
 });
 
+test("a missed 40 says four × ten at the end", async () => {
+  const { audio } = mount(40);
+  await hear(audio);
+  await page.getByRole("button", { name: "14 baht", exact: true }).click();
+  await page.getByRole("button", { name: "Next" }).click();
+  await expect.poll(sumText).toBe("four × ten = 40");
+});
+
 test("a missed price of one word shows its meaning at the end, and no sum", async () => {
-  const { audio } = mount(40, 1);
+  const { audio } = mount(20);
   await hear(audio);
   await page.getByRole("button", { name: "14 baht", exact: true }).click();
   await page.getByRole("button", { name: "Next" }).click();
   await expect.element(page.getByRole("heading", { name: "One to hear again" })).toBeVisible();
-  await expect.poll(markedMeanings).toEqual(["forty"]);
+  await expect.poll(markedMeanings).toEqual(["twenty"]);
   expect(sumText()).toBe("");
 });
 
@@ -131,7 +140,7 @@ test.each([
   "on a desktop of %ix%i the longest price is explained without scrolling",
   async (width, height) => {
     await page.viewport(width, height);
-    mount(1200, 4, true);
+    mount(1200, 1, true);
     await page.getByRole("button", { name: "14 baht", exact: true }).click();
     await expect.poll(sumText).toMatch(/^one thousand \+ two hundred = 1,200/);
     expect(markedMeanings()).toEqual(["thousand", "two"]);
@@ -144,7 +153,7 @@ test.each([
 );
 
 /** The drill with the price of `amount` first, in a run of `length`. */
-function mount(amount = 1500, length = 4, onStage = false) {
+function mount(amount = 1500, length = 1, onStage = false) {
   const audio = new FakeAudioPlayer();
   const others = [14, 100, 250, 40].filter((other) => other !== amount);
   const all = pricesOf(amount, ...others);
@@ -155,6 +164,7 @@ function mount(amount = 1500, length = 4, onStage = false) {
     prices,
     audio,
     memory: createStageMemory(),
+    random: unmixed,
     exit: toPhrases,
     motion: new FakeRideMotion(),
   };

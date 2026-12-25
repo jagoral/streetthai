@@ -28,6 +28,7 @@ import { toPhrases } from "./prices-exit.ts";
 import { packPrices } from "./price-content.ts";
 import { topicCatalog } from "./topic-library.ts";
 import { topicOfCards } from "./topic-page.tsx";
+import { unmixed } from "./random-from.ts";
 
 const cleanups: (() => void)[] = [];
 
@@ -262,6 +263,7 @@ const screens: readonly Screen[] = [
         prices={prices}
         audio={audio}
         memory={memory}
+        random={unmixed}
         exit={toPhrases}
         motion={motion}
       />

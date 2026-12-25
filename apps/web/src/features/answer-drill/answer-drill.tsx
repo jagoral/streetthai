@@ -10,7 +10,8 @@ import { AnswerEndScreen } from "./answer-end-screen.tsx";
 import { AnswerEndStage } from "./answer-end-stage.tsx";
 import { AnswerQuestionScreen } from "./answer-question-screen.tsx";
 import { AnswerQuestionStage } from "./answer-question-stage.tsx";
-import { answerQuestions, type AnswerSource, type Random } from "./answer-questions.ts";
+import type { Random } from "../../lib/shuffled.ts";
+import { answerQuestions, type AnswerSource } from "./answer-questions.ts";
 import {
   heardBefore,
   inVoice,

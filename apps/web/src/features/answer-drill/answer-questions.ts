@@ -5,6 +5,7 @@ import {
   type VendorLine,
   type Voice,
 } from "@streetthai/content";
+import { shuffled, type Random } from "../../lib/shuffled.ts";
 
 /** A Phrase Card as this exercise needs it. */
 export type AskedPhrase = Pick<
@@ -32,9 +33,6 @@ export const choiceCount = 3;
 
 /** The longest answer, in syllables without its polite particle. */
 const longestAnswer = 5;
-
-/** A number from 0 up to 1, as `Math.random` gives it. */
-export type Random = () => number;
 
 export interface AnswerSource {
   /** The phrases the Learner met. */
@@ -144,14 +142,6 @@ export function answersOf({ id, topicId, meaning: said, replyVariants }: AskedPh
       ? [{ phraseId: id, topicId, meaning, lines, sounds: soundsOf(lines), words }]
       : [];
   });
-}
-
-/** The same items in another order. */
-export function shuffled<Item>(items: readonly Item[], random: Random): Item[] {
-  return items
-    .map((item) => ({ item, place: random() }))
-    .toSorted((one, other) => one.place - other.place)
-    .map(({ item }) => item);
 }
 
 interface NextQuestion {

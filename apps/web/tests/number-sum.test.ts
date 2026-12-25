@@ -6,13 +6,14 @@ import { packPrices } from "./price-content.ts";
 
 test.each([
   [14, "ten + four"],
+  [20, "twenty"],
   [21, "twenty + one"],
-  [40, "forty"],
+  [40, "four × ten"],
   [250, "two hundred + fifty"],
 ])("%i is %s, and nothing was dropped", (amount, parts) => {
   expect(sumsOf(amount)).toEqual([
-    { parts, isOneWord: amount === 40, amount: `${amount}` },
-    { parts, isOneWord: amount === 40, amount: `${amount}` },
+    { parts, isPlain: amount === 20, amount: `${amount}` },
+    { parts, isPlain: amount === 20, amount: `${amount}` },
   ]);
 });
 

@@ -1,6 +1,7 @@
 import type { PriceItem, VendorLine, Voice } from "@streetthai/content";
 import type { StageMemory } from "../../stage/stage-memory.ts";
-import { priceQuestions, type PriceQuestion } from "./price-questions.ts";
+import type { Random } from "../../lib/shuffled.ts";
+import { askedAnew, priceQuestions, type PriceQuestion } from "./price-questions.ts";
 
 /** Prices asked one after another. */
 export interface PriceRound {
@@ -22,8 +23,8 @@ export interface MissedPrice {
   readonly picked: number;
 }
 
-export function startRun(prices: readonly PriceItem[], voice: Voice): PriceRun {
-  return { questions: priceQuestions(prices, voice), voice, index: 0, picks: [] };
+export function startRun(prices: readonly PriceItem[], voice: Voice, random: Random): PriceRun {
+  return { questions: priceQuestions(prices, voice, random), voice, index: 0, picks: [] };
 }
 
 /** What the vendor says in `voice`, or in the voice the run started with when that has no clip. */
@@ -43,10 +44,11 @@ export function missedPrices({ questions, picks }: PriceRound): readonly MissedP
   });
 }
 
-/** Asks only the missed prices again, in the other voice. */
-export function retryRun(run: PriceRun): PriceRun {
+/** Asks only the missed prices again, in the other voice, in another order and beside other amounts. */
+export function retryRun(run: PriceRun, prices: readonly PriceItem[], random: Random): PriceRun {
+  const missed = missedPrices(run).map(({ question }) => question);
   return {
-    questions: missedPrices(run).map(({ question }) => question),
+    questions: askedAnew(prices, missed, random),
     voice: run.voice === "female" ? "male" : "female",
     index: 0,
     picks: [],
