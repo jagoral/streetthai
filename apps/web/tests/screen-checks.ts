@@ -33,7 +33,7 @@ export function expectNoHorizontalOverflow(container: Element): void {
   const tooWide: string[] = [];
   for (const element of [container, ...container.querySelectorAll("*")]) {
     if (element instanceof SVGElement && !(element instanceof SVGSVGElement)) continue;
-    if (element.classList.contains("sr-only")) continue;
+    if (element.closest(unseen) !== null) continue;
     const { scrollWidth, clientWidth, tagName, className } = element;
     const { right } = element.getBoundingClientRect();
     if (scrollWidth > (clientWidth || scrollWidth) || right > window.innerWidth) {
@@ -54,7 +54,7 @@ export type Box = Omit<DOMRect, "toJSON">;
 /** Every link and button that the layout shows is large enough for a finger. */
 export function expectTargets(container: Element): void {
   for (const target of container.querySelectorAll("a, button")) {
-    if (!target.checkVisibility()) continue;
+    if (!target.checkVisibility() || target.matches(unseen)) continue;
     const { width, height } = boxOf(target);
     const name = target.getAttribute("aria-label") ?? target.textContent;
     expect(Math.min(width, height), `${name}`).toBeGreaterThanOrEqual(44);
@@ -161,3 +161,6 @@ function cssAlpha(byte: number): number {
     ? twoDecimals
     : Math.round((byte / 255) * 1000) / 1000;
 }
+
+/** What only a screen reader finds. With the focus, as a skip link, it is in sight. */
+const unseen = ".sr-only:not(:focus)";

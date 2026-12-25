@@ -106,6 +106,19 @@ export function SetNote({ set, cards }: SetNoteProps) {
   );
 }
 
+export interface SaidLineProps {
+  playAll: Pick<PlayAllHere, "said">;
+}
+
+/** The English word that a screen reader says before its Thai. It is there before the word comes. */
+export function SaidLine({ playAll: { said } }: SaidLineProps) {
+  return (
+    <span aria-live="polite" data-slot="said" className="sr-only">
+      {said}
+    </span>
+  );
+}
+
 export interface WordRowsProps extends SetProps {
   cards: readonly RowCard[];
   playAll: PlayAllHere;

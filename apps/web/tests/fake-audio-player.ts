@@ -23,14 +23,16 @@ export class FakeAudioPlayer implements AudioPlayer {
     return Promise.resolve();
   }
 
-  play(url: string, { playbackRate = 1 }: PlayOptions = {}): Promise<void> {
+  /** Settles a few steps after the clip is over, as the real player does, and not at once. */
+  async play(url: string, { playbackRate = 1 }: PlayOptions = {}): Promise<void> {
     this.#end();
     this.speed = playbackRate;
     this.started.push(url);
-    return new Promise((resolve, reject) => {
+    const finished = new Promise<void>((resolve, reject) => {
       this.#resolveCurrent = resolve;
       this.#rejectCurrent = reject;
     });
+    await Promise.all([Promise.resolve(), finished]);
   }
 
   prepare(url: string, { playbackRate = 1 }: PlayOptions = {}): void {

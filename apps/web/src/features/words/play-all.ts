@@ -7,11 +7,12 @@ export interface PlayAllWord {
 
 /**
  * Where Play all stands: at a word that the fill is on its way to, that sounds, or that is the Learner's
- * turn to say. While a key is held down it aims at a word in silence.
+ * turn to say. While a key is held down it aims at a word in silence. When a screen reader names the words,
+ * it opens at the first one with the time to say "Stop", the new name of the button.
  */
 export interface PlayAllPlace {
   readonly index: number;
-  readonly step: "arriving" | "sounding" | "turn" | "aiming";
+  readonly step: "opening" | "arriving" | "sounding" | "turn" | "aiming";
   /** Whether the fill slides here from the row above, instead of fading in. */
   readonly slides: boolean;
 }
@@ -28,9 +29,11 @@ export interface PlayAll {
 }
 
 export type PlayAllEvent =
-  | { readonly type: "start" | "arrived" | "heard" | "failed" | "stop" | "forget" }
-  /** A tap on a row while Play all is on. */
-  | { readonly type: "choose"; readonly index: number }
+  | { readonly type: "arrived" | "heard" | "failed" | "stop" | "forget" }
+  /** `isNamed` says that a screen reader has the English word to say before the Thai sounds. */
+  | { readonly type: "start"; readonly isNamed: boolean }
+  /** A tap on a row or a key that chose it, while Play all is on. */
+  | { readonly type: "choose"; readonly index: number; readonly isNamed: boolean }
   /** A held key passes a row. The word sounds once it is chosen. */
   | { readonly type: "aim"; readonly index: number }
   | { readonly type: "next"; readonly slides: boolean };
@@ -46,7 +49,10 @@ export function playAllAfter(
   const { at, turn, failed } = state;
   if (event.type === "start") {
     const first = wordAfter(words, -1);
-    return first === undefined ? state : { ...noPlayAll, at: sounding(first), turn: turn + 1 };
+    if (first === undefined) return state;
+    return event.isNamed
+      ? { ...noPlayAll, at: { ...arriving(first), step: "opening" }, turn }
+      : { ...noPlayAll, at: sounding(first), turn: turn + 1 };
   }
   if (event.type === "forget") return { ...noPlayAll, turn };
   if (at === undefined) return state;
@@ -54,10 +60,12 @@ export function playAllAfter(
     case "stop":
       return { ...state, at: undefined };
     case "choose":
+      if (event.isNamed) return { ...state, at: arriving(event.index) };
       return { ...withAnotherTry(state, event.index, words), at: sounding(event.index) };
     case "aim":
       return { ...state, at: { index: event.index, step: "aiming", slides: false } };
     case "arrived":
+      if (at.step === "opening") return { ...state, at: arriving(at.index) };
       return at.step === "arriving"
         ? { ...withAnotherTry(state, at.index, words), at: { ...at, step: "sounding" } }
         : state;
@@ -84,6 +92,11 @@ export function pauseAfter(length: number): number {
   return Math.max(2000, length * 1000 + 1000);
 }
 
+/** How long a screen reader needs to say an English word, or the name of a button, in ms. */
+export function timeToSay(text: string): number {
+  return 700 + text.length * 80;
+}
+
 /** The line under the words once Play all is through, when it passed over some of them. */
 export function passedOver(
   { hasEnded, failed }: PlayAll,
@@ -108,6 +121,10 @@ function sounding(index: number): PlayAllPlace {
   return { index, step: "sounding", slides: false };
 }
 
+function arriving(index: number, slides = false): PlayAllPlace {
+  return { index, step: "arriving", slides };
+}
+
 function goOn(
   state: PlayAll,
   index: number,
@@ -117,5 +134,5 @@ function goOn(
   const next = wordAfter(words, index);
   return next === undefined
     ? { ...state, at: undefined, hasEnded: true }
-    : { ...state, at: { index: next, step: "arriving", slides } };
+    : { ...state, at: arriving(next, slides) };
 }
