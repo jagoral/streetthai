@@ -5980,6 +5980,29 @@
       "date": "2026-12-25"
     }
   ],
+  "hotter-than-yesterday": [
+    {
+      "textHash": "f9123775e1342c2f01e5f032ae830c56bbaae7395ca60b9475846fcb7c0f70d6",
+      "backTranslation": {
+        "line": "It is hotter than yesterday.",
+        "replies": ["Yes, much hotter.", "I think it is just as hot (the same as yesterday)."]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [
+        "Reply 2 uses the casual word that can mean I or we. With the male polite particle and no context it can be heard as we, while the card says I."
+      ],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
   "how-long-stop": [
     {
       "textHash": "5498d49a506088ae3951c72557be6aa4d2f2e01941c794cbbf7eb5411e161d3c",
@@ -6039,6 +6062,29 @@
       "problems": [],
       "better": null,
       "date": "2026-12-24"
+    }
+  ],
+  "how-many-islands": [
+    {
+      "textHash": "b75ff9d39d80ad9e6dbd0cad85a642b04e095494cb6d6d17794dec2a2adef6f8",
+      "backTranslation": {
+        "line": "How many islands are you going to? / How many islands does it go to?",
+        "replies": ["Three islands.", "Just one island."]
+      },
+      "scores": {
+        "meaning": 1,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [
+        "With no subject, the line can also be heard as asking the listener how many islands they are going to. Only the setting, such as a boat seller or a tour desk, makes it mean how many islands the trip visits."
+      ],
+      "better": null,
+      "date": "2026-12-25"
     }
   ],
   "how-many-stops": [
@@ -8527,6 +8573,29 @@
         "consistency": 2
       },
       "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
+  "like-rainy-season": [
+    {
+      "textHash": "6f46516efa0a34561d38484ac241aa8ec9daa05850c09589c1dbe6a33b249dfc",
+      "backTranslation": {
+        "line": "I like the rainy season.",
+        "replies": ["I like it too. It is nice that it is not hot.", "I like the cool season more."]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [
+        "Reply 2 uses the casual word that can mean I or we. With the male polite particle and no context it can be heard as we, while the card says I."
+      ],
       "better": null,
       "date": "2026-12-25"
     }
@@ -11277,6 +11346,48 @@
       "date": "2026-12-24"
     }
   ],
+  "rain-has-stopped": [
+    {
+      "textHash": "199c582cd3a60635ffe0ce8f3cc0ce2d6eeb23e7967949fe6c179777240dbc4e",
+      "backTranslation": {
+        "line": "The rain has stopped.",
+        "replies": ["Let us go, then.", "Oh, that is nice."]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
+  "rain-today": [
+    {
+      "textHash": "eee4e3e877d88fba72a5afbd5853a5f4b02ddcc04cc25700ea1c600062edb443",
+      "backTranslation": {
+        "line": "Is it going to rain today?",
+        "replies": ["I do not think it will.", "It might rain in the evening."]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
   "really": [
     {
       "textHash": "2898a6ab7e26ff14d51b1f95078af3290d4c7fc6c1957f09777f42aae311b802",
@@ -12796,6 +12907,27 @@
         "A shorter respectful line is common: the same request without \"can or not\" at the end. The softener \"a little\" and the polite particle already make it polite."
       ],
       "better": "ชี้ให้ดูหน่อยครับ",
+      "date": "2026-12-25"
+    }
+  ],
+  "shower-here": [
+    {
+      "textHash": "2eaa3708055c2a507f1490dac98154bdea7f6380898a5f9610e9d01775ee9ff7",
+      "backTranslation": {
+        "line": "Is there a place to shower?",
+        "replies": ["Yes, it is behind the shop.", "Yes, it is twenty baht."]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
       "date": "2026-12-25"
     }
   ],
@@ -16684,6 +16816,27 @@
       "date": "2026-12-25"
     }
   ],
+  "very-sunny": [
+    {
+      "textHash": "d0b04ca1bb17ae891b1575769355b00fe26dab9c6ff4d9d1757ba7295af1c34e",
+      "backTranslation": {
+        "line": "The sun is very strong.",
+        "replies": ["Yes, and it is very hot too.", "Let us go and sit in the shade."]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
   "very-windy": [
     {
       "textHash": "2cbc839625dda4fe908030430fe9b849525c723b15066a41a0fc2c000dc79602",
@@ -16724,6 +16877,25 @@
       "problems": [
         "The tip asks about the boat with the verb for 'go', but the second reply uses the verb for 'go out, depart', which is the usual one for a boat leaving in bad weather. The tip's question also has no polite particle and does not carry the 'still' in its English. Use the reply's verb in the tip."
       ],
+      "better": null,
+      "date": "2026-12-25"
+    },
+    {
+      "textHash": "5715e58f7ae76398dc6905e8e2da9010d40d5d637418278354c94d24741d9851",
+      "backTranslation": {
+        "line": "The wind is very strong.",
+        "replies": ["Hold on to your hat.", "Please close the window."]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
       "better": null,
       "date": "2026-12-25"
     }
@@ -16783,6 +16955,29 @@
         "consistency": 2
       },
       "problems": [],
+      "better": null,
+      "date": "2026-12-25"
+    }
+  ],
+  "wait-until-rain-stops": [
+    {
+      "textHash": "ddbfe316ebc177a4574c7a05239715b8c61505b90c7faa1f35e1536a24743e26",
+      "backTranslation": {
+        "line": "Let us wait for the rain to stop first, okay?",
+        "replies": ["Good idea, that suits me too.", "It is about to stop."]
+      },
+      "scores": {
+        "meaning": 1,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [
+        "The line has no word for together, so it can also be heard as asking the listener to wait, or as saying that the speaker will wait. The card says let us wait, which only the situation makes clear."
+      ],
       "better": null,
       "date": "2026-12-25"
     }
@@ -17200,6 +17395,27 @@
       "problems": [],
       "better": null,
       "date": "2026-12-24"
+    }
+  ],
+  "weather-today": [
+    {
+      "textHash": "09f8a57b32f4dd06297579a49dd015420531a9361fb22388af4553dd024e6d9d",
+      "backTranslation": {
+        "line": "What is the weather like today?",
+        "replies": ["It is very hot.", "It is pleasantly cool."]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-25"
     }
   ],
   "what-a-pity": [
