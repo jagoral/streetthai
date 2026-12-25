@@ -8,13 +8,13 @@ import { boxOf, expectNoOverlap, expectReadable, settle } from "./screen-checks.
 
 useAppPage("saved-desktop-test", [1280, 800]);
 
-test("Save is as wide on as off, left of Show to Local, and its message stands under it", async () => {
+test("Save is as wide on as off, right of Show to Local, and its message stands under it", async () => {
   const app = await mountApp("/phrases/how-much");
   app.clock.hold();
   await expect.element(save).toHaveTextContent("Save");
   const off = boxOf(save.element());
   const local = boxOf(page.getByRole("button", { name: "Show to Local" }).element());
-  expect([off.width, off.height, local.left - off.right]).toEqual([102, 44, 8]);
+  expect([off.width, off.height, off.left - local.right]).toEqual([102, 44, 8]);
   const title = boxOf(heading("How much is this?").element());
   await save.click();
   await expect.element(save).toHaveTextContent("Saved");
@@ -71,6 +71,7 @@ test.each(["/phrases/how-much", "/phrases/build/can#4"])(
     await expect.element(page.getByText("They may say").first()).toBeVisible();
     await expect.element(save).not.toBeInTheDocument();
     expect(document.activeElement).not.toBe(document.body);
+    await expect.element(page.getByRole("button", { name: /^You say: .+ Saved\.$/ })).toBeVisible();
     expect(boxOf(local.element())).toEqual(before);
     await userEvent.keyboard("1");
     await expect.element(save).toHaveAttribute("aria-pressed", "true");

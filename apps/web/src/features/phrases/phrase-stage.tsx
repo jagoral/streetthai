@@ -171,7 +171,6 @@ export function PhraseStage({
               Word by word
             </Toggle>
           )}
-          {save !== undefined && <StageSave save={save} isAway={reply !== undefined} />}
           <ThaiWindow
             trigger={
               <button
@@ -192,6 +191,7 @@ export function PhraseStage({
             playback={card.lines[chosen.voice].clip && playback}
             note={previewNote(card.lines[chosen.voice])}
           />
+          {save !== undefined && <StageSave save={save} isAway={reply !== undefined} />}
           <VoiceSwitch
             of={reply === undefined ? "learner" : "local"}
             voice={reply === undefined ? chosen.voice : chosen.replyVoice}
@@ -282,10 +282,7 @@ export function PhraseStage({
         }
         message={
           save && (
-            <SaveMessage
-              save={save}
-              className="ml-auto w-106.75 min-w-max snug:w-122.75 grand:w-125.25"
-            />
+            <SaveMessage save={save} className="ml-auto w-69.5 min-w-max snug:w-85.5 grand:w-88" />
           )
         }
       />
@@ -313,6 +310,7 @@ export function PhraseStage({
               key={index}
               line={line}
               number={index + 1}
+              isSaved={save?.isSaved}
               word={cardWord && cardWord * window.scale}
               onChoose={() => choose(index)}
             />

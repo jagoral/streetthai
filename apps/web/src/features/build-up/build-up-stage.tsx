@@ -197,7 +197,6 @@ export function BuildUpStage({
         controls={
           <>
             <div {...arrives} className="flex gap-2">
-              <StageSave save={save} isAway={reply !== undefined} />
               <ThaiWindow
                 trigger={
                   <button
@@ -215,6 +214,7 @@ export function BuildUpStage({
                 playback={card.lines[voice].clip && { ...buildUp.playback, toggle }}
                 note={previewNote(card.lines[voice])}
               />
+              <StageSave save={save} isAway={reply !== undefined} />
             </div>
             <VoiceSwitch
               of={reply === undefined ? "learner" : "local"}
@@ -342,6 +342,7 @@ export function BuildUpStage({
                   key={index}
                   line={line}
                   number={index + 1}
+                  isSaved={save.isSaved}
                   word={cardWord && cardWord * window.scale}
                   onChoose={() => choose(index)}
                 />

@@ -233,6 +233,7 @@ export function PhraseCardScreen({
           card={card}
           voices={voices}
           reply={reply}
+          isSaved={saved?.save.isSaved}
           isPlaying={playback.status === "playing"}
           ride={ride}
           onChoose={choose}

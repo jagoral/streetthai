@@ -3,6 +3,7 @@ import { useLayoutEffect, useRef, type ReactNode } from "react";
 import { ToneSyllables } from "../../components/tone-syllables.tsx";
 import { asTitle } from "../../lib/as-title.ts";
 import { cn } from "../../lib/utils.ts";
+import { SavedMark } from "../saved/save-button.tsx";
 import type { BallRide } from "../../ride/use-ball-ride.ts";
 import { PlayGlyph } from "../steps/step-player.tsx";
 import {
@@ -21,6 +22,8 @@ export interface CardBodyProps {
   /** The place of the large Reply Variant, or `undefined` for the learner's own line. */
   reply?: number | undefined;
   isPlaying?: boolean;
+  /** Whether the phrase is saved, which the row of the learner's own line shows. */
+  isSaved?: boolean | undefined;
   /** The ball of the large line. Without it the strokes have no ring. */
   ride?: BallRide | undefined;
   /** Hears a tap on a line, and when it was. */
@@ -57,6 +60,7 @@ export function CardBody({
   voices,
   reply,
   isPlaying = false,
+  isSaved = false,
   ride,
   onChoose,
   also,
@@ -105,14 +109,23 @@ export function CardBody({
           type="button"
           data-slot="own-row"
           data-practice=""
-          aria-label={spoken("You say", card.meaning, own.clip && "Play")}
+          aria-label={spoken(
+            "You say",
+            card.meaning,
+            [isSaved && "Saved.", own.clip && "Play"].filter(Boolean).join(" "),
+          )}
           onClick={({ timeStamp }) => choose(undefined, timeStamp)}
           className={cn(lineRowClassName, "mt-1")}
         >
           <LineRowParts
             label="You say"
             sentence={asTitle(card.meaning)}
-            sign={own.clip && <PlayGlyph sounds={false} className="size-5" />}
+            sign={
+              <>
+                {isSaved && <SavedMark />}
+                {own.clip && <PlayGlyph sounds={false} className="ml-3 size-5" />}
+              </>
+            }
           />
         </button>
       )}

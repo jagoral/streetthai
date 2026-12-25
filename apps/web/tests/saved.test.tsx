@@ -67,7 +67,7 @@ test.each(["/phrases/how-much?list=saved", "/phrases/build/can#4"])(
     const more = page.getByRole("button", { name: "More", exact: true });
     const [place, before] = [boxOf(save.element()), boxOf(more.element())];
     await page.getByRole("button", { name: /^They may say: / }).click();
-    await expect.element(page.getByRole("button", { name: /^You say: / })).toBeVisible();
+    await expect.element(page.getByRole("button", { name: /^You say: .+ Saved\./ })).toBeVisible();
     await expect.element(save).not.toBeInTheDocument();
     expect(boxOf(more.element())).toEqual(before);
     const under = document.elementFromPoint(

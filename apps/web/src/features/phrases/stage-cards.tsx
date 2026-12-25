@@ -8,6 +8,7 @@ import { largestWords, stageWidth } from "../../stage/stage-frame.tsx";
 import { keepFocus } from "../../stage/stage-keys.ts";
 import type { StageWindow } from "../../stage/stage-window.ts";
 import { WordRow } from "../../stage/stage-words.tsx";
+import { SavedMark } from "../saved/save-button.tsx";
 import type { PhraseVoices } from "./phrase-voices.tsx";
 
 /** One of the lines of a phrase on a stage: the learner's own or a reply. */
@@ -91,6 +92,8 @@ export interface LineCardProps {
   number: number;
   /** The word size in px, or `undefined` for a low card with the meaning only. */
   word: number | undefined;
+  /** Whether the phrase is saved, which only the card of the learner's own line shows. */
+  isSaved?: boolean | undefined;
   onChoose: () => void;
 }
 
@@ -99,8 +102,10 @@ export function LineCard({
   line: { who, meaning, line, reply },
   number,
   word,
+  isSaved = false,
   onChoose,
 }: LineCardProps) {
+  const showsSaved = isSaved && reply === undefined;
   const voiced = useVoiced();
   const isStrip = word === undefined;
   return (
@@ -109,7 +114,7 @@ export function LineCard({
       data-trade="card"
       data-option=""
       data-practice=""
-      aria-label={`${who}: ${meaning}`}
+      aria-label={`${who}: ${meaning}${showsSaved ? " Saved." : ""}`}
       aria-keyshortcuts={String(number)}
       onMouseDown={keepFocus}
       onClick={onChoose}
@@ -126,8 +131,9 @@ export function LineCard({
             : "flex min-h-6.5 w-full items-center gap-3 snug:min-h-6 snug:justify-between"
         }
       >
-        <span className="shrink-0 text-ui-sm whitespace-nowrap text-muted-foreground grand:text-ui-md">
+        <span className="flex shrink-0 items-center gap-2 text-ui-sm whitespace-nowrap text-muted-foreground grand:text-ui-md">
           {who}
+          {showsSaved && <SavedMark />}
         </span>
         <span
           className={

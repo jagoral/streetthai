@@ -161,7 +161,7 @@ test.each([1024, 1280, 1920])(
     const show = page.getByRole("button", { name: "Show to Local" });
     const save = page.getByRole("button", { name: "Save phrase" });
     await expect.element(row).toBeVisible();
-    const places = [row, save, show].map((one) => one.element());
+    const places = [row, show, save].map((one) => one.element());
     const lefts = () => places.map((place) => boxOf(place).left);
     const before = lefts();
     expect(before).toEqual(before.toSorted((one, other) => one - other));

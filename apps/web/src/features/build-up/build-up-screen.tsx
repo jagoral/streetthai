@@ -230,6 +230,7 @@ export function BuildUpScreen({
             card={card}
             voices={voices}
             reply={isReply ? reply : undefined}
+            isSaved={save.isSaved}
             isPlaying={large.playback.status === "playing"}
             ride={large.ride}
             onChoose={choose}

@@ -63,6 +63,14 @@ export function StageSave({ save, waiting = false, isAway = false }: SaveButtonP
   );
 }
 
+/**
+ * Shows on the learner's own line, while a reply is the large one, that the phrase is still saved. It is no
+ * button, and the row or card around it says "Saved" to a screen reader.
+ */
+export function SavedMark() {
+  return <Bookmark saved className="size-4 text-foreground" />;
+}
+
 export interface SaveMessageProps {
   save: PhraseSave;
   className?: string;
