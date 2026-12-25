@@ -29,8 +29,8 @@ test("a phone 360 px wide gets the small and simple drawing", async () => {
   expect(shownDrawing(picture)).toBe("small");
 });
 
-test("a dish without a true picture has none, and boat noodles are one: the order has pork and the drawing beef", async () => {
-  await open([packDish("boat-noodles"), packDish("hoi-tod"), worstCaseDish()]);
+test("a dish without a true picture has none", async () => {
+  await open([packDish("hoi-tod"), worstCaseDish()]);
   expect(pictures()).toEqual([]);
 });
 

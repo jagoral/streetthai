@@ -9,12 +9,12 @@ Returns one inline <svg> (inline attributes only: no classes, filters, masks, id
 Drawings live in food.py, words and tips in traits.py, sizes and motion in README.md."""
 import os,sys
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
-import food,more,traits
+import food,more,traits,dishes
 
 NAMES={'holy-basil':'basil','omelette-rice':'omelette','papaya-salad':'papaya','pad-thai':'padthai','grilled-chicken':'chicken','boat-noodles':'noodle','chicken-satay':'satay','tom-kha':'tomkha',
  'tom-yum':'tomyum','green-curry':'curry','panang-curry':'panang','khao-soi':'khaosoi','pad-see-ew':'padseeew','mango-sticky-rice':'stickyrice','watermelon-shake':'shake','mango-smoothie':'mangoshake'}
 # Drawn only as the app orders them: no choices, words or tips yet, and no picture with any card or diet (more.py).
-PLAIN={'massaman-curry':'massaman','chicken-rice':'mangai','fried-rice':'friedrice','pork-leg-rice':'khamoo','grilled-pork-sticks':'mooping','chicken-biryani':'mokgai','rice-porridge':'jok','tom-yum-noodles':'tomyumnoodles','iced-tea':'icedtea',
+PLAIN={'massaman-curry':'massaman','chicken-rice':'mangai','boat-noodles-pork':'boatpork','fried-rice':'friedrice','pork-leg-rice':'khamoo','grilled-pork-sticks':'mooping','chicken-biryani':'mokgai','rice-porridge':'jok','tom-yum-noodles':'tomyumnoodles','iced-tea':'icedtea',
  'larb':'larb','nam-tok':'namtok','rad-na':'radna','morning-glory':'boong','kale-crispy-pork':'kanakrob','isan-sausage':'saikrok'}
 SPICE={'no chili':0,'less spicy':1,'medium spicy':2,'very spicy':3}
 MEAT=('minced pork','crispy pork','chicken','beef','shrimp','seafood','fish','tofu')

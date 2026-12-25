@@ -31,15 +31,6 @@ def massaman(p,lo):
     on=G('Onion',*(T(x,y,a,S('M-13 4Q0 -9 13 4',p['oni2'],6)+S('M-13 3Q0 -10 13 3',p['oni'],3.600)) for x,y,a in((100,58,-10),(118,138,160),(76,108,60)))) if not lo else ''
     nt=G('Peanuts',*(T(x,y,a,E(0,0,8.500,6,p['nut2'])+E(-.6,-.9,7.400,4.800,p['nut'])+S('M-4 -2Q-1 -4 2 -3.500',p['seed'],1.600),1 if not lo else 1.45) for x,y,a in((86,120,20),(114,124,-30),(60,142,50),(44,94,10),(118,156,-20))[:5 if not lo else 2]))
     return bowl(p,'mas','mas2',ol+on+po+leg+nt,'',lo)
-def mangai(p,lo):
-    "poached chicken, sliced, on rice cooked in its broth: white meat with a thin yellow edge of skin; cucumber and a bowl of sauce"
-    H=lambda x:34*max(.14,1-((x+6)/66)**2)**.5;X=[-66,-44,-23,-3,17,36,55] if not lo else [-66,-34,-3,27,55];n=len(X)-1;o=''
-    for i in range(n-1,-1,-1):
-        a,b=X[i],X[i+1];u,v=H(a),H(b);m=(a+b)/2;w=max(u,v)
-        d=f'M{f1(a+5)} {f1(-u)}Q{f1(m+5)} {f1(-w-4)} {f1(b+7)} {f1(-v+1)}Q{f1(b+9)} 0 {f1(b-2)} {f1(v)}Q{f1(m-4)} {f1(w+4)} {f1(a-5)} {f1(u-1)}Q{f1(a-(10 if i==0 else 2))} 0 {f1(a+5)} {f1(-u)}Z'
-        o+=T(2.200 if not lo else 3,4,0,P(d,p['hen2']))+P(d,p['hen'])+S(f'M{f1(a+5)} {f1(-u+5)}Q{f1(m+5)} {f1(-w+2)} {f1(b+3)} {f1(-v+5)}',p['hskin'],9.500 if not lo else 13)
-        o+=S(f'M{f1(m+2)} {f1(-w*.35)}Q{f1(m+5)} 0 {f1(m-1)} {f1(w*.5)}',p['hskin2'],3 if not lo else 5)
-    return plate(p)+loose(p,lo,97,102,67,56,'oilr2',('oilr','oilr3','oilr'),6)+G('Chicken',T(91,76,-14,o,.95))+cucumber([(52,146,0),(74,158,20),(98,161,-10)] if not lo else [(58,150,0),(88,160,10)],p,lo,1.05 if not lo else 1.3)+cup(145,142,28 if not lo else 31,'sauce2',p)+('' if lo else ''.join(C(x,y,2.100,p[c]) for x,y,c in((139,148,'gin'),(149,151,'chili'),(152,142,'gin'),(144,154,'gin'),(155,148,'chili'))))+coriander([(86,70,0),(96,76,40),(77,78,-30)] if not lo else [(88,74,0)],p,lo)
 def friedrice(p,lo):
     "fried rice with pork and egg, loose grains all over, cucumber and lime at the side"
     R=random.Random(5)
@@ -218,6 +209,6 @@ def saikrok(p,lo):
     gi=G('Ginger',*(T(x,y,a,slice_(i+2)) for i,(x,y,a) in enumerate(((112,158,-34),(122,149,-12),(133,143,10)) if not lo else ((112,156,-30),(126,145,2)))))
     ch=G('Chili',*(chilli(x,y,a,p,lo,.85 if not lo else 1) for x,y,a in(((142,116,-34),(157,126,-20)) if not lo else ((146,124,-30),))))
     return plate(p)+G('Cabbage',cabbage(74,138,-14,p,lo,1.05 if not lo else 1.15))+gi+ch+G('Sausage',T(98,80,-14,o,1.02))
-MORE=dict(massaman=massaman,mangai=mangai,friedrice=friedrice,khamoo=khamoo,mooping=mooping,mokgai=mokgai,jok=jok,tomyumnoodles=tomyumnoodles,icedtea=icedtea,
+MORE=dict(massaman=massaman,friedrice=friedrice,khamoo=khamoo,mooping=mooping,mokgai=mokgai,jok=jok,tomyumnoodles=tomyumnoodles,icedtea=icedtea,
  larb=larb,namtok=namtok,radna=radna,boong=boong,kanakrob=kanakrob,saikrok=saikrok)
 def art(dish,size,dark):return f'<svg width="{size}" height="{size}" viewBox="0 0 200 200" style="flex-shrink:0;overflow:visible">'+MORE[dish](pal2(food.pal(dark)),size<food.SMALL)+'</svg>'
