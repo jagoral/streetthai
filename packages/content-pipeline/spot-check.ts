@@ -43,7 +43,7 @@ const spotChecks = {
 await writeJson(libraryFiles.spotChecks, spotChecks);
 await writeJson(packFile(topicId), {
   ...pack,
-  spotCheck: spotCheckOf(pack, spotChecks),
+  spotCheck: spotCheckOf(pack, { ...library, spotChecks }),
 });
 await writeIndex();
 console.log(

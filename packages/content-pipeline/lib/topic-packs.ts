@@ -111,7 +111,7 @@ interface Published {
 }
 
 function refreshedPack(topic: Topic, { library, cards }: Published): StudioPack | undefined {
-  const { decisions, aiApprovals, published, spotChecks } = library;
+  const { decisions, aiApprovals, published } = library;
   const own = topic.items.flatMap(({ id, kind }) => {
     const card = cards.get(id);
     return card === undefined ? [] : [{ id, kind, card }];
@@ -147,5 +147,5 @@ function refreshedPack(topic: Topic, { library, cards }: Published): StudioPack 
         steps.every((step) => cards.has("word" in step ? step.word : step.phrase)),
     ),
   });
-  return { ...pack, spotCheck: spotCheckOf(pack, spotChecks) };
+  return { ...pack, spotCheck: spotCheckOf(pack, library) };
 }

@@ -5,6 +5,7 @@ import {
   isWanted,
   libraryItems,
   mostPoints,
+  nativeRefuses,
   reviewPasses,
   type LibraryItem,
 } from "./library-item.ts";
@@ -13,6 +14,8 @@ import { verdicts } from "./data/library-map/verdicts.ts";
 import type { Library } from "./library.ts";
 import type { LibraryCard } from "./map-lines.ts";
 import { reviewCriteria } from "./parse/library-records.ts";
+import { withReplyMeanings } from "./reply-meanings.ts";
+import { replyMeaningsHash, replyReadOf } from "./reply-reads.ts";
 import { hashOf } from "./text-hash.ts";
 
 /** Everything a review page shows. It holds text only, so a page can be built in any browser. */
@@ -63,6 +66,8 @@ export interface ReviewEntry {
   readonly female: ShownLine | null;
   readonly backTranslation: string | null;
   readonly replies: readonly ShownReply[];
+  /** Which Word Meanings the replies show, or null when they have none. */
+  readonly replyMeaningsHash: string | null;
   readonly review: string | null;
   readonly tones: readonly string[];
   readonly native: string | null;
@@ -78,15 +83,21 @@ export function ownerPage(library: Library): ReviewPageData {
   return pageOf(library, "owner", libraryItems(library));
 }
 
-/** The page of the native speaker: every item they must read and have not read in its current text. */
+/**
+ * The page of the native speaker: every item they must read and have not read in its current text, and
+ * every item whose replies have Word Meanings they have not read.
+ */
 export function nativePage(library: Library): ReviewPageData {
-  const unread = libraryItems(library).filter(
-    ({ id, card, native, state, wasRefused }) =>
-      card !== undefined &&
-      native === undefined &&
-      isWanted({ state }) &&
-      (wasRefused || library.nativeList.required[id] !== undefined),
-  );
+  const { nativeList, nativeVerdicts, replyMeanings } = library;
+  const unread = libraryItems(library).filter(({ id, card, native, state, wasRefused }) => {
+    if (card === undefined || !isWanted({ state })) return false;
+    if (native !== undefined && nativeRefuses(native)) return false;
+    const mustBeRead = wasRefused || nativeList.required[id] !== undefined;
+    const shown = withReplyMeanings(card, replyMeanings);
+    return (
+      (native === undefined && mustBeRead) || replyReadOf(id, shown, nativeVerdicts) === "unread"
+    );
+  });
   return pageOf(library, "native", unread);
 }
 
@@ -134,8 +145,9 @@ function pageOf(
   return { fingerprint: hashOf({ reader, topics }), reader, topics };
 }
 
-function entryOf(item: LibraryItem, { nativeList }: Library): ReviewEntry {
-  const { id, card, hash, brief, decision, review, native, tones, state } = item;
+function entryOf(item: LibraryItem, { nativeList, replyMeanings }: Library): ReviewEntry {
+  const card = explained(item.card, replyMeanings);
+  const { id, hash, brief, decision, review, native, tones, state } = item;
   const lines = card === undefined ? undefined : "slug" in card ? card.sentences : card.lines;
   const male = lines?.male === undefined ? null : shownLine(lines.male);
   const female = lines?.female === undefined ? null : shownLine(lines.female);
@@ -161,6 +173,7 @@ function entryOf(item: LibraryItem, { nativeList }: Library): ReviewEntry {
           backTranslation: review?.backTranslation.replies[index] ?? null,
         }))
       : [],
+    replyMeaningsHash: card === undefined ? null : replyMeaningsHash(card),
     review: review === undefined ? null : reviewText(review),
     tones: tones.map(
       ({ word, written, derived }) =>
@@ -172,6 +185,14 @@ function entryOf(item: LibraryItem, { nativeList }: Library): ReviewEntry {
     old: oldTextOf(item),
     blockers: approvalBlockers(item),
   };
+}
+
+/** The card with the Word Meanings of its replies, which the library keeps apart from its text. */
+function explained(
+  card: LibraryCard | undefined,
+  replyMeanings: Library["replyMeanings"],
+): LibraryCard | undefined {
+  return card && withReplyMeanings(card, replyMeanings);
 }
 
 function oldTextOf({ card, hash, decision, published }: LibraryItem): SaidText | null {

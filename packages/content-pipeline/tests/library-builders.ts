@@ -153,17 +153,23 @@ export function listed(library: Library): Library {
 
 export interface NativeAnswer {
   readonly refused?: readonly string[];
+  /** Items whose replies have a wrong Word Meaning. */
+  readonly wrongReplies?: readonly string[];
   readonly only?: readonly string[];
 }
 
 /** The native speaker marks every item on their page, or `only` some, and refuses `refused`. */
-export function read(library: Library, { refused = [], only }: NativeAnswer = {}): Library {
+export function read(
+  library: Library,
+  { refused = [], wrongReplies = [], only }: NativeAnswer = {},
+): Library {
   const verdicts = nativePage(library)
     .topics.flatMap(({ items }) => items)
     .filter(({ id }) => only?.includes(id) ?? true)
-    .map(({ id, textHash }) => ({
+    .map(({ id, textHash, replyMeaningsHash: hash }) => ({
       id,
       textHash,
+      replyMeanings: hash === null ? null : { hash, mark: wrongReplies.includes(id) ? "no" : "ok" },
       marks: { thai: refused.includes(id) ? "no" : "ok", soundSpelling: "ok", tip: "ok" },
       note: null,
     }));

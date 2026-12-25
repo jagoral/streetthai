@@ -122,6 +122,8 @@ const nativeMarks = {
   marks: z.strictObject({ thai: mark, soundSpelling: mark, tip: mark }) satisfies z.ZodType<
     Record<(typeof nativeParts)[number], z.infer<typeof mark>>
   >,
+  /** The mark for the Word Meanings of the replies, and which ones were read. Null when there were none. */
+  replyMeanings: z.strictObject({ hash, mark }).nullable(),
   note: text.nullable(),
 };
 

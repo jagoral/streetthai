@@ -3,30 +3,37 @@ import { cardsOf, nativeRefuses, refusedCards } from "./library-item.ts";
 import type { Library } from "./library.ts";
 import { nativeList } from "./native-list.ts";
 import type { SpotCheckRecord } from "./parse/library-records.ts";
+import { replyReadOf } from "./reply-reads.ts";
 import { heardHash, textHash } from "./text-hash.ts";
 
 /**
  * The spot-check of a pack, or null when it holds a card nobody has heard as it is now. Taking a card out
  * keeps the check, so a wrong line can leave a live build at once. So does moving a card from one
- * pack that passed to another. A later Hold or Change of the owner closes nothing that is live.
+ * pack that passed to another. A later Hold or Change of the owner closes nothing that is live. New Word
+ * Meanings of a reply do, until the native speaker has read them, because nobody hears those.
  */
-export function spotCheckOf(pack: StudioPack, spotChecks: Library["spotChecks"]): SpotCheck | null {
+export function spotCheckOf(
+  pack: StudioPack,
+  { spotChecks, nativeVerdicts }: Pick<Library, "spotChecks" | "nativeVerdicts">,
+): SpotCheck | null {
   const cards = cardsOf(pack).map(([id, card]) => [id, heardHash(card)] as const);
   const own = spotChecks[pack.id];
   if (own?.passed === false && covers([own], cards)) return resultOf(own);
   const passed = Object.values(spotChecks).filter((record) => record.passed);
   if (own?.passed !== true || !covers(passed, cards)) return null;
+  if (replyDoubts(pack, nativeVerdicts).length > 0) return null;
   return resultOf(own);
 }
 
 /**
  * What people have not done yet for the texts of a pack: the owner approves each one, and the native
- * speaker reads those on their list. An AI approval stands in for neither.
+ * speaker reads those on their list, and the Word Meanings of every reply. An AI approval stands in for
+ * neither.
  */
 export function liveDoubts(pack: StudioPack, library: Library): readonly string[] {
   const { required } = nativeList(library);
   const refused = refusedCards(library);
-  return cardsOf(pack).flatMap(([id, card]) => {
+  const doubts = cardsOf(pack).flatMap(([id, card]) => {
     const hash = textHash(card);
     const decision = library.decisions[id];
     const verdict = library.nativeVerdicts.findLast(
@@ -46,6 +53,7 @@ export function liveDoubts(pack: StudioPack, library: Library): readonly string[
         : []),
     ];
   });
+  return [...doubts, ...replyDoubts(pack, library.nativeVerdicts)];
 }
 
 /** Thrown when somebody records a pass for texts that only AI approved, or that were not read. */
@@ -72,6 +80,23 @@ export function recordSpotCheck(
   if (doubts.length > 0) throw new SpotCheckRefusedError(pack.id, doubts);
   const cards = Object.fromEntries(cardsOf(pack).map(([id, card]) => [id, heardHash(card)]));
   return { cards, ...result };
+}
+
+function replyDoubts(
+  pack: StudioPack,
+  nativeVerdicts: Library["nativeVerdicts"],
+): readonly string[] {
+  return cardsOf(pack).flatMap(([id, card]) => {
+    switch (replyReadOf(id, card, nativeVerdicts)) {
+      case "unread":
+        return [`${id} has Word Meanings in its replies that the native speaker has not read.`];
+      case "refused":
+        return [`${id} has Word Meanings in its replies that the native speaker refused.`];
+      case "good":
+      case "nothing to read":
+        return [];
+    }
+  });
 }
 
 function covers(

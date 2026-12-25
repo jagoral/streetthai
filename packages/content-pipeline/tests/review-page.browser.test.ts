@@ -20,6 +20,7 @@ const stop: Entry = {
   female: null,
   backTranslation: "Park here.",
   replies: [{ ...line, meaning: "Here?", backTranslation: "Here, right?" }],
+  replyMeaningsHash: "b".repeat(64),
   review: "Passed with 14 of 14.",
   tones: [],
   native: "Good (AB, 2027-01-05)",
@@ -131,7 +132,9 @@ test("the native speaker marks each part and signs with initials", async () => {
     ["thai", "ok"],
     ["soundSpelling", "no"],
     ["tip", "ok"],
+    ["replyMeanings", "no"],
   ]) {
+    expect(page.querySelector("#progress")?.textContent).toBe("0 of 1 marked");
     page.querySelector<HTMLInputElement>(`[data-part=${part}][value=${value}]`)?.click();
   }
   page.querySelector<HTMLButtonElement>("#export")?.click();
@@ -140,7 +143,28 @@ test("the native speaker marks each part and signs with initials", async () => {
   expect(exported(page)).toMatchObject({
     kind: "native-verdicts",
     reader: "AB",
-    verdicts: [{ id: "stop", marks: { thai: "ok", soundSpelling: "no", tip: "ok" } }],
+    verdicts: [
+      {
+        id: "stop",
+        marks: { thai: "ok", soundSpelling: "no", tip: "ok" },
+        replyMeanings: { hash: stop.replyMeaningsHash, mark: "no" },
+      },
+    ],
+  });
+  const again = await open([stop], { reader: "native" });
+  expect(again.querySelector("#progress")?.textContent).toBe("1 of 1 marked");
+  expect(
+    again.querySelector<HTMLInputElement>("[data-part=replyMeanings][value=no]")?.checked,
+  ).toBe(true);
+});
+
+test("a card whose replies have no Word Meanings asks for no mark on them", async () => {
+  const page = await open([{ ...stop, replyMeaningsHash: null }], { reader: "native" });
+  expect(page.querySelector("[data-part=replyMeanings]")).toBeNull();
+  page.querySelector<HTMLButtonElement>("[data-all-good]")?.click();
+  write(page, "#reader", "AB");
+  expect(exported(page)).toMatchObject({
+    verdicts: [{ marks: { thai: "ok", soundSpelling: "ok", tip: "ok" }, replyMeanings: null }],
   });
 });
 
