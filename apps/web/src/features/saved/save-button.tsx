@@ -71,15 +71,25 @@ export function SavedMark() {
   return <Bookmark saved className="size-4 text-foreground" />;
 }
 
+export interface StageSaveWithMessageProps extends SaveButtonProps {
+  /** Whether the window is too low for the message here, so that it stands in another place. */
+  isMessageElsewhere?: boolean;
+}
+
 /** Save on a stage with its message right under it. The message takes no room, so nothing moves for it. */
-export function StageSaveWithMessage(props: SaveButtonProps) {
+export function StageSaveWithMessage({
+  isMessageElsewhere = false,
+  ...props
+}: StageSaveWithMessageProps) {
   return (
     <div className="relative flex shrink-0">
       <StageSave {...props} />
-      <SaveMessage
-        save={props.save}
-        className="absolute top-full left-3.5 pt-0.5 text-ui-sm font-medium whitespace-nowrap grand:text-ui-md"
-      />
+      {!isMessageElsewhere && (
+        <SaveMessage
+          save={props.save}
+          className="absolute top-full left-3.5 pt-0.5 text-ui-sm font-medium whitespace-nowrap grand:text-ui-md"
+        />
+      )}
     </div>
   );
 }

@@ -43,6 +43,12 @@
     @slot;
   }
 }
+/* A low phone on which that step has room for one sentence about what comes next. */
+@custom-variant brief {
+  @media (height < 40rem) and (width < 30rem) {
+    @slot;
+  }
+}
 /* A phone held sideways. */
 @custom-variant sideways {
   @media (height < 28rem) and (30rem <= width < 64rem) {

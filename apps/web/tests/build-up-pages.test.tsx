@@ -359,10 +359,12 @@ test("before the last step nobody sees or hears that the sentence is complete", 
 test.each([
   [320, 568, false],
   [375, 553, false],
+  [360, 592, false],
+  [360, 639, false],
   [360, 640, true],
   [375, 667, true],
 ])(
-  "at %i x %i “The sentence is complete.” stands over the player",
+  "at %i x %i “The sentence is complete.” stands clear of the player and its soft edge",
   async (width, height, saysNext) => {
     await page.viewport(width, height);
     await mountApp("/phrases/build/can#4", { content });
@@ -373,7 +375,8 @@ test.each([
     const player = document.querySelector('[data-slot="screen-footer"]');
     const replies = page.getByRole("group", { name: "What they may say back" }).element();
     const { bottom } = ends.element().getBoundingClientRect();
-    expect(bottom).toBeLessThanOrEqual(player?.getBoundingClientRect().top ?? 0);
+    const edge = document.querySelector('[data-slot="scroll-fade"]') ?? player;
+    expect(bottom).toBeLessThanOrEqual(edge?.getBoundingClientRect().top ?? 0);
     expect(bottom).toBeLessThanOrEqual(replies.getBoundingClientRect().top);
   },
 );

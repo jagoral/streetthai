@@ -234,7 +234,7 @@ export function BuildUpScreen({
             isPlaying={large.playback.status === "playing"}
             ride={large.ride}
             onChoose={choose}
-            foot={<SentenceEnds sceneTitle={sceneTitle} className="short:[&>span]:hidden" />}
+            foot={<SentenceEnds sceneTitle={sceneTitle} className="brief:[&>span]:hidden" />}
             steps={{
               last,
               isLast,
@@ -275,7 +275,7 @@ export function BuildUpScreen({
                   </div>
                   <div
                     data-slot="step-area"
-                    className="relative flex flex-1 flex-col justify-center py-3"
+                    className="relative flex flex-1 flex-col justify-center py-3 short:py-1"
                   >
                     <div className="relative" style={{ top: lowered[step] }}>
                       <StepLine

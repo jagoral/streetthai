@@ -85,20 +85,40 @@ test.each(["/phrases/how-much", "/phrases/build/can#4"])(
   },
 );
 
-test("in a Build-up the message leaves the sentence at the end in its place", async () => {
+test.each([720, 800])(
+  "in a Build-up %i px high the message leaves the sentence at the end in its place",
+  async (height) => {
+    await page.viewport(1280, height);
+    const app = await mountApp("/phrases/build/can#4", {
+      content: buildUpCatalog,
+      saved: ["pay-by-scan"],
+    });
+    app.clock.hold();
+    const ends = page.getByText(/^The sentence is complete\./);
+    await expect.element(ends).toBeVisible();
+    const place = boxOf(ends.element());
+    await save.click();
+    const message = page.getByText("Removed from Saved", { exact: true });
+    await expect.element(message).toBeVisible();
+    expect(boxOf(ends.element())).toEqual(place);
+  },
+);
+
+test("in a Build-up the message stands right under Save, which keeps the focus in a lower window", async () => {
+  await page.viewport(1280, 800);
   const app = await mountApp("/phrases/build/can#4", {
     content: buildUpCatalog,
     saved: ["pay-by-scan"],
   });
   app.clock.hold();
-  const ends = page.getByText(/^The sentence is complete\./);
-  await expect.element(ends).toBeVisible();
-  const place = boxOf(ends.element());
-  await save.click();
+  await expect.element(save).toBeVisible();
+  save.element().focus();
+  await userEvent.keyboard("{Enter}");
   const message = page.getByText("Removed from Saved", { exact: true });
   await expect.element(message).toBeVisible();
-  expect(boxOf(ends.element())).toEqual(place);
   expect(boxOf(message.element()).top - boxOf(save.element()).bottom).toBeLessThan(4);
+  await page.viewport(1280, 720);
+  await expect.element(save).toHaveFocus();
 });
 
 test("beside a reply a phrase that is not saved shows no mark", async () => {

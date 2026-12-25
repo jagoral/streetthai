@@ -198,7 +198,7 @@ export function CardBody({
           data-arrives={steps?.last}
           className={cn(
             "pt-5 text-center empty:hidden short:pt-1 short:pb-3",
-            steps !== undefined && "low:pb-3",
+            steps !== undefined && "low:pb-3 brief:pt-1",
             steps !== undefined &&
               !steps.isLast &&
               "pointer-events-none invisible absolute inset-x-6 bottom-0",
@@ -211,7 +211,10 @@ export function CardBody({
         <div
           aria-hidden="true"
           data-slot="scroll-fade"
-          className="pointer-events-none sticky order-2 -mx-6 -mt-6 h-11 shrink-0 bg-linear-to-b short:mt-0 short:h-6 from-transparent to-background"
+          className={cn(
+            "pointer-events-none sticky order-2 -mx-6 -mt-6 h-11 shrink-0 bg-linear-to-b from-transparent to-background",
+            steps !== undefined && "brief:mt-0 brief:h-4",
+          )}
           style={{ bottom: fit.playerHeight }}
         />
       )}
