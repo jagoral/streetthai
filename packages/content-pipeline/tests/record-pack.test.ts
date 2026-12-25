@@ -166,16 +166,24 @@ describe("recordPack", () => {
       const high = { soundSpelling: "chán", tone: "high", joinsNext: false } as const;
       const [politely] = oneOfEach.words;
       if (politely === undefined) throw new TypeError("no word");
-      const line = { thai: "ฉัน", syllables: [high] };
-      const own = { ...oneOfEach, words: [{ ...politely, lines: { male: line, female: line } }] };
+      const pronoun = (thai: string, soundSpelling: string): StudioPack => {
+        const line = { thai, syllables: [{ ...high, soundSpelling }] };
+        return { ...oneOfEach, words: [{ ...politely, lines: { male: line, female: line } }] };
+      };
+      const own = pronoun("ฉัน", "chán");
 
-      test.each(["ชั้น", "ฉัน"])("is read by that spelling, and may be heard as %s", async (heard) => {
+      test.each([
+        ["ฉัน", "chán", "ชั้น", "ชั้น"],
+        ["ฉัน", "chán", "ชั้น", "ฉัน"],
+        ["เขา", "káo", "เค้า", "เค้า"],
+        ["เขา", "káo", "เค้า", "เขา"],
+      ])("%s (%s) is read as %s, and may be heard as %s", async (thai, said, read, heard) => {
         const { run, spoken } = recorder({ hear: () => `คำว่า ${heard}` });
-        const { pack, reports } = await run({ ...wordOnly, pack: own });
-        expect(spoken).toEqual(["คำว่า ... ชั้น 1", "คำว่า ... ชั้น 1"]);
+        const { pack, reports } = await run({ ...wordOnly, pack: pronoun(thai, said) });
+        expect(spoken).toEqual([`คำว่า ... ${read} 1`, `คำว่า ... ${read} 1`]);
         expect(pack.automatedChecksPassed).toBe(true);
-        expect(pack.words[0]?.lines.male.thai).toBe("ฉัน");
-        expect(reports[0]?.takes["politely-male"]?.[0]?.thai).toBe("ฉัน");
+        expect(pack.words[0]?.lines.male.thai).toBe(thai);
+        expect(reports[0]?.takes["politely-male"]?.[0]?.thai).toBe(thai);
       });
 
       test("is still rejected when another word is heard", async () => {
