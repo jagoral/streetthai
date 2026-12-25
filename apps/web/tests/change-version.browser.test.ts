@@ -100,6 +100,17 @@ test("a move under a window that is still closing gets the file it needs from th
   expect(app.loads).toEqual(["/phrases/hello"]);
 });
 
+test("a window that opens after such a move is safe again", () => {
+  const app = openAt("/plans");
+  app.takeOver();
+  const closing = openWindow();
+  app.history.push("/settings/account");
+  closing.remove();
+  openWindow();
+  loseFile();
+  expect(app.loads).toEqual([]);
+});
+
 test("without a new version no move loads the page anew", () => {
   const app = openAt("/phrases");
   app.history.push("/settings");

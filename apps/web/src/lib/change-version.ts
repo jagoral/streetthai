@@ -8,10 +8,10 @@ export interface Surroundings {
   /** Tells when a file of the open version could not be loaded, because the new one replaced it. */
   readonly onFileGone: (tell: () => void) => void;
   readonly isSounding: () => boolean;
-  /** Whether a window is open, such as the checkout, which a full load would close. */
-  readonly isWindowOpen: () => boolean;
-  /** Whether the Learner is in a text field, whose text a full load would lose. */
-  readonly isTyping: () => boolean;
+  /** The open window, such as the checkout, which a full load would close. */
+  readonly openWindow: () => Element | null;
+  /** The text field the Learner is in, whose text a full load would lose. */
+  readonly openField: () => Element | null;
   readonly reload: () => void;
 }
 
@@ -21,12 +21,12 @@ export interface Surroundings {
  * only in memory: the place in a list, the sound that a click asked for, how the first conversation ended.
  *
  * A file of the open version that is gone brings the change at once, because the page needs it to go on. An
- * open window and a text field hold that back, unless the Learner has moved on under the window.
+ * open window and a text field hold that back, unless the Learner has moved on from it.
  */
 export function changeVersionCalmly(history: RouterHistory, surroundings: Surroundings): void {
-  const { isSounding, isWindowOpen, isTyping } = surroundings;
+  const { isSounding, openWindow, openField } = surroundings;
   let isWaiting = false;
-  let hasMovedOn = false;
+  let left: Element | null = null;
   let from = history.location.pathname;
 
   /** The history writes the address a moment after it tells of a move, and a reload must not overtake it. */
@@ -38,13 +38,14 @@ export function changeVersionCalmly(history: RouterHistory, surroundings: Surrou
   history.subscribe(({ location }) => {
     const to = location.pathname;
     if (to === from) return;
-    const isCalm = isTab(from) && isTab(to) && !isSounding() && !isWindowOpen();
-    hasMovedOn = isWindowOpen() || isTyping();
+    const isCalm = isTab(from) && isTab(to) && !isSounding() && openWindow() === null;
+    left = openWindow() ?? openField();
     from = to;
     if (isWaiting && isCalm) change();
   });
   surroundings.onFileGone(() => {
-    if (isWaiting && (hasMovedOn || !(isWindowOpen() || isTyping()))) change();
+    const inUse = openWindow() ?? openField();
+    if (isWaiting && (inUse === null || inUse === left)) change();
   });
   surroundings.onTakeover(() => {
     isWaiting = true;
@@ -55,8 +56,8 @@ export function changeVersionCalmly(history: RouterHistory, surroundings: Surrou
 export function createSurroundings(isSounding: () => boolean): Surroundings {
   return {
     isSounding,
-    isWindowOpen: () => document.querySelector("[role=dialog]") !== null,
-    isTyping: () => document.activeElement?.matches("input, textarea") === true,
+    openWindow: () => document.querySelector("[role=dialog]"),
+    openField: () => document.activeElement?.closest("input, textarea") ?? null,
     onTakeover: (tell) => {
       const worker = navigator.serviceWorker;
       if (worker === undefined) return;
