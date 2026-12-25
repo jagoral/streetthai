@@ -1,5 +1,6 @@
 import type { PhraseSummary, TopicSummary, WordSetSummary, WordSummary } from "@streetthai/content";
-import { otherWordsFor } from "./other-words.ts";
+import { extraWords } from "./extra-words.ts";
+import { exact, matchText, matchWords, onlyExplained, type Matching } from "./matching.ts";
 
 export interface FoundWord {
   readonly set: WordSetSummary;
@@ -29,35 +30,32 @@ export interface FindIn {
 }
 
 /**
- * What stands under `text` in the English words, in the names of the sets and in the meanings of the phrases,
- * at the start of any word, or `undefined` before the second letter. What is exactly `text` comes first, then
- * what is free, for everybody, as the free Topics do. Then `text` as a whole word goes before its singular or
- * plural, such as "mango" for "mangos", and that before the start of a longer word. At the beginning goes
- * before later on. After them come those that fit only in their explanation, such as "person (for counting)",
- * and last those that say the same with another English word, such as "restroom" for "toilet".
+ * What stands under `text` in the English words, in the names of the sets and in the phrases, at the start of
+ * any word, or `undefined` before the second letter. What is exactly `text` comes first, then what is free,
+ * for everybody, as the free Topics do. Then `text` as a whole word goes before its singular or plural, such
+ * as "mango" for "mangos", and that before the start of a longer word. At the beginning goes before later on.
+ * After them come those that fit only in their explanation, such as "person (for counting)", and last those
+ * that fit through another English word, such as "restroom" for "toilet" and a phrase for the driver for
+ * "taxi". When nothing has `text` as it stands, its words are looked for one by one.
  */
-export function findWords({ sets, phrases, topics }: FindIn, text: string): Found | undefined {
-  const wanted = plain(text);
-  if (wanted.length < 2) return undefined;
-  const others = otherWordsFor(wanted);
-  const forms = [wanted, ...singlesOf(wanted)].flatMap(withPlurals);
-  const has = (english: string, part: string) => ` ${plain(english)}`.includes(` ${part}`);
-  const hasWhole = (english: string, part: string) => ` ${plain(english)} `.includes(` ${part} `);
-  const fits = (english: string) =>
-    [wanted, ...others].some((part) => has(english, part)) ||
-    forms.some((form) => hasWhole(english, form));
-  const isNamed = (title: string) =>
-    [...forms, ...others.flatMap(withPlurals)].some((form) => hasWhole(title, form));
-  const rank = (meaning: string) => {
-    const said = meaning.replaceAll(/\(.*?\)/g, "");
-    const isFirst = (parts: readonly string[]) =>
-      parts.some((part) => plain(said).startsWith(part)) ? 0 : 1;
-    if (forms.includes(plain(said))) return exact;
-    if (hasWhole(said, wanted)) return isFirst([wanted]);
-    if (forms.some((form) => hasWhole(said, form))) return 2 + isFirst(forms);
-    if (has(said, wanted)) return 4 + isFirst([wanted]);
-    return has(meaning, wanted) ? onlyExplained : onlyExplained + 1;
-  };
+export function findWords(where: FindIn, text: string): Found | undefined {
+  const asTyped = matchText(text);
+  if (asTyped === undefined) return undefined;
+  const found = look(where, asTyped);
+  const wordByWord = isNothing(found) ? matchWords(text) : undefined;
+  return wordByWord === undefined ? found : look(where, wordByWord);
+}
+
+export function isNothing(found: Found): boolean {
+  return countFound(found) === "";
+}
+
+/** "1 word, 4 sets, 2 phrases", and nothing for a part without a result. */
+export function countFound({ words, sets, phrases }: Omit<Found, "setsFirst">): string {
+  return [...count(words, "word"), ...count(sets, "set"), ...count(phrases, "phrase")].join(", ");
+}
+
+function look({ sets, phrases, topics }: FindIn, { fits, isNamed, rank }: Matching): Found {
   const order = (one: Ranked, other: Ranked) =>
     Number(rank(one.meaning) !== exact) - Number(rank(other.meaning) !== exact) ||
     Number(one.access !== "free") - Number(other.access !== "free") ||
@@ -73,7 +71,7 @@ export function findWords({ sets, phrases, topics }: FindIn, text: string): Foun
       words.every(({ word }) => rank(word.meaning) >= onlyExplained),
     sets: sets.filter(({ title }) => fits(title)),
     phrases: phrases
-      .filter(({ meaning }) => fits(meaning))
+      .filter(({ id, meaning }) => fits(meaning, extraWords[id]))
       .toSorted(order)
       .flatMap((phrase) => {
         const topic = topics.find(({ id }) => id === phrase.topicId);
@@ -81,21 +79,6 @@ export function findWords({ sets, phrases, topics }: FindIn, text: string): Foun
       }),
   };
 }
-
-export function isNothing(found: Found): boolean {
-  return countFound(found) === "";
-}
-
-/** "1 word, 4 sets, 2 phrases", and nothing for a part without a result. */
-export function countFound({ words, sets, phrases }: Omit<Found, "setsFirst">): string {
-  return [...count(words, "word"), ...count(sets, "set"), ...count(phrases, "phrase")].join(", ");
-}
-
-/** The rank of a meaning that is the text and nothing more. */
-const exact = -1;
-
-/** The rank of a meaning that has the text only in its explanation. */
-const onlyExplained = 6;
 
 type Ranked = Pick<PhraseSummary, "access" | "meaning">;
 
@@ -105,32 +88,4 @@ function rankedWord({ set: { access }, word: { meaning } }: FoundWord): Ranked {
 
 function count(items: readonly unknown[], one: string): readonly string[] {
   return items.length === 0 ? [] : [`${items.length} ${items.length === 1 ? one : `${one}s`}`];
-}
-
-/** "bag" for "bags" and "class" for "classes", from four letters, because "bus" and "gas" are no plurals. */
-function singlesOf(wanted: string): readonly string[] {
-  if (wanted.length < 4 || !wanted.endsWith("s")) return [];
-  return [
-    wanted.slice(0, -1),
-    ...(/.{2}(?:s|x|z|o|ch|sh)es$/.test(wanted) ? [wanted.slice(0, -2)] : []),
-    ...(wanted.endsWith("ies") ? [`${wanted.slice(0, -3)}y`] : []),
-  ];
-}
-
-function withPlurals(single: string): readonly string[] {
-  return [single, `${single}s`, `${single}es`, single.replace(/y$/, "ies")];
-}
-
-/**
- * Small letters without accents, and one space for everything between them. "I'm" is "im", as people type it,
- * but "I'll" is two words, because "ill" is another one.
- */
-function plain(text: string): string {
-  return text
-    .normalize("NFD")
-    .replaceAll(/['’](?=ll?\b)/gu, " ")
-    .replaceAll(/[\p{M}'’]/gu, "")
-    .toLowerCase()
-    .replaceAll(/[^\p{L}\p{N}]+/gu, " ")
-    .trim();
 }
