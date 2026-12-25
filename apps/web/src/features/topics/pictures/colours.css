@@ -1,12 +1,7 @@
 /* Written by tools/topic-art/export.py. */
 :root {
-  --picture-wa: #a3b5d0;
-  --picture-wa2: #8197b8;
-  --picture-wa3: #c3d1e6;
-  --picture-hr: #33262b;
   --picture-rim: #a3b5d0;
   --picture-sh: #a3b5d0;
-  --picture-bub: #506e98;
   --picture-ri: #6a2632;
   --picture-ri2: #a8434f;
   --picture-ri3: #4e1a26;
@@ -28,13 +23,8 @@
 }
 
 .dark {
-  --picture-wa: #85757e;
-  --picture-wa2: #64565e;
-  --picture-wa3: #a08e98;
-  --picture-hr: #110c0f;
   --picture-rim: #c2c2cc;
   --picture-sh: #1f2126;
-  --picture-bub: #f1f1f5;
   --picture-ri: #8f3848;
   --picture-ri2: #c05864;
   --picture-ri3: #6e2837;
