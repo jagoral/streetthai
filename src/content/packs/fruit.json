@@ -124,6 +124,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["sweet", "very"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/fruit/is-it-sweet-reply-1-male-ab765048b82a.mp3",
                 "source": "preview",
@@ -154,6 +155,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["sweet", "very"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/fruit/is-it-sweet-reply-1-female-da22fd085208.mp3",
                 "source": "preview",
@@ -194,6 +196,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["sour", "a little"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/fruit/is-it-sweet-reply-2-male-6f0df0bb1b36.mp3",
                 "source": "preview",
@@ -229,6 +232,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["sour", "a little"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/fruit/is-it-sweet-reply-2-female-1d18d64d5e70.mp3",
                 "source": "preview",
@@ -351,6 +355,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["can", "go ahead", "this"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/fruit/try-a-piece-reply-1-male-afd64a50d258.mp3",
                 "source": "preview",
@@ -386,6 +391,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["can", "go ahead", "this"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/fruit/try-a-piece-reply-1-female-fdad43c5290e.mp3",
                 "source": "preview",
@@ -451,6 +457,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["sorry", "softens", "thing", "this", "taste", "not", "can"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/fruit/try-a-piece-reply-2-male-e4915ea83fb1.mp3",
                 "source": "preview",
@@ -511,6 +518,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["sorry", "softens", "thing", "this", "taste", "not", "can"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/fruit/try-a-piece-reply-2-female-c4ad7d507203.mp3",
                 "source": "preview",
@@ -653,6 +661,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["try", "see", "really"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/fruit/never-eaten-durian-reply-1-male-794983a38daf.mp3",
                 "source": "preview",
@@ -688,6 +697,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["try", "see", "really"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/fruit/never-eaten-durian-reply-1-female-f84f07094e02.mp3",
                 "source": "preview",
@@ -738,6 +748,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["smell", "strong", "but", "delicious"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/fruit/never-eaten-durian-reply-2-male-24d10fa52f57.mp3",
                 "source": "preview",
@@ -783,6 +794,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["smell", "strong", "but", "delicious"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/fruit/never-eaten-durian-reply-2-female-b3bbf4c9971f.mp3",
                 "source": "preview",
@@ -920,6 +932,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["also"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/fruit/like-mango-best-reply-1-male-3ac49225fcbc.mp3",
                 "source": "preview",
@@ -950,6 +963,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["also"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/fruit/like-mango-best-reply-1-female-694c8015f115.mp3",
                 "source": "preview",
@@ -1010,6 +1024,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["now", "season", "mango", "just right"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/fruit/like-mango-best-reply-2-male-b41b67e62159.mp3",
                 "source": "preview",
@@ -1065,6 +1080,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["now", "season", "mango", "just right"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/fruit/like-mango-best-reply-2-female-9effa3b9d9eb.mp3",
                 "source": "preview",
@@ -1207,6 +1223,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["kilo", "per", "sixty", "baht"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/fruit/price-per-kilo-reply-1-male-b3f947c3ee05.mp3",
                 "source": "preview",
@@ -1252,6 +1269,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["kilo", "per", "sixty", "baht"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/fruit/price-per-kilo-reply-1-female-4f7ec97b7647.mp3",
                 "source": "preview",
@@ -1292,6 +1310,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["two", "kilo", "hundred"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/fruit/price-per-kilo-reply-2-male-78c909623ed4.mp3",
                 "source": "preview",
@@ -1327,6 +1346,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["two", "kilo", "hundred"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/fruit/price-per-kilo-reply-2-female-d5dcdb046cdb.mp3",
                 "source": "preview",
@@ -1459,6 +1479,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["choose", "can", "go ahead"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/fruit/pick-them-myself-reply-1-male-452082c745cc.mp3",
                 "source": "preview",
@@ -1494,6 +1515,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["choose", "can", "go ahead"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/fruit/pick-them-myself-reply-1-female-e12b648e7167.mp3",
                 "source": "preview",
@@ -1549,6 +1571,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["in a moment", "choose", "fruit", "good", "good", "for you"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/fruit/pick-them-myself-reply-2-male-914d1047a3a3.mp3",
                 "source": "preview",
@@ -1599,6 +1622,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["in a moment", "choose", "fruit", "good", "good", "for you"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/fruit/pick-them-myself-reply-2-female-138dd93626df.mp3",
                 "source": "preview",
@@ -1736,6 +1760,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["take", "ripe", "or", "unripe"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/fruit/kilo-of-mangoes-reply-1-male-c4fc25d89b69.mp3",
                 "source": "preview",
@@ -1776,6 +1801,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["take", "ripe", "or", "unripe"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/fruit/kilo-of-mangoes-reply-1-female-259125951775.mp3",
                 "source": "preview",
@@ -1831,6 +1857,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["over", "kilo", "bit", "one", "can", "or not?"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/fruit/kilo-of-mangoes-reply-2-male-60106047b7d7.mp3",
                 "source": "preview",
@@ -1881,6 +1908,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["over", "kilo", "bit", "one", "can", "or not?"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/fruit/kilo-of-mangoes-reply-2-female-078e6d364b98.mp3",
                 "source": "preview",
@@ -2028,6 +2056,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["in that case", "take", "ones", "this", "go", "really"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/fruit/ripe-for-today-reply-1-male-6613fa00a546.mp3",
                 "source": "preview",
@@ -2078,6 +2107,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["in that case", "take", "ones", "this", "go", "really"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/fruit/ripe-for-today-reply-1-female-728b38d0e0c1.mp3",
                 "source": "preview",
@@ -2138,6 +2168,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["ones", "this", "eat", "tomorrow", "better"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/fruit/ripe-for-today-reply-2-male-c64f5fcbf449.mp3",
                 "source": "preview",
@@ -2193,6 +2224,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["ones", "this", "eat", "tomorrow", "better"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/fruit/ripe-for-today-reply-2-female-e2c7e413ac70.mp3",
                 "source": "preview",
@@ -2412,6 +2444,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["add", "ten", "baht"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/fruit/cut-it-for-me-reply-2-male-f45c8e83d424.mp3",
                 "source": "preview",
@@ -2447,6 +2480,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["add", "ten", "baht"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/fruit/cut-it-for-me-reply-2-female-575bb4eed504.mp3",
                 "source": "preview",
@@ -2868,6 +2902,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["put in", "syrup", "or not?"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/fruit/watermelon-shake-reply-1-male-77cf85049ec2.mp3",
                 "source": "preview",
@@ -2908,6 +2943,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["put in", "syrup", "or not?"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/fruit/watermelon-shake-reply-1-female-b168947f9f87.mp3",
                 "source": "preview",
@@ -2953,6 +2989,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["glass", "big", "or", "small"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/fruit/watermelon-shake-reply-2-male-215f577458f9.mp3",
                 "source": "preview",
@@ -2993,6 +3030,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["glass", "big", "or", "small"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/fruit/watermelon-shake-reply-2-female-debe6dcbb861.mp3",
                 "source": "preview",
