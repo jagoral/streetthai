@@ -364,12 +364,10 @@ test.each([
   await mountApp("/phrases/build/can#4", { content });
   const ends = page.getByText(/^The sentence is complete\./);
   await expect.element(ends).toBeVisible();
+  await expect.element(page.getByText(/^Next: the phrases of/)).not.toBeVisible();
   const player = document.querySelector('[data-slot="screen-footer"]');
   const replies = page.getByRole("group", { name: "What they may say back" }).element();
-  const underSentence = page
-    .getByText(/^Next: the phrases of/)
-    .element()
-    .getBoundingClientRect();
-  expect(underSentence.top).toBeLessThanOrEqual(player?.getBoundingClientRect().top ?? 0);
-  expect(underSentence.bottom).toBeLessThanOrEqual(replies.getBoundingClientRect().top);
+  const { bottom } = ends.element().getBoundingClientRect();
+  expect(bottom).toBeLessThanOrEqual(player?.getBoundingClientRect().top ?? 0);
+  expect(bottom).toBeLessThanOrEqual(replies.getBoundingClientRect().top);
 });

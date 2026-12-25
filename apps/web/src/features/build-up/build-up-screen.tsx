@@ -234,7 +234,7 @@ export function BuildUpScreen({
             isPlaying={large.playback.status === "playing"}
             ride={large.ride}
             onChoose={choose}
-            foot={<SentenceEnds sceneTitle={sceneTitle} />}
+            foot={<SentenceEnds sceneTitle={sceneTitle} className="short:[&>span]:hidden" />}
             steps={{
               last,
               isLast,
