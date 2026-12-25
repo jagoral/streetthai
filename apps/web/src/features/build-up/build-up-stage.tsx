@@ -9,6 +9,7 @@ import { cn } from "../../lib/utils.ts";
 import { browserMotion } from "../../ride/ride-motion.ts";
 import { useBallRide } from "../../ride/use-ball-ride.ts";
 import { StageFrame, headingTop, largestWords } from "../../stage/stage-frame.tsx";
+import { SaidAfterSound } from "../../components/said-after-sound.tsx";
 import { useStageKeys } from "../../stage/stage-keys.ts";
 import { useStageWindow } from "../../stage/stage-window.ts";
 import { StageWords } from "../../stage/stage-words.tsx";
@@ -18,6 +19,7 @@ import {
   LineCard,
   cardWordSize,
   previewNote,
+  saidLine,
   stageLines,
   useTrade,
 } from "../phrases/stage-cards.tsx";
@@ -225,6 +227,11 @@ export function BuildUpStage({
         }
         foot={
           <div className="flex h-21 items-center gap-4 grand:h-25">
+            <SaidAfterSound
+              text={reply && saidLine(reply)}
+              hasSound={replyUrl !== undefined}
+              isSounding={replyPlayback.status === "playing"}
+            />
             <StepStagePlayer
               buttons={shownButtons}
               names={buttonNames(shownButtons, isLast)}

@@ -28,6 +28,7 @@ import { buildUpCatalog } from "./build-up-library.ts";
 import { FakeAudioPlayer } from "./fake-audio-player.ts";
 import { FakeRideMotion } from "./fake-ride-motion.ts";
 import { pageReady } from "./page-changed.ts";
+import { saidAfterSound } from "./screen-checks.ts";
 import { free } from "./topic-page.tsx";
 
 useRidePage([1280, 800]);
@@ -195,6 +196,15 @@ test("1 trades the sentence for the first reply, which plays, and 1 again brings
   expect(title()).toBe("I only take cash.");
   await key("Enter");
   expect(done).toEqual(["done"]);
+});
+
+test("a screen reader hears which reply is large, after its Thai", async () => {
+  const { audio } = await open("can", { step: 3, isHeard: true });
+  await key("2");
+  expect(title()).toBe("I only take cash.");
+  expect(saidAfterSound()).toBe("");
+  await act(() => audio.finish());
+  await expect.poll(saidAfterSound).toBe("They may say: I only take cash");
 });
 
 test("a reply chosen while the sentence is still arriving is not talked over", async () => {

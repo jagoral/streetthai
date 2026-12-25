@@ -2,6 +2,7 @@ import type { PhraseCard, TopicSummary } from "@streetthai/content";
 import { THAILAND_PASS_DAYS } from "@streetthai/entitlements/client";
 import {
   useEffect,
+  useId,
   useLayoutEffect,
   useRef,
   useState,
@@ -81,7 +82,8 @@ export function PaywallPhone({
   const voice = useLearnerVoice(connection);
   const footer = useRef<HTMLDivElement>(null);
   const label = useRef<HTMLSpanElement>(null);
-  const top = useRef<HTMLHeadingElement & HTMLParagraphElement>(null);
+  const top = useRef<HTMLHeadingElement>(null);
+  const leadId = useId();
   const joinsPage = useButtonJoinsPage(footer, label);
   const lead = offerLead(phrase, topic, voice);
   const ended = endedAt === null ? undefined : endedWords(endedAt, now);
@@ -177,11 +179,7 @@ export function PaywallPhone({
                 <div className="flex flex-col gap-2 px-6 pt-1 pb-7">
                   <div className="flex items-start gap-2.5">
                     <LockIcon className="h-5.5 w-4.5 shrink-0" />
-                    <p
-                      ref={top}
-                      tabIndex={-1}
-                      className="min-w-0 flex-1 text-ui-md font-medium outline-none"
-                    >
+                    <p id={leadId} className="min-w-0 flex-1 text-ui-md font-medium">
                       {lead.title}
                     </p>
                   </div>
@@ -201,8 +199,9 @@ export function PaywallPhone({
               )}
               <div className="flex flex-col gap-1 px-6">
                 <h1
-                  ref={lead === undefined ? top : undefined}
+                  ref={top}
                   tabIndex={-1}
+                  aria-describedby={lead === undefined ? undefined : leadId}
                   className="text-ui-xl outline-none"
                 >
                   {passName}

@@ -8,6 +8,8 @@ import type { Clock } from "../../billing/clock.ts";
 import { Chevron } from "../../components/chevron.tsx";
 import { hiddenForPlace } from "../../components/device-marks.tsx";
 import { ClipError, PlayButton } from "../../components/play-button.tsx";
+import { SaidAfterSound } from "../../components/said-after-sound.tsx";
+import { asTitle } from "../../lib/as-title.ts";
 import { slowerRate } from "../../components/slower-toggle.tsx";
 import { cn } from "../../lib/utils.ts";
 import type { RideMotion } from "../../ride/ride-motion.ts";
@@ -132,6 +134,11 @@ export function HomeStage({
     goBack();
     setStartId(previous?.phrase.id);
   }
+
+  const arrived =
+    next !== undefined && next.phrase.id === startId
+      ? `Phrase ${next.index + 1} of ${next.scene.phrases.length}: ${asTitle(next.phrase.meaning)}`
+      : undefined;
 
   return (
     <main
@@ -273,6 +280,11 @@ export function HomeStage({
           </div>
         </div>
       )}
+      <SaidAfterSound
+        text={arrived}
+        hasSound={!isSilent}
+        isSounding={playback.status === "playing"}
+      />
     </main>
   );
 }

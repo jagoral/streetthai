@@ -21,11 +21,13 @@ const lockedPhrase = phraseCard("less-spicy");
 usePaywallPage(DB_NAME);
 
 describe("the offer", () => {
-  test("puts the locked phrase on top, focused, with silent grey strokes under its meaning", async () => {
+  test("puts the locked phrase on top, with silent grey strokes under its meaning", async () => {
     await mountPaywall({ phrase: lockedPhrase });
 
     const meaning = page.getByText(lockedPhrase.meaning, { exact: true });
-    await expect.element(meaning).toHaveFocus();
+    const title = page.getByRole("heading", { level: 1, name: "90-Day Thailand Pass" });
+    await expect.element(title).toHaveFocus();
+    await expect.element(title).toHaveAccessibleDescription(lockedPhrase.meaning);
     const tune = document.querySelector('[data-slot="locked-tune"]');
     expect(tune?.getAttribute("aria-hidden")).toBe("true");
     expect(tune?.children).toHaveLength(lockedPhrase.lines.male.syllables.length);
