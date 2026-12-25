@@ -1,4 +1,9 @@
-import { parseStudioPack, type PackTopic, type StudioPack } from "@streetthai/content";
+import {
+  parseStudioPack,
+  type PackTopic,
+  type PackWordSet,
+  type StudioPack,
+} from "@streetthai/content";
 import { cardsOf, refusedCards } from "./library-item.ts";
 import type { Library } from "./library.ts";
 import type { LibraryCard } from "./map-lines.ts";
@@ -65,6 +70,11 @@ export function packTopic(
   return { title, ...about, scenes, bestKnown };
 }
 
+/** What a Word Set says about itself in its pack. */
+export function packWordSet({ title, wordSet }: Topic): PackWordSet | undefined {
+  return wordSet === undefined ? undefined : { title, ...wordSet };
+}
+
 /** One line for each phrase that becomes free or needs the Thailand Pass, for whoever runs the command. */
 export function accessChanges(
   before: readonly StudioPack[],
@@ -121,6 +131,7 @@ function refreshedPack(topic: Topic, { library, cards }: Published): StudioPack 
     spotCheck: null,
     isWhole: isWhole || published.some(({ id, isWhole: was }) => id === topic.id && was),
     topic: packTopic(topic, held),
+    wordSet: packWordSet(topic),
     phrases: ofKind("phrase"),
     prices: ofKind("price"),
     dishes: ofKind("dish"),

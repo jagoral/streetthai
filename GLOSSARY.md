@@ -63,7 +63,7 @@ A run of 4 to 7 **Phrase Cards** inside a **Topic**, in the order one short stor
 _Avoid_: section, group, dialogue
 
 **Studio Pack**:
-The published content of one **Topic**, or of the prices and dishes: AI-written, opened to testers by an **AI Approval** and to everybody else by the owner and a native speaker, and voiced as **Preview Audio** until studio recordings replace it.
+The published content of one **Topic**, of one **Word Set**, or of the prices and dishes: AI-written, opened to testers by an **AI Approval** and to everybody else by the owner and a native speaker, and voiced as **Preview Audio** until studio recordings replace it.
 _Avoid_: course, module, deck
 
 **AI Approval**:

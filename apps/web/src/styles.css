@@ -10,6 +10,7 @@
 @import "@fontsource/noto-sans/latin-600.css";
 @import "@fontsource/noto-sans/latin-ext-600.css";
 @import "@fontsource/noto-sans-thai-looped/thai-400.css";
+@import "./features/topics/pictures/colours.css";
 
 @font-face {
   font-family: "Noto Sans";
@@ -68,6 +69,10 @@
   --color-tone-falling: var(--tone-falling);
   --color-tone-high: var(--tone-high);
   --color-tone-rising: var(--tone-rising);
+  --color-picture-blue: var(--picture-blue);
+  --color-picture-leaf: var(--picture-leaf);
+  --color-picture-rose: var(--picture-rose);
+  --color-picture-lilac: var(--picture-lilac);
 
   --radius-sm: calc(var(--radius) * 0.6);
   --radius-md: calc(var(--radius) * 0.8);

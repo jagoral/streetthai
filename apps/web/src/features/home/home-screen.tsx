@@ -12,6 +12,7 @@ import type { SceneSeen, StageMemory } from "../../stage/stage-memory.ts";
 import type { SoundsMark } from "../sounds/sounds-mark.ts";
 import { SoundsRow } from "../sounds/sounds-row.tsx";
 import type { NextPhrase } from "../topics/next-phrase.ts";
+import { TopicPicture } from "../topics/topic-picture.tsx";
 import { ScenePath } from "./scene-path.tsx";
 import { useNextOnHome, type HomeSource } from "./use-next-on-home.ts";
 
@@ -116,10 +117,19 @@ function SceneOnHome({
         seen !== undefined && seen.scene !== name && "motion-safe:animate-home-scene",
       )}
     >
-      <p className="shrink-0 pt-2 text-ui-lead text-muted-foreground tall:pt-4">{topic.title}</p>
-      <h2 id="home-scene" className="mt-0.5 shrink-0 text-ui-scene text-balance wrap-anywhere">
-        {scene.title}
-      </h2>
+      <div className="flex shrink-0 flex-wrap items-center gap-x-4 gap-y-2 pt-2 tall:pt-4">
+        <TopicPicture
+          topic={topic.id}
+          drawing="large"
+          className="size-[80px] rounded-[20px] sideways:size-[56px] sideways:rounded-[16px] tall:size-[112px] tall:rounded-[28px]"
+        />
+        <div className="min-w-[min(100%,10rem)] flex-1">
+          <p className="text-ui-lead text-muted-foreground">{topic.title}</p>
+          <h2 id="home-scene" className="mt-0.5 text-ui-scene text-balance wrap-anywhere">
+            {scene.title}
+          </h2>
+        </div>
+      </div>
       <p className="shrink-0 pt-3 text-ui-sm sideways:pt-1 tall:pt-5">
         <span aria-hidden="true">
           <span className="text-muted-foreground">Next</span> {meaning}

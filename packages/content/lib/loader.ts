@@ -72,6 +72,30 @@ export interface BuildUpSummary {
   readonly tones: Readonly<Record<Voice, readonly Stroke["tone"][]>>;
 }
 
+/** What the app knows about a word of a Word Set without loading its pack. */
+export interface WordSummary {
+  readonly id: string;
+  readonly meaning: string;
+}
+
+/** What the app knows about a Word Set without loading its pack. */
+export interface WordSetSummary {
+  readonly id: string;
+  readonly title: string;
+  readonly note?: string;
+  /** The Topic of its phrase, which also decides its access. */
+  readonly topicId: string;
+  readonly access: PhraseAccess;
+  /** The Phrase Card it ends on. */
+  readonly phrase: PhraseSummary;
+  /** Its words with both clips, in the order they are said. There is at least one. */
+  readonly words: readonly WordSummary[];
+  /** The id of the word that the phrase says as it is. */
+  readonly saidWordId?: string;
+  /** Whether a word is Preview Audio. */
+  readonly hasPreviewAudio: boolean;
+}
+
 /** One line of a Build-up. */
 export interface StepCard {
   readonly id: string;
@@ -124,11 +148,15 @@ export interface ContentCatalog {
   readonly topics: readonly TopicSummary[];
   /** Every phrase in the order of the Topics and their Scenes. */
   readonly phrases: readonly PhraseSummary[];
+  /** Every Word Set with sound, in the order of the Topics. */
+  readonly wordSets: readonly WordSetSummary[];
   readonly dishCount: number;
   /** Whether this build has every word of the Sound Spelling intro, each with both clips. */
   readonly hasSoundIntro: boolean;
   /** Loads one Topic, or `undefined` when this build has no such Topic. */
   loadTopic(id: string): Promise<LoadedTopic | undefined>;
+  /** Loads the words that a Word Set shows, or `undefined` when this build has no such set. */
+  loadWordSet(id: string): Promise<readonly WordCard[] | undefined>;
   /** The id a phrase has today, so that an old link leads to the phrase that replaced it. */
   currentId(id: string): string;
   /** Loads one Phrase Card, or `undefined` when this build has no such phrase. */
@@ -168,6 +196,10 @@ export function createContentCatalog(
       scenes.flatMap((scene) => scene.phrases.map((phrase) => [phrase.id, phrase] as const)),
     ),
   );
+  const topicIds = topics.map(({ id }) => id);
+  const wordSets = admitted
+    .flatMap((pack) => wordSetOf(pack, shows, phrases))
+    .toSorted((one, other) => topicIds.indexOf(one.topicId) - topicIds.indexOf(other.topicId));
   const load = packLoader(entries);
   const introWords = admitted.find(({ id }) => id === soundIntroPack)?.words.filter(shows) ?? [];
   const hasSoundIntro = soundIntroScreens
@@ -251,6 +283,14 @@ export function createContentCatalog(
     return loaded.flatMap(itemsOf).filter(shows);
   }
 
+  async function loadWordSet(id: string): Promise<readonly WordCard[] | undefined> {
+    const set = wordSets.find((candidate) => candidate.id === id);
+    if (set === undefined) return undefined;
+    const { words } = await load(id);
+    const shown = new Set(set.words.map((word) => word.id));
+    return words.filter((word) => shown.has(word.id));
+  }
+
   async function getSoundIntro(): Promise<SoundIntro | undefined> {
     if (!hasSoundIntro) return undefined;
     const { words } = await load(soundIntroPack);
@@ -268,8 +308,10 @@ export function createContentCatalog(
   return {
     topics,
     phrases: [...phrases.values()],
+    wordSets,
     dishCount: admitted.flatMap(({ dishes }) => dishes.filter(shows)).length,
     loadTopic,
+    loadWordSet,
     currentId: (id) => currentPhraseId(id, retired),
     getPhrase,
     peekPhrase,
@@ -366,6 +408,35 @@ function summaryOf(
   const best = visible.get(bestKnown);
   if (scenes.length === 0 || best === undefined) return [];
   return [{ ...rest, id, scenes, bestKnown: { id: best.id, meaning: best.meaning, strokes } }];
+}
+
+/** The Word Set of a pack without words that lack sound, or nothing while its phrase is not there. */
+function wordSetOf(
+  { id, wordSet, words }: IndexedPack,
+  shows: ShowsItem,
+  phrases: ReadonlyMap<string, PhraseSummary>,
+): readonly WordSetSummary[] {
+  if (wordSet === undefined) return [];
+  const phrase = phrases.get(wordSet.endsOn);
+  const voiced = words
+    .filter((word) => word.isVoiced && shows(word))
+    .map((word) => ({ id: word.id, meaning: word.meaning }));
+  const saidWord = voiced.find((word) => word.id === wordSet.saidWordId);
+  if (phrase === undefined || voiced.length === 0) return [];
+  const { title, note, hasPreviewAudio } = wordSet;
+  return [
+    {
+      id,
+      title,
+      ...(note === undefined ? {} : { note }),
+      topicId: phrase.topicId,
+      access: phrase.access,
+      phrase,
+      words: voiced,
+      ...(saidWord === undefined ? {} : { saidWordId: saidWord.id }),
+      hasPreviewAudio,
+    },
+  ];
 }
 
 function admitsPack(pack: IndexedPack, mode: BuildMode, waiting: readonly string[]): boolean {

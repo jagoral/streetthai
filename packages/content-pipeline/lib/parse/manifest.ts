@@ -1,4 +1,9 @@
-import { buildUpSchema, mostReplies, packTopicSchema } from "@streetthai/content";
+import {
+  buildUpSchema,
+  mostReplies,
+  packTopicSchema,
+  packWordSetSchema,
+} from "@streetthai/content";
 import { z } from "zod";
 
 /** Every item StreetThai gives a voice, by Topic, with the brief the owner agreed to. */
@@ -57,6 +62,7 @@ function libraryProblems({ topics }: Manifest): readonly string[] {
       }),
     ),
     ...topics.flatMap(aboutProblems),
+    ...topics.flatMap((topic) => wordSetProblems(topic, kinds)),
     ...items.flatMap((item) =>
       item.kind === "phrase" &&
       item.replacedBy !== undefined &&
@@ -87,6 +93,22 @@ function aboutProblems({ id, about, items }: Topic): readonly string[] {
     ...[...placed, about.bestKnown]
       .filter((phrase) => !phrases.includes(phrase))
       .map((phrase) => `The Topic ${id} has no phrase ${phrase}.`),
+  ];
+}
+
+function wordSetProblems(
+  { id, wordSet, items }: Topic,
+  kinds: ReadonlyMap<string, ItemKind>,
+): readonly string[] {
+  if (wordSet === undefined) return [];
+  const { endsOn } = wordSet;
+  return [
+    ...(kinds.get(endsOn) === "phrase"
+      ? []
+      : [`The Word Set ${id} ends on ${endsOn}, which is no phrase.`]),
+    ...(items.every(({ kind }) => kind === "word")
+      ? []
+      : [`The Word Set ${id} holds more than words.`]),
   ];
 }
 
@@ -158,6 +180,8 @@ const topicSchema = z.strictObject({
   title: english,
   /** What a Topic of phrases says about itself. The owner decides its access. */
   about: packTopicSchema.omit({ title: true }).optional(),
+  /** What a Word Set says about itself, and the phrase of the map it ends on. */
+  wordSet: packWordSetSchema.omit({ title: true }).optional(),
   /** Whether the native speaker reads every item of the Topic, or a sample of it. */
   nativeReads: z.enum(["all", "sample"]),
   /** Recorded for a test of the voice, and never published to Learners. */

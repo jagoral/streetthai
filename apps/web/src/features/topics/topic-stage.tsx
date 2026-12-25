@@ -21,6 +21,7 @@ import { CultureNotes } from "./culture-notes.tsx";
 import type { StrokeLook } from "./line-strokes.tsx";
 import { startOfTopic } from "./next-phrase.ts";
 import type { Places } from "./places.ts";
+import { TopicPicture } from "./topic-picture.tsx";
 import { TopicSize } from "./topic-size.tsx";
 import { buildUpKey, phrasesOf, seePass } from "./topic-words.ts";
 
@@ -147,15 +148,18 @@ export function TopicStage({
       }
     >
       <div style={{ height: `${headingTop(window) / 16}rem` }} className="shrink-0" />
-      <div className="grid shrink-0 gap-x-7 gap-y-6 snug:grid-cols-2">
-        <div>
-          <p className="flex flex-wrap items-center gap-x-3.5 text-ui-sm text-muted-foreground grand:text-ui-md">
-            <TopicSize topic={topic} gate={gate} />
-          </p>
-          <h2 className="pt-1 text-ui-xl font-medium text-balance grand:text-ui-xl-wide">
-            {topic.title}
-          </h2>
-          <p className="pt-2.5 text-ui-lead text-pretty grand:text-ui-lead-lg">{topic.story}</p>
+      <div className="grid shrink-0 gap-x-7 gap-y-6 roomy:grid-cols-[minmax(0,5fr)_minmax(0,3fr)]">
+        <div className="flex flex-wrap items-start gap-6">
+          <TopicPicture topic={topic.id} drawing="large" className="size-[160px] rounded-[32px]" />
+          <div className="min-w-[min(100%,15rem)] flex-1">
+            <p className="flex flex-wrap items-center gap-x-3.5 text-ui-sm text-muted-foreground grand:text-ui-md">
+              <TopicSize topic={topic} gate={gate} />
+            </p>
+            <h2 className="pt-1 text-ui-xl font-medium text-balance grand:text-ui-xl-wide">
+              {topic.title}
+            </h2>
+            <p className="pt-2.5 text-ui-lead text-pretty grand:text-ui-lead-lg">{topic.story}</p>
+          </div>
         </div>
         <BestLine
           topic={topic}
@@ -163,7 +167,7 @@ export function TopicStage({
           look={stageStrokes}
           best={gate === "open" ? best : undefined}
           locked={gate !== "open"}
-          className="gap-4 self-start pt-1 snug:pt-3.25"
+          className="gap-4 self-start pt-1 roomy:pt-3.25"
           wordsClassName="min-h-6 text-ui-note leading-5.5 grand:text-ui-lead"
           hint={
             <span className="ml-1.5">

@@ -1,11 +1,12 @@
 import { createContentCatalog, type PhraseAccess } from "@streetthai/content";
 import { committedLibrary } from "@streetthai/content/committed";
-import { existsSync, readFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { gzipSync } from "node:zlib";
 import { expect, test } from "vitest";
 
 const publicDir = join(import.meta.dirname, "../.output/public");
+const pictureDir = join(import.meta.dirname, "../src/features/topics/pictures");
 
 /**
  * What one install may download, in bytes. Each phrase may add its two pages and its part of a pack, each
@@ -13,7 +14,9 @@ const publicDir = join(import.meta.dirname, "../.output/public");
  * numbers are up to 5% over the build of 24 December 2026 with all 223 phrases and 14 Topics of the
  * library map, which may take 38 MB, or 7 MB compressed. A new kind of page gets an allowance of its
  * own, as a Build-up has for its two pages and its row in the lists of its Topic; `fixed` stays. The
- * Sound Spelling intro has one for its page, its code and the link under the Tip of every phrase.
+ * Sound Spelling intro has one for its page, its code and the link under the Tip of every phrase. Each
+ * picture of a Topic has one too, because Topics get their pictures one batch at a time, and no picture
+ * may be larger than it.
  */
 const ceiling = {
   raw: {
@@ -22,6 +25,7 @@ const ceiling = {
     topic: { free: 216_000, pass: 75_000 },
     buildUp: { free: 278_000, pass: 171_000 },
     soundIntro: 490_000,
+    picture: 12_500,
   },
   compressed: {
     fixed: 1_600_000,
@@ -29,6 +33,7 @@ const ceiling = {
     topic: { free: 21_200, pass: 11_000 },
     buildUp: { free: 44_000, pass: 31_300 },
     soundIntro: 92_000,
+    picture: 2_600,
   },
 } as const;
 
@@ -107,11 +112,24 @@ test("no phrase page is larger than its ceiling, however many phrases there are"
   expect(tooLarge).toEqual([]);
 });
 
+test("every picture of a Topic is stored on the phone, and none is larger than its ceiling", () => {
+  const pictures = precachedUrls().filter(isPicture);
+  expect(pictures).toHaveLength(readdirSync(pictureDir).filter(isPicture).length);
+  const tooLarge = pictures.filter((url) => {
+    const file = builtFile(url);
+    return file.length > ceiling.raw.picture || gzipSync(file).length > ceiling.compressed.picture;
+  });
+  expect(tooLarge).toEqual([]);
+});
+
 test("the app a Learner installs stays under its ceiling", () => {
-  const files = precachedUrls().map(builtFile);
-  const allowed = ({ fixed, phrase, topic, buildUp, soundIntro }: Allowance) =>
+  const urls = precachedUrls();
+  const files = urls.map(builtFile);
+  const pictures = urls.filter(isPicture).length;
+  const allowed = ({ fixed, phrase, topic, buildUp, soundIntro, picture }: Allowance) =>
     fixed +
     (hasSoundIntro ? soundIntro : 0) +
+    pictures * picture +
     total(phrases.map(({ access }) => phrase[access])) +
     total(topics.map(({ access }) => topic[access])) +
     total(buildUps.map(({ access }) => buildUp[access]));
@@ -132,6 +150,11 @@ interface Allowance {
   readonly topic: Readonly<Record<PhraseAccess, number>>;
   readonly buildUp: Readonly<Record<PhraseAccess, number>>;
   readonly soundIntro: number;
+  readonly picture: number;
+}
+
+function isPicture(url: string): boolean {
+  return url.endsWith(".svg");
 }
 
 function precachedUrls(): readonly string[] {

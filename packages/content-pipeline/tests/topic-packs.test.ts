@@ -331,6 +331,33 @@ test("a published card without an item stops the refresh, because nobody knows i
   expect(() => refreshedPacks({ ...start, manifest: { topics } })).toThrow(LostCardError);
 });
 
+describe("a Word Set", () => {
+  const { words } = parseStudioPack(textPack());
+  const fruit = parseStudioPack({
+    ...taxi,
+    id: "fruit",
+    topic: undefined,
+    wordSet: { title: "Fruit", note: "Said at a stall.", endsOn: "how-much" },
+    phrases: [],
+    words,
+  });
+  const start = library([fruit, market]);
+
+  test("keeps its title, its note and the phrase it ends on in its pack", () => {
+    expect(refreshed(start, "fruit").wordSet).toEqual(fruit.wordSet);
+    expect(ApprovedLibrary.open(settled(start)).packOf("fruit").wordSet).toEqual(fruit.wordSet);
+  });
+
+  test("gets a new note without new audio", () => {
+    const topics = start.manifest.topics.map((topic) =>
+      topic.id === "fruit" ? { ...topic, wordSet: { endsOn: "how-much" } } : topic,
+    );
+    const pack = refreshed({ ...start, manifest: { topics } }, "fruit");
+    expect(pack.wordSet).toEqual({ title: "Fruit", endsOn: "how-much" });
+    expect(pack.words).toEqual(words);
+  });
+});
+
 test("prices and dishes have a pack without a Topic", () => {
   const { prices, dishes } = parseStudioPack(generatedPack());
   const pack = parseStudioPack({

@@ -67,7 +67,7 @@ describe("the list on a phone", () => {
     expect(headings(2)).toEqual(["Free", "With the Thailand Pass"]);
     expect(document.querySelector('main [data-slot="locked-topic-row"]')).toBeNull();
     const row = document.querySelector('[data-slot="unknown-topic-row"]');
-    expect(boxOf(row ?? document.body).height).toBe(48);
+    expect(boxOf(row ?? document.body).height).toBe(72);
   });
 
   test("a device that knew an ended Pass shows that until the server answers", async () => {

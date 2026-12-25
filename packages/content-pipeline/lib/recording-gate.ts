@@ -14,7 +14,7 @@ import { nativeList } from "./native-list.ts";
 import type { NativeList } from "./parse/library-records.ts";
 import type { Topic } from "./parse/manifest.ts";
 import { textHash } from "./text-hash.ts";
-import { packTopic, refreshedPacks } from "./topic-packs.ts";
+import { packTopic, packWordSet, refreshedPacks } from "./topic-packs.ts";
 
 /** Thrown when the library itself is broken, or a Topic has nothing to record. Nothing is recorded. */
 export class RecordingRefusedError extends Error {
@@ -111,6 +111,7 @@ export class ApprovedLibrary {
         topic,
         new Set(own.flatMap(({ kind, id }) => (kind === "phrase" ? [id] : []))),
       ),
+      wordSet: packWordSet(topic),
       phrases: ofKind("phrase"),
       prices: ofKind("price"),
       dishes: ofKind("dish"),

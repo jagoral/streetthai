@@ -1,15 +1,17 @@
 import { z } from "zod";
-import { lineWords, matchWords, type LineWord } from "./line-words.ts";
+import { lineWords, matchWords, saysWords, type LineWord } from "./line-words.ts";
 import {
   buildUpSchema,
   mostReplies,
   packTopicSchema,
+  packWordSetSchema,
   reviewStatuses,
   spotCheckSchema,
   syllableSchema,
   voices,
   type BuildUp,
   type BuildUpStep,
+  type PackWordSet,
   type StudioPack,
   type Syllable,
   type Voice,
@@ -52,9 +54,17 @@ const indexedPackSchema = z.strictObject({
       hasPreviewAudio: z.boolean(),
     })
     .optional(),
+  wordSet: packWordSetSchema
+    .extend({
+      /** A word with sound that the phrase says as it is, best one that its English has too. */
+      saidWordId: id.optional(),
+      /** Whether a word is Preview Audio, which its screen says. */
+      hasPreviewAudio: z.boolean(),
+    })
+    .optional(),
   phrases: z.array(indexedPhraseSchema),
   /** `isVoiced` says that both voices have a clip of the word. */
-  words: z.array(z.strictObject({ id, status, isVoiced: z.boolean() })),
+  words: z.array(z.strictObject({ id, status, meaning: z.string().min(1), isVoiced: z.boolean() })),
   prices: z.array(z.strictObject({ id, status })),
   dishes: z.array(z.strictObject({ slug: id, status })),
   /** Only those whose every step is published with a clip in both voices. */
@@ -77,7 +87,7 @@ export function parseLibraryIndex(input: unknown): LibraryIndex {
 /** Makes the index of `packs`. The pipeline writes it to `src/content/index.json`. */
 export function indexOf(packs: readonly StudioPack[]): LibraryIndex {
   const said = new Map(packs.flatMap(({ words, phrases }) => [...words, ...phrases].map(spoken)));
-  return packs.map(({ topic, phrases, words, prices, dishes, buildUps, ...pack }) => {
+  return packs.map(({ topic, wordSet, phrases, words, prices, dishes, buildUps, ...pack }) => {
     const best = phrases.find((card) => card.id === topic?.bestKnown);
     return {
       ...pack,
@@ -90,11 +100,10 @@ export function indexOf(packs: readonly StudioPack[]): LibraryIndex {
                 male: strokesOf(best.lines.male.syllables),
                 female: strokesOf(best.lines.female.syllables),
               },
-              hasPreviewAudio: phrases.some(({ lines }) =>
-                voices.some((voice) => lines[voice].clip?.source === "preview"),
-              ),
+              hasPreviewAudio: hasPreviewClip(phrases),
             },
           }),
+      ...(wordSet === undefined ? {} : { wordSet: indexedWordSet(wordSet, words, said) }),
       phrases: phrases.map((card) => ({
         id: card.id,
         status: card.status,
@@ -109,7 +118,8 @@ export function indexOf(packs: readonly StudioPack[]): LibraryIndex {
       words: words.map((word) => ({
         id: word.id,
         status: word.status,
-        isVoiced: voices.every((voice) => word.lines[voice].clip !== undefined),
+        meaning: word.meaning,
+        isVoiced: isVoiced(word),
       })),
       prices: prices.map((price) => ({ id: price.id, status: price.status })),
       dishes: dishes.map((dish) => ({ slug: dish.slug, status: dish.status })),
@@ -138,13 +148,49 @@ function indexedBuildUp(
   said: ReadonlyMap<string, SpokenCard>,
 ): readonly z.infer<typeof indexedBuildUpSchema>[] {
   const cards = buildUp.steps.flatMap((step) => said.get(stepId(step)) ?? []);
-  const isWhole =
-    cards.length === buildUp.steps.length &&
-    cards.every(({ lines }) => voices.every((voice) => lines[voice].clip !== undefined));
+  const isWhole = cards.length === buildUp.steps.length && cards.every(isVoiced);
   const [first] = cards;
   if (!isWhole || first === undefined) return [];
   const tones = { male: newTones(cards, "male"), female: newTones(cards, "female") };
   return [{ ...buildUp, meaning: first.meaning, tones }];
+}
+
+function indexedWordSet(
+  wordSet: PackWordSet,
+  words: readonly SpokenCard[],
+  said: ReadonlyMap<string, SpokenCard>,
+): NonNullable<IndexedPack["wordSet"]> {
+  const phrase = said.get(wordSet.endsOn);
+  const voiced = words.filter(isVoiced);
+  const inPhrase = voiced.filter(
+    ({ lines }) =>
+      phrase !== undefined && voices.every((voice) => saysWords(phrase.lines[voice], lines[voice])),
+  );
+  const saidWord =
+    inPhrase.find(({ meaning }) => plain(phrase?.meaning ?? "").includes(plain(meaning))) ??
+    inPhrase[0];
+  return {
+    ...wordSet,
+    ...(saidWord === undefined ? {} : { saidWordId: saidWord.id }),
+    hasPreviewAudio: hasPreviewClip(voiced),
+  };
+}
+
+function plain(english: string): string {
+  return ` ${
+    english
+      .toLowerCase()
+      .match(/[a-z0-9’'-]+/g)
+      ?.join(" ") ?? ""
+  } `;
+}
+
+function isVoiced({ lines }: SpokenCard): boolean {
+  return voices.every((voice) => lines[voice].clip !== undefined);
+}
+
+function hasPreviewClip(cards: readonly SpokenCard[]): boolean {
+  return cards.some(({ lines }) => voices.some((voice) => lines[voice].clip?.source === "preview"));
 }
 
 function newTones(cards: readonly SpokenCard[], voice: Voice): Syllable["tone"][] {

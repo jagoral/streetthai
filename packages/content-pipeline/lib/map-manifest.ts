@@ -46,14 +46,15 @@ export function manifestOfMap(
     );
   const mapped = [
     ...topics.map((topic) => phraseTopic(topic, replacedIn)),
-    ...wordSets.map(({ id, title, note, words }) =>
-      wordTopic(
+    ...wordSets.map(({ id, title, note, words, endsOnPhraseId }) => ({
+      ...wordTopic(
         { id, title },
         words.map((word) =>
           wordItem(word, `The Word Set "${title}"`, note === undefined ? [] : [note]),
         ),
       ),
-    ),
+      wordSet: { ...(note === undefined ? {} : { note }), endsOn: endsOnPhraseId },
+    })),
     wordTopic(
       { id: "sound-spelling-intro", title: "Sound Spelling intro" },
       introWords.map((word) =>
