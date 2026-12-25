@@ -5104,6 +5104,214 @@
           }
         }
       }
+    },
+    {
+      "id": "build-be-at",
+      "status": "generated",
+      "meaning": "is at",
+      "lines": {
+        "male": {
+          "thai": "อยู่",
+          "syllables": [
+            {
+              "soundSpelling": "yùu",
+              "tone": "low",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["is at"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/first-days/build-be-at-male-b4e56f0da8de.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.18],
+              "ends": [0.58],
+              "length": 0.78
+            }
+          }
+        },
+        "female": {
+          "thai": "อยู่",
+          "syllables": [
+            {
+              "soundSpelling": "yùu",
+              "tone": "low",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["is at"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/first-days/build-be-at-female-855856ae5fbb.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.18],
+              "ends": [0.58],
+              "length": 0.81
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "build-where-is-it",
+      "status": "generated",
+      "meaning": "Where is it?",
+      "lines": {
+        "male": {
+          "thai": "อยู่ไหน",
+          "syllables": [
+            {
+              "soundSpelling": "yùu",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "nǎi",
+              "tone": "rising",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["is at", "where"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/first-days/build-where-is-it-male-2504b56db540.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.18, 0.36],
+              "ends": [0.36, 0.7],
+              "length": 0.99
+            }
+          }
+        },
+        "female": {
+          "thai": "อยู่ไหน",
+          "syllables": [
+            {
+              "soundSpelling": "yùu",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "nǎi",
+              "tone": "rising",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["is at", "where"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/first-days/build-where-is-it-female-d4ca4aaca263.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.18, 0.38],
+              "ends": [0.38, 0.78],
+              "length": 1.04
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "build-put-in",
+      "status": "generated",
+      "meaning": "put in",
+      "lines": {
+        "male": {
+          "thai": "ใส่",
+          "syllables": [
+            {
+              "soundSpelling": "sài",
+              "tone": "low",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["put in"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/first-days/build-put-in-male-8c4382ccc717.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.14],
+              "ends": [0.56],
+              "length": 0.78
+            }
+          }
+        },
+        "female": {
+          "thai": "ใส่",
+          "syllables": [
+            {
+              "soundSpelling": "sài",
+              "tone": "low",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["put in"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/first-days/build-put-in-female-46465714a7de.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.12],
+              "ends": [0.64],
+              "length": 0.89
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "build-leave-out",
+      "status": "generated",
+      "meaning": "leave out",
+      "lines": {
+        "male": {
+          "thai": "ไม่ใส่",
+          "syllables": [
+            {
+              "soundSpelling": "mâi",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "sài",
+              "tone": "low",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["not", "put in"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/first-days/build-leave-out-male-f832fb0d6b56.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.18, 0.42],
+              "ends": [0.42, 0.74],
+              "length": 0.97
+            }
+          }
+        },
+        "female": {
+          "thai": "ไม่ใส่",
+          "syllables": [
+            {
+              "soundSpelling": "mâi",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "sài",
+              "tone": "low",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["not", "put in"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/first-days/build-leave-out-female-0b91cf33727e.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.16, 0.46],
+              "ends": [0.46, 0.86],
+              "length": 0.99
+            }
+          }
+        }
+      }
     }
   ],
   "buildUps": [
@@ -5118,6 +5326,34 @@
         },
         {
           "phrase": "pay-by-scan"
+        }
+      ]
+    },
+    {
+      "id": "build-up-be-at",
+      "steps": [
+        {
+          "word": "build-be-at"
+        },
+        {
+          "word": "build-where-is-it"
+        },
+        {
+          "phrase": "where-toilet"
+        }
+      ]
+    },
+    {
+      "id": "build-up-put-in",
+      "steps": [
+        {
+          "word": "build-put-in"
+        },
+        {
+          "word": "build-leave-out"
+        },
+        {
+          "phrase": "no-chili"
         }
       ]
     }

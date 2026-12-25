@@ -4673,6 +4673,177 @@
           }
         }
       }
+    },
+    {
+      "id": "build-pay",
+      "status": "generated",
+      "meaning": "pay",
+      "lines": {
+        "male": {
+          "thai": "จ่าย",
+          "syllables": [
+            {
+              "soundSpelling": "jàai",
+              "tone": "low",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["pay"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/shopping/build-pay-male-1d18cb6a115e.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.16],
+              "ends": [0.62],
+              "length": 0.84
+            }
+          }
+        },
+        "female": {
+          "thai": "จ่าย",
+          "syllables": [
+            {
+              "soundSpelling": "jàai",
+              "tone": "low",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["pay"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/shopping/build-pay-female-87f4e631ebc4.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.12],
+              "ends": [0.64],
+              "length": 0.81
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "build-pay-separately",
+      "status": "generated",
+      "meaning": "pay separately",
+      "lines": {
+        "male": {
+          "thai": "แยกจ่าย",
+          "syllables": [
+            {
+              "soundSpelling": "yɛ̂ɛk",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "jàai",
+              "tone": "low",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["separately", "pay"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/shopping/build-pay-separately-male-ba0ac8fd311e.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.18, 0.62],
+              "ends": [0.62, 1.02],
+              "length": 1.23
+            }
+          }
+        },
+        "female": {
+          "thai": "แยกจ่าย",
+          "syllables": [
+            {
+              "soundSpelling": "yɛ̂ɛk",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "jàai",
+              "tone": "low",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["separately", "pay"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/shopping/build-pay-separately-female-9a8d15821263.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.14, 0.56],
+              "ends": [0.56, 0.98],
+              "length": 1.18
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "build-can-pay-separately",
+      "status": "generated",
+      "meaning": "can pay separately",
+      "lines": {
+        "male": {
+          "thai": "แยกจ่ายได้",
+          "syllables": [
+            {
+              "soundSpelling": "yɛ̂ɛk",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "jàai",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "dâai",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["separately", "pay", "can"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/shopping/build-can-pay-separately-male-a80d364e67de.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.16, 0.52, 0.84],
+              "ends": [0.52, 0.84, 1.22],
+              "length": 1.44
+            }
+          }
+        },
+        "female": {
+          "thai": "แยกจ่ายได้",
+          "syllables": [
+            {
+              "soundSpelling": "yɛ̂ɛk",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "jàai",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "dâai",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["separately", "pay", "can"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/shopping/build-can-pay-separately-female-54db82e55e79.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.12, 0.46, 0.78],
+              "ends": [0.46, 0.78, 1.24],
+              "length": 1.38
+            }
+          }
+        }
+      }
     }
   ],
   "buildUps": [
@@ -4687,6 +4858,23 @@
         },
         {
           "phrase": "have-sunscreen"
+        }
+      ]
+    },
+    {
+      "id": "build-up-pay",
+      "steps": [
+        {
+          "word": "build-pay"
+        },
+        {
+          "word": "build-pay-separately"
+        },
+        {
+          "word": "build-can-pay-separately"
+        },
+        {
+          "phrase": "split-bill"
         }
       ]
     }

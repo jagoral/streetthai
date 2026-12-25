@@ -1,4 +1,10 @@
-import type { LoadedBuildUp, Voice } from "@streetthai/content";
+import {
+  createContentCatalog,
+  type ContentCatalog,
+  type LoadedBuildUp,
+  type Voice,
+} from "@streetthai/content";
+import { committedLibrary } from "@streetthai/content/committed";
 import { expect, test } from "vitest";
 import { followWords, spokenStep } from "../src/features/build-up/step-words.ts";
 import { buildUpCatalog } from "./build-up-library.ts";
@@ -19,23 +25,29 @@ test("the polite word that changes its tone stays one word with two forms", asyn
   expect(words.find(({ id }) => id === polite?.id)?.forms).toHaveLength(2);
 });
 
-test("no step of any Build-up says its words in another order than the others", async () => {
-  const buildUps = buildUpCatalog.topics.flatMap(({ scenes }) =>
-    scenes.flatMap(({ buildUps: here }) => here),
-  );
-  expect(buildUps).toHaveLength(8);
-  for (const { id } of buildUps) {
-    const { steps: cards } = await buildUp(id);
-    for (const voice of ["male", "female"] as const satisfies readonly Voice[]) {
-      const { words, steps } = followWords(cards, voice);
-      const order = words.map((word) => word.id);
-      for (const step of steps) {
-        const places = step.words.map((word) => order.indexOf(word.id));
-        expect(places).toEqual(places.toSorted((one, other) => one - other));
+test.each([
+  ["frozen", buildUpCatalog, 8],
+  ["committed", createContentCatalog("internal", committedLibrary), 11],
+])(
+  "no step of any Build-up in the %s library says its words in another order than the others",
+  async (_name, catalog, count) => {
+    const buildUps = catalog.topics.flatMap(({ scenes }) =>
+      scenes.flatMap(({ buildUps: here }) => here),
+    );
+    expect(buildUps).toHaveLength(count);
+    for (const { id } of buildUps) {
+      const { steps: cards } = await buildUp(id, catalog);
+      for (const voice of ["male", "female"] as const satisfies readonly Voice[]) {
+        const { words, steps } = followWords(cards, voice);
+        const order = words.map((word) => word.id);
+        for (const step of steps) {
+          const places = step.words.map((word) => order.indexOf(word.id));
+          expect(places).toEqual(places.toSorted((one, other) => one - other));
+        }
       }
     }
-  }
-});
+  },
+);
 
 test("a screen reader hears the meaning, the step, and each word with its tone", async () => {
   const words = followWords((await buildUp("can")).steps, "male");
@@ -47,8 +59,11 @@ test("a screen reader hears the meaning, the step, and each word with its tone",
   expect(spokenStep(words, 3)).toContain("kráp, new, high tone, polite word.");
 });
 
-async function buildUp(id: string): Promise<LoadedBuildUp> {
-  const loaded = await buildUpCatalog.getBuildUp(id);
-  if (loaded === undefined) throw new Error(`the fixture has no Build-up ${id}`);
+async function buildUp(
+  id: string,
+  catalog: ContentCatalog = buildUpCatalog,
+): Promise<LoadedBuildUp> {
+  const loaded = await catalog.getBuildUp(id);
+  if (loaded === undefined) throw new Error(`the library has no Build-up ${id}`);
   return loaded;
 }
