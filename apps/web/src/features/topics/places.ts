@@ -41,10 +41,16 @@ export const noPlaces: Places = { opened: [], recent: [] };
 export function createPlaceStore(openStorage: () => SettingStorage): PlaceStore {
   const listeners = new Set<() => void>();
   let places: Places | undefined;
+  let text: string | null | undefined;
+  let isFull = false;
 
+  /** What the storage holds: the same object while nothing else has written there. */
   function readKept(): Places | undefined {
     try {
-      return parsePlaces(openStorage().getItem(placesKey));
+      const now = openStorage().getItem(placesKey);
+      if (now === text) return places;
+      text = now;
+      return parsePlaces(now);
     } catch {
       return undefined;
     }
@@ -55,14 +61,19 @@ export function createPlaceStore(openStorage: () => SettingStorage): PlaceStore 
   return {
     read,
     open(phrase) {
-      const before = readKept() ?? read();
-      const next = placesAfter(before, phrase);
+      const before = read();
+      const kept = (isFull ? undefined : readKept()) ?? before;
+      const next = placesAfter(kept, phrase);
       if (next === before) return;
       places = next;
-      try {
-        openStorage().setItem(placesKey, JSON.stringify(next));
-      } catch {
-        places = next;
+      if (next !== kept) {
+        try {
+          const written = JSON.stringify(next);
+          openStorage().setItem(placesKey, written);
+          text = written;
+        } catch {
+          isFull = true;
+        }
       }
       for (const listener of listeners) listener();
     },

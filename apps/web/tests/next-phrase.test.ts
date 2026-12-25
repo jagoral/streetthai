@@ -175,6 +175,35 @@ test("a second tab with an older view takes nothing away from the first", () => 
   expect(placeStore(device).read()).toEqual({ opened: ["hi", "bye"], recent: ["bye", "hi"] });
 });
 
+test("a tab takes over what another one has kept, also when it has nothing to add", () => {
+  const device = new Map<string, string>();
+  const [one, two] = [placeStore(device), placeStore(device)];
+  open(one, "hi");
+  two.read();
+  let changes = 0;
+  two.subscribe(() => (changes += 1));
+  open(one, "bye");
+  open(two, "bye");
+  expect(two.read()).toEqual({ opened: ["hi", "bye"], recent: ["hi", "bye"] });
+  expect(changes).toBe(1);
+});
+
+test("a full storage keeps what it has, and the rest lasts until a reload", () => {
+  const device = new Map<string, string>();
+  open(placeStore(device), "hi");
+  const store = createPlaceStore(() => ({
+    getItem: (key) => device.get(key) ?? null,
+    setItem: () => {
+      throw new DOMException("full", "QuotaExceededError");
+    },
+  }));
+  for (const id of ["bye", "thanks", "bye"]) open(store, id);
+  expect(store.read()).toEqual({
+    opened: ["hi", "bye", "thanks"],
+    recent: ["hi", "thanks", "bye"],
+  });
+});
+
 test("blocked storage keeps the places until a reload, and an unreadable value counts as none", () => {
   const blocked = createPlaceStore(() => {
     throw new DOMException("blocked", "SecurityError");
