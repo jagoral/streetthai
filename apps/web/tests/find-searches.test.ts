@@ -102,6 +102,44 @@ test("a question about what is there finds no dish, because a description does n
   expect(phraseIds("is there wifi")).toEqual(["wifi-password"]);
 });
 
+test("a search for food without something, for an allergy or for a diet finds no dish", () => {
+  const typed = [
+    "no pork",
+    "without egg",
+    "dish without pork",
+    "no peanuts",
+    "cannot eat pork",
+    "chicken no egg",
+    "noodles no pork",
+    "w/o pork",
+    "avoid shrimp",
+    "i dont like shrimp",
+    "peanut free",
+    "shrimp free",
+    "egg free",
+    "pork-free noodles",
+    "eggless",
+    "gluten",
+    "allergic to shrimp",
+    "egg allergy",
+    "shrimp intolerance",
+    "shrimp makes me sick",
+    "vegetarian",
+    "vegan",
+    "meatless",
+    "halal",
+    "kosher",
+    "not spicy",
+    "non-spicy",
+  ];
+  expect(typed.filter((text) => slugs(text).length > 0)).toEqual([]);
+});
+
+test("no description of a dish promises a diet, so a search for one can find none", () => {
+  const promise = /\b(?:vegan|vegetarian|halal|kosher|free|without|no)\b/i;
+  expect(dishes.filter(({ description }) => promise.test(description))).toEqual([]);
+});
+
 test("every other spelling finds exactly the dishes it stands for", () => {
   const owners = Map.groupBy(
     Object.entries(extraDishWords).flatMap(([slug, words]) =>
