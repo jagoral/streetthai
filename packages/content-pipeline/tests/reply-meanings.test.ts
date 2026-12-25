@@ -1,12 +1,13 @@
-import { mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
+import { mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
-import { join } from "node:path";
+import { dirname, join } from "node:path";
 import { parseStudioPack, type PhraseCard, type ReplyVariant } from "@streetthai/content";
 import { afterAll, beforeEach, describe, expect, test } from "vitest";
 import {
   aiApprovals,
   ApprovedLibrary,
   deskOfReplies,
+  libraryFiles,
   libraryItems,
   readLibrary,
   refreshedPacks,
@@ -15,6 +16,7 @@ import {
   repoRoot,
   saidWords,
   storedMeanings,
+  storeReplyMeanings,
   workingCopy,
   type Library,
   type ReplyMeanings,
@@ -110,6 +112,17 @@ describe("the Word Meanings of a reply", () => {
     const all = allMeanings(start);
     expect(storedMeanings(start, { ...all, ["0".repeat(64)]: stale })).toEqual(all);
   });
+});
+
+test("a run that accepts nothing still drops the record of a reply no card has", async () => {
+  const stale = { thai: "จอด", wordMeanings: ["stop"], date: day };
+  const all = allMeanings(start);
+  const library = { ...start, replyMeanings: { ...all, ["0".repeat(64)]: stale } };
+  const file = join(folder, libraryFiles.replyMeanings);
+  await mkdir(dirname(file), { recursive: true });
+  await writeFile(file, JSON.stringify(library.replyMeanings));
+  await storeReplyMeanings(folder, library);
+  expect(JSON.parse(await readFile(file, "utf8"))).toEqual(all);
 });
 
 describe("the desk of the replies", () => {

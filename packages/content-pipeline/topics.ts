@@ -8,6 +8,7 @@ import {
   refreshedPacks,
   refusedCards,
   repoRoot,
+  storeReplyMeanings,
   waitingCuts,
   writeIndex,
   workingCopy,
@@ -24,6 +25,7 @@ for (const { id } of library.published.filter((pack) => !kept.has(pack.id))) {
     `${id} has no published item left, so its pack is gone. Remove it from packages/content/lib/packs.ts.`,
   );
 }
+await storeReplyMeanings(repoRoot, library);
 await writeIndex();
 for (const id of refusedCards(library)) {
   console.log(`${id} left the app, because the native speaker refused its Thai.`);

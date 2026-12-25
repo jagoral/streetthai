@@ -25,7 +25,7 @@ export {
   ElevenLabsError,
   voiceIds,
 } from "./lib/elevenlabs.ts";
-export { storeLibraryTexts } from "./lib/library-files.ts";
+export { storeLibraryTexts, storeReplyMeanings } from "./lib/library-files.ts";
 export { limited } from "./lib/limit.ts";
 export { aiVoiceTags, createCutter, createMaster, type RunFfmpeg } from "./lib/mastering.ts";
 export { parseItemReport, type EarlierReport } from "./lib/parse/item-report.ts";

@@ -2,13 +2,11 @@ import { join } from "node:path";
 import {
   deskDir,
   deskOfReplies,
-  libraryFiles,
   PipelineSetupError,
   readLibrary,
   repoRoot,
-  storedMeanings,
+  storeReplyMeanings,
   workingCopy,
-  writeJson,
   type ReplyMeanings,
 } from "./index.ts";
 
@@ -28,7 +26,7 @@ for (const topicId of topicIds) {
   if (desk.problems.length > 0) process.exitCode = 1;
 }
 const count = Object.keys(accepted).length;
-if (count > 0) await writeJson(libraryFiles.replyMeanings, storedMeanings(library, accepted));
+await storeReplyMeanings(repoRoot, library, accepted);
 console.log(
   `Stored ${count} replies in ${folder}. Run content:topics and bun fmt before committing.`,
 );
