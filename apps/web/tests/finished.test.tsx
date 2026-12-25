@@ -1,0 +1,187 @@
+import { afterEach, describe, expect, test } from "vitest";
+import { page } from "vitest/browser";
+import { placesKey } from "../src/features/topics/places.ts";
+import { mountApp, useAppPage, type AppSetup } from "./app-harness.tsx";
+import { daysAfter, learner } from "./billing-harness.ts";
+import {
+  boxOf,
+  expectNoHorizontalOverflow,
+  expectNoOverlap,
+  expectReadable,
+  settle,
+} from "./screen-checks.ts";
+import { topicCatalog } from "./topic-library.ts";
+import { resetZoom, zoomText } from "./zoom-text.ts";
+
+const greetings = ["how-much", "takeaway", "delicious"];
+const everyFree = [...greetings, "pay-cash"];
+const everyPhrase = [...everyFree, "pay-by-card", "split-bill"];
+const withPass: AppSetup = {
+  signedInAs: learner,
+  serve: (server) => server.passUntil(daysAfter(30)),
+};
+const allFree = "You have finished all the free phrases";
+const all = "You have finished all the phrases";
+const topicDone = "You have finished this Topic. You can repeat it at any time.";
+
+useAppPage("finished-test", [390, 844]);
+
+afterEach(resetZoom);
+
+describe("Home on a phone, once every phrase was opened", () => {
+  test("says that the free phrases are finished, keeps every stroke in colour and offers to repeat", async () => {
+    await open("/", everyFree);
+    await expect.element(heading(allFree)).toBeVisible();
+    const main = page.getByRole("main").element();
+    expect(main.textContent).toContain(
+      "You can repeat them, Topic by Topic. For the other Topics, you need the Thailand Pass.",
+    );
+    expect(slots("path-stroke-done")).toBe(slots("path-stroke"));
+    await expect.element(link("Repeat: How much is this?")).toBeVisible();
+    await expect
+      .element(page.getByText("Repeat from: How much is this? 1 of 2."))
+      .toBeInTheDocument();
+    expect(main.textContent).not.toMatch(/\bNext\b|\bStart\b|\$|%/);
+  });
+
+  test("leads to the list of the Topics, and Back returns to the same link", async () => {
+    const app = await open("/", everyFree);
+    await link("the other Topics").click();
+    await expect.element(link("The Topic shopping, 2 phrases, locked")).toBeVisible();
+    expect(app.address()).toBe("/phrases");
+  });
+
+  test("goes on through the phrases from the one that was repeated last", async () => {
+    const app = await open("/", everyFree);
+    await link("Repeat: How much is this?").click();
+    await expect.element(page.getByRole("button", { name: "Play your line" })).toBeVisible();
+    await app.router.navigate({ to: "/" });
+    await expect.element(link("Repeat: I'll take it to go, please")).toBeVisible();
+    await expect.element(heading(allFree)).toBeVisible();
+  });
+
+  test("says nothing about the Pass to a Learner who has it", async () => {
+    await open("/", everyPhrase, withPass);
+    await expect.element(heading(all)).toBeVisible();
+    expect(page.getByRole("main").element().textContent).not.toContain("Pass");
+    expect(link("the other Topics").elements()).toEqual([]);
+  });
+
+  test("shows the first paid phrase to a Learner who has just got the Pass", async () => {
+    await open("/", everyFree, withPass);
+    await expect.element(heading("The Scene stall")).toBeVisible();
+    expect(heading(allFree).elements()).toEqual([]);
+  });
+});
+
+test.each([
+  { width: 390, height: 844, zoom: 1 },
+  { width: 360, height: 640, zoom: 1 },
+  { width: 320, height: 568, zoom: 1 },
+  { width: 844, height: 390, zoom: 1 },
+  { width: 360, height: 740, zoom: 2 },
+])("the finished Home fits $width x $height at zoom $zoom", async ({ width, height, zoom }) => {
+  await page.viewport(width, height);
+  await open("/", everyFree);
+  await expect.element(heading(allFree)).toBeVisible();
+  if (zoom > 1) await zoomText(zoom);
+  const main = page.getByRole("main").element();
+  expectNoHorizontalOverflow(main);
+  expectReadable(main);
+  const path = main.querySelector('[data-slot="scene-path"]');
+  if (path === null) throw new Error("Home has no path");
+  expectNoOverlap([...main.querySelectorAll("p:not(.sr-only), h2, a:not(p a)"), path]);
+});
+
+test.each([
+  [390, 844],
+  [360, 640],
+  [320, 568],
+])("at %i x %i the finished Home needs no scrolling", async (width, height) => {
+  await page.viewport(width, height);
+  await open("/", everyFree);
+  await expect.element(link("Repeat: How much is this?")).toBeVisible();
+  expect(document.documentElement.scrollHeight).toBeLessThanOrEqual(height);
+});
+
+test("a finger hits the link in the sentence 22 px over and under its middle", async () => {
+  await open("/", everyFree);
+  const way = link("the other Topics");
+  await expect.element(way).toBeVisible();
+  const { left, width, top, height } = boxOf(way.element());
+  const middle = top + height / 2;
+  for (const y of [middle - 22, middle, middle + 22]) {
+    expect(document.elementFromPoint(left + width / 2, y)).toBe(way.element());
+  }
+});
+
+describe("a finished Topic on a phone", () => {
+  test("says so, keeps its rows quiet and leads on to the next Topic", async () => {
+    const app = await open("/topics/greetings", greetings);
+    await expect.element(page.getByText(topicDone)).toBeVisible();
+    await expect.element(page.getByText("Finished", { exact: true })).toBeVisible();
+    await link("Next: The Topic first-days").click();
+    await expect.element(page.getByRole("button", { name: "Play your line" })).toBeVisible();
+    expect(app.address()).toBe("/phrases/pay-cash");
+  });
+
+  test("repeats once no Topic has anything new", async () => {
+    await open("/topics/greetings", everyFree);
+    await expect.element(link("Repeat: How much is this?")).toBeVisible();
+    await expect.element(page.getByText(topicDone)).toBeVisible();
+  });
+
+  test("a Topic with a new phrase says nothing of the kind", async () => {
+    await open("/topics/greetings", ["how-much", "takeaway"]);
+    await expect.element(link("Start: It was really delicious")).toBeVisible();
+    expect(page.getByText(topicDone).elements()).toEqual([]);
+    expect(page.getByText("Finished", { exact: true }).elements()).toEqual([]);
+  });
+});
+
+describe("on a desktop", () => {
+  test.each([
+    [1024, 768],
+    [1280, 660],
+    [1280, 800],
+    [1920, 1080],
+  ])("at %i x %i Home says that all is finished, without scrolling", async (width, height) => {
+    await page.viewport(width, height);
+    await open("/", everyFree);
+    await expect.element(heading(allFree)).toBeVisible();
+    await expect.element(heading("How much is this?")).toBeVisible();
+    await expect.element(page.getByRole("button", { name: "Next phrase" })).toBeVisible();
+    const main = page.getByRole("main").element();
+    await settle(main);
+    expect(main.scrollHeight).toBeLessThanOrEqual(main.clientHeight);
+    expectNoHorizontalOverflow(main);
+    expectReadable(main, '[data-slot="tone-syllable-text"], h2');
+  });
+
+  test("a finished Topic says so and leads on to the next one", async () => {
+    await page.viewport(1280, 800);
+    await open("/topics/greetings", greetings);
+    await expect.element(page.getByText("Finished", { exact: true })).toBeVisible();
+    const next = link("Next: The Topic first-days");
+    await expect.element(next).toBeVisible();
+    expect(boxOf(next.element()).height).toBe(64);
+  });
+});
+
+/** Opens the app on a device where the phrases `opened` were opened, in this order. */
+function open(path: string, opened: readonly string[], setup: AppSetup = {}) {
+  const local = new Map([[placesKey, JSON.stringify({ opened, recent: opened })]]);
+  return mountApp(path, { content: topicCatalog, local, ...setup });
+}
+
+function slots(name: string): number {
+  return document.querySelectorAll(`[data-slot="${name}"]`).length;
+}
+
+function heading(name: string) {
+  return page.getByRole("heading", { level: 2, name, exact: true });
+}
+
+function link(name: string) {
+  return page.getByRole("link", { name, exact: true });
+}

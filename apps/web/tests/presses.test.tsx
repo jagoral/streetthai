@@ -15,6 +15,7 @@ import { PhrasesDesktop } from "../src/features/phrases/phrases-desktop.tsx";
 import { PriceDrillStage } from "../src/features/price-drill/price-drill-stage.tsx";
 import { StageChoice, StageSlower, voiceOptions } from "../src/stage/stage-controls.tsx";
 import { useStageKeys } from "../src/stage/stage-keys.ts";
+import { createFocusReturn } from "../src/lib/focus-return.ts";
 import { createStageMemory } from "../src/stage/stage-memory.ts";
 import { mountPaths, mountScreen, phraseCard, useRidePage } from "./ball-ride-harness.tsx";
 import { packDishes } from "./dish-content.ts";
@@ -222,6 +223,7 @@ const screens: readonly Screen[] = [
       <HomeStage
         {...homeSource(topicCatalog)}
         first={undefined}
+        focusReturn={createFocusReturn()}
         {...{ audio, slower, voice, onVoiceChange, motion }}
       />
     ),

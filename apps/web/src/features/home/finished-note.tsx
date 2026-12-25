@@ -42,7 +42,7 @@ export function FinishedNote({
             <Link
               to="/phrases"
               {...opener}
-              className="relative whitespace-nowrap text-foreground underline decoration-1 underline-offset-4 after:absolute after:inset-x-0 after:-inset-y-2.5 touch-control"
+              className="relative whitespace-nowrap text-foreground underline decoration-1 underline-offset-4 after:absolute after:inset-x-0 after:-inset-y-3 touch-control"
             >
               the other Topics
             </Link>
