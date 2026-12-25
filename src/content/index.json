@@ -1128,9 +1128,29 @@
       "cultureNotes": [],
       "scenes": [
         {
+          "id": "at-the-market",
+          "title": "At the market",
+          "phrases": [
+            "just-looking",
+            "have-a-look",
+            "see-that-one",
+            "bit-expensive",
+            "lower-the-price",
+            "take-two",
+            "no-thank-you"
+          ]
+        },
+        {
           "id": "at-the-7-eleven",
           "title": "At the 7-Eleven",
-          "phrases": ["card-minimum", "no-bag", "pay-with-qr"]
+          "phrases": [
+            "card-minimum",
+            "have-sunscreen",
+            "no-bag",
+            "pay-with-qr",
+            "paid-already",
+            "heat-it-up"
+          ]
         },
         {
           "id": "who-is-paying",
@@ -1139,36 +1159,25 @@
             "where-atm",
             "change-for-thousand",
             "pay-by-card",
+            "bill-in-a-restaurant",
             "split-bill",
             "pay-together"
           ]
         }
       ],
-      "bestKnown": "card-minimum",
+      "bestKnown": "lower-the-price",
       "strokes": {
         "male": [
           {
-            "tone": "low",
-            "joinsNext": false
-          },
-          {
-            "tone": "low",
+            "tone": "high",
             "joinsNext": false
           },
           {
             "tone": "falling",
-            "joinsNext": true
-          },
-          {
-            "tone": "low",
             "joinsNext": false
           },
           {
-            "tone": "falling",
-            "joinsNext": true
-          },
-          {
-            "tone": "low",
+            "tone": "high",
             "joinsNext": false
           },
           {
@@ -1178,27 +1187,15 @@
         ],
         "female": [
           {
-            "tone": "low",
-            "joinsNext": false
-          },
-          {
-            "tone": "low",
+            "tone": "high",
             "joinsNext": false
           },
           {
             "tone": "falling",
-            "joinsNext": true
-          },
-          {
-            "tone": "low",
             "joinsNext": false
           },
           {
-            "tone": "falling",
-            "joinsNext": true
-          },
-          {
-            "tone": "low",
+            "tone": "high",
             "joinsNext": false
           },
           {
@@ -1211,12 +1208,92 @@
     },
     "phrases": [
       {
+        "id": "just-looking",
+        "status": "generated",
+        "meaning": "I'm just looking.",
+        "tones": {
+          "male": "mid",
+          "female": "mid"
+        },
+        "replies": 2
+      },
+      {
+        "id": "have-a-look",
+        "status": "generated",
+        "meaning": "Can I have a look?",
+        "tones": {
+          "male": "rising",
+          "female": "rising"
+        },
+        "replies": 2
+      },
+      {
+        "id": "see-that-one",
+        "status": "generated",
+        "meaning": "Can I see that one?",
+        "tones": {
+          "male": "rising",
+          "female": "rising"
+        },
+        "replies": 2
+      },
+      {
+        "id": "bit-expensive",
+        "status": "generated",
+        "meaning": "It's a bit expensive.",
+        "tones": {
+          "male": "mid",
+          "female": "mid"
+        },
+        "replies": 2
+      },
+      {
+        "id": "lower-the-price",
+        "status": "generated",
+        "meaning": "Can you lower the price?",
+        "tones": {
+          "male": "high",
+          "female": "high"
+        },
+        "replies": 2
+      },
+      {
+        "id": "take-two",
+        "status": "generated",
+        "meaning": "I'll take two.",
+        "tones": {
+          "male": "mid",
+          "female": "mid"
+        },
+        "replies": 2
+      },
+      {
+        "id": "no-thank-you",
+        "status": "generated",
+        "meaning": "No, thank you.",
+        "tones": {
+          "male": "falling",
+          "female": "falling"
+        },
+        "replies": 2
+      },
+      {
         "id": "card-minimum",
         "status": "generated",
         "meaning": "What's the minimum amount to pay by card?",
         "tones": {
           "male": "low",
           "female": "low"
+        },
+        "replies": 2
+      },
+      {
+        "id": "have-sunscreen",
+        "status": "generated",
+        "meaning": "Do you have sunscreen?",
+        "tones": {
+          "male": "mid",
+          "female": "mid"
         },
         "replies": 2
       },
@@ -1241,6 +1318,26 @@
         "replies": 2
       },
       {
+        "id": "paid-already",
+        "status": "generated",
+        "meaning": "I've paid already.",
+        "tones": {
+          "male": "low",
+          "female": "low"
+        },
+        "replies": 2
+      },
+      {
+        "id": "heat-it-up",
+        "status": "generated",
+        "meaning": "Yes, heat it up, please.",
+        "tones": {
+          "male": "low",
+          "female": "low"
+        },
+        "replies": 2
+      },
+      {
         "id": "where-atm",
         "status": "generated",
         "meaning": "Where is the ATM?",
@@ -1253,10 +1350,10 @@
       {
         "id": "change-for-thousand",
         "status": "generated",
-        "meaning": "Do you have change for a thousand baht?",
+        "meaning": "Do you have change?",
         "tones": {
-          "male": "high",
-          "female": "high"
+          "male": "mid",
+          "female": "mid"
         },
         "replies": 2
       },
@@ -1267,6 +1364,16 @@
         "tones": {
           "male": "high",
           "female": "high"
+        },
+        "replies": 2
+      },
+      {
+        "id": "bill-in-a-restaurant",
+        "status": "generated",
+        "meaning": "Could I have the bill, please?",
+        "tones": {
+          "male": "rising",
+          "female": "rising"
         },
         "replies": 2
       },
@@ -1291,10 +1398,43 @@
         "replies": 2
       }
     ],
-    "words": [],
+    "words": [
+      {
+        "id": "build-have",
+        "status": "generated",
+        "meaning": "have",
+        "isVoiced": true
+      },
+      {
+        "id": "build-have-sunscreen",
+        "status": "generated",
+        "meaning": "have sunscreen",
+        "isVoiced": true
+      }
+    ],
     "prices": [],
     "dishes": [],
-    "buildUps": []
+    "buildUps": [
+      {
+        "id": "build-up-have",
+        "steps": [
+          {
+            "word": "build-have"
+          },
+          {
+            "word": "build-have-sunscreen"
+          },
+          {
+            "phrase": "have-sunscreen"
+          }
+        ],
+        "meaning": "have",
+        "tones": {
+          "male": ["mid", "mid", "high"],
+          "female": ["mid", "mid", "high"]
+        }
+      }
+    ]
   },
   {
     "id": "getting-around",
