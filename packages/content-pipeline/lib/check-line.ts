@@ -124,8 +124,8 @@ function wordProblems(word: GeneratedWord): string[] {
 /** Compares a word, and any known word it starts or ends with, with the spellings already fixed. */
 function knownSpellingProblems(word: GeneratedWord): string[] {
   const spoken = word.syllables.map((syllable) => syllable.soundSpelling);
-  return [...knownSpellings].flatMap(([thai, spelling]) => {
-    const length = spelling.split("-").length;
+  return knownWords.flatMap(({ thai, spelling, length }) => {
+    if (!word.thai.startsWith(thai) && !word.thai.endsWith(thai)) return [];
     const inside = spoken.length > length && !wordsWithSuchAnEnding.includes(word.thai);
     const said = [
       ...(word.thai === thai ? [spoken] : []),
@@ -142,5 +142,10 @@ function startsWithWord(text: string, word: string): boolean {
   return text.startsWith(word) && !/^\p{M}/u.test(text.slice(word.length));
 }
 
+const knownWords = [...knownSpellings].map(([thai, spelling]) => ({
+  thai,
+  spelling,
+  length: spelling.split("-").length,
+}));
 const particleScripts: readonly string[] = Object.values(particleScript);
 const onlyThaiAndSpaces = /^[\p{Script=Thai} ]+$/u;

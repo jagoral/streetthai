@@ -41,6 +41,13 @@ interface Line {
 
 const sampled = { seed: 20261223, numRuns: 5000 } as const;
 
+/** The sampled cases in tests of a tenth of a second. Its own seed keeps each part from repeating another. */
+const sampledParts = Array.from({ length: 8 }, (_, index) => ({
+  part: index + 1,
+  seed: sampled.seed + index,
+  numRuns: sampled.numRuns / 8,
+}));
+
 const markOf: Readonly<Record<Tone, string>> = {
   mid: "",
   low: "\u0300",
@@ -273,107 +280,116 @@ describe("number readings", () => {
 });
 
 describe("polite particles", () => {
-  test("a Phrase Card and its Reply Variants end as chapter 06 says, in both voices", () => {
-    const reply = fc.record({ question: fc.boolean(), line: lines(fc.boolean()) });
-    fc.assert(
-      fc.property(
-        fc.boolean(),
-        lines(fc.constant(true)),
-        fc.boolean(),
-        fc.tuple(reply, reply),
-        (question, line, withPronoun, replies) => {
-          const male = withPronoun ? startingWith(malePronoun, line) : line;
-          const female = withPronoun ? startingWith(femalePronoun, line) : line;
-          const check = checkPhrase(
-            {
-              id: "phrase",
-              situation: "At a stall",
-              intent: "Ask.",
-              sentence: question ? "question" : "statement",
-              replies: 2,
-            },
-            JSON.stringify({
-              meaning: "A phrase.",
-              tip: "Say it slowly.",
-              line: written(male, true),
-              ...(withPronoun ? { female: written(female, true) } : {}),
-              replies: replies.map((variant) => ({
-                meaning: "A reply.",
-                question: variant.question,
-                line: written(variant.line),
+  test.each(sampledParts)(
+    "a Phrase Card and its Reply Variants end as chapter 06 says, in both voices, part $part",
+    ({ seed, numRuns }) => {
+      const reply = fc.record({ question: fc.boolean(), line: lines(fc.boolean()) });
+      fc.assert(
+        fc.property(
+          fc.boolean(),
+          lines(fc.constant(true)),
+          fc.boolean(),
+          fc.tuple(reply, reply),
+          (question, line, withPronoun, replies) => {
+            const male = withPronoun ? startingWith(malePronoun, line) : line;
+            const female = withPronoun ? startingWith(femalePronoun, line) : line;
+            const check = checkPhrase(
+              {
+                id: "phrase",
+                situation: "At a stall",
+                intent: "Ask.",
+                sentence: question ? "question" : "statement",
+                replies: 2,
+              },
+              JSON.stringify({
+                meaning: "A phrase.",
+                tip: "Say it slowly.",
+                line: written(male, true),
+                ...(withPronoun ? { female: written(female, true) } : {}),
+                replies: replies.map((variant) => ({
+                  meaning: "A reply.",
+                  question: variant.question,
+                  line: written(variant.line),
+                })),
+              }),
+            );
+            expect(check).toMatchObject({ ok: true });
+            if (!check.ok) return;
+            expect(check.item.lines).toEqual({
+              male: { ...spokenByMan(male), wordMeanings: meaningsOf(male) },
+              female: { ...spokenByWoman(female, question), wordMeanings: meaningsOf(female) },
+            });
+            expect(check.item.replyVariants.map((variant) => variant.lines)).toEqual(
+              replies.map((variant) => ({
+                male: spokenByMan(variant.line),
+                female: spokenByWoman(variant.line, variant.question),
               })),
-            }),
+            );
+          },
+        ),
+        { seed, numRuns },
+      );
+    },
+  );
+
+  test.each(sampledParts)(
+    "a price ends as chapter 06 says, in both voices, and passes for no other amount, part $part",
+    ({ seed, numRuns }) => {
+      fc.assert(
+        fc.property(
+          fc.integer({ min: 1, max: 9999 }),
+          fc.integer({ min: 1, max: 9999 }),
+          fc.constantFrom("full", "short"),
+          fc.nat(),
+          fc.subarray([allTogether]),
+          fc.subarray([baht]),
+          fc.option(fc.constantFrom(...highEndings), { nil: undefined }),
+          (amount, other, reading, pick, before, after, ending) => {
+            const readings = numberReadings(amount, reading);
+            const number = numeralsIn(readings[pick % readings.length] ?? "");
+            const words = [...before, ...number, ...after, ...(ending ? [ending] : [])];
+            const line: Line = { words, spaces: [], polite: true };
+            const text = JSON.stringify({ line: written(line) });
+            const check = checkPrice({ ...priceBrief, amount, reading }, text);
+            expect(check).toMatchObject({ ok: true, item: { amount } });
+            if (!check.ok) return;
+            expect(check.item.lines).toEqual({
+              male: spokenByMan(line),
+              female: spokenByWoman(line, false),
+            });
+            for (const wrong of [amount - 1, amount + 1, amount * 10, other]) {
+              if (wrong === amount || wrong < 1 || wrong > 9999) continue;
+              const brief = { ...priceBrief, amount: wrong, reading };
+              expect({ wrong, ok: checkPrice(brief, text).ok }).toEqual({ wrong, ok: false });
+            }
+          },
+        ),
+        { seed, numRuns },
+      );
+    },
+  );
+
+  test.each(sampledParts)(
+    "a dish order ends as chapter 06 says, in both voices, part $part",
+    ({ seed, numRuns }) => {
+      fc.assert(
+        fc.property(lines(fc.constant(true)), (spaced) => {
+          const line = { ...spaced, spaces: [] };
+          const check = checkDish(
+            { id: "dish", name: "Dish", description: "a dish" },
+            JSON.stringify({ line: written(line) }),
           );
           expect(check).toMatchObject({ ok: true });
           if (!check.ok) return;
-          expect(check.item.lines).toEqual({
-            male: { ...spokenByMan(male), wordMeanings: meaningsOf(male) },
-            female: { ...spokenByWoman(female, question), wordMeanings: meaningsOf(female) },
-          });
-          expect(check.item.replyVariants.map((variant) => variant.lines)).toEqual(
-            replies.map((variant) => ({
-              male: spokenByMan(variant.line),
-              female: spokenByWoman(variant.line, variant.question),
-            })),
-          );
-        },
-      ),
-      sampled,
-    );
-  });
-
-  test("a price ends as chapter 06 says, in both voices, and passes for no other amount", () => {
-    fc.assert(
-      fc.property(
-        fc.integer({ min: 1, max: 9999 }),
-        fc.integer({ min: 1, max: 9999 }),
-        fc.constantFrom("full", "short"),
-        fc.nat(),
-        fc.subarray([allTogether]),
-        fc.subarray([baht]),
-        fc.option(fc.constantFrom(...highEndings), { nil: undefined }),
-        (amount, other, reading, pick, before, after, ending) => {
-          const readings = numberReadings(amount, reading);
-          const number = numeralsIn(readings[pick % readings.length] ?? "");
-          const words = [...before, ...number, ...after, ...(ending ? [ending] : [])];
-          const line: Line = { words, spaces: [], polite: true };
-          const text = JSON.stringify({ line: written(line) });
-          const check = checkPrice({ ...priceBrief, amount, reading }, text);
-          expect(check).toMatchObject({ ok: true, item: { amount } });
-          if (!check.ok) return;
-          expect(check.item.lines).toEqual({
+          expect(check.item.sentences).toEqual({
             male: spokenByMan(line),
             female: spokenByWoman(line, false),
           });
-          for (const wrong of [amount - 1, amount + 1, amount * 10, other]) {
-            if (wrong === amount || wrong < 1 || wrong > 9999) continue;
-            const brief = { ...priceBrief, amount: wrong, reading };
-            expect({ wrong, ok: checkPrice(brief, text).ok }).toEqual({ wrong, ok: false });
-          }
-        },
-      ),
-      sampled,
-    );
-  });
-
-  test("a dish order ends as chapter 06 says, in both voices", () => {
-    fc.assert(
-      fc.property(lines(fc.constant(true)), (spaced) => {
-        const line = { ...spaced, spaces: [] };
-        const check = checkDish(
-          { id: "dish", name: "Dish", description: "a dish" },
-          JSON.stringify({ line: written(line) }),
-        );
-        expect(check).toMatchObject({ ok: true });
-        if (!check.ok) return;
-        expect(check.item.sentences).toEqual({
-          male: spokenByMan(line),
-          female: spokenByWoman(line, false),
-        });
-      }),
-      sampled,
-    );
-  });
+        }),
+        { seed, numRuns },
+      );
+    },
+  );
 });
 
 const consonantsByClass = {
