@@ -126,7 +126,7 @@ function SceneOnHome({
       )}
     >
       {isRepeat ? (
-        <div className="shrink-0 sideways:flex sideways:gap-8">
+        <div className="shrink-0 sideways:flex sideways:gap-4">
           {isFinished && (
             <FinishedNote
               title="h2"
@@ -134,12 +134,12 @@ function SceneOnHome({
               topics={topics}
               hasPaidAccess={hasPaidAccess}
               wayToTopics={{ from: "home", focusReturn }}
-              className="pt-2 short:pt-0 sideways:flex-3 sideways:pt-0 tall:pt-4"
+              className="pt-2 short:pt-0 sideways:flex-5 sideways:pt-0 tall:pt-4"
               titleClassName="text-ui-xl font-normal short:text-[20px] short:leading-[28px] sideways:text-ui-lead-lg sideways:font-medium tall:text-ui-scene"
               textClassName="pt-2 text-ui-lead short:text-ui-md sideways:pt-0.5 sideways:text-ui-sm sideways:text-wrap"
             />
           )}
-          <div className="flex items-center gap-x-3 pt-5 short:pt-4 sideways:flex-2 sideways:pt-0 tall:pt-8">
+          <div className="flex items-center gap-x-3 pt-5 short:pt-4 sideways:flex-3 sideways:pt-0 tall:pt-8">
             <TopicPicture
               topic={topic.id}
               drawing="small"
