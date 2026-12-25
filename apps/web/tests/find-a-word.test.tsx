@@ -134,7 +134,17 @@ test("a food finds its word, and no dish that has it in its description", async 
   await expect.element(howFound).not.toBeInTheDocument();
   await field().fill("numbers");
   await expect.poll(headings).toEqual(["Sets"]);
-  await expect.element(howFound).not.toBeInTheDocument();
+  await expect.element(howFound).toBeVisible();
+});
+
+test("a food that finds only phrases says how dishes are found", async () => {
+  const { phrases, topics } = frozenCatalog;
+  await open({ content: { ...withDishes, phrases, topics } });
+  await field().fill("fried egg");
+  await expect.poll(headings).toEqual(["Phrases"]);
+  await expect
+    .element(page.getByText("Dishes are found by their name, not by what is in them."))
+    .toBeVisible();
 });
 
 test("what was looked for is still there on the way back from a set, and gone after Phrases", async () => {
