@@ -176,6 +176,7 @@ async function preparePaywall({
         counts={counts}
         phrase={phrase}
         topics={frozenCatalog.topics}
+        sets={[]}
         topic={frozenCatalog.topics.find(({ id }) => id === topic) ?? topicWith(phrase?.id)}
         accessStore={accessStore}
         memory={memory}

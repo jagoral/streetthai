@@ -1,4 +1,4 @@
-import type { TopicSummary } from "@streetthai/content";
+import type { TopicSummary, WordSetSummary } from "@streetthai/content";
 import { Suspense } from "react";
 import type { ClickSoundsSetting } from "../../audio/click-sounds-setting.ts";
 import type { AccessStore } from "../../billing/access-store.ts";
@@ -17,6 +17,9 @@ export interface PaywallScreenProps extends PaywallOptions {
   readonly counts: OfferCounts;
   /** The Topics that stand beside the offer on a desktop, unless Settings led there. */
   readonly topics: readonly TopicSummary[];
+  /** All Word Sets, and the locked one that led here. */
+  readonly sets: readonly WordSetSummary[];
+  readonly set?: WordSetSummary | undefined;
   readonly accessStore: AccessStore;
   readonly memory: StageMemory;
   readonly clickSoundsSetting: ClickSoundsSetting;

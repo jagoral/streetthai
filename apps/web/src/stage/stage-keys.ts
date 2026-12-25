@@ -8,15 +8,20 @@ export const stageKeyEvent = "stagekey";
 
 /**
  * The keys of a list and its stage. They are off in the rail, in fields and in dialogs, with Ctrl, Alt
- * or Cmd held, and while a key is held down. Space and Enter belong to the button or link that has the
+ * or Cmd held, and while a key is held down unless `held` has it. Space and Enter belong to the button or link that has the
  * focus, unless it is inside `[data-stage-keys]`, as a list row is. A dialog with that mark leaves the
  * keys on. Space on a radio button or a polite word that is already chosen would do nothing, so
- * the stage takes it. `takes` can leave a key alone at the moment it is pressed.
+ * the stage takes it. `takes` can leave a key alone at the moment it is pressed, and `held` says what a key
+ * does again and again while it is held down.
  */
-export function useStageKeys(keys: StageKeys, takes: (key: string) => boolean = () => true): void {
-  const current = useRef({ keys, takes });
+export function useStageKeys(
+  keys: StageKeys,
+  takes: (key: string) => boolean = () => true,
+  held: StageKeys = {},
+): void {
+  const current = useRef({ keys, takes, held });
   useEffect(() => {
-    current.current = { keys, takes };
+    current.current = { keys, takes, held };
   });
   useEffect(() => {
     let isOnChosenWord = false;
@@ -34,7 +39,10 @@ export function useStageKeys(keys: StageKeys, takes: (key: string) => boolean = 
       )
         return;
       event.preventDefault();
-      if (event.repeat) return;
+      if (event.repeat) {
+        current.current.held[key]?.();
+        return;
+      }
       window.dispatchEvent(new CustomEvent(stageKeyEvent, { detail: key }));
       action();
     };
@@ -60,9 +68,11 @@ const otherKeys = 'nav:not([data-slot="trail"]), input, textarea, select, [conte
 const openStroke = '[data-slot="trail"] [aria-current="step"]';
 const pressesControls = new Set([" ", "Enter"]);
 
-/** Give it to a button that must not work again and again while its key is held, as `onKeyDown`. */
-export function ignoreHeldKey(event: Pick<KeyboardEvent, "repeat" | "preventDefault">): void {
-  if (event.repeat) event.preventDefault();
+/** Give it to a button that must not work again and again while Enter or Space is held, as `onKeyDown`. */
+export function ignoreHeldKey(
+  event: Pick<KeyboardEvent, "key" | "repeat" | "preventDefault">,
+): void {
+  if (event.repeat && pressesControls.has(event.key)) event.preventDefault();
 }
 
 function isForStage(event: KeyboardEvent): boolean {

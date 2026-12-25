@@ -15,7 +15,7 @@ import { PhraseVoicesProvider, usePhraseVoices } from "../features/phrases/phras
 import { PhrasesDesktop } from "../features/phrases/phrases-desktop.tsx";
 import { readListSearch } from "../features/saved/list-search.parse.ts";
 import { listSearch, originSearch } from "../features/saved/list-search.ts";
-import { useListName } from "../features/saved/use-list-name.ts";
+import { useListName, useSetBehind } from "../features/saved/use-list-name.ts";
 import { SavedProvider, useSavedHere } from "../features/saved/use-saved.tsx";
 import { ByWidth } from "../stage/by-width.tsx";
 
@@ -93,6 +93,7 @@ function PhraseOnDesktop() {
   const topic = content.topics.find(({ id }) => id === card.topicId);
   const voices = usePhraseVoices();
   const saved = useSavedHere();
+  const set = useSetBehind(content.wordSets);
   const opensReplies = useLocation({ select: ({ pathname }) => pathname.endsWith("/replies") });
   if (phraseGate(card, access) === "locked") {
     return <Navigate to="/plans" search={{ phrase: card.id, ...listSearch(saved.list) }} replace />;
@@ -109,6 +110,7 @@ function PhraseOnDesktop() {
       memory={stage}
       startWithReply={opensReplies ? 0 : undefined}
       saved={saved}
+      set={set}
     />
   );
 }

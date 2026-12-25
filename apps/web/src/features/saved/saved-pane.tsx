@@ -66,7 +66,7 @@ export function SavedPane({
           ArrowDown: () => step(1),
           ArrowUp: () => step(-1),
           Escape: () => {
-            memory.leftSaved = "key";
+            memory.leftList = { name: "saved", by: "key" };
             void navigate({ to: "/phrases", resetScroll: false });
           },
         },
@@ -97,7 +97,8 @@ export function SavedPane({
           aria-disabled={waiting}
           onClick={(event) => {
             if (waiting) event.preventDefault();
-            else if (isPlainClick(event)) memory.leftSaved = event.detail === 0 ? "key" : "click";
+            else if (isPlainClick(event))
+              memory.leftList = { name: "saved", by: event.detail === 0 ? "key" : "click" };
           }}
           className="flex size-11 items-center justify-center rounded-full transition-colors duration-120 hover:bg-muted"
         >

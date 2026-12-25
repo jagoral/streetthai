@@ -1,0 +1,211 @@
+import type { Voice, WordSetSummary } from "@streetthai/content";
+import { Link } from "@tanstack/react-router";
+import { useCallback, useState, type CSSProperties, type RefObject } from "react";
+import type { AudioPlayer } from "../../audio/audio-player.ts";
+import { Chevron } from "../../components/chevron.tsx";
+import { toneText } from "../../components/tone-syllables.tsx";
+import { openerIn, useOpener, type FocusReturn } from "../../lib/focus-return.ts";
+import { cn } from "../../lib/utils.ts";
+import type { RideMotion } from "../../ride/ride-motion.ts";
+import type { RowCard } from "../phrases/phrase-row.tsx";
+import { listSearch, originSearch, type SetOrigin } from "../saved/list-search.ts";
+import { SoundsLink, soundsTitle } from "../sounds/sounds-link.tsx";
+import { GLIDE_MS } from "./glide-scroll.ts";
+import { closingTitle, hasLanes, letterParts, noteParts, wordsOf } from "./set-words.ts";
+import { FADE_MS, type PlayAllHere } from "./use-play-all.ts";
+import type { SetWords } from "./use-set-words.ts";
+import { WordRow } from "./word-row.tsx";
+
+export interface SetProps {
+  set: WordSetSummary;
+}
+
+/** The way to the Sound Spelling intro. It names the letters of this set that a beginner cannot guess. */
+export function LettersLink({ set }: SetProps) {
+  const letters = letterParts(set.specialLetters);
+  return (
+    <SoundsLink
+      name={openerIn(wordsOf(set.id), "sounds")}
+      label={
+        letters.length === 0
+          ? soundsTitle
+          : `How to read ${letters.map(({ before, letter }) => before + letter).join("")}, how to read the sounds`
+      }
+      className="-mt-1.5 -ml-3 flex min-h-11 items-center gap-1 rounded-full py-1 pr-2 pl-3 text-[15px] leading-5 font-medium touch-control active:bg-muted grand:text-ui-lead"
+    >
+      {letters.length === 0 ? (
+        <span>{soundsTitle}</span>
+      ) : (
+        <span>
+          How to read{" "}
+          <span className="whitespace-nowrap">
+            {letters.map(({ letter, before }) => (
+              <span key={letter}>
+                {before}
+                <span className="font-sound font-semibold">{letter}</span>
+              </span>
+            ))}
+          </span>
+        </span>
+      )}
+      <Chevron direction="forward" className="size-4 shrink-0 text-muted-foreground" />
+    </SoundsLink>
+  );
+}
+
+export interface HintProps {
+  /** Takes the focus from "Try again", which goes when it is pressed. */
+  line: RefObject<HTMLParagraphElement | null>;
+  state: SetWords["state"];
+  hasSound: boolean;
+  className?: string;
+}
+
+/** What to do with the words. */
+export function Hint({ line, state, hasSound, className }: HintProps) {
+  return (
+    <p ref={line} role="status" tabIndex={-1} className={cn("text-ui-lead", className)}>
+      {state === "loading" ? (
+        "Loading the Thai words."
+      ) : state === "failed" ? (
+        <>
+          The Thai words did not load. <br />
+          Check your connection and try again.
+        </>
+      ) : hasSound ? (
+        <>
+          <span className="pointer-fine:hidden">Tap</span>
+          <span className="hidden pointer-fine:inline">Click</span> a word to hear it.
+        </>
+      ) : (
+        "The sound for these words is not ready yet. You can read them now."
+      )}
+    </p>
+  );
+}
+
+export interface SetNoteProps extends SetProps {
+  cards: readonly RowCard[];
+}
+
+/** What the lines and colours of the words mean, or the note of the set. */
+export function SetNote({ set, cards }: SetNoteProps) {
+  const { note = "Each line and colour shows how your voice moves." } = set;
+  return (
+    <p className="text-[14px] leading-5.5 text-pretty text-muted-foreground grand:text-ui-md">
+      {noteParts(note, cards).map(({ text, tone }, index) =>
+        tone === undefined ? (
+          text
+        ) : (
+          <span key={index} className={cn("font-sound font-semibold", toneText[tone])}>
+            {text}
+          </span>
+        ),
+      )}
+    </p>
+  );
+}
+
+export interface WordRowsProps extends SetProps {
+  cards: readonly RowCard[];
+  playAll: PlayAllHere;
+  isLate: boolean;
+  audio: AudioPlayer;
+  voice: Voice;
+  motion: RideMotion | undefined;
+  /** Hears what Play all hears, on a screen that does more then. */
+  onHeard?: () => void;
+  /** Whether the fill goes to its row at once, as after a key. */
+  isStill?: boolean;
+  className: string;
+  style?: CSSProperties;
+}
+
+/** The words of a set, which play one at a time. */
+export function WordRows({
+  set,
+  cards,
+  playAll,
+  onHeard = playAll.onHeard,
+  isStill = false,
+  className,
+  style,
+  ...row
+}: WordRowsProps) {
+  const [last, setLast] = useState<string | undefined>(undefined);
+  const { state, tapRow, onBroken } = playAll;
+  const { at, turn, failed } = state;
+  if (at !== undefined && last !== undefined) setLast(undefined);
+  const tap = useCallback(
+    (index: number, id: string, isPointer: boolean) => {
+      const isDealtWith = tapRow(index, isPointer);
+      if (!isDealtWith) setLast(id);
+      return isDealtWith;
+    },
+    [tapRow],
+  );
+  const lanes = hasLanes(cards);
+  return (
+    <ul
+      aria-label={set.title}
+      data-ride-still={at === undefined ? undefined : ""}
+      data-slides={at?.slides === true ? "" : undefined}
+      data-still={isStill ? "" : undefined}
+      className={cn("word-rows", className)}
+      style={{ ...fillTimes, ...style }}
+    >
+      {cards.map((card, index) => (
+        <WordRow
+          key={card.id}
+          card={card}
+          index={index}
+          isLast={at === undefined ? card.id === last : index === at.index}
+          onTap={tap}
+          step={index === at?.index ? at.step : undefined}
+          turn={index === at?.index ? turn : 0}
+          isPassedOver={failed.includes(card.id)}
+          onHeard={onHeard}
+          onBroken={onBroken}
+          lanes={lanes}
+          {...row}
+        />
+      ))}
+    </ul>
+  );
+}
+
+const fillTimes: FillTimes = { "--fill-slide": `${GLIDE_MS}ms`, "--fill-fade": `${FADE_MS}ms` };
+
+type FillTimes = CSSProperties & Readonly<Record<`--fill-${string}`, string>>;
+
+export interface ClosingRowProps extends SetProps {
+  from: SetOrigin | undefined;
+  focusReturn: FocusReturn;
+  className: string;
+}
+
+/** The phrase that uses a word of the set. */
+export function ClosingRow({ set, from, focusReturn, className }: ClosingRowProps) {
+  const opener = useOpener(focusReturn, openerIn(wordsOf(set.id), "phrase"));
+  return (
+    <Link
+      to="/phrases/$id"
+      params={{ id: set.phrase.id }}
+      search={listSearch(undefined, { id: set.id, ...originSearch(from) })}
+      {...opener}
+      data-slot="closing-row"
+      className={cn(
+        "flex min-h-18.5 items-center gap-3 rounded-3xl bg-card py-3.5 pr-2 pl-4 text-card-foreground transition-colors duration-120 ease-settle wrap-anywhere touch-control active:bg-muted",
+        className,
+      )}
+    >
+      <span className="flex min-w-0 flex-1 flex-col gap-0.5">
+        <span className="text-ui-lead font-medium text-balance">{closingTitle(set)}</span>{" "}
+        <span className="text-ui-sm text-muted-foreground">“{set.phrase.meaning}”</span>
+      </span>
+      <span className="flex w-9 shrink-0 items-center justify-center text-muted-foreground">
+        <Chevron direction="forward" className="size-5.5" />
+      </span>
+    </Link>
+  );
+}

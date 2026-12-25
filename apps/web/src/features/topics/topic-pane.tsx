@@ -10,6 +10,7 @@ import { KeyHint } from "../../stage/stage-controls.tsx";
 import { useStageKeys } from "../../stage/stage-keys.ts";
 import type { StageMemory } from "../../stage/stage-memory.ts";
 import { phraseLink } from "../phrases/phrase-link.ts";
+import { originSearch, type SetBehind } from "../saved/list-search.ts";
 import { buildUpKey, buildUpLink, buildUpName, topicsList } from "./topic-words.ts";
 
 export interface TopicPaneProps {
@@ -22,13 +23,15 @@ export interface TopicPaneProps {
   playing?: boolean;
   /** Plays or stops what is open, as a click on its own row does. */
   onReplay?: (() => void) | undefined;
+  /** The Word Set whose last row opened the phrase. Back leads there, until another phrase opens. */
+  set?: (SetBehind & { readonly title: string }) | undefined;
 }
 
 /**
  * The phrases of one Topic beside the open one, under the names of their Scenes. A Build-up stands over the
  * Scene that it ends in. A click opens a phrase
  * and plays it. Up and Down open the next one silently and stay in the Topic. Escape and the arrow go
- * back to the Topics.
+ * back to the Topic, or to the Word Set that opened the phrase.
  */
 export function TopicPane({
   topic,
@@ -37,6 +40,7 @@ export function TopicPane({
   memory,
   playing = false,
   onReplay,
+  set,
 }: TopicPaneProps) {
   const navigate = useNavigate();
   const locked = phraseGate(topic, access) === "locked";
@@ -47,9 +51,17 @@ export function TopicPane({
     })),
     ...phrases.map(({ id }) => ({ key: id, link: phraseLink(id, locked) })),
   ]);
-  const back = { to: "/topics/$id", params: { id: topic.id }, resetScroll: false } as const;
+  const back =
+    set === undefined
+      ? ({ to: "/topics/$id", params: { id: topic.id }, resetScroll: false } as const)
+      : ({
+          to: "/phrases/words/$id",
+          params: { id: set.id },
+          search: originSearch(set.from),
+          resetScroll: false,
+        } as const);
   const goBack = () => {
-    memory.backToTopic = topic.id;
+    if (set === undefined) memory.backToTopic = topic.id;
   };
   const step = useRowSteps(
     rows,
@@ -79,7 +91,7 @@ export function TopicPane({
             if (isPlainClick(event)) goBack();
           }}
           activeOptions={{ exact: true }}
-          aria-label={`Back to ${topic.title}`}
+          aria-label={`Back to ${(set ?? topic).title}`}
           aria-keyshortcuts="Escape"
           className="flex size-11 shrink-0 items-center justify-center rounded-full transition-colors duration-120 ease-settle hover:bg-muted active:bg-tab-pill"
         >

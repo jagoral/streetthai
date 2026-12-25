@@ -1,4 +1,4 @@
-import type { PhraseCard, TopicSummary } from "@streetthai/content";
+import type { PhraseCard, TopicSummary, WordSetSummary } from "@streetthai/content";
 import { Suspense, useState } from "react";
 import type { ClickSoundsSetting } from "../../audio/click-sounds-setting.ts";
 import { useAccess, type AccessStore } from "../../billing/access-store.ts";
@@ -16,6 +16,7 @@ import { SavedPane } from "../saved/saved-pane.tsx";
 import type { PhraseSave, SavedHere } from "../saved/use-saved.tsx";
 import { SettingsPane } from "../settings/settings-pane.tsx";
 import { TopicsPane } from "../topics/topics-pane.tsx";
+import { WordsPane } from "../words/words-pane.tsx";
 import { DelayedDialog } from "./delayed-dialog.tsx";
 import { ExtendStage } from "./extend-stage.tsx";
 import { OfferStage } from "./offer-stage.tsx";
@@ -35,6 +36,9 @@ export interface PaywallDesktopFrameProps {
   memory: StageMemory;
   clickSoundsSetting: ClickSoundsSetting;
   topics: readonly TopicSummary[];
+  sets: readonly WordSetSummary[];
+  /** The locked Word Set that led here. */
+  set?: WordSetSummary | undefined;
   topic?: TopicSummary | undefined;
   phrase?: PhraseCard | undefined;
   saved?: SavedHere | undefined;
@@ -165,6 +169,8 @@ function OfferPane({
   memory,
   clickSoundsSetting,
   topics,
+  sets,
+  set,
   topic,
   phrase,
   saved,
@@ -184,6 +190,18 @@ function OfferPane({
       />
     );
   }
+  if (set !== undefined) {
+    return (
+      <WordsPane
+        sets={sets}
+        openId={set.id}
+        access={access}
+        memory={memory}
+        onReopen={onClose}
+        waiting={waiting}
+      />
+    );
+  }
   if (topic !== undefined) {
     return (
       <TopicsPane
@@ -193,6 +211,7 @@ function OfferPane({
         access={access}
         memory={memory}
         savedCount={saved?.rows?.length}
+        sets={sets}
         onReopen={onClose}
         waiting={waiting}
       />

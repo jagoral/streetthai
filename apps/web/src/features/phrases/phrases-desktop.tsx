@@ -12,7 +12,7 @@ import type { PhraseVoices } from "./phrase-voices.tsx";
 import type { ListAccess } from "../../billing/last-access.ts";
 import { SavedPane } from "../saved/saved-pane.tsx";
 import type { PhraseSave, SavedHere } from "../saved/use-saved.tsx";
-import { TopicPane } from "../topics/topic-pane.tsx";
+import { TopicPane, type TopicPaneProps } from "../topics/topic-pane.tsx";
 
 export interface PhrasesDesktopProps {
   /** The open phrase, and its Topic. */
@@ -27,6 +27,8 @@ export interface PhrasesDesktopProps {
   motion?: RideMotion | undefined;
   /** What Save shows and does, and the list beside the phrase. Without it there is no Save. */
   saved?: SavedHere | undefined;
+  /** The Word Set that opened the phrase, where Back leads. */
+  set?: TopicPaneProps["set"];
 }
 
 /**
@@ -39,6 +41,7 @@ export function PhrasesDesktop({
   access,
   memory,
   saved,
+  set,
   ...stage
 }: PhrasesDesktopProps) {
   const [playback, setPlayback] = useState<StagePlayback | undefined>(undefined);
@@ -57,7 +60,7 @@ export function PhrasesDesktop({
         saved?.list === "saved" ? (
           <SavedPane saved={saved} {...list} />
         ) : (
-          <TopicPane topic={topic} {...list} />
+          <TopicPane topic={topic} set={set} {...list} />
         )
       }
     >
@@ -92,7 +95,7 @@ export function WaitingStage({ title }: WaitingStageProps) {
   );
 }
 
-interface OpenPhraseProps extends Omit<PhrasesDesktopProps, "topic" | "access" | "saved"> {
+interface OpenPhraseProps extends Omit<PhrasesDesktopProps, "topic" | "access" | "saved" | "set"> {
   onPlayback: (playback: StagePlayback) => void;
   save: PhraseSave | undefined;
 }

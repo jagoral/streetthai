@@ -1,4 +1,10 @@
-import { phraseGate, type PhraseSummary, type TopicSummary, type Voice } from "@streetthai/content";
+import {
+  phraseGate,
+  type PhraseSummary,
+  type TopicSummary,
+  type Voice,
+  type WordSetSummary,
+} from "@streetthai/content";
 import { Link, useNavigate } from "@tanstack/react-router";
 import { useId, useLayoutEffect, useRef, type ReactNode, type RefObject } from "react";
 import type { AudioPlayer } from "../../audio/audio-player.ts";
@@ -16,6 +22,8 @@ import { useStageWindow } from "../../stage/stage-window.ts";
 import { BuildUpRow } from "../build-up/build-up-row.tsx";
 import { lockedLabel, type RowCard } from "../phrases/phrase-row.tsx";
 import { VoiceSwitch } from "../phrases/voice-switch.tsx";
+import { SetRow } from "../words/set-row.tsx";
+import { wordsTitle } from "../words/set-words.ts";
 import { BestLine, useBestLine, type BestLineSource } from "./best-line.tsx";
 import { CultureNotes } from "./culture-notes.tsx";
 import type { StrokeLook } from "./line-strokes.tsx";
@@ -27,6 +35,8 @@ import { buildUpKey, phrasesOf, seePass } from "./topic-words.ts";
 
 export interface TopicStageProps {
   topic: TopicSummary;
+  /** The Word Sets of the Topic. They stand over its first Scene. */
+  sets: readonly WordSetSummary[];
   /** The card of the best-known phrase, once it is loaded. */
   best: RowCard | undefined;
   /** Whether that card may come soon, and how to ask for it again. */
@@ -49,6 +59,7 @@ export interface TopicStageProps {
  */
 export function TopicStage({
   topic,
+  sets,
   best: card,
   cards,
   access,
@@ -186,24 +197,43 @@ export function TopicStage({
           topic.scenes.length === 3 && "snug:grid-cols-3",
         )}
       >
-        {topic.scenes.map(({ id, title, phrases, buildUps }) => (
+        {topic.scenes.map(({ id, title, phrases, buildUps }, index) => (
           <SceneColumn
             key={id}
             title={title}
             before={
-              buildUps.length > 0 && (
-                <ul className="-mx-4 flex flex-col gap-2 pb-6">
-                  {buildUps.map((buildUp) => (
-                    <BuildUpRow
-                      key={buildUp.id}
-                      buildUp={buildUp}
-                      gate={gate}
-                      opener={openerIn(phrasesOf(topic.id), buildUpKey(buildUp))}
-                      focusReturn={focusReturn}
-                    />
-                  ))}
-                </ul>
-              )
+              <>
+                {index === 0 && sets.length > 0 && (
+                  <div className="pb-6 [&_[data-slot=set-row]]:-ml-3">
+                    <SceneColumn title={wordsTitle}>
+                      {sets.map((set) => (
+                        <SetRow
+                          key={set.id}
+                          set={set}
+                          isPaid={gate === "locked"}
+                          isLocked={gate === "locked"}
+                          list={phrasesOf(topic.id)}
+                          from="topic"
+                          focusReturn={focusReturn}
+                        />
+                      ))}
+                    </SceneColumn>
+                  </div>
+                )}
+                {buildUps.length > 0 && (
+                  <ul className="-mx-4 flex flex-col gap-2 pb-6">
+                    {buildUps.map((buildUp) => (
+                      <BuildUpRow
+                        key={buildUp.id}
+                        buildUp={buildUp}
+                        gate={gate}
+                        opener={openerIn(phrasesOf(topic.id), buildUpKey(buildUp))}
+                        focusReturn={focusReturn}
+                      />
+                    ))}
+                  </ul>
+                )}
+              </>
             }
           >
             {phrases.map((phrase) => (
@@ -246,7 +276,7 @@ function useStageScroll(
 interface SceneColumnProps {
   title: string;
   /** What stands over the title. */
-  before: ReactNode;
+  before?: ReactNode;
   children: ReactNode;
 }
 

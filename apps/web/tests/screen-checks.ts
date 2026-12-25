@@ -43,9 +43,13 @@ export function expectNoHorizontalOverflow(container: Element): void {
   expect(tooWide).toEqual([]);
 }
 
-export function boxOf(element: Element): DOMRect {
-  return element.getBoundingClientRect();
+/** The box as plain numbers, because `toEqual` sees no difference between two `DOMRect`s. */
+export function boxOf(element: Element): Box {
+  const { x, y, top, right, bottom, left, width, height } = element.getBoundingClientRect();
+  return { x, y, top, right, bottom, left, width, height };
 }
+
+export type Box = Omit<DOMRect, "toJSON">;
 
 /** Every link and button that the layout shows is large enough for a finger. */
 export function expectTargets(container: Element): void {

@@ -1,5 +1,6 @@
 import { useRef, type Ref } from "react";
 import { cn } from "../../lib/utils.ts";
+import { ignoreHeldKey } from "../../stage/stage-keys.ts";
 
 export interface PlayAllButtonProps {
   isOn: boolean;
@@ -9,6 +10,8 @@ export interface PlayAllButtonProps {
   isWaiting?: boolean;
   /** Whether another button stands in for this one. It stays in sight, and nothing can reach it. */
   isAway?: boolean;
+  /** The key that presses it, on a screen that has one. */
+  shortcut?: string;
   className: string;
 }
 
@@ -22,6 +25,7 @@ export function PlayAllButton({
   ref,
   isWaiting = false,
   isAway = false,
+  shortcut,
   className,
 }: PlayAllButtonProps) {
   const pressedOn = useRef<boolean>(undefined);
@@ -31,6 +35,8 @@ export function PlayAllButton({
       type="button"
       data-practice=""
       inert={isAway}
+      aria-keyshortcuts={shortcut}
+      onKeyDown={ignoreHeldKey}
       onPointerDown={() => {
         pressedOn.current = isOn;
       }}
@@ -39,7 +45,7 @@ export function PlayAllButton({
         if (!isLate) onToggle();
       }}
       className={cn(
-        "pointer-events-auto flex items-center justify-center rounded-full bg-primary font-medium whitespace-nowrap text-primary-foreground transition-[scale,opacity] duration-140 ease-settle active:duration-120 touch-control select-none active:scale-97 motion-reduce:active:scale-100",
+        "pointer-events-auto flex items-center justify-center rounded-full bg-primary font-medium whitespace-nowrap text-primary-foreground transition-[scale,opacity] duration-140 ease-settle active:duration-120 touch-control select-none active:scale-97 motion-reduce:active:scale-100 forced-colors:outline-1 forced-colors:outline-solid forced-colors:focus-visible:outline-3",
         isWaiting && "invisible opacity-0",
         isAway && "opacity-40",
         className,

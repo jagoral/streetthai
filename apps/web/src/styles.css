@@ -896,7 +896,7 @@ html[data-hydrated="false"]:has([data-early][data-pressed]) body::after {
 
   /** The white ground of the row that plays. It lies under the words of all rows, so that it can slide. */
   .word-row-fill {
-    @apply absolute inset-x-0 inset-y-0.75 -z-10 rounded-[20px] bg-card opacity-0 transition-opacity duration-(--fill-fade) ease-settle motion-reduce:duration-120 data-on:opacity-100;
+    @apply absolute inset-x-0 inset-y-0.75 -z-10 rounded-[20px] bg-card opacity-0 transition-opacity duration-(--fill-fade) ease-settle motion-reduce:duration-120 data-on:opacity-100 forced-colors:data-on:outline-1 forced-colors:data-on:outline-solid;
   }
 
   .word-rows {
@@ -909,6 +909,10 @@ html[data-hydrated="false"]:has([data-early][data-pressed]) body::after {
         animation: fill-slide var(--fill-slide) var(--ease-settle);
       }
     }
+  }
+
+  .word-rows[data-still] .word-row-fill {
+    @apply animate-none transition-none;
   }
 
   @keyframes fill-slide {
@@ -976,6 +980,17 @@ html[data-hydrated="false"]:has([data-early][data-pressed]) body::after {
   @container (min-width: 342px) {
     .word-lanes-beside:not(.word-lanes-swatch) {
       @apply grid-cols-[124px_minmax(0,1fr)];
+    }
+  }
+
+  /** On a stage the rows stand a little closer, and the one under the pointer has a soft ground. */
+  @variant lg {
+    .word-lanes {
+      @apply min-h-21.5 pb-0;
+    }
+
+    .word-row-play {
+      @apply hover:not-aria-[current]:bg-muted hover:duration-0 active:not-aria-[current]:bg-tab-pill dark:hover:not-aria-[current]:bg-card/60 dark:active:not-aria-[current]:bg-tab-pill;
     }
   }
 

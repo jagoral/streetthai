@@ -29,6 +29,8 @@ export interface PlayAllOptions {
   readonly motion?: RideMotion | undefined;
   /** Holds the word rows and the ways on after them. */
   readonly page: RefObject<HTMLElement | null>;
+  /** The element that scrolls the rows, when it is not the page. */
+  readonly scroller?: RefObject<HTMLElement | null>;
 }
 
 export interface PlayAllHere {
@@ -41,10 +43,14 @@ export interface PlayAllHere {
   readonly toggle: () => void;
   /**
    * Hears a tap on the row at `index`. Returns whether Play all has dealt with it. Otherwise the row plays
-   * by itself. The list follows the words again after a finger or a mouse. With a key it stays where the
-   * focus is.
+   * by itself. With `follows` the list goes along with the words again, as after a finger or a mouse. After
+   * a key on the row itself it stays where the focus is.
    */
-  readonly tapRow: (index: number, isPointer: boolean) => boolean;
+  readonly tapRow: (index: number, follows: boolean) => boolean;
+  /** Marks the row at `index` in silence while Play all is on, as a held key does. */
+  readonly aimAt: (index: number) => void;
+  /** Scrolls the row at `index` into sight at once. */
+  readonly showRow: (index: number) => void;
   /** Hears that the clip of the row that Play all is at came to its end. */
   readonly onHeard: () => void;
   /** Hears that it did not: it could not load, or the browser stopped it, as a call does. */
@@ -61,6 +67,7 @@ export function usePlayAll({
   clock,
   motion = browserMotion,
   page,
+  scroller,
 }: PlayAllOptions): PlayAllHere {
   const words = useMemo(
     () =>
@@ -82,12 +89,16 @@ export function usePlayAll({
   const stopGlide = useRef<() => void>(undefined);
 
   const glideTo = useCallback(
-    (element: Element | null | undefined, band: Band) => {
+    (element: Element | null | undefined, bandIn: (stage: Element | null) => Band) => {
       stopGlide.current?.();
       if (!follows.current || element === null || element === undefined) return;
-      stopGlide.current = glideScroll(distanceInto(element.getBoundingClientRect(), band), motion);
+      const stage = scroller?.current ?? null;
+      const list = stage ?? document.scrollingElement;
+      if (list === null) return;
+      const distance = distanceInto(element.getBoundingClientRect(), bandIn(stage));
+      stopGlide.current = glideScroll(list, distance, motion);
     },
-    [motion],
+    [motion, scroller],
   );
 
   const letGo = useCallback(() => {
@@ -102,12 +113,12 @@ export function usePlayAll({
 
   const arrivesAt = at?.step === "arriving" ? at.index : undefined;
   useLayoutEffect(() => {
-    if (arrivesAt !== undefined) glideTo(rowsOf(page.current)[arrivesAt], middleOfWindow());
-    else if (hasEnded) glideTo(waysOnOf(page.current), wholeWindow());
+    if (arrivesAt !== undefined) glideTo(rowsOf(page.current)[arrivesAt], middleBand);
+    else if (hasEnded) glideTo(waysOnOf(page.current), wholeBand);
   }, [arrivesAt, glideTo, hasEnded, page]);
 
   useEffect(() => {
-    if (at === undefined || at.step === "sounding") return;
+    if (at === undefined || at.step === "sounding" || at.step === "aiming") return;
     const { index, step, slides } = at;
     let isCurrent = true;
     const wait =
@@ -136,7 +147,8 @@ export function usePlayAll({
     window.addEventListener("wheel", letGo, { passive: true, signal });
     window.addEventListener(
       "keydown",
-      ({ key }) => {
+      ({ key, defaultPrevented }) => {
+        if (defaultPrevented) return;
         if (now.current.at === undefined || scrollKeys.has(key)) letGo();
       },
       { signal },
@@ -173,21 +185,35 @@ export function usePlayAll({
     }
     follows.current = true;
     const first = wordAfter(words, -1);
-    if (first !== undefined) glideTo(rowsOf(page.current)[first], middleOfWindow());
+    if (first !== undefined) glideTo(rowsOf(page.current)[first], middleBand);
     send({ type: "start" });
   }, [glideTo, isOn, page, words]);
 
-  const tapRow = useCallback((index: number, isPointer: boolean) => {
+  const tapRow = useCallback((index: number, goesAlong: boolean) => {
     const { at: place } = now.current;
     if (place === undefined) {
       send({ type: "forget" });
       return false;
     }
-    if (isPointer) follows.current = true;
+    if (goesAlong) follows.current = true;
     const stops = index === place.index && place.step === "sounding";
     send(stops ? { type: "stop" } : { type: "choose", index });
     return true;
   }, []);
+  const aimAt = useCallback((index: number) => send({ type: "aim", index }), []);
+  const showRow = useCallback(
+    (index: number) => {
+      const row = rowsOf(page.current)[index];
+      const stage = scroller?.current ?? null;
+      if (row === undefined) return;
+      stopGlide.current?.();
+      (stage ?? window).scrollBy({
+        top: distanceInto(row.getBoundingClientRect(), wholeBand(stage)),
+        behavior: "instant",
+      });
+    },
+    [page, scroller],
+  );
   const onHeard = useCallback(() => send({ type: "heard" }), []);
   const onBroken = useCallback(
     (reason: "failed" | "stopped") => send({ type: reason === "failed" ? "failed" : "stop" }),
@@ -200,6 +226,8 @@ export function usePlayAll({
     message: passedOver(state, words),
     toggle,
     tapRow,
+    aimAt,
+    showRow,
     onHeard,
     onBroken,
   };
@@ -212,26 +240,43 @@ const usualLength = 1;
 
 type Band = Pick<DOMRect, "top" | "bottom">;
 
-function middleOfWindow(): Band {
+/** Where the row that plays stands: the middle of a phone, or all of a stage between its title and its foot. */
+function middleBand(stage: Element | null): Band {
+  if (stage !== null) return wholeBand(stage);
   return { top: window.innerHeight * 0.12, bottom: window.innerHeight * 0.62 };
 }
 
-/** From the top of the window to the button that stays at its bottom. */
-function wholeWindow(): Band {
-  const footer = document.querySelector('[data-slot="screen-footer"]');
-  return { top: 0, bottom: footer?.getBoundingClientRect().top ?? window.innerHeight };
+/** From what stays at the top, if anything does, to the fade over the button that stays at the bottom. */
+function wholeBand(stage: Element | null): Band {
+  const head = stage?.querySelector('[data-slot="stage-head"]');
+  const foot = document.querySelector('[data-slot="screen-footer"]');
+  const bottom = foot?.getBoundingClientRect().top ?? window.innerHeight;
+  return {
+    top: head?.getBoundingClientRect().bottom ?? 0,
+    bottom: stage === null ? bottom : bottom - stageFade,
+  };
 }
+
+/** How high the fade over the foot of a stage is, in px. */
+const stageFade = 64;
 
 /** The keys that scroll the page. */
 const scrollKeys = new Set(["ArrowUp", "ArrowDown", "PageUp", "PageDown", "Home", "End", " "]);
 
-/** Whether the fill can slide: the next row follows at once and is as high. */
+/** Whether the fill can slide: the next row stands right under this one and is as high. */
 function isNeighbour(
   rows: readonly HTMLElement[],
   index: number,
   next: number | undefined,
 ): boolean {
-  return next === index + 1 && rows[index]?.offsetHeight === rows[next]?.offsetHeight;
+  const [row, below] = [rows[index], next === undefined ? undefined : rows[next]];
+  return (
+    row !== undefined &&
+    below !== undefined &&
+    next === index + 1 &&
+    below.offsetTop > row.offsetTop &&
+    row.offsetHeight === below.offsetHeight
+  );
 }
 
 export function rowsOf(page: HTMLElement | null): readonly HTMLElement[] {
