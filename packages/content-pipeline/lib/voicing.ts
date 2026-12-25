@@ -90,9 +90,9 @@ async function judgeWord(
   spoken: Uint8Array,
   adapters: RecordingAdapters,
 ): Promise<JudgedTake> {
-  const read = spokenWord(word);
-  const sentence = await listenTo(inSentence(word), spoken, adapters, inSentence(read));
+  const sentence = await listenTo(inSentence(word), spoken, adapters);
   if (sentence.problems.length > 0) return sentence;
+  const read = spokenWord(word);
   const start = startOf(read, await adapters.align(inSentence(read), sentence.mp3));
   if (start === undefined) {
     return { ...sentence, problems: ["The word does not stand apart in the sentence."] };
@@ -132,20 +132,16 @@ function loudnessProblems(lufs: number): readonly string[] {
   return Math.abs(lufs - targetLufs) <= lufsTolerance ? [] : [`The clip is at ${lufs} LUFS.`];
 }
 
-/** Masters a take and checks it. The transcript may write `spelling`, the same words by their sound. */
 async function listenTo(
   thai: string,
   spoken: Uint8Array,
   adapters: RecordingAdapters,
-  spelling = thai,
 ): Promise<JudgedTake> {
   try {
     const { mp3, lufs, durationMs } = await adapters.master(spoken);
     const transcript = await adapters.transcribe(mp3);
     const problems = [
-      ...(saysTheSame(thai, transcript) || saysTheSame(spelling, transcript)
-        ? []
-        : ["The transcript differs from the Thai."]),
+      ...(saysTheSame(thai, transcript) ? [] : ["The transcript differs from the Thai."]),
       ...loudnessProblems(lufs),
     ];
     return { mp3, transcript, lufs, durationMs, problems };

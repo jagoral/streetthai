@@ -170,37 +170,30 @@ describe("recordPack", () => {
         const line = { thai, syllables: [{ ...high, soundSpelling }] };
         return { ...oneOfEach, words: [{ ...politely, lines: { male: line, female: line } }] };
       };
-      const own = pronoun("ฉัน", "chán");
-
       test.each([
-        ["ฉัน", "chán", "ชั้น", "ชั้น"],
-        ["ฉัน", "chán", "ชั้น", "ฉัน"],
-        ["เขา", "káo", "เค้า", "เค้า"],
-        ["เขา", "káo", "เค้า", "เขา"],
-      ])("%s (%s) is read as %s, and may be heard as %s", async (thai, said, read, heard) => {
-        const { run, spoken } = recorder({ hear: () => `คำว่า ${heard}` });
-        const { pack, reports } = await run({ ...wordOnly, pack: pronoun(thai, said) });
-        expect(spoken).toEqual([`คำว่า ... ${read} 1`, `คำว่า ... ${read} 1`]);
-        expect(pack.automatedChecksPassed).toBe(true);
-        expect(pack.words[0]?.lines.male.thai).toBe(thai);
-        expect(reports[0]?.takes["politely-male"]?.[0]?.thai).toBe(thai);
-      });
+        ["ฉัน", "chán", "ชั้น"],
+        ["เขา", "káo", "เค้า"],
+      ])(
+        "%s (%s) is read as %s, and the card and the check keep its own",
+        async (thai, said, read) => {
+          const own = { ...wordOnly, pack: pronoun(thai, said) };
+          const { run, spoken } = recorder({ hear: () => `คำว่า ${thai}` });
+          const { pack, reports } = await run(own);
+          expect(spoken).toEqual([`คำว่า ... ${read} 1`, `คำว่า ... ${read} 1`]);
+          expect(pack.automatedChecksPassed).toBe(true);
+          expect(pack.words[0]?.lines.male.thai).toBe(thai);
+          expect(reports[0]?.takes["politely-male"]?.[0]?.thai).toBe(thai);
+          const other = recorder({ hear: () => `คำว่า ${read}` });
+          expect((await other.run(own)).pack.words).toEqual([]);
+        },
+      );
 
-      test("is still rejected when another word is heard", async () => {
-        const { run } = recorder({ hear: () => "คำว่า ช้าน" });
-        const { pack } = await run({ ...wordOnly, pack: own });
-        expect(pack.words).toEqual([]);
-      });
-
-      test("lets no other card be heard by it", async () => {
-        const phrase = recorder({ hear: (thai) => thai.replace("ฉัน", "ชั้น") });
-        const come = { soundSpelling: "maa", tone: "mid", joinsNext: false } as const;
-        const polite = { soundSpelling: "kráp", tone: "high", joinsNext: false } as const;
-        const { pack } = await phrase.run({ pack: saying("ฉันมาครับ", [high, come, polite]) });
-        expect(phrase.spoken).toContain("ฉันมาครับ 1");
-        expect(pack.phrases).toEqual([]);
-        const other = recorder({ hear: () => "คำว่า ชั้น" });
-        expect((await other.run(wordOnly)).pack.words).toEqual([]);
+      test("is read as it is written in a phrase", async () => {
+        const come = { ...high, soundSpelling: "maa", tone: "mid" } as const;
+        const polite = { ...high, soundSpelling: "kráp" };
+        const { run, spoken } = recorder();
+        await run({ pack: saying("ฉันมาครับ", [high, come, polite]) });
+        expect(spoken).toContain("ฉันมาครับ 1");
       });
     });
 
