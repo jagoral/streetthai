@@ -28,15 +28,18 @@ export function workingCopy(root: string): LibrarySource {
 
 /**
  * The files as they are on `main` at the origin, fetched now. Recording and publishing read only this,
- * so nothing in a working copy, committed or not, can approve an item (ADR-0009).
+ * so nothing in a working copy, committed or not, can approve an item (ADR-0009). All files are listed
+ * once, by the hash of their content, so every later read is of the same commit.
  */
 export async function mergedMain(root: string): Promise<LibrarySource> {
   await git(root, ["fetch", "--quiet", "origin", "+refs/heads/main:refs/remotes/origin/main"]);
-  const commit = (await git(root, ["rev-parse", "refs/remotes/origin/main"])).trim();
+  const blobs = blobsByFolder(
+    await git(root, ["ls-tree", "-r", "-z", "--full-tree", "refs/remotes/origin/main"]),
+  );
 
   const folders = new Map<string, Promise<ReadonlyMap<string, string>>>();
   const filesOf = (folder: string): Promise<ReadonlyMap<string, string>> => {
-    const files = folders.get(folder) ?? filesIn(root, commit, folder);
+    const files = folders.get(folder) ?? contentOf(root, blobs.get(folder) ?? []);
     folders.set(folder, files);
     return files;
   };
@@ -45,24 +48,40 @@ export async function mergedMain(root: string): Promise<LibrarySource> {
       return [...(await filesOf(folder)).keys()].toSorted();
     },
     async read(path) {
-      const cut = path.lastIndexOf("/");
-      return (await filesOf(path.slice(0, cut))).get(path.slice(cut + 1));
+      const { folder, name } = placeOf(path);
+      return (await filesOf(folder)).get(name);
     },
   };
 }
-/** Reads a folder of a commit with two git processes, however many files it has. */
-async function filesIn(
-  root: string,
-  commit: string,
-  folder: string,
-): Promise<ReadonlyMap<string, string>> {
-  const listed = await git(root, ["ls-tree", "-z", commit, `${folder}/`]);
-  const blobs = listed.split("\0").flatMap((entry) => {
+
+interface Blob {
+  readonly hash: string;
+  readonly name: string;
+}
+
+function blobsByFolder(listed: string): ReadonlyMap<string, readonly Blob[]> {
+  const folders = new Map<string, Blob[]>();
+  for (const entry of listed.split("\0")) {
     const [, hash, path] = /^\d+ blob (\w+)\t(.+)$/su.exec(entry) ?? [];
-    return hash === undefined || path === undefined
-      ? []
-      : [{ hash, name: path.slice(folder.length + 1) }];
-  });
+    if (hash === undefined || path === undefined) continue;
+    const { folder, name } = placeOf(path);
+    const blobs = folders.get(folder) ?? [];
+    blobs.push({ hash, name });
+    folders.set(folder, blobs);
+  }
+  return folders;
+}
+
+function placeOf(path: string) {
+  const cut = path.lastIndexOf("/");
+  return { folder: path.slice(0, Math.max(cut, 0)), name: path.slice(cut + 1) };
+}
+
+/** Reads the files of a folder with one git process, however many there are. */
+async function contentOf(
+  root: string,
+  blobs: readonly Blob[],
+): Promise<ReadonlyMap<string, string>> {
   if (blobs.length === 0) return new Map();
   const hashes = blobs.map(({ hash }) => `${hash}\n`).join("");
   const content = Buffer.from(await git(root, ["cat-file", "--batch"], hashes));
