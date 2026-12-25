@@ -50,7 +50,7 @@ const wordMeaningRules = `WORD MEANINGS
   - เลย=really; after ได้ go_ahead; after แล้วแต่ completely; just for a plan that settles things, as in "just pay together"; after ไม่ or ยัง at_all.
   - ยัง=still before ไม่, otherwise not_yet. แล้ว=already, now for a new state such as being hungry, and then between two actions.
   - อยู่=right_now after a verb, is_at as the only verb. กำลัง=in_the_middle_of, the one meaning with four words.
-  - ไป=too_much after a describing word, otherwise go. ใน=in, รถ=vehicle, หาย=missing, ผ้า=laundry at a laundry shop, เป็น=be, and เที่ยว=sightsee on a holiday. กี่โมง=what_time, โมง=o'clock, ไม่เป็นไร=never_mind, อยาก=want_to. In กิน ข้าว, ข้าว=meal.`;
+  - ไป=too_much after a describing word such as expensive, otherwise go, as in "go straight". ใน=in, รถ=vehicle, หาย=missing, ผ้า=laundry at a laundry shop, เป็น=be, and เที่ยว=sightsee on a holiday. กี่โมง=what_time, โมง=o'clock, ไม่เป็นไร=never_mind, อยาก=want_to. In กิน ข้าว, ข้าว=meal.`;
 
 const phraseInstructions = `You write street-natural Thai phrase cards for English speakers living in Thailand.
 Each card has one learner line, and as many replies as the brief asks for: things a vendor or local is likely to say back.
