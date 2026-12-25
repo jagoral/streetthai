@@ -16,8 +16,11 @@ const { phrases, topics } = catalog;
 const buildUps = topics.flatMap(({ scenes }) => scenes.flatMap((scene) => scene.buildUps));
 const dishes = await catalog.listDishes();
 
+/** The page that stands in for every page that the phone does not store. */
+const appShell = "phrases/app-shell";
+
 /**
- * Routes prerendered to static HTML so the service worker can precache them as the offline shell:
+ * Routes prerendered to static HTML, which the service worker precaches except for `pagesLeftOut`:
  * the root tabs, the Settings screens, one page per Topic, one Phrase Card per phrase, with its exchange,
  * one page per Build-up and one for its replies, the Sound Spelling intro when it is complete, Saved, and
  * one dish page per dish this build loads, the price drill, and the legal pages.
@@ -25,6 +28,7 @@ const dishes = await catalog.listDishes();
 export const prerenderedRoutes: readonly string[] = [
   "/",
   "/phrases",
+  `/${appShell}`,
   ...topics.map(({ id }) => `/topics/${id}`),
   ...phrases.map(({ id }) => `/phrases/${id}`),
   ...phrases.filter(({ replies }) => replies > 0).map(({ id }) => `/phrases/${id}/replies`),
@@ -46,6 +50,25 @@ export const prerenderedRoutes: readonly string[] = [
   "/terms",
   "/refund",
 ];
+
+/**
+ * The pages of Pass phrases, which the phone does not store: they are most of a large library, and their
+ * card data, which it does store, is far smaller.
+ */
+const pagesLeftOut: ReadonlySet<string> = new Set(
+  [
+    ...phrases.filter(({ access }) => access === "pass").map(({ id }) => `phrases/${id}`),
+    ...buildUps.filter(({ access }) => access === "pass").map(({ id }) => `phrases/build/${id}`),
+  ].flatMap((route) => [route, `${route}/replies`]),
+);
+
+/**
+ * The addresses `appShell` may stand in for: the phrase pages of this version. An installed app that is
+ * older than a phrase does not know it, so that address goes to the server.
+ */
+const phrasePages = new RegExp(
+  `^(?:${prerenderedRoutes.filter((route) => /^\/phrases\/./.test(route)).join("|")})/?(?:\\?|$)`,
+);
 
 /**
  * Gives the app the mode whose content was checked above. Vite also reads env files, which this config
@@ -95,7 +118,8 @@ export const pwaOptions = {
   },
   workbox: {
     globPatterns: ["**/*.{js,css,html,png,svg,woff2,mp3}"],
-    navigateFallback: null,
+    navigateFallback: appShell,
+    navigateFallbackAllowlist: [phrasePages],
     ignoreURLParametersMatching: [/^utm_/, /^fbclid$/, /^list$/],
     clientsClaim: true,
     skipWaiting: true,
@@ -103,10 +127,9 @@ export const pwaOptions = {
     // it for `a/b/`, so an offline `/a/b` navigation misses; key each index.html by its route.
     manifestTransforms: [
       async (entries) => ({
-        manifest: entries.map((entry) => ({
-          ...entry,
-          url: entry.url === "index.html" ? "/" : entry.url.replace(/^(.+)\/index\.html$/, "$1"),
-        })),
+        manifest: entries
+          .map((entry) => ({ ...entry, url: routeOf(entry.url) }))
+          .filter(({ url }) => !pagesLeftOut.has(url)),
         warnings: [],
       }),
     ],
@@ -119,6 +142,10 @@ export const pwaOptions = {
     },
   },
 } satisfies Partial<VitePWAOptions>;
+
+function routeOf(file: string): string {
+  return file === "index.html" ? "/" : file.replace(/^(.+)\/index\.html$/, "$1");
+}
 
 /**
  * Tells search engines to list no page, file or API answer of a build that is not live, because staging

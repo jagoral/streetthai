@@ -1,13 +1,15 @@
 import assert from "node:assert/strict";
 import { existsSync, globSync, readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
+import { createContentCatalog } from "@streetthai/content";
+import { committedLibrary } from "@streetthai/content/committed";
 import { fileURLToPath } from "node:url";
 import { test } from "vitest";
 
 const repoRoot = join(dirname(fileURLToPath(import.meta.url)), "..");
 const publicDir = join(repoRoot, "apps/web/.output/public");
 
-test("the built service worker precaches every prerendered route, its client chunks and the icons", () => {
+test("the built service worker precaches the root tabs, the client chunks and the icons", () => {
   const precached = precacheUrls();
 
   for (const url of ["/", "settings", "manifest.webmanifest", "apple-touch-icon.png"]) {
@@ -24,6 +26,45 @@ test("the built service worker precaches every prerendered route, its client chu
     [],
     "precached HTML is keyed by its route",
   );
+});
+
+test("the phone stores the card data of every pack, and the pages of free phrases alone", () => {
+  const precached = new Set(precacheUrls());
+  const { phrases, topics } = createContentCatalog("internal", committedLibrary);
+  const wrong = phrases.filter(
+    ({ id, access }) =>
+      precached.has(`phrases/${id}`) !== (access === "free") ||
+      !existsSync(join(publicDir, "phrases", id, "index.html")),
+  );
+  assert.deepEqual(wrong, [], "every phrase has a page on the server");
+  const buildUps = topics.flatMap(({ scenes }) => scenes.flatMap((scene) => scene.buildUps));
+  const paid = [
+    ...phrases.filter(({ access }) => access === "pass").map(({ id }) => `phrases/${id}`),
+    ...buildUps.filter(({ access }) => access === "pass").map(({ id }) => `phrases/build/${id}`),
+  ];
+  assert.deepEqual(
+    paid.flatMap((route) => [route, `${route}/replies`]).filter((route) => precached.has(route)),
+    [],
+    "no page of paid content is stored",
+  );
+  assert.ok(precached.has("phrases/app-shell"), "one page stands in for those left out");
+
+  const packs = globSync("*.json", { cwd: join(repoRoot, "src/content/packs") });
+  assert.ok(packs.length > 0);
+  for (const pack of packs) {
+    const chunk = new RegExp(`^assets/${pack.replace(/\.json$/, "")}-[\\w-]+\\.js$`);
+    assert.ok(
+      [...precached].some((url) => chunk.test(url)),
+      `sw.js should precache the pack ${pack}`,
+    );
+  }
+});
+
+test("every precached address is a file of the build, because one that is missing stops the install", () => {
+  const missing = precacheUrls().filter(
+    (url) => !existsSync(join(publicDir, /\.\w+$/.test(url) ? url : join(url, "index.html"))),
+  );
+  assert.deepEqual(missing, []);
 });
 
 test("the built service worker precaches the self-hosted Schibsted Grotesk, Noto Sans and Noto Sans Thai Looped fonts", () => {
