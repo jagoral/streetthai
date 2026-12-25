@@ -48,6 +48,13 @@ Cold pages lead with big Play buttons and plain English (Sound Spelling slightly
 └───────────────────────────────────────────────────────────┘
 ```
 
+**The first address opens a landing page until somebody presses Start.** `/` shows one real phrase with a pale stroke where its last word belongs, and two cards, `kráp` and `kâ`. A press on a card saves the polite word for the whole app, moves the word into the line and plays the phrase in that voice. The page then has Play, a switch for the word, and Start, which opens Home at the same address. The rail and the tab bar come with Start. The phrase is the first one of "Greetings and small talk", or of the first free Topic until that one is published, and the number of free phrases is counted from the content ([`landing-content.ts`](../../apps/web/src/features/landing/landing-content.ts)).
+
+- **Nobody sees the wrong page first.** The HTML of `/` holds Home and the three states of the landing page, and a small script shows one of them before the first paint ([`landing-marks.tsx`](../../apps/web/src/features/landing/landing-marks.tsx)). Somebody who chose a polite word in an older version goes straight to Home. A device with other marks of the app and no word stays empty for at most 1 s, until the app has read its database.
+- **The clip starts in the tap without sound, and sounds when the words stand still,** because phones let sound start only in a tap. One constant makes every such clip sound in the tap itself ([`sound-start.ts`](../../apps/web/src/audio/sound-start.ts)).
+- **Start takes no press until a moment after the words stand still,** and the switch ignores the second half of a double tap, so nobody leaves by accident.
+- **Before Start the legal pages lead back to the landing page** and stand without the rail.
+
 ### B. Clean Daily Home Screen (Pack Mode vs. Capture Mode, Strictly 3 Daily Actions)
 Every Home label says what happens when you tap it, in words a first-time learner understands. Internal names (drill, loop, FSRS, Day N) never reach the screen. Home never claims to know where the learner is. Days left on the 90-day pass appear in Settings, not on Home. There is no Panic button.
 ```text

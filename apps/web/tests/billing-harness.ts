@@ -5,6 +5,7 @@ import {
 } from "@streetthai/entitlements/client";
 import { getRxStorageDexie } from "rxdb/plugins/storage-dexie";
 import { BillingApiError, type BillingApiClient } from "../src/billing/api-client.ts";
+import type { SettingStorage } from "../src/audio/click-sounds-setting.ts";
 import type { Clock } from "../src/billing/clock.ts";
 import type {
   PaddleCheckoutAdapter,
@@ -108,8 +109,10 @@ export class FakePaddle implements PaddleCheckoutAdapter {
   }
 }
 
-export function openTestConnection(name: string): DbConnection {
-  return createDbConnection({ loadStorage: async () => getRxStorageDexie(), name });
+const loadStorage = async () => getRxStorageDexie();
+
+export function openTestConnection(name: string, openStorage?: () => SettingStorage): DbConnection {
+  return createDbConnection({ loadStorage, name, ...(openStorage && { openStorage }) });
 }
 
 /**

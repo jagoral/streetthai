@@ -117,7 +117,9 @@ export function HomeStage({
     >
       <header className="flex min-h-11 shrink-0 items-center gap-3.5">
         <div className="flex flex-1 items-baseline gap-3.5">
-          <h1 className="text-ui-xl font-medium">StreetThai</h1>
+          <h1 tabIndex={-1} className="text-ui-xl font-medium outline-none">
+            StreetThai
+          </h1>
           <p className="text-ui-md text-muted-foreground">Say it in Thai</p>
         </div>
         <p className="text-ui-sm text-muted-foreground grand:text-ui-md">

@@ -33,11 +33,14 @@ function bodyOf(route: string): string {
 }
 
 /**
- * What is left of a page without the elements that `useVoiced` marks, and without the rows of what a vendor
- * may say, whose voice is not the Learner's.
+ * What is left of a page without the elements that `useVoiced` marks, without the landing page, whose HTML
+ * holds a state for each word, and without the rows of what a vendor may say, whose voice is not the
+ * Learner's.
  */
 function learnersWords(html: string): string {
   const drop = { element: (element: HTMLRewriterTypes.Element) => void element.remove() };
   const unmarked = new HTMLRewriter().on("[data-voiced]", drop).transform(html);
-  return new HTMLRewriter().on('[data-speaker="local"]', drop).transform(unmarked);
+  return new HTMLRewriter()
+    .on('[data-speaker="local"], [data-slot="landing"]', drop)
+    .transform(unmarked);
 }

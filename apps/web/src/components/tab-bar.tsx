@@ -34,7 +34,7 @@ export function TabBar() {
     <nav
       ref={nav}
       aria-label="Main"
-      className="@container fixed right-(--tab-inset-right) bottom-(--tab-bottom) left-(--tab-inset-left) z-40 mx-auto flex min-h-(--tab-bar-h) max-w-105 rounded-full bg-tab-glass p-1.5 shadow-[inset_0_1px_0_#ffffff,0_0_0_1px_#112d4e0f,0_8px_24px_#112d4e1a,0_1px_3px_#112d4e0f] backdrop-blur-[24px] backdrop-saturate-150 lg:hidden dark:shadow-[inset_0_1px_0_#ffffff1a,inset_0_0_0_1px_#ffffff0f,0_12px_32px_#00000080,0_2px_6px_#00000059]"
+      className="landing:hidden @container fixed right-(--tab-inset-right) bottom-(--tab-bottom) left-(--tab-inset-left) z-40 mx-auto flex min-h-(--tab-bar-h) max-w-105 rounded-full bg-tab-glass p-1.5 shadow-[inset_0_1px_0_#ffffff,0_0_0_1px_#112d4e0f,0_8px_24px_#112d4e1a,0_1px_3px_#112d4e0f] backdrop-blur-[24px] backdrop-saturate-150 lg:hidden dark:shadow-[inset_0_1px_0_#ffffff1a,inset_0_0_0_1px_#ffffff0f,0_12px_32px_#00000080,0_2px_6px_#00000059]"
     >
       <div className="group/tabs relative flex min-w-0 flex-1">
         {navItems.map(({ label, to, outline, filled }, index) => (

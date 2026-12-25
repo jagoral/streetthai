@@ -33,6 +33,8 @@ Use `cva` for components with real variants (size, intent, state) and `clsx` wit
 
 For any frontend need beyond components and styling, use the library that [`pick-ui-library`](../../.agents/skills/pick-ui-library/SKILL.md) names for it, such as motion for animation, zustand for state, Virtuoso for long lists and dnd kit for drag and drop. That skill is the source of truth, so do not copy its table here. Libraries leave the list only through a new ADR.
 
+The landing page moves its words without `motion`. It is the first page a stranger loads, on a phone connection, and it needs one spring that keeps its speed when a choice changes in the middle. [`glide.ts`](../../apps/web/src/features/landing/glide.ts) gives that to the browser as keyframes.
+
 Where shadcn/ui already wraps a library on the list, add it through shadcn/ui so it inherits the token theme: Vaul (drawer), Sonner (toast), cmdk (command), input-otp (OTP input) and recharts (chart).
 
 ## Dark mode uses the shadcn/ui TanStack Start provider, not next-themes
@@ -67,5 +69,5 @@ Revisit this decision if any of these happen:
 
 ## Consequences
 
-- **No second styling system:** no CSS Modules, CSS-in-JS or component-level stylesheets in `apps/web` or `@streetthai/ui`. Global CSS holds only the Tailwind entry, the token properties, font faces, the safe-area and scroll-fade utilities, named motion curves and keyframes in `@theme`, and a small `@layer base` of accessibility and mobile defaults (reset, `:focus-visible` ring, `touch-action`, `text-wrap` and reduced motion) taken from the Vercel design guidelines.
+- **No second styling system:** no CSS Modules, CSS-in-JS or component-level stylesheets in `apps/web` or `@streetthai/ui`. Global CSS holds only the Tailwind entry, the token properties, font faces, the safe-area and scroll-fade utilities, named motion curves and keyframes in `@theme`, the rules that pick what a prerendered page paints before the app runs, and a small `@layer base` of accessibility and mobile defaults (reset, `:focus-visible` ring, `touch-action`, `text-wrap` and reduced motion) taken from the Vercel design guidelines.
 - **Marketing routes follow the same stack:** `design-taste-frontend` work under `apps/web/src/routes/_marketing/**` still uses Tailwind and the same tokens.

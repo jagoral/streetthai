@@ -26,6 +26,9 @@
     @slot;
   }
 }
+/* The pages without a rail and a tab bar, until somebody has pressed Start. */
+@custom-variant landing (html[data-landing] &);
+@custom-variant not-landing (html:not([data-landing]) &);
 /* A phone held sideways. */
 @custom-variant sideways {
   @media (height < 28rem) and (width < 64rem) {
@@ -510,11 +513,27 @@
   padding-left: calc(--spacing(--value(integer)) + env(safe-area-inset-left, 0px));
 }
 
+/* The one state of the first page that is painted, of all that its HTML holds. */
+html[data-hydrated="false"] {
+  &[data-landing] [data-first="home"],
+  &:not([data-landing]) [data-first]:not([data-first="home"]),
+  &:not([data-chosen]) :is([data-first="male"], [data-first="female"]),
+  &[data-chosen="male"] :is([data-first="none"], [data-first="female"]),
+  &[data-chosen="female"] :is([data-first="none"], [data-first="male"]) {
+    display: none;
+  }
+}
+
+html[data-landing="wait"] [data-slot="landing"] {
+  visibility: hidden;
+}
+
 html[data-polite="ka"] [data-voiced] {
   visibility: hidden;
 }
 
-html[data-polite="ka"]:has([data-voiced]) body::after {
+html[data-polite="ka"]:has([data-voiced]) body::after,
+html[data-hydrated="false"]:has([data-early][data-pressed]) body::after {
   @apply pointer-events-none fixed inset-x-0 bottom-[calc(var(--tab-clear)+8px)] z-30 mx-auto w-fit max-w-80 rounded-2xl bg-card px-4 py-2.5 text-center text-ui-sm text-card-foreground opacity-0 content-["This_page_is_still_loading._If_nothing_changes,_close_it_and_open_it_again."];
   animation: scroll-fade-in 200ms 8s linear forwards;
 }

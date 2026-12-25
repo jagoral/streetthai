@@ -11,6 +11,7 @@ import {
 } from "../legal/legal-document.ts";
 import { merchantOfRecord, sellerLine, supportEmail } from "../legal/seller.ts";
 import { useCurrentSection } from "../legal/use-current-section.ts";
+import { StartedMark } from "../features/landing/landing-marks.tsx";
 import { cn } from "../lib/utils.ts";
 import { iconButtonClassName } from "./action-class.ts";
 import { Chevron } from "./chevron.tsx";
@@ -32,18 +33,20 @@ export function LegalPage({ document }: LegalPageProps) {
   const currentSection = useCurrentSection(document.sections);
   return (
     <div className={pageClassName}>
+      <StartedMark />
       <a
         href="#content"
-        className="sr-only z-20 rounded-sm bg-card px-3 underline focus:not-sr-only focus:fixed focus:top-2 focus:left-4 focus:flex focus:min-h-11 focus:items-center lg:focus:left-28 lg:focus:z-30"
+        className="sr-only z-20 rounded-sm bg-card px-3 underline focus:not-sr-only focus:fixed focus:top-2 focus:left-4 focus:flex focus:min-h-11 focus:items-center lg:focus:left-28 lg:focus:z-30 landing:focus:left-4"
       >
         Skip to content
       </a>
-      <Link
-        to="/settings/help"
-        className="z-20 hidden h-11 items-center gap-1.5 rounded-full px-3.5 font-medium select-none lg:fixed lg:top-6 lg:left-27.5 lg:flex"
-      >
+      <Link to="/settings/help" className={cn(backLinkClassName, "lg:left-27.5 landing:hidden")}>
         <Chevron direction="back" className="size-5 shrink-0" />
         Help and legal
+      </Link>
+      <Link to="/" className={cn(backLinkClassName, "lg:left-3.5 not-landing:hidden")}>
+        <Chevron direction="back" className="size-5 shrink-0" />
+        Back
       </Link>
       <header className="scroll-fade-top sticky top-0 z-10 bg-background pt-[env(safe-area-inset-top,0px)] lg:hidden">
         <div className="mx-auto flex min-h-13 w-full max-w-144 items-center justify-between px-3">
@@ -70,7 +73,7 @@ export function LegalPage({ document }: LegalPageProps) {
         <nav
           id="contents"
           aria-labelledby="contents-title"
-          className="hidden lg:fixed lg:flex lg:flex-col lg:top-[calc(4.25rem+max(0rem,var(--stage-top)-0.875rem))] lg:bottom-0 lg:left-24 lg:w-70 lg:overflow-y-auto lg:overscroll-contain lg:pb-16 lg:pl-5 snug:w-80.5 roomy:w-84 grand:w-96"
+          className="hidden lg:fixed lg:flex lg:flex-col lg:top-[calc(4.25rem+max(0rem,var(--stage-top)-0.875rem))] lg:bottom-0 lg:left-24 landing:left-0 lg:w-70 lg:overflow-y-auto lg:overscroll-contain lg:pb-16 lg:pl-5 snug:w-80.5 roomy:w-84 grand:w-96"
         >
           <p
             id="contents-title"
@@ -177,11 +180,14 @@ export function LegalPage({ document }: LegalPageProps) {
       </footer>
       <div
         aria-hidden="true"
-        className="pointer-events-none fixed right-0 bottom-0 left-24 hidden h-16 bg-linear-to-b from-transparent to-background lg:block"
+        className="pointer-events-none fixed right-0 bottom-0 left-24 hidden landing:left-0 h-16 bg-linear-to-b from-transparent to-background lg:block"
       />
     </div>
   );
 }
+
+const backLinkClassName =
+  "z-20 hidden h-11 items-center gap-1.5 rounded-full px-3.5 font-medium select-none lg:fixed lg:top-6 lg:flex";
 
 /** `--stage-top` is `headingTop` of the desktop stages, which these pages need without JavaScript. */
 const pageClassName =

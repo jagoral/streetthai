@@ -31,11 +31,15 @@ export interface StageChoiceProps<Option extends string> {
   onChoose: (option: Option) => void;
   /** Sets the options as Sound Spelling. */
   sound?: boolean;
+  /** The HTML of the page already shows the right choice, so it is never hidden (`useVoiced`). */
+  isRightInHtml?: boolean;
 }
 
 export interface StageOption<Option extends string> {
   readonly value: Option;
   readonly text: string;
+  /** The key that chooses it on this screen. */
+  readonly shortcut?: string;
 }
 
 /** Two choices on a stage; the chosen one is a soft pill. One is always chosen. */
@@ -45,11 +49,12 @@ export function StageChoice<Option extends string>({
   chosen,
   onChoose,
   sound = false,
+  isRightInHtml = false,
 }: StageChoiceProps<Option>) {
   const voiced = useVoiced();
   return (
     <ToggleGroup
-      {...(sound && voiced)}
+      {...(sound && !isRightInHtml && voiced)}
       aria-label={label}
       value={[chosen]}
       onValueChange={(next) => {
@@ -63,11 +68,13 @@ export function StageChoice<Option extends string>({
         count={options.length}
         className="bg-secondary"
       />
-      {options.map(({ value, text }) => (
+      {options.map(({ value, text, shortcut }) => (
         <ToggleGroupItem
           key={value}
           value={value}
           data-option={value === chosen ? undefined : ""}
+          data-chosen-word={sound && value === chosen ? "" : undefined}
+          aria-keyshortcuts={shortcut}
           onMouseDown={keepFocus}
           className={cn(
             "relative h-11 min-w-17.5 @max-[200px]:min-w-14 rounded-full px-3.5 text-ui-md font-medium text-muted-foreground transition-colors duration-120 max-lg:transition-[scale,background-color,color] max-lg:ease-settle max-lg:active:scale-96 max-lg:motion-reduce:active:scale-100 hover:bg-transparent aria-pressed:bg-transparent aria-pressed:font-semibold aria-pressed:text-foreground",

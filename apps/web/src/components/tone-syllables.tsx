@@ -12,6 +12,30 @@ import { cn } from "../lib/utils.ts";
 import type { BallRide } from "../ride/use-ball-ride.ts";
 import { useVoiced } from "./device-marks.tsx";
 
+/** The colour of a tone in words and strokes. */
+export const toneText = {
+  mid: "text-tone-mid",
+  low: "text-tone-low",
+  falling: "text-tone-falling",
+  high: "text-tone-high",
+  rising: "text-tone-rising",
+} as const satisfies Record<Tone, string>;
+
+/** The syllables of a line, word by word. */
+export function wordsOfLine(syllables: readonly Syllable[]): Syllable[][] {
+  const grouped: Syllable[][] = [];
+  let current: Syllable[] = [];
+  for (const syllable of syllables) {
+    current.push(syllable);
+    if (!syllable.joinsNext) {
+      grouped.push(current);
+      current = [];
+    }
+  }
+  if (current.length > 0) grouped.push(current);
+  return grouped;
+}
+
 export interface ToneSyllablesProps {
   syllables: readonly Syllable[];
   /** The largest size the phrase may take. It steps down until every word fits a row. */
@@ -31,7 +55,7 @@ export function ToneSyllables({ syllables, size: largest = "phrase", ride }: Ton
   const voiced = useVoiced();
   const ownContainer = useRef<HTMLDivElement>(null);
   const container = ride?.phrase ?? ownContainer;
-  const phrase = words(syllables);
+  const phrase = wordsOfLine(syllables);
   const [measured, setMeasured] = useState<PhraseSizeName | undefined>(undefined);
   const sizeName = measured ?? fittingSize(estimatedWidths(phrase), typicalRowWidth, largest);
   const size = phraseSizes[sizeName];
@@ -253,14 +277,6 @@ const typicalRowWidth = 312;
 const typicalLetterWidth = 0.6;
 const maxPhraseRows = 2;
 
-const toneText = {
-  mid: "text-tone-mid",
-  low: "text-tone-low",
-  falling: "text-tone-falling",
-  high: "text-tone-high",
-  rising: "text-tone-rising",
-} as const satisfies Record<Tone, string>;
-
 interface WaitingRingProps {
   ride: BallRide;
   size: PhraseSize;
@@ -362,18 +378,4 @@ function estimatedWidths(phrase: readonly (readonly Syllable[])[]): readonly (re
         (joinsNext ? joinGap : 0),
     ),
   );
-}
-
-function words(syllables: readonly Syllable[]): Syllable[][] {
-  const grouped: Syllable[][] = [];
-  let current: Syllable[] = [];
-  for (const syllable of syllables) {
-    current.push(syllable);
-    if (!syllable.joinsNext) {
-      grouped.push(current);
-      current = [];
-    }
-  }
-  if (current.length > 0) grouped.push(current);
-  return grouped;
 }
