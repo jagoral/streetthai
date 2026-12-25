@@ -30,7 +30,15 @@
       {
         "id": "massage-shop",
         "title": "At the massage shop",
-        "phrases": ["whats-this", "whats-this-in-thai", "what-time-close", "one-hour-massage"]
+        "phrases": [
+          "whats-this",
+          "whats-this-in-thai",
+          "what-time-close",
+          "one-hour-massage",
+          "softer-please",
+          "harder-please",
+          "please-stop"
+        ]
       },
       {
         "id": "between-cities",
@@ -4124,6 +4132,784 @@
                   "starts": [0.18, 0.46, 0.68, 0.86, 1.04, 1.22, 1.4],
                   "ends": [0.46, 0.68, 0.84, 1.04, 1.22, 1.4, 1.64],
                   "length": 1.88
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "softer-please",
+      "status": "generated",
+      "meaning": "Softer, please.",
+      "tip": "Say it during the massage, as soon as you want less force.",
+      "lines": {
+        "male": {
+          "thai": "เบาลงหน่อยครับ",
+          "particle": "kráp",
+          "syllables": [
+            {
+              "soundSpelling": "bao",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "long",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "nɔ̀i",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kráp",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["gently", "down", "a little"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/out-and-about/softer-please-male-419a993ed33d.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.26, 0.54, 0.72, 0.96],
+              "ends": [0.52, 0.72, 0.96, 1.3],
+              "length": 1.59
+            }
+          }
+        },
+        "female": {
+          "thai": "เบาลงหน่อยค่ะ",
+          "particle": "kâ",
+          "syllables": [
+            {
+              "soundSpelling": "bao",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "long",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "nɔ̀i",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kâ",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["gently", "down", "a little"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/out-and-about/softer-please-female-19196f15198a.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.2, 0.48, 0.66, 1],
+              "ends": [0.46, 0.66, 1, 1.3],
+              "length": 1.54
+            }
+          }
+        }
+      },
+      "replyVariants": [
+        {
+          "meaning": "Is this OK?",
+          "lines": {
+            "male": {
+              "thai": "แบบนี้ได้ไหมครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "bɛ̀ɛp",
+                  "tone": "low",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "níi",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "dâai",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "mái",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["like this", "can", "or not?"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/out-and-about/photo-please-reply-2-male-148e6df99e87.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.22, 0.52, 1, 1.22, 1.38],
+                  "ends": [0.5, 0.88, 1.22, 1.38, 1.64],
+                  "length": 1.85
+                }
+              }
+            },
+            "female": {
+              "thai": "แบบนี้ได้ไหมคะ",
+              "particle": "ká",
+              "syllables": [
+                {
+                  "soundSpelling": "bɛ̀ɛp",
+                  "tone": "low",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "níi",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "dâai",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "mái",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ká",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["like this", "can", "or not?"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/out-and-about/photo-please-reply-2-female-e638937acdc3.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.22, 0.6, 0.92, 1.16, 1.36],
+                  "ends": [0.58, 0.92, 1.16, 1.36, 1.62],
+                  "length": 1.91
+                }
+              }
+            }
+          }
+        },
+        {
+          "meaning": "Tell me if it is too strong.",
+          "lines": {
+            "male": {
+              "thai": "แรงไปบอกนะครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "rɛɛng",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "bpai",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "bɔ̀ɔk",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ná",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["strong", "too much", "tell", "okay?"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/out-and-about/softer-please-reply-2-male-64e95e177484.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.2, 0.54, 0.8, 1.12, 1.3],
+                  "ends": [0.54, 0.78, 1.12, 1.28, 1.58],
+                  "length": 1.83
+                }
+              }
+            },
+            "female": {
+              "thai": "แรงไปบอกนะคะ",
+              "particle": "ká",
+              "syllables": [
+                {
+                  "soundSpelling": "rɛɛng",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "bpai",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "bɔ̀ɔk",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ná",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ká",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["strong", "too much", "tell", "okay?"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/out-and-about/softer-please-reply-2-female-440ff591abe2.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.14, 0.48, 0.68, 0.98, 1.16],
+                  "ends": [0.46, 0.66, 0.98, 1.16, 1.52],
+                  "length": 1.8
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "harder-please",
+      "status": "generated",
+      "meaning": "Harder, please.",
+      "tip": "Say it during the massage, not before it. When it is strong enough, say dii lɛ́ɛo, it's good now.",
+      "lines": {
+        "male": {
+          "thai": "แรงอีกหน่อยครับ",
+          "particle": "kráp",
+          "syllables": [
+            {
+              "soundSpelling": "rɛɛng",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "ìik",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "nɔ̀i",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kráp",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["strong", "some more", "a little"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/out-and-about/harder-please-male-37c952c7fb2d.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.26, 0.64, 0.82, 1.14],
+              "ends": [0.62, 0.82, 1.14, 1.44],
+              "length": 1.65
+            }
+          }
+        },
+        "female": {
+          "thai": "แรงอีกหน่อยค่ะ",
+          "particle": "kâ",
+          "syllables": [
+            {
+              "soundSpelling": "rɛɛng",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "ìik",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "nɔ̀i",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kâ",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["strong", "some more", "a little"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/out-and-about/harder-please-female-114b1e75fd19.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.12, 0.52, 0.72, 1.16],
+              "ends": [0.52, 0.72, 1.14, 1.4],
+              "length": 1.65
+            }
+          }
+        }
+      },
+      "replyVariants": [
+        {
+          "meaning": "Like this?",
+          "lines": {
+            "male": {
+              "thai": "แบบนี้ใช่ไหมครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "bɛ̀ɛp",
+                  "tone": "low",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "níi",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "châi",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "mái",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["like this", "right", "or not?"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/muay-thai/like-this-male-e5b21cc2831b.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.24, 0.54, 0.8, 0.98, 1.16],
+                  "ends": [0.54, 0.8, 0.98, 1.14, 1.46],
+                  "length": 1.65
+                }
+              }
+            },
+            "female": {
+              "thai": "แบบนี้ใช่ไหมคะ",
+              "particle": "ká",
+              "syllables": [
+                {
+                  "soundSpelling": "bɛ̀ɛp",
+                  "tone": "low",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "níi",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "châi",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "mái",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ká",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["like this", "right", "or not?"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/muay-thai/like-this-female-c1ff51692032.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.22, 0.6, 0.9, 1.08, 1.3],
+                  "ends": [0.58, 0.9, 1.08, 1.3, 1.58],
+                  "length": 1.85
+                }
+              }
+            }
+          }
+        },
+        {
+          "meaning": "Is it strong enough?",
+          "lines": {
+            "male": {
+              "thai": "แรงพอไหมครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "rɛɛng",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "pɔɔ",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "mái",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["strong", "enough", "or not?"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/out-and-about/harder-please-reply-2-male-f954f14dc014.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.28, 0.76, 1, 1.2],
+                  "ends": [0.76, 0.98, 1.2, 1.5],
+                  "length": 1.67
+                }
+              }
+            },
+            "female": {
+              "thai": "แรงพอไหมคะ",
+              "particle": "ká",
+              "syllables": [
+                {
+                  "soundSpelling": "rɛɛng",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "pɔɔ",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "mái",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ká",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["strong", "enough", "or not?"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/out-and-about/harder-please-reply-2-female-31c4eacf9bab.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.14, 0.54, 0.8, 1.02],
+                  "ends": [0.52, 0.8, 1.02, 1.28],
+                  "length": 1.54
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "please-stop",
+      "status": "generated",
+      "meaning": "Please stop.",
+      "tip": "Say this to make them stop at once. To end the massage, say pɔɔ lɛ́ɛo, that's enough.",
+      "lines": {
+        "male": {
+          "thai": "หยุดก่อนครับ",
+          "particle": "kráp",
+          "syllables": [
+            {
+              "soundSpelling": "yùt",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "gɔ̀ɔn",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kráp",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["stop", "first"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/out-and-about/please-stop-male-4553e71328c2.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.3, 0.66, 1],
+              "ends": [0.64, 1, 1.42],
+              "length": 1.78
+            }
+          }
+        },
+        "female": {
+          "thai": "หยุดก่อนค่ะ",
+          "particle": "kâ",
+          "syllables": [
+            {
+              "soundSpelling": "yùt",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "gɔ̀ɔn",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kâ",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["stop", "first"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/out-and-about/please-stop-female-8979968fc3c7.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.18, 0.54, 1],
+              "ends": [0.52, 1, 1.44],
+              "length": 1.72
+            }
+          }
+        }
+      },
+      "replyVariants": [
+        {
+          "meaning": "Sorry! Are you OK?",
+          "lines": {
+            "male": {
+              "thai": "ขอโทษ เป็นอะไรไหมครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "kɔ̌ɔ",
+                  "tone": "rising",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "tôot",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "bpen",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "à",
+                  "tone": "low",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "rai",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "mái",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["sorry", "be", "anything", "or not?"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/out-and-about/please-stop-reply-1-male-af39101294fa.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.18, 0.36, 1.62, 1.8, 1.88, 2.02, 2.2],
+                  "ends": [0.36, 0.9, 1.8, 1.88, 2.02, 2.2, 2.44],
+                  "length": 2.56
+                }
+              }
+            },
+            "female": {
+              "thai": "ขอโทษ เป็นอะไรไหมคะ",
+              "particle": "ká",
+              "syllables": [
+                {
+                  "soundSpelling": "kɔ̌ɔ",
+                  "tone": "rising",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "tôot",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "bpen",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "à",
+                  "tone": "low",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "rai",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "mái",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ká",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["sorry", "be", "anything", "or not?"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/out-and-about/please-stop-reply-1-female-1ae756e6fafc.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.14, 0.34, 1.48, 1.68, 1.76, 1.94, 2.14],
+                  "ends": [0.34, 1.02, 1.68, 1.76, 1.94, 2.14, 2.4],
+                  "length": 2.59
+                }
+              }
+            }
+          }
+        },
+        {
+          "meaning": "OK, we will take a break.",
+          "lines": {
+            "male": {
+              "thai": "โอเค พักก่อนนะครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "oo",
+                  "tone": "mid",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "kee",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "pák",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "gɔ̀ɔn",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ná",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["OK", "rest", "first", "okay?"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/out-and-about/please-stop-reply-2-male-1d3cbb5a6e21.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.18, 0.28, 1.58, 1.84, 2.08, 2.22],
+                  "ends": [0.28, 0.66, 1.84, 2.08, 2.2, 2.48],
+                  "length": 2.61
+                }
+              }
+            },
+            "female": {
+              "thai": "โอเค พักก่อนนะคะ",
+              "particle": "ká",
+              "syllables": [
+                {
+                  "soundSpelling": "oo",
+                  "tone": "mid",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "kee",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "pák",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "gɔ̀ɔn",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ná",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ká",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["OK", "rest", "first", "okay?"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/out-and-about/please-stop-reply-2-female-0d3be0a09951.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.1, 0.2, 1.58, 1.9, 2.14, 2.28],
+                  "ends": [0.2, 0.62, 1.9, 2.14, 2.28, 2.54],
+                  "length": 2.8
                 }
               }
             }

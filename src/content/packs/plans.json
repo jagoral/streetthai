@@ -23,6 +23,11 @@
         ]
       },
       {
+        "id": "a-table-for-tonight",
+        "title": "A table for tonight",
+        "phrases": ["any-free-table", "book-a-table", "for-tonight", "for-four-people"]
+      },
+      {
         "id": "at-dinner",
         "title": "At dinner",
         "phrases": [
@@ -1949,6 +1954,1060 @@
                   "starts": [0.12, 0.34, 0.56, 0.86, 1.1, 1.32, 1.48],
                   "ends": [0.34, 0.54, 0.84, 1.08, 1.32, 1.48, 1.74],
                   "length": 2.06
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "any-free-table",
+      "status": "generated",
+      "meaning": "Do you have a free table?",
+      "tip": "If they ask gìi kon, how many people, say the number and then kon: sɔ̌ɔng kon, two people.",
+      "lines": {
+        "male": {
+          "thai": "มีโต๊ะว่างไหมครับ",
+          "particle": "kráp",
+          "syllables": [
+            {
+              "soundSpelling": "mii",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "dtó",
+              "tone": "high",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "wâang",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "mái",
+              "tone": "high",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kráp",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["have", "table", "free", "or not?"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/plans/any-free-table-male-8bbe1bac0d6e.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.34, 0.56, 1.18, 1.46, 1.64],
+              "ends": [0.56, 1.12, 1.46, 1.64, 1.96],
+              "length": 2.19
+            }
+          }
+        },
+        "female": {
+          "thai": "มีโต๊ะว่างไหมคะ",
+          "particle": "ká",
+          "syllables": [
+            {
+              "soundSpelling": "mii",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "dtó",
+              "tone": "high",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "wâang",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "mái",
+              "tone": "high",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "ká",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["have", "table", "free", "or not?"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/plans/any-free-table-female-9ab5f531da84.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.18, 0.4, 0.9, 1.2, 1.4],
+              "ends": [0.4, 0.9, 1.2, 1.4, 1.66],
+              "length": 1.88
+            }
+          }
+        }
+      },
+      "replyVariants": [
+        {
+          "meaning": "How many of you?",
+          "lines": {
+            "male": {
+              "thai": "มากี่คนครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "maa",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "gìi",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kon",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["come", "how many", "people"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/thin-slice/admission-fee-reply-2-male-a00eb852bf81.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.38, 0.6, 0.92, 1.24],
+                  "ends": [0.52, 0.9, 1.22, 1.54],
+                  "length": 1.75
+                }
+              }
+            },
+            "female": {
+              "thai": "มากี่คนคะ",
+              "particle": "ká",
+              "syllables": [
+                {
+                  "soundSpelling": "maa",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "gìi",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kon",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ká",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["come", "how many", "people"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/thin-slice/admission-fee-reply-2-female-0b0b5a68a270.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.28, 0.5, 0.76, 1.1],
+                  "ends": [0.48, 0.74, 1.1, 1.36],
+                  "length": 1.62
+                }
+              }
+            }
+          }
+        },
+        {
+          "meaning": "We are full. Can you wait?",
+          "lines": {
+            "male": {
+              "thai": "เต็มแล้ว รอได้ไหมครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "dtem",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "lɛ́ɛo",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "rɔɔ",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "dâai",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "mái",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["full", "already", "wait", "can", "or not?"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/plans/any-free-table-reply-2-male-367f09fb1fea.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.14, 0.42, 1.68, 1.86, 2.04, 2.22],
+                  "ends": [0.42, 0.92, 1.86, 2.04, 2.2, 2.48],
+                  "length": 2.56
+                }
+              }
+            },
+            "female": {
+              "thai": "เต็มแล้ว รอได้ไหมคะ",
+              "particle": "ká",
+              "syllables": [
+                {
+                  "soundSpelling": "dtem",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "lɛ́ɛo",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "rɔɔ",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "dâai",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "mái",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ká",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["full", "already", "wait", "can", "or not?"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/plans/any-free-table-reply-2-female-d97365cfa3e7.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.06, 0.34, 1.56, 1.74, 1.94, 2.12],
+                  "ends": [0.34, 0.88, 1.74, 1.94, 2.12, 2.36],
+                  "length": 2.56
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "book-a-table",
+      "status": "generated",
+      "meaning": "I'd like to book a table.",
+      "tip": "On the phone, say it right after sà-wàt-dii, hello. Have the day, the time and the number of people ready.",
+      "lines": {
+        "male": {
+          "thai": "ขอจองโต๊ะครับ",
+          "particle": "kráp",
+          "syllables": [
+            {
+              "soundSpelling": "kɔ̌ɔ",
+              "tone": "rising",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "jɔɔng",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "dtó",
+              "tone": "high",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kráp",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["ask to", "book", "table"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/plans/book-a-table-male-60a9c4e79ed7.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.18, 0.54, 0.82, 1.12],
+              "ends": [0.52, 0.82, 1.12, 1.42],
+              "length": 1.57
+            }
+          }
+        },
+        "female": {
+          "thai": "ขอจองโต๊ะค่ะ",
+          "particle": "kâ",
+          "syllables": [
+            {
+              "soundSpelling": "kɔ̌ɔ",
+              "tone": "rising",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "jɔɔng",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "dtó",
+              "tone": "high",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kâ",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["ask to", "book", "table"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/plans/book-a-table-female-43ec2ac99426.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.16, 0.5, 0.8, 1.14],
+              "ends": [0.5, 0.8, 1.14, 1.44],
+              "length": 1.67
+            }
+          }
+        }
+      },
+      "replyVariants": [
+        {
+          "meaning": "For what day?",
+          "lines": {
+            "male": {
+              "thai": "วันไหนครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "wan",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "nǎi",
+                  "tone": "rising",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["day", "which"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/plans/book-a-table-reply-1-male-f19bc93025c6.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.34, 0.6, 1],
+                  "ends": [0.6, 0.98, 1.38],
+                  "length": 1.67
+                }
+              }
+            },
+            "female": {
+              "thai": "วันไหนคะ",
+              "particle": "ká",
+              "syllables": [
+                {
+                  "soundSpelling": "wan",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "nǎi",
+                  "tone": "rising",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ká",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["day", "which"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/plans/book-a-table-reply-1-female-9ac11c98afe7.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.24, 0.46, 0.88],
+                  "ends": [0.46, 0.88, 1.12],
+                  "length": 1.41
+                }
+              }
+            }
+          }
+        },
+        {
+          "meaning": "What name, please?",
+          "lines": {
+            "male": {
+              "thai": "จองชื่ออะไรครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "jɔɔng",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "chʉ̂ʉ",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "à",
+                  "tone": "low",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "rai",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["book", "name", "what"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/out-and-about/have-a-booking-reply-1-male-99674372b34a.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.2, 0.62, 0.9, 0.96, 1.22],
+                  "ends": [0.62, 0.9, 0.96, 1.22, 1.54],
+                  "length": 1.67
+                }
+              }
+            },
+            "female": {
+              "thai": "จองชื่ออะไรคะ",
+              "particle": "ká",
+              "syllables": [
+                {
+                  "soundSpelling": "jɔɔng",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "chʉ̂ʉ",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "à",
+                  "tone": "low",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "rai",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ká",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["book", "name", "what"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/out-and-about/have-a-booking-reply-1-female-565c8ee17954.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.14, 0.56, 0.82, 0.88, 1.14],
+                  "ends": [0.56, 0.8, 0.88, 1.14, 1.36],
+                  "length": 1.59
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "for-tonight",
+      "status": "generated",
+      "meaning": "For tonight, please.",
+      "tip": "It answers wan nǎi, what day. For another day, say only that day, such as prûng-níi, tomorrow.",
+      "lines": {
+        "male": {
+          "thai": "คืนนี้ครับ",
+          "particle": "kráp",
+          "syllables": [
+            {
+              "soundSpelling": "kʉʉn",
+              "tone": "mid",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "níi",
+              "tone": "high",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kráp",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["tonight"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/plans/for-tonight-male-2f553d1298df.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.2, 0.6, 0.9],
+              "ends": [0.58, 0.86, 1.24],
+              "length": 1.49
+            }
+          }
+        },
+        "female": {
+          "thai": "คืนนี้ค่ะ",
+          "particle": "kâ",
+          "syllables": [
+            {
+              "soundSpelling": "kʉʉn",
+              "tone": "mid",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "níi",
+              "tone": "high",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kâ",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["tonight"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/plans/for-tonight-female-e3e7243144ba.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.14, 0.58, 0.96],
+              "ends": [0.56, 0.94, 1.26],
+              "length": 1.52
+            }
+          }
+        }
+      },
+      "replyVariants": [
+        {
+          "meaning": "What time?",
+          "lines": {
+            "male": {
+              "thai": "กี่โมงครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "gìi",
+                  "tone": "low",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "moong",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["what time"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/plans/what-time-male-88f7eba1b6c0.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.18, 0.42, 0.78],
+                  "ends": [0.42, 0.78, 1.08],
+                  "length": 1.31
+                }
+              }
+            },
+            "female": {
+              "thai": "กี่โมงคะ",
+              "particle": "ká",
+              "syllables": [
+                {
+                  "soundSpelling": "gìi",
+                  "tone": "low",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "moong",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ká",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["what time"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/plans/what-time-female-e125ecfff9e2.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.12, 0.38, 0.82],
+                  "ends": [0.34, 0.82, 1.1],
+                  "length": 1.33
+                }
+              }
+            }
+          }
+        },
+        {
+          "meaning": "Tonight is full. Is tomorrow OK?",
+          "lines": {
+            "male": {
+              "thai": "คืนนี้เต็มแล้ว พรุ่งนี้ได้ไหมครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "kʉʉn",
+                  "tone": "mid",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "níi",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "dtem",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "lɛ́ɛo",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "prûng",
+                  "tone": "falling",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "níi",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "dâai",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "mái",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["tonight", "full", "already", "tomorrow", "can", "or not?"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/plans/for-tonight-reply-2-male-2ee6cb24863e.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.22, 0.52, 0.7, 0.96, 1.98, 2.2, 2.36, 2.52, 2.68],
+                  "ends": [0.52, 0.7, 0.96, 1.4, 2.2, 2.36, 2.52, 2.68, 2.92],
+                  "length": 3.08
+                }
+              }
+            },
+            "female": {
+              "thai": "คืนนี้เต็มแล้ว พรุ่งนี้ได้ไหมคะ",
+              "particle": "ká",
+              "syllables": [
+                {
+                  "soundSpelling": "kʉʉn",
+                  "tone": "mid",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "níi",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "dtem",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "lɛ́ɛo",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "prûng",
+                  "tone": "falling",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "níi",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "dâai",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "mái",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ká",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["tonight", "full", "already", "tomorrow", "can", "or not?"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/plans/for-tonight-reply-2-female-42f2997c1639.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.16, 0.54, 0.74, 1.06, 2.22, 2.46, 2.64, 2.86, 3.04],
+                  "ends": [0.52, 0.7, 1.06, 1.62, 2.46, 2.64, 2.86, 3.04, 3.26],
+                  "length": 3.45
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "for-four-people",
+      "status": "generated",
+      "meaning": "For four people, please.",
+      "tip": "It answers gìi kon, how many people. Swap in your own number, such as hâa kon for five people.",
+      "lines": {
+        "male": {
+          "thai": "สี่คนครับ",
+          "particle": "kráp",
+          "syllables": [
+            {
+              "soundSpelling": "sìi",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kon",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kráp",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["four", "people"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/plans/for-four-people-male-3838279c61be.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.28, 0.78, 1.18],
+              "ends": [0.78, 1.18, 1.5],
+              "length": 1.7
+            }
+          }
+        },
+        "female": {
+          "thai": "สี่คนค่ะ",
+          "particle": "kâ",
+          "syllables": [
+            {
+              "soundSpelling": "sìi",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kon",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kâ",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["four", "people"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/plans/for-four-people-female-d6b100b74763.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.3, 0.74, 1.18],
+              "ends": [0.72, 1.16, 1.5],
+              "length": 1.67
+            }
+          }
+        }
+      },
+      "replyVariants": [
+        {
+          "meaning": "Inside or outside?",
+          "lines": {
+            "male": {
+              "thai": "ข้างในหรือข้างนอกครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "kâang",
+                  "tone": "falling",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "nai",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "rʉ̌ʉ",
+                  "tone": "rising",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kâang",
+                  "tone": "falling",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "nɔ̂ɔk",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["inside", "or", "outside"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/plans/for-four-people-reply-1-male-0825a5c17e9a.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.26, 0.56, 1.46, 1.74, 2.02, 2.36],
+                  "ends": [0.56, 1.46, 1.74, 2, 2.36, 2.64],
+                  "length": 2.77
+                }
+              }
+            },
+            "female": {
+              "thai": "ข้างในหรือข้างนอกคะ",
+              "particle": "ká",
+              "syllables": [
+                {
+                  "soundSpelling": "kâang",
+                  "tone": "falling",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "nai",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "rʉ̌ʉ",
+                  "tone": "rising",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kâang",
+                  "tone": "falling",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "nɔ̂ɔk",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ká",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["inside", "or", "outside"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/plans/for-four-people-reply-1-female-fb216fc82745.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.16, 0.44, 1.3, 1.78, 2.04, 2.36],
+                  "ends": [0.44, 1.18, 1.78, 2.02, 2.36, 2.58],
+                  "length": 2.74
+                }
+              }
+            }
+          }
+        },
+        {
+          "meaning": "OK, see you tonight.",
+          "lines": {
+            "male": {
+              "thai": "โอเค เจอกันคืนนี้นะครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "oo",
+                  "tone": "mid",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "kee",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "jəə",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "gan",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kʉʉn",
+                  "tone": "mid",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "níi",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ná",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["OK", "meet", "each other", "tonight", "okay?"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/plans/for-four-people-reply-2-male-8487dc5e5df7.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.18, 0.28, 1.6, 1.82, 2.04, 2.26, 2.4, 2.54],
+                  "ends": [0.28, 0.74, 1.8, 2.04, 2.26, 2.4, 2.54, 2.8],
+                  "length": 2.87
+                }
+              }
+            },
+            "female": {
+              "thai": "โอเค เจอกันคืนนี้นะคะ",
+              "particle": "ká",
+              "syllables": [
+                {
+                  "soundSpelling": "oo",
+                  "tone": "mid",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "kee",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "jəə",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "gan",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kʉʉn",
+                  "tone": "mid",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "níi",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ná",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ká",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["OK", "meet", "each other", "tonight", "okay?"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/plans/for-four-people-reply-2-female-e8d830bc5970.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.1, 0.2, 1.58, 1.82, 2.04, 2.24, 2.4, 2.54],
+                  "ends": [0.2, 0.44, 1.8, 2.04, 2.24, 2.4, 2.54, 2.8],
+                  "length": 3.03
                 }
               }
             }

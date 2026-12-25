@@ -4302,7 +4302,15 @@
         {
           "id": "massage-shop",
           "title": "At the massage shop",
-          "phrases": ["whats-this", "whats-this-in-thai", "what-time-close", "one-hour-massage"]
+          "phrases": [
+            "whats-this",
+            "whats-this-in-thai",
+            "what-time-close",
+            "one-hour-massage",
+            "softer-please",
+            "harder-please",
+            "please-stop"
+          ]
         },
         {
           "id": "between-cities",
@@ -4511,6 +4519,36 @@
         "tones": {
           "male": "falling",
           "female": "falling"
+        },
+        "replies": 2
+      },
+      {
+        "id": "softer-please",
+        "status": "generated",
+        "meaning": "Softer, please.",
+        "tones": {
+          "male": "mid",
+          "female": "mid"
+        },
+        "replies": 2
+      },
+      {
+        "id": "harder-please",
+        "status": "generated",
+        "meaning": "Harder, please.",
+        "tones": {
+          "male": "mid",
+          "female": "mid"
+        },
+        "replies": 2
+      },
+      {
+        "id": "please-stop",
+        "status": "generated",
+        "meaning": "Please stop.",
+        "tones": {
+          "male": "low",
+          "female": "low"
         },
         "replies": 2
       },
@@ -5167,6 +5205,11 @@
           ]
         },
         {
+          "id": "a-table-for-tonight",
+          "title": "A table for tonight",
+          "phrases": ["any-free-table", "book-a-table", "for-tonight", "for-four-people"]
+        },
+        {
           "id": "at-dinner",
           "title": "At dinner",
           "phrases": [
@@ -5302,6 +5345,46 @@
         "tones": {
           "male": "mid",
           "female": "mid"
+        },
+        "replies": 2
+      },
+      {
+        "id": "any-free-table",
+        "status": "generated",
+        "meaning": "Do you have a free table?",
+        "tones": {
+          "male": "mid",
+          "female": "mid"
+        },
+        "replies": 2
+      },
+      {
+        "id": "book-a-table",
+        "status": "generated",
+        "meaning": "I'd like to book a table.",
+        "tones": {
+          "male": "rising",
+          "female": "rising"
+        },
+        "replies": 2
+      },
+      {
+        "id": "for-tonight",
+        "status": "generated",
+        "meaning": "For tonight, please.",
+        "tones": {
+          "male": "mid",
+          "female": "mid"
+        },
+        "replies": 2
+      },
+      {
+        "id": "for-four-people",
+        "status": "generated",
+        "meaning": "For four people, please.",
+        "tones": {
+          "male": "low",
+          "female": "low"
         },
         "replies": 2
       },
@@ -6131,7 +6214,13 @@
         {
           "id": "when-it-goes-wrong",
           "title": "When it goes wrong",
-          "phrases": ["lost-my-phone", "leave-me-alone", "fell-off-scooter", "call-the-police"]
+          "phrases": [
+            "lost-my-phone",
+            "leave-me-alone",
+            "fell-off-scooter",
+            "call-the-police",
+            "that-hurts"
+          ]
         }
       ],
       "bestKnown": "dont-feel-well",
@@ -6283,6 +6372,16 @@
         "tones": {
           "male": "falling",
           "female": "falling"
+        },
+        "replies": 2
+      },
+      {
+        "id": "that-hurts",
+        "status": "generated",
+        "meaning": "Ow, that hurts!",
+        "tones": {
+          "male": "high",
+          "female": "high"
         },
         "replies": 2
       }

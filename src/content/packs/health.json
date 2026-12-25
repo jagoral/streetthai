@@ -25,7 +25,13 @@
       {
         "id": "when-it-goes-wrong",
         "title": "When it goes wrong",
-        "phrases": ["lost-my-phone", "leave-me-alone", "fell-off-scooter", "call-the-police"]
+        "phrases": [
+          "lost-my-phone",
+          "leave-me-alone",
+          "fell-off-scooter",
+          "call-the-police",
+          "that-hurts"
+        ]
       }
     ],
     "bestKnown": "dont-feel-well"
@@ -2870,6 +2876,262 @@
                   "starts": [0.1, 0.3, 0.56, 0.96, 1.28],
                   "ends": [0.3, 0.56, 0.96, 1.28, 1.58],
                   "length": 1.85
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "that-hurts",
+      "status": "generated",
+      "meaning": "Ow, that hurts!",
+      "tip": "Say it at once, while it hurts. If they ask where, point to the place and say dtrong-níi, here.",
+      "lines": {
+        "male": {
+          "thai": "โอ๊ย เจ็บครับ",
+          "particle": "kráp",
+          "syllables": [
+            {
+              "soundSpelling": "óoi",
+              "tone": "high",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "jèp",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kráp",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["ow", "hurts"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/health/that-hurts-male-a27a6e59e433.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.16, 1.32, 1.68],
+              "ends": [0.74, 1.68, 2.08],
+              "length": 2.3
+            }
+          }
+        },
+        "female": {
+          "thai": "โอ๊ย เจ็บค่ะ",
+          "particle": "kâ",
+          "syllables": [
+            {
+              "soundSpelling": "óoi",
+              "tone": "high",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "jèp",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kâ",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["ow", "hurts"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/health/that-hurts-female-c20780736a0d.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.12, 1.24, 1.68],
+              "ends": [0.92, 1.66, 2.04],
+              "length": 2.25
+            }
+          }
+        }
+      },
+      "replyVariants": [
+        {
+          "meaning": "Sorry! I will be gentler.",
+          "lines": {
+            "male": {
+              "thai": "ขอโทษ เดี๋ยวเบาให้นะครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "kɔ̌ɔ",
+                  "tone": "rising",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "tôot",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "dǐao",
+                  "tone": "rising",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "bao",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "hâi",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ná",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["sorry", "in a moment", "gently", "for you", "okay?"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/health/that-hurts-reply-1-male-d13c51198fd5.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.24, 0.42, 1.58, 1.8, 2.04, 2.22, 2.36],
+                  "ends": [0.42, 1.02, 1.8, 2.04, 2.22, 2.34, 2.6],
+                  "length": 2.72
+                }
+              }
+            },
+            "female": {
+              "thai": "ขอโทษ เดี๋ยวเบาให้นะคะ",
+              "particle": "ká",
+              "syllables": [
+                {
+                  "soundSpelling": "kɔ̌ɔ",
+                  "tone": "rising",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "tôot",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "dǐao",
+                  "tone": "rising",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "bao",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "hâi",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ná",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ká",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["sorry", "in a moment", "gently", "for you", "okay?"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/health/that-hurts-reply-1-female-a09cc54357bd.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.12, 0.28, 1.4, 1.62, 1.88, 2.08, 2.22],
+                  "ends": [0.28, 0.94, 1.62, 1.88, 2.06, 2.22, 2.5],
+                  "length": 2.69
+                }
+              }
+            }
+          }
+        },
+        {
+          "meaning": "Where does it hurt?",
+          "lines": {
+            "male": {
+              "thai": "เจ็บตรงไหนครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "jèp",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "dtrong",
+                  "tone": "mid",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "nǎi",
+                  "tone": "rising",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["hurts", "where"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/health/fell-off-scooter-reply-1-male-e868c7f73588.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.12, 0.48, 0.68, 1],
+                  "ends": [0.46, 0.68, 0.98, 1.26],
+                  "length": 1.44
+                }
+              }
+            },
+            "female": {
+              "thai": "เจ็บตรงไหนคะ",
+              "particle": "ká",
+              "syllables": [
+                {
+                  "soundSpelling": "jèp",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "dtrong",
+                  "tone": "mid",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "nǎi",
+                  "tone": "rising",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ká",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["hurts", "where"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/health/fell-off-scooter-reply-1-female-7490beb6fd38.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.08, 0.46, 0.66, 1.02],
+                  "ends": [0.46, 0.66, 1.02, 1.26],
+                  "length": 1.52
                 }
               }
             }
