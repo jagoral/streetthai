@@ -25,7 +25,7 @@ GROUND={'blue':('#e0e9f5','#c9d7ea','#2e3138','#3f434c'),'leaf':('#e3eddf','#cbd
 def whole(picture,small):
     """One drawing with its ground. The colours stay variables: --picture-<name>, set for both themes."""
     body,tint=picture(small)
-    return (R(0,0,160,160,f'var(--{tint})')+body.replace('var(--g2)',f'var(--{tint}2)')).replace('var(--','var(--picture-')
+    return (R(0,0,160,160,f'var(--{tint})')+body.replace('var(--g2)',f'var(--{tint}2)').replace('var(--g0)',f'var(--{tint})')).replace('var(--','var(--picture-')
 def colours(dark):
     c={k:v[dark] for k,v in THEME.items()}
     for n,g in GROUND.items():c[n],c[n+'2']=g[2*dark],g[2*dark+1]
