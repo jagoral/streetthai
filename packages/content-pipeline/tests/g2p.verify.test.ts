@@ -211,8 +211,12 @@ describe("tones derived from the Thai letters", () => {
     expect(new Set(found)).toEqual(new Set(awaitingNativeVerdict));
   });
 
-  test("a wrong tone anywhere in the committed content is found", () => {
-    const missed = committedLines
+  test("the parts hold every committed line once", () => {
+    expect(committedParts.flatMap(({ lines: part }) => part)).toEqual(committedLines);
+  });
+
+  test.each(committedParts)("a wrong tone anywhere in $name is found", ({ lines: part }) => {
+    const missed = part
       .map((line) => ({ line, known: JSON.stringify(toneMismatches(line)) }))
       .flatMap(({ line, known }) =>
         line.syllables.flatMap((syllable, index) =>
@@ -463,6 +467,18 @@ const committedLines: readonly ToneLine[] = readdirSync(packsDir)
     ...pack.dishes.map((dish) => dish.sentences),
   ])
   .flatMap((said) => Object.values(said));
+
+const linesInPart = 100;
+
+/** The committed lines in parts of one size, so that more content makes more tests and never a longer one. */
+const committedParts = Array.from(
+  { length: Math.ceil(committedLines.length / linesInPart) },
+  (_, index) => {
+    const from = index * linesInPart;
+    const part = committedLines.slice(from, from + linesInPart);
+    return { name: `committed lines ${from + 1} to ${from + part.length}`, lines: part };
+  },
+);
 
 /** Corpus Thai is often chat slang or digits, which no spelling can be divided into. */
 function mismatchesIfReadable(line: ToneLine): readonly (readonly string[])[] {
