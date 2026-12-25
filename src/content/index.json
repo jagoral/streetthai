@@ -7527,6 +7527,116 @@
     "buildUps": []
   },
   {
+    "id": "useful-verbs",
+    "automatedChecksPassed": true,
+    "spotCheck": null,
+    "isWhole": true,
+    "wordSet": {
+      "title": "The most useful verbs",
+      "note": "Can goes after the verb: pûut dâai, can speak. Want to goes before it: yàak bpai, want to go.",
+      "endsOn": "can-you-do-it",
+      "saidWordId": "word-do-can",
+      "hasPreviewAudio": true,
+      "specialLetters": ["ɔ", "ə"]
+    },
+    "phrases": [],
+    "words": [
+      {
+        "id": "word-do-have",
+        "status": "generated",
+        "meaning": "have",
+        "isVoiced": true
+      },
+      {
+        "id": "word-do-want",
+        "status": "generated",
+        "meaning": "want to",
+        "isVoiced": true
+      },
+      {
+        "id": "word-do-take",
+        "status": "generated",
+        "meaning": "take, want (a thing)",
+        "isVoiced": true
+      },
+      {
+        "id": "word-do-like",
+        "status": "generated",
+        "meaning": "like",
+        "isVoiced": true
+      },
+      {
+        "id": "word-do-can",
+        "status": "generated",
+        "meaning": "can",
+        "isVoiced": true
+      },
+      {
+        "id": "word-do-make",
+        "status": "generated",
+        "meaning": "do, make",
+        "isVoiced": true
+      },
+      {
+        "id": "word-do-look",
+        "status": "generated",
+        "meaning": "look, watch",
+        "isVoiced": true
+      },
+      {
+        "id": "word-do-speak",
+        "status": "generated",
+        "meaning": "speak",
+        "isVoiced": true
+      },
+      {
+        "id": "word-do-live",
+        "status": "generated",
+        "meaning": "be at, live",
+        "isVoiced": true
+      },
+      {
+        "id": "word-do-love",
+        "status": "generated",
+        "meaning": "love",
+        "isVoiced": true
+      },
+      {
+        "id": "word-do-give",
+        "status": "generated",
+        "meaning": "give",
+        "isVoiced": true
+      },
+      {
+        "id": "word-do-help",
+        "status": "generated",
+        "meaning": "help",
+        "isVoiced": true
+      },
+      {
+        "id": "word-do-use",
+        "status": "generated",
+        "meaning": "use",
+        "isVoiced": true
+      },
+      {
+        "id": "word-do-open",
+        "status": "generated",
+        "meaning": "open, turn on",
+        "isVoiced": true
+      },
+      {
+        "id": "word-do-close",
+        "status": "generated",
+        "meaning": "close, turn off",
+        "isVoiced": true
+      }
+    ],
+    "prices": [],
+    "dishes": [],
+    "buildUps": []
+  },
+  {
     "id": "everyday-actions",
     "automatedChecksPassed": true,
     "spotCheck": null,

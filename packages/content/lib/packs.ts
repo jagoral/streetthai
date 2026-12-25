@@ -268,6 +268,13 @@ const committedPackEntries: readonly PackEntry[] = [
     },
   },
   {
+    id: "useful-verbs",
+    async load() {
+      const module = await import("../../../src/content/packs/useful-verbs.json");
+      return module.default;
+    },
+  },
+  {
     id: "everyday-actions",
     async load() {
       const module = await import("../../../src/content/packs/everyday-actions.json");
