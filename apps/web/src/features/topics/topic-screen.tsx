@@ -14,6 +14,7 @@ import { textPressClassName } from "../../components/action-class.ts";
 import { Chevron } from "../../components/chevron.tsx";
 import { DeviceMarks, hiddenForPlace } from "../../components/device-marks.tsx";
 import { ScreenFrame, stayingHeaderClassName } from "../../components/screen-frame.tsx";
+import { useListStart } from "../../lib/list-start.ts";
 import { cn } from "../../lib/utils.ts";
 import { asTitle } from "../../lib/as-title.ts";
 import { openerIn, type FocusReturn, useOpener } from "../../lib/focus-return.ts";
@@ -34,8 +35,11 @@ import { BestLine, useBestLine, type BestLineSource } from "./best-line.tsx";
 import { CultureNotes } from "./culture-notes.tsx";
 import { FinishedNote } from "./finished-note.tsx";
 import type { StrokeLook } from "./line-strokes.tsx";
+import { openedIds, progressIn } from "./opened-phrases.ts";
 import type { Places } from "./places.ts";
 import { topicAct, type TopicAct } from "./topic-act.ts";
+import { NotOpenedLine } from "./not-opened-line.tsx";
+import { TopicActWords } from "./topic-act-words.tsx";
 import { TopicPicture } from "./topic-picture.tsx";
 import { TopicSize } from "./topic-size.tsx";
 import { buildUpKey, phrasesOf, seePass } from "./topic-words.ts";
@@ -94,6 +98,8 @@ export function TopicScreen({
   const list = phrasesOf(topic.id);
   const act = topicAct({ topic, topics, gate, access, places });
   const isFinished = act?.isFinished === true;
+  const opened = openedIds(places);
+  const listStart = useListStart<HTMLParagraphElement>(list);
   const [lastPlayed, setLastPlayed] = useState(memory.lastOpen.get(list));
   const activeId = lastPlayed ?? (isFinished ? undefined : first);
   const playIn = (id: string) => {
@@ -121,7 +127,7 @@ export function TopicScreen({
     if (gate === "unknown") return <TextRow key={phrase.id} phrase={phrase} />;
     const card = cardOf(phrase.id);
     return card === undefined ? (
-      <PlainRow key={phrase.id} phrase={phrase} />
+      <PlainRow key={phrase.id} phrase={phrase} isOpened={opened.has(phrase.id)} />
     ) : (
       <PhraseRow
         key={phrase.id}
@@ -130,6 +136,7 @@ export function TopicScreen({
         audio={audio}
         motion={motion}
         active={phrase.id === activeId}
+        isOpened={opened.has(phrase.id)}
         onPlay={playIn}
         opener={openerIn(list, phrase.id)}
         focusReturn={focusReturn}
@@ -180,11 +187,19 @@ export function TopicScreen({
               {topic.title}
             </h1>
             <p className="flex flex-wrap items-center gap-x-3.5 pt-1 text-ui-sm text-muted-foreground">
-              <TopicSize topic={topic} gate={gate} isFinished={isFinished} />
+              <TopicSize topic={topic} gate={gate} progress={progressIn(topic, places)} />
             </p>
           </div>
         </div>
-        <p className="pt-3.5 text-ui-lead">{topic.story}</p>
+        <div className="empty:hidden pt-1.5 -mb-2">
+          <NotOpenedLine
+            notOpened={act?.notOpened ?? []}
+            onOpen={(id) => focusReturn.opened(openerIn(list, id))}
+          />
+        </div>
+        <p ref={listStart} className="pt-3.5 text-ui-lead">
+          {topic.story}
+        </p>
         <CultureNotes notes={topic.cultureNotes} className="-mx-4 pt-5" />
         {topic.id === conversationTopic && (
           <ConversationRow name={openerIn(phrasesOf(topic.id), "conversation")} />
@@ -297,7 +312,7 @@ function TopicButton({ topic, gate, act, focusReturn }: TopicButtonProps) {
         data-settled={hydrated}
         className={cn(actClassName, hiddenForPlace)}
       >
-        {act.text}
+        <TopicActWords act={act} />
       </Link>
     );
   }

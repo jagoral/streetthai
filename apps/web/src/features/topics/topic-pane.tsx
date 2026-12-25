@@ -9,9 +9,12 @@ import { ListPane, ListRow, isPlainClick, useRowSteps } from "../../stage/list-s
 import { KeyHint } from "../../stage/stage-controls.tsx";
 import { useStageKeys } from "../../stage/stage-keys.ts";
 import type { StageMemory } from "../../stage/stage-memory.ts";
+import { OpenedTitle } from "../phrases/opened-title.tsx";
 import { phraseLink } from "../phrases/phrase-link.ts";
 import { originSearch, type SetBehind, type SimpleBehind } from "../saved/list-search.ts";
 import { wordsOf, wordsTitle } from "../words/set-words.ts";
+import { openedIds } from "./opened-phrases.ts";
+import type { Places } from "./places.ts";
 import { buildUpKey, buildUpLink, buildUpName, phrasesOf, topicsList } from "./topic-words.ts";
 
 export interface TopicPaneProps {
@@ -19,6 +22,8 @@ export interface TopicPaneProps {
   /** The id of the open phrase, or the `buildUpKey` of the open Build-up. */
   openId: string | undefined;
   access: ListAccess | undefined;
+  /** Where the Learner is. A phrase that was opened has a tick. */
+  places: Places;
   memory: StageMemory;
   /** Whether the open phrase or Build-up plays. */
   playing?: boolean;
@@ -42,6 +47,7 @@ export function TopicPane({
   topic,
   openId,
   access,
+  places,
   memory,
   playing = false,
   onReplay,
@@ -51,6 +57,7 @@ export function TopicPane({
 }: TopicPaneProps) {
   const navigate = useNavigate();
   const locked = phraseGate(topic, access) === "locked";
+  const opened = openedIds(places);
   const rows = topic.scenes.flatMap(({ buildUps, phrases }) => [
     ...buildUps.map((buildUp) => ({
       key: buildUpKey(buildUp),
@@ -142,6 +149,14 @@ export function TopicPane({
               key={id}
               link={phraseLink(id, locked)}
               title={asTitle(meaning)}
+              marked={
+                locked || !opened.has(id)
+                  ? undefined
+                  : {
+                      title: <OpenedTitle meaning={meaning} isOpened />,
+                      words: id === openId ? undefined : "opened before",
+                    }
+              }
               open={id === openId}
               locked={locked}
               playsThai={!locked}

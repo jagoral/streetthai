@@ -15,6 +15,7 @@ import type { RideMotion } from "../../ride/ride-motion.ts";
 import { useBallRide } from "../../ride/use-ball-ride.ts";
 import { openerIn, type FocusReturn, useOpener } from "../../lib/focus-return.ts";
 import { listSearch, type PhraseListName } from "../saved/list-search.ts";
+import { OpenedTitle, openedName } from "./opened-title.tsx";
 import { passHeading } from "./pass-heading.ts";
 
 export interface LockedPhraseLinkProps {
@@ -50,17 +51,19 @@ export function LockedPhraseLink({ phrase, focusReturn, list }: LockedPhraseLink
 
 /** A phrase whose card did not load. It is as tall as a card with one row of strokes, so
  * little moves when the card comes. */
-export function PlainRow({ phrase: { id, meaning }, list }: PlainRowProps) {
+export function PlainRow({ phrase: { id, meaning }, list, isOpened = false }: PlainRowProps) {
   return (
     <li data-slot="plain-row" className="relative flex gap-1 pt-2.5 pb-1.5 pl-3 wrap-anywhere">
       <Link
         to="/phrases/$id"
         params={{ id }}
         search={listSearch(list)}
-        aria-label={`Open: ${meaning}`}
+        aria-label={`Open: ${openedName(meaning, isOpened)}`}
         className="touch-control flex min-w-0 flex-1 flex-col gap-1.5 text-ui-lead"
       >
-        {asTitle(meaning)}
+        <span>
+          <OpenedTitle meaning={meaning} isOpened={isOpened} />
+        </span>
         <span aria-hidden="true" style={{ height: phraseSizes.list.rowHeight }} />
       </Link>
       <span className="size-11 shrink-0" />
@@ -70,6 +73,8 @@ export function PlainRow({ phrase: { id, meaning }, list }: PlainRowProps) {
 
 export interface PlainRowProps {
   phrase: Pick<PhraseSummary, "id" | "meaning">;
+  /** Whether the row shows that the Learner has opened the phrase. */
+  isOpened?: boolean;
   /** The list that the row stands in, unless it is the Topic of the phrase. */
   list?: PhraseListName;
 }
@@ -86,6 +91,8 @@ export interface PhraseRowProps {
   motion: RideMotion | undefined;
   /** Whether the row shows the ring and the arrow. */
   active: boolean;
+  /** Whether the row shows that the Learner has opened the phrase. */
+  isOpened?: boolean;
   /** Hears that the row plays, or that its arrow opens the card: it is then the active one. */
   onPlay: (id: string) => void;
   /** The list that the row stands in, unless it is the Topic of the phrase. */
@@ -102,6 +109,7 @@ export const PhraseRow = memo(function PhraseRow({
   audio,
   motion,
   active,
+  isOpened = false,
   onPlay,
   list,
   opener,
@@ -129,7 +137,7 @@ export const PhraseRow = memo(function PhraseRow({
       )}
       <div className="phrase-row-line">
         <p aria-hidden="true" className="text-ui-lead">
-          {asTitle(card.meaning)}
+          <OpenedTitle meaning={card.meaning} isOpened={isOpened} />
         </p>
         <div id={soundId} aria-hidden="true">
           <ToneSyllables
@@ -150,7 +158,7 @@ export const PhraseRow = memo(function PhraseRow({
           arrow.onClick(event);
           onPlay(card.id);
         }}
-        aria-label={`Open: ${card.meaning}`}
+        aria-label={`Open: ${openedName(card.meaning, isOpened)}`}
         className={cn(
           "phrase-row-arrow",
           playable ? "phrase-row-arrow-beside-play" : "after:absolute after:inset-0",

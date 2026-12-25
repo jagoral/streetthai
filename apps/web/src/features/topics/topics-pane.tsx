@@ -25,9 +25,11 @@ import { savedLabel } from "../saved/saved-link.tsx";
 import { savedTitle } from "../saved/saved-words.ts";
 import { SetPicture } from "../words/set-picture.tsx";
 import { countSetsAndFree, wordsTitle } from "../words/set-words.ts";
-import { LineStrokes, type StrokeLook } from "./line-strokes.tsx";
 import { accessSections } from "./access-sections.ts";
+import { isBegun, progressIn, rowWords } from "./opened-phrases.ts";
+import type { Places } from "./places.ts";
 import { TopicPicture } from "./topic-picture.tsx";
+import { TopicRowLine } from "./topic-row-line.tsx";
 import { countWords, phrasesIn } from "./topic-words.ts";
 import { WayRow } from "./way-row.tsx";
 
@@ -37,6 +39,7 @@ export interface TopicsPaneProps {
   voice: Voice;
   /** The last access this device knew, or `undefined` when it knows nothing: then no Topic has a lock. */
   access: ListAccess | undefined;
+  places: Places;
   memory: StageMemory;
   /** How many phrases are saved. The row that opens Saved shows from the first one on. */
   savedCount?: number | undefined;
@@ -62,6 +65,7 @@ export function TopicsPane({
   openId,
   voice,
   access,
+  places,
   memory,
   savedCount = 0,
   sets,
@@ -198,11 +202,19 @@ export function TopicsPane({
                     className="mr-1 size-[44px] rounded-[12px]"
                   />
                 }
-                count={{ number: phrasesIn(topic), words: countWords(topic) }}
+                count={{
+                  number:
+                    !isPaid && isBegun(progressIn(topic, places)) ? undefined : phrasesIn(topic),
+                  words: isPaid ? countWords(topic) : rowWords(topic, progressIn(topic, places)),
+                }}
                 tune={
                   isPaid ? undefined : (
                     <span className="block pt-1">
-                      <LineStrokes strokes={topic.bestKnown.strokes[voice]} look={rowStrokes} />
+                      <TopicRowLine
+                        topic={topic}
+                        voice={voice}
+                        progress={progressIn(topic, places)}
+                      />
                     </span>
                   )
                 }
@@ -222,8 +234,6 @@ export function TopicsPane({
     </ListPane>
   );
 }
-
-const rowStrokes: StrokeLook = { length: 19, gap: 11, line: 5, high: 11 };
 
 /**
  * Keeps the list in its place when the row of Saved comes or goes. When the Learner comes back from Saved,

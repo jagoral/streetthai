@@ -1,6 +1,7 @@
 import { phraseGate } from "@streetthai/content";
 import { getRouteApi, useNavigate } from "@tanstack/react-router";
 import { useAccess } from "../../billing/access-store.ts";
+import { forgetListStart } from "../../lib/list-start.ts";
 import { listSearch } from "../saved/list-search.ts";
 import { openRowBeside } from "../saved/saved-rows.ts";
 import { useSetBehind, useSimpleBehind } from "../saved/use-list-name.ts";
@@ -95,6 +96,7 @@ export function PhrasePageOnPhone() {
           return;
         }
         stage.lastOpen.set(listName, card.id);
+        forgetListStart(listName);
         focusReturn.leftFrom(listName, card.id);
       }}
     />

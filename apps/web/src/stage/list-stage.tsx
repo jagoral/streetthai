@@ -168,6 +168,8 @@ export interface ListRowProps {
   /** Where the row goes. */
   link: LinkProps;
   title: string;
+  /** How the title looks once it carries a mark, and the words that a screen reader says for the mark. */
+  marked?: MarkedTitle | undefined;
   /** A quiet second line. */
   detail?: string | undefined;
   /** The picture before the title of a Topic. */
@@ -194,8 +196,15 @@ export interface ListRowProps {
   onOpen?: (event: MouseEvent<HTMLAnchorElement>) => void;
 }
 
+export interface MarkedTitle {
+  readonly title: ReactNode;
+  /** Left out when the row says it elsewhere. */
+  readonly words: string | undefined;
+}
+
 export interface RowCount {
-  readonly number: number;
+  /** Left out when the row says it elsewhere. */
+  readonly number: number | undefined;
   readonly words: string;
 }
 
@@ -206,6 +215,7 @@ export const listStageRowClassName = "stage-list-row";
 export function ListRow({
   link,
   title,
+  marked,
   detail,
   picture,
   tune,
@@ -227,7 +237,7 @@ export function ListRow({
       {...link}
       resetScroll={false}
       activeProps={{}}
-      aria-label={[title, count?.words, detail, ...state]
+      aria-label={[title, marked?.words, count?.words, detail, ...state]
         .filter((part) => part !== undefined)
         .join(", ")}
       aria-current={open ? "true" : undefined}
@@ -250,7 +260,13 @@ export function ListRow({
     >
       {picture}
       <span className="stage-list-row-words">
-        {oneLine ? <span className="truncate">{title}</span> : title}
+        {oneLine ? (
+          <span className="truncate">{title}</span>
+        ) : marked === undefined ? (
+          title
+        ) : (
+          <span>{marked.title}</span>
+        )}
         {tune}
         {detail !== undefined && (
           <span className="text-ui-sm text-muted-foreground grand:text-ui-md grand:leading-5">
@@ -258,7 +274,7 @@ export function ListRow({
           </span>
         )}
       </span>
-      {count !== undefined && <RowNumber>{count.number}</RowNumber>}
+      {count?.number !== undefined && <RowNumber>{count.number}</RowNumber>}
       <span className={cn("stage-list-row-end", isTopic && "justify-center")}>
         {locked ? (
           <LockIcon className="size-4 text-muted-foreground" />

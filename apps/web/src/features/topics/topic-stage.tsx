@@ -24,6 +24,7 @@ import { useStageWindow } from "../../stage/stage-window.ts";
 import { conversationTopic } from "@streetthai/content";
 import { ConversationRow } from "../conversation/conversation-row.tsx";
 import { BuildUpRow } from "../build-up/build-up-row.tsx";
+import { OpenedTitle, openedName } from "../phrases/opened-title.tsx";
 import { lockedLabel, type RowCard } from "../phrases/phrase-row.tsx";
 import { VoiceSwitch } from "../phrases/voice-switch.tsx";
 import { PricesLine } from "../price-drill/prices-row.tsx";
@@ -33,8 +34,11 @@ import { BestLine, useBestLine, type BestLineSource } from "./best-line.tsx";
 import { CultureNotes } from "./culture-notes.tsx";
 import { FinishedNote } from "./finished-note.tsx";
 import type { StrokeLook } from "./line-strokes.tsx";
+import { openedIds, progressIn } from "./opened-phrases.ts";
 import type { Places } from "./places.ts";
 import { topicAct } from "./topic-act.ts";
+import { NotOpenedLine } from "./not-opened-line.tsx";
+import { TopicActWords } from "./topic-act-words.tsx";
 import { TopicPicture } from "./topic-picture.tsx";
 import { TopicSize } from "./topic-size.tsx";
 import { buildUpKey, phrasesOf, seePass } from "./topic-words.ts";
@@ -96,6 +100,7 @@ export function TopicStage({
       : open !== undefined
         ? ({ to: "/phrases/$id", params: { id: open.phrase.id } } as const)
         : undefined;
+  const opened = openedIds(places);
   const passOpener = openerIn(phrasesOf(topic.id), "pass");
   useStageKeys({
     " ": gate === "open" ? best?.playback.toggle : undefined,
@@ -128,12 +133,15 @@ export function TopicStage({
         to="/phrases/$id"
         params={{ id }}
         data-practice=""
+        aria-label={opened.has(id) ? openedName(meaning, true) : undefined}
         onClick={(event) => {
           if (isPlainClick(event)) memory.playNext(id);
         }}
         className={cn(rowClassName, linkClassName)}
       >
-        {asTitle(meaning)}
+        <span>
+          <OpenedTitle meaning={meaning} isOpened={opened.has(id)} />
+        </span>
       </Link>
     );
   };
@@ -160,9 +168,9 @@ export function TopicStage({
                 })}
                 aria-label={open?.name}
                 aria-keyshortcuts="Enter"
-                className="flex h-16 items-center rounded-full bg-primary px-10 text-ui-lead-lg font-medium text-primary-foreground transition-[scale] duration-120 ease-settle active:scale-98 motion-reduce:active:scale-100"
+                className="flex min-h-16 items-center rounded-full bg-primary px-10 text-ui-lead-lg font-medium text-primary-foreground transition-[scale] duration-120 ease-settle active:scale-98 motion-reduce:active:scale-100"
               >
-                {open?.text ?? seePass}
+                {open === undefined ? seePass : <TopicActWords act={open} />}
               </Link>
               <KeyHint>Enter</KeyHint>
             </>
@@ -176,12 +184,13 @@ export function TopicStage({
           <TopicPicture topic={topic.id} drawing="large" className="size-[160px] rounded-[32px]" />
           <div className="min-w-[min(100%,15rem)] flex-1">
             <p className="flex flex-wrap items-center gap-x-3.5 text-ui-sm text-muted-foreground grand:text-ui-md">
-              <TopicSize topic={topic} gate={gate} isFinished={open?.isFinished === true} />
+              <TopicSize topic={topic} gate={gate} progress={progressIn(topic, places)} />
             </p>
             <h2 className="pt-1 text-ui-xl font-medium text-balance grand:text-ui-xl-wide">
               {topic.title}
             </h2>
             <p className="pt-2.5 text-ui-lead text-pretty grand:text-ui-lead-lg">{topic.story}</p>
+            <NotOpenedLine notOpened={open?.notOpened ?? []} onOpen={(id) => memory.playNext(id)} />
             {open?.isAllFinished === true && (
               <FinishedNote
                 topics={topics}
