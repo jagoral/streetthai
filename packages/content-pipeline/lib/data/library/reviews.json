@@ -1223,48 +1223,6 @@
       "date": "2026-12-25"
     }
   ],
-  "build-can-i-pay": [
-    {
-      "textHash": "c096cc96d9650d978651f7ed1b163dbd58461563eeaeddc0d1475ae4d8dbb6b6",
-      "backTranslation": {
-        "line": "Can I pay? (No polite ending, and it does not say how or what for; it could also be heard as \"Can you pay?\")",
-        "replies": []
-      },
-      "scores": {
-        "meaning": 2,
-        "naturalness": 2,
-        "wordOrder": 2,
-        "register": 2,
-        "brevity": 2,
-        "replies": 2,
-        "consistency": 2
-      },
-      "problems": [],
-      "better": null,
-      "date": "2026-12-24"
-    },
-    {
-      "textHash": "348a3faf2007798eaaffb31f519d2e91bbeb4fcbd1f3586aa2a214b54c5305b5",
-      "backTranslation": {
-        "line": "Can I pay? / Can you pay? (Bare and without a polite word; it does not say who pays or how, so it could also mean \"Can you afford it?\")",
-        "replies": []
-      },
-      "scores": {
-        "meaning": 2,
-        "naturalness": 1,
-        "wordOrder": 2,
-        "register": 2,
-        "brevity": 2,
-        "replies": 2,
-        "consistency": 2
-      },
-      "problems": [
-        "Said on its own, the line does not show who pays or how, and it can be heard as asking whether someone can afford it. It works only as a step towards a longer sentence."
-      ],
-      "better": null,
-      "date": "2026-12-25"
-    }
-  ],
   "build-can-speak-thai": [
     {
       "textHash": "ca327b3a50a1a03b5248c97250357b9a3a945a9a94f662a0ad2211edb89a0fc9",
@@ -4886,46 +4844,6 @@
       "backTranslation": {
         "line": "How much is it per day?",
         "replies": ["Two hundred and fifty baht.", "Renting by the week is cheaper."]
-      },
-      "scores": {
-        "meaning": 2,
-        "naturalness": 2,
-        "wordOrder": 2,
-        "register": 2,
-        "brevity": 2,
-        "replies": 2,
-        "consistency": 2
-      },
-      "problems": [],
-      "better": null,
-      "date": "2026-12-24"
-    }
-  ],
-  "how-much-to-station": [
-    {
-      "textHash": "cb1f4b493306c67ce67bc4ac1f983ea1040a17f05b3090f59f9a8781edfc66f7",
-      "backTranslation": {
-        "line": "How much to go to the train station?",
-        "replies": ["A hundred baht.", "How many people are going?"]
-      },
-      "scores": {
-        "meaning": 2,
-        "naturalness": 2,
-        "wordOrder": 2,
-        "register": 2,
-        "brevity": 2,
-        "replies": 2,
-        "consistency": 2
-      },
-      "problems": [],
-      "better": null,
-      "date": "2026-12-24"
-    },
-    {
-      "textHash": "397fa1ed8ec9ee127c9ce88a2c928963b152894b653c2729e28812938e6b1f39",
-      "backTranslation": {
-        "line": "How much is it to the train station?",
-        "replies": ["A hundred baht.", "How many people are going?"]
       },
       "scores": {
         "meaning": 2,
@@ -9466,6 +9384,30 @@
       },
       "problems": [
         "Reply 2 is a guess about the learner's life, but it ends as a flat statement. A local would more likely add a small particle that marks a guess before the polite particle. The learner's own line is fine."
+      ],
+      "better": null,
+      "date": "2026-12-25"
+    },
+    {
+      "textHash": "8c37f7499194dddbb344099ccb780c821fef0c3459b272e04aca4ef7c083c0a1",
+      "backTranslation": {
+        "line": "I'm retired. (said by a man, politely; literally \"[I've] retired already\")",
+        "replies": [
+          "You don't look old enough to be retired at all.",
+          "Then you must have lots of free time, right?"
+        ]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 1
+      },
+      "problems": [
+        "The Word Meaning \"now\" for the second word is loose: the word marks a completed change and is usually glossed \"already\". A learner could take it for the time word \"now\"."
       ],
       "better": null,
       "date": "2026-12-25"

@@ -20,7 +20,7 @@ export function safetyDoubts(
 ): readonly string[] {
   const read = englishOf(card);
   const said = cardLines(card).map(({ line }) => line.thai);
-  if (allergyWords.test(read) || said.some((thai) => thai.includes(allergyWord))) {
+  if (isAboutAllergy(card)) {
     return ["It is about an allergy. AI never writes or approves such a line."];
   }
   const namesDanger = said.some((thai) => safetyThai.some((word) => thai.includes(word)));
@@ -31,6 +31,14 @@ export function safetyDoubts(
     : [
         "It is about health, medicine or danger, and nobody checked its facts against an official source.",
       ];
+}
+
+/** Whether a card is about an allergy. AI never approves one, and no second reader gets one. */
+export function isAboutAllergy(card: LibraryCard): boolean {
+  return (
+    allergyWords.test(englishOf(card)) ||
+    cardLines(card).some(({ line }) => line.thai.includes(allergyWord))
+  );
 }
 
 function englishOf(card: LibraryCard): string {
