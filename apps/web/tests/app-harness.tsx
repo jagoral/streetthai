@@ -140,7 +140,6 @@ export async function mountApp(path: string, setup: AppSetup = {}): Promise<Moun
   const clickSounds = new FakeClickSounds();
   const access = createAccessStore({ connection, billingApi: server.api, clock });
   const context: RouterContext = {
-    designTokensCss: "",
     db: connection,
     registerServiceWorker: () => {},
     content,

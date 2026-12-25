@@ -9,38 +9,45 @@ const publicDir = join(import.meta.dirname, "../.output/public");
 const pictureDir = join(import.meta.dirname, "../src/features/topics/pictures");
 
 /**
- * What one install may download, in bytes. Each phrase may add its part of a pack, and a free one its two
- * pages too, because the phone does not store the pages of a Pass phrase. Each Topic may add its page, and everything else is fixed, so the ceiling does not move when the library grows. The
- * numbers are up to 5% over the build of 24 December 2026 with all 223 phrases and 14 Topics of the
- * library map, which may take 38 MB, or 7 MB compressed. A new kind of page gets an allowance of its
- * own, as a Build-up has for its two pages and its row in the lists of its Topic; `fixed` stays. The
- * Sound Spelling intro has one for its page, its code and the link under the Tip of every phrase. Each
- * picture of a Topic has one too, because Topics get their pictures one batch at a time, and no picture
- * may be larger than it.
+ * What one install may download, in bytes. Each phrase may add its part of a pack and its row in the page
+ * of its Topic, and a free one its two pages too, because the phone does not store the pages of a Pass
+ * phrase. Each Topic may add its page without the rows, and everything else is fixed, so the ceiling does
+ * not move when the library grows. The numbers are up to 7% over the builds of 25 December 2026 with 49,
+ * 265 and 624 phrases, which take 7.7, 14.3 and 17.1 MB, or 1.9, 3.1 and 3.5 MB compressed. A new kind of
+ * page gets an allowance of its own, as a Build-up has for its two pages and its row in the lists of its
+ * Topic; `fixed` stays. The Sound Spelling intro has one for its page and its code. Each picture of a
+ * Topic has one too, because Topics get their pictures one batch at a time, and no picture may be larger
+ * than it.
  */
 const ceiling = {
   raw: {
-    fixed: 6_800_000,
-    phrase: { free: 185_000, pass: 4_500 },
-    topic: { free: 216_000, pass: 75_000 },
-    buildUp: { free: 278_000, pass: 6_000 },
-    soundIntro: 490_000,
+    fixed: 5_710_000,
+    phrase: { free: 122_000, pass: 4_700 },
+    topic: { free: 62_000, pass: 57_000 },
+    buildUp: { free: 168_000, pass: 6_000 },
+    soundIntro: 170_000,
     picture: 12_500,
   },
   compressed: {
-    fixed: 1_600_000,
-    phrase: { free: 28_000, pass: 700 },
-    topic: { free: 21_200, pass: 11_000 },
-    buildUp: { free: 44_000, pass: 900 },
-    soundIntro: 92_000,
+    fixed: 1_500_000,
+    phrase: { free: 24_200, pass: 700 },
+    topic: { free: 11_000, pass: 9_000 },
+    buildUp: { free: 31_000, pass: 900 },
+    soundIntro: 19_000,
     picture: 2_600,
   },
 } as const;
 
 /** The largest page of a phrase, in bytes. The page of a free phrase also holds its phone layout. */
 const largestPage: Readonly<Record<PhraseAccess, number>> = {
-  free: 102_000.0,
-  pass: 60_100.0,
+  free: 66_000,
+  pass: 34_500,
+};
+
+/** The largest page of a Topic, in bytes. A free one has room for 40 phrases. */
+const largestTopicPage: Readonly<Record<PhraseAccess, number>> = {
+  free: 205_000,
+  pass: 62_000,
 };
 
 /** An id in an address, or in the data that the page hands to the app. */
@@ -83,7 +90,7 @@ test("the page of a paid Topic has its text and no Sound Spelling, and no Topic 
     return [
       ...(html.includes(asInHtml(title)) ? [] : [`${id}: no title "${title}"`]),
       ...(tells ? [`${id}: tells the Sound Spelling or a clip`] : []),
-      ...(size <= ceiling.raw.topic[access] ? [] : [`${id}: ${size} bytes`]),
+      ...(size <= largestTopicPage[access] ? [] : [`${id}: ${size} bytes`]),
     ];
   });
   expect(problems).toEqual([]);
@@ -102,7 +109,7 @@ test("the page of a free Topic stays under its ceiling with 40 phrases", () => {
       console.log(
         `The page of ${id} takes ${Math.round(each)} bytes a phrase, ${Math.round(withForty)} with 40 phrases.`,
       );
-      return withForty <= ceiling.raw.topic.free ? [] : [`${id}: ${Math.round(withForty)} bytes`];
+      return withForty <= largestTopicPage.free ? [] : [`${id}: ${Math.round(withForty)} bytes`];
     });
   expect(tooSmall).toEqual([]);
 });
@@ -112,6 +119,19 @@ test("no phrase page is larger than its ceiling, however many phrases there are"
     .filter(({ access, html }) => Buffer.byteLength(html) > largestPage[access])
     .map(({ route, html }) => `${route}: ${Buffer.byteLength(html)}`);
   expect(tooLarge).toEqual([]);
+});
+
+test("the design tokens stand once, in the stylesheet, and in no page", () => {
+  const declaration = "--st-color-background:";
+  const files = readdirSync(publicDir, { recursive: true, encoding: "utf8" });
+  const having = (extension: string) =>
+    files.filter(
+      (file) =>
+        file.endsWith(extension) &&
+        readFileSync(join(publicDir, file), "utf8").includes(declaration),
+    );
+  expect(having(".css")).toHaveLength(1);
+  expect(having(".html")).toEqual([]);
 });
 
 test("every picture of a Topic is stored on the phone, and none is larger than its ceiling", () => {

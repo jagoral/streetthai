@@ -55,7 +55,6 @@ function contextWith(phrase: PhraseCard): RouterContext {
   const clock = createSystemClock();
   const billingApi = createHttpBillingApiClient({ fetch: offline, session: createSessionStore() });
   return {
-    designTokensCss: "",
     db,
     registerServiceWorker: () => {},
     content: createContentCatalog("internal", libraryFrom([packWith(phrase)])),

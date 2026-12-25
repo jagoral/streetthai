@@ -10,6 +10,7 @@ import { VitePWA, type VitePWAOptions, type VitePluginPWAAPI } from "vite-plugin
 import { APP_TAGLINE } from "./src/app-tagline.ts";
 import { loadBuildContent } from "./src/build-content.ts";
 import { BUILD_MODE } from "./src/build-mode.ts";
+import { tokensInStylesheet } from "./src/tokens-in-stylesheet.ts";
 
 const catalog = await loadBuildContent(BUILD_MODE);
 const { phrases, topics } = catalog;
@@ -198,6 +199,7 @@ export default defineConfig({
   define: buildModeDefine,
   resolve: { tsconfigPaths: true },
   plugins: [
+    tokensInStylesheet(),
     tailwindcss(),
     tanstackStart(tanstackStartOptions),
     nitro(nitroOptions),

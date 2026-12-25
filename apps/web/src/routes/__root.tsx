@@ -39,7 +39,6 @@ import type { StageMemory } from "../stage/stage-memory.ts";
 import stylesHref from "../styles.css?url";
 
 export interface RouterContext {
-  designTokensCss: string;
   db: DbConnection;
   registerServiceWorker: () => void;
   content: ContentCatalog;
@@ -62,7 +61,7 @@ export interface RouterContext {
 }
 
 export const Route = createRootRouteWithContext<RouterContext>()({
-  head: ({ match }) => ({
+  head: () => ({
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1, viewport-fit=cover" },
@@ -85,7 +84,6 @@ export const Route = createRootRouteWithContext<RouterContext>()({
       { rel: "icon", type: "image/png", sizes: "32x32", href: "/favicon-32x32.png" },
       { rel: "apple-touch-icon", href: "/apple-touch-icon.png" },
     ],
-    styles: [{ children: match.context.designTokensCss }],
   }),
   shellComponent: RootDocument,
   component: RootComponent,

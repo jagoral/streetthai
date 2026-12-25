@@ -1,6 +1,5 @@
 import { createContentCatalog } from "@streetthai/content";
 import { committedLibrary } from "@streetthai/content/committed";
-import { designTokensCss } from "@streetthai/ui";
 import { createRouter } from "@tanstack/react-router";
 import { createClientOnlyFn } from "@tanstack/react-start";
 import { createHtmlAudioPlayer } from "./audio/audio-player.ts";
@@ -51,7 +50,6 @@ export function getRouter() {
   if (typeof window !== "undefined") unlockOnFirstTap(parts, window);
   const access = createAccessStore({ connection: db, billingApi, clock });
   const context: RouterContext = {
-    designTokensCss,
     db,
     registerServiceWorker,
     content: createContentCatalog(BUILD_MODE, committedLibrary),
