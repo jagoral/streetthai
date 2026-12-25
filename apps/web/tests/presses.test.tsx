@@ -226,8 +226,6 @@ const screens: readonly Screen[] = [
       <HomeStage
         {...homeSource(topicCatalog)}
         first={undefined}
-        dish={dish}
-        price={prices[0]}
         {...{ audio, slower, voice, onVoiceChange, motion }}
       />
     ),

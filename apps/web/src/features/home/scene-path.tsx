@@ -2,7 +2,7 @@ import type { SceneSummary, Voice } from "@streetthai/content";
 import { toneStrokePath, toneStrokePoint, type Tone } from "@streetthai/ui";
 import { Fragment, useLayoutEffect, useRef } from "react";
 import { prefersReducedMotion } from "../../lib/reduced-motion.ts";
-import { toneStroke } from "../../stage/tune-strokes.tsx";
+import { toneStroke } from "../../stage/tone-stroke.ts";
 
 export interface ScenePathProps {
   scene: SceneSummary;
