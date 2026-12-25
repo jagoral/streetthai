@@ -1,0 +1,463 @@
+{
+  "id": "people",
+  "automatedChecksPassed": true,
+  "spotCheck": null,
+  "isWhole": true,
+  "wordSet": {
+    "title": "People",
+    "note": "You will often hear fà-ràng for a Westerner. It is casual, and usually not meant to be rude.",
+    "endsOn": "came-alone"
+  },
+  "phrases": [],
+  "prices": [],
+  "dishes": [],
+  "words": [
+    {
+      "id": "word-friend",
+      "status": "generated",
+      "meaning": "friend",
+      "lines": {
+        "male": {
+          "thai": "เพื่อน",
+          "syllables": [
+            {
+              "soundSpelling": "pʉ̂an",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["friend"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/people/word-friend-male-cff086a39ea1.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.16],
+              "ends": [0.72],
+              "length": 0.91
+            }
+          }
+        },
+        "female": {
+          "thai": "เพื่อน",
+          "syllables": [
+            {
+              "soundSpelling": "pʉ̂an",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["friend"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/people/word-friend-female-1da3beecb670.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.08],
+              "ends": [0.66],
+              "length": 0.81
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "word-man",
+      "status": "generated",
+      "meaning": "man",
+      "lines": {
+        "male": {
+          "thai": "ผู้ชาย",
+          "syllables": [
+            {
+              "soundSpelling": "pûu",
+              "tone": "falling",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "chaai",
+              "tone": "mid",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["man"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/people/word-man-male-ce23b3398268.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.18, 0.38],
+              "ends": [0.38, 0.78],
+              "length": 0.99
+            }
+          }
+        },
+        "female": {
+          "thai": "ผู้ชาย",
+          "syllables": [
+            {
+              "soundSpelling": "pûu",
+              "tone": "falling",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "chaai",
+              "tone": "mid",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["man"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/people/word-man-female-9a442a2a8b06.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.12, 0.32],
+              "ends": [0.32, 0.82],
+              "length": 1.02
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "word-woman",
+      "status": "generated",
+      "meaning": "woman",
+      "lines": {
+        "male": {
+          "thai": "ผู้หญิง",
+          "syllables": [
+            {
+              "soundSpelling": "pûu",
+              "tone": "falling",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "yǐng",
+              "tone": "rising",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["woman"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/people/word-woman-male-a78efc42a867.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.18, 0.38],
+              "ends": [0.36, 0.74],
+              "length": 0.99
+            }
+          }
+        },
+        "female": {
+          "thai": "ผู้หญิง",
+          "syllables": [
+            {
+              "soundSpelling": "pûu",
+              "tone": "falling",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "yǐng",
+              "tone": "rising",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["woman"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/people/word-woman-female-df3ba161bd7f.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.14, 0.34],
+              "ends": [0.34, 0.7],
+              "length": 0.91
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "word-child-young-person",
+      "status": "generated",
+      "meaning": "child",
+      "lines": {
+        "male": {
+          "thai": "เด็ก",
+          "syllables": [
+            {
+              "soundSpelling": "dèk",
+              "tone": "low",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["kid"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/people/word-child-young-person-male-338212407a12.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.16],
+              "ends": [0.52],
+              "length": 0.71
+            }
+          }
+        },
+        "female": {
+          "thai": "เด็ก",
+          "syllables": [
+            {
+              "soundSpelling": "dèk",
+              "tone": "low",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["kid"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/people/word-child-young-person-female-ff0e235e04fd.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.14],
+              "ends": [0.58],
+              "length": 0.78
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "word-foreigner",
+      "status": "generated",
+      "meaning": "foreigner",
+      "lines": {
+        "male": {
+          "thai": "คนต่างชาติ",
+          "syllables": [
+            {
+              "soundSpelling": "kon",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "dtàang",
+              "tone": "low",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "châat",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["person", "foreign"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/people/word-foreigner-male-1c6d7ad10d9a.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.18, 0.48, 0.78],
+              "ends": [0.48, 0.78, 1.12],
+              "length": 1.33
+            }
+          }
+        },
+        "female": {
+          "thai": "คนต่างชาติ",
+          "syllables": [
+            {
+              "soundSpelling": "kon",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "dtàang",
+              "tone": "low",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "châat",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["person", "foreign"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/people/word-foreigner-female-d2f979e95d8b.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.14, 0.44, 0.8],
+              "ends": [0.42, 0.78, 1.22],
+              "length": 1.28
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "word-neighbour",
+      "status": "generated",
+      "meaning": "neighbour",
+      "lines": {
+        "male": {
+          "thai": "เพื่อนบ้าน",
+          "syllables": [
+            {
+              "soundSpelling": "pʉ̂an",
+              "tone": "falling",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "bâan",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["neighbour"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/people/word-neighbour-male-faf68f845bd4.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.16, 0.58],
+              "ends": [0.58, 1],
+              "length": 1.18
+            }
+          }
+        },
+        "female": {
+          "thai": "เพื่อนบ้าน",
+          "syllables": [
+            {
+              "soundSpelling": "pʉ̂an",
+              "tone": "falling",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "bâan",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["neighbour"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/people/word-neighbour-female-87a3c0565657.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.1, 0.54],
+              "ends": [0.54, 1],
+              "length": 1.15
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "word-boss",
+      "status": "generated",
+      "meaning": "boss",
+      "lines": {
+        "male": {
+          "thai": "หัวหน้า",
+          "syllables": [
+            {
+              "soundSpelling": "hǔa",
+              "tone": "rising",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "nâa",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["boss"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/people/word-boss-male-caa9e7854f68.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.18, 0.34],
+              "ends": [0.34, 0.82],
+              "length": 1.1
+            }
+          }
+        },
+        "female": {
+          "thai": "หัวหน้า",
+          "syllables": [
+            {
+              "soundSpelling": "hǔa",
+              "tone": "rising",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "nâa",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["boss"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/people/word-boss-female-9d647bdaedc7.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.16, 0.36],
+              "ends": [0.36, 0.96],
+              "length": 1.2
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "word-everyone",
+      "status": "generated",
+      "meaning": "everyone",
+      "lines": {
+        "male": {
+          "thai": "ทุกคน",
+          "syllables": [
+            {
+              "soundSpelling": "túk",
+              "tone": "high",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "kon",
+              "tone": "mid",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["everyone"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/people/word-everyone-male-ffd7f856df1a.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.18, 0.48],
+              "ends": [0.48, 0.82],
+              "length": 0.99
+            }
+          }
+        },
+        "female": {
+          "thai": "ทุกคน",
+          "syllables": [
+            {
+              "soundSpelling": "túk",
+              "tone": "high",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "kon",
+              "tone": "mid",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["everyone"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/people/word-everyone-female-3f5919d46605.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.12, 0.44],
+              "ends": [0.42, 0.86],
+              "length": 0.99
+            }
+          }
+        }
+      }
+    }
+  ],
+  "buildUps": []
+}

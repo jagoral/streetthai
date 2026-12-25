@@ -331,6 +331,20 @@ const committedPackEntries: readonly PackEntry[] = [
     },
   },
   {
+    id: "free-time-activities",
+    async load() {
+      const module = await import("../../../src/content/packs/free-time-activities.json");
+      return module.default;
+    },
+  },
+  {
+    id: "people",
+    async load() {
+      const module = await import("../../../src/content/packs/people.json");
+      return module.default;
+    },
+  },
+  {
     id: "weather-and-nature",
     async load() {
       const module = await import("../../../src/content/packs/weather-and-nature.json");

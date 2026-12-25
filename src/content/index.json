@@ -8152,6 +8152,158 @@
     "buildUps": []
   },
   {
+    "id": "free-time-activities",
+    "automatedChecksPassed": true,
+    "spotCheck": null,
+    "isWhole": true,
+    "wordSet": {
+      "title": "Free-time activities",
+      "endsOn": "like-cooking",
+      "saidWordId": "word-cooking",
+      "hasPreviewAudio": true,
+      "specialLetters": ["ʉ", "ɔ"]
+    },
+    "phrases": [],
+    "words": [
+      {
+        "id": "word-cooking",
+        "status": "generated",
+        "meaning": "cook",
+        "isVoiced": true
+      },
+      {
+        "id": "word-reading",
+        "status": "generated",
+        "meaning": "read",
+        "isVoiced": true
+      },
+      {
+        "id": "word-swim",
+        "status": "generated",
+        "meaning": "swim",
+        "isVoiced": true
+      },
+      {
+        "id": "word-run",
+        "status": "generated",
+        "meaning": "run",
+        "isVoiced": true
+      },
+      {
+        "id": "word-football",
+        "status": "generated",
+        "meaning": "play football",
+        "isVoiced": true
+      },
+      {
+        "id": "word-watching-films",
+        "status": "generated",
+        "meaning": "watch a film",
+        "isVoiced": true
+      },
+      {
+        "id": "word-listening-to-music",
+        "status": "generated",
+        "meaning": "listen to music",
+        "isVoiced": true
+      },
+      {
+        "id": "word-taking-photos",
+        "status": "generated",
+        "meaning": "take photos",
+        "isVoiced": true
+      },
+      {
+        "id": "word-travel",
+        "status": "generated",
+        "meaning": "go out, go on a trip",
+        "isVoiced": true
+      },
+      {
+        "id": "word-sing",
+        "status": "generated",
+        "meaning": "sing",
+        "isVoiced": true
+      },
+      {
+        "id": "word-yoga",
+        "status": "generated",
+        "meaning": "do yoga",
+        "isVoiced": true
+      }
+    ],
+    "prices": [],
+    "dishes": [],
+    "buildUps": []
+  },
+  {
+    "id": "people",
+    "automatedChecksPassed": true,
+    "spotCheck": null,
+    "isWhole": true,
+    "wordSet": {
+      "title": "People",
+      "note": "You will often hear fà-ràng for a Westerner. It is casual, and usually not meant to be rude.",
+      "endsOn": "came-alone",
+      "hasPreviewAudio": true,
+      "specialLetters": ["ʉ"]
+    },
+    "phrases": [],
+    "words": [
+      {
+        "id": "word-friend",
+        "status": "generated",
+        "meaning": "friend",
+        "isVoiced": true
+      },
+      {
+        "id": "word-man",
+        "status": "generated",
+        "meaning": "man",
+        "isVoiced": true
+      },
+      {
+        "id": "word-woman",
+        "status": "generated",
+        "meaning": "woman",
+        "isVoiced": true
+      },
+      {
+        "id": "word-child-young-person",
+        "status": "generated",
+        "meaning": "child",
+        "isVoiced": true
+      },
+      {
+        "id": "word-foreigner",
+        "status": "generated",
+        "meaning": "foreigner",
+        "isVoiced": true
+      },
+      {
+        "id": "word-neighbour",
+        "status": "generated",
+        "meaning": "neighbour",
+        "isVoiced": true
+      },
+      {
+        "id": "word-boss",
+        "status": "generated",
+        "meaning": "boss",
+        "isVoiced": true
+      },
+      {
+        "id": "word-everyone",
+        "status": "generated",
+        "meaning": "everyone",
+        "isVoiced": true
+      }
+    ],
+    "prices": [],
+    "dishes": [],
+    "buildUps": []
+  },
+  {
     "id": "weather-and-nature",
     "automatedChecksPassed": true,
     "spotCheck": null,
