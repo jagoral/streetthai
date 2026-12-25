@@ -3251,6 +3251,309 @@
     "buildUps": []
   },
   {
+    "id": "plans",
+    "automatedChecksPassed": true,
+    "spotCheck": null,
+    "isWhole": false,
+    "topic": {
+      "title": "Plans with friends",
+      "access": "pass",
+      "story": "Nat texts: dinner tonight? You agree on a place and still arrive late. Nat's friends are there too. After two plates and one beer you are all planning a trip to the sea.",
+      "cultureNotes": [],
+      "scenes": [
+        {
+          "id": "nat-texts",
+          "title": "Nat texts",
+          "phrases": [
+            "what-are-you-doing",
+            "free-tonight",
+            "lets-go-eat",
+            "cant-go-today",
+            "where-shall-we-meet",
+            "what-time",
+            "see-you-at-seven"
+          ]
+        },
+        {
+          "id": "at-dinner",
+          "title": "At dinner",
+          "phrases": [
+            "on-my-way",
+            "where-are-you-now",
+            "in-front-of-7-eleven",
+            "sorry-im-late",
+            "cheers",
+            "what-did-you-do-yesterday"
+          ]
+        },
+        {
+          "id": "the-next-plan",
+          "title": "The next plan",
+          "phrases": ["want-to-go-to-the-sea", "want-to-come-along", "add-on-line", "that-was-fun"]
+        }
+      ],
+      "bestKnown": "lets-go-eat",
+      "strokes": {
+        "male": [
+          {
+            "tone": "mid",
+            "joinsNext": false
+          },
+          {
+            "tone": "mid",
+            "joinsNext": false
+          },
+          {
+            "tone": "falling",
+            "joinsNext": false
+          },
+          {
+            "tone": "mid",
+            "joinsNext": false
+          },
+          {
+            "tone": "high",
+            "joinsNext": false
+          }
+        ],
+        "female": [
+          {
+            "tone": "mid",
+            "joinsNext": false
+          },
+          {
+            "tone": "mid",
+            "joinsNext": false
+          },
+          {
+            "tone": "falling",
+            "joinsNext": false
+          },
+          {
+            "tone": "mid",
+            "joinsNext": false
+          },
+          {
+            "tone": "falling",
+            "joinsNext": false
+          }
+        ]
+      },
+      "hasPreviewAudio": true
+    },
+    "phrases": [
+      {
+        "id": "what-are-you-doing",
+        "status": "generated",
+        "meaning": "What are you doing?",
+        "tones": {
+          "male": "mid",
+          "female": "mid"
+        },
+        "replies": 2
+      },
+      {
+        "id": "free-tonight",
+        "status": "generated",
+        "meaning": "Are you free tonight?",
+        "tones": {
+          "male": "mid",
+          "female": "mid"
+        },
+        "replies": 2
+      },
+      {
+        "id": "lets-go-eat",
+        "status": "generated",
+        "meaning": "Let's go eat!",
+        "tones": {
+          "male": "mid",
+          "female": "mid"
+        },
+        "replies": 2
+      },
+      {
+        "id": "cant-go-today",
+        "status": "generated",
+        "meaning": "I can't go today.",
+        "tones": {
+          "male": "mid",
+          "female": "mid"
+        },
+        "replies": 2
+      },
+      {
+        "id": "where-shall-we-meet",
+        "status": "generated",
+        "meaning": "Where shall we meet?",
+        "tones": {
+          "male": "mid",
+          "female": "mid"
+        },
+        "replies": 2
+      },
+      {
+        "id": "what-time",
+        "status": "generated",
+        "meaning": "What time?",
+        "tones": {
+          "male": "low",
+          "female": "low"
+        },
+        "replies": 2
+      },
+      {
+        "id": "see-you-at-seven",
+        "status": "generated",
+        "meaning": "See you at seven in the evening.",
+        "tones": {
+          "male": "mid",
+          "female": "mid"
+        },
+        "replies": 2
+      },
+      {
+        "id": "on-my-way",
+        "status": "generated",
+        "meaning": "I'm on my way.",
+        "tones": {
+          "male": "mid",
+          "female": "mid"
+        },
+        "replies": 2
+      },
+      {
+        "id": "where-are-you-now",
+        "status": "generated",
+        "meaning": "Where are you now?",
+        "tones": {
+          "male": "mid",
+          "female": "mid"
+        },
+        "replies": 2
+      },
+      {
+        "id": "in-front-of-7-eleven",
+        "status": "generated",
+        "meaning": "I'm in front of the 7-Eleven.",
+        "tones": {
+          "male": "low",
+          "female": "low"
+        },
+        "replies": 2
+      },
+      {
+        "id": "sorry-im-late",
+        "status": "generated",
+        "meaning": "Sorry I'm late.",
+        "tones": {
+          "male": "rising",
+          "female": "rising"
+        },
+        "replies": 2
+      },
+      {
+        "id": "cheers",
+        "status": "generated",
+        "meaning": "Cheers!",
+        "tones": {
+          "male": "mid",
+          "female": "mid"
+        },
+        "replies": 0,
+        "cue": "Nat lifts a glass."
+      },
+      {
+        "id": "what-did-you-do-yesterday",
+        "status": "generated",
+        "meaning": "What did you do yesterday?",
+        "tones": {
+          "male": "falling",
+          "female": "falling"
+        },
+        "replies": 2
+      },
+      {
+        "id": "want-to-go-to-the-sea",
+        "status": "generated",
+        "meaning": "I want to go to the sea.",
+        "tones": {
+          "male": "low",
+          "female": "low"
+        },
+        "replies": 2
+      },
+      {
+        "id": "want-to-come-along",
+        "status": "generated",
+        "meaning": "Want to come along?",
+        "tones": {
+          "male": "mid",
+          "female": "mid"
+        },
+        "replies": 2
+      },
+      {
+        "id": "add-on-line",
+        "status": "generated",
+        "meaning": "Can I have your LINE?",
+        "tones": {
+          "male": "rising",
+          "female": "rising"
+        },
+        "replies": 2
+      },
+      {
+        "id": "that-was-fun",
+        "status": "generated",
+        "meaning": "That was so much fun!",
+        "tones": {
+          "male": "low",
+          "female": "low"
+        },
+        "replies": 0,
+        "cue": "The evening ends and you say goodbye."
+      }
+    ],
+    "words": [
+      {
+        "id": "build-do",
+        "status": "generated",
+        "meaning": "do",
+        "isVoiced": true
+      },
+      {
+        "id": "build-do-what",
+        "status": "generated",
+        "meaning": "do what?",
+        "isVoiced": true
+      }
+    ],
+    "prices": [],
+    "dishes": [],
+    "buildUps": [
+      {
+        "id": "build-up-do",
+        "steps": [
+          {
+            "word": "build-do"
+          },
+          {
+            "word": "build-do-what"
+          },
+          {
+            "phrase": "what-are-you-doing"
+          }
+        ],
+        "meaning": "do",
+        "tones": {
+          "male": ["mid", "low", "low"],
+          "female": ["mid", "low", "low"]
+        }
+      }
+    ]
+  },
+  {
     "id": "health",
     "automatedChecksPassed": true,
     "spotCheck": null,
