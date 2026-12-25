@@ -58,9 +58,10 @@ test("every workspace extends the shared config without redefining the strict op
 
 test("every workspace exposes the typecheck, lint and fmt:check tasks that bun run check runs", () => {
   const rootScripts = asRecord(readJson(join(repoRoot, "package.json"))["scripts"]);
+  assert.equal(rootScripts["check"], "bun run check:no-browser test:browser");
   assert.equal(
-    rootScripts["check"],
-    "turbo run typecheck lint fmt:check test:bun test:node test:browser",
+    rootScripts["check:no-browser"],
+    "turbo run typecheck lint fmt:check test:bun test:node",
   );
 
   for (const dir of [repoRoot, ...listWorkspaces()]) {
@@ -98,7 +99,7 @@ test("apps/web is a workspace that builds through turbo and CI", () => {
   );
   assert.match(
     readFileSync(join(repoRoot, ".github/workflows/ci.yml"), "utf8"),
-    /run: bun run check\n\s+- run: bun run test:e2e\n/,
+    /run: bun run check:no-browser\n\s+- run: bun run test:e2e\n/,
   );
 });
 

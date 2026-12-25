@@ -13,10 +13,44 @@ permissions:
   contents: read
 
 jobs:
-  check:
-    name: bun run check
+  static:
+    name: Types, lint, bun test and flows
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version-file: package.json
+      - uses: actions/setup-node@v6
+        with:
+          node-version-file: .nvmrc
+      - uses: actions/cache@v4
+        with:
+          path: ~/.bun/install/cache
+          key: bun-${{ runner.os }}-${{ hashFiles('bun.lock') }}
+          restore-keys: bun-${{ runner.os }}-
+      - run: bun install --frozen-lockfile
+      - id: playwright
+        run: echo "version=$(bun x playwright --version | cut -d' ' -f2)" >> "$GITHUB_OUTPUT"
+      - id: playwright-cache
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-${{ steps.playwright.outputs.version }}
+      - if: steps.playwright-cache.outputs.cache-hit != 'true'
+        run: bun x playwright install chromium
+      - run: bun run check:no-browser
+      - run: bun run test:e2e
+
+  browser:
+    name: Browser tests, part ${{ matrix.part }} of 2
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [1, 2]
     steps:
       - uses: actions/checkout@v6
       - uses: oven-sh/setup-bun@v2
@@ -45,10 +79,18 @@ jobs:
           key: playwright-${{ runner.os }}-${{ steps.playwright.outputs.version }}
       - if: steps.playwright-cache.outputs.cache-hit != 'true'
         run: bun x playwright install chromium
-      - run: bun run check
-      - run: bun run test:e2e
-      - if: always() && steps.vite-cache.outputs.cache-hit != 'true'
+      - run: bun run test:browser --shard=${{ matrix.part }}/2
+      - if: always() && matrix.part == 1 && steps.vite-cache.outputs.cache-hit != 'true'
         uses: actions/cache/save@v4
         with:
           path: node_modules/.vite
           key: ${{ steps.vite-cache.outputs.cache-primary-key }}
+
+  check:
+    name: bun run check
+    needs: [static, browser]
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - run: test '${{ needs.static.result }} ${{ needs.browser.result }}' = 'success success'
