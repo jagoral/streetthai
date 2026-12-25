@@ -1,5 +1,5 @@
 import { afterEach, expect, test } from "vitest";
-import { page } from "vitest/browser";
+import { page, userEvent } from "vitest/browser";
 import { placesKey } from "../src/features/topics/places.ts";
 import { mountApp, useAppPage } from "./app-harness.tsx";
 import { frozenCatalog } from "./frozen-pack.ts";
@@ -58,6 +58,12 @@ test("a row that the keyboard reaches from below stands clear of the bar", async
   above.focus();
   await framesPassed();
   expect(boxOf(above).top).toBeGreaterThanOrEqual(boxOf(topBar()).bottom);
+});
+
+test("Escape leads back to Phrases from anywhere in the Topic", async () => {
+  const app = await finishTopic();
+  await userEvent.keyboard("{Escape}");
+  await expect.poll(() => app.address()).toBe("/phrases");
 });
 
 function topBar(): Element {
