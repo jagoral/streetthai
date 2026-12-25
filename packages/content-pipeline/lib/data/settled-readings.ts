@@ -19,6 +19,7 @@ export const settledReadings: readonly SettledReading[] = [
     reason: longLetters,
   },
   { word: "แถวนี้", soundSpelling: "tɛ̌ɛo-níi", reason: longLetters },
+  { word: "สองแถว", soundSpelling: "sɔ̌ɔng-tɛ̌ɛo", reason: longLetters },
   { word: "แถวไหน", soundSpelling: "tɛ̌ɛo-nǎi", reason: longLetters },
   {
     word: "เส้นใหญ่",

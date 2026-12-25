@@ -269,4 +269,21 @@ export const factChecks: readonly FactCheck[] = [
     ],
     date: "2026-12-25",
   },
+  {
+    id: "word-pillow",
+    textHash: "f11b1ca67831f0b20ded2fdb563c838e5d7485981981ef93d35d5ebb39e0a989",
+    facts: [
+      {
+        claim: "The word names a pillow. Its Thai only has the letters of doctor in it.",
+        source: null,
+      },
+    ],
+    date: "2026-12-25",
+  },
+  {
+    id: "getting-off-here",
+    textHash: "9f28c98f8b6479b44a0274a91a6e4d96366edaf6be9187662778a23345a1a2c4",
+    facts: [{ claim: "A reply asks the passenger to mind the step.", source: null }],
+    date: "2026-12-25",
+  },
 ];
