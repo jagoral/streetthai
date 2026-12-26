@@ -35,9 +35,9 @@ describe("the list of sets", () => {
     expect(headings(2)).toEqual(["Free", "With the Thailand Pass"]);
     expect(rowNames()).toEqual([
       "Numbers, 14 words",
+      "Clock times, 9 words, locked",
       "Fruit, 11 words, locked",
       "Colours, 10 words, locked",
-      "Clock times, 9 words, locked",
     ]);
     await link("Fruit, 11 words, locked").click();
     await expect.element(heading("Fruit")).toBeVisible();
@@ -133,7 +133,7 @@ describe("the ways in", () => {
 describe("one set", () => {
   test("a tap plays the word in the Learner's voice, and a second tap stops it", async () => {
     const { audio } = await open("/phrases/words/fruits", withPass);
-    const mango = word("mango, high tone, falling tone");
+    const mango = word("mango, má high tone, mûang falling tone");
     await mango.click();
     expect(audio.started).toEqual([clipOf("word-mango")]);
     await expect.element(mango).toHaveAttribute("aria-current", "true");
@@ -144,16 +144,18 @@ describe("one set", () => {
 
   test("no ring waits on a word, and the row that plays moves nothing", async () => {
     const { audio } = await open("/phrases/words/fruits", withPass);
-    const mango = word("mango, high tone, falling tone");
+    const mango = word("mango, má high tone, mûang falling tone");
     await expect.element(mango).toBeVisible();
     const before = rowBoxes();
     await mango.click();
-    await word("banana, falling tone").click();
-    await expect.element(word("banana, falling tone")).toHaveAttribute("aria-current", "true");
+    await word("banana, glûai falling tone").click();
+    await expect
+      .element(word("banana, glûai falling tone"))
+      .toHaveAttribute("aria-current", "true");
     await expect.element(mango).not.toHaveAttribute("aria-current");
     const balls = [...document.querySelectorAll('[data-slot="ball"]')];
     expect(balls.map((ball) => ball.closest("li"))).toEqual([
-      word("banana, falling tone").element().closest("li"),
+      word("banana, glûai falling tone").element().closest("li"),
     ]);
     expect(document.querySelector('[data-slot="ring"]')).toBeNull();
     expect(rowBoxes()).toEqual(before);
@@ -162,14 +164,14 @@ describe("one set", () => {
 
   test("a clip that fails says so under its row, until another word plays", async () => {
     const { audio } = await open("/phrases/words/fruits", withPass);
-    const banana = word("banana, falling tone");
+    const banana = word("banana, glûai falling tone");
     await banana.click();
     audio.fail(new ClipPlaybackError("offline"));
     const alert = page.getByRole("alert");
     await expect.element(alert).toBeVisible();
     await expect.element(banana).toHaveAccessibleDescription(/This clip didn't play/);
     expect(alert.element().closest("li")).toBe(banana.element().closest("li"));
-    await word("mango, high tone, falling tone").click();
+    await word("mango, má high tone, mûang falling tone").click();
     await expect.element(alert).not.toBeInTheDocument();
   });
 
@@ -262,7 +264,7 @@ describe("one set", () => {
     const before = tops("waiting-word-row");
     expect(before).toHaveLength(11);
     gate.resolve();
-    await expect.element(word("mango, high tone, falling tone")).toBeVisible();
+    await expect.element(word("mango, má high tone, mûang falling tone")).toBeVisible();
     await settle(page.getByRole("main").element());
     expect(tops("word-row")).toEqual(before);
   });
@@ -279,8 +281,8 @@ describe("one set", () => {
   });
 
   test.each([
-    ["numbers", "two, rising tone", {}],
-    ["fruits", "mango, high tone, falling tone", withPass],
+    ["numbers", "two, sɔ̌ɔng rising tone", {}],
+    ["fruits", "mango, má high tone, mûang falling tone", withPass],
   ] as const)("when the Thai of %s did not load, Try again brings it", async (id, first, setup) => {
     let isOnline = false;
     const content: ContentCatalog = {
@@ -305,11 +307,11 @@ describe("one set", () => {
 
   test("the keyboard goes from word to word and plays with Enter", async () => {
     const { audio } = await open("/phrases/words/fruits", withPass);
-    const mango = word("mango, high tone, falling tone");
+    const mango = word("mango, má high tone, mûang falling tone");
     await expect.element(mango).toBeVisible();
     mango.element().focus();
     await userEvent.keyboard("{Tab}{Enter}");
-    expect(document.activeElement).toBe(word("banana, falling tone").element());
+    expect(document.activeElement).toBe(word("banana, glûai falling tone").element());
     expect(audio.started).toEqual([clipOf("word-banana")]);
   });
 });

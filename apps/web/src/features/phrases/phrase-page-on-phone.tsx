@@ -1,4 +1,4 @@
-import { phraseGate } from "@streetthai/content";
+import { phraseGate, type PhraseCard } from "@streetthai/content";
 import { getRouteApi, useNavigate } from "@tanstack/react-router";
 import { useEffect, useRef } from "react";
 import { useAccess } from "../../billing/access-store.ts";
@@ -7,12 +7,14 @@ import { listSearch } from "../saved/list-search.ts";
 import { openRowBeside } from "../saved/saved-rows.ts";
 import { useSetBehind, useSimpleBehind } from "../saved/use-list-name.ts";
 import { useSavedHere } from "../saved/use-saved.tsx";
+import { usePlaces } from "../topics/places.ts";
 import { phrasesOf } from "../topics/topic-words.ts";
 import { wordsOf } from "../words/set-words.ts";
 import { AlsoSayRow } from "./also-say-row.tsx";
 import { useReturnToRow } from "./also-say.tsx";
 import { PhraseCardScreen, type PhraseCardScreenProps } from "./phrase-card-screen.tsx";
 import { usePhraseVoices } from "./phrase-voices.tsx";
+import { StepByStep } from "./step-by-step.tsx";
 import { SceneLine } from "./scene-line.tsx";
 import { sceneNews, scenePlaceOf } from "./scene-place.ts";
 import { useAtReplies } from "./use-at-replies.ts";
@@ -33,7 +35,9 @@ export function PhrasePageOnPhone() {
     slower,
     stage,
     listScroll,
+    places,
   } = phrase.useRouteContext();
+  const { built = [] } = usePlaces(places);
   const access = useAccess(store);
   const voices = usePhraseVoices();
   const saved = useSavedHere();
@@ -65,11 +69,26 @@ export function PhrasePageOnPhone() {
   }, [card.id, focusReturn, listName, stage, standsAlone]);
   if (topic === undefined) return null;
   const isInTopic = !standsAlone && list !== "saved";
+  const stepByStep = ({ id }: Pick<PhraseCard, "id">) => {
+    const buildUp = topic.scenes
+      .flatMap(({ buildUps }) => buildUps)
+      .find(({ phrase: end }) => end.id === id);
+    return (
+      buildUp && (
+        <StepByStep
+          isBuilt={built.includes(id)}
+          buildUp={buildUp}
+          focusReturn={id === card.id ? focusReturn : undefined}
+        />
+      )
+    );
+  };
   return (
     <PhraseCardScreen
       scenePlace={isInTopic ? scenePlaceOf(topic, card) : undefined}
       sceneText={isInTopic ? sceneNews(topic, card)?.text : undefined}
       foot={isInTopic ? (other) => <SceneLine topic={topic} card={other} /> : undefined}
+      aside={isInTopic ? stepByStep : undefined}
       card={card}
       topic={topic}
       set={set}

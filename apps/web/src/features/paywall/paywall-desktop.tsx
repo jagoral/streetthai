@@ -203,7 +203,6 @@ function OfferPane({
     return (
       <WordsPane
         sets={sets}
-        topics={topics}
         openId={set.id}
         access={access}
         memory={memory}

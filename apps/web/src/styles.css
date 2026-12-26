@@ -31,6 +31,12 @@
 /* The pages without a rail and a tab bar, until somebody has pressed Start. */
 @custom-variant landing (html[data-landing] &);
 @custom-variant not-landing (html:not([data-landing]) &);
+/* A phone that is not tall, where the head of a page must leave the room to the words. */
+@custom-variant compact {
+  @media (height < 43.75rem) and (width < 64rem) {
+    @slot;
+  }
+}
 /* A very short phone held upright. */
 @custom-variant short {
   @media (height < 37rem) and (width < 30rem) {

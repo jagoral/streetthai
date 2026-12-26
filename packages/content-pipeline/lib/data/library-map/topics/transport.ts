@@ -151,8 +151,19 @@ export const transport: MapTopic = {
     },
     {
       id: "tickets",
-      title: "Tickets",
+      title: "A longer trip",
       phrases: [
+        {
+          id: "ticket-to-chiang-mai",
+          meaning: "One ticket to Chiang Mai, please.",
+          intent: "Buy one bus or train ticket at the counter.",
+          sentence: "statement",
+          to: "staff",
+          verbs: ["ask-for"],
+          warnings: ["word-for-word"],
+          replies: ["For today or tomorrow?", "Sorry, it's sold out."],
+          swapIn: "any place",
+        },
         {
           id: "return-ticket",
           meaning: "A return ticket, please.",
@@ -172,6 +183,27 @@ export const transport: MapTopic = {
           verbs: ["ask-for"],
           warnings: [],
           replies: ["All right.", "There are only aisle seats left."],
+        },
+        {
+          id: "what-time-leave",
+          meaning: "What time does it leave?",
+          intent: "Ask when the bus or train leaves.",
+          hint: "The tip warns that the hours from 7 p.m. are counted again from one with the word tûm, so sɔ̌ɔng tûm is 8 p.m., not two o'clock.",
+          sentence: "question",
+          to: "staff",
+          verbs: [],
+          warnings: [],
+          replies: ["At eight in the evening.", "In ten minutes!"],
+        },
+        {
+          id: "which-platform",
+          meaning: "Which platform?",
+          intent: "Ask where the bus or train leaves from, while you show the ticket.",
+          sentence: "question",
+          to: "staff",
+          verbs: [],
+          warnings: [],
+          replies: ["Platform five.", "Over there, on the left."],
         },
         {
           id: "missed-my-bus",

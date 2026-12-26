@@ -39,12 +39,12 @@ test("Play all plays the words in their order, with the Learner's turn after eac
   await button("Play all").click();
   expect(audio.started).toEqual([clipOf("word-mango")]);
   await expect.element(button("Stop")).toBeVisible();
-  expect(marked()).toEqual(["mango, high tone, falling tone"]);
+  expect(marked()).toEqual(["mango, má high tone, mûang falling tone"]);
   expect(turns()).toEqual([]);
 
   audio.finish();
   await expect.poll(turns).toEqual(["mango"]);
-  expect(marked()).toEqual(["mango, high tone, falling tone"]);
+  expect(marked()).toEqual(["mango, má high tone, mûang falling tone"]);
   expect(document.querySelectorAll('[data-slot="ring"]')).toHaveLength(1);
   expect(audio.started).toHaveLength(1);
   expect(rowTops()).toEqual(before);
@@ -53,7 +53,7 @@ test("Play all plays the words in their order, with the Learner's turn after eac
   await expect
     .poll(() => audio.started)
     .toEqual(["word-mango", "word-banana"].map((id) => clipOf(id)));
-  expect(marked()).toEqual(["banana, falling tone"]);
+  expect(marked()).toEqual(["banana, glûai falling tone"]);
   expect(turns()).toEqual([]);
   await expect.element(button("Stop")).toHaveFocus();
 });
@@ -237,7 +237,7 @@ test("an old error does not come back when Play all starts again", async () => {
   await expect.poll(turns).toEqual(["mango"]);
   release();
   clock.hold();
-  await expect.poll(marked).toEqual(["banana, falling tone"]);
+  await expect.poll(marked).toEqual(["banana, glûai falling tone"]);
   expect(page.getByText(/This clip didn't play/).elements()).toEqual([]);
 });
 
@@ -249,7 +249,7 @@ test("a tap on the row that the fill is on its way to plays it at once", async (
   await expect.poll(turns).toEqual(["mango"]);
   release();
   clock.hold();
-  await expect.poll(marked).toEqual(["banana, falling tone"]);
+  await expect.poll(marked).toEqual(["banana, glûai falling tone"]);
   expect(audio.started).toHaveLength(1);
   await word(/^banana/).click();
   expect(audio.started).toEqual([clipOf("word-mango"), clipOf("word-banana")]);

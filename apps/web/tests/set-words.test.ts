@@ -15,9 +15,9 @@ test("the last row names the word that the phrase says, or no word", () => {
   const titles = wordSetCatalog.wordSets.map(closingTitle);
   expect(titles).toEqual([
     "Use “two” in a phrase",
+    "Use “seven in the evening” in a phrase",
     "Use “mango” in a phrase",
     "Use “red” in a phrase",
-    "Use “seven in the evening” in a phrase",
   ]);
   const { saidWordId: _saidWordId, ...set } = setOf("fruits");
   expect(closingTitle(set)).toBe("Use a word in a phrase");
@@ -45,10 +45,10 @@ test("the special letters stand in one sentence", () => {
   expect(joined(["ʉ", "ɛ", "ə"])).toBe("ʉ, ɛ and ə");
 });
 
-test("a screen reader hears the English and the tones of a word", () => {
+test("a screen reader hears the English of a word and each syllable with its tone", () => {
   const mango = wordsOfPack("fruits").find(({ id }) => id === "word-mango");
   expect(rowLabel("mango", mango?.lines.male.syllables ?? [])).toBe(
-    "mango, high tone, falling tone",
+    "mango, má high tone, mûang falling tone",
   );
 });
 

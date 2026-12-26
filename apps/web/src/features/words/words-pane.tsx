@@ -1,4 +1,4 @@
-import type { TopicSummary, WordSetSummary } from "@streetthai/content";
+import type { WordSetSummary } from "@streetthai/content";
 import { Link, useNavigate } from "@tanstack/react-router";
 import { Fragment, useEffect, useLayoutEffect, useRef, useState, type KeyboardEvent } from "react";
 import type { ListAccess } from "../../billing/last-access.ts";
@@ -19,7 +19,6 @@ import { isPaidSet, manySets, wordSections } from "./word-sections.ts";
 
 export interface WordsPaneProps {
   sets: readonly WordSetSummary[];
-  topics: readonly Pick<TopicSummary, "id" | "title">[];
   openId: string | undefined;
   /** The last access this device knew, or `undefined` when it knows nothing: then no set has a lock. */
   access: ListAccess | undefined;
@@ -44,7 +43,6 @@ export interface WordsPaneProps {
  */
 export function WordsPane({
   sets,
-  topics,
   openId,
   access,
   memory,
@@ -64,7 +62,7 @@ export function WordsPane({
   const isElsewhere =
     isFinding &&
     ![...found.sets, ...found.words.map(({ set }) => set)].some(({ id }) => id === openId);
-  const sections = wordSections(sets, topics, access);
+  const sections = wordSections(sets, access);
   const rows = sections.flatMap((section) => section.sets);
   const step = useRowSteps(
     rows,
@@ -226,7 +224,7 @@ export function WordsPane({
                 <h2
                   className={cn(
                     "shrink-0 px-3.5 pb-1.5 text-ui-sm font-medium text-muted-foreground grand:text-ui-md",
-                    index > 0 && "pt-3.5",
+                    index > 0 ? "pt-3.5" : hasField && "pt-2",
                   )}
                 >
                   {heading}
