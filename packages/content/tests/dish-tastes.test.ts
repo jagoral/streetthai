@@ -1,0 +1,96 @@
+import { expect, test } from "vitest";
+import { committedLibrary } from "../committed.ts";
+import { createContentCatalog, dishTastes } from "../index.ts";
+
+const catalog = createContentCatalog("internal", committedLibrary);
+const tastes = Object.entries(dishTastes);
+const slugsWhere = (has: (taste: (typeof tastes)[number][1]) => boolean) =>
+  tastes.flatMap(([slug, taste]) => (has(taste) ? [slug] : [])).toSorted();
+
+test("every dish of the library has a taste, and no taste is left without its dish", () => {
+  expect(Object.keys(dishTastes).toSorted()).toEqual(
+    catalog.dishes.map(({ slug }) => slug).toSorted(),
+  );
+});
+
+test("the lists that a Learner chooses by hold the dishes that two models checked", () => {
+  expect(slugsWhere(({ heat }) => heat === "not-spicy")).toEqual([
+    "gai-yang",
+    "hoi-tod",
+    "khao-kai-jiao",
+    "khao-kha-moo",
+    "khao-man-gai",
+    "khao-mok-gai",
+    "khao-pad",
+    "mango-smoothie",
+    "mango-sticky-rice",
+    "moo-ping",
+    "pad-see-ew",
+    "sai-krok-isan",
+    "sticky-rice",
+    "thai-iced-tea",
+  ]);
+  expect(slugsWhere(({ heat }) => heat === "spicy")).toEqual([
+    "boat-noodles",
+    "green-curry",
+    "larb-moo",
+    "nam-tok-moo",
+    "pad-kra-pao",
+    "panang-curry",
+    "som-tam",
+    "tom-yum-goong",
+    "tom-yum-noodles",
+  ]);
+  expect(slugsWhere(({ isFried }) => isFried === false)).toEqual([
+    "gai-yang",
+    "green-curry",
+    "joke",
+    "khao-kha-moo",
+    "khao-man-gai",
+    "larb-moo",
+    "mango-sticky-rice",
+    "massaman-curry",
+    "moo-ping",
+    "nam-tok-moo",
+    "panang-curry",
+    "sai-krok-isan",
+    "som-tam",
+    "sticky-rice",
+    "tom-kha-gai",
+    "tom-yum-goong",
+  ]);
+});
+
+test("the words of a dish say the same about chili as its list", () => {
+  const saidOf = {
+    "not-spicy": /^(not spicy|(very )?sweet)$/,
+    unsure: /^(often peppery|sometimes spicy)$/,
+    "a-little": /^a little spicy$/,
+    spicy: /^(very )?spicy$/,
+  } as const;
+  expect(slugsWhere(({ heat, words }) => !saidOf[heat].test(words[0]))).toEqual([]);
+  expect(
+    slugsWhere(({ hotBeside, words }) => hotBeside !== undefined && words[0] !== "not spicy"),
+  ).toEqual([]);
+});
+
+test("nothing about a dish says that something is missing from it, or that it is good for somebody", () => {
+  const promise =
+    /\b(no|without|free|contains?|safe|health\w*|vegetarian|vegan|halal|allerg\w*|gluten|dairy)\b/i;
+  const said = tastes.flatMap(([, { words, advice = [] }]) => [...words, ...advice]);
+  expect(said.filter((text) => promise.test(text))).toEqual([]);
+});
+
+test("a dish has at most two changes, and each only once", () => {
+  expect(slugsWhere(({ changes }) => changes.length > 2)).toEqual([]);
+  expect(slugsWhere(({ changes }) => new Set(changes).size < changes.length)).toEqual([]);
+});
+
+test("a dish that is always hot can be asked for with less, or says why not", () => {
+  expect(
+    slugsWhere(
+      ({ heat, changes, advice = [] }) =>
+        heat === "spicy" && !changes.includes("less-spicy") && advice.length === 0,
+    ),
+  ).toEqual([]);
+});

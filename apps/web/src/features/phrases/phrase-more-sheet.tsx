@@ -13,25 +13,31 @@ import {
   BottomSheetTrigger,
 } from "../../components/ui/bottom-sheet.tsx";
 import { Sheet } from "../../components/ui/sheet.tsx";
+import { SwitchTrack } from "../../components/switch-track.tsx";
+import { useDeviceSwitch } from "../../lib/use-device-switch.ts";
 import { asTitle } from "../../lib/as-title.ts";
 import { openerIn } from "../../lib/focus-return.ts";
 import { cn } from "../../lib/utils.ts";
 import type { StageMemory } from "../../stage/stage-memory.ts";
 import { OpensSounds, soundsTitle, useSoundsOpener } from "../sounds/sounds-link.tsx";
+import type { MeaningsSetting } from "./meanings-setting.ts";
+import { meantWords } from "./word-meanings.ts";
 import { WordByWordRow, type LineLabel } from "./word-by-word-row.tsx";
 
 export interface PhraseMoreSheetProps {
   card: PhraseCard;
   audio: AudioPlayer;
-  /** Keeps whether Word by word is open. Without it the sheet has no such row. */
+  /** Keeps whether Hear each word is open. Without it the sheet has no such row. */
   memory?: StageMemory | undefined;
+  /** Whether the meaning of each word stands under the large line. Without it the sheet has no such switch. */
+  meanings?: MeaningsSetting | undefined;
   /** The playback of the learner's own line, which Show to a local plays. */
   playback: ClipPlayback;
   voice: Voice;
   onVoiceChange: (voice: Voice) => void;
   /** The voice of the Reply Variants, for a card that has them. */
   reply?: VoiceSetting;
-  /** The large line, which Word by word explains, for a card with more lines than the learner's own. */
+  /** The large line, which Word meanings and Hear each word explain, for a card with more lines than the learner's own. */
   explained?: ExplainedLine;
 }
 
@@ -45,7 +51,8 @@ export interface VoiceSetting {
 }
 
 /**
- * The More button of a Phrase Card and its sheet: the line word by word, Show to a local, which opens the Thai full screen, the
+ * The More button of a Phrase Card and its sheet: the switch for the meanings, each word to
+ * hear, Show to a local, which opens the Thai full screen, the
  * voice of the learner's line, on a card with replies also the voice of the other person, and the Tip. A tap on
  * a voice switches it in place. A clip that plays goes on while the sheet is open. Closing either sheet
  * gives the focus back to the button, and Show to a local keeps it while it is open.
@@ -54,6 +61,7 @@ export function PhraseMoreSheet({
   card,
   audio,
   memory,
+  meanings,
   playback,
   voice,
   onVoiceChange,
@@ -63,6 +71,7 @@ export function PhraseMoreSheet({
   const [open, setOpen] = useState<"more" | "local" | undefined>(undefined);
   const button = useRef<HTMLButtonElement>(null);
   const line = card.lines[voice];
+  const large = explained?.line ?? line;
   const sounds = useSoundsOpener(openerIn("more", card.id));
   const soundsRef = sounds?.ref;
   const buttonRef = useCallback(
@@ -88,16 +97,19 @@ export function PhraseMoreSheet({
         </BottomSheetTrigger>
         <BottomSheetContent finalFocus={() => (open === "local" ? false : button.current)}>
           <BottomSheetHeader title="More" />
+          {meanings !== undefined && meantWords(large).length > 0 && (
+            <MeaningsSwitch setting={meanings} />
+          )}
           {memory !== undefined && (
             <WordByWordRow
-              line={explained?.line ?? line}
+              line={large}
               label={explained}
               audio={audio}
               memory={memory}
               className={cn(rowClassName, pressClassName)}
               icon={
                 <RowIcon>
-                  <path d="M4 7h5M12 7h8M4 17h9M16 17h4" />
+                  <path d="M4.5 9.5v5h3.5l4.5 4v-13l-4.5 4zM16 9.5a3.5 3.5 0 0 1 0 5M18.5 7a7 7 0 0 1 0 10" />
                 </RowIcon>
               }
             />
@@ -161,6 +173,29 @@ export function PhraseMoreSheet({
         </ShowThaiSheet>
       </Sheet>
     </>
+  );
+}
+
+interface MeaningsSwitchProps {
+  setting: MeaningsSetting;
+}
+
+function MeaningsSwitch({ setting }: MeaningsSwitchProps) {
+  const isOn = useDeviceSwitch(setting);
+  return (
+    <button
+      type="button"
+      role="switch"
+      aria-checked={isOn}
+      onClick={() => setting.set(!isOn)}
+      className={cn(rowClassName, pressClassName)}
+    >
+      <RowIcon>
+        <path d="M4 7h5M12 7h8M4 17h9M16 17h4" />
+      </RowIcon>
+      <span className="min-w-0 flex-1">Word meanings</span>
+      <SwitchTrack isOn={isOn} />
+    </button>
   );
 }
 

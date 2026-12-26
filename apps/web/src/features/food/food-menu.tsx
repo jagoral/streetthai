@@ -1,6 +1,7 @@
-import type { Dish } from "@streetthai/content";
+import { dishTastes, type Dish, type DishTaste } from "@streetthai/content";
 import { Link } from "@tanstack/react-router";
 import {
+  Fragment,
   useEffect,
   useLayoutEffect,
   useMemo,
@@ -20,6 +21,15 @@ import { dishGroups, inMenuOrder, type DishGroup } from "./dish-groups.ts";
 import { DishPlate, isWithoutPicture } from "./dish-plate.tsx";
 import { notEverything } from "./dish-words.ts";
 import { nearestDish } from "./nearest-dish.ts";
+import {
+  afterPress,
+  chosenSays,
+  chosenTitle,
+  suits,
+  tasteChoices,
+  type TasteChoice,
+} from "./taste-choice.ts";
+import { Caution, Chili } from "./taste-marks.tsx";
 
 export interface FoodMenuProps {
   dishes: readonly Dish[];
@@ -28,15 +38,21 @@ export interface FoodMenuProps {
 
 /**
  * Food as a menu, on every screen: the dishes by kind, the star of each kind large on a tablecloth, the others on
- * plates around it. On a desktop the menu is one stop for Tab, which the arrow keys move, and coming back the focus is on the dish that was open.
+ * plates around it. Above them a Learner chooses by taste, and then only the dishes that suit stand there, all
+ * alike and with their taste. On a desktop the menu is one stop for Tab, which the arrow keys move, and coming back the focus is on the dish that was open.
  */
 export function FoodMenu({ dishes, memory }: FoodMenuProps) {
   const isDesktop = useIsDesktop();
   const menu = useRef<HTMLDivElement>(null);
+  const choices = useRef<HTMLDivElement>(null);
   const groups = useMemo(() => dishGroups(dishes), [dishes]);
-  const [stop, setStop] = useState(
-    () => memory.lastOpen.get(dishListName) ?? inMenuOrder(dishes)[0]?.slug,
+  const [chosen, setChosen] = useState(memory.foodChoice);
+  const suiting = useMemo(
+    () => inMenuOrder(dishes).filter(({ slug }) => suits(slug, chosen)),
+    [dishes, chosen],
   );
+  const [lastStop, setStop] = useState(() => memory.lastOpen.get(dishListName));
+  const stop = suiting.some(({ slug }) => slug === lastStop) ? lastStop : suiting[0]?.slug;
 
   useLayoutEffect(() => {
     if (!memory.lastOpen.has(dishListName) || document.activeElement !== document.body) return;
@@ -56,12 +72,20 @@ export function FoodMenu({ dishes, memory }: FoodMenuProps) {
     links[next]?.focus();
   }
 
+  function choose(next: readonly TasteChoice[]) {
+    memory.foodChoice = next;
+    setChosen(next);
+    const start = (menu.current?.offsetTop ?? 0) - (choices.current?.offsetHeight ?? 0);
+    if (window.scrollY > start) window.scrollTo({ top: start, behavior: "instant" });
+  }
+
   const itemOf = (dish: Dish, isStar: boolean) => (
     <MenuItem
       key={dish.slug}
       dish={dish}
       isStar={isStar}
       isStop={!isDesktop || dish.slug === stop}
+      withTaste={chosen.length > 0}
       onFocus={() => setStop(dish.slug)}
     />
   );
@@ -85,9 +109,9 @@ export function FoodMenu({ dishes, memory }: FoodMenuProps) {
           )}
         </div>
         {dishes.length > 0 && (
-          <p className="max-w-140 text-ui-md text-pretty lg:pt-2.25 grand:max-w-170 grand:pt-3.5 grand:text-[1.1875rem] grand:leading-6.75">
+          <Caution className="max-w-140 text-ui-md text-pretty lg:pt-2 lg:text-ui-lead grand:max-w-170 grand:pt-3.5 grand:text-[1.1875rem] grand:leading-6.75">
             {notEverything}
-          </p>
+          </Caution>
         )}
       </header>
       {dishes.length === 0 ? (
@@ -99,28 +123,128 @@ export function FoodMenu({ dishes, memory }: FoodMenuProps) {
         </div>
       ) : (
         <>
-          {groups.length > 1 && (
-            <KindLinks groups={groups} menu={menu} onChoose={({ star }) => setStop(star.slug)} />
+          <TasteRow row={choices} chosen={chosen} onChoose={choose} />
+          {chosen.length === 0 && groups.length > 1 && (
+            <KindLinks
+              groups={groups}
+              menu={menu}
+              onChoose={({ kind, star }) => {
+                setStop(star.slug);
+                if (isDesktop) return;
+                menu.current
+                  ?.querySelector<HTMLElement>(`#kind-${kind}`)
+                  ?.focus({ preventScroll: true });
+              }}
+            />
           )}
           <div ref={menu} onKeyDown={move} className="@container">
-            {large.map((group, index) => (
-              <MenuGroup key={group.kind} group={group} isMirrored={index % 2 === 1}>
-                {itemOf}
-              </MenuGroup>
-            ))}
-            {small.length > 0 && (
-              <div className="menu-last">
-                {small.map((group) => (
-                  <MenuGroup key={group.kind} group={group} isSmall>
+            {chosen.length > 0 ? (
+              <ChosenDishes chosen={chosen} count={suiting.length} onClear={() => choose([])}>
+                {suiting.map((dish) => itemOf(dish, false))}
+              </ChosenDishes>
+            ) : (
+              <>
+                {large.map((group, index) => (
+                  <MenuGroup key={group.kind} group={group} isMirrored={index % 2 === 1}>
                     {itemOf}
                   </MenuGroup>
                 ))}
-              </div>
+                {small.length > 0 && (
+                  <div className="menu-last">
+                    {small.map((group) => (
+                      <MenuGroup key={group.kind} group={group} isSmall>
+                        {itemOf}
+                      </MenuGroup>
+                    ))}
+                  </div>
+                )}
+              </>
             )}
           </div>
         </>
       )}
     </main>
+  );
+}
+
+interface TasteRowProps {
+  readonly row: RefObject<HTMLDivElement | null>;
+  readonly chosen: readonly TasteChoice[];
+  readonly onChoose: (chosen: readonly TasteChoice[]) => void;
+}
+
+/**
+ * The choices by taste, which work together, except that spicy and not spicy take each other's place. The row
+ * stays at the top as long as something is chosen, so that the way back is always in sight.
+ */
+function TasteRow({ row, chosen, onChoose }: TasteRowProps) {
+  return (
+    <div
+      ref={row}
+      role="group"
+      aria-label="Choose by taste"
+      className={cn(
+        "-mx-6 flex flex-wrap items-center gap-2 bg-background px-6 pt-3 pb-2 max-[429px]:gap-1.5 max-[359px]:-mx-4 max-[359px]:px-4 max-[339px]:gap-1 lg:mx-0 lg:px-0 lg:pt-5",
+        chosen.length > 0 && "sticky top-[env(safe-area-inset-top,0px)] z-10",
+      )}
+    >
+      {tasteChoices.map(({ id, name }) => (
+        <button
+          key={id}
+          type="button"
+          aria-pressed={chosen.includes(id)}
+          data-taste-choice=""
+          onClick={() => onChoose(afterPress(chosen, id))}
+          className="flex h-11 items-center gap-1.5 rounded-full border-[1.5px] border-border bg-card px-4.5 text-ui-md font-medium text-card-foreground transition-[scale,background-color,color] duration-120 ease-settle active:scale-97 motion-reduce:active:scale-100 aria-pressed:border-primary aria-pressed:bg-primary aria-pressed:text-primary-foreground forced-colors:aria-pressed:outline-2 max-[429px]:gap-1 max-[429px]:px-3.5 max-[429px]:aria-pressed:px-2.5 max-[339px]:px-2.5 lg:h-12 lg:px-5.5 lg:text-ui-lead"
+        >
+          {id === "spicy" && <Chili className="size-4.5" />}
+          {name}
+          {chosen.includes(id) && (
+            <span aria-hidden="true" className="max-[339px]:hidden">
+              ×
+            </span>
+          )}
+        </button>
+      ))}
+    </div>
+  );
+}
+
+interface ChosenDishesProps {
+  readonly chosen: readonly TasteChoice[];
+  readonly count: number;
+  readonly onClear: () => void;
+  readonly children: ReactNode;
+}
+
+/** The dishes that suit, under what the choice promises and the way back to all of them. */
+function ChosenDishes({ chosen, count, onClear, children }: ChosenDishesProps) {
+  return (
+    <section aria-labelledby="chosen-dishes" className="pt-5 pb-9 lg:pt-7 lg:pb-14">
+      <h2
+        id="chosen-dishes"
+        aria-live="polite"
+        className="text-[1.5rem] leading-7.5 tracking-[-0.02em] text-balance lg:text-[1.875rem] lg:leading-9 grand:text-[2.375rem] grand:leading-11.5"
+      >
+        {chosenTitle(chosen, count)}
+      </h2>
+      <p className="pt-1 pb-5 text-ui-md text-pretty lg:max-w-240 lg:pb-7 lg:text-ui-lead">
+        {chosenSays(chosen)}{" "}
+        <button
+          type="button"
+          onClick={() => {
+            document
+              .querySelector<HTMLElement>('[data-taste-choice][aria-pressed="true"]')
+              ?.focus({ preventScroll: true });
+            onClear();
+          }}
+          className="font-semibold whitespace-nowrap underline underline-offset-4 touch-control"
+        >
+          Show all dishes
+        </button>
+      </p>
+      <ul className="menu-plates menu-plates-wide">{children}</ul>
+    </section>
   );
 }
 
@@ -144,7 +268,7 @@ interface KindLinksProps {
 
 /**
  * The kinds in one row that stays at the top. The one in sight is marked, and a press brings another one there,
- * where Tab goes on.
+ * where Tab goes on: from its heading where every dish is a stop, else at its first dish.
  */
 function KindLinks({ groups, menu, onChoose }: KindLinksProps) {
   const row = useRef<HTMLElement>(null);
@@ -201,7 +325,7 @@ function KindLinks({ groups, menu, onChoose }: KindLinksProps) {
               ?.querySelector(`section[data-kind="${group.kind}"]`)
               ?.scrollIntoView({ behavior: scrollBehavior() });
           }}
-          className="min-h-11 shrink-0 rounded-full px-3.5 text-ui-md lg:max-snug:px-2.5 whitespace-nowrap text-muted-foreground transition-colors duration-150 ease-settle hover:text-foreground aria-[current]:bg-tab-pill aria-[current]:font-medium aria-[current]:text-foreground forced-colors:aria-[current]:outline-2 forced-colors:aria-[current]:-outline-offset-2 grand:px-4.5 grand:text-[1.1875rem]"
+          className="min-h-11 shrink-0 rounded-full px-3.5 text-ui-md lg:max-snug:px-2.5 whitespace-nowrap text-muted-foreground transition-colors duration-150 ease-settle hover:text-foreground aria-[current]:font-semibold aria-[current]:text-foreground forced-colors:aria-[current]:outline-2 forced-colors:aria-[current]:-outline-offset-2 grand:px-4.5 grand:text-[1.1875rem]"
         >
           {group.title}
         </button>
@@ -237,7 +361,8 @@ function MenuGroup({ group, isMirrored = false, isSmall = false, children }: Men
     >
       <h2
         id={`kind-${kind}`}
-        className="pb-3.5 text-[1.5rem] leading-7.5 tracking-[-0.02em] lg:pb-5.5 lg:text-[1.875rem] lg:leading-9 grand:text-[2.375rem] grand:leading-11.5"
+        tabIndex={-1}
+        className="pb-3.5 outline-none text-[1.5rem] leading-7.5 tracking-[-0.02em] lg:pb-5.5 lg:text-[1.875rem] lg:leading-9 grand:text-[2.375rem] grand:leading-11.5"
       >
         {title}
       </h2>
@@ -253,20 +378,59 @@ interface MenuItemProps {
   readonly dish: Dish;
   readonly isStar: boolean;
   readonly isStop: boolean;
+  /** Whether the words of its taste stand under its name. Else only a spicy dish has a chili there. */
+  readonly withTaste: boolean;
   readonly onFocus: () => void;
 }
 
+interface TasteWordsProps {
+  readonly id: string;
+  readonly taste: DishTaste;
+}
+
+/** What a dish is like. A row breaks only between two words. What is hot beside a mild dish has its own row. */
+function TasteWords({ id, taste: { words, hotBeside } }: TasteWordsProps) {
+  return (
+    <span id={id} className="block pt-0.5 text-ui-md font-medium grand:text-ui-lead">
+      <span className="block first-letter:uppercase">
+        {words.map((word, index) => (
+          <Fragment key={word}>
+            {index > 0 && " "}
+            <span className="whitespace-nowrap">
+              {word}
+              {index < words.length - 1 && <span className="text-muted-foreground"> ·</span>}
+            </span>
+          </Fragment>
+        ))}
+      </span>
+      {hotBeside !== undefined && (
+        <span className="block">
+          {" "}
+          <Chili className="mr-1 size-[1.05em] -translate-y-[0.08em]" />
+          {hotOnTheSide[hotBeside]}
+        </span>
+      )}
+    </span>
+  );
+}
+
+const hotOnTheSide = {
+  sauce: "Spicy side sauce",
+  chilies: "Hot chilies beside it",
+} as const;
+
 /** A dish that opens. Under the pointer its plate turns a little. One without a true picture is a card of words. */
-function MenuItem({ dish, isStar, isStop, onFocus }: MenuItemProps) {
+function MenuItem({ dish, isStar, isStop, withTaste, onFocus }: MenuItemProps) {
   const { slug, kind, name, description } = dish;
   const hasPlate = !isWithoutPicture(dish);
+  const taste = dishTastes[slug];
   return (
     <li className={cn(isStar && "menu-star", !hasPlate && "menu-text")}>
       <Link
         to="/food/$slug"
         params={{ slug }}
         aria-label={name}
-        aria-describedby={`dish-${slug}`}
+        aria-describedby={`taste-${slug} dish-${slug}`}
         data-dish={slug}
         tabIndex={isStop ? 0 : -1}
         onFocus={onFocus}
@@ -280,7 +444,16 @@ function MenuItem({ dish, isStar, isStop, onFocus }: MenuItemProps) {
           hasPlate && <DishPlate dish={dish} className="menu-plate" />
         )}
         <span className="menu-words">
-          <span className="menu-name">{name}</span>
+          <span className="menu-name">
+            {name}
+            {!withTaste && taste?.heat === "spicy" && (
+              <span id={`taste-${slug}`}>
+                <Chili className="ml-1.5 size-[1.05em] -translate-y-[0.08em]" />
+                <span className="sr-only">Usually spicy.</span>
+              </span>
+            )}
+          </span>
+          {withTaste && taste !== undefined && <TasteWords id={`taste-${slug}`} taste={taste} />}
           <span id={`dish-${slug}`} className="menu-description">
             {description}
           </span>

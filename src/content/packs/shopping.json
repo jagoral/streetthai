@@ -45,6 +45,13 @@
     "fullerVersions": {
       "see-that-one": "have-a-look",
       "bill-in-a-restaurant": "check-bill"
+    },
+    "goodToKnow": {
+      "no-bag": {
+        "title": "Plastic bags in Thailand",
+        "text": "7-Eleven and many other shops in Thailand stopped giving out plastic bags in 2020, to cut waste. Now a bag at 7-Eleven is free again, but you can say no if you do not need one.",
+        "confirmedBy": "ai"
+      }
     }
   },
   "phrases": [
@@ -355,7 +362,7 @@
               "joinsNext": false
             }
           ],
-          "wordMeanings": ["ask to", "look", "a little"],
+          "wordMeanings": ["ask to", "look", "please"],
           "clip": {
             "url": "https://audio.streetthai.app/preview/shopping/have-a-look-male-abddaed20d52.mp3",
             "source": "preview",
@@ -391,7 +398,7 @@
               "joinsNext": false
             }
           ],
-          "wordMeanings": ["ask to", "look", "a little"],
+          "wordMeanings": ["ask to", "look", "please"],
           "clip": {
             "url": "https://audio.streetthai.app/preview/shopping/have-a-look-female-47fc31473bcb.mp3",
             "source": "preview",
@@ -3327,7 +3334,7 @@
               "joinsNext": false
             }
           ],
-          "wordMeanings": ["write", "for me", "a little"],
+          "wordMeanings": ["write", "for me", "please"],
           "clip": {
             "url": "https://audio.streetthai.app/preview/shopping/write-it-down-male-ee70c211dc7e.mp3",
             "source": "preview",
@@ -3363,7 +3370,7 @@
               "joinsNext": false
             }
           ],
-          "wordMeanings": ["write", "for me", "a little"],
+          "wordMeanings": ["write", "for me", "please"],
           "clip": {
             "url": "https://audio.streetthai.app/preview/shopping/write-it-down-female-35880a086850.mp3",
             "source": "preview",
@@ -3754,7 +3761,7 @@
               "joinsNext": false
             }
           ],
-          "wordMeanings": ["ask to", "check", "bill", "a little"],
+          "wordMeanings": ["ask to", "check", "bill", "please"],
           "clip": {
             "url": "https://audio.streetthai.app/preview/shopping/bill-in-a-restaurant-male-5814e9d3db3d.mp3",
             "source": "preview",
@@ -3795,7 +3802,7 @@
               "joinsNext": false
             }
           ],
-          "wordMeanings": ["ask to", "check", "bill", "a little"],
+          "wordMeanings": ["ask to", "check", "bill", "please"],
           "clip": {
             "url": "https://audio.streetthai.app/preview/shopping/bill-in-a-restaurant-female-593c04977853.mp3",
             "source": "preview",

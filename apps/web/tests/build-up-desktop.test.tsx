@@ -177,7 +177,7 @@ test("the last step has Save, Show to a local and two replies, and the other ste
   await key("Enter");
   await glide(motion, 700);
   expect(extras()).toEqual([1, 1, 2]);
-  expect(page.getByRole("button", { name: "Word by word" }).elements()).toEqual([]);
+  expect(page.getByRole("button", { name: "Word meanings" }).elements()).toEqual([]);
   expect(page.getByText("Tip").elements()).toEqual([]);
 });
 

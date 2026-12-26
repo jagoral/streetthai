@@ -63,6 +63,14 @@ The database opens after the first paint, but the page must know at once which p
 - **A change that the database reports never starts the app** and never replaces a word this tab has not saved yet.
 - **Every page is prerendered with `kráp`.** For somebody who says `kâ`, the parts that depend on the voice (`useVoiced`) stay hidden, in their place, until the app has put them right. Nobody who says `kâ` is greeted with `kráp`.
 
+## The days on which a line was met stay on the device
+
+So that old lines can come back, [`met-days.ts`](../../apps/web/src/features/old-lines/met-days.ts) keeps in `localStorage`, under `streetthai.met-days.v1`, for each phrase on how many different days the Learner has met it and the last of these days, and the last two days on which they met anything. It is not replicated.
+
+- **A phrase counts as met** when it was heard or left with Next, where it also becomes the Learner's place in a Topic. The Learner's own lines in the first conversation count at its end, the country only when it has a line.
+- **A day begins at local midnight.** A day that is one ahead, after a flight to the west, counts as today. A day further ahead comes from a wrong clock and is ignored once the line is met again.
+- **[`oldLines`](../../apps/web/src/features/old-lines/old-lines.ts) decides the order:** the lines met on the fewest days first, then those met the longest ago. How many of them a screen shows is up to the screen.
+
 ## The Memory Bank is one document per saved phrase, on the device only
 
 A saved phrase is one document, `{ id, savedAt }`, in the RxDB collection `memory_bank` ([`memory-bank.ts`](../../packages/db/lib/memory-bank.ts)). It has no replication routes yet, so it never leaves the device. Two devices that save different phrases touch different documents, and removing a phrase leaves RxDB's deleted document as a tombstone, so a later push can tell the server about the removal instead of the server's copy bringing the phrase back.

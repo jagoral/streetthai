@@ -6,6 +6,7 @@ import {
   ApprovedLibrary,
   confirmedNotes,
   cultureNoteHash,
+  libraryItems,
   LostCardError,
   publishPack,
   recordSpotCheck,
@@ -37,6 +38,20 @@ const market = topicPack("market", "pass", { stall: ["how-much"] });
 
 /** Everything a pass needs from people, for both packs. */
 const people = settled(library());
+
+interface BothVoices<Line> {
+  readonly male: Line;
+  readonly female: Line;
+}
+
+/** The written text of the phrase "go", with a change to it. */
+function goText(change: object = {}): Library["texts"] {
+  return new Map([["go", JSON.stringify({ ...JSON.parse(generated()), ...change })]]);
+}
+
+function goAfter(from: Library) {
+  return refreshed(from, "taxi").phrases.find(({ id }) => id === "go");
+}
 
 function phrase(id: string) {
   return { ...card, id };
@@ -164,6 +179,43 @@ test.each([
 ])("a pair whose %s Learners do not have is not named", (_name, fuller, simple) => {
   const pack = refreshed(withFullerVersion(library(), "market", fuller, simple), "market");
   expect(pack).toEqual(market);
+});
+
+describe("a published phrase whose text changes", () => {
+  const [spoken] = libraryItems({ ...library(), texts: goText() }).filter(({ id }) => id === "go");
+  if (spoken?.card === undefined || !("replyVariants" in spoken.card)) {
+    throw new TypeError("the fixture has no written phrase");
+  }
+  const clip = { url: "https://audio.example/go.mp3", source: "preview" } as const;
+  const voiced = <Line extends object>({ male, female }: BothVoices<Line>) => ({
+    male: { ...male, clip },
+    female: { ...female, clip },
+  });
+  const published = {
+    ...spoken.card,
+    lines: voiced(spoken.card.lines),
+    replyVariants: spoken.card.replyVariants.map((reply) => ({
+      ...reply,
+      lines: voiced(reply.lines),
+    })),
+  };
+  const start = library([
+    parseStudioPack({ ...taxi, phrases: [published, phrase("turn"), phrase("stop")] }),
+  ]);
+
+  test("gets its new tip without new audio when it sounds the same", () => {
+    const texts = goText({ tip: "Smile." });
+    expect(goAfter(settled({ ...start, texts }))).toEqual({ ...published, tip: "Smile." });
+  });
+
+  test("stays as it is until its text is approved", () => {
+    expect(goAfter({ ...start, texts: goText({ tip: "Smile." }) })).toEqual(published);
+  });
+
+  test("stays as it is when an answer is new, which has to be recorded", () => {
+    const texts = goText({ tip: "Smile.", replies: JSON.parse(generated()).replies.toReversed() });
+    expect(goAfter(settled({ ...start, texts }))).toEqual(published);
+  });
 });
 
 test("a pair goes when its simple phrase in another Topic is cut", () => {

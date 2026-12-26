@@ -1,4 +1,6 @@
+import { cn } from "../lib/utils.ts";
 import { ByWidth } from "../stage/by-width.tsx";
+import { actionClassName } from "./action-class.ts";
 import { AppShell, BodyText } from "./app-shell.tsx";
 import { PageNotLoaded } from "./page-problem.tsx";
 
@@ -16,12 +18,26 @@ export const appErrorCopy = {
 export function AppErrorView() {
   return (
     <ByWidth
-      phone={<PageNotLoaded onTryAgain={() => window.location.reload()} />}
+      phone={<PageNotLoaded onTryAgain={tryAgain} />}
       desktop={
         <AppShell title={appErrorCopy.title}>
           <BodyText role="alert">{appErrorCopy.message}</BodyText>
+          <button
+            type="button"
+            onClick={tryAgain}
+            className={cn(
+              actionClassName,
+              "mt-6 w-auto bg-primary px-8.5 text-primary-foreground active:scale-98",
+            )}
+          >
+            Try again
+          </button>
         </AppShell>
       }
     />
   );
+}
+
+function tryAgain(): void {
+  window.location.reload();
 }

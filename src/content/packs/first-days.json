@@ -46,6 +46,13 @@
     "bestKnown": "not-spicy",
     "fullerVersions": {
       "thank-you-so-much": "thank-you"
+    },
+    "goodToKnow": {
+      "pay-by-scan": {
+        "title": "Payments by phone",
+        "text": "Thailand has about 70 million people. In mid-2025 PromptPay, the system behind these QR codes, handled more than 74 million payments and transfers a day.",
+        "confirmedBy": "ai"
+      }
     }
   },
   "phrases": [
@@ -2797,7 +2804,7 @@
               "joinsNext": false
             }
           ],
-          "wordMeanings": ["stop", "here", "a little"],
+          "wordMeanings": ["stop", "here", "please"],
           "clip": {
             "url": "https://audio.streetthai.app/preview/thin-slice/stop-here-male-bd35784a862d.mp3",
             "source": "preview",
@@ -2838,7 +2845,7 @@
               "joinsNext": false
             }
           ],
-          "wordMeanings": ["stop", "here", "a little"],
+          "wordMeanings": ["stop", "here", "please"],
           "clip": {
             "url": "https://audio.streetthai.app/preview/thin-slice/stop-here-female-0ca248fb7576.mp3",
             "source": "preview",
@@ -5032,7 +5039,7 @@
               "joinsNext": false
             }
           ],
-          "wordMeanings": ["take", "go", "hospital", "a little"],
+          "wordMeanings": ["take", "go", "hospital", "please"],
           "clip": {
             "url": "https://audio.streetthai.app/preview/first-days/to-hospital-male-9323a8d5216c.mp3",
             "source": "preview",
@@ -5088,7 +5095,7 @@
               "joinsNext": false
             }
           ],
-          "wordMeanings": ["take", "go", "hospital", "a little"],
+          "wordMeanings": ["take", "go", "hospital", "please"],
           "clip": {
             "url": "https://audio.streetthai.app/preview/first-days/to-hospital-female-1d50798e2aa4.mp3",
             "source": "preview",

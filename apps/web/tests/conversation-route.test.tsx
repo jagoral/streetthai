@@ -1,11 +1,14 @@
 import { describe, expect, test, onTestFinished } from "vitest";
 import { page, userEvent } from "vitest/browser";
+import { addressOf } from "../src/features/conversation/conversation-address.ts";
 import {
   conversationKey,
   placeKey,
   practiceKey,
   talkedKey,
 } from "../src/features/conversation/conversation-store.ts";
+import { parseMetDays } from "../src/features/old-lines/met-days.parse.ts";
+import { metDaysKey } from "../src/features/old-lines/met-days.ts";
 import { politeWordKey, startedKey } from "../src/db/learner-voice-store.ts";
 import { mountApp, useAppPage } from "./app-harness.tsx";
 import { conversationCatalog as content } from "./conversation-library.ts";
@@ -181,6 +184,37 @@ describe("the ways in", () => {
     await page.getByRole("button", { name: "Go to Home" }).click();
     await seen("StreetThai");
     expect([local.has(startedKey), page.getByText(note).elements()]).toEqual([true, []]);
+  });
+
+  test("the lines of the Learner count as met at the end of the talk", async () => {
+    const local = new Map([
+      [politeWordKey, "krap"],
+      [placeKey, "talk nice-too"],
+      [conversationKey, spoken],
+    ]);
+    await mountApp("/", { content, local, isNew: true });
+    await page.getByRole("button", { name: /^Go on with Bee/ }).click();
+    await playerOpen();
+    expect(local.has(metDaysKey)).toBe(false);
+    await page.getByRole("button", { name: /^Next/ }).click();
+    await seen("You can introduce yourself in Thai.");
+    await expect
+      .poll(() => [...(parseMetDays(local.get(metDaysKey) ?? null)?.lines.keys() ?? [])])
+      .toEqual([
+        "hello",
+        "my-name-sam",
+        "whats-your-name",
+        "from-uk",
+        "studying",
+        "nice-to-meet-you",
+      ]);
+  });
+
+  test("the last page of the talk opened again counts nothing", async () => {
+    const local = new Map([[conversationKey, spoken]]);
+    await mountApp(`/hello${lastPage}`, { content, local });
+    await seen("You can introduce yourself in Thai.");
+    expect(local.has(metDaysKey)).toBe(false);
   });
 
   test("the last page ends it, so the app opens with Home also when it was closed there", async () => {
@@ -418,6 +452,7 @@ describe("the ways in", () => {
   });
 });
 
+const lastPage = `#${addressOf({ part: "done" })}`;
 const spoken = JSON.stringify({ name: "", country: "from-uk", occupation: "studying" });
 
 async function seen(title: string): Promise<void> {

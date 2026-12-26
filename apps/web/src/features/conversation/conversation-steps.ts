@@ -1,9 +1,10 @@
-import type {
-  ConversationCard,
-  FirstConversation,
-  Syllable,
-  Voice,
-  WordLine,
+import {
+  conversationPhrases,
+  type ConversationCard,
+  type FirstConversation,
+  type Syllable,
+  type Voice,
+  type WordLine,
 } from "@streetthai/content";
 import { meantWords } from "../phrases/word-meanings.ts";
 
@@ -145,6 +146,17 @@ export function knownChoices(
 /** What the Learner says in the conversation, their own hello first. */
 export function ownKeys(choices: Pick<Choices, "occupation">): readonly StepKey[] {
   return keysOf("talk", choices).filter((key) => speakerOf(key) === "you");
+}
+
+/**
+ * The ids of the phrases and words that the Learner has said once the talk is over. A country without a line is
+ * not among them, because the page showed another one in its place.
+ */
+export function saidIds({ country, occupation }: Choices): readonly string[] {
+  const { hello, myName, askName, niceToMeetYou } = conversationPhrases;
+  const ownCountry = country === undefined || country === "another" ? [] : [country];
+  const work = occupation === undefined || occupation === "none" ? [] : [occupation];
+  return [hello, myName, askName, ...ownCountry, ...work, niceToMeetYou];
 }
 
 /** Sound Spelling as it is written and read out, such as `sà-wàt-dii`. */
