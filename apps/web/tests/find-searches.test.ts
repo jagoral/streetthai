@@ -82,6 +82,11 @@ const searches: readonly (readonly [typed: string, phraseId: string])[] = [
   ["okay", "ok-can-do"],
   ["sure", "ok-can-do"],
   ["maybe", "maybe"],
+  ["of course", "of-course"],
+  ["great", "great"],
+  ["good idea", "good-idea"],
+  ["i see", "oh-i-see"],
+  ["see you later", "see-you-later"],
 ];
 
 test.each(searches)("“%s” finds %s first", (typed, id) => {
@@ -454,10 +459,6 @@ test("the line on dishes stands first for a food, a diet and a refusal, and not 
   expect([...first, ...alsoFirst].filter((text) => !saysHowDishesAreFound(text))).toEqual([]);
   const others = ["no", "not", "free", "no problem", "no, thank you", "i don't understand", "yes"];
   expect(others.filter(namesFood)).toEqual([]);
-});
-
-test("“of course” finds the phrase that agrees, also beside one with these words", () => {
-  expect(phraseIds("of course")).toContain("ok-can-do");
 });
 
 test("the phrases stand over the words only when the first is the answer itself", () => {
