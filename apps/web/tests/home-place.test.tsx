@@ -40,8 +40,11 @@ test("a phrase that was only opened stays the next one on Home, until it was hea
   await router.navigate({ to: "/" });
   await expect.element(start).toBeVisible();
   await start.click();
+  await expect.poll(firstStrokeIsOn).toBe("false");
   await page.getByRole("button", { name: "Play your line" }).click();
   await soundBegins(audio);
+  audio.finish();
+  await expect.poll(firstStrokeIsOn).toBe("true");
   await router.navigate({ to: "/" });
   await expect.element(page.getByRole("link", { name: "Start: No chili, please" })).toBeVisible();
   expect(JSON.parse(local.get(placesKey) ?? "")).toEqual({
@@ -266,6 +269,11 @@ test("Back on Home from the phrase that Start opened, Start has the focus", asyn
   router.history.back();
   await expect.element(page.getByRole("link", { name: "Start: Not spicy, please" })).toHaveFocus();
 });
+
+/** Whether the first phrase has its colour in the line of its Scene, over the open phrase. */
+function firstStrokeIsOn() {
+  return document.querySelector('[data-slot="trail"] [data-on]')?.getAttribute("data-on");
+}
 
 function startOfCity() {
   return page.getByRole("link", { name: /^(Start|Continue): I'll pay in cash/ });

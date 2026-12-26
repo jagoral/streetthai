@@ -49,6 +49,8 @@ export interface PhraseCardScreenProps {
   place?: PhrasePlace | undefined;
   /** Where the phrase stands in its Scene. Without it the page says nothing of a Scene. */
   scenePlace?: ScenePlace | undefined;
+  /** Whether the phrase is done, so that its stroke in the line of its Scene has its colour. */
+  isDone?: boolean;
   /** What a screen reader hears of the Scene when another phrase opens. */
   sceneText?: string | undefined;
   onOpen?: (card: PhraseCard) => void;
@@ -102,6 +104,7 @@ export function PhraseCardScreen({
   nextId,
   place,
   scenePlace,
+  isDone = false,
   sceneText,
   onOpen = () => {},
   saved,
@@ -177,7 +180,12 @@ export function PhraseCardScreen({
           </Link>
           {scenePlace !== undefined && saved?.save.message === undefined && (
             <div className="@container flex min-w-0 flex-1 justify-center">
-              <SceneTrail key={scenePlace.scene.id} {...scenePlace} voice={voices.voice} />
+              <SceneTrail
+                key={scenePlace.scene.id}
+                {...scenePlace}
+                voice={voices.voice}
+                isDone={isDone}
+              />
             </div>
           )}
           <div key={card.id} className="flex min-w-0 items-center">
@@ -293,13 +301,14 @@ export function PhraseCardScreen({
 
 interface SceneTrailProps extends Pick<ScenePlace, "scene" | "at"> {
   voice: Voice;
+  isDone: boolean;
 }
 
 /**
- * The phrases of the open Scene as one line of strokes. The open one has its colour too, with the ball at its
- * end, so the line is full on the last phrase.
+ * The phrases of the open Scene as one line of strokes. The open one gets its colour, and the ball goes to its
+ * end, once it is done, as on Home. So the line is full once the last phrase was heard.
  */
-function SceneTrail({ scene, at, voice }: SceneTrailProps) {
+function SceneTrail({ scene, at, voice, isDone }: SceneTrailProps) {
   const steps = useMemo(
     () => scene.phrases.map(({ meaning, tones }) => ({ name: meaning, tone: tones[voice] })),
     [scene, voice],
@@ -310,7 +319,7 @@ function SceneTrail({ scene, at, voice }: SceneTrailProps) {
       steps={steps}
       size={sceneTrail}
       step={at}
-      isHeard
+      isHeard={isDone}
       className="relative hidden shrink-0 @min-[150px]:block"
     />
   );
