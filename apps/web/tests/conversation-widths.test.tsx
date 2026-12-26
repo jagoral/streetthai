@@ -4,7 +4,7 @@ import type { Place } from "../src/features/conversation/conversation-run.ts";
 import { useRidePage } from "./ball-ride-harness.tsx";
 import { act } from "./build-up-harness.tsx";
 import { ball, openConversation } from "./conversation-harness.tsx";
-import { expectNoOverlap, expectTargets } from "./screen-checks.ts";
+import { expectNoOverlap, expectTargets, expectTextInside } from "./screen-checks.ts";
 import { resetZoom, zoomText } from "./zoom-text.ts";
 
 useRidePage();
@@ -168,23 +168,6 @@ test.for([
   expect(main?.textContent).toContain(name);
   if (main !== null) expectTextInside(main);
 });
-
-/** Every letter that can be seen stands inside the page, and the page does not scroll sideways. */
-function expectTextInside(main: Element): void {
-  expect(document.documentElement.scrollWidth).toBeLessThanOrEqual(window.innerWidth);
-  const outside: string[] = [];
-  const texts = document.createTreeWalker(main, NodeFilter.SHOW_TEXT);
-  while (texts.nextNode() !== null) {
-    const { currentNode } = texts;
-    if (currentNode.parentElement?.closest(".sr-only")) continue;
-    const range = document.createRange();
-    range.selectNodeContents(currentNode);
-    const { left, right } = range.getBoundingClientRect();
-    if (left < 0 || right > window.innerWidth)
-      outside.push(`${currentNode.textContent}: ${left} to ${right}`);
-  }
-  expect(outside).toEqual([]);
-}
 
 const longChoices = {
   name: "Maximiliana Konstantynopolitańczykiewicz",

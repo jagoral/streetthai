@@ -68,6 +68,7 @@ export type ConversationEvent =
   /** The clip has waited after the first word of the longest line. */
   | { readonly type: "paused" }
   | { readonly type: "showed-words" }
+  | { readonly type: "hid-words" }
   | { readonly type: "writes" | "cancelled" }
   | { readonly type: "wrote"; readonly name: string }
   | { readonly type: "talks" }
@@ -150,6 +151,8 @@ export function conversationRun(run: ConversationRun, event: ConversationEvent):
       return chose(run, "ask-work", { ...choices, occupation: event.occupation });
     case "showed-words":
       return stayed({ ...run, showsWords: true });
+    case "hid-words":
+      return stayed({ ...run, showsWords: false, isHeard: false });
     case "writes":
       return stayed({ ...run, saying: undefined, isWriting: true });
     case "cancelled":
@@ -203,6 +206,12 @@ export function hidesWords(run: ConversationRun): boolean {
     !run.isHeard &&
     run.saying?.what !== "line"
   );
+}
+
+/** Whether the words of the Learner's line stand there and can be hidden again. */
+export function canHideWords(run: ConversationRun): boolean {
+  if (!("key" in run.place) || talkParts[run.place.part].hidesAgain !== true) return false;
+  return speakerOf(run.place.key) === "you" && !hidesWords(run) && run.saying?.what !== "line";
 }
 
 /** Whether the meaning of what Bee says still waits for the end of the clip, in Talk with Bee. */

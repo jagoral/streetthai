@@ -1,0 +1,134 @@
+import { createContentCatalog } from "@streetthai/content";
+import { committedLibrary } from "@streetthai/content/committed";
+import { expect, test } from "vitest";
+import { page } from "vitest/browser";
+import { ball, largeWords, openTalk, title, voice, type Opened } from "./conversation-harness.tsx";
+import { useRidePage } from "./ball-ride-harness.tsx";
+import { act, glide } from "./build-up-harness.tsx";
+import {
+  expectNoOverlap,
+  expectReadable,
+  expectTargets,
+  expectTextInside,
+} from "./screen-checks.ts";
+
+const stall = await createContentCatalog("user-testing", committedLibrary).getStallTalk();
+if (stall === undefined) throw new Error("the library has no talk at the stall");
+useRidePage([390, 844]);
+
+const apart = 'section [data-glide$="-letters"], h1, header, [data-slot="key-caption"]';
+
+const start = { part: "stall", key: "own-to-go" } as const;
+
+test("the first line says where the Learner is, and hides its words until they are asked for", async () => {
+  await open();
+  await expect.element(page.getByText("You have just ordered an iced tea.")).toBeVisible();
+  expect(title()).toBe("I’ll take it to go, please.");
+  expect(largeWords()).toEqual([]);
+  expect(voice()).toContain("Say it aloud, then press Play.");
+  expect(voice()).not.toContain("glàp");
+  await page.getByRole("button", { name: "Show the words" }).click();
+  await expect.poll(largeWords).toContain("ao");
+  await page.getByRole("button", { name: "Hide the words" }).click();
+  await expect.poll(largeWords).toEqual([]);
+  await expect.element(page.getByRole("button", { name: "Show the words" })).toBeVisible();
+});
+
+test("the seller is heard before the English shows, and then stands small over the next line", async () => {
+  const { audio, motion } = await open();
+  await next();
+  await glide(motion, 1500);
+  expect(title()).toBe("Listen to the seller.");
+  expect(audio.started.at(-1)).toBe(stall?.lines.wait.lines.female.clip?.url);
+  await act(() => audio.finish());
+  await expect.poll(title).toBe("Wait a moment, please.");
+  await glide(motion, 400);
+  await next();
+  await glide(motion, 1500);
+  await expect.element(page.getByRole("button", { name: /Seller: Wait a moment/ })).toBeVisible();
+  expect(title()).toBe("How much is this?");
+  expect(ball().isSeen).toBe(true);
+});
+
+test("the talk has eight lines and ends on the four of the Learner, which play", async () => {
+  const opened = await open();
+  const titles = await playAll(opened);
+  expect(titles).toEqual([
+    "I’ll take it to go, please.",
+    "Listen to the seller.",
+    "How much is this?",
+    "Listen to the seller.",
+    "Can I scan to pay?",
+    "Listen to the seller.",
+    "Thank you.",
+    "Listen to the seller.",
+  ]);
+  expect(title()).toBe("You can ask the price and pay in Thai.");
+  await expect.element(page.getByText("Preview Audio")).toBeVisible();
+  const rows = page.getByRole("button", { name: /^Play\. / });
+  expect(rows.all()).toHaveLength(4);
+  await page.getByRole("button", { name: /^Play\. How much is this/ }).click();
+  await glide(opened.motion, 1500);
+  expect(opened.audio.started.at(-1)).toBe(stall?.lines.askPrice.lines.male.clip?.url);
+  await page.getByRole("button", { name: "Say it all again" }).click();
+  await glide(opened.motion, 1500);
+  expect(title()).toBe("I’ll take it to go, please.");
+  await playAll(opened);
+  await page.getByRole("button", { name: "Done" }).click();
+  expect(opened.log).toEqual(["home"]);
+});
+
+test("Back on the first line and Skip leave the talk", async () => {
+  const { log } = await open();
+  await page.getByRole("button", { name: "Back" }).click();
+  await page.getByRole("button", { name: "Skip" }).click();
+  expect(log).toEqual(["left", "skipped"]);
+});
+
+test.each([
+  [320, 568, false],
+  [390, 664, false],
+  [390, 844, false],
+  [1024, 768, true],
+  [1440, 900, true],
+])("at %i x %i every page of the talk fits and can be read", async (width, height, isWide) => {
+  await page.viewport(width, height);
+  const opened = await open(isWide);
+  for (let line = 0; line <= 8; line += 1) {
+    const main = page.getByRole("main").element();
+    expectTextInside(main);
+    expectNoOverlap([...main.querySelectorAll(apart)]);
+    expectReadable(main, "h1, [data-glide$='-letters'], [data-glide$='-letters'] *");
+    expectTargets(main);
+    if (line === 8) break;
+    await hearAll(opened);
+    await next();
+    await glide(opened.motion, 1500);
+  }
+  expect(title()).toBe("You can ask the price and pay in Thai.");
+});
+
+function open(isWide = false): Promise<Opened> {
+  return openTalk(start, stall, { isWide });
+}
+
+async function playAll({ audio, motion }: Opened): Promise<readonly string[]> {
+  const titles: string[] = [];
+  for (let line = 0; line < 8; line += 1) {
+    titles.push(title() ?? "");
+    await hearAll({ audio, motion });
+    await next();
+    await glide(motion, 1500);
+  }
+  return titles;
+}
+
+/** Lets the clip end, and Next rest for a moment, as it does after each clip. */
+async function hearAll({ audio, motion }: Pick<Opened, "audio" | "motion">): Promise<void> {
+  await act(() => audio.finish());
+  await glide(motion, 400);
+}
+
+async function next(): Promise<void> {
+  await page.getByRole("button", { name: /^Next/ }).click();
+}

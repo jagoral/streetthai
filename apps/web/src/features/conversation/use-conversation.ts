@@ -1,4 +1,4 @@
-import type { FirstConversation, SpokenLine, Voice } from "@streetthai/content";
+import type { SpokenLine, Voice } from "@streetthai/content";
 import { useEffect, useLayoutEffect, useMemo, useReducer, useRef, useState } from "react";
 import type { AudioPlayer } from "../../audio/audio-player.ts";
 import type { SlowerStore } from "../../audio/slower-store.ts";
@@ -38,10 +38,11 @@ import {
   stepOf,
   type Choices,
   type ConversationStep,
+  type TalkLines,
 } from "./conversation-steps.ts";
 
 export interface ConversationOptions {
-  conversation: FirstConversation;
+  conversation: TalkLines;
   voice: Voice;
   audio: AudioPlayer;
   motion: RideMotion;
@@ -116,11 +117,12 @@ export function useConversation({
     () => keyOfBefore && stepOf(conversation, keyOfBefore, { voice, choices }),
     [choices, conversation, keyOfBefore, voice],
   );
-  const own = useMemo(
-    () => ownKeys(choices).map((one) => stepOf(conversation, one, { voice, choices })),
-    [choices, conversation, voice],
-  );
   const part = "key" in place ? place.part : endPages[place.part].after;
+  const ownPart = "countries" in conversation ? "talk" : "stall";
+  const own = useMemo(
+    () => ownKeys(choices, ownPart).map((one) => stepOf(conversation, one, { voice, choices })),
+    [choices, conversation, ownPart, voice],
+  );
   const all = useMemo(
     () => keysOf(part, choices).map((one) => stepOf(conversation, one, { voice, choices })),
     [choices, conversation, part, voice],
@@ -276,7 +278,9 @@ function lineAfter(
   { conversation, voice }: Pick<ConversationOptions, "conversation" | "voice">,
 ): SpokenLine | undefined {
   const { saying, choices } = run;
-  const key = typeof saying?.what === "number" ? ownKeys(choices)[saying.what] : keyOf(run);
+  const ownPart = "countries" in conversation ? "talk" : "stall";
+  const key =
+    typeof saying?.what === "number" ? ownKeys(choices, ownPart)[saying.what] : keyOf(run);
   return key && stepOf(conversation, key, { voice, choices }).line;
 }
 

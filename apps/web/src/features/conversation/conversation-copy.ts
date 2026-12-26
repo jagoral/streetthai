@@ -47,6 +47,8 @@ export const failedText = "This recording did not load. You can read the line an
 export interface EndPageCopy {
   readonly title: string;
   readonly text: string;
+  /** Whether each line has a Play sign, and the page says what kind of sound it has. */
+  readonly showsPlay?: boolean;
   /** The filled button, and then the quiet one. */
   readonly buttons: readonly [EndPageButton, EndPageButton];
 }
@@ -73,7 +75,28 @@ export const endPageCopy: Readonly<Record<EndPage, EndPageCopy>> = {
       { leads: "to-talk", label: "Talk with Bee again" },
     ],
   },
+  paid: {
+    title: "You can ask the price and pay in Thai.",
+    text: "Try it at a stall today. These are your lines:",
+    showsPlay: true,
+    buttons: [
+      { leads: "away", label: "Done" },
+      { leads: "to-talk", label: "Say it all again" },
+    ],
+  },
 };
+
+/** What stands over the first line of a talk, where no line was said before. */
+export function sceneOf(place: Place): Scene | undefined {
+  return place.part === "stall"
+    ? { place: "At the drinks stall", text: "You have just ordered an iced tea." }
+    : undefined;
+}
+
+export interface Scene {
+  readonly place: string;
+  readonly text: string;
+}
 
 /** English as the screens write it, with a curly apostrophe. */
 export function asCopy(text: string): string {
@@ -83,6 +106,7 @@ export function asCopy(text: string): string {
 /** Who has the turn, in words. */
 export function turnLabel(place: Place, speaker: Speaker): string {
   if (speaker === "you") return "Your turn";
+  if (place.part === "stall") return `The ${seller} says`;
   return `${knowsName(place) ? other.name : other.stranger} says`;
 }
 
@@ -123,14 +147,16 @@ export function meaningOfStep({ key, card }: ConversationStep, choices: Choices)
 
 /** The title of the open line. */
 export function titleOfStep(run: ConversationRun, step: ConversationStep): string {
-  if (isListening(run)) return `Listen to ${other.name}.`;
+  if (isListening(run))
+    return `Listen to ${run.place.part === "stall" ? `the ${seller}` : other.name}.`;
   return run.isOpen ? meaningOfStep(step, run.choices) : asCopy(step.card.meaning);
 }
 
 /** What stands over the small line, such as "Bee: What do you do?". While it sounds it says what the clip says. */
 export function labelBefore(run: ConversationRun, before: ConversationStep): string {
   const isStranger = before.key === "hello" && run.place.part === "learn";
-  const who = before.speaker === "you" ? "You" : isStranger ? other.stranger : other.name;
+  const partner = run.place.part === "stall" ? "Seller" : isStranger ? other.stranger : other.name;
+  const who = before.speaker === "you" ? "You" : partner;
   const isPlaying = run.saying?.what === "before";
   const meaning = isPlaying ? asCopy(before.card.meaning) : meaningOfStep(before, run.choices);
   return `${who}: ${meaning}`;
@@ -254,6 +280,7 @@ export function noteOf(
       };
     case "ask-work":
     case "own-hello":
+    default:
       return undefined;
   }
 }
@@ -314,7 +341,7 @@ function talkNote(
   if (isHeard) return { text: "Say it once more, or go on." };
   if (key === "own-name")
     return { text: "Say your name, lips spread for", sound: newVowel.letter, after: "." };
-  return { text: tasks[key] ?? "" };
+  return { text: tasks[key] ?? "Say it aloud, then press Play." };
 }
 
 /** The polite word that ends the line, which a woman says in another tone in a question. */
@@ -326,6 +353,7 @@ const newVowel: LetterHelp = {
 /** The one who talks with the Learner, before and after they said their name. */
 const other = { stranger: "Your neighbour", name: "Bee" } as const;
 
+const seller = "seller";
 const male = politeWords.male.syllable.soundSpelling;
 const female = politeWords.female.syllable.soundSpelling;
 

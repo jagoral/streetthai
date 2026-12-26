@@ -4,7 +4,7 @@ import type { ClipPlayback } from "../../audio/use-clip-playback.ts";
 import type { RideMotion } from "../../ride/ride-motion.ts";
 import { cn } from "../../lib/utils.ts";
 import { PlayGlyph } from "../steps/step-player.tsx";
-import { gapWord, labelBefore } from "./conversation-copy.ts";
+import { gapWord, labelBefore, sceneOf } from "./conversation-copy.ts";
 import type { ConversationRun } from "./conversation-run.ts";
 import { gapAt, spelled, type ConversationStep } from "./conversation-steps.ts";
 
@@ -34,7 +34,24 @@ export function SmallLine({
   const height = isWide && !isLow ? "min-h-21" : "min-h-16.5";
   const isPlaying = run.saying?.what === "before";
   const sounding = useSoundingWord(isPlaying ? before : undefined, { clipTime, motion });
-  if (before === undefined) return <div className={cn("shrink-0", height)} />;
+  if (before === undefined) {
+    const scene = sceneOf(run.place);
+    return (
+      <div
+        data-leaves=""
+        className={cn("relative z-2 flex shrink-0 flex-col justify-center gap-px", height)}
+      >
+        {scene !== undefined && (
+          <>
+            <p className={cn("text-muted-foreground", isWide ? "text-ui-md" : "text-ui-sm")}>
+              {scene.place}
+            </p>
+            <p className={isWide ? "text-ui-lead-lg" : "text-ui-lead"}>{scene.text}</p>
+          </>
+        )}
+      </div>
+    );
+  }
   const label = labelBefore(run, before);
   const gap = gapAt(before.key, run.choices);
   return (

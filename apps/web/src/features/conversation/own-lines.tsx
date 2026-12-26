@@ -3,6 +3,7 @@ import { actionClassName } from "../../components/action-class.ts";
 import { cn } from "../../lib/utils.ts";
 import { ConversationLine } from "./conversation-line.tsx";
 import { asCopy, endPageCopy, failedText, meaningOfStep, spokenLine } from "./conversation-copy.ts";
+import { PlayGlyph } from "../steps/step-player.tsx";
 import type { ConversationRun } from "./conversation-run.ts";
 import type { ConversationStep, EndPage } from "./conversation-steps.ts";
 import type { FittedConversationLine } from "./line-fit.ts";
@@ -41,6 +42,7 @@ export function OwnLines({
   const {
     title,
     text,
+    showsPlay = false,
     buttons: [first, second],
   } = endPageCopy[page];
   const act = { "to-talk": onTalk, away: onDone };
@@ -63,6 +65,11 @@ export function OwnLines({
       >
         {run.hasFailed ? <span className="text-destructive">{failedText}</span> : text}
       </p>
+      {showsPlay && steps.some(({ line }) => line.clip?.source === "preview") && (
+        <p data-enters="" className="relative z-2 pt-1 text-ui-sm text-muted-foreground">
+          Preview Audio
+        </p>
+      )}
     </div>
   );
   const buttons = (
@@ -93,7 +100,14 @@ export function OwnLines({
     </div>
   );
   const list = (
-    <ol data-leaves="" className={cn("list-none", isWide ? "min-w-0 flex-1" : "pt-1.5 pb-4")}>
+    <ol
+      data-leaves=""
+      className={cn(
+        "list-none",
+        isWide ? "min-w-0 flex-1" : "pt-1.5 pb-4",
+        isWide && showsPlay && "max-w-120",
+      )}
+    >
       {steps.map((step, index) => {
         const line = fits[index];
         const isPlaying = run.saying?.what === index;
@@ -109,6 +123,8 @@ export function OwnLines({
               className={cn(
                 "block w-full touch-control text-left",
                 isWide ? "pt-1" : page === "lines" ? "pt-2.5" : "pt-1.75",
+                showsPlay && "relative",
+                showsPlay && (isWide ? "pt-3" : "[@media(min-height:740px)]:pt-4.5"),
               )}
             >
               <span
@@ -125,6 +141,15 @@ export function OwnLines({
                 isFilling={isPlaying && run.saying?.part === "sounds"}
                 hasMeanings={false}
               />
+              {showsPlay && (
+                <span
+                  data-enters=""
+                  className="absolute right-1 bottom-0 flex items-center text-muted-foreground"
+                  style={{ height: line.height - 4 }}
+                >
+                  <PlayGlyph sounds={isPlaying} className="size-4.5" />
+                </span>
+              )}
             </button>
           </li>
         );

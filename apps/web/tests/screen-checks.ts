@@ -95,6 +95,23 @@ export function boxOf(element: Element): Box {
 
 export type Box = Omit<DOMRect, "toJSON">;
 
+/** Every letter that can be seen stands inside the page, and the page does not scroll sideways. */
+export function expectTextInside(main: Element): void {
+  expect(document.documentElement.scrollWidth).toBeLessThanOrEqual(window.innerWidth);
+  const outside: string[] = [];
+  const texts = document.createTreeWalker(main, NodeFilter.SHOW_TEXT);
+  while (texts.nextNode() !== null) {
+    const { currentNode } = texts;
+    if (currentNode.parentElement?.closest(".sr-only")) continue;
+    const range = document.createRange();
+    range.selectNodeContents(currentNode);
+    const { left, right } = range.getBoundingClientRect();
+    if (left < 0 || right > window.innerWidth)
+      outside.push(`${currentNode.textContent}: ${left} to ${right}`);
+  }
+  expect(outside).toEqual([]);
+}
+
 /** Every link and button that the layout shows is large enough for a finger. */
 export function expectTargets(container: Element): void {
   for (const target of container.querySelectorAll("a, button")) {

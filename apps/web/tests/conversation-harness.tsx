@@ -1,4 +1,4 @@
-import type { FirstConversation, Voice } from "@streetthai/content";
+import type { FirstConversation, StallTalk, Voice } from "@streetthai/content";
 import type { SoundStart } from "../src/audio/sound-start.ts";
 import { places, type Place } from "../src/features/conversation/conversation-run.ts";
 import { ConversationScreen } from "../src/features/conversation/conversation-screen.tsx";
@@ -18,6 +18,8 @@ export interface OpenOptions {
   readonly voice?: Voice;
   readonly choices?: Partial<Choices>;
   readonly conversation?: FirstConversation;
+  /** The talk at the stall, in the place of the first conversation. */
+  readonly talk?: StallTalk;
   readonly isWide?: boolean;
   readonly isGreeted?: boolean;
 }
@@ -29,6 +31,16 @@ export interface Opened {
   readonly kept: readonly Choices[];
 }
 
+/** Opens the talk at the drinks stall. */
+export function openTalk(
+  place: Place,
+  talk: StallTalk | undefined,
+  options: OpenOptions = {},
+): Promise<Opened> {
+  if (talk === undefined) throw new Error("the library has no talk at the stall");
+  return openConversation(place, { ...options, talk });
+}
+
 /** Opens the conversation at a place, with the ball at rest. After that nothing moves until the test draws the frames. */
 export async function openConversation(place: Place, options: OpenOptions = {}): Promise<Opened> {
   const {
@@ -38,6 +50,7 @@ export async function openConversation(place: Place, options: OpenOptions = {}):
     voice: learner = "male",
     choices = {},
     conversation = whole,
+    talk,
     isWide = false,
     isGreeted = false,
   } = options;
@@ -52,7 +65,7 @@ export async function openConversation(place: Place, options: OpenOptions = {}):
         path: "/",
         component: () => (
           <ConversationScreen
-            conversation={conversation}
+            conversation={talk ?? conversation}
             voice={learner}
             audio={audio}
             motion={motion}

@@ -1,6 +1,8 @@
 import type {
   ConversationCard,
   FirstConversation,
+  StallLineId,
+  StallTalk,
   Syllable,
   Voice,
   WordLine,
@@ -17,19 +19,27 @@ export interface Choices {
   readonly occupation: string | undefined;
 }
 
-export type StepKey = (typeof stepKeys)[number];
+export type StepKey = BeeKey | StallKey;
 
-/** `learn`: line by line. `talk`: the same conversation from memory, which the Learner begins. */
-export type Part = "learn" | "talk";
+/** The lines of a talk: with Bee, or at the drinks stall. */
+export type TalkLines = FirstConversation | StallTalk;
 
-/** A page with the Learner's lines. `lines`: before Talk with Bee. `done`: after it. */
-export type EndPage = "lines" | "done";
+/**
+ * `learn`: line by line. `talk`: the same conversation from memory, which the Learner begins. `stall`: the talk
+ * at the drinks stall, from memory too, because its lines were learned as phrases.
+ */
+export type Part = "learn" | "talk" | "stall";
+
+/** A page with the Learner's lines. `lines`: before Talk with Bee. `done`: after it. `paid`: after the stall. */
+export type EndPage = "lines" | "done" | "paid";
 
 /** How the lines of a part are said, and what stands around them. */
 export interface TalkPart {
   readonly first: StepKey;
   /** Whether the Learner remembers the words, and hears the other one before the English shows. */
   readonly isFromMemory: boolean;
+  /** Whether words that were shown can be hidden again. */
+  readonly hidesAgain?: boolean;
   /** The page that Back opens from the first line. Without one Back leaves. */
   readonly before?: EndPage;
   readonly end: EndPage;
@@ -38,12 +48,14 @@ export interface TalkPart {
 export const talkParts: Readonly<Record<Part, TalkPart>> = {
   learn: { first: "hello", isFromMemory: false, end: "lines" },
   talk: { first: "own-hello", isFromMemory: true, before: "lines", end: "done" },
+  stall: { first: "own-to-go", isFromMemory: true, hidesAgain: true, end: "paid" },
 };
 
 /** The part that ends on a page, and the part that the page leads to. */
 export const endPages: Readonly<Record<EndPage, { readonly after: Part; readonly next: Part }>> = {
   lines: { after: "learn", next: "talk" },
   done: { after: "talk", next: "talk" },
+  paid: { after: "stall", next: "stall" },
 };
 
 export type Speaker = "you" | "neighbour";
@@ -71,7 +83,8 @@ export function keysOf(
   part: Part,
   { occupation }: Pick<Choices, "occupation">,
 ): readonly StepKey[] {
-  return stepKeys.filter((key) => {
+  if (part === "stall") return stallKeys;
+  return beeKeys.filter((key) => {
     if (key === "own-hello") return part === "talk";
     return occupation !== "none" || (key !== "ask-work" && key !== "own-work");
   });
@@ -89,7 +102,7 @@ export function gapAt(key: StepKey, { country }: Pick<Choices, "country">): numb
 
 /** The line behind a key. The neighbour has the other voice than the Learner. */
 export function stepOf(
-  conversation: FirstConversation,
+  conversation: TalkLines,
   key: StepKey,
   { voice, choices }: StepLook,
 ): ConversationStep {
@@ -112,10 +125,10 @@ export interface StepLook {
 }
 
 /** What was kept, without the countries and occupations that this conversation does not have. */
-export function knownChoices(
-  { countries, occupations }: FirstConversation,
-  { name, country, occupation }: Choices,
-): Choices {
+export function knownChoices(talk: TalkLines, choices: Choices): Choices {
+  if (!("countries" in talk)) return choices;
+  const { countries, occupations } = talk;
+  const { name, country, occupation } = choices;
   return {
     name,
     country: country === undefined || knows(countries, country) ? country : "another",
@@ -123,9 +136,12 @@ export function knownChoices(
   };
 }
 
-/** What the Learner says in the conversation, their own hello first. */
-export function ownKeys(choices: Pick<Choices, "occupation">): readonly StepKey[] {
-  return keysOf("talk", choices).filter((key) => speakerOf(key) === "you");
+/** What the Learner says in a talk from memory. With Bee their own hello is the first line. */
+export function ownKeys(
+  choices: Pick<Choices, "occupation">,
+  part: Part = "talk",
+): readonly StepKey[] {
+  return keysOf(part, choices).filter((key) => speakerOf(key) === "you");
 }
 
 /** Sound Spelling as it is written and read out, such as `sà-wàt-dii`. */
@@ -137,7 +153,9 @@ export function otherVoice(voice: Voice): Voice {
   return voice === "male" ? "female" : "male";
 }
 
-const stepKeys = [
+type BeeKey = (typeof beeKeys)[number];
+
+const beeKeys = [
   "own-hello",
   "hello",
   "own-name",
@@ -151,21 +169,72 @@ const stepKeys = [
   "nice-too",
 ] as const;
 
+/** The lines at the stall in the order they are said, each with the line of the library behind it. */
+const stallLines = {
+  "own-to-go": "toGo",
+  wait: "wait",
+  "own-ask-price": "askPrice",
+  price: "price",
+  "own-ask-to-scan": "askToScan",
+  "scan-here": "scanHere",
+  "own-thanks": "thanks",
+  welcome: "welcome",
+} as const satisfies Record<string, StallLineId>;
+
+type StallKey = keyof typeof stallLines;
+
+const stallKeys = [
+  "own-to-go",
+  "wait",
+  "own-ask-price",
+  "price",
+  "own-ask-to-scan",
+  "scan-here",
+  "own-thanks",
+  "welcome",
+] as const satisfies readonly StallKey[];
+
+/** What the other one says: the neighbour, or the seller. */
 const neighbourKeys = [
   "hello",
   "name",
   "ask-country",
   "ask-work",
   "nice-too",
+  "wait",
+  "price",
+  "scan-here",
+  "welcome",
 ] as const satisfies readonly StepKey[];
+
+/** A line was asked for that belongs to the other talk. */
+class ForeignLineError extends Error {
+  constructor(key: StepKey) {
+    super(`This talk has no line "${key}"`);
+    this.name = "ForeignLineError";
+  }
+}
+
+function isStallKey(key: StepKey): key is StallKey {
+  return key in stallLines;
+}
 
 function knows(cards: readonly ConversationCard[], id: string): boolean {
   return cards.some((card) => card.id === id);
 }
 
-function cardOf(
+function cardOf(talk: TalkLines, key: StepKey, choices: Choices): ConversationCard {
+  if ("countries" in talk) {
+    if (isStallKey(key)) throw new ForeignLineError(key);
+    return beeCardOf(talk, key, choices);
+  }
+  if (!isStallKey(key)) throw new ForeignLineError(key);
+  return talk.lines[stallLines[key]];
+}
+
+function beeCardOf(
   { lines, countries, occupations }: FirstConversation,
-  key: StepKey,
+  key: BeeKey,
   { country, occupation }: Choices,
 ): ConversationCard {
   switch (key) {

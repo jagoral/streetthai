@@ -1,4 +1,4 @@
-import type { FirstConversation, Voice } from "@streetthai/content";
+import type { ConversationCard, Voice } from "@streetthai/content";
 import { useEffect, useLayoutEffect, useMemo, useRef, type ReactNode } from "react";
 import { browserHasShown } from "../../lib/screen-change.ts";
 import type { AudioPlayer } from "../../audio/audio-player.ts";
@@ -36,6 +36,7 @@ import {
 import { ConversationLine } from "./conversation-line.tsx";
 import { conversationLayout } from "./conversation-layout.ts";
 import {
+  canHideWords,
   hidesWords,
   isAsking,
   isListening,
@@ -44,7 +45,7 @@ import {
   type ConversationRun,
   type Place,
 } from "./conversation-run.ts";
-import { noChoices, talkParts, type Choices } from "./conversation-steps.ts";
+import { noChoices, talkParts, type Choices, type TalkLines } from "./conversation-steps.ts";
 import { fitConversationLine } from "./line-fit.ts";
 import { NameButtons, NameField } from "./name-field.tsx";
 import { footerClassName, OwnLines } from "./own-lines.tsx";
@@ -58,7 +59,7 @@ import { useTextRuler } from "./use-text-ruler.ts";
 import { nameWords } from "./word-names.ts";
 
 export interface ConversationScreenProps {
-  conversation: FirstConversation;
+  conversation: TalkLines;
   voice: Voice;
   audio: AudioPlayer;
   motion?: RideMotion | undefined;
@@ -89,8 +90,8 @@ export interface ConversationScreenProps {
 }
 
 /**
- * The First Conversation. The Learner and their neighbour pass one ball to each other, and whoever has it
- * speaks. A phone shows it in a column, and a desktop over the whole window with the same parts.
+ * The First Conversation, or the talk at the drinks stall. The Learner and the other one pass one ball to each
+ * other, and whoever has it speaks. A phone shows it in a column, and a desktop over the whole window with the same parts.
  */
 export function ConversationScreen({
   conversation,
@@ -210,7 +211,7 @@ export function ConversationScreen({
           ...(step.key === "ask-work" &&
             asks &&
             Object.fromEntries(
-              conversation.occupations.map(({ id }, at) => [
+              occupationsOf(conversation).map(({ id }, at) => [
                 `${at + 1}`,
                 () => send({ type: "chose-occupation", occupation: id }),
               ]),
@@ -229,10 +230,16 @@ export function ConversationScreen({
   const letterHelp = noteNow?.letter && (
     <LetterHelpText help={noteNow.letter} name={`${placeName}-letter`} isWide={isWide} />
   );
-  const showWords = hidesWords(run) && (
+  const showWords = hidesWords(run) ? (
     <TextButton name={`${placeName}-show`} onClick={() => send({ type: "showed-words" })}>
       Show the words
     </TextButton>
+  ) : (
+    canHideWords(run) && (
+      <TextButton name={`${placeName}-hide`} onClick={() => send({ type: "hid-words" })}>
+        Hide the words
+      </TextButton>
+    )
   );
 
   return (
@@ -442,7 +449,7 @@ export function ConversationScreen({
               </div>
             </section>
             <span className="min-h-3 flex-1" />
-            {asks ? (
+            {asks && "countries" in conversation ? (
               <Answers
                 asksCountry={step.key === "ask-country"}
                 conversation={conversation}
@@ -518,6 +525,11 @@ export function ConversationScreen({
 
 const theStart: Place = { part: "learn", key: "hello" };
 const ignore = () => {};
+
+/** What the Learner can answer about their work, when the talk asks for it. */
+function occupationsOf(talk: TalkLines): readonly ConversationCard[] {
+  return "countries" in talk ? talk.occupations : [];
+}
 const hasNoLine = () => false;
 
 interface StatusOptions extends Pick<ReturnType<typeof useConversation>, "run" | "step"> {
