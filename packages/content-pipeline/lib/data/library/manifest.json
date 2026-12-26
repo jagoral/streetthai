@@ -223,7 +223,7 @@
             "Said to: A market seller. Address: Older sibling, or aunt or uncle for someone your parents' age.",
             "They may reply: Twenty baht.",
             "They may reply: Which one?",
-            "From an earlier review: Keep the line, the Word Meanings and the replies. The tip, in exactly these words: Yîi-sìp is twenty, and baht is the money. You will find the numbers in Phrases, under Words, and can practise with “Listen to prices”."
+            "From an earlier review: Keep the line, the Word Meanings and the replies. The tip, in exactly these words: Yîi-sìp is twenty, and baht is the money. The answer is nearly always a number, so learn the numbers early."
           ]
         },
         {
@@ -609,7 +609,7 @@
             "They may reply: Thank you!",
             "They may reply: I'm so glad!",
             "A word-for-word translation goes wrong here.",
-            "From an earlier review: Keep the line and the Word Meanings. The first reply is a simple thank you, kɔ̀ɔp-kun, as people say it when a visitor likes their country, with the same Thai as the card 'Thank you.'. The second is the present second reply, word for word. The tip, in exactly these words: To this question, yes is just chɔ̂ɔp and no is mâi chɔ̂ɔp. Now open “Your first conversation” at the top of this Topic."
+            "From an earlier review: Keep the line and the Word Meanings. The first reply is a simple thank you, kɔ̀ɔp-kun, as people say it when a visitor likes their country, with the same Thai as the card 'Thank you.'. The second is the present second reply, word for word. The tip, in exactly these words: To this question, yes is just chɔ̂ɔp and no is mâi chɔ̂ɔp. Thai often says yes by repeating the main word of the question."
           ]
         },
         {
@@ -1114,6 +1114,83 @@
         },
         {
           "kind": "word",
+          "id": "im-a-nurse",
+          "situation": "The phrase \"I'm a teacher.\" with another word in it",
+          "intent": "Say \"I'm a nurse.\" on its own.",
+          "sentence": "statement",
+          "notes": [
+            "It is a whole sentence, said to: Someone you have just met. End the line with *.",
+            "Everything but that one word is the same as in the phrase."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "im-a-doctor",
+          "situation": "The phrase \"I'm a teacher.\" with another word in it",
+          "intent": "Say \"I'm a doctor.\" on its own.",
+          "sentence": "statement",
+          "notes": [
+            "It is a whole sentence, said to: Someone you have just met. End the line with *.",
+            "Everything but that one word is the same as in the phrase."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "im-a-programmer",
+          "situation": "The phrase \"I'm a teacher.\" with another word in it",
+          "intent": "Say \"I'm a programmer.\" on its own.",
+          "sentence": "statement",
+          "notes": [
+            "It is a whole sentence, said to: Someone you have just met. End the line with *.",
+            "Everything but that one word is the same as in the phrase."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "im-an-engineer",
+          "situation": "The phrase \"I'm a teacher.\" with another word in it",
+          "intent": "Say \"I'm an engineer.\" on its own.",
+          "sentence": "statement",
+          "notes": [
+            "It is a whole sentence, said to: Someone you have just met. End the line with *.",
+            "Everything but that one word is the same as in the phrase."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "im-a-designer",
+          "situation": "The phrase \"I'm a teacher.\" with another word in it",
+          "intent": "Say \"I'm a designer.\" on its own.",
+          "sentence": "statement",
+          "notes": [
+            "It is a whole sentence, said to: Someone you have just met. End the line with *.",
+            "Everything but that one word is the same as in the phrase."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "im-a-chef",
+          "situation": "The phrase \"I'm a teacher.\" with another word in it",
+          "intent": "Say \"I'm a chef.\" on its own.",
+          "sentence": "statement",
+          "notes": [
+            "It is a whole sentence, said to: Someone you have just met. End the line with *.",
+            "Everything but that one word is the same as in the phrase."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "my-own-business",
+          "situation": "In answer to \"What do you do?\", from a new friend or a neighbour",
+          "intent": "Answer the question about your job when you have a business of your own: do, business, private. The everyday line, not 'be, owner', which sounds like a form.",
+          "sentence": "statement",
+          "notes": [
+            "It is a whole sentence, said to: Someone you have just met. End the line with *.",
+            "The line means: I run my own business."
+          ]
+        },
+        {
+          "kind": "word",
           "id": "build-eat",
           "situation": "A step of the Build-up for \"eat\"",
           "intent": "Say \"eat\" on its own.",
@@ -1571,9 +1648,10 @@
           "notes": [
             "The line means: Please call an ambulance!",
             "Said to: A stranger. Address: Older sibling when you need to get their attention.",
+            "They may reply: OK, I'll call for you.",
             "They may reply: They're on their way.",
-            "They may reply: Don't move.",
-            "How locals use it: The ambulance number is 1669."
+            "How locals use it: The ambulance number is 1669.",
+            "From an earlier review: Keep the line, the Word Meanings and both replies. No medical advice. Please stands for the first and the last word on purpose, because this call is urgent. The tip, in exactly these words: Chûai and dûai both make this a polite request. The ambulance number is 1669, so show it on your phone as you say this."
           ]
         },
         {

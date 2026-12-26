@@ -183,6 +183,26 @@
       }
     ]
   },
+  "im-a-chef": {
+    "meaning": "I'm a chef.",
+    "line": "เป็น=bpen:m=be เชฟ=chéep:h=chef *"
+  },
+  "im-a-designer": {
+    "meaning": "I'm a designer.",
+    "line": "เป็น=bpen:m=be ดีไซเนอร์=dii:m-sai:m-nə̂ə:f=designer *"
+  },
+  "im-a-doctor": {
+    "meaning": "I'm a doctor.",
+    "line": "เป็น=bpen:m=be หมอ=mɔ̌ɔ:r=doctor *"
+  },
+  "im-a-nurse": {
+    "meaning": "I'm a nurse.",
+    "line": "เป็น=bpen:m=be พยาบาล=pá:h-yaa:m-baan:m=nurse *"
+  },
+  "im-a-programmer": {
+    "meaning": "I'm a programmer.",
+    "line": "เป็น=bpen:m=be โปรแกรมเมอร์=bproo:m-grɛm:m-mə̂ə:f=programmer *"
+  },
   "im-a-teacher": {
     "meaning": "I'm a teacher.",
     "tip": "Swap kruu for your own job, such as mɔ̌ɔ for a doctor or pá-yaa-baan for a nurse.",
@@ -199,6 +219,10 @@
         "line": "สอน=sɔ̌ɔn:r ที่=tîi:f เมือง=mʉang:m ไทย=tai:m เหรอ=rə̌ə:r *"
       }
     ]
+  },
+  "im-an-engineer": {
+    "meaning": "I'm an engineer.",
+    "line": "เป็น=bpen:m=be วิศวกร=wít:h-sà:l-wá:h-gɔɔn:m=engineer *"
   },
   "im-good": {
     "meaning": "I'm good.",
@@ -233,6 +257,10 @@
         "line": "อยู่=yùu:l ที่นี่=tîi:f-nîi:f เหมือนกัน=mʉ̌an:r-gan:m *"
       }
     ]
+  },
+  "my-own-business": {
+    "meaning": "I run my own business.",
+    "line": "ทำ=tam:m=do ธุรกิจ=tú:h-rá:h-gìt:l=business ส่วนตัว=sùan:l-dtua:m=private *"
   },
   "nice-to-meet-you": {
     "meaning": "Nice to meet you.",
@@ -440,7 +468,7 @@
   },
   "yes-i-like-it": {
     "meaning": "Yes, I like it.",
-    "tip": "To this question, yes is just chɔ̂ɔp and no is mâi chɔ̂ɔp. Now open “Your first conversation” at the top of this Topic.",
+    "tip": "To this question, yes is just chɔ̂ɔp and no is mâi chɔ̂ɔp. Thai often says yes by repeating the main word of the question.",
     "line": "ชอบ=chɔ̂ɔp:f=like *",
     "replies": [
       {

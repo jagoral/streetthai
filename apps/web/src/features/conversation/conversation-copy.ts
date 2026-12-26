@@ -206,7 +206,7 @@ export function noteOf(
       text:
         key === "own-name"
           ? "Your name stays on this device. The recording does not say it."
-          : "The English name is fine for now. If we have the Thai name, you will hear it. What you write stays on this device.",
+          : "If your country is not in our lists, we have no Thai name and no sound for it yet. The English name is fine. It stays on this device.",
     };
   const isPlaying = run.saying?.what === "line";
   if (isFromMemory(run)) return talkNote(run, step, isPlaying);

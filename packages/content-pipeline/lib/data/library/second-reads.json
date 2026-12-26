@@ -2927,6 +2927,94 @@
         }
       ],
       "date": "2026-12-26"
+    },
+    {
+      "textHash": "6f6666656e398dcf24b0407ac262fadac9080cf8244c275e26b75a19aa94d7f0",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "ช่วยเรียกรถพยาบาลด้วยครับ",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "ได้ครับ",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "รถกำลังมาแล้วครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-26"
+    },
+    {
+      "textHash": "6f6666656e398dcf24b0407ac262fadac9080cf8244c275e26b75a19aa94d7f0",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "Please call an ambulance!",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "Sure, I'll call for you right now.",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "The ambulance/vehicle is already on its way.",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-26"
+    },
+    {
+      "textHash": "99ef0d95a0ae89fe591c455726d4d17ce12bfba4fb760d3de247fba1e6141f5a",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "ช่วยเรียกรถพยาบาลด้วยครับ",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "ได้ครับ",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "รถกำลังมาแล้วครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-26"
+    },
+    {
+      "textHash": "99ef0d95a0ae89fe591c455726d4d17ce12bfba4fb760d3de247fba1e6141f5a",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "Please call an ambulance!",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "Sure, I'll call for you right now.",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "The ambulance/vehicle is already on its way.",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-26"
     }
   ],
   "call-the-police": [
@@ -10823,6 +10911,50 @@
         }
       ],
       "date": "2026-12-25"
+    },
+    {
+      "textHash": "5c8ad09d6331f6f9fef2b4c218f111c3bca8732e9ee2bb995af95aa0e00a3bb6",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "อันนี้เท่าไหร่ครับ",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "ร้อยบาทครับ",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "ยี่สิบบาทครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-26"
+    },
+    {
+      "textHash": "5c8ad09d6331f6f9fef2b4c218f111c3bca8732e9ee2bb995af95aa0e00a3bb6",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "How much is this one?",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "Twenty baht.",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "Which one?",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-26"
     }
   ],
   "how-much-a-class": [
@@ -11467,6 +11599,136 @@
       "date": "2026-12-25"
     }
   ],
+  "im-a-chef": [
+    {
+      "textHash": "31bf058bcc3322fdb8e1a8924092f231c2d57a9ba6a5670acd770f644b930ffb",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "เป็นเชฟครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-26"
+    },
+    {
+      "textHash": "31bf058bcc3322fdb8e1a8924092f231c2d57a9ba6a5670acd770f644b930ffb",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "I'm a chef.",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-26"
+    }
+  ],
+  "im-a-designer": [
+    {
+      "textHash": "cd7651041e62d4fd05c41ac93ff81309e312387abf59d405c7fc5be46c0baf0d",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "เป็นดีไซเนอร์ครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-26"
+    },
+    {
+      "textHash": "cd7651041e62d4fd05c41ac93ff81309e312387abf59d405c7fc5be46c0baf0d",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "I'm a designer.",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-26"
+    }
+  ],
+  "im-a-doctor": [
+    {
+      "textHash": "37bbd6d67da6e5e34091fd904cccd5d47f8f3719df15c359fc31b5904f2146e0",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "เป็นหมอครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-26"
+    },
+    {
+      "textHash": "37bbd6d67da6e5e34091fd904cccd5d47f8f3719df15c359fc31b5904f2146e0",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "I'm a doctor.",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-26"
+    }
+  ],
+  "im-a-nurse": [
+    {
+      "textHash": "699df5a69b6f7e0f54982e4781744769a6741cb2404f1c00644d02c26b220416",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "เป็นพยาบาลครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-26"
+    },
+    {
+      "textHash": "699df5a69b6f7e0f54982e4781744769a6741cb2404f1c00644d02c26b220416",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "I'm a nurse.",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-26"
+    }
+  ],
+  "im-a-programmer": [
+    {
+      "textHash": "1ee0c2eae61042dc8673c7555940caa503b2533da93bbe7cc21cfce4a299995d",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "เป็นโปรแกรมเมอร์ครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-26"
+    },
+    {
+      "textHash": "1ee0c2eae61042dc8673c7555940caa503b2533da93bbe7cc21cfce4a299995d",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "I'm a programmer.",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-26"
+    }
+  ],
   "im-a-teacher": [
     {
       "textHash": "f7a309ab15d162aeac74af4167f636793976506fb1f431ea899583903579dbe7",
@@ -11511,6 +11773,32 @@
         }
       ],
       "date": "2026-12-25"
+    }
+  ],
+  "im-an-engineer": [
+    {
+      "textHash": "16df00f0b613d1d6daa66f5d82054edb2fdda1412da40e0a20191676c97342a5",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "เป็นวิศวกรครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-26"
+    },
+    {
+      "textHash": "16df00f0b613d1d6daa66f5d82054edb2fdda1412da40e0a20191676c97342a5",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "I'm an engineer.",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-26"
     }
   ],
   "im-bored": [
@@ -16173,6 +16461,32 @@
         }
       ],
       "date": "2026-12-25"
+    }
+  ],
+  "my-own-business": [
+    {
+      "textHash": "625ff0f1e3c1d46060f786285b5163c702fa1b253d9276520e3655642ec0d9d8",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "ทำธุรกิจส่วนตัวครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-26"
+    },
+    {
+      "textHash": "625ff0f1e3c1d46060f786285b5163c702fa1b253d9276520e3655642ec0d9d8",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "I run my own business.",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-26"
     }
   ],
   "my-treat": [
@@ -41525,6 +41839,50 @@
         }
       ],
       "date": "2026-12-25"
+    },
+    {
+      "textHash": "56d0e376e1334eab248c49b487e205e4432db0e35248fd6a4db1cfcb379506b5",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "ชอบครับ",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "ดีใจครับ",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "ดีใจครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-26"
+    },
+    {
+      "textHash": "56d0e376e1334eab248c49b487e205e4432db0e35248fd6a4db1cfcb379506b5",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "I like it / Yes, I do.",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "Thank you.",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "I'm so glad!",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-26"
     }
   ],
   "you-can-do-it": [
