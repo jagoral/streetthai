@@ -130,6 +130,20 @@ test("a choice by taste shows only the dishes that suit, with their taste and th
   await expect.element(title).toHaveTextContent("Spicy and not fried: 6 dishes");
 });
 
+test("after a press on Not spicy the dishes with nothing hot beside them stand first", async () => {
+  mountFood(packDishes(), "/food");
+  await tasteButton("Not spicy").click();
+  const title = page.getByRole("heading", { level: 2, name: /^Not spicy: \d+ dishes$/ });
+  await expect.element(title).toBeVisible();
+  const hot = page
+    .getByRole("main")
+    .getByRole("listitem")
+    .elements()
+    .map((dish) => /Spicy side sauce|Hot chilies beside it/.test(dish.textContent));
+  expect(hot).toEqual(hot.toSorted((one, other) => Number(one) - Number(other)));
+  expect(new Set(hot).size).toBe(2);
+});
+
 test("the choices stay in sight down the list, and another choice starts the list again", async () => {
   await page.viewport(390, 844);
   mountFood(packDishes(), "/food");

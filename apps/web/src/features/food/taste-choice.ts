@@ -60,6 +60,21 @@ export function suits(slug: string, chosen: readonly TasteChoice[]): boolean {
   return chosenOf(chosen).every(({ has }) => has(taste));
 }
 
+interface NamedDish {
+  readonly slug: string;
+}
+
+/** The dishes that suit, in their order. For "Not spicy" those with something hot beside them come last. */
+export function suiting<T extends NamedDish>(
+  dishes: readonly T[],
+  chosen: readonly TasteChoice[],
+): readonly T[] {
+  const found = dishes.filter(({ slug }) => suits(slug, chosen));
+  if (!chosen.includes("not-spicy")) return found;
+  const isHotBeside = ({ slug }: T) => Number(dishTastes[slug]?.hotBeside !== undefined);
+  return found.toSorted((one, other) => isHotBeside(one) - isHotBeside(other));
+}
+
 /** The heading over the chosen dishes, such as "Not spicy and not fried: 7 dishes". */
 export function chosenTitle(chosen: readonly TasteChoice[], count: number): string {
   const [first = "", ...others] = chosenOf(chosen).map(({ name }) => name);

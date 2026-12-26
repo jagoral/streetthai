@@ -25,7 +25,7 @@ import {
   afterPress,
   chosenSays,
   chosenTitle,
-  suits,
+  suiting,
   tasteChoices,
   type TasteChoice,
 } from "./taste-choice.ts";
@@ -47,12 +47,9 @@ export function FoodMenu({ dishes, memory }: FoodMenuProps) {
   const choices = useRef<HTMLDivElement>(null);
   const groups = useMemo(() => dishGroups(dishes), [dishes]);
   const [chosen, setChosen] = useState(memory.foodChoice);
-  const suiting = useMemo(
-    () => inMenuOrder(dishes).filter(({ slug }) => suits(slug, chosen)),
-    [dishes, chosen],
-  );
+  const found = useMemo(() => suiting(inMenuOrder(dishes), chosen), [dishes, chosen]);
   const [lastStop, setStop] = useState(() => memory.lastOpen.get(dishListName));
-  const stop = suiting.some(({ slug }) => slug === lastStop) ? lastStop : suiting[0]?.slug;
+  const stop = found.some(({ slug }) => slug === lastStop) ? lastStop : found[0]?.slug;
 
   useLayoutEffect(() => {
     if (!memory.lastOpen.has(dishListName) || document.activeElement !== document.body) return;
@@ -139,8 +136,8 @@ export function FoodMenu({ dishes, memory }: FoodMenuProps) {
           )}
           <div ref={menu} onKeyDown={move} className="@container">
             {chosen.length > 0 ? (
-              <ChosenDishes chosen={chosen} count={suiting.length} onClear={() => choose([])}>
-                {suiting.map((dish) => itemOf(dish, false))}
+              <ChosenDishes chosen={chosen} count={found.length} onClear={() => choose([])}>
+                {found.map((dish) => itemOf(dish, false))}
               </ChosenDishes>
             ) : (
               <>
