@@ -16,7 +16,7 @@ export const believableAnswers: Readonly<Record<string, readonly string[]>> = {
   "live-here": ["What do you do?", "My name's Bee.", "I'm so glad!"],
   "on-holiday": ["What do you do?", "I'm so glad!", "I work online."],
   "nice-to-meet-you": ["Where are you from?", "Do you like it here?", "I'm Bee. And you?"],
-  "im-good": ["I'm so glad!", "Where are you going?", "Have you eaten yet?"],
+  "im-good": ["I'm so glad!", "What do you do?", "Do you like Thailand?"],
   "what-do-you-do": ["I'm from Chiang Mai.", "Just out for a walk.", "I've been up north."],
   "im-a-teacher": ["Do you like it here?", "Where are you from?", "You're really good!"],
   studying: ["What do you do?", "I'm from Chiang Mai.", "You're really good!"],
@@ -30,5 +30,11 @@ export const believableAnswers: Readonly<Record<string, readonly string[]>> = {
   "out-for-walk": ["I think it'll rain later.", "Where are you going?", "I'm so glad!"],
   "long-time-no-see": ["Busy with work.", "You look tired, though.", "I'm so glad!"],
   "im-lost": ["What happened?", "Just have a look!", "It's on the second floor."],
-  "to-hospital": ["What happened?", "Where do you want to go?", "Sure, no problem.", "Don't move."],
+  "to-hospital": [
+    "What happened?",
+    "Where do you want to go?",
+    "Sure, no problem.",
+    "Just a moment, please.",
+  ],
+  "call-an-ambulance": ["What happened?", "Just a moment, please.", "Sure, no problem."],
 };
