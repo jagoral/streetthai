@@ -207,6 +207,24 @@ test.each([
   },
 );
 
+test.each([360, 390, 430])(
+  "at %i px each button under the dish says its words on one line",
+  async (width) => {
+    await page.viewport(width, 740);
+    await mountApp("/food/pad-kra-pao", { content: today });
+    await expect.element(page.getByRole("button", { name: "Say it yourself" })).toBeVisible();
+    const rows = ["Show the vendor", "Say it yourself"].map((name) => {
+      const words = document.createRange();
+      words.selectNodeContents(page.getByRole("button", { name }).element());
+      const tops = [...words.getClientRects()]
+        .filter(({ width: wide }) => wide > 0)
+        .map(({ top, height }) => Math.round(top + height / 2));
+      return { name, spread: Math.max(...tops) - Math.min(...tops) };
+    });
+    expect(rows.filter(({ spread }) => spread > 8)).toEqual([]);
+  },
+);
+
 test("on a common phone the lesson begins above the buttons, and its way in goes once it is there", async () => {
   await mountApp("/food/pad-thai", { content });
   const slower = page.getByRole("button", { name: "Slower" });
