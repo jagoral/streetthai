@@ -193,8 +193,7 @@ function Drill({
     audio,
     exit,
     onRetry: retry,
-    onAgain: more.length > 0 ? startAgain : undefined,
-    hasNew: more.some(({ id }) => !asked.has(id)),
+    onAgain: more.some(({ id }) => !asked.has(id)) ? startAgain : undefined,
     motion,
   };
   return onStage ? (

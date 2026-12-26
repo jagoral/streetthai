@@ -1,4 +1,6 @@
+import { Link, useNavigate } from "@tanstack/react-router";
 import { useEffect, useId, useRef } from "react";
+import { cn } from "../../lib/utils.ts";
 import { browserMotion } from "../../ride/ride-motion.ts";
 import { KeyHint } from "../../stage/stage-controls.tsx";
 import { useStageKeys } from "../../stage/stage-keys.ts";
@@ -6,7 +8,7 @@ import { ExitLink } from "../price-drill/exit-link.tsx";
 import { useLateEnter } from "../price-drill/use-late-enter.ts";
 import type { AnswerEndProps } from "./answer-end-screen.tsx";
 import { answersToHear, countsOf, lineOf, missedAnswers } from "./answer-run.ts";
-import { againLabel, endNote, endTitle } from "./answers-words.ts";
+import { endNote, endTitle, moreAnswers, toNextPhrase } from "./answers-words.ts";
 import { keepOnDoubleTap, MissedAnswers, RunBars, unlessDoubleTap } from "./missed-answers.tsx";
 
 export interface AnswerEndStageProps extends AnswerEndProps {
@@ -24,10 +26,10 @@ export function AnswerEndStage({
   exit,
   onRetry,
   onAgain,
-  hasNew,
   onClose,
   motion = browserMotion,
 }: AnswerEndStageProps) {
+  const navigate = useNavigate();
   const titleId = useId();
   const title = useRef<HTMLHeadingElement>(null);
   const missed = missedAnswers(run);
@@ -37,22 +39,9 @@ export function AnswerEndStage({
   const note = endNote(counts);
 
   useEffect(() => title.current?.focus({ preventScroll: true }), []);
-  const goesOn = isUnderstood && hasNew && onAgain !== undefined;
-  const isDoneFilled = isUnderstood && !goesOn;
-  const enter = goesOn ? onAgain : isUnderstood ? onClose : onRetry;
+  const enter = !isUnderstood ? onRetry : (onAgain ?? (() => void navigate({ to: "/" })));
   useStageKeys({ Escape: onClose, Enter: enter }, useLateEnter(motion));
 
-  const done = (
-    <ExitLink
-      exit={exit}
-      onClick={keepOnDoubleTap}
-      className={isDoneFilled ? stagePill : stageQuiet}
-      {...(isDoneFilled && { "aria-keyshortcuts": "Enter" })}
-    >
-      Done
-      {isDoneFilled && <KeyHint>Enter</KeyHint>}
-    </ExitLink>
-  );
   return (
     <main className="flex h-dvh scroll-pb-36 flex-col overflow-y-auto bg-background px-10 pt-22 text-foreground snug:px-14 grand:px-22">
       <div className="flex w-full max-w-415 flex-1 shrink-0 flex-col">
@@ -99,7 +88,7 @@ export function AnswerEndStage({
             <KeyHint>Enter</KeyHint>
           </button>
         )}
-        {goesOn && (
+        {isUnderstood && onAgain !== undefined && (
           <button
             type="button"
             data-practice=""
@@ -107,21 +96,24 @@ export function AnswerEndStage({
             aria-keyshortcuts="Enter"
             className={stagePill}
           >
-            {againLabel(hasNew)}
+            {moreAnswers}
             <KeyHint>Enter</KeyHint>
           </button>
         )}
-        {done}
-        {isDoneFilled && onAgain !== undefined && (
-          <button
-            type="button"
-            data-practice=""
-            onClick={unlessDoubleTap(onAgain)}
-            className={stageQuiet}
+        {isUnderstood && onAgain === undefined && (
+          <Link
+            to="/"
+            onClick={keepOnDoubleTap}
+            aria-keyshortcuts="Enter"
+            className={cn(stagePill, "w-auto px-8 snug:w-auto roomy:w-auto grand:w-auto")}
           >
-            {againLabel(hasNew)}
-          </button>
+            {toNextPhrase}
+            <KeyHint>Enter</KeyHint>
+          </Link>
         )}
+        <ExitLink exit={exit} onClick={keepOnDoubleTap} className={stageQuiet}>
+          Done
+        </ExitLink>
       </div>
     </main>
   );

@@ -1,17 +1,13 @@
+import { Link } from "@tanstack/react-router";
 import { useEffect, useId, useRef } from "react";
 import type { AudioPlayer } from "../../audio/audio-player.ts";
 import { ScreenFrame } from "../../components/screen-frame.tsx";
 import type { RideMotion } from "../../ride/ride-motion.ts";
 import { ExitLink } from "../price-drill/exit-link.tsx";
-import {
-  PillButton,
-  pillLook,
-  QuietButton,
-  quietLook,
-} from "../price-drill/price-question-screen.tsx";
+import { PillButton, pillLook, quietLook } from "../price-drill/price-question-screen.tsx";
 import type { PricesExit } from "../price-drill/prices-search.ts";
 import { answersToHear, countsOf, lineOf, missedAnswers, type AnswerRun } from "./answer-run.ts";
-import { againLabel, endNote, endTitle } from "./answers-words.ts";
+import { endNote, endTitle, moreAnswers, toNextPhrase } from "./answers-words.ts";
 import { usePeek } from "./use-peek.ts";
 import { keepOnDoubleTap, MissedAnswers, RunBars, unlessDoubleTap } from "./missed-answers.tsx";
 
@@ -21,10 +17,8 @@ export interface AnswerEndProps {
   exit: PricesExit;
   /** Asks the missed answers again. */
   onRetry: () => void;
-  /** Starts a run with other answers. Without one it is not offered. */
+  /** Starts a run that asks about new phrases. Without one the way on is the next phrase. */
   onAgain: (() => void) | undefined;
-  /** Whether that run asks about a phrase that was not asked before. Then it is the way on, and not Done. */
-  hasNew: boolean;
   motion?: RideMotion | undefined;
 }
 
@@ -32,15 +26,7 @@ export interface AnswerEndProps {
  * The end of a run on a phone: the title says how many answers to hear again, and each of them is a row that
  * plays it. There is no score. With many of them the page scrolls behind the buttons.
  */
-export function AnswerEndScreen({
-  run,
-  audio,
-  exit,
-  onRetry,
-  onAgain,
-  hasNew,
-  motion,
-}: AnswerEndProps) {
+export function AnswerEndScreen({ run, audio, exit, onRetry, onAgain, motion }: AnswerEndProps) {
   const titleId = useId();
   const title = useRef<HTMLHeadingElement>(null);
   const list = useRef<HTMLDivElement>(null);
@@ -65,19 +51,16 @@ export function AnswerEndScreen({
       footer={
         isUnderstood ? (
           <>
-            {onAgain !== undefined && hasNew && (
-              <PillButton onClick={unlessDoubleTap(onAgain)}>{againLabel(hasNew)}</PillButton>
+            {onAgain === undefined ? (
+              <Link to="/" onClick={keepOnDoubleTap} className={pillLook}>
+                {toNextPhrase}
+              </Link>
+            ) : (
+              <PillButton onClick={unlessDoubleTap(onAgain)}>{moreAnswers}</PillButton>
             )}
-            <ExitLink
-              exit={exit}
-              onClick={keepOnDoubleTap}
-              className={onAgain !== undefined && hasNew ? quietLook : pillLook}
-            >
+            <ExitLink exit={exit} onClick={keepOnDoubleTap} className={quietLook}>
               Done
             </ExitLink>
-            {onAgain !== undefined && !hasNew && (
-              <QuietButton onClick={unlessDoubleTap(onAgain)}>{againLabel(hasNew)}</QuietButton>
-            )}
           </>
         ) : (
           <>

@@ -52,6 +52,9 @@ export function leadIn({ id, said }: Pick<AnswerQuestion, "id" | "said">): strin
   return saidWhere[id] ?? (said.endsWith("?") ? "You ask" : "You say");
 }
 
+/** What stands over the words of the answer after the pick, so that nobody takes them for the own line. */
+export const theyAnswered = "They answered";
+
 /** The whole result for a screen reader. The page shows the first words of it and marks the choices. */
 export function spokenResult(meaning: string, pick: string): string {
   return pick === meaning
@@ -99,10 +102,8 @@ export function endNote({ missed, comeBack }: RunCounts): string | undefined {
   return `You will hear ${which} again later.`;
 }
 
-/** Starts another run. It says so when that run asks about the same phrases. */
-export function againLabel(hasNew: boolean): string {
-  return hasNew ? "More answers" : "The same phrases again";
-}
+/** Starts another run while there are phrases that were not asked before. */
+export const moreAnswers = "More answers";
 
 function inWords(count: number): string {
   return countWords[count - 1] ?? `${count}`;

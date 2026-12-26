@@ -4,6 +4,7 @@ import { ClipPlaybackError } from "../src/audio/audio-player.ts";
 import { createStageMemory } from "../src/stage/stage-memory.ts";
 import {
   answer,
+  askedIds,
   cardsOf,
   choice,
   choiceNames,
@@ -208,7 +209,8 @@ test("skipping every answer leaves, and the next visit starts a new run", async 
 });
 
 test("another run keeps the voice that the Learner chose", async () => {
-  const mounted = mountAnswers({ onStage: true });
+  const met = cardsOf([...askedIds, "less-sweet"]);
+  const mounted = mountAnswers({ onStage: true, source: { met, starters: [] } });
   await answer(mounted);
   await next().click();
   await page.getByRole("button", { name: "Female", exact: true }).click();
@@ -217,7 +219,7 @@ test("another run keeps the voice that the Learner chose", async () => {
     await answer(mounted);
     await next().click();
   }
-  await page.getByRole("button", { name: "The same phrases again" }).click();
+  await page.getByRole("button", { name: /^More answers/ }).click();
   await expect
     .element(page.getByRole("button", { name: "Play the answer, female voice" }))
     .toBeVisible();
@@ -238,7 +240,7 @@ test("the end names the missed answers and asks them again", async () => {
   await expect.element(heading("You got all six. One of them needed another try.")).toHaveFocus();
 });
 
-test("Enter tries again and then leaves, but not right after the last Next", async () => {
+test("Enter tries again and then leads to the next phrase, but not right after the last Next", async () => {
   const mounted = mountAnswers({
     onStage: true,
     source: { met: cardsOf(["takeaway", "check-bill", "pay-cash"]), starters: [] },
@@ -262,8 +264,9 @@ test("Enter tries again and then leaves, but not right after the last Next", asy
   await expect.element(heading("You got all three. One of them needed another try.")).toHaveFocus();
   motion.advance();
   motion.advance(500);
+  await expect.element(page.getByRole("link", { name: /^Go to your next phrase/ })).toBeVisible();
   pressAtOnce("Enter");
-  await expect.element(page.getByText("Phrases", { exact: true })).toBeVisible();
+  await expect.poll(() => mounted.routes.router.state.location.pathname).toBe("/");
 });
 
 test.each([

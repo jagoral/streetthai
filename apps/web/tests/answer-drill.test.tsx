@@ -134,7 +134,7 @@ test("a wrong pick says what they answered and what was picked", async () => {
   expect(choiceStates().toSorted()).toEqual(["out", "picked", "right"]);
   expect(choiceNames()).toContain(`${picked} Your pick, not right`);
   await expect.element(page.getByText("You picked", { exact: true })).toBeVisible();
-  await expect.element(page.getByText("They answered", { exact: true })).toBeVisible();
+  await expect.element(page.getByText("The answer", { exact: true })).toBeVisible();
   expect(mounted.missed.read()).toEqual([["where-toilet", meaning]]);
 });
 
@@ -254,8 +254,10 @@ test("a tap on Slower before the clip starts by itself does not stop it", async 
   const mounted = mountAnswers();
   const { audio, motion } = mounted;
   await answer(mounted);
+  await expect.element(page.getByText("They answered", { exact: true })).toBeVisible();
   await next().click();
   await expect.element(page.getByText("2 of 6")).toBeVisible();
+  await expect.element(page.getByText("They answered", { exact: true })).not.toBeInTheDocument();
   const before = audio.started.length;
   await page.getByRole("button", { name: "Slower" }).click();
   motion.advance();
@@ -282,16 +284,22 @@ test.each([false, true])(
   },
 );
 
-test("The same phrases again after a bad run asks the other answers, and the missed ones stay on the list", async () => {
+test("the next visit after a bad run asks the other answers, and the missed ones stay on the list", async () => {
   const mounted = mountAnswers({ source: { met: cardsOf(askedIds), starters: [] } });
-  const { audio, missed } = mounted;
+  const { audio, missed, routes } = mounted;
   const all = [0, 1, 2, 3, 4, 5];
   const first = await finishRound(mounted, 6, new Set(all));
   await page.getByRole("button", { name: "Try 6 again" }).click();
   await finishRound(mounted, 6);
   await expect.element(heading("You got all six after another try")).toHaveFocus();
   const started = audio.started.length;
-  await page.getByRole("button", { name: "The same phrases again" }).click();
+  await expect
+    .element(page.getByRole("link", { name: "Go to your next phrase" }))
+    .toHaveAttribute("href", "/");
+  await expect.element(page.getByRole("button", { name: "More answers" })).not.toBeInTheDocument();
+  await page.getByRole("link", { name: "Done" }).click();
+  await expect.element(page.getByText("Phrases", { exact: true })).toBeVisible();
+  routes.router.history.push("/answers");
   await expect.element(page.getByText("1 of 6")).toBeVisible();
   expect(audio.started).toHaveLength(started);
   const second = await finishRound(mounted, 6);

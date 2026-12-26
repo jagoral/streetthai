@@ -1,6 +1,5 @@
 import { expect, test } from "vitest";
 import {
-  againLabel,
   answersDetail,
   endNote,
   endTitle,
@@ -41,8 +40,4 @@ test("the page and the row say when it opens and how many phrases are done", () 
     "Opens after eight phrases. Two done",
     "Free. Pick what it means",
   ]);
-});
-
-test("another run says when it asks about the same phrases", () => {
-  expect([true, false].map(againLabel)).toEqual(["More answers", "The same phrases again"]);
 });

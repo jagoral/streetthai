@@ -22,7 +22,14 @@ import { useFirstHearing } from "../price-drill/use-first-hearing.ts";
 import { AnswerChoices, PickNow } from "./answer-choices.tsx";
 import { lineOf, type AskedAnswer } from "./answer-run.ts";
 import { AnswerWords } from "./answer-words.tsx";
-import { asks, couldNotPlay, howItWorks, leadIn, spokenResult } from "./answers-words.ts";
+import {
+  asks,
+  couldNotPlay,
+  howItWorks,
+  leadIn,
+  spokenResult,
+  theyAnswered,
+} from "./answers-words.ts";
 import { OwnLine } from "./own-line.tsx";
 import { useSlowerEnd, useSlowReplay } from "./use-slow-replay.ts";
 
@@ -280,6 +287,9 @@ export function AnswerQuestionScreen({
             </div>
           ) : isAnswered ? (
             <>
+              <p className="pb-2 text-ui-md text-muted-foreground [@media(height<43.5rem)]:pb-1">
+                {theyAnswered}
+              </p>
               <AnswerWords line={line} largest={30} ride={ride} />
               {note !== undefined && (
                 <p className="pt-4 text-ui-md text-muted-foreground [@media(height<43.5rem)]:pt-2 [@media(height<43.5rem)]:text-ui-sm">
