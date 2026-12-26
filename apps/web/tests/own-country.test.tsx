@@ -1,13 +1,10 @@
-import { createContentCatalog } from "@streetthai/content";
-import { committedLibrary } from "@streetthai/content/committed";
 import { expect, test } from "vitest";
 import { page } from "vitest/browser";
 import { conversationKey } from "../src/features/conversation/conversation-store.ts";
 import { mountApp, useAppPage } from "./app-harness.tsx";
+import { countryLibrary as content } from "./own-country-library.ts";
 
 useAppPage("own-country");
-
-const content = createContentCatalog("user-testing", committedLibrary);
 
 test("the page of the UK says and plays the country of the Learner, at the same address", async () => {
   const app = await mountApp("/phrases/from-uk", { content, local: chosen("from-canada") });
@@ -19,7 +16,7 @@ test("the page of the UK says and plays the country of the Learner, at the same 
   expect(document.body.textContent).not.toContain("from the UK");
 });
 
-test("the list of the Topic, the saved phrases and the search say the same country", async () => {
+test("the saved phrases, the list of the Topic and the end of the Countries say the same country", async () => {
   const app = await mountApp("/saved", {
     content,
     saved: ["from-uk"],
@@ -28,9 +25,8 @@ test("the list of the Topic, the saved phrases and the search say the same count
   await expect.element(page.getByText("I'm from Canada")).toBeVisible();
   await app.router.navigate({ to: "/topics/$id", params: { id: "introducing-yourself" } });
   await expect.element(page.getByText("I'm from Canada")).toBeVisible();
-  await app.router.navigate({ to: "/phrases/words" });
-  await page.getByRole("searchbox").fill("canada");
-  await expect.element(page.getByText("I'm from Canada")).toBeVisible();
+  await app.router.navigate({ to: "/phrases/words/$id", params: { id: "countries" } });
+  await expect.element(page.getByRole("link", { name: /I'm from Canada/u })).toBeVisible();
 });
 
 test("a Learner who chose no country meets the example", async () => {

@@ -8,19 +8,20 @@ import {
 import { committedLibrary } from "@streetthai/content/committed";
 import { expect, test } from "vitest";
 import { contentWithCountry } from "../src/features/conversation/own-country.ts";
+import { countryLibrary } from "./own-country-library.ts";
 import { wordsOfPhrase } from "../src/features/words/phrase-words.ts";
 
 const library = createContentCatalog("user-testing", committedLibrary);
-const recorded = [...conversationCountries, ...moreConversationCountries].filter(
-  (id) => id !== "from-uk",
+const lines = (await library.loadTopic(conversationTopic))?.words ?? [];
+const recorded = [...conversationCountries, ...moreConversationCountries].filter((id) =>
+  lines.some((line) => line.id === id),
 );
 
 test("every country with a recorded line takes the place of the UK, with its sound and its words", async () => {
-  const topic = await library.loadTopic(conversationTopic);
   const example = await library.getPhrase("from-uk");
   for (const country of recorded) {
     const own = contentWithCountry(library, country);
-    const line = topic?.words.find(({ id }) => id === country);
+    const line = lines.find(({ id }) => id === country);
     const card = await own.getPhrase("from-uk");
     expect(card).toMatchObject({ id: "from-uk", meaning: line?.meaning, lines: line?.lines });
     expect(card?.replyVariants).toEqual(example?.replyVariants);
@@ -32,6 +33,14 @@ test("every country with a recorded line takes the place of the UK, with its sou
     }
     expect(own.phrases.find(({ id }) => id === "from-uk")?.meaning).toBe(line?.meaning);
   }
+});
+
+test("the card says the line, the sound and the words of the country, and keeps its answers", async () => {
+  const card = await contentWithCountry(countryLibrary, "from-canada").getPhrase("from-uk");
+  expect(card).toMatchObject({ meaning: "I'm from Canada.", tip: "Say your country last." });
+  expect(card?.lines.male.clip?.url).toMatch(/\?from-canada$/);
+  expect(card?.lines.female.wordMeanings?.at(-1)).toBe("Canada");
+  expect(card?.replyVariants.length).toBeGreaterThan(0);
 });
 
 test("the card is the same one wherever the app asks for it, and only it changes", async () => {
