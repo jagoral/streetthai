@@ -1,8 +1,7 @@
 import { OpensSounds, soundsTitle, useSoundsOpener } from "../sounds/sounds-link.tsx";
 import { openerIn } from "../../lib/focus-return.ts";
 import { Chevron } from "../../components/chevron.tsx";
-import { sentenceStarts } from "@streetthai/content";
-import { useLayoutEffect, useMemo, useRef, useState } from "react";
+import { useLayoutEffect, useRef, useState } from "react";
 import type { AudioPlayer } from "../../audio/audio-player.ts";
 import { useSlower, type SlowerStore } from "../../audio/slower-store.ts";
 import { useHeard } from "../../audio/use-heard.ts";
@@ -26,6 +25,7 @@ import { useStageKeys } from "../../stage/stage-keys.ts";
 import type { StageMemory } from "../../stage/stage-memory.ts";
 import { useStageWindow } from "../../stage/stage-window.ts";
 import { StageWords } from "../../stage/stage-words.tsx";
+import { useSentenceFit } from "../../stage/use-sentence-fit.ts";
 import { ThaiWindow } from "../../stage/thai-window.tsx";
 import { saveSlot, StageSaveWithMessage } from "../saved/save-button.tsx";
 import type { PhraseSave } from "../saved/use-saved.tsx";
@@ -158,7 +158,7 @@ export function PhraseStage({
   const isWide = window.width >= 1200;
   const isLow = window.height < 780;
   const firstRow = reply === undefined ? card.firstRow : undefined;
-  const sentences = useMemo(() => sentenceStarts(large.line), [large.line]);
+  const fit = useSentenceFit(large.line);
   const cardWord = cardWordSize(lines, window, firstRow);
   const tip = (
     <>
@@ -309,7 +309,7 @@ export function PhraseStage({
             thai={large.line.thai}
             {...largestWords(window)}
             firstRow={firstRow}
-            sentences={sentences}
+            fit={fit}
             meanings={words.isOn ? meanings : undefined}
             ride={url === undefined ? undefined : ride}
           />

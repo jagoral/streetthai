@@ -103,7 +103,7 @@ export function ConversationLine({
               <Part name={`${glide}-meaning`} isHidden={isHidden} top={meaningTop} isOver>
                 <span
                   className={cn(
-                    "block font-interface whitespace-nowrap",
+                    "block text-center font-interface whitespace-nowrap",
                     isGapWord(placed)
                       ? "font-medium text-foreground"
                       : "font-normal text-muted-foreground",
