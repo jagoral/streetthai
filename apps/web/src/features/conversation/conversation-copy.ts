@@ -166,13 +166,15 @@ export function noteOf(
             after: ". Listen first, then say it aloud or in your head. The microphone is off.",
             letter: newVowel,
           };
-    case "ask-name":
+    case "ask-name": {
+      if (voice === "female") {
+        const text = `In a question, ${female} becomes ${lastSound(step)}.`;
+        return isNow ? { now: "Now say it.", text } : { text: `Listen first. ${text}` };
+      }
       return isNow
-        ? {
-            now: "Now say it.",
-            text: voice === "female" ? `In a question, ${female} becomes ${lastSound(step)}.` : "",
-          }
+        ? listenFirst
         : { text: "Listen first. With the polite word, you can ask anyone you have just met." };
+    }
     case "name":
       return {
         text: "Thai often leaves out “I” and “my”. This line says: name, Bee, polite word.",

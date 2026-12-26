@@ -1,3 +1,4 @@
+import type { Voice } from "@streetthai/content";
 import { describe, expect, test } from "vitest";
 import { noteOf, plainNote, statusOf } from "../src/features/conversation/conversation-copy.ts";
 import {
@@ -224,6 +225,14 @@ test("the status says who, the English, the Sound Spelling and what to do", () =
   );
 });
 
+test("whoever says kâ reads why the first question ends in ká before, while and after it sounds", () => {
+  const asks = at({ part: "learn", key: "ask-name" });
+  const sounds = after(asks, "pressed", "landed");
+  const why = "In a question, kâ becomes ká.";
+  const notes = [asks, sounds, said(sounds)].map((run) => plain(run, "female"));
+  expect(notes).toEqual([`Listen first. ${why}`, `Listen first. ${why}`, `Now say it. ${why}`]);
+});
+
 test("a written name stands in the line and is never empty space", () => {
   const writes = after(at({ part: "learn", key: "own-name" }), "next", "writes");
   expect(plain(writes)).toBe("Your name stays on this device. The recording does not say it.");
@@ -282,12 +291,12 @@ function first(): ConversationRun {
   return at({ part: "learn", key: "hello" });
 }
 
-function step(run: ConversationRun) {
-  return stepOf(conversation, keyOf(run) ?? "hello", { voice: "male", choices: run.choices });
+function step(run: ConversationRun, voice: Voice = "male") {
+  return stepOf(conversation, keyOf(run) ?? "hello", { voice, choices: run.choices });
 }
 
-function plain(run: ConversationRun): string {
-  const note = noteOf(run, step(run), "male");
+function plain(run: ConversationRun, voice: Voice = "male"): string {
+  const note = noteOf(run, step(run, voice), voice);
   return note === undefined ? "" : plainNote(note);
 }
 
