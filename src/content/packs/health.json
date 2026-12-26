@@ -6,7 +6,7 @@
   "topic": {
     "title": "Health and help",
     "access": "pass",
-    "story": "Too much sun, too much chili. A pharmacy is still open, and you say where it hurts. When it goes wrong is not part of the day: learn it before you need it.",
+    "story": "Too much sun, too much chili. A pharmacy is still open, and you say where it hurts. You also learn what to say after an accident, or when your phone is gone.",
     "cultureNotes": [],
     "scenes": [
       {
@@ -24,7 +24,7 @@
       },
       {
         "id": "when-it-goes-wrong",
-        "title": "When it goes wrong",
+        "title": "Trouble and accidents",
         "phrases": [
           "lost-my-phone",
           "leave-me-alone",
