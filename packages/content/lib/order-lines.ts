@@ -1,4 +1,4 @@
-import { z } from "zod";
+import * as z from "zod/mini";
 import { dishTastes, orderChanges, type OrderChangeId } from "./data/dish-tastes.ts";
 import {
   dishSentenceSchema,
@@ -9,14 +9,14 @@ import {
   type Voice,
 } from "./schema.ts";
 
-const spokenSentenceSchema = dishSentenceSchema.refine(({ clip }) => clip !== undefined);
+const spokenSentenceSchema = dishSentenceSchema.check(z.refine(({ clip }) => clip !== undefined));
 const spokenLinesSchema = z.record(z.enum(voices), spokenSentenceSchema);
 
 const orderLineSchema = z.strictObject({
   id: z.enum(keysOf(orderChanges)),
-  packId: z.string().min(1),
+  packId: z.string().check(z.minLength(1)),
   status: z.enum(reviewStatuses),
-  meaning: z.string().min(1),
+  meaning: z.string().check(z.minLength(1)),
   lines: spokenLinesSchema,
 });
 
