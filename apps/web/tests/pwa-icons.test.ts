@@ -3,7 +3,8 @@ import { readdirSync, readFileSync } from "node:fs";
 import { inflateSync } from "node:zlib";
 import { designTokens } from "@streetthai/ui";
 import { expect, test } from "vitest";
-import { pwaIcons, renderPwaIcon, type PwaIcon } from "../scripts/pwa-icons.ts";
+import { pwaIcons, renderPwaIcon, renderSharePicture, type PwaIcon } from "../scripts/pwa-icons.ts";
+import { sharePicture } from "../src/shared-links.ts";
 
 const publicDir = new URL("../public/", import.meta.url);
 const maskableSafeRadiusShare = 0.4;
@@ -27,6 +28,7 @@ test("public ships favicon, Android, maskable and the 180px apple-touch-icon PNG
     ["maskable-512x512.png", 512, 512],
     ["pwa-192x192.png", 192, 192],
     ["pwa-512x512.png", 512, 512],
+    ["share-picture.png", 1200, 630],
   ]);
 });
 
@@ -37,6 +39,25 @@ test.each(pwaIcons)("the committed $file matches the deterministic render of its
     committed.pixels.equals(rendered.pixels),
     `${icon.file} is stale; run bun run pwa:icons`,
   );
+});
+
+test("the picture of a shared link matches its render, and the letter stands in its middle square", () => {
+  const file = readFileSync(new URL(sharePicture.file, publicDir));
+  const committed = decode(file);
+  assert.ok(
+    committed.pixels.equals(decode(renderSharePicture()).pixels),
+    `${sharePicture.file} is stale; run bun run pwa:icons`,
+  );
+  expect(file.length).toBeLessThan(60_000);
+  const { width, height } = sharePicture;
+  const columns: number[] = [];
+  for (let y = 0; y < height; y += 6) {
+    for (let x = 0; x < width; x += 2) {
+      if (committed.pixel(x, y).every((channel, at) => channel === white[at])) columns.push(x);
+    }
+  }
+  expect(Math.min(...columns)).toBeGreaterThan((width - height) / 2);
+  expect(Math.max(...columns)).toBeLessThan((width + height) / 2);
 });
 
 test.each(pwaIcons.filter((icon) => icon.tile === "rounded" && icon.drawing !== "pixel"))(
