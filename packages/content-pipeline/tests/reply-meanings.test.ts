@@ -18,6 +18,7 @@ import {
   type Library,
   type ReplyMeanings,
 } from "../index.ts";
+import { topics as mapTopics } from "../library-map.ts";
 import { textPack } from "./builders.ts";
 import { committed } from "./committed-library.ts";
 import { day, libraryOf, reviewed, settled } from "./library-builders.ts";
@@ -188,6 +189,15 @@ describe("the desk of the replies", () => {
     const library = { ...start, replyMeanings: allMeanings(start) };
     expect(await deskOfReplies(folder, library, round)).toMatchObject({ step: "done", waiting: 0 });
   });
+});
+
+test("every reply that Learners get has its Word Meanings, before it is recorded", () => {
+  const open = mapTopics.flatMap(({ id }) =>
+    repliesWithoutMeanings(committed, id).map(
+      ({ learnerSays, meaning }) => `${id}: ${learnerSays} ${meaning}`,
+    ),
+  );
+  expect(open, "Run content:replies for these Topics").toEqual([]);
 });
 
 test("the committed Word Meanings of replies belong to a card, and fit its words", () => {
