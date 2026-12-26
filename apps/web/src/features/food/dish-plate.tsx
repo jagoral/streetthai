@@ -62,11 +62,11 @@ interface EmptyPlateProps {
   readonly slug: string;
 }
 
-/** The plate or bowl of the picture without the food, in the same place, which stands there until the picture has come. */
+/** The plate or bowl of the picture without the food, in its place until it has come, and pale, so that nobody takes it for the picture. */
 function EmptyPlate({ slug }: EmptyPlateProps) {
   if (inOwnThing.has(slug)) return null;
   return (
-    <svg data-slot="empty-plate" viewBox="0 0 200 200" overflow="visible">
+    <svg data-slot="empty-plate" viewBox="0 0 200 200" overflow="visible" opacity="0.4">
       {inBowl.has(slug) ? (
         <>
           <path
