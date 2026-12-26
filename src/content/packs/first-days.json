@@ -2551,7 +2551,7 @@
       "id": "pay-cash",
       "status": "generated",
       "meaning": "I'll pay in cash.",
-      "tip": "If they have just asked how you want to pay, ngən-sòt alone is enough.",
+      "tip": "Asked how you want to pay? Ngən-sòt is enough. Asked for small change? Say mii, I have some, or mâi mii, I don't.",
       "lines": {
         "male": {
           "thai": "จ่ายเงินสดครับ",

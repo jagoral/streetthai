@@ -21,12 +21,12 @@ export const firstDays: MapTopic = {
           meaning: "Sorry, what was that?",
           intent:
             "You did not hear what somebody said. The short question that Thai people ask all day in this moment: what, then the softening ná.",
-          hint: "Keep the line and the replies. The Word Meaning of ná is again? here, because it asks the person to repeat. The tip, in exactly these words: Say this when you missed a word. Keep the polite word at the end, because without it the line can sound annoyed.",
+          hint: "Keep the line and the Word Meanings, the tip and the first reply. The Word Meaning of ná is again? here, because it asks the person to repeat. The second reply is the question of the card 'What's your name?', word for word, because the learner can answer it.",
           sentence: "question",
           to: "new-friend",
           verbs: [],
           warnings: ["register"],
-          replies: ["It's one hundred baht.", "Where are you going?"],
+          replies: ["It's one hundred baht.", "What's your name?"],
           localUse: "Everybody says it. With its polite word it is fine to a stranger too.",
         },
         {
@@ -180,7 +180,7 @@ export const firstDays: MapTopic = {
           meaning: "I'll pay in cash.",
           intent:
             "At a shop or restaurant, after being asked how you want to pay. Say you will pay in cash.",
-          hint: "The tip has nothing about sounds. It says that ngən-sòt alone is enough when they have just asked how you want to pay.",
+          hint: "Keep the line and the Word Meanings and both replies. The tip, in exactly these words: Asked how you want to pay? Ngən-sòt is enough. Asked for small change? Say mii, I have some, or mâi mii, I don't.",
           sentence: "statement",
           to: "seller",
           verbs: ["pay"],
