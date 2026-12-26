@@ -1,18 +1,9 @@
-.light-duck {
-  transform-origin: 0 28px;
-}
-
-.light-beak-open,
-.light-cheek {
-  opacity: 0;
-}
-
-.light-cheek {
-  transform-origin: 23px -15px;
-}
-
 .light-sway {
-  transform-origin: 115px -40px;
+  transform-origin: 112px -42px;
+}
+
+.light-swing {
+  transform-origin: 0 0;
 }
 
 .light-shadow {
@@ -20,7 +11,7 @@
 }
 
 .light-feather {
-  transform: translate(63px, -9px);
+  transform: translate(34px, -15px);
 }
 
 .light-flower {
@@ -34,7 +25,7 @@
 
 [data-step="1"] {
   & .light-elephant {
-    transform: translate(8px, -31px);
+    transform: translate(3px, -27px);
   }
 
   & .light-shadow {
@@ -43,13 +34,13 @@
   }
 
   & .light-feather {
-    transform: translate(56px, -66px) rotate(-8deg);
+    transform: translate(34px, -56px) rotate(-8deg);
   }
 }
 
 [data-step="2"] {
   & .light-elephant {
-    transform: translate(1px, -28px);
+    transform: translate(4px, -27px);
   }
 
   & .light-shadow {
@@ -58,42 +49,34 @@
 
   & .light-feather {
     opacity: 0;
-    transform: translate(40px, -76px) rotate(-20deg);
+    transform: translate(20px, -84px) rotate(-24deg);
   }
 }
 
 @media (prefers-reduced-motion: no-preference) {
   [data-step="1"] {
-    & .light-duck {
-      animation: light-breath 1100ms var(--ease-settle);
-    }
-
-    & .light-cheek {
-      animation: light-cheek 1100ms linear;
-    }
-
-    & .light-duck .duck-beak {
-      animation: light-beak 1100ms step-end;
-    }
-
-    & .light-beak-open {
-      animation: light-beak-open 1100ms step-end;
-    }
-
     & .light-elephant {
-      animation: light-rise 1500ms cubic-bezier(0.33, 0, 0.3, 1) 420ms backwards;
+      animation: light-rise 1600ms cubic-bezier(0.33, 0, 0.3, 1);
     }
 
     & .light-sway {
-      animation: light-sway 1500ms ease-in-out 420ms;
+      animation: light-sway 1600ms ease-in-out;
     }
 
     & .light-shadow {
-      animation: light-shadow 1500ms cubic-bezier(0.33, 0, 0.3, 1) 420ms backwards;
+      animation: light-shadow 1600ms cubic-bezier(0.33, 0, 0.3, 1);
     }
 
     & .light-feather {
-      animation: light-feather 1400ms cubic-bezier(0.2, 0.4, 0.3, 1) 380ms backwards;
+      animation: light-feather 1600ms cubic-bezier(0.33, 0, 0.3, 1);
+    }
+
+    & .light-swing {
+      animation: light-swing 1600ms ease-in-out;
+    }
+
+    & .light-elephant .moving-eye {
+      animation: moving-blink 200ms linear 1500ms;
     }
   }
 
@@ -103,26 +86,26 @@
     }
 
     & .light-elephant {
-      animation: light-land 1200ms cubic-bezier(0.4, 0, 0.5, 1) 200ms backwards;
+      animation: light-land 1400ms cubic-bezier(0.4, 0, 0.5, 1);
     }
 
     & .light-sway {
-      animation: light-sway-down 1200ms ease-in-out 200ms;
+      animation: light-sway-down 1400ms ease-in-out;
     }
 
     & .light-feather {
-      animation: light-away 700ms ease-out backwards;
+      animation: light-away 800ms ease-out;
     }
 
-    & .light-duck .duck-eye {
-      animation: moving-blink 200ms linear 1850ms;
+    & .light-elephant .moving-eye {
+      animation: moving-blink 200ms linear 1600ms;
     }
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
   [data-step="0"] .light-elephant {
-    transform: translate(8px, -31px);
+    transform: translate(3px, -27px);
   }
 
   [data-step="0"] .light-shadow {
@@ -131,69 +114,7 @@
   }
 
   [data-step="0"] .light-feather {
-    transform: translate(56px, -66px) rotate(-8deg);
-  }
-
-  .moving-picture:not([data-step="2"]) .light-duck .duck-beak {
-    opacity: 0;
-  }
-
-  .moving-picture:not([data-step="2"]) .light-beak-open {
-    opacity: 1;
-  }
-}
-
-/* It takes a deep breath and lets it go. */
-@keyframes light-breath {
-  30% {
-    transform: scale(1.06, 1.12);
-  }
-
-  42% {
-    transform: scale(1.05, 0.94) rotate(4deg);
-  }
-
-  75% {
-    transform: scale(1.02, 0.97) rotate(3deg);
-  }
-}
-
-@keyframes light-cheek {
-  0% {
-    opacity: 0;
-    transform: scale(0.6);
-  }
-
-  12%,
-  32% {
-    opacity: 1;
-    transform: none;
-  }
-
-  40%,
-  100% {
-    opacity: 0;
-    transform: scale(0.6);
-  }
-}
-
-@keyframes light-beak {
-  36% {
-    opacity: 0;
-  }
-
-  82% {
-    opacity: 1;
-  }
-}
-
-@keyframes light-beak-open {
-  36% {
-    opacity: 1;
-  }
-
-  82% {
-    opacity: 0;
+    transform: translate(34px, -56px) rotate(-8deg);
   }
 }
 
@@ -203,17 +124,17 @@
   }
 
   75% {
-    transform: translate(10px, -33px);
+    transform: translate(5px, -30px);
   }
 }
 
 @keyframes light-sway {
   25% {
-    transform: rotate(-7deg);
+    transform: rotate(-6deg);
   }
 
   60% {
-    transform: rotate(5deg);
+    transform: rotate(4deg);
   }
 }
 
@@ -226,19 +147,22 @@
 
 @keyframes light-feather {
   0% {
-    transform: translate(63px, -9px);
+    transform: translate(34px, -15px);
   }
 
-  14% {
-    transform: translate(65px, -26px) rotate(-78deg);
+  75% {
+    transform: translate(32px, -60px) rotate(-4deg);
+  }
+}
+
+/* The feather and the elephant swing in the same time, because both weigh nothing. */
+@keyframes light-swing {
+  25% {
+    transform: rotate(-22deg);
   }
 
-  40% {
-    transform: translate(62px, -56px) rotate(-40deg);
-  }
-
-  70% {
-    transform: translate(50px, -70px) rotate(12deg);
+  60% {
+    transform: rotate(14deg);
   }
 }
 
@@ -249,30 +173,30 @@
   }
 }
 
-/* It comes down slowly, and the flower does not bend. */
+/* It rises a little and comes down slowly, and the flower does not bend. */
 @keyframes light-land {
   0% {
-    transform: translate(8px, -31px);
+    transform: translate(3px, -27px);
   }
 
-  30% {
-    transform: translate(14px, -32px);
+  40% {
+    transform: translate(7px, -30px);
   }
 }
 
 @keyframes light-sway-down {
   30% {
-    transform: rotate(6deg);
+    transform: rotate(5deg);
   }
 
   65% {
-    transform: rotate(-4deg);
+    transform: rotate(-3deg);
   }
 }
 
 @keyframes light-away {
   0% {
     opacity: 1;
-    transform: translate(56px, -66px) rotate(-8deg);
+    transform: translate(34px, -56px) rotate(-8deg);
   }
 }

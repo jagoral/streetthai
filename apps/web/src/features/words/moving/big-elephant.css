@@ -1,12 +1,8 @@
 .big-size {
   transform: translate(12px, -5px) scale(0.36);
 
-  [data-step="1"] & {
+  :is([data-step="1"], [data-step="2"]) & {
     transform: translate(6px, -5px) scale(0.92);
-  }
-
-  [data-step="2"] & {
-    transform: translate(8px, 20px) scale(1.62);
   }
 }
 
@@ -22,9 +18,18 @@
   transform-origin: 74px 88px;
 }
 
-[data-step="2"] .big-size .big-head {
-  transform: translate(2px, 14px);
-  transition: transform 520ms var(--ease-settle) 700ms;
+.big-duck {
+  transform: translateX(140px);
+
+  [data-step="2"] & {
+    transform: none;
+  }
+}
+
+.big-duck-look {
+  [data-step="2"] & {
+    transform: rotate(-22deg);
+  }
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -32,8 +37,16 @@
     animation: big-grow 760ms var(--ease-settle);
   }
 
-  [data-step="2"] .big-size {
-    animation: big-outgrow 760ms var(--ease-settle);
+  [data-step="2"] .big-duck {
+    animation: big-walk 1250ms linear;
+  }
+
+  [data-step="2"] .big-duck-look {
+    animation: big-look 420ms var(--ease-spring) 1300ms backwards;
+  }
+
+  [data-step="2"] .big-duck .duck-eye {
+    animation: moving-blink 200ms linear 1750ms;
   }
 
   [data-step="1"] .big-size .big-ear {
@@ -49,15 +62,11 @@
   }
 
   [data-step="2"] .big-size .moving-eye {
-    animation: moving-blink 200ms linear 1300ms;
+    animation: moving-blink 200ms linear 1550ms;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  [data-step="2"] .big-size .big-head {
-    transition: none;
-  }
-
   .moving-picture:not([data-step="2"]) .big-size {
     transform: translate(6px, -5px) scale(0.92);
   }
@@ -90,21 +99,44 @@
   }
 }
 
-@keyframes big-outgrow {
+/* It waddles. */
+@keyframes big-walk {
   0% {
-    transform: translate(6px, -5px) scale(0.92);
+    transform: translateX(140px);
   }
 
-  26% {
-    transform: translate(6px, -4px) scale(1.22, 1.28);
+  12% {
+    transform: translate(123px, -1.5px);
   }
 
-  38% {
-    transform: translate(6px, -4px) scale(1.22, 1.17);
+  25% {
+    transform: translateX(105px);
   }
 
-  78% {
-    transform: translate(8px, 20px) scale(1.65, 1.71);
+  37% {
+    transform: translate(88px, -1.5px);
+  }
+
+  50% {
+    transform: translateX(70px);
+  }
+
+  62% {
+    transform: translate(53px, -1.5px);
+  }
+
+  75% {
+    transform: translateX(35px);
+  }
+
+  87% {
+    transform: translate(18px, -1.5px);
+  }
+}
+
+@keyframes big-look {
+  0% {
+    transform: none;
   }
 }
 

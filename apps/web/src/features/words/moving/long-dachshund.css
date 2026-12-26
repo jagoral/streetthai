@@ -22,24 +22,16 @@
 }
 
 [data-step="2"] {
+  & .long-size {
+    transform: translate(30px, -5px) scale(0.37);
+  }
+
   & .long-front {
-    transform: translateX(300px);
+    transform: translateX(236px);
   }
 
   & .long-middle {
-    transform: scaleX(10.375);
-  }
-
-  & .long-back {
-    transform: translateX(106px);
-  }
-}
-
-.long-return {
-  transform: translateX(-190px);
-
-  [data-step="2"] & {
-    transform: translateX(-52px);
+    transform: scaleX(8.375);
   }
 }
 
@@ -79,32 +71,28 @@
   }
 
   [data-step="2"] {
+    & .long-size {
+      animation: long-draw-back 1500ms linear;
+    }
+
     & .long-front {
-      animation: long-front-on 900ms linear;
+      animation: long-front-on 1500ms linear;
     }
 
     & .long-middle {
-      animation: long-middle-on 900ms linear;
-    }
-
-    & .long-back {
-      animation: long-back 760ms var(--ease-settle) 180ms backwards;
-    }
-
-    & .long-return {
-      animation: long-return 760ms var(--ease-settle) 820ms backwards;
+      animation: long-middle-on 1500ms linear;
     }
 
     & .long-step {
-      animation: long-step 100ms linear 14 alternate;
+      animation: long-step 107ms linear 14 alternate;
     }
 
     & .long-tail {
-      animation: long-wag 130ms ease-in-out 1500ms 4 alternate;
+      animation: long-wag 120ms ease-in-out 1550ms 4 alternate;
     }
 
     & .long-eye {
-      animation: moving-blink 200ms linear 1650ms;
+      animation: moving-blink 200ms linear 1800ms;
     }
   }
 
@@ -115,7 +103,7 @@
 
 /* As one still picture it has to be far too long at once. */
 @media (prefers-reduced-motion: reduce) {
-  .moving-picture:not([data-step="2"]) {
+  .moving-picture {
     & .long-size {
       transform: translate(30px, -5px) scale(0.37);
     }
@@ -162,15 +150,18 @@
   }
 }
 
-@keyframes long-back {
+/* The nose stays near the right edge, so the whole dog is always in the picture. */
+@keyframes long-draw-back {
   0% {
-    transform: none;
+    transform: translate(26px, -5px) scale(0.72);
   }
-}
 
-@keyframes long-return {
-  0% {
-    transform: translateX(-190px);
+  33% {
+    transform: translate(27px, -5px) scale(0.555);
+  }
+
+  66% {
+    transform: translate(29px, -5px) scale(0.445);
   }
 }
 

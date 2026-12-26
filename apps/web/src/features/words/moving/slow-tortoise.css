@@ -35,23 +35,23 @@
 @media (prefers-reduced-motion: no-preference) {
   [data-step="1"] {
     & .slow-walk {
-      animation: slow-walk 1900ms ease-in-out;
+      animation: slow-walk 1700ms ease-in-out;
     }
 
     & .slow-walk .tortoise-front {
-      animation: slow-foot 950ms ease-in-out 2;
+      animation: slow-foot 850ms ease-in-out 2;
     }
 
     & .slow-walk .tortoise-back {
-      animation: slow-foot 950ms ease-in-out 200ms 2;
+      animation: slow-foot 850ms ease-in-out 150ms 2;
     }
 
     & .slow-walk .tortoise-head {
-      animation: slow-stretch 950ms ease-in-out 2;
+      animation: slow-stretch 850ms ease-in-out 2;
     }
 
     & .slow-walk .tortoise-eye {
-      animation: moving-blink 260ms linear 2050ms;
+      animation: moving-blink 260ms linear 1700ms;
     }
   }
 
@@ -65,7 +65,7 @@
     }
 
     & .slow-walk .tortoise-eye {
-      animation: moving-blink 260ms linear 1950ms;
+      animation: moving-blink 260ms linear 1700ms;
     }
   }
 }

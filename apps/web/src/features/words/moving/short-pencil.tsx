@@ -4,8 +4,8 @@ import { Ant } from "./ant.tsx";
 export function ShortPencil() {
   return (
     <>
-      <ellipse cx="82" cy="-43" rx="66" ry="2.4" className="moving-shadow" />
-      <g transform="translate(16 -52)">
+      <ellipse cx="82" cy="-57" rx="66" ry="2.4" className="moving-shadow" />
+      <g transform="translate(16 -66)">
         <Body coat="#7fb0dc" shade="#5c8fbe" />
         <Rubber />
         <Point />
@@ -14,7 +14,7 @@ export function ShortPencil() {
         <ellipse cx="82" cy="-7" rx="66" ry="2.4" className="moving-shadow" />
       </g>
       <g className="short-ant">
-        <g transform="translate(31 -4) scale(-1.05 1.05)">
+        <g transform="translate(34 -4) scale(-1.5 1.5)">
           <Ant />
         </g>
       </g>

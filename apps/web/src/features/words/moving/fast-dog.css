@@ -3,8 +3,34 @@
 .fast-shadow {
   transform: translateX(-180px);
 
-  :is([data-step="1"], [data-step="2"]) & {
+  [data-step="1"] & {
     transform: none;
+  }
+
+  [data-step="2"] & {
+    transform: translateX(-137px);
+  }
+}
+
+.fast-turn {
+  transform-origin: 26px -40px;
+
+  [data-step="2"] & {
+    transform: scaleX(-1);
+  }
+}
+
+.fast-tortoise {
+  [data-step="2"] & {
+    transform: translateX(36px);
+  }
+}
+
+.fast-spin {
+  transform-origin: 62px -5px;
+
+  [data-step="2"] & {
+    transform: scaleX(-1);
   }
 }
 
@@ -56,36 +82,41 @@
   }
 
   [data-step="2"] {
-    & .fast-run {
-      animation: fast-round 820ms linear;
-    }
-
+    & .fast-run,
     & .fast-shadow {
-      animation: fast-shadow 1700ms linear;
+      animation: fast-back 620ms;
     }
 
     & .fast-lines {
-      animation: fast-lines 900ms linear 340ms;
+      animation: fast-lines-back 1000ms linear 100ms;
     }
 
     & .fast-leg {
-      animation: fast-stride 70ms linear 11 alternate;
+      animation: fast-stride 70ms linear 8 alternate;
     }
 
     & .fast-lean {
-      animation: fast-stop-late 1100ms var(--ease-settle);
+      animation: fast-stop 900ms var(--ease-settle) 100ms;
     }
 
     & .fast-look {
-      animation: fast-look 420ms var(--ease-spring) 1900ms backwards;
+      animation: fast-look 420ms var(--ease-spring) 1250ms backwards;
     }
 
     & .fast-tongue {
-      animation: fast-pant 160ms ease-in-out 1000ms 6 alternate;
+      animation: fast-pant 160ms ease-in-out 900ms 6 alternate;
     }
 
-    & .fast-tortoise .tortoise-eye {
-      animation: moving-blink 260ms linear 1300ms;
+    & .fast-tortoise {
+      animation: fast-blown 1150ms var(--ease-settle) 300ms backwards;
+    }
+
+    & .fast-spin {
+      animation: fast-spin 1150ms 300ms backwards;
+    }
+
+    & .fast-spin .tortoise-eye {
+      animation: moving-blink 260ms linear 1550ms;
     }
   }
 
@@ -96,11 +127,11 @@
 
 /* As one still picture it is in full run. */
 @media (prefers-reduced-motion: reduce) {
-  .moving-picture:not([data-step="2"]) {
-    & :is(.fast-run, .fast-shadow) {
-      transform: none;
-    }
+  .moving-picture[data-step="0"] :is(.fast-run, .fast-shadow) {
+    transform: none;
+  }
 
+  .moving-picture {
     & .fast-lines {
       opacity: 1;
     }
@@ -116,6 +147,10 @@
     & .fast-leg-front {
       transform: rotate(-30deg);
     }
+  }
+
+  .moving-picture[data-step="2"] .fast-lines {
+    transform: translateX(50px);
   }
 }
 
@@ -149,44 +184,70 @@
   }
 }
 
-/* It leaves on the right and is back from the left at once. The jump between the two is out of sight. */
-@keyframes fast-round {
+@keyframes fast-back {
   0% {
     transform: none;
+    animation-timing-function: cubic-bezier(0.5, 0, 0.8, 0.8);
   }
 
-  22% {
-    transform: translateX(150px);
-  }
-
-  22.01%,
-  38% {
-    transform: translateX(-300px);
-  }
-
-  88% {
-    transform: translateX(14px);
+  75% {
+    transform: translateX(-150px);
+    animation-timing-function: var(--ease-settle);
   }
 }
 
-/* It leaves with the dog, and slides under it when the dog has long stopped. */
-@keyframes fast-shadow {
+@keyframes fast-lines-back {
+  0% {
+    opacity: 1;
+    transform: translateX(50px) scaleX(0);
+  }
+
+  40%,
+  65% {
+    opacity: 1;
+    transform: translateX(50px);
+  }
+
+  100% {
+    opacity: 0;
+    transform: translateX(50px);
+  }
+}
+
+@keyframes fast-blown {
+  0% {
+    transform: none;
+  }
+}
+
+/* Seen from the side, a top that turns gets thin and wide again, and each turn takes longer. */
+@keyframes fast-spin {
   0% {
     transform: none;
   }
 
-  10.6% {
-    transform: translateX(150px);
+  9% {
+    transform: scaleX(-1);
   }
 
-  10.61%,
-  60% {
-    transform: translateX(-300px);
-    animation-timing-function: cubic-bezier(0.4, 0, 0.3, 1);
+  20% {
+    transform: none;
   }
 
-  90% {
-    transform: translateX(10px) scaleX(1.1);
+  34% {
+    transform: scaleX(-1);
+  }
+
+  52% {
+    transform: none;
+  }
+
+  76% {
+    transform: scaleX(-1) rotate(3deg);
+  }
+
+  88% {
+    transform: scaleX(-1) rotate(-2deg);
   }
 }
 
@@ -207,17 +268,6 @@
   }
 
   68% {
-    transform: skewX(10deg);
-  }
-}
-
-@keyframes fast-stop-late {
-  0%,
-  64% {
-    transform: skewX(-12deg);
-  }
-
-  80% {
     transform: skewX(10deg);
   }
 }

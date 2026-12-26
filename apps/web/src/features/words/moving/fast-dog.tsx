@@ -1,12 +1,14 @@
 import { Tortoise } from "./tortoise.tsx";
 
-/** It races past a tortoise. The next time it goes round once more, and its shadow comes much later. */
+/** It races past a tortoise. Then it races back, and the tortoise spins like a top. */
 export function FastDog() {
   return (
     <>
       <g className="fast-tortoise">
-        <g transform="translate(60 -5) scale(.66)">
-          <Tortoise />
+        <g className="fast-spin">
+          <g transform="translate(60 -5) scale(.66)">
+            <Tortoise />
+          </g>
         </g>
       </g>
       <path
@@ -22,24 +24,26 @@ export function FastDog() {
           <ellipse cx="26" cy="0" rx="40" ry="5" className="moving-shadow" />
         </g>
         <g className="fast-run">
-          <g className="fast-lean">
-            <path
-              d="M3 -52C-12 -56 -20 -66 -17 -80"
-              fill="none"
-              stroke="#b9783c"
-              strokeWidth="8"
-              strokeLinecap="round"
-              className="fast-tail"
-            />
-            <Leg x={13} coat="#b9783c" className="fast-leg" />
-            <Leg x={45} coat="#b9783c" className="fast-leg fast-leg-front" />
-            <path d="M12 -61H38C60 -61 60 -25 38 -25H12C-10 -25 -10 -61 12 -61Z" fill="#e0a15e" />
-            <path d="M-3 -33H53C49 -27 44 -25 38 -25H12C6 -25 1 -27 -3 -33Z" fill="#b9783c" />
-            <Leg x={4} coat="#e0a15e" paw="#f6e3c4" className="fast-leg" />
-            <Leg x={34} coat="#e0a15e" paw="#f6e3c4" className="fast-leg fast-leg-front" />
-            <g transform="translate(54 -72)">
-              <g className="fast-look">
-                <DogHead />
+          <g className="fast-turn">
+            <g className="fast-lean">
+              <path
+                d="M3 -52C-12 -56 -20 -66 -17 -80"
+                fill="none"
+                stroke="#b9783c"
+                strokeWidth="8"
+                strokeLinecap="round"
+                className="fast-tail"
+              />
+              <Leg x={13} coat="#b9783c" className="fast-leg" />
+              <Leg x={45} coat="#b9783c" className="fast-leg fast-leg-front" />
+              <path d="M12 -61H38C60 -61 60 -25 38 -25H12C-10 -25 -10 -61 12 -61Z" fill="#e0a15e" />
+              <path d="M-3 -33H53C49 -27 44 -25 38 -25H12C6 -25 1 -27 -3 -33Z" fill="#b9783c" />
+              <Leg x={4} coat="#e0a15e" paw="#f6e3c4" className="fast-leg" />
+              <Leg x={34} coat="#e0a15e" paw="#f6e3c4" className="fast-leg fast-leg-front" />
+              <g transform="translate(54 -72)">
+                <g className="fast-look">
+                  <DogHead />
+                </g>
               </g>
             </g>
           </g>

@@ -35,7 +35,7 @@
 }
 
 .short-ant {
-  transform: translateX(172px);
+  transform: translateX(160px);
 
   [data-step="2"] & {
     transform: none;
@@ -46,7 +46,7 @@
   transform-origin: 34px -16px;
 
   [data-step="2"] & {
-    transform: translateY(-15px) rotate(-5deg);
+    transform: translateY(-19px) rotate(-5deg);
   }
 }
 
@@ -277,7 +277,7 @@
 
 @keyframes short-come {
   0% {
-    transform: translateX(172px);
+    transform: translateX(160px);
   }
 }
 
@@ -287,10 +287,10 @@
   }
 
   40% {
-    transform: translateY(-7px) rotate(4deg);
+    transform: translateY(-10px) rotate(4deg);
   }
 
   55% {
-    transform: translateY(-4px);
+    transform: translateY(-6px);
   }
 }

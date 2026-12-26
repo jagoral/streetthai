@@ -87,7 +87,7 @@
     }
 
     & .moving-eye {
-      animation: moving-blink 200ms linear 2200ms;
+      animation: moving-blink 200ms linear 1800ms;
     }
   }
 }

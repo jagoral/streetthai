@@ -1,31 +1,16 @@
-import { Duck } from "./duck.tsx";
 import { Elephant } from "./elephant.tsx";
 
-/** A small duck breathes out, and the elephant floats up like the feather. Then a flower carries it. */
+/** It floats up beside a feather, and just as slowly. Then a flower carries it. */
 export function LightElephant() {
   return (
     <>
-      <ellipse cx="32" cy="-5" rx="22" ry="3" className="moving-shadow" />
       <g className="light-shadow">
         <ellipse cx="110" cy="-5" rx="38" ry="3" className="moving-shadow" />
       </g>
       <Flower />
-      <g transform="translate(32 -18) scale(.46)">
-        <g className="light-duck">
-          <Duck>
-            <g className="light-beak-open">
-              <path d="M28 -27C35 -31 42 -30 46 -28C43 -24 37 -21 29 -20Z" fill="#e0944a" />
-              <path d="M29 -20C35 -18 40 -15 42 -11C36 -10 31 -12 28 -15Z" fill="#cf8038" />
-            </g>
-            <g className="light-cheek">
-              <circle cx="23" cy="-15" r="10" fill="#ffe873" />
-            </g>
-          </Duck>
-        </g>
-      </g>
       <g className="light-elephant">
         <g className="light-sway">
-          <g transform="translate(115 -5) scale(.54) translate(-83 -141)">
+          <g transform="translate(112 -5) scale(.6) translate(-83 -141)">
             <Elephant />
           </g>
         </g>
@@ -33,17 +18,14 @@ export function LightElephant() {
       <g className="light-feather">
         <g className="light-swing">
           <path
-            d="M-10 4C-12 -1 -6 -6 0 -7L1 -4L4 -8C9 -9 14 -8 17 -4C16 0 12 2 8 3L6 0L5 4C0 6 -6 7 -10 4Z"
-            fill="#e9eff8"
-            stroke="#6f83a3"
-            strokeWidth="1.5"
-            strokeLinejoin="round"
+            d="M-15 6C-18 -1 -10 -9 -1 -11L1 -6L5 -12C13 -14 21 -12 26 -6C24 0 18 4 12 5L9 0L8 6C1 9 -8 10 -15 6Z"
+            fill="#8fb3dc"
           />
           <path
-            d="M-18 8C-10 2 0 -2 12 -4"
+            d="M-26 12C-15 3 0 -3 18 -6"
             fill="none"
-            stroke="#566a8a"
-            strokeWidth="1.8"
+            stroke="#4f75a3"
+            strokeWidth="2"
             strokeLinecap="round"
           />
         </g>

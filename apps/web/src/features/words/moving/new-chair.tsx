@@ -21,23 +21,6 @@ export function NewChair() {
           <Label />
         </g>
       </g>
-      <g className="new-heap">
-        <path
-          d="M52 -5L56 -13L64 -10L69 -16L78 -11L86 -12L89 -5L82 -3L75 -5L67 -3L60 -5Z"
-          fill="#c9d7ea"
-          stroke="#c9d7ea"
-          strokeWidth="2"
-          strokeLinejoin="round"
-        />
-        <path
-          d="M57 -12L62 -5M69 -15L67 -6L73 -9M79 -10L77 -6"
-          fill="none"
-          stroke="#8fa5c6"
-          strokeWidth="1.6"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        />
-      </g>
       <g className="new-cloth">
         <path
           d="M88 -66Q108 -74 128 -66Q132 -38 133 -4Q127 -9 121 -4Q114 -9 108 -4Q102 -9 95 -4Q89 -9 83 -4Q84 -38 88 -66Z"
@@ -51,9 +34,9 @@ export function NewChair() {
         />
       </g>
       <g className="new-duck">
-        <ellipse cx="34" cy="-5" rx="17" ry="2.6" className="moving-shadow" />
+        <ellipse cx="34" cy="-5" rx="20" ry="2.8" className="moving-shadow" />
         <g className="new-turn">
-          <g transform="translate(34 -17) scale(.44)">
+          <g transform="translate(34 -20.500) scale(.56)">
             <Duck>
               <g className="new-own-label">
                 <path
@@ -63,7 +46,7 @@ export function NewChair() {
                   strokeWidth="2.6"
                   strokeLinecap="round"
                 />
-                <g transform="translate(15 -5) scale(2)">
+                <g transform="translate(16 -11) scale(1.75)">
                   <Label />
                 </g>
               </g>
