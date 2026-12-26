@@ -103,6 +103,17 @@ export const aboutMe: MapTopic = {
       title: "Getting to know you",
       phrases: [
         {
+          id: "how-long-staying",
+          meaning: "How long are you staying?",
+          intent: "Ask another traveller how much longer they will be here, looking ahead.",
+          hint: "It looks ahead and must differ clearly from How long have you been here?. The tip shows the difference between the two questions in one sentence.",
+          sentence: "question",
+          to: "new-friend",
+          verbs: ["be-at"],
+          warnings: ["word-for-word"],
+          replies: ["Two more weeks.", "I don't know yet."],
+        },
+        {
           id: "im-thirty",
           meaning: "I'm thirty.",
           intent: "Say your age.",

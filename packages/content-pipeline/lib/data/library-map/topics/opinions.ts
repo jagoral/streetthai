@@ -16,6 +16,17 @@ export const opinions: MapTopic = {
       title: "Give your opinion",
       phrases: [
         {
+          id: "what-do-you-think",
+          meaning: "What do you think?",
+          intent: "Ask a friend for their opinion on a film, a plan or a choice.",
+          hint: "The short everyday question, with no word for you unless the line needs it.",
+          sentence: "question",
+          to: "friend",
+          verbs: [],
+          warnings: ["word-for-word"],
+          replies: ["I like it.", "It's a bit too long."],
+        },
+        {
           id: "why",
           meaning: "Why?",
           intent:

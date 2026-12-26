@@ -305,6 +305,23 @@
       }
     ]
   },
+  "what-do-you-think": {
+    "meaning": "What do you think?",
+    "tip": "Ask it about a film, a plan or a choice. With an older person, say yang-ngai, how, in place of ngai.",
+    "line": "คิด=kít:h=think ว่า=wâa:f=that ไง=ngai:m=how *",
+    "replies": [
+      {
+        "meaning": "I like it.",
+        "question": false,
+        "line": "ชอบ=chɔ̂ɔp:f นะ=ná:h *"
+      },
+      {
+        "meaning": "It's a bit too long.",
+        "question": false,
+        "line": "ยาว=yaao:m ไป=bpai:m หน่อย=nɔ̀i:l *"
+      }
+    ]
+  },
   "what-does-this-mean": {
     "meaning": "What does this mean?",
     "tip": "Point at the word, or show it on your phone.",
