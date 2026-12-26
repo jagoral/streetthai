@@ -976,6 +976,74 @@ def words_way(lo=False):
     m=P('M-4 -30C14 -36 28 -20 26 2C24 24 6 38 -14 32C-24 29 -26 20 -20 12C-12 0 -22 -22 -4 -30Z',YEL)+P('M14 -30C24 -24 27 -12 26 2C24 24 6 38 -14 32C4 26 14 14 16 -4C17 -14 16 -23 14 -30Z',YEL2)+S('M-1 -30L1 -37','#8f6038',4.500)+P('M1 -33C-5 -43 -17 -44 -24 -37C-18 -30 -7 -28 1 -33Z',GRN)
     flower=''.join(E(0,-9,6,8,YEL).replace('/>',f' transform="rotate({a})"/>') for a in range(0,360,72))+C(0,0,5.500,'#ffffff')
     return c(-15,44,72,'#e9836b','#cf6650',T('translate(-11 -22) scale(1.050)',flower))+c(15,116,72,BLU,BLU2,T('translate(8 -25) scale(.450)',duck(False,lo)))+c(0,80,92,V('w'),V('w2'),T('translate(1.500 2) rotate(-14) scale(.960)',m)),'blue'
+def duration_set(lo=False):
+    "an hourglass between a small sprout and a tall sunflower: how long something lasts"
+    W,W1='#b5753a','#94643d'
+    o=floor(128)+E(80,145,66,5,V('sh'))
+    pot=lambda x,y,k:T(f'translate({x} {y}) scale({k})',P('M-13 0H13L10 20C9.700 22 8.500 23 7 23H-7C-8.500 23 -9.700 22 -10 20Z','#d9705c')+P('M5 0H13L10 20C9.700 22 8.500 23 7 23H1C4 18 5 10 5 0Z','#b9543f')+R(-15,-3,30,7,'#e9836b',3))
+    leaf='M0 0C-2 -11 -10 -15 -18 -14C-17 -5 -9 1 0 0Z'
+    sprout=S('M25 122V106',GRN,5)+T('translate(25 109)',P(leaf,GRN3),P(leaf,GRN,' transform="scale(-1 1)"'))+pot(25,121,.950)
+    o+=sprout if not lo else T('translate(-.750 -28.400) scale(1.150 1.200)',sprout)
+    o+=S('M129 122V60',GRN,5.500 if not lo else 8)+T('translate(129 102) scale(%s)'%(.8 if not lo else .95),P(leaf,GRN3),P(leaf,GRN,' transform="translate(0 -9) scale(-1 1)"'))+pot(129,121,.950)
+    n=10 if not lo else 8
+    o+=T('translate(129 43) scale(.850)',*(E(0,-13,5 if not lo else 6,7,YEL if i%2 else YEL2,0).replace('/>',f' transform="rotate({360/n*i:g})"/>') for i in range(n)),C(0,0,9.500,'#6b4a3e'))
+    g=P('M59 34H101C102 58 95 69 85.500 77C83 79.500 83 82.500 85.500 85C95 93 102 104 101 128H59C58 104 65 93 74.500 85C77 82.500 77 79.500 74.500 77C65 69 58 58 59 34Z','#a9d3e0')
+    g+=P('M61.500 54H98.500C96 64 89 70 82 76.500H78C71 70 64 64 61.500 54Z',YEL)+R(78,74,4,42,YEL)+P('M61 128C62 114 72 106 80 103C88 106 98 114 99 128Z',YEL)+P('M84 105C91 108.500 98 116 99 128H88C89 119 88 111 84 105ZM91 54H98.500C96 64 89 70 82 76.500C87 69 90 62 91 54Z',YEL2)
+    g+=S('M66 41C66 45 66.500 48 67 50','#ffffff',4)
+    g+=R(52,30,6,102,W,2)+R(102,30,6,102,W1,2)
+    for y in(20,128):g+=R(47,y,66,14,W,5)+P(f'M98 {y}H108C111 {y} 113 {y+2} 113 {y+5}V{y+9}C113 {y+12} 111 {y+14} 108 {y+14}H98Z',W1)
+    return o+T('translate(10.800 -5.700) scale(.840 1.040)',g),'blue'
+def more_verbs_set(lo=False):
+    "an octopus does four things at once: it calls, sends a letter, looks for something and plays ball"
+    F,F1,F2,e='#e9836b','#cf654e','#f4ab95','#33201c'
+    w=12
+    o=S('M66 108C62 124 58 134 46 141M94 108C98 124 102 134 114 141',F1,w)+S('M75 110C74 124 74 134 68 143',F,w)+S('M86 110C87 124 87 134 93 143',F1,w)
+    o+=S('M54 88C38 92 28 84 27 68M58 100C48 112 40 114 30 112',F,w)+S('M106 88C122 92 132 84 133 68M102 100C112 112 120 114 130 112',F1,w)
+    o+=P('M80 30C104 30 116 46 115 64C114 78 108 84 106 94C104 108 96 114 80 114S56 108 54 94C52 84 46 78 45 64C44 46 56 30 80 30Z',F)+P('M92 32C108 37 116 49 115 64C114 78 108 84 106 94C104 108 96 114 80 114C96 104 96 92 99 78C103 60 102 44 92 32Z',F1)
+    if not lo:o+=E(63,46,5,7,F2,30)+E(72,39,3,3.500,F2)
+    for x in(68,92):o+=C(x,74,9,'#ffffff')+C(x,75,5.500 if not lo else 6,e)+('' if lo else C(x+1.800,73,1.800,'#ffffff'))
+    o+=S('M73 92C76 96.500 84 96.500 87 92',e,3 if not lo else 4)
+    # a magnifier, a phone, a letter and a ball
+    lens=S('M0 14V33','#94643d',7)+C(0,0,16,BLU2)+C(0,0,11,'#c4e0ea')+S('M-5 -2C-4 -5 -2 -6 1 -6','#ffffff',3)
+    phone=R(-12,-21,24,42,V('k'),5)+R(-8.500,-16,17,29,'#a9d3e0',2)+P('M-5 -8C-5 -10 -2 -11 -1 -9L1 -5L-1 -3C0 0 2 2 4 3L6 1L9 3C10 5 8 8 6 8C0 7 -5 0 -5 -8Z','#ffffff',' transform="translate(-1.500 0)"')
+    mail=R(-20,-14,40,28,'#ffffff',4)+P('M-20 9L-5 -1H5L20 9V10C20 12.500 18 14 16 14H-16C-18 14 -20 12.500 -20 10Z','#a9b9d0')+S('M-17 -10L0 3L17 -10',BLU,3.600)
+    ball=C(0,0,16,YEL)+P('M6 -14.800C12 -12 16 -6 16 0C16 9 9 16 0 16C8 10 11 -4 6 -14.800Z',YEL2)+P('M-15.500 -4C-6 -9 6 -9 15.500 -4C16.300 -1 16.300 1 15.500 4C6 -1 -6 -1 -15.500 4C-16.300 1 -16.300 -1 -15.500 -4Z',BLU)
+    return o+T('translate(29 30)',lens)+T('translate(131 41) rotate(8)',phone)+T('translate(32 111) rotate(-8) scale(1.060)',mail)+T('translate(131 109)',ball)+S('M27 76C21 69 25 62 36 64',F,8.500)+S('M133 72C139 62 133 55 122 57',F1,8.500),'leaf'
+def opposites_set(lo=False):
+    "a big lion roars and a tiny mouse keeps quiet, each on its own side"
+    F,F1,F2,M,M1,e='#e6ac63','#cc8c46','#f8e6c8','#b3693a','#9c5d3a','#33201c'
+    o=P('M110 0H160V160H94Z',V('blue2'))
+    tuft=lambda turns,c:S(''.join(f'M{38*math.sin(math.radians(a)):.1f} {-38*math.cos(math.radians(a)):.1f}h.01' for a in turns),c,26)
+    l=T('translate(0 -1)',tuft(range(180,361,30),M),tuft(range(30,151,30),M1),C(0,0,38,M),P('M8 -37.200C26 -33 38 -18 38 0C38 14 31 26 20 32.500C26 23 29 12 29 0C29 -17 21 -31 8 -37.200Z',M1))
+    h=C(-24,-24,9,F)+C(24,-24,9,F1)+C(-24,-24,4.500,'#d9705c')+C(24,-24,4.500,'#d9705c')
+    h+=P('M-30 -2C-30 -20 -18 -28 0 -28S30 -20 30 -2C30 20 18 32 0 32S-30 20 -30 -2Z',F)+P('M14 -26C25 -21 30 -13 30 -2C30 20 18 32 0 32C16 24 22 12 22 -2C22 -12 19 -20 14 -26Z',F1)
+    h+=E(-7,3,9,7,F2)+E(7,3,9,7,F2)+P('M-14 7H14C16 20 10 28 0 28S-16 20 -14 7Z','#7a2b2a')+P('M-9 23C-6 17 6 17 9 23C6 26.500 3 28 0 28S-6 26.500 -9 23Z','#f58a70')+P('M-11 7H-5L-8 14ZM5 7H11L8 14Z','#ffffff')
+    h+=P('M-7 -5H7C8 -1 3 3 0 3S-8 -1 -7 -5Z','#6b3a34')+C(-13,-10,4.200 if not lo else 5,e)+C(13,-10,4.200 if not lo else 5,e)+('' if lo else C(-11.600,-11.600,1.400,'#ffffff')+C(14.400,-11.600,1.400,'#ffffff'))
+    o+=E(54,143,44,4.500,V('sh'))+E(128,143,21,3.500,V('sh'))
+    # the lion sits: haunches, chest, two front legs with paws
+    o+=E(54,128,39,14.500,F1)+P('M30 138C28 112 36 92 54 92S80 112 78 138Z',F)+P('M64 94C75 102 79 120 78 138H67C70 120 70 106 64 94Z',F1)+P('M38 96H70C70 112 62 122 54 126C46 122 38 112 38 96Z',M)
+    o+=R(33,112,15,28,F,6)+R(60,112,15,28,F1,6)+R(28,131,22,12,F2,6)+R(58,131,22,12,F2,6)+('' if lo else S('M36 138V141M42 138V141M66 138V141M72 138V141',F1,2.200))
+    o+=T('translate(54 62) scale(.900)',l,h)
+    g,g1,g2='#93a2b8','#76869f','#e8aca0'
+    q=S('M12 22C20 24 21 14 18 10',g2,4)+P('M0 -4C12 -4 17 8 17 18C17 25 13 27 8 27H-8C-13 27 -17 25 -17 18C-17 8 -12 -4 0 -4Z',g)+P('M8 -1C14 3 17 11 17 18C17 25 13 27 8 27H3C10 20 11 9 8 -1Z',g1)+E(-1,18,8,8.500,'#d3dbe6')
+    q+=C(-14,-19,10,g)+C(14,-19,10,g1)+C(-14,-19,6,g2)+C(14,-19,6,g2)+E(0,-6,14.500,12.500,g)+C(-5.500,-8,2.400 if not lo else 3,e)+C(5.500,-8,2.400 if not lo else 3,e)+E(0,-1,3,2.400,'#d9705c')
+    return o+T('translate(128 115) scale(1.020)',q),'rose'
+def cooking_set(lo=False):
+    "a wok over a flame tosses a mushroom, a chilli and a piece of tofu"
+    o=floor(136)
+    fl=lambda x,y,k:T(f'translate({x} {y}) scale({k})',P('M0 0C-12 0 -15 -9 -11 -17C-9 -21 -5 -23 -4 -31C5 -27 13 -18 12 -9C11 -3 7 0 0 0Z',RED)+P('M0 0C-6 0 -8 -5 -6 -9C-4 -12 -1 -13 0 -17C5 -13 7 -9 6 -5C5 -2 3 0 0 0Z',YEL))
+    o+=fl(44,146,.950)+fl(70,148,1.150)+fl(97,146,.950)+R(28,143,84,8,V('b2'),4)
+    o+=S('M116 95L146 83','#94643d',10)+S('M110 97L121 93',V('b2'),8)
+    # half a lime, a garlic bulb and a leaf in the wok
+    k=E(72,86,46,8,GRN2)+T('translate(101 78) rotate(24)',P('M0 17C-15 8 -14 -12 1 -21C15 -11 15 8 0 17Z',GRN)+P('M1 -21C15 -11 15 8 0 17Z',GRN2)+S('M.5 -12V12',GRN3,2.600))
+    k+=T('translate(43 77)',C(0,0,17,GRN)+C(0,0,14.200,'#eef5cd')+''.join(P('M0 -2C-5.500 -5.500 -6 -11 -3 -12.500C-1 -13.200 1 -13.200 3 -12.500C6 -11 5.500 -5.500 0 -2Z',GRN3,f' transform="rotate({a})"') for a in((-90,-30,30,90) if not lo else (-72,0,72))))
+    k+=T('translate(73 76)',P('M-2.500 -19C-2.500 -22.700 3 -22.700 3 -19C3 -13 5 -10 10 -7C17 -2 18 6 14 14H-14C-18 6 -17 -2 -10 -7C-5 -10 -3 -13 -2.500 -19Z','#fbf1e2')+P('M3 -19C3 -13 5 -10 10 -7C17 -2 18 6 14 14H6C11 4 8 -4 3 -9C1 -12 1 -16 1 -21.600C2.300 -21.200 3 -20.300 3 -19Z','#d6bda0')+('' if lo else S('M-3 -8C-8 -2 -9 6 -7 12M1 -7C2 0 2 6 1 12','#d6bda0',1.800)))
+    k+=P('M18 86H122C120 108 100 123 70 123S20 108 18 86Z',V('k2'))+P('M100 86H122C120 108 100 123 70 123C90 116 99 103 100 86Z',V('k'))+R(14,82,112,9,V('b2'),4.500)+('' if lo else S('M32 97C35 104 40 109 47 112.500',V('rim'),4.500))
+    o+=T('translate(0 7)',k)
+    mush=P('M-7 0H7C6 8 8 13 9 17C9 21 -9 21 -9 17C-8 13 -6 8 -7 0Z','#f8e6c8')+P('M2 0H7C6 8 8 13 9 17C9 19.500 5 20.500 1 20C4 13 3 7 2 0Z','#e0c39a')+P('M-22 2C-22 -12 -12 -20 0 -20S22 -12 22 2C22 6 -22 6 -22 2Z','#b9783c')+P('M9 -18C17 -14 22 -7 22 2C22 4 16 5 8 5C14 -2 14 -10 9 -18Z','#94643d')+E(-9,-9,4.500,3.200,'#e0a15e',-30)
+    ch=P('M-16 -8C-12 -14 -3 -13 4 -7C11 -1 18 1 26 -3C24 9 10 14 -2 9C-12 5 -19 -1 -16 -8Z',RED)+P('M26 -3C24 9 10 14 -2 9C-6 7.500 -10 5 -12.500 2C2 9 16 6 26 -3Z',RED2)+S('M-15 -8C-19 -9 -22 -13 -22 -17',GRN,5)
+    tofu=P('M0 -15L17 -7L0 1L-17 -7Z','#fff8e6')+P('M-17 -7L0 1V19L-17 10Z','#f3dfba')+P('M17 -7L0 1V19L17 10Z','#c49f6c')
+    return o+T('translate(76 32)',mush)+T('translate(124 46) rotate(-24) scale(.880)',ch)+T('translate(34 40) rotate(-10)',tofu),'lilac'
 TOPICS={'weather':weather,'about-me':about_me,'special-days':special_days,'sea':sea,'transport':transport,'hotel':hotel,'free-time':free_time,'visiting':visiting,'errands':errands,'opinions':opinions,'greetings':greetings,'getting-around':getting_around,'shopping':shopping,'first-days':first_days,'introducing-yourself':introducing,'street-food':street_food,'out-and-about':out_and_about,'home':home,'muay-thai':muay_thai,'reactions':reactions,'fruit':fruit_topic,'colours-clothes':clothes,'plans':plans,'health':health}
-WORD_SETS={'fruits':fruit_set,'numbers':numbers_set,'building-numbers':building_set,'countries':countries_set,'family':family_set,'foods':foods_set,'coffee':coffee_set,'drinks':drinks_set,'colours':colours_set,'times':times_set,'days':days_set,'question-words':question_set,'joining-words':joining_set,'useful-verbs':useful_set,'everyday-actions':actions_set,'speaking-and-thinking':speaking_set,'counting-words':counting_set,'transport-words':tuk_set,'places-in-town':places_set,'where-things-are':where_set,'toiletries':toiletries_set,'size-weight-age-speed':size_set,'good-bad-easy-difficult':good_bad_set,'in-your-room':room_set,'when-and-how-often':when_set,'feelings':feelings_set,'free-time-activities':activities_set,'i-you-we':pronouns_set,'people':people_set,'animals':animals_set,'weather-and-nature':weather_set,'clothes':clothes_set,'head-and-face':head_set,'arms-legs-back':body_set,'tastes':tastes_set,'thai-dishes':dishes_set,'on-the-table':table_set,'months':months_set,'jobs':jobs_set}
+WORD_SETS={'fruits':fruit_set,'numbers':numbers_set,'building-numbers':building_set,'countries':countries_set,'family':family_set,'foods':foods_set,'coffee':coffee_set,'drinks':drinks_set,'colours':colours_set,'times':times_set,'days':days_set,'question-words':question_set,'joining-words':joining_set,'useful-verbs':useful_set,'everyday-actions':actions_set,'speaking-and-thinking':speaking_set,'counting-words':counting_set,'transport-words':tuk_set,'places-in-town':places_set,'where-things-are':where_set,'toiletries':toiletries_set,'size-weight-age-speed':size_set,'good-bad-easy-difficult':good_bad_set,'in-your-room':room_set,'when-and-how-often':when_set,'feelings':feelings_set,'free-time-activities':activities_set,'i-you-we':pronouns_set,'people':people_set,'animals':animals_set,'weather-and-nature':weather_set,'clothes':clothes_set,'head-and-face':head_set,'arms-legs-back':body_set,'tastes':tastes_set,'thai-dishes':dishes_set,'on-the-table':table_set,'months':months_set,'jobs':jobs_set,'minutes-hours-years':duration_set,'more-everyday-verbs':more_verbs_set,'opposites':opposites_set,'fried-grilled-boiled':cooking_set}
 WAYS_IN={'prices-by-ear':prices_by_ear,'answers-by-ear':answers_by_ear,'words':words_way}

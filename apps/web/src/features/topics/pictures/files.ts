@@ -20,6 +20,7 @@ import firstDays from "./first-days.svg?url&no-inline";
 import foods from "./foods.svg?url&no-inline";
 import freeTime from "./free-time.svg?url&no-inline";
 import freeTimeActivities from "./free-time-activities.svg?url&no-inline";
+import friedGrilledBoiled from "./fried-grilled-boiled.svg?url&no-inline";
 import fruit from "./fruit.svg?url&no-inline";
 import fruits from "./fruits.svg?url&no-inline";
 import gettingAround from "./getting-around.svg?url&no-inline";
@@ -34,11 +35,14 @@ import inYourRoom from "./in-your-room.svg?url&no-inline";
 import introducingYourself from "./introducing-yourself.svg?url&no-inline";
 import jobs from "./jobs.svg?url&no-inline";
 import joiningWords from "./joining-words.svg?url&no-inline";
+import minutesHoursYears from "./minutes-hours-years.svg?url&no-inline";
 import months from "./months.svg?url&no-inline";
+import moreEverydayVerbs from "./more-everyday-verbs.svg?url&no-inline";
 import muayThai from "./muay-thai.svg?url&no-inline";
 import numbers from "./numbers.svg?url&no-inline";
 import onTheTable from "./on-the-table.svg?url&no-inline";
 import opinions from "./opinions.svg?url&no-inline";
+import opposites from "./opposites.svg?url&no-inline";
 import outAndAbout from "./out-and-about.svg?url&no-inline";
 import people from "./people.svg?url&no-inline";
 import placesInTown from "./places-in-town.svg?url&no-inline";
@@ -88,6 +92,7 @@ export const pictureFiles: Readonly<Record<string, string>> = {
   foods,
   "free-time": freeTime,
   "free-time-activities": freeTimeActivities,
+  "fried-grilled-boiled": friedGrilledBoiled,
   fruit,
   fruits,
   "getting-around": gettingAround,
@@ -102,11 +107,14 @@ export const pictureFiles: Readonly<Record<string, string>> = {
   "introducing-yourself": introducingYourself,
   jobs,
   "joining-words": joiningWords,
+  "minutes-hours-years": minutesHoursYears,
   months,
+  "more-everyday-verbs": moreEverydayVerbs,
   "muay-thai": muayThai,
   numbers,
   "on-the-table": onTheTable,
   opinions,
+  opposites,
   "out-and-about": outAndAbout,
   people,
   "places-in-town": placesInTown,
