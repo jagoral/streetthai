@@ -32,6 +32,11 @@
   unicode-range: U+0254, U+0259, U+025B, U+0289, U+0300-0302, U+030C;
 }
 :root {
+  --dish-bowl: #aebdd6;
+  --dish-plate: #e4eaf3;
+  --dish-rice: #a9bad3;
+  --dish-rim: #ffffff;
+  --dish-white: #ffffff;
   --bg: #f9f7f7;
   --fg: #112d4e;
   --card: #fff;
@@ -722,5 +727,191 @@ s.j {
 @media (max-height: 700px) and (max-width: 899px) {
   .said.old {
     display: none;
+  }
+}
+
+/* round 2 */
+.goods {
+  width: 78%;
+  margin-right: auto;
+  padding: 0 0 0 6px;
+}
+.good svg {
+  max-width: 100%;
+}
+.good.lek svg {
+  outline: 3px dashed var(--fg);
+  outline-offset: 5px;
+  border-radius: 18px;
+}
+.cat {
+  position: absolute;
+  z-index: 1;
+  right: 5%;
+  bottom: 40px;
+  width: 17%;
+  max-width: 110px;
+  transform: translateY(18%);
+  transition: transform 0.3s var(--out);
+}
+.cat.up {
+  transform: translateY(0) rotate(-3deg);
+}
+.cat svg {
+  display: block;
+  width: 100%;
+  overflow: visible;
+}
+.calc {
+  position: static;
+  float: right;
+  width: 96px;
+  margin: 0 0 0 12px;
+}
+.calc output {
+  font-size: 28px;
+  line-height: 36px;
+}
+.said {
+  min-width: 0;
+}
+.tl .w {
+  position: relative;
+  display: inline-block;
+  padding: 0;
+  color: inherit;
+  opacity: 1 !important;
+  white-space: nowrap;
+}
+.tl .w > span {
+  margin-right: 0;
+}
+.tl .w > span.j {
+  margin-right: 0.2em;
+}
+.tl .w > i {
+  display: block;
+  font:
+    500 14px/18px "Schibsted Grotesk",
+    sans-serif;
+  text-align: center;
+  color: var(--dim);
+  margin-top: 3px;
+}
+.tl.strokes .w > span {
+  color: transparent;
+}
+.tl.strokes .w > span svg {
+  stroke: var(--c);
+}
+.tl.strokes .w > span::after {
+  display: none;
+}
+.old .tl .w > span {
+  padding-bottom: 0;
+}
+.dim {
+  color: var(--dim);
+}
+.polite {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+  font-size: 15px;
+}
+.polite span {
+  flex: 1;
+  color: var(--dim);
+}
+.polite button {
+  min-height: 44px;
+  padding: 0 16px;
+  border-radius: 22px;
+  background: var(--muted);
+  font-weight: 500;
+}
+.polite button small {
+  color: var(--dim);
+  font-weight: 400;
+}
+.polite button[aria-pressed="true"] {
+  background: var(--pri);
+  color: var(--onpri);
+}
+.polite button[aria-pressed="true"] small {
+  color: inherit;
+}
+.end h2 {
+  font-weight: 400;
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--dim);
+  margin-top: 18px;
+}
+.end ul {
+  margin: 0;
+}
+.end .got {
+  height: 150px;
+  margin-bottom: 14px;
+  flex: none;
+}
+.end .got svg {
+  height: 124px;
+}
+.end li em {
+  font:
+    600 15px/20px "Noto Sans",
+    sans-serif;
+}
+.end .foot {
+  position: sticky;
+  bottom: 0;
+  margin-top: auto;
+  padding: 14px 0 max(8px, env(safe-area-inset-bottom));
+  background: linear-gradient(#0000, var(--bg) 14px);
+}
+.end .foot p {
+  margin: 0 0 8px;
+  text-align: center;
+  font-size: 15px;
+}
+.end a.quiet {
+  display: grid;
+  place-items: center;
+  color: inherit;
+  text-decoration: none;
+}
+@media (min-width: 900px) {
+  .cat {
+    bottom: 62px;
+  }
+  .calc {
+    width: 130px;
+  }
+  .calc output {
+    font-size: 40px;
+    line-height: 50px;
+  }
+}
+
+.stall::after {
+  z-index: 1;
+}
+.goods {
+  z-index: 2;
+}
+.cat {
+  z-index: 0;
+  bottom: 34px;
+}
+.ask {
+  padding-bottom: 22px;
+  font-size: 24px;
+}
+@media (min-width: 900px) {
+  .cat {
+    bottom: 58px;
   }
 }

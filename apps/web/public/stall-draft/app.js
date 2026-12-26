@@ -1,40 +1,56 @@
-const { mine, theirs, tones, pics } = DATA,
-  $ = (s) => document.querySelector(s),
-  app = $("#app"),
-  q = new URLSearchParams(location.search);
-const me = q.get("me") === "female" ? "female" : "male",
-  NAMES = { coconut: "coconut", juice: "orange juice", tea: "iced tea" },
-  A = { coconut: "a coconut", juice: "an orange juice", tea: "an iced tea" };
-const pick = (a) => a[Math.floor(Math.random() * a.length)],
-  mix = (a) =>
-    a
-      .map((x) => [Math.random(), x])
-      .toSorted((x, y) => x[0] - y[0])
-      .map((x) => x[1]),
-  sum = (a) => a.reduce((x, y) => x + y, 0);
-let round = +(localStorage.getItem("stall.round") || 0),
-  S,
-  last = "";
+const { mine, theirs, tones, pics } = DATA;
+const $ = (s) => document.querySelector(s);
+const app = $("#app");
+let me = localStorage.getItem("stall.me") || "male";
+let round = +(localStorage.getItem("stall.round") || 0);
+const THINGS = {
+  coconut: ["coconut", "a coconut"],
+  juice: ["orange juice", "an orange juice"],
+  tea: ["iced tea", "an iced tea"],
+  padthai: ["pad thai", "a pad thai"],
+  mango: ["mango with sticky rice", "a mango with sticky rice"],
+  satay: ["grilled pork on sticks", "grilled pork on sticks"],
+};
+const drinks = ["coconut", "juice", "tea"];
+const food = ["padthai", "mango", "satay"];
+const sum = (a) => a.reduce((x, y) => x + y, 0);
+const pick = (a) => a[Math.floor(Math.random() * a.length)];
+const mix = (a) =>
+  a
+    .map((x) => [Math.random(), x])
+    .toSorted((x, y) => x[0] - y[0])
+    .map((x) => x[1]);
+const wait = (ms) =>
+  new Promise((done) => {
+    setTimeout(done, ms);
+  });
 const esc = (s) => s.replace(/[&<>]/g, (c) => `&#${c.charCodeAt(0)};`);
+const isPrice = (k) => /^\d+$/.test(k);
+const fromMemory = () => round > 0;
+let S;
+let lastPurse = "";
 
 function open() {
-  const purse = pick([[20, 20, 20], [50, 20], [20, 20], [100]].filter((p) => p.join() !== last));
-  last = purse.join();
+  const purse = pick(
+    [[20, 20, 20], [50, 20], [20, 20], [100]].filter((p) => p.join() !== lastPurse),
+  );
+  lastPurse = purse.join();
   const money = sum(purse);
-  let p;
-  do p = mix([20, 50, 100, 120]).slice(0, 3);
-  while (!p.some((x) => x <= money) || !p.some((x) => x > money));
+  let prices;
+  do prices = mix([20, 50, 100, 120]).slice(0, 3);
+  while (!prices.some((x) => x <= money) || !prices.some((x) => x > money));
+  const kinds =
+    round === 0
+      ? drinks
+      : round === 1
+        ? food
+        : [...mix(drinks).slice(0, 1), ...mix(food).slice(0, 2)];
   S = {
-    voice: me === "male" ? "female" : "male",
     purse,
-    goods: mix(Object.keys(pics)).map((k, i) => ({ k, price: p[i], shown: false, heard: false })),
-    at: undefined,
+    goods: mix(kinds).map((k, i) => ({ k, price: prices[i], help: 0, heard: false })),
     step: "hello",
-    you: undefined,
-    lek: undefined,
-    used: new Map(),
+    used: new Set(),
     put: new Set(),
-    busy: false,
   };
   draw();
 }
@@ -46,72 +62,108 @@ const spelled = (l) =>
         `<s class="${j ? "j" : ""}" style="--c:var(--${t})">${esc(s)}${j ? "-" : ""}</s>`,
     )
     .join("");
-const strokes = (l) =>
-  `<div class="tl" aria-hidden="true">${l.w.map(([s, t, j]) => `<span class="${j ? "j" : ""}" style="--c:var(--${t})">${esc(s)}<svg viewBox="0 0 1 1" preserveAspectRatio="none"><path d="${tones[t][0]}"/></svg></span>`).join("")}</div>`;
-const isPrice = (k) => /^\d+$/.test(k);
+
+/** The line over its strokes. `look`: words, strokes, or meant (each word over what it means). */
+function lineOf(l, look = "words") {
+  const groups = [];
+  l.w.forEach((w, i) => (i > 0 && l.w[i - 1][2] ? groups.at(-1).push(w) : groups.push([w])));
+  return `<div class="tl ${look}">${groups
+    .map(
+      (g, n) =>
+        `<span class="w">${g.map(([s, t, j]) => `<span class="${j ? "j" : ""}" style="--c:var(--${t})">${esc(s)}<svg viewBox="0 0 1 1" preserveAspectRatio="none"><path d="${tones[t][0]}"/></svg></span>`).join("")}${look === "meant" ? `<i>${esc(l.g[n] ?? "polite word")}</i>` : ""}</span>`,
+    )
+    .join("")}</div>`;
+}
+const wave = `<div class="wave">${Array.from({ length: 13 }, (_, i) => `<i style="animation-delay:-${((i * 37) % 70) / 100}s"></i>`).join("")}</div>`;
+
+function lekSaid() {
+  const { k, l, slow } = S.lek;
+  if (!isPrice(k)) return `<small>Lek</small>${lineOf(l)}<p>${esc(l.m)}</p>`;
+  const { help } = good();
+  const who = `<small>${slow ? "Lek says the price slowly" : "Lek said a price"}</small>`;
+  if (help === 0) return who + wave;
+  if (help === 1) return `${who}${lineOf(l, "strokes")}`;
+  if (help === 2) return `${who}${lineOf(l)}`;
+  return `<div class="calc"><output aria-label="The calculator shows ${good().price}">${good().price}</output><span>${"<i></i>".repeat(8)}</span></div><small>Lek shows you the price</small>${lineOf(l, "meant")}`;
+}
 
 function draw() {
   if (S.step === "end") return drawEnd();
   const g = good();
-  const hidden = S.lek && isPrice(S.lek.k) && !g?.shown;
-  const lek =
-    S.lek &&
-    `<div class="said" data-who="lek"><small>Lek${hidden ? (S.busy ? "" : " said a price") : ""}</small>${hidden ? `<div class="wave">${Array.from({ length: 13 }, (_, i) => `<i style="animation-delay:-${((i * 37) % 70) / 100}s"></i>`).join("")}</div>` : `${strokes(S.lek.l)}<p>${esc(S.lek.l.m)}</p>`}</div>`;
-  const isHidden = S.recalls && !S.shows;
   const you =
     S.you &&
-    `<div class="said${S.lek ? " old" : ""}${isHidden ? " hid" : ""}" data-who="you"><small>You</small>${strokes(S.you.l)}<p>${esc(S.you.l.m)}</p></div>`;
-  app.className = S.busy ? "busy" : "";
-  app.innerHTML = `<div class="top"><a href="/" aria-label="Back"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></a><b>Lek's stall</b><span class="purse" aria-label="You have ${sum(S.purse)} baht">You have ${sum(S.purse)} baht</span></div>
-  <div class="stall"><div class="goods${S.at === undefined ? "" : " some"}">${S.goods.map((x, i) => `<button class="good${i === S.at ? " on" : ""}" data-good="${i}" aria-label="${NAMES[x.k]}${x.shown ? `, ${x.price} baht` : ""}" aria-pressed="${i === S.at}">${pics[x.k]}<span class="tag">${x.shown ? `<i>${x.price} baht</i>` : ""}</span></button>`).join("")}</div>${S.showsCalc ? `<div class="calc${S.calcStays ? " stays" : ""}" aria-label="The calculator shows ${g.price}"><output>${g.price}</output><span>${"<i></i>".repeat(12)}</span></div>` : ""}</div>
-  <div class="talk" aria-live="polite">${you || ""}${lek || ""}${!you && !lek ? `<h1>You are thirsty. Buy a drink from Lek.</h1><p style="color:var(--dim)">You have ${sum(S.purse)} baht. The drinks have no price on them, so you have to ask.</p>` : ""}</div>
-  <div class="acts">${acts()}</div>`;
-  S.calcStays = !!S.showsCalc;
-  let n = 0;
+    `<div class="said${S.lek ? " old" : ""}" data-who="you"><small>You</small>${lineOf(S.you, S.recalls && !S.shows ? "strokes" : "words")}<p>${esc(S.you.m)}</p></div>`;
+  const lek = S.lek && `<div class="said" data-who="lek">${lekSaid()}</div>`;
+  const talk = you || lek ? `${you || ""}${lek || ""}` : intro(g);
+  const speaks = S.busy && S.lek;
+  app.className = `${S.busy ? "busy" : ""}`;
+  app.innerHTML = `<div class="top"><a href="/" aria-label="Back"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></a><b>Lek's stall</b><span class="purse">You have ${sum(S.purse)} baht</span></div>
+<div class="stall"><div class="goods${S.at === undefined ? "" : " some"}">${S.goods.map((x, i) => `<button class="good${i === (S.lekAt ?? S.at) ? " on" : ""}${i === S.lekAt ? " lek" : ""}" data-good="${i}" aria-label="${THINGS[x.k][0]}${x.help === 3 ? `, ${x.price} baht` : ""}" aria-pressed="${i === S.at}">${pics[x.k].replace("<svg", '<svg preserveAspectRatio="xMidYMax meet"')}<span class="tag">${x.help === 3 ? `<i>${x.price} baht</i>` : ""}</span></button>`).join("")}</div><div class="cat${speaks ? " up" : ""}" aria-hidden="true">${speaks ? pics.awake : pics.asleep}</div></div>
+<div class="talk" aria-live="polite">${talk}</div><div class="acts">${acts(g)}</div>`;
   app
-    .querySelectorAll("[data-say]")
-    .forEach((b) =>
-      b.insertAdjacentHTML("beforeend", b.classList.contains("say") ? `<kbd>${++n}</kbd>` : ""),
-    );
+    .querySelectorAll(".say")
+    .forEach((b, i) => b.insertAdjacentHTML("beforeend", `<kbd>${i + 1}</kbd>`));
 }
-const isFromMemory = () => round > 0;
-const words = (id) => (isFromMemory() ? "" : `<em>${spelled(mine[id][me])}</em>`);
+
+function intro(g) {
+  if (g !== undefined)
+    return `<h1>${THINGS[g.k][1].replace(/^./, (c) => c.toUpperCase())}.</h1><p class="dim">It has no price on it.</p>`;
+  if (S.step === "point") return `<h1>Point at what you want.</h1>`;
+  const what = [
+    [
+      "You are thirsty. Buy a drink from Lek.",
+      "Nothing at the stall has a price on it, so you have to ask.",
+    ],
+    [
+      "You are hungry. Today Lek has food.",
+      "This time you say your lines from memory. You can show the words.",
+    ],
+    ["Lek has a lot to do today.", "Look at what Lek takes. It may not be what you pointed at."],
+  ][Math.min(round, 2)];
+  return `<h1>${what[0]}</h1><p class="dim">${what[1]}</p>`;
+}
+
+const words = (id) => (fromMemory() ? "" : `<em>${spelled(mine[id][me])}</em>`);
 const say = (id) =>
   `<button class="say" data-say="${id}"><span>${esc(mine[id][me].m)}${words(id)}</span></button>`;
-/** The second time the Learner says a line before they see its words. */
-const recall = () =>
-  `<p class="q">Say it in Thai.</p><button class="big" data-do="said">I said it</button>${S.shows ? "" : `<button class="quiet" data-do="show">Show me the words</button>`}`;
 const lost = () =>
-  `<div class="lost"><p class="q">If you did not understand:</p><div><button data-say="say-that-again">Please say that again.</button><button data-say="speak-slowly">Please speak a bit slower.</button><button data-say="dont-understand">I don't understand.</button></div></div>`;
+  `<div class="lost"><p class="q">If you did not understand the price</p><div><button data-say="say-that-again">Please say that again.</button><button data-say="speak-slowly">Please speak a bit slower.</button><button data-say="dont-understand">I don't understand.</button></div></div>`;
 
-function acts() {
-  if (S.recalls) return recall();
-  const g = good(),
-    ask = `<p class="q">${S.busy ? "&nbsp;" : "What do you say?"}</p>`;
-  if (S.step === "hello") return ask + say("hello");
-  if (S.step === "point" && !g)
-    return '<h1 style="padding:0 0 26px;font-size:24px">Point at a drink.</h1>';
-  if (S.step === "point")
-    return (
-      ask +
-      (g.heard
-        ? say("have-this-one") + say("no-thank-you") + lost()
-        : say("how-much") + say("have-this-one"))
-    );
-  if (S.step === "pay")
-    return `<p class="q">Give Lek the money for ${A[g.k].replace(/^an? /, "the ")}.</p><div class="notes">${S.purse.map((n, i) => `<button class="note n${n}${S.put.has(i) ? " put" : ""}" data-note="${i}" aria-pressed="${S.put.has(i)}" aria-label="${n} baht">${n}</button>`).join("")}</div><button class="big" data-do="give"${S.put.size ? "" : " disabled"}>${S.put.size ? `Give ${sum([...S.put].map((i) => S.purse[i]))} baht` : "Choose your money"}</button><button class="say" data-say="sorry"><span>${esc(mine.sorry[me].m)} <span style="font-weight:400;color:var(--dim)">I don't have enough.</span>${words("sorry")}</span></button>${lost()}`;
-  if (S.step === "thanks")
-    return `${S.change ? `<p class="back">Lek gives you ${S.change} baht back.</p>` : ""}${ask}${say("thank-you")}`;
-  return "";
+function acts(g) {
+  if (S.recalls)
+    return `<p class="q">Say it in Thai. Then listen.</p><button class="big" data-do="said">Listen</button>${S.shows ? "" : '<button class="quiet" data-do="show">Show me the words</button>'}`;
+  const ask = `<p class="q">${S.busy ? "&nbsp;" : "What do you say?"}</p>`;
+  switch (S.step) {
+    case "hello":
+      return `${round === 0 && !S.busy ? `<div class="polite"><span>Your polite word</span><button data-me="male" aria-pressed="${me === "male"}">kráp <small>men</small></button><button data-me="female" aria-pressed="${me === "female"}">kâ <small>women</small></button></div>` : ""}${ask}${say("hello")}`;
+    case "point":
+      if (g === undefined)
+        return S.busy || !S.lek ? "" : `<h1 class="ask">Point at what you want.</h1>`;
+      return g.heard
+        ? ask + say("have-this-one") + say("no-thank-you") + lost()
+        : ask + say("how-much") + say("have-this-one");
+    case "right":
+      return ask + say("thats-right") + say("it-isnt");
+    case "pay": {
+      const put = sum([...S.put].map((i) => S.purse[i]));
+      return `<p class="q">Give Lek the money.</p><div class="notes">${S.purse.map((n, i) => `<button class="note n${n}${S.put.has(i) ? " put" : ""}" data-note="${i}" aria-pressed="${S.put.has(i)}" aria-label="${n} baht">${n}</button>`).join("")}</div><button class="big" data-do="give"${put ? "" : " disabled"}>${put ? `Give ${put} baht` : "Choose your money"}</button>${S.short ? say("sorry") : ""}${lost()}`;
+    }
+    case "thanks":
+      return S.busy
+        ? ""
+        : `${S.change ? `<p class="back">Lek gives you ${S.change} baht back.</p>` : ""}${ask}${say("thank-you")}`;
+    default:
+      return "";
+  }
 }
-const wait = (ms) => new Promise((r) => setTimeout(r, ms)),
-  player = new Audio();
-let turn = 0;
+
+const player = new Audio();
 player.preservesPitch = true;
+let turn = 0;
+/** Plays a line and lets its words follow the voice. Without sound the line takes as long as its clip. */
 async function play(l, who, rate = 1) {
-  const mineTurn = ++turn,
-    box = () => $(`[data-who="${who}"]`),
-    start = performance.now();
+  const mineTurn = ++turn;
+  const start = performance.now();
   let sounded = true;
   player.src = l.u;
   player.playbackRate = rate;
@@ -121,20 +173,16 @@ async function play(l, who, rate = 1) {
   await new Promise((done) => {
     const tick = () => {
       if (mineTurn !== turn) return done();
+      const passed = (performance.now() - start) / 1000;
       const t =
-          sounded && player.currentTime > 0
-            ? player.currentTime
-            : sounded && performance.now() - start < 2500
-              ? 0
-              : ((performance.now() - start) / 1000) * rate - (sounded ? 2.5 : 0),
-        b = box();
-      if (b) {
-        b.querySelector(".tl")?.classList.add("run");
-        b.querySelector(".wave")?.classList.add("run");
-        b.querySelectorAll(".tl span").forEach((x, i) => x.classList.toggle("past", t >= l.s[i]));
-      }
+        sounded && (player.currentTime > 0 || passed < 2.5) ? player.currentTime : passed * rate;
+      const box = $(`[data-who="${who}"]`);
+      box?.querySelector(".tl, .wave")?.classList.add("run");
+      box
+        ?.querySelectorAll(".tl .w > span")
+        .forEach((x, i) => x.classList.toggle("past", t >= l.s[i]));
       if ((sounded && player.ended) || t >= l.n) {
-        b?.querySelector(".run")?.classList.remove("run");
+        box?.querySelector(".run")?.classList.remove("run");
         return done();
       }
       requestAnimationFrame(tick);
@@ -142,166 +190,197 @@ async function play(l, who, rate = 1) {
     tick();
   });
 }
-async function lekSays(k, { rate = 1 } = {}) {
-  S.lek = { k, l: theirs[k][S.voice], rate };
+async function lekSays(k, rate = 1) {
+  S.lek = { k, l: theirs[k][me === "male" ? "female" : "male"], slow: rate < 1 };
   draw();
   await play(S.lek.l, "lek", rate);
-  await wait(150);
+  await wait(200);
+}
+async function saysPrice(rate) {
+  await lekSays(`${good().price}`, rate);
+  good().heard = true;
 }
 async function youSay(id) {
-  S.used.set(id, true);
-  S.you = { l: mine[id][me] };
+  S.used.add(id);
+  S.you = mine[id][me];
   S.lek = undefined;
-  S.showsCalc = false;
-  if (isFromMemory()) {
+  if (fromMemory()) {
     S.busy = false;
     S.recalls = true;
     S.shows = false;
     draw();
-    await new Promise((resolve) => {
-      S.said = resolve;
+    await new Promise((done) => {
+      S.said = done;
     });
     S.recalls = false;
     S.busy = true;
   }
   draw();
-  await play(S.you.l, "you");
+  await play(S.you, "you");
   await wait(280);
 }
-async function price(o) {
-  const g = good();
-  await lekSays(`${g.price}`, o);
-  g.heard = true;
+function leaveGood() {
+  S.at = undefined;
+  S.step = "point";
+  S.short = false;
+}
+async function takes() {
+  await saysPrice();
+  S.step = "pay";
+  S.put.clear();
+  S.short = false;
 }
 
 async function speak(id) {
   if (S.busy || S.recalls) return;
-  const before = S.lek && isPrice(S.lek.k) ? S.lek : undefined,
-    st = S;
+  const visit = S;
   S.busy = true;
-  S.short = S.step === "pay" && S.short;
   await youSay(id);
+  if (visit !== S) return;
   const g = good();
-  if (st !== S) return;
   switch (id) {
     case "hello":
       await lekSays("hello");
       S.step = "point";
       break;
     case "how-much":
-      await price();
+      await saysPrice();
       break;
     case "no-thank-you":
-      await lekSays("look");
-      S.at = undefined;
-      S.step = "point";
+      await lekSays("ok");
+      leaveGood();
       break;
     case "have-this-one":
-      await price();
-      S.step = "pay";
-      S.put.clear();
-      S.short = false;
+      if (round >= 2 && !S.asked) {
+        S.asked = true;
+        S.lekAt = pick(S.goods.map((_, i) => i).filter((i) => i !== S.at));
+        await lekSays("thisOne");
+        S.step = "right";
+      } else await takes();
+      break;
+    case "thats-right":
+      if (S.lekAt !== undefined) S.at = S.lekAt;
+      S.lekAt = undefined;
+      await takes();
+      break;
+    case "it-isnt":
+      S.lekAt = undefined;
+      await lekSays("whichThen");
+      leaveGood();
       break;
     case "say-that-again":
       await lekSays("sure");
-      await price();
+      await saysPrice();
       break;
     case "speak-slowly":
+      g.help = Math.max(g.help, 1);
       await lekSays("slower");
-      await price({ rate: 0.7 });
+      await saysPrice(0.65);
       break;
     case "dont-understand":
-      await lekSays("thatsOk");
-      g.shown = true;
-      S.showsCalc = true;
-      await price();
+      if (g.help < 2) {
+        g.help = 2;
+        await lekSays("slowly");
+        await saysPrice(0.65);
+      } else {
+        g.help = 3;
+        await lekSays("thatsOk");
+        await saysPrice();
+      }
       break;
     case "sorry":
       await lekSays("fine");
-      S.at = undefined;
-      S.step = "point";
-      S.short = false;
+      leaveGood();
       break;
     case "thank-you":
       await lekSays("again");
-      await wait(500);
+      await wait(400);
       S.step = "end";
-      round++;
+      round += 1;
       localStorage.setItem("stall.round", round);
       break;
   }
   S.busy = false;
-  void before;
+  if (S.step === "point" && good() === undefined) S.you = undefined;
   draw();
 }
-/** The money after Lek took what the drink costs. */
-function change(back, purse) {
-  const kept = purse.filter((_, i) => !S.put.has(i));
-  let left = back;
-  for (const n of [50, 20, 10]) for (; left >= n; left -= n) kept.push(n);
-  S.put.clear();
-  return kept;
-}
 async function give() {
-  const g = good(),
-    given = sum([...S.put].map((i) => S.purse[i]));
+  const g = good();
+  const given = sum([...S.put].map((i) => S.purse[i]));
   S.busy = true;
   S.you = undefined;
   if (given < g.price) {
     S.short = true;
     S.put.clear();
-    g.shown = true;
-    S.showsCalc = true;
-    await price();
+    g.help = 3;
+    await saysPrice();
   } else {
     S.change = given - g.price;
-    g.shown = true;
-    S.paid = given;
-    S.showsCalc = false;
-    S.purse = change(S.change, S.purse);
-    await lekSays("thanks");
+    S.given = given;
+    S.purse = S.purse.filter((_, i) => !S.put.has(i));
+    let left = S.change;
+    for (const n of [50, 20, 10]) for (; left >= n; left -= n) S.purse.push(n);
     S.step = "thanks";
+    await lekSays("thanks");
   }
   S.busy = false;
   draw();
 }
+
+const row = (kind, id, l) =>
+  `<li><button data-hear="${kind}:${id}"><span>${esc(l.m)}</span><em>${spelled(l)}</em></button></li>`;
 function drawEnd() {
   const g = good();
+  const other = me === "male" ? "female" : "male";
+  const next = [
+    "Next time Lek has food, and you say your lines from memory.",
+    "Next time Lek may take the wrong thing.",
+    "The things, the prices and your money change.",
+  ][Math.min(round - 1, 2)];
   app.className = "";
-  app.innerHTML = `<div class="end"><div class="got">${pics[g.k]}</div><h1>You bought ${A[g.k]} for ${g.price} baht.</h1><p>${S.change ? `You gave ${S.paid} baht and got ${S.change} back.` : ""}</p><ul>${[...S.used.keys()].map((id) => `<li><button data-hear="${id}"><span>${esc(mine[id][me].m)}</span><small><em style="font:600 15px/20px Noto Sans">${spelled(mine[id][me])}</em></small></button></li>`).join("")}</ul><button class="big" data-do="again">Buy another drink</button><p style="text-align:center;margin:8px 0 2px;font-size:15px">The prices and your money change, and you say your lines from memory.</p><a class="quiet" style="display:grid;place-items:center;color:inherit;text-decoration:none" href="/">Done</a></div>`;
+  app.innerHTML = `<div class="end"><div class="got">${pics[g.k]}</div><h1>You bought ${THINGS[g.k][1]} for ${g.price} baht.</h1>${S.change ? `<p>You gave ${S.given} baht and got ${S.change} back.</p>` : ""}<h2>Lek's prices</h2><ul>${S.goods
+    .filter((x) => x.heard)
+    .map((x) => row("theirs", x.price, theirs[x.price][other]))
+    .join(
+      "",
+    )}</ul><h2>What you said</h2><ul>${[...S.used].map((id) => row("mine", id, mine[id][me])).join("")}</ul><div class="foot"><p>${next}</p><button class="big" data-do="again">Go to the stall again</button><a class="quiet" href="/">Done</a></div></div>`;
   scrollTo(0, 0);
 }
-app.addEventListener("click", (e) => {
-  const b = e.target.closest("button");
-  if (!b) return;
-  const d = b.dataset;
-  if (d.hear) return void play(mine[d.hear][me], "none");
-  if (d.do === "again") return open();
-  if (d.do === "said") return S.said();
-  if (d.do === "show") {
+
+app.addEventListener("click", ({ target }) => {
+  const button = target.closest("button");
+  if (button === null) return;
+  const d = button.dataset;
+  if (d.hear) {
+    const [kind, id] = d.hear.split(":");
+    const other = me === "male" ? "female" : "male";
+    void play(kind === "mine" ? mine[id][me] : theirs[id][other], "none");
+  } else if (d.do === "again") open();
+  else if (d.do === "said") S.said();
+  else if (d.do === "show") {
     S.shows = true;
-    return draw();
-  }
-  if (S.busy || S.recalls) return;
-  if (d.say) speak(d.say);
-  else if (d.do === "give") give();
+    draw();
+  } else if (S.busy || S.recalls) return;
+  else if (d.me) {
+    me = d.me;
+    localStorage.setItem("stall.me", me);
+    draw();
+  } else if (d.say) void speak(d.say);
+  else if (d.do === "give") void give();
   else if (d.note) {
     const i = +d.note;
     if (S.put.has(i)) S.put.delete(i);
     else S.put.add(i);
     draw();
-  } else if (d.good && S.step !== "hello" && S.step !== "thanks") {
+  } else if (d.good && !["hello", "thanks", "right"].includes(S.step)) {
     S.at = +d.good;
     S.step = "point";
-    S.you = S.lek = undefined;
-    S.showsCalc = false;
+    S.you = undefined;
+    S.lek = undefined;
     S.short = false;
     draw();
   }
 });
-addEventListener("keydown", (e) => {
-  const n = +e.key;
-  if (n) document.querySelectorAll(".say")[n - 1]?.click();
-});
+addEventListener("keydown", ({ key }) => document.querySelectorAll(".say")[+key - 1]?.click());
 document.addEventListener("visibilitychange", () => document.hidden && player.pause());
 open();
