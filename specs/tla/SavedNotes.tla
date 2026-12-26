@@ -24,7 +24,7 @@
                            turn (DbCodeMissingError), and its notes stay (leave)
 
   Last confirmed sync commit:
-    394bbb90d28f022009e9591b83db6785c198a8e4
+    a529e553f39bc974e2aee037062527a83bf20168
 
   Bounds (SavedNotes.cfg): two tabs, four taps, two crashes, one phrase.
 
