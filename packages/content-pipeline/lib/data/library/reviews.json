@@ -12608,6 +12608,46 @@
       "problems": [],
       "better": null,
       "date": "2026-12-24"
+    },
+    {
+      "textHash": "0be2f34839ba335680f9cf9ff058d6c0d2f9987d3ea6f2b5da9c13f7b9bb2ff9",
+      "backTranslation": {
+        "line": "No bag, please. / I don't want a bag. (said at a shop till; polite, male speaker)",
+        "replies": ["Sure. / All right.", "Would you like a receipt?"]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 1
+      },
+      "problems": [
+        "The tip gives the wrong reason. \"Don't want\" sounds blunt when the polite ending is missing, not because the bag is not named: with the polite ending, the short form is a normal answer when the cashier asks about a bag. Say that naming the bag makes it clear what you turn down, and that the polite ending keeps it friendly."
+      ],
+      "better": null,
+      "date": "2026-12-26"
+    },
+    {
+      "textHash": "401aeb37ffc0c48318403e295f538f886871847338092fbd7c94cabb8e50e3f3",
+      "backTranslation": {
+        "line": "No bag, please. / I don't want a bag. (said at a shop till; polite, male speaker)",
+        "replies": ["Sure. / All right.", "Would you like a receipt?"]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-26"
     }
   ],
   "no-chili": [

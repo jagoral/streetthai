@@ -243,7 +243,7 @@ const screens: readonly Screen[] = [
   {
     name: "Food",
     path: "/food",
-    show: ({ memory }) => <FoodMenu dishes={dishes} connection={undefined} memory={memory} />,
+    show: ({ memory }) => <FoodMenu dishes={dishes} memory={memory} />,
   },
   {
     name: "a dish",
@@ -292,7 +292,7 @@ test.each(screens)("on $name Enter sounds on every control that plays Thai", asy
     if (audio.started.length > 0 && sounds.heard.join() !== expected) wrong.push(name);
     unmount();
   }
-  expect(playing).toBeGreaterThan(0);
+  expect(playing > 0, "Food opens dishes, which wait for Play").toBe(screen.name !== "Food");
   expect(wrong).toEqual([]);
 });
 

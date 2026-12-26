@@ -1,7 +1,8 @@
 import type { Dish } from "@streetthai/content";
 import { expect, test } from "vitest";
 import { page } from "vitest/browser";
-import { FoodList } from "../src/features/food/food-list.tsx";
+import { FoodMenu } from "../src/features/food/food-menu.tsx";
+import { createStageMemory } from "../src/stage/stage-memory.ts";
 import { mountScreen, useRidePage } from "./ball-ride-harness.tsx";
 import { packDish, worstCaseDish } from "./dish-content.ts";
 import { channelsOf, paintedAt, shownUse } from "./painted-picture.ts";
@@ -10,28 +11,24 @@ import { zoomText } from "./zoom-text.ts";
 
 useRidePage([390, 844]);
 
-test("each dish has its own picture at the right edge of its row", async () => {
-  await open([packDish("pad-thai"), packDish("green-curry")]);
-  expect(pictures().map(shownFile)).toEqual(["pad-thai", "green-curry"]);
-  for (const picture of pictures()) {
-    expect(boxOf(picture)).toMatchObject({ width: 88, height: 88 });
-    expect(boxOf(picture).right).toBe(390 - 24);
-    expect(shownDrawing(picture)).toBe("large");
+test("each dish has its own picture, the star over the whole row and the others two by two", async () => {
+  await open([packDish("pad-thai"), packDish("khao-soi"), packDish("pad-see-ew")]);
+  expect(pictures().map(shownFile)).toEqual(["pad-thai", "khao-soi", "pad-see-ew"]);
+  const [star, left, right] = pictures().map(boxOf);
+  if (star === undefined || left === undefined || right === undefined) {
+    throw new Error("a dish has no picture");
   }
+  expect(star.width).toBeGreaterThan(left.width * 1.4);
+  expect(left.width).toBeGreaterThan(130);
+  expect(right.top).toBe(left.top);
+  expect(right.left).toBeGreaterThan(left.right);
 });
 
-test("a phone 360 px wide gets the small and simple drawing", async () => {
-  await page.viewport(360, 640);
-  await open([packDish("pad-thai")]);
-  const [picture] = pictures();
-  if (picture === undefined) throw new Error("the dish has no picture");
-  expect(boxOf(picture)).toMatchObject({ width: 72, height: 72 });
-  expect(shownDrawing(picture)).toBe("small");
-});
-
-test("a dish without a true picture has none", async () => {
-  await open([packDish("rad-na"), worstCaseDish()]);
+test("a dish without a true picture has none, only its name and what it is", async () => {
+  const radNa = packDish("rad-na");
+  await open([radNa, worstCaseDish()]);
   expect(pictures()).toEqual([]);
+  await expect.element(page.getByText(radNa.description)).toBeVisible();
 });
 
 test("a screen reader hears the name of the dish and no picture", async () => {
@@ -43,28 +40,42 @@ test("a screen reader hears the name of the dish and no picture", async () => {
     .toBeVisible();
 });
 
-test("the browser paints the plate in the colours of the theme", async () => {
+test("the browser paints a white plate in both themes", async () => {
   await open([packDish("pad-kra-pao")]);
   const [picture] = pictures();
   if (picture === undefined) throw new Error("the dish has no picture");
   for (const theme of ["light", "dark"]) {
     document.documentElement.classList.toggle("dark", theme === "dark");
     await settle(page.getByRole("main").element());
-    const rim = getComputedStyle(document.documentElement).getPropertyValue("--dish-rim");
+    const rim = getComputedStyle(picture).getPropertyValue("--dish-rim");
     expect(await paintedAt(picture, 0.5, 0.045)).toEqual(channelsOf(rim));
   }
 });
 
-test("with very large text the name takes the place of the picture", async () => {
+test("until the picture has come, a pale plate or bowl stands in its place", async () => {
+  await open([packDish("pad-thai"), packDish("khao-soi")]);
+  for (const picture of pictures()) {
+    shownUse(picture).style.visibility = "hidden";
+    const ground = await paintedAt(picture, 0.03, 0.97);
+    expect(await paintedAt(picture, 0.5, 0.5)).not.toEqual(ground);
+    expect(await paintedAt(picture, 0.5, 0.07)).not.toEqual(ground);
+  }
+});
+
+test("with very large text the dishes stand one under the other", async () => {
   await page.viewport(360, 640);
   await zoomText(2);
-  await open([packDish("pad-thai")]);
-  expect(pictures().map((picture) => boxOf(picture).width)).toEqual([0]);
+  await open([packDish("pad-thai"), packDish("khao-soi"), packDish("pad-see-ew")]);
+  const lefts = pictures()
+    .slice(1)
+    .map((picture) => boxOf(picture).left);
+  expect(new Set(lefts).size).toBe(1);
   expectNoHorizontalOverflow(page.getByRole("main").element());
 });
 
 async function open(dishes: readonly Dish[]) {
-  mountScreen(() => <FoodList dishes={dishes} />);
+  const memory = createStageMemory();
+  mountScreen(() => <FoodMenu dishes={dishes} connection={undefined} memory={memory} />);
   await expect.element(page.getByRole("list")).toBeVisible();
 }
 
@@ -74,10 +85,6 @@ function pictures(): readonly Element[] {
 
 function shownHref(picture: Element): string {
   return shownUse(picture).getAttribute("href") ?? "";
-}
-
-function shownDrawing(picture: Element): string | undefined {
-  return shownHref(picture).split("#")[1];
 }
 
 function shownFile(picture: Element): string | undefined {

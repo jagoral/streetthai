@@ -12,7 +12,14 @@ import { listSearch, originSearch, type SetOrigin } from "../saved/list-search.t
 import { SoundsLink, soundsTitle } from "../sounds/sounds-link.tsx";
 import { GLIDE_MS } from "./glide-scroll.ts";
 import { leadsInCircle } from "./phrase-words.ts";
-import { closingTitle, hasLanes, letterParts, noteParts, wordsOf } from "./set-words.ts";
+import {
+  closingTitle,
+  hasLanes,
+  keepWordWhole,
+  letterParts,
+  noteParts,
+  wordsOf,
+} from "./set-words.ts";
 import { FADE_MS, type PlayAllHere } from "./use-play-all.ts";
 import type { SetWords } from "./use-set-words.ts";
 import { WordRow } from "./word-row.tsx";
@@ -98,7 +105,7 @@ export function SetNote({ set }: SetProps) {
     <p className="text-[14px] leading-5.5 text-pretty text-muted-foreground lg:text-[0.875rem] grand:text-ui-md">
       {noteParts(note).map(({ text, tone }, index) =>
         tone === undefined ? (
-          text
+          keepWordWhole(text)
         ) : (
           <span key={index} className={cn("font-sound font-semibold", toneText[tone])}>
             {text}

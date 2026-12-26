@@ -15673,6 +15673,50 @@
         }
       ],
       "date": "2026-12-25"
+    },
+    {
+      "textHash": "401aeb37ffc0c48318403e295f538f886871847338092fbd7c94cabb8e50e3f3",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "ไม่เอาถุงครับ",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "ได้ครับ",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "รับใบเสร็จไหมครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-26"
+    },
+    {
+      "textHash": "401aeb37ffc0c48318403e295f538f886871847338092fbd7c94cabb8e50e3f3",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "No bag, please (I don't want a bag); fine.",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "Sure / Okay; fine.",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "Would you like a receipt? (polite staff wording using รับ); fine.",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-26"
     }
   ],
   "no-chili": [

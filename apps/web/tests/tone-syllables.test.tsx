@@ -1,4 +1,4 @@
-import { createContentCatalog, type Syllable } from "@streetthai/content";
+import { createContentCatalog, type Dish, type Syllable } from "@streetthai/content";
 import { committedLibrary } from "@streetthai/content/committed";
 import {
   designTokens,
@@ -13,7 +13,6 @@ import {
 import { afterEach, beforeAll, beforeEach, describe, expect, test } from "vitest";
 import { page } from "vitest/browser";
 import { ToneSyllables } from "../src/components/tone-syllables.tsx";
-import { DishScreen } from "../src/features/food/dish-screen.tsx";
 import globalCss from "../src/styles.css?inline";
 import { createSlowerStore } from "../src/audio/slower-store.ts";
 import { allPhrases } from "./all-phrases.ts";
@@ -114,9 +113,7 @@ test("the mango sticky rice word steps down a size on a narrow phone instead of 
   if (dish === undefined) throw new Error("the pack has no mango sticky rice");
 
   await page.viewport(414, 896);
-  await mountScreen(
-    <DishScreen dish={dish} audio={new FakeAudioPlayer()} voice="male" onVoiceChange={() => {}} />,
-  );
+  await mountScreen(<DishLine dish={dish} />);
   expect(sizeOf(phraseElement())).toBe("long");
   expect(brokenWords()).toEqual([]);
 
@@ -130,14 +127,7 @@ describe("every line of the frozen pack, and the extremes of newer content, at 3
   const screens = [
     ...dishes.map((dish) => ({
       name: dish.slug,
-      screen: (
-        <DishScreen
-          dish={dish}
-          audio={new FakeAudioPlayer()}
-          voice="male"
-          onVoiceChange={() => {}}
-        />
-      ),
+      screen: <DishLine dish={dish} />,
     })),
     ...phrases.map((card) => ({
       name: card.id,
@@ -193,6 +183,19 @@ describe("every line of the frozen pack, and the extremes of newer content, at 3
     }
   });
 });
+
+interface DishLineProps {
+  readonly dish: Dish;
+}
+
+/** The order of a dish as it wraps on a phone with very large text. */
+function DishLine({ dish }: DishLineProps) {
+  return (
+    <main className="px-6">
+      <ToneSyllables syllables={dish.sentences.male.syllables} />
+    </main>
+  );
+}
 
 /** The extreme lines of the committed packs that the frozen pack does not already hold. */
 async function newExtremes() {
