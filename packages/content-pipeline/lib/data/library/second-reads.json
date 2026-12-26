@@ -27655,6 +27655,30 @@
         }
       ],
       "date": "2026-12-25"
+    },
+    {
+      "textHash": "fe2f5d37deb3dc953a8a804aa055992dce766a6c19122a67421c89f9559b6bb8",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "ขวด",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-26"
+    },
+    {
+      "textHash": "fe2f5d37deb3dc953a8a804aa055992dce766a6c19122a67421c89f9559b6bb8",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "bottle (counting word for bottles); fine.",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-26"
     }
   ],
   "word-count-glasses": [
@@ -27707,6 +27731,30 @@
         }
       ],
       "date": "2026-12-25"
+    },
+    {
+      "textHash": "e29e49fda1921829da0759d820739c2b42ff997bcbd3d562b723af1b254a97c3",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "โล",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-26"
+    },
+    {
+      "textHash": "e29e49fda1921829da0759d820739c2b42ff997bcbd3d562b723af1b254a97c3",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "kilo / kilogram (everyday spoken shortening of กิโล / กิโลกรัม; also kilometer in distance contexts); fine.",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-26"
     }
   ],
   "word-count-people": [

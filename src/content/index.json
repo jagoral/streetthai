@@ -1488,12 +1488,12 @@
           "id": "getting-to-know-you",
           "title": "Getting to know you",
           "phrases": [
+            "what-to-call-you",
             "came-alone",
             "came-with-partner",
             "not-married-yet",
             "younger-brother",
-            "im-thirty",
-            "what-to-call-you"
+            "im-thirty"
           ]
         },
         {
@@ -1628,6 +1628,16 @@
         "replies": 2
       },
       {
+        "id": "what-to-call-you",
+        "status": "generated",
+        "meaning": "What should I call you?",
+        "tones": {
+          "male": "falling",
+          "female": "falling"
+        },
+        "replies": 2
+      },
+      {
         "id": "came-alone",
         "status": "generated",
         "meaning": "I came alone.",
@@ -1674,16 +1684,6 @@
         "tones": {
           "male": "mid",
           "female": "mid"
-        },
-        "replies": 2
-      },
-      {
-        "id": "what-to-call-you",
-        "status": "generated",
-        "meaning": "What should I call you?",
-        "tones": {
-          "male": "falling",
-          "female": "falling"
         },
         "replies": 2
       },
@@ -6672,23 +6672,29 @@
       "scenes": [
         {
           "id": "at-the-pharmacy",
-          "title": "At the pharmacy",
+          "title": "Where it hurts",
           "phrases": [
             "dont-feel-well",
             "headache",
             "stomach-hurts",
             "have-a-fever",
-            "it-hurts-here",
+            "it-hurts-here"
+          ]
+        },
+        {
+          "id": "medicine-for-a-friend",
+          "title": "For a friend",
+          "phrases": [
+            "my-friend-is-ill",
             "medicine-for-this",
-            "how-many-times-a-day"
+            "how-many-times-a-day",
+            "get-well-soon"
           ]
         },
         {
           "id": "when-it-goes-wrong",
           "title": "Trouble and bad news",
           "phrases": [
-            "my-friend-is-ill",
-            "get-well-soon",
             "fell-off-scooter",
             "call-the-police",
             "lost-my-phone",
@@ -6790,6 +6796,16 @@
         "replies": 2
       },
       {
+        "id": "my-friend-is-ill",
+        "status": "generated",
+        "meaning": "My friend is ill.",
+        "tones": {
+          "male": "falling",
+          "female": "falling"
+        },
+        "replies": 2
+      },
+      {
         "id": "medicine-for-this",
         "status": "generated",
         "meaning": "Do you have medicine for this?",
@@ -6806,16 +6822,6 @@
         "tones": {
           "male": "mid",
           "female": "mid"
-        },
-        "replies": 2
-      },
-      {
-        "id": "my-friend-is-ill",
-        "status": "generated",
-        "meaning": "My friend is ill.",
-        "tones": {
-          "male": "falling",
-          "female": "falling"
         },
         "replies": 2
       },

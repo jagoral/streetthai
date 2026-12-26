@@ -13809,7 +13809,7 @@
     "date": "2026-12-25"
   },
   "word-count-bottles": {
-    "textHash": "0521395cef27538d2373d414fe00430a533b4d3c7c873eae55ba74f2017f036c",
+    "textHash": "fe2f5d37deb3dc953a8a804aa055992dce766a6c19122a67421c89f9559b6bb8",
     "verdict": "approve",
     "risk": "low",
     "reasons": [],
@@ -13826,10 +13826,10 @@
       "Text and tone checks",
       "Dictionary (Wiktionary) and film subtitles (OpenSubtitles)",
       "Blind reviewer (Claude Opus)",
-      "Blind reader (Gemini 4 Neon)",
-      "Street reader (Claude Sonnet 5.6)"
+      "Street reader (Claude Sonnet 5.6)",
+      "Blind reader (Gemini 4 Neon)"
     ],
-    "date": "2026-12-25"
+    "date": "2026-12-26"
   },
   "word-count-glasses": {
     "textHash": "c5875a6ae8a5a831ec649ad41c755578f546ac4ce6011a1b7e77b5e3863dc6ed",
@@ -13855,10 +13855,10 @@
     "date": "2026-12-25"
   },
   "word-count-kilos": {
-    "textHash": "7689fee7b345fd6b69cd75127ea827900ee80819ce37303abba4d3f317419196",
+    "textHash": "e29e49fda1921829da0759d820739c2b42ff997bcbd3d562b723af1b254a97c3",
     "verdict": "approve",
-    "risk": "medium",
-    "reasons": ["Street reader (Claude Sonnet 5.6) would say \"กิโล\"."],
+    "risk": "low",
+    "reasons": [],
     "scores": {
       "meaning": 2,
       "naturalness": 2,
@@ -13872,10 +13872,10 @@
       "Text and tone checks",
       "Dictionary (Wiktionary) and film subtitles (OpenSubtitles)",
       "Blind reviewer (Claude Opus)",
-      "Blind reader (Gemini 4 Neon)",
-      "Street reader (Claude Sonnet 5.6)"
+      "Street reader (Claude Sonnet 5.6)",
+      "Blind reader (Gemini 4 Neon)"
     ],
-    "date": "2026-12-25"
+    "date": "2026-12-26"
   },
   "word-count-people": {
     "textHash": "07018073c8206b86fab647f8d3367e18051a841d69a93e908e5ce0aa28967d29",
@@ -15635,7 +15635,7 @@
       "Blind reader (Gemini 4 Neon)",
       "Street reader (Claude Sonnet 5.6)"
     ],
-    "date": "2026-12-25"
+    "date": "2026-12-26"
   },
   "word-engineer": {
     "textHash": "55a79c0dfc21bc89be1607e60d74e7696bbed29636d508146ec6d8a0ef8a6664",
