@@ -52,7 +52,7 @@ export interface DbConnection {
  */
 export class DbCodeMissingError extends Error {
   constructor(cause: unknown) {
-    super("The code of the database could not be loaded", { cause });
+    super(`The code of the database could not be loaded: ${String(cause)}`, { cause });
     this.name = "DbCodeMissingError";
   }
 }
