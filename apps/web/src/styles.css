@@ -1144,6 +1144,18 @@ html[data-hydrated="false"]:has([data-early][data-pressed]) body::after {
     @apply transition-colors duration-120 ease-settle select-none -outline-offset-2 hover:bg-muted active:bg-tab-pill dark:hover:bg-card;
   }
 
+  /**
+   * On a phone held sideways, and on a laptop at 200 %, the Thai of a phrase comes right after its title. A row
+   * such as "You can also say" stands under it there, and not above.
+   */
+  [data-slot="card-head"],
+  [data-slot="card-head"] ~ p,
+  [data-slot="card-strokes"] {
+    @variant sideways {
+      order: -1;
+    }
+  }
+
   .toggle-base {
     @apply inline-flex items-center justify-center whitespace-nowrap outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0;
   }

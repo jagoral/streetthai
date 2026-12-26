@@ -10,7 +10,7 @@ const committed = createContentCatalog("internal", committedLibrary);
 
 const all: OfferCounts = {
   pass: { phrases: 328, wordSets: 20, buildUps: 5 },
-  passReplies: 620,
+  passAnswered: 310,
   free: { phrases: 54, wordSets: 7, buildUps: 3 },
   dishes: 30,
   hasPrices: true,
@@ -19,10 +19,10 @@ const all: OfferCounts = {
   hasFirstConversation: true,
 };
 
-test("the frozen pack offers 34 phrases and 68 replies beside 15 free phrases", () => {
+test("the frozen pack offers 34 phrases, all with replies, beside 15 free phrases", () => {
   expect(countOffer(frozenCatalog)).toEqual({
     pass: { phrases: 34, wordSets: 0, buildUps: 0 },
-    passReplies: 68,
+    passAnswered: 34,
     free: { phrases: 15, wordSets: 0, buildUps: 0 },
     dishes: pack.dishes.length,
     hasPrices: true,
@@ -34,12 +34,14 @@ test("the frozen pack offers 34 phrases and 68 replies beside 15 free phrases", 
 
 test("the counts follow the content of the build", () => {
   const pass = topicLibrary.filter(({ topic }) => topic?.access === "pass");
-  const replies = pass.flatMap(({ phrases }) => phrases.flatMap((card) => card.replyVariants));
-  expect(replies.length).toBeGreaterThan(0);
-  const { pass: paid, passReplies, free, dishes } = countOffer(topicCatalog);
-  expect({ paid, passReplies, free, dishes }).toEqual({
+  const answered = pass.flatMap(({ phrases }) =>
+    phrases.filter((card) => card.replyVariants.length > 0),
+  );
+  expect(answered.length).toBeGreaterThan(0);
+  const { pass: paid, passAnswered, free, dishes } = countOffer(topicCatalog);
+  expect({ paid, passAnswered, free, dishes }).toEqual({
     paid: { phrases: 2, wordSets: 0, buildUps: 0 },
-    passReplies: replies.length,
+    passAnswered: answered.length,
     free: { phrases: 4, wordSets: 0, buildUps: 0 },
     dishes: 0,
   });
@@ -60,14 +62,14 @@ test("every kind of content that the Thailand Pass opens is counted and named un
 test("the offer says all of it, and names only what is there", () => {
   expect(passLines(all).map(({ text }) => text)).toEqual([
     "328 more phrases, in a male and a female voice. Both are AI voices for now.",
-    "620 replies you may hear back",
+    "Replies you may hear back to 310 of them",
     "20 more sets of words, and 5 more sentences to build",
   ]);
   expect(alwaysFree(all)).toBe(
     "54 phrases with their replies, 7 sets of words, 3 sentences to build, 30 dishes, “Listen to prices”, “Listen to answers” with the free phrases, “How to read the sounds” and the first conversation.",
   );
   expect(afterThePass).toBe(
-    "everything under “You get” locks. Nothing else changes, and you can extend at any time.",
+    "everything under “You get” locks. Nothing else changes, and you can extend before it ends or get a new one later.",
   );
   const few: OfferCounts = {
     ...all,

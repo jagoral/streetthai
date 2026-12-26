@@ -149,7 +149,7 @@ for (const [name, viewport] of [
   ["phone", { width: 390, height: 844 }],
   ["laptop", { width: 1280, height: 800 }],
 ] as const) {
-  test(`on a first visit on a ${name}, a tab whose files are gone opens by itself from the new version`, async ({
+  test(`on a first visit on a ${name}, a tab whose files are gone opens by itself from the new version, and shows no error before`, async ({
     page,
   }) => {
     await page.setViewportSize(viewport);
@@ -161,10 +161,18 @@ for (const [name, viewport] of [
         ? route.fallback()
         : route.fulfill({ status: 404, contentType: "application/json", body: "{}" }),
     );
+    const answer = Promise.withResolvers<void>();
+    await page.route("**/sw.js", async (route) => {
+      await answer.promise;
+      await route.fallback();
+    });
     await page
       .getByRole("navigation", { name: "Main" })
       .getByRole("link", { name: "Settings" })
       .click();
+    await expect(page.locator("main[aria-busy=true]")).toBeAttached();
+    await expect(page.getByRole("button", { name: "Try again" })).toHaveCount(0);
+    answer.resolve();
     await expect.poll(pages).toBe(2);
     await expect(page.locator("html")).toHaveAttribute("data-hydrated", "true");
     await expect(page).toHaveURL("/settings");
