@@ -48,6 +48,24 @@
       }
     },
     {
+      "files": ["**/*.test.ts"],
+      "excludeFiles": ["**/*.node.test.ts", "**/*.browser.test.ts", "**/*.verify.test.ts"],
+      "rules": {
+        "eslint/no-restricted-properties": [
+          "error",
+          {
+            "object": "page",
+            "property": "waitForTimeout",
+            "message": "Wait for a condition, never a fixed timeout."
+          },
+          {
+            "property": "concurrent",
+            "message": "In bun 1.4.5 an overlapping test that uses `expect().rejects` can hang until its timeout, because `rejects` blocks all tests while it waits. Lift this once bun has repaired it."
+          }
+        ]
+      }
+    },
+    {
       "files": ["e2e/**"],
       "rules": {
         "eslint/no-restricted-properties": [
