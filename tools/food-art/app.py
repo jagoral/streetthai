@@ -15,7 +15,7 @@ DISHES={'pad-kra-pao':('holy-basil',{}),'khao-soi':('khao-soi',{}),'som-tam':('p
  'sticky-rice':('sticky-rice',{}),'joke':('rice-porridge',{}),'hoi-tod':('hoi-tod',{}),'mango-smoothie':('mango-smoothie',{})}
 COLOURS={'rim':('#a3b5d0','#6a6a73'),'plate':('#dfe7f2','#2f2f34'),'bowl':('#8197b8','#4d4d55'),'spoon':('#a9bad3','#dcdce4'),'white':('#ffffff','#f6f6f9'),'rice':('#a9bad3','#cfcfd9'),
  'rice2':('#e6ebf3','#f3f3f6'),'herb':('#9dae5e','#aebd74'),'sprout':('#fffef2','#f7f6e6'),'sprout2':('#c3c78e','#d9dcb4'),'gap':('#c9d5e6','#bdbdc9'),'glass':('#8fa3c0','#b9b9c6'),
- 'bag':('#667282','#959ca6'),'film':('#c0c5cc','#a9b0ba'),'cup':('#8fa3c0','#8c8c96'),'cup-clear':('#8fa3c061','#8c8c966b'),'film-clear':('#c0c5cccc','#a9b0ba73')}   # light, dark
+ 'bag':('#8d9bb0','#a3abb8'),'film':('#c0c5cc','#a9b0ba'),'cup':('#8fa3c0','#8c8c96'),'cup-clear':('#8fa3c061','#8c8c966b'),'film-clear':('#c0c5cccc','#a9b0ba73')}   # light, dark
 SIZES={'large':88,'small':72}   # px on the phone; from 76 down food.py draws the simpler one
 HEX='#[0-9a-fA-F]{6}(?:[0-9a-fA-F]{2})?'   # the last two are the transparency
 def drawing(name,size,choices):
