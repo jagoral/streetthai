@@ -919,7 +919,7 @@
         {
           "id": "when-something-goes-wrong",
           "title": "When something goes wrong",
-          "phrases": ["im-lost", "help-me", "to-hospital", "call-an-ambulance"]
+          "phrases": ["im-lost", "help-me", "to-hospital", "call-an-ambulance", "call-the-police"]
         }
       ],
       "bestKnown": "not-spicy",
@@ -1175,6 +1175,16 @@
         "id": "call-an-ambulance",
         "status": "generated",
         "meaning": "Please call an ambulance!",
+        "tones": {
+          "male": "falling",
+          "female": "falling"
+        },
+        "replies": 2
+      },
+      {
+        "id": "call-the-police",
+        "status": "generated",
+        "meaning": "Please call the police!",
         "tones": {
           "male": "falling",
           "female": "falling"
@@ -6923,7 +6933,7 @@
       "title": "Health and help",
       "access": "pass",
       "story": "Too much sun, too much chili. A pharmacy is still open, and you say where it hurts. You also learn what to say after an accident, or when a friend has bad news.",
-      "canSay": "You can say where it hurts, ask for medicine and ask somebody to call the police, in Thai.",
+      "canSay": "You can say where it hurts, ask for medicine and say what happened, in Thai.",
       "cultureNotes": [],
       "scenes": [
         {
@@ -6950,13 +6960,7 @@
         {
           "id": "when-it-goes-wrong",
           "title": "Trouble and bad news",
-          "phrases": [
-            "fell-off-scooter",
-            "call-the-police",
-            "lost-my-phone",
-            "leave-me-alone",
-            "sorry-for-your-loss"
-          ]
+          "phrases": ["fell-off-scooter", "lost-my-phone", "leave-me-alone", "sorry-for-your-loss"]
         }
       ],
       "bestKnown": "dont-feel-well",
@@ -7098,16 +7102,6 @@
         "tones": {
           "male": "high",
           "female": "high"
-        },
-        "replies": 2
-      },
-      {
-        "id": "call-the-police",
-        "status": "generated",
-        "meaning": "Please call the police!",
-        "tones": {
-          "male": "falling",
-          "female": "falling"
         },
         "replies": 2
       },

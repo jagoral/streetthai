@@ -101,13 +101,23 @@ test("with the keyboard a kind leads to its dishes, also where every dish is a s
   await expect.element(page.getByRole("link", { name: "Mango sticky rice" })).toHaveFocus();
 });
 
+test("a phone shows three dishes before the first scroll", async () => {
+  await page.viewport(390, 844);
+  mountFood(packDishes(), "/food");
+  const third = page.getByRole("main").getByRole("link").nth(2);
+  await expect.element(third).toBeVisible();
+  const plate = third.element().querySelector(".menu-plate");
+  if (plate === null) throw new Error("the third dish has no plate");
+  expect(boxOf(plate).bottom).toBeLessThan(844 - 88);
+});
+
 test("a choice by taste shows only the dishes that suit, with their taste and the warning over them", async () => {
   mountFood(packDishes(), "/food");
   await tasteButton("Not spicy").click();
   await tasteButton("Not fried").click();
   const title = page.getByRole("heading", { level: 2 });
   await expect.element(title).toHaveTextContent("Not spicy and not fried: 8 dishes");
-  expect(page.getByRole("main").getByRole("link").elements()).toHaveLength(8);
+  expect(chosenPlates()).toHaveLength(8);
   await expect
     .element(page.getByRole("link", { name: "Khao kha moo" }))
     .toHaveAccessibleDescription(
@@ -120,6 +130,63 @@ test("a choice by taste shows only the dishes that suit, with their taste and th
   await expect.element(title).toHaveTextContent("Spicy and not fried: 6 dishes");
 });
 
+test("after a press on Not spicy the dishes with nothing hot beside them stand first", async () => {
+  mountFood(packDishes(), "/food");
+  await tasteButton("Not spicy").click();
+  const title = page.getByRole("heading", { level: 2, name: /^Not spicy: \d+ dishes$/ });
+  await expect.element(title).toBeVisible();
+  const hot = chosenPlates().map((dish) =>
+    /Spicy side sauce|beside it|Often peppery/.test(dish.textContent),
+  );
+  expect(hot).toEqual(hot.toSorted((one, other) => Number(one) - Number(other)));
+  expect(new Set(hot).size).toBe(2);
+});
+
+test.each([
+  [
+    ["Not spicy"],
+    "because they are a little spicy:",
+    ["Khao soi", "Massaman curry", "Tom kha gai", "Pad pak boong", "Kana moo krob"],
+  ],
+  [
+    ["Spicy"],
+    "because they are only a little spicy:",
+    ["Khao soi", "Massaman curry", "Tom kha gai", "Pad pak boong", "Kana moo krob"],
+  ],
+  [
+    ["Not spicy", "Not fried"],
+    "because they are a little spicy:",
+    ["Massaman curry", "Tom kha gai"],
+  ],
+])("after %j the line under the list names what else suits", async (choices, reason, names) => {
+  mountFood(packDishes(), "/food");
+  for (const choice of choices) await tasteButton(choice).click();
+  const list = page.getByRole("list", { name: `Not in this list, ${reason}` });
+  await expect.element(list).toBeVisible();
+  const named = list.getByRole("link").elements();
+  expect(named.map(({ textContent }) => textContent).toSorted()).toEqual(names.toSorted());
+  const shown = chosenPlates().map((dish) => dish.getAttribute("href"));
+  expect(named.filter((link) => shown.includes(link.getAttribute("href")))).toEqual([]);
+});
+
+test("without a choice about spicy no line says that a dish is missing", async () => {
+  mountFood(packDishes(), "/food");
+  await expect.element(tasteButton("Not fried")).toBeVisible();
+  expect(page.getByText(/^Not in this list/).elements()).toEqual([]);
+  await tasteButton("Not fried").click();
+  await expect.element(page.getByText("Not fried: 16 dishes")).toBeVisible();
+  expect(page.getByText(/^Not in this list/).elements()).toEqual([]);
+});
+
+test("a name in the line opens its dish, and the way back leads to the same choice", async () => {
+  const { router } = mountFood(packDishes(), "/food");
+  await tasteButton("Not spicy").click();
+  await page.getByRole("link", { name: "Tom kha gai" }).click();
+  await expect.element(page.getByRole("heading", { level: 1, name: "Tom kha gai" })).toBeVisible();
+  router.history.back();
+  await expect.element(tasteButton("Not spicy")).toHaveAttribute("aria-pressed", "true");
+});
+
 test("a mild dish with something hot beside it or on it stands under Not spicy, and says so", async () => {
   mountFood(packDishes(), "/food");
   await tasteButton("Not spicy").click();
@@ -129,6 +196,9 @@ test("a mild dish with something hot beside it or on it stands under Not spicy, 
   await expect
     .element(page.getByRole("link", { name: "Rad na" }))
     .toHaveAccessibleDescription(/^not spicy · thick gravy Often peppery/i);
+  await expect
+    .element(page.getByRole("link", { name: "Hoi tod" }))
+    .toHaveAccessibleDescription(/^not spicy · fried until crisp Spicy side sauce Often peppery/i);
 });
 
 test("the choices stay in sight down the list, and another choice starts the list again", async () => {
@@ -144,6 +214,8 @@ test("the choices stay in sight down the list, and another choice starts the lis
   await tasteButton("Spicy").click();
   const title = page.getByRole("heading", { level: 2 });
   await expect.element(title).toHaveTextContent("Spicy: 9 dishes");
+  const first = page.getByRole("main").getByRole("listitem").first();
+  await expect.element(first.getByRole("link", { name: "Som tam" })).toBeVisible();
   const { bottom } = boxOf(tasteButton("Spicy").element());
   const { top } = boxOf(title.element());
   expect(top).toBeGreaterThan(bottom);
@@ -166,14 +238,26 @@ test("the choice is still there after a look at a dish, and Show all dishes take
   expect(page.getByRole("main").getByRole("link").elements()).toHaveLength(packDishes().length);
 });
 
-test("a spicy dish says so in the whole menu, also to a screen reader", async () => {
+test("everything that can be hot says so in the whole menu, also to a screen reader", async () => {
   mountFood(packDishes(), "/food");
   await expect
     .element(page.getByRole("link", { name: "Som tam" }))
-    .toHaveAccessibleDescription(/^Usually spicy\./);
+    .toHaveAccessibleDescription(/^very spicy/i);
+  await expect
+    .element(page.getByRole("link", { name: "Khao soi" }))
+    .toHaveAccessibleDescription(/^a little spicy/i);
+  await expect
+    .element(page.getByRole("link", { name: "Pad Thai" }))
+    .toHaveAccessibleDescription(/^chili powder beside it stir-fried/i);
+  await expect
+    .element(page.getByRole("link", { name: "Joke" }))
+    .toHaveAccessibleDescription(/^often peppery/i);
   await expect
     .element(page.getByRole("link", { name: "Khao man gai" }))
-    .toHaveAccessibleDescription(/^Poached chicken/);
+    .toHaveAccessibleDescription(/^spicy side sauce poached chicken/i);
+  await expect
+    .element(page.getByRole("link", { name: "Moo ping" }))
+    .toHaveAccessibleDescription(/^grilled pork/i);
 });
 
 test.each([320, 375, 390])(
@@ -541,4 +625,8 @@ function expectStrokes({ syllables }: DishSentence): void {
   expect(texts.map((text) => text?.childElementCount === 1)).toEqual(
     syllables.map(({ joinsNext }) => joinsNext),
   );
+}
+
+function chosenPlates(): readonly Element[] {
+  return [...document.querySelectorAll("main a[data-dish]")];
 }

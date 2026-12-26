@@ -18,12 +18,14 @@ export interface MeasuredCardFit extends CardFit {
 /**
  * Measures what the rest of the card leaves for its large line, and fits the line into it. The answer does
  * not depend on the size that is drawn, so it is there in one step, before the card is painted. `body` has
- * the parts of the card as children, and the one with `data-slot="card-strokes"` is what gets the rest.
+ * the parts of the card as children, and the one with `data-slot="card-strokes"` is what gets the rest. The one
+ * with `data-slot="card-answer"` shares the free room, so only what stands in it counts.
  */
 export function useCardFit(
   body: RefObject<HTMLElement | null>,
   line: PhraseLine | VendorLine,
   meanings?: CardMeanings,
+  slack = 0,
 ): MeasuredCardFit {
   const [room, setRoom] = useState(usualRoom);
   const sentences = useMemo(() => sentenceStarts(line), [line]);
@@ -46,11 +48,11 @@ export function useCardFit(
 
   return useMemo(
     () => ({
-      ...fitCardLine(line.syllables, room, meanings, sentences),
+      ...fitCardLine(line.syllables, { ...room, slack }, meanings, sentences),
       playerHeight: room.player,
       isTall: room.isTall,
     }),
-    [line, room, meanings, sentences],
+    [line, room, meanings, sentences, slack],
   );
 }
 
@@ -93,7 +95,9 @@ function roomIn(body: HTMLElement, main: HTMLElement): Partial<MeasuredRoom> {
 /** The height of everything in the card but the strokes, with its margins. */
 function heightBeside(body: HTMLElement, strokes?: HTMLElement): number {
   let total = 0;
-  for (const part of body.children) {
+  for (const child of body.children) {
+    const isShared = child.matches('[data-slot="card-answer"]');
+    const part = isShared ? child.firstElementChild : child;
     if (!(part instanceof HTMLElement) || part === strokes) continue;
     const { position, marginTop, marginBottom } = getComputedStyle(part);
     if (position === "absolute" || position === "sticky") continue;

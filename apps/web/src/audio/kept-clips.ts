@@ -55,7 +55,7 @@ export function createKeptClips({
   async function look(url: string): Promise<Blob | undefined> {
     try {
       const sounds = (await open()).transaction("sounds").objectStore("sounds");
-      const bytes = await answerOf<ArrayBuffer | undefined>(sounds.get(url));
+      const bytes = await answerOf<ArrayBuffer | undefined>(sounds.get(keyOf(url)));
       return bytes instanceof ArrayBuffer ? new Blob([bytes], { type: "audio/mpeg" }) : undefined;
     } catch {
       return undefined;
@@ -63,7 +63,8 @@ export function createKeptClips({
   }
 
   /** Makes a clip the last one to go. With `bytes` it is stored first, and the oldest make room for it. */
-  async function use(url: string, bytes?: ArrayBuffer): Promise<void> {
+  async function use(clipUrl: string, bytes?: ArrayBuffer): Promise<void> {
+    const url = keyOf(clipUrl);
     const change = (await open()).transaction(["sounds", "files"], "readwrite");
     const done = endOf(change);
     const sounds = change.objectStore("sounds");
@@ -134,8 +135,8 @@ export function createKeptClips({
       try {
         const change = (await open()).transaction(["sounds", "files"], "readwrite");
         const done = endOf(change);
-        change.objectStore("sounds").delete(url);
-        change.objectStore("files").delete(url);
+        change.objectStore("sounds").delete(keyOf(url));
+        change.objectStore("files").delete(keyOf(url));
         await done;
       } catch {
         return;
@@ -162,6 +163,11 @@ const spaceForTheApp = 100_000_000;
 export async function browserFreeSpace(): Promise<number> {
   const { quota = Infinity, usage = 0 } = (await navigator.storage?.estimate?.()) ?? {};
   return quota - usage;
+}
+
+/** One recording is kept once: what stands after `#`, such as a part that must not sound, is not its address. */
+function keyOf(url: string): string {
+  return url.replace(/#.*$/u, "");
 }
 
 interface KeptFile {

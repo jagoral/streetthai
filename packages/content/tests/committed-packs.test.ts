@@ -11,6 +11,7 @@ import {
   wordGroups,
   type DishKind,
 } from "../index.ts";
+import { orderLinesOf } from "../order-lines.ts";
 import { committedLibrary } from "../committed.ts";
 import { cardsOf } from "./builders.ts";
 
@@ -122,6 +123,12 @@ test("the index is made from the packs, so run content:topics after a change to 
   expect(index).toEqual(indexOf(packs));
 });
 
+test("the lines for a dish are made from the packs, so run content:topics after a change to one", async () => {
+  const { entries, loadOrderLines } = committedLibrary;
+  const packs = await Promise.all(entries.map(async ({ load }) => parseStudioPack(await load())));
+  expect(await loadOrderLines()).toEqual(orderLinesOf(packs));
+});
+
 test("the first conversation is said to be in a Topic by its real title", () => {
   const topic = catalog.topics.find(({ id }) => id === conversationTopic);
   expect(topic?.title).toBe(conversationTopicTitle);
@@ -207,6 +214,7 @@ test("exactly these everyday phrases are free, and the Thailand Pass opens other
       "help-me",
       "to-hospital",
       "call-an-ambulance",
+      "call-the-police",
       "no-worries",
       "have-this-one",
       "no-thank-you",

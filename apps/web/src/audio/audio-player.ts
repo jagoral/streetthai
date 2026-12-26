@@ -1,5 +1,6 @@
 import type { ClipTime } from "@streetthai/content";
 import { networkClips, type KeptClips } from "./kept-clips.ts";
+import { quietPartOf, silenced } from "./quiet-part.ts";
 import { createPartPlayer, type ClipPart, type PartPlayer } from "./part-player.ts";
 
 /**
@@ -101,9 +102,23 @@ export function createHtmlAudioPlayer(
   const loads = new Map<string, Promise<void>>();
   const inMemory = new Map<string, string>();
 
+  /** The clip as it may sound. One from the device that cannot be decoded is forgotten, and the network asked. */
+  async function fetchForMemory(url: string): Promise<Blob> {
+    const bring = () => clips.load(url, { priority: "low" });
+    const quiet = quietPartOf(url);
+    const clip = await bring();
+    if (quiet === undefined) return clip;
+    try {
+      return await silenced(await clip.arrayBuffer(), quiet);
+    } catch {
+      void clips.forget(url);
+      return silenced(await (await bring()).arrayBuffer(), quiet);
+    }
+  }
+
   async function keepInMemory(url: string): Promise<void> {
     try {
-      inMemory.set(url, URL.createObjectURL(await clips.load(url, { priority: "low" })));
+      inMemory.set(url, URL.createObjectURL(await fetchForMemory(url)));
     } catch {
       return;
     } finally {
@@ -173,7 +188,10 @@ export function createHtmlAudioPlayer(
     }
   }
 
-  /** After a clip did not play: from the device instead of the network, or the other way round. */
+  /**
+   * After a clip did not play: from the device instead of the network, or the other way round. A clip with a
+   * silent part is made again, because its own address would sound whole.
+   */
   async function changeSource(url: string, audio: HTMLAudioElement): Promise<boolean> {
     heldUrl = undefined;
     const old = inMemory.get(url);
@@ -182,8 +200,10 @@ export function createHtmlAudioPlayer(
       inMemory.delete(url);
       loads.delete(url);
       void clips.forget(url);
-      return true;
+      if (quietPartOf(url) !== undefined) await load(url);
+      return quietPartOf(url) === undefined || inMemory.has(url);
     }
+    if (quietPartOf(url) !== undefined) return false;
     const kept = old === undefined ? await clips.find(url) : undefined;
     if (kept !== undefined) inMemory.set(url, URL.createObjectURL(kept));
     return inMemory.has(url);
@@ -198,13 +218,26 @@ export function createHtmlAudioPlayer(
     element?.pause();
   }
 
+  function load(url: string): Promise<void> {
+    const loading = loads.get(url) ?? keepInMemory(url);
+    loads.set(url, loading);
+    return loading;
+  }
+
+  /** Whether only the clip in memory is silent where it must be, and it is not there yet. */
+  const waitsForSilence = (url: string) => quietPartOf(url) !== undefined && !inMemory.has(url);
+
   return {
-    load(url) {
-      const loading = loads.get(url) ?? keepInMemory(url);
-      loads.set(url, loading);
-      return loading;
-    },
+    load,
     async play(url, { playbackRate = 1 } = {}) {
+      if (waitsForSilence(url)) {
+        stop();
+        const left = new Promise<"left">((resolve) => {
+          finishCurrent = () => resolve("left");
+        });
+        if ((await Promise.race([left, load(url)])) === "left") return;
+        if (!inMemory.has(url)) throw new ClipPlaybackError(url);
+      }
       const waiting = prepared?.url === url && isRunning(prepared.audio) ? prepared : undefined;
       prepared = undefined;
       const audio = waiting?.audio ?? open(url, playbackRate);
@@ -221,6 +254,11 @@ export function createHtmlAudioPlayer(
       }
     },
     prepare(url, { playbackRate = 1 } = {}) {
+      if (waitsForSilence(url)) {
+        stop();
+        void load(url);
+        return;
+      }
       const audio = open(url, playbackRate);
       currentClip = undefined;
       finishCurrent = undefined;

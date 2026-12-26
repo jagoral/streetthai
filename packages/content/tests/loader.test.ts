@@ -140,6 +140,7 @@ describe("createContentCatalog", () => {
     const loads: string[] = [];
     const packs = [spotChecked, checksOnly].map(parseStudioPack);
     const catalog = createContentCatalog("user-testing", {
+      loadOrderLines: async () => [],
       index: indexOf(packs),
       entries: packs.map((loaded) => ({
         id: loaded.id,

@@ -226,10 +226,12 @@ export function ConversationScreen({
           ...(step.key === "ask-work" &&
             asks &&
             Object.fromEntries(
-              conversation.occupations.map(({ id }, at) => [
-                `${at + 1}`,
-                () => send({ type: "chose-occupation", occupation: id }),
-              ]),
+              (run.showsMore ? conversation.moreOccupations : conversation.occupations).map(
+                ({ id }, at) => [
+                  `${at + 1}`,
+                  () => send({ type: "chose-occupation", occupation: id }),
+                ],
+              ),
             )),
         },
     takesKey,
@@ -461,16 +463,16 @@ export function ConversationScreen({
             <span className="min-h-3 flex-1" />
             {asks ? (
               <Answers
-                key={run.showsMoreCountries ? "more-countries" : step.key}
+                key={run.showsMore ? "more-answers" : step.key}
                 asksCountry={step.key === "ask-country"}
                 ownCountry={choices.ownCountry}
                 chosen={step.key === "ask-country" ? choices.country : undefined}
-                showsMore={run.showsMoreCountries}
+                showsMore={run.showsMore}
                 conversation={conversation}
                 isWide={isWide}
                 motion={motion}
                 onCountry={(country) => send({ type: "chose-country", country })}
-                onMore={() => send({ type: "showed-countries" })}
+                onMore={() => send({ type: "showed-more" })}
                 onOccupation={(occupation) => send({ type: "chose-occupation", occupation })}
               />
             ) : run.isWriting ? (

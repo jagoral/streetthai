@@ -252,9 +252,9 @@
         "line": "มา=maa:m จาก=jàak:l ไหน=nǎi:r *"
       },
       {
-        "meaning": "I live here too.",
-        "question": false,
-        "line": "อยู่=yùu:l ที่นี่=tîi:f-nîi:f เหมือนกัน=mʉ̌an:r-gan:m *"
+        "meaning": "Have you been here long?",
+        "question": true,
+        "line": "อยู่=yùu:l ที่นี่=tîi:f-nîi:f นาน=naan:m หรือ=rʉ̌ʉ:r ยัง=yang:m *"
       }
     ]
   },
@@ -290,9 +290,9 @@
         "line": "มา=maa:m จาก=jàak:l ไหน=nǎi:r *"
       },
       {
-        "meaning": "Do you like Thailand?",
+        "meaning": "How many days have you been here?",
         "question": true,
-        "line": "ชอบ=chɔ̂ɔp:f เมือง=mʉang:m ไทย=tai:m ไหม=mái:h *"
+        "line": "มา=maa:m กี่=gìi:l วัน=wan:m แล้ว=lɛ́ɛo:h *"
       }
     ]
   },
@@ -344,6 +344,23 @@
         "meaning": "Sit anywhere you like.",
         "question": false,
         "line": "นั่ง=nâng:f ตรงไหน=dtrong:m-nǎi:r ก็=gɔ̂ɔ:f ได้=dâai:f เลย=ləəi:m *"
+      }
+    ]
+  },
+  "three-days": {
+    "meaning": "Three days.",
+    "tip": "Change sǎam for your own number: sɔ̌ɔng wan, two days. The question is gìi wan, how many days, or naan rʉ̌ʉ yang, long yet?",
+    "line": "สาม=sǎam:r=three วัน=wan:m=day *",
+    "replies": [
+      {
+        "meaning": "Do you like Thailand?",
+        "question": true,
+        "line": "ชอบ=chɔ̂ɔp:f เมือง=mʉang:m ไทย=tai:m ไหม=mái:h *"
+      },
+      {
+        "meaning": "You speak really well!",
+        "question": false,
+        "line": "พูด=pûut:f เก่ง=gèng:l มาก=mâak:f เลย=ləəi:m *"
       }
     ]
   },

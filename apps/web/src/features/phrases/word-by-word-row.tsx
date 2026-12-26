@@ -183,8 +183,9 @@ function Words({ words, clip, audio, name }: WordsProps) {
 const meaningType = "text-ui-xs font-normal";
 const joinGap = 0.215;
 
-/** When the clip says a word, or nothing when nobody has timed the clip. */
+/** When the clip says a word, or nothing when nobody has timed the clip and for the Learner's own word. */
 function partOf(clip: Clip | undefined, { from, syllables }: MeantWord): ClipPart | undefined {
+  if (syllables.some(({ ownScale }) => ownScale !== undefined)) return undefined;
   const start = clip?.timing?.starts[from];
   const end = clip?.timing?.ends[from + syllables.length - 1];
   return start === undefined || end === undefined ? undefined : { from: start, to: end };

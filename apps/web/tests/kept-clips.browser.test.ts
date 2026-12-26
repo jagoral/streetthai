@@ -122,6 +122,18 @@ test("a database that never answers holds a clip back only for the patience", as
   }
 });
 
+test("a clip with a part that must not sound is the same recording, kept once", async () => {
+  const online = open("quiet");
+  await online.clips.load(urlOf("hello"));
+  await stored(online, "hello");
+  const flight = open("quiet", { fetch: noNetwork });
+  const quiet = `${urlOf("hello")}#quiet=0.1-0.2`;
+  expect(await bytesOf(await flight.clips.load(quiet))).toEqual([1, 1, 1, 1]);
+  expect(await soundsIn("quiet")).toBe(1);
+  await flight.clips.forget(quiet);
+  expect(await soundsIn("quiet")).toBe(0);
+});
+
 test("a clip that did not play is forgotten", async () => {
   const app = open("forget");
   await app.clips.load(urlOf("hello"));

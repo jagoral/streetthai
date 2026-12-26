@@ -19,7 +19,9 @@ import type { RideMotion } from "../../ride/ride-motion.ts";
 import { isPlainClick } from "../../stage/list-stage.tsx";
 import type { StageMemory } from "../../stage/stage-memory.ts";
 import { DishPicture } from "../food/dish-picture.tsx";
+import { dishListName } from "../food/dish-list-name.ts";
 import { notEverything } from "../food/dish-words.ts";
+import { chosenName } from "../food/taste-choice.ts";
 import { phraseLink } from "../phrases/phrase-link.ts";
 import { warningOf } from "../phrases/phrase-warnings.ts";
 import { countFound, isNothing, type Found, type FoundPhrase } from "./find-words.ts";
@@ -57,7 +59,8 @@ export interface FoundWordsProps {
  * the sets, the phrases, which open and say which Topic they are from, and the dishes of Food. The sets go
  * before the words when no word has the text itself. When nothing over them is open, the open phrases go
  * first and then the dishes, which are all free. What is locked shows no Thai and leads to the Thailand Pass,
- * and a line under the first part with a lock says so. For "food" or "menu" the page of all dishes goes first.
+ * and a line under the first part with a lock says so. For "food" or "menu" the page of all dishes goes
+ * first, and for "spicy" the same page with that choice made.
  */
 export function FoundWords({
   found,
@@ -120,6 +123,29 @@ export function FoundWords({
       </ul>
     </FoundPart>
   );
+  const { taste } = found;
+  const byTaste = taste !== undefined && (
+    <FoundPart heading="Dishes" before={notEverything}>
+      <ul className="@container">
+        <SilentRow
+          way={{ to: "/food" }}
+          name="food"
+          title={chosenName(taste.chosen)}
+          from={`${taste.dishes.length} ${taste.dishes.length === 1 ? "dish" : "dishes"} in Food`}
+          picture={taste.dishes.slice(0, 1).map(({ slug }) => (
+            <DishPicture key={slug} slug={slug} />
+          ))}
+          isLocked={false}
+          focusReturn={focusReturn}
+          hasArrow
+          onOpen={() => {
+            memory.foodChoice = taste.chosen;
+            memory.lastOpen.delete(dishListName);
+          }}
+        />
+      </ul>
+    </FoundPart>
+  );
   const [firstDish] = content.dishes;
   const dishes = (found.dishes.length > 0 || found.leadsToFood) && (
     <FoundPart
@@ -177,6 +203,7 @@ export function FoundWords({
   return (
     <>
       {lineFirst && line}
+      {byTaste}
       {found.leadsToFood && dishes}
       {phrasesFirst && phrases}
       {!found.leadsToFood && isLockedAbove && dishes}

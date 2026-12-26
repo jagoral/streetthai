@@ -8,6 +8,7 @@ import {
   type AudioPlayer,
 } from "../src/audio/audio-player.ts";
 import { networkClips, type KeptClips } from "../src/audio/kept-clips.ts";
+import { silenced, withQuietPart } from "../src/audio/quiet-part.ts";
 import { FakeAudioPlayer } from "./fake-audio-player.ts";
 
 beforeAll(async () => {
@@ -583,4 +584,89 @@ function nextEvent(audio: HTMLAudioElement | undefined, type: string): Promise<v
   return new Promise((resolve) => {
     audio.addEventListener(type, () => resolve(), { once: true });
   });
+}
+
+test.concurrent("a part that must not sound is silent, and the rest stays as loud and as long", async () => {
+  const bytes = await (await fetch(clipUrl)).arrayBuffer();
+  const decoder = new OfflineAudioContext(1, 1, 44_100);
+  const before = await decoder.decodeAudioData(bytes.slice(0));
+  const quiet = await silenced(bytes, { from: 0.1, to: 0.2 });
+  const after = await decoder.decodeAudioData(await quiet.arrayBuffer());
+  expect(after.length).toBe(before.length);
+  expect(loudest(before, 0.1, 0.2)).toBeGreaterThan(0.01);
+  expect(loudest(after, 0.1, 0.2)).toBe(0);
+  for (const [from, to] of [
+    [0, 0.09],
+    [0.21, 0.32],
+  ] as const)
+    expect(loudest(after, from, to)).toBeCloseTo(loudest(before, from, to), 3);
+});
+
+test.concurrent("a clip with a silent part never sounds from its own address", async () => {
+  const { player, elements } = recordingPlayer();
+  const url = withQuietPart(clipUrl, { from: 0.1, to: 0.2 });
+  await tap(() => {
+    player.prepare(url);
+    return player.play(url);
+  });
+  expect(elements.map(({ src }) => src)).toEqual([expect.stringMatching(/^blob:/u)]);
+  expect(elements[0]?.ended).toBe(true);
+});
+
+test.concurrent("stop ends a clip that waits for its silent part", async () => {
+  const { player, elements } = recordingPlayer();
+  await tap(() => {
+    const playing = player.play(withQuietPart(clipUrl, { from: 0.1, to: 0.2 }));
+    player.stop();
+    return playing;
+  });
+  expect(elements).toHaveLength(0);
+});
+
+test.concurrent("a clip with a silent part that cannot load fails", async () => {
+  const { player } = recordingPlayer();
+  const url = withQuietPart("/no-such-clip.mp3", { from: 0.1, to: 0.2 });
+  await expect(tap(() => player.play(url))).rejects.toThrow(ClipPlaybackError);
+});
+
+test.concurrent("a clip with a silent part that breaks while it plays is made again, and never sounds whole", async () => {
+  const { player, elements } = recordingPlayer();
+  const url = withQuietPart(clipUrl, { from: 0.1, to: 0.2 });
+  const sources: string[] = [];
+  await player.load(url);
+  await tap(async () => {
+    const playing = player.play(url);
+    const [audio] = elements;
+    audio?.addEventListener("loadstart", () => sources.push(audio.src));
+    await nextEvent(audio, "playing");
+    audio?.dispatchEvent(new Event("error"));
+    await playing;
+  });
+  expect(sources.length).toBeGreaterThan(1);
+  expect(sources.filter((source) => !source.startsWith("blob:"))).toEqual([]);
+  expect(elements[0]?.ended).toBe(true);
+});
+
+test.concurrent("a damaged clip from the device gets its silent part from the network", async () => {
+  const forgotten: string[] = [];
+  const { player, elements } = recordingPlayer({
+    ...networkClips,
+    load: async (url) =>
+      forgotten.length === 0 ? new Blob(["not a sound"]) : networkClips.load(url),
+    forget: async (url) => void forgotten.push(url),
+  });
+  const url = withQuietPart(clipUrl, { from: 0.1, to: 0.2 });
+  await tap(() => player.play(url));
+  expect(forgotten).toEqual([url]);
+  expect(elements[0]?.src).toMatch(/^blob:/u);
+  expect(elements[0]?.ended).toBe(true);
+});
+
+function loudest(sound: AudioBuffer, from: number, to: number): number {
+  return Math.max(
+    ...sound
+      .getChannelData(0)
+      .slice(from * 44_100, to * 44_100)
+      .map(Math.abs),
+  );
 }

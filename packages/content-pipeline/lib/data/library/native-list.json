@@ -39,7 +39,7 @@
     "build-want-to-try": ["Build-up", "single word"],
     "build-where-is-it": ["Build-up", "single word"],
     "call-an-ambulance": ["free"],
-    "call-the-police": ["tone"],
+    "call-the-police": ["free", "tone"],
     "can-eat-spicy": ["sample"],
     "can-i-go-in": ["sample"],
     "can-you-do-it": ["sample"],
@@ -246,6 +246,7 @@
     "thats-right": ["free", "reaction"],
     "think-so-too": ["sample"],
     "this-is-a-present": ["sample"],
+    "three-days": ["free"],
     "to-hospital": ["free"],
     "tom-yum-goong": ["sample"],
     "tom-yum-noodles": ["sample"],
@@ -796,6 +797,7 @@
     "worn-out": ["reaction"],
     "yes-i-have": ["sample"],
     "yes-i-like-it": ["free"],
+    "yes-please": ["free"],
     "you-can-do-it": ["reaction"],
     "younger-brother": ["sample"]
   }

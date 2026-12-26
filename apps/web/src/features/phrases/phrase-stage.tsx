@@ -69,6 +69,8 @@ export interface PhraseStageProps {
   fuller?: FullerLink | undefined;
   /** The Word Set that the same row leads to, for a phrase without a Fuller Version. */
   words?: PhraseWords | undefined;
+  /** A sentence under the title that tells the Learner what to say in place of the example. */
+  hint?: string | undefined;
 }
 
 export interface StagePlayback {
@@ -101,6 +103,7 @@ export function PhraseStage({
   save,
   fuller,
   words: helpful,
+  hint,
 }: PhraseStageProps) {
   const window = useStageWindow();
   const isSlower = useSlower(slower);
@@ -177,7 +180,7 @@ export function PhraseStage({
   );
 
   const place = { memory, isLow };
-  const under = [
+  const row = [
     fuller && <AlsoSay fuller={fuller} simple={card.id} {...place} />,
     helpful && <WordsLine words={helpful} phrase={card.id} {...place} />,
     card.goodToKnow && (
@@ -189,7 +192,18 @@ export function PhraseStage({
         isLow={isLow}
       />
     ),
-  ].find((row) => row !== undefined);
+  ].find((one) => one !== undefined);
+  const under =
+    hint === undefined ? (
+      row
+    ) : (
+      <div className="flex flex-wrap items-baseline gap-x-7">
+        <p data-slot="own-hint" className="text-ui-md text-muted-foreground grand:text-ui-lead">
+          {hint}
+        </p>
+        {!isLow && row}
+      </div>
+    );
 
   return (
     <StageFrame
@@ -198,23 +212,25 @@ export function PhraseStage({
           {hasMeanings && (
             <WordSwitch ref={wordSwitch} isOn={words.isOn} onSwitch={words.onSwitch} />
           )}
-          <ThaiWindow
-            trigger={
-              <button type="button" className="stage-button">
-                Show to a local
-              </button>
-            }
-            onOpen={() => {
-              setStartUrl(undefined);
-              setReply(undefined);
-            }}
-            label="In Thai"
-            thai={card.lines[chosen.voice].thai}
-            nameLabel="What it says"
-            name={card.meaning}
-            playback={card.lines[chosen.voice].clip && playback}
-            note={previewNote(card.lines[chosen.voice])}
-          />
+          {card.lines[chosen.voice].thai !== "" && (
+            <ThaiWindow
+              trigger={
+                <button type="button" className="stage-button">
+                  Show to a local
+                </button>
+              }
+              onOpen={() => {
+                setStartUrl(undefined);
+                setReply(undefined);
+              }}
+              label="In Thai"
+              thai={card.lines[chosen.voice].thai}
+              nameLabel="What it says"
+              name={card.meaning}
+              playback={card.lines[chosen.voice].clip && playback}
+              note={previewNote(card.lines[chosen.voice])}
+            />
+          )}
           {save !== undefined && <StageSaveWithMessage save={save} isAway={reply !== undefined} />}
           <VoiceSwitch
             of={reply === undefined ? "learner" : "local"}
