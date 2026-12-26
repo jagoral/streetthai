@@ -9,7 +9,7 @@ import { slowerRate } from "../../components/slower-toggle.tsx";
 import { createFrameOrder, type FrameOrder } from "../../ride/frame-order.ts";
 import type { RideMotion } from "../../ride/ride-motion.ts";
 import { useBallRide, type BallRide } from "../../ride/use-ball-ride.ts";
-import { useLastTap, useNextGuard, type StepButtons } from "../steps/step-buttons.ts";
+import { nextTapTime, playTapTime, useLastTap, type StepButtons } from "../steps/step-buttons.ts";
 import { buildUpRun, buttonsOf, canGoOn, openRun, type BuildUpRun } from "./build-up-run.ts";
 import { followWords, type BuildUpWords } from "./step-words.ts";
 
@@ -108,9 +108,8 @@ export function useBuildUp({
     send({ type: "revoiced" });
   }, [voice]);
 
-  const isGuarded = useNextGuard(buttons.isReady, motion);
-  const mainTap = useLastTap(motion);
-  const nextTap = useLastTap(motion);
+  const mainTap = useLastTap(motion, playTapTime);
+  const nextTap = useLastTap(motion, nextTapTime);
   const inTheTap = soundStarts === "in-the-tap";
   const waitsToPlay =
     run.waits !== undefined && (run.words === "still" || (run.waits === "next" && inTheTap));
@@ -123,11 +122,12 @@ export function useBuildUp({
     playback.stop();
   }
 
-  function goOn(plays: boolean): void {
-    if (!canGoOn(run, steps.length)) return;
+  /** Returns whether it went on. */
+  function goOn(plays: boolean): boolean {
+    if (!canGoOn(run, steps.length)) return false;
     if (isLast) {
       onDone();
-      return;
+      return true;
     }
     const url = steps[run.step + 1]?.lines[voice].clip?.url;
     if (sounds) send({ type: "stopped" });
@@ -138,6 +138,7 @@ export function useBuildUp({
       plays: plays && url !== undefined,
       way: plays && inTheTap ? "sounding" : "next",
     });
+    return true;
   }
 
   function play(): void {
@@ -163,16 +164,19 @@ export function useBuildUp({
     frames,
     pressMain() {
       if (buttons.main === "stop") {
-        if (!mainTap.isFresh()) stop();
+        if (mainTap.isFresh()) return;
+        nextTap.forget();
+        stop();
         return;
       }
+      nextTap.forget();
       mainTap.keep();
       play();
     },
     pressNext() {
-      if (nextTap.isFresh() || (isGuarded && !buttons.isReady)) return;
-      nextTap.keep();
-      goOn(buttons.isReady);
+      if (nextTap.isFresh()) return;
+      mainTap.forget();
+      if (goOn(buttons.isReady)) nextTap.keep();
     },
     play,
     stop,

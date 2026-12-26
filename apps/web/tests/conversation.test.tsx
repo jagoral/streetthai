@@ -142,7 +142,7 @@ describe("the ball and the voice", () => {
     expect(audio.started).toHaveLength(1);
     await press("Stop");
     expect(document.querySelector('[aria-label="Stop"]'), "a double tap").not.toBeNull();
-    await glide(motion, 110);
+    await glide(motion, 210);
     await press("Stop");
     await glide(motion, 400);
     const last = [...document.querySelectorAll("section [data-stroke]")].at(-1);

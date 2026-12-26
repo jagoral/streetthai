@@ -178,7 +178,7 @@ test("with less motion both words stand there all the time, and screens change a
   const { audio, motion } = await open(0, { motion: new FakeRideMotion(true) });
   await press("Play");
   expect(letters("intro-white")).toBe(1);
-  await glide(motion, 310);
+  await glide(motion, 410);
   await press("Stop");
   await glide(motion, 310);
   await press("Next");
@@ -215,7 +215,7 @@ test("the ball of the second word holds on to the line that is still on its way"
 test("two quick presses of the arrow leave one screen to be seen", async () => {
   const { motion } = await open();
   await press("Next, without playing");
-  await glide(motion, 310);
+  await glide(motion, 610);
   await press("Next, without playing");
   await glide(motion, 500);
   const seen = [...document.querySelectorAll("[data-heading]")].filter(

@@ -39,9 +39,17 @@ export interface LastTap {
   /** Whether it was so short ago that another tap belongs to it. */
   readonly isFresh: () => boolean;
   readonly keep: () => void;
+  /** The other button was pressed since, so the next tap is a new one. */
+  readonly forget: () => void;
 }
 
-export function useLastTap(motion: RideMotion): LastTap {
+/** How long a second tap on Next still belongs to the first, in ms: until the next step stands and sounds. */
+export const nextTapTime = 600;
+
+/** How long a second tap on Play still belongs to the first, in ms. A later one stops the sound. */
+export const playTapTime = 400;
+
+export function useLastTap(motion: RideMotion, tapTime: number): LastTap {
   const isFresh = useRef(false);
   const cancel = useRef<(() => void) | undefined>(undefined);
   useEffect(() => () => cancel.current?.(), []);
@@ -50,9 +58,13 @@ export function useLastTap(motion: RideMotion): LastTap {
     keep() {
       cancel.current?.();
       isFresh.current = true;
-      cancel.current = afterTime(motion, guardTime, () => {
+      cancel.current = afterTime(motion, tapTime, () => {
         isFresh.current = false;
       });
+    },
+    forget() {
+      cancel.current?.();
+      isFresh.current = false;
     },
   };
 }

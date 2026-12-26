@@ -19,8 +19,9 @@ import type { RideMotion } from "../../ride/ride-motion.ts";
 import {
   guardTime,
   namesOf,
+  nextTapTime,
+  playTapTime,
   useLastTap,
-  useNextGuard,
   type ButtonNames,
   type StepButtons,
 } from "../steps/step-buttons.ts";
@@ -140,9 +141,8 @@ export function useSounds({
   });
   const { status, prepare } = playback;
   const buttons = soundsButtons(run);
-  const isGuarded = useNextGuard(buttons.isReady, motion);
-  const mainTap = useLastTap(motion);
-  const nextTap = useLastTap(motion);
+  const mainTap = useLastTap(motion, playTapTime);
+  const nextTap = useLastTap(motion, nextTapTime);
   const inTheTap = soundStarts === "in-the-tap";
 
   const lastStatus = useRef(status);
@@ -204,11 +204,13 @@ export function useSounds({
     send({ type: "stopped" });
   }
 
-  function goForward(plays: boolean): void {
+  /** Returns whether it went on. */
+  function goForward(plays: boolean): boolean {
     const mayEnd = beganReady.current ?? isReady;
     beganReady.current = undefined;
     if (!isLast) goTo(screen + 1, "next", plays);
     else if (mayEnd) onDone();
+    return !isLast || mayEnd;
   }
 
   function toggle(): void {
@@ -248,13 +250,14 @@ export function useSounds({
     },
     pressMain() {
       if (buttons.main === "stop" && mainTap.isFresh()) return;
+      nextTap.forget();
       if (buttons.main === "play") mainTap.keep();
       toggle();
     },
     pressNext() {
-      if (nextTap.isFresh() || (isGuarded && !buttons.isReady)) return;
-      nextTap.keep();
-      goForward(buttons.isReady);
+      if (nextTap.isFresh()) return;
+      mainTap.forget();
+      if (goForward(buttons.isReady)) nextTap.keep();
     },
     toggle,
     goOn: () => byKey(() => goForward(buttons.isReady)),

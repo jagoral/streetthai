@@ -97,10 +97,12 @@ test("the same place says the word again, as often as the Learner likes", async 
 test("a double tap on Next is one tap, also before the word was heard", async () => {
   const { motion } = await open("can");
   await press("Next, without playing");
-  await glide(motion, 200);
-  await press("Next, without playing");
-  expect(title()).toBe("Can I?");
-  await glide(motion, 110);
+  for (const wait of [200, 280]) {
+    await glide(motion, wait);
+    await press("Next, without playing");
+    expect(title()).toBe("Can I?");
+  }
+  await glide(motion, 130);
   await press("Next, without playing");
   expect(title()).toBe("Can I pay?");
 });
@@ -111,18 +113,19 @@ test("a double tap on Play plays the word, and a later tap stops it", async () =
   await glide(motion, 200);
   await press("Stop");
   expect([names()[0], audio.started.length]).toEqual(["Stop", 1]);
-  await glide(motion, 110);
+  await glide(motion, 210);
   await press("Stop");
   expect(names()).toEqual(["Play", "Next"]);
 });
 
-test("another tap in the glide goes on once more, but nobody leaves before the finished sentence", async () => {
-  const { motion, done } = await open("can", { step: 1, isHeard: true });
+test("a tap soon after the next step stands goes on, but nobody leaves before the finished sentence", async () => {
+  const { audio, motion, done } = await open("can", { step: 1, isHeard: true });
   await press("Next");
-  await glide(motion, 100);
+  await glide(motion, 480);
   await press("Next");
-  expect(title(), "a double tap").toBe("Can I pay?");
-  await glide(motion, 210);
+  expect(title(), "a slow double tap").toBe("Can I pay?");
+  await glide(motion, 130);
+  await act(() => audio.finish());
   await press("Next");
   expect(title()).toBe("Can I pay by scanning a QR code?");
   await press("Next phrase");
@@ -155,7 +158,7 @@ test("Play in the glide is Stop at once, and Stop takes the wait back", async ()
   await glide(motion, 60);
   await press("Play");
   expect(names()[0]).toBe("Stop");
-  await glide(motion, 310);
+  await glide(motion, 410);
   await press("Stop");
   await glide(motion, 700);
   expect(audio.started).toEqual([]);

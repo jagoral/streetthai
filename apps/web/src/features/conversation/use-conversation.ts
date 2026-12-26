@@ -10,6 +10,7 @@ import type { RideMotion } from "../../ride/ride-motion.ts";
 import { afterTime } from "../price-drill/after-time.ts";
 import {
   namesOf,
+  playTapTime,
   useLastTap,
   useNextGuard,
   type ButtonNames,
@@ -179,7 +180,7 @@ export function useConversation({
 
   const buttons = conversationButtons(run);
   const isGuarded = useNextGuard(buttons.isReady, motion);
-  const mainTap = useLastTap(motion);
+  const mainTap = useLastTap(motion, playTapTime);
   const isNewLine = useLineGuard(place, motion);
 
   function send(event: ConversationEvent): void {
