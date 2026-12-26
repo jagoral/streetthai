@@ -47,7 +47,7 @@ describe("on a phone", () => {
 
   test("a Topic names the first gap, opens it, and says nothing more once no gap is left", async () => {
     await open("/topics/greetings", ["takeaway"]);
-    await expect.element(link("Continue: It was really delicious")).toBeVisible();
+    await expect.element(link("Start: How much is this?")).toBeVisible();
     await link("Not opened yet: How much is this? and 1 more").click();
     await expect.element(link("Back to The Topic greetings")).toBeVisible();
     await link("Back to The Topic greetings").click();

@@ -8,7 +8,7 @@ import { createSoundsMark } from "../src/features/sounds/sounds-mark.ts";
 import { createStageMemory, type StageMemory } from "../src/stage/stage-memory.ts";
 import globalCss from "../src/styles.css?inline";
 import { frozenCatalog } from "./frozen-pack.ts";
-import { homeSource } from "./home-source.ts";
+import { courseUpTo, homeSource } from "./home-source.ts";
 import { mountRoutes, type MountedRoutes } from "./router-harness.tsx";
 import {
   boxOf,
@@ -72,7 +72,7 @@ test("the phrases done in the Scene have their colour, and the ball waits at the
 });
 
 test("after the last phrase of a Scene, Home shows the next Scene in grey", async () => {
-  mountHome({ opened: ["check-bill"] });
+  mountHome({ opened: courseUpTo(frozenCatalog, "check-bill") });
 
   await expect.element(scene("Iced tea and a snack")).toBeVisible();
   expect(all("path-stroke-done")).toHaveLength(0);
@@ -81,7 +81,12 @@ test("after the last phrase of a Scene, Home shows the next Scene in grey", asyn
 
 test.each([
   { name: "in a row", opened: ["not-spicy", "no-chili"], from: 1, leaves: 0 },
-  { name: "into the row below", opened: ["bottle-of-water"], from: 2, leaves: 1 },
+  {
+    name: "into the row below",
+    opened: courseUpTo(frozenCatalog, "bottle-of-water"),
+    from: 2,
+    leaves: 1,
+  },
 ])(
   "back on Home the ball rides over the stroke just done, $name",
   async ({ opened, from, leaves }) => {
@@ -189,7 +194,7 @@ test.each([
   "on a phone held sideways at %i x %i Start stands above the tab bar",
   async (width, height, opened) => {
     await page.viewport(width, height);
-    mountHome({ opened: [opened] });
+    mountHome({ opened: courseUpTo(frozenCatalog, opened) });
     const start = page.getByRole("link", { name: /^Start: / });
     await expect.element(start).toBeVisible();
     const main = page.getByRole("main").element();

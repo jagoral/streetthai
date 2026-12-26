@@ -21,6 +21,12 @@ const taxi = topicOf("taxi", "pass", { ride: ["stop", "meter"] });
 const market = topicOf("market", "pass", { stall: ["price"] });
 const topics = [greetings, firstDays, taxi, market];
 
+const city = topicOf("city", "free", {
+  meal: ["soup", "rice"],
+  help: ["lost", "police", "doctor"],
+});
+const course = [greetings, city, firstDays];
+
 test("a first visit starts with the first Scene of the first free Topic, with nothing done", () => {
   expect(shown(nextOnHome([taxi, ...topics], noPlaces, false))).toBe("greetings/hello/hi 0");
 });
@@ -64,14 +70,176 @@ test("while a phrase is left to open, opening a known one again leaves Home wher
   }
 });
 
+test("phrases opened ahead, one or a few from the middle of a Topic, leave Home at the lesson", () => {
+  const ahead = [["lost"], ["lost", "police", "doctor"], ["soup"], ["bill"], ["soup", "bill"]];
+  for (const ids of ahead) {
+    expect(homeAfter(["hi", ...ids]), `${ids}`).toBe("greetings/hello/bye 1");
+  }
+  expect(homeAfter(["hi", "thanks"])).toBe("greetings/hello/bye 1");
+});
+
+test("Home goes on in a later Topic begun with its first two phrases, and then comes back", () => {
+  expect(homeAfter(["hi", "soup", "rice"])).toBe("city/help/lost 0");
+  expect(homeAfter(["hi", "soup", "rice", "doctor"])).toBe("city/help/lost 0");
+  expect(homeAfter(["hi", "soup", "rice", "lost", "police", "doctor"])).toBe(
+    "greetings/hello/bye 1",
+  );
+});
+
+test("Start of a later Topic counts from its first phrase, until the Topic is finished", () => {
+  const store = placeStore();
+  open(store, "hi");
+  start(store, "soup");
+  expect(homeNow(store)).toBe("greetings/hello/bye 1");
+  open(store, "soup");
+  expect(homeNow(store)).toBe("city/meal/rice 1");
+  for (const id of ["rice", "lost", "police"]) open(store, id);
+  expect(homeNow(store)).toBe("city/help/doctor 2");
+  open(store, "doctor");
+  expect(homeNow(store)).toBe("greetings/hello/bye 1");
+});
+
+test("without Start the same phrase leaves Home at the lesson, and Continue after it goes on there", () => {
+  const store = placeStore();
+  for (const id of ["hi", "lost"]) open(store, id);
+  expect(homeNow(store)).toBe("greetings/hello/bye 1");
+  start(store, "soup");
+  open(store, "soup");
+  expect(homeNow(store)).toBe("city/meal/rice 1");
+});
+
+test("of a Topic that was started and one that was gone on with after it, Home takes the newer one", () => {
+  const store = placeStore();
+  for (const id of ["water", "soup"]) {
+    start(store, id);
+    open(store, id);
+  }
+  expect(homeNow(store)).toBe("city/meal/rice 1");
+  for (const id of ["hi", "bye"]) open(store, id);
+  expect(homeNow(store)).toBe("greetings/more/thanks 0");
+  open(store, "thanks");
+  expect(homeNow(store)).toBe("city/meal/rice 1");
+});
+
+test("a Topic that was started keeps Home, also when an update puts a new phrase before", () => {
+  const grown = topicOf("city", "free", { meal: ["menu", "soup", "rice"] });
+  const places = { opened: ["hi", "soup"], recent: ["hi", "soup"], started: ["soup"] };
+  expect(shown(nextOnHome([greetings, grown], places, false))).toBe("city/meal/menu 0");
+});
+
+test("phrases from the middle do not take Home from a Topic that was started after them", () => {
+  const store = placeStore();
+  for (const id of ["hi", "bye"]) open(store, id);
+  start(store, "soup");
+  open(store, "soup");
+  expect(homeNow(store)).toBe("city/meal/rice 1");
+  open(store, "police");
+  expect(homeNow(store)).toBe("city/meal/rice 1");
+});
+
+test("a sentence that was only built begins no Topic, and leaves no gap in one gone through in order", () => {
+  const store = placeStore();
+  for (const id of ["hi", "soup"]) open(store, id);
+  store.build({ id: "rice" });
+  expect(homeNow(store)).toBe("greetings/hello/bye 1");
+  open(store, "lost");
+  expect(homeNow(store)).toBe("city/help/police 1");
+  expect(shown(startOfTopic(city, store.read()))).toBe("city/help/police 1");
+});
+
+test("Home goes through all again once the last new phrase was built", () => {
+  const store = placeStore();
+  for (const id of ["hi", "bye", "thanks", "water"]) open(store, id);
+  store.build({ id: "bill" });
+  const home = nextOnHome(topics, store.read(), false);
+  expect(shown(home)).toBe("first-days/food/bill 1");
+  expect(home?.isRepeat).toBe(true);
+});
+
+test("a damaged list of what was built or started never costs an opened phrase", () => {
+  for (const list of ["built", "started"]) {
+    const kept = JSON.stringify({ opened: ["hi"], recent: ["hi"], [list]: 7 });
+    expect(parsePlaces(kept)?.opened, `${list}`).toEqual(["hi"]);
+  }
+});
+
+test("a Topic that a Build-up finished does not hold Home", () => {
+  const store = placeStore();
+  open(store, "hi");
+  start(store, "water");
+  open(store, "water");
+  expect(homeNow(store)).toBe("first-days/food/bill 1");
+  store.build({ id: "bill" });
+  expect(homeNow(store)).toBe("greetings/hello/bye 1");
+  expect(nextOnHome(course, store.read(), false)?.isRepeat).toBe(false);
+});
+
+test("a phrase that was renamed after Start led to it still counts as started", () => {
+  const spicy = topicOf("spicy", "free", { order: ["less-spicy", "egg", "holy-basil"] });
+  const kept = ["hi", "medium-spicy"];
+  const places = { opened: kept, recent: kept };
+  const home = (started: readonly string[]) =>
+    shown(nextOnHome([greetings, spicy], { ...places, started }, false));
+  expect(home([])).toBe("greetings/hello/bye 1");
+  expect(home(["medium-spicy"])).toBe("spicy/order/egg 1");
+});
+
+test("a paid Topic that was started waits while the Pass has ended", () => {
+  const places = { opened: ["hi", "stop"], recent: ["hi", "stop"], started: ["stop"] };
+  expect(shown(nextOnHome(topics, places, true))).toBe("taxi/ride/meter 1");
+  expect(shown(nextOnHome(topics, places, false))).toBe("greetings/hello/bye 1");
+});
+
+test("a Learner from before this rule keeps a later Topic that was gone through in order", () => {
+  expect(homeAfter(["hi", "thanks", "soup", "rice", "lost"])).toBe("city/help/police 1");
+  expect(homeAfter(["hi", "lost", "police"])).toBe("greetings/hello/bye 1");
+});
+
+test("a Topic is begun with its first two phrases, whichever of them was opened first", () => {
+  expect(homeAfter(["hi", "rice"])).toBe("greetings/hello/bye 1");
+  expect(homeAfter(["hi", "rice", "soup"])).toBe("city/help/lost 0");
+});
+
+test("a new first phrase in an update sends Home to the lesson, and then the Topic goes on", () => {
+  const updated = [greetings, topicOf("city", "free", { meal: ["menu", "soup", "rice", "bowl"] })];
+  const after = (opened: readonly string[]) =>
+    shown(nextOnHome(updated, { opened, recent: opened }, false));
+  expect(after(["hi", "soup", "rice"])).toBe("greetings/hello/bye 1");
+  expect(after(["hi", "soup", "rice", "menu"])).toBe("city/meal/bowl 3");
+});
+
+test("a renamed phrase counts where its replacement stands", () => {
+  const spicy = topicOf("spicy", "free", { order: ["less-spicy", "egg", "holy-basil"] });
+  const opened = ["hi", "medium-spicy", "egg"];
+  expect(shown(nextOnHome([greetings, spicy], { opened, recent: opened }, false))).toBe(
+    "spicy/order/holy-basil 2",
+  );
+});
+
+test("a paid Topic that was begun waits while the Pass has ended", () => {
+  const ride = topicOf("ride", "pass", { taxi: ["stop", "meter", "left"] });
+  const opened = ["hi", "stop", "meter"];
+  const home = (hasPaidAccess: boolean) =>
+    shown(nextOnHome([greetings, ride], { opened, recent: opened }, hasPaidAccess));
+  expect([home(true), home(false), home(true)]).toEqual([
+    "ride/taxi/left 2",
+    "greetings/hello/bye 1",
+    "ride/taxi/left 2",
+  ]);
+});
+
+test("of two Topics that were begun, Home goes on in the newer one, and then in the other", () => {
+  const both = ["hi", "soup", "rice", "bye"];
+  expect(homeAfter(both)).toBe("greetings/more/thanks 0");
+  expect(homeAfter([...both, "thanks"])).toBe("city/help/lost 0");
+});
+
 test("a Topic goes on where it was left when its turn comes, and Home passes by one that is done", () => {
   const store = placeStore();
-  open(store, "water");
-  open(store, "thanks");
-  expect(shown(nextOnHome(topics, store.read(), false))).toBe("first-days/food/bill 1");
+  for (const id of ["water", "hi", "bye", "thanks"]) open(store, id);
+  expect(shown(nextOnHome(topics, store.read(), true))).toBe("first-days/food/bill 1");
   open(store, "bill");
-  open(store, "thanks");
-  expect(shown(nextOnHome(topics, store.read(), false))).toBe("greetings/hello/hi 0");
+  expect(shown(nextOnHome(topics, store.read(), true))).toBe("taxi/ride/stop 0");
 });
 
 test("after the last free phrase, Home takes up what was passed over, and then goes through all again", () => {
@@ -91,7 +259,7 @@ test("after the last free phrase, Home takes up what was passed over, and then g
 
 test("paid Topics follow the free ones with paid access, and Home never opens one without it", () => {
   const store = placeStore();
-  open(store, "bill");
+  for (const id of ["hi", "bye", "thanks", "water", "bill"]) open(store, id);
   expect(shown(nextOnHome(topics, store.read(), true))).toBe("taxi/ride/stop 0");
   open(store, "stop");
   expect(shown(nextOnHome(topics, store.read(), true))).toBe("taxi/ride/meter 1");
@@ -174,6 +342,39 @@ test("the device keeps the places, tells who listens, and says nothing when noth
   });
 });
 
+test("the device keeps what was started, for a Learner with older places too, and keeps it once", () => {
+  const older = { opened: ["hi"], recent: ["hi"] };
+  const device = new Map([[placesKey, JSON.stringify(older)]]);
+  const store = placeStore(device);
+  expect(store.read()).toEqual(older);
+  start(store, "soup");
+  const places = store.read();
+  start(store, "soup");
+  expect(store.read()).toBe(places);
+  open(store, "soup");
+  expect(placeStore(device).read()).toEqual({
+    opened: ["hi", "soup"],
+    recent: ["hi", "soup"],
+    started: ["soup"],
+  });
+});
+
+test("an unreadable started value takes no opened phrase away", () => {
+  for (const started of ["soup", { city: "soup" }, [1], null]) {
+    const kept = JSON.stringify({ opened: ["hi"], recent: ["hi"], started });
+    expect(parsePlaces(kept)).toEqual({ opened: ["hi"], recent: ["hi"] });
+  }
+});
+
+test("blocked storage keeps what was started until a reload", () => {
+  const blocked = createPlaceStore(() => {
+    throw new DOMException("blocked", "SecurityError");
+  });
+  start(blocked, "soup");
+  open(blocked, "soup");
+  expect(homeNow(blocked)).toBe("city/meal/rice 1");
+});
+
 test("a second tab with an older view takes nothing away from the first", () => {
   const device = new Map<string, string>();
   const [one, two] = [placeStore(device), placeStore(device)];
@@ -233,6 +434,11 @@ test("blocked storage keeps the places until a reload, and an unreadable value c
   }
 });
 
+/** What Home shows in `course` once these phrases were opened, in this order. */
+function homeAfter(ids: readonly string[]): string {
+  return shown(nextOnHome(course, { opened: ids, recent: ids }, false));
+}
+
 function walk(store: PlaceStore, hasPaidAccess: boolean, steps: number): string[] {
   return Array.from({ length: steps }, () => {
     const next = nextOnHome(topics, store.read(), hasPaidAccess);
@@ -248,9 +454,23 @@ function shown(next: NextPhrase | undefined): string {
 }
 
 function open(store: PlaceStore, id: string): void {
-  const phrase = topics.flatMap(phrasesOf).find((candidate) => candidate.id === id);
+  store.open(phraseOf(id));
+}
+
+/** Presses Start of a Topic, which leads to this phrase. */
+function start(store: PlaceStore, id: string): void {
+  store.start(phraseOf(id));
+}
+
+/** What Home shows in `course` without the Pass. */
+function homeNow(store: PlaceStore): string {
+  return shown(nextOnHome(course, store.read(), false));
+}
+
+function phraseOf(id: string): PhraseSummary {
+  const phrase = [...topics, city].flatMap(phrasesOf).find((candidate) => candidate.id === id);
   if (phrase === undefined) throw new Error(`no Topic has ${id}`);
-  store.open(phrase);
+  return phrase;
 }
 
 function placeStore(device = new Map<string, string>()): PlaceStore {
@@ -293,17 +513,17 @@ function topicOf(
   };
 }
 
-test("a sentence that was only built counts as opened, and moves the place of nobody", () => {
+test("a sentence that was only built counts as opened, on Home and for Start", () => {
   const store = placeStore();
   open(store, "stop");
-  const home = shown(nextOnHome(topics, store.read(), true));
-  const start = shown(startOfTopic(taxi, store.read()));
+  expect(shown(nextOnHome(topics, store.read(), true))).toBe("greetings/hello/hi 0");
+  const before = shown(startOfTopic(taxi, store.read()));
   store.build({ id: "meter" });
   store.build({ id: "hi" });
   expect(openedIds(store.read())).toEqual(new Set(["stop", "meter", "hi"]));
   expect(progressIn(taxi, store.read()).isFinished).toBe(true);
-  expect(shown(nextOnHome(topics, store.read(), true))).toBe(home);
-  expect(shown(startOfTopic(taxi, store.read()))).toBe(start);
+  expect(shown(nextOnHome(topics, store.read(), true))).toBe("greetings/hello/bye 1");
+  expect(shown(startOfTopic(taxi, store.read()))).toBe(before);
   expect(startOfTopic(taxi, store.read())?.isRepeat, "the Topic is finished everywhere").toBe(true);
   expect(phraseAfterBuildUp(taxi, { id: "meter" }, store.read())).toBeUndefined();
   open(store, "meter");
