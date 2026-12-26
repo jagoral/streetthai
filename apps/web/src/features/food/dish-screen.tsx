@@ -7,7 +7,6 @@ import { Chevron } from "../../components/chevron.tsx";
 import { ClipError, PlayButton } from "../../components/play-button.tsx";
 import { ScreenFrame } from "../../components/screen-frame.tsx";
 import { ToneSyllables } from "../../components/tone-syllables.tsx";
-import { cn } from "../../lib/utils.ts";
 import type { RideMotion } from "../../ride/ride-motion.ts";
 import { useBallRide } from "../../ride/use-ball-ride.ts";
 import { isPlainClick } from "../../stage/list-stage.tsx";
@@ -92,7 +91,7 @@ export function DishScreen({
         </div>
       }
     >
-      <div className="flex flex-1 flex-col px-6">
+      <div className="flex flex-1 flex-col px-6 short:px-4">
         <div className="flex flex-wrap items-center gap-x-4 gap-y-3 pt-4 compact:-mt-13 compact:gap-x-3 compact:gap-y-1 compact:pt-0">
           <DishPicture slug={dish.slug} className="size-[112px] compact:order-1 compact:size-14" />
           <div className="flex min-w-[min(100%,10rem)] flex-1 flex-col gap-1 compact:contents">
@@ -111,16 +110,11 @@ export function DishScreen({
           </div>
         </div>
         {dish.note !== undefined && (
-          <p className="pt-3 text-ui-md text-pretty compact:pt-1 short:text-ui-sm">{dish.note}</p>
+          <p className="pt-3 text-ui-md text-pretty compact:pt-1 short:order-1 short:pb-3">
+            {dish.note}
+          </p>
         )}
-        <p
-          className={cn(
-            "pt-3 text-ui-md text-pretty compact:pt-1",
-            dish.note !== undefined && "short:order-1 short:pb-3",
-          )}
-        >
-          {notEverything}
-        </p>
+        <p className="pt-3 text-ui-md text-pretty compact:pt-1">{notEverything}</p>
         <div className="flex flex-1 flex-col justify-center py-6 compact:py-3 short:pt-1">
           <ToneSyllables
             syllables={sentence.syllables}

@@ -18,6 +18,7 @@ import type { RideMotion } from "../../ride/ride-motion.ts";
 import { isPlainClick } from "../../stage/list-stage.tsx";
 import type { StageMemory } from "../../stage/stage-memory.ts";
 import { DishPicture } from "../food/dish-picture.tsx";
+import { notEverythingInDishes } from "../food/dish-words.ts";
 import { phraseLink } from "../phrases/phrase-link.ts";
 import { countFound, isNothing, type Found, type FoundPhrase } from "./find-words.ts";
 import { namesFood } from "./foods.ts";
@@ -118,7 +119,7 @@ export function FoundWords({
     </FoundPart>
   );
   const dishes = found.dishes.length > 0 && (
-    <FoundPart heading="How to order" before="A description does not name everything in a dish.">
+    <FoundPart heading="How to order" before={notEverythingInDishes}>
       <ul className="@container">
         {found.dishes.map(({ slug, name, description }) => (
           <SilentRow
@@ -292,9 +293,7 @@ function FoundPart({ heading, ref, before, note, children }: FoundPartProps) {
       >
         {heading}
       </h2>
-      {before !== undefined && (
-        <p className="px-4 pb-1.5 text-ui-sm text-pretty text-muted-foreground">{before}</p>
-      )}
+      {before !== undefined && <p className="px-4 pb-1.5 text-ui-md text-pretty">{before}</p>}
       {children}
       {note !== undefined && (
         <p className="px-4 pt-1.5 pb-1 text-ui-sm text-pretty text-muted-foreground">{note}</p>

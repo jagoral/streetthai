@@ -6,6 +6,7 @@ import { beforeAll, describe, expect, test } from "vitest";
 import { page, userEvent } from "vitest/browser";
 import { ClipPlaybackError } from "../src/audio/audio-player.ts";
 import { DishScreen } from "../src/features/food/dish-screen.tsx";
+import { notEverything } from "../src/features/food/dish-words.ts";
 import { FoodList } from "../src/features/food/food-list.tsx";
 import { ThaiToShow } from "../src/components/thai-to-show.tsx";
 import {
@@ -113,7 +114,9 @@ test("the dish page shows the name, the polite word, the strokes, Show the vendo
   const vendor = page.getByRole("dialog").element();
   expect(controlNames(vendor)).toEqual(["Close", "Play it out loudPreview Audio"]);
   for (const screen of [main, vendor]) {
-    expect(screen.textContent).not.toMatch(outOfScope);
+    const besideTheWarning = screen.textContent.split(notEverything);
+    expect(besideTheWarning, "the warning stands there once, word for word").toHaveLength(2);
+    expect(besideTheWarning.join(" ")).not.toMatch(outOfScope);
     expect(screen.querySelector("img, [role=img]")).toBeNull();
   }
 });

@@ -23,7 +23,7 @@ export interface ThaiWindowProps {
   name: string;
   /** A quiet line under the name. */
   detail?: string;
-  /** A quieter one under `detail`. */
+  /** A line under `detail`. */
   remark?: string;
   /** Without a clip nothing can be played. */
   playback: ClipPlayback | undefined;
@@ -102,9 +102,7 @@ export function ThaiWindow({
               <p className="text-ui-sm text-muted-foreground">{nameLabel}</p>
               <Dialog.Title className="text-[1.25rem] leading-6.5 font-medium">{name}</Dialog.Title>
               {detail !== undefined && <p className="text-ui-md text-pretty">{detail}</p>}
-              {remark !== undefined && (
-                <p className="text-ui-md text-pretty text-muted-foreground">{remark}</p>
-              )}
+              {remark !== undefined && <p className="text-ui-md text-pretty">{remark}</p>}
             </div>
             {playback !== undefined && (
               <div className="flex items-center gap-4.5">
