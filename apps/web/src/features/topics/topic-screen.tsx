@@ -23,8 +23,9 @@ import type { RideMotion } from "../../ride/ride-motion.ts";
 import { isPlainClick } from "../../stage/list-stage.tsx";
 import { useStageKeys } from "../../stage/stage-keys.ts";
 import type { StageMemory } from "../../stage/stage-memory.ts";
-import { conversationTopic } from "@streetthai/content";
+import { conversationTopic, stallTopic } from "@streetthai/content";
 import { ConversationRow } from "../conversation/conversation-row.tsx";
+import { StallRow } from "../stall/stall-row.tsx";
 import { BuildUpRow } from "../build-up/build-up-row.tsx";
 import { PhraseRow, PlainRow, lockedLabel, type RowCard } from "../phrases/phrase-row.tsx";
 import { PricesRow } from "../price-drill/prices-row.tsx";
@@ -216,6 +217,9 @@ export function TopicScreen({
             cardOf={cardOf}
             voice={voice}
           />
+        )}
+        {topic.id === stallTopic && (
+          <StallRow name={openerIn(phrasesOf(topic.id), "stall")} opened={opened} />
         )}
         {sets.length > 0 && (
           <Section title={wordsTitle} rowGap={false}>
