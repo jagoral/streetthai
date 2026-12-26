@@ -20,11 +20,12 @@ import {
   originSearch,
   type SetBehind,
   type SimpleBehind,
+  foundInList,
+  wayToFound,
 } from "../saved/list-search.ts";
 import { SaveButton, SaveMessage } from "../saved/save-button.tsx";
 import type { SavedHere } from "../saved/use-saved.tsx";
 import { TrailBar } from "../steps/trail-bar.tsx";
-import { wordsTitle } from "../words/set-words.ts";
 import { CardBody } from "./card-body.tsx";
 import { noMeanings, type MeaningsSetting } from "./meanings-setting.ts";
 import type { NotedPhrase } from "./good-to-know.tsx";
@@ -357,8 +358,10 @@ function wayBack({ list, topic, set, simple }: BackProps) {
     };
   }
   if (list === "saved") return { name: "Saved", link: linkOptions({ to: "/saved" }) };
-  if (list === "words") {
-    return { name: wordsTitle, link: linkOptions({ to: "/phrases/words" }) };
+  const found = foundInList(list);
+  if (found !== undefined) {
+    const { name, link } = wayToFound(found);
+    return { name, link: linkOptions({ to: link.to }) };
   }
   if (set === undefined) {
     return {
