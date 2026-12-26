@@ -73,7 +73,7 @@ describe("line by line", () => {
     const answered = conversationRun(asks, { type: "chose-country", country: "another" });
     expect([answered.isWriting, answered.isOpen]).toEqual([true, true]);
     expect(plain(answered)).toBe(
-      "The English name is fine for now. If we have the Thai name, you will hear it. What you write stays on this device.",
+      "If your country is not in our lists, we have no Thai name and no sound for it yet. The English name is fine. It stays on this device.",
     );
     const wrote = conversationRun(answered, { type: "wrote", text: " Brazil " });
     expect(wrote.choices).toMatchObject({ country: "another", ownCountry: "Brazil" });
