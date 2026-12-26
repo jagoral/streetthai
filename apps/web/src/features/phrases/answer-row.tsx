@@ -49,7 +49,7 @@ export function AnswerRow({ answer: { phrase, isExample }, voice }: AnswerRowPro
       aria-label={`You can say: ${sentence}${/[.!?]$/u.test(sentence) ? "" : "."} ${isPlaying ? "Stop" : "Play"}`}
       onClick={playback.toggle}
       className={cn(
-        "mb-5 scroll-mb-56 -mt-1.5 compact:-mt-2 compact:mb-2 [@media(max-height:659px)]:-mt-3 [@media(max-height:659px)]:mb-1.5",
+        "mb-5 scroll-mb-56 compact:-mt-0.5 compact:mb-3 [@media(max-height:659px)]:-mt-1.5 [@media(max-height:659px)]:mb-2",
         lineRowClassName,
       )}
     >
