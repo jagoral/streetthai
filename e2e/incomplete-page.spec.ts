@@ -78,6 +78,46 @@ test("styles that come late, as on a slow line, bring no reload and no sentence"
   await expect(alert(page)).toBeHidden();
 });
 
+test("a tap on Play before the app runs brings one line, which goes when Play works", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 360, height: 740 });
+  const app = Promise.withResolvers<void>();
+  await page.route(/\/assets\/[^/]+\.js$/, async (route) => {
+    await app.promise;
+    await route.fallback();
+  });
+  await page.clock.install();
+  await page.goto("/phrases/hello", { waitUntil: "commit" });
+  const line = page.getByText("This page is still loading.");
+  const play = page.getByRole("button", { name: "Play your line" });
+  await expect(play).toBeVisible();
+  await play.click();
+  await play.click();
+  await page.clock.fastForward(1000);
+  await expect(line).toBeVisible();
+  await expect(line).toHaveText("This page is still loading.");
+  await page.clock.fastForward(7000);
+  await expect(line).toHaveText(
+    "This page is still loading. If nothing changes, close it and open it again.",
+  );
+  app.resolve();
+  await expect(page.locator("html")).toHaveAttribute("data-hydrated", "true");
+  await expect(line).toBeHidden();
+  const plays = page.evaluate(
+    () =>
+      new Promise<void>((resolve) => {
+        const start = HTMLMediaElement.prototype.play;
+        HTMLMediaElement.prototype.play = function playAndTell(this: HTMLMediaElement) {
+          resolve();
+          return start.call(this);
+        };
+      }),
+  );
+  await play.click();
+  await plays;
+});
+
 test.describe("with the app stored on the phone", () => {
   test.use({ serviceWorkers: "allow" });
 
@@ -109,7 +149,7 @@ for (const [name, viewport] of [
   ["phone", { width: 390, height: 844 }],
   ["laptop", { width: 1280, height: 800 }],
 ] as const) {
-  test(`on a first visit on a ${name}, a tab whose files are gone opens by itself from the new version`, async ({
+  test(`on a first visit on a ${name}, a tab whose files are gone opens by itself from the new version, and shows no error before`, async ({
     page,
   }) => {
     await page.setViewportSize(viewport);
@@ -121,10 +161,18 @@ for (const [name, viewport] of [
         ? route.fallback()
         : route.fulfill({ status: 404, contentType: "application/json", body: "{}" }),
     );
+    const answer = Promise.withResolvers<void>();
+    await page.route("**/sw.js", async (route) => {
+      await answer.promise;
+      await route.fallback();
+    });
     await page
       .getByRole("navigation", { name: "Main" })
       .getByRole("link", { name: "Settings" })
       .click();
+    await expect(page.locator("main[aria-busy=true]")).toBeAttached();
+    await expect(page.getByRole("button", { name: "Try again" })).toHaveCount(0);
+    answer.resolve();
     await expect.poll(pages).toBe(2);
     await expect(page.locator("html")).toHaveAttribute("data-hydrated", "true");
     await expect(page).toHaveURL("/settings");
@@ -132,6 +180,36 @@ for (const [name, viewport] of [
     expect(pages()).toBe(2);
   });
 }
+
+test("on a first visit, a tab whose files are gone says so while the server is silent, and Try again opens it", async ({
+  page,
+}) => {
+  const pages = await openWithout(page, anyScript, { pages: 0 });
+  await expect(page.locator("html")).toHaveAttribute("data-hydrated", "true");
+  await page.waitForLoadState("networkidle");
+  await page.route("**/assets/**", (route) =>
+    pages() > 1
+      ? route.fallback()
+      : route.fulfill({ status: 404, contentType: "application/json", body: "{}" }),
+  );
+  await page.route("**/sw.js", (route) => route.abort("internetdisconnected"));
+  const asked = page.waitForEvent("requestfailed", {
+    predicate: (request) => new URL(request.url()).pathname === "/sw.js",
+  });
+  await page
+    .getByRole("navigation", { name: "Main" })
+    .getByRole("link", { name: "Settings" })
+    .click();
+  await asked;
+  await expect(
+    page.getByRole("heading", { level: 1, name: "This page didn't load" }),
+  ).toBeVisible();
+  await expect(page).toHaveURL("/settings");
+  expect(pages()).toBe(1);
+  await page.getByRole("button", { name: "Try again" }).click();
+  await expect(page.getByRole("heading", { level: 1, name: "Settings" })).toBeVisible();
+  expect(pages()).toBe(2);
+});
 
 /** How long a slow line takes for the styles, in ms. */
 const slowAnswer = 2000;

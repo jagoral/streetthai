@@ -6,6 +6,7 @@ import {
   type PhraseSize,
   type PhraseSizeName,
   type Tone,
+  lineJoinGap,
 } from "@streetthai/ui";
 import { Fragment, useLayoutEffect, useRef, useState, type CSSProperties } from "react";
 import { cn } from "../lib/utils.ts";
@@ -20,6 +21,14 @@ export const toneText = {
   high: "text-tone-high",
   rising: "text-tone-rising",
 } as const satisfies Record<Tone, string>;
+
+/**
+ * The hyphen after a syllable of a large line whose syllables are placed one by one, `lineJoinGap` apart. It takes
+ * no space of its own, and it stands as high as in every other line.
+ */
+export function LineHyphen() {
+  return <span aria-hidden="true" className="tone-hyphen" style={lineHyphenStyle} />;
+}
 
 /** The syllables of a line, word by word. */
 export function wordsOfLine(syllables: readonly Syllable[]): Syllable[][] {
@@ -49,8 +58,8 @@ export interface ToneSyllablesProps {
   /** What the line belongs to, by which it travels to the next screen (`tuneOf`). */
   tune?: string | undefined;
   /**
-   * The meaning of each word, under its strokes: in the middle of a word of several syllables, so that it
-   * belongs to all of them. It needs `fitted`, which knows their widths.
+   * The meaning of each word, under the middle of its strokes, so that it belongs to all its syllables. One
+   * wider than its word starts where the word starts. It needs `fitted`, which knows their widths.
    */
   meanings?: MeaningsUnder | undefined;
 }
@@ -75,7 +84,8 @@ export interface MeaningsUnder {
 }
 
 export interface FittedPhrase {
-  readonly size: PhraseSize;
+  /** Leave it out for a line that keeps the size of its list. */
+  readonly size?: PhraseSize;
   readonly width: number | undefined;
   /** The words that start a row, where the width alone would break the rows somewhere else. */
   readonly starts?: readonly number[] | undefined;
@@ -104,7 +114,7 @@ export function ToneSyllables({
   const [measured, setMeasured] = useState<PhraseSizeName | undefined>(undefined);
   const sizeName = measured ?? fittingSize(estimatedWidths(phrase), typicalRowWidth, largest);
   const size = fitted?.size ?? phraseSizes[sizeName];
-  const isFitted = fitted !== undefined;
+  const isFitted = fitted?.size !== undefined;
 
   useLayoutEffect(() => {
     const element = container.current;
@@ -164,8 +174,7 @@ export function ToneSyllables({
                 <span
                   data-slot="word-meaning"
                   className={cn(
-                    "absolute font-interface font-normal whitespace-nowrap text-foreground",
-                    word.length > 1 ? "inset-x-0 text-center" : "left-0",
+                    "absolute inset-x-0 text-center font-interface font-normal whitespace-nowrap text-foreground",
                     meanings?.className,
                   )}
                   style={{ top: row.meaningTop }}
@@ -447,3 +456,8 @@ function estimatedWidths(phrase: readonly (readonly Syllable[])[]): readonly (re
     ),
   );
 }
+
+const lineHyphenStyle: CSSProperties & Record<"--line-join-gap", string> = {
+  "--line-join-gap": `${lineJoinGap}em`,
+  marginRight: `-${lineJoinGap}em`,
+};

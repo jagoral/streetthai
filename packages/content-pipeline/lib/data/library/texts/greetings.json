@@ -108,7 +108,7 @@
   },
   "have-this-one": {
     "meaning": "I'll have this one.",
-    "tip": "If you want two plates of it, add sɔ̌ɔng jaan after níi.",
+    "tip": "If they repeat it to check, say châi, that's right. If you want two plates of it, add sɔ̌ɔng jaan after níi.",
     "line": "เอา=ao:m=take อัน=an:m=thing นี้=níi:h=this *",
     "replies": [
       {
@@ -142,7 +142,7 @@
   },
   "how-much": {
     "meaning": "How much is this?",
-    "tip": "Yîi-sìp is twenty, and baht is the money. You will find the numbers in Phrases, under Words, and can practise with “Listen to prices”.",
+    "tip": "Yîi-sìp is twenty, and baht is the money. The answer is nearly always a number, so learn the numbers early.",
     "line": "อัน=an:m=thing นี้=níi:h=this เท่าไหร่=tâo:f-rài:l=how_much *",
     "replies": [
       {
@@ -227,7 +227,7 @@
   },
   "no-thank-you": {
     "meaning": "No, thank you.",
-    "tip": "Use it to turn down a street seller or more food, or when you leave a shop. Saying only mâi ao, don't want, sounds rude.",
+    "tip": "Use it to turn down offers. Mâi ao, don't want, sounds rude without the polite word. To accept, say ao and your polite word.",
     "line": "ไม่เป็นไร=mâi:f-bpen:m-rai:m=never_mind _ ขอบคุณ=kɔ̀ɔp:l-kun:m=thank_you *",
     "replies": [
       {
@@ -381,8 +381,8 @@
   },
   "speak-slowly": {
     "meaning": "Please speak a bit slower.",
-    "tip": "Chûai, help, and nɔ̀i, a little, make the request polite, so you need no word for please.",
-    "line": "ช่วย=chûai:f=help พูด=pûut:f=speak ช้า=cháa:h=slowly ๆ=cháa:h=slowly _ หน่อย=nɔ̀i:l=a_little *",
+    "tip": "Chûai means help. In front of a request it means could you, and makes the request polite.",
+    "line": "ช่วย=chûai:f=could_you พูด=pûut:f=speak ช้า=cháa:h=slowly ๆ=cháa:h=slowly _ หน่อย=nɔ̀i:l=a_little *",
     "replies": [
       {
         "meaning": "Sorry!",

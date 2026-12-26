@@ -9,7 +9,7 @@ import {
   meantReplyCatalog,
   silentReplyCatalog,
 } from "./build-up-library.ts";
-import { boxOf } from "./screen-checks.ts";
+import { boxOf, expectUnderWords, textBoxOf } from "./screen-checks.ts";
 
 useAppPage("streetthai-word-by-word-test");
 
@@ -23,6 +23,16 @@ const hears = page.getByRole("button", { name: "Hear each word" });
 const onPhone = page.getByRole("switch", { name: "Word meanings" });
 const more = page.getByRole("button", { name: "More" });
 const words = page.getByRole("list", { name: /^(?:Hear each word$|You say: )/ });
+
+test("in the smallest laptop window the list does not cover the switch", async () => {
+  await page.viewport(1024, 768);
+  await mountApp(scan, { content: buildUpCatalog, ...withPass });
+  await expect.element(row).toBeVisible();
+  await expect.element(page.getByRole("button", { name: /^Save/ })).toBeVisible();
+  const stage = row.element().closest("[data-ride-scroller]");
+  if (stage === null) throw new Error("the switch stands outside the stage");
+  expect(boxOf(row.element()).left).toBeGreaterThanOrEqual(boxOf(stage).left + 8);
+});
 
 test("on a phone the meanings stand under the words at once, each one under its own row", async () => {
   await page.viewport(390, 844);
@@ -48,18 +58,24 @@ test("on a phone the meanings stand under the words at once, each one under its 
   }
 });
 
-test("the meaning of a word of several syllables stands in its middle, so that it belongs to all of them", async () => {
+test("on a phone and on a laptop each meaning stands under the middle of its word", async () => {
   await page.viewport(390, 844);
-  await mountApp(scan, { content: buildUpCatalog });
-  await expect.poll(meanings).toContain("scan");
-  const under = [...document.querySelectorAll('[data-slot="word-meaning"]')]
-    .filter(isOnScreen)
-    .find((one) => one.textContent === "scan");
-  const said = [...(under?.parentElement?.querySelectorAll("[data-tone]") ?? [])].map(boxOf);
-  expect(said.length).toBeGreaterThan(1);
-  const { left, right } = textBoxOf(under ?? document.body);
-  const word = { left: said[0]?.left ?? 0, right: said.at(-1)?.right ?? 0 };
-  expect(Math.abs(left + right - word.left - word.right) / 2).toBeLessThan(2);
+  await mountApp(scan, { content: buildUpCatalog, ...withPass });
+  await expect.poll(meanings).toHaveLength(5);
+  expectUnderWords(meantLine(), meaningsOnScreen());
+
+  await more.click();
+  await hears.click();
+  const heard = words.getByRole("button");
+  await expect.element(heard.first()).toBeVisible();
+  const inMore = heard.elements().flatMap(({ lastElementChild }) => lastElementChild ?? []);
+  expectUnderWords(words.element(), inMore);
+
+  await userEvent.keyboard("{Escape}");
+  await page.viewport(1024, 768);
+  await expect.element(row).toHaveAttribute("aria-pressed", "true");
+  await expect.poll(meanings).toHaveLength(5);
+  expectUnderWords(meantLine(), meaningsOnScreen());
 });
 
 test("the switch in More takes the meanings away, the phone keeps that, and a reply follows it", async () => {
@@ -276,16 +292,18 @@ function meaningsIn(list: Element): readonly (string | null | undefined)[] {
 }
 
 function meanings(): readonly (string | null)[] {
-  return [...document.querySelectorAll('[data-slot="word-meaning"]')]
-    .filter(isOnScreen)
-    .map((one) => one.textContent);
+  return meaningsOnScreen().map((one) => one.textContent);
 }
 
-/** Where the text itself stands, without the room of its element. */
-function textBoxOf(element: Element): DOMRect {
-  const text = document.createRange();
-  text.selectNodeContents(element);
-  return text.getBoundingClientRect();
+function meaningsOnScreen(): readonly Element[] {
+  return [...document.querySelectorAll('[data-slot="word-meaning"]')].filter(isOnScreen);
+}
+
+/** The line that has the meanings. */
+function meantLine(): Element {
+  const line = meaningsOnScreen()[0]?.closest('[data-slot="tone-syllables"]');
+  if (!line) throw new Error("no line shows its meanings");
+  return line;
 }
 
 /** The phrases beside the open one stand ready outside of the screen. */

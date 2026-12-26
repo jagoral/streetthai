@@ -2,9 +2,10 @@ import type { RefObject } from "react";
 import { actionClassName } from "../../components/action-class.ts";
 import { cn } from "../../lib/utils.ts";
 import { ConversationLine } from "./conversation-line.tsx";
-import { asCopy, endPageCopy, failedText, meaningOfStep, spokenLine } from "./conversation-copy.ts";
+import type { EndPage } from "./conversation-places.ts";
+import { endPageCopy, failedText, saidMeaning, spokenLine } from "./conversation-copy.ts";
 import type { ConversationRun } from "./conversation-run.ts";
-import type { ConversationStep, EndPage } from "./conversation-steps.ts";
+import { stopsAtGap, type ConversationStep } from "./conversation-steps.ts";
 import type { FittedConversationLine } from "./line-fit.ts";
 
 export interface OwnLinesProps {
@@ -97,8 +98,11 @@ export function OwnLines({
       {steps.map((step, index) => {
         const line = fits[index];
         const isPlaying = run.saying?.what === index;
-        const look = { isOpen: !isPlaying, choices: run.choices };
-        const meaning = isPlaying ? asCopy(step.card.meaning) : meaningOfStep(step, run.choices);
+        const look = {
+          isOpen: !isPlaying || stopsAtGap(step.key, run.choices),
+          choices: run.choices,
+        };
+        const meaning = saidMeaning(step, run.choices, isPlaying);
         if (line === undefined) return null;
         return (
           <li key={step.key} data-row={index}>

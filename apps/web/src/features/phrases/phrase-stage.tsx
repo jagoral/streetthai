@@ -25,6 +25,7 @@ import { useStageKeys } from "../../stage/stage-keys.ts";
 import type { StageMemory } from "../../stage/stage-memory.ts";
 import { useStageWindow } from "../../stage/stage-window.ts";
 import { StageWords } from "../../stage/stage-words.tsx";
+import { useSentenceFit } from "../../stage/use-sentence-fit.ts";
 import { ThaiWindow } from "../../stage/thai-window.tsx";
 import { saveSlot, StageSaveWithMessage } from "../saved/save-button.tsx";
 import type { PhraseSave } from "../saved/use-saved.tsx";
@@ -157,6 +158,7 @@ export function PhraseStage({
   const isWide = window.width >= 1200;
   const isLow = window.height < 780;
   const firstRow = reply === undefined ? card.firstRow : undefined;
+  const fit = useSentenceFit(large.line);
   const cardWord = cardWordSize(lines, window, firstRow);
   const tip = (
     <>
@@ -189,10 +191,7 @@ export function PhraseStage({
           )}
           <ThaiWindow
             trigger={
-              <button
-                type="button"
-                className="h-11 shrink-0 rounded-full bg-card px-4.5 text-ui-md font-medium text-card-foreground transition-[scale,background-color] duration-120 ease-settle hover:bg-muted active:scale-96 motion-reduce:active:scale-100"
-              >
+              <button type="button" className="stage-button">
                 Show to a local
               </button>
             }
@@ -310,6 +309,7 @@ export function PhraseStage({
             thai={large.line.thai}
             {...largestWords(window)}
             firstRow={firstRow}
+            fit={fit}
             meanings={words.isOn ? meanings : undefined}
             ride={url === undefined ? undefined : ride}
           />

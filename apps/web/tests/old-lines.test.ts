@@ -1,15 +1,23 @@
-import { createContentCatalog, libraryFrom, parseStudioPack } from "@streetthai/content";
+import {
+  conversationTopic,
+  createContentCatalog,
+  libraryFrom,
+  moreConversationCountries,
+  parseStudioPack,
+} from "@streetthai/content";
 import { committedLibrary } from "@streetthai/content/committed";
 import fixture from "../../../src/content/fixtures/first-conversation.json";
 import { afterEach, expect, test } from "vitest";
-import { noChoices, saidIds } from "../src/features/conversation/conversation-steps.ts";
+import { noChoices } from "../src/features/conversation/conversation-places.ts";
+import { saidIds } from "../src/features/conversation/conversation-steps.ts";
 import { createMetDaysStore, metDaysKey } from "../src/features/old-lines/met-days.ts";
+import { offerFrom } from "../src/features/old-lines/offer.ts";
 import { oldLines, type OldLinesQuestion } from "../src/features/old-lines/old-lines.ts";
 import { createPlaceStore } from "../src/features/topics/places.ts";
 
 const content = createContentCatalog("user-testing", committedLibrary);
-/** The frozen Topics of the first conversation, with a country that is a word, as in the library. */
-const withCanada = createContentCatalog(
+/** The frozen Topics of the first conversation, with countries that are words, as in the library. */
+const withCountries = createContentCatalog(
   "internal",
   libraryFrom(
     fixture.map(parseStudioPack).map((pack) => {
@@ -17,7 +25,8 @@ const withCanada = createContentCatalog(
       if (example === undefined) return pack;
       const { status, lines } = example;
       const canada = { id: "from-canada", status, lines, meaning: "I'm from Canada." };
-      return { ...pack, words: [...pack.words, canada] };
+      const more = moreConversationCountries.map((id) => ({ id, status, lines, meaning: id }));
+      return { ...pack, words: [...pack.words, canada, ...more] };
     }),
   ),
 );
@@ -37,7 +46,10 @@ test("nothing comes back on the first day, and everything of it does on the next
   expect(phone.ask()).toEqual({ due: [], heardToday: 0, daysAway: undefined });
   phone.sleepOver();
   expect(phone.due()).toEqual([a, b, c, d]);
-  expect(phone.ask().due[0]?.lastMet).toBe("yesterday");
+  expect(phone.ask().due[0]).toMatchObject({
+    lastMet: "yesterday",
+    met: { days: 1, last: "2026-01-05" },
+  });
   expect(phone.ask().daysAway).toBe(1);
 });
 
@@ -143,7 +155,12 @@ test("a Learner who has met every free phrase gets all of them, and a paid one o
 
 test("a Learner who has only done the talk gets the own lines back, the country as a word", () => {
   const phone = device();
-  const said = saidIds({ name: "Kim", country: "from-canada", occupation: "on-holiday" });
+  const said = saidIds({
+    ...noChoices,
+    name: "Kim",
+    country: "from-canada",
+    occupation: "on-holiday",
+  });
   for (const id of said) phone.metDays.meet(id);
   expect(phone.due()).toEqual([]);
   phone.sleepOver();
@@ -161,16 +178,84 @@ test("a Learner who has only done the talk gets the own lines back, the country 
     id: "from-canada",
     topicId: "introducing-yourself",
     lastMet: "yesterday",
+    met: { days: 1, last: "2026-01-05" },
   });
+});
+
+test("three come back: the one that waits longest, and two that were met yesterday", () => {
+  const phone = device();
+  phone.meet(...free.slice(0, 5));
+  phone.sleepOver();
+  phone.meet(...free.slice(5, 10));
+  phone.sleepOver();
+  expect(phone.offered()).toEqual([a, free[5], free[6]]);
+});
+
+test("they stay the same all day, also when one of them was heard and the app opens again", () => {
+  const phone = device();
+  phone.meet(a, b, c, d, e);
+  phone.sleepOver();
+  expect(phone.offered()).toEqual([a, b, c]);
+  phone.metDays.repeat(b);
+  phone.restart();
+  expect(phone.offered()).toEqual([a, b, c]);
+  expect(phone.due()).toEqual([a, c, d, e]);
+});
+
+test("one that was skipped comes again the next time, before newer ones, and after that waits with the rest", () => {
+  const phone = device();
+  const later = free.slice(5, 15);
+  phone.meet(a, b, c, d, e);
+  phone.sleepOver();
+  expect(phone.offered()).toEqual([a, b, c]);
+  phone.metDays.repeat(a);
+  phone.meet(...later.slice(0, 5));
+  phone.sleepOver(3);
+  expect(phone.offered()).toEqual([b, c, later[0]]);
+  phone.meet(...later.slice(5));
+  phone.sleepOver();
+  expect(phone.offered()).toEqual([later[0], b, later[5]]);
+});
+
+test("a phrase that was heard on its own page was not skipped", () => {
+  const phone = device();
+  phone.meet(a, b, c, d, e);
+  phone.sleepOver();
+  phone.offered();
+  phone.metDays.meet(a);
+  phone.metDays.meet(b);
+  phone.sleepOver();
+  expect(phone.offered()).toEqual([c, d, e]);
+});
+
+test.each(moreConversationCountries)(
+  '"%s" from "Another country" comes back as its own line',
+  async (country) => {
+    const phone = device();
+    for (const id of saidIds({ ...noChoices, country })) phone.metDays.meet(id);
+    phone.sleepOver();
+    const [word] = phone.ask({ content: withCountries }).due.filter(({ kind }) => kind === "word");
+    expect(word).toMatchObject({ id: country, topicId: conversationTopic });
+    const topic = await withCountries.loadTopic(conversationTopic);
+    expect(topic?.words.map(({ id }) => id)).toContain(country);
+  },
+);
+
+test("a country that the Learner wrote does not come back, and no other country does in its place", () => {
+  const phone = device();
+  const said = saidIds({ ...noChoices, country: "another", ownCountry: "Brazil" });
+  for (const id of said) phone.metDays.meet(id);
+  phone.sleepOver();
+  expect(phone.due()).toEqual(["hello", "my-name-sam", "whats-your-name", "nice-to-meet-you"]);
 });
 
 test("a word that comes back is among the words of the Topic that it names", async () => {
   const phone = device();
   phone.metDays.meet("from-canada");
   phone.sleepOver();
-  const [word] = phone.ask({ content: withCanada }).due;
+  const [word] = phone.ask({ content: withCountries }).due;
   if (word?.kind !== "word") throw new Error("the country does not come back");
-  const topic = await withCanada.loadTopic(word.topicId);
+  const topic = await withCountries.loadTopic(word.topicId);
   expect(topic?.words.find(({ id }) => id === word.id)?.meaning).toBe("I'm from Canada.");
 });
 
@@ -181,7 +266,9 @@ test("a line that the Learner did not say in the talk is not one of the own line
     "whats-your-name",
     "nice-to-meet-you",
   ]);
-  expect(saidIds({ name: "", country: "another", occupation: "none" })).toEqual(saidIds(noChoices));
+  expect(saidIds({ ...noChoices, country: "another", occupation: "none" })).toEqual(
+    saidIds(noChoices),
+  );
 });
 
 test("a phrase met before the device kept days comes back, on a day that nobody knows", () => {
@@ -260,6 +347,12 @@ function device(start = new Date(2026, 0, 5, 9)) {
     now,
     ask,
     due: (asked?: Partial<OldLinesQuestion>) => ask(asked).due.map(({ id }) => id),
+    /** What Home brings back, as it notes it. */
+    offered() {
+      const offer = offerFrom(ask().due, app.metDays.offer(), app.metDays.today());
+      app.metDays.keepOffer(offer);
+      return offer.lines;
+    },
     get metDays() {
       return app.metDays;
     },
@@ -277,3 +370,14 @@ function device(start = new Date(2026, 0, 5, 9)) {
     },
   };
 }
+
+test("a damaged note of what came back loses only itself, and not the days", () => {
+  const phone = device();
+  phone.meet(a, b);
+  phone.sleepOver();
+  const { offer: _none, ...kept } = JSON.parse(phone.storage.getItem(metDaysKey) ?? "{}");
+  phone.storage.setItem(metDaysKey, JSON.stringify({ ...kept, offer: { day: "soon", lines: 7 } }));
+  phone.restart();
+  expect(phone.metDays.offer()).toBeUndefined();
+  expect(phone.due()).toEqual([a, b]);
+});

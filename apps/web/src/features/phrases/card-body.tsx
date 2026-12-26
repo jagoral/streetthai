@@ -352,17 +352,17 @@ function asSentence(meaning: string): string {
   return /[.!?]$/.test(meaning) ? meaning : `${meaning}.`;
 }
 
-/** Scrolls a card that is taller than the screen, so that the strokes and the filled row are in sight. */
+/** Scrolls a card that is taller than the screen towards the filled row, but never past the title of the line. */
 function showLine(body: HTMLElement): void {
   const main = body.closest("main");
   if (main === null) return;
-  const strokes = body.querySelector('[data-slot="tone-syllables"]')?.getBoundingClientRect();
+  const title = body.querySelector('[data-slot="card-head"]')?.getBoundingClientRect();
   const player = main.querySelector('[data-slot="screen-footer"]')?.getBoundingClientRect();
-  if (strokes === undefined || player === undefined) return;
+  if (title === undefined || player === undefined) return;
   const row = body.querySelector('[aria-current="true"]')?.getBoundingClientRect();
   const toRow = row === undefined ? Number.NEGATIVE_INFINITY : row.bottom + rowSpace - player.top;
   const statusBar = Number.parseFloat(getComputedStyle(main).paddingTop);
-  const by = Math.min(strokes.top - statusBar - strokesSpace, toRow);
+  const by = Math.min(title.top - statusBar, toRow);
   window.scrollTo({ top: Math.max(0, window.scrollY + by), behavior: "instant" });
 }
 
@@ -376,4 +376,3 @@ const meaningHeight = 20;
 
 /** In px, so that the fade over the player leaves the row alone. */
 const rowSpace = 44;
-const strokesSpace = 28;

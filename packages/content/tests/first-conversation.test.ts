@@ -40,6 +40,18 @@ describe("the first conversation", () => {
     expect(conversation?.occupations.map(({ id }) => id)).toEqual(["work-online", "studying"]);
   });
 
+  test("keeps the further countries apart, and those without clips out", async () => {
+    const conversation = await catalogOf({
+      words: [
+        country("from-spain"),
+        country("from-ireland"),
+        country("from-italy", { lines: { ...spoken(2), female: line(2, "female", false) } }),
+      ],
+    }).getFirstConversation();
+    expect(conversation?.countries.map(({ id }) => id)).toEqual(["from-uk"]);
+    expect(conversation?.moreCountries.map(({ id }) => id)).toEqual(["from-ireland", "from-spain"]);
+  });
+
   test("leaves out a country that has a clip of one voice only, or is a placeholder", async () => {
     const conversation = await catalogOf({
       words: [

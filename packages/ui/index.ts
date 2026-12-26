@@ -20,6 +20,8 @@ export {
   type ToneStrokePoint,
 } from "./lib/tone-strokes.ts";
 export { soundWidth, soundWidths } from "./lib/sound-widths.ts";
+export { fitLineBySentence } from "./lib/sentence-line.ts";
+export { rowWidths, sentenceRows, type LineAtSize } from "./lib/sentence-rows.ts";
 export { lineFaults, stageFaults, stageWindows, type StageWindow } from "./lib/stage-fit.ts";
 export {
   fitLine,

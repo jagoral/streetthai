@@ -4,13 +4,13 @@ import {
   type OfflineEntitlementCache,
 } from "@streetthai/entitlements/client";
 import type { MigrationStrategies, RxJsonSchema } from "rxdb";
-import { z } from "zod";
+import * as z from "zod/mini";
 
 /** Primary key of the single on-device Entitlement cache document. */
 export const ENTITLEMENT_CACHE_ID = "default" as const;
 
 /** Zod schema for the single-document RxDB Entitlement cache record. */
-export const entitlementCacheSchema = offlineEntitlementCacheSchema.extend({
+export const entitlementCacheSchema = z.extend(offlineEntitlementCacheSchema, {
   id: z.literal(ENTITLEMENT_CACHE_ID),
 });
 

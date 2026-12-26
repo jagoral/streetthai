@@ -1,20 +1,21 @@
-import type { PhraseCard, PhraseSummary, SpokenLine, Voice } from "@streetthai/content";
+import type { PhraseCard, PhraseSummary, SpokenLine, Syllable, Voice } from "@streetthai/content";
 import { phraseSizes } from "@streetthai/ui";
 import { Link } from "@tanstack/react-router";
-import { memo, useId } from "react";
+import { memo, useId, useLayoutEffect, useRef, useState } from "react";
 import type { AudioPlayer } from "../../audio/audio-player.ts";
 import { useClipPlayback } from "../../audio/use-clip-playback.ts";
 import { Chevron } from "../../components/chevron.tsx";
 import { ClipError } from "../../components/play-button.tsx";
 import { LockIcon } from "../../components/lock-icon.tsx";
 import { PlaySurface } from "../../components/play-surface.tsx";
-import { ToneSyllables } from "../../components/tone-syllables.tsx";
+import { ToneSyllables, phraseGaps } from "../../components/tone-syllables.tsx";
 import { asTitle } from "../../lib/as-title.ts";
 import { cn } from "../../lib/utils.ts";
 import type { RideMotion } from "../../ride/ride-motion.ts";
 import { useBallRide } from "../../ride/use-ball-ride.ts";
 import { openerIn, type FocusReturn, useOpener } from "../../lib/focus-return.ts";
 import { listSearch, type PhraseListName } from "../saved/list-search.ts";
+import { evenRowsWidth } from "./card-fit.ts";
 import { OpenedTitle, openedName } from "./opened-title.tsx";
 import { passHeading } from "./pass-heading.ts";
 
@@ -121,6 +122,7 @@ export const PhraseRow = memo(function PhraseRow({
   const ride = useBallRide({ playback, line, motion });
   const playable = line.clip !== undefined;
   const arrow = useOpener(focusReturn, opener);
+  const { room, evenWidth } = useEvenRows(line.syllables);
 
   return (
     <li data-slot="phrase-row" className="phrase-row">
@@ -139,10 +141,11 @@ export const PhraseRow = memo(function PhraseRow({
         <p aria-hidden="true" className="text-ui-lead">
           <OpenedTitle meaning={card.meaning} isOpened={isOpened} />
         </p>
-        <div id={soundId} aria-hidden="true">
+        <div ref={room} id={soundId} aria-hidden="true">
           <ToneSyllables
             syllables={line.syllables}
             size="list"
+            fitted={{ width: evenWidth }}
             tune={`phrases/${card.id}`}
             ride={active && playable ? ride : undefined}
           />
@@ -175,3 +178,32 @@ export const PhraseRow = memo(function PhraseRow({
 export function lockedLabel(meaning: string): string {
   return `${/[.!?]$/.test(meaning) ? meaning : `${meaning}.`} Locked. Opens the Thailand Pass.`;
 }
+
+/** The width that breaks a line of the list into even rows, so that no row has the polite word alone. */
+function useEvenRows(syllables: readonly Syllable[]) {
+  const room = useRef<HTMLDivElement>(null);
+  const [evenWidth, setEvenWidth] = useState<number | undefined>(undefined);
+  useLayoutEffect(() => {
+    const element = room.current;
+    if (element === null) return;
+    const words = [...element.querySelectorAll('[data-slot="tone-word"]')];
+    const measure = () => {
+      const full = widthOf(element);
+      if (full === 0) return;
+      const line = { words: words.map(widthOf), gap: phraseGaps.word * phraseSizes.list.word };
+      setEvenWidth(evenRowsWidth(line, full + measuringSlack));
+    };
+    measure();
+    const observer = new ResizeObserver(measure);
+    for (const part of [element, ...words]) observer.observe(part);
+    return () => observer.disconnect();
+  }, [syllables]);
+  return { room, evenWidth };
+}
+
+function widthOf(element: Element): number {
+  return Number.parseFloat(getComputedStyle(element).width) || 0;
+}
+
+/** Browsers lay out in small fractions of a pixel, in px. */
+const measuringSlack = 0.05;

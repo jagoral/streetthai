@@ -17,18 +17,18 @@
   },
   "call-an-ambulance": {
     "meaning": "Please call an ambulance!",
-    "tip": "The ambulance number is 1669, so show it on your phone as you say this.",
-    "line": "ช่วย=chûai:f=help เรียก=rîak:f=call รถพยาบาล=rót:h-pá:h-yaa:m-baan:m=ambulance ด้วย=dûai:f=please *",
+    "tip": "Chûai and dûai both make this a polite request. The ambulance number is 1669, so show it on your phone as you say this.",
+    "line": "ช่วย=chûai:f=please เรียก=rîak:f=call รถพยาบาล=rót:h-pá:h-yaa:m-baan:m=ambulance ด้วย=dûai:f=please *",
     "replies": [
+      {
+        "meaning": "OK, I'll call for you.",
+        "question": false,
+        "line": "ได้=dâai:f _ เดี๋ยว=dǐao:r โทร=too:m ให้=hâi:f *"
+      },
       {
         "meaning": "They're on their way.",
         "question": false,
         "line": "รถ=rót:h กำลัง=gam:m-lang:m มา=maa:m แล้ว=lɛ́ɛo:h *"
-      },
-      {
-        "meaning": "Don't move.",
-        "question": false,
-        "line": "อย่า=yàa:l ขยับ=kà:l-yàp:l นะ=ná:h *"
       }
     ]
   },
@@ -153,7 +153,7 @@
   },
   "pay-cash": {
     "meaning": "I'll pay in cash.",
-    "tip": "If they have just asked how you want to pay, ngən-sòt alone is enough.",
+    "tip": "Asked how you want to pay? Ngən-sòt is enough. Asked for small change? Say mii, I have some, or mâi mii, I don't.",
     "line": "จ่าย=jàai:l=pay เงินสด=ngən:m-sòt:l=cash *",
     "replies": [
       {
@@ -165,6 +165,23 @@
         "meaning": "Do you have small change?",
         "question": true,
         "line": "มี=mii:m เศษ=sèet:l ไหม=mái:h *"
+      }
+    ]
+  },
+  "sorry-what": {
+    "meaning": "Sorry, what was that?",
+    "tip": "Say this when you missed a word. Keep the polite word at the end, because without it the line can sound annoyed.",
+    "line": "อะไร=à:l-rai:m=what นะ=ná:h=again? *",
+    "replies": [
+      {
+        "meaning": "It's one hundred baht.",
+        "question": false,
+        "line": "ร้อย=rɔ́ɔi:h บาท=bàat:l *"
+      },
+      {
+        "meaning": "What's your name?",
+        "question": true,
+        "line": "ชื่อ=chʉ̂ʉ:f อะไร=à:l-rai:m *"
       }
     ]
   },
@@ -188,7 +205,7 @@
   "take-care": {
     "meaning": "Have a safe trip!",
     "tip": "Say this to someone leaving on a journey. After ná, women say ká, even when it is not a question.",
-    "line": "เดินทาง=dəən:m-taang:m=travel ปลอดภัย=bplɔ̀ɔt:l-pai:m=safely นะ=ná:h=okay? *",
+    "line": "เดินทาง=dəən:m-taang:m=travel ปลอดภัย=bplɔ̀ɔt:l-pai:m=safely นะ=ná:h=softens *",
     "replies": [
       {
         "meaning": "See you when I'm back!",

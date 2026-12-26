@@ -998,7 +998,7 @@
                   "joinsNext": false
                 }
               ],
-              "wordMeanings": ["goods", "good", "okay?"],
+              "wordMeanings": ["goods", "good", "softens"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/shopping/bit-expensive-reply-2-male-f0ce5eb11110.mp3",
                 "source": "preview",
@@ -1034,7 +1034,7 @@
                   "joinsNext": false
                 }
               ],
-              "wordMeanings": ["goods", "good", "okay?"],
+              "wordMeanings": ["goods", "good", "softens"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/shopping/bit-expensive-reply-2-female-b059ea8eba20.mp3",
                 "source": "preview",
@@ -3729,7 +3729,7 @@
       "id": "bill-in-a-restaurant",
       "status": "generated",
       "meaning": "Could I have the bill, please?",
-      "tip": "Use it in a restaurant where a waiter comes to your table. At a stall, chék bin is enough.",
+      "tip": "Chék bin is fine everywhere, also in a restaurant. This version is only a little softer.",
       "lines": {
         "male": {
           "thai": "ขอเช็กบิลหน่อยครับ",

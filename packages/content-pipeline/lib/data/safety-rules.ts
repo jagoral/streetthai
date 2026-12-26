@@ -52,9 +52,21 @@ export const factChecks: readonly FactCheck[] = [
   },
   {
     id: "im-a-teacher",
-    textHash: "f7a309ab15d162aeac74af4167f636793976506fb1f431ea899583903579dbe7",
+    textHash: "b79893100373deeec45ef33e164e850bd3c124adad9dc874b57f6367aaf1bbfb",
     facts: [{ claim: "The tip gives the words for the jobs doctor and nurse.", source: null }],
-    date: "2026-12-25",
+    date: "2026-12-26",
+  },
+  {
+    id: "im-a-nurse",
+    textHash: "699df5a69b6f7e0f54982e4781744769a6741cb2404f1c00644d02c26b220416",
+    facts: [{ claim: "The line only names the job nurse.", source: null }],
+    date: "2026-12-26",
+  },
+  {
+    id: "im-a-doctor",
+    textHash: "37bbd6d67da6e5e34091fd904cccd5d47f8f3719df15c359fc31b5904f2146e0",
+    facts: [{ claim: "The line only names the job doctor.", source: null }],
+    date: "2026-12-26",
   },
   {
     id: "help-me",
@@ -80,14 +92,14 @@ export const factChecks: readonly FactCheck[] = [
   },
   {
     id: "call-an-ambulance",
-    textHash: "0ec067b781ddbb8b87f0bebfa9789df1a5b604b54e1d6c1de746a7ec7f1a5810",
+    textHash: "99ef0d95a0ae89fe591c455726d4d17ce12bfba4fb760d3de247fba1e6141f5a",
     facts: [
       {
         claim: "The ambulance number in Thailand is 1669.",
         source: "https://www.gov.uk/foreign-travel-advice/thailand/getting-help",
       },
     ],
-    date: "2026-12-25",
+    date: "2026-12-26",
   },
   {
     id: "rent-a-scooter",
@@ -107,7 +119,7 @@ export const factChecks: readonly FactCheck[] = [
   },
   {
     id: "call-the-police",
-    textHash: "a6d9c60ac04f2e20e28d3bef0ec78ae103833023aecf1d697366038e14b6ef1e",
+    textHash: "ef98bfbd61b3241cde8caa5c60eacfe185a180fc33647e1ea5708dc27114cba5",
     facts: [
       {
         claim: "The police answer on 191 and the tourist police on 1155.",
@@ -120,7 +132,7 @@ export const factChecks: readonly FactCheck[] = [
           "https://thailand.go.th/public/issue-focus-detail/explore-thailand-worry-free-with-the-new-tourist-police-app",
       },
     ],
-    date: "2026-12-25",
+    date: "2026-12-26",
   },
   {
     id: "have-a-helmet",

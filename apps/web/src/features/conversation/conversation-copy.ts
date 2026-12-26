@@ -1,5 +1,12 @@
 import { spokenTones } from "../../lib/spoken-tones.ts";
-import { conversationTopicTitle, politeWords, type Voice } from "@streetthai/content";
+import { politeWords, type Voice } from "@streetthai/content";
+import {
+  keysOf,
+  type Choices,
+  type EndPage,
+  type Place,
+  type StepKey,
+} from "./conversation-places.ts";
 import {
   hidesWords,
   isAsking,
@@ -7,17 +14,13 @@ import {
   isListening,
   keyOf,
   type ConversationRun,
-  type Place,
 } from "./conversation-run.ts";
 import {
   gapAt,
-  keysOf,
   spelled,
-  type Choices,
+  stopsAtGap,
   type ConversationStep,
-  type EndPage,
   type Speaker,
-  type StepKey,
 } from "./conversation-steps.ts";
 import { whyHighPoliteWord } from "../../lib/high-polite-word.ts";
 
@@ -67,7 +70,7 @@ export const endPageCopy: Readonly<Record<EndPage, EndPageCopy>> = {
   },
   done: {
     title: "You can introduce yourself in Thai.",
-    text: `Say hello to someone today. Your lines are in the Topic “${conversationTopicTitle}”.`,
+    text: "Say hello to someone today.",
     buttons: [
       { leads: "away", label: "Go to Home" },
       { leads: "to-talk", label: "Talk with Bee again" },
@@ -86,39 +89,19 @@ export function turnLabel(place: Place, speaker: Speaker): string {
   return `${knowsName(place) ? other.name : other.stranger} says`;
 }
 
-/** The button that leads back to the place where the conversation was left. */
-export function goOnLabel(place: Place, choices: Pick<Choices, "occupation">): string {
-  if (!("key" in place)) return "Go on to your lines";
-  const line = keysOf(place.part, choices).indexOf(place.key) + 1;
-  if (place.part === "talk") return line === 0 ? "Go on with Bee" : `Go on with Bee, line ${line}`;
-  return line === 0 ? "Go on" : `Go on from line ${line}`;
-}
-
-/**
- * The quiet button under it, which opens the first line, or the line where a practice was left. After these
- * lines it says how many come, because the talk has a line 1 too. "Again" says that the Learner knows them,
- * and "first" that the talk still comes after them.
- */
-export function startAgainLabel(
-  place: Place,
-  choices: Pick<Choices, "occupation">,
-  practice?: Place,
-): string {
-  const lines = keysOf("learn", choices);
-  if (practice !== undefined && "key" in practice) {
-    const line = lines.indexOf(practice.key) + 1;
-    return line === 0 ? "Go on practising" : `Go on practising, line ${line}`;
-  }
-  return place.part === "learn"
-    ? "Start again from line 1"
-    : `Practise all ${lines.length} lines again first`;
-}
-
 /** The English of a line, with the Learner's own word when it stands there. */
 export function meaningOfStep({ key, card }: ConversationStep, choices: Choices): string {
   if (key === "own-name") return choices.name === "" ? "My name’s …" : `My name’s ${choices.name}.`;
-  if (key === "own-country" && choices.country === "another") return "I’m from …";
+  if (stopsAtGap(key, choices))
+    return choices.ownCountry === "" ? "I’m from …" : `I’m from ${choices.ownCountry}.`;
   return asCopy(card.meaning);
+}
+
+/** The English while the line may sound. A recording with an example says that one. */
+export function saidMeaning(step: ConversationStep, choices: Choices, isPlaying: boolean): string {
+  return isPlaying && !stopsAtGap(step.key, choices)
+    ? asCopy(step.card.meaning)
+    : meaningOfStep(step, choices);
 }
 
 /** The title of the open line. */
@@ -132,15 +115,26 @@ export function labelBefore(run: ConversationRun, before: ConversationStep): str
   const isStranger = before.key === "hello" && run.place.part === "learn";
   const who = before.speaker === "you" ? "You" : isStranger ? other.stranger : other.name;
   const isPlaying = run.saying?.what === "before";
-  const meaning = isPlaying ? asCopy(before.card.meaning) : meaningOfStep(before, run.choices);
+  const meaning = saidMeaning(before, run.choices, isPlaying);
   return `${who}: ${meaning}`;
 }
 
 /** What the Learner puts into the gap, or what belongs there. */
-export function gapWord(key: StepKey, { name }: Pick<Choices, "name">): string {
-  if (key !== "own-name") return "your country";
-  return name === "" ? "your name" : name;
+export function gapWord(key: StepKey, choices: OwnWords): string {
+  return ownWord(key, choices) || gapHint(key);
 }
+
+/** The name or the country that the Learner wrote, and empty text before that. */
+export function ownWord(key: StepKey, { name, ownCountry }: OwnWords): string {
+  return key === "own-name" ? name : ownCountry;
+}
+
+/** What belongs into the gap. */
+export function gapHint(key: StepKey): string {
+  return key === "own-name" ? "your name" : "your country";
+}
+
+type OwnWords = Pick<Choices, "name" | "ownCountry">;
 
 /** The line as it is read out: its Sound Spelling, with the Learner's own word in the gap. */
 export function spokenLine({ isOpen, choices }: SpokenLook, { key, words }: ConversationStep) {
@@ -182,7 +176,12 @@ export function noteOf(
   const { key, words } = step;
   if (run.hasFailed) return { text: failedText };
   if (run.isWriting)
-    return { text: "Your name stays on this device. The recording does not say it." };
+    return {
+      text:
+        key === "own-name"
+          ? "Your name stays on this device. The recording does not say it."
+          : "If your country is not in our lists, we have no Thai name and no sound for it yet. The English name is fine. It stays on this device.",
+    };
   const isPlaying = run.saying?.what === "line";
   if (isFromMemory(run)) return talkNote(run, step, isPlaying);
   const isNow = run.isHeard && !isPlaying;
@@ -225,14 +224,13 @@ export function noteOf(
     case "ask-country":
       return voice === "male" ? { text: whyHighPoliteWord(voice, "question") } : undefined;
     case "own-country":
-      if (run.isOpen)
-        return {
-          now: "Now say it with your own country.",
-          text: "You can use its English name for now.",
-        };
-      return run.choices.country === "another"
-        ? { text: "This is an example. Listen first. Then say your own country." }
-        : listenFirst;
+      if (!stopsAtGap(key, run.choices)) return listenFirst;
+      return isNow
+        ? {
+            now: "Now say it with your own country.",
+            text: run.choices.ownCountry === "" ? "You can use its English name for now." : "",
+          }
+        : { ...saysOnly(words), text: "Listen first. The recording says only" };
     case "own-work":
       return listenFirst;
     case "nice":
@@ -304,13 +302,12 @@ function knowsName(place: Place): boolean {
 
 function talkNote(
   { isHeard, choices }: ConversationRun,
-  { key, speaker, card }: ConversationStep,
+  { key, speaker, words }: ConversationStep,
   isPlaying: boolean,
 ): Note | undefined {
   if (speaker === "neighbour") return undefined;
   if (isPlaying && key === "own-name") return { text: "Sam is an example." };
-  if (isPlaying && gapAt(key, choices) !== undefined)
-    return { text: `${countryName(card.meaning)} is an example.` };
+  if (isPlaying && gapAt(key, choices) !== undefined) return saysOnly(words);
   if (isHeard) return { text: "Say it once more, or go on." };
   if (key === "own-name")
     return { text: "Say your name, lips spread for", sound: newVowel.letter, after: "." };
@@ -323,6 +320,19 @@ const newVowel: LetterHelp = {
   letter: "ʉ",
   text: "This letter is a vowel. Say “oo” as in “food”, with your lips spread, not round.",
 };
+/** What a recording says that stops before the word of the Learner. */
+function saysOnly(words: ConversationStep["words"]): Note {
+  const said = words.slice(
+    0,
+    words.findIndex(({ isGap }) => isGap),
+  );
+  return {
+    text: "The recording says only",
+    sound: said.map(({ syllables }) => spelled(syllables)).join(" "),
+    after: ". You say the rest.",
+  };
+}
+
 /** The one who talks with the Learner, before and after they said their name. */
 const other = { stranger: "Your neighbour", name: "Bee" } as const;
 

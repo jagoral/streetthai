@@ -4,9 +4,8 @@ import { useEffect, useRef, useState, type Ref } from "react";
 import { useAccess } from "../../billing/access-store.ts";
 import { useAwaitsPaidAccess } from "../../billing/last-access.ts";
 import { addressOf, openPlace } from "../../features/conversation/conversation-address.ts";
-import { goOnLabel, startAgainLabel } from "../../features/conversation/conversation-copy.ts";
-import type { Place } from "../../features/conversation/conversation-run.ts";
-import { otherVoice } from "../../features/conversation/conversation-steps.ts";
+import { goOnLabel, startAgainLabel } from "../../features/conversation/conversation-labels.ts";
+import { otherVoice, type Place } from "../../features/conversation/conversation-places.ts";
 import { loadHomeContent } from "../../features/home/home-content.ts";
 import { HomeScreen } from "../../features/home/home-screen.tsx";
 import { HomeStage } from "../../features/home/home-stage.tsx";
@@ -182,7 +181,7 @@ function HomePage() {
   const access = useAccess(context.access);
   const { voice, choose } = useLearnerVoiceChoice(db);
   const [hasSkipped] = useState(() => conversationStore.left() === "skipped");
-  const [hasTalked] = useState(() => conversationStore.hasTalked());
+  const [hasSaidLines] = useState(() => conversationStore.hasSaidLines());
   useEffect(() => conversationStore.forgetLeft(), [conversationStore]);
   const oldPhrases = { content, places, metDays, audio, clock };
   const source = {
@@ -197,7 +196,7 @@ function HomePage() {
         <HomeScreen
           {...source}
           hasSkipped={hasSkipped}
-          hasTalked={hasTalked}
+          hasSaidLines={hasSaidLines}
           voice={voice}
           memory={stage}
           focusReturn={focusReturn}
@@ -209,7 +208,7 @@ function HomePage() {
         <HomeStage
           {...source}
           hasSkipped={hasSkipped}
-          hasTalked={hasTalked}
+          hasSaidLines={hasSaidLines}
           {...Route.useLoaderData().home}
           clock={clock}
           audio={audio}

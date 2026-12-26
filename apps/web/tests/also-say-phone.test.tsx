@@ -47,6 +47,23 @@ test.each(["Back to How much is this?", "Done"])(
   },
 );
 
+test.each([{ size: [512, 384] as const }, { size: [640, 360] as const }])(
+  "on a laptop at 200%, $size, the Thai is in sight and the row stands under it",
+  async ({ size }) => {
+    await page.viewport(size[0], size[1]);
+    await mountApp("/phrases/how-much", withPass);
+    await expect.element(open).toBeVisible();
+    const card = heading("How much is this?").element().closest("[data-heading]");
+    const thai = [...(card?.querySelectorAll('[data-slot="tone-syllable-text"]') ?? [])].map(boxOf);
+    const title = boxOf(heading("How much is this?").element());
+    expect(thai.length).toBeGreaterThan(3);
+    expect(thai[0]?.top).toBeLessThan(title.bottom + 40);
+    const lowest = Math.max(...thai.map(({ bottom }) => bottom));
+    expect(lowest).toBeLessThan(boxOf(find('[data-slot="screen-footer"]')).top);
+    expect(boxOf(open.element()).top).toBeGreaterThan(lowest);
+  },
+);
+
 test("from Saved, the way back leads to the simple phrase that is still inside Saved", async () => {
   const app = await mountApp("/phrases/how-much?list=saved", {
     ...withPass,

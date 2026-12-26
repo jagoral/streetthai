@@ -17,6 +17,7 @@ import {
 import { useStageKeys } from "../../stage/stage-keys.ts";
 import { useStageWindow } from "../../stage/stage-window.ts";
 import { StageWords } from "../../stage/stage-words.tsx";
+import { useSentenceFit } from "../../stage/use-sentence-fit.ts";
 import { StageClipError } from "../phrases/phrase-stage.tsx";
 import { useWordMeanings } from "../phrases/word-meanings.ts";
 import { bendLine } from "../price-drill/bend-line.ts";
@@ -96,6 +97,7 @@ export function AnswerQuestionStage({
   useSlowerEnd(slow, playback.status);
   const ride = useBallRide({ playback, line, motion });
   const meanings = useWordMeanings(line);
+  const fit = useSentenceFit(line);
   const area = useRef<HTMLElement>(null);
   const result = useRef<HTMLParagraphElement>(null);
   const answered = useRef<HTMLDivElement>(null);
@@ -218,6 +220,7 @@ export function AnswerQuestionStage({
               largest={byWindow(window, [64, 72, 84, 96])}
               largestInTwoRows={46}
               smallest={28}
+              fit={fit}
               meanings={meanings}
               ride={ride}
               centred

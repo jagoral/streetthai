@@ -61,7 +61,6 @@
     "ขนม": ["kà-nǒm"],
     "ขนมปัง": ["kà-nǒm-bpang"],
     "ขม": ["kǒm"],
-    "ขยับ": ["kà-yàp"],
     "ขวด": ["kùuat"],
     "ขวัญ": ["kwǎn"],
     "ขวา": ["kwǎa"],
@@ -150,6 +149,7 @@
     "จาน": ["jaan"],
     "จำ": ["jam"],
     "จิ้งจก": ["jîng-jòk"],
+    "จิ้ม": ["jîm"],
     "จีน": ["jiin"],
     "จืด": ["jʉ̀ʉt"],
     "จ่าย": ["jàai"],
@@ -206,6 +206,7 @@
     "ดี": ["dii"],
     "ดีกว่า": ["dii-gwàa"],
     "ดีใจ": ["dii-jai"],
+    "ดีไซเนอร์": [],
     "ดื่ม": ["dʉ̀ʉm"],
     "ดุ": ["dù"],
     "ดู": ["duu"],
@@ -355,6 +356,7 @@
     "น้อย": ["nɔ́ɔi"],
     "น้า": ["náa"],
     "น้ำ": ["náam", "náam-", "nám-"],
+    "น้ำจิ้ม": ["nám-jîm", "náam-jîm"],
     "น้ำตก": ["náam-dtòk", "nám-dtòk"],
     "น้ำตาล": ["nám-dtaan", "náam-dtaan"],
     "น้ำปลา": ["náam-bplaa"],
@@ -528,7 +530,6 @@
     "ยอด": ["yɔ̂ɔt"],
     "ยัง": ["yang"],
     "ยังไง": ["yang-ngai"],
-    "ยับ": ["yáp"],
     "ยา": ["yaa"],
     "ยาก": ["yâak"],
     "ยาน": ["yaan"],
@@ -819,8 +820,6 @@
     "เกาะ": ["gɔ̀"],
     "เกิด": ["gə̀ət"],
     "เกิน": ["gəən"],
-    "เกี่ยว": ["gìao"],
-    "เกี่ยวกับ": ["gìao-gàp"],
     "เกือบ": ["gʉ̀ʉap"],
     "เก่ง": ["gèng"],
     "เก่า": ["gào"],
@@ -851,6 +850,7 @@
     "เจ็บ": ["jèp"],
     "เจ้า": ["jâao", "jâo"],
     "เจ้าของ": ["jâo-kɔ̌ɔng", "jâao-kɔ̌ɔng"],
+    "เชฟ": ["chéep", "chéef"],
     "เชิญ": ["chəən"],
     "เชียง": ["chiiang"],
     "เชียงใหม่": ["chiiang-mài"],
@@ -1095,6 +1095,7 @@
     "ไข่เจียว": ["kài-jiao"],
     "ไข้": ["kâi"],
     "ไง": ["ngai"],
+    "ไซ": ["sai"],
     "ได้": ["dâai"],
     "ไทย": ["tai", "tai-yá-"],
     "ไป": ["bpai"],
@@ -2694,11 +2695,6 @@
       "within": 9069,
       "commonerOrder": null
     },
-    "ดีแล้วไปไหน": {
-      "whole": 0,
-      "within": 0,
-      "commonerOrder": null
-    },
     "ดีใจ": {
       "whole": 16,
       "within": 11689,
@@ -3194,6 +3190,11 @@
       "within": 692,
       "commonerOrder": null
     },
+    "ทำธุรกิจส่วนตัว": {
+      "whole": 0,
+      "within": 10,
+      "commonerOrder": null
+    },
     "ทำอะไร": {
       "whole": 457,
       "within": 81779,
@@ -3607,11 +3608,6 @@
     "บนรถ": {
       "whole": 2,
       "within": 1122,
-      "commonerOrder": null
-    },
-    "บริษัททำเกี่ยวกับอะไร": {
-      "whole": 0,
-      "within": 0,
       "commonerOrder": null
     },
     "บริษัทอยู่แถวไหน": {
@@ -5614,11 +5610,6 @@
       "within": 0,
       "commonerOrder": null
     },
-    "สอนอะไร": {
-      "whole": 8,
-      "within": 254,
-      "commonerOrder": null
-    },
     "สอนให้ได้นะ": {
       "whole": 0,
       "within": 1,
@@ -6437,11 +6428,6 @@
     "อยู่ไหน": {
       "whole": 180,
       "within": 15492,
-      "commonerOrder": null
-    },
-    "อย่าขยับนะ": {
-      "whole": 106,
-      "within": 225,
       "commonerOrder": null
     },
     "อย่ามายุ่ง": {
@@ -7464,14 +7450,34 @@
       "within": 1786,
       "commonerOrder": null
     },
+    "เป็นดีไซเนอร์": {
+      "whole": 0,
+      "within": 129,
+      "commonerOrder": null
+    },
     "เป็นนิดหน่อย": {
       "whole": 0,
       "within": 18,
       "commonerOrder": null
     },
+    "เป็นพยาบาล": {
+      "whole": 3,
+      "within": 310,
+      "commonerOrder": null
+    },
     "เป็นมากี่วันแล้ว": {
       "whole": 0,
       "within": 1,
+      "commonerOrder": null
+    },
+    "เป็นวิศวกร": {
+      "whole": 0,
+      "within": 115,
+      "commonerOrder": null
+    },
+    "เป็นหมอ": {
+      "whole": 8,
+      "within": 2512,
       "commonerOrder": null
     },
     "เป็นอะไร": {
@@ -7484,9 +7490,19 @@
       "within": 386,
       "commonerOrder": null
     },
+    "เป็นเชฟ": {
+      "whole": 0,
+      "within": 315,
+      "commonerOrder": null
+    },
     "เป็นแบบนี้มียาไหม": {
       "whole": 0,
       "within": 0,
+      "commonerOrder": null
+    },
+    "เป็นโปรแกรมเมอร์": {
+      "whole": 0,
+      "within": 15,
       "commonerOrder": null
     },
     "เป็นไงบ้าง": {
@@ -8189,11 +8205,6 @@
       "within": 7,
       "commonerOrder": null
     },
-    "แต่ดูเหนื่อยนะ": {
-      "whole": 0,
-      "within": 0,
-      "commonerOrder": null
-    },
     "แถวนี้มีร้านมังสวิรัตินะ": {
       "whole": 0,
       "within": 0,
@@ -8320,6 +8331,11 @@
       "commonerOrder": "แยก ได้ จ่าย"
     },
     "แยกจ่ายได้ไหม": {
+      "whole": 0,
+      "within": 0,
+      "commonerOrder": null
+    },
+    "แยกน้ำจิ้ม": {
       "whole": 0,
       "within": 0,
       "commonerOrder": null
@@ -8869,6 +8885,11 @@
       "within": 0,
       "commonerOrder": null
     },
+    "ได้เดี๋ยวโทรให้": {
+      "whole": 0,
+      "within": 0,
+      "commonerOrder": null
+    },
     "ได้เลย": {
       "whole": 2175,
       "within": 20046,
@@ -9122,11 +9143,6 @@
     "ไปไหนต่อ": {
       "whole": 8,
       "within": 194,
-      "commonerOrder": null
-    },
-    "ไปไหนมาบ้างแล้ว": {
-      "whole": 0,
-      "within": 0,
       "commonerOrder": null
     },
     "ไฟ": {

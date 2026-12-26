@@ -2,8 +2,13 @@ import { createContentCatalog, type PhraseAccess, type VendorLine } from "@stree
 import { committedLibrary } from "@streetthai/content/committed";
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { basename, join } from "node:path";
+import { Script } from "node:vm";
 import { gzipSync } from "node:zlib";
 import { expect, test } from "vitest";
+import { legalTitles } from "../src/legal/legal-document.ts";
+import { privacyPolicy } from "../src/legal/privacy.ts";
+import { refundPolicy } from "../src/legal/refund.ts";
+import { termsOfService } from "../src/legal/terms.ts";
 
 const publicDir = join(import.meta.dirname, "../.output/public");
 const pictureDir = join(import.meta.dirname, "../src/features/topics/pictures");
@@ -58,6 +63,9 @@ const largestPage: Readonly<Record<PhraseAccess, number>> = {
   pass: 34_500,
 };
 
+/** With less room than this, in bytes, the next small change can be too much. */
+const littleRoom = 500;
+
 /** The largest page of a Topic, in bytes. A free one has room for 40 phrases. */
 const largestTopicPage: Readonly<Record<PhraseAccess, number>> = {
   free: 205_000,
@@ -86,6 +94,9 @@ const codeCeilingHelp =
 /** The address of a script that a page starts, or asks for ahead of time. */
 const scriptInPage = /<(?:script|link)\b[^>]*?\b(?:src|href)="\/(assets\/[^"]+\.js)"/g;
 
+/** An error text that only `zod` brings, and `zod/mini` does not. */
+const textOfLargeZod = "Invalid input: expected";
+
 /** An id in an address, or in the data that the page hands to the app. */
 const idInPage = /(?:phrases\/|phrase=|\bid:")([a-z0-9-]+)/g;
 
@@ -93,7 +104,7 @@ const idInPage = /(?:phrases\/|phrase=|\bid:")([a-z0-9-]+)/g;
 const phraseInTopicPage = /<li data-slot="phrase-row".*?<\/li>|<li><a data-practice="".*?<\/li>/gs;
 
 /** The cards that the page hands to the app. */
-const cardsInTopicPage = /cards:\$R\[.*?(?=<\/script>)/gs;
+const cardsInTopicPage = /cards:(?:\$R\[\d+\]=)?\[.*?(?=<\/script>)/gs;
 
 const { phrases, topics, wordSets, hasSoundIntro, fullerVersion, getPhrase } = createContentCatalog(
   "internal",
@@ -206,6 +217,23 @@ test("no phrase page is larger than its ceiling, however many phrases there are"
   expect(tooLarge).toEqual([]);
 });
 
+test("the data of the router in every phrase page and every stored page runs, and names no code file again", () => {
+  const stored = precachedUrls().filter((url) => !/\.\w+$/.test(url));
+  const names = [...new Set([...stored, ...pages.map(({ route }) => route)])];
+  expect(names.length).toBeGreaterThan(phrases.length + topics.length);
+  const problems = names.flatMap((name) => {
+    const html = builtFile(name).toString("utf8");
+    const parts = [...html.matchAll(/<script data-tsr-stream-part="">(.*?)<\/script>/gs)];
+    const data = parts.map(([, part]) => part).join(";");
+    return [
+      ...(data.includes("preloads:[]") ? [] : [`${name}: no empty list of code files`]),
+      ...(/preloads:[^,}]*\/assets\//.test(data) ? [`${name}: names its code files twice`] : []),
+      ...(isCode(data) ? [] : [`${name}: the data does not run`]),
+    ];
+  });
+  expect(problems).toEqual([]);
+});
+
 test("no page asks for more code than its ceiling before it can be used", () => {
   const tooLarge = Object.entries(mostCodeBeforeUse).flatMap(([route, most]) => {
     const html = builtFile(route).toString("utf8");
@@ -216,6 +244,22 @@ test("no page asks for more code than its ceiling before it can be used", () => 
     return bytes <= most ? [] : [`${route}: ${bytes} bytes of ${most}. ${codeCeilingHelp}`];
   });
   expect(tooLarge).toEqual([]);
+});
+
+test("Home loads the small edition of Zod, because the other one is 17 kB larger", () => {
+  const html = builtFile("/").toString("utf8");
+  const scripts = new Set([...html.matchAll(scriptInPage)].flatMap(([, url]) => url ?? []));
+  const large = [...scripts].filter((url) => builtFile(url).includes(textOfLargeZod));
+  expect(large).toEqual([]);
+});
+
+test("Home has the titles of the legal pages, and not their texts, before it can be used", () => {
+  const html = builtFile("/").toString("utf8");
+  const scripts = new Set([...html.matchAll(scriptInPage)].flatMap(([, url]) => url ?? []));
+  const code = [...scripts].map((url) => builtFile(url).toString("utf8")).join("");
+  const texts = [privacyPolicy, termsOfService, refundPolicy].map(({ sections }) => sections[0]);
+  expect(code).toContain(legalTitles.privacy);
+  expect(texts.filter((text) => text === undefined || code.includes(text.title))).toEqual([]);
 });
 
 test("each plate of the first kind of dish has its drawing in the page of Food", () => {
@@ -290,6 +334,33 @@ test("the app a Learner installs stays under its ceiling", () => {
   expect(size.compressed).toBeLessThanOrEqual(allowed(ceiling.compressed));
 });
 
+test("no page has a script in its head, where it would hold back the code files until the styles are there", () => {
+  const names = precachedUrls().filter((url) => !/\.\w+$/.test(url));
+  expect(names.length).toBeGreaterThan(topics.length);
+  const heads = names.map((name) => {
+    const [head = ""] = builtFile(name).toString("utf8").split("<body");
+    return { name, scripts: head.match(/<script/g)?.length ?? 0 };
+  });
+  expect(heads.filter(({ scripts }) => scripts > 0)).toEqual([]);
+});
+
+test("Home loads no window for signing in, and none of the code of dialogs, before it can be used", () => {
+  const html = builtFile("/").toString("utf8");
+  const scripts = new Set([...html.matchAll(scriptInPage)].flatMap(([, url]) => url ?? []));
+  const code = [...scripts].map((url) => builtFile(url).toString("utf8")).join("");
+  expect(["Check your inbox", "data-base-ui-inert"].filter((text) => code.includes(text))).toEqual(
+    [],
+  );
+});
+
+function isCode(text: string): boolean {
+  try {
+    return new Script(text) instanceof Script;
+  } catch {
+    return false;
+  }
+}
+
 /** The drawing with this id in a picture file or a page. */
 function drawingOf(text: string, id: string): string | undefined {
   return text.match(new RegExp(`<symbol id="${id}"([^>]*>.*?)</symbol>`, "s"))?.[1];
@@ -302,14 +373,20 @@ interface PageSize {
 
 /**
  * Shows the room under the ceiling as a note on the CI run, which `gh run view` prints too. Two PRs that
- * both fit alone can be too large together, so compare it with the note of the last run on main.
+ * both fit alone can be too large together, so compare it with the note of the last run on main. With little
+ * room it is a warning.
  */
 function noteLargest(title: string, sizes: readonly PageSize[], limit: number): void {
   const [largest] = sizes.toSorted((one, other) => other.bytes - one.bytes);
   if (largest === undefined) return;
   const { route, bytes } = largest;
+  const room = limit - bytes;
+  const [level, advice] =
+    room < littleRoom
+      ? ["warning", " Merge the PRs that touch it one after the other, each on the newest main."]
+      : ["notice", ""];
   console.log(
-    `::notice title=${title}::${route} has ${bytes} bytes of ${limit}, room for ${limit - bytes} more.`,
+    `::${level} title=${title}::${route} has ${bytes} bytes of ${limit}, room for ${room} more.${advice}`,
   );
 }
 

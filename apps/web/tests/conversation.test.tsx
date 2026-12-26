@@ -7,6 +7,7 @@ import { act, glide, key, press } from "./build-up-harness.tsx";
 import { ball, largeWords, openConversation, title, voice } from "./conversation-harness.tsx";
 import { oneCountry } from "./conversation-library.ts";
 import { FakeRideMotion } from "./fake-ride-motion.ts";
+import { hyphensIn } from "./hyphens.ts";
 
 useRidePage([390, 844]);
 
@@ -61,14 +62,43 @@ test("the whole way through: ten lines, the Learner's own lines, and Talk with B
     await glide(opened.motion, 800);
   }
   expect(title()).toBe("You can introduce yourself in Thai.");
+  expect(
+    document.querySelector("main")?.textContent,
+    "the lines stand in two Topics",
+  ).not.toContain("Topic");
   await pressText("Go to Home");
   expect(opened.log).toEqual(["home"]);
   expect(opened.kept.at(-1)).toEqual({
     name: "",
     country: "from-poland",
+    ownCountry: "",
     occupation: "studying",
   });
 });
+
+test.each([360, 390, 1280])(
+  "at %i px the hyphens of the large line stand between their syllables",
+  async (width) => {
+    await page.viewport(width, 800);
+    await openConversation({ part: "learn", key: "hello" }, { isWide: width > 1000 });
+    const word = document.querySelector('main section [data-glide$="-letters"]');
+    expect(hyphensIn(word)).toEqual(["in the middle", "in the middle"]);
+  },
+);
+
+test.each([360, 390])(
+  "at %i px the help for a new letter ends at the right edge, as the Learner's line does",
+  async (width) => {
+    await page.viewport(width, 844);
+    await openConversation({ part: "learn", key: "own-name" });
+    const help = document.querySelector('[data-slot="letter-help"]');
+    const note = document.querySelector("#conversation-note");
+    if (help === null || note === null) throw new Error("the page has no help or no note");
+    expect(getComputedStyle(help).textAlign).toBe("right");
+    const letter = help.firstElementChild?.getBoundingClientRect().right;
+    expect(letter, "the letter itself").toBeCloseTo(note.getBoundingClientRect().right, 0);
+  },
+);
 
 describe("the ball and the voice", () => {
   test("Bee speaks once the ball has landed, and the clip was started in the tap", async () => {
@@ -348,10 +378,7 @@ describe("the name", () => {
     expect(audio.started).toHaveLength(1);
     expect(rowText(1)).toBe("My name’s Sam.chʉ̂ʉsɛɛmkráp");
     await act(() => document.querySelectorAll<HTMLElement>("ol button")[3]?.click());
-    expect([rowText(1), rowText(3)]).toEqual([
-      "My name’s Jo.chʉ̂ʉJokráp",
-      "I’m from the UK.maajàakanggrìtkráp",
-    ]);
+    expect([rowText(1), rowText(3)]).toEqual(["My name’s Jo.chʉ̂ʉJokráp", "I’m from …maajàakkráp"]);
     await glide(motion, 350);
     await act(() => audio.fail(new ClipPlaybackError("")));
     expect(voice()).toBe("This recording did not load. You can read the line and go on.");
@@ -453,10 +480,10 @@ describe("the questions", () => {
     expect(document.querySelector('section[aria-label="Player"]')).toBeNull();
     await glide(motion, 800);
     await pressText("Another country");
-    expect(title()).toBe("I’m from the UK.");
-    expect(document.activeElement?.ariaLabel).toBe("Play");
+    expect(document.activeElement?.tagName).toBe("INPUT");
+    await pressText("Cancel");
+    expect(document.activeElement?.textContent).toBe("Write your country");
     await glide(motion, 450);
-    await press("Next, without playing");
     expect([title(), largeWords()]).toEqual(["I’m from …", ["maa", "jàak", "", "kráp"]]);
   });
 

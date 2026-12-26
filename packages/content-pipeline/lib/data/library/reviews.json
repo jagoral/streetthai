@@ -551,6 +551,25 @@
       "problems": [],
       "better": null,
       "date": "2026-12-26"
+    },
+    {
+      "textHash": "9631d89d4845a0048936a7384233fd3ab2f41ecf46daad358bc60e35b75ede24",
+      "backTranslation": {
+        "line": "Please call a repairman for me. (polite, male speaker)",
+        "replies": ["Which room are you in?", "The repairman will come in and look at it tomorrow."]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-26"
     }
   ],
   "and-you": [
@@ -1641,6 +1660,25 @@
       "problems": [],
       "better": null,
       "date": "2026-12-26"
+    },
+    {
+      "textHash": "02c367ce9f32e47e06ec53c5fab9fec4650ffebcf54efc73403393bf37431888",
+      "backTranslation": {
+        "line": "The bill, please. (polite, male speaker)",
+        "replies": ["Just a moment, please.", "Will you pay in cash or by scanning?"]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-26"
     }
   ],
   "bit-expensive": [
@@ -2534,6 +2572,25 @@
       "problems": [],
       "better": null,
       "date": "2026-12-26"
+    },
+    {
+      "textHash": "e3d86abe22423694f0877e35718331f0665f6c6bc40e10e41dbb56df0ebd44e3",
+      "backTranslation": {
+        "line": "Please call a taxi for me. (polite, male speaker)",
+        "replies": ["Where are you going?", "It will be here in five minutes."]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-26"
     }
   ],
   "call-an-ambulance": [
@@ -2555,6 +2612,77 @@
       "problems": [],
       "better": null,
       "date": "2026-12-24"
+    },
+    {
+      "textHash": "0d38a923eb35c574c5b124990bd5216591c37961ed707dcb2415b9f4cee2322a",
+      "backTranslation": {
+        "line": "Please call an ambulance! (an urgent request for help; polite, male speaker)",
+        "replies": [
+          "The ambulance is on its way. (literally \"the vehicle is coming now\")",
+          "Don't move, okay?"
+        ]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 1,
+        "consistency": 1
+      },
+      "problems": [
+        "The Word Meanings give \"please\" twice, for the first word and for the last, so a beginner cannot tell what either word does, and the tip does not explain it. On the other cards the first word is \"could you\"; use that here too and keep \"please\" for the last word.",
+        "Reply 2, \"Don't move\", does not answer the request to call an ambulance, and it assumes that the person asking is the one who is hurt. It is also advice on what to do after an injury, which needs a check against an official source. A passer-by would say that they are calling now, or ask what happened."
+      ],
+      "better": null,
+      "date": "2026-12-26"
+    },
+    {
+      "textHash": "6f6666656e398dcf24b0407ac262fadac9080cf8244c275e26b75a19aa94d7f0",
+      "backTranslation": {
+        "line": "Please call an ambulance! (an urgent request for help; polite, male speaker)",
+        "replies": [
+          "Okay, I'll phone them for you now.",
+          "The ambulance is on its way. (literally \"the vehicle is coming now\")"
+        ]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 1
+      },
+      "problems": [
+        "The Word Meanings still give \"please\" twice, for the first word and for the last, so a beginner cannot tell what either word does, and the tip does not explain it. On other cards the first word is \"could you\"; use that here too and keep \"please\" for the last word."
+      ],
+      "better": null,
+      "date": "2026-12-26"
+    },
+    {
+      "textHash": "99ef0d95a0ae89fe591c455726d4d17ce12bfba4fb760d3de247fba1e6141f5a",
+      "backTranslation": {
+        "line": "Please call an ambulance! (an urgent request for help; polite, male speaker)",
+        "replies": [
+          "Okay, I'll phone them for you now.",
+          "The ambulance is on its way. (literally \"the vehicle is coming now\")"
+        ]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-26"
     }
   ],
   "call-the-police": [
@@ -2595,6 +2723,27 @@
       "problems": [],
       "better": null,
       "date": "2026-12-24"
+    },
+    {
+      "textHash": "ef98bfbd61b3241cde8caa5c60eacfe185a180fc33647e1ea5708dc27114cba5",
+      "backTranslation": {
+        "line": "Please call the police! (an urgent request for help; polite, male speaker)",
+        "replies": ["What happened?", "I'm calling them now."]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 1
+      },
+      "problems": [
+        "The Word Meanings give \"please\" twice, for the first word and for the last, so a beginner cannot tell what either word does, and the tip does not explain it. On the other cards the first word is \"could you\"; use that here too and keep \"please\" for the last word."
+      ],
+      "better": null,
+      "date": "2026-12-26"
     }
   ],
   "came-alone": [
@@ -3860,6 +4009,25 @@
       "problems": [],
       "better": null,
       "date": "2026-12-26"
+    },
+    {
+      "textHash": "08a495ac2dfff21b24225275086d1d8820c16435fb016f95a3ecaa4e6d99ba1d",
+      "backTranslation": {
+        "line": "Please make up my room. (asks for the room to be cleaned; polite, male speaker)",
+        "replies": ["Is now okay?", "Sure, I'll do it for you at midday."]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-26"
     }
   ],
   "come-again-on-thursday": [
@@ -4474,6 +4642,27 @@
       ],
       "better": "ขอโทษครับ อันนี้ไม่ได้สั่งครับ",
       "date": "2026-12-25"
+    },
+    {
+      "textHash": "2339bfe333b44676582f22a12c04036547c9c9636d9e40073fb3748a00b338a6",
+      "backTranslation": {
+        "line": "Excuse me, I didn't order this. (polite, male speaker)",
+        "replies": ["Oh, sorry! What did you order?", "It's for the next table."]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 1
+      },
+      "problems": [
+        "The tip and the line do not quite agree. The tip says that a stranger should also hear the polite word after the opening \"excuse me\", but the staff at a stall are usually strangers, and the line on the card leaves it out there. The line is still polite, because the polite word stands at the end. Either add it to the line, or say in the tip that one polite word at the end is enough and a second one is extra polite."
+      ],
+      "better": "ขอโทษนะครับ อันนี้ไม่ได้สั่งครับ",
+      "date": "2026-12-26"
     }
   ],
   "difficult-but-fun": [
@@ -5212,6 +5401,63 @@
       ],
       "better": null,
       "date": "2026-12-25"
+    },
+    {
+      "textHash": "d6f0ad6ff77cf820e898dd9563da7abc764e85a8e8c86a879954d9a1c679e788",
+      "backTranslation": {
+        "line": "I've eaten already. (any meal; polite, male speaker)",
+        "replies": ["What did you eat?", "That's good."]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-26"
+    },
+    {
+      "textHash": "8b30420ba2ff5e2882e1e7f567a18a4c88d489766f8d7a361c9f748171e3763d",
+      "backTranslation": {
+        "line": "I have eaten already. (any meal; polite, male speaker)",
+        "replies": ["What did you eat?", "That is good."]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-26"
+    },
+    {
+      "textHash": "c99b8347705be359a1e569491c182da5e34d5705d812b4948ed1d5e7cfd13302",
+      "backTranslation": {
+        "line": "I have eaten already. (any meal; polite, male speaker)",
+        "replies": ["What did you eat?", "That is good."]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-26"
     }
   ],
   "eaten-yet": [
@@ -6607,6 +6853,25 @@
       "problems": [],
       "better": null,
       "date": "2026-12-25"
+    },
+    {
+      "textHash": "17f5d9be651d83ee6ca0bc2ec2d84969f01c1c08e69447546801bdc140290437",
+      "backTranslation": {
+        "line": "Get home safely, okay? (a kind goodbye to somebody who is going home; polite, male speaker)",
+        "replies": ["Thank you, you too.", "See you later."]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-26"
     }
   ],
   "get-past": [
@@ -7797,6 +8062,25 @@
       "problems": [],
       "better": null,
       "date": "2026-12-25"
+    },
+    {
+      "textHash": "099e3e046d2c79fdfef5a98ddaa1dfa2af560760fbfbf1d22a6b9e96493ba00e",
+      "backTranslation": {
+        "line": "I'll take this one. (choosing or ordering something; polite, male speaker)",
+        "replies": ["This one, right? (checks the choice)", "Twenty baht."]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-26"
     }
   ],
   "have-to-go-now": [
@@ -8574,6 +8858,25 @@
       "problems": [],
       "better": null,
       "date": "2026-12-25"
+    },
+    {
+      "textHash": "5c8ad09d6331f6f9fef2b4c218f111c3bca8732e9ee2bb995af95aa0e00a3bb6",
+      "backTranslation": {
+        "line": "How much is this one? (polite, male speaker)",
+        "replies": ["Twenty baht.", "Which one?"]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-26"
     }
   ],
   "how-much-a-class": [
@@ -9000,6 +9303,111 @@
       "date": "2026-12-25"
     }
   ],
+  "im-a-chef": [
+    {
+      "textHash": "31bf058bcc3322fdb8e1a8924092f231c2d57a9ba6a5670acd770f644b930ffb",
+      "backTranslation": {
+        "line": "I'm a chef. (polite, male speaker)",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-26"
+    }
+  ],
+  "im-a-designer": [
+    {
+      "textHash": "cd7651041e62d4fd05c41ac93ff81309e312387abf59d405c7fc5be46c0baf0d",
+      "backTranslation": {
+        "line": "I'm a designer. (polite, male speaker)",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-26"
+    }
+  ],
+  "im-a-doctor": [
+    {
+      "textHash": "37bbd6d67da6e5e34091fd904cccd5d47f8f3719df15c359fc31b5904f2146e0",
+      "backTranslation": {
+        "line": "I'm a doctor. (a medical doctor; the everyday word; polite, male speaker)",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-26"
+    }
+  ],
+  "im-a-nurse": [
+    {
+      "textHash": "699df5a69b6f7e0f54982e4781744769a6741cb2404f1c00644d02c26b220416",
+      "backTranslation": {
+        "line": "I'm a nurse. (polite, male speaker)",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-26"
+    }
+  ],
+  "im-a-programmer": [
+    {
+      "textHash": "1ee0c2eae61042dc8673c7555940caa503b2533da93bbe7cc21cfce4a299995d",
+      "backTranslation": {
+        "line": "I'm a programmer. (polite, male speaker)",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-26"
+    }
+  ],
   "im-a-teacher": [
     {
       "textHash": "f7a309ab15d162aeac74af4167f636793976506fb1f431ea899583903579dbe7",
@@ -9019,6 +9427,46 @@
       "problems": [],
       "better": null,
       "date": "2026-12-25"
+    },
+    {
+      "textHash": "b79893100373deeec45ef33e164e850bd3c124adad9dc874b57f6367aaf1bbfb",
+      "backTranslation": {
+        "line": "I'm a teacher. (polite, male speaker)",
+        "replies": ["Do you teach in Thailand? (with mild interest or surprise)", "How nice!"]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-26"
+    }
+  ],
+  "im-an-engineer": [
+    {
+      "textHash": "16df00f0b613d1d6daa66f5d82054edb2fdda1412da40e0a20191676c97342a5",
+      "backTranslation": {
+        "line": "I'm an engineer. (polite, male speaker)",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-26"
     }
   ],
   "im-bored": [
@@ -9120,6 +9568,25 @@
       "problems": [],
       "better": null,
       "date": "2026-12-25"
+    },
+    {
+      "textHash": "605587ef6c82127efba740732489ca9002d3ebb5ad84811b40d597f86e5a028d",
+      "backTranslation": {
+        "line": "I'm fine. / I'm well. (polite, male speaker)",
+        "replies": ["That's good.", "Have you eaten yet? (a friendly everyday greeting)"]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-26"
     }
   ],
   "im-happy": [
@@ -12646,6 +13113,27 @@
       "date": "2026-12-25"
     }
   ],
+  "my-own-business": [
+    {
+      "textHash": "625ff0f1e3c1d46060f786285b5163c702fa1b253d9276520e3655642ec0d9d8",
+      "backTranslation": {
+        "line": "I run my own business. (polite, male speaker)",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-26"
+    }
+  ],
   "my-treat": [
     {
       "textHash": "9679709d30c1c8244a639fccec5b7ff3a3d44f432b27fd700160f0f69e8bb8c4",
@@ -13215,6 +13703,50 @@
       "problems": [],
       "better": null,
       "date": "2026-12-25"
+    },
+    {
+      "textHash": "1c92350e82ea121cef18962bae52342665f512f4184e709996591dd991cdd6d3",
+      "backTranslation": {
+        "line": "It's okay, thank you. / No, thank you. (turns down an offer; polite, male speaker)",
+        "replies": [
+          "Okay.",
+          "You're welcome to look around first. (as a seller says; no need to buy)"
+        ]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-26"
+    },
+    {
+      "textHash": "665b65592ca93287cb61f38cfdf9f2c7d4c95be851dc01afa45f566c6aa7d324",
+      "backTranslation": {
+        "line": "It is okay, thank you. / No, thank you. (turns down an offer; polite, male speaker)",
+        "replies": [
+          "Okay.",
+          "You are welcome to look around first. (as a seller says; no need to buy)"
+        ]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-26"
     }
   ],
   "no-worries": [
@@ -13322,6 +13854,28 @@
       "problems": [],
       "better": null,
       "date": "2026-12-25"
+    },
+    {
+      "textHash": "b7f5694a7e31c15299a32708cb07e73d2b9ba64f39a0783e09a33f78bcd8b99d",
+      "backTranslation": {
+        "line": "If it rains, I'm not going, okay? (who is not going is left out, so it could also be \"we\"; polite, male speaker)",
+        "replies": [
+          "Okay, let's go another day.",
+          "Just take an umbrella, then! (a friendly, slightly teasing push)"
+        ]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-26"
     }
   ],
   "not-married-yet": [
@@ -13937,6 +14491,28 @@
       "problems": [],
       "better": null,
       "date": "2026-12-25"
+    },
+    {
+      "textHash": "59e00d458ad672b3f26771fba30fa12fb81cc40befb014a63643f4bcb982a573",
+      "backTranslation": {
+        "line": "I'm here on a trip. / I'm here on holiday. (polite, male speaker)",
+        "replies": [
+          "Where are you from? (can also mean \"Where have you just come from?\")",
+          "Do you like Thailand?"
+        ]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-26"
     }
   ],
   "on-my-way": [
@@ -14750,6 +15326,48 @@
       "problems": [],
       "better": null,
       "date": "2026-12-24"
+    },
+    {
+      "textHash": "8080d664ba44a05cd74fe90937f0c13f9c89c9c67da926bc20222e2a7e240212",
+      "backTranslation": {
+        "line": "I'll pay in cash. (polite, male speaker)",
+        "replies": ["Sure.", "Do you have any small change?"]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 1,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [
+        "The learner has just been asked how they want to pay, and there the single word for cash with the polite word is the common answer. The tip says so itself. The verb is needed only when nobody has asked yet, so change the situation to that, or shorten the line."
+      ],
+      "better": "เงินสดครับ",
+      "date": "2026-12-26"
+    },
+    {
+      "textHash": "187468f230ace063939554a51ad9c1ae5a36e9d954a84159c600956fce8c7b5d",
+      "backTranslation": {
+        "line": "I will pay in cash. (polite, male speaker)",
+        "replies": ["Sure.", "Do you have any small change?"]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 1,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [
+        "The learner has just been asked how they want to pay, and there the single word for cash with the polite word is the common answer, as the tip itself says. The longer line is correct and polite. Change the situation to before anybody asks, or shorten the line."
+      ],
+      "better": "เงินสดครับ",
+      "date": "2026-12-26"
     }
   ],
   "pay-together": [
@@ -15500,6 +16118,28 @@
       "problems": [],
       "better": null,
       "date": "2026-12-25"
+    },
+    {
+      "textHash": "8f9683f7c3394b6d60950322579fea9d79ec688df0d3edecce44499f7b606a19",
+      "backTranslation": {
+        "line": "I've transferred the money. (money is left out; polite, male speaker)",
+        "replies": [
+          "The money has come in. Thank you.",
+          "Please send me the slip too. (the picture that proves the transfer)"
+        ]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-26"
     }
   ],
   "retired": [
@@ -15758,6 +16398,27 @@
       "problems": [],
       "better": null,
       "date": "2026-12-24"
+    }
+  ],
+  "sauce-on-the-side": [
+    {
+      "textHash": "cf1ca6593ba397c019587575b838c143fac32f2f64be4b5443ce9d8b458c5921",
+      "backTranslation": {
+        "line": "Dipping sauce on the side, please. (literally \"separate the dipping sauce\"; an order for food; polite, male speaker)",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-26"
     }
   ],
   "say-that-again": [
@@ -16545,6 +17206,25 @@
     },
     {
       "textHash": "e29533e90c8f0a9b29b5b712ef79d9dd1ca3cde5c5a8101e6a160c892fb9f660",
+      "backTranslation": {
+        "line": "Please set it up for me. (the settings of a phone or a device; polite, male speaker)",
+        "replies": ["Sure, just a moment.", "All done."]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-26"
+    },
+    {
+      "textHash": "727ee73965f94bb54361b12c0ccb20686fba05efb226d4c3a96fa9418cd4f6ac",
       "backTranslation": {
         "line": "Please set it up for me. (the settings of a phone or a device; polite, male speaker)",
         "replies": ["Sure, just a moment.", "All done."]
@@ -17937,6 +18617,25 @@
       ],
       "better": null,
       "date": "2026-12-25"
+    },
+    {
+      "textHash": "5c5e7760b4d69432c2c39ddfc9bdb110972ef1e6c4bf136b87bd9cbbc994dfc0",
+      "backTranslation": {
+        "line": "Sorry, what was that? (asks somebody to repeat what they just said; polite, male speaker)",
+        "replies": ["A hundred baht.", "What's your name?"]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-26"
     }
   ],
   "speak-a-little-thai": [
@@ -18220,6 +18919,27 @@
       },
       "problems": [
         "A shorter respectful line is common: the same request without the opening word for help. The softening word near the end and the polite particle already make it a polite request."
+      ],
+      "better": "พูดช้าๆ หน่อยครับ",
+      "date": "2026-12-26"
+    },
+    {
+      "textHash": "84670c8d8e97cfa938a1f7d26f43ca562940b09238f1e8bb5d73fd7541ebb4ae",
+      "backTranslation": {
+        "line": "Please speak a bit more slowly. (polite, male speaker)",
+        "replies": ["Sorry.", "I'll speak more slowly, okay?"]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 1,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [
+        "A shorter respectful line is common: the same request without the opening word. The softening word near the end and the polite particle already make it a polite request."
       ],
       "better": "พูดช้าๆ หน่อยครับ",
       "date": "2026-12-26"
@@ -18821,6 +19541,28 @@
       "problems": [],
       "better": null,
       "date": "2026-12-25"
+    },
+    {
+      "textHash": "a310a496439fb2642bc232c303c235dcdb4153989cfa6b2033732de58aaa7b99",
+      "backTranslation": {
+        "line": "Have a safe trip, okay? (a kind wish to somebody who is travelling; polite, male speaker)",
+        "replies": [
+          "See you when I'm back, okay? (who comes back is left out, so it could also be \"when you're back\")",
+          "Thank you. You take care of yourself too, okay?"
+        ]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-26"
     }
   ],
   "take-my-seat": [
@@ -21046,6 +21788,25 @@
       "problems": [],
       "better": null,
       "date": "2026-12-25"
+    },
+    {
+      "textHash": "0c088b1dd46694824a9b54881f124f356bd7305eb90cbb8c7f76806b781df1ed",
+      "backTranslation": {
+        "line": "May I try on this shirt? (a shirt or another top; polite, male speaker)",
+        "replies": ["Sure, you can try it on over there.", "Go ahead, there's a mirror here."]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-26"
     }
   ],
   "turn-left-here": [
@@ -34374,6 +35135,25 @@
       "problems": [],
       "better": null,
       "date": "2026-12-25"
+    },
+    {
+      "textHash": "5c5c5a2410d5c2b6109ee840f19d77dfb6646f1230712cd602503d270f0a6b55",
+      "backTranslation": {
+        "line": "I work for a company. (an office job; polite, male speaker)",
+        "replies": ["Whereabouts is the company?", "What kind of work?"]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-26"
     }
   ],
   "work-online": [
@@ -34685,6 +35465,27 @@
       ],
       "better": null,
       "date": "2026-12-25"
+    },
+    {
+      "textHash": "56d0e376e1334eab248c49b487e205e4432db0e35248fd6a4db1cfcb379506b5",
+      "backTranslation": {
+        "line": "I like it. / Yes, I do. (what is liked is left out, so it needs a question before it; polite, male speaker)",
+        "replies": ["Thank you.", "I'm so glad!"]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 1,
+        "consistency": 2
+      },
+      "problems": [
+        "Reply 1 is possible but a weak fit: a Thai person may thank a visitor who praises the country, but a bare thank you after a plain one-word yes to their own question sounds thin. They would sooner sound pleased, as in reply 2, or ask what the visitor likes."
+      ],
+      "better": null,
+      "date": "2026-12-26"
     }
   ],
   "you-can-do-it": [

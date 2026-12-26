@@ -171,7 +171,7 @@ function bothVoices(
 
 function judge<Item>(
   problems: readonly string[],
-  schema: z.ZodType<Item>,
+  schema: z.core.$ZodType<Item>,
   item: object,
   misfits: (item: Item) => readonly string[],
 ): Check<Item> {

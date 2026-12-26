@@ -1,6 +1,6 @@
 import type { ContentCatalog, PhraseSummary, Voice } from "@streetthai/content";
 import { useHydrated } from "@tanstack/react-router";
-import { useLayoutEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import type { AudioPlayer } from "../../audio/audio-player.ts";
 import { useClipPlayback } from "../../audio/use-clip-playback.ts";
 import { useHeard } from "../../audio/use-heard.ts";
@@ -17,6 +17,7 @@ import { usePhraseCards, type PhraseCards } from "../phrases/use-phrase-cards.ts
 import { PlayGlyph } from "../steps/step-player.tsx";
 import { LineStrokes } from "../topics/line-strokes.tsx";
 import type { MetDaysStore } from "../old-lines/met-days.ts";
+import { offerFrom, oldLinesADay } from "../old-lines/offer.ts";
 import { oldLines } from "../old-lines/old-lines.ts";
 import type { PlaceStore } from "../topics/places.ts";
 
@@ -64,18 +65,19 @@ function ChosenPhrases({
   playbackRate = 1,
   children,
 }: OldPhrasesProps) {
-  const [{ chosen, areFromYesterday }] = useState(() => {
-    const { due, heardToday } = oldLines({
+  const [{ offer, chosen, areFromYesterday }] = useState(() => {
+    const { due } = oldLines({
       content,
       metDays,
       places: places.read(),
       hasPaidAccess: hasPaidAccess === true,
       except: next === undefined ? [] : [next],
     });
-    const lines = due
-      .filter(({ kind }) => kind === "phrase")
-      .slice(0, Math.max(0, oldPhrasesADay - heardToday));
+    const old = due.filter(({ kind }) => kind === "phrase");
+    const today = offerFrom(old, metDays.offer(), metDays.today());
+    const lines = today.lines.flatMap((id) => old.find((line) => line.id === id) ?? []);
     return {
+      offer: today,
       chosen: lines.flatMap(({ id }) => content.phrases.find((phrase) => phrase.id === id) ?? []),
       areFromYesterday: lines.every(({ lastMet }) => lastMet === "yesterday"),
     };
@@ -102,6 +104,9 @@ function ChosenPhrases({
     phrases.map(({ id }) => id),
     clock,
   );
+  useEffect(() => {
+    if (shown > 0) metDays.keepOffer(offer);
+  }, [metDays, offer, shown]);
   const rows = useRef<HTMLUListElement>(null);
   useLayoutEffect(() => {
     if (passed.size > 0) rows.current?.querySelector("button")?.focus({ preventScroll: true });
@@ -282,9 +287,6 @@ function OldPhrase({
   );
 }
 
-/** How many old phrases Home brings back on one day. */
-const oldPhrasesADay = 3;
-
 const rowLook = { length: 26, gap: 4, line: 5, high: 16 };
 
 /** Whether the page has to scroll, so that its buttons would stand under the tab bar or out of sight. */
@@ -296,8 +298,8 @@ function isTooTall(section: HTMLElement | null, look: OldPhrasesProps["look"]): 
 
 /** A phone that is not tall shows fewer, and a very low one none: Home has to stay calm. */
 function roomFor(look: OldPhrasesProps["look"]): number {
-  if (look === "stage") return window.innerHeight < 680 ? 0 : oldPhrasesADay;
+  if (look === "stage") return window.innerHeight < 680 ? 0 : oldLinesADay;
   if (window.innerHeight < 620) return 0;
   if (window.innerHeight < 720) return 1;
-  return window.innerHeight < 780 ? 2 : oldPhrasesADay;
+  return window.innerHeight < 780 ? 2 : oldLinesADay;
 }

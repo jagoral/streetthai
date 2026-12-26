@@ -1,7 +1,6 @@
 import type { SettingStorage } from "../../audio/click-sounds-setting.ts";
 import { parseChoices } from "./choices.parse.ts";
-import { isSamePlace, places, type Place } from "./conversation-run.ts";
-import { noChoices, type Choices } from "./conversation-steps.ts";
+import { isSamePlace, noChoices, places, type Choices, type Place } from "./conversation-places.ts";
 
 /**
  * What the Learner said about themselves in the first conversation. It never leaves this device. Injected
@@ -23,8 +22,8 @@ export interface ConversationStore {
    * going on with the talk.
    */
   readPractice(): Place | undefined;
-  /** Whether the Learner has ever come to the end, also after the app was closed. */
-  hasTalked(): boolean;
+  /** Whether the Learner has ever said all their lines to Bee, with or without the talk after them. */
+  hasSaidLines(): boolean;
   /** Forgets both places. */
   forgetPlace(): void;
   /** Notes what opens the conversation: Start on the landing page, or a row that leads back to it. */
@@ -74,6 +73,7 @@ export function createConversationStore(openStorage: () => SettingStorage): Conv
         practice.write(undefined);
         return;
       }
+      if (place.part === "lines" && end.read() === undefined) end.write(place);
       const left = farthest.read();
       if (left === undefined || left.part === "learn" || place.part !== "learn")
         practice.write(undefined);
@@ -85,7 +85,7 @@ export function createConversationStore(openStorage: () => SettingStorage): Conv
       const place = practice.read();
       return place !== undefined && distanceTo(place) > 0 ? place : undefined;
     },
-    hasTalked: () => end.read() !== undefined,
+    hasSaidLines: () => end.read() !== undefined,
     forgetPlace() {
       farthest.write(undefined);
       practice.write(undefined);
