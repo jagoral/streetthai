@@ -5,7 +5,7 @@ import type {
   OfflineEntitlementCache,
   PaidEntitlementStatus,
 } from "@streetthai/entitlements/client";
-import { z } from "zod";
+import * as z from "zod/mini";
 import { BillingApiError, toError, type BillingApiClient } from "./api-client.ts";
 import type { Clock } from "./clock.ts";
 
@@ -22,7 +22,7 @@ export interface EntitlementActivationTarget {
 }
 
 /** Callback invoked when `/api/v1/learner/entitlement` fails Zod schema validation. */
-export type EntitlementSchemaErrorHandler = (error: z.ZodError) => void;
+export type EntitlementSchemaErrorHandler = (error: z.core.$ZodError) => void;
 
 /** Optional settings for `refreshEntitlementFromServer`. */
 export interface RefreshEntitlementOptions {
@@ -120,7 +120,7 @@ export async function refreshEntitlementFromServer(
     const cache = await db.reconcileEntitlement(toSnapshotInput(snapshot), clock.now());
     return { refreshed: true, snapshot, cache };
   } catch (error) {
-    if (error instanceof z.ZodError) {
+    if (error instanceof z.core.$ZodError) {
       onSchemaError(error);
     }
     return { refreshed: false, error: toError(error) };
@@ -144,7 +144,7 @@ function signedOut(): EntitlementRefreshResult {
   return { refreshed: false, error: new BillingApiError("unauthorized", 401, "Signed out.") };
 }
 
-function defaultReportSchemaError(error: z.ZodError): void {
+function defaultReportSchemaError(error: z.core.$ZodError): void {
   console.error("Entitlement response schema mismatch", error.issues);
 }
 
