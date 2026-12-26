@@ -459,6 +459,7 @@ export function ConversationScreen({
                 className={cn(
                   "relative grid shrink-0 items-center",
                   look.isLow ? "min-h-25" : "min-h-30",
+                  look.isLow && !isWide && "pb-3",
                   "z-3",
                   footerClassName,
                   isWide && "justify-center",
