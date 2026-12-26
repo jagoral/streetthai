@@ -27,6 +27,10 @@
     "characters": 154,
     "credits": 73
   },
+  "about-me 2026-12-26T02:58:25.533Z": {
+    "characters": 64,
+    "credits": 29
+  },
   "animals 2026-12-25T18:19:41.233Z": {
     "characters": 534,
     "credits": 270
@@ -70,6 +74,30 @@
   "countries 2026-12-25T09:38:27.148Z": {
     "characters": 631,
     "credits": 314
+  },
+  "countries 2026-12-26T02:46:53.781Z": {
+    "characters": 1499,
+    "credits": 715
+  },
+  "countries 2026-12-26T02:54:22.460Z": {
+    "characters": 23,
+    "credits": 13
+  },
+  "countries 2026-12-26T02:55:14.535Z": {
+    "characters": 33,
+    "credits": 17
+  },
+  "countries 2026-12-26T02:55:35.883Z": {
+    "characters": 31,
+    "credits": 16
+  },
+  "countries 2026-12-26T02:55:44.645Z": {
+    "characters": 112,
+    "credits": 52
+  },
+  "countries 2026-12-26T02:56:06.544Z": {
+    "characters": 58,
+    "credits": 30
   },
   "days 2026-12-25T09:46:57.873Z": {
     "characters": 884,
@@ -175,6 +203,10 @@
     "characters": 534,
     "credits": 275
   },
+  "fried-grilled-boiled 2026-12-26T02:17:51.610Z": {
+    "characters": 20,
+    "credits": 12
+  },
   "fruit 2026-12-25T08:38:18.309Z": {
     "characters": 1573,
     "credits": 754
@@ -247,6 +279,22 @@
     "characters": 285,
     "credits": 133
   },
+  "hotel 2026-12-26T03:24:23.370Z": {
+    "characters": 356,
+    "credits": 166
+  },
+  "hotel 2026-12-26T03:24:44.022Z": {
+    "characters": 290,
+    "credits": 136
+  },
+  "hotel 2026-12-26T03:25:09.024Z": {
+    "characters": 94,
+    "credits": 46
+  },
+  "hotel 2026-12-26T03:25:16.490Z": {
+    "characters": 87,
+    "credits": 43
+  },
   "i-you-we 2026-12-25T18:06:51.712Z": {
     "characters": 221,
     "credits": 119
@@ -282,6 +330,10 @@
   "introducing-yourself 2026-12-26T00:47:37.634Z": {
     "characters": 495,
     "credits": 237
+  },
+  "introducing-yourself 2026-12-26T02:44:34.986Z": {
+    "characters": 1347,
+    "credits": 650
   },
   "jobs 2026-12-25T10:30:58.864Z": {
     "characters": 638,
@@ -446,6 +498,10 @@
   "sea 2026-12-25T10:30:26.796Z": {
     "characters": 339,
     "credits": 165
+  },
+  "sea 2026-12-26T02:38:29.256Z": {
+    "characters": 1412,
+    "credits": 670
   },
   "shopping 2026-12-25T08:28:18.477Z": {
     "characters": 1643,
@@ -619,8 +675,8 @@
     "characters": 63,
     "credits": 30
   },
-  "fried-grilled-boiled 2026-12-26T02:17:51.610Z": {
-    "characters": 20,
-    "credits": 12
+  "home 2026-12-26T03:25:30.274Z": {
+    "characters": 147,
+    "credits": 70
   }
 }

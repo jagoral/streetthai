@@ -18,6 +18,7 @@ import { TopicPicture } from "../topics/topic-picture.tsx";
 import { howManyDone } from "./how-many-done.ts";
 import { KnownNote } from "./known-note.tsx";
 import { ScenePath } from "./scene-path.tsx";
+import { TopicFinishedNote } from "./topic-finished-note.tsx";
 import { useNextOnHome, type HomeSource } from "./use-next-on-home.ts";
 
 export interface HomeScreenProps extends HomeSource {
@@ -45,7 +46,7 @@ export function HomeScreen({
   hasTalked = false,
   ...source
 }: HomeScreenProps) {
-  const { next, isFinished, done } = useNextOnHome(source);
+  const { next, isFinished, finishedTopic, done } = useNextOnHome(source);
   return (
     <main className="mx-auto flex min-h-dvh max-w-120 flex-col sideways:max-w-180 bg-background pt-[env(safe-area-inset-top,0px)] pr-[max(24px,env(safe-area-inset-right,0px))] pb-(--tab-clear) pl-[max(24px,env(safe-area-inset-left,0px))] text-foreground">
       <DeviceMarks />
@@ -61,6 +62,7 @@ export function HomeScreen({
           key={sceneName(next)}
           next={next}
           isFinished={isFinished}
+          finishedTopic={finishedTopic}
           done={done}
           voice={voice}
           memory={memory}
@@ -78,6 +80,7 @@ export function HomeScreen({
 interface SceneOnHomeProps extends Pick<HomeSource, "isWaiting" | "hasPaidAccess"> {
   next: NextPhrase;
   isFinished: boolean;
+  finishedTopic: TopicSummary | undefined;
   done: ReadonlySet<string>;
   topics: readonly TopicSummary[];
   voice: Voice;
@@ -89,6 +92,7 @@ interface SceneOnHomeProps extends Pick<HomeSource, "isWaiting" | "hasPaidAccess
 function SceneOnHome({
   next,
   isFinished,
+  finishedTopic,
   done,
   topics,
   hasPaidAccess,
@@ -137,33 +141,38 @@ function SceneOnHome({
         seen !== undefined && seen.scene !== name && "motion-safe:animate-home-scene",
       )}
     >
-      {isRepeat ? (
+      {isRepeat || finishedTopic !== undefined ? (
         <div className="shrink-0 sideways:flex sideways:gap-4">
           {isFinished && (
             <FinishedNote
               title="h2"
-              id="home-scene"
               topics={topics}
               hasPaidAccess={hasPaidAccess}
               wayToTopics={{ from: "home", focusReturn }}
-              className="pt-2 short:pt-0 sideways:flex-5 sideways:pt-0 tall:pt-4"
-              titleClassName="text-ui-xl font-normal short:text-[20px] short:leading-[28px] sideways:text-ui-lead-lg sideways:font-medium tall:text-ui-scene"
-              textClassName="pt-2 text-ui-lead short:text-ui-md sideways:pt-0.5 sideways:text-ui-sm sideways:text-wrap"
+              {...noteLook}
             />
           )}
-          <div className="flex items-center gap-x-3 pt-5 short:pt-4 sideways:flex-3 sideways:pt-0 tall:pt-8">
+          {finishedTopic !== undefined && <TopicFinishedNote topic={finishedTopic} {...noteLook} />}
+          <div
+            className={cn(
+              "flex items-center gap-x-3 pt-5 short:pt-4 sideways:flex-3 sideways:pt-0 tall:pt-8",
+              finishedTopic !== undefined && "pt-8 tall:pt-12",
+            )}
+          >
             <TopicPicture
               topic={topic.id}
               drawing="small"
               className="size-[48px] rounded-[14px] tall:size-[64px] tall:rounded-[18px]"
             />
             <div className="min-w-0 flex-1">
-              <p className="text-ui-sm text-muted-foreground">{topic.title}</p>
+              <p className="text-ui-sm text-muted-foreground">
+                {finishedTopic === undefined ? topic.title : "New Topic"}
+              </p>
               <p
-                id={isFinished ? undefined : "home-scene"}
+                id={isFinished || finishedTopic !== undefined ? undefined : "home-scene"}
                 className="text-[20px] leading-[28px] tracking-[-0.01em] wrap-anywhere short:text-ui-lead-lg"
               >
-                {scene.title}
+                {finishedTopic === undefined ? scene.title : topic.title}
               </p>
             </div>
           </div>
@@ -211,6 +220,11 @@ function SceneOnHome({
           rides={seen !== undefined && seen.scene === name && seen.index < index}
         />
       </div>
+      {(done.size === 0 || finishedTopic !== undefined) && !isRepeat && (
+        <p className="shrink-0 pb-3 text-ui-sm text-pretty text-muted-foreground short:hidden sideways:hidden">
+          Each line is one phrase. Its shape shows how your voice moves in the first sound.
+        </p>
+      )}
       <div className="contents sideways:flex sideways:shrink-0 sideways:items-stretch sideways:gap-3 sideways:[&>*]:mb-0 sideways:[&>*]:flex-1">
         {!isRepeat && (
           <SoundsRow
@@ -240,6 +254,16 @@ function SceneOnHome({
     </section>
   );
 }
+
+/** How Home looks where it says that something is finished. The heading names the Scene under it. */
+const noteLook = {
+  id: "home-scene",
+  className: "pt-2 short:pt-0 sideways:flex-5 sideways:pt-0 tall:pt-4",
+  titleClassName:
+    "text-ui-xl font-normal short:text-[20px] short:leading-[28px] sideways:text-ui-lead-lg sideways:font-medium tall:text-ui-scene",
+  textClassName:
+    "pt-2 text-ui-lead short:pt-1 short:text-ui-md sideways:pt-0.5 sideways:text-ui-sm sideways:text-wrap",
+};
 
 function sceneName({ topic, scene }: NextPhrase): string {
   return `${topic.id}/${scene.id}`;

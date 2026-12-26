@@ -1,3 +1,4 @@
+import type { PhraseWords } from "../words/phrase-words.ts";
 import { phraseGate, type TopicPhrase, type TopicSummary } from "@streetthai/content";
 import { useState } from "react";
 import type { AudioPlayer } from "../../audio/audio-player.ts";
@@ -38,6 +39,8 @@ export interface PhrasesDesktopProps {
   simple?: TopicPaneProps["simple"];
   /** The Fuller Version that this phrase leads to. */
   fuller?: FullerLink | undefined;
+  /** The Word Set that this phrase leads to. */
+  words?: PhraseWords | undefined;
 }
 
 /**

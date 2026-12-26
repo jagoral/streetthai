@@ -9,6 +9,7 @@ export const gettingAround: MapTopic = {
   bestKnown: "use-meter",
   story:
     "Nat rides ahead to the old town, and you follow. You ask the way and take a taxi. To get around on your own, you rent a scooter for three days.",
+  canSay: "You can ask the way, guide a taxi driver and rent a scooter, in Thai.",
   cultureNotes: [],
   scenes: [
     {

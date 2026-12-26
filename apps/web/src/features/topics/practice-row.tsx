@@ -12,6 +12,8 @@ export interface PracticeRowProps {
   /** The id of its picture, which goes when large text needs its room. */
   picture: string;
   opener: Opener;
+  /** Whether an arrow says that there is something to do. Without one the row only says what comes later. */
+  hasArrow?: boolean;
   /** Sets the row lower, with a smaller picture and a fill under the pointer, as on a desktop. */
   onStage?: boolean;
 }
@@ -26,6 +28,7 @@ export function PracticeRow({
   detail,
   picture,
   opener,
+  hasArrow = true,
   onStage = false,
 }: PracticeRowProps) {
   return (
@@ -53,9 +56,11 @@ export function PracticeRow({
         <span className="text-ui-lead font-medium">{title}</span>
         <span className="text-ui-sm text-muted-foreground">{detail}</span>
       </span>
-      <span className="flex size-11 shrink-0 items-center justify-center text-muted-foreground">
-        <Chevron direction="forward" className="size-5.5" />
-      </span>
+      {hasArrow && (
+        <span className="flex size-11 shrink-0 items-center justify-center text-muted-foreground">
+          <Chevron direction="forward" className="size-5.5" />
+        </span>
+      )}
     </Link>
   );
 }

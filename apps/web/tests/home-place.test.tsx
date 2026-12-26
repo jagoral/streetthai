@@ -132,6 +132,57 @@ test("on a desktop Enter goes on and is done with the phrase, and Down only look
   await expect.element(count).toHaveTextContent("1 of 5 phrases done");
 });
 
+const heading = (name: string) => page.getByRole("heading", { level: 2, name });
+
+describe("the way from Home to the page of its phrase, on a desktop", () => {
+  const toPage = page.getByRole("link", {
+    name: "What they may say back, and a tip: Not spicy, please.",
+  });
+
+  async function hearAndOpen() {
+    await page.viewport(1280, 800);
+    const app = await mountApp("/");
+    await page.getByRole("button", { name: "Play: Not spicy, please." }).click();
+    await soundBegins(app.audio);
+    app.audio.finish();
+    await expect.element(page.getByText("1 of 5 phrases done")).toBeVisible();
+    await toPage.click();
+    await expect.poll(app.address).toBe("/phrases/not-spicy");
+    await expect.element(page.getByRole("button", { name: /^They may say/ }).first()).toBeVisible();
+    expect(app.audio.started).toHaveLength(1);
+    return app;
+  }
+
+  test("Back of the browser leads to the same phrase, also when it was heard, and to the link", async () => {
+    const { router, address } = await hearAndOpen();
+    router.history.back();
+    await expect.poll(address).toBe("/");
+    await expect.element(heading("Not spicy, please.")).toBeVisible();
+    await expect.element(toPage).toHaveFocus();
+    await page.getByRole("button", { name: "Next phrase" }).click();
+    await expect.element(heading("No chili, please.")).toBeVisible();
+  });
+
+  test("the key Home leads to the same phrase, and the next visit goes on", async () => {
+    const { router, address } = await hearAndOpen();
+    await page.getByRole("link", { name: "Home", exact: true }).click();
+    await expect.poll(address).toBe("/");
+    await expect.element(heading("Not spicy, please.")).toBeVisible();
+    await router.navigate({ to: "/settings" });
+    await expect.poll(address).toBe("/settings");
+    await router.navigate({ to: "/" });
+    await expect.element(heading("No chili, please.")).toBeVisible();
+  });
+
+  test("once the Learner has opened another phrase, Home goes on", async () => {
+    const { router, address } = await hearAndOpen();
+    await userEvent.keyboard("{ArrowDown}");
+    await expect.poll(address).toBe("/phrases/no-chili");
+    await router.navigate({ to: "/" });
+    await expect.element(heading("No chili, please.")).toBeVisible();
+  });
+});
+
 test.each([
   { screen: "a phone", width: 390, height: 844 },
   { screen: "a desktop", width: 1280, height: 800 },

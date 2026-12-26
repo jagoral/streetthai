@@ -9,6 +9,7 @@ export const errands: MapTopic = {
   bestKnown: "a-haircut",
   story:
     "Your phone needs a Thai SIM card, you change money, a parcel has to go home, and your hair is too long. You do it all in one morning, on the same street.",
+  canSay: "You can buy a SIM card, change money, send a parcel and get a haircut, in Thai.",
   cultureNotes: [],
   scenes: [
     {

@@ -236,3 +236,26 @@ export function pressAtOnce(key: string): void {
   const press = new KeyboardEvent("keydown", { key, bubbles: true, cancelable: true });
   (document.activeElement ?? document.body).dispatchEvent(press);
 }
+
+/** Expects words that hang freely over a page to be whole on the screen and to cover no text and no button. */
+export function expectCoversNothing(words: Element): void {
+  const { left, right, top, bottom } = textBoxOf(words);
+  expect(left).toBeGreaterThanOrEqual(0);
+  expect(right).toBeLessThanOrEqual(window.innerWidth);
+  expect(bottom).toBeLessThanOrEqual(window.innerHeight);
+  const others = [...document.querySelectorAll("h1, p, button")].filter(
+    (other) => other !== words && other.closest(".sr-only") === null,
+  );
+  const covered = others.filter((other) => {
+    const box = other instanceof HTMLButtonElement ? boxOf(other) : textBoxOf(other);
+    return box.left < right && box.right > left && box.top < bottom && box.bottom > top;
+  });
+  expect(others.length).toBeGreaterThan(4);
+  expect(covered.map(({ textContent }) => textContent)).toEqual([]);
+}
+
+function textBoxOf(element: Element): DOMRect {
+  const text = document.createRange();
+  text.selectNodeContents(element);
+  return text.getBoundingClientRect();
+}

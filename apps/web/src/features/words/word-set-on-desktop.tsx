@@ -3,9 +3,11 @@ import { getRouteApi } from "@tanstack/react-router";
 import { useAccess } from "../../billing/access-store.ts";
 import { useListAccess, useTopicAccess } from "../../billing/last-access.ts";
 import { useLearnerVoice } from "../learner/use-learner-voice.ts";
+import { useReturnToRow } from "../phrases/also-say.tsx";
 import type { RowCard } from "../phrases/phrase-row.tsx";
 import { pricesSet } from "../price-drill/prices-words.ts";
 import { useSetOrigin } from "../saved/use-list-name.ts";
+import { phraseBehind } from "./phrase-words.ts";
 import { useFoundWordsSource } from "./use-found-words-source.ts";
 import { useSetWords } from "./use-set-words.ts";
 import { WordsDesktop } from "./words-desktop.tsx";
@@ -30,12 +32,16 @@ export function WordSetOnDesktop({ set, first }: WordSetOnDesktopProps) {
     stage,
   } = root.useRouteContext();
   const access = useAccess(store);
+  const from = useSetOrigin();
+  const phrase = phraseBehind(content, set.id, from);
+  useReturnToRow(phrase, stage);
   return (
     <WordsDesktop
       sets={content.wordSets}
       source={useFoundWordsSource()}
       set={set}
-      from={useSetOrigin()}
+      from={from}
+      phrase={phrase}
       hasPrices={set.id === pricesSet && content.priceCount > 0}
       topic={content.topics.find(({ id }) => id === set.topicId)}
       words={useSetWords({

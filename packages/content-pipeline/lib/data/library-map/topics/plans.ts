@@ -9,6 +9,7 @@ export const plans: MapTopic = {
   bestKnown: "lets-go-eat",
   story:
     "Nat texts: dinner tonight? You agree on a place and still arrive late. Nat's friends are there too. After two plates and one beer you are all planning a trip to the sea.",
+  canSay: "You can invite friends, agree on a time and a place, and book a table, in Thai.",
   cultureNotes: [],
   scenes: [
     {
@@ -49,17 +50,6 @@ export const plans: MapTopic = {
           replies: ["Let's go!", "Where shall we eat?"],
         },
         {
-          id: "cant-go-today",
-          meaning: "I can't go today.",
-          intent: "Turn down an invitation without a long excuse.",
-          hint: "The tip has no grammar. It gives prûng-níi dâai mái (is tomorrow OK?) to offer another day.",
-          sentence: "statement",
-          to: "friend",
-          verbs: ["go", "can"],
-          warnings: ["word-for-word"],
-          replies: ["What a pity!", "That's OK, next time."],
-        },
-        {
           id: "where-shall-we-meet",
           meaning: "Where shall we meet?",
           intent: "Agree on a meeting place.",
@@ -93,6 +83,17 @@ export const plans: MapTopic = {
           warnings: ["word-for-word"],
           replies: ["OK, see you there.", "I may be a little late."],
           swapIn: "any time from the Word Set Telling the time",
+        },
+        {
+          id: "cant-go-today",
+          meaning: "I can't go today.",
+          intent: "Turn down an invitation without a long excuse.",
+          hint: "The tip has no grammar. It gives prûng-níi dâai mái (is tomorrow OK?) to offer another day.",
+          sentence: "statement",
+          to: "friend",
+          verbs: ["go", "can"],
+          warnings: ["word-for-word"],
+          replies: ["What a pity!", "That's OK, next time."],
         },
       ],
     },
@@ -147,8 +148,8 @@ export const plans: MapTopic = {
       ],
     },
     {
-      id: "at-dinner",
-      title: "At dinner",
+      id: "way-to-dinner",
+      title: "On the way to dinner",
       phrases: [
         {
           id: "on-my-way",
@@ -191,6 +192,12 @@ export const plans: MapTopic = {
           warnings: [],
           replies: ["No worries, I just got here.", "Was there traffic?"],
         },
+      ],
+    },
+    {
+      id: "at-dinner",
+      title: "At dinner",
+      phrases: [
         {
           id: "cheers",
           meaning: "Cheers!",
@@ -201,18 +208,6 @@ export const plans: MapTopic = {
           warnings: [],
           replies: [],
           cue: "Nat lifts a glass.",
-        },
-        {
-          id: "so-full",
-          meaning: "I'm so full!",
-          intent:
-            "Say happily that you cannot eat any more. It also turns down more food politely.",
-          hint: "Keep the line, the Word Meanings, the tip and the other reply exactly. Only the reply that asked 'Really?' changes: the recorded voice says that word wrongly, so do not use it.",
-          sentence: "statement",
-          to: "friend",
-          verbs: [],
-          warnings: [],
-          replies: ["Have a little more!", "Was it good?"],
         },
         {
           id: "what-did-you-do-yesterday",
@@ -226,12 +221,18 @@ export const plans: MapTopic = {
           replies: ["I stayed at home.", "I went to the sea."],
           localUse: "Best once you are already chatting.",
         },
-      ],
-    },
-    {
-      id: "the-next-plan",
-      title: "Before you say goodbye",
-      phrases: [
+        {
+          id: "so-full",
+          meaning: "I'm so full!",
+          intent:
+            "Say happily that you cannot eat any more. It also turns down more food politely.",
+          hint: "Keep the line, the Word Meanings, the tip and the other reply exactly. Only the reply that asked 'Really?' changes: the recorded voice says that word wrongly, so do not use it.",
+          sentence: "statement",
+          to: "friend",
+          verbs: [],
+          warnings: [],
+          replies: ["Have a little more!", "Was it good?"],
+        },
         {
           id: "want-to-go-to-the-sea",
           meaning: "I want to go to the sea.",

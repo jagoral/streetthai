@@ -1,10 +1,9 @@
-import { execFile } from "node:child_process";
+import { execFileSync } from "node:child_process";
 import { copyFile, mkdir, mkdtemp, readdir, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { dirname, join, relative } from "node:path";
-import { promisify } from "node:util";
 import { parseStudioPack } from "@streetthai/content";
-import { afterAll, describe, expect, test } from "vitest";
+import { afterEach, describe, expect, test } from "vitest";
 import {
   creditLimit,
   CreditLimitError,
@@ -250,15 +249,14 @@ describe("the pack of a Topic", () => {
   });
 });
 
-/** Most of their time is the start of git processes, so they run together, each in a folder of its own. */
 describe("recording reads only what the owner merged", () => {
   const folders: string[] = [];
 
-  afterAll(async () => {
-    await Promise.all(folders.map((folder) => rm(folder, { recursive: true })));
+  afterEach(async () => {
+    for (const folder of folders.splice(0)) await rm(folder, { recursive: true });
   });
 
-  test.concurrent("an approval that is not on main at the origin records nothing", async () => {
+  test("an approval that is not on main at the origin records nothing", async () => {
     const { root, commit, push } = await repository();
     await writeLibrary(root, ready);
     await commit();
@@ -279,7 +277,7 @@ describe("recording reads only what the owner merged", () => {
     expect(recorded.phrases[0]?.lines.male.clip?.url).toBe("clips/stop-here-male.mp3");
   });
 
-  test.concurrent("an approval somebody deleted in the working copy still counts, as main has it", async () => {
+  test("an approval somebody deleted in the working copy still counts, as main has it", async () => {
     const { root, commit, push } = await repository();
     await writeLibrary(root, complete);
     await commit();
@@ -291,7 +289,7 @@ describe("recording reads only what the owner merged", () => {
     expect(recorder.built).toEqual(["recorder"]);
   });
 
-  test.concurrent("two texts for one item stop the library, because nobody knows which was reviewed", async () => {
+  test("two texts for one item stop the library, because nobody knows which was reviewed", async () => {
     const { root } = await repository();
     await writeLibrary(root, complete);
     await mkdir(join(root, textsFolder), { recursive: true });
@@ -302,7 +300,7 @@ describe("recording reads only what the owner merged", () => {
     await expect(readLibrary(workingCopy(root))).rejects.toThrow(DoubleTextError);
   });
 
-  test.concurrent("a decision file that is missing on main is an error, not an empty one", async () => {
+  test("a decision file that is missing on main is an error, not an empty one", async () => {
     const { root, commit, push } = await repository();
     await writeLibrary(root, complete);
     await rm(join(root, libraryFiles.decisions));
@@ -315,7 +313,7 @@ describe("recording reads only what the owner merged", () => {
     expect(recorder.built).toEqual([]);
   });
 
-  test.concurrent("a Topic with one doubtful item is recorded without it, and the item is named", async () => {
+  test("a Topic with one doubtful item is recorded without it, and the item is named", async () => {
     const { root, commit, push } = await repository();
     const approved = aiApproved({ ...start, published: [{ ...pack, dishes: [] }] });
     await writeLibrary(root, decided(approved, "hold", ["stop-here"]));
@@ -330,7 +328,7 @@ describe("recording reads only what the owner merged", () => {
     expect(reports.map(({ id }) => id)).toContain("baht-40");
   });
 
-  test.concurrent("a Topic that could pass the credit limit builds no recorder", async () => {
+  test("a Topic that could pass the credit limit builds no recorder", async () => {
     const { root, commit, push } = await repository();
     await writeLibrary(root, complete);
     const earlier = { characters: creditLimit - 10, credits: creditLimit - 10 };
@@ -344,7 +342,7 @@ describe("recording reads only what the owner merged", () => {
     expect(recorder.built).toEqual([]);
   });
 
-  test.concurrent("near the limit a Topic still starts when the draft has its clips", async () => {
+  test("near the limit a Topic still starts when the draft has its clips", async () => {
     const { root, commit, push } = await repository();
     await writeLibrary(root, complete);
     await commit();
@@ -364,7 +362,7 @@ describe("recording reads only what the owner merged", () => {
     expect(recorder.built).toEqual(["recorder"]);
   });
 
-  test.concurrent("a retake that could pass the credit limit builds no recorder", async () => {
+  test("a retake that could pass the credit limit builds no recorder", async () => {
     const { root, commit, push } = await repository();
     await writeLibrary(root, settled(libraryOf(parseStudioPack(generatedPack()))));
     const earlier = { characters: creditLimit - 14, credits: creditLimit - 14 };
@@ -386,7 +384,7 @@ describe("recording reads only what the owner merged", () => {
     expect(recorder.built).toEqual([]);
   });
 
-  test.concurrent("an unknown Topic builds no recorder", async () => {
+  test("an unknown Topic builds no recorder", async () => {
     const { root, commit, push } = await repository();
     await writeLibrary(root, complete);
     await commit();
@@ -416,10 +414,8 @@ describe("recording reads only what the owner merged", () => {
     return {
       root,
       commit: async () => {
-        const args = ["-C", root, "fast-import", "--quiet", "--force"];
-        const importing = promisify(execFile)("git", args);
-        importing.child.stdin?.end(await commitOf(root));
-        await importing;
+        const input = await commitOf(root);
+        execFileSync("git", ["-C", root, "fast-import", "--quiet", "--force"], { input });
       },
       push: () => copyFile(inGit("refs/heads/work"), inGit("refs/heads/main")),
     };

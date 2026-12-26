@@ -10,6 +10,7 @@ import { useStageKeys } from "../../stage/stage-keys.ts";
 import type { StageMemory } from "../../stage/stage-memory.ts";
 import {
   answersDetail,
+  opensLaterThan,
   answersLabel,
   answersPicture,
   answersTitle,
@@ -169,6 +170,7 @@ export function TopicsPane({
               }
               title={answersTitle}
               detail={answersDetail(access, metIds(places).size)}
+              hasArrow={!opensLaterThan(metIds(places).size)}
               waiting={waiting}
             />
           )}

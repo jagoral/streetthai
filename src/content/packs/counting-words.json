@@ -4,7 +4,7 @@
   "spotCheck": null,
   "isWhole": true,
   "wordSet": {
-    "title": "Words you need after a number",
+    "title": "Counting people, plates, bottles",
     "note": "Say the thing, the number, then the counting word: dtǔa sɔ̌ɔng bai, two tickets.",
     "endsOn": "bottle-of-water"
   },
@@ -156,7 +156,7 @@
     {
       "id": "word-count-bottles",
       "status": "generated",
-      "meaning": "bottle",
+      "meaning": "bottle (of a drink)",
       "lines": {
         "male": {
           "thai": "ขวด",
@@ -391,7 +391,7 @@
     {
       "id": "word-count-kilos",
       "status": "generated",
-      "meaning": "kilo",
+      "meaning": "kilo (of fruit)",
       "lines": {
         "male": {
           "thai": "โล",

@@ -9,6 +9,7 @@ export const fruit: MapTopic = {
   bestKnown: "price-per-kilo",
   story:
     "The fruit seller waves you over. You taste, you ask, and you finally meet a durian. You pick your own mangoes and leave with a kilo and a cold shake.",
+  canSay: "You can ask to taste fruit, buy it by the kilo and have it peeled, in Thai.",
   cultureNotes: [],
   scenes: [
     {

@@ -344,6 +344,56 @@ test("Home has no link to Food or to the prices, and reads the line as Thai", as
   );
 });
 
+test.each([
+  { name: "What they may say back, and a tip", tip: "Say it early.", replies: 2 },
+  { name: "Tip", tip: "Say it early.", replies: 0 },
+  { name: "What they may say back", tip: "", replies: 2 },
+])("the link to the page of the phrase says what is there: $name", async (more) => {
+  mountHome({ catalog: withPage(more) });
+  await expect.element(play("Not spicy, please.")).toBeVisible();
+  const link = page.getByRole("link", { name: /: Not spicy, please\.$/ });
+  await expect.element(link).toHaveTextContent(more.name);
+  await expect.element(link).toHaveAttribute("href", "/phrases/not-spicy");
+  const element = link.element();
+  if (element instanceof HTMLElement) element.focus();
+  await userEvent.keyboard("{Tab}");
+  await expect.element(play("Not spicy, please.")).toHaveFocus();
+});
+
+test("a phrase with neither a Tip nor replies has no link, and its title and words stand in the same place", async () => {
+  const catalog: ContentCatalog = {
+    ...frozenCatalog,
+    peekPhrase(id) {
+      const card = phraseCard(id);
+      return id === "not-spicy" ? card : { ...card, tip: "", replyVariants: [] };
+    },
+  };
+  mountHome({ catalog });
+  const links = page.getByRole("main").getByRole("link", { name: /^What they may say back/ });
+  await expect.element(links).toBeVisible();
+  const title = boxOf(phrase("Not spicy, please.").element());
+  const words = boxOf(slot("tone-syllable-text"));
+  await nextPhrase().click();
+  await expect.element(phrase("No chili, please.")).toBeVisible();
+  expect(links.query()).toBeNull();
+  const after = boxOf(phrase("No chili, please.").element());
+  expect([after.left, after.top, after.height]).toEqual([title.left, title.top, title.height]);
+  expect(boxOf(slot("tone-syllable-text")).top).toBeCloseTo(words.top, 0);
+});
+
+test("at 1024 px the link stands beside or under the longest title, and inside the margin", async () => {
+  await page.viewport(1024, 768);
+  const inOrder = freeTopicPhrases();
+  const [longest] = inOrder.toSorted((a, b) => b.meaning.length - a.meaning.length);
+  if (longest === undefined) throw new Error("the free Topics have no phrase");
+  mountHome({ opened: inOrder.slice(0, inOrder.indexOf(longest)).map(({ id }) => id) });
+  const link = page.getByRole("main").getByRole("link", { name: /^What they may say back/ });
+  await expect.element(link).toBeVisible();
+  const [title, way] = [boxOf(phrase(longest.meaning).element()), boxOf(link.element())];
+  expect(way.left >= title.right || way.top >= title.bottom).toBe(true);
+  expect(way.right).toBeLessThanOrEqual(boxOf(nextPhrase().element()).right);
+});
+
 test("Word by word shows what each word means, by click and by key, and stays on for the next phrase", async () => {
   const { audio } = mountHome({ catalog: withMeanings });
   await expect.element(wordSwitch).toHaveAttribute("aria-pressed", "false");
@@ -473,6 +523,22 @@ const withMeanings: ContentCatalog = {
   ...frozenCatalog,
   peekPhrase: (id) => explainedCards.get(id),
 };
+
+interface PageOf {
+  tip: string;
+  replies: number;
+}
+
+/** The frozen library, with this Tip and so many replies on every phrase. */
+function withPage({ tip, replies }: PageOf): ContentCatalog {
+  return {
+    ...frozenCatalog,
+    peekPhrase(id) {
+      const card = phraseCard(id);
+      return { ...card, tip, replyVariants: card.replyVariants.slice(0, replies) };
+    },
+  };
+}
 
 function explained(line: PhraseLine): PhraseLine {
   const words = lineWords(line).filter(({ isParticle }) => !isParticle);
