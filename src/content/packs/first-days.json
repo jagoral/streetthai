@@ -3848,7 +3848,7 @@
               "joinsNext": false
             }
           ],
-          "wordMeanings": ["travel", "safely", "okay?"],
+          "wordMeanings": ["travel", "safely", "softens"],
           "clip": {
             "url": "https://audio.streetthai.app/preview/greetings/take-care-male-7c533e3b8fe4.mp3",
             "source": "preview",
@@ -3894,7 +3894,7 @@
               "joinsNext": false
             }
           ],
-          "wordMeanings": ["travel", "safely", "okay?"],
+          "wordMeanings": ["travel", "safely", "softens"],
           "clip": {
             "url": "https://audio.streetthai.app/preview/greetings/take-care-female-e3f7f44dcc31.mp3",
             "source": "preview",
@@ -5350,7 +5350,7 @@
               "joinsNext": false
             }
           ],
-          "wordMeanings": ["help", "call", "ambulance", "please"],
+          "wordMeanings": ["please", "call", "ambulance", "please"],
           "clip": {
             "url": "https://audio.streetthai.app/preview/first-days/call-an-ambulance-male-a783bad28d9c.mp3",
             "source": "preview",
@@ -5406,7 +5406,7 @@
               "joinsNext": false
             }
           ],
-          "wordMeanings": ["help", "call", "ambulance", "please"],
+          "wordMeanings": ["please", "call", "ambulance", "please"],
           "clip": {
             "url": "https://audio.streetthai.app/preview/first-days/call-an-ambulance-female-e542a708068c.mp3",
             "source": "preview",

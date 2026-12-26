@@ -2,7 +2,7 @@
   "call-the-police": {
     "meaning": "Please call the police!",
     "tip": "You can also call yourself: the tourist police on 1155, who speak English, or the police on 191.",
-    "line": "ช่วย=chûai:f=help เรียก=rîak:f=call ตำรวจ=dtam:m-rùat:l=police ด้วย=dûai:f=please *",
+    "line": "ช่วย=chûai:f=please เรียก=rîak:f=call ตำรวจ=dtam:m-rùat:l=police ด้วย=dûai:f=please *",
     "replies": [
       {
         "meaning": "What happened?",
