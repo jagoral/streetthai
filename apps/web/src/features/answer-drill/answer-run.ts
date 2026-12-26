@@ -128,10 +128,13 @@ export function missedAnswers({ questions, lastPicks }: AnswerRun): readonly Ask
   });
 }
 
-/** What the end lists: the missed answers, or once they are all right, those that needed another try. */
+/** What the end lists: the missed answers, or those that needed another try, or all of them, because some were guessed. */
 export function answersToHear(run: AnswerRun): readonly AskedAnswer[] {
   const missed = missedAnswers(run);
-  return missed.length > 0 ? missed : run.questions.filter(({ id }) => run.comeBack.has(id));
+  if (missed.length > 0) return missed;
+  return run.comeBack.size === 0
+    ? run.questions
+    : run.questions.filter(({ id }) => run.comeBack.has(id));
 }
 
 /** How far an answer got: understood at the first try, right after another one, or still missed. */
