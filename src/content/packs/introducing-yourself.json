@@ -691,6 +691,83 @@
       },
       "replyVariants": [
         {
+          "meaning": "Where are you from?",
+          "lines": {
+            "male": {
+              "thai": "มาจากไหนครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "maa",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "jàak",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "nǎi",
+                  "tone": "rising",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["come", "from", "where"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/introducing-yourself/my-name-sam-reply-2-male-45cd6b06a563.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.32, 0.56, 0.7, 1.08],
+                  "ends": [0.54, 0.7, 1.08, 1.42],
+                  "length": 1.75
+                }
+              }
+            },
+            "female": {
+              "thai": "มาจากไหนคะ",
+              "particle": "ká",
+              "syllables": [
+                {
+                  "soundSpelling": "maa",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "jàak",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "nǎi",
+                  "tone": "rising",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ká",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["come", "from", "where"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/introducing-yourself/my-name-sam-reply-2-female-0fcabc0efda1.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.22, 0.44, 0.62, 0.96],
+                  "ends": [0.44, 0.62, 0.96, 1.2],
+                  "length": 1.41
+                }
+              }
+            }
+          }
+        },
+        {
           "meaning": "I live here too.",
           "lines": {
             "male": {
@@ -782,93 +859,6 @@
                   "starts": [0.2, 0.52, 0.74, 1.02, 1.4, 1.74],
                   "ends": [0.5, 0.74, 1.02, 1.4, 1.74, 2.02],
                   "length": 2.19
-                }
-              }
-            }
-          }
-        },
-        {
-          "meaning": "Do you like it here?",
-          "lines": {
-            "male": {
-              "thai": "ชอบที่นี่ไหมครับ",
-              "particle": "kráp",
-              "syllables": [
-                {
-                  "soundSpelling": "chɔ̂ɔp",
-                  "tone": "falling",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "tîi",
-                  "tone": "falling",
-                  "joinsNext": true
-                },
-                {
-                  "soundSpelling": "nîi",
-                  "tone": "falling",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "mái",
-                  "tone": "high",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "kráp",
-                  "tone": "high",
-                  "joinsNext": false
-                }
-              ],
-              "wordMeanings": ["like", "here", "or not?"],
-              "clip": {
-                "url": "https://audio.streetthai.app/preview/introducing-yourself/live-here-reply-2-male-198a04cc5807.mp3",
-                "source": "preview",
-                "timing": {
-                  "starts": [0.26, 0.62, 0.76, 0.92, 1.1],
-                  "ends": [0.6, 0.76, 0.92, 1.08, 1.4],
-                  "length": 1.62
-                }
-              }
-            },
-            "female": {
-              "thai": "ชอบที่นี่ไหมคะ",
-              "particle": "ká",
-              "syllables": [
-                {
-                  "soundSpelling": "chɔ̂ɔp",
-                  "tone": "falling",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "tîi",
-                  "tone": "falling",
-                  "joinsNext": true
-                },
-                {
-                  "soundSpelling": "nîi",
-                  "tone": "falling",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "mái",
-                  "tone": "high",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "ká",
-                  "tone": "high",
-                  "joinsNext": false
-                }
-              ],
-              "wordMeanings": ["like", "here", "or not?"],
-              "clip": {
-                "url": "https://audio.streetthai.app/preview/introducing-yourself/live-here-reply-2-female-68264b539164.mp3",
-                "source": "preview",
-                "timing": {
-                  "starts": [0.24, 0.66, 0.82, 1.02, 1.24],
-                  "ends": [0.64, 0.8, 1.02, 1.24, 1.48],
-                  "length": 1.72
                 }
               }
             }
@@ -5924,6 +5914,184 @@
       }
     },
     {
+      "id": "from-austria",
+      "status": "generated",
+      "meaning": "I'm from Austria.",
+      "lines": {
+        "male": {
+          "thai": "มาจากออสเตรียครับ",
+          "particle": "kráp",
+          "syllables": [
+            {
+              "soundSpelling": "maa",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "jàak",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "ɔ́t",
+              "tone": "high",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "dtria",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kráp",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["come", "from", "Austria"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/introducing-yourself/from-austria-male-b8c0b406227c.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.18, 0.34, 0.56, 0.78, 1.18],
+              "ends": [0.34, 0.56, 0.78, 1.18, 1.4],
+              "length": 1.54
+            }
+          }
+        },
+        "female": {
+          "thai": "มาจากออสเตรียค่ะ",
+          "particle": "kâ",
+          "syllables": [
+            {
+              "soundSpelling": "maa",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "jàak",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "ɔ́t",
+              "tone": "high",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "dtria",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kâ",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["come", "from", "Austria"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/introducing-yourself/from-austria-female-e791017ca5cd.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.16, 0.34, 0.58, 0.8, 1.24],
+              "ends": [0.34, 0.56, 0.8, 1.24, 1.46],
+              "length": 1.62
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "from-belgium",
+      "status": "generated",
+      "meaning": "I'm from Belgium.",
+      "lines": {
+        "male": {
+          "thai": "มาจากเบลเยียมครับ",
+          "particle": "kráp",
+          "syllables": [
+            {
+              "soundSpelling": "maa",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "jàak",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "been",
+              "tone": "mid",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "yîam",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kráp",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["come", "from", "Belgium"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/introducing-yourself/from-belgium-male-e21a630f8c94.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.18, 0.34, 0.54, 0.76, 1.12],
+              "ends": [0.34, 0.52, 0.76, 1.12, 1.34],
+              "length": 1.49
+            }
+          }
+        },
+        "female": {
+          "thai": "มาจากเบลเยียมค่ะ",
+          "particle": "kâ",
+          "syllables": [
+            {
+              "soundSpelling": "maa",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "jàak",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "been",
+              "tone": "mid",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "yîam",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kâ",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["come", "from", "Belgium"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/introducing-yourself/from-belgium-female-f95bdb96c6b3.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.18, 0.36, 0.58, 0.8, 1.22],
+              "ends": [0.34, 0.56, 0.8, 1.22, 1.44],
+              "length": 1.59
+            }
+          }
+        }
+      }
+    },
+    {
       "id": "from-canada",
       "status": "generated",
       "meaning": "I'm from Canada.",
@@ -6016,6 +6184,263 @@
             "timing": {
               "starts": [0.16, 0.34, 0.52, 0.7, 0.88, 1.22],
               "ends": [0.34, 0.52, 0.68, 0.88, 1.2, 1.46],
+              "length": 1.62
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "from-china",
+      "status": "generated",
+      "meaning": "I'm from China.",
+      "lines": {
+        "male": {
+          "thai": "มาจากจีนครับ",
+          "particle": "kráp",
+          "syllables": [
+            {
+              "soundSpelling": "maa",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "jàak",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "jiin",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kráp",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["come", "from", "China"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/introducing-yourself/from-china-male-b8ef47a78b42.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.18, 0.34, 0.6, 0.96],
+              "ends": [0.34, 0.58, 0.96, 1.18],
+              "length": 1.33
+            }
+          }
+        },
+        "female": {
+          "thai": "มาจากจีนค่ะ",
+          "particle": "kâ",
+          "syllables": [
+            {
+              "soundSpelling": "maa",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "jàak",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "jiin",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kâ",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["come", "from", "China"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/introducing-yourself/from-china-female-23a650dc9383.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.16, 0.32, 0.58, 0.96],
+              "ends": [0.32, 0.58, 0.94, 1.2],
+              "length": 1.33
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "from-denmark",
+      "status": "generated",
+      "meaning": "I'm from Denmark.",
+      "lines": {
+        "male": {
+          "thai": "มาจากเดนมาร์กครับ",
+          "particle": "kráp",
+          "syllables": [
+            {
+              "soundSpelling": "maa",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "jàak",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "den",
+              "tone": "mid",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "màak",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kráp",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["come", "from", "Denmark"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/introducing-yourself/from-denmark-male-01de055af9ae.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.18, 0.32, 0.48, 0.74, 1],
+              "ends": [0.32, 0.48, 0.74, 1, 1.2],
+              "length": 1.36
+            }
+          }
+        },
+        "female": {
+          "thai": "มาจากเดนมาร์กค่ะ",
+          "particle": "kâ",
+          "syllables": [
+            {
+              "soundSpelling": "maa",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "jàak",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "den",
+              "tone": "mid",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "màak",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kâ",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["come", "from", "Denmark"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/introducing-yourself/from-denmark-female-d6193eb3a0af.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.16, 0.34, 0.52, 0.78, 1.1],
+              "ends": [0.32, 0.52, 0.78, 1.1, 1.32],
+              "length": 1.44
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "from-finland",
+      "status": "generated",
+      "meaning": "I'm from Finland.",
+      "lines": {
+        "male": {
+          "thai": "มาจากฟินแลนด์ครับ",
+          "particle": "kráp",
+          "syllables": [
+            {
+              "soundSpelling": "maa",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "jàak",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "fin",
+              "tone": "mid",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "lɛɛn",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kráp",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["come", "from", "Finland"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/introducing-yourself/from-finland-male-8d9fa1ed62b3.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.18, 0.34, 0.54, 0.72, 1.06],
+              "ends": [0.32, 0.54, 0.72, 1.06, 1.3],
+              "length": 1.41
+            }
+          }
+        },
+        "female": {
+          "thai": "มาจากฟินแลนด์ค่ะ",
+          "particle": "kâ",
+          "syllables": [
+            {
+              "soundSpelling": "maa",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "jàak",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "fin",
+              "tone": "mid",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "lɛɛn",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kâ",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["come", "from", "Finland"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/introducing-yourself/from-finland-female-6cafc9402208.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.16, 0.36, 0.64, 0.84, 1.28],
+              "ends": [0.36, 0.62, 0.84, 1.28, 1.5],
               "length": 1.62
             }
           }
@@ -6310,6 +6735,303 @@
       }
     },
     {
+      "id": "from-ireland",
+      "status": "generated",
+      "meaning": "I'm from Ireland.",
+      "lines": {
+        "male": {
+          "thai": "มาจากไอร์แลนด์ครับ",
+          "particle": "kráp",
+          "syllables": [
+            {
+              "soundSpelling": "maa",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "jàak",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "ai",
+              "tone": "mid",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "lɛɛn",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kráp",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["come", "from", "Ireland"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/introducing-yourself/from-ireland-male-51fd696d9f5c.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.16, 0.34, 0.54, 0.76, 1.04],
+              "ends": [0.32, 0.54, 0.76, 1.04, 1.22],
+              "length": 1.38
+            }
+          }
+        },
+        "female": {
+          "thai": "มาจากไอร์แลนด์ค่ะ",
+          "particle": "kâ",
+          "syllables": [
+            {
+              "soundSpelling": "maa",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "jàak",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "ai",
+              "tone": "mid",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "lɛɛn",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kâ",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["come", "from", "Ireland"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/introducing-yourself/from-ireland-female-cf077728d56a.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.16, 0.32, 0.54, 0.76, 1.1],
+              "ends": [0.32, 0.54, 0.76, 1.1, 1.3],
+              "length": 1.44
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "from-israel",
+      "status": "generated",
+      "meaning": "I'm from Israel.",
+      "lines": {
+        "male": {
+          "thai": "มาจากอิสราเอลครับ",
+          "particle": "kráp",
+          "syllables": [
+            {
+              "soundSpelling": "maa",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "jàak",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "ìt",
+              "tone": "low",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "sà",
+              "tone": "low",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "raa",
+              "tone": "mid",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "een",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kráp",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["come", "from", "Israel"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/introducing-yourself/from-israel-male-4b3fc3b7db2b.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.18, 0.34, 0.54, 0.66, 0.74, 0.92, 1.2],
+              "ends": [0.34, 0.54, 0.66, 0.72, 0.92, 1.2, 1.42],
+              "length": 1.62
+            }
+          }
+        },
+        "female": {
+          "thai": "มาจากอิสราเอลค่ะ",
+          "particle": "kâ",
+          "syllables": [
+            {
+              "soundSpelling": "maa",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "jàak",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "ìt",
+              "tone": "low",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "sà",
+              "tone": "low",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "raa",
+              "tone": "mid",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "een",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kâ",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["come", "from", "Israel"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/introducing-yourself/from-israel-female-7b8fbab80226.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.18, 0.34, 0.56, 0.68, 0.76, 0.94, 1.22],
+              "ends": [0.34, 0.56, 0.68, 0.74, 0.94, 1.22, 1.44],
+              "length": 1.59
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "from-italy",
+      "status": "generated",
+      "meaning": "I'm from Italy.",
+      "lines": {
+        "male": {
+          "thai": "มาจากอิตาลีครับ",
+          "particle": "kráp",
+          "syllables": [
+            {
+              "soundSpelling": "maa",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "jàak",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "ì",
+              "tone": "low",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "dtaa",
+              "tone": "mid",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "lîi",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kráp",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["come", "from", "Italy"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/introducing-yourself/from-italy-male-b67784a77338.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.18, 0.34, 0.5, 0.62, 0.76, 1.02],
+              "ends": [0.34, 0.5, 0.62, 0.74, 1.02, 1.24],
+              "length": 1.38
+            }
+          }
+        },
+        "female": {
+          "thai": "มาจากอิตาลีค่ะ",
+          "particle": "kâ",
+          "syllables": [
+            {
+              "soundSpelling": "maa",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "jàak",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "ì",
+              "tone": "low",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "dtaa",
+              "tone": "mid",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "lîi",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kâ",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["come", "from", "Italy"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/introducing-yourself/from-italy-female-38fd5b7370ca.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.18, 0.34, 0.54, 0.66, 0.78, 1.06],
+              "ends": [0.34, 0.52, 0.66, 0.78, 1.06, 1.3],
+              "length": 1.44
+            }
+          }
+        }
+      }
+    },
+    {
       "id": "from-japan",
       "status": "generated",
       "meaning": "I'm from Japan.",
@@ -6399,6 +7121,491 @@
       }
     },
     {
+      "id": "from-malaysia",
+      "status": "generated",
+      "meaning": "I'm from Malaysia.",
+      "lines": {
+        "male": {
+          "thai": "มาจากมาเลเซียครับ",
+          "particle": "kráp",
+          "syllables": [
+            {
+              "soundSpelling": "maa",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "jàak",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "maa",
+              "tone": "mid",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "lee",
+              "tone": "mid",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "sia",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kráp",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["come", "from", "Malaysia"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/introducing-yourself/from-malaysia-male-c1cf2a77fdc6.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.18, 0.34, 0.6, 0.72, 0.84, 1.24],
+              "ends": [0.34, 0.6, 0.72, 0.84, 1.24, 1.48],
+              "length": 1.59
+            }
+          }
+        },
+        "female": {
+          "thai": "มาจากมาเลเซียค่ะ",
+          "particle": "kâ",
+          "syllables": [
+            {
+              "soundSpelling": "maa",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "jàak",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "maa",
+              "tone": "mid",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "lee",
+              "tone": "mid",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "sia",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kâ",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["come", "from", "Malaysia"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/introducing-yourself/from-malaysia-female-dca5da6a334f.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.18, 0.36, 0.62, 0.74, 0.88, 1.28],
+              "ends": [0.34, 0.62, 0.74, 0.86, 1.26, 1.52],
+              "length": 1.65
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "from-the-netherlands",
+      "status": "generated",
+      "meaning": "I'm from the Netherlands.",
+      "lines": {
+        "male": {
+          "thai": "มาจากเนเธอร์แลนด์ครับ",
+          "particle": "kráp",
+          "syllables": [
+            {
+              "soundSpelling": "maa",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "jàak",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "nee",
+              "tone": "mid",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "tə̂ə",
+              "tone": "falling",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "lɛɛn",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kráp",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["come", "from", "the Netherlands"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/introducing-yourself/from-the-netherlands-male-f8cd2d92c839.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.18, 0.34, 0.5, 0.6, 0.9, 1.26],
+              "ends": [0.32, 0.5, 0.6, 0.9, 1.26, 1.48],
+              "length": 1.62
+            }
+          }
+        },
+        "female": {
+          "thai": "มาจากเนเธอร์แลนด์ค่ะ",
+          "particle": "kâ",
+          "syllables": [
+            {
+              "soundSpelling": "maa",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "jàak",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "nee",
+              "tone": "mid",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "tə̂ə",
+              "tone": "falling",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "lɛɛn",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kâ",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["come", "from", "the Netherlands"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/introducing-yourself/from-the-netherlands-female-06d8a9711f34.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.16, 0.32, 0.52, 0.64, 0.86, 1.24],
+              "ends": [0.32, 0.52, 0.62, 0.86, 1.24, 1.46],
+              "length": 1.57
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "from-new-zealand",
+      "status": "generated",
+      "meaning": "I'm from New Zealand.",
+      "lines": {
+        "male": {
+          "thai": "มาจากนิวซีแลนด์ครับ",
+          "particle": "kráp",
+          "syllables": [
+            {
+              "soundSpelling": "maa",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "jàak",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "niu",
+              "tone": "mid",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "sii",
+              "tone": "mid",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "lɛɛn",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kráp",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["come", "from", "New Zealand"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/introducing-yourself/from-new-zealand-male-a745e5c95ddf.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.18, 0.32, 0.52, 0.7, 0.82, 1.16],
+              "ends": [0.32, 0.5, 0.7, 0.82, 1.16, 1.38],
+              "length": 1.49
+            }
+          }
+        },
+        "female": {
+          "thai": "มาจากนิวซีแลนด์ค่ะ",
+          "particle": "kâ",
+          "syllables": [
+            {
+              "soundSpelling": "maa",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "jàak",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "niu",
+              "tone": "mid",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "sii",
+              "tone": "mid",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "lɛɛn",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kâ",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["come", "from", "New Zealand"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/introducing-yourself/from-new-zealand-female-0f66d2c6f34b.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.16, 0.32, 0.54, 0.74, 0.86, 1.22],
+              "ends": [0.32, 0.54, 0.74, 0.86, 1.22, 1.46],
+              "length": 1.59
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "from-norway",
+      "status": "generated",
+      "meaning": "I'm from Norway.",
+      "lines": {
+        "male": {
+          "thai": "มาจากนอร์เวย์ครับ",
+          "particle": "kráp",
+          "syllables": [
+            {
+              "soundSpelling": "maa",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "jàak",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "nɔɔ",
+              "tone": "mid",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "wee",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kráp",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["come", "from", "Norway"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/introducing-yourself/from-norway-male-4b8ee3131db1.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.16, 0.32, 0.56, 0.82, 1.14],
+              "ends": [0.32, 0.56, 0.82, 1.14, 1.32],
+              "length": 1.44
+            }
+          }
+        },
+        "female": {
+          "thai": "มาจากนอร์เวย์ค่ะ",
+          "particle": "kâ",
+          "syllables": [
+            {
+              "soundSpelling": "maa",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "jàak",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "nɔɔ",
+              "tone": "mid",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "wee",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kâ",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["come", "from", "Norway"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/introducing-yourself/from-norway-female-84d5bd49065b.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.16, 0.34, 0.56, 0.8, 1.14],
+              "ends": [0.32, 0.56, 0.8, 1.14, 1.36],
+              "length": 1.49
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "from-the-philippines",
+      "status": "generated",
+      "meaning": "I'm from the Philippines.",
+      "lines": {
+        "male": {
+          "thai": "มาจากฟิลิปปินส์ครับ",
+          "particle": "kráp",
+          "syllables": [
+            {
+              "soundSpelling": "maa",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "jàak",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "fí",
+              "tone": "high",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "líp",
+              "tone": "high",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "bpin",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kráp",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["come", "from", "the Philippines"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/introducing-yourself/from-the-philippines-male-0eb5ae60c18b.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.16, 0.32, 0.52, 0.62, 0.82, 1.06],
+              "ends": [0.32, 0.52, 0.62, 0.82, 1.06, 1.24],
+              "length": 1.41
+            }
+          }
+        },
+        "female": {
+          "thai": "มาจากฟิลิปปินส์ค่ะ",
+          "particle": "kâ",
+          "syllables": [
+            {
+              "soundSpelling": "maa",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "jàak",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "fí",
+              "tone": "high",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "líp",
+              "tone": "high",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "bpin",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kâ",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["come", "from", "the Philippines"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/introducing-yourself/from-the-philippines-female-beb216300b63.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.18, 0.36, 0.64, 0.74, 0.96, 1.3],
+              "ends": [0.36, 0.64, 0.74, 0.96, 1.3, 1.54],
+              "length": 1.67
+            }
+          }
+        }
+      }
+    },
+    {
       "id": "from-poland",
       "status": "generated",
       "meaning": "I'm from Poland.",
@@ -6482,6 +7689,580 @@
               "starts": [0.16, 0.38, 0.62, 0.8, 1.26],
               "ends": [0.36, 0.62, 0.8, 1.26, 1.5],
               "length": 1.62
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "from-russia",
+      "status": "generated",
+      "meaning": "I'm from Russia.",
+      "lines": {
+        "male": {
+          "thai": "มาจากรัสเซียครับ",
+          "particle": "kráp",
+          "syllables": [
+            {
+              "soundSpelling": "maa",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "jàak",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "rát",
+              "tone": "high",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "sia",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kráp",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["come", "from", "Russia"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/introducing-yourself/from-russia-male-69dabe5b25fd.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.18, 0.34, 0.52, 0.72, 1.06],
+              "ends": [0.34, 0.52, 0.72, 1.06, 1.3],
+              "length": 1.41
+            }
+          }
+        },
+        "female": {
+          "thai": "มาจากรัสเซียค่ะ",
+          "particle": "kâ",
+          "syllables": [
+            {
+              "soundSpelling": "maa",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "jàak",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "rát",
+              "tone": "high",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "sia",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kâ",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["come", "from", "Russia"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/introducing-yourself/from-russia-female-b7ca0e7e63d1.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.18, 0.38, 0.58, 0.76, 1.12],
+              "ends": [0.38, 0.56, 0.76, 1.12, 1.34],
+              "length": 1.49
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "from-singapore",
+      "status": "generated",
+      "meaning": "I'm from Singapore.",
+      "lines": {
+        "male": {
+          "thai": "มาจากสิงคโปร์ครับ",
+          "particle": "kráp",
+          "syllables": [
+            {
+              "soundSpelling": "maa",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "jàak",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "sǐng",
+              "tone": "rising",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "ká",
+              "tone": "high",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "bpoo",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kráp",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["come", "from", "Singapore"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/introducing-yourself/from-singapore-male-67a4c92fb209.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.18, 0.32, 0.52, 0.68, 0.7, 1.12],
+              "ends": [0.32, 0.52, 0.68, 0.7, 1.12, 1.34],
+              "length": 1.62
+            }
+          }
+        },
+        "female": {
+          "thai": "มาจากสิงคโปร์ค่ะ",
+          "particle": "kâ",
+          "syllables": [
+            {
+              "soundSpelling": "maa",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "jàak",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "sǐng",
+              "tone": "rising",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "ká",
+              "tone": "high",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "bpoo",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kâ",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["come", "from", "Singapore"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/introducing-yourself/from-singapore-female-6f0e12d49f23.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.18, 0.34, 0.52, 0.7, 0.74, 1.18],
+              "ends": [0.32, 0.52, 0.7, 0.74, 1.18, 1.42],
+              "length": 1.57
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "from-south-korea",
+      "status": "generated",
+      "meaning": "I'm from Korea.",
+      "lines": {
+        "male": {
+          "thai": "มาจากเกาหลีครับ",
+          "particle": "kráp",
+          "syllables": [
+            {
+              "soundSpelling": "maa",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "jàak",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "gao",
+              "tone": "mid",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "lǐi",
+              "tone": "rising",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kráp",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["come", "from", "Korea"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/introducing-yourself/from-south-korea-male-3f9f299af995.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.16, 0.32, 0.52, 0.72, 1.02],
+              "ends": [0.32, 0.52, 0.72, 1.02, 1.24],
+              "length": 1.38
+            }
+          }
+        },
+        "female": {
+          "thai": "มาจากเกาหลีค่ะ",
+          "particle": "kâ",
+          "syllables": [
+            {
+              "soundSpelling": "maa",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "jàak",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "gao",
+              "tone": "mid",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "lǐi",
+              "tone": "rising",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kâ",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["come", "from", "Korea"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/introducing-yourself/from-south-korea-female-3088517e7a5a.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.16, 0.34, 0.54, 0.76, 1.08],
+              "ends": [0.34, 0.52, 0.76, 1.08, 1.34],
+              "length": 1.46
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "from-spain",
+      "status": "generated",
+      "meaning": "I'm from Spain.",
+      "lines": {
+        "male": {
+          "thai": "มาจากสเปนครับ",
+          "particle": "kráp",
+          "syllables": [
+            {
+              "soundSpelling": "maa",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "jàak",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "sà",
+              "tone": "low",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "bpeen",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kráp",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["come", "from", "Spain"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/introducing-yourself/from-spain-male-81108b691cfe.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.18, 0.32, 0.52, 0.6, 0.96],
+              "ends": [0.32, 0.52, 0.6, 0.96, 1.16],
+              "length": 1.33
+            }
+          }
+        },
+        "female": {
+          "thai": "มาจากสเปนค่ะ",
+          "particle": "kâ",
+          "syllables": [
+            {
+              "soundSpelling": "maa",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "jàak",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "sà",
+              "tone": "low",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "bpeen",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kâ",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["come", "from", "Spain"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/introducing-yourself/from-spain-female-06a5dddbd867.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.18, 0.36, 0.58, 0.68, 1.08],
+              "ends": [0.36, 0.56, 0.68, 1.08, 1.32],
+              "length": 1.44
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "from-sweden",
+      "status": "generated",
+      "meaning": "I'm from Sweden.",
+      "lines": {
+        "male": {
+          "thai": "มาจากสวีเดนครับ",
+          "particle": "kráp",
+          "syllables": [
+            {
+              "soundSpelling": "maa",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "jàak",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "sà",
+              "tone": "low",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "wii",
+              "tone": "mid",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "den",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kráp",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["come", "from", "Sweden"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/introducing-yourself/from-sweden-male-d072811a6c00.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.18, 0.34, 0.6, 0.68, 0.86, 1.16],
+              "ends": [0.34, 0.58, 0.66, 0.86, 1.16, 1.38],
+              "length": 1.54
+            }
+          }
+        },
+        "female": {
+          "thai": "มาจากสวีเดนค่ะ",
+          "particle": "kâ",
+          "syllables": [
+            {
+              "soundSpelling": "maa",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "jàak",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "sà",
+              "tone": "low",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "wii",
+              "tone": "mid",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "den",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kâ",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["come", "from", "Sweden"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/introducing-yourself/from-sweden-female-a6f2bdbb4285.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.18, 0.34, 0.62, 0.72, 0.88, 1.22],
+              "ends": [0.34, 0.62, 0.7, 0.88, 1.22, 1.46],
+              "length": 1.59
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "from-switzerland",
+      "status": "generated",
+      "meaning": "I'm from Switzerland.",
+      "lines": {
+        "male": {
+          "thai": "มาจากสวิตเซอร์แลนด์ครับ",
+          "particle": "kráp",
+          "syllables": [
+            {
+              "soundSpelling": "maa",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "jàak",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "sà",
+              "tone": "low",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "wít",
+              "tone": "high",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "səə",
+              "tone": "mid",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "lɛɛn",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kráp",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["come", "from", "Switzerland"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/introducing-yourself/from-switzerland-male-464ec23846ae.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.18, 0.36, 0.64, 0.72, 0.84, 1, 1.32],
+              "ends": [0.36, 0.64, 0.7, 0.84, 1, 1.32, 1.48],
+              "length": 1.67
+            }
+          }
+        },
+        "female": {
+          "thai": "มาจากสวิตเซอร์แลนด์ค่ะ",
+          "particle": "kâ",
+          "syllables": [
+            {
+              "soundSpelling": "maa",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "jàak",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "sà",
+              "tone": "low",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "wít",
+              "tone": "high",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "səə",
+              "tone": "mid",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "lɛɛn",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kâ",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["come", "from", "Switzerland"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/introducing-yourself/from-switzerland-female-3649fe6b1b25.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.18, 0.36, 0.66, 0.72, 0.86, 1.04, 1.4],
+              "ends": [0.36, 0.64, 0.72, 0.86, 1.04, 1.4, 1.62],
+              "length": 1.78
             }
           }
         }
