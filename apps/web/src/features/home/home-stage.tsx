@@ -99,7 +99,7 @@ export function HomeStage({
     following,
     previous,
     done,
-    isHeardOut,
+    heardOut,
     keep,
     meet,
     hearOut,
@@ -127,19 +127,22 @@ export function HomeStage({
   const words = useWordSwitch(memory, useGlide(stage, '[data-slot="stage-syllable"]'));
   const meanings = useWordMeanings(card?.lines[voice]);
   const hasMeanings = meanings !== undefined;
+  const replyVoice = memory.replyVoice ?? DEFAULT_REPLY_VOICE;
+  const answers = card?.replyVariants.filter(({ lines }) => lines[replyVoice].clip) ?? [];
   const playback = useClipPlayback({
     audio,
     url,
     autoPlay: url !== undefined && phrase?.id === startId,
     playbackRate: isSlower ? slowerRate : 1,
     onEnd() {
-      if (!isHeardOut) setHeardHere(phrase?.id);
-      hearOut();
+      if (heardOut === undefined) setHeardHere(phrase?.id);
+      hearOut(answers.map(({ meaning }) => meaning));
     },
   });
-  const replyVoice = memory.replyVoice ?? DEFAULT_REPLY_VOICE;
-  const firstReply = isHeardOut && next?.isRepeat !== true ? card?.replyVariants[0] : undefined;
-  const answer = firstReply?.lines[replyVoice].clip === undefined ? undefined : firstReply;
+  const answer =
+    next?.isRepeat === true
+      ? undefined
+      : answers.find(({ meaning }) => meaning === heardOut?.answer);
   const answerPlayback = useClipPlayback({
     audio,
     url: answer?.lines[replyVoice].clip?.url,

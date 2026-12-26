@@ -114,6 +114,22 @@ test("the answer stays for this visit, also after the page of the phrase, and a 
   expect(local.has(placesKey) && local.has(startedKey)).toBe(true);
 });
 
+test("the same answer does not come twice in a row, and stays the same on the way back", async () => {
+  const [first, second] = phraseCard("not-spicy").replyVariants;
+  if (first === undefined || second === undefined) throw new Error("the card has one answer");
+  const { audio } = await openHome({
+    change: (card) => ({ ...card, replyVariants: [first, second] }),
+  });
+  await hear(audio);
+  await expect.element(answer).toHaveAccessibleName(`They may say: ${first.meaning} Play`);
+  await next.click();
+  await expect.poll(() => audio.started).toHaveLength(2);
+  audio.finish();
+  await expect.element(answer).toHaveAccessibleName(`They may say: ${second.meaning} Play`);
+  await previous.click();
+  await expect.element(answer).toHaveAccessibleName(`They may say: ${first.meaning} Play`);
+});
+
 test("a phrase without an answer keeps the row as it was", async () => {
   const { audio } = await openHome({ change: (card) => ({ ...card, replyVariants: [] }) });
   await hear(audio);

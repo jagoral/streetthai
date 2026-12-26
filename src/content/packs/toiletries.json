@@ -1,0 +1,586 @@
+{
+  "id": "toiletries",
+  "automatedChecksPassed": true,
+  "spotCheck": null,
+  "isWhole": true,
+  "wordSet": {
+    "title": "Toiletries and small things",
+    "endsOn": "have-sunscreen"
+  },
+  "phrases": [],
+  "prices": [],
+  "dishes": [],
+  "words": [
+    {
+      "id": "word-soap",
+      "status": "generated",
+      "meaning": "soap",
+      "lines": {
+        "male": {
+          "thai": "สบู่",
+          "syllables": [
+            {
+              "soundSpelling": "sà",
+              "tone": "low",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "bùu",
+              "tone": "low",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["soap"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/toiletries/word-soap-male-ee7d7e64108e.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.16, 0.38],
+              "ends": [0.26, 0.74],
+              "length": 0.99
+            }
+          }
+        },
+        "female": {
+          "thai": "สบู่",
+          "syllables": [
+            {
+              "soundSpelling": "sà",
+              "tone": "low",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "bùu",
+              "tone": "low",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["soap"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/toiletries/word-soap-female-4e88d97f762d.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.18, 0.38],
+              "ends": [0.3, 0.82],
+              "length": 0.99
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "word-shampoo",
+      "status": "generated",
+      "meaning": "shampoo",
+      "lines": {
+        "male": {
+          "thai": "แชมพู",
+          "syllables": [
+            {
+              "soundSpelling": "chɛm",
+              "tone": "mid",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "puu",
+              "tone": "mid",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["shampoo"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/toiletries/word-shampoo-male-dc36a0c4275b.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.14, 0.58],
+              "ends": [0.58, 0.96],
+              "length": 1.25
+            }
+          }
+        },
+        "female": {
+          "thai": "แชมพู",
+          "syllables": [
+            {
+              "soundSpelling": "chɛm",
+              "tone": "mid",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "puu",
+              "tone": "mid",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["shampoo"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/toiletries/word-shampoo-female-5e199a6095f1.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.16, 0.58],
+              "ends": [0.58, 1.04],
+              "length": 1.2
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "word-toothpaste",
+      "status": "generated",
+      "meaning": "toothpaste",
+      "lines": {
+        "male": {
+          "thai": "ยาสีฟัน",
+          "syllables": [
+            {
+              "soundSpelling": "yaa",
+              "tone": "mid",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "sǐi",
+              "tone": "rising",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "fan",
+              "tone": "mid",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["toothpaste"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/toiletries/word-toothpaste-male-1c039008207c.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.18, 0.46, 0.78],
+              "ends": [0.44, 0.78, 1.1],
+              "length": 1.28
+            }
+          }
+        },
+        "female": {
+          "thai": "ยาสีฟัน",
+          "syllables": [
+            {
+              "soundSpelling": "yaa",
+              "tone": "mid",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "sǐi",
+              "tone": "rising",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "fan",
+              "tone": "mid",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["toothpaste"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/toiletries/word-toothpaste-female-f14e9902e7b8.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.16, 0.48, 0.82],
+              "ends": [0.46, 0.8, 1.2],
+              "length": 1.33
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "word-toothbrush",
+      "status": "generated",
+      "meaning": "toothbrush",
+      "lines": {
+        "male": {
+          "thai": "แปรงสีฟัน",
+          "syllables": [
+            {
+              "soundSpelling": "bprɛɛng",
+              "tone": "mid",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "sǐi",
+              "tone": "rising",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "fan",
+              "tone": "mid",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["toothbrush"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/toiletries/word-toothbrush-male-032844036fba.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.18, 0.58, 0.88],
+              "ends": [0.58, 0.74, 1.2],
+              "length": 1.38
+            }
+          }
+        },
+        "female": {
+          "thai": "แปรงสีฟัน",
+          "syllables": [
+            {
+              "soundSpelling": "bprɛɛng",
+              "tone": "mid",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "sǐi",
+              "tone": "rising",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "fan",
+              "tone": "mid",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["toothbrush"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/toiletries/word-toothbrush-female-9bd41f1cf86c.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.08, 0.48, 0.78],
+              "ends": [0.46, 0.78, 1.18],
+              "length": 1.36
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "word-tissues",
+      "status": "generated",
+      "meaning": "tissues",
+      "lines": {
+        "male": {
+          "thai": "ทิชชู่",
+          "syllables": [
+            {
+              "soundSpelling": "tít",
+              "tone": "high",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "chûu",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["tissues"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/toiletries/word-tissues-male-2ce930c95d99.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.18, 0.52],
+              "ends": [0.52, 0.88],
+              "length": 1.12
+            }
+          }
+        },
+        "female": {
+          "thai": "ทิชชู่",
+          "syllables": [
+            {
+              "soundSpelling": "tít",
+              "tone": "high",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "chûu",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["tissues"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/toiletries/word-tissues-female-a88d4a0065e0.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.12, 0.5],
+              "ends": [0.5, 0.94],
+              "length": 1.1
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "word-sunscreen",
+      "status": "generated",
+      "meaning": "sunscreen",
+      "lines": {
+        "male": {
+          "thai": "ครีมกันแดด",
+          "syllables": [
+            {
+              "soundSpelling": "kriim",
+              "tone": "mid",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "gan",
+              "tone": "mid",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "dɛ̀ɛt",
+              "tone": "low",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["sunscreen"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/toiletries/word-sunscreen-male-5fd74dfcf42a.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.16, 0.52, 0.72],
+              "ends": [0.52, 0.72, 1.06],
+              "length": 1.23
+            }
+          }
+        },
+        "female": {
+          "thai": "ครีมกันแดด",
+          "syllables": [
+            {
+              "soundSpelling": "kriim",
+              "tone": "mid",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "gan",
+              "tone": "mid",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "dɛ̀ɛt",
+              "tone": "low",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["sunscreen"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/toiletries/word-sunscreen-female-5e26aace0c64.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.14, 0.54, 0.76],
+              "ends": [0.54, 0.76, 1.16],
+              "length": 1.23
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "word-umbrella",
+      "status": "generated",
+      "meaning": "umbrella",
+      "lines": {
+        "male": {
+          "thai": "ร่ม",
+          "syllables": [
+            {
+              "soundSpelling": "rôm",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["umbrella"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/toiletries/word-umbrella-male-93ce0bb90f68.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.18],
+              "ends": [0.48],
+              "length": 0.76
+            }
+          }
+        },
+        "female": {
+          "thai": "ร่ม",
+          "syllables": [
+            {
+              "soundSpelling": "rôm",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["umbrella"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/toiletries/word-umbrella-female-c1ea4f8b337a.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.18],
+              "ends": [0.56],
+              "length": 0.78
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "word-battery",
+      "status": "generated",
+      "meaning": "battery (such as AA)",
+      "lines": {
+        "male": {
+          "thai": "ถ่าน",
+          "syllables": [
+            {
+              "soundSpelling": "tàan",
+              "tone": "low",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["battery"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/toiletries/word-battery-male-8028d5952cf6.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.16],
+              "ends": [0.66],
+              "length": 0.89
+            }
+          }
+        },
+        "female": {
+          "thai": "ถ่าน",
+          "syllables": [
+            {
+              "soundSpelling": "tàan",
+              "tone": "low",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["battery"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/toiletries/word-battery-female-a11c0bc78542.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.14],
+              "ends": [0.72],
+              "length": 0.89
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "word-charger",
+      "status": "generated",
+      "meaning": "charger",
+      "lines": {
+        "male": {
+          "thai": "ที่ชาร์จ",
+          "syllables": [
+            {
+              "soundSpelling": "tîi",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "cháat",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["device", "charge"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/toiletries/word-charger-male-2df8e1bc094e.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.16, 0.4],
+              "ends": [0.4, 0.9],
+              "length": 1.12
+            }
+          }
+        },
+        "female": {
+          "thai": "ที่ชาร์จ",
+          "syllables": [
+            {
+              "soundSpelling": "tîi",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "cháat",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["device", "charge"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/toiletries/word-charger-female-ea739df40dc4.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.12, 0.4],
+              "ends": [0.4, 1],
+              "length": 1.18
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "word-sim-card",
+      "status": "generated",
+      "meaning": "SIM card",
+      "lines": {
+        "male": {
+          "thai": "ซิม",
+          "syllables": [
+            {
+              "soundSpelling": "sim",
+              "tone": "mid",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["SIM card"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/toiletries/word-sim-card-male-d13d7dd9d85c.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.2],
+              "ends": [0.56],
+              "length": 0.78
+            }
+          }
+        },
+        "female": {
+          "thai": "ซิม",
+          "syllables": [
+            {
+              "soundSpelling": "sim",
+              "tone": "mid",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["SIM card"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/toiletries/word-sim-card-female-1c869739c73c.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.2],
+              "ends": [0.64],
+              "length": 0.81
+            }
+          }
+        }
+      }
+    }
+  ],
+  "buildUps": []
+}
