@@ -139,10 +139,10 @@ function RootDocument({ children }: RootDocumentProps) {
       suppressHydrationWarning
     >
       <head>
-        <ScriptOnce>{loadingScript}</ScriptOnce>
         <HeadContent />
       </head>
       <body>
+        <ScriptOnce>{loadingScript}</ScriptOnce>
         <ThemeProvider beforePaint={politeMark}>{children}</ThemeProvider>
         <Scripts />
       </body>
