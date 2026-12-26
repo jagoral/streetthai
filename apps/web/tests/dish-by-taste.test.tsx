@@ -1,7 +1,7 @@
 import type { OrderChange } from "@streetthai/content";
 import { orderChangesOf } from "@streetthai/content/order-lines";
 import { expect, test } from "vitest";
-import { page } from "vitest/browser";
+import { page, userEvent } from "vitest/browser";
 import { notEverything } from "../src/features/food/dish-words.ts";
 import { mountApp, useAppPage } from "./app-harness.tsx";
 import { changesOf, packDish } from "./dish-content.ts";
@@ -40,6 +40,33 @@ test.each(sizes)(
     expect(audio.started.at(-1)).toBe(order.clip?.url);
   },
 );
+
+test("on a laptop Space plays the order after a click on a change, and the change stays", async () => {
+  await page.viewport(1280, 800);
+  const { audio } = await mountApp("/food/som-tam");
+  await changeButton("Less spicy").click();
+  await userEvent.keyboard(" ");
+  await expect.poll(() => audio.started).toHaveLength(1);
+  await expect.element(changeButton("Less spicy")).toHaveAttribute("aria-pressed", "true");
+});
+
+test.each([
+  ["Space", " "],
+  ["Enter", "{Enter}"],
+])("%s works on a change that the Tab key reached", async (_, key) => {
+  await page.viewport(1280, 800);
+  const { audio } = await mountApp("/food/som-tam");
+  const button = changeButton("Less spicy");
+  await expect.element(button).toBeVisible();
+  for (let step = 0; step < 40 && document.activeElement !== button.element(); step += 1)
+    await userEvent.tab();
+  await expect.element(button).toHaveFocus();
+  await userEvent.keyboard(key);
+  await expect.element(button).toHaveAttribute("aria-pressed", "true");
+  await userEvent.keyboard(key);
+  await expect.element(button).toHaveAttribute("aria-pressed", "false");
+  expect(audio.started).toEqual([]);
+});
 
 test("one change takes the place of the other", async () => {
   await mountApp("/food/som-tam");

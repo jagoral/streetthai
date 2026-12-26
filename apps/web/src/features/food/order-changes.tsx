@@ -1,5 +1,6 @@
 import type { DishSentence, OrderChange, OrderChangeId } from "@streetthai/content";
 import { cn } from "../../lib/utils.ts";
+import { keepFocus } from "../../stage/stage-keys.ts";
 
 interface OrderChangesProps {
   readonly changes: readonly OrderChange[];
@@ -22,6 +23,7 @@ export function OrderChanges({ changes, chosen, onChoose, className }: OrderChan
           key={id}
           type="button"
           aria-pressed={id === chosen}
+          onMouseDown={keepFocus}
           onClick={() => onChoose(id === chosen ? undefined : id)}
           className="min-h-11 rounded-full border border-border bg-card px-4 text-ui-md font-medium text-card-foreground transition-[scale,background-color,color] duration-120 ease-settle active:scale-97 motion-reduce:active:scale-100 aria-pressed:border-primary aria-pressed:bg-primary aria-pressed:text-primary-foreground forced-colors:aria-pressed:outline-2"
         >
