@@ -1,7 +1,8 @@
 import { OpensSounds, soundsTitle, useSoundsOpener } from "../sounds/sounds-link.tsx";
 import { openerIn } from "../../lib/focus-return.ts";
 import { Chevron } from "../../components/chevron.tsx";
-import { useLayoutEffect, useRef, useState } from "react";
+import { sentenceStarts } from "@streetthai/content";
+import { useLayoutEffect, useMemo, useRef, useState } from "react";
 import type { AudioPlayer } from "../../audio/audio-player.ts";
 import { useSlower, type SlowerStore } from "../../audio/slower-store.ts";
 import { useHeard } from "../../audio/use-heard.ts";
@@ -157,6 +158,7 @@ export function PhraseStage({
   const isWide = window.width >= 1200;
   const isLow = window.height < 780;
   const firstRow = reply === undefined ? card.firstRow : undefined;
+  const sentences = useMemo(() => sentenceStarts(large.line), [large.line]);
   const cardWord = cardWordSize(lines, window, firstRow);
   const tip = (
     <>
@@ -307,6 +309,7 @@ export function PhraseStage({
             thai={large.line.thai}
             {...largestWords(window)}
             firstRow={firstRow}
+            sentences={sentences}
             meanings={words.isOn ? meanings : undefined}
             ride={url === undefined ? undefined : ride}
           />

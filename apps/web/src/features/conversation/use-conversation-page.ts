@@ -3,8 +3,8 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { useLearner } from "../learner/use-learner-voice.ts";
 import { useOpenStep } from "../steps/use-open-step.ts";
 import { addressOf, openPlace } from "./conversation-address.ts";
-import { places, type Place } from "./conversation-run.ts";
-import { saidIds, type Choices } from "./conversation-steps.ts";
+import { places, type Choices, type Place } from "./conversation-places.ts";
+import { saidIds } from "./conversation-steps.ts";
 
 declare module "@tanstack/react-router" {
   interface HistoryState {

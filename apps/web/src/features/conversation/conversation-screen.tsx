@@ -19,6 +19,7 @@ import { TrailBar } from "../steps/trail-bar.tsx";
 import type { TrailSize } from "../steps/trail.ts";
 import { Answers } from "./answers.tsx";
 import { ballBox, type BallGoal } from "./conversation-ball.ts";
+import { isSamePlace, noChoices, type Choices, type Place } from "./conversation-places.ts";
 import {
   type LetterHelp,
   type Note,
@@ -42,12 +43,10 @@ import {
   isAsking,
   isFromMemory,
   isListening,
-  isSamePlace,
   isSlowed,
   type ConversationRun,
-  type Place,
 } from "./conversation-run.ts";
-import { stopsAtGap, noChoices, talkParts, type Choices } from "./conversation-steps.ts";
+import { stopsAtGap, talkParts } from "./conversation-steps.ts";
 import { fitConversationLine } from "./line-fit.ts";
 import { OwnWordButtons, OwnWordField } from "./own-word-field.tsx";
 import { writtenCountry } from "./written-country.ts";
