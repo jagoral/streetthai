@@ -1,15 +1,12 @@
 import { useEffect, useState } from "react";
 import type { ClipPlayback } from "../../../audio/use-clip-playback.ts";
 import { browserMotion, type RideMotion } from "../../../ride/ride-motion.ts";
-import type { SeenPictures } from "./seen-pictures.ts";
 
 export interface PictureStepOptions {
-  readonly wordId: string;
   readonly playback: Pick<ClipPlayback, "status" | "toggle" | "stop" | "clipTime">;
   /** How often the clip of the word sounded to its end. */
   readonly heard: number;
   readonly motion?: RideMotion | undefined;
-  readonly seen: SeenPictures;
 }
 
 export interface PictureState {
@@ -23,17 +20,14 @@ export interface PictureState {
  * Follows the clip of a word and gives the state of its picture, or nothing while there is none. The first
  * voice of a tap has no picture, so that the ear and the tone line come first. After a short breath the
  * picture comes and stands. Then the word sounds once more, and the picture does what it means together
- * with the voice. Once the Learner has seen both steps, the word sounds once and the picture moves after it.
+ * with the voice. The next tap shows the next step, and the one after that starts again.
  */
 export function usePictureStep({
-  wordId,
   playback: { status, toggle, stop, clipTime },
   heard,
   motion = browserMotion,
-  seen,
 }: PictureStepOptions): PictureState | undefined {
   const [step, setStep] = useState<PictureState["step"]>(0);
-  const [isKnown, setIsKnown] = useState(false);
   const [place, setPlace] = useState<PicturePlace>("away");
   const [wasPlaying, setWasPlaying] = useState(false);
   const [lastHeard, setLastHeard] = useState(heard);
@@ -43,7 +37,6 @@ export function usePictureStep({
     setWasPlaying(isPlaying);
     if (isPlaying && place !== "says") {
       setPlace("away");
-      setIsKnown(seen.has(wordId));
       if (step === 2) setStep(0);
     }
     if (!isPlaying && place === "says") {
@@ -64,20 +57,11 @@ export function usePictureStep({
 
   useEffect(() => {
     if (place !== "stands") return;
-    const cancel = after(
-      motion,
-      isKnown ? glanceFor : motion.reduced() ? looksFor : standsFor,
-      () => {
-        if (isKnown) {
-          setPlace("rests");
-          setStep(next);
-          return;
-        }
-        if (document.visibilityState !== "visible") return;
-        setPlace("says");
-        toggle();
-      },
-    );
+    const cancel = after(motion, motion.reduced() ? looksFor : standsFor, () => {
+      if (document.visibilityState !== "visible") return;
+      setPlace("says");
+      toggle();
+    });
     const endListening = onEveryPress(() => {
       setPlace("rests");
       setStep(next);
@@ -86,7 +70,7 @@ export function usePictureStep({
       cancel();
       endListening();
     };
-  }, [isKnown, motion, next, place, toggle]);
+  }, [motion, next, place, toggle]);
 
   useEffect(() => {
     if (place !== "says") return;
@@ -99,10 +83,6 @@ export function usePictureStep({
       },
     );
   }, [clipTime, motion, next, place]);
-
-  useEffect(() => {
-    if (step === 2) seen.add(wordId);
-  }, [seen, step, wordId]);
 
   const speaks = place === "says" || place === "moves";
   useEffect(() => {
@@ -130,9 +110,6 @@ const standsFor = 520;
 
 /** The same with reduced motion, where the Learner has a still picture to look at. */
 const looksFor = 900;
-
-/** How long the picture of a known word stands before it moves by itself, in ms. */
-const glanceFor = 200;
 
 /** Calls `act` on the first frame that is at least `wait` ms later. Returns how to cancel it. */
 function after(motion: RideMotion, wait: number, act: () => void): () => void {

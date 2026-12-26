@@ -113,19 +113,14 @@ test("the first voice has no picture, and the second one moves it, a step furthe
   expect(new Set(app.audio.started).size).toBe(1);
 });
 
-test("a known word sounds once, and its picture moves after the voice, a step at each tap", async () => {
+test("after its second step the picture starts again, and every tap sounds the word twice", async () => {
   const app = await open();
-  for (const _ of [1, 2]) await seeStep(app, "big");
-  for (const wanted of ["1", "2", "1"]) {
+  for (const wanted of ["1", "2", "1", "2"]) {
     const clips = app.audio.started.length;
-    await word("big").click();
-    await framesPassed();
-    expect(shown()).toHaveLength(0);
-    await say(app, "big");
-    await expect.poll(step).toBe(wanted);
-    await pausesPassed();
+    await seeStep(app, "big");
     expect(step()).toBe(wanted);
-    expect(app.audio.started).toHaveLength(clips + 1);
+    await pausesPassed();
+    expect(app.audio.started).toHaveLength(clips + 2);
   }
 });
 
@@ -193,15 +188,6 @@ test("a word that is stopped before its end shows no picture", async () => {
   await expect.element(word("big")).not.toHaveAttribute("aria-current");
   await framesPassed();
   expect(shown()).toHaveLength(0);
-});
-
-test("the device remembers the words whose two steps were seen", async () => {
-  const local = new Map<string, string>();
-  const app = await open({ local });
-  for (const meaning of ["big", "fast"]) {
-    for (const _ of [1, 2]) await seeStep(app, meaning);
-  }
-  await expect.poll(() => [...local.values()]).toContain("word-big word-fast");
 });
 
 test("only the word that played last has a picture", async () => {

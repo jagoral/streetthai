@@ -29,7 +29,6 @@ import {
   movingPictures,
   type MovingPictures,
 } from "../src/features/words/moving/moving-pictures.ts";
-import { createSeenPictures } from "../src/features/words/moving/seen-pictures.ts";
 import { createFocusReturn } from "../src/lib/focus-return.ts";
 import { createListScroll } from "../src/lib/list-scroll.ts";
 import { Route as rootRoute, type RouterContext } from "../src/routes/__root.tsx";
@@ -203,7 +202,6 @@ export async function mountApp(path: string, setup: AppSetup = {}): Promise<Moun
     soundsMark: createSoundsMark(() => localStorage),
     conversationStore: createConversationStore(() => localStorage),
     movingPictures: setup.movingPictures ?? movingPictures,
-    seenPictures: createSeenPictures(() => localStorage),
   };
   const router = createRouter({
     routeTree,
