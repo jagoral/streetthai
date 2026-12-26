@@ -1,0 +1,122 @@
+import type { SettingStorage } from "../../audio/click-sounds-setting.ts";
+import type { Clock } from "../../billing/clock.ts";
+import { parseMetDays } from "./met-days.parse.ts";
+
+/** A day of the Learner by the clock and the time zone of the device, such as `2026-12-26`. */
+export type LocalDay = string;
+
+/** On how many different days the Learner has met a line, and the last of them. */
+export interface MetDays {
+  readonly days: number;
+  readonly last: LocalDay;
+}
+
+/** What the device keeps. */
+export interface MetRecord {
+  /** The last day on which the Learner met any line. */
+  readonly last: LocalDay;
+  /** The last such day before `last`. */
+  readonly before?: LocalDay | undefined;
+  /** The lines by their ids: phrases, and the words that the Learner says in the first conversation. */
+  readonly lines: ReadonlyMap<string, MetDays>;
+}
+
+/**
+ * Keeps on this device on how many days the Learner has met each line, so that old ones can come back. It never
+ * leaves the device. `oldLines` reads it. Injected from the composition root (`router.tsx`) through the router
+ * context key `metDays`.
+ */
+export interface MetDaysStore {
+  /** Every line that was met since the device keeps days. */
+  read(): ReadonlyMap<string, MetDays>;
+  today(): LocalDay;
+  yesterday(): LocalDay;
+  /** How many days ago the Learner last met a line on another day than today, or `undefined` when they never did. */
+  daysAway(): number | undefined;
+  /** Counts today for a line, once. `wasMet` says that it was met before, maybe on a day that nobody kept. */
+  meet(id: string, wasMet?: boolean): void;
+  /** Counts today for an old line that was heard where it came back. The Learner's place in the Topics stays. */
+  repeat(id: string): void;
+}
+
+export const metDaysKey = "streetthai.met-days.v1";
+
+/** When the browser blocks the storage, the days last until the app reloads. */
+export function createMetDaysStore(
+  openStorage: () => SettingStorage,
+  clock: Pick<Clock, "now">,
+): MetDaysStore {
+  let known: MetRecord | undefined;
+  let isFull = false;
+
+  function readKept(): MetRecord | undefined {
+    try {
+      return parseMetDays(openStorage().getItem(metDaysKey));
+    } catch {
+      return undefined;
+    }
+  }
+
+  const record = () => (known ??= readKept());
+  const today = () => dayFrom(clock.now(), 0);
+
+  /**
+   * Whether a day is today, or tomorrow for a Learner who has flown west. A day after that comes from a clock
+   * that was wrong, and does not count.
+   */
+  function isNow(day: LocalDay): boolean {
+    return day === today() || day === dayFrom(clock.now(), 1);
+  }
+
+  function meet(id: string, wasMet = false): void {
+    const kept = (isFull ? undefined : readKept()) ?? record();
+    known = kept;
+    const before = kept?.lines.get(id);
+    if (before !== undefined && isNow(before.last)) return;
+    const now = today();
+    const days = (before?.days ?? (wasMet ? 1 : 0)) + 1;
+    known = {
+      ...daysOnce(kept, now),
+      lines: new Map([...(kept?.lines ?? []), [id, { days, last: now }]]),
+    };
+    try {
+      openStorage().setItem(metDaysKey, JSON.stringify({ ...known, lines: [...known.lines] }));
+    } catch {
+      isFull = true;
+    }
+  }
+
+  /** The last two days on which the Learner was here, once they are here on the day `now`. */
+  function daysOnce(
+    kept: MetRecord | undefined,
+    now: LocalDay,
+  ): Pick<MetRecord, "last" | "before"> {
+    if (kept === undefined) return { last: now };
+    if (isNow(kept.last)) return { last: kept.last, before: kept.before };
+    return { last: now, before: kept.last < now ? kept.last : kept.before };
+  }
+
+  return {
+    read: () => record()?.lines ?? new Map<string, MetDays>(),
+    today,
+    yesterday: () => dayFrom(clock.now(), -1),
+    daysAway() {
+      const kept = record();
+      const now = today();
+      const day = [kept?.last, kept?.before].find((one) => one !== undefined && one < now);
+      return day === undefined ? undefined : (Date.parse(now) - Date.parse(day)) / dayLength;
+    },
+    meet,
+    repeat: (id) => meet(id, true),
+  };
+}
+
+const dayLength = 86_400_000;
+
+function dayFrom(now: Date, days: number): LocalDay {
+  const date = new Date(now.getFullYear(), now.getMonth(), now.getDate() + days);
+  const [month, day] = [date.getMonth() + 1, date.getDate()].map((part) =>
+    String(part).padStart(2, "0"),
+  );
+  return `${date.getFullYear()}-${month}-${day}`;
+}

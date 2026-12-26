@@ -8,6 +8,7 @@ export {
 } from "./lib/build-mode.ts";
 export { checkLibrary, LibraryError } from "./lib/check-library.ts";
 export {
+  conversationCountries,
   conversationOccupations,
   conversationPhrases,
   conversationReplies,
