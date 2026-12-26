@@ -3,7 +3,6 @@ import { join, resolve } from "node:path";
 import {
   indexOf,
   lineWords,
-  orderLinesOf,
   parseStudioPack,
   type PhraseCard,
   type PhraseLine,
@@ -13,6 +12,7 @@ import {
   soundIntroPack,
   soundIntroScreens,
 } from "../../packages/content/index.ts";
+import { orderLinesOf } from "../../packages/content/order-lines.ts";
 import {
   buildUps,
   fullerVersionsOf,

@@ -1,12 +1,7 @@
 import { expect, test } from "vitest";
 import { committedLibrary } from "../committed.ts";
-import {
-  createContentCatalog,
-  dishTastes,
-  orderChanges,
-  orderLinesOf,
-  parseStudioPack,
-} from "../index.ts";
+import { createContentCatalog, dishTastes, orderChanges, parseStudioPack } from "../index.ts";
+import { orderLinesOf } from "../order-lines.ts";
 
 const catalog = createContentCatalog("internal", committedLibrary);
 const tastes = Object.entries(dishTastes);

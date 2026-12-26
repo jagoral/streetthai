@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { orderChanges, type OrderChangeId } from "./data/dish-tastes.ts";
+import { dishTastes, orderChanges, type OrderChangeId } from "./data/dish-tastes.ts";
 import {
   dishSentenceSchema,
   reviewStatuses,
@@ -32,8 +32,16 @@ export interface OrderChange {
   readonly lines: Readonly<Record<Voice, DishSentence>>;
 }
 
-export function parseOrderLines(input: unknown): readonly OrderLine[] {
-  return z.array(orderLineSchema).parse(input);
+/** Finds the changes for a dish in its own order, among the stored lines that `isOpen` lets through. */
+export function orderChangesOf(
+  input: unknown,
+  isOpen: (line: OrderLine) => boolean,
+): (slug: string) => readonly OrderChange[] {
+  const open = z.array(orderLineSchema).parse(input).filter(isOpen);
+  const changes = new Map(
+    open.map(({ id, meaning, lines }) => [id, { id, name: orderChanges[id], meaning, lines }]),
+  );
+  return (slug) => (dishTastes[slug]?.changes ?? []).flatMap((id) => changes.get(id) ?? []);
 }
 
 /**

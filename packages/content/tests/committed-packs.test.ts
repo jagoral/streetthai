@@ -6,12 +6,12 @@ import {
   createContentCatalog,
   dishKinds,
   indexOf,
-  orderLinesOf,
   parseStudioPack,
   voices,
   wordGroups,
   type DishKind,
 } from "../index.ts";
+import { orderLinesOf } from "../order-lines.ts";
 import { committedLibrary } from "../committed.ts";
 import { cardsOf } from "./builders.ts";
 

@@ -1,6 +1,5 @@
 import type { BuildMode } from "./build-mode.ts";
 import { currentPhraseId } from "./current-phrase-id.ts";
-import { dishTastes, orderChanges } from "./data/dish-tastes.ts";
 import { conversationTopic, helloTopic } from "./data/first-conversation.ts";
 import { notYetLive } from "./data/not-yet-live.ts";
 import { soundIntroPack, soundIntroScreens } from "./data/sound-intro.ts";
@@ -15,7 +14,7 @@ import {
   type Stroke,
 } from "./library-index.ts";
 import { isLiveReady } from "./live-ready.ts";
-import { orderLinesOf, parseOrderLines, type OrderChange } from "./order-lines.ts";
+import type { OrderChange } from "./order-lines.ts";
 import type { PackEntry, PackLibrary } from "./packs.ts";
 import { parseStudioPack } from "./parse/studio-pack.ts";
 import type {
@@ -360,18 +359,26 @@ export function createContentCatalog(
     });
   }
 
-  async function getOrderChanges(slug: string): Promise<readonly OrderChange[]> {
-    const wanted = dishTastes[slug]?.changes ?? [];
-    if (wanted.length === 0) return [];
-    const lines = parseOrderLines(await loadOrderLines()).filter(
+  let dishChanges: Promise<(slug: string) => readonly OrderChange[]> | undefined;
+
+  async function loadDishChanges() {
+    const [{ orderChangesOf }, lines] = await Promise.all([
+      import("./order-lines.ts"),
+      loadOrderLines(),
+    ]);
+    return orderChangesOf(
+      lines,
       (line) => shows(line) && admitted.some(({ id }) => id === line.packId),
     );
-    return wanted.flatMap((id) => {
-      const line = lines.find((candidate) => candidate.id === id);
-      return line === undefined
-        ? []
-        : [{ id, name: orderChanges[id], meaning: line.meaning, lines: line.lines }];
+  }
+
+  /** Loads the lines once, so that the arrow keys go from dish to dish without a wait. */
+  async function getOrderChanges(slug: string): Promise<readonly OrderChange[]> {
+    dishChanges ??= loadDishChanges().catch((error: unknown) => {
+      dishChanges = undefined;
+      throw error;
     });
+    return (await dishChanges)(slug);
   }
 
   const listDishes = () =>
@@ -419,7 +426,10 @@ export function libraryFrom(packs: readonly StudioPack[]): PackLibrary {
   return {
     index: indexOf(packs),
     entries: packs.map((pack) => ({ id: pack.id, load: async () => pack })),
-    loadOrderLines: async () => orderLinesOf(packs),
+    async loadOrderLines() {
+      const { orderLinesOf } = await import("./order-lines.ts");
+      return orderLinesOf(packs);
+    },
   };
 }
 

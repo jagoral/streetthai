@@ -1,6 +1,7 @@
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
-import { indexOf, orderLinesOf, type LibraryIndex, type StudioPack } from "@streetthai/content";
+import { indexOf, type LibraryIndex, type StudioPack } from "@streetthai/content";
+import { orderLinesOf } from "@streetthai/content/order-lines";
 import { repoRoot, writeJson } from "./draft.ts";
 import { workingCopy } from "./library-source.ts";
 import { readLibrary, type Library } from "./library.ts";
