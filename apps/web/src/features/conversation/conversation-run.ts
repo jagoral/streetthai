@@ -165,11 +165,13 @@ export function isSlowed({ saying }: Pick<ConversationRun, "saying">): boolean {
   return saying?.isSlow === true;
 }
 
-/** What the two buttons do. In Talk with Bee the Learner goes on when they like, also without a sound. */
+/** What the buttons are. In Talk with Bee the Learner goes on when they like, also without a sound. */
 export function conversationButtons(run: ConversationRun): StepButtons {
-  if (run.saying?.what === "line") return { main: "stop", side: "next" };
-  if (run.isHeard || run.isOpen || run.place.part === "talk") return { main: "next", side: "play" };
-  return { main: "play", side: "next" };
+  const isSaid = run.saying?.what === "line";
+  return {
+    main: isSaid ? "stop" : "play",
+    isReady: !isSaid && (run.isHeard || run.isOpen || run.place.part === "talk"),
+  };
 }
 
 /** Whether the neighbour waits for the Learner to choose an answer. */

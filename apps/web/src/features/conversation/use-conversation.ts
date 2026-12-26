@@ -8,7 +8,14 @@ import { useClipsAhead } from "../../audio/use-clips-ahead.ts";
 import { slowerRate } from "../../components/slower-toggle.tsx";
 import type { RideMotion } from "../../ride/ride-motion.ts";
 import { afterTime } from "../price-drill/after-time.ts";
-import { useButtonGuard, type ButtonNames, type StepButtons } from "../steps/step-buttons.ts";
+import {
+  namesOf,
+  playTapTime,
+  useLastTap,
+  useNextGuard,
+  type ButtonNames,
+  type StepButtons,
+} from "../steps/step-buttons.ts";
 import {
   conversationButtons,
   conversationRun,
@@ -70,7 +77,7 @@ export interface Conversation {
   readonly isGuarded: boolean;
   readonly clipTime: ClipPlayback["clipTime"];
   readonly pressMain: () => void;
-  readonly pressSide: () => void;
+  readonly pressNext: () => void;
   readonly toggle: () => void;
   /** Slower for the player. It is on only while the line is said slowly, so every tap on it plays. */
   readonly slower: SlowerStore;
@@ -172,7 +179,8 @@ export function useConversation({
   }, [choices, onChoices]);
 
   const buttons = conversationButtons(run);
-  const isGuarded = useButtonGuard(buttons.main === "next" ? "next" : "stop", motion);
+  const isGuarded = useNextGuard(buttons.isReady, motion);
+  const mainTap = useLastTap(motion, playTapTime);
   const isNewLine = useLineGuard(place, motion);
 
   function send(event: ConversationEvent): void {
@@ -187,8 +195,9 @@ export function useConversation({
     dispatch(event);
   }
 
-  function press(button: StepButtons["main"]): void {
-    send({ type: button === "next" ? "next" : "pressed" });
+  function goOn(): void {
+    if (isNewLine || isAsking(run) || (isGuarded && buttons.isReady)) return;
+    send({ type: "next" });
   }
 
   return {
@@ -199,25 +208,21 @@ export function useConversation({
     all,
     buttons,
     names: namesOf(buttons),
-    isGuarded: isNewLine || (isGuarded && buttons.main === "next"),
+    isGuarded: isNewLine || (isGuarded && buttons.isReady),
     clipTime,
     pressMain() {
-      if (isNewLine) return;
-      if (!isGuarded || buttons.main === "play") press(buttons.main);
+      if (isNewLine || (buttons.main === "stop" && mainTap.isFresh())) return;
+      if (buttons.main === "play") mainTap.keep();
+      send({ type: "pressed" });
     },
-    pressSide() {
-      if (!isNewLine) press(buttons.side);
-    },
+    pressNext: goOn,
     toggle: () => send({ type: "pressed" }),
     slower: {
       isOn: () => isSlower,
       set: (isSlow) => send({ type: "slowed", isSlow }),
       subscribe: () => () => {},
     },
-    goOn() {
-      if (isNewLine || isAsking(run) || (isGuarded && buttons.main === "next")) return;
-      send({ type: "next" });
-    },
+    goOn,
     send(event) {
       const isFirst =
         (place.part === "learn" && key === "hello") || (place.part === "lines" && leavesFromLines);
@@ -312,8 +317,3 @@ function pauseClip({ audio, motion, clipTime, pauseAt, onPaused }: PauseOptions)
 const pauseTime = 1400;
 /** How long before the end of the word the clip stops, in seconds, because a player is a little late. */
 const pauseLead = 0.05;
-
-function namesOf({ main, side }: StepButtons): ButtonNames {
-  const names = { play: "Play", stop: "Stop", next: "Next" } as const;
-  return { main: names[main], side: side === "next" ? "Next, without playing" : names[side] };
-}

@@ -10,6 +10,7 @@ import { ClipError } from "../../components/play-button.tsx";
 import { ScreenFrame } from "../../components/screen-frame.tsx";
 import { cn } from "../../lib/utils.ts";
 import { browserMotion, type RideMotion } from "../../ride/ride-motion.ts";
+import { nextAct } from "../steps/step-buttons.ts";
 import { StepPlayer } from "../steps/step-player.tsx";
 import { StepVoice } from "../steps/step-voice.tsx";
 import { hiddenForStep } from "../steps/place-mark.tsx";
@@ -45,7 +46,8 @@ export interface SoundsScreenProps {
 
 /**
  * How to read the sounds, on a phone: four screens of a few words each. Play says the words one after
- * another. Next brings the next screen and says it. The white arrow and a swipe go on in silence.
+ * another. Next brings the next screen and says it. Before the sound was heard Next goes on in silence, as a
+ * swipe does.
  */
 export function SoundsScreen({
   intro,
@@ -136,10 +138,9 @@ export function SoundsScreen({
             buttons={sounds.buttons}
             names={sounds.names}
             isEnd={isLast}
-            home="main"
             ride={{ ballIsOut: isSaying && sounds.buttons.main === "stop", home }}
             onMain={sounds.pressMain}
-            onSide={sounds.pressSide}
+            onNext={sounds.pressNext}
             onPressStart={sounds.pressStarts}
             slower={slower}
           />
@@ -257,7 +258,7 @@ export function SoundsScreen({
           </div>
         </div>
         <StepVoice
-          text={`${spokenScreen(screen)} ${sounds.names.main}.`}
+          text={`${spokenScreen(screen)} ${nextAct(sounds.buttons, sounds.names)}.`}
           step={screen}
           isSilent={sounds.isQuiet}
           hasFailed={false}

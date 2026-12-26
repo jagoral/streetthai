@@ -9,7 +9,7 @@ import { slowerRate } from "../../components/slower-toggle.tsx";
 import { createFrameOrder, type FrameOrder } from "../../ride/frame-order.ts";
 import type { RideMotion } from "../../ride/ride-motion.ts";
 import { useBallRide, type BallRide } from "../../ride/use-ball-ride.ts";
-import { useButtonGuard, type StepButtons } from "../steps/step-buttons.ts";
+import { nextTapTime, playTapTime, useLastTap, type StepButtons } from "../steps/step-buttons.ts";
 import { buildUpRun, buttonsOf, canGoOn, openRun, type BuildUpRun } from "./build-up-run.ts";
 import { followWords, type BuildUpWords } from "./step-words.ts";
 
@@ -37,11 +37,11 @@ export interface BuildUp {
   readonly ride: BallRide;
   readonly frames: FrameOrder;
   /**
-   * What a press of the large button and of the small one beside it does. The large Next brings a step that
-   * plays by itself, and the small one a step that is silent.
+   * What a press of the large button and of Next beside it does. After the sound of a step Next brings one that
+   * plays by itself, and before it one that is silent.
    */
   readonly pressMain: () => void;
-  readonly pressSide: () => void;
+  readonly pressNext: () => void;
   readonly play: () => void;
   readonly stop: () => void;
   /** Goes back to a step by a stroke at the top. */
@@ -108,7 +108,8 @@ export function useBuildUp({
     send({ type: "revoiced" });
   }, [voice]);
 
-  const isGuarded = useButtonGuard(buttons.main, motion);
+  const mainTap = useLastTap(motion, playTapTime);
+  const nextTap = useLastTap(motion, nextTapTime);
   const inTheTap = soundStarts === "in-the-tap";
   const waitsToPlay =
     run.waits !== undefined && (run.words === "still" || (run.waits === "next" && inTheTap));
@@ -121,11 +122,12 @@ export function useBuildUp({
     playback.stop();
   }
 
-  function goOn(plays: boolean): void {
-    if (!canGoOn(run, steps.length)) return;
+  /** Returns whether it went on. */
+  function goOn(plays: boolean): boolean {
+    if (!canGoOn(run, steps.length)) return false;
     if (isLast) {
       onDone();
-      return;
+      return true;
     }
     const url = steps[run.step + 1]?.lines[voice].clip?.url;
     if (sounds) send({ type: "stopped" });
@@ -136,6 +138,7 @@ export function useBuildUp({
       plays: plays && url !== undefined,
       way: plays && inTheTap ? "sounding" : "next",
     });
+    return true;
   }
 
   function play(): void {
@@ -160,15 +163,20 @@ export function useBuildUp({
     ride,
     frames,
     pressMain() {
-      if (isGuarded && buttons.main !== "play") return;
-      if (buttons.main === "next") goOn(true);
-      else if (buttons.main === "stop") stop();
-      else play();
+      if (buttons.main === "stop") {
+        if (mainTap.isFresh()) return;
+        nextTap.forget();
+        stop();
+        return;
+      }
+      nextTap.forget();
+      mainTap.keep();
+      play();
     },
-    pressSide() {
-      if (buttons.side === "next") goOn(false);
-      else if (buttons.side === "stop") stop();
-      else play();
+    pressNext() {
+      if (nextTap.isFresh()) return;
+      mainTap.forget();
+      if (goOn(buttons.isReady)) nextTap.keep();
     },
     play,
     stop,

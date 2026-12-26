@@ -37,13 +37,13 @@ test("Next prepares the clip in the tap, and the step plays once its new word st
   await press("Play");
   expect(names()).toEqual(["Stop", "Next, without playing"]);
   await act(() => audio.finish());
-  expect(names()).toEqual(["Next", "Play"]);
+  expect(names()).toEqual(["Play", "Next"]);
 
   const known = word("dâai");
   await glide(motion, 310);
   await press("Next");
   expect([audio.prepared.length, audio.started.length]).toEqual([1, 1]);
-  expect(names(), "Next stays while the words move").toEqual(["Next", "Play"]);
+  expect(names(), "Next stays while the words move").toEqual(["Play", "Next"]);
   await glide(motion, 230);
   expect(said()).toEqual(["dâai"]);
   await glide(motion, 280);
@@ -53,7 +53,9 @@ test("Next prepares the clip in the tap, and the step plays once its new word st
   expect(audio.started).toHaveLength(2);
   expect(names()).toEqual(["Stop", "Next, without playing"]);
   expect(word("dâai"), "a known word keeps its element").toBe(known);
-  expect(document.activeElement?.ariaLabel, "the button keeps the focus").toBe("Stop");
+  expect(document.activeElement?.ariaLabel, "the button keeps the focus").toBe(
+    "Next, without playing",
+  );
 });
 
 test("no word jumps when a glide starts", async () => {
@@ -66,28 +68,64 @@ test("no word jumps when a glide starts", async () => {
   }
 });
 
-test("late taps neither skip a step nor stop a clip for 300 ms", async () => {
+test("a late second tap on Next skips no step, and Stop works at once", async () => {
   const { audio, motion } = await open("can", { step: 0, isHeard: true });
   await press("Next");
   await glide(motion, 540);
-  expect(names()[0]).toBe("Stop");
+  expect(names()).toEqual(["Stop", "Next, without playing"]);
+  await press("Next, without playing");
+  expect(title(), "the tap came too soon after the first one").toBe("Can I?");
   await press("Stop");
-  expect(names()[0], "the tap came too soon after Next").toBe("Stop");
-  await glide(motion, 310);
-  await press("Stop");
-  expect(names()[0]).toBe("Next");
-  await press("Next");
-  expect(title()).toBe("Can I?");
-  await glide(motion, 310);
+  expect(names()).toEqual(["Play", "Next"]);
   await press("Next");
   expect(title()).toBe("Can I pay?");
   expect(audio.prepared).toHaveLength(2);
 });
 
-test("a second tap in the glide goes on once more, but nobody leaves before the finished sentence", async () => {
-  const { motion, done } = await open("can", { step: 1, isHeard: true });
+test("the same place says the word again, as often as the Learner likes", async () => {
+  const { audio } = await open("can");
+  for (const times of [1, 2, 3]) {
+    const place = document.querySelector('[aria-label="Play"]')?.getBoundingClientRect();
+    await press("Play");
+    await act(() => audio.finish());
+    expect(audio.started).toHaveLength(times);
+    expect(title()).toBe("Can");
+    expect(document.querySelector('[aria-label="Play"]')?.getBoundingClientRect()).toEqual(place);
+  }
+});
+
+test("a double tap on Next is one tap, also before the word was heard", async () => {
+  const { motion } = await open("can");
+  await press("Next, without playing");
+  for (const wait of [200, 280]) {
+    await glide(motion, wait);
+    await press("Next, without playing");
+    expect(title()).toBe("Can I?");
+  }
+  await glide(motion, 130);
+  await press("Next, without playing");
+  expect(title()).toBe("Can I pay?");
+});
+
+test("a double tap on Play plays the word, and a later tap stops it", async () => {
+  const { audio, motion } = await open("can");
+  await press("Play");
+  await glide(motion, 200);
+  await press("Stop");
+  expect([names()[0], audio.started.length]).toEqual(["Stop", 1]);
+  await glide(motion, 210);
+  await press("Stop");
+  expect(names()).toEqual(["Play", "Next"]);
+});
+
+test("a tap soon after the next step stands goes on, but nobody leaves before the finished sentence", async () => {
+  const { audio, motion, done } = await open("can", { step: 1, isHeard: true });
   await press("Next");
-  await glide(motion, 100);
+  await glide(motion, 480);
+  await press("Next");
+  expect(title(), "a slow double tap").toBe("Can I pay?");
+  await glide(motion, 130);
+  await act(() => audio.finish());
   await press("Next");
   expect(title()).toBe("Can I pay by scanning a QR code?");
   await press("Next phrase");
@@ -96,6 +134,7 @@ test("a second tap in the glide goes on once more, but nobody leaves before the 
   expect(done).toEqual([]);
   await glide(motion, 100);
   expect(names()[0], "it plays").toBe("Stop");
+  await glide(motion, 310);
   await press("Next phrase");
   expect(done).toEqual(["done"]);
 });
@@ -119,10 +158,11 @@ test("Play in the glide is Stop at once, and Stop takes the wait back", async ()
   await glide(motion, 60);
   await press("Play");
   expect(names()[0]).toBe("Stop");
+  await glide(motion, 410);
   await press("Stop");
   await glide(motion, 700);
   expect(audio.started).toEqual([]);
-  expect(names()[0]).toBe("Next");
+  expect(names()[1]).toBe("Next");
 });
 
 test("a clip that cannot play says so, and Next takes the ink", async () => {
@@ -130,9 +170,9 @@ test("a clip that cannot play says so, and Next takes the ink", async () => {
   await press("Play");
   await act(() => audio.fail(new ClipPlaybackError("no clip")));
   expect(document.querySelector("[role=alert]")?.textContent).toContain("This clip didn't play.");
-  expect(names()).toEqual(["Next", "Play"]);
+  expect(names()).toEqual(["Play", "Next"]);
   await press("Play");
-  expect(names()).toEqual(["Next", "Stop"]);
+  expect(names()).toEqual(["Stop", "Next"]);
 });
 
 test("a clip that cannot play moves no word, and a screen reader hears the button that is there", async () => {
@@ -211,7 +251,7 @@ test("a swipe moves the words, stops the clip only when it goes on, and leaves t
   await letGo(-48);
   await glide(motion, 700);
   expect(title(), "it went back").toBe("Can I?");
-  expect(names()[1], "the clip plays on").toBe("Stop");
+  expect(names()[0], "the clip plays on").toBe("Stop");
 
   const stops = audio.stops;
   await drag(motion, [-8, -80]);

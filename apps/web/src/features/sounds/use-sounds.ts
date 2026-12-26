@@ -18,7 +18,10 @@ import { createFrameOrder, type FrameOrder } from "../../ride/frame-order.ts";
 import type { RideMotion } from "../../ride/ride-motion.ts";
 import {
   guardTime,
-  useButtonGuard,
+  namesOf,
+  nextTapTime,
+  playTapTime,
+  useLastTap,
   type ButtonNames,
   type StepButtons,
 } from "../steps/step-buttons.ts";
@@ -81,9 +84,9 @@ export interface Sounds {
   readonly frames: FrameOrder;
   readonly pressStarts: () => void;
   readonly pressMain: () => void;
-  readonly pressSide: () => void;
+  readonly pressNext: () => void;
   readonly toggle: () => void;
-  /** What the button Next or Done does, or before the screen was heard, the white arrow. */
+  /** What the key of Next or Done does. */
   readonly goOn: () => void;
   readonly sayOne: (word: number) => void;
   readonly goTo: (screen: number, way: ScreenWay) => void;
@@ -138,7 +141,8 @@ export function useSounds({
   });
   const { status, prepare } = playback;
   const buttons = soundsButtons(run);
-  const isGuarded = useButtonGuard(buttons.main, motion);
+  const mainTap = useLastTap(motion, playTapTime);
+  const nextTap = useLastTap(motion, nextTapTime);
   const inTheTap = soundStarts === "in-the-tap";
 
   const lastStatus = useRef(status);
@@ -200,17 +204,18 @@ export function useSounds({
     send({ type: "stopped" });
   }
 
-  function goForward(plays: boolean): void {
+  /** Returns whether it went on. */
+  function goForward(plays: boolean): boolean {
     const mayEnd = beganReady.current ?? isReady;
     beganReady.current = undefined;
     if (!isLast) goTo(screen + 1, "next", plays);
     else if (mayEnd) onDone();
+    return !isLast || mayEnd;
   }
 
-  function press(button: "play" | "stop" | "next", plays: boolean): void {
-    if (button === "next") goForward(plays);
-    else if (button === "stop") stop();
-    else send({ type: "asked" });
+  function toggle(): void {
+    if (saying === undefined) send({ type: "asked" });
+    else stop();
   }
 
   function byKey(act: () => void): void {
@@ -233,7 +238,7 @@ export function useSounds({
       })),
     ),
     buttons,
-    names: namesOf(buttons, isLast),
+    names: namesOf(buttons, isLast ? "Done" : undefined),
     isLast,
     isSaying: saying !== undefined || run.waits,
     isQuiet: saying?.kind !== "list" && !run.waits && run.isStill,
@@ -244,19 +249,18 @@ export function useSounds({
       beganReady.current = isReady;
     },
     pressMain() {
-      if (isGuarded && buttons.main !== "play") return;
-      press(buttons.main, true);
+      if (buttons.main === "stop" && mainTap.isFresh()) return;
+      nextTap.forget();
+      if (buttons.main === "play") mainTap.keep();
+      toggle();
     },
-    pressSide: () => press(buttons.side, false),
-    toggle() {
-      if (saying === undefined) send({ type: "asked" });
-      else stop();
+    pressNext() {
+      if (nextTap.isFresh()) return;
+      mainTap.forget();
+      if (goForward(buttons.isReady)) nextTap.keep();
     },
-    goOn: () =>
-      byKey(() => {
-        if (buttons.main !== "next") goForward(false);
-        else if (!isGuarded) goForward(true);
-      }),
+    toggle,
+    goOn: () => byKey(() => goForward(buttons.isReady)),
     sayOne(word) {
       if (word >= words.length) return;
       if (saying?.kind === "one" && saying.word === word) stop();
@@ -285,14 +289,6 @@ function useRested(isSo: boolean, motion: RideMotion): boolean {
     return isSo ? afterTime(motion, guardTime, () => setRested(true)) : undefined;
   }, [isSo, motion]);
   return hasRested;
-}
-
-function namesOf({ main, side }: StepButtons, isLast: boolean): ButtonNames {
-  const names = { play: "Play", stop: "Stop" } as const;
-  return {
-    main: main === "next" ? (isLast ? "Done" : "Next") : names[main],
-    side: side === "next" ? (isLast ? "Done" : "Next, without playing") : names[side],
-  };
 }
 
 /** The reading of a clip that is over. */

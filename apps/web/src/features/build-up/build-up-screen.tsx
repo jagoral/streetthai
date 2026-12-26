@@ -23,6 +23,7 @@ import { saidLine } from "../phrases/stage-cards.tsx";
 import { SaveButton, SaveMessage } from "../saved/save-button.tsx";
 import type { PhraseSave } from "../saved/use-saved.tsx";
 import { SentenceEnds } from "./sentence-ends.tsx";
+import { nextAct } from "../steps/step-buttons.ts";
 import { StepPlayer } from "../steps/step-player.tsx";
 import { buttonNames } from "./build-up-run.ts";
 import { fromTheStart, type OpenStep } from "../steps/use-open-step.ts";
@@ -65,8 +66,8 @@ export interface BuildUpScreenProps {
 
 /**
  * A Build-up on a phone: one verb becomes a whole sentence, a word or two at a time. Next brings the new
- * word and plays the step. The white arrow and a swipe go on in silence. The strokes at the top lead back.
- * The last step is the Phrase Card of the sentence, with Save, More and the replies. A tap on a reply makes it
+ * word and plays the step. Before the sound was heard Next goes on in silence, as a swipe does. The strokes
+ * at the top lead back. The last step is the Phrase Card of the sentence, with Save, More and the replies. A tap on a reply makes it
  * large in the place of the sentence, and the way on stays the same.
  */
 export function BuildUpScreen({
@@ -131,7 +132,7 @@ export function BuildUpScreen({
   });
   const trail = useMemo(() => trailSteps(loaded, voice), [loaded, voice]);
   const buttons = isReply
-    ? ({ main: large.playback.status === "playing" ? "stop" : "play", side: "next" } as const)
+    ? ({ main: large.playback.status === "playing" ? "stop" : "play", isReady: true } as const)
     : buildUp.buttons;
   const isEnd = isLast && following === undefined;
   const onward = isLast ? "Next phrase" : "Next";
@@ -223,13 +224,11 @@ export function BuildUpScreen({
               buttons={buttons}
               names={names}
               isEnd={isEnd}
-              home={isReply ? "main" : run.player}
               ride={isReply ? large.ride : ride}
               onMain={isReply ? large.playback.toggle : buildUp.pressMain}
-              onSide={isReply ? onDone : buildUp.pressSide}
+              onNext={isReply ? onDone : buildUp.pressNext}
               slower={slower}
               onward={onward}
-              onwardCaption={isEnd ? "Done" : onward}
             />
           </>
         }
@@ -326,7 +325,7 @@ export function BuildUpScreen({
           isSounding={large.playback.status === "playing"}
         />
         <StepVoice
-          text={`${spokenStep(words, step)} ${names.main}.`}
+          text={`${spokenStep(words, step)} ${nextAct(buttons, names)}.`}
           step={step}
           isSilent={
             !isReply &&

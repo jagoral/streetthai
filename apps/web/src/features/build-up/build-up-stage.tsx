@@ -29,7 +29,7 @@ import { SaveMessage, saveSlot, StageSaveWithMessage } from "../saved/save-butto
 import { SentenceEnds } from "./sentence-ends.tsx";
 import { fromTheStart } from "../steps/use-open-step.ts";
 import type { BuildUpScreenProps } from "./build-up-screen.tsx";
-import type { StepButtons } from "../steps/step-buttons.ts";
+import { nextAct, type StepButtons } from "../steps/step-buttons.ts";
 import { StepStagePlayer } from "../steps/step-stage-player.tsx";
 import { buttonNames } from "./build-up-run.ts";
 import { StepLine } from "./step-line.tsx";
@@ -112,9 +112,9 @@ export function BuildUpStage({
   const { layouts, tops, least, rulers } = useStageSteps(stage, words, card.firstRow);
   const trail = useMemo(() => trailSteps(loaded, voice), [loaded, voice]);
   const playback = reply === undefined ? buildUp.playback : replyPlayback;
-  const sounds = reply === undefined ? isStop(buttons) : replyPlayback.status === "playing";
+  const sounds = reply === undefined ? buttons.main === "stop" : replyPlayback.status === "playing";
   const shownButtons: StepButtons =
-    reply === undefined ? buttons : { main: "next", side: sounds ? "stop" : "play" };
+    reply === undefined ? buttons : { main: sounds ? "stop" : "play", isReady: true };
   const isWide = window.width >= 1200;
   /** Whether there is room for a sentence of two or three lines between Next and Slower. */
   const hasRoom = window.width >= 1280;
@@ -169,14 +169,9 @@ export function BuildUpStage({
     if (run.words === "still") onDone();
   }
 
-  function goOn() {
-    if (reply !== undefined || buttons.main === "next") buildUp.pressMain();
-    else buildUp.pressSide();
-  }
-
   useStageKeys({
     " ": toggle,
-    Enter: reply === undefined ? goOn : leaveReply,
+    Enter: reply === undefined ? buildUp.pressNext : leaveReply,
     ArrowLeft: () => lookAt(step - 1),
     ArrowRight: () => lookAt(step + 1),
     "1": isLast && cards[0] ? () => choose(0) : undefined,
@@ -250,11 +245,11 @@ export function BuildUpStage({
             <StepStagePlayer
               buttons={shownButtons}
               names={buttonNames(shownButtons, onwardTo)}
+              onward={isLast ? "Next phrase" : "Next"}
               isEnd={onwardTo === "topic"}
               ride={reply === undefined ? buildUp.ride : replyRide}
-              home={reply === undefined ? run.player : "side"}
-              onMain={reply === undefined ? buildUp.pressMain : leaveReply}
-              onSide={reply === undefined ? buildUp.pressSide : toggle}
+              onMain={reply === undefined ? buildUp.pressMain : toggle}
+              onNext={reply === undefined ? buildUp.pressNext : leaveReply}
               slower={slower}
               main={main}
               {...(isWide && {
@@ -377,7 +372,7 @@ export function BuildUpStage({
         </div>
       </StageFrame>
       <StepVoice
-        text={`${spokenStep(words, step)} ${buttonNames(buttons, onwardTo).main}.`}
+        text={`${spokenStep(words, step)} ${nextAct(buttons, buttonNames(buttons, onwardTo))}.`}
         step={step}
         isSilent={
           reply === undefined && !sounds && run.waits === undefined && run.words === "still"
@@ -390,7 +385,3 @@ export function BuildUpStage({
 }
 
 const noLine = { syllables: [] };
-
-function isStop({ main, side }: StepButtons): boolean {
-  return main === "stop" || side === "stop";
-}

@@ -117,6 +117,7 @@ export function ConversationScreen({
   const layer = useRef<HTMLDivElement>(null);
   const ball = useRef<HTMLSpanElement>(null);
   const main = useRef<HTMLButtonElement>(null);
+  const next = useRef<HTMLButtonElement>(null);
   const noteBefore = useRef<() => void>(ignore);
   const talk = useConversation({
     conversation,
@@ -179,7 +180,7 @@ export function ConversationScreen({
     wordMotion,
     onLanded: () => send({ type: "landed" }),
   });
-  const { heading, words } = useConversationFocus({ root, main, run, isSettled });
+  const { heading, words } = useConversationFocus({ root, main, next, run, isSettled });
 
   const told = useRef<Place | undefined>(undefined);
   useEffect(() => {
@@ -464,6 +465,7 @@ export function ConversationScreen({
                 className={cn(
                   "relative grid shrink-0 items-center",
                   look.isLow ? "min-h-25" : "min-h-30",
+                  look.isLow && !isWide && "pb-3",
                   "z-3",
                   footerClassName,
                   isWide && "justify-center",
@@ -475,23 +477,23 @@ export function ConversationScreen({
                   <StepStagePlayer
                     buttons={buttons}
                     names={names}
-                    home="main"
                     ride={{ ballIsOut: false, home: main }}
                     onMain={talk.pressMain}
-                    onSide={talk.pressSide}
+                    onNext={talk.pressNext}
                     slower={slower}
                     main={main}
+                    next={next}
                   />
                 ) : (
                   <div>
                     <StepPlayer
                       buttons={buttons}
                       names={names}
-                      home="main"
                       ride={{ ballIsOut: false, home: main }}
                       onMain={talk.pressMain}
-                      onSide={talk.pressSide}
+                      onNext={talk.pressNext}
                       slower={slower}
+                      next={next}
                     />
                   </div>
                 )}
