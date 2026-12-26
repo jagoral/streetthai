@@ -2793,20 +2793,17 @@
     "date": "2026-12-25"
   },
   "eaten-already": {
-    "textHash": "da876fdeb670d26d54622faaa370b9a33101fe7228ce7349ac7a3dc09a01b808",
+    "textHash": "c99b8347705be359a1e569491c182da5e34d5705d812b4948ed1d5e7cfd13302",
     "verdict": "approve",
     "risk": "medium",
-    "reasons": [
-      "Reply 2 is abrupt: after \"good\" it jumps to a bare \"where go\", with no \"so\", \"next\" or future word to link it. It also fits a neighbour met in the street, not a friend the learner is already out with, and the card does not say who is asking.",
-      "Street reader (Claude Sonnet 5.6) would say \"กินแล้วครับ\"."
-    ],
+    "reasons": ["Street reader (Claude Sonnet 5.6) would say \"กินแล้วครับ\"."],
     "scores": {
       "meaning": 2,
       "naturalness": 2,
       "wordOrder": 2,
       "register": 2,
       "brevity": 2,
-      "replies": 1,
+      "replies": 2,
       "consistency": 2
     },
     "reviewers": [
@@ -2816,7 +2813,7 @@
       "Street reader (Claude Sonnet 5.6)",
       "Blind reader (Gemini 4 Neon)"
     ],
-    "date": "2026-12-25"
+    "date": "2026-12-26"
   },
   "eaten-yet": {
     "textHash": "bdbc70cb7ef2c2001fcd1c28effc16a7659c94191f7e3837cc081479d12a0678",
@@ -4529,7 +4526,7 @@
     "date": "2026-12-25"
   },
   "have-this-one": {
-    "textHash": "6b5b9d9c06b957ea6a8f062cd27ee47c8f36ef142cabdee857b8656e4503744b",
+    "textHash": "099e3e046d2c79fdfef5a98ddaa1dfa2af560760fbfbf1d22a6b9e96493ba00e",
     "verdict": "approve",
     "risk": "low",
     "reasons": [],
@@ -4549,7 +4546,7 @@
       "Street reader (Claude Sonnet 5.6)",
       "Blind reader (Gemini 4 Neon)"
     ],
-    "date": "2026-12-25"
+    "date": "2026-12-26"
   },
   "have-to-go-now": {
     "textHash": "f728f7c7489349a96dd15e4fd69f1605b55fce00e7b598d0439c356a4f9061b7",
@@ -5294,9 +5291,12 @@
   },
   "im-a-chef": {
     "textHash": "31bf058bcc3322fdb8e1a8924092f231c2d57a9ba6a5670acd770f644b930ffb",
-    "verdict": "approve",
-    "risk": "medium",
-    "reasons": ["\"เชฟ\" is said high, although its letters say falling."],
+    "verdict": "hold",
+    "risk": "high",
+    "reasons": [
+      "The library map proposes: Hold. The text is ready, but the owner has not decided yet whether the first conversation offers more jobs. Until then nothing is recorded.",
+      "\"เชฟ\" is said high, although its letters say falling."
+    ],
     "scores": {
       "meaning": 2,
       "naturalness": 2,
@@ -5321,6 +5321,7 @@
     "risk": "high",
     "reasons": [
       "\"ดีไซเนอร์\" is written falling but spelled mid, and no dictionary we have confirms it.",
+      "The library map proposes: Hold. The text is ready, but the owner has not decided yet whether the first conversation offers more jobs. Until then nothing is recorded.",
       "\"ดีไซเนอร์\" is said falling, although its letters say mid.",
       "No dictionary we have knows \"ดีไซเนอร์\", which we spell dii-sai-nə̂ə."
     ],
@@ -5344,9 +5345,11 @@
   },
   "im-a-doctor": {
     "textHash": "37bbd6d67da6e5e34091fd904cccd5d47f8f3719df15c359fc31b5904f2146e0",
-    "verdict": "approve",
-    "risk": "low",
-    "reasons": [],
+    "verdict": "hold",
+    "risk": "high",
+    "reasons": [
+      "The library map proposes: Hold. The text is ready, but the owner has not decided yet whether the first conversation offers more jobs. Until then nothing is recorded."
+    ],
     "scores": {
       "meaning": 2,
       "naturalness": 2,
@@ -5367,9 +5370,11 @@
   },
   "im-a-nurse": {
     "textHash": "699df5a69b6f7e0f54982e4781744769a6741cb2404f1c00644d02c26b220416",
-    "verdict": "approve",
-    "risk": "low",
-    "reasons": [],
+    "verdict": "hold",
+    "risk": "high",
+    "reasons": [
+      "The library map proposes: Hold. The text is ready, but the owner has not decided yet whether the first conversation offers more jobs. Until then nothing is recorded."
+    ],
     "scores": {
       "meaning": 2,
       "naturalness": 2,
@@ -5390,9 +5395,12 @@
   },
   "im-a-programmer": {
     "textHash": "1ee0c2eae61042dc8673c7555940caa503b2533da93bbe7cc21cfce4a299995d",
-    "verdict": "approve",
-    "risk": "medium",
-    "reasons": ["\"โปรแกรมเมอร์\" is said falling, although its letters say mid."],
+    "verdict": "hold",
+    "risk": "high",
+    "reasons": [
+      "The library map proposes: Hold. The text is ready, but the owner has not decided yet whether the first conversation offers more jobs. Until then nothing is recorded.",
+      "\"โปรแกรมเมอร์\" is said falling, although its letters say mid."
+    ],
     "scores": {
       "meaning": 2,
       "naturalness": 2,
@@ -5412,7 +5420,7 @@
     "date": "2026-12-26"
   },
   "im-a-teacher": {
-    "textHash": "f7a309ab15d162aeac74af4167f636793976506fb1f431ea899583903579dbe7",
+    "textHash": "b79893100373deeec45ef33e164e850bd3c124adad9dc874b57f6367aaf1bbfb",
     "verdict": "approve",
     "risk": "low",
     "reasons": [],
@@ -5432,13 +5440,16 @@
       "Street reader (Claude Sonnet 5.6)",
       "Blind reader (Gemini 4 Neon)"
     ],
-    "date": "2026-12-25"
+    "date": "2026-12-26"
   },
   "im-an-engineer": {
     "textHash": "16df00f0b613d1d6daa66f5d82054edb2fdda1412da40e0a20191676c97342a5",
-    "verdict": "approve",
-    "risk": "medium",
-    "reasons": ["\"วิศวกร\" is said high, although its letters say low."],
+    "verdict": "hold",
+    "risk": "high",
+    "reasons": [
+      "The library map proposes: Hold. The text is ready, but the owner has not decided yet whether the first conversation offers more jobs. Until then nothing is recorded.",
+      "\"วิศวกร\" is said high, although its letters say low."
+    ],
     "scores": {
       "meaning": 2,
       "naturalness": 2,
@@ -5481,7 +5492,7 @@
     "date": "2026-12-25"
   },
   "im-good": {
-    "textHash": "5807803c779f640c5508f23ca5511d0433e493d928aab1c49b61e2d990297267",
+    "textHash": "605587ef6c82127efba740732489ca9002d3ebb5ad84811b40d597f86e5a028d",
     "verdict": "approve",
     "risk": "medium",
     "reasons": ["Street reader (Claude Sonnet 5.6) would say \"ก็ดีครับ\"."],
@@ -5501,7 +5512,7 @@
       "Street reader (Claude Sonnet 5.6)",
       "Blind reader (Gemini 4 Neon)"
     ],
-    "date": "2026-12-25"
+    "date": "2026-12-26"
   },
   "im-happy": {
     "textHash": "9b21954bdbe546c46741abcdc5b0fc9adcea09fcd5d3cf2b3d92253a1213f5cd",
@@ -7557,9 +7568,11 @@
   },
   "my-own-business": {
     "textHash": "625ff0f1e3c1d46060f786285b5163c702fa1b253d9276520e3655642ec0d9d8",
-    "verdict": "approve",
-    "risk": "low",
-    "reasons": [],
+    "verdict": "hold",
+    "risk": "high",
+    "reasons": [
+      "The library map proposes: Hold. The text is ready, but the owner has not decided yet whether the first conversation offers more jobs. Until then nothing is recorded."
+    ],
     "scores": {
       "meaning": 2,
       "naturalness": 2,
@@ -7936,7 +7949,7 @@
     "date": "2026-12-25"
   },
   "no-thank-you": {
-    "textHash": "fce2f977bb0deafe7182ce0ad51257cc52cd61eeaa7f044ad0c16bfe6ebec03f",
+    "textHash": "665b65592ca93287cb61f38cfdf9f2c7d4c95be851dc01afa45f566c6aa7d324",
     "verdict": "approve",
     "risk": "medium",
     "reasons": ["Street reader (Claude Sonnet 5.6) would say \"ไม่เป็นไรครับ\"."],
@@ -7956,7 +7969,7 @@
       "Street reader (Claude Sonnet 5.6)",
       "Blind reader (Gemini 4 Neon)"
     ],
-    "date": "2026-12-25"
+    "date": "2026-12-26"
   },
   "no-worries": {
     "textHash": "ab309f4b7262db2a7fe80d1de1df9e054084ab507b76f2145f7f037e5faa0a11",
@@ -8315,12 +8328,10 @@
     "date": "2026-12-25"
   },
   "on-holiday": {
-    "textHash": "4b9ffcffabbd96c7d10b3e8f2a234b9308cc134b5dd29b036b6501ea4ad6ae99",
+    "textHash": "59e00d458ad672b3f26771fba30fa12fb81cc40befb014a63643f4bcb982a573",
     "verdict": "approve",
-    "risk": "medium",
-    "reasons": [
-      "The dictionary says \"บ้าง\" as bâng, and we spell \"บ้าง\" bâang: its letters write a long vowel, and the dictionary gives the short one of fast speech."
-    ],
+    "risk": "low",
+    "reasons": [],
     "scores": {
       "meaning": 2,
       "naturalness": 2,
@@ -8337,7 +8348,7 @@
       "Street reader (Claude Sonnet 5.6)",
       "Blind reader (Gemini 4 Neon)"
     ],
-    "date": "2026-12-25"
+    "date": "2026-12-26"
   },
   "on-my-way": {
     "textHash": "621836786e7b48abd296320129eefb60251f898cd9c2245d762e6b2a1aaa84ec",
@@ -8730,16 +8741,19 @@
     "date": "2026-12-25"
   },
   "pay-cash": {
-    "textHash": "40d785eabc1a4f7111611e5f0a9ea1213f4131c08cffcc09635921b74869bd9e",
+    "textHash": "187468f230ace063939554a51ad9c1ae5a36e9d954a84159c600956fce8c7b5d",
     "verdict": "approve",
     "risk": "medium",
-    "reasons": ["Street reader (Claude Sonnet 5.6) would say \"จ่ายสดครับ\"."],
+    "reasons": [
+      "The learner has just been asked how they want to pay, and there the single word for cash with the polite word is the common answer, as the tip itself says. The longer line is correct and polite. Change the situation to before anybody asks, or shorten the line.",
+      "Street reader (Claude Sonnet 5.6) would say \"จ่ายสดครับ\"."
+    ],
     "scores": {
       "meaning": 2,
       "naturalness": 2,
       "wordOrder": 2,
       "register": 2,
-      "brevity": 2,
+      "brevity": 1,
       "replies": 2,
       "consistency": 2
     },
@@ -8750,7 +8764,7 @@
       "Street reader (Claude Sonnet 5.6)",
       "Blind reader (Gemini 4 Neon)"
     ],
-    "date": "2026-12-25"
+    "date": "2026-12-26"
   },
   "pay-together": {
     "textHash": "cd5977bde1aa19b49761a30ec4ba9dc9939f392a0bbb81ca7f3be6bb95f947e0",
@@ -10026,13 +10040,10 @@
     "date": "2026-12-25"
   },
   "sorry-what": {
-    "textHash": "42f87fbea7a91e4923f7b40aecec8c5cedea77f7e148bb18c8b2decfd8f49c6f",
+    "textHash": "5c5e7760b4d69432c2c39ddfc9bdb110972ef1e6c4bf136b87bd9cbbc994dfc0",
     "verdict": "approve",
-    "risk": "medium",
-    "reasons": [
-      "The Word Meaning \"again?\" for the second word is not exact. That word is a softening particle that here signals \"tell me once more\"; it does not mean \"again\", and a learner could wrongly reuse it with that meaning.",
-      "Blind reader (Gemini 4 Neon), line: อะไรนะ on its own can sound a bit blunt to strangers or elders without ขอโทษ."
-    ],
+    "risk": "low",
+    "reasons": [],
     "scores": {
       "meaning": 2,
       "naturalness": 2,
@@ -10040,7 +10051,7 @@
       "register": 2,
       "brevity": 2,
       "replies": 2,
-      "consistency": 1
+      "consistency": 2
     },
     "reviewers": [
       "Text and tone checks",
@@ -10049,7 +10060,7 @@
       "Street reader (Claude Sonnet 5.6)",
       "Blind reader (Gemini 4 Neon)"
     ],
-    "date": "2026-12-25"
+    "date": "2026-12-26"
   },
   "speak-a-little-thai": {
     "textHash": "c7f771b7874cc6d260c37072ba36ab03de8f7e6ffbbb6abcd937b9b800cc7653",
@@ -23622,7 +23633,7 @@
     "date": "2026-12-25"
   },
   "work-at-a-company": {
-    "textHash": "fc6a1779105fef40e87a17ab11fe1620aabff3eea5867b49228c76fc5a7fe04d",
+    "textHash": "5c5c5a2410d5c2b6109ee840f19d77dfb6646f1230712cd602503d270f0a6b55",
     "verdict": "approve",
     "risk": "medium",
     "reasons": [
@@ -23644,7 +23655,7 @@
       "Street reader (Claude Sonnet 5.6)",
       "Blind reader (Gemini 4 Neon)"
     ],
-    "date": "2026-12-25"
+    "date": "2026-12-26"
   },
   "work-online": {
     "textHash": "7290fcaf6fc655e1340919acdc244b8bf74231011b7e73ebbda40a3a57da547f",
