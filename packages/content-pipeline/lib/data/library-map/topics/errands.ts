@@ -2,7 +2,7 @@ import type { MapTopic } from "../types.ts";
 
 export const errands: MapTopic = {
   id: "errands",
-  title: "At the shop, bank and hairdresser's",
+  title: "SIM card, bank and haircut",
   access: "pass",
   time: "11 am",
   promise: "Get a SIM card, change money and have your hair cut.",
