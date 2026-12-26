@@ -5,6 +5,7 @@ import {
   conversationReplies,
   parseStudioPack,
   soundIntroScreens,
+  setsOfPairs,
   wordGroups,
 } from "@streetthai/content";
 import frozenLibrary from "../../../src/content/fixtures/frozen-library.json";
@@ -279,6 +280,11 @@ test("each Word Set has its place in one group of the list, and no group names a
   const taken = new Set([...topics, ...wordSets].map(({ title }) => title));
   expect(titles.filter((title) => taken.has(title))).toEqual([]);
   expect(new Set(titles).size).toBe(titles.length);
+});
+
+test("a set of pairs is in the library and has no word without its partner", () => {
+  const sets = setsOfPairs.map((id) => wordSets.find((set) => set.id === id));
+  expect(sets.map((set) => (set?.words.length ?? 1) % 2)).toEqual(setsOfPairs.map(() => 0));
 });
 
 test("each Word Set stands in the Topic it was given", () => {

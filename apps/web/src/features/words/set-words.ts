@@ -1,4 +1,9 @@
-import type { SpecialLetter, Syllable, WordSetSummary } from "@streetthai/content";
+import {
+  setsOfPairs,
+  type SpecialLetter,
+  type Syllable,
+  type WordSetSummary,
+} from "@streetthai/content";
 import { lineWidth, phraseSizes, spokenWords, type Tone } from "@streetthai/ui";
 import type { ListAccess } from "../../billing/last-access.ts";
 import { spokenTones } from "../../lib/spoken-tones.ts";
@@ -19,6 +24,12 @@ export function wordsOf(setId: string): string {
 /** "11 words" */
 export function countSetWords({ words }: Pick<WordSetSummary, "words">): string {
   return `${words.length} ${words.length === 1 ? "word" : "words"}`;
+}
+
+/** How many words stand in the first of two columns. Where the words are pairs, no pair is parted. */
+export function rowsInTwoColumns({ id, words }: Pick<WordSetSummary, "id" | "words">): number {
+  const half = Math.ceil(words.length / 2);
+  return setsOfPairs.includes(id) ? half + (half % 2) : half;
 }
 
 /** "1 set" or "6 sets", and with a name "6 word sets". */
