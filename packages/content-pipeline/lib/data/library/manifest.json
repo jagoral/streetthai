@@ -454,6 +454,11 @@
         ],
         "bestKnown": "where-from",
         "goodToKnow": {
+          "live-here": {
+            "title": "The Thai name of Bangkok",
+            "text": "In Thai, Bangkok has another name: grung-têep. That is what most Thai people say when they talk about the city. In English letters you will also see it as Krung Thep.",
+            "confirmedBy": "ai"
+          },
           "eaten-already": {
             "title": "Older than hello",
             "text": "As a greeting, sà-wàt-dii, hello, is less than a hundred years old: a scholar introduced it in the 1930s. Before that, people asked questions such as “Have you eaten yet?”, and many still do.",
@@ -1217,6 +1222,11 @@
           "thank-you-so-much": "thank-you"
         },
         "goodToKnow": {
+          "no-chili": {
+            "title": "Where chili comes from",
+            "text": "Chili first came from the Americas. It reached Thailand a few hundred years ago, when Ayutthaya was the capital.",
+            "confirmedBy": "ai"
+          },
           "pay-by-scan": {
             "title": "Payments by phone",
             "text": "Thailand has about 70 million people. In mid-2025 PromptPay, the system behind these QR codes, handled more than 74 million payments and transfers a day.",
