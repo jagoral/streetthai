@@ -5847,25 +5847,18 @@
     "topic": {
       "title": "A day by the sea",
       "access": "pass",
-      "story": "You and Nat take the first bus to the sea. You swim, rent a mat and sit on the sand. Then you take a small boat to an island.",
+      "story": "You and Nat take the first bus to the sea. You swim, sit on a mat in the shade and have lunch by the water. Then you take a small boat to an island.",
       "cultureNotes": [],
       "scenes": [
         {
           "id": "on-the-beach",
           "title": "On the beach",
-          "phrases": [
-            "sea-is-beautiful",
-            "can-you-swim",
-            "lets-go-swimming",
-            "water-is-cold",
-            "one-mat",
-            "shower-here"
-          ]
+          "phrases": ["sea-is-beautiful", "can-you-swim", "lets-go-swimming", "water-is-cold"]
         },
         {
           "id": "mat-in-the-shade",
           "title": "A mat in the shade",
-          "phrases": ["sit-in-the-shade", "one-coconut", "some-ice", "well-share-everything"]
+          "phrases": ["sit-in-the-shade", "one-mat", "one-coconut", "some-ice", "shower-here"]
         },
         {
           "id": "lunch-by-the-sea",
@@ -5875,6 +5868,7 @@
             "one-grilled-fish",
             "is-this-fresh",
             "is-this-one-spicy",
+            "well-share-everything",
             "another-plate-of-rice",
             "have-a-fork"
           ]
@@ -5982,32 +5976,22 @@
         "replies": 2
       },
       {
-        "id": "one-mat",
-        "status": "generated",
-        "meaning": "One mat, please.",
-        "tones": {
-          "male": "rising",
-          "female": "rising"
-        },
-        "replies": 2
-      },
-      {
-        "id": "shower-here",
-        "status": "generated",
-        "meaning": "Is there a shower here?",
-        "tones": {
-          "male": "mid",
-          "female": "mid"
-        },
-        "replies": 2
-      },
-      {
         "id": "sit-in-the-shade",
         "status": "generated",
         "meaning": "Can we sit in the shade?",
         "tones": {
           "male": "falling",
           "female": "falling"
+        },
+        "replies": 2
+      },
+      {
+        "id": "one-mat",
+        "status": "generated",
+        "meaning": "One mat, please.",
+        "tones": {
+          "male": "rising",
+          "female": "rising"
         },
         "replies": 2
       },
@@ -6032,12 +6016,12 @@
         "replies": 2
       },
       {
-        "id": "well-share-everything",
+        "id": "shower-here",
         "status": "generated",
-        "meaning": "We'll share everything.",
+        "meaning": "Is there a shower here?",
         "tones": {
-          "male": "low",
-          "female": "low"
+          "male": "mid",
+          "female": "mid"
         },
         "replies": 2
       },
@@ -6078,6 +6062,16 @@
         "tones": {
           "male": "mid",
           "female": "mid"
+        },
+        "replies": 2
+      },
+      {
+        "id": "well-share-everything",
+        "status": "generated",
+        "meaning": "We'll share everything.",
+        "tones": {
+          "male": "low",
+          "female": "low"
         },
         "replies": 2
       },

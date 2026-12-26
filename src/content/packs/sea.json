@@ -6,25 +6,18 @@
   "topic": {
     "title": "A day by the sea",
     "access": "pass",
-    "story": "You and Nat take the first bus to the sea. You swim, rent a mat and sit on the sand. Then you take a small boat to an island.",
+    "story": "You and Nat take the first bus to the sea. You swim, sit on a mat in the shade and have lunch by the water. Then you take a small boat to an island.",
     "cultureNotes": [],
     "scenes": [
       {
         "id": "on-the-beach",
         "title": "On the beach",
-        "phrases": [
-          "sea-is-beautiful",
-          "can-you-swim",
-          "lets-go-swimming",
-          "water-is-cold",
-          "one-mat",
-          "shower-here"
-        ]
+        "phrases": ["sea-is-beautiful", "can-you-swim", "lets-go-swimming", "water-is-cold"]
       },
       {
         "id": "mat-in-the-shade",
         "title": "A mat in the shade",
-        "phrases": ["sit-in-the-shade", "one-coconut", "some-ice", "well-share-everything"]
+        "phrases": ["sit-in-the-shade", "one-mat", "one-coconut", "some-ice", "shower-here"]
       },
       {
         "id": "lunch-by-the-sea",
@@ -34,6 +27,7 @@
           "one-grilled-fish",
           "is-this-fresh",
           "is-this-one-spicy",
+          "well-share-everything",
           "another-plate-of-rice",
           "have-a-fork"
         ]
@@ -1028,538 +1022,6 @@
       ]
     },
     {
-      "id": "one-mat",
-      "status": "generated",
-      "meaning": "One mat, please.",
-      "tip": "Say sʉ̀a, mat, low from the start; sʉ̂a with a falling voice means shirt. For a chair, say kɔ̌ɔ gâo-îi dtua nʉng.",
-      "lines": {
-        "male": {
-          "thai": "ขอเสื่อผืนนึงครับ",
-          "particle": "kráp",
-          "syllables": [
-            {
-              "soundSpelling": "kɔ̌ɔ",
-              "tone": "rising",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "sʉ̀a",
-              "tone": "low",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "pʉ̌ʉn",
-              "tone": "rising",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "nʉng",
-              "tone": "mid",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "kráp",
-              "tone": "high",
-              "joinsNext": false
-            }
-          ],
-          "wordMeanings": ["may I have", "mat", "flat piece", "one"],
-          "clip": {
-            "url": "https://audio.streetthai.app/preview/sea/one-mat-male-44502a7ee07b.mp3",
-            "source": "preview",
-            "timing": {
-              "starts": [0.2, 0.46, 0.96, 1.26, 1.5],
-              "ends": [0.46, 0.94, 1.24, 1.5, 1.78],
-              "length": 2.01
-            }
-          }
-        },
-        "female": {
-          "thai": "ขอเสื่อผืนนึงค่ะ",
-          "particle": "kâ",
-          "syllables": [
-            {
-              "soundSpelling": "kɔ̌ɔ",
-              "tone": "rising",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "sʉ̀a",
-              "tone": "low",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "pʉ̌ʉn",
-              "tone": "rising",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "nʉng",
-              "tone": "mid",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "kâ",
-              "tone": "falling",
-              "joinsNext": false
-            }
-          ],
-          "wordMeanings": ["may I have", "mat", "flat piece", "one"],
-          "clip": {
-            "url": "https://audio.streetthai.app/preview/sea/one-mat-female-5acc28e56188.mp3",
-            "source": "preview",
-            "timing": {
-              "starts": [0.14, 0.4, 0.86, 1.14, 1.4],
-              "ends": [0.4, 0.84, 1.12, 1.4, 1.68],
-              "length": 1.93
-            }
-          }
-        }
-      },
-      "replyVariants": [
-        {
-          "meaning": "Fifty baht.",
-          "lines": {
-            "male": {
-              "thai": "ห้าสิบบาทครับ",
-              "particle": "kráp",
-              "syllables": [
-                {
-                  "soundSpelling": "hâa",
-                  "tone": "falling",
-                  "joinsNext": true
-                },
-                {
-                  "soundSpelling": "sìp",
-                  "tone": "low",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "bàat",
-                  "tone": "low",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "kráp",
-                  "tone": "high",
-                  "joinsNext": false
-                }
-              ],
-              "wordMeanings": ["fifty", "baht"],
-              "clip": {
-                "url": "https://audio.streetthai.app/preview/sea/one-mat-reply-1-male-c7c2f6e7e51e.mp3",
-                "source": "preview",
-                "timing": {
-                  "starts": [0.22, 0.56, 0.88, 1.2],
-                  "ends": [0.56, 0.88, 1.2, 1.54],
-                  "length": 1.67
-                }
-              }
-            },
-            "female": {
-              "thai": "ห้าสิบบาทค่ะ",
-              "particle": "kâ",
-              "syllables": [
-                {
-                  "soundSpelling": "hâa",
-                  "tone": "falling",
-                  "joinsNext": true
-                },
-                {
-                  "soundSpelling": "sìp",
-                  "tone": "low",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "bàat",
-                  "tone": "low",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "kâ",
-                  "tone": "falling",
-                  "joinsNext": false
-                }
-              ],
-              "wordMeanings": ["fifty", "baht"],
-              "clip": {
-                "url": "https://audio.streetthai.app/preview/sea/one-mat-reply-1-female-4c8e1524a8e3.mp3",
-                "source": "preview",
-                "timing": {
-                  "starts": [0.22, 0.52, 0.84, 1.24],
-                  "ends": [0.52, 0.84, 1.24, 1.52],
-                  "length": 1.72
-                }
-              }
-            }
-          }
-        },
-        {
-          "meaning": "Would you like an umbrella too?",
-          "lines": {
-            "male": {
-              "thai": "เอาร่มด้วยไหมครับ",
-              "particle": "kráp",
-              "syllables": [
-                {
-                  "soundSpelling": "ao",
-                  "tone": "mid",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "rôm",
-                  "tone": "falling",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "dûai",
-                  "tone": "falling",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "mái",
-                  "tone": "high",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "kráp",
-                  "tone": "high",
-                  "joinsNext": false
-                }
-              ],
-              "wordMeanings": ["take", "umbrella", "too", "or not?"],
-              "clip": {
-                "url": "https://audio.streetthai.app/preview/sea/one-mat-reply-2-male-bf90b8b83b05.mp3",
-                "source": "preview",
-                "timing": {
-                  "starts": [0.14, 0.46, 0.8, 0.98, 1.18],
-                  "ends": [0.46, 0.78, 0.98, 1.18, 1.48],
-                  "length": 1.65
-                }
-              }
-            },
-            "female": {
-              "thai": "เอาร่มด้วยไหมคะ",
-              "particle": "ká",
-              "syllables": [
-                {
-                  "soundSpelling": "ao",
-                  "tone": "mid",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "rôm",
-                  "tone": "falling",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "dûai",
-                  "tone": "falling",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "mái",
-                  "tone": "high",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "ká",
-                  "tone": "high",
-                  "joinsNext": false
-                }
-              ],
-              "wordMeanings": ["take", "umbrella", "too", "or not?"],
-              "clip": {
-                "url": "https://audio.streetthai.app/preview/sea/one-mat-reply-2-female-b57203a86532.mp3",
-                "source": "preview",
-                "timing": {
-                  "starts": [0.1, 0.44, 0.76, 0.96, 1.18],
-                  "ends": [0.42, 0.76, 0.96, 1.16, 1.46],
-                  "length": 1.72
-                }
-              }
-            }
-          }
-        }
-      ]
-    },
-    {
-      "id": "shower-here",
-      "status": "generated",
-      "meaning": "Is there a shower here?",
-      "tip": "There is often a small charge, so ask tâo-rài, how much. For the restroom, say hɔ̂ng-náam.",
-      "lines": {
-        "male": {
-          "thai": "มีที่อาบน้ำไหมครับ",
-          "particle": "kráp",
-          "syllables": [
-            {
-              "soundSpelling": "mii",
-              "tone": "mid",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "tîi",
-              "tone": "falling",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "àap",
-              "tone": "low",
-              "joinsNext": true
-            },
-            {
-              "soundSpelling": "náam",
-              "tone": "high",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "mái",
-              "tone": "high",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "kráp",
-              "tone": "high",
-              "joinsNext": false
-            }
-          ],
-          "wordMeanings": ["have", "place", "shower", "or not?"],
-          "clip": {
-            "url": "https://audio.streetthai.app/preview/sea/shower-here-male-24e909e02b58.mp3",
-            "source": "preview",
-            "timing": {
-              "starts": [0.3, 0.62, 0.94, 1.24, 1.5, 1.68],
-              "ends": [0.62, 0.92, 1.22, 1.5, 1.68, 2.04],
-              "length": 2.27
-            }
-          }
-        },
-        "female": {
-          "thai": "มีที่อาบน้ำไหมคะ",
-          "particle": "ká",
-          "syllables": [
-            {
-              "soundSpelling": "mii",
-              "tone": "mid",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "tîi",
-              "tone": "falling",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "àap",
-              "tone": "low",
-              "joinsNext": true
-            },
-            {
-              "soundSpelling": "náam",
-              "tone": "high",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "mái",
-              "tone": "high",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "ká",
-              "tone": "high",
-              "joinsNext": false
-            }
-          ],
-          "wordMeanings": ["have", "place", "shower", "or not?"],
-          "clip": {
-            "url": "https://audio.streetthai.app/preview/sea/shower-here-female-e2836e7d8581.mp3",
-            "source": "preview",
-            "timing": {
-              "starts": [0.22, 0.5, 0.82, 1.12, 1.38, 1.62],
-              "ends": [0.5, 0.8, 1.1, 1.38, 1.62, 1.84],
-              "length": 2.06
-            }
-          }
-        }
-      },
-      "replyVariants": [
-        {
-          "meaning": "Yes, it's behind the shop.",
-          "lines": {
-            "male": {
-              "thai": "มี อยู่หลังร้านครับ",
-              "particle": "kráp",
-              "syllables": [
-                {
-                  "soundSpelling": "mii",
-                  "tone": "mid",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "yùu",
-                  "tone": "low",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "lǎng",
-                  "tone": "rising",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "ráan",
-                  "tone": "high",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "kráp",
-                  "tone": "high",
-                  "joinsNext": false
-                }
-              ],
-              "wordMeanings": ["there is", "is at", "behind", "shop"],
-              "clip": {
-                "url": "https://audio.streetthai.app/preview/sea/shower-here-reply-1-male-4563a8f1d311.mp3",
-                "source": "preview",
-                "timing": {
-                  "starts": [0.36, 1.34, 1.58, 1.9, 2.22],
-                  "ends": [0.84, 1.58, 1.88, 2.22, 2.46],
-                  "length": 2.53
-                }
-              }
-            },
-            "female": {
-              "thai": "มี อยู่หลังร้านค่ะ",
-              "particle": "kâ",
-              "syllables": [
-                {
-                  "soundSpelling": "mii",
-                  "tone": "mid",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "yùu",
-                  "tone": "low",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "lǎng",
-                  "tone": "rising",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "ráan",
-                  "tone": "high",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "kâ",
-                  "tone": "falling",
-                  "joinsNext": false
-                }
-              ],
-              "wordMeanings": ["there is", "is at", "behind", "shop"],
-              "clip": {
-                "url": "https://audio.streetthai.app/preview/sea/shower-here-reply-1-female-c10fc1adf8c1.mp3",
-                "source": "preview",
-                "timing": {
-                  "starts": [0.24, 1.18, 1.42, 1.74, 2.16],
-                  "ends": [0.58, 1.42, 1.72, 2.16, 2.42],
-                  "length": 2.61
-                }
-              }
-            }
-          }
-        },
-        {
-          "meaning": "Yes, twenty baht.",
-          "lines": {
-            "male": {
-              "thai": "มี ยี่สิบบาทครับ",
-              "particle": "kráp",
-              "syllables": [
-                {
-                  "soundSpelling": "mii",
-                  "tone": "mid",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "yîi",
-                  "tone": "falling",
-                  "joinsNext": true
-                },
-                {
-                  "soundSpelling": "sìp",
-                  "tone": "low",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "bàat",
-                  "tone": "low",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "kráp",
-                  "tone": "high",
-                  "joinsNext": false
-                }
-              ],
-              "wordMeanings": ["there is", "twenty", "baht"],
-              "clip": {
-                "url": "https://audio.streetthai.app/preview/sea/shower-here-reply-2-male-19980d40e8a8.mp3",
-                "source": "preview",
-                "timing": {
-                  "starts": [0.38, 1.3, 1.58, 1.86, 2.18],
-                  "ends": [0.84, 1.58, 1.86, 2.16, 2.46],
-                  "length": 2.64
-                }
-              }
-            },
-            "female": {
-              "thai": "มี ยี่สิบบาทค่ะ",
-              "particle": "kâ",
-              "syllables": [
-                {
-                  "soundSpelling": "mii",
-                  "tone": "mid",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "yîi",
-                  "tone": "falling",
-                  "joinsNext": true
-                },
-                {
-                  "soundSpelling": "sìp",
-                  "tone": "low",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "bàat",
-                  "tone": "low",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "kâ",
-                  "tone": "falling",
-                  "joinsNext": false
-                }
-              ],
-              "wordMeanings": ["there is", "twenty", "baht"],
-              "clip": {
-                "url": "https://audio.streetthai.app/preview/sea/shower-here-reply-2-female-b89672379786.mp3",
-                "source": "preview",
-                "timing": {
-                  "starts": [0.22, 1.14, 1.42, 1.74, 2.12],
-                  "ends": [0.72, 1.42, 1.74, 2.1, 2.4],
-                  "length": 2.59
-                }
-              }
-            }
-          }
-        }
-      ]
-    },
-    {
       "id": "sit-in-the-shade",
       "status": "generated",
       "meaning": "Can we sit in the shade?",
@@ -1888,6 +1350,262 @@
                   "starts": [0.1, 0.38, 1.1, 1.38, 1.62, 1.92, 2.18],
                   "ends": [0.36, 1.1, 1.38, 1.62, 1.92, 2.18, 2.46],
                   "length": 2.66
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "one-mat",
+      "status": "generated",
+      "meaning": "One mat, please.",
+      "tip": "Say sʉ̀a, mat, low from the start; sʉ̂a with a falling voice means shirt. For a chair, say kɔ̌ɔ gâo-îi dtua nʉng.",
+      "lines": {
+        "male": {
+          "thai": "ขอเสื่อผืนนึงครับ",
+          "particle": "kráp",
+          "syllables": [
+            {
+              "soundSpelling": "kɔ̌ɔ",
+              "tone": "rising",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "sʉ̀a",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "pʉ̌ʉn",
+              "tone": "rising",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "nʉng",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kráp",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["may I have", "mat", "flat piece", "one"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/sea/one-mat-male-44502a7ee07b.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.2, 0.46, 0.96, 1.26, 1.5],
+              "ends": [0.46, 0.94, 1.24, 1.5, 1.78],
+              "length": 2.01
+            }
+          }
+        },
+        "female": {
+          "thai": "ขอเสื่อผืนนึงค่ะ",
+          "particle": "kâ",
+          "syllables": [
+            {
+              "soundSpelling": "kɔ̌ɔ",
+              "tone": "rising",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "sʉ̀a",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "pʉ̌ʉn",
+              "tone": "rising",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "nʉng",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kâ",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["may I have", "mat", "flat piece", "one"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/sea/one-mat-female-5acc28e56188.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.14, 0.4, 0.86, 1.14, 1.4],
+              "ends": [0.4, 0.84, 1.12, 1.4, 1.68],
+              "length": 1.93
+            }
+          }
+        }
+      },
+      "replyVariants": [
+        {
+          "meaning": "Fifty baht.",
+          "lines": {
+            "male": {
+              "thai": "ห้าสิบบาทครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "hâa",
+                  "tone": "falling",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "sìp",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "bàat",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["fifty", "baht"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/sea/one-mat-reply-1-male-c7c2f6e7e51e.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.22, 0.56, 0.88, 1.2],
+                  "ends": [0.56, 0.88, 1.2, 1.54],
+                  "length": 1.67
+                }
+              }
+            },
+            "female": {
+              "thai": "ห้าสิบบาทค่ะ",
+              "particle": "kâ",
+              "syllables": [
+                {
+                  "soundSpelling": "hâa",
+                  "tone": "falling",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "sìp",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "bàat",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kâ",
+                  "tone": "falling",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["fifty", "baht"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/sea/one-mat-reply-1-female-4c8e1524a8e3.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.22, 0.52, 0.84, 1.24],
+                  "ends": [0.52, 0.84, 1.24, 1.52],
+                  "length": 1.72
+                }
+              }
+            }
+          }
+        },
+        {
+          "meaning": "Would you like an umbrella too?",
+          "lines": {
+            "male": {
+              "thai": "เอาร่มด้วยไหมครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "ao",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "rôm",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "dûai",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "mái",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["take", "umbrella", "too", "or not?"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/sea/one-mat-reply-2-male-bf90b8b83b05.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.14, 0.46, 0.8, 0.98, 1.18],
+                  "ends": [0.46, 0.78, 0.98, 1.18, 1.48],
+                  "length": 1.65
+                }
+              }
+            },
+            "female": {
+              "thai": "เอาร่มด้วยไหมคะ",
+              "particle": "ká",
+              "syllables": [
+                {
+                  "soundSpelling": "ao",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "rôm",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "dûai",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "mái",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ká",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["take", "umbrella", "too", "or not?"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/sea/one-mat-reply-2-female-b57203a86532.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.1, 0.44, 0.76, 0.96, 1.18],
+                  "ends": [0.42, 0.76, 0.96, 1.16, 1.46],
+                  "length": 1.72
                 }
               }
             }
@@ -2438,38 +2156,38 @@
       ]
     },
     {
-      "id": "well-share-everything",
+      "id": "shower-here",
       "status": "generated",
-      "meaning": "We'll share everything.",
-      "tip": "In Thailand, people often order a few dishes for the table. Everybody takes a little at a time.",
+      "meaning": "Is there a shower here?",
+      "tip": "There is often a small charge, so ask tâo-rài, how much. For the restroom, say hɔ̂ng-náam.",
       "lines": {
         "male": {
-          "thai": "แบ่งกันกินทุกอย่างครับ",
+          "thai": "มีที่อาบน้ำไหมครับ",
           "particle": "kráp",
           "syllables": [
             {
-              "soundSpelling": "bɛ̀ng",
+              "soundSpelling": "mii",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "tîi",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "àap",
               "tone": "low",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "gan",
-              "tone": "mid",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "gin",
-              "tone": "mid",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "túk",
-              "tone": "high",
               "joinsNext": true
             },
             {
-              "soundSpelling": "yàang",
-              "tone": "low",
+              "soundSpelling": "náam",
+              "tone": "high",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "mái",
+              "tone": "high",
               "joinsNext": false
             },
             {
@@ -2478,90 +2196,90 @@
               "joinsNext": false
             }
           ],
-          "wordMeanings": ["share", "together", "eat", "everything"],
+          "wordMeanings": ["have", "place", "shower", "or not?"],
           "clip": {
-            "url": "https://audio.streetthai.app/preview/sea/well-share-everything-male-289cf19908df.mp3",
+            "url": "https://audio.streetthai.app/preview/sea/shower-here-male-24e909e02b58.mp3",
             "source": "preview",
             "timing": {
-              "starts": [0.26, 0.6, 0.86, 1.12, 1.34, 1.74],
-              "ends": [0.58, 0.84, 1.12, 1.34, 1.72, 2.02],
-              "length": 2.19
+              "starts": [0.3, 0.62, 0.94, 1.24, 1.5, 1.68],
+              "ends": [0.62, 0.92, 1.22, 1.5, 1.68, 2.04],
+              "length": 2.27
             }
           }
         },
         "female": {
-          "thai": "แบ่งกันกินทุกอย่างค่ะ",
-          "particle": "kâ",
+          "thai": "มีที่อาบน้ำไหมคะ",
+          "particle": "ká",
           "syllables": [
             {
-              "soundSpelling": "bɛ̀ng",
+              "soundSpelling": "mii",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "tîi",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "àap",
               "tone": "low",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "gan",
-              "tone": "mid",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "gin",
-              "tone": "mid",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "túk",
-              "tone": "high",
               "joinsNext": true
             },
             {
-              "soundSpelling": "yàang",
-              "tone": "low",
+              "soundSpelling": "náam",
+              "tone": "high",
               "joinsNext": false
             },
             {
-              "soundSpelling": "kâ",
-              "tone": "falling",
+              "soundSpelling": "mái",
+              "tone": "high",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "ká",
+              "tone": "high",
               "joinsNext": false
             }
           ],
-          "wordMeanings": ["share", "together", "eat", "everything"],
+          "wordMeanings": ["have", "place", "shower", "or not?"],
           "clip": {
-            "url": "https://audio.streetthai.app/preview/sea/well-share-everything-female-3ec48edc0360.mp3",
+            "url": "https://audio.streetthai.app/preview/sea/shower-here-female-e2836e7d8581.mp3",
             "source": "preview",
             "timing": {
-              "starts": [0.18, 0.52, 0.78, 1.02, 1.26, 1.72],
-              "ends": [0.5, 0.76, 1.02, 1.26, 1.72, 1.98],
-              "length": 2.19
+              "starts": [0.22, 0.5, 0.82, 1.12, 1.38, 1.62],
+              "ends": [0.5, 0.8, 1.1, 1.38, 1.62, 1.84],
+              "length": 2.06
             }
           }
         }
       },
       "replyVariants": [
         {
-          "meaning": "How many plates?",
+          "meaning": "Yes, it's behind the shop.",
           "lines": {
             "male": {
-              "thai": "เอาจานกี่ใบครับ",
+              "thai": "มี อยู่หลังร้านครับ",
               "particle": "kráp",
               "syllables": [
                 {
-                  "soundSpelling": "ao",
+                  "soundSpelling": "mii",
                   "tone": "mid",
                   "joinsNext": false
                 },
                 {
-                  "soundSpelling": "jaan",
-                  "tone": "mid",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "gìi",
+                  "soundSpelling": "yùu",
                   "tone": "low",
                   "joinsNext": false
                 },
                 {
-                  "soundSpelling": "bai",
-                  "tone": "mid",
+                  "soundSpelling": "lǎng",
+                  "tone": "rising",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ráan",
+                  "tone": "high",
                   "joinsNext": false
                 },
                 {
@@ -2570,90 +2288,85 @@
                   "joinsNext": false
                 }
               ],
-              "wordMeanings": ["take", "plate", "how many", "piece"],
+              "wordMeanings": ["there is", "is at", "behind", "shop"],
               "clip": {
-                "url": "https://audio.streetthai.app/preview/sea/well-share-everything-reply-1-male-be28673aa4a3.mp3",
+                "url": "https://audio.streetthai.app/preview/sea/shower-here-reply-1-male-4563a8f1d311.mp3",
                 "source": "preview",
                 "timing": {
-                  "starts": [0.14, 0.44, 0.86, 1.06, 1.4],
-                  "ends": [0.44, 0.86, 1.06, 1.4, 1.72],
-                  "length": 1.91
+                  "starts": [0.36, 1.34, 1.58, 1.9, 2.22],
+                  "ends": [0.84, 1.58, 1.88, 2.22, 2.46],
+                  "length": 2.53
                 }
               }
             },
             "female": {
-              "thai": "เอาจานกี่ใบคะ",
-              "particle": "ká",
+              "thai": "มี อยู่หลังร้านค่ะ",
+              "particle": "kâ",
               "syllables": [
                 {
-                  "soundSpelling": "ao",
+                  "soundSpelling": "mii",
                   "tone": "mid",
                   "joinsNext": false
                 },
                 {
-                  "soundSpelling": "jaan",
-                  "tone": "mid",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "gìi",
+                  "soundSpelling": "yùu",
                   "tone": "low",
                   "joinsNext": false
                 },
                 {
-                  "soundSpelling": "bai",
-                  "tone": "mid",
+                  "soundSpelling": "lǎng",
+                  "tone": "rising",
                   "joinsNext": false
                 },
                 {
-                  "soundSpelling": "ká",
+                  "soundSpelling": "ráan",
                   "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kâ",
+                  "tone": "falling",
                   "joinsNext": false
                 }
               ],
-              "wordMeanings": ["take", "plate", "how many", "piece"],
+              "wordMeanings": ["there is", "is at", "behind", "shop"],
               "clip": {
-                "url": "https://audio.streetthai.app/preview/sea/well-share-everything-reply-1-female-f7c86b72f600.mp3",
+                "url": "https://audio.streetthai.app/preview/sea/shower-here-reply-1-female-c10fc1adf8c1.mp3",
                 "source": "preview",
                 "timing": {
-                  "starts": [0.1, 0.4, 0.84, 1.02, 1.4],
-                  "ends": [0.38, 0.84, 1.02, 1.4, 1.62],
-                  "length": 1.85
+                  "starts": [0.24, 1.18, 1.42, 1.74, 2.16],
+                  "ends": [0.58, 1.42, 1.72, 2.16, 2.42],
+                  "length": 2.61
                 }
               }
             }
           }
         },
         {
-          "meaning": "I will put it in the middle.",
+          "meaning": "Yes, twenty baht.",
           "lines": {
             "male": {
-              "thai": "วางตรงกลางให้นะครับ",
+              "thai": "มี ยี่สิบบาทครับ",
               "particle": "kráp",
               "syllables": [
                 {
-                  "soundSpelling": "waang",
+                  "soundSpelling": "mii",
                   "tone": "mid",
                   "joinsNext": false
                 },
                 {
-                  "soundSpelling": "dtrong",
-                  "tone": "mid",
+                  "soundSpelling": "yîi",
+                  "tone": "falling",
                   "joinsNext": true
                 },
                 {
-                  "soundSpelling": "glaang",
-                  "tone": "mid",
+                  "soundSpelling": "sìp",
+                  "tone": "low",
                   "joinsNext": false
                 },
                 {
-                  "soundSpelling": "hâi",
-                  "tone": "falling",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "ná",
-                  "tone": "high",
+                  "soundSpelling": "bàat",
+                  "tone": "low",
                   "joinsNext": false
                 },
                 {
@@ -2662,60 +2375,55 @@
                   "joinsNext": false
                 }
               ],
-              "wordMeanings": ["put", "in the middle", "for you", "okay?"],
+              "wordMeanings": ["there is", "twenty", "baht"],
               "clip": {
-                "url": "https://audio.streetthai.app/preview/sea/well-share-everything-reply-2-male-12aebd023a19.mp3",
+                "url": "https://audio.streetthai.app/preview/sea/shower-here-reply-2-male-19980d40e8a8.mp3",
                 "source": "preview",
                 "timing": {
-                  "starts": [0.28, 0.56, 0.82, 1.18, 1.44, 1.62],
-                  "ends": [0.56, 0.8, 1.18, 1.44, 1.6, 1.9],
-                  "length": 2.14
+                  "starts": [0.38, 1.3, 1.58, 1.86, 2.18],
+                  "ends": [0.84, 1.58, 1.86, 2.16, 2.46],
+                  "length": 2.64
                 }
               }
             },
             "female": {
-              "thai": "วางตรงกลางให้นะคะ",
-              "particle": "ká",
+              "thai": "มี ยี่สิบบาทค่ะ",
+              "particle": "kâ",
               "syllables": [
                 {
-                  "soundSpelling": "waang",
+                  "soundSpelling": "mii",
                   "tone": "mid",
                   "joinsNext": false
                 },
                 {
-                  "soundSpelling": "dtrong",
-                  "tone": "mid",
+                  "soundSpelling": "yîi",
+                  "tone": "falling",
                   "joinsNext": true
                 },
                 {
-                  "soundSpelling": "glaang",
-                  "tone": "mid",
+                  "soundSpelling": "sìp",
+                  "tone": "low",
                   "joinsNext": false
                 },
                 {
-                  "soundSpelling": "hâi",
+                  "soundSpelling": "bàat",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kâ",
                   "tone": "falling",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "ná",
-                  "tone": "high",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "ká",
-                  "tone": "high",
                   "joinsNext": false
                 }
               ],
-              "wordMeanings": ["put", "in the middle", "for you", "okay?"],
+              "wordMeanings": ["there is", "twenty", "baht"],
               "clip": {
-                "url": "https://audio.streetthai.app/preview/sea/well-share-everything-reply-2-female-6bc512775439.mp3",
+                "url": "https://audio.streetthai.app/preview/sea/shower-here-reply-2-female-b89672379786.mp3",
                 "source": "preview",
                 "timing": {
-                  "starts": [0.18, 0.46, 0.7, 1.04, 1.28, 1.44],
-                  "ends": [0.46, 0.7, 1.04, 1.28, 1.44, 1.74],
-                  "length": 1.99
+                  "starts": [0.22, 1.14, 1.42, 1.74, 2.12],
+                  "ends": [0.72, 1.42, 1.74, 2.1, 2.4],
+                  "length": 2.59
                 }
               }
             }
@@ -3840,6 +3548,292 @@
                   "starts": [0.2, 0.54, 1.02],
                   "ends": [0.48, 1, 1.3],
                   "length": 1.59
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "well-share-everything",
+      "status": "generated",
+      "meaning": "We'll share everything.",
+      "tip": "In Thailand, people often order a few dishes for the table. Everybody takes a little at a time.",
+      "lines": {
+        "male": {
+          "thai": "แบ่งกันกินทุกอย่างครับ",
+          "particle": "kráp",
+          "syllables": [
+            {
+              "soundSpelling": "bɛ̀ng",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "gan",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "gin",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "túk",
+              "tone": "high",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "yàang",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kráp",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["share", "together", "eat", "everything"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/sea/well-share-everything-male-289cf19908df.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.26, 0.6, 0.86, 1.12, 1.34, 1.74],
+              "ends": [0.58, 0.84, 1.12, 1.34, 1.72, 2.02],
+              "length": 2.19
+            }
+          }
+        },
+        "female": {
+          "thai": "แบ่งกันกินทุกอย่างค่ะ",
+          "particle": "kâ",
+          "syllables": [
+            {
+              "soundSpelling": "bɛ̀ng",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "gan",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "gin",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "túk",
+              "tone": "high",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "yàang",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kâ",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["share", "together", "eat", "everything"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/sea/well-share-everything-female-3ec48edc0360.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.18, 0.52, 0.78, 1.02, 1.26, 1.72],
+              "ends": [0.5, 0.76, 1.02, 1.26, 1.72, 1.98],
+              "length": 2.19
+            }
+          }
+        }
+      },
+      "replyVariants": [
+        {
+          "meaning": "How many plates?",
+          "lines": {
+            "male": {
+              "thai": "เอาจานกี่ใบครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "ao",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "jaan",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "gìi",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "bai",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["take", "plate", "how many", "piece"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/sea/well-share-everything-reply-1-male-be28673aa4a3.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.14, 0.44, 0.86, 1.06, 1.4],
+                  "ends": [0.44, 0.86, 1.06, 1.4, 1.72],
+                  "length": 1.91
+                }
+              }
+            },
+            "female": {
+              "thai": "เอาจานกี่ใบคะ",
+              "particle": "ká",
+              "syllables": [
+                {
+                  "soundSpelling": "ao",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "jaan",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "gìi",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "bai",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ká",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["take", "plate", "how many", "piece"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/sea/well-share-everything-reply-1-female-f7c86b72f600.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.1, 0.4, 0.84, 1.02, 1.4],
+                  "ends": [0.38, 0.84, 1.02, 1.4, 1.62],
+                  "length": 1.85
+                }
+              }
+            }
+          }
+        },
+        {
+          "meaning": "I will put it in the middle.",
+          "lines": {
+            "male": {
+              "thai": "วางตรงกลางให้นะครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "waang",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "dtrong",
+                  "tone": "mid",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "glaang",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "hâi",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ná",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["put", "in the middle", "for you", "okay?"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/sea/well-share-everything-reply-2-male-12aebd023a19.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.28, 0.56, 0.82, 1.18, 1.44, 1.62],
+                  "ends": [0.56, 0.8, 1.18, 1.44, 1.6, 1.9],
+                  "length": 2.14
+                }
+              }
+            },
+            "female": {
+              "thai": "วางตรงกลางให้นะคะ",
+              "particle": "ká",
+              "syllables": [
+                {
+                  "soundSpelling": "waang",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "dtrong",
+                  "tone": "mid",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "glaang",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "hâi",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ná",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ká",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["put", "in the middle", "for you", "okay?"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/sea/well-share-everything-reply-2-female-6bc512775439.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.18, 0.46, 0.7, 1.04, 1.28, 1.44],
+                  "ends": [0.46, 0.7, 1.04, 1.28, 1.44, 1.74],
+                  "length": 1.99
                 }
               }
             }

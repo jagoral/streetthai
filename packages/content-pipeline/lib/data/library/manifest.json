@@ -6875,25 +6875,18 @@
       "title": "A day by the sea",
       "about": {
         "access": "pass",
-        "story": "You and Nat take the first bus to the sea. You swim, rent a mat and sit on the sand. Then you take a small boat to an island.",
+        "story": "You and Nat take the first bus to the sea. You swim, sit on a mat in the shade and have lunch by the water. Then you take a small boat to an island.",
         "cultureNotes": [],
         "scenes": [
           {
             "id": "on-the-beach",
             "title": "On the beach",
-            "phrases": [
-              "sea-is-beautiful",
-              "can-you-swim",
-              "lets-go-swimming",
-              "water-is-cold",
-              "one-mat",
-              "shower-here"
-            ]
+            "phrases": ["sea-is-beautiful", "can-you-swim", "lets-go-swimming", "water-is-cold"]
           },
           {
             "id": "mat-in-the-shade",
             "title": "A mat in the shade",
-            "phrases": ["sit-in-the-shade", "one-coconut", "some-ice", "well-share-everything"]
+            "phrases": ["sit-in-the-shade", "one-mat", "one-coconut", "some-ice", "shower-here"]
           },
           {
             "id": "lunch-by-the-sea",
@@ -6903,6 +6896,7 @@
               "one-grilled-fish",
               "is-this-fresh",
               "is-this-one-spicy",
+              "well-share-everything",
               "another-plate-of-rice",
               "have-a-fork"
             ]
@@ -6984,36 +6978,6 @@
         },
         {
           "kind": "phrase",
-          "id": "one-mat",
-          "situation": "A day by the sea, On the beach",
-          "intent": "Rent a beach mat: ask for, mat, one, with the right counting word.",
-          "sentence": "statement",
-          "replies": 2,
-          "notes": [
-            "The line means: One mat, please.",
-            "Said to: A market seller. Address: Older sibling, or aunt or uncle for someone your parents' age.",
-            "They may reply: Fifty baht.",
-            "They may reply: Would you like an umbrella too?",
-            "From an earlier review: The tip, in exactly these words: Say sʉ̀a, mat, low from the start; sʉ̂a with a falling voice means shirt. For a chair, say kɔ̌ɔ gâo-îi dtua nʉng."
-          ]
-        },
-        {
-          "kind": "phrase",
-          "id": "shower-here",
-          "situation": "A day by the sea, On the beach",
-          "intent": "Ask a seller on the beach where people wash off the salt: have, a place to shower, or not. No word for here: it is clear, and the line would have the same sound twice.",
-          "sentence": "question",
-          "replies": 2,
-          "notes": [
-            "The line means: Is there a shower here?",
-            "Said to: A market seller. Address: Older sibling, or aunt or uncle for someone your parents' age.",
-            "They may reply: Yes, it's behind the shop.",
-            "They may reply: Yes, twenty baht.",
-            "From an earlier review: Keep the line and the replies. The tip, in exactly these words: There is often a small charge, so ask tâo-rài, how much. For the restroom, say hɔ̂ng-náam."
-          ]
-        },
-        {
-          "kind": "phrase",
           "id": "sit-in-the-shade",
           "situation": "A day by the sea, A mat in the shade",
           "intent": "Ask the seller who rents out the mats and chairs whether you two can sit where there is no sun: sit, in the shade, can, or not.",
@@ -7025,6 +6989,21 @@
             "They may reply: Of course. Over there, under the trees.",
             "They may reply: The shade is full now.",
             "From an earlier review: Everyday word for shade, not a formal one. The tip can say what to say about strong sun."
+          ]
+        },
+        {
+          "kind": "phrase",
+          "id": "one-mat",
+          "situation": "A day by the sea, A mat in the shade",
+          "intent": "Rent a beach mat: ask for, mat, one, with the right counting word.",
+          "sentence": "statement",
+          "replies": 2,
+          "notes": [
+            "The line means: One mat, please.",
+            "Said to: A market seller. Address: Older sibling, or aunt or uncle for someone your parents' age.",
+            "They may reply: Fifty baht.",
+            "They may reply: Would you like an umbrella too?",
+            "From an earlier review: The tip, in exactly these words: Say sʉ̀a, mat, low from the start; sʉ̂a with a falling voice means shirt. For a chair, say kɔ̌ɔ gâo-îi dtua nʉng."
           ]
         },
         {
@@ -7059,17 +7038,17 @@
         },
         {
           "kind": "phrase",
-          "id": "well-share-everything",
+          "id": "shower-here",
           "situation": "A day by the sea, A mat in the shade",
-          "intent": "Tell the staff that all dishes are for everybody at the table, as Thais eat: eat together, or share, everything. What people really say in a restaurant.",
-          "sentence": "statement",
+          "intent": "Ask a seller on the beach where people wash off the salt: have, a place to shower, or not. No word for here: it is clear, and the line would have the same sound twice.",
+          "sentence": "question",
           "replies": 2,
           "notes": [
-            "The line means: We'll share everything.",
-            "Said to: Temple, museum, cafe, massage, hotel or station staff. Address: Usually no word for \"you\". Older sibling when you need one.",
-            "They may reply: How many plates?",
-            "They may reply: I will put it in the middle.",
-            "From an earlier review: The tip: in Thailand people order a few dishes for the table and everybody takes a little at a time. The first reply asks how many empty plates they want: take, plate, how many, with the counting word for plates."
+            "The line means: Is there a shower here?",
+            "Said to: A market seller. Address: Older sibling, or aunt or uncle for someone your parents' age.",
+            "They may reply: Yes, it's behind the shop.",
+            "They may reply: Yes, twenty baht.",
+            "From an earlier review: Keep the line and the replies. The tip, in exactly these words: There is often a small charge, so ask tâo-rài, how much. For the restroom, say hɔ̂ng-náam."
           ]
         },
         {
@@ -7129,6 +7108,21 @@
             "They may reply: Yes, very spicy.",
             "They may reply: Only a little.",
             "From an earlier review: The question is only about how hot the chili is."
+          ]
+        },
+        {
+          "kind": "phrase",
+          "id": "well-share-everything",
+          "situation": "A day by the sea, Lunch by the sea",
+          "intent": "Tell the staff that all dishes are for everybody at the table, as Thais eat: eat together, or share, everything. What people really say in a restaurant.",
+          "sentence": "statement",
+          "replies": 2,
+          "notes": [
+            "The line means: We'll share everything.",
+            "Said to: Temple, museum, cafe, massage, hotel or station staff. Address: Usually no word for \"you\". Older sibling when you need one.",
+            "They may reply: How many plates?",
+            "They may reply: I will put it in the middle.",
+            "From an earlier review: The tip: in Thailand people order a few dishes for the table and everybody takes a little at a time. The first reply asks how many empty plates they want: take, plate, how many, with the counting word for plates."
           ]
         },
         {
