@@ -9,7 +9,7 @@ import { centreOf, expectNear, mountPaths, slot, useRidePage } from "./ball-ride
 import { FakeAudioPlayer } from "./fake-audio-player.ts";
 import { FakeRideMotion } from "./fake-ride-motion.ts";
 import { toPhrases } from "./prices-exit.ts";
-import { packPrices, seedPrices } from "./price-content.ts";
+import { packPricesAsAsked, seedPrices } from "./price-content.ts";
 import {
   boxOf,
   expectNoHorizontalOverflow,
@@ -23,7 +23,7 @@ import {
 import { zoomText } from "./zoom-text.ts";
 import { unmixed } from "./random-from.ts";
 
-const prices = packPrices();
+const prices = packPricesAsAsked();
 
 useRidePage();
 
@@ -84,8 +84,8 @@ test("a pick turns the line into strokes, keeps the amounts in place, and Next p
   expect(boxOf(play("female").element()).width).toBe(92);
   const line = boxOf(slot("sound-line"));
 
-  await page.getByRole("button", { name: "14 baht" }).click();
-  await expect.element(heading("Not quite. You picked 14 baht. It was 20 baht.")).toHaveFocus();
+  await page.getByRole("button", { name: "50 baht" }).click();
+  await expect.element(heading("Not quite. You picked 50 baht. It was 20 baht.")).toHaveFocus();
   motion.advance();
   expectNear(centreOf(slot("ring")), { x: line.left + 1.5, y: line.top + line.height / 2 }, 2);
   motion.advance(500);
@@ -256,7 +256,7 @@ test.each([160, 180])(
     await page.viewport(width, 284);
     const { audio } = mountDrill();
     await hear(audio, "female");
-    await page.getByRole("button", { name: "14 baht" }).click();
+    await page.getByRole("button", { name: "50 baht" }).click();
     const next = page.getByRole("button", { name: "Next" });
     await expect.element(next).toBeVisible();
     const range = document.createRange();
