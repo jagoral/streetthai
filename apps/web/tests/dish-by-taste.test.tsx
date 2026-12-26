@@ -57,7 +57,8 @@ test.each(sizes)(
     const words = vendor.element().textContent;
     expect(words).toContain(order.thai);
     expect(words.indexOf(after.thai)).toBeGreaterThan(words.indexOf(order.thai));
-    await vendor.getByRole("button", { name: /^Play/ }).click();
+    await expect.element(vendor.getByText(/A bit less spicy, please\.$/)).toBeVisible();
+    await vendor.getByRole("button", { name: /^Play both out loud/ }).click();
     await expect.poll(() => audio.started).toEqual([order.clip?.url]);
     audio.finish();
     await expect.poll(() => audio.started).toEqual([order.clip?.url, after.clip?.url]);

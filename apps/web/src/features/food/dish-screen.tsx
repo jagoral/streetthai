@@ -90,7 +90,7 @@ export function DishScreen({
           <Chevron direction="back" className="size-5.5" />
         </Link>
       }
-      footerClassName="bg-background before:pointer-events-none before:absolute before:inset-x-0 before:bottom-full before:h-1.5 before:bg-linear-to-t before:from-background before:to-transparent pt-2 pb-[max(34px,env(safe-area-inset-bottom,0px))] compact:pt-2.5 compact:pb-[max(16px,env(safe-area-inset-bottom,0px))] short:pt-1.5 short:pb-[max(10px,env(safe-area-inset-bottom,0px))]"
+      footerClassName="bg-background before:pointer-events-none before:absolute before:inset-x-0 before:bottom-full before:h-4 before:bg-linear-to-t before:from-background before:to-transparent pt-2 pb-[max(34px,env(safe-area-inset-bottom,0px))] compact:pt-2.5 compact:pb-[max(16px,env(safe-area-inset-bottom,0px))] short:pt-1.5 short:pb-[max(10px,env(safe-area-inset-bottom,0px))]"
       footer={
         <div className="@container mx-auto max-w-[390px]">
           <div className="flex flex-col gap-3 px-3 @min-[320px]:px-6">
@@ -101,6 +101,7 @@ export function DishScreen({
                 description={dish.description}
                 sentence={order}
                 after={after}
+                afterMeaning={change?.meaning}
                 playback={after === undefined ? playback : spokenLines}
               />
               {sentence.clip && (
@@ -190,7 +191,7 @@ export function DishScreen({
 
 const noChanges: readonly OrderChange[] = [];
 /** The two rows of "First" and "Then" over a change, in px. */
-const saidAfterHeight = 26;
+const saidAfterHeight = 38;
 
 /** The largest word in frame px, so that the whole order stands above the buttons on a phone of this height. */
 function largestWord(height: number): number {

@@ -27,6 +27,8 @@ export interface ThaiWindowProps {
   remark?: string;
   /** Without a clip nothing can be played. */
   playback: ClipPlayback | undefined;
+  /** What Play says, when the clip is more than one line. */
+  playLabel?: string;
   note?: string | undefined;
 }
 
@@ -47,6 +49,7 @@ export function ThaiWindow({
   detail,
   remark,
   playback,
+  playLabel = "Play it out loud",
   note,
 }: ThaiWindowProps) {
   const play = useRef<HTMLButtonElement>(null);
@@ -105,7 +108,7 @@ export function ThaiWindow({
               {remark !== undefined && <p className="text-ui-md text-pretty">{remark}</p>}
             </div>
             {playback !== undefined && (
-              <div className="flex items-center gap-4.5">
+              <div className="flex shrink-0 items-center gap-4.5">
                 <ClipError playback={playback} className="max-w-70 text-left" />
                 {note !== undefined && (
                   <p className="shrink-0 text-ui-sm whitespace-nowrap text-muted-foreground">
@@ -136,7 +139,7 @@ export function ThaiWindow({
                       />
                     )}
                   </svg>
-                  {playing ? "Stop" : "Play it out loud"}
+                  {playing ? "Stop" : playLabel}
                 </button>
               </div>
             )}

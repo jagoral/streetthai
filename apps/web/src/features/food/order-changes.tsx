@@ -42,12 +42,14 @@ interface SaidAfterProps {
 /** Stands over the words of a change: the order comes first, and then what the words mean. */
 export function SaidAfter({ order, change }: SaidAfterProps) {
   return (
-    <div className="text-ui-md text-pretty text-muted-foreground">
+    <div className="flex flex-col gap-1 pb-1 text-ui-lead text-pretty lg:max-tall:gap-0 lg:max-tall:pb-0 lg:max-tall:text-ui-md">
       <p>
-        First: <span className="font-sound">{spelled(order)}</span>
+        <span className="text-muted-foreground">First: </span>
+        <span className="font-sound font-semibold">{spelled(order)}</span>
       </p>
       <p>
-        Then: <span className="font-semibold text-foreground">{change.meaning}</span>
+        <span className="text-muted-foreground">Then: </span>
+        <span className="font-semibold">{change.meaning}</span>
       </p>
     </div>
   );

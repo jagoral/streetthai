@@ -28,6 +28,7 @@ import { OrderWords } from "./order-words.tsx";
 import { OrderChanges, SaidAfter } from "./order-changes.tsx";
 import { adviceFor, TasteAdvice, TasteLine } from "./taste-line.tsx";
 import { Caution } from "./taste-marks.tsx";
+import { playBoth } from "./show-the-vendor.tsx";
 import { useDishOrder, type DishOrder } from "./use-dish-order.ts";
 import { useSpokenLines } from "./use-spoken-lines.ts";
 import { WhoSaysWhich } from "./who-says-which.tsx";
@@ -285,7 +286,7 @@ function Order({
           ride={url === undefined ? undefined : ride}
         />
         {hasMore && (
-          <div className="flex flex-wrap items-center gap-x-5 gap-y-2 pt-2 tall:pt-3">
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-2 pt-1.5 tall:pt-3">
             <OrderChanges
               changes={changes}
               chosen={change?.id}
@@ -368,7 +369,7 @@ interface ForTheVendorProps {
 }
 
 /** The order as the vendor reads it. The whole card fills the window with it. */
-function ForTheVendor({ dish, said: { order, after }, playback, note }: ForTheVendorProps) {
+function ForTheVendor({ dish, said: { order, after, change }, playback, note }: ForTheVendorProps) {
   const voiced = useVoiced();
   const shown = useShownInHistory("vendor");
   const window = useStageWindow();
@@ -381,10 +382,11 @@ function ForTheVendor({ dish, said: { order, after }, playback, note }: ForTheVe
       thai={thai}
       rows={after === undefined ? orderParts(order).thaiRows : [order.thai, after.thai]}
       nameLabel="Your order (for you)"
-      name={dish.name}
+      name={change === undefined ? dish.name : `${dish.name}. ${change.meaning}`}
       detail={dish.description}
       remark={notEverything}
       playback={order.clip && playback}
+      {...(after !== undefined && { playLabel: playBoth })}
       note={note}
       trigger={
         <button

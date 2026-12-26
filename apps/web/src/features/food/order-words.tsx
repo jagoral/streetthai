@@ -1,6 +1,7 @@
 import type { DishSentence } from "@streetthai/content";
 import { useLayoutEffect, useRef, useState } from "react";
 import { ToneSyllables } from "../../components/tone-syllables.tsx";
+import { cn } from "../../lib/utils.ts";
 import type { BallRide } from "../../ride/use-ball-ride.ts";
 import { StageWords } from "../../stage/stage-words.tsx";
 import { useWordMeanings } from "../phrases/word-meanings.ts";
@@ -49,7 +50,7 @@ export function OrderWords({
   return (
     <div
       ref={place}
-      className="flex flex-col"
+      className={cn("flex flex-col", takenHeight !== undefined && "justify-center")}
       style={{ minHeight: isNarrow ? undefined : `${height / 16}rem` }}
     >
       {isNarrow ? (
