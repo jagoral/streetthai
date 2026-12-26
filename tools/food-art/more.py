@@ -34,14 +34,14 @@ def massaman(p,lo):
 def friedrice(p,lo):
     "fried rice with pork and egg, loose grains all over, cucumber and lime at the side"
     R=random.Random(5)
-    def grain(x,y,a,c,k=1):return f'<ellipse cx="{f1(x)}" cy="{f1(y)}" rx="{f1((4.6 if not lo else 7.4)*k)}" ry="{f1((2.8 if not lo else 4.8)*k)}" fill="{p[c]}" transform="rotate({int(a)} {f1(x)} {f1(y)})"/>'
-    o=P(wob(98,94,60,50,4,22 if not lo else 16,.06,.06),p['fr2'])
-    rim=[(98+62*math.cos(k*6.283/(34 if not lo else 17))*R.uniform(.9,.98),94+52*math.sin(k*6.283/(34 if not lo else 17))*R.uniform(.9,.98)) for k in range(34 if not lo else 17)]
-    o+=''.join(grain(x,y,R.uniform(0,180),'fr' if i%2 else 'fr3') for i,(x,y) in enumerate(rim))
-    pt=spread(7,98,93,57,47,7.800 if not lo else 13,120 if not lo else 40)
-    o+=''.join(grain(x,y,R.uniform(0,180),('fr3','fr','fr3','fr4')[i%4]) for i,(x,y) in enumerate(pt))
-    eg=G('Egg',*(P(wob(x,y+2,r,r*.6,i,8,.25),p['egg5'])+P(wob(x,y,r,r*.58,i,8,.25),p['scr']) for i,(x,y,r) in enumerate([(68,74,12),(126,78,13),(88,126,11)] if not lo else [(76,70,17),(102,98,13)])))
-    mt=G('Meat',*(slab(x,y,a,p,30,16,1 if not lo else 1.35,i,('psp','pkd','fat','psh'),1) for i,(x,y,a) in enumerate([(96,66,-16),(134,106,20),(62,106,24),(100,108,-20)] if not lo else [(116,74,-12),(78,108,20),(124,118,-24)])))
+    def grain(x,y,a,c,k=1):return f'<ellipse cx="{f1(x)}" cy="{f1(y)}" rx="{f1((4.3 if not lo else 7)*k)}" ry="{f1((1.9 if not lo else 3.4)*k)}" fill="{p[c]}" transform="rotate({int(a)} {f1(x)} {f1(y)})"/>'
+    o=P(wob(98,94,60,50,4,22 if not lo else 16,.06,.06),p['fr4'])
+    n=34 if not lo else 17
+    rim=[(98+62*math.cos(k*6.283/n)*R.uniform(.9,.98),94+52*math.sin(k*6.283/n)*R.uniform(.9,.98)) for k in range(n)]+spread(7,98,93,57,47,6.400 if not lo else 10.500,180 if not lo else 60)
+    o+=''.join(grains(rim[k::4],p[c],4 if not lo else 7,k+3,2.500 if not lo else 4) for k,c in enumerate(('fr2','fr','fr3','fr3')))
+    def torn(x,y,a,k,i):return T(x,y,a,P(wob(-4,2,8,5.500,i,9,.24),p['egg3'])+P(wob(5,1,8.500,5,i+4,9,.24),p['egg3'])+P(wob(-4,0,8,5,i,9,.24),p['egg'])+P(wob(5,-1.500,8,4.500,i+4,9,.24),p['scr'])+P(wob(1,-.5,3.200,2,i+2,7,.2),p['white']),k)
+    eg=G('Egg',*(torn(x,y,a,k,i) for i,(x,y,a,k) in enumerate([(66,76,-20,1),(128,82,24,1.05),(86,122,10,1),(104,88,-30,.8),(140,112,-12,.8)] if not lo else [(74,72,-16,1.6),(112,104,18,1.5)])))
+    mt=G('Meat',*(slab(x,y,a,p,27,12,k,i,('psp','bits','fat','psh'),1) for i,(x,y,a,k) in enumerate([(92,62,-16,1),(120,66,22,.92),(60,98,34,.95),(84,102,-24,1),(120,104,12,1.05),(104,126,-14,.95)] if not lo else [(114,70,-14,1.5),(74,106,24,1.45),(126,112,-24,1.4)])))
     top=''.join(grain(x,y,a,c) for x,y,a,c in(((110,76,30,'fr3'),(84,75,-40,'fr'),(126,115,10,'fr3'),(138,114,70,'fr'),(58,112,-20,'fr3'),(70,113,50,'fr'),(114,108,0,'fr3'),(102,107,60,'fr'),(76,79,20,'fr3'),(118,87,-30,'fr3')) if not lo else ((104,85,30,'fr3'),(122,84,-30,'fr'),(68,120,20,'fr3'),(86,120,-40,'fr'))))
     on=G('Spring onion',*(T(x,y,a,P('M-6 -2.600Q0 -4 6 -2.600V2.600Q0 4 -6 2.600Z',p['mg'])+P('M-6 -2.600Q0 -4 6 -2.600V0Q0 1.500 -6 0Z',p['mg2']),1 if not lo else 1.5) for x,y,a in(((104,58,20),(80,94,-40),(142,92,60),(112,124,10),(52,90,70),(120,66,-20)) if not lo else ((92,58,20),(134,102,-40),(98,102,60)))))
     return plate(p)+G('Rice',o)+eg+mt+top+on+cucumber([(56,150,0),(78,160,20),(102,163,-10)] if not lo else [(62,154,0),(94,162,10)],p,lo,1.02 if not lo else 1.25)+G('Lime',lime(136,156,-14,p,1.05 if not lo else 1.2))+food.dip(p,lo,160,52,'#a9602f','#e0a46a',[(p['chili'],-6,5),(p['cuke2'],7,-1),(p['chili'],5,10),(p['cuke2'],-9,-4)])
