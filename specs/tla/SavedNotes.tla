@@ -19,9 +19,12 @@
         CrashAndReopen   = carryOutLeft, in the first load of a new tab
     - apps/web/src/lib/in-turn.ts and apps/web/src/router.tsx
         Acquire          = inTurnAcrossTabs, one tab at a time (Web Locks)
+    - apps/web/src/db/use-street-thai-db.ts
+        code             = whether loadCode succeeds. Without it a tab never takes a
+                           turn (DbCodeMissingError), and its notes stay (leave)
 
   Last confirmed sync commit:
-    394bbb90d28f022009e9591b83db6785c198a8e4
+    a529e553f39bc974e2aee037062527a83bf20168
 
   Bounds (SavedNotes.cfg): two tabs, four taps, two crashes, one phrase.
 
@@ -62,11 +65,12 @@ VARIABLES
   step,    \* per tab: "idle", "asked", "turn", "read", "written"
   held,    \* per tab: the note that its turn works on
   mem,     \* per tab: a note that the browser refused to keep, or None
+  code,    \* per tab: whether the code of the database comes in this visit
   promised, \* whether the last wish that was shown had its note
   taps,
   crashes
 
-vars == <<note, bank, wanted, holder, step, held, mem, promised, taps, crashes>>
+vars == <<note, bank, wanted, holder, step, held, mem, code, promised, taps, crashes>>
 
 \* What a new start of the app shows: the note first, else the Memory Bank.
 Reopened == IF note # None THEN note.wish ELSE bank
@@ -81,6 +85,7 @@ Init ==
   /\ step = [t \in TABS |-> "idle"]
   /\ held = [t \in TABS |-> None]
   /\ mem = [t \in TABS |-> None]
+  /\ code \in [TABS -> BOOLEAN]
   /\ promised = TRUE
   /\ taps = 0
   /\ crashes = 0
@@ -94,7 +99,7 @@ Tap(t, w) ==
   /\ promised' = \A o \in TABS \ {t} : mem[o] = None
   /\ mem' = [mem EXCEPT ![t] = None]
   /\ step' = [step EXCEPT ![t] = IF @ = "idle" THEN "asked" ELSE @]
-  /\ UNCHANGED <<bank, holder, held, crashes>>
+  /\ UNCHANGED <<bank, holder, held, code, crashes>>
 
 \* The browser refuses: an older note of the phrase goes, and the new one stays in the tab.
 TapBlocked(t, w) ==
@@ -105,27 +110,28 @@ TapBlocked(t, w) ==
   /\ promised' = FALSE
   /\ mem' = [mem EXCEPT ![t] = [wish |-> w, tap |-> taps + 1]]
   /\ step' = [step EXCEPT ![t] = IF @ = "idle" THEN "asked" ELSE @]
-  /\ UNCHANGED <<bank, holder, held, crashes>>
+  /\ UNCHANGED <<bank, holder, held, code, crashes>>
 
 Acquire(t) ==
   /\ step[t] = "asked"
+  /\ code[t]
   /\ holder = {}
   /\ holder' = {t}
   /\ step' = [step EXCEPT ![t] = "turn"]
-  /\ UNCHANGED <<note, bank, wanted, held, mem, promised, taps, crashes>>
+  /\ UNCHANGED <<note, bank, wanted, held, mem, code, promised, taps, crashes>>
 
 Read(t) ==
   /\ step[t] = "turn"
   /\ held' = [held EXCEPT ![t] = Newest(t)]
   /\ step' = [step EXCEPT ![t] = "read"]
-  /\ UNCHANGED <<note, bank, wanted, holder, mem, promised, taps, crashes>>
+  /\ UNCHANGED <<note, bank, wanted, holder, mem, code, promised, taps, crashes>>
 
 \* Without a note another tab has done the work already, and nothing is written.
 Write(t) ==
   /\ step[t] = "read"
   /\ bank' = IF held[t] = None THEN bank ELSE held[t].wish
   /\ step' = [step EXCEPT ![t] = "written"]
-  /\ UNCHANGED <<note, wanted, holder, held, mem, promised, taps, crashes>>
+  /\ UNCHANGED <<note, wanted, holder, held, mem, code, promised, taps, crashes>>
 
 \* The note of a later tap stays, and the tab that wrote it takes a turn of its own.
 Drop(t) ==
@@ -137,9 +143,10 @@ Drop(t) ==
      /\ step' = [step EXCEPT ![t] = IF left = None /\ own = None THEN "idle" ELSE "asked"]
   /\ holder' = holder \ {t}
   /\ held' = [held EXCEPT ![t] = None]
-  /\ UNCHANGED <<bank, wanted, promised, taps, crashes>>
+  /\ UNCHANGED <<bank, wanted, code, promised, taps, crashes>>
 
-\* The tab is gone at any step, and a new one starts in its place and asks for a turn.
+\* The tab is gone at any step, and a new one starts in its place and asks for a turn. Whether
+\* the code of the database comes is open again.
 CrashAndReopen(t) ==
   /\ crashes < MAX_CRASHES
   /\ crashes' = crashes + 1
@@ -147,6 +154,7 @@ CrashAndReopen(t) ==
   /\ held' = [held EXCEPT ![t] = None]
   /\ mem' = [mem EXCEPT ![t] = None]
   /\ step' = [step EXCEPT ![t] = IF note = None THEN "idle" ELSE "asked"]
+  /\ \E comes \in BOOLEAN : code' = [code EXCEPT ![t] = comes]
   /\ UNCHANGED <<note, bank, wanted, promised, taps>>
 
 Next ==
@@ -175,6 +183,10 @@ ShownIsThere == promised => Reopened = wanted
 NoOlderNoteOutlivesABlockedTap ==
   \A t \in TABS : mem[t] # None => note = None \/ note.tap > mem[t].tap
 
-\* Every wish reaches the Memory Bank, and no note stays behind.
-NotesReachTheBank == <>[](note = None /\ (\A t \in TABS : mem[t] = None) /\ (promised => bank = wanted))
+\* Every wish reaches the Memory Bank, and no note stays behind, once every tab has the code.
+NotesReachTheBank ==
+  <>[]((\A t \in TABS : code[t]) =>
+         /\ note = None
+         /\ \A t \in TABS : mem[t] = None
+         /\ promised => bank = wanted)
 =============================================================================

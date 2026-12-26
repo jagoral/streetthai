@@ -1,6 +1,6 @@
 import type { SavedPhrase } from "@streetthai/db";
 import type { Clock } from "../../billing/clock.ts";
-import type { DbConnection } from "../../db/use-street-thai-db.ts";
+import { DbCodeMissingError, type DbConnection } from "../../db/use-street-thai-db.ts";
 import type { InTurn } from "../../lib/in-turn.ts";
 import { createSavedNotes, type NoteStorage, type SavedNote } from "./saved-notes.ts";
 import { createSavedVisit, type SavedVisit } from "./saved-visit.ts";
@@ -29,6 +29,8 @@ export interface SavedView {
  * is written to the database behind it. So it outlives a close or a crash, unless the browser keeps no notes.
  * When the database refuses, the screens go back to what is stored, and the promise rejects. Otherwise it
  * resolves with whether the database now holds what the tap asked for, which a later tap may have changed.
+ * When the code of the database is missing in this visit, the screens go on showing every tap that has its
+ * note, and the next start stores it.
  */
 export interface SavedStore {
   /** Returns the same object until something changes. */
@@ -105,7 +107,8 @@ export function createSavedStore(options: SavedStoreOptions): SavedStore {
       const memoryBank = await open();
       await carryOut(memoryBank, notes.left);
       await memoryBank.preload();
-    } catch {
+    } catch (error) {
+      if (error instanceof DbCodeMissingError) return;
       instead = [(list) => withWishes(list, notes.left())];
     }
     edits = edits.flatMap((edit) => (edit === shown ? instead : edit));
@@ -136,6 +139,7 @@ export function createSavedStore(options: SavedStoreOptions): SavedStore {
     const edit: Edit = (list) => withWishes(list, wishes);
     edits = [...edits, edit];
     show();
+    let isLeft = false;
     try {
       await connection.open();
       const memoryBank = await open();
@@ -147,10 +151,12 @@ export function createSavedStore(options: SavedStoreOptions): SavedStore {
         ({ id, savedAt }) => held.some((phrase) => phrase.id === id) === (savedAt !== null),
       );
     } catch (error) {
+      isLeft = error instanceof DbCodeMissingError && notes.leave(ids);
+      if (isLeft) return false;
       notes.takeBack(ids, tappedAt);
       throw error;
     } finally {
-      edits = edits.filter((other) => other !== edit);
+      if (!isLeft) edits = edits.filter((other) => other !== edit);
       show();
     }
   }
