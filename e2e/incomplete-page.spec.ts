@@ -173,6 +173,36 @@ for (const [name, viewport] of [
   });
 }
 
+test("on a first visit, a tab whose files are gone says so while the server is silent, and Try again opens it", async ({
+  page,
+}) => {
+  const pages = await openWithout(page, anyScript, { pages: 0 });
+  await expect(page.locator("html")).toHaveAttribute("data-hydrated", "true");
+  await page.waitForLoadState("networkidle");
+  await page.route("**/assets/**", (route) =>
+    pages() > 1
+      ? route.fallback()
+      : route.fulfill({ status: 404, contentType: "application/json", body: "{}" }),
+  );
+  await page.route("**/sw.js", (route) => route.abort("internetdisconnected"));
+  const asked = page.waitForEvent("requestfailed", {
+    predicate: (request) => new URL(request.url()).pathname === "/sw.js",
+  });
+  await page
+    .getByRole("navigation", { name: "Main" })
+    .getByRole("link", { name: "Settings" })
+    .click();
+  await asked;
+  await expect(
+    page.getByRole("heading", { level: 1, name: "This page didn't load" }),
+  ).toBeVisible();
+  await expect(page).toHaveURL("/settings");
+  expect(pages()).toBe(1);
+  await page.getByRole("button", { name: "Try again" }).click();
+  await expect(page.getByRole("heading", { level: 1, name: "Settings" })).toBeVisible();
+  expect(pages()).toBe(2);
+});
+
 /** How long a slow line takes for the styles, in ms. */
 const slowAnswer = 2000;
 
