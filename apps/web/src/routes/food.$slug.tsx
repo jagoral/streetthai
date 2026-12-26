@@ -1,5 +1,6 @@
 import { createFileRoute, notFound } from "@tanstack/react-router";
-import { DishDesktop, dishListName } from "../features/food/dish-desktop.tsx";
+import { DishDesktop } from "../features/food/dish-desktop.tsx";
+import { dishListName } from "../features/food/dish-list-name.ts";
 import { DishScreen } from "../features/food/dish-screen.tsx";
 import { readDishSearch } from "../features/food/dish-search.parse.ts";
 import { useLearnerVoiceChoice } from "../features/learner/use-learner-voice.ts";

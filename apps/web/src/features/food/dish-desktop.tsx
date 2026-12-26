@@ -20,6 +20,7 @@ import { useStageWindow, type StageWindow } from "../../stage/stage-window.ts";
 import { ThaiWindow, thaiRowSize } from "../../stage/thai-window.tsx";
 import { StageClipError } from "../phrases/phrase-stage.tsx";
 import { dishGroups, inMenuOrder, kindTitles } from "./dish-groups.ts";
+import { dishListName } from "./dish-list-name.ts";
 import { DishPlate } from "./dish-plate.tsx";
 import { dishWayBack, type DishSearch } from "./dish-way-back.ts";
 import { notEverything, whatTheLinesAre } from "./dish-words.ts";
@@ -49,9 +50,6 @@ export interface DishDesktopProps {
   /** Hears that the way back is taken. */
   onBack?: () => void;
 }
-
-/** What the scroll and the open dish of the menu are remembered under. */
-export const dishListName = "Food";
 
 /**
  * An open dish on a desktop: left the dish on its tablecloth over the other dishes of its kind, right the

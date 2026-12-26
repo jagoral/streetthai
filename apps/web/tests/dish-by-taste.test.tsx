@@ -1,12 +1,16 @@
-import { createContentCatalog, type OrderChange } from "@streetthai/content";
-import { committedLibrary } from "@streetthai/content/committed";
+import type { OrderChange } from "@streetthai/content";
+import { orderChangesOf } from "@streetthai/content/order-lines";
 import { expect, test } from "vitest";
 import { page } from "vitest/browser";
 import { notEverything } from "../src/features/food/dish-words.ts";
 import { mountApp, useAppPage } from "./app-harness.tsx";
 import { changesOf, packDish } from "./dish-content.ts";
-import { frozenPack } from "./frozen-pack.ts";
+import wideLines from "../../../src/content/fixtures/order-lines.json";
+import { frozenCatalog, frozenPack } from "./frozen-pack.ts";
 import { boxOf, expectNoHorizontalOverflow, expectReadable, settle } from "./screen-checks.ts";
+
+/** Two lines with long word meanings, as they were on 26 December 2026. */
+const wideChanges = orderChangesOf(wideLines, () => true);
 
 useAppPage("dish-by-taste-test", [390, 844]);
 
@@ -128,11 +132,10 @@ test("without the Pass a dish says a line of a paid Topic, and its Phrase Card s
 test.each([
   ["pad-see-ew", "More vegetables"],
   ["khao-pad", "Less oil"],
-  ["mango-smoothie", "No sugar"],
 ])("on a phone the meanings of %s, %s, stay on the screen", async (slug, name) => {
   await page.viewport(360, 740);
   await mountApp(`/food/${slug}`, {
-    content: createContentCatalog("internal", committedLibrary),
+    content: { ...frozenCatalog, getOrderChanges: async (dish) => wideChanges(dish) },
   });
   await changeButton(name).click();
   await expect.element(page.getByText(/^First:/)).toBeVisible();
