@@ -35,7 +35,7 @@ import { createStageMemory } from "../src/stage/stage-memory.ts";
 import { boxOf, expectReadable, saidAfterSound, settle, soundBegins } from "./screen-checks.ts";
 
 const content = await loadHomeContent(frozenCatalog);
-const wordSwitch = page.getByRole("button", { name: "Word by word" });
+const wordSwitch = page.getByRole("button", { name: "Word meanings" });
 
 useRidePage([1280, 800]);
 
@@ -394,10 +394,10 @@ test("at 1024 px the link stands beside or under the longest title, and inside t
   expect(way.right).toBeLessThanOrEqual(boxOf(nextPhrase().element()).right);
 });
 
-test("Word by word shows what each word means, by click and by key, and stays on for the next phrase", async () => {
+test("Word meanings shows what each word means, by click and by key, and stays on for the next phrase", async () => {
   const { audio } = mountHome({ catalog: withMeanings });
   await expect.element(wordSwitch).toHaveAttribute("aria-pressed", "false");
-  const meanings = page.getByRole("list", { name: "Word by word" });
+  const meanings = page.getByRole("list", { name: "Word meanings" });
   expect(meanings.query()).toBeNull();
   await wordSwitch.click();
   await expect.element(meanings).toBeInTheDocument();
@@ -430,7 +430,7 @@ test.each([1024, 1280, 1920])(
   },
 );
 
-test("Tab goes from Play to Slower to Word by word to Next phrase", async () => {
+test("Tab goes from Play to Slower to Word meanings to Next phrase", async () => {
   mountHome({ catalog: withMeanings });
   await expect.element(phrase("Not spicy, please.")).toBeVisible();
   const stop = play("Not spicy, please.").element();

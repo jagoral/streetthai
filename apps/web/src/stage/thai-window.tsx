@@ -107,7 +107,11 @@ export function ThaiWindow({
             {playback !== undefined && (
               <div className="flex items-center gap-4.5">
                 <ClipError playback={playback} className="max-w-70 text-left" />
-                {note !== undefined && <p className="text-ui-sm text-muted-foreground">{note}</p>}
+                {note !== undefined && (
+                  <p className="shrink-0 text-ui-sm whitespace-nowrap text-muted-foreground">
+                    {note}
+                  </p>
+                )}
                 <button
                   ref={play}
                   type="button"

@@ -76,7 +76,7 @@ export interface StagePlayback {
 
 /**
  * An open phrase on a desktop: the learner's line large, and what they may say as two cards. A card, or
- * its number key, trades places with the large line and plays. Word by word explains the large line, and
+ * its number key, trades places with the large line and plays. Word meanings explains the large line, and
  * is not there while that line has no Word Meanings; Play, or the card without a clip to play, then
  * takes the focus it had. The row "You can also say" is there with the learner's line only, and loses the
  * focus in the same way. A reaction has no replies: its Cue stands in their place, and says when to

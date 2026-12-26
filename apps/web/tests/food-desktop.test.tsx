@@ -122,6 +122,18 @@ test("the menu is one stop for Tab, the arrows move to the nearest plate and Ent
   await expect.element(row(opened.name)).toHaveFocus();
 });
 
+test("a dish that the arrows bring into sight stands clear of the row of kinds", async () => {
+  mount("/food");
+  await expect.element(menuLink("Khao mok gai")).toBeVisible();
+  menuLinks()[0]?.focus();
+  await userEvent.keyboard("{ArrowDown}{ArrowDown}{ArrowDown}{ArrowDown}{ArrowUp}");
+  await expect.element(menuLink("Tom yum goong")).toHaveFocus();
+  const kinds = boxOf(page.getByRole("button", { name: "Curries and soups" }).element());
+  await expect
+    .poll(() => boxOf(menuLink("Tom yum goong").element()).top)
+    .toBeGreaterThan(kinds.bottom + 6);
+});
+
 test("after a press on a kind, Tab goes on to the first dish of that kind", async () => {
   mount("/food");
   await page.getByRole("button", { name: "Curries and soups" }).click();
@@ -138,7 +150,7 @@ test("under each word of an order stands what it means, when the content says it
     sentences: { male: { ...male, wordMeanings }, female: { ...female, wordMeanings } },
   };
   mount(`/food/${first.slug}`, [meant]);
-  const words = page.getByRole("list", { name: "Word by word" });
+  const words = page.getByRole("list", { name: "Word meanings" });
   await expect
     .element(words.getByRole("listitem").first())
     .toHaveTextContent("gà-prao: holy basil");
@@ -211,6 +223,10 @@ test("the Thai card shows the vendor the order in two rows, and Escape closes on
   expect(thai?.textContent).toBe(first.sentences.male.thai);
   expect([...(thai?.children ?? [])].map(({ textContent }) => textContent)).toEqual(
     orderParts(first.sentences.male).thaiRows,
+  );
+  const note = vendor.getByText("AI voice").element();
+  expect(boxOf(note).height).toBeLessThan(
+    1.5 * Number.parseFloat(getComputedStyle(note).lineHeight),
   );
   await userEvent.keyboard("{Escape}");
   await expect.element(vendor).not.toBeInTheDocument();

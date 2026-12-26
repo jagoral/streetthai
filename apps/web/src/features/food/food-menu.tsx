@@ -100,7 +100,17 @@ export function FoodMenu({ dishes, memory }: FoodMenuProps) {
       ) : (
         <>
           {groups.length > 1 && (
-            <KindLinks groups={groups} menu={menu} onChoose={({ star }) => setStop(star.slug)} />
+            <KindLinks
+              groups={groups}
+              menu={menu}
+              onChoose={({ kind, star }) => {
+                setStop(star.slug);
+                if (isDesktop) return;
+                menu.current
+                  ?.querySelector<HTMLElement>(`#kind-${kind}`)
+                  ?.focus({ preventScroll: true });
+              }}
+            />
           )}
           <div ref={menu} onKeyDown={move} className="@container">
             {large.map((group, index) => (
@@ -144,7 +154,7 @@ interface KindLinksProps {
 
 /**
  * The kinds in one row that stays at the top. The one in sight is marked, and a press brings another one there,
- * where Tab goes on.
+ * where Tab goes on: from its heading where every dish is a stop, else at its first dish.
  */
 function KindLinks({ groups, menu, onChoose }: KindLinksProps) {
   const row = useRef<HTMLElement>(null);
@@ -237,7 +247,8 @@ function MenuGroup({ group, isMirrored = false, isSmall = false, children }: Men
     >
       <h2
         id={`kind-${kind}`}
-        className="pb-3.5 text-[1.5rem] leading-7.5 tracking-[-0.02em] lg:pb-5.5 lg:text-[1.875rem] lg:leading-9 grand:text-[2.375rem] grand:leading-11.5"
+        tabIndex={-1}
+        className="pb-3.5 outline-none text-[1.5rem] leading-7.5 tracking-[-0.02em] lg:pb-5.5 lg:text-[1.875rem] lg:leading-9 grand:text-[2.375rem] grand:leading-11.5"
       >
         {title}
       </h2>
@@ -270,7 +281,7 @@ function MenuItem({ dish, isStar, isStop, onFocus }: MenuItemProps) {
         data-dish={slug}
         tabIndex={isStop ? 0 : -1}
         onFocus={onFocus}
-        className="group/dish block rounded-3xl outline-offset-6 touch-control"
+        className="group/dish block scroll-mt-20 scroll-mb-4 rounded-3xl outline-offset-6 touch-control"
       >
         {isStar ? (
           <span data-kind={kind} data-cloth={slug} className="tablecloth menu-cloth">

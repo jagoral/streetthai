@@ -36,6 +36,7 @@ import type { SoundsMark } from "../features/sounds/sounds-mark.ts";
 import type { MissedStore } from "../features/answer-drill/missed-store.ts";
 import type { PlaceStore } from "../features/topics/places.ts";
 import type { FocusReturn } from "../lib/focus-return.ts";
+import type { MeaningsSetting } from "../features/phrases/meanings-setting.ts";
 import type { EnglishFirst } from "../features/words/english-first.ts";
 import { offerLaunchImages } from "../lib/launch-image.ts";
 import type { ListScroll } from "../lib/list-scroll.ts";
@@ -51,6 +52,7 @@ export interface RouterContext {
   clickSounds: ClickSounds;
   clickSoundsSetting: ClickSoundsSetting;
   englishFirst: EnglishFirst;
+  meaningsSetting: MeaningsSetting;
   slower: SlowerStore;
   clock: Clock;
   billingApi: BillingApiClient;
