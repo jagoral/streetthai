@@ -5863,6 +5863,23 @@
           ]
         },
         {
+          "id": "mat-in-the-shade",
+          "title": "A mat in the shade",
+          "phrases": ["sit-in-the-shade", "one-coconut", "some-ice", "well-share-everything"]
+        },
+        {
+          "id": "lunch-by-the-sea",
+          "title": "Lunch by the sea",
+          "phrases": [
+            "table-by-the-sea",
+            "one-grilled-fish",
+            "is-this-fresh",
+            "is-this-one-spicy",
+            "another-plate-of-rice",
+            "have-a-fork"
+          ]
+        },
+        {
           "id": "the-boat",
           "title": "The boat",
           "phrases": [
@@ -5981,6 +5998,106 @@
         "tones": {
           "male": "mid",
           "female": "mid"
+        },
+        "replies": 2
+      },
+      {
+        "id": "sit-in-the-shade",
+        "status": "generated",
+        "meaning": "Can we sit in the shade?",
+        "tones": {
+          "male": "falling",
+          "female": "falling"
+        },
+        "replies": 2
+      },
+      {
+        "id": "one-coconut",
+        "status": "generated",
+        "meaning": "One coconut, please.",
+        "tones": {
+          "male": "rising",
+          "female": "rising"
+        },
+        "replies": 2
+      },
+      {
+        "id": "some-ice",
+        "status": "generated",
+        "meaning": "Can I have some ice, please?",
+        "tones": {
+          "male": "rising",
+          "female": "rising"
+        },
+        "replies": 2
+      },
+      {
+        "id": "well-share-everything",
+        "status": "generated",
+        "meaning": "We'll share everything.",
+        "tones": {
+          "male": "low",
+          "female": "low"
+        },
+        "replies": 2
+      },
+      {
+        "id": "table-by-the-sea",
+        "status": "generated",
+        "meaning": "Do you have a table by the sea?",
+        "tones": {
+          "male": "mid",
+          "female": "mid"
+        },
+        "replies": 2
+      },
+      {
+        "id": "one-grilled-fish",
+        "status": "generated",
+        "meaning": "One grilled fish, please.",
+        "tones": {
+          "male": "rising",
+          "female": "rising"
+        },
+        "replies": 2
+      },
+      {
+        "id": "is-this-fresh",
+        "status": "generated",
+        "meaning": "Is this fresh?",
+        "tones": {
+          "male": "mid",
+          "female": "mid"
+        },
+        "replies": 2
+      },
+      {
+        "id": "is-this-one-spicy",
+        "status": "generated",
+        "meaning": "Is this one spicy?",
+        "tones": {
+          "male": "mid",
+          "female": "mid"
+        },
+        "replies": 2
+      },
+      {
+        "id": "another-plate-of-rice",
+        "status": "generated",
+        "meaning": "Another plate of rice, please.",
+        "tones": {
+          "male": "rising",
+          "female": "rising"
+        },
+        "replies": 2
+      },
+      {
+        "id": "have-a-fork",
+        "status": "generated",
+        "meaning": "Can I have a fork, please?",
+        "tones": {
+          "male": "rising",
+          "female": "rising"
         },
         "replies": 2
       },
