@@ -1,5 +1,6 @@
 import { voices, type Dish, type OrderChange, type Voice } from "@streetthai/content";
 import { useId } from "react";
+import { useVoiced } from "../../components/device-marks.tsx";
 import { StageChoice } from "../../stage/stage-controls.tsx";
 import { meantWords } from "../phrases/word-meanings.ts";
 import { orderParts } from "./order-parts.ts";
@@ -29,6 +30,7 @@ export function OrderCard({
   onVoiceChange,
 }: OrderCardProps) {
   const heading = useId();
+  const voiced = useVoiced();
   const order = dish.sentences[voice];
   const { firstRow = order.syllables.length } = orderParts(order);
   const amount = amountOf(order);
@@ -52,7 +54,10 @@ export function OrderCard({
           />
         </div>
         <div>
-          <p className="font-sound text-[1.375rem] leading-7.5 font-semibold compact:text-[1.25rem] compact:leading-7 short:text-[1.125rem] short:leading-6">
+          <p
+            {...voiced}
+            className="font-sound text-[1.375rem] leading-7.5 font-semibold compact:text-[1.25rem] compact:leading-7 short:text-[1.125rem] short:leading-6"
+          >
             <span className="block">{spelled(order.syllables.slice(0, firstRow))}</span>
             <span className="block">{spelled(order.syllables.slice(firstRow))}</span>
           </p>
@@ -63,7 +68,10 @@ export function OrderCard({
         </div>
         {change !== undefined && (
           <div>
-            <p className="font-sound text-[1.375rem] leading-7.5 font-semibold compact:text-[1.25rem] compact:leading-7 short:text-[1.125rem] short:leading-6">
+            <p
+              {...voiced}
+              className="font-sound text-[1.375rem] leading-7.5 font-semibold compact:text-[1.25rem] compact:leading-7 short:text-[1.125rem] short:leading-6"
+            >
               {spelled(change.lines[voice].syllables)}
             </p>
             <p className="text-ui-md text-muted-foreground">{change.meaning}</p>
