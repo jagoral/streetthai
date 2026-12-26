@@ -17,13 +17,12 @@ import {
   PopoverTrigger,
 } from "../../components/ui/popover.tsx";
 import { WarningIcon } from "../../components/warning-icon.tsx";
-import { Toggle } from "../../components/ui/toggle.tsx";
 import { useGlide } from "../../lib/glide.ts";
 import type { RideMotion } from "../../ride/ride-motion.ts";
 import { useBallRide } from "../../ride/use-ball-ride.ts";
 import { StagePlayer, StageSlower } from "../../stage/stage-controls.tsx";
 import { StageFrame, StageHeading, headingTop, largestWords } from "../../stage/stage-frame.tsx";
-import { keepFocus, useStageKeys } from "../../stage/stage-keys.ts";
+import { useStageKeys } from "../../stage/stage-keys.ts";
 import type { StageMemory } from "../../stage/stage-memory.ts";
 import { useStageWindow } from "../../stage/stage-window.ts";
 import { StageWords } from "../../stage/stage-words.tsx";
@@ -42,6 +41,7 @@ import {
 } from "./stage-cards.tsx";
 import { VoiceSwitch } from "./voice-switch.tsx";
 import { meantWords, useWordMeanings } from "./word-meanings.ts";
+import { WordSwitch, useWordSwitch } from "./word-switch.tsx";
 
 export interface PhraseStageProps {
   card: PhraseCard;
@@ -113,8 +113,7 @@ export function PhraseStage({
   const foot = useRef<HTMLDivElement>(null);
   const wordSwitch = useRef<HTMLButtonElement>(null);
   const trade = useTrade(stage);
-  const [showsMeanings, setShowsMeanings] = useState(memory.wordByWord);
-  const glideWords = useGlide(stage, '[data-slot="stage-syllable"]');
+  const words = useWordSwitch(memory, useGlide(stage, '[data-slot="stage-syllable"]'));
   const meanings = useWordMeanings(large.line);
   const hasMeanings = meanings !== undefined;
   const { playing, toggle } = { playing: playback.status === "playing", toggle: playback.toggle };
@@ -140,15 +139,9 @@ export function PhraseStage({
     setStartUrl(picked.line.clip?.url);
   }
 
-  function switchMeanings() {
-    glideWords();
-    memory.wordByWord = !showsMeanings;
-    setShowsMeanings(!showsMeanings);
-  }
-
   useStageKeys({
-    w: hasMeanings ? switchMeanings : undefined,
-    W: hasMeanings ? switchMeanings : undefined,
+    w: hasMeanings ? words.onSwitch : undefined,
+    W: hasMeanings ? words.onSwitch : undefined,
     " ": url === undefined ? undefined : playback.toggle,
     "1": cards[0] && (() => choose(0)),
     "2": cards[1] && (() => choose(1)),
@@ -171,18 +164,7 @@ export function PhraseStage({
       controls={
         <>
           {hasMeanings && (
-            <Toggle
-              ref={wordSwitch}
-              data-option=""
-              aria-keyshortcuts="w"
-              title="W"
-              pressed={showsMeanings}
-              onPressedChange={switchMeanings}
-              onMouseDown={keepFocus}
-              className="h-11 shrink-0 rounded-full bg-card px-4.5 text-ui-md font-medium text-card-foreground transition-[scale,background-color] duration-120 ease-settle hover:bg-muted active:scale-96 aria-pressed:bg-secondary aria-pressed:hover:bg-secondary motion-reduce:active:scale-100"
-            >
-              Word by word
-            </Toggle>
+            <WordSwitch ref={wordSwitch} isOn={words.isOn} onSwitch={words.onSwitch} />
           )}
           <ThaiWindow
             trigger={
@@ -307,7 +289,7 @@ export function PhraseStage({
             thai={large.line.thai}
             {...largestWords(window)}
             firstRow={firstRow}
-            meanings={showsMeanings ? meanings : undefined}
+            meanings={words.isOn ? meanings : undefined}
             ride={url === undefined ? undefined : ride}
           />
         </div>

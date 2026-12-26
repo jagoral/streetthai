@@ -206,6 +206,7 @@ function Home({ audio, motion }: ScreenProps) {
       voice={voice}
       onVoiceChange={setVoice}
       focusReturn={focusReturn}
+      memory={createStageMemory()}
       motion={motion}
     />
   );
