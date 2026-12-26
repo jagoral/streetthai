@@ -16,36 +16,37 @@ export function shortenPages(publicDir: string): void {
  * object that stands in two places needs.
  */
 export function shorterPage(html: string, name: string): string {
-  const [whole, start, data, end] = routerData.exec(html) ?? [];
-  if (whole === undefined || start === undefined || data === undefined || end === undefined) {
-    throw new PageError(`${name} has no data of the router`);
-  }
   const linked = new Set([...html.matchAll(codeLink)].map(([, address]) => address));
   let lists = 0;
-  const withoutLists = data.replace(codeList, (_, key: string, list: string) => {
-    lists += 1;
-    for (const [, address] of list.matchAll(quoted)) {
-      if (!linked.has(address)) throw new PageError(`${name} has no link to ${address}`);
-    }
-    return `${key}[]`;
-  });
+  const withoutLists = html.replace(routerData, (data) =>
+    data.replace(codeList, (_, key: string, list: string) => {
+      lists += 1;
+      for (const [, address] of list.matchAll(quoted)) {
+        if (!linked.has(address)) throw new PageError(`${name} has no link to ${address}`);
+      }
+      return `${key}[]`;
+    }),
+  );
   if (lists === 0) throw new PageError(`${name} has no list of its code files`);
   const uses = new Map<string, number>();
-  for (const [number] of withoutLists.matchAll(objectNumber)) {
-    uses.set(number, (uses.get(number) ?? 0) + 1);
+  for (const [data] of withoutLists.matchAll(routerData)) {
+    for (const [number] of data.matchAll(objectNumber)) {
+      uses.set(number, (uses.get(number) ?? 0) + 1);
+    }
   }
-  const shorter = withoutLists.replace(numbered, (given, number: string) =>
-    uses.get(number) === 1 ? "" : given,
+  return withoutLists.replace(routerData, (data) =>
+    data.replace(numbered, (given, number: string) => (uses.get(number) === 1 ? "" : given)),
   );
-  return html.replace(whole, () => `${start}${shorter}${end}`);
 }
 
-const routerData = /(<script data-tsr-stream-part="">)(.*?)(<\/script>)/s;
+/** A page with much data has several of these, and one can use an object of another. */
+const routerData = /<script data-tsr-stream-part="">.*?<\/script>/gs;
 const codeLink = /<link rel="modulepreload" href="([^"]+)"/g;
 const codeList = /(preloads:(?:\$R\[\d+\]=)?)\[([^\]]*)\]/g;
 const quoted = /"([^"]+)"/g;
 const objectNumber = /\$R\[\d+\]/g;
-const numbered = /(\$R\[\d+\])=(?=[[{])/g;
+/** Never the first one, `$R=>$R[0]={`: without its number the object would be the body of the function. */
+const numbered = /(?<!=>)(\$R\[\d+\])=(?=[[{])/g;
 
 class PageError extends Error {
   constructor(problem: string) {
