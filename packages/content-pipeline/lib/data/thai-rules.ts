@@ -80,4 +80,5 @@ export const otherWordOpenings: ReadonlyMap<string, string> = new Map([
   ["และ", "แม่"],
   ["เบียร์", "ดื่ม"],
   ["ไวน์", "ดื่ม"],
+  ["ซุป", "กิน"],
 ]);

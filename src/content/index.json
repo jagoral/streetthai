@@ -10073,6 +10073,85 @@
     "buildUps": []
   },
   {
+    "id": "fried-grilled-boiled",
+    "automatedChecksPassed": true,
+    "spotCheck": null,
+    "isWhole": true,
+    "wordSet": {
+      "title": "Cooking and ingredients",
+      "endsOn": "order-holy-basil",
+      "saidWordId": "word-chili",
+      "hasPreviewAudio": true,
+      "specialLetters": ["ɔ"]
+    },
+    "phrases": [],
+    "words": [
+      {
+        "id": "word-deep-fried",
+        "status": "generated",
+        "meaning": "deep-fried",
+        "isVoiced": true
+      },
+      {
+        "id": "word-stir-fried",
+        "status": "generated",
+        "meaning": "stir-fried",
+        "isVoiced": true
+      },
+      {
+        "id": "word-grilled",
+        "status": "generated",
+        "meaning": "grilled",
+        "isVoiced": true
+      },
+      {
+        "id": "word-boiled",
+        "status": "generated",
+        "meaning": "boiled",
+        "isVoiced": true
+      },
+      {
+        "id": "word-soup",
+        "status": "generated",
+        "meaning": "soup (Western style)",
+        "isVoiced": true
+      },
+      {
+        "id": "word-garlic",
+        "status": "generated",
+        "meaning": "garlic",
+        "isVoiced": true
+      },
+      {
+        "id": "word-chili",
+        "status": "generated",
+        "meaning": "chili",
+        "isVoiced": true
+      },
+      {
+        "id": "word-lime",
+        "status": "generated",
+        "meaning": "lime",
+        "isVoiced": true
+      },
+      {
+        "id": "word-tofu",
+        "status": "generated",
+        "meaning": "tofu",
+        "isVoiced": true
+      },
+      {
+        "id": "word-mushroom",
+        "status": "generated",
+        "meaning": "mushroom",
+        "isVoiced": true
+      }
+    ],
+    "prices": [],
+    "dishes": [],
+    "buildUps": []
+  },
+  {
     "id": "sound-spelling-intro",
     "automatedChecksPassed": true,
     "spotCheck": null,
