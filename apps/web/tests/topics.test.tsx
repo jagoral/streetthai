@@ -12,6 +12,7 @@ import {
   expectTargets,
   framesPassed,
   settle,
+  soundBegins,
   expectBeside,
   swipeToNext,
 } from "./screen-checks.ts";
@@ -102,12 +103,16 @@ describe("a Topic on a phone", () => {
 
   test("Start becomes Continue, which opens the first phrase that is new, and once all are known the button leads on to the next Topic", async () => {
     const app = await open("/topics/greetings");
-    for (const [opened, next] of [
-      ["how-much", "Continue: I'll take it to go, please"],
-      ["takeaway", "Continue: It was really delicious"],
-      ["delicious", "Next: The Topic first-days"],
-    ] as const) {
+    for (const [index, [opened, next]] of (
+      [
+        ["how-much", "Continue: I'll take it to go, please"],
+        ["takeaway", "Continue: It was really delicious"],
+        ["delicious", "Next: The Topic first-days"],
+      ] as const
+    ).entries()) {
       await app.router.navigate({ to: "/phrases/$id", params: { id: opened } });
+      await button("Play your line").click();
+      await soundBegins(app.audio, index + 1);
       await link("Back to The Topic greetings").click();
       await expect.element(link(next)).toBeVisible();
     }
@@ -294,14 +299,14 @@ describe("a Topic on a phone", () => {
     await page.getByRole("link", { name: /^Start: / }).click();
     await expect.poll(app.address).toBe(`/phrases/${free[0]?.id}`);
     await link("Back to First days").click();
-    await expect.element(page.getByRole("link", { name: /^Continue: / })).toHaveFocus();
-    await page.getByRole("link", { name: /^Continue: / }).click();
+    await expect.element(page.getByRole("link", { name: /^Start: / })).toHaveFocus();
+    await page.getByRole("link", { name: /^Start: / }).click();
     await link("Next phrase").click();
-    await expect.poll(app.address).toBe(`/phrases/${free[2]?.id}`);
+    await expect.poll(app.address).toBe(`/phrases/${free[1]?.id}`);
     await link("Back to First days").click();
     await expect
       .poll(() => document.activeElement?.getAttribute("aria-label"))
-      .toMatch(new RegExp(`^Open: ${free[2]?.title}`));
+      .toMatch(new RegExp(`^Open: ${free[1]?.title}`));
   });
 
   test("a swipe goes on in the Topic, and after its last phrase nothing opens", async () => {
@@ -325,8 +330,8 @@ describe("a Topic on a phone", () => {
     const done = link("Done");
     await expect.element(done).toHaveFocus();
     await done.click();
-    await expect.element(link("Open: It was really delicious. Opened before.")).toHaveFocus();
-    await expect.element(link("Open: It was really delicious. Opened before.")).toBeInViewport();
+    await expect.element(link("Open: It was really delicious. Done before.")).toHaveFocus();
+    await expect.element(link("Open: It was really delicious. Done before.")).toBeInViewport();
     expect(app.address()).toBe("/topics/greetings");
   });
 
@@ -411,7 +416,7 @@ describe("on a desktop", () => {
   test("Phrases opens the Topic the Learner is in, and later the one that was open last", async () => {
     const app = await open("/phrases/pay-cash");
     await app.router.navigate({ to: "/phrases" });
-    await expect.element(link("The Topic first-days, 1 phrase, finished, open")).toBeVisible();
+    await expect.element(link("The Topic first-days, 1 phrase, open")).toBeVisible();
     await link("The Topic shopping, 2 phrases, locked").click();
     await expect.element(heading("The Topic shopping")).toBeVisible();
     await app.router.navigate({ to: "/phrases" });
@@ -462,7 +467,7 @@ describe("on a desktop", () => {
       await framesPassed();
       expect(openStage().scrollTop).toBe(40);
       await link("The Topic first-days, 1 phrase").click();
-      await link("The Topic greetings, 3 phrases, 1 opened").click();
+      await link("The Topic greetings, 3 phrases").click();
       await expect.element(heading("The Topic greetings")).toBeVisible();
       await framesPassed();
       expect(openStage().scrollTop).toBe(0);
@@ -486,7 +491,7 @@ describe("on a desktop", () => {
       if (way === "Escape") await userEvent.keyboard("{Escape}");
       else if (way === "the arrow") await link("Back to The Topic greetings").click();
       else app.router.history.back();
-      await expect.element(link("It was really delicious. Opened before.")).toHaveFocus();
+      await expect.element(link("It was really delicious")).toHaveFocus();
       expect(app.address()).toBe("/topics/greetings");
     },
   );
@@ -495,13 +500,13 @@ describe("on a desktop", () => {
     const app = await open("/topics/greetings");
     for (const [name, press] of [
       ["Start: How much is this?", () => link("Start: How much is this?").click()],
-      [/^Continue: /, () => userEvent.keyboard("{Enter}")],
+      ["Start: How much is this?", () => userEvent.keyboard("{Enter}")],
     ] as const) {
       await expect.element(page.getByRole("link", { name })).toBeVisible();
       await press();
       await expect.element(link("Back to The Topic greetings")).toBeVisible();
       await userEvent.keyboard("{Escape}");
-      await expect.element(page.getByRole("link", { name: /^Continue: / })).toHaveFocus();
+      await expect.element(link(name)).toHaveFocus();
       expect(app.address()).toBe("/topics/greetings");
     }
   });
@@ -514,7 +519,7 @@ describe("on a desktop", () => {
     await userEvent.keyboard("{ArrowDown}{ArrowDown}");
     await expect.poll(app.address).toBe("/phrases/delicious");
     await userEvent.keyboard("{Escape}");
-    const row = link("It was really delicious. Opened before.");
+    const row = link("It was really delicious");
     await expect.element(row).toHaveFocus();
     await framesPassed();
     const foot = document.querySelector('[data-slot="screen-footer"]') ?? document.body;
@@ -529,7 +534,7 @@ describe("on a desktop", () => {
     await expect.poll(app.address).toBe("/phrases/takeaway");
     app.router.history.back();
     await expect
-      .element(page.getByRole("link", { name: /^I'll take it to go.* Opened/ }))
+      .element(page.getByRole("link", { name: "I'll take it to go, please", exact: true }))
       .toHaveFocus();
     expect(app.address()).toBe("/topics/greetings");
   });
@@ -550,7 +555,7 @@ describe("on a desktop", () => {
     await framesPassed();
     if (by === "Escape") await userEvent.keyboard("{Escape}");
     else app.router.history.back();
-    await expect.element(page.getByRole("link", { name: /^Continue: / })).toHaveFocus();
+    await expect.element(start).toHaveFocus();
     await framesPassed();
     expect(openStage().scrollTop).toBe(place);
   });
@@ -584,11 +589,11 @@ describe("on a desktop", () => {
         [placesKey, JSON.stringify({ opened: ["delicious"], recent: ["delicious"] })],
       ]),
     });
-    await page.getByRole("link", { name: /^Not opened yet: / }).click();
+    await page.getByRole("link", { name: /^Still new: / }).click();
     await expect.poll(app.address).toBe("/phrases/how-much");
     await expect.element(link("Back to The Topic greetings")).toBeVisible();
     await userEvent.keyboard("{Escape}");
-    await expect.element(link("How much is this? Opened before.")).toHaveFocus();
+    await expect.element(link("How much is this?")).toHaveFocus();
   });
 
   test.each(["the list", "the menu"])(
@@ -597,12 +602,13 @@ describe("on a desktop", () => {
       const app = await open("/topics/greetings");
       await link("How much is this?").click();
       await expect.element(link("Back to The Topic greetings")).toBeVisible();
+      await soundBegins(app.audio);
       await app.router.navigate(
         way === "the menu" ? { to: "/food" } : { to: "/topics/$id", params: { id: "first-days" } },
       );
-      if (way === "the list") await link("The Topic greetings, 3 phrases, 1 opened").click();
+      if (way === "the list") await link("The Topic greetings, 3 phrases, 1 so far").click();
       else await app.router.navigate({ to: "/phrases" });
-      await expect.element(link("How much is this? Opened before.")).toBeVisible();
+      await expect.element(link("How much is this? Done before.")).toBeVisible();
       await framesPassed();
       expect(openStage().contains(document.activeElement)).toBe(false);
     },
@@ -621,9 +627,9 @@ describe("on a desktop", () => {
     await framesPassed();
     expect(openSounds().scrollTop).toBeLessThan(before);
     app.router.history.back();
-    await expect.element(link("First days, 15 phrases, 1 opened, open")).toBeInTheDocument();
+    await expect.element(link("First days, 15 phrases, open")).toBeInTheDocument();
     await framesPassed();
-    const row = boxOf(link("First days, 15 phrases, 1 opened, open").element());
+    const row = boxOf(link("First days, 15 phrases, open").element());
     const box = boxOf(openSounds());
     expect([row.top >= box.top, row.bottom <= box.bottom]).toEqual([true, true]);
   });

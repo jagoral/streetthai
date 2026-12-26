@@ -35,7 +35,7 @@ import { BestLine, useBestLine, type BestLineSource } from "./best-line.tsx";
 import { CultureNotes } from "./culture-notes.tsx";
 import { FinishedNote } from "./finished-note.tsx";
 import type { StrokeLook } from "./line-strokes.tsx";
-import { openedIds, progressIn } from "./opened-phrases.ts";
+import { doneIds, progressIn } from "./opened-phrases.ts";
 import type { Places } from "./places.ts";
 import { pressAct, topicAct, type TopicAct } from "./topic-act.ts";
 import { NotOpenedLine } from "./not-opened-line.tsx";
@@ -101,7 +101,7 @@ export function TopicScreen({
   const list = phrasesOf(topic.id);
   const act = topicAct({ topic, topics, gate, access, places });
   const isFinished = act?.isFinished === true;
-  const opened = openedIds(places);
+  const opened = doneIds(places);
   const listStart = useListStart<HTMLParagraphElement>(list);
   const [lastPlayed, setLastPlayed] = useState(memory.lastOpen.get(list));
   const activeId = lastPlayed ?? (isFinished ? undefined : first);

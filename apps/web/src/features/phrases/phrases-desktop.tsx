@@ -28,6 +28,8 @@ export interface PhrasesDesktopProps {
   focusReturn: TopicPaneProps["focusReturn"];
   startWithReply?: number | undefined;
   motion?: RideMotion | undefined;
+  /** Hears that the learner has met the phrase: they heard their own line, or went on with Enter. */
+  onMeet?: (() => void) | undefined;
   /** What Save shows and does, and the list beside the phrase. Without it there is no Save. */
   saved?: SavedHere | undefined;
   /** The Word Set that opened the phrase, where Back leads. */
@@ -77,6 +79,7 @@ export function PhrasesDesktop({
             focusReturn={focusReturn}
             set={set}
             simple={simple}
+            onGoOn={stage.onMeet}
             wasFound={saved?.list === "words"}
             {...list}
           />

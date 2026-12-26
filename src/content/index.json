@@ -6888,7 +6888,7 @@
     "spotCheck": null,
     "isWhole": true,
     "wordSet": {
-      "title": "Building numbers",
+      "title": "Bigger numbers",
       "note": "Said short: rɔ́ɔi yîi 120, rɔ́ɔi hâa 150, pan sɔ̌ɔng 1,200. In full: nʉ̀ng rɔ́ɔi hâa bàat 105.",
       "endsOn": "how-much",
       "hasPreviewAudio": true,
@@ -7557,7 +7557,7 @@
     "spotCheck": null,
     "isWhole": true,
     "wordSet": {
-      "title": "Clock times",
+      "title": "Telling the time",
       "note": "Thais count the hours in their own way, so learn each time as one phrase.",
       "endsOn": "see-you-at-seven",
       "saidWordId": "word-seven-in-the-evening",
@@ -7864,7 +7864,7 @@
     "spotCheck": null,
     "isWhole": true,
     "wordSet": {
-      "title": "The most useful verbs",
+      "title": "Useful verbs: have, want, can",
       "note": "Can goes after the verb: pûut dâai, can speak. Want to goes before it: yàak bpai, want to go.",
       "endsOn": "can-you-do-it",
       "saidWordId": "word-do-can",
@@ -7974,7 +7974,7 @@
     "spotCheck": null,
     "isWhole": true,
     "wordSet": {
-      "title": "Everyday actions",
+      "title": "Go, eat, sleep, buy",
       "note": "A Thai verb never changes. For drinks, people often say gin too.",
       "endsOn": "out-for-walk",
       "saidWordId": "word-do-walk",
@@ -8145,7 +8145,7 @@
     "spotCheck": null,
     "isWhole": true,
     "wordSet": {
-      "title": "Counting words",
+      "title": "Words you need after a number",
       "note": "Say the thing, the number, then the counting word: dtǔa sɔ̌ɔng bai, two tickets.",
       "endsOn": "bottle-of-water",
       "saidWordId": "word-count-bottles",
@@ -9913,7 +9913,7 @@
         "status": "generated",
         "name": "Pad Thai",
         "kind": "noodles",
-        "description": "Stir-fried rice noodles with fresh shrimp, egg and peanuts"
+        "description": "Stir-fried rice noodles with shrimp, egg, tofu and peanuts"
       },
       {
         "slug": "khao-soi",
@@ -9941,7 +9941,7 @@
         "status": "generated",
         "name": "Tom yum noodles",
         "kind": "noodles",
-        "description": "Hot and sour noodle soup with pork and peanuts"
+        "description": "Hot, sour soup with pork and peanuts"
       },
       {
         "slug": "rad-na",
@@ -10046,7 +10046,7 @@
         "status": "generated",
         "name": "Kana moo krob",
         "kind": "vegetables-sides",
-        "description": "Chinese kale stir-fried with crispy pork"
+        "description": "Chinese kale stir-fried with crispy pork, garlic and chili"
       },
       {
         "slug": "sticky-rice",
@@ -10060,7 +10060,7 @@
         "status": "generated",
         "name": "Mango sticky rice",
         "kind": "sweets",
-        "description": "Ripe mango with sweet sticky rice in coconut cream"
+        "description": "Ripe mango with sweet sticky rice, coconut cream and crisp mung beans"
       },
       {
         "slug": "thai-iced-tea",

@@ -5,6 +5,7 @@ import type { PhraseCard } from "@streetthai/content";
 import { useLayoutEffect, useRef, useState } from "react";
 import type { AudioPlayer } from "../../audio/audio-player.ts";
 import { useSlower, type SlowerStore } from "../../audio/slower-store.ts";
+import { useHeard } from "../../audio/use-heard.ts";
 import { useClipPlayback, type ClipPlayback } from "../../audio/use-clip-playback.ts";
 import { ClipError, PlayButton } from "../../components/play-button.tsx";
 import { SaidAfterSound } from "../../components/said-after-sound.tsx";
@@ -55,6 +56,8 @@ export interface PhraseStageProps {
   startWithReply?: number | undefined;
   /** Hears whether a clip plays, and how to play or stop it. */
   onPlayback?: ((playback: StagePlayback) => void) | undefined;
+  /** Hears that the learner's own line was heard. */
+  onMeet?: (() => void) | undefined;
   motion?: RideMotion | undefined;
   /** Always about the phrase, also while a reply stands large. Without it there is no Save. */
   save?: PhraseSave | undefined;
@@ -85,6 +88,7 @@ export function PhraseStage({
   playAtOnce = false,
   startWithReply,
   onPlayback,
+  onMeet,
   motion,
   save,
   fuller,
@@ -104,6 +108,7 @@ export function PhraseStage({
     playbackRate: isSlower ? slowerRate : 1,
   });
   const ride = useBallRide({ playback, line: large.line, motion });
+  useHeard(playback, reply === undefined ? onMeet : undefined);
   const stage = useRef<HTMLDivElement>(null);
   const foot = useRef<HTMLDivElement>(null);
   const wordSwitch = useRef<HTMLButtonElement>(null);

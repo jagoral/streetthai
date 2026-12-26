@@ -9,9 +9,9 @@ export interface ScenePathProps {
   voice: Voice;
   /** The place of the next phrase, where the ball waits. */
   next: number;
-  /** The ids of the phrases that were opened. Their strokes have their colour, also those after the ball. */
-  opened: ReadonlySet<string>;
-  /** Whether every phrase was opened before. Then all strokes keep their colour, and only the ball moves. */
+  /** The ids of the phrases that are done. Their strokes have their colour, also those after the ball. */
+  done: ReadonlySet<string>;
+  /** Whether every phrase is done. Then all strokes keep their colour, and only the ball moves. */
   isRepeat: boolean;
   /** Lets the ball ride the stroke before the next one when the path appears, and colour it. */
   rides: boolean;
@@ -21,7 +21,7 @@ export interface ScenePathProps {
  * The phrases of a Scene as one path: a stroke for each, in the tone of its first syllable, three in a
  * row and joined by thin links. On a phone held sideways the rows stand beside each other.
  */
-export function ScenePath({ scene, voice, next, opened, isRepeat, rides }: ScenePathProps) {
+export function ScenePath({ scene, voice, next, done, isRepeat, rides }: ScenePathProps) {
   const tones = scene.phrases.map((phrase) => phrase.tones[voice]);
   const rows = Array.from({ length: Math.ceil(tones.length / perRow) }, (_, row) =>
     tones.slice(row * perRow, (row + 1) * perRow),
@@ -55,7 +55,7 @@ export function ScenePath({ scene, voice, next, opened, isRepeat, rides }: Scene
                       <>
                         <PathStroke
                           tone={tone}
-                          done={isRepeat || opened.has(scene.phrases[index]?.id ?? "")}
+                          done={isRepeat || done.has(scene.phrases[index]?.id ?? "")}
                         />
                         {index === next && <PathBall tone={tone} slot="path-ball" />}
                         {rides && leavesRow(index, next) && (

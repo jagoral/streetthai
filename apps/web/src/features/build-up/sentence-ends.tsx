@@ -2,7 +2,7 @@ import { asTitle } from "../../lib/as-title.ts";
 import { EndLine } from "../steps/end-line.tsx";
 
 export interface SentenceEndsProps {
-  /** The English of the phrase that Next opens, or `undefined` when every phrase of the Topic was opened. */
+  /** The English of the phrase that Next opens, or `undefined` when every phrase of the Topic is done. */
   following: string | undefined;
   /** Whether there is room for the name of what follows. */
   hasRoom?: boolean;

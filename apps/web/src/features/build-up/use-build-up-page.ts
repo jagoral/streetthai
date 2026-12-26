@@ -17,7 +17,7 @@ export interface BuildUpPage {
   readonly opensWithReply: boolean;
   /** The English of the phrase that Next opens after the last step, or `undefined` when none is new. */
   readonly following: string | undefined;
-  /** Keeps the open step in the address, without a new entry in the history. With the last one its phrase counts as opened. */
+  /** Keeps the open step in the address, without a new entry in the history. With the last one its phrase counts as done. */
   readonly keepStep: (step: number) => void;
   /** Opens the phrase that follows, or the Topic when none does. */
   readonly goOn: () => void;

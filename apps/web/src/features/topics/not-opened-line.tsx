@@ -6,7 +6,7 @@ import { cn } from "../../lib/utils.ts";
 import { isPlainClick } from "../../stage/list-stage.tsx";
 
 export interface NotOpenedLineProps {
-  /** The phrases that are still new, while one of them stands before an opened one. */
+  /** The phrases that are still new, while one of them stands before one that is done. */
   notOpened: readonly PhraseSummary[];
   /** Hears that the first of them opens. */
   onOpen: (id: string) => void;
@@ -38,5 +38,5 @@ export function NotOpenedLine({ notOpened, onOpen }: NotOpenedLineProps) {
 
 function notOpenedWords({ meaning }: PhraseSummary, others: number): string {
   const title = asTitle(meaning);
-  return `Not opened yet: ${title}${others === 0 ? "" : `${/[?!]$/.test(title) ? "" : ","} and ${others} more`}`;
+  return `Still new: ${title}${others === 0 ? "" : `${/[?!]$/.test(title) ? "" : ","} and ${others} more`}`;
 }
