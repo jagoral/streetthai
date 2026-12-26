@@ -18,9 +18,9 @@ const withPass: AppSetup = {
   serve: (server) => server.passUntil(daysAfter(30)),
 };
 const scan = "/phrases/pay-by-scan";
-const row = page.getByRole("button", { name: "Word by word" });
+const row = page.getByRole("button", { name: "Word meanings" });
 const hears = page.getByRole("button", { name: "Hear each word" });
-const onPhone = page.getByRole("switch", { name: "Word by word" });
+const onPhone = page.getByRole("switch", { name: "Word meanings" });
 const more = page.getByRole("button", { name: "More" });
 const words = page.getByRole("list", { name: /^(?:Hear each word$|You say: )/ });
 
@@ -170,7 +170,7 @@ test("on a desktop a large reply shows its meanings, its card never does, and a 
   await mountApp(scan, { content: meantReplyCatalog });
   await row.click();
   await expect.poll(meanings).toEqual(["scan", "pay", "can", "or not?", "polite word"]);
-  const spoken = page.getByRole("list", { name: "Word by word" });
+  const spoken = page.getByRole("list", { name: "Word meanings" });
   await expect.element(spoken.getByRole("listitem").first()).toHaveTextContent("sà-gɛɛn: scan");
 
   await userEvent.keyboard("1");
@@ -210,7 +210,7 @@ test("a large reply on the last step of a Build-up shows its meanings without a 
   const reply = page.getByRole("button", { name: "They may say: You can scan right here." });
   await expect.element(reply).toBeVisible();
   await userEvent.keyboard("1");
-  const spoken = page.getByRole("list", { name: "Word by word" });
+  const spoken = page.getByRole("list", { name: "Word meanings" });
   await expect.element(spoken.getByRole("listitem").nth(1)).toHaveTextContent("dtrong-níi: here");
   await expect.element(row).not.toBeInTheDocument();
 });

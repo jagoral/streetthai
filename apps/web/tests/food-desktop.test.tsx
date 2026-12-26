@@ -138,7 +138,7 @@ test("under each word of an order stands what it means, when the content says it
     sentences: { male: { ...male, wordMeanings }, female: { ...female, wordMeanings } },
   };
   mount(`/food/${first.slug}`, [meant]);
-  const words = page.getByRole("list", { name: "Word by word" });
+  const words = page.getByRole("list", { name: "Word meanings" });
   await expect
     .element(words.getByRole("listitem").first())
     .toHaveTextContent("gà-prao: holy basil");

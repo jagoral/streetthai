@@ -27,7 +27,7 @@ import { WordByWordRow, type LineLabel } from "./word-by-word-row.tsx";
 export interface PhraseMoreSheetProps {
   card: PhraseCard;
   audio: AudioPlayer;
-  /** Keeps whether Word by word is open. Without it the sheet has no such row. */
+  /** Keeps whether Hear each word is open. Without it the sheet has no such row. */
   memory?: StageMemory | undefined;
   /** Whether the meaning of each word stands under the large line. Without it the sheet has no such switch. */
   meanings?: MeaningsSetting | undefined;
@@ -37,7 +37,7 @@ export interface PhraseMoreSheetProps {
   onVoiceChange: (voice: Voice) => void;
   /** The voice of the Reply Variants, for a card that has them. */
   reply?: VoiceSetting;
-  /** The large line, which Word by word explains, for a card with more lines than the learner's own. */
+  /** The large line, which Word meanings and Hear each word explain, for a card with more lines than the learner's own. */
   explained?: ExplainedLine;
 }
 
@@ -193,7 +193,7 @@ function MeaningsSwitch({ setting }: MeaningsSwitchProps) {
       <RowIcon>
         <path d="M4 7h5M12 7h8M4 17h9M16 17h4" />
       </RowIcon>
-      <span className="min-w-0 flex-1">Word by word</span>
+      <span className="min-w-0 flex-1">Word meanings</span>
       <SwitchTrack isOn={isOn} />
     </button>
   );

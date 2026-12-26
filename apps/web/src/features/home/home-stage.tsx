@@ -51,7 +51,7 @@ export interface HomeStageProps extends HomeSource, HomeContent {
   voice: Voice;
   onVoiceChange: (voice: Voice) => void;
   focusReturn: FocusReturn;
-  /** Keeps whether Word by word is on, the voice of the replies, and the phrase that the Learner leaves for its page. */
+  /** Keeps whether Word meanings is on, the voice of the replies, and the phrase that the Learner leaves for its page. */
   memory: Pick<StageMemory, "wordByWord" | "homeVisit" | "replyVoice">;
   /** Whether the Learner has just skipped the first conversation. */
   hasSkipped?: boolean;
@@ -68,7 +68,7 @@ export interface HomeStageProps extends HomeSource, HomeContent {
  * Scene are done, as Phrases does. One that only stands here is not done yet. The polite word is the learner's
  * saved one. Once the phrase was heard to its end, one answer to it stands over the player and waits to be
  * played. The link beside the title leads to the page of the phrase, with its Tip and replies, and Home
- * stands at the same phrase when the Learner comes back. Play, Slower and Word by word stand on the left, and Next phrase keeps its place on the right margin, also while a sound error shows.
+ * stands at the same phrase when the Learner comes back. Play, Slower and Word meanings stand on the left, and Next phrase keeps its place on the right margin, also while a sound error shows.
  */
 export function HomeStage({
   content,
