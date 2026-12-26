@@ -147,6 +147,21 @@ export const firstDays: MapTopic = {
           verbs: ["can"],
           warnings: [],
           replies: ["You can scan right here.", "I only take cash."],
+          goodToKnow: {
+            title: "Payments by phone",
+            text: "Thailand has about 70 million people. In mid-2025 PromptPay, the system behind these QR codes, handled more than 74 million payments and transfers a day.",
+            sources: [
+              {
+                url: "https://www.nationthailand.com/business/banking-finance/40060508",
+                read: "2026-12-26",
+              },
+            ],
+            confirmed: {
+              aiReaders: ["gemini-4-neon", "claude-sonnet-5-6"],
+              date: "2026-12-26",
+              textHash: "642350d505e8be529700fcbcc6d272e72b13067807e63b84cc19cbae243b47e8",
+            },
+          },
         },
         {
           id: "pay-cash",

@@ -1208,6 +1208,13 @@
         "bestKnown": "not-spicy",
         "fullerVersions": {
           "thank-you-so-much": "thank-you"
+        },
+        "goodToKnow": {
+          "pay-by-scan": {
+            "title": "Payments by phone",
+            "text": "Thailand has about 70 million people. In mid-2025 PromptPay, the system behind these QR codes, handled more than 74 million payments and transfers a day.",
+            "confirmedBy": "ai"
+          }
         }
       },
       "nativeReads": "sample",
