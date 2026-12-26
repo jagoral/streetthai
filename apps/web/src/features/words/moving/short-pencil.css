@@ -1,0 +1,296 @@
+.short-body {
+  transform-origin: 12px 0;
+}
+
+.short-shadow {
+  transform-origin: 16px -7px;
+}
+
+[data-step="1"] {
+  & .short-body {
+    transform: scaleX(0.12);
+  }
+
+  & .short-point {
+    transform: translateX(-93.28px);
+  }
+
+  & .short-shadow {
+    transform: scaleX(0.2933);
+  }
+}
+
+[data-step="2"] {
+  & .short-body {
+    transform: scaleX(0.005);
+  }
+
+  & .short-point {
+    transform: translateX(-105.47px);
+  }
+
+  & .short-shadow {
+    transform: scaleX(0.201);
+  }
+}
+
+.short-ant {
+  transform: translateX(160px);
+
+  [data-step="2"] & {
+    transform: none;
+  }
+}
+
+.short-lift {
+  transform-origin: 34px -16px;
+
+  [data-step="2"] & {
+    transform: translateY(-19px) rotate(-5deg);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-step="1"] {
+    & .short-body {
+      animation: short-body 900ms;
+    }
+
+    & .short-point {
+      animation: short-point 900ms;
+    }
+
+    & .short-shadow {
+      animation: short-shadow 900ms;
+    }
+  }
+
+  [data-step="2"] {
+    & .short-body {
+      animation: short-again-body 500ms;
+    }
+
+    & .short-point {
+      animation: short-again-point 500ms;
+    }
+
+    & .short-shadow {
+      animation: short-again-shadow 500ms;
+    }
+
+    & .short-ant {
+      animation: short-come 1000ms linear;
+    }
+
+    & .short-ant .ant-leg {
+      animation: ant-stride 90ms linear 11 alternate;
+    }
+
+    & .short-lift {
+      animation: short-lift 560ms var(--ease-settle) 1100ms backwards;
+    }
+
+    & .short-ant .ant-eye {
+      animation: moving-blink 200ms linear 1950ms;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-step="0"] {
+    & .short-body {
+      transform: scaleX(0.12);
+    }
+
+    & .short-point {
+      transform: translateX(-93.28px);
+    }
+
+    & .short-shadow {
+      transform: scaleX(0.2933);
+    }
+  }
+}
+
+/* The body, the point and the shadow move by the same share, so the pencil stays in one piece. */
+@keyframes short-body {
+  0% {
+    transform: scaleX(1);
+    animation-timing-function: linear;
+  }
+
+  18% {
+    transform: scaleX(0.68);
+    animation-timing-function: linear;
+  }
+
+  40% {
+    transform: scaleX(0.68);
+    animation-timing-function: linear;
+  }
+
+  58% {
+    transform: scaleX(0.38);
+    animation-timing-function: linear;
+  }
+
+  80% {
+    transform: scaleX(0.38);
+    animation-timing-function: linear;
+  }
+
+  100% {
+    transform: scaleX(0.12);
+    animation-timing-function: linear;
+  }
+}
+
+@keyframes short-point {
+  0% {
+    transform: translateX(0px);
+    animation-timing-function: linear;
+  }
+
+  18% {
+    transform: translateX(-33.92px);
+    animation-timing-function: linear;
+  }
+
+  40% {
+    transform: translateX(-33.92px);
+    animation-timing-function: linear;
+  }
+
+  58% {
+    transform: translateX(-65.72px);
+    animation-timing-function: linear;
+  }
+
+  80% {
+    transform: translateX(-65.72px);
+    animation-timing-function: linear;
+  }
+
+  100% {
+    transform: translateX(-93.28px);
+    animation-timing-function: linear;
+  }
+}
+
+@keyframes short-shadow {
+  0% {
+    transform: scaleX(1);
+    animation-timing-function: linear;
+  }
+
+  18% {
+    transform: scaleX(0.743);
+    animation-timing-function: linear;
+  }
+
+  40% {
+    transform: scaleX(0.743);
+    animation-timing-function: linear;
+  }
+
+  58% {
+    transform: scaleX(0.5021);
+    animation-timing-function: linear;
+  }
+
+  80% {
+    transform: scaleX(0.5021);
+    animation-timing-function: linear;
+  }
+
+  100% {
+    transform: scaleX(0.2933);
+    animation-timing-function: linear;
+  }
+}
+
+@keyframes short-again-body {
+  0% {
+    transform: scaleX(0.12);
+    animation-timing-function: linear;
+  }
+
+  30% {
+    transform: scaleX(0.06);
+    animation-timing-function: linear;
+  }
+
+  60% {
+    transform: scaleX(0.06);
+    animation-timing-function: linear;
+  }
+
+  100% {
+    transform: scaleX(0.005);
+    animation-timing-function: linear;
+  }
+}
+
+@keyframes short-again-point {
+  0% {
+    transform: translateX(-93.28px);
+    animation-timing-function: linear;
+  }
+
+  30% {
+    transform: translateX(-99.64px);
+    animation-timing-function: linear;
+  }
+
+  60% {
+    transform: translateX(-99.64px);
+    animation-timing-function: linear;
+  }
+
+  100% {
+    transform: translateX(-105.47px);
+    animation-timing-function: linear;
+  }
+}
+
+@keyframes short-again-shadow {
+  0% {
+    transform: scaleX(0.2933);
+    animation-timing-function: linear;
+  }
+
+  30% {
+    transform: scaleX(0.2452);
+    animation-timing-function: linear;
+  }
+
+  60% {
+    transform: scaleX(0.2452);
+    animation-timing-function: linear;
+  }
+
+  100% {
+    transform: scaleX(0.201);
+    animation-timing-function: linear;
+  }
+}
+
+@keyframes short-come {
+  0% {
+    transform: translateX(160px);
+  }
+}
+
+@keyframes short-lift {
+  0% {
+    transform: none;
+  }
+
+  40% {
+    transform: translateY(-10px) rotate(4deg);
+  }
+
+  55% {
+    transform: translateY(-6px);
+  }
+}

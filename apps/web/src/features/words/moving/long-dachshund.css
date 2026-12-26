@@ -1,0 +1,161 @@
+.long-size {
+  transform: translate(23px, -5px) scale(0.5);
+}
+
+/* Its height never changes. The front and the middle move by the same numbers: 32 units of body at rest, and 1/32 of scale for each more. */
+.long-middle {
+  transform-origin: 14px -30px;
+}
+
+[data-step="1"] {
+  & .long-front {
+    transform: translateX(72px);
+  }
+
+  & .long-middle {
+    transform: scaleX(3.25);
+  }
+
+  & .long-head {
+    transform: rotate(-5deg);
+  }
+}
+
+[data-step="2"] {
+  & .long-front {
+    transform: translateX(158px);
+  }
+
+  & .long-middle {
+    transform: scaleX(5.9375);
+  }
+}
+
+.long-head {
+  transform-origin: 62px -56px;
+}
+
+.long-tail {
+  transform-origin: 4px -37px;
+}
+
+.long-eye {
+  transform-origin: 80px -73px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-step="1"] {
+    & .long-front {
+      animation: long-front 1100ms linear;
+    }
+
+    & .long-middle {
+      animation: long-middle 1100ms linear;
+    }
+
+    & .long-step {
+      animation: long-step 110ms linear 10 alternate;
+    }
+
+    & .long-head {
+      animation: long-look 380ms var(--ease-spring) 1200ms backwards;
+    }
+
+    & .long-eye {
+      animation: moving-blink 200ms linear 1480ms;
+    }
+  }
+
+  [data-step="2"] {
+    & .long-front {
+      animation: long-front-on 1200ms linear;
+    }
+
+    & .long-middle {
+      animation: long-middle-on 1200ms linear;
+    }
+
+    & .long-step {
+      animation: long-step 100ms linear 12 alternate;
+    }
+
+    & .long-tail {
+      animation: long-wag 120ms ease-in-out 1250ms 4 alternate;
+    }
+
+    & .long-eye {
+      animation: moving-blink 200ms linear 1500ms;
+    }
+  }
+
+  [data-step] .long-step-far {
+    animation-direction: alternate-reverse;
+  }
+}
+
+/* As one still picture it has to be far too long at once. */
+@media (prefers-reduced-motion: reduce) {
+  .moving-picture {
+    & .long-front {
+      transform: translateX(158px);
+    }
+
+    & .long-middle {
+      transform: scaleX(5.9375);
+    }
+  }
+}
+
+@keyframes long-front {
+  0% {
+    transform: none;
+  }
+
+  88% {
+    transform: translateX(77px);
+  }
+}
+
+@keyframes long-middle {
+  0% {
+    transform: none;
+  }
+
+  88% {
+    transform: scaleX(3.40625);
+  }
+}
+
+@keyframes long-front-on {
+  0% {
+    transform: translateX(72px);
+  }
+}
+
+@keyframes long-middle-on {
+  0% {
+    transform: scaleX(3.25);
+  }
+}
+
+@keyframes long-step {
+  from {
+    transform: rotate(-16deg);
+  }
+
+  to {
+    transform: rotate(16deg);
+  }
+}
+
+@keyframes long-look {
+  0% {
+    transform: none;
+  }
+}
+
+@keyframes long-wag {
+  to {
+    transform: rotate(-20deg);
+  }
+}

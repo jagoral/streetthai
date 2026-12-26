@@ -1,0 +1,157 @@
+.big-size {
+  transform: translate(14px, -5px) scale(0.36);
+
+  :is([data-step="1"], [data-step="2"]) & {
+    transform: translate(13px, -5px) scale(0.92);
+  }
+}
+
+.big-ear {
+  transform-origin: 66px 76px;
+}
+
+.big-tail {
+  transform-origin: 134px 82px;
+}
+
+.big-head {
+  transform-origin: 74px 88px;
+}
+
+.big-duck {
+  transform: translateX(140px);
+
+  [data-step="2"] & {
+    transform: none;
+  }
+}
+
+.big-duck-look {
+  [data-step="2"] & {
+    transform: rotate(-22deg);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-step="1"] .big-size {
+    animation: big-grow 760ms var(--ease-settle);
+  }
+
+  [data-step="2"] .big-duck {
+    animation: big-walk 1250ms linear;
+  }
+
+  [data-step="2"] .big-duck-look {
+    animation: big-look 420ms var(--ease-spring) 1300ms backwards;
+  }
+
+  [data-step="2"] .big-duck .duck-eye {
+    animation: moving-blink 200ms linear 1750ms;
+  }
+
+  [data-step="1"] .big-size .big-ear {
+    animation: big-ear 520ms var(--ease-settle) 160ms;
+  }
+
+  [data-step="1"] .big-size .big-tail {
+    animation: big-tail 700ms var(--ease-settle) 200ms;
+  }
+
+  [data-step="1"] .big-size .moving-eye {
+    animation: moving-blink 200ms linear 1050ms;
+  }
+
+  [data-step="2"] .big-size .moving-eye {
+    animation: moving-blink 200ms linear 1550ms;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .moving-picture:not([data-step="2"]) .big-size {
+    transform: translate(13px, -5px) scale(0.92);
+  }
+}
+
+/* It grows in three puffs, and after each one it sinks back a little. */
+@keyframes big-grow {
+  0% {
+    transform: translate(14px, -5px) scale(0.36);
+  }
+
+  24% {
+    transform: translate(14px, -5px) scale(0.56, 0.6);
+  }
+
+  34% {
+    transform: translate(14px, -5px) scale(0.55, 0.52);
+  }
+
+  56% {
+    transform: translate(13px, -5px) scale(0.74, 0.79);
+  }
+
+  66% {
+    transform: translate(13px, -5px) scale(0.74, 0.7);
+  }
+
+  88% {
+    transform: translate(12px, -5px) scale(0.94, 0.99);
+  }
+}
+
+/* It waddles. */
+@keyframes big-walk {
+  0% {
+    transform: translateX(140px);
+  }
+
+  12% {
+    transform: translate(123px, -1.5px);
+  }
+
+  25% {
+    transform: translateX(105px);
+  }
+
+  37% {
+    transform: translate(88px, -1.5px);
+  }
+
+  50% {
+    transform: translateX(70px);
+  }
+
+  62% {
+    transform: translate(53px, -1.5px);
+  }
+
+  75% {
+    transform: translateX(35px);
+  }
+
+  87% {
+    transform: translate(18px, -1.5px);
+  }
+}
+
+@keyframes big-look {
+  0% {
+    transform: none;
+  }
+}
+
+@keyframes big-ear {
+  40% {
+    transform: rotate(-16deg) scaleX(1.12);
+  }
+}
+
+@keyframes big-tail {
+  30% {
+    transform: rotate(-24deg);
+  }
+
+  65% {
+    transform: rotate(14deg);
+  }
+}
