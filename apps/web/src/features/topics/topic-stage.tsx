@@ -22,8 +22,8 @@ import { useStageKeys } from "../../stage/stage-keys.ts";
 import type { StageMemory } from "../../stage/stage-memory.ts";
 import { useStageScroll } from "../../stage/stage-scroll.ts";
 import { useStageWindow } from "../../stage/stage-window.ts";
-import { conversationTopic } from "@streetthai/content";
-import { ConversationRow } from "../conversation/conversation-row.tsx";
+import { conversationTopic, helloTopic } from "@streetthai/content";
+import { ConversationAgainRow, ConversationRow } from "../conversation/conversation-row.tsx";
 import { BuildUpRow } from "../build-up/build-up-row.tsx";
 import { OpenedTitle } from "../phrases/opened-title.tsx";
 import { PhraseWarning } from "../phrases/phrase-warning.tsx";
@@ -263,6 +263,9 @@ export function TopicStage({
         notes={topic.cultureNotes}
         className="-mx-4 shrink-0 pt-6.5 snug:grid-cols-[calc(50%-0.625rem)_minmax(0,1fr)]"
       />
+      {topic.id === helloTopic && (
+        <ConversationAgainRow name={openerIn(phrasesOf(topic.id), "conversation")} />
+      )}
       {topic.id === conversationTopic && (
         <ConversationRow
           name={openerIn(phrasesOf(topic.id), "conversation")}
