@@ -1,8 +1,12 @@
 .big-size {
   transform: translate(14px, -5px) scale(0.36);
 
-  :is([data-step="1"], [data-step="2"]) & {
+  [data-step="1"] & {
     transform: translate(13px, -5px) scale(0.92);
+  }
+
+  [data-step="2"] & {
+    transform: translate(9px, -5px) scale(1.24);
   }
 }
 
@@ -18,119 +22,96 @@
   transform-origin: 74px 88px;
 }
 
-.big-duck {
-  transform: translateX(140px);
+.big-ant {
+  transform: translateX(40px);
 
-  [data-step="2"] & {
+  :is([data-next="2"], [data-step="2"]) & {
     transform: none;
   }
 }
 
-.big-duck-look {
+.big-ant .ant-head {
   [data-step="2"] & {
-    transform: rotate(-22deg);
+    transform: rotate(-34deg);
   }
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  [data-step="1"] .big-size {
-    animation: big-grow 760ms var(--ease-settle);
+  [data-next="2"] {
+    & .big-ant {
+      transition: transform 480ms linear;
+
+      @starting-style {
+        transform: translateX(40px);
+      }
+    }
+
+    & .big-ant .ant-leg {
+      animation: ant-stride 80ms linear 6 alternate;
+    }
   }
 
-  [data-step="2"] .big-duck {
-    animation: big-walk 1250ms linear;
+  :is([data-step="1"], [data-step="2"]):not([data-next]) .big-size {
+    animation: big-grow calc(var(--voice-for) * 1.7) var(--voice-at) backwards;
   }
 
-  [data-step="2"] .big-duck-look {
-    animation: big-look 420ms var(--ease-spring) 1300ms backwards;
+  [data-step="2"]:not([data-next]) .big-size {
+    animation-name: big-grow-on;
   }
 
-  [data-step="2"] .big-duck .duck-eye {
-    animation: moving-blink 200ms linear 1750ms;
+  [data-step="2"] .big-ant .ant-head {
+    animation: big-look 420ms var(--ease-spring) calc(var(--voice-at) + var(--voice-for)) backwards;
   }
 
-  [data-step="1"] .big-size .big-ear {
-    animation: big-ear 520ms var(--ease-settle) 160ms;
+  [data-step="2"] .big-ant .ant-eye {
+    animation: moving-blink 200ms linear calc(var(--voice-at) + var(--voice-for) + 600ms);
   }
 
-  [data-step="1"] .big-size .big-tail {
-    animation: big-tail 700ms var(--ease-settle) 200ms;
-  }
+  [data-step="1"]:not([data-next]) .big-size {
+    & .big-ear {
+      animation: big-ear 520ms var(--ease-settle) calc(var(--voice-at) + var(--voice-for) * 0.8);
+    }
 
-  [data-step="1"] .big-size .moving-eye {
-    animation: moving-blink 200ms linear 1050ms;
-  }
+    & .big-tail {
+      animation: big-tail 700ms var(--ease-settle) calc(var(--voice-at) + var(--voice-for) * 0.8);
+    }
 
-  [data-step="2"] .big-size .moving-eye {
-    animation: moving-blink 200ms linear 1550ms;
+    & .moving-eye {
+      animation: moving-blink 200ms linear calc(var(--voice-at) + var(--voice-for) + 500ms);
+    }
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .moving-picture:not([data-step="2"]) .big-size {
-    transform: translate(13px, -5px) scale(0.92);
-  }
-}
-
-/* It grows in three puffs, and after each one it sinks back a little. */
+/* It grows as long as the word lasts, and then its weight settles. */
 @keyframes big-grow {
   0% {
     transform: translate(14px, -5px) scale(0.36);
+    animation-timing-function: cubic-bezier(0.4, 0, 0.4, 1);
   }
 
-  24% {
-    transform: translate(14px, -5px) scale(0.56, 0.6);
+  59% {
+    transform: translate(12px, -5px) scale(0.95, 1);
+    animation-timing-function: ease-in-out;
   }
 
-  34% {
-    transform: translate(14px, -5px) scale(0.55, 0.52);
-  }
-
-  56% {
-    transform: translate(13px, -5px) scale(0.74, 0.79);
-  }
-
-  66% {
-    transform: translate(13px, -5px) scale(0.74, 0.7);
-  }
-
-  88% {
-    transform: translate(12px, -5px) scale(0.94, 0.99);
+  78% {
+    transform: translate(12px, -5px) scale(0.95, 0.89);
   }
 }
 
-/* It waddles. */
-@keyframes big-walk {
+@keyframes big-grow-on {
   0% {
-    transform: translateX(140px);
+    transform: translate(13px, -5px) scale(0.92);
+    animation-timing-function: cubic-bezier(0.4, 0, 0.4, 1);
   }
 
-  12% {
-    transform: translate(123px, -1.5px);
+  59% {
+    transform: translate(9px, -5px) scale(1.26, 1.32);
+    animation-timing-function: ease-in-out;
   }
 
-  25% {
-    transform: translateX(105px);
-  }
-
-  37% {
-    transform: translate(88px, -1.5px);
-  }
-
-  50% {
-    transform: translateX(70px);
-  }
-
-  62% {
-    transform: translate(53px, -1.5px);
-  }
-
-  75% {
-    transform: translateX(35px);
-  }
-
-  87% {
-    transform: translate(18px, -1.5px);
+  78% {
+    transform: translate(9px, -5px) scale(1.27, 1.2);
   }
 }
 

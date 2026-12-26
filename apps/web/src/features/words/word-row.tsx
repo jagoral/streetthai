@@ -149,6 +149,7 @@ export const WordRow = memo(function WordRow({
               drawing={drawing}
               wordId={id}
               heard={heard}
+              timing={line.clip?.timing}
               playback={playback}
               motion={pictureMotion}
               seen={seenPictures}

@@ -12,7 +12,7 @@ export function SlowTortoise() {
         </g>
       </g>
       <g className="slow-snail">
-        <g transform="translate(130 -2)">
+        <g transform="translate(116 -2)">
           <ellipse cx="0" cy="0" rx="17" ry="2" className="moving-shadow" />
           <g className="slow-slide">
             <path d="M-15 0Q-14 -5 -6 -5H8Q9 -14 14 -15Q19 -15 18 -9Q17 0 9 0Z" fill="#e8c9a0" />

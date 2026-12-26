@@ -22,6 +22,12 @@ export function HeavySuitcase() {
         />
         <path d="M8 -19H80" stroke="#9db492" strokeWidth="2.4" className="heavy-top" />
       </g>
+      <g className="heavy-was">
+        <g transform="translate(47 -58)">
+          <rect x="-13" y="-18" width="26" height="18" rx="3" fill="#a08bc4" />
+          <Handle />
+        </g>
+      </g>
       <g className="heavy-case">
         <g transform="translate(47 -6)">
           <rect x="-13" y="-18" width="26" height="18" rx="3" fill="#a08bc4" />
