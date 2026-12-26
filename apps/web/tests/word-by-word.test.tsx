@@ -42,7 +42,7 @@ test("on a phone the meanings stand under the words at once, each one under its 
     expect(first?.top).toBeGreaterThan(Math.max(...strokes.map((stroke) => boxOf(stroke).bottom)));
     expect(first?.bottom).toBeLessThanOrEqual(tops[at + 1] ?? Number.POSITIVE_INFINITY);
     under.map(textBoxOf).reduce((left, right) => {
-      expect(right.left).toBeGreaterThanOrEqual(left.right + 9);
+      expect(right.left).toBeGreaterThanOrEqual(left.right + 13);
       return right;
     });
   }

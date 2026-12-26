@@ -349,7 +349,7 @@ const afterFootClassName = "short:order-1";
 
 const meaningType = "text-[0.9375rem] leading-5 short:text-ui-sm";
 /** In px. */
-const meaningGap = 10;
+const meaningGap = 14;
 const meaningHeight = 20;
 
 /** In px, so that the fade over the player leaves the row alone. */
