@@ -12,7 +12,7 @@ export function BigElephant() {
         </g>
       </g>
       <g className="big-duck">
-        <g transform="translate(38 -3) scale(-.21 .21)">
+        <g transform="translate(47 -3) scale(-.21 .21)">
           <ellipse cx="0" cy="0" rx="36" ry="7" className="moving-shadow" />
           <g className="big-duck-look">
             <g transform="translate(0 -28)">

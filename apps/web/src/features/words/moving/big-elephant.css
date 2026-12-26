@@ -1,8 +1,8 @@
 .big-size {
-  transform: translate(12px, -5px) scale(0.36);
+  transform: translate(14px, -5px) scale(0.36);
 
   :is([data-step="1"], [data-step="2"]) & {
-    transform: translate(6px, -5px) scale(0.92);
+    transform: translate(13px, -5px) scale(0.92);
   }
 }
 
@@ -68,34 +68,34 @@
 
 @media (prefers-reduced-motion: reduce) {
   .moving-picture:not([data-step="2"]) .big-size {
-    transform: translate(6px, -5px) scale(0.92);
+    transform: translate(13px, -5px) scale(0.92);
   }
 }
 
 /* It grows in three puffs, and after each one it sinks back a little. */
 @keyframes big-grow {
   0% {
-    transform: translate(12px, -5px) scale(0.36);
+    transform: translate(14px, -5px) scale(0.36);
   }
 
   24% {
-    transform: translate(10px, -5px) scale(0.56, 0.6);
+    transform: translate(14px, -5px) scale(0.56, 0.6);
   }
 
   34% {
-    transform: translate(10px, -5px) scale(0.55, 0.52);
+    transform: translate(14px, -5px) scale(0.55, 0.52);
   }
 
   56% {
-    transform: translate(8px, -5px) scale(0.74, 0.79);
+    transform: translate(13px, -5px) scale(0.74, 0.79);
   }
 
   66% {
-    transform: translate(8px, -5px) scale(0.74, 0.7);
+    transform: translate(13px, -5px) scale(0.74, 0.7);
   }
 
   88% {
-    transform: translate(5px, -5px) scale(0.94, 0.99);
+    transform: translate(12px, -5px) scale(0.94, 0.99);
   }
 }
 

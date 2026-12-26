@@ -32,7 +32,7 @@
   width: min(100% + 16px, 166px);
   overflow: hidden;
   border-radius: 20px;
-  mask-image: linear-gradient(to right, transparent, #000 20px);
+  mask-image: linear-gradient(to right, transparent, #000 6%);
 
   @media (min-width: 1024px) {
     bottom: 3px;

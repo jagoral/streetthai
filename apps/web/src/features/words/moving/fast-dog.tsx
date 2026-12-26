@@ -1,16 +1,9 @@
 import { Tortoise } from "./tortoise.tsx";
 
-/** It races past a tortoise. Then it races back, and the tortoise spins like a top. */
+/** It races past a tortoise. Then it races back, and the tortoise is blown head over heels. */
 export function FastDog() {
   return (
     <>
-      <g className="fast-tortoise">
-        <g className="fast-spin">
-          <g transform="translate(60 -5) scale(.66)">
-            <Tortoise />
-          </g>
-        </g>
-      </g>
       <path
         d="M30 -54H92M14 -44H96M40 -34H92"
         fill="none"
@@ -19,6 +12,13 @@ export function FastDog() {
         stroke="#93a5c4"
         className="fast-lines"
       />
+      <g className="fast-tortoise">
+        <g className="fast-spin">
+          <g transform="translate(60 -5) scale(.66)">
+            <Tortoise />
+          </g>
+        </g>
+      </g>
       <g transform="translate(107 -4) scale(.56)">
         <g className="fast-shadow">
           <ellipse cx="26" cy="0" rx="40" ry="5" className="moving-shadow" />
