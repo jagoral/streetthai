@@ -25,11 +25,11 @@ import {
   afterPress,
   chosenSays,
   chosenTitle,
-  suits,
+  suiting,
   tasteChoices,
   type TasteChoice,
 } from "./taste-choice.ts";
-import { Caution, Chili } from "./taste-marks.tsx";
+import { Caution, Chili, SideDish } from "./taste-marks.tsx";
 
 export interface FoodMenuProps {
   dishes: readonly Dish[];
@@ -47,12 +47,9 @@ export function FoodMenu({ dishes, memory }: FoodMenuProps) {
   const choices = useRef<HTMLDivElement>(null);
   const groups = useMemo(() => dishGroups(dishes), [dishes]);
   const [chosen, setChosen] = useState(memory.foodChoice);
-  const suiting = useMemo(
-    () => inMenuOrder(dishes).filter(({ slug }) => suits(slug, chosen)),
-    [dishes, chosen],
-  );
+  const found = useMemo(() => suiting(inMenuOrder(dishes), chosen), [dishes, chosen]);
   const [lastStop, setStop] = useState(() => memory.lastOpen.get(dishListName));
-  const stop = suiting.some(({ slug }) => slug === lastStop) ? lastStop : suiting[0]?.slug;
+  const stop = found.some(({ slug }) => slug === lastStop) ? lastStop : found[0]?.slug;
 
   useLayoutEffect(() => {
     if (!memory.lastOpen.has(dishListName) || document.activeElement !== document.body) return;
@@ -139,8 +136,8 @@ export function FoodMenu({ dishes, memory }: FoodMenuProps) {
           )}
           <div ref={menu} onKeyDown={move} className="@container">
             {chosen.length > 0 ? (
-              <ChosenDishes chosen={chosen} count={suiting.length} onClear={() => choose([])}>
-                {suiting.map((dish) => itemOf(dish, false))}
+              <ChosenDishes chosen={chosen} count={found.length} onClear={() => choose([])}>
+                {found.map((dish) => itemOf(dish, false))}
               </ChosenDishes>
             ) : (
               <>
@@ -378,7 +375,7 @@ interface MenuItemProps {
   readonly dish: Dish;
   readonly isStar: boolean;
   readonly isStop: boolean;
-  /** Whether the words of its taste stand under its name. Else only a spicy dish has a chili there. */
+  /** Whether all words of its taste stand under its name. Else only what can be hot stands there. */
   readonly withTaste: boolean;
   readonly onFocus: () => void;
 }
@@ -406,7 +403,9 @@ function TasteWords({ id, taste: { words, hotBeside } }: TasteWordsProps) {
       {hotBeside !== undefined && (
         <span className="block">
           {" "}
-          <Chili className="mr-1 size-[1.05em] -translate-y-[0.08em]" />
+          {hotBeside !== "pepper" && (
+            <SideDish className="mr-1 size-[1.05em] -translate-y-[0.08em]" />
+          )}
           {hotOnTheSide[hotBeside]}
         </span>
       )}
@@ -414,9 +413,25 @@ function TasteWords({ id, taste: { words, hotBeside } }: TasteWordsProps) {
   );
 }
 
+/** In the whole menu only what can be hot, so that a dish without a word here is a mild one. */
+function HeatWords({ id, taste: { heat, words, hotBeside } }: TasteWordsProps) {
+  const isMild = heat === "not-spicy";
+  const hot = isMild ? hotBeside && hotOnTheSide[hotBeside] : words[0];
+  if (hot === undefined) return null;
+  const Mark = isMild ? SideDish : Chili;
+  return (
+    <span id={id} className="block pt-0.5 text-ui-md font-medium grand:text-ui-lead">
+      {hotBeside !== "pepper" && <Mark className="mr-1 size-[1.05em] -translate-y-[0.08em]" />}
+      <span className="inline-block first-letter:uppercase">{hot}</span>
+    </span>
+  );
+}
+
 const hotOnTheSide = {
   sauce: "Spicy side sauce",
   chilies: "Hot chilies beside it",
+  "chili-powder": "Chili powder beside it",
+  pepper: "Often peppery",
 } as const;
 
 /** A dish that opens. Under the pointer its plate turns a little. One without a true picture is a card of words. */
@@ -432,6 +447,7 @@ function MenuItem({ dish, isStar, isStop, withTaste, onFocus }: MenuItemProps) {
         aria-label={name}
         aria-describedby={`taste-${slug} dish-${slug}`}
         data-dish={slug}
+        data-kind={isStar ? kind : undefined}
         tabIndex={isStop ? 0 : -1}
         onFocus={onFocus}
         className="group/dish block scroll-mt-20 scroll-mb-4 rounded-3xl outline-offset-6 touch-control"
@@ -444,16 +460,13 @@ function MenuItem({ dish, isStar, isStop, withTaste, onFocus }: MenuItemProps) {
           hasPlate && <DishPlate dish={dish} className="menu-plate" />
         )}
         <span className="menu-words">
-          <span className="menu-name">
-            {name}
-            {!withTaste && taste?.heat === "spicy" && (
-              <span id={`taste-${slug}`}>
-                <Chili className="ml-1.5 size-[1.05em] -translate-y-[0.08em]" />
-                <span className="sr-only">Usually spicy.</span>
-              </span>
-            )}
-          </span>
-          {withTaste && taste !== undefined && <TasteWords id={`taste-${slug}`} taste={taste} />}
+          <span className="menu-name">{name}</span>
+          {taste !== undefined &&
+            (withTaste ? (
+              <TasteWords id={`taste-${slug}`} taste={taste} />
+            ) : (
+              <HeatWords id={`taste-${slug}`} taste={taste} />
+            ))}
           <span id={`dish-${slug}`} className="menu-description">
             {description}
           </span>

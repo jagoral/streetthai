@@ -23,6 +23,8 @@ Each **Thailand Pass** purchase adds 90 days to `max(now, currentExpiresAt)`, ca
 
 Every **Topic** carries one access label, `free` or `pass`, so a **Learner** can tell what is free by its name. The loader stamps the label on each **Phrase Card** of the **Topic**, and one shared function combines it with the **Learner**'s **Entitlement** to decide whether the phrase is open. The owner sets the label in the library map, and a phrase becomes free or paid only by moving to another **Topic**. A free phrase includes its **Reply Variants**; dishes and the price drill have no **Topic** because they are always free.
 
+**The page of a dish says its Order Changes for free, also those of a paid Topic.** Somebody who orders a dish needs "A bit less spicy, please." right there, so the line, its **Audio Clip** and its Thai for the vendor are open on that page. The **Phrase Card**, its **Reply Variants** and the **Topic** still need the **Thailand Pass**. Only the changes in `packages/content/lib/data/dish-tastes.ts` are open this way. The pipeline copies them into `src/content/order-lines.json`, so the page never loads the pack of a paid **Topic**.
+
 **No build shows a wrong label or an incomplete offer.** The web build refuses phrases without a labelled **Topic**, an id used twice, and any label that differs from the list of free **Topics**, "Greetings and small talk", "Introducing yourself" and "First days". A live build also refuses to start when:
 
 - a free **Topic** is missing or has no phrase to show;

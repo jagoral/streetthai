@@ -15,6 +15,8 @@ export interface TopicAct {
   readonly name: string;
   /** The phrases of the Topic that are still new, while one of them stands before one that is done. Else none. */
   readonly notOpened: readonly PhraseSummary[];
+  /** Repeats a finished Topic from its first phrase, while the button itself leads on to another one. */
+  readonly repeat?: Pick<TopicAct, "phrase" | "text" | "name">;
   /** Whether every phrase of this Topic is done. */
   readonly isFinished: boolean;
   /** Whether nothing new is left in any Topic that the Learner may open. Never while that is not known. */
@@ -65,22 +67,26 @@ export function topicAct({
   const onward = nextOnHome(topics, places, access?.hasPaidAccess === true);
   if (onward === undefined || onward.isRepeat) {
     return {
-      ...act(phrase, "Repeat this Topic"),
+      ...act(phrase, repeatText),
       notOpened: [],
       isFinished,
       isAllFinished: access !== undefined,
     };
   }
+  const first = topic.scenes[0]?.phrases[0];
   const text = `Next: ${onward.topic.title}`;
   return {
     phrase: onward.phrase,
     text,
     name: text,
+    ...(first && { repeat: act(first, repeatText) }),
     notOpened: [],
     isFinished,
     isAllFinished: false,
   };
 }
+
+const repeatText = "Repeat this Topic";
 
 function notOpenedIn({ scenes }: TopicSummary, places: Places): readonly PhraseSummary[] {
   const known = doneIds(places);

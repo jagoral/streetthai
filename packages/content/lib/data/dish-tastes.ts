@@ -1,10 +1,10 @@
-/**
- * How a dish usually tastes of chili. `unsure` says that the usual plate can be hot in a way that nobody can
- * promise, such as with white pepper, so the dish stands neither under "Not spicy" nor under "Spicy".
- */
-export type DishHeat = "not-spicy" | "unsure" | "a-little" | "spicy";
+/** How a dish usually tastes of chili. A dish with `a-little` stands neither under "Not spicy" nor under "Spicy". */
+export type DishHeat = "not-spicy" | "a-little" | "spicy";
 
-/** What a Learner can ask for after the order: the id of the card that says it, and its short name. */
+/**
+ * What a Learner can ask for after the order: the id of the card that says it, and its short name. The page of a
+ * dish says these lines without the Thailand Pass, also those of a paid Topic (ADR-0012), and no others.
+ */
 export const orderChanges = {
   "less-spicy": "Less spicy",
   "no-chili": "No chili",
@@ -17,6 +17,8 @@ export const orderChanges = {
   "less-sweet": "Less sweet",
   "no-sugar": "No sugar",
   "less-ice": "Less ice",
+  "fried-egg": "Fried egg",
+  "sauce-on-the-side": "Sauce on the side",
 } as const;
 
 export type OrderChangeId = keyof typeof orderChanges;
@@ -29,8 +31,8 @@ export interface DishTaste {
   readonly heat: DishHeat;
   /** One to three words, how spicy it is first. */
   readonly words: readonly [string, ...string[]];
-  /** What is hot beside a dish that is not spicy itself. */
-  readonly hotBeside?: "sauce" | "chilies";
+  /** What can taste hot with a dish that is not spicy itself: something beside it, or white pepper on top. */
+  readonly hotBeside?: "sauce" | "chilies" | "chili-powder" | "pepper";
   /** Whether its main part is fried, or something fried comes with it almost every time. Missing for a drink. */
   readonly isFried?: boolean;
   /** At most two, the most useful one first. */
@@ -45,6 +47,8 @@ const whitePepper = "Cooks often put white pepper on top, which can taste hot.";
 const coconutMilk =
   "For a lighter meal, leave some of the sauce: coconut milk is high in saturated fat.";
 
+const ownBowl = "The spicy sauce usually comes in its own bowl.";
+
 /**
  * The taste of every dish of Food by its slug. Two AI models checked each one, and the more careful word stands
  * where they disagreed. A new dish needs a line here, or a test of the library fails.
@@ -54,14 +58,15 @@ export const dishTastes: Readonly<Record<string, DishTaste>> = {
     heat: "spicy",
     words: ["spicy", "stir-fried"],
     isFried: true,
-    changes: ["less-spicy", "less-oil"],
+    changes: ["fried-egg", "less-spicy"],
   },
   "khao-man-gai": {
     heat: "not-spicy",
     words: ["not spicy", "rich"],
     hotBeside: "sauce",
     isFried: false,
-    changes: ["no-skin", "less-rice"],
+    changes: ["sauce-on-the-side", "no-skin"],
+    advice: [ownBowl],
   },
   "khao-pad": {
     heat: "not-spicy",
@@ -82,7 +87,8 @@ export const dishTastes: Readonly<Record<string, DishTaste>> = {
     words: ["not spicy", "filling"],
     hotBeside: "sauce",
     isFried: true,
-    changes: ["less-rice"],
+    changes: ["sauce-on-the-side", "less-rice"],
+    advice: [ownBowl],
   },
   "khao-kai-jiao": {
     heat: "not-spicy",
@@ -92,18 +98,20 @@ export const dishTastes: Readonly<Record<string, DishTaste>> = {
     changes: ["less-rice"],
   },
   joke: {
-    heat: "unsure",
-    words: ["often peppery", "soft", "light"],
+    heat: "not-spicy",
+    words: ["not spicy", "soft", "light"],
+    hotBeside: "pepper",
     isFried: false,
     changes: ["no-pepper", "no-coriander"],
     advice: [whitePepper],
   },
   "pad-thai": {
-    heat: "unsure",
-    words: ["sometimes spicy", "sweet and sour", "stir-fried"],
+    heat: "not-spicy",
+    words: ["not spicy", "sweet and sour"],
+    hotBeside: "chili-powder",
     isFried: true,
     changes: ["no-chili", "less-oil"],
-    advice: ["Chili is often on the plate or in the sauce."],
+    advice: ["Some cooks put a little chili in the sauce too."],
   },
   "khao-soi": {
     heat: "a-little",
@@ -131,8 +139,9 @@ export const dishTastes: Readonly<Record<string, DishTaste>> = {
     changes: ["less-spicy", "more-vegetables"],
   },
   "rad-na": {
-    heat: "unsure",
-    words: ["often peppery", "thick gravy"],
+    heat: "not-spicy",
+    words: ["not spicy", "thick gravy"],
+    hotBeside: "pepper",
     isFried: true,
     changes: ["more-vegetables"],
     advice: [whitePepper],
@@ -188,8 +197,8 @@ export const dishTastes: Readonly<Record<string, DishTaste>> = {
     words: ["not spicy", "grilled"],
     hotBeside: "sauce",
     isFried: false,
-    changes: [],
-    advice: ["For a lighter meal, leave the skin."],
+    changes: ["sauce-on-the-side"],
+    advice: [ownBowl, "For a lighter meal, leave the skin."],
   },
   "larb-moo": {
     heat: "spicy",
@@ -215,7 +224,7 @@ export const dishTastes: Readonly<Record<string, DishTaste>> = {
     words: ["not spicy", "fried until crisp"],
     hotBeside: "sauce",
     isFried: true,
-    changes: [],
+    changes: ["sauce-on-the-side"],
   },
   "pad-pak-boong": {
     heat: "a-little",

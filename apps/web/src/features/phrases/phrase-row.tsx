@@ -16,7 +16,9 @@ import { useBallRide } from "../../ride/use-ball-ride.ts";
 import { openerIn, type FocusReturn, useOpener } from "../../lib/focus-return.ts";
 import { listSearch, type PhraseListName } from "../saved/list-search.ts";
 import { evenRowsWidth } from "./card-fit.ts";
-import { OpenedTitle, openedName } from "./opened-title.tsx";
+import { OpenedTitle } from "./opened-title.tsx";
+import { PhraseWarning } from "./phrase-warning.tsx";
+import { nameInList } from "./phrase-warnings.ts";
 import { passHeading } from "./pass-heading.ts";
 
 export interface LockedPhraseLinkProps {
@@ -59,11 +61,12 @@ export function PlainRow({ phrase: { id, meaning }, list, isOpened = false }: Pl
         to="/phrases/$id"
         params={{ id }}
         search={listSearch(list)}
-        aria-label={`Open: ${openedName(meaning, isOpened)}`}
+        aria-label={`Open: ${nameInList({ id, meaning }, isOpened)}`}
         className="touch-control flex min-w-0 flex-1 flex-col gap-1.5 text-ui-lead"
       >
         <span>
           <OpenedTitle meaning={meaning} isOpened={isOpened} />
+          <PhraseWarning phrase={{ id }} />
         </span>
         <span aria-hidden="true" style={{ height: phraseSizes.list.rowHeight }} />
       </Link>
@@ -129,7 +132,7 @@ export const PhraseRow = memo(function PhraseRow({
       {playable && (
         <PlaySurface
           playback={playback}
-          meaning={card.meaning}
+          meaning={nameInList(card, false)}
           describedBy={soundId}
           onPlay={() => {
             onPlay(card.id);
@@ -140,6 +143,7 @@ export const PhraseRow = memo(function PhraseRow({
       <div className="phrase-row-line">
         <p aria-hidden="true" className="text-ui-lead">
           <OpenedTitle meaning={card.meaning} isOpened={isOpened} />
+          <PhraseWarning phrase={card} />
         </p>
         <div ref={room} id={soundId} aria-hidden="true">
           <ToneSyllables
@@ -161,7 +165,7 @@ export const PhraseRow = memo(function PhraseRow({
           arrow.onClick(event);
           onPlay(card.id);
         }}
-        aria-label={`Open: ${openedName(card.meaning, isOpened)}`}
+        aria-label={`Open: ${nameInList(card, isOpened)}`}
         className={cn(
           "phrase-row-arrow",
           playable ? "phrase-row-arrow-beside-play" : "after:absolute after:inset-0",

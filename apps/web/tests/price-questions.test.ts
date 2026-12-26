@@ -6,7 +6,8 @@ import {
   drillLength,
   priceQuestions,
 } from "../src/features/price-drill/price-questions.ts";
-import { committedPrices } from "./committed-prices.ts";
+import { isFirstSentence } from "../src/features/price-drill/bare-numbers.ts";
+import { committedDrillPrices, committedPrices } from "./committed-prices.ts";
 import { randomFrom, unmixed } from "./random-from.ts";
 
 test("each question plays the chosen voice's clip, and items without one are skipped", () => {
@@ -57,6 +58,11 @@ test("a run opens with a number that Numbers has taught, then come tens, then te
     opened.add(short.filter((amount) => [40, 50, 60].includes(amount)).join());
   }
   expect(opened.size).toBeGreaterThan(3);
+});
+
+test("only the first sentence after the bare numbers is new, and only in a run that has them", () => {
+  expect(newAt(committedDrillPrices)).toEqual([2]);
+  expect(newAt(committedPrices)).toEqual([]);
 });
 
 test("when a run leaves a price out, it is never the one that Numbers has taught", () => {
@@ -173,4 +179,12 @@ function price(amount: number, clipVoice?: Voice): PriceItem {
     amount,
     lines: clipVoice === "female" ? { female: voiced } : { male: voiced },
   };
+}
+
+/** The questions of a run of `prices` that say that the number is now in a sentence. */
+function newAt(prices: readonly PriceItem[]): readonly number[] {
+  const questions = priceQuestions(prices, "male", unmixed);
+  return questions.flatMap((_question, index) =>
+    isFirstSentence(questions, index) ? [index] : [],
+  );
 }

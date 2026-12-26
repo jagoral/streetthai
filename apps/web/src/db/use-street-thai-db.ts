@@ -9,6 +9,8 @@ export interface DbConnectionOptions<TInternals, TInstanceCreationOptions> {
   readonly loadStorage: () => Promise<
     CreateDbOptions<TInternals, TInstanceCreationOptions>["storage"]
   >;
+  /** Resolves when an opening that can wait may load the database's code. Without it, that is at once. */
+  readonly whenToLoad?: () => Promise<void>;
   /** Database name isolating persisted data (defaults to the `@streetthai/db` default). */
   readonly name?: string;
   /** Where the polite word is marked for the first moment of the app. Without it, nothing is marked. */
@@ -25,14 +27,34 @@ export interface OpenStreetThaiDb {
   readonly politeParticles: readonly PoliteParticle[];
 }
 
+/** How soon somebody needs the database. */
+export interface OpenOptions {
+  /** For an opening that the Learner did not ask for. It lets the first clip of the page go first. */
+  readonly canWait?: boolean;
+}
+
 /** Shared handle that opens the StreetThai database at most once per connection. */
 export interface DbConnection {
-  /** Opens the database on first call and returns the same promise afterwards. */
-  open(): Promise<OpenStreetThaiDb>;
+  /**
+   * Opens the database on first call and returns the same promise afterwards. A call without `canWait`, as
+   * for a write, also ends the wait of an earlier one.
+   */
+  open(options?: OpenOptions): Promise<OpenStreetThaiDb>;
   /** The database once it is open. */
   current(): OpenStreetThaiDb | undefined;
   /** The Learner's polite word, which is there before the database is, and without it. */
   readonly learner: LearnerVoiceStore;
+}
+
+/**
+ * The code of the database did not come, as without a signal or after a new release replaced its files. The
+ * browser does not ask for it again before the page is loaded anew, so the database stays closed until then.
+ */
+export class DbCodeMissingError extends Error {
+  constructor(cause: unknown) {
+    super(`The code of the database could not be loaded: ${String(cause)}`, { cause });
+    this.name = "DbCodeMissingError";
+  }
 }
 
 /** Creates a connection whose database (and `@streetthai/db` code) loads only when first opened. */
@@ -41,13 +63,16 @@ export function createDbConnection<TInternals, TInstanceCreationOptions>(
 ): DbConnection {
   let opening: Promise<OpenStreetThaiDb> | undefined;
   let opened: OpenStreetThaiDb | undefined;
+  const { promise: isNeeded, resolve: need } = Promise.withResolvers<void>();
 
   async function openAndKeep(): Promise<OpenStreetThaiDb> {
+    await Promise.race([isNeeded, options.whenToLoad?.()]);
     opened = await openStreetThaiDb(options);
     return opened;
   }
 
-  function open(): Promise<OpenStreetThaiDb> {
+  function open({ canWait = false }: OpenOptions = {}): Promise<OpenStreetThaiDb> {
+    if (!canWait) need();
     opening ??= openAndKeep();
     return opening;
   }
@@ -82,13 +107,25 @@ async function openStreetThaiDb<TInternals, TInstanceCreationOptions>(
   if (import.meta.env.SSR) {
     throw new ClientOnlyDbError();
   }
-  const [module, storage] = await Promise.all([import("@streetthai/db"), options.loadStorage()]);
-  const db = await module.createDb({
+  const { createDb, politeParticles, storage } = await loadCode(options);
+  const db = await createDb({
     storage,
     ...(options.name === undefined ? {} : { name: options.name }),
   });
   await Promise.all([db.learnerSettings.preload(), db.entitlement.preload()]);
-  return { db, politeParticles: module.politeParticles };
+  return { db, politeParticles };
+}
+
+/** A missing file can also come back as an empty module, because the page may be about to load anew. */
+async function loadCode<TInternals, TInstanceCreationOptions>({
+  loadStorage,
+}: DbConnectionOptions<TInternals, TInstanceCreationOptions>) {
+  try {
+    const [module, storage] = await Promise.all([import("@streetthai/db"), loadStorage()]);
+    return { createDb: module.createDb, politeParticles: module.politeParticles, storage };
+  } catch (error) {
+    throw new DbCodeMissingError(error);
+  }
 }
 
 class ClientOnlyDbError extends Error {

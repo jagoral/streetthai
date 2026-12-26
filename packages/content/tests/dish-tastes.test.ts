@@ -1,6 +1,7 @@
 import { expect, test } from "vitest";
 import { committedLibrary } from "../committed.ts";
-import { createContentCatalog, dishTastes } from "../index.ts";
+import { createContentCatalog, dishTastes, orderChanges, parseStudioPack } from "../index.ts";
+import { orderLinesOf } from "../order-lines.ts";
 
 const catalog = createContentCatalog("internal", committedLibrary);
 const tastes = Object.entries(dishTastes);
@@ -17,6 +18,7 @@ test("the lists that a Learner chooses by hold the dishes that two models checke
   expect(slugsWhere(({ heat }) => heat === "not-spicy")).toEqual([
     "gai-yang",
     "hoi-tod",
+    "joke",
     "khao-kai-jiao",
     "khao-kha-moo",
     "khao-man-gai",
@@ -26,6 +28,8 @@ test("the lists that a Learner chooses by hold the dishes that two models checke
     "mango-sticky-rice",
     "moo-ping",
     "pad-see-ew",
+    "pad-thai",
+    "rad-na",
     "sai-krok-isan",
     "sticky-rice",
     "thai-iced-tea",
@@ -64,7 +68,6 @@ test("the lists that a Learner chooses by hold the dishes that two models checke
 test("the words of a dish say the same about chili as its list", () => {
   const saidOf = {
     "not-spicy": /^(not spicy|(very )?sweet)$/,
-    unsure: /^(often peppery|sometimes spicy)$/,
     "a-little": /^a little spicy$/,
     spicy: /^(very )?spicy$/,
   } as const;
@@ -72,6 +75,12 @@ test("the words of a dish say the same about chili as its list", () => {
   expect(
     slugsWhere(({ hotBeside, words }) => hotBeside !== undefined && words[0] !== "not spicy"),
   ).toEqual([]);
+});
+
+test("a description calls no dish mild that can be spicy", () => {
+  const mild = catalog.dishes.filter(({ description }) => /\bmild\b/i.test(description));
+  const spicy = mild.filter(({ slug }) => dishTastes[slug]?.heat !== "not-spicy");
+  expect(spicy.map(({ slug }) => slug)).toEqual([]);
 });
 
 test("nothing about a dish says that something is missing from it, or that it is good for somebody", () => {
@@ -93,4 +102,53 @@ test("a dish that is always hot can be asked for with less, or says why not", ()
         heat === "spicy" && !changes.includes("less-spicy") && advice.length === 0,
     ),
   ).toEqual([]);
+});
+
+test("a dish says only changes with sound, in its own order", async () => {
+  const [less, none] = await catalog.getOrderChanges("som-tam");
+  expect(less).toMatchObject({ id: "less-spicy", name: "Less spicy" });
+  expect(none).toMatchObject({ id: "no-chili", name: "No chili" });
+  expect(less?.lines.male.clip?.url).toMatch(/less-spicy-male/);
+  expect(less?.lines.female.particle).toBe("kâ");
+  expect(await catalog.getOrderChanges("green-curry")).toEqual([]);
+  expect(await catalog.getOrderChanges("a-new-dish")).toEqual([]);
+});
+
+test("every change that has a name is asked for by a dish, so no other line goes to the browser", () => {
+  const asked = new Set<string>(tastes.flatMap(([, { changes }]) => changes));
+  expect(Object.keys(orderChanges).toSorted()).toEqual([...asked].toSorted());
+});
+
+test("without the Pass a dish says these lines of a paid Topic and no others, and loads nothing else of it", async () => {
+  const loaded = new Set<string>();
+  const { topics, listDishes, getOrderChanges } = createContentCatalog("internal", {
+    ...committedLibrary,
+    entries: committedLibrary.entries.map(({ id, load }) => ({
+      id,
+      load: () => {
+        loaded.add(id);
+        return load();
+      },
+    })),
+  });
+  const paid = new Set(topics.flatMap(({ id, access }) => (access === "pass" ? [id] : [])));
+  const packs = await Promise.all(committedLibrary.entries.map(({ load }) => load()));
+  const lines = orderLinesOf(packs.map(parseStudioPack));
+  const said = await Promise.all((await listDishes()).map(({ slug }) => getOrderChanges(slug)));
+  const open = new Set(said.flat().map(({ id }) => id));
+  const paidAndOpen = lines.filter(({ id, packId }) => open.has(id) && paid.has(packId));
+  expect(paidAndOpen.map(({ id }) => id).toSorted()).toEqual([
+    "fried-egg",
+    "less-ice",
+    "less-oil",
+    "less-rice",
+    "less-spicy",
+    "more-vegetables",
+    "no-coriander",
+    "no-pepper",
+    "no-skin",
+    "no-sugar",
+    "sauce-on-the-side",
+  ]);
+  expect([...loaded].filter((id) => paid.has(id))).toEqual([]);
 });
