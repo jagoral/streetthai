@@ -705,3 +705,22 @@ s.j {
     transition: none !important;
   }
 }
+
+.hid .tl span {
+  color: transparent;
+}
+.hid .tl svg {
+  stroke: var(--c);
+}
+.back {
+  font-weight: 500;
+  padding-bottom: 6px;
+}
+.hid .tl span.j::after {
+  display: none;
+}
+@media (max-height: 700px) and (max-width: 899px) {
+  .said.old {
+    display: none;
+  }
+}
