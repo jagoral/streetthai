@@ -114,6 +114,7 @@ function phraseTopic(topic: MapTopic, replacedIn: ReplacedIn): Topic {
     about: {
       access: topic.access,
       story: topic.story,
+      ...(topic.canSay === undefined ? {} : { canSay: topic.canSay }),
       cultureNotes: confirmedNotes(topic.cultureNotes),
       scenes: scenes.map(({ items, ...scene }) => ({
         ...scene,

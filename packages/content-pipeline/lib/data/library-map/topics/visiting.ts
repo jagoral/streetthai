@@ -9,6 +9,7 @@ export const visiting: MapTopic = {
   bestKnown: "smells-so-good",
   story:
     "Nat invites you home for dinner, and you bring Bee. You take off your shoes and give Nat some fruit. Nat has cooked too much food, and you leave late and very full.",
+  canSay: "You can bring a gift, praise the food and thank your host, in Thai.",
   cultureNotes: [],
   scenes: [
     {

@@ -68,6 +68,11 @@ export interface MapTopic {
   /** The phrase most Learners will know the Topic by. Its strokes stand for the Topic in a list. */
   readonly bestKnown: string;
   readonly story: string;
+  /**
+   * What Home says once the Topic is finished, as one sentence that begins with "You can". It names only what
+   * the phrases of the Topic teach.
+   */
+  readonly canSay?: string;
   /** Claims until a native speaker confirms them. */
   readonly cultureNotes: readonly MapCultureNote[];
   readonly scenes: readonly MapScene[];

@@ -9,6 +9,7 @@ export const transport: MapTopic = {
   bestKnown: "getting-off-here",
   story:
     "You go to the old town by bus, without Nat. You find the stop, give your seat to an older woman and get off at the right place. Then you plan a longer trip.",
+  canSay: "You can ask for the right bus, buy a ticket and say where you get off, in Thai.",
   cultureNotes: [],
   scenes: [
     {

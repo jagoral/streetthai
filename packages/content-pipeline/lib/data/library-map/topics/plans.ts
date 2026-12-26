@@ -9,6 +9,7 @@ export const plans: MapTopic = {
   bestKnown: "lets-go-eat",
   story:
     "Nat texts: dinner tonight? You agree on a place and still arrive late. Nat's friends are there too. After two plates and one beer you are all planning a trip to the sea.",
+  canSay: "You can invite friends, agree on a time and a place, and book a table, in Thai.",
   cultureNotes: [],
   scenes: [
     {
@@ -36,17 +37,6 @@ export const plans: MapTopic = {
           replies: ["I'm free.", "Not tonight. How about tomorrow?"],
           localUse:
             "Fine with friends. To someone you have just met it can sound like asking for a date.",
-        },
-        {
-          id: "cant-go-today",
-          meaning: "I can't go today.",
-          intent: "Turn down an invitation without a long excuse.",
-          hint: "The tip has no grammar. It gives prûng-níi dâai mái (is tomorrow OK?) to offer another day.",
-          sentence: "statement",
-          to: "friend",
-          verbs: ["go", "can"],
-          warnings: ["word-for-word"],
-          replies: ["What a pity!", "That's OK, next time."],
         },
         {
           id: "lets-go-eat",
@@ -93,6 +83,17 @@ export const plans: MapTopic = {
           warnings: ["word-for-word"],
           replies: ["OK, see you there.", "I may be a little late."],
           swapIn: "any time from the Word Set Telling the time",
+        },
+        {
+          id: "cant-go-today",
+          meaning: "I can't go today.",
+          intent: "Turn down an invitation without a long excuse.",
+          hint: "The tip has no grammar. It gives prûng-níi dâai mái (is tomorrow OK?) to offer another day.",
+          sentence: "statement",
+          to: "friend",
+          verbs: ["go", "can"],
+          warnings: ["word-for-word"],
+          replies: ["What a pity!", "That's OK, next time."],
         },
       ],
     },

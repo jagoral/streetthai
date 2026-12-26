@@ -33,10 +33,6 @@ export const alsoSaySlot = "also-say";
 export function AlsoSay({ fuller, simple, memory, isLow }: AlsoSayProps) {
   const { id, meaning, gate } = fuller;
   const row = useRowFocus(simple, memory);
-  const isLocked = gate === "locked";
-  const words = meaning.split(" ");
-  const last = words.pop();
-
   return (
     <Link
       ref={row}
@@ -47,19 +43,41 @@ export function AlsoSay({ fuller, simple, memory, isLow }: AlsoSayProps) {
       onClick={(event) => {
         if (isPlainClick(event) && gate === "open") memory.playNext(id);
       }}
-      className={cn(
-        "-mx-3.5 flex w-fit max-w-[calc(100%+1.75rem)] items-baseline gap-3.5 rounded-[1.25rem] px-3.5 hover:bg-muted dark:hover:bg-card",
-        isLow ? "py-0.75 focus-visible:outline-offset-0" : "min-h-10 py-2.25",
-      )}
+      className={alsoSayClassName(isLow)}
     >
+      <AlsoSayParts label="You can also say" sentence={meaning} gate={gate} />
+    </Link>
+  );
+}
+
+/** The classes of the link around `AlsoSayParts`. */
+export function alsoSayClassName(isLow: boolean): string {
+  return cn(
+    "-mx-3.5 flex w-fit max-w-[calc(100%+1.75rem)] items-baseline gap-3.5 rounded-[1.25rem] px-3.5 hover:bg-muted dark:hover:bg-card",
+    isLow ? "py-0.75 focus-visible:outline-offset-0" : "min-h-10 py-2.25",
+  );
+}
+
+export interface AlsoSayPartsProps {
+  label: string;
+  sentence: string;
+  gate: PhraseGate;
+}
+
+/** What stands in a row under the title on a desktop: a label, a sentence and an arrow or a lock. */
+export function AlsoSayParts({ label, sentence, gate }: AlsoSayPartsProps) {
+  const words = sentence.split(" ");
+  const last = words.pop();
+  return (
+    <>
       <span className="shrink-0 text-ui-sm leading-[1.375rem] text-muted-foreground grand:text-ui-md grand:leading-[1.625rem]">
-        You can also say
+        {label}
       </span>
       <span className="min-w-0 text-ui-lead leading-[1.375rem] font-medium grand:text-ui-lead-lg grand:leading-[1.625rem]">
         {words.join(" ")}{" "}
         <span className="whitespace-nowrap">
           {last}
-          {isLocked ? (
+          {gate === "locked" ? (
             <LockIcon className={cn(signClassName, "ml-3")} />
           ) : (
             <Chevron
@@ -69,7 +87,7 @@ export function AlsoSay({ fuller, simple, memory, isLow }: AlsoSayProps) {
           )}
         </span>
       </span>
-    </Link>
+    </>
   );
 }
 
@@ -104,7 +122,10 @@ export function useRowFocus(
  * For the page of a Fuller Version, or its offer: the browser's Back to the step before it, where the simple
  * phrase is, puts the focus on the row. Another way to the simple phrase does not.
  */
-export function useReturnToRow(simple: SimpleBehind | undefined, memory: StageMemory): void {
+export function useReturnToRow(
+  simple: Pick<SimpleBehind, "id"> | undefined,
+  memory: StageMemory,
+): void {
   const router = useRouter();
   const id = simple?.id;
   useEffect(() => {
