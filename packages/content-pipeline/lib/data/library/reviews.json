@@ -6788,6 +6788,31 @@
       ],
       "better": null,
       "date": "2026-12-25"
+    },
+    {
+      "textHash": "50cc3aaaf44f80630e5d2b09ba3150c233e975bd0769de5470e37961e98f7615",
+      "backTranslation": {
+        "line": "I'm from England.",
+        "replies": [
+          "You live here, right? (Could also be heard as: You're here, right?)",
+          "I'm from Chiang Mai."
+        ]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 1,
+        "consistency": 2
+      },
+      "problems": [
+        "Reply 1 has no clear word for living or staying somewhere, so it can also be heard as 'You're here, right?'. A verb for staying or living would make it clear.",
+        "Reply 2 gives the neighbour's own origin with nothing that marks the change of speaker, such as 'as for me'. It is understandable in context but a little abrupt."
+      ],
+      "better": null,
+      "date": "2026-12-26"
     }
   ],
   "gai-yang": [
