@@ -392,7 +392,7 @@ const meaningGap = 14;
 const meaningHeight = 20;
 
 /** In px. On a low screen the page scrolls so much rather than bring the answer close to the replies. */
-const answerSlack = 24;
+const answerSlack = 32;
 
 /** In px, so that the fade over the player leaves the row alone. */
 const rowSpace = 44;

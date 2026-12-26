@@ -11,6 +11,7 @@ test.each(answers)(
   async ({ card, question, answer, meaning }) => {
     const asked = await library.getPhrase(card);
     expect(asked?.replyVariants.map((reply) => reply.meaning)).toContain(question);
+    expect(asked?.replyVariants.map((reply) => reply.meaning)).not.toContain(meaning);
     const said = await library.getPhrase(answer);
     expect(said?.meaning).toBe(meaning);
     for (const voice of voices) expect(said?.lines[voice].clip).toBeDefined();

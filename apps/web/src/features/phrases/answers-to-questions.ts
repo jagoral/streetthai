@@ -143,8 +143,8 @@ export const answers: readonly KnownAnswer[] = [
   {
     card: "eaten-yet",
     question: "Not yet. Have you?",
-    answer: "eaten-already",
-    meaning: "I've eaten already.",
+    answer: "not-yet-hungry",
+    meaning: "Not yet. I'm hungry!",
   },
   {
     card: "not-yet-hungry",
