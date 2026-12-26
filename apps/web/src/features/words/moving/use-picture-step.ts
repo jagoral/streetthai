@@ -12,8 +12,12 @@ export interface PictureStepOptions {
   readonly seen: SeenPictures;
 }
 
-/** How far a picture is. `0`: it has just come. `1`: it shows the word. `2`: the surprise. */
-export type PictureStep = 0 | 1 | 2;
+export interface PictureState {
+  /** How far the picture is. `0`: it has just come. `1`: it shows the word. `2`: the surprise. */
+  readonly step: 0 | 1 | 2;
+  /** Whether it has just come and still stands as it was, before it takes its step. */
+  readonly stands: boolean;
+}
 
 /**
  * Follows the clip of a word. While the voice speaks there is no picture, so that the ear and the tone line
@@ -26,15 +30,15 @@ export function usePictureStep({
   playback: { status, clipTime },
   motion = browserMotion,
   seen,
-}: PictureStepOptions): PictureStep | undefined {
-  const [step, setStep] = useState<PictureStep>(0);
-  const [isHere, setIsHere] = useState(false);
+}: PictureStepOptions): PictureState | undefined {
+  const [step, setStep] = useState<PictureState["step"]>(0);
+  const [place, setPlace] = useState<"away" | "stands" | "moves">("away");
   const [wasPlaying, setWasPlaying] = useState(false);
   const isPlaying = status === "playing";
   if (isPlaying !== wasPlaying) {
     setWasPlaying(isPlaying);
     if (isPlaying) {
-      setIsHere(false);
+      setPlace("away");
       if (step === 2 || seen.has(wordId)) setStep(0);
     }
   }
@@ -49,30 +53,34 @@ export function usePictureStep({
         cancel = motion.nextFrame(look);
         return;
       }
-      setIsHere(true);
+      setPlace("stands");
     };
     let cancel = motion.nextFrame(look);
     return () => cancel();
   }, [clipTime, isPlaying, line, motion]);
 
   useEffect(() => {
-    if (!isHere) return;
+    if (place !== "stands") return;
     const wait = motion.reduced() ? 0 : standsFor;
     let since: number | undefined;
     const stand = (time: number) => {
       since ??= time;
-      if (time - since >= wait) setStep((last) => (last === 1 ? 2 : 1));
-      else cancel = motion.nextFrame(stand);
+      if (time - since < wait) {
+        cancel = motion.nextFrame(stand);
+        return;
+      }
+      setPlace("moves");
+      setStep((last) => (last === 1 ? 2 : 1));
     };
     let cancel = motion.nextFrame(stand);
     return () => cancel();
-  }, [isHere, motion]);
+  }, [place, motion]);
 
   useEffect(() => {
     if (step === 2) seen.add(wordId);
   }, [seen, step, wordId]);
 
-  return isHere ? step : undefined;
+  return place === "away" ? undefined : { step, stands: place === "stands" };
 }
 
 /** The moment of the voice at which a picture comes: the `end` of the word, so that the eye follows the tone first, or its `start`. */

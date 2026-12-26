@@ -149,6 +149,26 @@ test("without that wish the picture moves, and stands still in the end", async (
   await expect.poll(movements, { timeout: 3000 }).toEqual([]);
 });
 
+test("a picture that comes back stands still before it moves again", async () => {
+  await setMotion("no-preference");
+  const app = await open();
+  await word("big").click();
+  await say(app);
+  await expect.poll(step).toBe("1");
+  await end(app, "big");
+  await word("big").click();
+  expect(shown()).toHaveLength(0);
+  const movedWhileStanding: string[] = [];
+  const watcher = new MutationObserver(() => {
+    if (document.querySelector(`${picture}[data-stands]`)) movedWhileStanding.push(...movements());
+  });
+  watcher.observe(document.body, { childList: true, subtree: true });
+  await say(app);
+  await expect.poll(step).toBe("2");
+  watcher.disconnect();
+  expect(movedWhileStanding).toEqual([]);
+});
+
 test("Play all shows no pictures", async () => {
   const app = await open();
   await page.getByRole("button", { name: "Play all", exact: true }).click();

@@ -43,6 +43,13 @@
   }
 }
 
+/* While it stands, it shows how the last step ended, and does not play it again. */
+.moving-picture[data-stands] g,
+.moving-picture[data-stands] path {
+  animation: none !important;
+  transition: none !important;
+}
+
 .moving-drawing {
   position: absolute;
   bottom: 0;
