@@ -45,7 +45,7 @@ export function PlayButton({
       data-ball={away ? "away" : "home"}
       onClick={playback.toggle}
       className={cn(
-        "flex shrink-0 items-center justify-center rounded-full transition-[scale] duration-120 ease-settle active:scale-96 motion-reduce:active:scale-100",
+        "flex shrink-0 items-center justify-center rounded-full forced-colors:border transition-[scale] duration-120 ease-settle active:scale-96 motion-reduce:active:scale-100",
         sizes[size].button,
         away
           ? "text-foreground inset-ring-[2.5px] inset-ring-secondary"
