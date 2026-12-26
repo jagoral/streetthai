@@ -52,7 +52,7 @@ function AmountTile({ amount, state, onPick }: AmountTileProps) {
       aria-disabled={state !== "live"}
       onClick={state === "live" ? onPick : undefined}
       className={cn(
-        "relative flex min-h-23 min-w-0 items-center rounded-[1.625rem] py-4 pr-2 pl-5 text-left transition-[background-color,color,opacity,scale] duration-200 ease-settle select-none forced-colors:outline-1",
+        "relative flex min-h-23 min-w-0 scroll-mt-4 scroll-mb-40 items-center rounded-[1.625rem] py-4 pr-2 pl-5 text-left transition-[background-color,color,opacity,scale] duration-200 ease-settle select-none forced-colors:outline-1",
         look,
       )}
     >

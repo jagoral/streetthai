@@ -65,6 +65,7 @@ export function PhraseSwipe({
   const goesOnAgain = useRef(false);
   /** Whether the link to the phrase before was used, which is gone on the first phrase. */
   const wentBack = useRef(false);
+  const backLink = useRef<HTMLAnchorElement>(null);
 
   useLayoutEffect(() => {
     opening.current = false;
@@ -80,6 +81,7 @@ export function PhraseSwipe({
   const isFirst = previous === undefined;
   useLayoutEffect(() => {
     if (wentBack.current && isFirst) track.current?.querySelector("h1")?.focus();
+    else if (wentBack.current) backLink.current?.scrollIntoView({ block: "nearest" });
     wentBack.current = false;
   }, [id, isFirst]);
 
@@ -195,10 +197,12 @@ export function PhraseSwipe({
       </div>
       {previous !== undefined && (
         <Link
+          ref={backLink}
           to="/phrases/$id"
           params={{ id: previous.id }}
           search={listSearch(list)}
           replace
+          resetScroll={false}
           onClick={() => {
             wentBack.current = true;
           }}

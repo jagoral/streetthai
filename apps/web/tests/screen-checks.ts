@@ -1,4 +1,5 @@
 import { expect } from "vitest";
+import { type Locator, userEvent } from "vitest/browser";
 
 /** The size of the page in a test, in px. */
 export type PageSize = readonly [width: number, height: number];
@@ -16,6 +17,30 @@ export function swipeToNext(): void {
     const at = { bubbles: true, isPrimary: true, pointerId: 1, clientX, clientY: 300 };
     track.dispatchEvent(new PointerEvent(type, at));
   }
+}
+
+/** Goes to a control with Tab, and checks that nothing lies over it there. */
+export async function expectInSightByTab(control: Locator): Promise<void> {
+  const tabs = document.querySelectorAll("a, button, input").length;
+  for (let press = 0; press < tabs && document.activeElement !== control.query(); press += 1) {
+    await userEvent.tab();
+  }
+  await expect.element(control).toHaveFocus();
+  await expectOnTop(control);
+}
+
+/** Checks that nothing lies over the first line or the last line of a control. */
+export async function expectOnTop(control: Locator): Promise<void> {
+  await expect
+    .poll(() => {
+      const element = control.query();
+      if (element === null) return false;
+      const { left, width, top, bottom } = element.getBoundingClientRect();
+      return [top + 4, bottom - 4].every((y) =>
+        element.contains(document.elementFromPoint(left + width / 2, y)),
+      );
+    })
+    .toBe(true);
 }
 
 /** Waits until the phrase that a swipe brings stands beside the open one. */
