@@ -106,8 +106,8 @@ test("a choice by taste shows only the dishes that suit, with their taste and th
   await tasteButton("Not spicy").click();
   await tasteButton("Not fried").click();
   const title = page.getByRole("heading", { level: 2 });
-  await expect.element(title).toHaveTextContent("Not spicy and not fried: 7 dishes");
-  expect(page.getByRole("main").getByRole("link").elements()).toHaveLength(7);
+  await expect.element(title).toHaveTextContent("Not spicy and not fried: 8 dishes");
+  expect(page.getByRole("main").getByRole("link").elements()).toHaveLength(8);
   await expect
     .element(page.getByRole("link", { name: "Khao kha moo" }))
     .toHaveAccessibleDescription(
@@ -118,6 +118,17 @@ test("a choice by taste shows only the dishes that suit, with their taste and th
   await tasteButton("Spicy").click();
   await expect.element(tasteButton("Not spicy")).toHaveAttribute("aria-pressed", "false");
   await expect.element(title).toHaveTextContent("Spicy and not fried: 6 dishes");
+});
+
+test("a mild dish with something hot beside it or on it stands under Not spicy, and says so", async () => {
+  mountFood(packDishes(), "/food");
+  await tasteButton("Not spicy").click();
+  await expect
+    .element(page.getByRole("link", { name: "Pad Thai" }))
+    .toHaveAccessibleDescription(/^not spicy · sweet and sour Chili powder beside it/i);
+  await expect
+    .element(page.getByRole("link", { name: "Rad na" }))
+    .toHaveAccessibleDescription(/^not spicy · thick gravy Often peppery/i);
 });
 
 test("the choices stay in sight down the list, and another choice starts the list again", async () => {
