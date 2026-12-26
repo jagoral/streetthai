@@ -7,6 +7,7 @@
     "title": "First words",
     "access": "free",
     "story": "You say hello to Bee, your new neighbour. Lek, at the food stall in your lane, talks fast, but you know what to say. You buy water and tell Bee you speak a little Thai.",
+    "canSay": "You can say hello, buy something and ask people to speak slower, in Thai.",
     "cultureNotes": [],
     "scenes": [
       {
@@ -37,7 +38,7 @@
       "id": "hello",
       "status": "generated",
       "meaning": "Hello!",
-      "tip": "It works at any time of day. To be polite, men end a line with kráp and women with kâ, or ká in a question.",
+      "tip": "It works at any time of day. Men end a line with kráp, women with kâ. In a question, and after ná, kâ becomes ká.",
       "lines": {
         "male": {
           "thai": "สวัสดีครับ",
@@ -1294,7 +1295,7 @@
       },
       "replyVariants": [
         {
-          "meaning": "It's all right.",
+          "meaning": "No worries!",
           "lines": {
             "male": {
               "thai": "ไม่เป็นไรครับ",
@@ -2086,7 +2087,7 @@
     {
       "id": "say-that-again",
       "status": "generated",
-      "meaning": "Could you say that again?",
+      "meaning": "Please say that again.",
       "tip": "Say this to hear all of it again. If they spoke too fast, say chûai pûut cháa cháa nɔ̀i, please speak a bit slower.",
       "lines": {
         "male": {
@@ -4219,7 +4220,7 @@
       "id": "im-off-see-you",
       "status": "generated",
       "meaning": "I'm off!",
-      "tip": "Say it as you leave, or to leave a talk that gets too hard. After ná, women say ká, even when it isn't a question.",
+      "tip": "After ná, women say ká, even when it isn't a question. Say it as you leave, or to leave a talk that gets too hard.",
       "lines": {
         "male": {
           "thai": "ไปก่อนนะครับ",

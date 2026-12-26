@@ -4,7 +4,7 @@ import {
   type SceneSummary,
   type TopicSummary,
 } from "@streetthai/content";
-import { doneIds, metIds } from "./opened-phrases.ts";
+import { doneIds, metIds, progressIn } from "./opened-phrases.ts";
 import { placesAfter, type Places } from "./places.ts";
 
 /** The phrase that comes next for the Learner, and the Scene it stands in. */
@@ -37,6 +37,25 @@ export function nextOnHome(
   const begun = begunLast(open, places);
   const walk = begun === undefined ? open.flatMap(phrasesIn) : phrasesIn(begun);
   return nextIn(walk, places);
+}
+
+/**
+ * The Topic that the Learner has just finished, while Home stands at the first phrase that they do of another
+ * one. Hearing that phrase does not end it, so nothing moves while its sound plays.
+ */
+export function finishedBefore(
+  topics: readonly TopicSummary[],
+  places: Places,
+  { topic, phrase, isRepeat }: NextPhrase,
+): TopicSummary | undefined {
+  const known = doneIds(places);
+  const isBegun = phrasesIn(topic).some(
+    (one) => one.phrase.id !== phrase.id && known.has(one.phrase.id),
+  );
+  if (isRepeat || isBegun) return undefined;
+  const recent = places.recent.filter((id) => currentPhraseId(id) !== phrase.id);
+  const last = topicOpenedLast(topics, { ...places, recent });
+  return last !== undefined && progressIn(last, places).isFinished ? last : undefined;
 }
 
 /** What follows on Home once `next` was opened. */

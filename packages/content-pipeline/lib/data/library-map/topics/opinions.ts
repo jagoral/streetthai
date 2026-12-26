@@ -9,6 +9,7 @@ export const opinions: MapTopic = {
   bestKnown: "maybe",
   story:
     "You and Nat talk about a film you have both seen. Nat asks what you think, and why. Then a Thai word comes up that you had forgotten.",
+  canSay: "You can say what you think and why, and ask what a word means, in Thai.",
   cultureNotes: [],
   scenes: [
     {

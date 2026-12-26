@@ -26,7 +26,7 @@ import {
 /**
  * Agreed with the owner on 25 December 2026 (TOM-131). The first six Scenes are a day each. Since
  * TOM-178 the four lines for an emergency stand in one Scene. After the talks of 26 December the Learner has
- * "Could you say that again?" on the second day and "I can speak a little Thai." on the fourth.
+ * "Please say that again." on the second day and "I can speak a little Thai." on the fourth.
  */
 const firstWeek = {
   greetings: [

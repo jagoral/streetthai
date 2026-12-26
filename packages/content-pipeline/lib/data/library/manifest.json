@@ -6,6 +6,7 @@
       "about": {
         "access": "free",
         "story": "You say hello to Bee, your new neighbour. Lek, at the food stall in your lane, talks fast, but you know what to say. You buy water and tell Bee you speak a little Thai.",
+        "canSay": "You can say hello, buy something and ask people to speak slower, in Thai.",
         "cultureNotes": [],
         "scenes": [
           {
@@ -58,7 +59,7 @@
             "Said to: A neighbour. Address: A family word by age (older or younger sibling, aunt or uncle), or no word for \"you\" at all.",
             "They may reply: Hello!",
             "They may reply: Hello! What's your name?",
-            "From an earlier review: Keep the line and the Word Meanings. Keep the tip in exactly these words: It works at any time of day. To be polite, men end a line with kráp and women with kâ, or ká in a question. The first reply is only the same hello. The second is the hello and then chʉ̂ʉ à-rai, the question that the card 'What's your name?' teaches."
+            "From an earlier review: Keep the line and the Word Meanings. Keep the tip in exactly these words: It works at any time of day. Men end a line with kráp, women with kâ. In a question, and after ná, kâ becomes ká. The first reply is only the same hello. The second is the hello and then chʉ̂ʉ à-rai, the question that the card 'What's your name?' teaches."
           ]
         },
         {
@@ -137,10 +138,10 @@
           "notes": [
             "The line means: Sorry!",
             "Said to: A neighbour. Address: A family word by age (older or younger sibling, aunt or uncle), or no word for \"you\" at all.",
-            "They may reply: It's all right.",
+            "They may reply: No worries!",
             "They may reply: No harm done.",
             "How locals use it: Also the everyday \"excuse me\", to get past someone or before a question.",
-            "From an earlier review: The second reply means It's OK, it was nothing, and says both parts: mâi-bpen-rai first, then nít-diao eeng."
+            "From an earlier review: Keep the line, the tip, the Word Meanings and the Thai of both replies. Only the English of the first reply is new, the same as on the card no-worries. The second reply means It's OK, it was nothing, and says both parts: mâi-bpen-rai first, then nít-diao eeng."
           ]
         },
         {
@@ -196,7 +197,7 @@
           "sentence": "statement",
           "replies": 2,
           "notes": [
-            "The line means: Could you say that again?",
+            "The line means: Please say that again.",
             "Said to: Someone you have just met. Address: Their nickname once you know it. Before that, older sibling when unsure.",
             "They may reply: I'll say it slowly.",
             "They may reply: Sure.",
@@ -354,7 +355,7 @@
             "They may reply: OK!",
             "They may reply: See you!",
             "A word-for-word translation goes wrong here.",
-            "From an earlier review: Keep the line, the Word Meanings and the replies. The tip, in exactly these words: Say it as you leave, or to leave a talk that gets too hard. After ná, women say ká, even when it isn't a question."
+            "From an earlier review: Keep the line, the Word Meanings and the replies. The tip, in exactly these words: After ná, women say ká, even when it isn't a question. Say it as you leave, or to leave a talk that gets too hard."
           ]
         },
         {
@@ -405,6 +406,7 @@
       "about": {
         "access": "free",
         "story": "You and Bee tell each other where you are from and how you are. In “Your first conversation” you say it all in one talk. Later you eat together and talk about work.",
+        "canSay": "You can say where you are from and what you do, and ask the same, in Thai.",
         "cultureNotes": [],
         "scenes": [
           {
@@ -1160,6 +1162,7 @@
       "about": {
         "access": "free",
         "story": "People talk fast, so you ask them again. You order at Lek's, just how you like it, and take a taxi home. Then Bee leaves for the day, and your friend Nat arrives.",
+        "canSay": "You can order food the way you like it, pay and ask for help, in Thai.",
         "cultureNotes": [],
         "scenes": [
           {
@@ -1636,6 +1639,7 @@
       "about": {
         "access": "pass",
         "story": "Nat shows you photos: a puppy, a beach, a bad haircut, a cake Nat baked. Then lost sunglasses, a driving test, a new baby. You knock over a coffee, and Nat has a plan.",
+        "canSay": "You can react to good and bad news and say yes to a plan, in Thai.",
         "cultureNotes": [],
         "scenes": [
           {
@@ -1947,6 +1951,7 @@
       "about": {
         "access": "pass",
         "story": "Two of Nat's friends join you. They ask how long you are staying and what to call you. You say who you came with and what you do not eat. They praise your Thai.",
+        "canSay": "You can talk about your stay and yourself, and say what you don't eat, in Thai.",
         "cultureNotes": [],
         "scenes": [
           {
@@ -2353,6 +2358,7 @@
       "about": {
         "access": "pass",
         "story": "Nat's friends leave, and you two go to Lek's for lunch. It is full, but there is space for two. You call Lek over, order your way, and find out how spicy \"a little\" is.",
+        "canSay": "You can order a meal and a cold drink, and say when the order is wrong, in Thai.",
         "cultureNotes": [],
         "scenes": [
           {
@@ -2794,6 +2800,7 @@
       "about": {
         "access": "pass",
         "story": "You and Nat cross the road to the market. You look and you bargain. Then you go to the 7-Eleven, and to a cafe, where the bill comes. Who is paying?",
+        "canSay": "You can ask to see something, ask for a lower price and ask for the bill, in Thai.",
         "cultureNotes": [],
         "scenes": [
           {
@@ -3211,6 +3218,7 @@
       "about": {
         "access": "pass",
         "story": "Nat rides ahead to the old town, and you follow. You ask the way and take a taxi. To get around on your own, you rent a scooter for three days.",
+        "canSay": "You can ask the way, guide a taxi driver and rent a scooter, in Thai.",
         "cultureNotes": [],
         "scenes": [
           {
@@ -3593,6 +3601,7 @@
       "about": {
         "access": "pass",
         "story": "You and Nat talk about a film you have both seen. Nat asks what you think, and why. Then a Thai word comes up that you had forgotten.",
+        "canSay": "You can say what you think and why, and ask what a word means, in Thai.",
         "cultureNotes": [],
         "scenes": [
           {
@@ -3991,6 +4000,7 @@
       "about": {
         "access": "pass",
         "story": "You ask Nat about the weather. It is hot and very sunny, then the sky turns dark. You wait together for the rain to stop, and then it is nice and cool.",
+        "canSay": "You can talk about sun, wind and rain, and ask about the weather today, in Thai.",
         "cultureNotes": [],
         "scenes": [
           {
@@ -4001,17 +4011,17 @@
           {
             "id": "before-the-rain",
             "title": "Before the rain",
-            "phrases": ["rain-today", "going-to-rain", "not-going-if-it-rains", "like-rainy-season"]
+            "phrases": ["rain-today", "going-to-rain", "have-an-umbrella", "not-going-if-it-rains"]
           },
           {
             "id": "the-rain",
             "title": "In the rain",
             "phrases": [
               "its-raining",
-              "have-an-umbrella",
               "wait-until-rain-stops",
               "rain-has-stopped",
-              "nice-and-cool"
+              "nice-and-cool",
+              "like-rainy-season"
             ]
           }
         ],
@@ -4109,6 +4119,21 @@
         },
         {
           "kind": "phrase",
+          "id": "have-an-umbrella",
+          "situation": "The weather, Before the rain",
+          "intent": "Ask a friend or a shop for an umbrella: have, umbrella, or not.",
+          "sentence": "question",
+          "replies": 2,
+          "notes": [
+            "The line means: Do you have an umbrella?",
+            "Said to: A Thai friend, such as Nat. Address: Their nickname.",
+            "They may reply: Yes, I do.",
+            "They may reply: No, but it will stop soon.",
+            "From an earlier review: Keep the line, the Word Meanings and the second reply. The first reply is only the word for have, with the polite word. The tip, in exactly these words: In a shop it asks if they sell umbrellas."
+          ]
+        },
+        {
+          "kind": "phrase",
           "id": "not-going-if-it-rains",
           "situation": "The weather, Before the rain",
           "intent": "Tell a friend that a plan for tomorrow depends on the weather.",
@@ -4126,21 +4151,6 @@
         },
         {
           "kind": "phrase",
-          "id": "like-rainy-season",
-          "situation": "The weather, Before the rain",
-          "intent": "Say which season you like: like, season, rain. The everyday word for season, not the formal one. The word for I may stay out.",
-          "sentence": "statement",
-          "replies": 2,
-          "notes": [
-            "The line means: I like the rainy season.",
-            "Said to: A Thai friend, such as Nat. Address: Their nickname.",
-            "They may reply: Me too. It's not hot.",
-            "They may reply: I like the cool season more.",
-            "From an earlier review: Keep the line and the Word Meanings. Keep the replies. The tip, in exactly these words: Thai often leaves out the word for I. The hot season is nâa rɔ́ɔn, and the cool season is nâa nǎao."
-          ]
-        },
-        {
-          "kind": "phrase",
           "id": "its-raining",
           "situation": "The weather, In the rain",
           "intent": "Say that it is raining: rain, fall.",
@@ -4151,21 +4161,6 @@
             "Said to: A Thai friend, such as Nat. Address: Their nickname.",
             "They may reply: Shall we wait a bit?",
             "They may reply: Do you have an umbrella?"
-          ]
-        },
-        {
-          "kind": "phrase",
-          "id": "have-an-umbrella",
-          "situation": "The weather, In the rain",
-          "intent": "Ask a friend or a shop for an umbrella: have, umbrella, or not.",
-          "sentence": "question",
-          "replies": 2,
-          "notes": [
-            "The line means: Do you have an umbrella?",
-            "Said to: A Thai friend, such as Nat. Address: Their nickname.",
-            "They may reply: Yes, I do.",
-            "They may reply: No, but it will stop soon.",
-            "From an earlier review: Keep the line, the Word Meanings and the second reply. The first reply is only the word for have, with the polite word. The tip, in exactly these words: In a shop it asks if they sell umbrellas."
           ]
         },
         {
@@ -4211,6 +4206,21 @@
             "They may reply: It's not hot at all.",
             "From an earlier review: This is about the weather, not about a person who feels cold."
           ]
+        },
+        {
+          "kind": "phrase",
+          "id": "like-rainy-season",
+          "situation": "The weather, In the rain",
+          "intent": "Say which season you like: like, season, rain. The everyday word for season, not the formal one. The word for I may stay out.",
+          "sentence": "statement",
+          "replies": 2,
+          "notes": [
+            "The line means: I like the rainy season.",
+            "Said to: A Thai friend, such as Nat. Address: Their nickname.",
+            "They may reply: Me too. It's not hot.",
+            "They may reply: I like the cool season more.",
+            "From an earlier review: Keep the line and the Word Meanings. Keep the replies. The tip, in exactly these words: Thai often leaves out the word for I. The hot season is nâa rɔ́ɔn, and the cool season is nâa nǎao."
+          ]
         }
       ],
       "buildUps": []
@@ -4221,6 +4231,7 @@
       "about": {
         "access": "pass",
         "story": "Bee sits down with you while Nat orders. Bee asks what you like, whether you know Chiang Mai, and whether you are tired. You ask back about music, sport and work.",
+        "canSay": "You can talk about what you like, where you have been and how you feel, in Thai.",
         "cultureNotes": [],
         "scenes": [
           {
@@ -4615,6 +4626,7 @@
       "about": {
         "access": "pass",
         "story": "The fruit seller waves you over. You taste, you ask, and you finally meet a durian. You pick your own mangoes and leave with a kilo and a cold shake.",
+        "canSay": "You can ask to taste fruit, buy it by the kilo and have it peeled, in Thai.",
         "cultureNotes": [],
         "scenes": [
           {
@@ -4866,6 +4878,7 @@
       "about": {
         "access": "pass",
         "story": "At the market, you and Nat both need a shirt for the temple. You cannot agree on a colour. The first one is too small, and the red one wins.",
+        "canSay": "You can choose a colour, try clothes on and ask for a bigger one, in Thai.",
         "cultureNotes": [],
         "scenes": [
           {
@@ -5079,6 +5092,7 @@
       "about": {
         "access": "pass",
         "story": "You go to the old town by bus, without Nat. You find the stop, give your seat to an older woman and get off at the right place. Then you plan a longer trip.",
+        "canSay": "You can ask for the right bus, buy a ticket and say where you get off, in Thai.",
         "cultureNotes": [],
         "scenes": [
           {
@@ -5402,25 +5416,38 @@
       "about": {
         "access": "pass",
         "story": "You arrive in a small town after dark. You look at a room first, then ask for a quieter one. In the morning you leave your bag at the desk.",
+        "canSay": "You can ask for a room, change it and check out, in Thai.",
         "cultureNotes": [],
         "scenes": [
           {
             "id": "is-there-a-room",
-            "title": "Is there a room?",
+            "title": "When you arrive",
             "phrases": [
+              "have-a-booking",
               "have-a-room",
               "see-the-room",
               "two-nights",
               "how-much-a-night",
               "a-cheaper-one",
-              "breakfast-included",
-              "have-a-booking"
+              "breakfast-included"
             ]
           },
           {
             "id": "in-the-room",
             "title": "In the room",
             "phrases": ["a-towel", "clean-the-room", "very-noisy", "change-rooms"]
+          },
+          {
+            "id": "a-good-night",
+            "title": "A good night's sleep",
+            "phrases": [
+              "nice-and-quiet-here",
+              "open-the-window",
+              "turn-on-the-fan",
+              "another-pillow",
+              "gecko-in-my-room",
+              "cant-sleep"
+            ]
           },
           {
             "id": "leaving",
@@ -5441,8 +5468,22 @@
       "items": [
         {
           "kind": "phrase",
+          "id": "have-a-booking",
+          "situation": "At a hotel, When you arrive",
+          "intent": "Say at a hotel, guesthouse or bus counter that you have already booked.",
+          "sentence": "statement",
+          "replies": 2,
+          "notes": [
+            "The line means: I have a booking.",
+            "Said to: Temple, museum, cafe, massage, hotel or station staff. Address: Usually no word for \"you\". Older sibling when you need one.",
+            "They may reply: What name is it under?",
+            "They may reply: Can I see your passport?"
+          ]
+        },
+        {
+          "kind": "phrase",
           "id": "have-a-room",
-          "situation": "At a hotel, Is there a room?",
+          "situation": "At a hotel, When you arrive",
           "intent": "Ask at the front desk of a hotel or guesthouse without a booking: have, room, or not. Short, with the word for free or empty only if people need it.",
           "sentence": "question",
           "replies": 2,
@@ -5457,7 +5498,7 @@
         {
           "kind": "phrase",
           "id": "see-the-room",
-          "situation": "At a hotel, Is there a room?",
+          "situation": "At a hotel, When you arrive",
           "intent": "Ask to look at the room before you pay: ask to, look, room, a little.",
           "sentence": "statement",
           "replies": 2,
@@ -5472,7 +5513,7 @@
         {
           "kind": "phrase",
           "id": "two-nights",
-          "situation": "At a hotel, Is there a room?",
+          "situation": "At a hotel, When you arrive",
           "intent": "Say how long you want to stay: two, night.",
           "sentence": "statement",
           "replies": 2,
@@ -5488,7 +5529,7 @@
         {
           "kind": "phrase",
           "id": "how-much-a-night",
-          "situation": "At a hotel, Is there a room?",
+          "situation": "At a hotel, When you arrive",
           "intent": "Ask the price of a room: night, per, how much. The same pattern as for a kilo or a month.",
           "sentence": "question",
           "replies": 2,
@@ -5502,7 +5543,7 @@
         {
           "kind": "phrase",
           "id": "a-cheaper-one",
-          "situation": "At a hotel, Is there a room?",
+          "situation": "At a hotel, When you arrive",
           "intent": "Ask at the front desk for a room that costs less, after you hear the price. The line names no room, so that it also works in a shop.",
           "sentence": "question",
           "replies": 2,
@@ -5517,7 +5558,7 @@
         {
           "kind": "phrase",
           "id": "breakfast-included",
-          "situation": "At a hotel, Is there a room?",
+          "situation": "At a hotel, When you arrive",
           "intent": "Ask whether the price covers breakfast: have or include, breakfast, or not.",
           "sentence": "question",
           "replies": 2,
@@ -5526,20 +5567,6 @@
             "Said to: Temple, museum, cafe, massage, hotel or station staff. Address: Usually no word for \"you\". Older sibling when you need one.",
             "They may reply: Yes, from seven o'clock.",
             "They may reply: No, breakfast is extra."
-          ]
-        },
-        {
-          "kind": "phrase",
-          "id": "have-a-booking",
-          "situation": "At a hotel, Is there a room?",
-          "intent": "Say at a hotel, guesthouse or bus counter that you have already booked.",
-          "sentence": "statement",
-          "replies": 2,
-          "notes": [
-            "The line means: I have a booking.",
-            "Said to: Temple, museum, cafe, massage, hotel or station staff. Address: Usually no word for \"you\". Older sibling when you need one.",
-            "They may reply: What name is it under?",
-            "They may reply: Can I see your passport?"
           ]
         },
         {
@@ -5600,6 +5627,97 @@
             "They may reply: Of course.",
             "They may reply: Sorry, we're full.",
             "From an earlier review: The tip, in exactly these words: First say what is wrong, for example sǐang dang mâak, it's very noisy."
+          ]
+        },
+        {
+          "kind": "phrase",
+          "id": "nice-and-quiet-here",
+          "situation": "At a hotel, A good night's sleep",
+          "intent": "Say to the staff, with a smile, that you like the calm of the place: here, quiet, pleasant.",
+          "sentence": "statement",
+          "replies": 2,
+          "notes": [
+            "The line means: It's nice and quiet here.",
+            "Said to: Temple, museum, cafe, massage, hotel or station staff. Address: Usually no word for \"you\". Older sibling when you need one.",
+            "They may reply: Yes, there aren't many guests today.",
+            "They may reply: I hope you sleep well.",
+            "From an earlier review: Keep the line, the Word Meanings and the replies. The tip, in exactly these words: Say it with a smile, for example when you arrive in the evening. Dii (good) shows that you like the quiet."
+          ]
+        },
+        {
+          "kind": "phrase",
+          "id": "open-the-window",
+          "situation": "At a hotel, A good night's sleep",
+          "intent": "Ask the person who shows you the room, or a friend beside the window, to open it: open, window, a little. In the shortest polite form.",
+          "sentence": "statement",
+          "replies": 2,
+          "notes": [
+            "The line means: Please open the window.",
+            "Said to: Temple, museum, cafe, massage, hotel or station staff. Address: Usually no word for \"you\". Older sibling when you need one.",
+            "They may reply: Sure, one moment.",
+            "They may reply: This window doesn't open.",
+            "From an earlier review: The tip gives the opposite: close."
+          ]
+        },
+        {
+          "kind": "phrase",
+          "id": "turn-on-the-fan",
+          "situation": "At a hotel, A good night's sleep",
+          "intent": "Ask the staff to turn on the fan: turn on (the same word as open), fan, a little. In the shortest polite form.",
+          "sentence": "statement",
+          "replies": 2,
+          "notes": [
+            "The line means: Can you turn on the fan, please?",
+            "Said to: Temple, museum, cafe, massage, hotel or station staff. Address: Usually no word for \"you\". Older sibling when you need one.",
+            "They may reply: Sure, the switch is by the door.",
+            "They may reply: Is the air conditioning not cold?",
+            "What a Learner swaps in: the light or the air conditioning",
+            "From an earlier review: Keep the line, the Word Meanings, the tip and the second reply. The first reply says yes first (dâai ləəi), and only then where the switch is, so that it does not sound like: do it yourself."
+          ]
+        },
+        {
+          "kind": "phrase",
+          "id": "another-pillow",
+          "situation": "At a hotel, A good night's sleep",
+          "intent": "Ask the desk for one more pillow: have, pillow, more, or not.",
+          "sentence": "question",
+          "replies": 2,
+          "notes": [
+            "The line means: Do you have another pillow?",
+            "Said to: Temple, museum, cafe, massage, hotel or station staff. Address: Usually no word for \"you\". Older sibling when you need one.",
+            "They may reply: Yes. How many would you like?",
+            "They may reply: I'll bring it up.",
+            "What a Learner swaps in: a blanket or a towel"
+          ]
+        },
+        {
+          "kind": "phrase",
+          "id": "gecko-in-my-room",
+          "situation": "At a hotel, A good night's sleep",
+          "intent": "Tell the desk, a little surprised, that a small house gecko is in your room: have, gecko, in, room. The small harmless one on the wall, not the big loud one.",
+          "sentence": "statement",
+          "replies": 2,
+          "notes": [
+            "The line means: There's a gecko in my room!",
+            "Said to: Temple, museum, cafe, massage, hotel or station staff. Address: Usually no word for \"you\". Older sibling when you need one.",
+            "They may reply: Don't worry, it eats mosquitoes.",
+            "They may reply: Shall I come and take a look?",
+            "From an earlier review: The tip is light and true: small geckos live in most houses in Thailand. Say how people call the small one."
+          ]
+        },
+        {
+          "kind": "phrase",
+          "id": "cant-sleep",
+          "situation": "At a hotel, A good night's sleep",
+          "intent": "Tell a friend in the morning, or the desk at night, that sleep does not come: sleep, not, asleep. What people really say.",
+          "sentence": "statement",
+          "replies": 2,
+          "notes": [
+            "The line means: I can't sleep.",
+            "Said to: Temple, museum, cafe, massage, hotel or station staff. Address: Usually no word for \"you\". Older sibling when you need one.",
+            "They may reply: What's the matter?",
+            "They may reply: Is it too hot?",
+            "From an earlier review: Keep the line, the Word Meanings and the replies. The tip, in exactly these words: In the morning, the same words say that you couldn't sleep. To give a reason, add rɔ́ɔn (hot) or sǐang dang (it's noisy)."
           ]
         },
         {
@@ -5687,6 +5805,7 @@
       "about": {
         "access": "pass",
         "story": "You and Nat see the temple and its small museum. Then you find a cafe, charge your phone, and end the afternoon with a massage.",
+        "canSay": "You can buy tickets, ask before you take a photo and book a massage, in Thai.",
         "cultureNotes": [],
         "scenes": [
           {
@@ -6030,6 +6149,7 @@
       "about": {
         "access": "pass",
         "story": "Back at the condo you rent for a month, a rider is at the wrong door and the air conditioner is warm. You drop off your washing and ask to stay another month.",
+        "canSay": "You can talk to a delivery rider, say what is broken and ask about the rent, in Thai.",
         "cultureNotes": [],
         "scenes": [
           {
@@ -6051,7 +6171,8 @@
               "no-hot-water",
               "water-leaking",
               "toilet-blocked",
-              "internet-down"
+              "internet-down",
+              "door-wont-close"
             ]
           },
           {
@@ -6225,6 +6346,21 @@
             "They may reply: The whole building is down.",
             "They may reply: Try turning it off and on.",
             "A word-for-word translation goes wrong here."
+          ]
+        },
+        {
+          "kind": "phrase",
+          "id": "door-wont-close",
+          "situation": "Home and deliveries, Something is broken",
+          "intent": "Tell the condo office or a technician what is broken: door, close, not (it does not work).",
+          "sentence": "statement",
+          "replies": 2,
+          "notes": [
+            "The line means: The door won't close.",
+            "Said to: The condo office, a technician or your landlord. Address: Older sibling, also in messages.",
+            "They may reply: Which door?",
+            "They may reply: I'll come and take a look.",
+            "From an earlier review: The tip shows how to say the same about a window."
           ]
         },
         {
@@ -6403,6 +6539,7 @@
       "about": {
         "access": "pass",
         "story": "Your phone needs a Thai SIM card, you change money, a parcel has to go home, and your hair is too long. You do it all in one morning, on the same street.",
+        "canSay": "You can buy a SIM card, change money, send a parcel and get a haircut, in Thai.",
         "cultureNotes": [],
         "scenes": [
           {
@@ -6686,6 +6823,7 @@
       "about": {
         "access": "pass",
         "story": "Nat texts: dinner tonight? You agree on a place and still arrive late. Nat's friends are there too. After two plates and one beer you are all planning a trip to the sea.",
+        "canSay": "You can invite friends, agree on a time and a place, and book a table, in Thai.",
         "cultureNotes": [],
         "scenes": [
           {
@@ -6694,11 +6832,11 @@
             "phrases": [
               "what-are-you-doing",
               "free-tonight",
-              "cant-go-today",
               "lets-go-eat",
               "where-shall-we-meet",
               "what-time",
-              "see-you-at-seven"
+              "see-you-at-seven",
+              "cant-go-today"
             ]
           },
           {
@@ -6762,22 +6900,6 @@
         },
         {
           "kind": "phrase",
-          "id": "cant-go-today",
-          "situation": "Plans with friends, Nat texts",
-          "intent": "Turn down an invitation without a long excuse.",
-          "sentence": "statement",
-          "replies": 2,
-          "notes": [
-            "The line means: I can't go today.",
-            "Said to: A Thai friend, such as Nat. Address: Their nickname.",
-            "They may reply: What a pity!",
-            "They may reply: That's OK, next time.",
-            "A word-for-word translation goes wrong here.",
-            "From an earlier review: The tip has no grammar. It gives prûng-níi dâai mái (is tomorrow OK?) to offer another day."
-          ]
-        },
-        {
-          "kind": "phrase",
           "id": "lets-go-eat",
           "situation": "Plans with friends, Nat texts",
           "intent": "Suggest going out for food together.",
@@ -6837,6 +6959,22 @@
             "A word-for-word translation goes wrong here.",
             "What a Learner swaps in: any time from the Word Set Telling the time",
             "From an earlier review: The tip, in exactly these words: Evening hours count from seven: nʉ̀ng tûm is seven, sɔ̌ɔng tûm is eight."
+          ]
+        },
+        {
+          "kind": "phrase",
+          "id": "cant-go-today",
+          "situation": "Plans with friends, Nat texts",
+          "intent": "Turn down an invitation without a long excuse.",
+          "sentence": "statement",
+          "replies": 2,
+          "notes": [
+            "The line means: I can't go today.",
+            "Said to: A Thai friend, such as Nat. Address: Their nickname.",
+            "They may reply: What a pity!",
+            "They may reply: That's OK, next time.",
+            "A word-for-word translation goes wrong here.",
+            "From an earlier review: The tip has no grammar. It gives prûng-níi dâai mái (is tomorrow OK?) to offer another day."
           ]
         },
         {
@@ -7099,6 +7237,7 @@
       "about": {
         "access": "pass",
         "story": "You and Nat go to the sea. You swim, sit on a mat in the shade and have lunch by the water. Then you take a small boat to an island.",
+        "canSay": "You can invite a friend to swim, order lunch by the sea and ask about a boat, in Thai.",
         "cultureNotes": [],
         "scenes": [
           {
@@ -7465,6 +7604,7 @@
       "about": {
         "access": "pass",
         "story": "Nat invites you home for dinner, and you bring Bee. You take off your shoes and give Nat some fruit. Nat has cooked too much food, and you leave late and very full.",
+        "canSay": "You can bring a gift, praise the food and thank your host, in Thai.",
         "cultureNotes": [],
         "scenes": [
           {
@@ -7823,6 +7963,7 @@
       "about": {
         "access": "pass",
         "story": "It is Lek's birthday, and Nat has a cake. You give Lek a small present and take a photo together. Then everybody talks about the next holiday, Songkran in April.",
+        "canSay": "You can give your good wishes, talk about birthdays and give a present, in Thai.",
         "cultureNotes": [],
         "scenes": [
           {
@@ -8023,6 +8164,7 @@
       "about": {
         "access": "pass",
         "story": "Too much sun, too much chili. A pharmacy is still open, and you say where it hurts. You also learn what to say after an accident, or when a friend has bad news.",
+        "canSay": "You can say where it hurts, ask for medicine and ask somebody to call the police, in Thai.",
         "cultureNotes": [],
         "scenes": [
           {
@@ -8289,6 +8431,7 @@
       "about": {
         "access": "pass",
         "story": "You are well again, and Lek calls out as you walk to your first class. The trainer lends you gloves, shows you a kick, holds the pads, and does not believe you are tired.",
+        "canSay": "You can ask about a class, ask for a lighter round and ask for a rest, in Thai.",
         "cultureNotes": [],
         "scenes": [
           {

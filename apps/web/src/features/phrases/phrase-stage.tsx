@@ -29,7 +29,9 @@ import { StageWords } from "../../stage/stage-words.tsx";
 import { ThaiWindow } from "../../stage/thai-window.tsx";
 import { saveSlot, StageSaveWithMessage } from "../saved/save-button.tsx";
 import type { PhraseSave } from "../saved/use-saved.tsx";
+import type { PhraseWords } from "../words/phrase-words.ts";
 import { AlsoSay, alsoSaySlot, type FullerLink } from "./also-say.tsx";
+import { WordsLine } from "./words-row.tsx";
 import type { PhraseVoices } from "./phrase-voices.tsx";
 import {
   LineCard,
@@ -63,6 +65,8 @@ export interface PhraseStageProps {
   save?: PhraseSave | undefined;
   /** The Fuller Version of the phrase, which a row under the title leads to. */
   fuller?: FullerLink | undefined;
+  /** The Word Set that the same row leads to, for a phrase without a Fuller Version. */
+  words?: PhraseWords | undefined;
 }
 
 export interface StagePlayback {
@@ -92,6 +96,7 @@ export function PhraseStage({
   motion,
   save,
   fuller,
+  words: helpful,
 }: PhraseStageProps) {
   const window = useStageWindow();
   const isSlower = useSlower(slower);
@@ -158,6 +163,14 @@ export function PhraseStage({
       {card.tip}
     </>
   );
+
+  const place = { memory, isLow };
+  const under =
+    fuller === undefined ? (
+      helpful && <WordsLine words={helpful} phrase={card.id} {...place} />
+    ) : (
+      <AlsoSay fuller={fuller} simple={card.id} {...place} />
+    );
 
   return (
     <StageFrame
@@ -273,10 +286,10 @@ export function PhraseStage({
         note={previewNote(large.line)}
         title={large.meaning}
         row={
-          fuller && {
+          under && {
             of: card.meaning,
             isShown: reply === undefined,
-            content: <AlsoSay fuller={fuller} simple={card.id} memory={memory} isLow={isLow} />,
+            content: under,
             isBeside: isLow,
           }
         }

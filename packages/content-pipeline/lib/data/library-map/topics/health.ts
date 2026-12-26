@@ -9,6 +9,8 @@ export const health: MapTopic = {
   bestKnown: "dont-feel-well",
   story:
     "Too much sun, too much chili. A pharmacy is still open, and you say where it hurts. You also learn what to say after an accident, or when a friend has bad news.",
+  canSay:
+    "You can say where it hurts, ask for medicine and ask somebody to call the police, in Thai.",
   cultureNotes: [],
   scenes: [
     {

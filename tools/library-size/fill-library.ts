@@ -67,7 +67,7 @@ console.log(
 );
 
 function packOf(topic: (typeof topics)[number]) {
-  const { id, title, access, story, scenes, bestKnown } = topic;
+  const { id, title, access, story, canSay, scenes, bestKnown } = topic;
   const phrases = scenes.flatMap((scene) => scene.phrases);
   const own = buildUps.filter(({ steps }) =>
     steps.some(
@@ -83,6 +83,7 @@ function packOf(topic: (typeof topics)[number]) {
       title,
       access,
       story,
+      canSay,
       cultureNotes: [],
       scenes: scenes.map((scene) => ({
         id: scene.id,
