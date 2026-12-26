@@ -5847,19 +5847,30 @@
     "topic": {
       "title": "A day by the sea",
       "access": "pass",
-      "story": "You and Nat take the first bus to the sea. You swim, rent a mat and sit on the sand. Then you take a small boat to an island.",
+      "story": "You and Nat take the first bus to the sea. You swim, sit on a mat in the shade and have lunch by the water. Then you take a small boat to an island.",
       "cultureNotes": [],
       "scenes": [
         {
           "id": "on-the-beach",
           "title": "On the beach",
+          "phrases": ["sea-is-beautiful", "can-you-swim", "lets-go-swimming", "water-is-cold"]
+        },
+        {
+          "id": "mat-in-the-shade",
+          "title": "A mat in the shade",
+          "phrases": ["sit-in-the-shade", "one-mat", "one-coconut", "some-ice", "shower-here"]
+        },
+        {
+          "id": "lunch-by-the-sea",
+          "title": "Lunch by the sea",
           "phrases": [
-            "sea-is-beautiful",
-            "can-you-swim",
-            "lets-go-swimming",
-            "water-is-cold",
-            "one-mat",
-            "shower-here"
+            "table-by-the-sea",
+            "one-grilled-fish",
+            "is-this-fresh",
+            "is-this-one-spicy",
+            "well-share-everything",
+            "another-plate-of-rice",
+            "have-a-fork"
           ]
         },
         {
@@ -5965,9 +5976,39 @@
         "replies": 2
       },
       {
+        "id": "sit-in-the-shade",
+        "status": "generated",
+        "meaning": "Can we sit in the shade?",
+        "tones": {
+          "male": "falling",
+          "female": "falling"
+        },
+        "replies": 2
+      },
+      {
         "id": "one-mat",
         "status": "generated",
         "meaning": "One mat, please.",
+        "tones": {
+          "male": "rising",
+          "female": "rising"
+        },
+        "replies": 2
+      },
+      {
+        "id": "one-coconut",
+        "status": "generated",
+        "meaning": "One coconut, please.",
+        "tones": {
+          "male": "rising",
+          "female": "rising"
+        },
+        "replies": 2
+      },
+      {
+        "id": "some-ice",
+        "status": "generated",
+        "meaning": "Can I have some ice, please?",
         "tones": {
           "male": "rising",
           "female": "rising"
@@ -5981,6 +6022,76 @@
         "tones": {
           "male": "mid",
           "female": "mid"
+        },
+        "replies": 2
+      },
+      {
+        "id": "table-by-the-sea",
+        "status": "generated",
+        "meaning": "Do you have a table by the sea?",
+        "tones": {
+          "male": "mid",
+          "female": "mid"
+        },
+        "replies": 2
+      },
+      {
+        "id": "one-grilled-fish",
+        "status": "generated",
+        "meaning": "One grilled fish, please.",
+        "tones": {
+          "male": "rising",
+          "female": "rising"
+        },
+        "replies": 2
+      },
+      {
+        "id": "is-this-fresh",
+        "status": "generated",
+        "meaning": "Is this fresh?",
+        "tones": {
+          "male": "mid",
+          "female": "mid"
+        },
+        "replies": 2
+      },
+      {
+        "id": "is-this-one-spicy",
+        "status": "generated",
+        "meaning": "Is this one spicy?",
+        "tones": {
+          "male": "mid",
+          "female": "mid"
+        },
+        "replies": 2
+      },
+      {
+        "id": "well-share-everything",
+        "status": "generated",
+        "meaning": "We'll share everything.",
+        "tones": {
+          "male": "low",
+          "female": "low"
+        },
+        "replies": 2
+      },
+      {
+        "id": "another-plate-of-rice",
+        "status": "generated",
+        "meaning": "Another plate of rice, please.",
+        "tones": {
+          "male": "rising",
+          "female": "rising"
+        },
+        "replies": 2
+      },
+      {
+        "id": "have-a-fork",
+        "status": "generated",
+        "meaning": "Can I have a fork, please?",
+        "tones": {
+          "male": "rising",
+          "female": "rising"
         },
         "replies": 2
       },
