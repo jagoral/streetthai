@@ -1,7 +1,6 @@
 import type { DishSentence } from "@streetthai/content";
 import { useLayoutEffect, useRef, useState } from "react";
 import { ToneSyllables } from "../../components/tone-syllables.tsx";
-import { cn } from "../../lib/utils.ts";
 import type { BallRide } from "../../ride/use-ball-ride.ts";
 import { StageWords } from "../../stage/stage-words.tsx";
 import { useWordMeanings } from "../phrases/word-meanings.ts";
@@ -11,8 +10,6 @@ export interface OrderWordsProps {
   readonly sentence: DishSentence;
   /** Whether the sentence is short and stands in one row, as a change after the order does. */
   readonly isOneRow?: boolean;
-  /** Px of the place of two rows that something else over one row takes, so that what stands below stays. */
-  readonly takenHeight?: number | undefined;
   /** The size of the words in frame px. A long dish takes a smaller one, so that its name stays in one row. */
   readonly largest: number;
   readonly ride: BallRide | undefined;
@@ -22,20 +19,13 @@ export interface OrderWordsProps {
  * An order in two rows: the dish, and under it how many with the polite word, which stay almost the same from dish
  * to dish. Under each word stands what it means, when the content says it. Where a row would be too small to read, as with very large text on a phone, the words wrap instead.
  */
-export function OrderWords({
-  isOneRow = false,
-  takenHeight,
-  sentence,
-  largest,
-  ride,
-}: OrderWordsProps) {
+export function OrderWords({ isOneRow = false, sentence, largest, ride }: OrderWordsProps) {
   const place = useRef<HTMLDivElement>(null);
   const [isNarrow, setIsNarrow] = useState(false);
   const { syllables, thai } = sentence;
   const meanings = useWordMeanings(sentence);
   const twoRows = largest * rowsHeight + (meanings === undefined ? 0 : meaningsHeight);
-  const height =
-    takenHeight === undefined ? twoRows * (isOneRow ? oneRowShare : 1) : twoRows - takenHeight;
+  const height = twoRows * (isOneRow ? oneRowShare : 1);
 
   useLayoutEffect(() => {
     const element = place.current;
@@ -50,7 +40,7 @@ export function OrderWords({
   return (
     <div
       ref={place}
-      className={cn("flex flex-col", takenHeight !== undefined && "justify-center")}
+      className="flex flex-col"
       style={{ minHeight: isNarrow ? undefined : `${height / 16}rem` }}
     >
       {isNarrow ? (

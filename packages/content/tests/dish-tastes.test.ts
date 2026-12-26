@@ -138,6 +138,7 @@ test("without the Pass a dish says these lines of a paid Topic and no others, an
   const open = new Set(said.flat().map(({ id }) => id));
   const paidAndOpen = lines.filter(({ id, packId }) => open.has(id) && paid.has(packId));
   expect(paidAndOpen.map(({ id }) => id).toSorted()).toEqual([
+    "fried-egg",
     "less-ice",
     "less-oil",
     "less-rice",
@@ -147,6 +148,7 @@ test("without the Pass a dish says these lines of a paid Topic and no others, an
     "no-pepper",
     "no-skin",
     "no-sugar",
+    "sauce-on-the-side",
   ]);
   expect([...loaded].filter((id) => paid.has(id))).toEqual([]);
 });

@@ -928,5 +928,165 @@
         }
       }
     }
+  },
+  {
+    "id": "fried-egg",
+    "packId": "street-food",
+    "status": "generated",
+    "meaning": "Add a fried egg, please.",
+    "lines": {
+      "male": {
+        "thai": "เพิ่มไข่ดาวครับ",
+        "particle": "kráp",
+        "syllables": [
+          {
+            "soundSpelling": "pə̂əm",
+            "tone": "falling",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "kài",
+            "tone": "low",
+            "joinsNext": true
+          },
+          {
+            "soundSpelling": "daao",
+            "tone": "mid",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "kráp",
+            "tone": "high",
+            "joinsNext": false
+          }
+        ],
+        "wordMeanings": ["add", "fried egg"],
+        "clip": {
+          "url": "https://audio.streetthai.app/preview/thin-slice/fried-egg-male-b4f50b4eed6f.mp3",
+          "source": "preview",
+          "timing": {
+            "starts": [0.12, 0.6, 0.98, 1.38],
+            "ends": [0.6, 0.98, 1.38, 1.7],
+            "length": 1.88
+          }
+        }
+      },
+      "female": {
+        "thai": "เพิ่มไข่ดาวค่ะ",
+        "particle": "kâ",
+        "syllables": [
+          {
+            "soundSpelling": "pə̂əm",
+            "tone": "falling",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "kài",
+            "tone": "low",
+            "joinsNext": true
+          },
+          {
+            "soundSpelling": "daao",
+            "tone": "mid",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "kâ",
+            "tone": "falling",
+            "joinsNext": false
+          }
+        ],
+        "wordMeanings": ["add", "fried egg"],
+        "clip": {
+          "url": "https://audio.streetthai.app/preview/thin-slice/fried-egg-female-1a8ef8bab2a0.mp3",
+          "source": "preview",
+          "timing": {
+            "starts": [0.12, 0.5, 0.86, 1.24],
+            "ends": [0.5, 0.84, 1.24, 1.5],
+            "length": 1.7
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "sauce-on-the-side",
+    "packId": "street-food",
+    "status": "generated",
+    "meaning": "Sauce on the side, please.",
+    "lines": {
+      "male": {
+        "thai": "แยกน้ำจิ้มครับ",
+        "particle": "kráp",
+        "syllables": [
+          {
+            "soundSpelling": "yɛ̂ɛk",
+            "tone": "falling",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "nám",
+            "tone": "high",
+            "joinsNext": true
+          },
+          {
+            "soundSpelling": "jîm",
+            "tone": "falling",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "kráp",
+            "tone": "high",
+            "joinsNext": false
+          }
+        ],
+        "wordMeanings": ["separate", "dipping sauce"],
+        "clip": {
+          "url": "https://audio.streetthai.app/preview/street-food/sauce-on-the-side-male-8bc2463a9ee8.mp3",
+          "source": "preview",
+          "timing": {
+            "starts": [0.18, 0.44, 0.68, 0.96],
+            "ends": [0.44, 0.68, 0.96, 1.18],
+            "length": 1.28
+          }
+        }
+      },
+      "female": {
+        "thai": "แยกน้ำจิ้มค่ะ",
+        "particle": "kâ",
+        "syllables": [
+          {
+            "soundSpelling": "yɛ̂ɛk",
+            "tone": "falling",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "nám",
+            "tone": "high",
+            "joinsNext": true
+          },
+          {
+            "soundSpelling": "jîm",
+            "tone": "falling",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "kâ",
+            "tone": "falling",
+            "joinsNext": false
+          }
+        ],
+        "wordMeanings": ["separate", "dipping sauce"],
+        "clip": {
+          "url": "https://audio.streetthai.app/preview/street-food/sauce-on-the-side-female-1b6e5c6c6b9e.mp3",
+          "source": "preview",
+          "timing": {
+            "starts": [0.14, 0.44, 0.68, 1.02],
+            "ends": [0.42, 0.68, 1, 1.22],
+            "length": 1.36
+          }
+        }
+      }
+    }
   }
 ]

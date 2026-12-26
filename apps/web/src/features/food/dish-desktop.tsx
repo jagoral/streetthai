@@ -281,7 +281,7 @@ function Order({
           ride={url === undefined ? undefined : ride}
         />
         {hasMore && (
-          <div className="flex flex-wrap items-center gap-x-5 gap-y-2 pt-1.5 tall:pt-3">
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-1 pt-1.5 tall:gap-y-2 tall:pt-3">
             <OrderChanges
               changes={changes}
               chosen={change?.id}

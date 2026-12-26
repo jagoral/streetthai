@@ -9,8 +9,14 @@ export interface SpokenLinesOptions {
   readonly playbackRate: number;
 }
 
+/** Several clips that play as one. */
+export interface SpokenLines extends ClipPlayback {
+  /** Which of the clips is on, from 0, while they play. */
+  readonly at: number | undefined;
+}
+
 /** Plays several clips one after the other as one, such as an order and what the Learner asks for after it. */
-export function useSpokenLines({ audio, urls, playbackRate }: SpokenLinesOptions): ClipPlayback {
+export function useSpokenLines({ audio, urls, playbackRate }: SpokenLinesOptions): SpokenLines {
   const [at, setAt] = useState<number | undefined>(undefined);
   const playback = useClipPlayback({
     audio,
@@ -40,6 +46,7 @@ export function useSpokenLines({ audio, urls, playbackRate }: SpokenLinesOptions
 
   return {
     ...playback,
+    at: isPlaying ? at : undefined,
     status: hasFailed ? "failed" : isPlaying ? "playing" : "idle",
     toggle,
     stop,

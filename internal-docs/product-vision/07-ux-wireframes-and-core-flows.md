@@ -217,24 +217,25 @@ A tap on a reply makes it the large line, on the same screen. The learner's own 
 - **Trust Badges:** `[Audited: Kru Name ✓]` appears **only** on studio cards, in the More sheet; custom AI cards are transparently labeled **`Beta Tone Card (auto-generated)`** with yellow `Check tone` chips + `"Ask a Thai friend to verify"` share + **`Practise in ChatGPT Voice`** prompt copy button; synthetic TTS displays an `auto-voice` badge + ID3/C2PA metadata.
 
 ### D. Dish Page and Show the Vendor
-The dish page in the app lets a learner hear one order and show it. It has the Phrase Card's layout: the dish name at the top, the order's tone strokes in the middle, and the actions at the bottom while the rest scrolls.
+The dish page in the app lets a learner hear one order and show it. On a phone the order comes first and the lesson second, because somebody at a stall has ten seconds. First the picture with the name beside it, what the dish is and is like, and the warning, which is always in sight without scrolling. Then the card "Your order": the polite word with who says which, the words in plain Sound Spelling, their English, and the Order Changes. One scroll below, "Learn to say it" has the same words large, as tone syllables with their strokes. The actions stay at the bottom while the rest scrolls.
 
 ```text
 ┌──────────────────────────────┐  ┌──────────────────────────────┐
 │  ‹                           │  │  ✕                           │
-│  Pad kra pao                 │  │  In Thai (for the vendor)    │
-│  AI voice                    │  │  the stored sentence,        │
-│                              │  │  as large as it fits         │
-│   (tone syllables, strokes)  │  │                              │
-│                              │  │  Your order (for you)        │
-│  Your polite word [kráp][kâ] │  │  Pad kra pao                 │
+│  Som tam            (plate)  │  │  In Thai (for the vendor)    │
+│  what it is, its taste       │  │  the stored sentence,        │
+│  ⚠ warning on allergies      │  │  as large as it fits         │
+│  Your order      [kráp][kâ]  │  │                              │
+│   the order, its English     │  │  Your order (for you)        │
+│   [+ Less spicy][+ No chili] │  │  Som tam                     │
+│  Learn to say it  [Slower]   │  │                              │
 │  ( Show the vendor )   ( ▶ ) │  │  ( ▶ Play it out loud )      │
 └──────────────────────────────┘  └──────────────────────────────┘
 ```
 
 - **Your polite word** switches the whole order: `kráp` and `kâ` each have their own stored sentence and **Audio Clip**. Nothing is spliced. The choice is saved for the whole app.
 - **Show the vendor** opens the stored Thai full screen, letter for letter. The type is 54px, or smaller when the widest word needs it, and never below 48px. Rows break only between Sound Spelling words ([`thaiWords`](../../packages/content/lib/thai-words.ts)), so every browser breaks them the same way. On a phone narrower than 360px, a word still too wide for its row at 48px breaks between its syllables. Only the words scroll, and `More below` stands above Play while some Thai is hidden.
-- **The page says what the usual plate is like, and how to have it changed.** Under the name stands the **Dish Taste**, such as "Usually very spicy · sour · light", and under the order up to two **Order Changes**, such as "+ Less spicy". A press shows "First" with the order and "Then" with the change, whose words and tone strokes take the place of the order. The vendor reads both and hears one after the other, and a second press takes the change back. A change stands there only with its sound, and it is free on this page ([ADR-0012](../../docs/adr/0012-entitlements-and-paddle-checkout.md#the-thailand-pass-unlocks-the-topics-labelled-pass-and-everything-else-stays-free)).
+- **The page says what the usual plate is like, and how to have it changed.** Under the name stands the **Dish Taste**, such as "Usually very spicy · sour · light", and under the order up to two **Order Changes**, such as "+ Less spicy". A press adds the change to the order: on a phone in the card "Your order", on a desktop as "First" and "Then". On a phone the lesson then has both lines, and Play says one after the other. On a desktop the words and tone strokes of the change take the place of those of the order. A dish whose picture shows something that is not always on the plate, such as the fried egg of Pad kra pao, has the change that asks for it. "Sauce on the side" means that the sauce comes separately and says nothing about what is in the food. Where the sauce usually comes in its own bowl anyway, the page says so with "usually". The vendor reads both and hears one after the other, and a second press takes the change back. A change stands there only with its sound, and it is free on this page ([ADR-0012](../../docs/adr/0012-entitlements-and-paddle-checkout.md#the-thailand-pass-unlocks-the-topics-labelled-pass-and-everything-else-stays-free)).
 - **On desktop the dish opens at `/food/<slug>` beside the list of dishes.** Down and Up open the next dish silently, Space plays, and Esc goes back to the menu with the focus on that dish. An order too long for one row breaks before how many plates, and Show the vendor always breaks there ([`orderParts`](../../apps/web/src/features/food/order-parts.ts)). The order also stands in Thai on a card, and that card opens Show the vendor too.
 - **One ink button per screen:** on a phone the dish page has Show the vendor as the ink button, with a quiet Play beside it. On desktop it is Play, the ball, and Show the vendor has the soft `secondary` fill. On the vendor screen it is `Play it out loud`, the only button there besides Close.
 - **One clip, two Play buttons:** a clip goes on when Show the vendor opens or closes. There, Play reads `Stop` while it sounds. When a clip fails, one line above the buttons says so on both screens, and the Thai stays.
