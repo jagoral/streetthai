@@ -47,7 +47,7 @@ if (!firstReply || !secondReply) throw new Error("the card needs two Reply Varia
 const playTheirs = page.getByRole("button", { name: "Play their line" });
 const title = page.getByRole("heading", { level: 1 });
 const rows = {
-  own: page.getByRole("button", { name: /^You say: / }),
+  own: page.getByRole("button", { name: /^Back to / }),
   first: page.getByRole("button", { name: /^They may say: / }),
   second: page.getByRole("button", { name: /^or: / }),
 };
@@ -86,6 +86,7 @@ test("a tap makes a line large and plays it, the rows stay in place, and your li
   await expect.element(rows.first).not.toHaveAttribute("aria-current");
   expect(getComputedStyle(rows.first.element()).opacity).toBe("1");
 
+  await expect.element(rows.own).toHaveAccessibleName(/^Back to .+[.!?] Plays it\.$/);
   await rows.own.click();
   await expect.element(title).toHaveTextContent(asTitle(card.meaning));
   await expect.element(title).toHaveFocus();

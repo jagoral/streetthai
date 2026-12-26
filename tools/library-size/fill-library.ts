@@ -15,6 +15,7 @@ import {
 import {
   buildUps,
   fullerVersionsOf,
+  goodToKnowOf,
   introWords,
   topics,
   wordSets,
@@ -92,6 +93,7 @@ function packOf(topic: (typeof topics)[number]) {
       })),
       bestKnown,
       ...fullerVersionsOf(topic),
+      ...goodToKnowOf(topic),
     },
     phrases: phrases.map(cardOf),
     prices: [],

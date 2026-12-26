@@ -236,7 +236,7 @@ export function AnswerQuestionScreen({
         <div className="flex flex-wrap items-baseline justify-between gap-x-3 pt-4">
           <p className="text-ui-md text-muted-foreground">{leadIn(question)}</p>
           <p className="min-h-5 text-ui-sm text-muted-foreground">
-            {line.clip?.source === "preview" && !isSilent && "Preview Audio"}
+            {line.clip?.source === "preview" && !isSilent && "AI voice"}
           </p>
         </div>
         <h1

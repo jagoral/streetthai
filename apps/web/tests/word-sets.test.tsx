@@ -230,7 +230,7 @@ describe("one set", () => {
     const main = page.getByRole("main").element();
     expect(main.querySelectorAll('[data-slot="text-word-row"]')).toHaveLength(11);
     expect(main.querySelector('[data-slot="tone-syllables"], li button')).toBeNull();
-    expect(main.textContent).not.toMatch(/Use “mango”|Preview Audio/);
+    expect(main.textContent).not.toMatch(/Use “mango”|AI voice/);
     expect(app.audio.loaded).toEqual([]);
     await pass.click();
     await expect.poll(app.address).toBe("/plans?set=fruits");

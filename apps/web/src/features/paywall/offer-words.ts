@@ -18,7 +18,7 @@ export function passLines({ pass, passReplies }: OfferCounts): readonly PassLine
   return [
     {
       icon: "phrases",
-      text: `${pass.phrases} more ${pass.phrases === 1 ? "phrase" : "phrases"}, in a male and a female voice. Both are machine voices for now.`,
+      text: `${pass.phrases} more ${pass.phrases === 1 ? "phrase" : "phrases"}, in a male and a female voice. Both are AI voices for now.`,
     },
     { icon: "replies", text: `${passReplies} replies you may hear back` },
     ...(practice.length === 0 ? [] : [{ icon: "words", text: practice.join(", and ") } as const]),

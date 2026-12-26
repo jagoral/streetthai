@@ -90,7 +90,7 @@ export function saidLine({ who, meaning }: Pick<StageLine, "who" | "meaning">): 
 
 /** Says that a line has Preview Audio. */
 export function previewNote({ clip }: SpokenLine): string | undefined {
-  return clip?.source === "preview" ? "Preview Audio" : undefined;
+  return clip?.source === "preview" ? "AI voice" : undefined;
 }
 
 export interface LineCardProps {

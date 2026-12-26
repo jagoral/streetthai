@@ -38,7 +38,12 @@ export const verdicts: readonly ExistingPhraseVerdict[] = [
     reason: "Simple first: the owner asked for the short line that works everywhere.",
   },
   { id: "delicious", verdict: "keep", reason: "The polite thanks to a cook." },
-  { id: "no-bag", verdict: "keep", reason: "Said at every convenience store." },
+  {
+    id: "no-bag",
+    verdict: "change",
+    before: "I don't need a bag.",
+    reason: "The owner asked for the words people say at the till.",
+  },
   { id: "use-meter", verdict: "keep", reason: "Said in every street taxi." },
   {
     id: "turn-left-here",

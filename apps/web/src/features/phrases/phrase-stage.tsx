@@ -1,7 +1,6 @@
 import { OpensSounds, soundsTitle, useSoundsOpener } from "../sounds/sounds-link.tsx";
 import { openerIn } from "../../lib/focus-return.ts";
 import { Chevron } from "../../components/chevron.tsx";
-import type { PhraseCard } from "@streetthai/content";
 import { useLayoutEffect, useRef, useState } from "react";
 import type { AudioPlayer } from "../../audio/audio-player.ts";
 import { useSlower, type SlowerStore } from "../../audio/slower-store.ts";
@@ -29,7 +28,10 @@ import { StageWords } from "../../stage/stage-words.tsx";
 import { ThaiWindow } from "../../stage/thai-window.tsx";
 import { saveSlot, StageSaveWithMessage } from "../saved/save-button.tsx";
 import type { PhraseSave } from "../saved/use-saved.tsx";
+import type { PhraseWords } from "../words/phrase-words.ts";
 import { AlsoSay, alsoSaySlot, type FullerLink } from "./also-say.tsx";
+import { GoodToKnowLine, type NotedPhrase } from "./good-to-know.tsx";
+import { WordsLine } from "./words-row.tsx";
 import type { PhraseVoices } from "./phrase-voices.tsx";
 import {
   LineCard,
@@ -44,7 +46,7 @@ import { meantWords, useWordMeanings } from "./word-meanings.ts";
 import { WordSwitch, useWordSwitch } from "./word-switch.tsx";
 
 export interface PhraseStageProps {
-  card: PhraseCard;
+  card: NotedPhrase;
   audio: AudioPlayer;
   slower: SlowerStore;
   voices: PhraseVoices;
@@ -63,6 +65,8 @@ export interface PhraseStageProps {
   save?: PhraseSave | undefined;
   /** The Fuller Version of the phrase, which a row under the title leads to. */
   fuller?: FullerLink | undefined;
+  /** The Word Set that the same row leads to, for a phrase without a Fuller Version. */
+  words?: PhraseWords | undefined;
 }
 
 export interface StagePlayback {
@@ -72,7 +76,7 @@ export interface StagePlayback {
 
 /**
  * An open phrase on a desktop: the learner's line large, and what they may say as two cards. A card, or
- * its number key, trades places with the large line and plays. Word by word explains the large line, and
+ * its number key, trades places with the large line and plays. Word meanings explains the large line, and
  * is not there while that line has no Word Meanings; Play, or the card without a clip to play, then
  * takes the focus it had. The row "You can also say" is there with the learner's line only, and loses the
  * focus in the same way. A reaction has no replies: its Cue stands in their place, and says when to
@@ -92,6 +96,7 @@ export function PhraseStage({
   motion,
   save,
   fuller,
+  words: helpful,
 }: PhraseStageProps) {
   const window = useStageWindow();
   const isSlower = useSlower(slower);
@@ -111,6 +116,7 @@ export function PhraseStage({
   useHeard(playback, reply === undefined ? onMeet : undefined);
   const stage = useRef<HTMLDivElement>(null);
   const foot = useRef<HTMLDivElement>(null);
+  const replies = useRef<HTMLDivElement>(null);
   const wordSwitch = useRef<HTMLButtonElement>(null);
   const trade = useTrade(stage);
   const words = useWordSwitch(memory, useGlide(stage, '[data-slot="stage-syllable"]'));
@@ -158,6 +164,21 @@ export function PhraseStage({
       {card.tip}
     </>
   );
+
+  const place = { memory, isLow };
+  const under = [
+    fuller && <AlsoSay fuller={fuller} simple={card.id} {...place} />,
+    helpful && <WordsLine words={helpful} phrase={card.id} {...place} />,
+    card.goodToKnow && (
+      <GoodToKnowLine
+        key={card.id}
+        note={card.goodToKnow}
+        over={replies}
+        above={foot}
+        isLow={isLow}
+      />
+    ),
+  ].find((row) => row !== undefined);
 
   return (
     <StageFrame
@@ -273,10 +294,10 @@ export function PhraseStage({
         note={previewNote(large.line)}
         title={large.meaning}
         row={
-          fuller && {
+          under && {
             of: card.meaning,
             isShown: reply === undefined,
-            content: <AlsoSay fuller={fuller} simple={card.id} memory={memory} isLow={isLow} />,
+            content: under,
             isBeside: isLow,
           }
         }
@@ -299,7 +320,10 @@ export function PhraseStage({
             <span className="min-w-0">{card.cue}</span>
           </p>
         )}
-        <div className="flex shrink-0 flex-col gap-2.5 snug:flex-row snug:gap-4 empty:hidden">
+        <div
+          ref={replies}
+          className="flex shrink-0 flex-col gap-2.5 snug:flex-row snug:gap-4 empty:hidden"
+        >
           {cards.map((line, index) => (
             <LineCard
               key={index}

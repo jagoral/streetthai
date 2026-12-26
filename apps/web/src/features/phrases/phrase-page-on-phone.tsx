@@ -11,6 +11,7 @@ import { doneIds } from "../topics/opened-phrases.ts";
 import { usePlaces } from "../topics/places.ts";
 import { phrasesOf } from "../topics/topic-words.ts";
 import { wordsOf } from "../words/set-words.ts";
+import { wordsOfPhrase } from "../words/phrase-words.ts";
 import { AlsoSayRow } from "./also-say-row.tsx";
 import { useReturnToRow } from "./also-say.tsx";
 import { PhraseCardScreen, type PhraseCardScreenProps } from "./phrase-card-screen.tsx";
@@ -18,6 +19,7 @@ import { usePhraseVoices } from "./phrase-voices.tsx";
 import { StepByStep } from "./step-by-step.tsx";
 import { SceneLine } from "./scene-line.tsx";
 import { sceneNews, scenePlaceOf } from "./scene-place.ts";
+import { WordsRow } from "./words-row.tsx";
 import { useAtReplies } from "./use-at-replies.ts";
 import { usePhraseCards } from "./use-phrase-cards.ts";
 
@@ -37,6 +39,7 @@ export function PhrasePageOnPhone({ onMeet }: Pick<PhraseCardScreenProps, "onMee
     stage,
     listScroll,
     places,
+    meaningsSetting,
   } = phrase.useRouteContext();
   const here = usePlaces(places);
   const { built = [] } = here;
@@ -100,6 +103,7 @@ export function PhrasePageOnPhone({ onMeet }: Pick<PhraseCardScreenProps, "onMee
       slower={slower}
       voices={voices}
       memory={stage}
+      meanings={meaningsSetting}
       {...useWalk(standsAlone)}
       onOpen={({ id }) =>
         void navigate({
@@ -113,7 +117,14 @@ export function PhrasePageOnPhone({ onMeet }: Pick<PhraseCardScreenProps, "onMee
       opensWithReply={opensWithReply}
       also={({ id }) => {
         const version = content.fullerVersion(id);
-        if (version === undefined) return null;
+        if (version === undefined) {
+          const words = isInTopic ? wordsOfPhrase(content, id) : undefined;
+          return (
+            words && (
+              <WordsRow words={words} phrase={id} memory={id === card.id ? stage : undefined} />
+            )
+          );
+        }
         const { meaning } = version;
         const gate = phraseGate(version, access);
         const fuller = { id: version.id, meaning, gate, search: listSearch(list, set) };

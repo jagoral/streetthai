@@ -131,7 +131,7 @@ export function StageWords({
       <p className="sr-only">{spokenTones(syllables)}</p>
       {meanings !== undefined && (
         <>
-          <ul aria-label="Word by word" className="sr-only">
+          <ul aria-label="Word meanings" className="sr-only">
             {spokenWords(syllables).map((word, index) => (
               <li key={index}>
                 {`${word.map(({ soundSpelling }) => soundSpelling).join("-")}: ${meanings[index] ?? ""}`}

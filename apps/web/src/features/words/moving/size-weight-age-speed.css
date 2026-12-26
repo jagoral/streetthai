@@ -1,0 +1,359 @@
+.big-size {
+  transform: translate(12px, -5px) scale(0.36);
+
+  [data-step="1"] & {
+    transform: translate(6px, -5px) scale(0.92);
+  }
+
+  [data-step="2"] & {
+    transform: translate(4px, 4px) scale(2);
+  }
+}
+
+.moving-look {
+  [data-step="1"] & {
+    transform: rotate(9deg);
+  }
+
+  [data-step="2"] & {
+    transform: rotate(-9deg);
+  }
+}
+
+.fast-lines {
+  display: none;
+  stroke: var(--picture-sh);
+}
+
+.fast-tongue {
+  opacity: 0;
+
+  [data-step="2"] & {
+    opacity: 1;
+  }
+}
+
+.big-trunk {
+  transform: translateY(70px);
+
+  [data-step="2"] & {
+    transform: none;
+  }
+}
+
+.big-ear {
+  transform-origin: 66px 76px;
+}
+
+.big-tail {
+  transform-origin: 134px 82px;
+}
+
+.big-head {
+  transform-origin: 74px 88px;
+
+  [data-step="2"] & {
+    transform: translate(3px, 29px);
+    transition: transform 520ms var(--ease-settle) 700ms;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-step="1"] .big-size {
+    animation: big-grow 760ms var(--ease-settle);
+  }
+
+  [data-step="2"] .big-size {
+    animation: big-outgrow 760ms var(--ease-settle);
+  }
+
+  [data-step="1"] .big-ear {
+    animation: big-ear 520ms var(--ease-settle) 160ms;
+  }
+
+  [data-step="1"] .big-tail {
+    animation: big-tail 700ms var(--ease-settle) 200ms;
+  }
+
+  [data-step="1"] .moving-look {
+    animation: moving-look 420ms var(--ease-spring) 950ms backwards;
+  }
+
+  [data-step="2"] .moving-look {
+    animation: moving-look-again 420ms var(--ease-spring) 1350ms backwards;
+  }
+
+  [data-step="1"] .big-size .moving-eye {
+    animation: moving-blink 200ms linear 1050ms;
+  }
+
+  [data-step="1"] .fast-run {
+    animation: fast-lap 620ms linear;
+  }
+
+  [data-step="2"] .fast-run {
+    animation: fast-laps 900ms linear;
+  }
+
+  [data-step="1"] .fast-shadow {
+    animation: fast-lap 620ms linear;
+  }
+
+  [data-step="2"] .fast-shadow {
+    animation: fast-shadow 1450ms linear;
+  }
+
+  [data-step="1"] .fast-leg {
+    animation: moving-stride 90ms linear 7 alternate;
+  }
+
+  [data-step="2"] .fast-leg {
+    animation: moving-stride 70ms linear 13 alternate;
+  }
+
+  [data-step="1"] .fast-leg-front,
+  [data-step="2"] .fast-leg-front {
+    animation-direction: alternate-reverse;
+  }
+
+  [data-step="1"] .fast-lean {
+    animation: fast-stop 900ms var(--ease-settle);
+  }
+
+  [data-step="2"] .fast-lean {
+    animation: fast-stop-late 1150ms var(--ease-settle);
+  }
+
+  [data-step="2"] .fast-tongue {
+    animation: fast-pant 160ms ease-in-out 950ms 4 alternate;
+  }
+
+  [data-step="2"] .big-trunk {
+    animation: big-trunk 520ms var(--ease-settle) 860ms backwards;
+  }
+
+  [data-step="2"] .moving-eye {
+    animation: moving-blink 200ms linear 1300ms;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fast-lines {
+    display: block;
+  }
+
+  .fast-lean {
+    transform: skewX(-10deg);
+  }
+
+  .fast-leg {
+    transform: rotate(26deg);
+  }
+
+  .fast-leg-front {
+    transform: rotate(-26deg);
+  }
+
+  .big-head {
+    transition: none !important;
+  }
+
+  .moving-picture:not([data-step="2"]) .big-size {
+    transform: translate(6px, -5px) scale(0.92);
+  }
+}
+
+/* It grows in three puffs, and after each one it sinks back a little. */
+@keyframes big-grow {
+  0% {
+    transform: translate(12px, -5px) scale(0.36);
+  }
+
+  24% {
+    transform: translate(10px, -5px) scale(0.56, 0.6);
+  }
+
+  34% {
+    transform: translate(10px, -5px) scale(0.55, 0.52);
+  }
+
+  56% {
+    transform: translate(8px, -5px) scale(0.74, 0.79);
+  }
+
+  66% {
+    transform: translate(8px, -5px) scale(0.74, 0.7);
+  }
+
+  88% {
+    transform: translate(5px, -5px) scale(0.94, 0.99);
+  }
+}
+
+@keyframes big-outgrow {
+  0% {
+    transform: translate(6px, -5px) scale(0.92);
+  }
+
+  26% {
+    transform: translate(6px, -4px) scale(1.22, 1.28);
+  }
+
+  38% {
+    transform: translate(6px, -4px) scale(1.22, 1.17);
+  }
+
+  78% {
+    transform: translate(4px, 4px) scale(2.04, 2.12);
+  }
+}
+
+@keyframes big-ear {
+  40% {
+    transform: rotate(-16deg) scaleX(1.12);
+  }
+}
+
+@keyframes big-tail {
+  30% {
+    transform: rotate(-24deg);
+  }
+
+  65% {
+    transform: rotate(14deg);
+  }
+}
+
+@keyframes moving-blink {
+  50% {
+    transform: scaleY(0.1);
+  }
+}
+
+@keyframes moving-stride {
+  from {
+    transform: rotate(-26deg);
+  }
+
+  to {
+    transform: rotate(26deg);
+  }
+}
+
+/* When it stands still it tilts its head and looks at the learner, which says that there is more. */
+@keyframes moving-look {
+  0% {
+    transform: none;
+  }
+}
+
+@keyframes moving-look-again {
+  0% {
+    transform: none;
+  }
+}
+
+@keyframes moving-blink-again {
+  50% {
+    transform: scaleY(0.1);
+  }
+}
+
+/* It leaves on the right and is back from the left at once. The jump between the two is out of sight. */
+@keyframes fast-lap {
+  0% {
+    transform: none;
+  }
+
+  45% {
+    transform: translateX(240px);
+  }
+
+  45.01% {
+    transform: translateX(-190px);
+  }
+}
+
+@keyframes fast-laps {
+  0% {
+    transform: none;
+  }
+
+  20% {
+    transform: translateX(240px);
+  }
+
+  20.01% {
+    transform: translateX(-190px);
+  }
+
+  58% {
+    transform: translateX(240px);
+  }
+
+  58.01% {
+    transform: translateX(-190px);
+  }
+}
+
+/* It loses the dog in the second round, and slides under it when the dog has long stopped. */
+@keyframes fast-shadow {
+  0% {
+    transform: none;
+  }
+
+  12.4% {
+    transform: translateX(240px);
+  }
+
+  12.41% {
+    transform: translateX(-190px);
+  }
+
+  48% {
+    transform: translateX(240px);
+  }
+
+  48.01%,
+  72% {
+    transform: translateX(-190px);
+  }
+
+  90% {
+    transform: translateX(16px) scaleX(1.12);
+  }
+}
+
+@keyframes fast-stop {
+  0%,
+  60% {
+    transform: skewX(-10deg);
+  }
+
+  78% {
+    transform: skewX(9deg);
+  }
+}
+
+@keyframes fast-stop-late {
+  0%,
+  78% {
+    transform: skewX(-12deg);
+  }
+
+  88% {
+    transform: skewX(10deg);
+  }
+}
+
+@keyframes fast-pant {
+  to {
+    transform: translateY(3px);
+  }
+}
+
+@keyframes big-trunk {
+  0% {
+    transform: translateY(70px);
+  }
+}

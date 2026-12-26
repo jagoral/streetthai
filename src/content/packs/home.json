@@ -29,7 +29,8 @@
           "no-hot-water",
           "water-leaking",
           "toilet-blocked",
-          "internet-down"
+          "internet-down",
+          "door-wont-close"
         ]
       },
       {
@@ -2851,6 +2852,282 @@
       ]
     },
     {
+      "id": "door-wont-close",
+      "status": "generated",
+      "meaning": "The door won't close.",
+      "tip": "For a window, swap bprà-dtuu (door) for nâa-dtàang (window): nâa-dtàang bpìt mâi dâai.",
+      "lines": {
+        "male": {
+          "thai": "ประตูปิดไม่ได้ครับ",
+          "particle": "kráp",
+          "syllables": [
+            {
+              "soundSpelling": "bprà",
+              "tone": "low",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "dtuu",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "bpìt",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "mâi",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "dâai",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kráp",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["door", "close", "not", "can"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/home/door-wont-close-male-97347eccbbfb.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.14, 0.4, 0.78, 1.02, 1.2, 1.54],
+              "ends": [0.4, 0.64, 1.02, 1.2, 1.54, 1.88],
+              "length": 2.25
+            }
+          }
+        },
+        "female": {
+          "thai": "ประตูปิดไม่ได้ค่ะ",
+          "particle": "kâ",
+          "syllables": [
+            {
+              "soundSpelling": "bprà",
+              "tone": "low",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "dtuu",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "bpìt",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "mâi",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "dâai",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kâ",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["door", "close", "not", "can"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/home/door-wont-close-female-338dd372087d.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.08, 0.34, 0.66, 0.9, 1.08, 1.52],
+              "ends": [0.34, 0.56, 0.9, 1.08, 1.52, 1.78],
+              "length": 2.01
+            }
+          }
+        }
+      },
+      "replyVariants": [
+        {
+          "meaning": "Which door?",
+          "lines": {
+            "male": {
+              "thai": "ประตูไหนครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "bprà",
+                  "tone": "low",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "dtuu",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "nǎi",
+                  "tone": "rising",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["door", "which"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/home/door-wont-close-reply-1-male-ab9664d8192e.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.22, 0.5, 0.82, 1.22],
+                  "ends": [0.5, 0.82, 1.2, 1.5],
+                  "length": 1.67
+                }
+              }
+            },
+            "female": {
+              "thai": "ประตูไหนคะ",
+              "particle": "ká",
+              "syllables": [
+                {
+                  "soundSpelling": "bprà",
+                  "tone": "low",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "dtuu",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "nǎi",
+                  "tone": "rising",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ká",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["door", "which"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/home/door-wont-close-reply-1-female-5a3a5d511e38.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.12, 0.38, 0.66, 1.04],
+                  "ends": [0.38, 0.62, 1.02, 1.26],
+                  "length": 1.49
+                }
+              }
+            }
+          }
+        },
+        {
+          "meaning": "I'll come and take a look.",
+          "lines": {
+            "male": {
+              "thai": "เดี๋ยวไปดูให้นะครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "dǐao",
+                  "tone": "rising",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "bpai",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "duu",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "hâi",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ná",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["in a moment", "go", "look", "for you", "okay?"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/home/door-wont-close-reply-2-male-cf62f1399ac8.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.28, 0.56, 0.78, 1.02, 1.28, 1.44],
+                  "ends": [0.56, 0.78, 1.02, 1.28, 1.44, 1.72],
+                  "length": 1.93
+                }
+              }
+            },
+            "female": {
+              "thai": "เดี๋ยวไปดูให้นะคะ",
+              "particle": "ká",
+              "syllables": [
+                {
+                  "soundSpelling": "dǐao",
+                  "tone": "rising",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "bpai",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "duu",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "hâi",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ná",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ká",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["in a moment", "go", "look", "for you", "okay?"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/home/door-wont-close-reply-2-female-424babdb2dc2.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.2, 0.52, 0.74, 1, 1.26, 1.44],
+                  "ends": [0.52, 0.72, 0.98, 1.26, 1.42, 1.74],
+                  "length": 1.99
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
       "id": "aircon-technician",
       "status": "generated",
       "meaning": "Please call a technician for me.",
@@ -2886,7 +3163,7 @@
               "joinsNext": false
             }
           ],
-          "wordMeanings": ["call", "technician", "for me", "a little"],
+          "wordMeanings": ["call", "technician", "for me", "please"],
           "clip": {
             "url": "https://audio.streetthai.app/preview/home/aircon-technician-male-13304e6aef8c.mp3",
             "source": "preview",
@@ -2927,7 +3204,7 @@
               "joinsNext": false
             }
           ],
-          "wordMeanings": ["call", "technician", "for me", "a little"],
+          "wordMeanings": ["call", "technician", "for me", "please"],
           "clip": {
             "url": "https://audio.streetthai.app/preview/home/aircon-technician-female-b0113d307f4c.mp3",
             "source": "preview",
@@ -5516,7 +5793,7 @@
               "joinsNext": false
             }
           ],
-          "wordMeanings": ["leave with you", "wash", "laundry", "a little"],
+          "wordMeanings": ["leave with you", "wash", "laundry", "please"],
           "clip": {
             "url": "https://audio.streetthai.app/preview/home/wash-these-male-012c39e8c41b.mp3",
             "source": "preview",
@@ -5557,7 +5834,7 @@
               "joinsNext": false
             }
           ],
-          "wordMeanings": ["leave with you", "wash", "laundry", "a little"],
+          "wordMeanings": ["leave with you", "wash", "laundry", "please"],
           "clip": {
             "url": "https://audio.streetthai.app/preview/home/wash-these-female-2754a5017388.mp3",
             "source": "preview",

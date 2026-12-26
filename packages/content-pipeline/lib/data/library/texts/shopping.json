@@ -2,7 +2,7 @@
   "bill-in-a-restaurant": {
     "meaning": "Could I have the bill, please?",
     "tip": "Use it in a restaurant where a waiter comes to your table. At a stall, chék bin is enough.",
-    "line": "ขอ=kɔ̌ɔ:r=ask_to เช็ก=chék:h=check บิล=bin:m=bill หน่อย=nɔ̀i:l=a_little *",
+    "line": "ขอ=kɔ̌ɔ:r=ask_to เช็ก=chék:h=check บิล=bin:m=bill หน่อย=nɔ̀i:l=please *",
     "replies": [
       {
         "meaning": "One moment, please.",
@@ -73,7 +73,7 @@
   "have-a-look": {
     "meaning": "Can I have a look?",
     "tip": "Point at the exact thing as you say it. Nɔ̀i means a little, but here it only softens the request.",
-    "line": "ขอ=kɔ̌ɔ:r=ask_to ดู=duu:m=look หน่อย=nɔ̀i:l=a_little *",
+    "line": "ขอ=kɔ̌ɔ:r=ask_to ดู=duu:m=look หน่อย=nɔ̀i:l=please *",
     "replies": [
       {
         "meaning": "This one?",
@@ -156,9 +156,9 @@
     ]
   },
   "no-bag": {
-    "meaning": "I don't need a bag.",
-    "tip": "Say this as your items are scanned, or shorten it to mâi ráp once the cashier asks.",
-    "line": "ไม่=mâi:f=not รับ=ráp:h=take ถุง=tǔng:r=bag *",
+    "meaning": "I don't want a bag.",
+    "tip": "Say it while your things are being scanned. Keep the polite word: mâi ao without it sounds blunt.",
+    "line": "ไม่=mâi:f=not เอา=ao:m=take ถุง=tǔng:r=bag *",
     "replies": [
       {
         "meaning": "Sure, okay.",
@@ -311,7 +311,7 @@
   "write-it-down": {
     "meaning": "Please write it down for me.",
     "tip": "Say it when you do not catch a price, a time or a number. Hand over your phone or some paper.",
-    "line": "เขียน=kǐan:r=write ให้=hâi:f=for_me หน่อย=nɔ̀i:l=a_little *",
+    "line": "เขียน=kǐan:r=write ให้=hâi:f=for_me หน่อย=nɔ̀i:l=please *",
     "replies": [
       {
         "meaning": "Of course.",

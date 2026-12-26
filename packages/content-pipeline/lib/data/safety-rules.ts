@@ -69,14 +69,14 @@ export const factChecks: readonly FactCheck[] = [
   },
   {
     id: "to-hospital",
-    textHash: "99e678196c3aca03a378f95b1ebb52f4ee6880d1124b0e403707c384320df967",
+    textHash: "7c1e248af2e32820c0f9463146c73bf36726db44b0397e7b1a8d4bb2127be7e9",
     facts: [
       {
         claim: "The tip gives the words for the nearest hospital and the sense of one word.",
         source: null,
       },
     ],
-    date: "2026-12-25",
+    date: "2026-12-26",
   },
   {
     id: "call-an-ambulance",

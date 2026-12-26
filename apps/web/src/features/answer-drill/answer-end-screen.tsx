@@ -84,7 +84,7 @@ export function AnswerEndScreen({ run, audio, exit, onRetry, onAgain, motion }: 
         {answers.length > 0 && (
           <div ref={list} className="flex flex-1 flex-col justify-center py-6">
             {answers.some((answer) => lineOf(answer).clip?.source === "preview") && (
-              <p className="pb-2 text-ui-sm text-muted-foreground">Preview Audio</p>
+              <p className="pb-2 text-ui-sm text-muted-foreground">AI voice</p>
             )}
             <MissedAnswers labelledBy={titleId} answers={answers} audio={audio} motion={motion} />
           </div>

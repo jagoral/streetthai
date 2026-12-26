@@ -16,6 +16,10 @@ export function PopoverTitle({ ...props }: PopoverPrimitive.Title.Props) {
   return <PopoverPrimitive.Title data-slot="popover-title" {...props} />;
 }
 
+export function PopoverClose({ ...props }: PopoverPrimitive.Close.Props) {
+  return <PopoverPrimitive.Close data-slot="popover-close" {...props} />;
+}
+
 export function PopoverContent({
   className,
   side = "top",

@@ -45,6 +45,42 @@ test("every run has another order inside each length, other wrong amounts, and o
   }
 });
 
+test("a run opens with a number that Numbers has taught, then come tens, then teens, then the rest", () => {
+  const groups = [[20], [40, 50, 60], [14, 15, 16], [21, 95]];
+  const opened = new Set<string>();
+  for (let seed = 1; seed <= 50; seed += 1) {
+    const run = priceQuestions(committedPrices, "male", randomFrom(seed));
+    const short = run.map(({ amount }) => amount).filter((amount) => amount < 100);
+    const places = short.map((amount) => groups.findIndex((group) => group.includes(amount)));
+    expect(places).not.toContain(-1);
+    expect(places).toEqual(places.toSorted((one, other) => one - other));
+    opened.add(short.filter((amount) => [40, 50, 60].includes(amount)).join());
+  }
+  expect(opened.size).toBeGreaterThan(3);
+});
+
+test("when a run leaves a price out, it is never the one that Numbers has taught", () => {
+  expect(committedPrices.length).toBeGreaterThan(drillLength);
+  for (let run = 1; run <= 100; run += 1) {
+    const random = randomFrom(run * 20_000_003);
+    expect(priceQuestions(committedPrices, "male", random)[0]?.amount).toBe(20);
+  }
+});
+
+test("the taught number never stands beside two amounts of the same words", () => {
+  for (let seed = 1; seed <= 200; seed += 1) {
+    const run = priceQuestions(committedPrices, "male", randomFrom(seed));
+    const options = run.find(({ amount }) => amount === 20)?.options ?? [];
+    for (const [teen, ten] of [
+      [14, 40],
+      [15, 50],
+      [16, 60],
+    ] as const) {
+      expect(options.includes(teen) && options.includes(ten)).toBe(false);
+    }
+  }
+});
+
 test("the same random numbers give the same run", () => {
   const [one, other] = [1, 2].map(() => priceQuestions(committedPrices, "male", randomFrom(5)));
   expect(one).toEqual(other);
@@ -121,7 +157,8 @@ test("a run stops at fifteen questions", () => {
 
   expect(questions).toHaveLength(drillLength);
   expect(drillLength).toBe(15);
-  expect(questions.at(-1)?.amount).toBe(15);
+  const asked = questions.map(({ amount }) => amount).toSorted((one, other) => one - other);
+  expect(asked).toEqual([...prices.slice(0, 14).map(({ amount }) => amount), 20]);
 });
 
 function price(amount: number, clipVoice?: Voice): PriceItem {

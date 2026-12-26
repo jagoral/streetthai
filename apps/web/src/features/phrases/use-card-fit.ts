@@ -1,6 +1,12 @@
 import type { Syllable } from "@streetthai/content";
 import { useLayoutEffect, useMemo, useState, type RefObject } from "react";
-import { fitCardLine, type CardFit, type CardRoom, type CardTitle } from "./card-fit.ts";
+import {
+  fitCardLine,
+  type CardFit,
+  type CardMeanings,
+  type CardRoom,
+  type CardTitle,
+} from "./card-fit.ts";
 
 export interface MeasuredCardFit extends CardFit {
   /** The height of the player that stays at the bottom, in px. */
@@ -17,6 +23,7 @@ export interface MeasuredCardFit extends CardFit {
 export function useCardFit(
   body: RefObject<HTMLElement | null>,
   syllables: readonly Syllable[],
+  meanings?: CardMeanings,
 ): MeasuredCardFit {
   const [room, setRoom] = useState(usualRoom);
 
@@ -37,8 +44,12 @@ export function useCardFit(
   });
 
   return useMemo(
-    () => ({ ...fitCardLine(syllables, room), playerHeight: room.player, isTall: room.isTall }),
-    [syllables, room],
+    () => ({
+      ...fitCardLine(syllables, room, meanings),
+      playerHeight: room.player,
+      isTall: room.isTall,
+    }),
+    [syllables, room, meanings],
   );
 }
 

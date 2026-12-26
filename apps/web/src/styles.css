@@ -12,6 +12,7 @@
 @import "@fontsource/noto-sans-thai-looped/thai-400.css";
 @import "./features/topics/pictures/colours.css";
 @import "./features/food/pictures/colours.css";
+@import "./features/food/table.css";
 
 @font-face {
   font-family: "Noto Sans";
@@ -1104,7 +1105,7 @@ html[data-hydrated="false"]:has([data-early][data-pressed]) body::after {
   }
 
   .toggle-base {
-    @apply inline-flex items-center justify-center whitespace-nowrap outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0;
+    @apply inline-flex items-center justify-center whitespace-nowrap outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0;
   }
 
   .key-hint {

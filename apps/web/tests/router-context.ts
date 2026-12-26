@@ -11,7 +11,10 @@ import { createSoundsMark } from "../src/features/sounds/sounds-mark.ts";
 import { createFirstSave } from "../src/features/saved/first-save.ts";
 import { createMissedStore } from "../src/features/answer-drill/missed-store.ts";
 import { createSavedStore } from "../src/features/saved/saved-store.ts";
+import { createMeaningsSetting } from "../src/features/phrases/meanings-setting.ts";
 import { createEnglishFirst } from "../src/features/words/english-first.ts";
+import { movingPictures } from "../src/features/words/moving/moving-pictures.ts";
+import { createSeenPictures } from "../src/features/words/moving/seen-pictures.ts";
 import { createFocusReturn } from "../src/lib/focus-return.ts";
 import { createListScroll } from "../src/lib/list-scroll.ts";
 import { createStageMemory } from "../src/stage/stage-memory.ts";
@@ -33,6 +36,7 @@ export function routerContext(content: ContentCatalog): RouterContext {
     clickSounds: new FakeClickSounds(),
     clickSoundsSetting: clickSoundsSetting(),
     englishFirst: createEnglishFirst(() => window.localStorage),
+    meaningsSetting: createMeaningsSetting(() => window.localStorage),
     slower: createSlowerStore(),
     clock,
     billingApi,
@@ -48,6 +52,8 @@ export function routerContext(content: ContentCatalog): RouterContext {
     stage: createStageMemory(),
     soundsMark: createSoundsMark(() => window.localStorage),
     conversationStore: createConversationStore(() => window.localStorage),
+    movingPictures,
+    seenPictures: createSeenPictures(() => window.localStorage),
   };
 }
 

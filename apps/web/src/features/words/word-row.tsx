@@ -1,5 +1,5 @@
 import type { Voice } from "@streetthai/content";
-import { memo, useId } from "react";
+import { memo, useId, type ComponentType } from "react";
 import type { AudioPlayer } from "../../audio/audio-player.ts";
 import { useClipPlayback } from "../../audio/use-clip-playback.ts";
 import { useVoiced } from "../../components/device-marks.tsx";
@@ -10,6 +10,8 @@ import type { RideMotion } from "../../ride/ride-motion.ts";
 import { useBallRide } from "../../ride/use-ball-ride.ts";
 import { ignoreHeldKey, keepFocus } from "../../stage/stage-keys.ts";
 import type { RowCard } from "../phrases/phrase-row.tsx";
+import { MovingPicture } from "./moving/moving-picture.tsx";
+import type { SeenPictures } from "./moving/seen-pictures.ts";
 import type { PlayAllPlace } from "./play-all.ts";
 import { rowLabel } from "./set-words.ts";
 import { swatches } from "./swatches.ts";
@@ -36,6 +38,10 @@ export interface WordRowProps {
   onBroken: PlayAllHere["onBroken"];
   /** Whether the English and the Thai stand side by side where the screen has room for it. */
   lanes: boolean;
+  /** The drawing that does what the word means, once the word has played. */
+  drawing?: ComponentType | undefined;
+  /** The words whose drawing the Learner knows. */
+  seenPictures?: SeenPictures | undefined;
   /** Whether the Thai came after the page. It fades in then, and the English stays. */
   isLate: boolean;
   /** The name of its set, on a list of words from several sets. */
@@ -61,6 +67,8 @@ export const WordRow = memo(function WordRow({
   onHeard,
   onBroken,
   lanes,
+  drawing,
+  seenPictures,
   isLate,
   from,
 }: WordRowProps) {
@@ -127,6 +135,20 @@ export const WordRow = memo(function WordRow({
             ring={isTurn}
           />
         </div>
+        {isPlayable &&
+          isLast &&
+          step === undefined &&
+          drawing !== undefined &&
+          seenPictures !== undefined && (
+            <MovingPicture
+              drawing={drawing}
+              wordId={id}
+              line={line}
+              playback={playback}
+              motion={motion}
+              seen={seenPictures}
+            />
+          )}
         {from === undefined ? (
           <YourTurn isOn={isTurn} />
         ) : (

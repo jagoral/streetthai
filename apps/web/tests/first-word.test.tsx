@@ -61,8 +61,8 @@ test.for(["phrase", "dish"] as const)(
 
     gate.resolve();
     await expect.element(page.getByText(/^kâ/).first()).toBeVisible();
+    await expect.poll(loadingLine).toBe("none");
     expect(seen.filter((text) => text.includes("kráp"))).toEqual([]);
-    expect(loadingLine()).toBe("none");
     await expect.poll(() => html.dataset["polite"]).toBeUndefined();
   },
 );
@@ -151,7 +151,13 @@ function PhraseOf({ connection }: PageProps) {
 function DishOf({ connection }: PageProps) {
   const { voice, choose } = useLearnerVoiceChoice(connection);
   return (
-    <DishScreen dish={packDish("pad-thai")} audio={audio} voice={voice} onVoiceChange={choose} />
+    <DishScreen
+      dish={packDish("pad-thai")}
+      audio={audio}
+      slower={slower}
+      voice={voice}
+      onVoiceChange={choose}
+    />
   );
 }
 

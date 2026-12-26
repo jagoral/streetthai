@@ -36,7 +36,7 @@
   "change-money": {
     "meaning": "I'd like to change money.",
     "tip": "Show the note you want to change as you say it.",
-    "line": "แลก=lɛ̂ɛk:f=exchange เงิน=ngən:m=money หน่อย=nɔ̀i:l=a_little *",
+    "line": "แลก=lɛ̂ɛk:f=exchange เงิน=ngən:m=money หน่อย=nɔ̀i:l=please *",
     "replies": [
       {
         "meaning": "Which currency?",
@@ -155,7 +155,7 @@
   "send-this": {
     "meaning": "I'd like to send this.",
     "tip": "Have the full address open on your phone, so that you can copy it.",
-    "line": "ส่ง=sòng:l=send อัน=an:m=thing นี้=níi:h=this หน่อย=nɔ̀i:l=a_little *",
+    "line": "ส่ง=sòng:l=send อัน=an:m=thing นี้=níi:h=this หน่อย=nɔ̀i:l=please *",
     "replies": [
       {
         "meaning": "Where to?",
@@ -172,7 +172,7 @@
   "set-it-up": {
     "meaning": "Please set it up for me.",
     "tip": "Unlock your phone first and point at the screen. To be more polite, start with chûai, help.",
-    "line": "ตั้งค่า=dtâng:f-kâa:f=set_up ให้=hâi:f=for_me หน่อย=nɔ̀i:l=a_little *",
+    "line": "ตั้งค่า=dtâng:f-kâa:f=set_up ให้=hâi:f=for_me หน่อย=nɔ̀i:l=please *",
     "replies": [
       {
         "meaning": "Sure, one moment.",

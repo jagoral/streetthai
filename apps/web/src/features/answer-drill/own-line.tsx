@@ -2,7 +2,7 @@ import type { PhraseLine } from "@streetthai/content";
 import type { AudioPlayer } from "../../audio/audio-player.ts";
 import { useClipPlayback } from "../../audio/use-clip-playback.ts";
 import { ClipError } from "../../components/play-button.tsx";
-import { toneText, wordsOfLine } from "../../components/tone-syllables.tsx";
+import { SpelledLine } from "../../components/spelled-line.tsx";
 import { cn } from "../../lib/utils.ts";
 import { PlayGlyph } from "../steps/step-player.tsx";
 
@@ -65,16 +65,7 @@ export function OwnLine({
             onStage ? "text-ui-lead-lg" : "text-ui-lead",
           )}
         >
-          {wordsOfLine(line.syllables).map((word, index) => (
-            <span key={index} className="min-w-0">
-              {word.map(({ soundSpelling, tone }, place) => (
-                <span key={place} className={toneText[tone]}>
-                  {place > 0 && <span className="text-muted-foreground">-</span>}
-                  {soundSpelling}
-                </span>
-              ))}
-            </span>
-          ))}
+          <SpelledLine syllables={line.syllables} />
         </span>
       </button>
       <p lang="th" className="sr-only">

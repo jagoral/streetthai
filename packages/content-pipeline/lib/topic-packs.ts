@@ -4,6 +4,7 @@ import {
   type PackWordSet,
   type StudioPack,
   type VendorLine,
+  type Voice,
   voices,
 } from "@streetthai/content";
 import { cardsOf, libraryItems, refusedCards, type LibraryItem } from "./library-item.ts";
@@ -27,7 +28,8 @@ export class LostCardError extends Error {
  * Topic with its clips and leaves held ones as Learners have them. A cut card goes, but one with a
  * replacement stays until Learners have the replacement, or until that is cut too. A card whose Thai the
  * native speaker refused goes at once. Replies get their checked Word Meanings, and prices the words of
- * their approved text. It writes no text and records nothing, so a new
+ * their approved text. A phrase whose approved text sounds the same gets its new Word Meanings, tip and
+ * English. It writes no text and records nothing, so a new
  * label, story or place needs no audio. A Topic without a published card has no pack.
  */
 export function refreshedPacks(library: Library): readonly StudioPack[] {
@@ -35,8 +37,11 @@ export function refreshedPacks(library: Library): readonly StudioPack[] {
   const cards = new Map(
     library.published
       .flatMap(cardsOf)
-      .map(([id, card]) => [id, withReplyMeanings(card, library.replyMeanings)] as const)
-      .map(([id, card]) => [id, withPriceWords(card, texts.get(id))] as const),
+      .map(
+        ([id, card]) =>
+          [id, withPriceWords(withNewWords(card, texts.get(id)), texts.get(id))] as const,
+      )
+      .map(([id, card]) => [id, withReplyMeanings(card, library.replyMeanings)] as const),
   );
   const items = library.manifest.topics.flatMap((topic) => topic.items);
   const inManifest = new Set(items.map(({ id }) => id));
@@ -81,16 +86,18 @@ export function packTopic(
   const [first] = scenes.flatMap(({ phrases }) => phrases);
   if (first === undefined) return undefined;
   const bestKnown = held.has(about.bestKnown) ? about.bestKnown : first;
-  const { fullerVersions = {}, ...rest } = about;
+  const { fullerVersions = {}, goodToKnow = {}, ...rest } = about;
   const pairs = Object.entries(fullerVersions).filter(
     ([fuller, simple]) => held.has(fuller) && known.has(simple),
   );
+  const notes = Object.entries(goodToKnow).filter(([id]) => held.has(id));
   return {
     title,
     ...rest,
     scenes,
     bestKnown,
     ...(pairs.length === 0 ? {} : { fullerVersions: Object.fromEntries(pairs) }),
+    ...(notes.length === 0 ? {} : { goodToKnow: Object.fromEntries(notes) }),
   };
 }
 
@@ -147,6 +154,49 @@ function withPriceWords(card: LibraryCard, item: LibraryItem | undefined): Libra
   });
   if (lines.length !== Object.keys(card.lines).length) return card;
   return { ...card, lines: Object.fromEntries(lines) };
+}
+
+/**
+ * A phrase with the English of its approved text, when its line and every reply sound the same syllable
+ * for syllable. Its clips then fit as they are.
+ */
+function withNewWords(card: LibraryCard, item: LibraryItem | undefined): LibraryCard {
+  const text = item?.card;
+  if (!("replyVariants" in card) || text === undefined || !("replyVariants" in text)) return card;
+  if (item?.state !== "approved" && item?.ai?.verdict !== "approve") return card;
+  const written = [text, ...text.replyVariants].map(({ lines }) => lines);
+  const spoken = [card, ...card.replyVariants].map(({ lines }) => lines);
+  const isSameSound =
+    written.length === spoken.length &&
+    written.every((lines, place) =>
+      voices.every((voice) => {
+        const line = spoken[place]?.[voice];
+        return line !== undefined && soundsSame(line, lines[voice]);
+      }),
+    );
+  if (!isSameSound) return card;
+  const { firstRow, status, lines } = card;
+  return {
+    ...text,
+    status,
+    ...(firstRow === undefined ? {} : { firstRow }),
+    lines: withClips(text.lines, lines),
+    replyVariants: text.replyVariants.map((reply, place) => ({
+      ...reply,
+      lines: withClips(reply.lines, card.replyVariants[place]?.lines ?? reply.lines),
+    })),
+  };
+}
+
+function withClips<Line extends VendorLine>(
+  written: Readonly<Record<Voice, Line>>,
+  spoken: Readonly<Record<Voice, VendorLine>>,
+): Record<Voice, Line> {
+  const withClip = (voice: Voice): Line => {
+    const { clip } = spoken[voice];
+    return clip === undefined ? written[voice] : { ...written[voice], clip };
+  };
+  return { male: withClip("male"), female: withClip("female") };
 }
 
 function soundsSame(line: VendorLine, other: VendorLine): boolean {

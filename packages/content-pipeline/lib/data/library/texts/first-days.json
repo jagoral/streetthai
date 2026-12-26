@@ -171,7 +171,7 @@
   "stop-here": {
     "meaning": "Please pull over right here.",
     "tip": "To call the driver politely, say pîi (older brother or sister) first. Nɔ̀i means a little, but here it only softens the request.",
-    "line": "จอด=jɔ̀ɔt:l=stop ตรงนี้=dtrong:m-níi:h=here หน่อย=nɔ̀i:l=a_little *",
+    "line": "จอด=jɔ̀ɔt:l=stop ตรงนี้=dtrong:m-níi:h=here หน่อย=nɔ̀i:l=please *",
     "replies": [
       {
         "meaning": "Sure, no problem.",
@@ -222,7 +222,7 @@
   "to-hospital": {
     "meaning": "Please take me to hospital.",
     "tip": "If they ask which hospital, say tîi glâi tîi-sùt, the nearest. Nɔ̀i means a little, but here it only softens the request.",
-    "line": "พา=paa:m=take ไป=bpai:m=go โรงพยาบาล=roong:m-pá:h-yaa:m-baan:m=hospital หน่อย=nɔ̀i:l=a_little *",
+    "line": "พา=paa:m=take ไป=bpai:m=go โรงพยาบาล=roong:m-pá:h-yaa:m-baan:m=hospital หน่อย=nɔ̀i:l=please *",
     "replies": [
       {
         "meaning": "Which hospital?",
