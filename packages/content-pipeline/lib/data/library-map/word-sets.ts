@@ -737,7 +737,7 @@ export const wordSets: readonly MapWordSet[] = [
   },
   {
     id: "more-everyday-verbs",
-    title: "Meet, call, send, find",
+    title: "Meet, send, play, stop",
     endsOnPhraseId: "where-shall-we-meet",
     words: [
       { id: "word-do-meet", meaning: "meet" },

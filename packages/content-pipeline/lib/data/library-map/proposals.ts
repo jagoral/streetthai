@@ -25,4 +25,16 @@ export const proposals: readonly Proposal[] = [
     reason:
       "The voice cannot say it. In all 12 takes, with both voices and two openings, the word came out long and sinking, and the check heard another word. The set Animals has nine words without it.",
   },
+  {
+    id: "word-do-call",
+    decision: "Cut",
+    reason:
+      'The voices cannot say it: both read the short word for "call" as the long word for "telephone". The set "Meet, send, play, stop" has eight words without it and "find".',
+  },
+  {
+    id: "word-do-find",
+    decision: "Cut",
+    reason:
+      "The man's voice cannot say it: the tone of the word rises, and in the recording it measures high. A learner would copy another word.",
+  },
 ];
