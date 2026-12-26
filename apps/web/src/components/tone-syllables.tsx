@@ -77,6 +77,8 @@ export interface MeaningsUnder {
 export interface FittedPhrase {
   readonly size: PhraseSize;
   readonly width: number | undefined;
+  /** The words that start a row, where the width alone would break the rows somewhere else. */
+  readonly starts?: readonly number[] | undefined;
 }
 
 /**
@@ -138,9 +140,10 @@ export function ToneSyllables({
         const row = meanings?.rows.find(({ to }) => wordIndex < to);
         return (
           <Fragment key={wordIndex}>
-            {row !== undefined && row.from === wordIndex && wordIndex > 0 && (
-              <span className="basis-full" />
-            )}
+            {wordIndex > 0 &&
+              (row?.from === wordIndex || fitted?.starts?.includes(wordIndex) === true) && (
+                <span className="basis-full" />
+              )}
             <span
               data-slot="tone-word"
               className={row && "relative"}

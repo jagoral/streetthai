@@ -26,6 +26,8 @@ export interface CardFit {
   /** The width that makes the rows even, or `undefined` for a line that takes the whole row. */
   readonly width: number | undefined;
   readonly rows: number;
+  /** The words that start a row, for a line whose rows follow its sentences. */
+  readonly starts?: readonly number[];
   readonly title: CardTitle;
   /** Whether everything stands on the screen. Without it the page scrolls. */
   readonly fits: boolean;
@@ -38,12 +40,14 @@ export interface CardFit {
  * does. Two rows come before three as long as the words stay at 30 px, and no word is broken while a size
  * fits it. When the last word would have a row to itself, the words get smaller too, down to 34 px, as long as
  * that brings it to the others and leaves the title as it is. With `meanings` a word takes at least the width
- * of what stands under it.
+ * of what stands under it. `sentences` are the words that open a new sentence: a row starts there when the
+ * words stay as large and in as many rows.
  */
 export function fitCardLine(
   syllables: readonly Syllable[],
   room: CardRoom,
   meanings?: CardMeanings,
+  sentences: readonly number[] = [],
 ): CardFit {
   const words = wordsOfLine(syllables);
   const at = (letters: number): LineAtSize => ({
@@ -53,12 +57,9 @@ export function fitCardLine(
     gap: phraseGaps.word * letters,
   });
   const rowsAt = (letters: number) => rowsOf(at(letters), room.width);
-  const meantAt = (letters: number): readonly MeantRow[] | undefined => {
-    if (meanings === undefined) return undefined;
-    const line = at(letters);
-    const width = evenWidth(line, rowsAt(letters), room.width) ?? room.width;
-    return meantRows(words, startsOf(line, width), phraseSizeAt(letters), meanings.height);
-  };
+  const meantFrom = (letters: number, starts: readonly number[]) =>
+    meanings && meantRows(words, starts, phraseSizeAt(letters), meanings.height);
+  const meantAt = (letters: number) => meantFrom(letters, evenStarts(at(letters), room.width));
   const mostRows = rowsAt(leastInTwoRows) <= 2 ? 2 : Number.POSITIVE_INFINITY;
   const inWidth = letterSizes.filter((letters) => Math.max(...at(letters).words) <= room.width);
   const fitted = (letters: number, title: CardTitle, fits: boolean): CardFit => {
@@ -73,8 +74,9 @@ export function fitCardLine(
     };
   };
   const heightAt = (letters: number): number =>
-    meantAt(letters)?.reduce((total, { height }) => total + height, 0) ??
-    rowsAt(letters) * phraseSizeAt(letters).rowHeight;
+    meanings === undefined
+      ? rowsAt(letters) * phraseSizeAt(letters).rowHeight
+      : heightOf(meantAt(letters));
   const largest = (sizes: readonly number[]): CardFit | undefined => {
     for (const title of ["large", "small"] as const) {
       const found = sizes.find((letters) => {
@@ -85,16 +87,28 @@ export function fitCardLine(
     }
     return undefined;
   };
+  const bySentence = (fit: CardFit): CardFit => {
+    const letters = fit.size.word;
+    const line = at(letters);
+    const starts = sentenceRows(line, evenStarts(line, room.width), sentences, room.width);
+    if (starts === undefined) return fit;
+    const meant = meantFrom(letters, starts);
+    const height = heightOf(meant);
+    const isHigher = height > heightOf(fit.meant) && height > room.heights[fit.title];
+    if (isHigher) return fit;
+    const width = Math.min(room.width, Math.ceil(Math.max(...rowWidths(line, starts))) + 1);
+    return { ...fit, starts, width, ...(meant !== undefined && { meant }) };
+  };
   const found = largest(inWidth);
-  if (found === undefined) return fitted(smallest, "small", false);
-  if (!leavesLastAlone(at(found.size.word), room.width)) return found;
+  if (found === undefined) return bySentence(fitted(smallest, "small", false));
+  if (!leavesLastAlone(at(found.size.word), room.width)) return bySentence(found);
   const together = largest(
     sizesTogether.filter((letters) => {
       const line = at(letters);
       return Math.max(...line.words) <= room.width && !leavesLastAlone(line, room.width);
     }),
   );
-  return together?.title === found.title ? together : found;
+  return bySentence(together?.title === found.title ? together : found);
 }
 
 /**
@@ -154,6 +168,59 @@ function startsOf({ words, gap }: LineAtSize, width: number): readonly number[] 
     used = isNew ? word : next;
   }
   return starts;
+}
+
+/** The first word of each row, when the rows are even. */
+function evenStarts(line: LineAtSize, full: number): readonly number[] {
+  return startsOf(line, evenWidth(line, rowsOf(line, full), full) ?? full);
+}
+
+/**
+ * The rows that start with the most sentences, and of those the most even ones, or `undefined` when `even`
+ * starts with as many. They are as many rows as before, and neither the last word nor a short first one gets
+ * a row to itself.
+ */
+function sentenceRows(
+  line: LineAtSize,
+  even: readonly number[],
+  sentences: readonly number[],
+  full: number,
+): readonly number[] | undefined {
+  const opened = (starts: readonly number[]) =>
+    starts.filter((start) => sentences.includes(start)).length;
+  const last = line.words.length - 1;
+  const [best] = waysToStart(even.length, line.words.length)
+    .filter((starts) => opened(starts) > opened(even) && starts.at(-1) !== last)
+    .map((starts) => ({ starts, opened: opened(starts), widths: rowWidths(line, starts) }))
+    .filter(({ starts, widths }) => Math.max(...widths) <= full && !isShortWordOver(starts, widths))
+    .map((way) => ({ ...way, uneven: way.widths.reduce((sum, width) => sum + width ** 2, 0) }))
+    .toSorted((one, other) => other.opened - one.opened || one.uneven - other.uneven);
+  return best?.starts;
+}
+
+/** Whether the first word stands alone over a row that is more than twice as wide. */
+function isShortWordOver(starts: readonly number[], [first = 0, next = 0]: readonly number[]) {
+  return starts[1] === 1 && first * 2 < next;
+}
+
+/** Every way to divide `words` words into `rows` rows, as the first word of each row. */
+function waysToStart(rows: number, words: number): readonly (readonly number[])[] {
+  if (rows === 1) return [[0]];
+  return waysToStart(rows - 1, words).flatMap((starts) => {
+    const next = (starts.at(-1) ?? 0) + 1;
+    return Array.from({ length: words - next }, (_, more) => [...starts, next + more]);
+  });
+}
+
+function rowWidths({ words, gap }: LineAtSize, starts: readonly number[]): readonly number[] {
+  return starts.map((from, row) => {
+    const inRow = words.slice(from, starts[row + 1]);
+    return inRow.reduce((total, word) => total + word, gap * (inRow.length - 1));
+  });
+}
+
+function heightOf(meant: readonly MeantRow[] = []): number {
+  return meant.reduce((total, { height }) => total + height, 0);
 }
 
 /** The rows with their meanings, each right under the lowest stroke of its own row. */

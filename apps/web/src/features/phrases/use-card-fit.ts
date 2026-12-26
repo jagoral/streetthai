@@ -1,4 +1,4 @@
-import type { Syllable } from "@streetthai/content";
+import { sentenceStarts, type PhraseLine, type VendorLine } from "@streetthai/content";
 import { useLayoutEffect, useMemo, useState, type RefObject } from "react";
 import {
   fitCardLine,
@@ -22,10 +22,11 @@ export interface MeasuredCardFit extends CardFit {
  */
 export function useCardFit(
   body: RefObject<HTMLElement | null>,
-  syllables: readonly Syllable[],
+  line: PhraseLine | VendorLine,
   meanings?: CardMeanings,
 ): MeasuredCardFit {
   const [room, setRoom] = useState(usualRoom);
+  const sentences = useMemo(() => sentenceStarts(line), [line]);
 
   useLayoutEffect(() => {
     const element = body.current;
@@ -45,11 +46,11 @@ export function useCardFit(
 
   return useMemo(
     () => ({
-      ...fitCardLine(syllables, room, meanings),
+      ...fitCardLine(line.syllables, room, meanings, sentences),
       playerHeight: room.player,
       isTall: room.isTall,
     }),
-    [syllables, room, meanings],
+    [line, room, meanings, sentences],
   );
 }
 
@@ -67,7 +68,7 @@ const usualRoom: MeasuredRoom = {
 };
 
 /** The space above and below the strokes, in px. */
-const around = { large: 42, small: 22 } as const satisfies Record<CardTitle, number>;
+const around = { large: 42, small: 18 } as const satisfies Record<CardTitle, number>;
 
 /** A page of steps has no strokes to fit, so it says only whether it is too tall. */
 function roomIn(body: HTMLElement, main: HTMLElement): Partial<MeasuredRoom> {

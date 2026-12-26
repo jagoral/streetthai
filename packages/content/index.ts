@@ -122,7 +122,7 @@ export {
   type SyllableMoment,
 } from "./lib/syllable-timing.ts";
 export { SyllableSplitError, thaiSyllables } from "./lib/thai-syllables.ts";
-export { thaiWords } from "./lib/thai-words.ts";
+export { sentenceStarts, thaiWords } from "./lib/thai-words.ts";
 export { numberWords } from "./lib/number-words.ts";
 export {
   soundIntroPack,
