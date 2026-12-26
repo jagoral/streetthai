@@ -12,14 +12,7 @@
       {
         "id": "sit-down-and-choose",
         "title": "Sit down and choose",
-        "phrases": [
-          "eat-here",
-          "menu-please",
-          "can-i-order",
-          "whats-good",
-          "want-to-try-this",
-          "have-this-one"
-        ]
+        "phrases": ["eat-here", "menu-please", "can-i-order", "whats-good", "want-to-try-this"]
       },
       {
         "id": "order-it-your-way",
@@ -1365,252 +1358,6 @@
                   "starts": [0.16, 0.62, 0.88, 1.1],
                   "ends": [0.62, 0.88, 1.1, 1.4],
                   "length": 1.62
-                }
-              }
-            }
-          }
-        }
-      ]
-    },
-    {
-      "id": "have-this-one",
-      "status": "generated",
-      "meaning": "I'll have this one.",
-      "tip": "If you want two plates of it, add sɔ̌ɔng jaan after níi.",
-      "lines": {
-        "male": {
-          "thai": "เอาอันนี้ครับ",
-          "particle": "kráp",
-          "syllables": [
-            {
-              "soundSpelling": "ao",
-              "tone": "mid",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "an",
-              "tone": "mid",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "níi",
-              "tone": "high",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "kráp",
-              "tone": "high",
-              "joinsNext": false
-            }
-          ],
-          "wordMeanings": ["take", "thing", "this"],
-          "clip": {
-            "url": "https://audio.streetthai.app/preview/street-food/have-this-one-male-df4a190fe25e.mp3",
-            "source": "preview",
-            "timing": {
-              "starts": [0.2, 0.46, 0.68, 1],
-              "ends": [0.46, 0.68, 1, 1.34],
-              "length": 1.59
-            }
-          }
-        },
-        "female": {
-          "thai": "เอาอันนี้ค่ะ",
-          "particle": "kâ",
-          "syllables": [
-            {
-              "soundSpelling": "ao",
-              "tone": "mid",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "an",
-              "tone": "mid",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "níi",
-              "tone": "high",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "kâ",
-              "tone": "falling",
-              "joinsNext": false
-            }
-          ],
-          "wordMeanings": ["take", "thing", "this"],
-          "clip": {
-            "url": "https://audio.streetthai.app/preview/street-food/have-this-one-female-28ccce5889d5.mp3",
-            "source": "preview",
-            "timing": {
-              "starts": [0.08, 0.36, 0.58, 0.94],
-              "ends": [0.36, 0.58, 0.94, 1.22],
-              "length": 1.49
-            }
-          }
-        }
-      },
-      "replyVariants": [
-        {
-          "meaning": "Just one plate?",
-          "lines": {
-            "male": {
-              "thai": "จานเดียวใช่ไหมครับ",
-              "particle": "kráp",
-              "syllables": [
-                {
-                  "soundSpelling": "jaan",
-                  "tone": "mid",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "diao",
-                  "tone": "mid",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "châi",
-                  "tone": "falling",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "mái",
-                  "tone": "high",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "kráp",
-                  "tone": "high",
-                  "joinsNext": false
-                }
-              ],
-              "wordMeanings": ["plate", "single", "right", "or not?"],
-              "clip": {
-                "url": "https://audio.streetthai.app/preview/street-food/have-this-one-reply-1-male-4c5ad353b5ad.mp3",
-                "source": "preview",
-                "timing": {
-                  "starts": [0.12, 0.44, 0.98, 1.22, 1.44],
-                  "ends": [0.44, 0.98, 1.22, 1.42, 1.8],
-                  "length": 1.99
-                }
-              }
-            },
-            "female": {
-              "thai": "จานเดียวใช่ไหมคะ",
-              "particle": "ká",
-              "syllables": [
-                {
-                  "soundSpelling": "jaan",
-                  "tone": "mid",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "diao",
-                  "tone": "mid",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "châi",
-                  "tone": "falling",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "mái",
-                  "tone": "high",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "ká",
-                  "tone": "high",
-                  "joinsNext": false
-                }
-              ],
-              "wordMeanings": ["plate", "single", "right", "or not?"],
-              "clip": {
-                "url": "https://audio.streetthai.app/preview/street-food/have-this-one-reply-1-female-4ea36d501c89.mp3",
-                "source": "preview",
-                "timing": {
-                  "starts": [0.12, 0.46, 0.92, 1.1, 1.3],
-                  "ends": [0.44, 0.92, 1.08, 1.3, 1.54],
-                  "length": 1.78
-                }
-              }
-            }
-          }
-        },
-        {
-          "meaning": "Spicy or not?",
-          "lines": {
-            "male": {
-              "thai": "เอาเผ็ดไหมครับ",
-              "particle": "kráp",
-              "syllables": [
-                {
-                  "soundSpelling": "ao",
-                  "tone": "mid",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "pèt",
-                  "tone": "low",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "mái",
-                  "tone": "high",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "kráp",
-                  "tone": "high",
-                  "joinsNext": false
-                }
-              ],
-              "wordMeanings": ["take", "spicy", "or not?"],
-              "clip": {
-                "url": "https://audio.streetthai.app/preview/street-food/have-this-one-reply-2-male-e20d8b74c3bc.mp3",
-                "source": "preview",
-                "timing": {
-                  "starts": [0.12, 0.3, 0.66, 0.86],
-                  "ends": [0.3, 0.66, 0.84, 1.12],
-                  "length": 1.31
-                }
-              }
-            },
-            "female": {
-              "thai": "เอาเผ็ดไหมคะ",
-              "particle": "ká",
-              "syllables": [
-                {
-                  "soundSpelling": "ao",
-                  "tone": "mid",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "pèt",
-                  "tone": "low",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "mái",
-                  "tone": "high",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "ká",
-                  "tone": "high",
-                  "joinsNext": false
-                }
-              ],
-              "wordMeanings": ["take", "spicy", "or not?"],
-              "clip": {
-                "url": "https://audio.streetthai.app/preview/street-food/have-this-one-reply-2-female-7286b07730a8.mp3",
-                "source": "preview",
-                "timing": {
-                  "starts": [0.1, 0.28, 0.64, 0.86],
-                  "ends": [0.28, 0.64, 0.86, 1.08],
-                  "length": 1.33
                 }
               }
             }
@@ -3108,6 +2855,103 @@
       },
       "replyVariants": [
         {
+          "meaning": "Sure, just a moment.",
+          "lines": {
+            "male": {
+              "thai": "ได้เลย รอแป๊บนะครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "dâai",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ləəi",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "rɔɔ",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "bpɛ́p",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ná",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["can", "go ahead", "wait", "a moment", "okay?"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/thin-slice/pay-together-reply-2-male-97c697d4c6b2.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.24, 0.5, 1.54, 1.72, 1.92, 2.04],
+                  "ends": [0.5, 0.88, 1.72, 1.92, 2.04, 2.26],
+                  "length": 2.4
+                }
+              }
+            },
+            "female": {
+              "thai": "ได้เลย รอแป๊บนะคะ",
+              "particle": "ká",
+              "syllables": [
+                {
+                  "soundSpelling": "dâai",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ləəi",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "rɔɔ",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "bpɛ́p",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ná",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ká",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["can", "go ahead", "wait", "a moment", "okay?"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/thin-slice/pay-together-reply-2-female-354dd1c6dc43.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.14, 0.44, 1.54, 1.72, 1.96, 2.12],
+                  "ends": [0.44, 0.92, 1.68, 1.96, 2.12, 2.36],
+                  "length": 2.56
+                }
+              }
+            }
+          }
+        },
+        {
           "meaning": "No chili at all, right?",
           "lines": {
             "male": {
@@ -3209,103 +3053,6 @@
                   "starts": [0.22, 0.48, 0.84, 1.12, 1.46, 1.62, 1.82],
                   "ends": [0.48, 0.84, 1.12, 1.46, 1.62, 1.82, 2.08],
                   "length": 2.35
-                }
-              }
-            }
-          }
-        },
-        {
-          "meaning": "Sure, just a moment.",
-          "lines": {
-            "male": {
-              "thai": "ได้เลย รอแป๊บนะครับ",
-              "particle": "kráp",
-              "syllables": [
-                {
-                  "soundSpelling": "dâai",
-                  "tone": "falling",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "ləəi",
-                  "tone": "mid",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "rɔɔ",
-                  "tone": "mid",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "bpɛ́p",
-                  "tone": "high",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "ná",
-                  "tone": "high",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "kráp",
-                  "tone": "high",
-                  "joinsNext": false
-                }
-              ],
-              "wordMeanings": ["can", "go ahead", "wait", "a moment", "okay?"],
-              "clip": {
-                "url": "https://audio.streetthai.app/preview/thin-slice/pay-together-reply-2-male-97c697d4c6b2.mp3",
-                "source": "preview",
-                "timing": {
-                  "starts": [0.24, 0.5, 1.54, 1.72, 1.92, 2.04],
-                  "ends": [0.5, 0.88, 1.72, 1.92, 2.04, 2.26],
-                  "length": 2.4
-                }
-              }
-            },
-            "female": {
-              "thai": "ได้เลย รอแป๊บนะคะ",
-              "particle": "ká",
-              "syllables": [
-                {
-                  "soundSpelling": "dâai",
-                  "tone": "falling",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "ləəi",
-                  "tone": "mid",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "rɔɔ",
-                  "tone": "mid",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "bpɛ́p",
-                  "tone": "high",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "ná",
-                  "tone": "high",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "ká",
-                  "tone": "high",
-                  "joinsNext": false
-                }
-              ],
-              "wordMeanings": ["can", "go ahead", "wait", "a moment", "okay?"],
-              "clip": {
-                "url": "https://audio.streetthai.app/preview/thin-slice/pay-together-reply-2-female-354dd1c6dc43.mp3",
-                "source": "preview",
-                "timing": {
-                  "starts": [0.14, 0.44, 1.54, 1.72, 1.96, 2.12],
-                  "ends": [0.44, 0.92, 1.68, 1.96, 2.12, 2.36],
-                  "length": 2.56
                 }
               }
             }
@@ -4694,6 +4441,93 @@
       },
       "replyVariants": [
         {
+          "meaning": "What did you order?",
+          "lines": {
+            "male": {
+              "thai": "สั่งอะไรไปครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "sàng",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "à",
+                  "tone": "low",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "rai",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "bpai",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["order", "what", "go"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/street-food/food-not-here-reply-2-male-99d1c11472f2.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.24, 0.54, 0.62, 0.82, 1.06],
+                  "ends": [0.54, 0.62, 0.82, 1.06, 1.36],
+                  "length": 1.57
+                }
+              }
+            },
+            "female": {
+              "thai": "สั่งอะไรไปคะ",
+              "particle": "ká",
+              "syllables": [
+                {
+                  "soundSpelling": "sàng",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "à",
+                  "tone": "low",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "rai",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "bpai",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ká",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["order", "what", "go"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/street-food/food-not-here-reply-2-female-3fc50b59cad1.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.28, 0.58, 0.68, 0.9, 1.2],
+                  "ends": [0.58, 0.68, 0.9, 1.18, 1.44],
+                  "length": 1.67
+                }
+              }
+            }
+          }
+        },
+        {
           "meaning": "We're very sorry, just a moment.",
           "lines": {
             "male": {
@@ -4815,93 +4649,6 @@
                   "starts": [0.1, 0.3, 0.46, 0.88, 1.92, 2.1, 2.28, 2.52, 2.66],
                   "ends": [0.3, 0.46, 0.88, 1.36, 2.1, 2.26, 2.52, 2.66, 2.9],
                   "length": 3.13
-                }
-              }
-            }
-          }
-        },
-        {
-          "meaning": "What did you order?",
-          "lines": {
-            "male": {
-              "thai": "สั่งอะไรไปครับ",
-              "particle": "kráp",
-              "syllables": [
-                {
-                  "soundSpelling": "sàng",
-                  "tone": "low",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "à",
-                  "tone": "low",
-                  "joinsNext": true
-                },
-                {
-                  "soundSpelling": "rai",
-                  "tone": "mid",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "bpai",
-                  "tone": "mid",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "kráp",
-                  "tone": "high",
-                  "joinsNext": false
-                }
-              ],
-              "wordMeanings": ["order", "what", "go"],
-              "clip": {
-                "url": "https://audio.streetthai.app/preview/street-food/food-not-here-reply-2-male-99d1c11472f2.mp3",
-                "source": "preview",
-                "timing": {
-                  "starts": [0.24, 0.54, 0.62, 0.82, 1.06],
-                  "ends": [0.54, 0.62, 0.82, 1.06, 1.36],
-                  "length": 1.57
-                }
-              }
-            },
-            "female": {
-              "thai": "สั่งอะไรไปคะ",
-              "particle": "ká",
-              "syllables": [
-                {
-                  "soundSpelling": "sàng",
-                  "tone": "low",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "à",
-                  "tone": "low",
-                  "joinsNext": true
-                },
-                {
-                  "soundSpelling": "rai",
-                  "tone": "mid",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "bpai",
-                  "tone": "mid",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "ká",
-                  "tone": "high",
-                  "joinsNext": false
-                }
-              ],
-              "wordMeanings": ["order", "what", "go"],
-              "clip": {
-                "url": "https://audio.streetthai.app/preview/street-food/food-not-here-reply-2-female-3fc50b59cad1.mp3",
-                "source": "preview",
-                "timing": {
-                  "starts": [0.28, 0.58, 0.68, 0.9, 1.2],
-                  "ends": [0.58, 0.68, 0.9, 1.18, 1.44],
-                  "length": 1.67
                 }
               }
             }

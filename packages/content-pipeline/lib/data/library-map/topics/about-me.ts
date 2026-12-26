@@ -6,7 +6,7 @@ export const aboutMe: MapTopic = {
   access: "pass",
   time: "12 noon",
   promise: "Talk about your stay, your family and your Thai.",
-  bestKnown: "speak-a-little-thai",
+  bestKnown: "im-thirty",
   story:
     "Two of Nat's friends join you. They want to know how long you are staying, how old you are and who you came with. Then they praise your Thai.",
   cultureNotes: [],
@@ -107,18 +107,6 @@ export const aboutMe: MapTopic = {
           swapIn: "husband, wife, friend or family",
         },
         {
-          id: "what-to-call-you",
-          meaning: "What should I call you?",
-          intent:
-            "Ask a new friend, who may be older, which name to use. Polite and short; the friend answers with a nickname and often with older sibling in front.",
-          hint: "No word for you, unless the line needs it. The tip, in exactly these words: Dii, good, at the end asks what would be best. If they put pîi, older brother or sister, first, keep it.",
-          sentence: "question",
-          to: "new-friend",
-          verbs: [],
-          warnings: [],
-          replies: ["Just call me Bee.", "Pîi Bee is fine."],
-        },
-        {
           id: "not-married-yet",
           meaning: "I'm not married yet.",
           intent: 'The light, normal answer to "Are you married?", with "yet".',
@@ -149,14 +137,16 @@ export const aboutMe: MapTopic = {
       title: "Your Thai",
       phrases: [
         {
-          id: "speak-a-little-thai",
-          meaning: "I can speak a little Thai.",
-          intent: "Say modestly that you can speak a little Thai.",
-          sentence: "statement",
+          id: "what-to-call-you",
+          meaning: "What should I call you?",
+          intent:
+            "Ask a new friend, who may be older, which name to use. Polite and short; the friend answers with a nickname and often with older sibling in front.",
+          hint: "No word for you, unless the line needs it. The tip, in exactly these words: Dii, good, at the end asks what would be best. If they put pîi, older brother or sister, first, keep it.",
+          sentence: "question",
           to: "new-friend",
-          verbs: ["speak", "can"],
-          warnings: ["word-for-word"],
-          replies: ["You speak really well!", "Where did you learn?"],
+          verbs: [],
+          warnings: [],
+          replies: ["Just call me Bee.", "Pîi Bee is fine."],
         },
         {
           id: "not-that-good-yet",

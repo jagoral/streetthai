@@ -21,15 +21,15 @@ import { useStageKeys } from "../../stage/stage-keys.ts";
 import { useStageWindow } from "../../stage/stage-window.ts";
 import { markedType, WordRow } from "../../stage/stage-words.tsx";
 import { StageClipError } from "../phrases/phrase-stage.tsx";
-import { doublePress, stagePill, stageQuiet } from "../answer-drill/answer-end-stage.tsx";
+import { stagePill, stageQuiet } from "../answer-drill/answer-end-stage.tsx";
 import { keepOnDoubleTap, unlessDoubleTap } from "../answer-drill/missed-answers.tsx";
-import { afterTime } from "./after-time.ts";
 import { ExitLink } from "./exit-link.tsx";
 import type { PricesExit } from "./prices-search.ts";
 import { numberSum, type NumberSum } from "./number-sum.ts";
 import { PriceSum } from "./price-sum.tsx";
 import { Baht } from "./baht.tsx";
 import { formatBaht } from "./price-format.ts";
+import { useLateEnter } from "./use-late-enter.ts";
 import { useOneOfMany } from "./use-one-of-many.ts";
 import { missedPrices, vendorLine, type MissedPrice, type PriceRun } from "./price-run.ts";
 import { byWindow, drillWidth, rem } from "./price-sizes.ts";
@@ -65,7 +65,6 @@ export function PriceResultsStage({
   motion = browserMotion,
 }: PriceResultsStageProps) {
   const window = useStageWindow();
-  const [takesEnter, setTakesEnter] = useState(false);
   const missedId = useId();
   const title = useRef<HTMLHeadingElement>(null);
   const list = useRef<HTMLUListElement>(null);
@@ -84,9 +83,8 @@ export function PriceResultsStage({
   const shared = Math.min(...words.filter((word) => word >= 20 * window.scale));
 
   useEffect(() => title.current?.focus({ preventScroll: true }), []);
-  useEffect(() => afterTime(motion, doublePress, () => setTakesEnter(true)), [motion]);
   const enter = isPerfect ? onClose : onRetry;
-  useStageKeys({ Escape: onClose, Enter: takesEnter ? enter : undefined });
+  useStageKeys({ Escape: onClose, Enter: enter }, useLateEnter(motion));
 
   function scrollList(event: KeyboardEvent) {
     const { current } = list;

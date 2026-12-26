@@ -266,23 +266,6 @@
       }
     ]
   },
-  "speak-a-little-thai": {
-    "meaning": "I can speak a little Thai.",
-    "tip": "If the answer comes too fast, say pûut cháa cháa nɔ̀i to ask them to slow down.",
-    "line": "พูด=pûut:f=speak ไทย=tai:m=Thai ได้=dâai:f=can นิดหน่อย=nít:h-nɔ̀i:l=a_little *",
-    "replies": [
-      {
-        "meaning": "You speak really well!",
-        "question": false,
-        "line": "พูด=pûut:f เก่ง=gèng:l มาก=mâak:f เลย=ləəi:m *"
-      },
-      {
-        "meaning": "Where did you learn?",
-        "question": true,
-        "line": "ไป=bpai:m เรียน=rian:m ที่ไหน=tîi:f-nǎi:r มา=maa:m *"
-      }
-    ]
-  },
   "staying-another-month": {
     "meaning": "I'm staying another month.",
     "tip": "For two months, say ìik sɔ̌ɔng dʉan, without nʉng. Here ìik means more time from now.",

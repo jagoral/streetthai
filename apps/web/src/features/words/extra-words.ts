@@ -7,6 +7,17 @@ export const extraWords: Readonly<Record<string, readonly string[]>> = {
   hello: ["good morning", "good afternoon", "good evening", "greeting"],
   "hows-it-going": ["how are you"],
   "where-off-to": ["where are you going"],
+  "bottle-of-water": [
+    "cold drink",
+    "cold water",
+    "ice water",
+    "iced water",
+    "drink",
+    "something to drink",
+    "thirsty",
+  ],
+  "so-hot-today": ["too hot"],
+  "too-spicy": ["too hot", "food too hot"],
   sorry: ["excuse me", "apologize", "apologise"],
   "thank-you-so-much": ["thank you very much"],
   "iced-coffee": ["ice coffee"],
@@ -17,8 +28,8 @@ export const extraWords: Readonly<Record<string, readonly string[]>> = {
   "work-online": ["job", "remote work", "digital nomad"],
   "what-do-you-do": ["job", "profession"],
   "less-sweet": ["less sugar"],
-  "not-spicy": ["no spice"],
-  "less-spicy": ["not too spicy"],
+  "not-spicy": ["not too hot", "too hot", "food too hot", "no spice"],
+  "less-spicy": ["not too hot", "too hot", "food too hot", "not too spicy"],
   "bit-expensive": ["too expensive"],
   "stomach-hurts": ["stomachache", "stomach ache"],
   "check-bill": ["pay"],
@@ -60,6 +71,11 @@ export const extraWords: Readonly<Record<string, readonly string[]>> = {
   "aircon-technician": ["repair", "broken", "air con"],
   "aircon-not-cold": ["broken", "air con"],
   "doesnt-work": ["broken"],
+};
+
+/** The same for the Word Sets. */
+export const extraSetWords: Readonly<Record<string, readonly string[]>> = {
+  drinks: ["cold drink", "something to drink", "beverage", "thirsty"],
 };
 
 /**
@@ -258,4 +274,5 @@ export const extraDishWords: Readonly<Record<string, readonly string[]>> = {
     "cha thai",
     "cha nom yen",
   ],
+  "mango-smoothie": ["mango shake", "mamuang pan", "ma muang pan", "mamuang bpan", "ma muang bpan"],
 };

@@ -1,25 +1,4 @@
 {
-  "bottle-of-water": {
-    "meaning": "One bottle of plain water, please.",
-    "tip": "After the word for bottle, one is nʉng, said lightly; other numbers go before it, so two bottles is sɔ̌ɔng kùat.",
-    "line": "ขอ=kɔ̌ɔ:r=may_I_have น้ำเปล่า=nám:h-bplào:l=plain_water ขวด=kùat:l=bottle นึง=nʉng:m=one *",
-    "replies": [
-      {
-        "meaning": "Would you like ice with that?",
-        "question": true,
-        "line": "เอา=ao:m น้ำแข็ง=nám:h-kɛ̌ng:r ด้วย=dûai:f ไหม=mái:h *"
-      },
-      {
-        "meaning": "I'll bring it right over.",
-        "question": false,
-        "line": "เดี๋ยว=dǐao:r เอา=ao:m มา=maa:m ให้=hâi:f *"
-      }
-    ]
-  },
-  "build-be-at": {
-    "meaning": "is at",
-    "line": "อยู่=yùu:l=is_at"
-  },
   "build-can": {
     "meaning": "can",
     "line": "ได้=dâai:f=can"
@@ -36,10 +15,6 @@
     "meaning": "put in",
     "line": "ใส่=sài:l=put_in"
   },
-  "build-where-is-it": {
-    "meaning": "Where is it?",
-    "line": "อยู่=yùu:l=is_at ไหน=nǎi:r=where"
-  },
   "call-an-ambulance": {
     "meaning": "Please call an ambulance!",
     "tip": "The ambulance number is 1669, so show it on your phone as you say this.",
@@ -54,23 +29,6 @@
         "meaning": "Don't move.",
         "question": false,
         "line": "อย่า=yàa:l ขยับ=kà:l-yàp:l นะ=ná:h *"
-      }
-    ]
-  },
-  "check-bill": {
-    "meaning": "The bill, please.",
-    "tip": "Catch their eye or raise a hand first. At street stalls, customers also say gèp dtang, collect the money.",
-    "line": "เช็ก=chék:h=check บิล=bin:m=bill *",
-    "replies": [
-      {
-        "meaning": "Just a moment, please.",
-        "question": false,
-        "line": "รอ=rɔɔ:m สักครู่=sàk:l-krûu:f นะ=ná:h *"
-      },
-      {
-        "meaning": "What did you have?",
-        "question": true,
-        "line": "ทาน=taan:m อะไร=à:l-rai:m บ้าง=bâang:f *"
       }
     ]
   },
@@ -91,57 +49,6 @@
       }
     ]
   },
-  "dont-understand": {
-    "meaning": "I don't understand.",
-    "tip": "Hold out your phone as you say it, so that they can type it or show you.",
-    "line": "ไม่=mâi:f=not เข้าใจ=kâo:f-jai:m=understand *",
-    "replies": [
-      {
-        "meaning": "I'll say it slowly.",
-        "question": false,
-        "line": "เดี๋ยว=dǐao:r พูด=pûut:f ช้า=cháa:h ๆ=cháa:h _ นะ=ná:h *"
-      },
-      {
-        "meaning": "Which part don't you understand?",
-        "question": true,
-        "line": "ไม่=mâi:f เข้าใจ=kâo:f-jai:m ตรงไหน=dtrong:m-nǎi:r *"
-      }
-    ]
-  },
-  "help-me": {
-    "meaning": "Please help me!",
-    "tip": "Only for real danger: shout it again and again, and drop the polite ending if you have no time for it.",
-    "line": "ช่วย=chûai:f=help ด้วย=dûai:f=please *",
-    "replies": [
-      {
-        "meaning": "What happened?",
-        "question": true,
-        "line": "เกิด=gə̀ət:l อะไร=à:l-rai:m ขึ้น=kʉ̂n:f *"
-      },
-      {
-        "meaning": "I'm coming!",
-        "question": false,
-        "line": "กำลัง=gam:m-lang:m ไป=bpai:m *"
-      }
-    ]
-  },
-  "how-much": {
-    "meaning": "How much is this?",
-    "tip": "Point at the item as you say an níi; it works for almost any single thing at a stall.",
-    "line": "อัน=an:m=thing นี้=níi:h=this เท่าไหร่=tâo:f-rài:l=how_much *",
-    "replies": [
-      {
-        "meaning": "One hundred baht.",
-        "question": false,
-        "line": "ร้อย=rɔ́ɔi:h บาท=bàat:l *"
-      },
-      {
-        "meaning": "Which one?",
-        "question": true,
-        "line": "อัน=an:m ไหน=nǎi:r *"
-      }
-    ]
-  },
   "im-lost": {
     "meaning": "I'm lost.",
     "tip": "Have the name or a map of the place you want ready on your phone to show next.",
@@ -159,26 +66,9 @@
       }
     ]
   },
-  "learning-thai": {
-    "meaning": "I'm learning Thai.",
-    "tip": "Here yùu means that it is happening now. Say this early in a chat, so the other person keeps it simple.",
-    "line": "เรียน=rian:m=learn ภาษา=paa:m-sǎa:r=language ไทย=tai:m=Thai อยู่=yùu:l=right_now *",
-    "replies": [
-      {
-        "meaning": "You're really good!",
-        "question": false,
-        "line": "เก่ง=gèng:l มาก=mâak:f เลย=ləəi:m *"
-      },
-      {
-        "meaning": "Where are you studying?",
-        "question": true,
-        "line": "เรียน=rian:m ที่ไหน=tîi:f-nǎi:r *"
-      }
-    ]
-  },
   "less-sweet": {
     "meaning": "Less sweet, please.",
-    "tip": "If they ask how many percent, say hâa-sìp, fifty. That is half sweet.",
+    "tip": "Say it when you order a drink. If they ask what percent, say hâa-sìp, fifty, for half sweet.",
     "line": "หวาน=wǎan:r=sweet น้อย=nɔ́ɔi:h=not_much นะ=ná:h=okay? *",
     "replies": [
       {
@@ -187,7 +77,7 @@
         "line": "ได้=dâai:f เลย=ləəi:m *"
       },
       {
-        "meaning": "How many percent sweet?",
+        "meaning": "What percent sweet?",
         "question": true,
         "line": "หวาน=wǎan:r กี่=gìi:l เปอร์เซ็นต์=bpəə:m-sen:m *"
       }
@@ -199,14 +89,14 @@
     "line": "ไม่=mâi:f=not ใส่=sài:l=put_in พริก=prík:h=chili *",
     "replies": [
       {
-        "meaning": "Is it okay to add pepper?",
-        "question": true,
-        "line": "ใส่=sài:l พริกไทย=prík:h-tai:m ได้=dâai:f ไหม=mái:h *"
-      },
-      {
         "meaning": "Sure, I'll make it that way for you.",
         "question": false,
         "line": "ได้=dâai:f เลย=ləəi:m _ เดี๋ยว=dǐao:r ทำ=tam:m ให้=hâi:f *"
+      },
+      {
+        "meaning": "Is it okay to add pepper?",
+        "question": true,
+        "line": "ใส่=sài:l พริกไทย=prík:h-tai:m ได้=dâai:f ไหม=mái:h *"
       }
     ]
   },
@@ -216,14 +106,14 @@
     "line": "ไม่=mâi:f=not เผ็ด=pèt:l=spicy *",
     "replies": [
       {
-        "meaning": "No chili at all, right?",
-        "question": true,
-        "line": "ไม่=mâi:f ใส่=sài:l พริก=prík:h เลย=ləəi:m ใช่=châi:f ไหม=mái:h *"
-      },
-      {
         "meaning": "This dish isn't spicy.",
         "question": false,
         "line": "จาน=jaan:m นี้=níi:h ไม่=mâi:f เผ็ด=pèt:l *"
+      },
+      {
+        "meaning": "No chili at all, right?",
+        "question": true,
+        "line": "ไม่=mâi:f ใส่=sài:l พริก=prík:h เลย=ləəi:m ใช่=châi:f ไหม=mái:h *"
       }
     ]
   },
@@ -261,20 +151,37 @@
       }
     ]
   },
-  "speak-slowly": {
-    "meaning": "Please speak a bit slower.",
-    "tip": "Here nɔ̀i means a little and also makes the request polite, so you need no word for please.",
-    "line": "พูด=pûut:f=speak ช้า=cháa:h=slowly ๆ=cháa:h=slowly _ หน่อย=nɔ̀i:l=a_little *",
+  "say-that-again": {
+    "meaning": "Could you say that again?",
+    "tip": "Say this to hear all of it again. If they spoke too fast, say chûai pûut cháa cháa nɔ̀i, please speak a bit slower.",
+    "line": "ขอ=kɔ̌ɔ:r=may_I_have อีก=ìik:l=one_more ที=tii:m=time *",
     "replies": [
       {
-        "meaning": "I'll speak slower.",
+        "meaning": "Sure.",
         "question": false,
-        "line": "เดี๋ยว=dǐao:r พูด=pûut:f ช้า=cháa:h ลง=long:m นะ=ná:h *"
+        "line": "ได้=dâai:f *"
       },
       {
-        "meaning": "Can you keep up?",
+        "meaning": "I'll write it down.",
+        "question": false,
+        "line": "เดี๋ยว=dǐao:r เขียน=kǐan:r ให้=hâi:f นะ=ná:h *"
+      }
+    ]
+  },
+  "speak-a-little-thai": {
+    "meaning": "I can speak a little Thai.",
+    "tip": "Say it when someone asks if you speak Thai, or when they answer you in English.",
+    "line": "พูด=pûut:f=speak ไทย=tai:m=Thai ได้=dâai:f=can นิดหน่อย=nít:h-nɔ̀i:l=a_little *",
+    "replies": [
+      {
+        "meaning": "You speak really well!",
+        "question": false,
+        "line": "พูด=pûut:f เก่ง=gèng:l มาก=mâak:f เลย=ləəi:m *"
+      },
+      {
+        "meaning": "Where did you learn?",
         "question": true,
-        "line": "ฟัง=fang:m ทัน=tan:m ไหม=mái:h *"
+        "line": "ไป=bpai:m เรียน=rian:m ที่ไหน=tîi:f-nǎi:r มา=maa:m *"
       }
     ]
   },
@@ -292,6 +199,23 @@
         "meaning": "Is just ahead okay?",
         "question": true,
         "line": "ข้างหน้า=kâang:f-nâa:f ได้=dâai:f ไหม=mái:h *"
+      }
+    ]
+  },
+  "take-care": {
+    "meaning": "Have a safe trip!",
+    "tip": "Say this to someone leaving on a journey. After ná, women say ká, even when it is not a question.",
+    "line": "เดินทาง=dəən:m-taang:m=travel ปลอดภัย=bplɔ̀ɔt:l-pai:m=safely นะ=ná:h=okay? *",
+    "replies": [
+      {
+        "meaning": "See you when I'm back!",
+        "question": false,
+        "line": "กลับ=glàp:l มา=maa:m แล้ว=lɛ́ɛo:h เจอ=jəə:m กัน=gan:m นะ=ná:h *"
+      },
+      {
+        "meaning": "Thank you, you take care too!",
+        "question": false,
+        "line": "ขอบคุณ=kɔ̀ɔp:l-kun:m _ ดูแล=duu:m-lɛɛ:m ตัวเอง=dtua:m-eeng:m ด้วย=dûai:f นะ=ná:h *"
       }
     ]
   },
@@ -326,23 +250,6 @@
         "meaning": "Get in, quick!",
         "question": false,
         "line": "รีบ=rîip:f ขึ้น=kʉ̂n:f รถ=rót:h เลย=ləəi:m *"
-      }
-    ]
-  },
-  "where-toilet": {
-    "meaning": "Where is the restroom?",
-    "tip": "Use yùu nǎi right after any place name to ask where it is.",
-    "line": "ห้องน้ำ=hɔ̂ng:f-náam:h=restroom อยู่=yùu:l=is_at ไหน=nǎi:r=where *",
-    "replies": [
-      {
-        "meaning": "Go straight, then turn right.",
-        "question": false,
-        "line": "ตรง=dtrong:m ไป=bpai:m แล้ว=lɛ́ɛo:h เลี้ยว=líao:h ขวา=kwǎa:r *"
-      },
-      {
-        "meaning": "It's on the second floor.",
-        "question": false,
-        "line": "อยู่=yùu:l ชั้น=chán:h สอง=sɔ̌ɔng:r *"
       }
     ]
   }

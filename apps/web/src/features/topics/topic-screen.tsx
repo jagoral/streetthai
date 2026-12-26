@@ -202,7 +202,11 @@ export function TopicScreen({
         </p>
         <CultureNotes notes={topic.cultureNotes} className="-mx-4 pt-5" />
         {topic.id === conversationTopic && (
-          <ConversationRow name={openerIn(phrasesOf(topic.id), "conversation")} />
+          <ConversationRow
+            name={openerIn(phrasesOf(topic.id), "conversation")}
+            cardOf={cardOf}
+            voice={voice}
+          />
         )}
         {sets.length > 0 && (
           <Section title={wordsTitle} rowGap={false}>
@@ -299,6 +303,7 @@ function TopicButton({ topic, gate, act, focusReturn }: TopicButtonProps) {
   const opener = useOpener(
     focusReturn,
     openerIn(phrasesOf(topic.id), gate === "locked" ? "pass" : "start"),
+    act && openerIn(phrasesOf(topic.id), act.phrase.id),
   );
   const hydrated = useHydrated();
   if (act !== undefined) {

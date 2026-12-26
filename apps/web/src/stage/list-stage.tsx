@@ -262,7 +262,7 @@ export function ListRow({
       )}
     >
       {picture}
-      <span className="stage-list-row-words">
+      <span className="row-words">
         {oneLine ? (
           <span className="truncate">{title}</span>
         ) : marked === undefined ? (
@@ -278,7 +278,7 @@ export function ListRow({
         )}
       </span>
       {count?.number !== undefined && <RowNumber>{count.number}</RowNumber>}
-      <span className={cn("stage-list-row-end", isTopic && "justify-center")}>
+      <span className={cn("row-end", isTopic && "justify-center")}>
         {locked ? (
           <LockIcon className="size-4 text-muted-foreground" />
         ) : (
@@ -325,6 +325,16 @@ export function useRowSteps<Row>(
     [open, openIndex, rows],
   );
 }
+
+/**
+ * Give it to `useStageKeys` as `takes` in a list where Enter goes on from the row of the open phrase, as Down
+ * does. Any other row, link or button keeps its Enter, and so does a click that a screen reader sends.
+ */
+export function takesEnterOnOpenRow(key: string): boolean {
+  return key !== "Enter" || document.activeElement?.matches(openRow) === true;
+}
+
+const openRow = `.${listStageRowClassName}[data-open]`;
 
 /**
  * Whether a list may take the focus from `active`. A page that has just loaded keeps its focus where it

@@ -1,6 +1,10 @@
 import { describe, expect, test, onTestFinished } from "vitest";
 import { page, userEvent } from "vitest/browser";
-import { conversationKey, placeKey } from "../src/features/conversation/conversation-store.ts";
+import {
+  conversationKey,
+  placeKey,
+  practiceKey,
+} from "../src/features/conversation/conversation-store.ts";
 import { politeWordKey, startedKey } from "../src/db/learner-voice-store.ts";
 import { mountApp, useAppPage } from "./app-harness.tsx";
 import { conversationCatalog as content } from "./conversation-library.ts";
@@ -132,7 +136,7 @@ function hideTabBar(): void {
 
 describe("the ways in", () => {
   const start = page.getByRole("button", { name: "Start", exact: true });
-  const note = "You find the first conversation in the Topic “Introducing yourself”.";
+  const note = "You find the first conversation in the Topic “Getting to know people”.";
 
   /** Somebody new who has chosen kráp, on the landing page. */
   async function landed() {
@@ -176,6 +180,61 @@ describe("the ways in", () => {
     await page.getByRole("button", { name: "Go to Home" }).click();
     await seen("StreetThai");
     expect([local.has(startedKey), page.getByText(note).elements()]).toEqual([true, []]);
+  });
+
+  test("the last page ends it, so the app opens with Home also when it was closed there", async () => {
+    const local = new Map([
+      [politeWordKey, "krap"],
+      [placeKey, "talk nice-too"],
+      [conversationKey, spoken],
+    ]);
+    const app = await mountApp("/", { content, local, isNew: true });
+    await page.getByRole("button", { name: /^Go on with Bee/ }).click();
+    await playerOpen();
+    expect(local.has(startedKey)).toBe(false);
+    await page.getByRole("button", { name: /^Next/ }).click();
+    await seen("You can introduce yourself in Thai.");
+    await expect.poll(() => [local.has(startedKey), local.get(placeKey)]).toEqual([true, ""]);
+    await page.getByRole("button", { name: "Go to Home" }).click();
+    await seen("StreetThai");
+    expect([app.address(), app.router.history.canGoBack()]).toEqual(["/", false]);
+    expect(page.getByText(note).elements()).toEqual([]);
+  });
+
+  test("a practice goes on where it was left, and the way back to Bee stays", async () => {
+    const local = new Map([
+      [politeWordKey, "krap"],
+      [placeKey, "talk own-name"],
+      [practiceKey, "learn name"],
+      [conversationKey, spoken],
+    ]);
+    hideTabBar();
+    const app = await mountApp("/", { content, local, isNew: true });
+    await expect
+      .element(page.getByRole("button", { name: "Go on with Bee, line 3" }))
+      .toBeVisible();
+    await page.getByRole("button", { name: "Go on practising, line 4" }).click();
+    await seen("My name’s Bee.");
+    await playerOpen();
+    expect([app.address(), app.audio.started]).toEqual(["/hello#4", []]);
+    await next.click();
+    await seen("Where are you from?");
+    await expect.poll(() => local.get(practiceKey)).toBe("learn ask-country");
+    expect(local.get(placeKey)).toBe("talk own-name");
+  });
+
+  test("an answer that was taken back during a practice comes first, with one way to the first line", async () => {
+    const local = new Map([
+      [politeWordKey, "krap"],
+      [placeKey, "talk own-name"],
+      [practiceKey, "learn nice"],
+      [conversationKey, JSON.stringify({ name: "", country: "from-uk" })],
+    ]);
+    await mountApp("/", { content, local, isNew: true });
+    await expect.element(page.getByRole("button", { name: "Go on from line 7" })).toBeVisible();
+    await expect
+      .element(page.getByRole("button", { name: "Start again from line 1" }))
+      .toBeInTheDocument();
   });
 
   test.for([
@@ -235,7 +294,7 @@ describe("the ways in", () => {
     hideTabBar();
     const app = await mountApp("/", { content, local, isNew: true });
     const goOn = page.getByRole("button", { name: "Go on with Bee, line 3" });
-    const again = page.getByRole("button", { name: "Practise lines 1 to 10 first" });
+    const again = page.getByRole("button", { name: "Practise all 10 lines again first" });
     await expect.element(goOn).toBeVisible();
     await again.click();
     await seen("Hello!");
@@ -270,6 +329,33 @@ describe("the ways in", () => {
     await seen("StreetThai");
     expect([app.address(), app.router.history.canGoBack()]).toEqual(["/", false]);
     expect([local.has(startedKey), local.get(placeKey)]).toEqual([true, ""]);
+  });
+
+  test.for([
+    { at: "/topics/introducing-yourself", width: 390 },
+    { at: "/topics/introducing-yourself", width: 1440 },
+  ])("$at shows what the Learner said about their work at $width", async ({ at, width }) => {
+    await page.viewport(width, 900);
+    await mountApp(at, { content, local: new Map([[conversationKey, spoken]]) });
+    const row = page.getByRole("link", { name: "Your first conversation" });
+    await expect.element(row).toHaveAccessibleDescription(/^I'm studying\s*rian mid tone/);
+  });
+
+  test.for([
+    { title: "skipped the conversation", choices: undefined },
+    {
+      title: "took the question about work back",
+      choices: { country: "from-uk", occupation: "none" },
+    },
+    { title: "chose a line that is gone", choices: { country: "from-uk", occupation: "gone" } },
+  ])("the row has only its title for somebody who $title", async ({ choices }) => {
+    const local = new Map<string, string>();
+    if (choices !== undefined) {
+      local.set(conversationKey, JSON.stringify({ name: "", ...choices }));
+    }
+    await mountApp("/topics/introducing-yourself", { content, local });
+    const row = page.getByRole("link", { name: "Your first conversation", exact: true });
+    await expect.element(row).toBeVisible();
   });
 
   test("without a polite word Skip leads to the landing page, which asks for it", async () => {
