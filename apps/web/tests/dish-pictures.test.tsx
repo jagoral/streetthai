@@ -52,6 +52,15 @@ test("the browser paints a white plate in both themes", async () => {
   }
 });
 
+test("until the picture has come, a plain plate or bowl stands in its place", async () => {
+  await open([packDish("pad-thai"), packDish("khao-soi")]);
+  for (const picture of pictures()) {
+    shownUse(picture).style.visibility = "hidden";
+    const rim = getComputedStyle(picture).getPropertyValue("--dish-rim");
+    expect(await paintedAt(picture, 0.5, 0.07)).toEqual(channelsOf(rim));
+  }
+});
+
 test("with very large text the dishes stand one under the other", async () => {
   await page.viewport(360, 640);
   await zoomText(2);
