@@ -139,6 +139,11 @@
   }
 }
 
+.fast-lines {
+  display: none;
+  stroke: var(--picture-sh);
+}
+
 .fast-tongue {
   opacity: 0;
 
@@ -306,6 +311,22 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .fast-lines {
+    display: block;
+  }
+
+  .fast-lean {
+    transform: skewX(-10deg);
+  }
+
+  .fast-leg {
+    transform: rotate(26deg);
+  }
+
+  .fast-leg-front {
+    transform: rotate(-26deg);
+  }
+
   .big-head {
     transition: none !important;
   }
