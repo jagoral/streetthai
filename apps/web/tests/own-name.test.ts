@@ -8,6 +8,8 @@ import { packCard, unpackCard } from "../src/features/topics/packed-cards.ts";
 const library = createContentCatalog("user-testing", committedLibrary);
 /** Every letter is as wide as an average one. */
 const ruler = (name: string) => name.length * 0.6;
+/** In the woman's clip the "s" of "Sam" sounds from 0.54 s, in the man's there is a pause from 0.76 s. */
+const quietFrom = { male: 0.76, female: 0.54 };
 const names = ["Walter", "Anna-Maria Li", "Samuel", "$& $1", "ธนา", "דוד", "李小龙", "Zoë 🌶"];
 
 test.each(names)("the card says %s exactly as written, and makes no Thai for it", async (name) => {
@@ -25,8 +27,9 @@ test.each(names)("the card says %s exactly as written, and makes no Thai for it"
         soundSpelling === "sɛɛm" ? name : soundSpelling,
       ),
     );
-    const { starts = [], ends = [] } = before.clip?.timing ?? {};
-    expect(quietPartOf(line.clip?.url ?? "")).toEqual({ from: ends[0], to: starts[2] });
+    const quiet = quietPartOf(line.clip?.url ?? "");
+    expect(quiet?.from).toBeCloseTo(quietFrom[voice]);
+    expect(quiet?.to).toBe(before.clip?.timing?.starts[2]);
     expect(line.clip?.url).not.toContain(name);
     expect(line.clip?.timing).toEqual(before.clip?.timing);
   }

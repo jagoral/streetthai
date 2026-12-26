@@ -2,13 +2,13 @@ import type { Clip, PhraseLine, VendorLine } from "@streetthai/content";
 import { wordByWordGap, wordByWordLengths, wordByWordSize } from "@streetthai/ui";
 import { useId, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import type { AudioPlayer } from "../../audio/audio-player.ts";
-import type { ClipPart } from "../../audio/part-player.ts";
 import { TextRuler } from "../../components/text-ruler.tsx";
 import { ToneSyllable, toneLineStyle, type ToneGaps } from "../../components/tone-syllables.tsx";
 import { cn } from "../../lib/utils.ts";
 import type { StageMemory } from "../../stage/stage-memory.ts";
 import type { StageLine } from "./stage-cards.tsx";
 import { meantWords, type MeantWord } from "./word-meanings.ts";
+import { wordPart } from "./word-part.ts";
 
 export interface WordByWordRowProps {
   line: PhraseLine | VendorLine;
@@ -135,7 +135,7 @@ function Words({ words, clip, audio, name }: WordsProps) {
           style={{ ...toneLineStyle(size, gaps), columnGap: wordByWordGap }}
         >
           {words.map((word) => {
-            const part = partOf(clip, word);
+            const part = wordPart(clip, word);
             const drawn = (
               <>
                 <span className="flex flex-wrap gap-y-2">
@@ -182,11 +182,3 @@ function Words({ words, clip, audio, name }: WordsProps) {
 
 const meaningType = "text-ui-xs font-normal";
 const joinGap = 0.215;
-
-/** When the clip says a word, or nothing when nobody has timed the clip and for the Learner's own word. */
-function partOf(clip: Clip | undefined, { from, syllables }: MeantWord): ClipPart | undefined {
-  if (syllables.some(({ ownScale }) => ownScale !== undefined)) return undefined;
-  const start = clip?.timing?.starts[from];
-  const end = clip?.timing?.ends[from + syllables.length - 1];
-  return start === undefined || end === undefined ? undefined : { from: start, to: end };
-}
