@@ -1,4 +1,4 @@
-import { dishTastes, type Dish } from "@streetthai/content";
+import { dishTastes, type Dish, type DishTaste } from "@streetthai/content";
 import { Link } from "@tanstack/react-router";
 import {
   Fragment,
@@ -44,6 +44,7 @@ export interface FoodMenuProps {
 export function FoodMenu({ dishes, memory }: FoodMenuProps) {
   const isDesktop = useIsDesktop();
   const menu = useRef<HTMLDivElement>(null);
+  const choices = useRef<HTMLDivElement>(null);
   const groups = useMemo(() => dishGroups(dishes), [dishes]);
   const [chosen, setChosen] = useState(memory.foodChoice);
   const suiting = useMemo(
@@ -74,6 +75,8 @@ export function FoodMenu({ dishes, memory }: FoodMenuProps) {
   function choose(next: readonly TasteChoice[]) {
     memory.foodChoice = next;
     setChosen(next);
+    const start = (menu.current?.offsetTop ?? 0) - (choices.current?.offsetHeight ?? 0);
+    if (window.scrollY > start) window.scrollTo({ top: start, behavior: "instant" });
   }
 
   const itemOf = (dish: Dish, isStar: boolean) => (
@@ -106,7 +109,7 @@ export function FoodMenu({ dishes, memory }: FoodMenuProps) {
           )}
         </div>
         {dishes.length > 0 && (
-          <Caution className="max-w-140 text-ui-md text-pretty lg:pt-2.25 grand:max-w-170 grand:pt-3.5 grand:text-[1.1875rem] grand:leading-6.75">
+          <Caution className="max-w-140 text-ui-md text-pretty lg:pt-2 lg:text-ui-lead grand:max-w-170 grand:pt-3.5 grand:text-[1.1875rem] grand:leading-6.75">
             {notEverything}
           </Caution>
         )}
@@ -120,7 +123,7 @@ export function FoodMenu({ dishes, memory }: FoodMenuProps) {
         </div>
       ) : (
         <>
-          <TasteRow chosen={chosen} onChoose={choose} />
+          <TasteRow row={choices} chosen={chosen} onChoose={choose} />
           {chosen.length === 0 && groups.length > 1 && (
             <KindLinks
               groups={groups}
@@ -165,17 +168,25 @@ export function FoodMenu({ dishes, memory }: FoodMenuProps) {
 }
 
 interface TasteRowProps {
+  readonly row: RefObject<HTMLDivElement | null>;
   readonly chosen: readonly TasteChoice[];
   readonly onChoose: (chosen: readonly TasteChoice[]) => void;
 }
 
-/** The choices by taste, which work together, except that spicy and not spicy take each other's place. */
-function TasteRow({ chosen, onChoose }: TasteRowProps) {
+/**
+ * The choices by taste, which work together, except that spicy and not spicy take each other's place. The row
+ * stays at the top as long as something is chosen, so that the way back is always in sight.
+ */
+function TasteRow({ row, chosen, onChoose }: TasteRowProps) {
   return (
     <div
+      ref={row}
       role="group"
       aria-label="Choose by taste"
-      className="flex flex-wrap items-center gap-2 pt-4 pb-1 max-[339px]:gap-1 lg:pt-6"
+      className={cn(
+        "-mx-6 flex flex-wrap items-center gap-2 bg-background px-6 pt-3 pb-2 max-[429px]:gap-1.5 max-[359px]:-mx-4 max-[359px]:px-4 max-[339px]:gap-1 lg:mx-0 lg:px-0 lg:pt-5",
+        chosen.length > 0 && "sticky top-[env(safe-area-inset-top,0px)] z-10",
+      )}
     >
       {tasteChoices.map(({ id, name }) => (
         <button
@@ -184,10 +195,15 @@ function TasteRow({ chosen, onChoose }: TasteRowProps) {
           aria-pressed={chosen.includes(id)}
           data-taste-choice=""
           onClick={() => onChoose(afterPress(chosen, id))}
-          className="flex h-11 items-center gap-1.5 rounded-full border-[1.5px] border-border bg-card px-4.5 text-ui-md font-medium text-card-foreground transition-[scale,background-color,color] duration-120 ease-settle active:scale-97 motion-reduce:active:scale-100 aria-pressed:border-primary aria-pressed:bg-primary aria-pressed:text-primary-foreground forced-colors:aria-pressed:outline-2 max-[389px]:px-3.5 max-[339px]:px-2.5 lg:h-12 lg:px-5.5 lg:text-ui-lead"
+          className="flex h-11 items-center gap-1.5 rounded-full border-[1.5px] border-border bg-card px-4.5 text-ui-md font-medium text-card-foreground transition-[scale,background-color,color] duration-120 ease-settle active:scale-97 motion-reduce:active:scale-100 aria-pressed:border-primary aria-pressed:bg-primary aria-pressed:text-primary-foreground forced-colors:aria-pressed:outline-2 max-[429px]:gap-1 max-[429px]:px-3.5 max-[429px]:aria-pressed:px-2.5 max-[339px]:px-2.5 lg:h-12 lg:px-5.5 lg:text-ui-lead"
         >
           {id === "spicy" && <Chili className="size-4.5" />}
           {name}
+          {chosen.includes(id) && (
+            <span aria-hidden="true" className="max-[339px]:hidden">
+              ×
+            </span>
+          )}
         </button>
       ))}
     </div>
@@ -369,28 +385,39 @@ interface MenuItemProps {
 
 interface TasteWordsProps {
   readonly id: string;
-  readonly words: readonly string[];
+  readonly taste: DishTaste;
 }
 
-/** What a dish is like. A row breaks only between two words. */
-function TasteWords({ id, words }: TasteWordsProps) {
+/** What a dish is like. A row breaks only between two words. What is hot beside a mild dish has its own row. */
+function TasteWords({ id, taste: { words, hotBeside } }: TasteWordsProps) {
   return (
-    <span
-      id={id}
-      className="block pt-0.5 text-ui-md font-medium first-letter:uppercase grand:text-ui-lead"
-    >
-      {words.map((word, index) => (
-        <Fragment key={word}>
-          {index > 0 && " "}
-          <span className="whitespace-nowrap">
-            {word}
-            {index < words.length - 1 && <span className="text-muted-foreground"> ·</span>}
-          </span>
-        </Fragment>
-      ))}
+    <span id={id} className="block pt-0.5 text-ui-md font-medium grand:text-ui-lead">
+      <span className="block first-letter:uppercase">
+        {words.map((word, index) => (
+          <Fragment key={word}>
+            {index > 0 && " "}
+            <span className="whitespace-nowrap">
+              {word}
+              {index < words.length - 1 && <span className="text-muted-foreground"> ·</span>}
+            </span>
+          </Fragment>
+        ))}
+      </span>
+      {hotBeside !== undefined && (
+        <span className="block">
+          {" "}
+          <Chili className="mr-1 size-[1.05em] -translate-y-[0.08em]" />
+          {hotOnTheSide[hotBeside]}
+        </span>
+      )}
     </span>
   );
 }
+
+const hotOnTheSide = {
+  sauce: "Spicy side sauce",
+  chilies: "Hot chilies beside it",
+} as const;
 
 /** A dish that opens. Under the pointer its plate turns a little. One without a true picture is a card of words. */
 function MenuItem({ dish, isStar, isStop, withTaste, onFocus }: MenuItemProps) {
@@ -426,9 +453,7 @@ function MenuItem({ dish, isStar, isStop, withTaste, onFocus }: MenuItemProps) {
               </span>
             )}
           </span>
-          {withTaste && taste !== undefined && (
-            <TasteWords id={`taste-${slug}`} words={taste.words} />
-          )}
+          {withTaste && taste !== undefined && <TasteWords id={`taste-${slug}`} taste={taste} />}
           <span id={`dish-${slug}`} className="menu-description">
             {description}
           </span>

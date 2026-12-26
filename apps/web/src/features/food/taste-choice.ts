@@ -8,6 +8,9 @@ interface ChoiceWords {
   readonly name: string;
   /** What the choice promises, and what it does not. */
   readonly says: string;
+  /** The same in few words, for two choices together: the promise, and what can still be different. */
+  readonly promise: string;
+  readonly exception?: string;
   readonly has: (taste: DishTaste) => boolean;
 }
 
@@ -17,18 +20,23 @@ export const tasteChoices: readonly ChoiceWords[] = [
     id: "not-spicy",
     name: "Not spicy",
     says: "Usually without a chili taste. A sauce beside the dish can be spicy.",
+    promise: "usually without a chili taste",
+    exception: "a sauce can be spicy",
     has: ({ heat }) => heat === "not-spicy",
   },
   {
     id: "spicy",
     name: "Spicy",
     says: "Usually spicy.",
+    promise: "usually spicy",
     has: ({ heat }) => heat === "spicy",
   },
   {
     id: "not-fried",
     name: "Not fried",
     says: "The main part is not fried. Some of these dishes are rich or oily, and some come with a fried topping.",
+    promise: "the main part is not fried",
+    exception: "a topping can be fried",
     has: ({ isFried }) => isFried === false,
   },
 ];
@@ -59,11 +67,18 @@ export function chosenTitle(chosen: readonly TasteChoice[], count: number): stri
   return `${names}: ${count} ${count === 1 ? "dish" : "dishes"}`;
 }
 
-/** What the choices promise together. */
+/** What the choices promise together, in at most two sentences for two choices. */
 export function chosenSays(chosen: readonly TasteChoice[]): string {
-  return chosenOf(chosen)
-    .map(({ says }) => says)
-    .join(" ");
+  const choices = chosenOf(chosen);
+  if (choices.length < 2) return choices.map(({ says }) => says).join("");
+  const promises = choices.map(({ promise }) => promise);
+  const exceptions = choices.flatMap(({ exception }) => exception ?? []);
+  return [promises, exceptions].map(sentenceOf).join(" ");
+}
+
+function sentenceOf(parts: readonly string[]): string {
+  const text = parts.join(", and ");
+  return `${text.charAt(0).toUpperCase()}${text.slice(1)}.`;
 }
 
 function chosenOf(chosen: readonly TasteChoice[]): readonly ChoiceWords[] {

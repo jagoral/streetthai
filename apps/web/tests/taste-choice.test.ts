@@ -45,4 +45,10 @@ test("the heading names the choices and how many dishes suit", () => {
 test("each choice also says what it does not promise", () => {
   expect(chosenSays(["not-spicy"])).toContain("A sauce beside the dish can be spicy.");
   expect(chosenSays(["not-fried"])).toContain("some come with a fried topping");
+  expect(chosenSays(["not-spicy", "not-fried"])).toBe(
+    "Usually without a chili taste, and the main part is not fried. A sauce can be spicy, and a topping can be fried.",
+  );
+  expect(chosenSays(["spicy", "not-fried"])).toBe(
+    "Usually spicy, and the main part is not fried. A topping can be fried.",
+  );
 });
