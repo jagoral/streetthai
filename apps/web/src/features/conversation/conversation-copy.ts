@@ -1,4 +1,3 @@
-import { whyHighPoliteWord } from "../../lib/high-polite-word.ts";
 import { politeWords, type Voice } from "@streetthai/content";
 import {
   hidesWords,
@@ -17,6 +16,7 @@ import {
   type Speaker,
   type StepKey,
 } from "./conversation-steps.ts";
+import { whyHighPoliteWord } from "../../lib/high-polite-word.ts";
 
 /** A note under the line. The part in `now` is what the Learner does now, and stands out. */
 export interface Note {
