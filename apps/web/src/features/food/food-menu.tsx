@@ -406,7 +406,7 @@ function TasteWords({ id, taste: { words, hotBeside } }: TasteWordsProps) {
       {hotBeside !== undefined && (
         <span className="block">
           {" "}
-          <Chili className="mr-1 size-[1.05em] -translate-y-[0.08em]" />
+          {hotBeside !== "pepper" && <Chili className="mr-1 size-[1.05em] -translate-y-[0.08em]" />}
           {hotOnTheSide[hotBeside]}
         </span>
       )}
@@ -417,6 +417,8 @@ function TasteWords({ id, taste: { words, hotBeside } }: TasteWordsProps) {
 const hotOnTheSide = {
   sauce: "Spicy side sauce",
   chilies: "Hot chilies beside it",
+  "chili-powder": "Chili powder beside it",
+  pepper: "Often peppery",
 } as const;
 
 /** A dish that opens. Under the pointer its plate turns a little. One without a true picture is a card of words. */

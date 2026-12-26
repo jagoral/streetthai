@@ -17,6 +17,7 @@ test("the lists that a Learner chooses by hold the dishes that two models checke
   expect(slugsWhere(({ heat }) => heat === "not-spicy")).toEqual([
     "gai-yang",
     "hoi-tod",
+    "joke",
     "khao-kai-jiao",
     "khao-kha-moo",
     "khao-man-gai",
@@ -26,6 +27,8 @@ test("the lists that a Learner chooses by hold the dishes that two models checke
     "mango-sticky-rice",
     "moo-ping",
     "pad-see-ew",
+    "pad-thai",
+    "rad-na",
     "sai-krok-isan",
     "sticky-rice",
     "thai-iced-tea",
@@ -64,7 +67,6 @@ test("the lists that a Learner chooses by hold the dishes that two models checke
 test("the words of a dish say the same about chili as its list", () => {
   const saidOf = {
     "not-spicy": /^(not spicy|(very )?sweet)$/,
-    unsure: /^(often peppery|sometimes spicy)$/,
     "a-little": /^a little spicy$/,
     spicy: /^(very )?spicy$/,
   } as const;
@@ -72,6 +74,12 @@ test("the words of a dish say the same about chili as its list", () => {
   expect(
     slugsWhere(({ hotBeside, words }) => hotBeside !== undefined && words[0] !== "not spicy"),
   ).toEqual([]);
+});
+
+test("a description calls no dish mild that can be spicy", () => {
+  const mild = catalog.dishes.filter(({ description }) => /\bmild\b/i.test(description));
+  const spicy = mild.filter(({ slug }) => dishTastes[slug]?.heat !== "not-spicy");
+  expect(spicy.map(({ slug }) => slug)).toEqual([]);
 });
 
 test("nothing about a dish says that something is missing from it, or that it is good for somebody", () => {

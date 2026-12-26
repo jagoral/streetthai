@@ -1,8 +1,5 @@
-/**
- * How a dish usually tastes of chili. `unsure` says that the usual plate can be hot in a way that nobody can
- * promise, such as with white pepper, so the dish stands neither under "Not spicy" nor under "Spicy".
- */
-export type DishHeat = "not-spicy" | "unsure" | "a-little" | "spicy";
+/** How a dish usually tastes of chili. A dish with `a-little` stands neither under "Not spicy" nor under "Spicy". */
+export type DishHeat = "not-spicy" | "a-little" | "spicy";
 
 /** What a Learner can ask for after the order: the id of the card that says it, and its short name. */
 export const orderChanges = {
@@ -29,8 +26,8 @@ export interface DishTaste {
   readonly heat: DishHeat;
   /** One to three words, how spicy it is first. */
   readonly words: readonly [string, ...string[]];
-  /** What is hot beside a dish that is not spicy itself. */
-  readonly hotBeside?: "sauce" | "chilies";
+  /** What can taste hot with a dish that is not spicy itself: something beside it, or white pepper on top. */
+  readonly hotBeside?: "sauce" | "chilies" | "chili-powder" | "pepper";
   /** Whether its main part is fried, or something fried comes with it almost every time. Missing for a drink. */
   readonly isFried?: boolean;
   /** At most two, the most useful one first. */
@@ -92,18 +89,20 @@ export const dishTastes: Readonly<Record<string, DishTaste>> = {
     changes: ["less-rice"],
   },
   joke: {
-    heat: "unsure",
-    words: ["often peppery", "soft", "light"],
+    heat: "not-spicy",
+    words: ["not spicy", "soft", "light"],
+    hotBeside: "pepper",
     isFried: false,
     changes: ["no-pepper", "no-coriander"],
     advice: [whitePepper],
   },
   "pad-thai": {
-    heat: "unsure",
-    words: ["sometimes spicy", "sweet and sour", "stir-fried"],
+    heat: "not-spicy",
+    words: ["not spicy", "sweet and sour"],
+    hotBeside: "chili-powder",
     isFried: true,
     changes: ["no-chili", "less-oil"],
-    advice: ["Chili is often on the plate or in the sauce."],
+    advice: ["Some cooks put a little chili in the sauce too."],
   },
   "khao-soi": {
     heat: "a-little",
@@ -131,8 +130,9 @@ export const dishTastes: Readonly<Record<string, DishTaste>> = {
     changes: ["less-spicy", "more-vegetables"],
   },
   "rad-na": {
-    heat: "unsure",
-    words: ["often peppery", "thick gravy"],
+    heat: "not-spicy",
+    words: ["not spicy", "thick gravy"],
+    hotBeside: "pepper",
     isFried: true,
     changes: ["more-vegetables"],
     advice: [whitePepper],
