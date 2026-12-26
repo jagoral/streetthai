@@ -100,7 +100,7 @@ test("once both steps were seen, there is only the first, also on another day", 
   await word("fast").click();
   await say(app);
   await expect.poll(step).toBe("2");
-  expect([...local.values()]).toContain("word-big word-fast");
+  await expect.poll(() => [...local.values()]).toContain("word-big word-fast");
 });
 
 test("only the word that played last has a picture, and a word without one shows none", async () => {
