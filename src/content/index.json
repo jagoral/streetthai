@@ -174,7 +174,7 @@
       {
         "id": "say-that-again",
         "status": "generated",
-        "meaning": "Could you say that again?",
+        "meaning": "Please say that again.",
         "tones": {
           "male": "rising",
           "female": "rising"
@@ -4524,6 +4524,18 @@
           "phrases": ["a-towel", "clean-the-room", "very-noisy", "change-rooms"]
         },
         {
+          "id": "a-good-night",
+          "title": "A good night's sleep",
+          "phrases": [
+            "nice-and-quiet-here",
+            "open-the-window",
+            "turn-on-the-fan",
+            "another-pillow",
+            "gecko-in-my-room",
+            "cant-sleep"
+          ]
+        },
+        {
           "id": "leaving",
           "title": "Leaving",
           "phrases": [
@@ -4684,6 +4696,66 @@
         "tones": {
           "male": "low",
           "female": "low"
+        },
+        "replies": 2
+      },
+      {
+        "id": "nice-and-quiet-here",
+        "status": "generated",
+        "meaning": "It's nice and quiet here.",
+        "tones": {
+          "male": "falling",
+          "female": "falling"
+        },
+        "replies": 2
+      },
+      {
+        "id": "open-the-window",
+        "status": "generated",
+        "meaning": "Please open the window.",
+        "tones": {
+          "male": "low",
+          "female": "low"
+        },
+        "replies": 2
+      },
+      {
+        "id": "turn-on-the-fan",
+        "status": "generated",
+        "meaning": "Can you turn on the fan, please?",
+        "tones": {
+          "male": "low",
+          "female": "low"
+        },
+        "replies": 2
+      },
+      {
+        "id": "another-pillow",
+        "status": "generated",
+        "meaning": "Do you have another pillow?",
+        "tones": {
+          "male": "mid",
+          "female": "mid"
+        },
+        "replies": 2
+      },
+      {
+        "id": "gecko-in-my-room",
+        "status": "generated",
+        "meaning": "There's a gecko in my room!",
+        "tones": {
+          "male": "mid",
+          "female": "mid"
+        },
+        "replies": 2
+      },
+      {
+        "id": "cant-sleep",
+        "status": "generated",
+        "meaning": "I can't sleep.",
+        "tones": {
+          "male": "mid",
+          "female": "mid"
         },
         "replies": 2
       },
@@ -5074,7 +5146,8 @@
             "no-hot-water",
             "water-leaking",
             "toilet-blocked",
-            "internet-down"
+            "internet-down",
+            "door-wont-close"
           ]
         },
         {
@@ -5267,6 +5340,16 @@
         "tones": {
           "male": "high",
           "female": "high"
+        },
+        "replies": 2
+      },
+      {
+        "id": "door-wont-close",
+        "status": "generated",
+        "meaning": "The door won't close.",
+        "tones": {
+          "male": "low",
+          "female": "low"
         },
         "replies": 2
       },
