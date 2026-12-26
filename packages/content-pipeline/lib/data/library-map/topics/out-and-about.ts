@@ -2,7 +2,7 @@ import type { MapTopic } from "../types.ts";
 
 export const outAndAbout: MapTopic = {
   id: "out-and-about",
-  title: "Out and about",
+  title: "Temple, cafe and massage",
   access: "pass",
   time: "4:30 pm",
   promise: "Visit a temple and settle in at a cafe.",

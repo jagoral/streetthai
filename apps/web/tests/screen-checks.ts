@@ -44,6 +44,25 @@ export async function expectOnTop(control: Locator): Promise<void> {
     .toBe(true);
 }
 
+/**
+ * Checks that each meaning stands under the middle of its word. One wider than its word starts where the word
+ * starts.
+ */
+export function expectUnderWords(line: Element, meanings: readonly Element[]): void {
+  const words: Box[][] = [[]];
+  for (const syllable of line.querySelectorAll('[data-slot="tone-syllable-text"]')) {
+    words.at(-1)?.push(boxOf(syllable));
+    if (syllable.childElementCount === 0) words.push([]);
+  }
+  expect(words).toHaveLength(meanings.length + 1);
+  for (const [index, meaning] of meanings.entries()) {
+    const [from, to] = [words[index]?.at(0)?.left ?? 0, words[index]?.at(-1)?.right ?? 0];
+    const text = textBoxOf(meaning);
+    const start = from + Math.max(0, (to - from - text.width) / 2);
+    expect(Math.abs(text.left - start)).toBeLessThan(2.5);
+  }
+}
+
 /** Waits until the phrase that a swipe brings stands beside the open one. */
 export async function expectBeside(side: "before" | "after", meaning: string): Promise<void> {
   const pane = side === "before" ? "right-full" : "left-full";
@@ -270,7 +289,7 @@ export function expectCoversNothing(words: Element): void {
   expect(covered.map(({ textContent }) => textContent)).toEqual([]);
 }
 
-function textBoxOf(element: Element): DOMRect {
+export function textBoxOf(element: Element): DOMRect {
   const text = document.createRange();
   text.selectNodeContents(element);
   return text.getBoundingClientRect();
