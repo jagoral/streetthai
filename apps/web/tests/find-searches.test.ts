@@ -3,7 +3,7 @@ import { committedLibrary } from "@streetthai/content/committed";
 import { expect, test } from "vitest";
 import { dishKinds, findDishes } from "../src/features/words/dish-search.ts";
 import { extraDishWords, extraSetWords, extraWords } from "../src/features/words/extra-words.ts";
-import { foods, isPlainlyNoFood, namesFood } from "../src/features/words/foods.ts";
+import { foodNamed, foods, isPlainlyNoFood, namesFood } from "../src/features/words/foods.ts";
 import { findWords, isNothing } from "../src/features/words/find-words.ts";
 
 const {
@@ -420,6 +420,31 @@ test("a search that is plainly about something else does not say how dishes are 
     "passport",
   ];
   expect(typed.filter(saysHowDishesAreFound)).toEqual([]);
+});
+
+test("the line on dishes names a food only when the text is that one food", () => {
+  expect(
+    ["shrimp", " Shrimp ", "eggs", "Peanuts", "fish sauce", "holy basil"].map(foodNamed),
+  ).toEqual(["shrimp", "shrimp", "eggs", "peanuts", "fish sauce", "holy basil"]);
+  const others = [
+    "no shrimp",
+    "without egg",
+    "shrimp free",
+    "with shrimp",
+    "shrimp and egg",
+    "is there egg",
+    "shrim",
+    "eg",
+    "vegetarian",
+    "vegan",
+    "halal",
+    "moo",
+    "goong",
+    "friend",
+    "allergic to egg",
+    "",
+  ];
+  expect(others.filter((text) => foodNamed(text) !== undefined)).toEqual([]);
 });
 
 test("a food still finds its word, and the phrases that say it", () => {

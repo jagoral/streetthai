@@ -21,7 +21,7 @@ import { DishPicture } from "../food/dish-picture.tsx";
 import { notEverything } from "../food/dish-words.ts";
 import { phraseLink } from "../phrases/phrase-link.ts";
 import { countFound, isNothing, type Found, type FoundPhrase } from "./find-words.ts";
-import { namesFood } from "./foods.ts";
+import { foodNamed, namesFood } from "./foods.ts";
 import { hasLanes, wordsList } from "./set-words.ts";
 import { useFoundCards } from "./use-found-cards.ts";
 import { WaitingWordRow, WordRow } from "./word-row.tsx";
@@ -143,12 +143,17 @@ export function FoundWords({
     </FoundPart>
   );
 
+  const lineFirst = namesFood(text);
   const line = found.saysHowDishesAreFound && (
-    <p className="shrink-0 px-4 pt-4.5 text-ui-sm text-pretty text-muted-foreground">
-      {howDishesAreFound}
+    <p
+      className={cn(
+        "shrink-0 px-4 pt-4.5 text-pretty",
+        lineFirst ? "pb-3 text-ui-md" : "text-ui-sm text-muted-foreground",
+      )}
+    >
+      {lineOnDishes(text)}
     </p>
   );
-  const lineFirst = namesFood(text);
 
   return (
     <>
@@ -242,8 +247,13 @@ export function FoundStatus({ found, text }: FoundStatusProps) {
         <>
           Nothing found for “{text.trim()}”. <span className="inline-block">Try another word.</span>{" "}
           {found.saysHowDishesAreFound && (
-            <span className="block pt-1.5 text-ui-sm text-muted-foreground">
-              {howDishesAreFound}
+            <span
+              className={cn(
+                "block pt-1.5",
+                namesFood(text) ? "text-ui-md" : "text-ui-sm text-muted-foreground",
+              )}
+            >
+              {lineOnDishes(text)}
             </span>
           )}
         </>
@@ -260,6 +270,13 @@ export function FoundStatus({ found, text }: FoundStatusProps) {
  * something else, such as "friend", goes without it.
  */
 const howDishesAreFound = "Dishes are found by their name or kind, not by what is in them.";
+
+/** For one food it names the food, so that "no dish here" is never read as "no dish has it". */
+function lineOnDishes(text: string): string {
+  const food = foodNamed(text);
+  if (food === undefined) return howDishesAreFound;
+  return `This search does not show which dishes have ${food} in them.`;
+}
 
 const listFormat = new Intl.ListFormat("en-GB");
 

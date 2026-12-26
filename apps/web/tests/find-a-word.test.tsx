@@ -125,7 +125,8 @@ test("a food finds its word, and no dish that has it in its description", async 
   const howFound = page.getByText(
     "Dishes are found by their name or kind, not by what is in them.",
   );
-  await expect.element(howFound).toBeVisible();
+  await expect.element(ofFoods()).toBeVisible();
+  await expect.element(howFound).not.toBeInTheDocument();
   await field().fill("coconut curry");
   await expect
     .element(page.getByRole("status"))
@@ -141,16 +142,19 @@ test("a food finds its word, and no dish that has it in its description", async 
   await field().fill("num");
   await expect.poll(headings).toEqual(["Sets"]);
   await expect.element(howFound).toBeVisible();
-  const boxes = (heading: string) => ({
-    line: boxOf(howFound.element()),
+  const boxes = (heading: string, line = howFound) => ({
+    line: boxOf(line.element()),
     heading: boxOf(page.getByRole("heading", { level: 2, name: heading }).element()),
   });
   const last = boxes("Sets");
   expect(last.line.top).toBeGreaterThan(last.heading.bottom);
   await field().fill("coconut");
   await expect.poll(headings).toEqual(["Words"]);
-  const first = boxes("Words");
+  const first = boxes("Words", ofFoods());
   expect(first.line.bottom, "a food has the line first").toBeLessThanOrEqual(first.heading.top);
+  const main = page.getByRole("main").element();
+  const colour = getComputedStyle(ofFoods().element()).color;
+  expect(colour, "it is no grey print").toBe(getComputedStyle(main).color);
 });
 
 test("on a small phone with large text the line about allergies stands in full over the first dish", async () => {
@@ -554,6 +558,11 @@ async function open(setup: AppSetup): Promise<MountedApp> {
   const app = await mountApp("/phrases/words", setup);
   await expect.element(field()).toBeVisible();
   return app;
+}
+
+/** The line that stands first when somebody looks for a food. */
+function ofFoods() {
+  return page.getByText("This search does not show which dishes have coconut in them.");
 }
 
 function field() {

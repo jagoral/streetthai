@@ -51,32 +51,47 @@ export function isPlainlyNoFood(text: string, where: TextsOfApp): boolean {
   });
 }
 
-/** What people avoid, in English and as menus write it in Latin letters. None of them finds a dish. */
-export const foods = [
+/** What people avoid, in English, as the line on dishes can name it. */
+const englishFoods = [
   "almond bacon banana basil bean beef blood broth butter cashew celery cheese chicken chili chilli cockle",
   "clam coconut coriander crab cream dairy duck egg eggplant fish galangal garlic gluten honey kale",
-  "lard leek lime liver lobster lupin mango meat milk mollusc msg mushroom mussel mustard noodle nut offal",
+  "lard leek lime liver lobster lupin mango meat milk mollusc mushroom mussel mustard nut offal",
   "onion oyster papaya peanut pepper pork prawn rice salt sausage seafood sesame shallot shellfish",
-  "shrimp soy squid sugar tamarind tofu tomato vegetable wheat",
-  "moo mu goong kung gung gai kai khai nuea neua pla poo pu hoi pak phak kana het tua khao mamuang",
-  "som horapa manao tomato potato mussels",
+  "shrimp soy squid sugar tamarind tofu tomato vegetable wheat potato",
 ]
   .flatMap((line) => line.split(" "))
-  .filter((food) => food !== "noodle")
   .concat(
     ["coconut milk", "crispy pork", "dried shrimp", "fish sauce", "holy basil", "minced pork"],
     ["morning glory", "oyster sauce", "peanut butter", "pork leg", "shrimp paste", "soy sauce"],
-    [
-      "thai basil",
-      "water spinach",
-      "chicken fat",
-      "pak bung",
-      "pak boong",
-      "bai krapao",
-      "kha moo",
-    ],
-    ["moo krob", "dark soy sauce", "fried mussels", "eggs on rice", "grilled pork", "pork sausage"],
+    ["thai basil", "water spinach", "chicken fat", "dark soy sauce", "fried mussels"],
+    ["grilled pork", "pork sausage"],
   );
+
+/** What people avoid, in English and as menus write it in Latin letters. None of them finds a dish. */
+export const foods = [
+  "msg moo mu goong kung gung gai kai khai nuea neua pla poo pu hoi pak phak kana het tua khao mamuang",
+  "som horapa manao",
+]
+  .flatMap((line) => line.split(" "))
+  .concat(
+    englishFoods,
+    ["pak bung", "pak boong", "bai krapao", "kha moo", "moo krob"],
+    ["eggs on rice", "mussels"],
+  );
+
+const nameable: ReadonlySet<string> = new Set(englishFoods);
+
+/**
+ * The food that the text is, in small letters, when it is one food in English and nothing else. With a "no",
+ * with a second word or half typed it is none, because a sentence that names it could then be read as an answer.
+ */
+export function foodNamed(text: string): string | undefined {
+  const typed = text.trim().toLowerCase();
+  const isFood =
+    nameable.has(typed) ||
+    (!typed.includes(" ") && formsOf(typed).some((form) => nameable.has(form)));
+  return isFood ? typed : undefined;
+}
 
 const known: ReadonlySet<string> = new Set([
   ...foods,
