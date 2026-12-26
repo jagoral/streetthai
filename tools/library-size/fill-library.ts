@@ -102,6 +102,7 @@ function packOf(topic: (typeof topics)[number]) {
     prices: [],
     dishes: [],
     words: [
+      ...phrases.flatMap((phrase) => (phrase.variants ?? []).map(variantOf(phrase))),
       ...phrases.flatMap(({ moreLines }) => (moreLines?.lines ?? []).map(wordOf)),
       ...own.flatMap(({ steps }) =>
         steps.flatMap((step, index) => ("id" in step ? [wordOf(step, index)] : [])),
@@ -141,6 +142,16 @@ function introPack() {
       .filter(({ id }) => soundIntroScreens.flat().some((shown) => shown === id))
       .map(wordOf),
   });
+}
+
+/** A variant borrows the line of its own phrase, so it has as many words as the real one. */
+function variantOf(phrase: MapPhrase) {
+  const model = cards.find(({ id }) => id === phrase.id);
+  return (variant: MapWord, index: number): WordCard => {
+    const card = wordOf(variant, index);
+    if (model === undefined) return card;
+    return { ...card, lines: withMeanings(linesOf(model.lines, variant.id)) };
+  };
 }
 
 function wordOf({ id, meaning }: Pick<MapWord, "id" | "meaning">, index: number): WordCard {
