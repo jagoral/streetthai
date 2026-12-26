@@ -1,5 +1,5 @@
-import { expect, test } from "vitest";
-import { page, userEvent } from "vitest/browser";
+import { afterEach, expect, test } from "vitest";
+import { cdp, page, userEvent } from "vitest/browser";
 import { howItWorks } from "../src/features/answer-drill/answers-words.ts";
 import { ClipPlaybackError } from "../src/audio/audio-player.ts";
 import {
@@ -31,6 +31,10 @@ import {
 import { zoomText } from "./zoom-text.ts";
 
 useRidePage();
+
+afterEach(async () => {
+  await setMotion("reduce");
+});
 
 test("the first answer waits silently, and nothing gives it away", async () => {
   const { audio, motion } = mountAnswers();
@@ -350,6 +354,29 @@ test("an answer with ká says why, once in a run, over the buttons on a low phon
   expect(Math.min(...room)).toBeGreaterThanOrEqual(0);
 });
 
+test.each([
+  [195, 422],
+  [180, 360],
+  [160, 320],
+])(
+  "at 200%% zoom, %ix%i, the result is still in sight once the page is quiet, with motion",
+  async (width, height) => {
+    await setMotion("no-preference");
+    await page.viewport(width, height);
+    const mounted = mountAnswers();
+    for (const place of [1, 2]) {
+      await expect.element(page.getByText(`${place} of 6`)).toBeVisible();
+      await answer(mounted, place === 2);
+      await settle(mainOf());
+      await framesPassed();
+      const result = boxOf(slot("large-result"));
+      expect(result.top).toBeGreaterThanOrEqual(0);
+      expect(result.bottom).toBeLessThanOrEqual(boxOf(slot("screen-footer")).top);
+      await next().click();
+    }
+  },
+);
+
 test("with large text the page goes to the result in one movement", async () => {
   await page.viewport(320, 640);
   const mounted = mountAnswers({ motion: new FakeRideMotion(true) });
@@ -370,6 +397,12 @@ test("with large text the page goes to the result in one movement", async () => 
   expect(tops.length).toBeGreaterThan(0);
   for (const top of tops) expect(top).toBeGreaterThanOrEqual(0);
 });
+
+async function setMotion(value: "reduce" | "no-preference") {
+  await cdp().send("Emulation.setEmulatedMedia", {
+    features: [{ name: "prefers-reduced-motion", value }],
+  });
+}
 
 /** What shows the words of an answer. */
 const spoken = '[lang="th"], [data-slot="tone-syllable-text"]';
