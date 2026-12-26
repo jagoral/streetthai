@@ -452,5 +452,22 @@
         "line": "ไป=bpai:m ตลาด=dtà:l-làat:l *"
       }
     ]
+  },
+  "yes-please": {
+    "meaning": "Yes, please.",
+    "tip": "Ao means take. Say it when somebody offers you something, such as ice. To confirm that something is right, say châi.",
+    "line": "เอา=ao:m=take *",
+    "replies": [
+      {
+        "meaning": "Sure.",
+        "question": false,
+        "line": "ได้=dâai:f *"
+      },
+      {
+        "meaning": "Here you are.",
+        "question": false,
+        "line": "นี่=nîi:f *"
+      }
+    ]
   }
 }

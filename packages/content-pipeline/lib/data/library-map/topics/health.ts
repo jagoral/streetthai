@@ -9,8 +9,7 @@ export const health: MapTopic = {
   bestKnown: "dont-feel-well",
   story:
     "Too much sun, too much chili. A pharmacy is still open, and you say where it hurts. You also learn what to say after an accident, or when a friend has bad news.",
-  canSay:
-    "You can say where it hurts, ask for medicine and ask somebody to call the police, in Thai.",
+  canSay: "You can say where it hurts, ask for medicine and say what happened, in Thai.",
   cultureNotes: [],
   scenes: [
     {
@@ -139,18 +138,6 @@ export const health: MapTopic = {
           verbs: [],
           warnings: ["word-for-word"],
           replies: ["Where does it hurt?", "Did you hit your head?"],
-        },
-        {
-          id: "call-the-police",
-          meaning: "Please call the police!",
-          intent: "Ask a passer-by to phone the police.",
-          hint: "The tip gives both numbers: tourist police 1155, who speak English, and police 191.",
-          sentence: "statement",
-          to: "stranger",
-          verbs: [],
-          warnings: [],
-          replies: ["What happened?", "I'm calling them now."],
-          localUse: "The tourist police answer in English on 1155.",
         },
         {
           id: "lost-my-phone",

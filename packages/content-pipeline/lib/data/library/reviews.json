@@ -12462,6 +12462,55 @@
       "problems": [],
       "better": null,
       "date": "2026-12-26"
+    },
+    {
+      "textHash": "63255ffe32c67e19b2ff820a1664725b3d88687acba5d0785417fd8c47b487b3",
+      "backTranslation": {
+        "line": "I live here. (Unclear without context: it can equally mean \"I'm here\" / \"I'm at this place\", or \"It's here\" about a thing.)",
+        "replies": [
+          "Where are you from?",
+          "Have you been living here long? (Have you been here long?)"
+        ]
+      },
+      "scores": {
+        "meaning": 1,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 1
+      },
+      "problems": [
+        "Said without context, the line can also mean 'I'm here' or 'It's here'. It means 'I live here' only when the talk is already about living or visiting. Naming the city or the country removes the doubt, as the tip itself admits.",
+        "The English for reply 2 does not match its Thai. The Thai asks 'Have you been here long?' (long, or not yet), not 'How long have you been here?'."
+      ],
+      "better": "อยู่กรุงเทพครับ",
+      "date": "2026-12-26"
+    },
+    {
+      "textHash": "e959e79074792190884375d6becc6591bfb4ef5a830e7fba2881e45d58728a51",
+      "backTranslation": {
+        "line": "I live here. / I'm here. (polite, male speaker; without context it is unclear whether it means living here or just being here now, and the subject is left out, so it could also be \"It's here.\")",
+        "replies": [
+          "Where are you from? / Where have you come from? (polite, male speaker)",
+          "Have you been living here long? / Have you been here long? (polite, male speaker)"
+        ]
+      },
+      "scores": {
+        "meaning": 1,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [
+        "Said without context, the line can also mean 'I'm here' or 'It's here', so the contrast with being on holiday is not in the words. It is clear only as an answer to a question such as 'Are you here on holiday?'. The tip admits this and offers the city name, but the card does not name the question that makes the line clear."
+      ],
+      "better": "อยู่ที่นี่เลยครับ",
+      "date": "2026-12-26"
     }
   ],
   "live-near-here": [
@@ -14706,6 +14755,25 @@
           "Where are you from? (can also mean \"Where have you just come from?\")",
           "Do you like Thailand?"
         ]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-26"
+    },
+    {
+      "textHash": "2c3b52abb3ce67e07471a9c070301e51b7eb4b7e24de9916cea466a9d718d7fa",
+      "backTranslation": {
+        "line": "I'm here on a trip. (I came to travel / for a holiday.)",
+        "replies": ["Where are you from?", "How many days have you been here so far?"]
       },
       "scores": {
         "meaning": 2,
@@ -20594,6 +20662,53 @@
       ],
       "better": "นี่เพื่อนผมครับ",
       "date": "2026-12-25"
+    }
+  ],
+  "three-days": [
+    {
+      "textHash": "7c1c4bba0225b693042e1f152e36e14e8fac0e43ff1ed5aba9219d9ab77b204e",
+      "backTranslation": {
+        "line": "Three days.",
+        "replies": ["Do you like Thailand?", "You already speak Thai well, you know."]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 1,
+        "consistency": 2
+      },
+      "problems": [
+        "Reply 2 follows only loosely: the learner has said just a number of days, and the praise does not mention the short time. The word for 'already' also makes it sound a little like a verdict on progress; plain praise, or surprise that it has been only three days, would follow more naturally."
+      ],
+      "better": null,
+      "date": "2026-12-26"
+    },
+    {
+      "textHash": "b15779d22e5a4517734bb1f541b495cc33f363c366ac1cfb51790c44f5494c39",
+      "backTranslation": {
+        "line": "Three days. (polite, male speaker)",
+        "replies": [
+          "Do you like Thailand? (polite, male speaker)",
+          "You speak really well! (polite, male speaker)"
+        ]
+      },
+      "scores": {
+        "meaning": 1,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [
+        "The bare number and day does not say whether it is the time so far or the length of the whole trip. The learner wants to say how long they have been here, and a local would often add the short word for 'already' to make that clear. After a question that clearly asks about the time so far, the short line works."
+      ],
+      "better": "สามวันแล้วครับ",
+      "date": "2026-12-26"
     }
   ],
   "ticket-to-chiang-mai": [
@@ -35765,6 +35880,33 @@
       },
       "problems": [
         "Reply 1 is possible but a weak fit: a Thai person may thank a visitor who praises the country, but a bare thank you after a plain one-word yes to their own question sounds thin. They would sooner sound pleased, as in reply 2, or ask what the visitor likes."
+      ],
+      "better": null,
+      "date": "2026-12-26"
+    }
+  ],
+  "yes-please": [
+    {
+      "textHash": "cacf6e111e4509db861e6942de17dc8afc4b5dc38ddc9f32ee8f97a7547627f1",
+      "backTranslation": {
+        "line": "Yes, I'll take it. / Yes, I want it. (polite, male speaker)",
+        "replies": [
+          "Sure. / OK, can do. (polite, male speaker)",
+          "Here you go. (polite, male speaker)"
+        ]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 1,
+        "consistency": 2
+      },
+      "problems": [
+        "Reply 1 (Sure.) is understandable, but it fits better as an answer to a request than to somebody accepting an offer; a vendor would more often just acknowledge with the polite particle or hand the thing over.",
+        "Minor, in the tip: it explains the word only as 'take', but in this line it also carries the sense 'I want it', so a learner may not see how 'take' becomes 'Yes, please'. A few words on that would help."
       ],
       "better": null,
       "date": "2026-12-26"

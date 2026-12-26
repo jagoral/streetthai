@@ -26,6 +26,7 @@
               "how-much",
               "have-this-one",
               "no-thank-you",
+              "yes-please",
               "bottle-of-water",
               "check-bill"
             ]
@@ -261,6 +262,21 @@
         },
         {
           "kind": "phrase",
+          "id": "yes-please",
+          "situation": "First words, Buy something",
+          "intent": "Accept something that a vendor offers, such as ice. The partner of 'No, thank you.'.",
+          "sentence": "statement",
+          "replies": 2,
+          "notes": [
+            "The line means: Yes, please.",
+            "Said to: A food vendor, such as Lek. Address: Older sibling, or aunt or uncle for someone your parents' age.",
+            "They may reply: Sure.",
+            "They may reply: Here you are.",
+            "From an earlier review: The line is the first reply of the card 'Do you want to try some?', word for word: ao alone. The first reply is dâai alone, as on the card 'Please say that again.'. The second is nîi alone, as on the card 'Can I have the menu, please?'. The tip, in exactly these words: Ao means take. Say it when somebody offers you something, such as ice. To confirm that something is right, say châi."
+          ]
+        },
+        {
+          "kind": "phrase",
           "id": "bottle-of-water",
           "situation": "First words, Buy something",
           "intent": "At a small restaurant. Ask for one bottle of water.",
@@ -424,7 +440,13 @@
           {
             "id": "how-are-you",
             "title": "Small talk",
-            "phrases": ["hows-it-going", "im-good", "do-you-like-thailand", "yes-i-like-it"]
+            "phrases": [
+              "hows-it-going",
+              "im-good",
+              "three-days",
+              "do-you-like-thailand",
+              "yes-i-like-it"
+            ]
           },
           {
             "id": "out-with-bee",
@@ -512,8 +534,8 @@
             "The line means: I live here.",
             "Said to: Someone you have just met. Address: Their nickname once you know it. Before that, older sibling when unsure.",
             "They may reply: Where are you from?",
-            "They may reply: I live here too.",
-            "From an earlier review: Keep the line and the Word Meanings. The first reply is word for word the reply 'Where are you from?' of the phrase on-holiday; the second is the old first reply, word for word. The tip, in exactly these words: Here yùu means “live”, not “right now”. It is clearer with the city: yùu chiang-mài, I live in Chiang Mai."
+            "They may reply: Have you been here long?",
+            "From an earlier review: Keep the line and the Word Meanings. The first reply is word for word the reply 'Where are you from?' of the phrase on-holiday; the second is the line of the card 'How long have you been here?', word for word, with English that is closer to it, because it starts with the same words as this card, and the card 'Three days.' answers it. The tip, in exactly these words: Here yùu means “live”, not “right now”. It is clearer with the city: yùu chiang-mài, I live in Chiang Mai."
           ]
         },
         {
@@ -527,9 +549,9 @@
             "The line means: I'm here on holiday.",
             "Said to: Someone you have just met. Address: Their nickname once you know it. Before that, older sibling when unsure.",
             "They may reply: Where are you from?",
-            "They may reply: Do you like Thailand?",
+            "They may reply: How many days have you been here?",
             "What a Learner swaps in: work, or to study",
-            "From an earlier review: Keep the line and the Word Meanings, the tip and the first reply. The second reply is the question of the card 'Do you like Thailand?', word for word, because the learner can answer it."
+            "From an earlier review: Keep the line and the Word Meanings, the tip and the first reply. The second reply asks how many days the visitor has been here so far, in the short spoken form: come, how many, day, already. The card 'Three days.' answers it."
           ]
         },
         {
@@ -579,6 +601,22 @@
             "They may reply: Good to hear!",
             "They may reply: Have you eaten yet?",
             "From an earlier review: Keep the line and the Word Meanings, the tip and the first reply. The second reply is the question of the card 'Have you eaten yet?', word for word, because the learner can answer it."
+          ]
+        },
+        {
+          "kind": "phrase",
+          "id": "three-days",
+          "situation": "Getting to know people, Small talk",
+          "intent": "Answer \"How many days have you been here?\" with the shortest natural line: the number and day.",
+          "sentence": "statement",
+          "replies": 2,
+          "notes": [
+            "The line means: Three days.",
+            "Said to: Someone you have just met. Address: Their nickname once you know it. Before that, older sibling when unsure.",
+            "They may reply: Do you like Thailand?",
+            "They may reply: You speak really well!",
+            "What a Learner swaps in: any number, from the Numbers Word Set",
+            "From an earlier review: The line is the line of the card 'For three days.', word for word. The first reply is the question of the next card, 'Do you like Thailand?', word for word. The second is the reply 'You speak really well!' of the card 'I can speak a little Thai.', word for word. The tip, in exactly these words: Change sǎam for your own number: sɔ̌ɔng wan, two days. The question is gìi wan, how many days, or naan rʉ̌ʉ yang, long yet?"
           ]
         },
         {
@@ -1291,7 +1329,7 @@
           {
             "id": "when-something-goes-wrong",
             "title": "When something goes wrong",
-            "phrases": ["im-lost", "help-me", "to-hospital", "call-an-ambulance"]
+            "phrases": ["im-lost", "help-me", "to-hospital", "call-an-ambulance", "call-the-police"]
           }
         ],
         "bestKnown": "not-spicy",
@@ -1652,6 +1690,22 @@
             "They may reply: They're on their way.",
             "How locals use it: The ambulance number is 1669.",
             "From an earlier review: Keep the line, the Word Meanings and both replies. No medical advice. Please stands for the first and the last word on purpose, because this call is urgent. The tip, in exactly these words: Chûai and dûai both make this a polite request. The ambulance number is 1669, so show it on your phone as you say this."
+          ]
+        },
+        {
+          "kind": "phrase",
+          "id": "call-the-police",
+          "situation": "First days, When something goes wrong",
+          "intent": "Ask a passer-by to phone the police.",
+          "sentence": "statement",
+          "replies": 2,
+          "notes": [
+            "The line means: Please call the police!",
+            "Said to: A stranger. Address: Older sibling when you need to get their attention.",
+            "They may reply: What happened?",
+            "They may reply: I'm calling them now.",
+            "How locals use it: The tourist police answer in English on 1155.",
+            "From an earlier review: The tip gives both numbers: tourist police 1155, who speak English, and police 191."
           ]
         },
         {
@@ -8353,7 +8407,7 @@
       "about": {
         "access": "pass",
         "story": "Too much sun, too much chili. A pharmacy is still open, and you say where it hurts. You also learn what to say after an accident, or when a friend has bad news.",
-        "canSay": "You can say where it hurts, ask for medicine and ask somebody to call the police, in Thai.",
+        "canSay": "You can say where it hurts, ask for medicine and say what happened, in Thai.",
         "cultureNotes": [],
         "scenes": [
           {
@@ -8382,7 +8436,6 @@
             "title": "Trouble and bad news",
             "phrases": [
               "fell-off-scooter",
-              "call-the-police",
               "lost-my-phone",
               "leave-me-alone",
               "sorry-for-your-loss"
@@ -8544,22 +8597,6 @@
             "They may reply: Where does it hurt?",
             "They may reply: Did you hit your head?",
             "A word-for-word translation goes wrong here."
-          ]
-        },
-        {
-          "kind": "phrase",
-          "id": "call-the-police",
-          "situation": "Health and help, Trouble and bad news",
-          "intent": "Ask a passer-by to phone the police.",
-          "sentence": "statement",
-          "replies": 2,
-          "notes": [
-            "The line means: Please call the police!",
-            "Said to: A stranger. Address: Older sibling when you need to get their attention.",
-            "They may reply: What happened?",
-            "They may reply: I'm calling them now.",
-            "How locals use it: The tourist police answer in English on 1155.",
-            "From an earlier review: The tip gives both numbers: tourist police 1155, who speak English, and police 191."
           ]
         },
         {
