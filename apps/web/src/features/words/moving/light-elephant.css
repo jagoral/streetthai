@@ -1,0 +1,202 @@
+.light-sway {
+  transform-origin: 112px -42px;
+}
+
+.light-swing {
+  transform-origin: 0 0;
+}
+
+.light-shadow {
+  transform-origin: 110px -5px;
+}
+
+.light-feather {
+  transform: translate(34px, -15px);
+}
+
+.light-flower {
+  opacity: 0;
+  transform-origin: 116px -5px;
+
+  [data-step="2"] & {
+    opacity: 1;
+  }
+}
+
+[data-step="1"] {
+  & .light-elephant {
+    transform: translate(3px, -27px);
+  }
+
+  & .light-shadow {
+    opacity: 0.45;
+    transform: scaleX(0.6);
+  }
+
+  & .light-feather {
+    transform: translate(34px, -56px) rotate(-8deg);
+  }
+}
+
+[data-step="2"] {
+  & .light-elephant {
+    transform: translate(4px, -27px);
+  }
+
+  & .light-shadow {
+    opacity: 0;
+  }
+
+  & .light-feather {
+    opacity: 0;
+    transform: translate(20px, -84px) rotate(-24deg);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-step="1"] {
+    & .light-elephant {
+      animation: light-rise 1600ms cubic-bezier(0.33, 0, 0.3, 1);
+    }
+
+    & .light-sway {
+      animation: light-sway 1600ms ease-in-out;
+    }
+
+    & .light-shadow {
+      animation: light-shadow 1600ms cubic-bezier(0.33, 0, 0.3, 1);
+    }
+
+    & .light-feather {
+      animation: light-feather 1600ms cubic-bezier(0.33, 0, 0.3, 1);
+    }
+
+    & .light-swing {
+      animation: light-swing 1600ms ease-in-out;
+    }
+
+    & .light-elephant .moving-eye {
+      animation: moving-blink 200ms linear 1500ms;
+    }
+  }
+
+  [data-step="2"] {
+    & .light-flower {
+      animation: light-flower 420ms var(--ease-spring);
+    }
+
+    & .light-elephant {
+      animation: light-land 1400ms cubic-bezier(0.4, 0, 0.5, 1);
+    }
+
+    & .light-sway {
+      animation: light-sway-down 1400ms ease-in-out;
+    }
+
+    & .light-feather {
+      animation: light-away 800ms ease-out;
+    }
+
+    & .light-elephant .moving-eye {
+      animation: moving-blink 200ms linear 1600ms;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-step="0"] .light-elephant {
+    transform: translate(3px, -27px);
+  }
+
+  [data-step="0"] .light-shadow {
+    opacity: 0.45;
+    transform: scaleX(0.6);
+  }
+
+  [data-step="0"] .light-feather {
+    transform: translate(34px, -56px) rotate(-8deg);
+  }
+}
+
+@keyframes light-rise {
+  0% {
+    transform: none;
+  }
+
+  75% {
+    transform: translate(5px, -30px);
+  }
+}
+
+@keyframes light-sway {
+  25% {
+    transform: rotate(-6deg);
+  }
+
+  60% {
+    transform: rotate(4deg);
+  }
+}
+
+@keyframes light-shadow {
+  0% {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes light-feather {
+  0% {
+    transform: translate(34px, -15px);
+  }
+
+  75% {
+    transform: translate(32px, -60px) rotate(-4deg);
+  }
+}
+
+/* The feather and the elephant swing in the same time, because both weigh nothing. */
+@keyframes light-swing {
+  25% {
+    transform: rotate(-22deg);
+  }
+
+  60% {
+    transform: rotate(14deg);
+  }
+}
+
+@keyframes light-flower {
+  0% {
+    opacity: 1;
+    transform: scale(0.6, 0.1);
+  }
+}
+
+/* It rises a little and comes down slowly, and the flower does not bend. */
+@keyframes light-land {
+  0% {
+    transform: translate(3px, -27px);
+  }
+
+  40% {
+    transform: translate(7px, -30px);
+  }
+}
+
+@keyframes light-sway-down {
+  30% {
+    transform: rotate(5deg);
+  }
+
+  65% {
+    transform: rotate(-3deg);
+  }
+}
+
+@keyframes light-away {
+  0% {
+    opacity: 1;
+    transform: translate(34px, -56px) rotate(-8deg);
+  }
+}

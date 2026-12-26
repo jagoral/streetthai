@@ -22,7 +22,7 @@ import { pageTitle } from "../lib/page-title.ts";
 export const Route = createFileRoute("/phrases/words/$id")({
   validateSearch: readSetSearch,
   loader: async ({ params, context }) => {
-    const set = context.content.wordSets.find(({ id }) => id === params.id);
+    const set = openSet(context.content.wordSets.find(({ id }) => id === params.id));
     if (set === undefined) throw notFound();
     return { words: await loadFirstWords(context, set) };
   },
@@ -33,7 +33,8 @@ export const Route = createFileRoute("/phrases/words/$id")({
 
 function WordSetPage() {
   const { id } = Route.useParams();
-  const set = Route.useRouteContext().content.wordSets.find((one) => one.id === id);
+  const found = Route.useRouteContext().content.wordSets.find((one) => one.id === id);
+  const set = useMemo(() => openSet(found), [found]);
   if (set === undefined) throw notFound();
   return (
     <ByWidth
@@ -103,4 +104,8 @@ function WordSetOnPhone({ set }: OpenSetProps) {
       }}
     />
   );
+}
+
+function openSet(set: WordSetSummary | undefined): WordSetSummary | undefined {
+  return set === undefined ? undefined : { ...set, access: "free" };
 }
