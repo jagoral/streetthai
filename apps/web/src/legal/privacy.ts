@@ -10,7 +10,7 @@ export const privacyPolicy: LegalDocument = {
   lastUpdated: legalTextDate,
   effective: legalTextDate,
   summary:
-    "We collect only what the app needs to teach you and to take payment. Your recordings stay on your phone. We never sell your data.",
+    "We collect only what the app needs to teach you and to take payment. The app does not record you. We never sell your data.",
   sections: [
     {
       id: "who-we-are",
@@ -31,7 +31,11 @@ export const privacyPolicy: LegalDocument = {
           title: "2.1 Without an account",
           blocks: [
             p(
-              "Your progress, saved phrases, settings and food choices stay on your phone. We count page visits without cookies and without personal IDs.",
+              "What you do in the app stays on your device: your saved phrases, your settings, your place in each Topic, the days on which you heard a phrase, the answers you missed, the pictures you have seen, and the name, country and work you give in the first conversation. Clearing your browser data removes it, and Safari can remove it after seven days without a visit.",
+            ),
+            p("What you choose in Food is kept only until the page loads again."),
+            p(
+              "Our servers keep short-lived logs of requests, with your IP address. We do not count page visits.",
             ),
           ],
         },
@@ -41,7 +45,7 @@ export const privacyPolicy: LegalDocument = {
           title: "2.2 When you sign in or pay",
           blocks: [
             p(
-              "Your email address, an account ID, your sign-in sessions, your settings, your review history and whether you have a Thailand Pass. Paddle collects your payment details; we never see your card.",
+              "Your email address, an account ID, your sign-in sessions with the IP address and the browser they came from, and your Thailand Pass: when you bought it, when it ends and when you agreed to start it straight away. Your saved phrases and your progress are not part of your account. Paddle collects your payment details; we never see your card.",
             ),
           ],
         },
@@ -58,14 +62,12 @@ export const privacyPolicy: LegalDocument = {
       title: "3. How we use it and why",
       blocks: [
         p(
-          "To sign you in, keep your progress across phones, send sign-in codes, and check whether you have a Thailand Pass. We do this to provide the service you asked for (GDPR Art. 6(1)(b)).",
+          "To sign you in, send sign-in codes, and check whether you have a Thailand Pass. We do this to provide the service you asked for (GDPR Art. 6(1)(b)).",
         ),
         p(
-          "To count page visits and keep the service secure, using short-lived server logs. We do this because we have a legitimate interest in a working, safe service (Art. 6(1)(f)).",
+          "To keep the service secure, using short-lived server logs. We do this because we have a legitimate interest in a working, safe service (Art. 6(1)(f)).",
         ),
-        p(
-          "To send push reminders and reminder emails, only after you turn them on (Art. 6(1)(a)). You can turn them off at any time. We use no advertising trackers and never sell your data.",
-        ),
+        p("We send no reminders. We use no advertising trackers and never sell your data."),
         p(
           "You need an email address to create an account; everything else is optional. We make no decisions about you by automated means alone.",
         ),
@@ -76,7 +78,7 @@ export const privacyPolicy: LegalDocument = {
       title: "4. Who helps us run StreetThai",
       blocks: [
         p(
-          `Railway, Neon, Resend, Cloudflare and Plausible process data for us under written contracts. ${merchantOfRecord}, Google, Apple and Mozilla are independent controllers with their own policies.`,
+          `Railway, Neon, Resend and Cloudflare process data for us under written contracts. ${merchantOfRecord} is an independent controller with its own policy.`,
         ),
         {
           kind: "table",
@@ -94,15 +96,15 @@ export const privacyPolicy: LegalDocument = {
             ],
             [
               ["Neon"],
-              ["Stores accounts and synced progress"],
-              ["Email, account ID, sessions, settings, review history"],
+              ["Stores accounts and Thailand Passes"],
+              ["Email, account ID, sessions with IP address and browser, Thailand Pass"],
               ["EU (Frankfurt)"],
               ["DPF, SCCs"],
               [link("Policy", "https://neon.com/privacy-policy")],
             ],
             [
               ["Resend"],
-              ["Sends sign-in codes and reminder emails you turn on"],
+              ["Sends sign-in codes"],
               ["Email address"],
               ["EU (Ireland)"],
               ["DPF, SCCs"],
@@ -117,14 +119,6 @@ export const privacyPolicy: LegalDocument = {
               [link("Policy", "https://www.cloudflare.com/privacypolicy/")],
             ],
             [
-              ["Plausible"],
-              ["Page counts, no cookies"],
-              ["Page visits, no personal IDs"],
-              ["EU (Estonia, Germany)"],
-              ["Stays in the EU"],
-              [link("Policy", "https://plausible.io/privacy")],
-            ],
-            [
               ["Paddle"],
               ["Payments, receipts and VAT (independent controller)"],
               ["Name, email, billing country, payment details"],
@@ -132,30 +126,16 @@ export const privacyPolicy: LegalDocument = {
               ["UK adequacy"],
               [link("Policy", "https://www.paddle.com/legal/privacy")],
             ],
-            [
-              ["Apple, Google, Mozilla"],
-              ["Deliver push reminders you turn on (independent controllers)"],
-              ["Push token and an encrypted message with no lesson text"],
-              ["Global"],
-              ["DPF, SCCs"],
-              [
-                link("Apple", "https://www.apple.com/legal/privacy/"),
-                ", ",
-                link("Google", "https://policies.google.com/privacy"),
-                ", ",
-                link("Mozilla", "https://www.mozilla.org/privacy/"),
-              ],
-            ],
           ],
         },
       ],
     },
     {
       id: "ai-voices-and-recordings",
-      title: "5. AI, voices and your recordings",
+      title: "5. AI and voices",
       blocks: [
         p(
-          'Some practice audio is made ahead of time by an AI voice and is marked "AI voice" in the app. No data about you is sent to make it. When you record yourself, the recording and the pitch comparison stay on your phone and are never uploaded. If we add AI help that uses what you type, we add the provider to the table above before it goes live.',
+          'All practice audio is made ahead of time by an AI voice and is marked "AI voice" in the app. No data about you is sent to make it. The app does not use your microphone. If we add AI help that uses what you type, we add the provider to the table above before it goes live.',
         ),
       ],
     },

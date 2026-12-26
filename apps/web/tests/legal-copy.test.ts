@@ -7,6 +7,9 @@ import { termsOfService } from "../src/legal/terms.ts";
 const notSoldOrBuilt =
   /\bplans?\b|\bpro\b|monthly|annual|subscription|early access|coming soon|trial|google|one[ -]tap|in settings|offline|24 months|7-day/i;
 
+const notCollected =
+  /plausible|push|reminder email|synced|review history|across phones|your recording|record yourself|some practice audio|google|mozilla/i;
+
 test.each([termsOfService, refundPolicy])(
   "the $title names nothing StreetThai does not sell or do today",
   (document) => {
@@ -24,9 +27,9 @@ test("the Terms sell one 90-Day Thailand Pass, once, without renewal, and delete
   expect(text.match(/(?<!90-Day )Thailand Pass|90-Day Pass/g)).toBeNull();
 });
 
-test("the Privacy Policy names Google only for push, no plans, and deletes accounts by email", () => {
-  const withoutPushServices = documentText(privacyPolicy).replace("Google, Apple and Mozilla", "");
-  expect(withoutPushServices).not.toMatch(notSoldOrBuilt);
+test("the Privacy Policy names nothing StreetThai does not do today, and deletes accounts by email", () => {
+  expect(documentText(privacyPolicy)).not.toMatch(notSoldOrBuilt);
+  expect(JSON.stringify(privacyPolicy)).not.toMatch(notCollected);
   expect(documentText(privacyPolicy)).toContain(
     "To delete your account, email support@streetthai.app and ask us to delete it.",
   );
