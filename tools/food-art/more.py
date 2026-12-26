@@ -52,9 +52,12 @@ def khamoo(p,lo):
         d=f'M{top[0]}L{top[1]}L{top[2]}L{top[3]}L{q(34,5)}L{q(22,12)}L{q(8,10)}L{q(-6,15)}L{q(-20,11)}L{q(-33,7)}Z';j=lambda f:f'<path d="{d}" fill="{f}" stroke="{f}" stroke-width="4" stroke-linejoin="round"/>';e='M'+'L'.join(top)
         return T(x,y,a,T(1,4.500,0,j(p['kha2']))+j(p['kha'])+T(0,6.500,0,S(e,p['khaf'],6.500))+S(e,p['kskin'],8)+T(0,-1.500,0,S(f'M{top[1]}L{top[2]}',p['gloss'],2.600))+S('M-20 6L-4 4M6 5L22 3',p['kha3'],2.400 if not lo else 3.200),k)
     mt=G('Meat',P(wob(118,96,50,46,3,14,.09),p['ksau']),*(cut(x,y,a,k,i) for i,(x,y,a,k) in enumerate([(116,54,-12,.95),(136,72,12,.92),(104,84,-20,.98),(128,98,6,.98),(108,116,-10,.95)] if not lo else [(114,60,-16,1.1),(130,88,12,1.08),(110,114,-10,1.14)])))
-    def stem(x,y,a,l):return T(x,y,a,S(f'M{f1(-l/2)} 2Q0 -2 {f1(l/2)} 1',p['kale'],9 if not lo else 13)+S(f'M{f1(-l/2)} 0Q0 -4 {f1(l/2)} -1',p['kale3'],5.500 if not lo else 8))
-    wilt=lambda x,y,a,k,i:T(x,y,a,P(wob(1,3,20,12,i+3,11,.16,.08),p['kale2'])+P(wob(0,0,20,12,i+3,11,.16,.08),p['kale'])+S('M-11 -2Q-2 -8 9 -4M-5 5Q3 1 11 3',p['mg2'],2.200 if not lo else 3),k)
-    gr=G('Greens',*(stem(*v) for v in([(46,62,-62,30),(56,70,-50,28),(38,112,70,30)] if not lo else [(48,68,-58,34)])),*(wilt(x,y,a,k,i) for i,(x,y,a,k) in enumerate([(50,88,20,1),(46,108,-24,1.05),(56,126,14,1)] if not lo else [(48,96,10,1.35),(54,122,-16,1.3)])),*(stem(*v) for v in([(60,104,-30,26),(48,136,24,28)] if not lo else [(58,108,-28,32)])))
+    def leaf(x,y,a,k,i):
+        "one wilted leaf that grows out of its pale stalk, stalk to the left"
+        st=S('M-26 3Q-14 -2 2 0',p['kale'],8 if not lo else 11)+S('M-26 1.500Q-14 -3 2 -1',p['kale3'],4.600 if not lo else 6.500)
+        bl='M-6 -1C-2 -13 12 -16 24 -9C31 -5 31 5 23 9C11 15 -2 11 -6 1Z'
+        return T(x,y,a,T(1,3,0,P(bl,p['kale2']))+P(bl,p['kale'])+st+S('M0 -.5Q10 -3 22 -1M8 -2L13 -8M9 -1L15 5' if not lo else 'M0 -.5Q10 -3 21 -1',p['kale3'],2 if not lo else 3.200),k)
+    gr=G('Greens',*(leaf(x,y,a,k,i) for i,(x,y,a,k) in enumerate([(56,66,112,.98),(42,92,84,1),(62,96,100,1),(48,118,72,.98)] if not lo else [(58,76,104,1.25),(46,108,78,1.25)])))
     return plate(p)+loose(p,lo,106,108,66,58,'gap',('rice','rice','rice'),3)+mt+gr+food.dip(p,lo,146,150,'#d9702f','#ffc48f',[('#b3170f',-7,4),('#b3170f',7,8),('#fbf0cf',6,-4),('#b3170f',0,-3),('#fbf0cf',-2,12),('#b3170f',11,1),('#fbf0cf',-11,-3)])
 def mooping(p,lo):
     "five sticks of sweet grilled pork, as many as the order asks for: thin strips folded onto the stick, glossy, charred at the edges"
