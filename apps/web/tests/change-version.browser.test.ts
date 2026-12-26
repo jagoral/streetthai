@@ -131,8 +131,11 @@ describe("on a first visit, when nothing is stored", () => {
   test("a file that is gone loads the page that the tap leads to, and once", async () => {
     const app = openAt("/");
     app.history.push("/settings");
-    expect(loseFile()).toBe(false);
-    await expect.poll(() => app.loads).toEqual(["/settings"]);
+    expect([loseFile(), loseFile(), loseFile()]).toEqual([false, false, false]);
+    await expect.poll(() => app.loads).not.toEqual([]);
+    loseFile();
+    await answered();
+    expect(app.loads).toEqual(["/settings"]);
     const again = openAt("/settings");
     loseFile();
     await answered();

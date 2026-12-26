@@ -40,6 +40,8 @@ export function changeVersionCalmly(history: RouterHistory, surroundings: Surrou
   let left: Element | null = null;
   let from = history.location.pathname;
   let isOnTheWay = false;
+  /** A page misses several files at once, and one load is enough for all of them. */
+  let isChanging = false;
 
   /** The history writes the address a moment after it tells of a move, and a reload must not overtake it. */
   function change(): void {
@@ -48,8 +50,12 @@ export function changeVersionCalmly(history: RouterHistory, surroundings: Surrou
   }
 
   async function changeWithServer(): Promise<void> {
+    if (isChanging) return;
+    isChanging = true;
     const { location } = history;
-    if ((await surroundings.doesServerAnswer()) && history.location === location) change();
+    const answers = await surroundings.doesServerAnswer();
+    isChanging = answers && history.location === location;
+    if (isChanging) change();
   }
 
   history.subscribe(({ location, action }) => {
