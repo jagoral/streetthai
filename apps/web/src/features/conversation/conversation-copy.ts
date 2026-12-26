@@ -1,3 +1,4 @@
+import { whyHighPoliteWord } from "../../lib/high-polite-word.ts";
 import { politeWords, type Voice } from "@streetthai/content";
 import {
   hidesWords,
@@ -168,7 +169,7 @@ export function noteOf(
           };
     case "ask-name": {
       if (voice === "female") {
-        const text = `In a question, ${female} becomes ${lastSound(step)}.`;
+        const text = whyHighPoliteWord(voice);
         return isNow ? { now: "Now say it.", text } : { text: `Listen first. ${text}` };
       }
       return isNow
@@ -180,9 +181,7 @@ export function noteOf(
         text: "Thai often leaves out “I” and “my”. This line says: name, Bee, polite word.",
       };
     case "ask-country":
-      return voice === "male"
-        ? { text: `In a question, women say ${lastSound(step)}.` }
-        : undefined;
+      return voice === "male" ? { text: whyHighPoliteWord(voice) } : undefined;
     case "own-country":
       if (run.isOpen)
         return {
@@ -276,10 +275,6 @@ function talkNote(
 }
 
 /** The polite word that ends the line, which a woman says in another tone in a question. */
-function lastSound({ words }: ConversationStep): string {
-  return spelled(words.at(-1)?.syllables ?? []);
-}
-
 /** Its bar looks like deleted text inside a word, so it stands alone too. The sound intro teaches it again. */
 const newVowel: LetterHelp = {
   letter: "ʉ",

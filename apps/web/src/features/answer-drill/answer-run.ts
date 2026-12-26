@@ -2,6 +2,7 @@ import type { VendorLine, Voice } from "@streetthai/content";
 import type { StageMemory } from "../../stage/stage-memory.ts";
 import type { RunCounts } from "./answers-words.ts";
 import type { Missed } from "./missed-store.ts";
+import { hasHighPoliteWord } from "../../lib/high-polite-word.ts";
 import { reordered, type Random } from "../../lib/shuffled.ts";
 import type { AnswerQuestion, HeardAnswer } from "./answer-questions.ts";
 
@@ -51,6 +52,14 @@ export function openAnswer({ questions, round }: AnswerRun): AskedAnswer | undef
 
 export function lineOf({ lines, voice }: AskedAnswer): VendorLine {
   return lines[voice];
+}
+
+/** Whether the open answer is the first one of the round whose polite word is ká. Only this one explains it. */
+export function isFirstHighPoliteWord({ questions, round }: AnswerRun): boolean {
+  const first = round.ids.findIndex((id) =>
+    questions.some((question) => question.id === id && hasHighPoliteWord(lineOf(question))),
+  );
+  return first === round.index;
 }
 
 export function pickMeaning(run: AnswerRun, meaning: string): AnswerRun {

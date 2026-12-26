@@ -11,10 +11,12 @@ import { AnswerEndStage } from "./answer-end-stage.tsx";
 import { AnswerQuestionScreen } from "./answer-question-screen.tsx";
 import { AnswerQuestionStage } from "./answer-question-stage.tsx";
 import type { Random } from "../../lib/shuffled.ts";
+import { whyHighPoliteWord } from "../../lib/high-polite-word.ts";
 import { answerQuestions, type AnswerSource } from "./answer-questions.ts";
 import {
   heardBefore,
   inVoice,
+  isFirstHighPoliteWord,
   keepAsked,
   keepRun,
   keptRun,
@@ -147,6 +149,7 @@ function Drill({
       total: round.ids.length,
       audio,
       exit,
+      note: isFirstHighPoliteWord(run) ? whyHighPoliteWord(ownVoice) : undefined,
       pick: round.pick,
       onPick: pick,
       onNext: () => goOn(nextAnswer(run)),

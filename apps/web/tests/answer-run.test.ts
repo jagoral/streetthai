@@ -7,6 +7,7 @@ import {
   countsOf,
   heardBefore,
   inVoice,
+  isFirstHighPoliteWord,
   keepAsked,
   keepRun,
   keptRun,
@@ -31,6 +32,17 @@ test("the voices take turns, a woman first, and one voice can say all of them", 
     "male",
     "male",
   ]);
+});
+
+test("only the first answer that ends in ká explains it, and none in a man's voice does", () => {
+  const asks = (id: string): AnswerQuestion => ({
+    ...question(id, `right ${id}`),
+    lines: { male: line, female: { ...line, particle: "ká" } },
+  });
+  const run = inVoice(startRun([question("a", "right a"), asks("b"), asks("c")]), "female");
+  const explained = [run, nextAnswer(run), nextAnswer(nextAnswer(run))].map(isFirstHighPoliteWord);
+  expect(explained).toEqual([false, true, false]);
+  expect(isFirstHighPoliteWord(nextAnswer(inVoice(run, "male")))).toBe(false);
 });
 
 test("a pick stays, and Next opens the answer after it", () => {
