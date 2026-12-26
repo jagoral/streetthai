@@ -225,6 +225,19 @@ test.each([360, 390, 430])(
   },
 );
 
+test.each([
+  [360, 640, "About allergies, below"],
+  [320, 400, "More of your order below"],
+])("at %i x %i the screen for the vendor says %s", async (width, height, words) => {
+  await page.viewport(width, height);
+  await mountApp("/food/pad-kra-pao", { content: today });
+  const extras = page.getByRole("group", { name: "Change your order" }).getByRole("button");
+  await expect.element(extras.first()).toBeVisible();
+  for (const extra of extras.elements()) await userEvent.click(extra);
+  await page.getByRole("button", { name: "Show the vendor" }).click();
+  await expect.element(page.getByRole("dialog").getByText(words)).toBeVisible();
+});
+
 test("on a common phone the lesson begins above the buttons, and its way in goes once it is there", async () => {
   await mountApp("/food/pad-thai", { content });
   const slower = page.getByRole("button", { name: "Slower" });

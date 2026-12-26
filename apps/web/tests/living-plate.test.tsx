@@ -20,21 +20,23 @@ test.each(orders)("the plate of $slug with $order", async ({ slug, names }) => {
   await mountApp(`/food/${slug}`, { content });
   await expect.poll(layers).toContain("always");
   for (const name of names) await extra(name).click();
-  const hasLessChili = names.some((name) => name === "Less spicy" || name === "No chili");
+  const wantsNoChili = names.includes("No chili");
+  const wantsLessChili = wantsNoChili || names.includes("Less spicy");
   await expect
     .poll(layers)
     .toEqual([
       "always",
-      ...(hasLessChili ? [] : ["more-chili"]),
+      ...(wantsNoChili ? [] : ["last-chili"]),
+      ...(wantsLessChili ? [] : ["more-chili"]),
       ...(names.includes("Fried egg") ? ["fried-egg"] : []),
     ]);
 });
 
 test.each(orders)("$slug: a second press on $order gives the usual plate back", async (order) => {
   await mountApp(`/food/${order.slug}`, { content });
-  await expect.poll(layers).toEqual(["always", "more-chili"]);
+  await expect.poll(layers).toEqual(["always", "last-chili", "more-chili"]);
   for (const name of [...order.names, ...order.names]) await extra(name).click();
-  await expect.poll(layers).toEqual(["always", "more-chili"]);
+  await expect.poll(layers).toEqual(["always", "last-chili", "more-chili"]);
 });
 
 test("sauce on the side does not take the sauce out of the picture", async () => {

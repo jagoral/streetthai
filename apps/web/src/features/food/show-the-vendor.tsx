@@ -64,7 +64,7 @@ export function ShowTheVendor({
         clipSource={order.clip?.source}
         {...(chosen.length > 0 && { playLabel: playWith(chosen.length) })}
       >
-        <VendorWords>
+        <VendorWords note={<p className="pt-3 pb-1 text-ui-md text-pretty">{notEverything}</p>}>
           <WhoSaysWhat voice={voice} onChoose={onVoiceChange} className="pb-1" />
           {rowsOf(order).map((row) => (
             <ThaiToShow key={row.thai} line={row} isOneOfMany={isOneOfMany} isEven />
@@ -85,7 +85,6 @@ export function ShowTheVendor({
               <p className="text-ui-md text-muted-foreground">{meaning}</p>
             </div>
           ))}
-          <p className="pt-3 pb-1 text-ui-md text-pretty">{notEverything}</p>
         </VendorWords>
       </ShowThaiSheet>
     </Sheet>
@@ -94,22 +93,29 @@ export function ShowTheVendor({
 
 interface VendorWordsProps {
   readonly children: ReactNode;
+  readonly note: ReactNode;
 }
 
-/** The part that scrolls. It says "More below" while some of it is out of sight there. */
-function VendorWords({ children }: VendorWordsProps) {
+/** The part that scrolls. While something is out of sight below, it says whether that is the order or only the note. */
+function VendorWords({ children, note }: VendorWordsProps) {
   const page = useRef<HTMLDivElement>(null);
   const end = useRef<HTMLDivElement>(null);
-  const [moreBelow, setMoreBelow] = useState(false);
+  const orderEnd = useRef<HTMLDivElement>(null);
+  const [below, setBelow] = useState({ order: false, note: false });
 
   useEffect(() => {
-    if (end.current === null) return;
+    if (end.current === null || orderEnd.current === null) return;
     const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry !== undefined) setMoreBelow(!entry.isIntersecting);
+      (entries) => {
+        for (const { target, isIntersecting } of entries)
+          setBelow((last) => ({
+            ...last,
+            [target === end.current ? "note" : "order"]: !isIntersecting,
+          }));
       },
       { root: page.current, rootMargin: everythingAbove },
     );
+    observer.observe(orderEnd.current);
     observer.observe(end.current);
     return () => observer.disconnect();
   }, []);
@@ -125,16 +131,18 @@ function VendorWords({ children }: VendorWordsProps) {
         )}
       >
         {children}
+        <div ref={orderEnd} />
+        {note}
         <div ref={end} className="h-px" />
         <div className="h-4" />
       </div>
-      {moreBelow && (
+      {(below.order || below.note) && (
         <p
           aria-hidden="true"
           data-slot="more-below"
           className="pointer-events-none absolute inset-x-0 bottom-0 flex items-center justify-center gap-1.5 bg-background pt-2 text-ui-md font-medium"
         >
-          More below
+          {below.order ? "More of your order below" : "About allergies, below"}
           <svg
             viewBox="0 0 24 24"
             className="size-4.5 shrink-0"

@@ -10,9 +10,9 @@ export interface LivingPlateProps {
 }
 
 /**
- * The plate as it is ordered. An egg comes only when somebody asks for one. With less spicy or no chili some of
- * the chilies leave and two stay, because food without added chili can still be hot. Nothing else that belongs to
- * the dish ever leaves the plate. A dish without a drawing in layers shows its picture.
+ * The plate as it is ordered. An egg comes only when somebody asks for one. With less spicy two of
+ * the chilies stay, and with no chili every loose slice leaves. Nothing else that belongs to the dish ever leaves
+ * the plate. A dish without a drawing in layers shows its picture.
  */
 export function LivingPlate({ dish, chosen, className }: LivingPlateProps) {
   const file = livingPlateFiles[dish.slug];
@@ -28,6 +28,12 @@ export function LivingPlate({ dish, chosen, className }: LivingPlateProps) {
     >
       <EmptyPlate slug={dish.slug} />
       <use href={`${file}#always`} data-layer="always" />
+      <use
+        href={`${file}#last-chili`}
+        data-layer="last-chili"
+        data-there={!asksFor("no-chili")}
+        className="plate-layer"
+      />
       <use
         href={`${file}#more-chili`}
         data-layer="more-chili"

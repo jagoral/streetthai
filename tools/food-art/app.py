@@ -19,7 +19,7 @@ COLOURS={'rim':('#a3b5d0','#6a6a73'),'plate':('#dfe7f2','#2f2f34'),'bowl':('#819
 SIZES={'large':88,'small':72}   # px on the phone; from 76 down food.py draws the simpler one
 HEX='#[0-9a-fA-F]{6}(?:[0-9a-fA-F]{2})?'   # the last two are the transparency
 # The dishes whose plate follows the order on their own page, and whether an order can add an egg to the plate.
-# Only what somebody adds and the number of chilies change. Nothing that belongs to the dish ever leaves the plate, and two chilies always stay, because a plate without any would promise that nothing hot is in the food.
+# Only what somebody adds and the number of chilies change. With less spicy two chilies stay, and with no chili every loose slice leaves, because somebody who asks for none must see that the page understood. Nothing else that belongs to the dish ever leaves the plate.
 LIVING={'pad-kra-pao':('holy-basil',True),'som-tam':('papaya-salad',False)}
 def drawing(name,size,choices,named=False):
     "the drawing with a variable for each colour that differs by theme"
@@ -33,11 +33,12 @@ def unnamed(body):return re.sub(' data-n="[^"]*"','',body)
 def file(drawings):
     return '<svg xmlns="http://www.w3.org/2000/svg">'+''.join(f'<symbol id="{k}" viewBox="0 0 200 200" overflow="visible">{unnamed(v)}</symbol>' for k,v in drawings.items())+'</svg>\n'
 def layers(name,has_egg):
-    "the large drawing in parts that lie on each other: what always stays, the chilies that leave, and what an order adds"
+    "the large drawing in parts that lie on each other: what always stays, the chilies that only no chili takes, those that less spicy takes too, and what an order adds"
     draw=lambda spice,extras:drawing(name,SIZES['large'],{'spice':spice,**({'extras':extras} if has_egg else {})},named=True)
-    less,usual,chili,end=draw('less spicy',[]),draw('medium spicy',[]),'<g data-n="Chili">','</g>'
+    none,less,usual,chili,end=draw('no chili',[]),draw('less spicy',[]),draw('medium spicy',[]),'<g data-n="Chili">','</g>'
     assert less.rindex('<g data-n=')==less.index(chili) and usual.startswith(less.removesuffix(end)),f'{name}: the chilies do not lie on top'
-    parts={'always':less,'more-chili':chili+usual[len(less)-len(end):]}
+    last=less.index(chili);assert none==less[:last],f'{name}: without chili more than the chilies is missing'
+    parts={'always':none,'last-chili':less[last:],'more-chili':chili+usual[len(less)-len(end):]}
     if has_egg:egg=draw('medium spicy',['a fried egg']);parts['fried-egg']=egg[egg.index('<g data-n="Egg">'):]
     return parts
 def css():

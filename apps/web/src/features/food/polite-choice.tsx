@@ -8,7 +8,7 @@ export interface WhoSaysWhatProps {
   readonly className?: string;
 }
 
-/** The polite word of the Learner as two buttons that also say who says which. */
+/** The polite word of the Learner as one switch that also says who says which. */
 export function WhoSaysWhat({ voice, onChoose, className }: WhoSaysWhatProps) {
   const voiced = useVoiced();
   return (
@@ -17,7 +17,7 @@ export function WhoSaysWhat({ voice, onChoose, className }: WhoSaysWhatProps) {
       role="group"
       aria-label="Who says which polite word"
       className={cn(
-        "grid grid-cols-[repeat(auto-fit,minmax(min(100%,8rem),1fr))] gap-2",
+        "grid grid-cols-[repeat(auto-fit,minmax(min(100%,8rem),1fr))] rounded-[1.75rem] border border-border bg-card p-1",
         className,
       )}
     >
@@ -27,7 +27,7 @@ export function WhoSaysWhat({ voice, onChoose, className }: WhoSaysWhatProps) {
           type="button"
           aria-pressed={value === voice}
           onClick={() => onChoose(value)}
-          className="flex min-h-11 items-center justify-center gap-1.5 rounded-full border border-border bg-card px-2 text-ui-md text-card-foreground transition-[scale,background-color] duration-120 ease-settle active:scale-97 aria-pressed:border-transparent aria-pressed:bg-secondary motion-reduce:active:scale-100 forced-colors:aria-pressed:border-[Highlight]"
+          className="flex min-h-11 items-center justify-center gap-1.5 rounded-full px-2 text-ui-md text-card-foreground transition-[scale,background-color] duration-120 ease-settle active:scale-97 aria-pressed:bg-secondary motion-reduce:active:scale-100 forced-colors:aria-pressed:bg-[Highlight] forced-colors:aria-pressed:text-[HighlightText]"
         >
           {value === "male" ? "Men" : "Women"} say
           <span className="font-sound font-semibold">
