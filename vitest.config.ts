@@ -1,6 +1,7 @@
 import tailwindcss from "@tailwindcss/vite";
 import { playwright } from "@vitest/browser-playwright";
 import { configDefaults, defineConfig } from "vitest/config";
+import { SizeSequencer } from "./tools/vitest/size-sequencer.ts";
 import { StuckSuiteReporter } from "./tools/vitest/stuck-suite-reporter.ts";
 import { SuiteBudgetReporter } from "./tools/vitest/suite-budget-reporter.ts";
 
@@ -15,6 +16,9 @@ const exclude = [
 export default defineConfig({
   test: {
     retry: 0,
+    // PLATFORM: vitest@5.1.2 looks again only every 50 ms, and the tests wait for thousands of results.
+    expect: { poll: { interval: 10 } },
+    sequence: { sequencer: SizeSequencer },
     reporters: [
       ...configDefaults.reporters,
       new SuiteBudgetReporter({ budgetMs: 60_000, shardBudgetMs: 90_000 }),
