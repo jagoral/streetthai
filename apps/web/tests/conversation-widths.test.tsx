@@ -1,6 +1,6 @@
 import { afterEach, expect, test } from "vitest";
 import { page } from "vitest/browser";
-import type { Place } from "../src/features/conversation/conversation-run.ts";
+import type { Place } from "../src/features/conversation/conversation-places.ts";
 import { useRidePage } from "./ball-ride-harness.tsx";
 import { act } from "./build-up-harness.tsx";
 import { ball, openConversation } from "./conversation-harness.tsx";

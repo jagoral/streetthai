@@ -1,5 +1,11 @@
 import type { Voice } from "@streetthai/content";
 import { describe, expect, test } from "vitest";
+import {
+  noChoices,
+  places,
+  type Choices,
+  type Place,
+} from "../src/features/conversation/conversation-places.ts";
 import { noteOf, plainNote, statusOf } from "../src/features/conversation/conversation-copy.ts";
 import {
   conversationButtons,
@@ -11,18 +17,14 @@ import {
   keyBefore,
   keyOf,
   openConversation,
-  places,
   type ConversationEvent,
   type ConversationRun,
-  type Place,
 } from "../src/features/conversation/conversation-run.ts";
 import {
   knownChoices,
-  noChoices,
   ownKeys,
   spelled,
   stepOf,
-  type Choices,
 } from "../src/features/conversation/conversation-steps.ts";
 import { writtenCountry } from "../src/features/conversation/written-country.ts";
 import { conversation, manyCountries } from "./conversation-library.ts";
@@ -73,7 +75,7 @@ describe("line by line", () => {
     const answered = conversationRun(asks, { type: "chose-country", country: "another" });
     expect([answered.isWriting, answered.isOpen]).toEqual([true, true]);
     expect(plain(answered)).toBe(
-      "The English name is fine for now. If we have the Thai name, you will hear it. What you write stays on this device.",
+      "If your country is not in our lists, we have no Thai name and no sound for it yet. The English name is fine. It stays on this device.",
     );
     const wrote = conversationRun(answered, { type: "wrote", text: " Brazil " });
     expect(wrote.choices).toMatchObject({ country: "another", ownCountry: "Brazil" });
@@ -116,7 +118,25 @@ describe("line by line", () => {
     const none = conversationRun(asks, { type: "chose-occupation", occupation: "none" });
     expect([keyOf(none), keyBefore(none)]).toEqual(["nice", "own-country"]);
     const back = after(none, "back");
-    expect([keyOf(back), back.choices.occupation]).toEqual(["ask-work", undefined]);
+    expect([keyOf(back), back.choices.occupation]).toEqual(["ask-work", "none"]);
+  });
+
+  test("whoever chose “None of these” and starts the lines again is asked again", () => {
+    const none: Choices = { ...polish, occupation: "none" };
+    const country = at({ part: "learn", key: "own-country" }, none);
+    const asks = after(country, "next");
+    expect(keyOf(asks)).toBe("ask-work");
+    expect(asks.choices.occupation, "opening the question deletes nothing").toBe("none");
+    const online = conversationRun(asks, { type: "chose-occupation", occupation: "work-online" });
+    expect([keyOf(online), online.choices.occupation]).toEqual(["own-work", "work-online"]);
+  });
+
+  test("a kept answer stays while the lines start again, and can be changed", () => {
+    const country = at({ part: "learn", key: "own-country" }, polish);
+    const asks = after(country, "next");
+    expect([keyOf(asks), asks.choices]).toEqual(["ask-work", polish]);
+    const other = conversationRun(asks, { type: "chose-occupation", occupation: "retired" });
+    expect(other.choices.occupation).toBe("retired");
   });
 
   test("Back is silent and shows the line as heard", () => {
@@ -306,7 +326,7 @@ test("every place has its own address, also one that the choices leave out", () 
   const none: Choices = { ...polish, occupation: "none" };
   expect(keyOf(at({ part: "talk", key: "own-work" }, none))).toBe("nice");
   const asks = at({ part: "learn", key: "ask-work" }, none);
-  expect([keyOf(asks), asks.choices.occupation]).toEqual(["ask-work", undefined]);
+  expect([keyOf(asks), asks.choices.occupation]).toEqual(["ask-work", "none"]);
 });
 
 type Simple = Extract<ConversationEvent, { type: PlainType }>["type"];

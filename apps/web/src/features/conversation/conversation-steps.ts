@@ -10,32 +10,19 @@ import {
   type WordLine,
 } from "@streetthai/content";
 import { meantWords } from "../phrases/word-meanings.ts";
-
-/** What the Learner said about themselves. It stays on this device. */
-export interface Choices {
-  /** Empty until they write one. */
-  readonly name: string;
-  /** The id of a country, or `another` for one without a line. */
-  readonly country: string | undefined;
-  /** What the Learner wrote for a country without a line. It stays on the device, as the name does. */
-  readonly ownCountry: string;
-  /** The id of an occupation, or `none`, which takes the question back. */
-  readonly occupation: string | undefined;
-}
-
-export type StepKey = BeeKey | StallKey;
+import {
+  keysOf,
+  otherVoice,
+  type BeeKey,
+  type Choices,
+  type EndPage,
+  type Part,
+  type StallKey,
+  type StepKey,
+} from "./conversation-places.ts";
 
 /** The lines of a talk: with Bee, or at the drinks stall. */
 export type TalkLines = FirstConversation | StallTalk;
-
-/**
- * `learn`: line by line. `talk`: the same conversation from memory, which the Learner begins. `stall`: the talk
- * at the drinks stall, from memory too, because its lines were learned as phrases.
- */
-export type Part = "learn" | "talk" | "stall";
-
-/** A page with the Learner's lines. `lines`: before Talk with Bee. `done`: after it. `paid`: after the stall. */
-export type EndPage = "lines" | "done" | "paid";
 
 /** How the lines of a part are said, and what stands around them. */
 export interface TalkPart {
@@ -80,25 +67,6 @@ export interface ConversationStep {
   readonly words: readonly StepWord[];
   /** The price that the seller names in this line. */
   readonly baht?: number;
-}
-
-export const noChoices: Choices = {
-  name: "",
-  country: undefined,
-  ownCountry: "",
-  occupation: undefined,
-};
-
-/** The keys of the lines in the order they are said. A question that was taken back is not among them. */
-export function keysOf(
-  part: Part,
-  { occupation }: Pick<Choices, "occupation">,
-): readonly StepKey[] {
-  if (part === "stall") return stallKeys;
-  return beeKeys.filter((key) => {
-    if (key === "own-hello") return part === "talk";
-    return occupation !== "none" || (key !== "ask-work" && key !== "own-work");
-  });
 }
 
 export function speakerOf(key: StepKey): Speaker {
@@ -192,27 +160,7 @@ export function spelled(syllables: readonly Pick<Syllable, "soundSpelling">[]): 
   return syllables.map(({ soundSpelling }) => soundSpelling).join("-");
 }
 
-export function otherVoice(voice: Voice): Voice {
-  return voice === "male" ? "female" : "male";
-}
-
-type BeeKey = (typeof beeKeys)[number];
-
-const beeKeys = [
-  "own-hello",
-  "hello",
-  "own-name",
-  "ask-name",
-  "name",
-  "ask-country",
-  "own-country",
-  "ask-work",
-  "own-work",
-  "nice",
-  "nice-too",
-] as const;
-
-/** The lines at the stall in the order they are said, each with the line of the library behind it. */
+/** The lines at the stall, each with the line of the library behind it. */
 const stallLines = {
   "own-to-go": "toGo",
   wait: "wait",
@@ -221,20 +169,7 @@ const stallLines = {
   "scan-here": "scanHere",
   "own-thanks": "thanks",
   "come-again": "comeAgain",
-} as const satisfies Record<string, StallLineId>;
-
-type StallKey = keyof typeof stallLines | "price";
-
-const stallKeys = [
-  "own-to-go",
-  "wait",
-  "own-ask-price",
-  "price",
-  "own-ask-to-scan",
-  "scan-here",
-  "own-thanks",
-  "come-again",
-] as const satisfies readonly StallKey[];
+} as const satisfies Record<Exclude<StallKey, "price">, StallLineId>;
 
 /** What the other one says: the neighbour, or the seller. */
 const neighbourKeys = [

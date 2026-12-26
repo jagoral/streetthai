@@ -1,5 +1,4 @@
-import { isSamePlace, places, type Place } from "./conversation-run.ts";
-import type { Choices } from "./conversation-steps.ts";
+import { isSamePlace, places, type Choices, type Place } from "./conversation-places.ts";
 
 /** The hash of a place in the address `/hello`. The first line has none. */
 export function addressOf(place: Place): string {

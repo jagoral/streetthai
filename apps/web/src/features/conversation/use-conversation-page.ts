@@ -1,9 +1,10 @@
 import { useNavigate, useRouteContext, useRouter } from "@tanstack/react-router";
 import { useCallback, useEffect, useRef, useState } from "react";
+import { useLearner } from "../learner/use-learner-voice.ts";
 import { useOpenStep } from "../steps/use-open-step.ts";
 import { addressOf, openPlace } from "./conversation-address.ts";
-import { places, type Place } from "./conversation-run.ts";
-import { saidIds, type Choices } from "./conversation-steps.ts";
+import { places, type Choices, type Place } from "./conversation-places.ts";
+import { saidIds } from "./conversation-steps.ts";
 
 declare module "@tanstack/react-router" {
   interface HistoryState {
@@ -57,6 +58,12 @@ export function useConversationPage(): ConversationPage {
     const { hasStarted, voice } = db.learner.read();
     return !hasStarted && voice !== undefined;
   }, [db]);
+
+  const { hasStarted, voice, isKnown } = useLearner(db);
+  const lacksWord = isKnown && !hasStarted && voice === undefined;
+  useEffect(() => {
+    if (lacksWord) void navigate({ to: "/", replace: true });
+  }, [lacksWord, navigate]);
 
   const keepPlace = useCallback(
     (place: Place, isNext: boolean) => {

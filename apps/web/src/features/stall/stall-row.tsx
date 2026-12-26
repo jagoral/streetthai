@@ -1,7 +1,8 @@
 import { Link, useRouteContext } from "@tanstack/react-router";
 import { Chevron } from "../../components/chevron.tsx";
 import { createFocusReturn, useOpener } from "../../lib/focus-return.ts";
-import { knowsOwnLines, stallDetail, stallTitle } from "./stall-lines.ts";
+import { stallTitle } from "../conversation/conversation-title.ts";
+import { knowsOwnLines, stallDetail } from "./stall-lines.ts";
 
 export interface StallRowProps {
   /** Names the row, so that it takes the focus back. */
