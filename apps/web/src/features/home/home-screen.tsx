@@ -40,7 +40,7 @@ export function HomeScreen({
   hasSkipped = false,
   ...source
 }: HomeScreenProps) {
-  const { next, isFinished } = useNextOnHome(source);
+  const { next, isFinished, opened } = useNextOnHome(source);
   return (
     <main className="mx-auto flex min-h-dvh max-w-120 flex-col sideways:max-w-180 bg-background pt-[env(safe-area-inset-top,0px)] pr-[max(24px,env(safe-area-inset-right,0px))] pb-(--tab-clear) pl-[max(24px,env(safe-area-inset-left,0px))] text-foreground">
       <DeviceMarks />
@@ -56,6 +56,7 @@ export function HomeScreen({
           key={sceneName(next)}
           next={next}
           isFinished={isFinished}
+          opened={opened}
           voice={voice}
           memory={memory}
           focusReturn={focusReturn}
@@ -72,6 +73,7 @@ export function HomeScreen({
 interface SceneOnHomeProps extends Pick<HomeSource, "isWaiting" | "hasPaidAccess"> {
   next: NextPhrase;
   isFinished: boolean;
+  opened: ReadonlySet<string>;
   topics: readonly TopicSummary[];
   voice: Voice;
   memory: StageMemory;
@@ -82,6 +84,7 @@ interface SceneOnHomeProps extends Pick<HomeSource, "isWaiting" | "hasPaidAccess
 function SceneOnHome({
   next,
   isFinished,
+  opened,
   topics,
   hasPaidAccess,
   voice,
@@ -97,6 +100,8 @@ function SceneOnHome({
     memory.home = { scene: name, index };
   }, [index, memory, name]);
   const meaning = asTitle(phrase.meaning);
+  const openedHere = scene.phrases.filter(({ id }) => opened.has(id)).length;
+  const count = openedHere > index && !isRepeat ? ` ${openedHere} opened.` : "";
   const lead = isRepeat ? "Repeat from" : "Next";
   const act = isRepeat ? "Repeat" : "Start";
   const opener = useOpener(focusReturn, openerIn("home", "start"));
@@ -181,7 +186,7 @@ function SceneOnHome({
           <span className="text-muted-foreground">{lead}</span> {meaning}
         </span>
         <span className="sr-only">
-          {`${lead}: ${phrase.meaning} ${index + 1} of ${scene.phrases.length}.`}
+          {`${lead}: ${phrase.meaning} ${index + 1} of ${scene.phrases.length}.${count}`}
         </span>
       </p>
       <div ref={path} className="flex flex-1 flex-col">
@@ -189,6 +194,7 @@ function SceneOnHome({
           scene={scene}
           voice={voice}
           next={index}
+          opened={opened}
           isRepeat={isRepeat}
           rides={seen !== undefined && seen.scene === name && seen.index < index}
         />

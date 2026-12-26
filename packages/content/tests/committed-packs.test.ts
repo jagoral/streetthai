@@ -1,5 +1,12 @@
 import { expect, test } from "vitest";
-import { createContentCatalog, indexOf, parseStudioPack, voices } from "../index.ts";
+import {
+  conversationTopic,
+  conversationTopicTitle,
+  createContentCatalog,
+  indexOf,
+  parseStudioPack,
+  voices,
+} from "../index.ts";
 import { committedLibrary } from "../committed.ts";
 import { cardsOf } from "./builders.ts";
 
@@ -43,6 +50,11 @@ test("the index is made from the packs, so run content:topics after a change to 
   expect(index).toEqual(indexOf(packs));
 });
 
+test("the first conversation is said to be in a Topic by its real title", () => {
+  const topic = catalog.topics.find(({ id }) => id === conversationTopic);
+  expect(topic?.title).toBe(conversationTopicTitle);
+});
+
 test("exactly these everyday phrases are free, and the Thailand Pass opens others", () => {
   const free = phrases.filter((card) => card.access === "free");
   const pass = phrases.filter((card) => card.access === "pass");
@@ -58,6 +70,8 @@ test("exactly these everyday phrases are free, and the Thailand Pass opens other
       "slept-well",
       "hows-it-going",
       "im-good",
+      "do-you-like-thailand",
+      "yes-i-like-it",
       "table-for-two",
       "so-hot-today",
       "sorry",
@@ -102,6 +116,14 @@ test("exactly these everyday phrases are free, and the Thailand Pass opens other
       "help-me",
       "to-hospital",
       "call-an-ambulance",
+      "no-worries",
+      "have-this-one",
+      "no-thank-you",
+      "thats-right",
+      "it-isnt",
+      "dont-know",
+      "ok-can-do",
+      "speak-a-little-thai",
     ]),
   );
   expect(pass.length).toBeGreaterThan(0);

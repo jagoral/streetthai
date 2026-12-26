@@ -52,6 +52,7 @@ export function useBuildUpPage(): BuildUpPage {
       void navigate({
         to: "/phrases/build/$id",
         params: { id: summary.id },
+        search: true,
         hash,
         replace: true,
         resetScroll: false,

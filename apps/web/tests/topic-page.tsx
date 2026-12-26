@@ -39,6 +39,7 @@ export function TopicPage({
       voice={voice}
       access={access}
       places={usePlaces(places)}
+      onStart={places.start}
       focusReturn={focusReturn}
       cards={noCards}
       memory={{ lastOpen: new Map() }}

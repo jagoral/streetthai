@@ -24,7 +24,7 @@ export async function loadLandingContent(
     : { phrase, freePhrases, hasConversation: catalog.hasFirstConversation };
 }
 
-/** The first phrase of "Greetings and small talk", or of the first free Topic until that one is there. */
+/** The first phrase of "First words", or of the first free Topic until that one is there. */
 export function landingPhrases({ topics }: Pick<ContentCatalog, "topics">): LandingPhrases {
   const free = topics
     .filter(({ access }) => access === "free")

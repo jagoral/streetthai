@@ -62,22 +62,10 @@
     "line": "เหมือนกัน=mʉ̌an:r-gan:m=also *",
     "replies": []
   },
-  "no-worries": {
-    "meaning": "No worries!",
-    "tip": "It also turns down an offer kindly, such as more food.",
-    "line": "ไม่เป็นไร=mâi:f-bpen:m-rai:m=never_mind *",
-    "replies": []
-  },
   "oh-no": {
     "meaning": "Oh no!",
     "tip": "Use it for small bad luck, not for truly sad news such as a death.",
     "line": "อ้าว=âao:f=oh _ แย่=yɛ̂ɛ:f=bad เลย=ləəi:m=really *",
-    "replies": []
-  },
-  "ok-can-do": {
-    "meaning": "OK, no problem.",
-    "tip": "Use it to say yes to a plan or a favour, not to say that you are fine.",
-    "line": "ได้=dâai:f=can เลย=ləəi:m=go_ahead *",
     "replies": []
   },
   "really": {
@@ -114,12 +102,6 @@
     "meaning": "I'm so sorry for your loss.",
     "tip": "Say it quietly, and do not smile. At a funeral, put your palms together (a wai) as you say it.",
     "line": "เสียใจ=sǐa:r-jai:m=feel_sad ด้วย=dûai:f=with_you นะ=ná:h=softens *",
-    "replies": []
-  },
-  "thats-right": {
-    "meaning": "That's right!",
-    "tip": "Use it when someone checks a fact about you, such as your name or your country, and has it right.",
-    "line": "ใช่=châi:f=right *",
     "replies": []
   },
   "up-to-you": {

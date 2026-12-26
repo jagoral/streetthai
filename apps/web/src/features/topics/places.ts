@@ -10,10 +10,12 @@ export interface Places {
   /** The same ids, in the order they were opened for the last time. */
   readonly recent: readonly string[];
   /**
-   * The ids of the phrases that a Build-up ended in. They count as opened where the app says what is done, and
-   * never move the place on Home or of Start.
+   * The ids of the phrases that a Build-up ended in. They count as opened, and they alone never begin a
+   * Topic.
    */
   readonly built?: readonly string[] | undefined;
+  /** The ids of the phrases that Start of a Topic led to, each once. Missing on a device from before it. */
+  readonly started?: readonly string[] | undefined;
 }
 
 export type OpenedPhrase = Pick<PhraseSummary, "id">;
@@ -31,6 +33,8 @@ export interface PlaceStore {
   open(phrase: OpenedPhrase): void;
   /** Remembers a phrase that stood whole at the end of its Build-up. */
   build(phrase: OpenedPhrase): void;
+  /** Remembers that Start of a Topic leads to this phrase, so that Home goes on there once it is open. */
+  start(phrase: OpenedPhrase): void;
   /** Calls `listener` after each change, until the returned function is called. */
   subscribe(listener: () => void): () => void;
 }
@@ -91,6 +95,7 @@ export function createPlaceStore(openStorage: () => SettingStorage): PlaceStore 
         const { built = [] } = kept;
         return built.includes(id) ? kept : { ...kept, built: [...built, id] };
       }),
+    start: (phrase) => change((kept) => placesStarted(kept, phrase)),
     subscribe(listener) {
       listeners.add(listener);
       return () => listeners.delete(listener);
@@ -113,4 +118,11 @@ export function placesAfter(places: Places, { id }: OpenedPhrase): Places {
     opened: opened.some(isThis) ? opened : [...opened, id],
     recent: [...recent.filter((kept) => !isThis(kept)), id],
   };
+}
+
+/** The places once Start of a Topic led to `phrase`, or the same object when it did before. */
+export function placesStarted(places: Places, { id }: OpenedPhrase): Places {
+  const { started = [] } = places;
+  if (started.some((kept) => currentPhraseId(kept) === id)) return places;
+  return { ...places, started: [...started, id] };
 }

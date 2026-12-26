@@ -24,6 +24,13 @@ export interface Note {
   /** A word in Sound Spelling between `text` and `after`. */
   readonly sound?: string;
   readonly after?: string;
+  /** A new letter of the line, which stands large beside how to say it. */
+  readonly letter?: LetterHelp;
+}
+
+export interface LetterHelp {
+  readonly letter: string;
+  readonly text: string;
 }
 
 /** The id of the note, which describes the name field. */
@@ -148,9 +155,16 @@ export function noteOf(
       };
     case "own-name":
       return run.isOpen
-        ? { now: "Now say it with your own name.", text: "" }
+        ? {
+            now: "Now say it with your own name.",
+            text: "",
+            letter: newVowel,
+          }
         : {
-            text: "Sam is an example. Listen first, then say it aloud or in your head. The microphone is off.",
+            text: "Sam is an example. The vowel in Sam is",
+            sound: "ɛ",
+            after: ". Listen first, then say it aloud or in your head. The microphone is off.",
+            letter: newVowel,
           };
     case "ask-name":
       return isNow
@@ -202,8 +216,14 @@ export function noteOf(
 }
 
 /** A note as one text, for a screen reader. */
-export function plainNote({ now, text, sound, after = "" }: Note): string {
-  return [now, sound === undefined ? text : `${text} ${sound}${after}`].filter(Boolean).join(" ");
+export function plainNote({ now, text, sound, after = "", letter }: Note): string {
+  return [
+    now,
+    sound === undefined ? text : `${text} ${sound}${after}`,
+    letter && `${letter.letter}: ${letter.text}`,
+  ]
+    .filter(Boolean)
+    .join(" ");
 }
 
 /** What a screen reader hears once a line has settled: who, English, Sound Spelling and the note. */
@@ -247,7 +267,10 @@ function talkNote(
   if (isPlaying && key === "own-name") return { text: "Sam is an example." };
   if (isPlaying && gapAt(key, choices) !== undefined)
     return { text: `${countryName(card.meaning)} is an example.` };
-  return { text: isHeard ? "Say it once more, or go on." : (tasks[key] ?? "") };
+  if (isHeard) return { text: "Say it once more, or go on." };
+  if (key === "own-name")
+    return { text: "Say your name, lips spread for", sound: newVowel.letter, after: "." };
+  return { text: tasks[key] ?? "" };
 }
 
 /** The polite word that ends the line, which a woman says in another tone in a question. */
@@ -255,12 +278,16 @@ function lastSound({ words }: ConversationStep): string {
   return spelled(words.at(-1)?.syllables ?? []);
 }
 
+/** Its bar looks like deleted text inside a word, so it stands alone too. The sound intro teaches it again. */
+const newVowel: LetterHelp = {
+  letter: "ʉ",
+  text: "This letter is a vowel. Say “oo” as in “food”, with your lips spread, not round.",
+};
 const male = politeWords.male.syllable.soundSpelling;
 const female = politeWords.female.syllable.soundSpelling;
 
 const tasks: Partial<Record<StepKey, string>> = {
   "own-hello": "Say hello. Then press Play to check yourself.",
-  "own-name": "Say your name.",
   "ask-name": "Ask for Bee’s name.",
   "own-country": "Say where you are from.",
   "own-work": "Say what you do.",

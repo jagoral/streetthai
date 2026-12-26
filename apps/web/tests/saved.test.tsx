@@ -4,6 +4,7 @@ import { page, userEvent } from "vitest/browser";
 import type { DbConnection } from "../src/db/use-street-thai-db.ts";
 import { mountApp, useAppPage } from "./app-harness.tsx";
 import { day0, daysAfter, learner, type FakeBillingServer } from "./billing-harness.ts";
+import { buildUpCatalog } from "./build-up-library.ts";
 import {
   boxOf,
   expectNoHorizontalOverflow,
@@ -43,16 +44,43 @@ test("Save keeps the phrase on the device, and the first one says where, once pe
   expect(local.get("streetthai.first-save.v1")).toBe("told");
 });
 
-test("a second tap takes the message and the phrase away at once", async () => {
+test("a second tap takes the phrase away and says so, and a third one brings it back", async () => {
   const app = await mountApp("/phrases/how-much");
   app.clock.hold();
   await save.click();
   await expect.element(status).toHaveTextContent("Saved on this device");
   await save.click();
-  await expect.element(status).toHaveTextContent("");
+  await expect.element(status).toHaveTextContent("Removed from Saved");
   await expect.element(save).toHaveAttribute("aria-pressed", "false");
   await expect.poll(app.stored).toEqual([]);
+  await save.click();
+  await expect.element(status).toHaveTextContent("");
+  await expect.poll(app.stored).toEqual(["how-much"]);
 });
+
+test.each(["/phrases/how-much?list=saved", "/phrases/build/can#4"])(
+  "on a reply of %s nothing removes the saved phrase, and the bookmark comes back with it",
+  async (path) => {
+    const id = path.includes("build") ? "pay-by-scan" : "how-much";
+    const app = await mountApp(path, { content: buildUpCatalog, saved: [id] });
+    await expect.element(save).toHaveAttribute("aria-pressed", "true");
+    const more = page.getByRole("button", { name: "More", exact: true });
+    const [place, before] = [boxOf(save.element()), boxOf(more.element())];
+    await page.getByRole("button", { name: /^They may say: / }).click();
+    await expect.element(page.getByRole("button", { name: /^You say: .+ Saved\./ })).toBeVisible();
+    await expect.element(save).not.toBeInTheDocument();
+    expect(boxOf(more.element())).toEqual(before);
+    const under = document.elementFromPoint(
+      place.left + place.width / 2,
+      place.top + place.height / 2,
+    );
+    expect(under?.closest("button, a")).toBeNull();
+    await page.getByRole("button", { name: /^You say: / }).click();
+    await expect.element(save).toHaveAttribute("aria-pressed", "true");
+    expect(boxOf(save.element())).toEqual(place);
+    expect(await app.stored()).toEqual([id]);
+  },
+);
 
 test("another phrase takes the message away", async () => {
   const app = await mountApp("/phrases/how-much");
@@ -215,9 +243,10 @@ test("the address of the replies opens the phrase with the first one large, and 
   const reply = page.getByRole("button", { name: /^They may say: / });
   await expect.element(reply).toHaveAttribute("aria-current", "true");
   expect(app.audio.started).toEqual([]);
-  await expect.element(save).toHaveAttribute("aria-pressed", "true");
+  await expect.element(save).not.toBeInTheDocument();
   await page.getByRole("link", { name: "Next phrase", exact: true }).click();
   await expect.element(heading("How much is this?")).toBeVisible();
+  await expect.element(save).toHaveAttribute("aria-pressed", "true");
   expect(app.address()).toBe("/phrases/how-much?list=saved");
   await expect.element(reply).not.toHaveAttribute("aria-current");
   await page.getByRole("link", { name: "Back to Saved" }).click();

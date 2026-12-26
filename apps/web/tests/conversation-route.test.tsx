@@ -136,7 +136,7 @@ function hideTabBar(): void {
 
 describe("the ways in", () => {
   const start = page.getByRole("button", { name: "Start", exact: true });
-  const note = "You find the first conversation in the Topic “Introducing yourself”.";
+  const note = "You find the first conversation in the Topic “Getting to know people”.";
 
   /** Somebody new who has chosen kráp, on the landing page. */
   async function landed() {
@@ -329,6 +329,33 @@ describe("the ways in", () => {
     await seen("StreetThai");
     expect([app.address(), app.router.history.canGoBack()]).toEqual(["/", false]);
     expect([local.has(startedKey), local.get(placeKey)]).toEqual([true, ""]);
+  });
+
+  test.for([
+    { at: "/topics/introducing-yourself", width: 390 },
+    { at: "/topics/introducing-yourself", width: 1440 },
+  ])("$at shows what the Learner said about their work at $width", async ({ at, width }) => {
+    await page.viewport(width, 900);
+    await mountApp(at, { content, local: new Map([[conversationKey, spoken]]) });
+    const row = page.getByRole("link", { name: "Your first conversation" });
+    await expect.element(row).toHaveAccessibleDescription(/^I'm studying\s*rian mid tone/);
+  });
+
+  test.for([
+    { title: "skipped the conversation", choices: undefined },
+    {
+      title: "took the question about work back",
+      choices: { country: "from-uk", occupation: "none" },
+    },
+    { title: "chose a line that is gone", choices: { country: "from-uk", occupation: "gone" } },
+  ])("the row has only its title for somebody who $title", async ({ choices }) => {
+    const local = new Map<string, string>();
+    if (choices !== undefined) {
+      local.set(conversationKey, JSON.stringify({ name: "", ...choices }));
+    }
+    await mountApp("/topics/introducing-yourself", { content, local });
+    const row = page.getByRole("link", { name: "Your first conversation", exact: true });
+    await expect.element(row).toBeVisible();
   });
 
   test("without a polite word Skip leads to the landing page, which asks for it", async () => {

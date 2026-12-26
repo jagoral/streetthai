@@ -9,7 +9,7 @@ import type { Places } from "./places.ts";
 export interface TopicAct {
   readonly phrase: PhraseSummary;
   readonly text: string;
-  /** The phrase that comes next, once the Learner has begun the Topic and not finished it. */
+  /** The phrase that comes next, once a phrase of the Topic was opened and it is not finished. */
   readonly next?: string;
   /** Its name for a screen reader, which says which phrase it opens. */
   readonly name: string;
@@ -21,6 +21,14 @@ export interface TopicAct {
   readonly isAllFinished: boolean;
 }
 
+/** What a press on the button remembers: Start and Continue begin the Topic, and the other ways do not. */
+export function pressAct(
+  button: TopicAct | undefined,
+  onStart: (phrase: PhraseSummary) => void,
+): void {
+  if (button !== undefined && !button.isFinished) onStart(button.phrase);
+}
+
 export interface TopicActSource {
   readonly topic: TopicSummary;
   readonly topics: readonly TopicSummary[];
@@ -30,9 +38,9 @@ export interface TopicActSource {
 }
 
 /**
- * Start opens the next new phrase of the Topic, and is called Continue once one was opened. Once the Topic
- * is finished, the button goes on where Home does, into another Topic, and when nothing new is left
- * anywhere it repeats this one.
+ * Start opens the first new phrase of the Topic, and is called Continue once the first one of all was opened,
+ * so it never sounds like going on after a phrase from further on. Once the Topic is finished, the button goes
+ * on where Home does, into another Topic, and when nothing new is left anywhere it repeats this one.
  */
 export function topicAct({
   topic,
@@ -45,10 +53,10 @@ export function topicAct({
   if (start === undefined) return undefined;
   const { phrase, isRepeat: isFinished } = start;
   if (!isFinished) {
-    const isNew = progressIn(topic, places).opened === 0;
+    const isFirst = phrase.id === topic.scenes[0]?.phrases[0]?.id;
     return {
-      ...act(phrase, isNew ? "Start" : "Continue"),
-      ...(!isNew && { next: asTitle(phrase.meaning) }),
+      ...act(phrase, isFirst ? "Start" : "Continue"),
+      ...(progressIn(topic, places).opened > 0 && { next: asTitle(phrase.meaning) }),
       notOpened: notOpenedIn(topic, places),
       isFinished,
       isAllFinished: false,

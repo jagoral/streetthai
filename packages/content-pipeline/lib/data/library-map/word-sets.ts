@@ -4,7 +4,7 @@ export const wordSets: readonly MapWordSet[] = [
   {
     id: "numbers",
     title: "Numbers",
-    endsOnPhraseId: "table-for-two",
+    endsOnPhraseId: "bottle-of-water",
     note: "52 is “five ten two”. In 20, two becomes yîi. One at the end becomes èt, as in 11, 21 and 31.",
     words: [
       { id: "word-zero", meaning: "zero" },
@@ -29,6 +29,7 @@ export const wordSets: readonly MapWordSet[] = [
     id: "building-numbers",
     title: "Building numbers",
     endsOnPhraseId: "how-much",
+    buildsOn: "numbers",
     note: "Prices often drop the last “ten” or “hundred”: rɔ́ɔi yîi is 120, pan sɔ̌ɔng is 1,200.",
     words: [
       { id: "word-thirty-five", meaning: "thirty-five" },
@@ -122,7 +123,7 @@ export const wordSets: readonly MapWordSet[] = [
   {
     id: "drinks",
     title: "Drinks",
-    endsOnPhraseId: "get-some-water",
+    endsOnPhraseId: "one-more-please",
     note: "Nám and a fruit make a drink: nám-sôm, orange juice, and nám-má-práao, coconut water.",
     words: [
       { id: "word-water", meaning: "water" },
@@ -175,6 +176,7 @@ export const wordSets: readonly MapWordSet[] = [
     id: "times",
     title: "Clock times",
     endsOnPhraseId: "see-you-at-seven",
+    buildsOn: "numbers",
     note: "Thais count the hours in their own way, so learn each time as one phrase.",
     words: [
       { id: "word-seven-in-the-morning", meaning: "seven in the morning" },
@@ -191,7 +193,7 @@ export const wordSets: readonly MapWordSet[] = [
   {
     id: "days",
     title: "Days",
-    endsOnPhraseId: "see-you-tomorrow",
+    endsOnPhraseId: "cant-go-today",
     note: "The card gives the full name of Thursday. People often say just wan pá-rʉ́-hàt.",
     words: [
       { id: "word-monday", meaning: "Monday" },
@@ -305,6 +307,7 @@ export const wordSets: readonly MapWordSet[] = [
     id: "counting-words",
     title: "Counting words",
     endsOnPhraseId: "bottle-of-water",
+    buildsOn: "numbers",
     note: "Say the thing, the number, then the counting word: dtǔa sɔ̌ɔng bai, two tickets.",
     words: [
       { id: "word-count-people", meaning: "person (for counting)" },
@@ -363,7 +366,7 @@ export const wordSets: readonly MapWordSet[] = [
   {
     id: "where-things-are",
     title: "Where things are",
-    endsOnPhraseId: "in-front-of-7-eleven",
+    endsOnPhraseId: "turn-left-up-ahead",
     words: [
       { id: "word-here", meaning: "here (this exact spot)" },
       { id: "word-over-there", meaning: "over there" },
@@ -507,7 +510,7 @@ export const wordSets: readonly MapWordSet[] = [
   {
     id: "i-you-we",
     title: "I, you, we",
-    endsOnPhraseId: "this-is-my-friend",
+    endsOnPhraseId: "what-to-call-you",
     note: "Thai often leaves out “I” and “you”. Not sure of an adult's age? Say pîi, not bpâa or lung.",
     words: [
       { id: "word-i", meaning: "I" },
@@ -522,7 +525,7 @@ export const wordSets: readonly MapWordSet[] = [
   {
     id: "people",
     title: "People",
-    endsOnPhraseId: "came-alone",
+    endsOnPhraseId: "this-is-my-friend",
     note: "You will often hear fà-ràng for a Westerner. It is casual, and usually not meant to be rude.",
     words: [
       { id: "word-friend", meaning: "friend" },
@@ -611,7 +614,7 @@ export const wordSets: readonly MapWordSet[] = [
   {
     id: "arms-legs-back",
     title: "Arms, legs and back",
-    endsOnPhraseId: "leg-hurts",
+    endsOnPhraseId: "stomach-hurts",
     note: "Do not point at people or things with your foot, because people find it rude.",
     words: [
       { id: "word-shoulder", meaning: "shoulder" },

@@ -106,11 +106,13 @@ function PhrasesOnDesktop() {
         cards.find(({ id }) => id === best) ??
         (best === undefined ? undefined : loaded.cardOf(best))
       }
+      cardOf={loaded.cardOf}
       cards={loaded}
       places={here}
       audio={audio}
       voice={voice}
       onVoiceChange={choose}
+      onStart={places.start}
       memory={stage}
       focusReturn={focusReturn}
     />

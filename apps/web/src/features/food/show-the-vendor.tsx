@@ -4,10 +4,13 @@ import type { ClipPlayback } from "../../audio/use-clip-playback.ts";
 import { pillClassName, ShowThaiSheet, showThaiGutter } from "../../components/show-thai-sheet.tsx";
 import { ThaiToShow } from "../../components/thai-to-show.tsx";
 import { Sheet, SheetTrigger } from "../../components/ui/sheet.tsx";
+import { notEverything } from "./dish-words.ts";
+import { useShownInHistory } from "../../lib/shown-in-history.ts";
 import { cn } from "../../lib/utils.ts";
 
 export interface ShowTheVendorProps {
   name: string;
+  description: string;
   sentence: DishSentence;
   /** The dish page's own playback, so a clip goes on when the screen opens or closes. */
   playback: ClipPlayback;
@@ -16,18 +19,18 @@ export interface ShowTheVendorProps {
 /**
  * The Show the vendor button and the full screen it opens: the stored Thai sentence as large
  * as the phone allows, the dish name for the learner, and Play. Only the words scroll. Closing gives
- * the focus back to the button.
+ * the focus back to the button. The browser's Back closes it too.
  */
-export function ShowTheVendor({ name, sentence, playback }: ShowTheVendorProps) {
+export function ShowTheVendor({ name, description, sentence, playback }: ShowTheVendorProps) {
   return (
-    <Sheet>
+    <Sheet {...useShownInHistory("vendor")}>
       <SheetTrigger
         className={cn(pillClassName, "min-w-0 flex-1 bg-primary text-primary-foreground")}
       >
         Show the vendor
       </SheetTrigger>
       <ShowThaiSheet title="Show the vendor" playback={playback} clipSource={sentence.clip?.source}>
-        <VendorWords name={name} sentence={sentence} />
+        <VendorWords name={name} description={description} sentence={sentence} />
       </ShowThaiSheet>
     </Sheet>
   );
@@ -35,10 +38,11 @@ export function ShowTheVendor({ name, sentence, playback }: ShowTheVendorProps) 
 
 interface VendorWordsProps {
   name: string;
+  description: string;
   sentence: DishSentence;
 }
 
-function VendorWords({ name, sentence }: VendorWordsProps) {
+function VendorWords({ name, description, sentence }: VendorWordsProps) {
   const page = useRef<HTMLDivElement>(null);
   const end = useRef<HTMLDivElement>(null);
   const [moreBelow, setMoreBelow] = useState(false);
@@ -49,7 +53,7 @@ function VendorWords({ name, sentence }: VendorWordsProps) {
       ([entry]) => {
         if (entry !== undefined) setMoreBelow(!entry.isIntersecting);
       },
-      { root: page.current },
+      { root: page.current, rootMargin: everythingAbove },
     );
     observer.observe(end.current);
     return () => observer.disconnect();
@@ -64,9 +68,12 @@ function VendorWords({ name, sentence }: VendorWordsProps) {
       >
         <p className="text-ui-sm text-muted-foreground">In Thai (for the vendor)</p>
         <ThaiToShow line={sentence} />
-        <div ref={end} className="h-px" />
         <p className="pt-7 text-ui-sm text-muted-foreground">Your order (for you)</p>
-        <p className="pt-1 pb-4 text-ui-md wrap-anywhere">{name}</p>
+        <p className="pt-1 text-ui-md font-medium wrap-anywhere">{name}</p>
+        <p className="text-ui-md text-pretty wrap-anywhere">{description}</p>
+        <p className="pt-1 text-ui-md text-pretty">{notEverything}</p>
+        <div ref={end} className="h-px" />
+        <div className="h-4" />
       </div>
       {moreBelow && (
         <p
@@ -91,3 +98,6 @@ function VendorWords({ name, sentence }: VendorWordsProps) {
     </div>
   );
 }
+
+/** Words that were scrolled past are not below. */
+const everythingAbove = "100000px 0px 0px 0px";

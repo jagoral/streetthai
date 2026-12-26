@@ -1,3 +1,4 @@
+import { conversationTopicTitle } from "@streetthai/content";
 import type { RefObject } from "react";
 import { actionClassName } from "../../components/action-class.ts";
 import { cn } from "../../lib/utils.ts";
@@ -59,7 +60,7 @@ export function OwnLines({
         {run.hasFailed ? (
           <span className="text-destructive">{failedText}</span>
         ) : isAfterTalk ? (
-          "Say hello to someone today. Your lines are in the Topic “Introducing yourself”."
+          `Say hello to someone today. Your lines are in the Topic “${conversationTopicTitle}”.`
         ) : (
           "Now talk with Bee from memory. You can show the words at any time."
         )}

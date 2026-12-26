@@ -21,18 +21,22 @@ export interface NextPhrase {
 type Step = Omit<NextPhrase, "isRepeat">;
 
 /**
- * What Home shows. It goes on after the phrase that was opened for the first time last, into the next Scene
- * and the next Topic, and passes by every phrase that was opened before. While one is left to open, looking
- * back changes nothing. Paid Topics count with paid access only; without it, or while access is not known,
- * Home goes on in the free Topics. At the end it takes up what was passed over. Once every phrase was
- * opened, it goes through them again, on from the one that was opened last. Home never sells.
+ * What Home shows: the next new phrase of the Topic that the Learner has begun last and not finished, or else
+ * the first phrase of all that was not opened yet. A Topic is begun once its Start opened a phrase, or once
+ * its first two phrases were opened, so a phrase from further on, or a few, never move Home away from the
+ * lesson. Paid Topics count with paid access only; without it, or while access is not known, Home goes on in
+ * the free Topics. Once every phrase was opened, it goes through them again, on from the one that was opened
+ * last. Home never sells.
  */
 export function nextOnHome(
   topics: readonly TopicSummary[],
   places: Places,
   hasPaidAccess: boolean,
 ): NextPhrase | undefined {
-  return nextIn(openIn(topics, hasPaidAccess).flatMap(phrasesIn), places);
+  const open = openIn(topics, hasPaidAccess);
+  const begun = begunLast(open, places);
+  const walk = begun === undefined ? open.flatMap(phrasesIn) : phrasesIn(begun);
+  return nextIn(walk, places);
 }
 
 /** What follows on Home once `next` was opened. */
@@ -58,7 +62,7 @@ export function openedBefore(
   return { ...step, isRepeat: next.isRepeat };
 }
 
-/** What Start of a Topic opens. It goes through the Topic as Home goes through all of them. */
+/** What Start of a Topic opens: its first phrase that was neither opened nor built. */
 export function startOfTopic(topic: TopicSummary, places: Places): NextPhrase | undefined {
   return nextIn(phrasesIn(topic), places);
 }
@@ -77,11 +81,9 @@ export function phraseAfterBuildUp(
   const known = placesAfter(places, built);
   const walks = [scene?.phrases ?? [], topic.scenes.flatMap(({ phrases }) => phrases)];
   for (const walk of walks) {
-    const next = newPhraseIn(
-      walk.map((phrase) => ({ phrase })),
-      places,
-      known,
-    );
+    const steps = walk.map((phrase) => ({ phrase }));
+    const further = steps.slice(latestIn(steps, places.opened) + 1);
+    const next = newPhraseIn(further, known) ?? newPhraseIn(steps, known);
     if (next !== undefined) return next.phrase;
   }
   return undefined;
@@ -96,18 +98,39 @@ export function topicOpenedLast(
   return walk[latestIn(walk, recent)]?.topic;
 }
 
-/** A sentence that was only built is never passed by, so a Build-up does not move the place. */
 function nextIn(walk: readonly Step[], places: Places): NextPhrase | undefined {
-  const { opened, recent } = places;
-  const step = phraseToOpen(walk, { opened, recent });
+  const step = phraseToOpen(walk, places);
   const known = openedIds(places);
   return step && { ...step, isRepeat: walk.every(({ phrase }) => known.has(phrase.id)) };
 }
 
 /**
- * The first phrase of `walk` that was not opened yet, after the newest one that was, or else from its start.
- * When all were opened, it is the one after the phrase of `walk` that was opened last, and after the end the
- * first.
+ * The Topic that was gone on with last, by its Start or from its first phrase on, and is not finished. Without
+ * Start one phrase does not begin a Topic, because somebody may only need it, and neither do phrases from further
+ * on. A sentence that was only built begins nothing, and leaves no gap between the first phrases either.
+ */
+function begunLast(topics: readonly TopicSummary[], places: Places): TopicSummary | undefined {
+  const { opened, started = [] } = places;
+  const known = openedIds(places);
+  const byStart = new Set(started.map((id) => currentPhraseId(id)));
+  const turns = new Map(opened.map((id, turn) => [currentPhraseId(id), turn]));
+  let begun: TopicSummary | undefined;
+  let last = -1;
+  for (const topic of topics) {
+    const ids = phrasesIn(topic).map(({ phrase }) => phrase.id);
+    const gap = ids.findIndex((id) => !known.has(id));
+    if (gap < 0) continue;
+    const inOrder = ids.slice(0, gap).filter((id) => turns.has(id));
+    const begins = [...(inOrder.length > 1 ? inOrder : []), ...ids.filter((id) => byStart.has(id))];
+    const turn = Math.max(...begins.map((id) => turns.get(id) ?? -1));
+    if (turn > last) [begun, last] = [topic, turn];
+  }
+  return begun;
+}
+
+/**
+ * The first phrase of `walk` that was not opened yet. When all were opened, it is the one after the phrase of
+ * `walk` that was opened last, and after the end the first.
  */
 function phraseToOpen<Item extends Pick<NextPhrase, "phrase">>(
   walk: readonly Item[],
@@ -116,15 +139,13 @@ function phraseToOpen<Item extends Pick<NextPhrase, "phrase">>(
   return newPhraseIn(walk, places) ?? walk[latestIn(walk, places.recent) + 1] ?? walk[0];
 }
 
-/** The first phrase of `walk` that is not in `known`, after the newest one that was opened, or from its start. */
+/** The first phrase of `walk` that was neither opened nor built. */
 function newPhraseIn<Item extends Pick<NextPhrase, "phrase">>(
   walk: readonly Item[],
   places: Places,
-  known = places,
 ): Item | undefined {
-  const ids = openedIds(known);
-  const isNew = ({ phrase }: Item) => !ids.has(phrase.id);
-  return walk.slice(latestIn(walk, places.opened) + 1).find(isNew) ?? walk.find(isNew);
+  const known = openedIds(places);
+  return walk.find(({ phrase }) => !known.has(phrase.id));
 }
 
 /** Where the last of `ids` that is in `walk` stands there, or -1. */

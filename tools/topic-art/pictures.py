@@ -450,7 +450,7 @@ def free_time(lo=False):
     pop=''.join(C(x,y,r,'#fff3cf') for x,y,r in((104,88,9),(117,82,10),(131,83,10),(141,89,8),(111,76,8),(125,72,9),(136,77,7)))+C(120,80,3,YEL)+C(134,86,3,YEL)+C(108,86,3,YEL)
     o+=T('translate(-2 -14) scale(1.060)',R(100,86,44,10,'#fff3cf')+pop+k)
     o+=T('translate(85 125) scale(.980)',rattan(lo))
-    return o,'blue'
+    return o,'lilac'
 def sandals(c,c1):
     "a pair of flip-flops from above"
     one=P('M0 -19C8 -19 11 -12 10 -4C9 4 8 8 8 13C8 19 5 22 0 22S-8 19 -8 13C-8 8 -9 4 -10 -4C-11 -12 -8 -19 0 -19Z',c)+S('M-7.500 3C-5 -5 -2 -9 0 -12C2 -9 5 -5 7.500 3',c1,3.600)

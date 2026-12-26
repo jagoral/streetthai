@@ -109,23 +109,6 @@
       }
     ]
   },
-  "have-this-one": {
-    "meaning": "I'll have this one.",
-    "tip": "If you want two plates of it, add sɔ̌ɔng jaan after níi.",
-    "line": "เอา=ao:m=take อัน=an:m=thing นี้=níi:h=this *",
-    "replies": [
-      {
-        "meaning": "Just one plate?",
-        "question": true,
-        "line": "จาน=jaan:m เดียว=diao:m ใช่=châi:f ไหม=mái:h *"
-      },
-      {
-        "meaning": "Spicy or not?",
-        "question": true,
-        "line": "เอา=ao:m เผ็ด=pèt:l ไหม=mái:h *"
-      }
-    ]
-  },
   "holy-basil-and-egg": {
     "meaning": "Holy basil with minced pork and a fried egg, please.",
     "tip": "It usually comes spicy. If you do not want that, add mâi pèt, not spicy.",
@@ -259,6 +242,23 @@
         "meaning": "What did you order?",
         "question": true,
         "line": "สั่ง=sàng:l อะไร=à:l-rai:m ไป=bpai:m *"
+      }
+    ]
+  },
+  "one-more-please": {
+    "meaning": "One more, please.",
+    "tip": "Hold up your glass as you say it. For one more plate, say kɔ̌ɔ ìik jaan.",
+    "line": "ขอ=kɔ̌ɔ:r=may_I_have อีก=ìik:l=one_more แก้ว=gɛ̂ɛo:f=glass *",
+    "replies": [
+      {
+        "meaning": "The same again?",
+        "question": true,
+        "line": "เหมือน=mʉ̌an:r เดิม=dəəm:m ไหม=mái:h *"
+      },
+      {
+        "meaning": "Sure, one moment.",
+        "question": false,
+        "line": "ได้=dâai:f _ รอ=rɔɔ:m เดี๋ยว=dǐao:r นะ=ná:h *"
       }
     ]
   },

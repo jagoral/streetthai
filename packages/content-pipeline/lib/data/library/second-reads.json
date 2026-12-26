@@ -457,6 +457,94 @@
         }
       ],
       "date": "2026-12-25"
+    },
+    {
+      "textHash": "50c3f669cf8e48c6c817b288ae2fbe29ed318d550145b1ba07d9c1b28bb56fc6",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "แล้วพี่ล่ะครับ",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "ผมก็สบายดีครับ",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "สบายดีครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-25"
+    },
+    {
+      "textHash": "50c3f669cf8e48c6c817b288ae2fbe29ed318d550145b1ba07d9c1b28bb56fc6",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "And what about you (older sibling / polite \"you\")?",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "My name is Bee.",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "I'm from Chiang Mai.",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-25"
+    },
+    {
+      "textHash": "426aade4086338020e2891a970beaf04d0b8ced244ca1c27a74cb6b260638729",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "And what about you (older sibling / polite \"you\")?",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "My name is Bee.",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "I'm from Chiang Mai / I came from Chiang Mai.",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-25"
+    },
+    {
+      "textHash": "426aade4086338020e2891a970beaf04d0b8ced244ca1c27a74cb6b260638729",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "แล้วพี่ล่ะครับ",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "ผมก็สบายดีครับ",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "สบายดีครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-25"
     }
   ],
   "any-free-table": [
@@ -665,6 +753,30 @@
         }
       ],
       "date": "2026-12-25"
+    },
+    {
+      "textHash": "b4d85b67442dc94ad03ea47e134601a33e47beeb25428caa95a9d1a6e89f4fbb",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "ดีใจด้วยครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-26"
+    },
+    {
+      "textHash": "b4d85b67442dc94ad03ea47e134601a33e47beeb25428caa95a9d1a6e89f4fbb",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "Awesome! / Amazing! / Top-notch!; fine.",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-26"
     }
   ],
   "baht-100": [
@@ -1422,6 +1534,50 @@
         },
         {
           "first": "I'll bring it for (you) right away.",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-25"
+    },
+    {
+      "textHash": "abebc095421e8ddc38a79b69a20e7173872676738b70abff032d81f6d58cd771",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "ขอน้ำเปล่าขวดนึงครับ",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "ได้ครับ สักครู่นะครับ",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "เอาน้ำแข็งด้วยไหมครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-25"
+    },
+    {
+      "textHash": "abebc095421e8ddc38a79b69a20e7173872676738b70abff032d81f6d58cd771",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "May I have a bottle of plain water?",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "One bottle, right? / One bottle, okay?",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "Do you want ice as well?",
           "marks": "22222",
           "problem": null
         }
@@ -3241,6 +3397,50 @@
         }
       ],
       "date": "2026-12-25"
+    },
+    {
+      "textHash": "156ff2a659eed37c8df31fad7d2b4b2d5d48b5ef75d8b23b61940f0a3dcd7341",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "คิดเงินด้วยครับ",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "สักครู่นะครับ",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "ทั้งหมดหกสิบบาทครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-25"
+    },
+    {
+      "textHash": "156ff2a659eed37c8df31fad7d2b4b2d5d48b5ef75d8b23b61940f0a3dcd7341",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "Check the bill, please.",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "Twenty baht.",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "Please wait a moment.",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-25"
     }
   ],
   "checking-out": [
@@ -4069,6 +4269,96 @@
       "date": "2026-12-25"
     }
   ],
+  "do-you-like-thailand": [
+    {
+      "textHash": "949a983fc0ef52216ed8ca1112fd9be28cdb889936fe99b53779a008469e2737",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "ชอบเมืองไทยไหมครับ",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "ชอบครับ",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "ชอบมากครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-25"
+    },
+    {
+      "textHash": "949a983fc0ef52216ed8ca1112fd9be28cdb889936fe99b53779a008469e2737",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "Do you like Thailand?",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "I like it. (used as \"Yes, I do.\")",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "I like it very much.",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-25"
+    },
+    {
+      "textHash": "1a1382847296bd702b2df10b6c8ded7473c7c7315e0667c3f164965d1cbae72b",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "ชอบเมืองไทยไหมครับ",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "ชอบมากครับ",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "ชอบครับ คนใจดี",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-25"
+    },
+    {
+      "textHash": "1a1382847296bd702b2df10b6c8ded7473c7c7315e0667c3f164965d1cbae72b",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "Do you like Thailand?",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "I like it / Yes, I do.",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "I like it a lot.",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-25"
+    }
+  ],
   "do-you-understand": [
     {
       "textHash": "c42f6605dada710f4f3ce71c19e2e79cbfdf4ed752214ce8ae3c365325feab3a",
@@ -4205,6 +4495,50 @@
         }
       ],
       "date": "2026-12-25"
+    },
+    {
+      "textHash": "24407d2635d7d31f72ece214a5ccc5289589ad2fa0abbc6999003241fbc28c15",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "ไม่กินเนื้อวัวครับ",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "เอาไก่ไหมครับ",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "เอาหมูแทนไหมครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-26"
+    },
+    {
+      "textHash": "24407d2635d7d31f72ece214a5ccc5289589ad2fa0abbc6999003241fbc28c15",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "I don't eat beef; fine.",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "Would you like pork?; fine.",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "What would you like to have?; fine.",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-26"
     }
   ],
   "dont-eat-meat": [
@@ -4251,6 +4585,50 @@
         }
       ],
       "date": "2026-12-25"
+    },
+    {
+      "textHash": "28266817cef65228e586f11f666dd5b3646343697ef1d4ade295921ef0fca4bf",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "ไม่กินเนื้อสัตว์ครับ",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "กินไข่ไหมครับ",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "กินปลาไหมครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-26"
+    },
+    {
+      "textHash": "28266817cef65228e586f11f666dd5b3646343697ef1d4ade295921ef0fca4bf",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "I don't eat meat (animal meat); fine.",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "And what about eggs?; fine.",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "Do you eat fish?; fine.",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-26"
     }
   ],
   "dont-eat-pork": [
@@ -4297,6 +4675,50 @@
         }
       ],
       "date": "2026-12-25"
+    },
+    {
+      "textHash": "166247b48da4f9a0eadec66b9f53988f007cda37a5ea8d38bf26483ba286dfbf",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "ไม่กินหมูครับ",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "เอาไก่ไหมครับ",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "เอาอะไรดีครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-26"
+    },
+    {
+      "textHash": "166247b48da4f9a0eadec66b9f53988f007cda37a5ea8d38bf26483ba286dfbf",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "I don't eat pork; fine.",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "Would you like chicken?; fine.",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "What would you like to have?; fine.",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-26"
     }
   ],
   "dont-feel-well": [
@@ -4619,6 +5041,50 @@
         }
       ],
       "date": "2026-12-25"
+    },
+    {
+      "textHash": "94f458cd31b6c7428ca82c285116f0d99b519d7864da29e00bdefbbd6f911934",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "ไม่เข้าใจครับ",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "ไม่เป็นไรครับ",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "ขอโทษครับ เดี๋ยวพูดใหม่นะครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-25"
+    },
+    {
+      "textHash": "94f458cd31b6c7428ca82c285116f0d99b519d7864da29e00bdefbbd6f911934",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "I don't understand.",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "It's nothing / no problem / that's okay.",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "I'll speak slowly, okay?",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-25"
     }
   ],
   "drive-slower": [
@@ -4844,6 +5310,50 @@
           "first": "That's good, where are (you) going?",
           "marks": "22122",
           "problem": "Jumping straight from bare ดีแล้ว to ไปไหน without a particle or connector sounds slightly abrupt."
+        }
+      ],
+      "date": "2026-12-25"
+    },
+    {
+      "textHash": "da876fdeb670d26d54622faaa370b9a33101fe7228ce7349ac7a3dc09a01b808",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "กินแล้วครับ",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "กินอะไรมาครับ",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "อ๋อ โอเคครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-25"
+    },
+    {
+      "textHash": "da876fdeb670d26d54622faaa370b9a33101fe7228ce7349ac7a3dc09a01b808",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "I've eaten already.",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "What did you eat?",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "That's good. Where are you going?",
+          "marks": "22222",
+          "problem": null
         }
       ],
       "date": "2026-12-25"
@@ -5738,6 +6248,138 @@
         },
         {
           "first": "Have you been living here long?",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-25"
+    },
+    {
+      "textHash": "7a4d892a845f6841327c5b322802a02990263d4b95e0d6b48322bc1af0b37a09",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "มาจากอังกฤษครับ",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "มาไกลเลยนะครับ",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "อ๋อ อังกฤษเหรอครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-25"
+    },
+    {
+      "textHash": "7a4d892a845f6841327c5b322802a02990263d4b95e0d6b48322bc1af0b37a09",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "I'm from England / the UK.",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "You live/stay here, right?",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "Is it cold there?",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-25"
+    },
+    {
+      "textHash": "1c630f0859e56f390094d9d070518cdb5c263f90a485f31d620f5ba33ef4ad78",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "ผมมาจากอังกฤษครับ",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "อ๋อ ไกลเหมือนกันนะครับ",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "อ๋อ อยู่เมืองไหนครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-25"
+    },
+    {
+      "textHash": "1c630f0859e56f390094d9d070518cdb5c263f90a485f31d620f5ba33ef4ad78",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "I come from England / the UK.",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "I'm from Chiang Mai.",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "You live here, right? / You're here, right?",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-25"
+    },
+    {
+      "textHash": "0cdc04a7b74cc6f97e5bad37434131ca3d3868d292fc2f826020dd06db80ce80",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "I come from England / the UK.",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "I'm from Chiang Mai / I came from Chiang Mai.",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "You live here, right? / You're here, right?",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-25"
+    },
+    {
+      "textHash": "0cdc04a7b74cc6f97e5bad37434131ca3d3868d292fc2f826020dd06db80ce80",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "ผมมาจากอังกฤษครับ",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "อ๋อ เมืองไหนครับ",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "อ๋อ อยู่เมืองไหนครับ",
           "marks": "22222",
           "problem": null
         }
@@ -7025,6 +7667,50 @@
         }
       ],
       "date": "2026-12-25"
+    },
+    {
+      "textHash": "6b5b9d9c06b957ea6a8f062cd27ee47c8f36ef142cabdee857b8656e4503744b",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "เอาอันนี้ครับ",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "ได้ครับ รอสักครู่นะครับ",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "รับกลับบ้านหรือทานที่นี่ครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-25"
+    },
+    {
+      "textHash": "6b5b9d9c06b957ea6a8f062cd27ee47c8f36ef142cabdee857b8656e4503744b",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "I'll take this one.",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "This one, okay? / This one, right?",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "Twenty baht.",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-25"
     }
   ],
   "have-to-go-now": [
@@ -7209,6 +7895,94 @@
         }
       ],
       "date": "2026-12-25"
+    },
+    {
+      "textHash": "243afddeadfb0ab7d8ac5250152171d7ffef3103bd96347a7f522f6241ebb696",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "สวัสดีครับ",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "สวัสดีครับ เชิญครับ",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "สวัสดีครับ ไปไหนมาครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-25"
+    },
+    {
+      "textHash": "243afddeadfb0ab7d8ac5250152171d7ffef3103bd96347a7f522f6241ebb696",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "Hello / goodbye.",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "Hello / goodbye.",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "Hello, where are you going?",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-25"
+    },
+    {
+      "textHash": "98cdf9c3154f88bef8632f3e3ca2e404807841fb41eabc6eef4e2b40c1f52369",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "สวัสดีครับ",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "สวัสดีครับ",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "ไปไหนครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-25"
+    },
+    {
+      "textHash": "98cdf9c3154f88bef8632f3e3ca2e404807841fb41eabc6eef4e2b40c1f52369",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "Hello / Goodbye.",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "Hello / Goodbye.",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "Hello, what's your name?",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-25"
     }
   ],
   "help-me": [
@@ -7250,6 +8024,50 @@
         },
         {
           "first": "On (my) way.",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-25"
+    },
+    {
+      "textHash": "afe2bea747fc74e99115ca75ca0c44fd54436aaf2b4d7334d2fa244c229ad7b7",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "ช่วยด้วยครับ",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "มาแล้วครับ",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "เป็นอะไรครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-25"
+    },
+    {
+      "textHash": "afe2bea747fc74e99115ca75ca0c44fd54436aaf2b4d7334d2fa244c229ad7b7",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "Help!",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "I'm on my way / Coming right now.",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "What happened?",
           "marks": "22222",
           "problem": null
         }
@@ -7485,6 +8303,52 @@
         }
       ],
       "date": "2026-12-25"
+    }
+  ],
+  "how-long-here": [
+    {
+      "textHash": "cb851b9b09e268d369a8b8816eafeed82efeb1341f096cc6bbfd3f7102955e82",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "อยู่นานแค่ไหนแล้วครับ",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "เพิ่งมาครับ",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "สองเดือนแล้วครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-26"
+    },
+    {
+      "textHash": "cb851b9b09e268d369a8b8816eafeed82efeb1341f096cc6bbfd3f7102955e82",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "How long have you lived/been here already?; fine.",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "Two years already; fine.",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "I just arrived / just got here; fine.",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-26"
     }
   ],
   "how-long-stop": [
@@ -7795,6 +8659,94 @@
         },
         {
           "first": "A hundred baht.",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "Which one?",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-25"
+    },
+    {
+      "textHash": "04323daf66bd9ce8fae345a82d7d80b5f73b73890552491aaf5afa2d55c99d1d",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "อันนี้เท่าไหร่ครับ",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "ยี่สิบบาทครับ",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "ชิ้นละสามสิบห้าบาทครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-25"
+    },
+    {
+      "textHash": "04323daf66bd9ce8fae345a82d7d80b5f73b73890552491aaf5afa2d55c99d1d",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "How much is this one?",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "Twenty baht.",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "Which one?",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-25"
+    },
+    {
+      "textHash": "9b0b6e54ef0d2eaee2a27ff8f3ae79997ef06fc77a08a747cf812f2be883384b",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "อันนี้เท่าไหร่ครับ",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "ร้อยบาทครับ",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "ยี่สิบบาทครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-25"
+    },
+    {
+      "textHash": "9b0b6e54ef0d2eaee2a27ff8f3ae79997ef06fc77a08a747cf812f2be883384b",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "How much is this one?",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "Twenty baht.",
           "marks": "22222",
           "problem": null
         },
@@ -8585,6 +9537,50 @@
         }
       ],
       "date": "2026-12-25"
+    },
+    {
+      "textHash": "5807803c779f640c5508f23ca5511d0433e493d928aab1c49b61e2d990297267",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "ก็ดีครับ",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "ดีแล้วครับ",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "ดีแล้วครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-25"
+    },
+    {
+      "textHash": "5807803c779f640c5508f23ca5511d0433e493d928aab1c49b61e2d990297267",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "I'm doing well / I'm fine.",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "That's good / Good to hear.",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "But you look tired, you know.",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-25"
     }
   ],
   "im-happy": [
@@ -8764,6 +9760,94 @@
         },
         {
           "first": "Where are (you) going?",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-25"
+    },
+    {
+      "textHash": "d6570e39923c17003d2d7c4c490c16340d6e7847e276c89cc7953133bf46efa9",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "ไปก่อนนะครับ",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "แล้วเจอกันครับ",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "โชคดีนะครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-25"
+    },
+    {
+      "textHash": "d6570e39923c17003d2d7c4c490c16340d6e7847e276c89cc7953133bf46efa9",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "I'm heading off now. (lit. going first)",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "Okay.",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "See you later.",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-25"
+    },
+    {
+      "textHash": "7762b1ac3899f218768c19d33fce9ad58cdc43ae79e171bf596412ffeffc2098",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "ไปก่อนนะครับ",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "ครับ โชคดีครับ",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "ครับ เจอกันครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-25"
+    },
+    {
+      "textHash": "7762b1ac3899f218768c19d33fce9ad58cdc43ae79e171bf596412ffeffc2098",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "I'm heading off now, okay? (lit. I'll go first.)",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "Okay.",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "See you later.",
           "marks": "22222",
           "problem": null
         }
@@ -10367,6 +11451,138 @@
         }
       ],
       "date": "2026-12-25"
+    },
+    {
+      "textHash": "ca27946ab25361ce059ff6ed6e327d9b7506f0427e5041bb150d555b0a1b804f",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "กำลังเรียนภาษาไทยอยู่ครับ",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "เก่งมากเลยครับ",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "พูดชัดมากครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-25"
+    },
+    {
+      "textHash": "ca27946ab25361ce059ff6ed6e327d9b7506f0427e5041bb150d555b0a1b804f",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "I'm learning Thai.",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "I'll speak slowly, okay?",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "Really good / very skilled!",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-25"
+    },
+    {
+      "textHash": "09e22d6eccfbc6a502f31dfc55c7b86a032b7088ccf35c840c8cf2b92eb213c3",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "กำลังเรียนภาษาไทยอยู่ครับ",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "เก่งจังเลยครับ",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "พูดเก่งแล้วนะครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-25"
+    },
+    {
+      "textHash": "09e22d6eccfbc6a502f31dfc55c7b86a032b7088ccf35c840c8cf2b92eb213c3",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "I'm studying Thai.",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "I'll speak slowly, okay?",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "You're really good / very skilled.",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-25"
+    },
+    {
+      "textHash": "1f2946031c5fe86ffbfd187dca30505ffeac6767bf98f29e78496202376edd87",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "กำลังเรียนภาษาไทยอยู่ครับ",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "เก่งจังเลยครับ",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "พูดเก่งแล้วนะครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-25"
+    },
+    {
+      "textHash": "1f2946031c5fe86ffbfd187dca30505ffeac6767bf98f29e78496202376edd87",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "I'm studying Thai.",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "I'll speak slowly, okay?",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "You're really good / very skilled.",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-25"
     }
   ],
   "leave-at-lobby": [
@@ -10730,6 +11946,50 @@
         },
         {
           "first": "How many percent sweet?",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-25"
+    },
+    {
+      "textHash": "35778b464bab5c914e964f05fe8feb294e383307b25df9eac38d36b961fec1ca",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "หวานน้อยครับ",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "ได้ครับ",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "ได้ครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-25"
+    },
+    {
+      "textHash": "35778b464bab5c914e964f05fe8feb294e383307b25df9eac38d36b961fec1ca",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "Less sweet, okay?",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "Sure thing / Go right ahead.",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "What percentage of sweetness?",
           "marks": "22222",
           "problem": null
         }
@@ -11323,6 +12583,94 @@
         },
         {
           "first": "Oh, how long have you been living here?",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "Do you like it here?",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-25"
+    },
+    {
+      "textHash": "25bea85bffe3840e325afb6a816e648f0f6ec884499caa8d9613909f77e13fe4",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "อยู่ที่นี่ครับ",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "อยู่แถวไหนครับ",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "อยู่มานานหรือยังครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-25"
+    },
+    {
+      "textHash": "25bea85bffe3840e325afb6a816e648f0f6ec884499caa8d9613909f77e13fe4",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "[I] live here / am staying here / am here.",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "[I] live / am staying here too.",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "Do [you] like it here?",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-25"
+    },
+    {
+      "textHash": "471845b2b408133a2781ff1b61586e26145a1e785feaa574685b620cc4936653",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "ผมอยู่ที่นี่ครับ",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "อยู่มานานหรือยังครับ",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "อ๋อ อยู่แถวไหนครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-25"
+    },
+    {
+      "textHash": "471845b2b408133a2781ff1b61586e26145a1e785feaa574685b620cc4936653",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "I live here / I'm here.",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "I live here too / I'm here too.",
           "marks": "22222",
           "problem": null
         },
@@ -12119,6 +13467,94 @@
         }
       ],
       "date": "2026-12-25"
+    },
+    {
+      "textHash": "2371fc00069747b8dd261271e5f348f4e009942ff6c9f3ae828ece80451c7182",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "ชื่อแซมครับ",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "สวัสดีครับคุณแซม",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "ยินดีที่ได้รู้จักครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-25"
+    },
+    {
+      "textHash": "2371fc00069747b8dd261271e5f348f4e009942ff6c9f3ae828ece80451c7182",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "(My) name is Sam.",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "(My) name is Bee.",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "Where are you from?",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-25"
+    },
+    {
+      "textHash": "a816e71a2b62172b9ee0f0a02c58b55b6e19cc777c4fff3f5d3a698223fb4cb9",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "ชื่อแซมครับ",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "ยินดีที่ได้รู้จักครับ",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "ผมชื่อบอยครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-25"
+    },
+    {
+      "textHash": "a816e71a2b62172b9ee0f0a02c58b55b6e19cc777c4fff3f5d3a698223fb4cb9",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "My name is Sam.",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "My name is Bee.",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "Where do you come from?",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-25"
     }
   ],
   "my-treat": [
@@ -12441,6 +13877,50 @@
         }
       ],
       "date": "2026-12-25"
+    },
+    {
+      "textHash": "ce794bd9588368fc7c41052766d0b3edf4a5be4b62166601a326eee65fe1b1f1",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "ยินดีที่ได้รู้จักครับ",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "ยินดีที่ได้รู้จักเหมือนกันครับ",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "ยินดีที่ได้รู้จักเช่นกันครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-25"
+    },
+    {
+      "textHash": "ce794bd9588368fc7c41052766d0b3edf4a5be4b62166601a326eee65fe1b1f1",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "Nice to meet you.",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "Likewise / Same here.",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "What work do you do?",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-25"
     }
   ],
   "no-bag": [
@@ -12528,6 +14008,50 @@
         },
         {
           "first": "Sure, I'll make it for (you) right away.",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-25"
+    },
+    {
+      "textHash": "d16094e09896141a0c2a99fdbd4c7175c82fb5db4bf6d27f502e99b1c5bb090e",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "ไม่ใส่พริกครับ",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "ได้ครับ",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "ไม่เอาพริกเลยเหรอครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-25"
+    },
+    {
+      "textHash": "d16094e09896141a0c2a99fdbd4c7175c82fb5db4bf6d27f502e99b1c5bb090e",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "No chili / Don't put chili in.",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "Sure thing, I'll make it for you right away.",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "Can I add pepper (black/white pepper)? / Is pepper okay?",
           "marks": "22222",
           "problem": null
         }
@@ -12763,6 +14287,50 @@
         }
       ],
       "date": "2026-12-25"
+    },
+    {
+      "textHash": "fce2f977bb0deafe7182ce0ad51257cc52cd61eeaa7f044ad0c16bfe6ebec03f",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "ไม่เป็นไรครับ",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "ครับ ไม่เป็นไรครับ",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "ได้ครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-25"
+    },
+    {
+      "textHash": "fce2f977bb0deafe7182ce0ad51257cc52cd61eeaa7f044ad0c16bfe6ebec03f",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "It's okay / No thanks, thank you.",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "Okay.",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "You can take a look first, okay?",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-25"
     }
   ],
   "no-worries": [
@@ -12784,6 +14352,30 @@
       "lines": [
         {
           "first": "ไม่เป็นไรครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-25"
+    },
+    {
+      "textHash": "ab309f4b7262db2a7fe80d1de1df9e054084ab507b76f2145f7f037e5faa0a11",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "ไม่เป็นไรครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-25"
+    },
+    {
+      "textHash": "ab309f4b7262db2a7fe80d1de1df9e054084ab507b76f2145f7f037e5faa0a11",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "It's nothing / no problem / you're welcome.",
           "marks": "22222",
           "problem": null
         }
@@ -13012,6 +14604,50 @@
         },
         {
           "first": "This dish isn't spicy.",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-25"
+    },
+    {
+      "textHash": "cd58ed750a1109370fbdc505316dabaffaaf4bcc7f4ec503a1e91547d301e8ee",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "ไม่เผ็ดครับ",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "ได้ครับ",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "ไม่ใส่พริกเลยนะครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-25"
+    },
+    {
+      "textHash": "cd58ed750a1109370fbdc505316dabaffaaf4bcc7f4ec503a1e91547d301e8ee",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "Not spicy.",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "This dish/plate is not spicy.",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "No chili at all, right?",
           "marks": "22222",
           "problem": null
         }
@@ -13345,6 +14981,30 @@
         }
       ],
       "date": "2026-12-25"
+    },
+    {
+      "textHash": "b58b9a64a1b78e8d40fa2317391f6dda66a10dc3fbbe8092f0f847d917e43c09",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "ได้ครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-25"
+    },
+    {
+      "textHash": "b58b9a64a1b78e8d40fa2317391f6dda66a10dc3fbbe8092f0f847d917e43c09",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "Sure / go right ahead.",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-25"
     }
   ],
   "on-holiday": [
@@ -13386,6 +15046,94 @@
         },
         {
           "first": "When are you going back?",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-25"
+    },
+    {
+      "textHash": "6ba940f24b7d0cbe6c3fe82a5a96c743771876173a06cf837b5ec8f8b3392807",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "มาเที่ยวครับ",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "เที่ยวให้สนุกนะครับ",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "มากี่วันครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-25"
+    },
+    {
+      "textHash": "6ba940f24b7d0cbe6c3fe82a5a96c743771876173a06cf837b5ec8f8b3392807",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "[I'm / We're] here on vacation / visiting for leisure.",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "Where are [you] from? / Where did [you] come from?",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "Where have [you] been so far?",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-25"
+    },
+    {
+      "textHash": "4b9ffcffabbd96c7d10b3e8f2a234b9308cc134b5dd29b036b6501ea4ad6ae99",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "มาเที่ยวครับ",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "มากี่วันครับ",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "เที่ยวให้สนุกนะครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-25"
+    },
+    {
+      "textHash": "4b9ffcffabbd96c7d10b3e8f2a234b9308cc134b5dd29b036b6501ea4ad6ae99",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "I'm here on vacation / visiting for leisure.",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "Where are you from?",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "Where have you been so far?",
           "marks": "22222",
           "problem": null
         }
@@ -13529,6 +15277,52 @@
         }
       ],
       "date": "2026-12-25"
+    }
+  ],
+  "one-more-please": [
+    {
+      "textHash": "2e757148ec8788edc14725d72acd5108c62c03c62d2de48cebd45fca74576ac8",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "ขออีกแก้วครับ",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "ได้ครับ",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "สักครู่นะครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-26"
+    },
+    {
+      "textHash": "2e757148ec8788edc14725d72acd5108c62c03c62d2de48cebd45fca74576ac8",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "Another glass/cup, please; fine.",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "The same as before? / Same again?; fine.",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "Sure, wait a moment, okay?; fine.",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-26"
     }
   ],
   "one-more-round": [
@@ -14633,6 +16427,30 @@
         }
       ],
       "date": "2026-12-25"
+    },
+    {
+      "textHash": "7f3f62c800d64f7eadb26e3f2cb37e56d48a88de7f76d99b9a28299841593b58",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "อร่อยมาก ๆ เลยครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-26"
+    },
+    {
+      "textHash": "7f3f62c800d64f7eadb26e3f2cb37e56d48a88de7f76d99b9a28299841593b58",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "Absolutely delicious! / Really, really delicious!; fine.",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-26"
     }
   ],
   "receipt-please": [
@@ -14856,6 +16674,50 @@
         },
         {
           "first": "Then (you) must have a lot of free time, right? (polite)",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-25"
+    },
+    {
+      "textHash": "ecad58257fa37d3da237bca7dab1d34c4cc437bebb39a679027faf883983e30f",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "เกษียณแล้วครับ",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "ดีจังเลยครับ",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "เมื่อก่อนทำงานอะไรครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-25"
+    },
+    {
+      "textHash": "ecad58257fa37d3da237bca7dab1d34c4cc437bebb39a679027faf883983e30f",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "I'm retired already.",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "What work did you do before?",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "(You/They) don't look like you've/they've reached retirement age at all.",
           "marks": "22222",
           "problem": null
         }
@@ -15132,6 +16994,50 @@
         },
         {
           "first": "I'll write it for (you), okay?",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-25"
+    },
+    {
+      "textHash": "2a788c3f164b5e86277d645f40e8b2d08cc79da337b89761fed8e6dad2d7852c",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "ขออีกทีครับ",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "ได้ครับ",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "ได้ครับ พูดช้า ๆ นะครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-25"
+    },
+    {
+      "textHash": "2a788c3f164b5e86277d645f40e8b2d08cc79da337b89761fed8e6dad2d7852c",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "One more time, please / Say that again.",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "Sure / Yes, you can / Okay.",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "I'll write it down for you, okay?",
           "marks": "22222",
           "problem": null
         }
@@ -16459,6 +18365,50 @@
         }
       ],
       "date": "2026-12-25"
+    },
+    {
+      "textHash": "7205fe4cf00f4c605d1a696c7abe0ee44881af3736e81f7bff9ca7a9967bbf78",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "พูดไทยได้นิดหน่อยครับ",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "พูดชัดมากครับ",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "เรียนที่ไหนมาครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-25"
+    },
+    {
+      "textHash": "7205fe4cf00f4c605d1a696c7abe0ee44881af3736e81f7bff9ca7a9967bbf78",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "I can speak a little Thai.",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "You speak really well.",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "Where did you go to learn/study it?",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-25"
     }
   ],
   "speak-english": [
@@ -16546,6 +18496,50 @@
         },
         {
           "first": "Can (you) keep up listening?",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-25"
+    },
+    {
+      "textHash": "929a04c06c924647b407d71ddf3586f74215c200bf10626d3affed02b62861a0",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "พูดช้าๆ หน่อยครับ",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "ได้ครับ",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "อ๋อ ได้ครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-25"
+    },
+    {
+      "textHash": "929a04c06c924647b407d71ddf3586f74215c200bf10626d3affed02b62861a0",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "Please speak slowly.",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "Sorry. / Excuse me.",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "I'll speak more slowly now.",
           "marks": "22222",
           "problem": null
         }
@@ -16963,6 +18957,50 @@
         }
       ],
       "date": "2026-12-25"
+    },
+    {
+      "textHash": "060cc2e8f035158a2a7a7bbe218dc50680625e62627aeef40044a6bb0a6a4165",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "สองคนครับ",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "เชิญทางนี้ครับ",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "รอสักครู่นะครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-25"
+    },
+    {
+      "textHash": "060cc2e8f035158a2a7a7bbe218dc50680625e62627aeef40044a6bb0a6a4165",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "Two people.",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "Two people, right? / Two people, okay?",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "You can sit anywhere at all.",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-25"
     }
   ],
   "take-care": [
@@ -17004,6 +19042,50 @@
         },
         {
           "first": "See each other when back, okay?",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-25"
+    },
+    {
+      "textHash": "04f832eefdf11f4c055aa5d6dc0a2cf5bc25950947ca1035e4c3cd06e5c87c60",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "เดินทางปลอดภัยนะครับ",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "ขอบคุณครับ",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "แล้วเจอกันครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-25"
+    },
+    {
+      "textHash": "04f832eefdf11f4c055aa5d6dc0a2cf5bc25950947ca1035e4c3cd06e5c87c60",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "Have a safe trip, okay?",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "Let's meet up when you/I get back, okay?",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "Thank you, take care of yourself too, okay?",
           "marks": "22222",
           "problem": null
         }
@@ -17280,6 +19362,50 @@
         },
         {
           "first": "No problem / it's nothing.",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-25"
+    },
+    {
+      "textHash": "d8b6b45780cc6d1decaa4020326ef10f0829f0d69e9cd43d1db2e41a9124b201",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "ขอบคุณครับ",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "ยินดีครับ",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "ไม่เป็นไรครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-25"
+    },
+    {
+      "textHash": "d8b6b45780cc6d1decaa4020326ef10f0829f0d69e9cd43d1db2e41a9124b201",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "Thank you.",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "Thank you.",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "Come again! (lit. then come anew)",
           "marks": "22222",
           "problem": null
         }
@@ -17606,6 +19732,54 @@
       "lines": [
         {
           "first": "ใช่เลยครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-25"
+    },
+    {
+      "textHash": "514ab1057d987399ced19b0480934102f832d8626938123f180d70bc4d257509",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "ใช่ครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-25"
+    },
+    {
+      "textHash": "514ab1057d987399ced19b0480934102f832d8626938123f180d70bc4d257509",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "Yes / that's right.",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-25"
+    },
+    {
+      "textHash": "8300f8ecfb98d806a07a03a8d56b6c6f0a6e85fb7df4e7c9bf15c73f7ea963d3",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "ใช่ครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-25"
+    },
+    {
+      "textHash": "8300f8ecfb98d806a07a03a8d56b6c6f0a6e85fb7df4e7c9bf15c73f7ea963d3",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "Yes / That's right.",
           "marks": "22222",
           "problem": null
         }
@@ -18893,6 +21067,50 @@
         }
       ],
       "date": "2026-12-25"
+    },
+    {
+      "textHash": "425b6619d562fb7daa62329202acad475cda9ce9858082d267014e7801065dd3",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "กินมังสวิรัติครับ",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "กินไข่ได้ไหมครับ",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "มีร้านเจอยู่แถวนี้ครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-26"
+    },
+    {
+      "textHash": "425b6619d562fb7daa62329202acad475cda9ce9858082d267014e7801065dd3",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "I'm vegetarian (I eat vegetarian food); fine.",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "Do you eat eggs?; fine.",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "There's a vegetarian restaurant around here, you know; fine.",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-26"
     }
   ],
   "very-noisy": [
@@ -19791,6 +22009,50 @@
         }
       ],
       "date": "2026-12-25"
+    },
+    {
+      "textHash": "35775d99a77e563b0b8607a6896cf29f4ba9ff32b19a8bc19f503e716be8f53a",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "ทำงานอะไรครับ",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "ทำงานบริษัทครับ",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "ค้าขายครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-25"
+    },
+    {
+      "textHash": "35775d99a77e563b0b8607a6896cf29f4ba9ff32b19a8bc19f503e716be8f53a",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "What work do you do?",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "I work online.",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "I sell clothes at the market.",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-25"
     }
   ],
   "what-do-you-like-doing": [
@@ -20665,6 +22927,52 @@
       "date": "2026-12-25"
     }
   ],
+  "where-do-you-live": [
+    {
+      "textHash": "502c805f54c52045ff87fa153c20da0af2c7d84b6bafbfc8c6ae81d70d0090b2",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "อยู่แถวไหนครับ",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "อยู่ใกล้ ๆ นี่เองครับ",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "อยู่ซอยเดียวกันเลยครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-26"
+    },
+    {
+      "textHash": "502c805f54c52045ff87fa153c20da0af2c7d84b6bafbfc8c6ae81d70d0090b2",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "What area / Roughly where do you live (or stay)?; fine.",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "Near the market; fine.",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "In this lane / soi; fine.",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-26"
+    }
+  ],
   "where-from": [
     {
       "textHash": "730b33fe517832aecab0ac8f62f92603537a2e1acbaf65a662cac3a66d423eef",
@@ -20704,6 +23012,94 @@
         },
         {
           "first": "I'm from Bangkok. And what about you?",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-25"
+    },
+    {
+      "textHash": "e58d637710d35ac265eb05164e443e84f2074a667878f5329738ba624929fdc0",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "เป็นคนที่ไหนครับ",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "มาจากเชียงใหม่ครับ",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "มาจากอังกฤษครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-25"
+    },
+    {
+      "textHash": "e58d637710d35ac265eb05164e443e84f2074a667878f5329738ba624929fdc0",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "Where are you from? (lit. You are a person of where?)",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "I'm from Chiang Mai.",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "I'm from Bangkok; and what about you (older sibling / polite \"you\")?",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-25"
+    },
+    {
+      "textHash": "617628d86b061551838541fbee5d2eaeb50eea8b6e878518f6b97fe8b2caa8fc",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "เป็นคนที่ไหนครับ",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "มาจากโปแลนด์ครับ",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "มาจากอังกฤษครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-25"
+    },
+    {
+      "textHash": "617628d86b061551838541fbee5d2eaeb50eea8b6e878518f6b97fe8b2caa8fc",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "Where are you from? / Where did you come from?",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "I'm from Chiang Mai / I came from Chiang Mai.",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "I'm from Bangkok; and what about you (older sibling / polite \"you\")?",
           "marks": "22222",
           "problem": null
         }
@@ -20980,6 +23376,50 @@
         },
         {
           "first": "It's on the second floor.",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-25"
+    },
+    {
+      "textHash": "7af063f3c92256c2ca95b8496f7951072130b24a8c310018906ef2fbfd0fa0c1",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "ห้องน้ำอยู่ไหนครับ",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "ตรงไปแล้วเลี้ยวซ้ายครับ",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "อยู่ชั้นสองครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-25"
+    },
+    {
+      "textHash": "7af063f3c92256c2ca95b8496f7951072130b24a8c310018906ef2fbfd0fa0c1",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "Where is the restroom?",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "It's on the second floor.",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "Go straight and then turn right.",
           "marks": "22222",
           "problem": null
         }
@@ -32529,6 +34969,50 @@
         }
       ],
       "date": "2026-12-25"
+    },
+    {
+      "textHash": "fc6a1779105fef40e87a17ab11fe1620aabff3eea5867b49228c76fc5a7fe04d",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "ทำงานบริษัทครับ",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "บริษัทอะไรครับ",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "ทำอยู่แถวไหนครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-25"
+    },
+    {
+      "textHash": "fc6a1779105fef40e87a17ab11fe1620aabff3eea5867b49228c76fc5a7fe04d",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "I work at a company.",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "Roughly where / What area is the company in?",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "What is the company about / What kind of work does the company do?",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-25"
     }
   ],
   "work-online": [
@@ -32570,6 +35054,50 @@
         },
         {
           "first": "What kind of work?",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-25"
+    },
+    {
+      "textHash": "7290fcaf6fc655e1340919acdc244b8bf74231011b7e73ebbda40a3a57da547f",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "ทำงานออนไลน์ครับ",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "อ๋อ ดีจังเลยครับ",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "ทำงานเกี่ยวกับอะไรครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-25"
+    },
+    {
+      "textHash": "7290fcaf6fc655e1340919acdc244b8bf74231011b7e73ebbda40a3a57da547f",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "I work online.",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "What kind of work?",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "How nice, you can do it anywhere.",
           "marks": "22222",
           "problem": null
         }
@@ -32734,6 +35262,140 @@
         },
         {
           "first": "ไปเมื่อไหร่ครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-25"
+    }
+  ],
+  "yes-i-like-it": [
+    {
+      "textHash": "5b5c72d2b1c1a28d9e11de04af2cf25de41cbe2475475c59389d81834f9743b7",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "ชอบครับ",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "ชอบอะไรครับ",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "ดีใจครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-25"
+    },
+    {
+      "textHash": "5b5c72d2b1c1a28d9e11de04af2cf25de41cbe2475475c59389d81834f9743b7",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "I like it. (used as \"Yes, I like it.\")",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "What do you like?",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "I'm so glad! / How nice!",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-25"
+    },
+    {
+      "textHash": "231361424cfd0e739676f6269f730091e2be53aed11743c1ce80ec0367e9de8c",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "ชอบครับ",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "ดีใจครับ",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "ดีใจครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-25"
+    },
+    {
+      "textHash": "231361424cfd0e739676f6269f730091e2be53aed11743c1ce80ec0367e9de8c",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "I like it / Yes, I do.",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "Thank you.",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "I'm so glad!",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-25"
+    },
+    {
+      "textHash": "238fa4895d6914b1e59c3505217f945eb08e20c59e4d7fcd37c1d68ee5a0a6f8",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "ชอบครับ",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "ดีใจครับ",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "ดีใจครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-25"
+    },
+    {
+      "textHash": "238fa4895d6914b1e59c3505217f945eb08e20c59e4d7fcd37c1d68ee5a0a6f8",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "I like it / Yes, I do.",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "Thank you.",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "I'm so glad!",
           "marks": "22222",
           "problem": null
         }

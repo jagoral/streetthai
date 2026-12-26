@@ -90,15 +90,15 @@
         "line": "เอา=ao:m หมู=mǔu:r ไหม=mái:h *"
       },
       {
-        "meaning": "No problem.",
-        "question": false,
-        "line": "ไม่=mâi:f มี=mii:m ปัญหา=bpan:m-hǎa:r *"
+        "meaning": "What would you like?",
+        "question": true,
+        "line": "เอา=ao:m อะไร=à:l-rai:m ดี=dii:m *"
       }
     ]
   },
   "dont-eat-meat": {
     "meaning": "I don't eat meat.",
-    "tip": "Nʉ́a-sàt is the meat of any animal. If a friend invites you home, say it before the day, not at the table.",
+    "tip": "Nʉ́a-sàt is the word for meat. A dish without meat can still have fish sauce, oyster sauce, shrimp paste or meat stock in it.",
     "line": "ไม่=mâi:f=not กิน=gin:m=eat เนื้อสัตว์=nʉ́a:h-sàt:l=meat *",
     "replies": [
       {
@@ -107,15 +107,15 @@
         "line": "แล้ว=lɛ́ɛo:h ไข่=kài:l ล่ะ=lâ:f *"
       },
       {
-        "meaning": "No problem.",
-        "question": false,
-        "line": "ไม่=mâi:f มี=mii:m ปัญหา=bpan:m-hǎa:r *"
+        "meaning": "Do you eat fish?",
+        "question": true,
+        "line": "กิน=gin:m ปลา=bplaa:m ไหม=mái:h *"
       }
     ]
   },
   "dont-eat-pork": {
     "meaning": "I don't eat pork.",
-    "tip": "Say it before you order, because many dishes come with pork.",
+    "tip": "Say it before you order, because many dishes come with pork. A dish without it can still have pork stock in it.",
     "line": "ไม่=mâi:f=not กิน=gin:m=eat หมู=mǔu:r=pork *",
     "replies": [
       {
@@ -124,9 +124,9 @@
         "line": "เอา=ao:m ไก่=gài:l ไหม=mái:h *"
       },
       {
-        "meaning": "No problem.",
-        "question": false,
-        "line": "ไม่=mâi:f มี=mii:m ปัญหา=bpan:m-hǎa:r *"
+        "meaning": "What would you like?",
+        "question": true,
+        "line": "เอา=ao:m อะไร=à:l-rai:m ดี=dii:m *"
       }
     ]
   },
@@ -161,6 +161,23 @@
         "meaning": "Your Thai is good already!",
         "question": false,
         "line": "พูด=pûut:f ไทย=tai:m เก่ง=gèng:l แล้ว=lɛ́ɛo:h นะ=ná:h *"
+      }
+    ]
+  },
+  "how-long-here": {
+    "meaning": "How long have you been here?",
+    "tip": "When people ask you this, say your own time and lɛ́ɛo, already: sɔ̌ɔng dʉan lɛ́ɛo, two months already.",
+    "line": "อยู่=yùu:l=stay มา=maa:m=until_now นาน=naan:m=long_time แค่ไหน=kɛ̂ɛ:f-nǎi:r=how_much แล้ว=lɛ́ɛo:h=already *",
+    "replies": [
+      {
+        "meaning": "Two years already.",
+        "question": false,
+        "line": "สอง=sɔ̌ɔng:r ปี=bpii:m แล้ว=lɛ́ɛo:h *"
+      },
+      {
+        "meaning": "I've only just come.",
+        "question": false,
+        "line": "เพิ่ง=pə̂ng:f มา=maa:m *"
       }
     ]
   },
@@ -266,23 +283,6 @@
       }
     ]
   },
-  "speak-a-little-thai": {
-    "meaning": "I can speak a little Thai.",
-    "tip": "If the answer comes too fast, say pûut cháa cháa nɔ̀i to ask them to slow down.",
-    "line": "พูด=pûut:f=speak ไทย=tai:m=Thai ได้=dâai:f=can นิดหน่อย=nít:h-nɔ̀i:l=a_little *",
-    "replies": [
-      {
-        "meaning": "You speak really well!",
-        "question": false,
-        "line": "พูด=pûut:f เก่ง=gèng:l มาก=mâak:f เลย=ləəi:m *"
-      },
-      {
-        "meaning": "Where did you learn?",
-        "question": true,
-        "line": "ไป=bpai:m เรียน=rian:m ที่ไหน=tîi:f-nǎi:r มา=maa:m *"
-      }
-    ]
-  },
   "staying-another-month": {
     "meaning": "I'm staying another month.",
     "tip": "For two months, say ìik sɔ̌ɔng dʉan, without nʉng. Here ìik means more time from now.",
@@ -302,7 +302,7 @@
   },
   "vegetarian": {
     "meaning": "I'm vegetarian.",
-    "tip": "Some people who say this still eat egg and milk. Eating jee is stricter: gin jee, I eat strict vegan food.",
+    "tip": "Some vegetarians eat egg and milk. A dish without meat can still have fish sauce, oyster sauce, shrimp paste or meat stock in it.",
     "line": "กิน=gin:m=eat มังสวิรัติ=mang:m-sà:l-wí:h-rát:h=vegetarian *",
     "replies": [
       {
@@ -331,6 +331,23 @@
         "meaning": "Pîi Bee is fine.",
         "question": false,
         "line": "พี่=pîi:f บี=bii:m ก็=gɔ̂ɔ:f ได้=dâai:f *"
+      }
+    ]
+  },
+  "where-do-you-live": {
+    "meaning": "Where do you live?",
+    "tip": "Ask it face to face. On the phone, the same words can ask where somebody is right now.",
+    "line": "อยู่=yùu:l=live แถวไหน=tɛ̌ɛo:r-nǎi:r=which_area *",
+    "replies": [
+      {
+        "meaning": "Near the market.",
+        "question": false,
+        "line": "ใกล้=glâi:f ตลาด=dtà:l-làat:l *"
+      },
+      {
+        "meaning": "In this lane.",
+        "question": false,
+        "line": "ใน=nai:m ซอย=sɔɔi:m นี้=níi:h *"
       }
     ]
   },

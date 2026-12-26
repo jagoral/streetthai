@@ -87,7 +87,7 @@ The English meaning of one word of a **Phrase Card**, a **Reply Variant**, a **B
 _Avoid_: gloss, word gloss, breakdown
 
 **First Conversation**:
-The first meeting with a neighbour, Bee, made of lines the **Topic** "Introducing yourself" already has: the **Learner** says hello, their name, their country and their work.
+The first meeting with a neighbour, Bee, made of lines the free **Topics** "First words" and "Getting to know people" already have: the **Learner** says hello, their name, their country and their work.
 _Avoid_: onboarding, tutorial, role-play, dialogue
 
 **Fuller Version**:

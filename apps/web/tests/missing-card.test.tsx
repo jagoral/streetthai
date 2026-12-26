@@ -4,17 +4,18 @@ import { page, userEvent } from "vitest/browser";
 import { placesKey, type Places } from "../src/features/topics/places.ts";
 import { mountApp, useAppPage } from "./app-harness.tsx";
 import { daysAfter, learner } from "./billing-harness.ts";
-import { frozenPacks } from "./frozen-pack.ts";
+import { frozenCatalog, frozenPacks } from "./frozen-pack.ts";
+import { courseUpTo } from "./home-source.ts";
 import { framesPassed, saidAfterSound } from "./screen-checks.ts";
 
 useAppPage("streetthai-missing-card-test", [1280, 800]);
 
 test("Play on Home says when the card of a paid phrase does not load, and plays it once it does", async () => {
   const network = { isOffline: true };
-  const place = { opened: ["use-meter"], recent: ["use-meter"] };
+  const place = placeAt("less-spicy");
   const { audio, local } = await mountOnHome(network, place);
   await expect
-    .element(page.getByRole("heading", { level: 2, name: "Turn left up ahead, please." }))
+    .element(page.getByRole("heading", { level: 2, name: "Add a fried egg, please." }))
     .toBeVisible();
   await userEvent.keyboard(" ");
   await expect.element(page.getByRole("alert")).toBeVisible();
@@ -27,7 +28,7 @@ test("Play on Home says when the card of a paid phrase does not load, and plays 
   await expect.element(page.getByRole("alert")).not.toBeInTheDocument();
 });
 
-const lastFree = { opened: ["stop-here"], recent: ["stop-here"] };
+const lastFree = placeAt("stop-here");
 const firstPaid = page.getByRole("heading", { level: 2, name: "A bit less spicy, please." });
 const play = page.getByRole("button", { name: /^Play: / });
 const next = page.getByRole("button", { name: "Next phrase" });
@@ -75,7 +76,7 @@ test("Next phrase after a Play that failed plays, and does not stop at once", as
 });
 
 test("Space after a click on Next phrase plays or stops, and does not go on again", async () => {
-  await mountOnHome({ isOffline: false }, { opened: ["how-much"], recent: ["how-much"] });
+  await mountOnHome({ isOffline: false }, placeAt("how-much"));
   await page.getByRole("button", { name: "Next phrase" }).click();
   const title = page.getByRole("heading", { level: 2, name: "Less sweet, please." });
   await expect.element(title).toBeVisible();
@@ -85,6 +86,12 @@ test("Space after a click on Next phrase plays or stops, and does not go on agai
     .toHaveAttribute("aria-pressed", "false");
   await expect.element(title).toBeVisible();
 });
+
+/** The place of a Learner who has gone through the course up to `id`. */
+function placeAt(id: string): Places {
+  const opened = courseUpTo(frozenCatalog, id);
+  return { opened, recent: opened };
+}
 
 interface Network {
   isOffline: boolean;

@@ -255,9 +255,9 @@ describe("a Topic on a phone", () => {
     await back.click();
     await expect.element(arrow).toHaveFocus();
     expect(getComputedStyle(arrow.element()).opacity).toBe("1");
-    await page.getByRole("link", { name: /^Continue: / }).click();
+    await page.getByRole("link", { name: /^(Start|Continue): / }).click();
     await back.click();
-    await expect.element(page.getByRole("link", { name: /^Continue: / })).toHaveFocus();
+    await expect.element(page.getByRole("link", { name: /^(Start|Continue): / })).toHaveFocus();
   });
 
   test.each(["the arrow", "the browser"])(

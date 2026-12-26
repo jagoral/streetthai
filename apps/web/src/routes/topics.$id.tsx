@@ -85,6 +85,7 @@ function TopicOnPhone() {
       voice={useLearnerVoice(db)}
       focusReturn={focusReturn}
       memory={stage}
+      onStart={places.start}
       onBack={() => listScroll.returnTo("phrases")}
     />
   );
@@ -121,11 +122,13 @@ function TopicOnDesktop() {
       listAccess={useListAccess(access, lastAccess)}
       access={useTopicAccess(access, lastAccess)}
       best={cards.find(({ id }) => id === best) ?? loaded.cardOf(best)}
+      cardOf={(id) => cards.find((card) => card.id === id) ?? loaded.cardOf(id)}
       cards={loaded}
       places={usePlaces(places)}
       audio={audio}
       voice={voice}
       onVoiceChange={choose}
+      onStart={places.start}
       memory={stage}
       focusReturn={focusReturn}
     />
