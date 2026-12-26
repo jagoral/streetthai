@@ -8,7 +8,7 @@ export const errands: MapTopic = {
   promise: "Get a SIM card, change money and have your hair cut.",
   bestKnown: "a-haircut",
   story:
-    "Your phone needs a Thai SIM card, a parcel has to go home, and your hair is too long. You do all three in one morning, on the same street.",
+    "Your phone needs a Thai SIM card, you change money, a parcel has to go home, and your hair is too long. You do it all in one morning, on the same street.",
   cultureNotes: [],
   scenes: [
     {

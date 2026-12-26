@@ -209,10 +209,11 @@ async function opened(name: string): Promise<void> {
 
 interface Found {
   element(): Element;
+  query(): Element | null;
 }
 
 async function seen(locator: Found): Promise<Element> {
-  await expect.poll(() => locator.element()).toBeTruthy();
+  await expect.poll(() => locator.query()).not.toBeNull();
   return locator.element();
 }
 

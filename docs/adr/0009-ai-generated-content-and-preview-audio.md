@@ -101,7 +101,7 @@ One **Topic** is one **Studio Pack**: its title, access, story, confirmed cultur
 - **A culture note** is a claim until a native speaker confirms it. It enters the pack only with a confirmation of its exact words; `content:manifest` prints the hash to record and refuses one of other words.
 - **A new field of a Topic** starts optional, because `content:manifest` and `content:topics` read the old files before they write new ones. Run both, then make it required and add it to the two fixtures with a Topic, `frozen-library.json` and `placeholder-thin-slice.json`, and to the test builders of `packages/content` and `packages/content-pipeline`.
 
-**A Word Set is a pack of its own**, with only words. `wordSet` holds its title, a short note and the phrase of the map it ends on. Its Topic and its access come from that phrase, so nobody has to keep them the same in two places. A word without a clip in both voices is left out and does not hold back the set; a set without its phrase, or without any word that has sound, is not shown.
+**A Word Set is a pack of its own**, with only words. `wordSet` holds its title, a short note and the phrase of the map it ends on. Its Topic and its access come from that phrase, so nobody has to keep them the same in two places. Its place in the list does not: `word-groups.ts` holds the groups, and a test of the map fails for a set without one. A word without a clip in both voices is left out and does not hold back the set; a set without its phrase, or without any word that has sound, is not shown.
 
 ## The app knows the whole library at once and loads one Topic at a time
 

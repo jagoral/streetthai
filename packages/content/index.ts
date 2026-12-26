@@ -20,6 +20,7 @@ export {
   type FirstConversation,
 } from "./lib/first-conversation.ts";
 export { freeTopics } from "./lib/data/free-topics.ts";
+export { wordGroups, type WordGroup } from "./lib/data/word-groups.ts";
 export {
   createContentCatalog,
   libraryFrom,
@@ -57,6 +58,7 @@ export {
   clipSources,
   clipTimingSchema,
   dishDescriptionSchema,
+  dishKinds,
   dishNoteSchema,
   dishSchema,
   dishSentenceSchema,
@@ -85,6 +87,7 @@ export {
   type ClipTiming,
   type CultureNote,
   type Dish,
+  type DishKind,
   type DishSentence,
   type PackTopic,
   type PackWordSet,

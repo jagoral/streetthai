@@ -232,7 +232,7 @@ test("reduced motion moves the lens without playing any icon", async () => {
   expect(actingIcon()).toBeNull();
 });
 
-test("from 64rem the rail replaces the tab bar, fills the current tab and plays its icon", async () => {
+test("from 1024px the rail replaces the tab bar, fills the current tab and plays its icon", async () => {
   await page.viewport(1280, 800);
   await allowMotion();
   mountShell("/");

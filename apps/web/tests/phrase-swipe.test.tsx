@@ -159,6 +159,23 @@ test("the last phrase ends with Done, and a keyboard reaches the phrase before b
   await expect.element(page.getByText(`opened ${previous.id}`)).toBeVisible();
 });
 
+test.each([
+  [360, 740],
+  [640, 400],
+  [320, 568],
+])("at %ix%i the link to the phrase before stands over the buttons", async (width, height) => {
+  await page.viewport(width, height);
+  await mountBetween(between);
+  const link = page.getByRole("link", { name: /^Previous phrase: / });
+  const tabs = document.querySelectorAll("a, button").length;
+  for (let press = 0; press < tabs && document.activeElement !== link.query(); press += 1) {
+    await userEvent.tab();
+  }
+
+  await expect.element(link).toHaveFocus();
+  await expect.poll(() => isOnTop(link.element())).toBe(true);
+});
+
 test("Next phrase leads on also while the card of that phrase is not loaded", async () => {
   await mountBetween({ previous, next: undefined }, new FakeAudioPlayer(), next.id);
   await onward("Next phrase").click();
@@ -208,6 +225,14 @@ test("a reply that still plays is not named while its phrase slides away", async
     expect(opened).toEqual([next.id]);
   });
 });
+
+/** Whether nothing lies over the first line or the last line of the element. */
+function isOnTop(element: Element): boolean {
+  const { left, width, top, bottom } = element.getBoundingClientRect();
+  return [top + 4, bottom - 4].every((y) =>
+    element.contains(document.elementFromPoint(left + width / 2, y)),
+  );
+}
 
 function onward(name: string) {
   return page.getByRole("link", { name, exact: true });

@@ -4,7 +4,7 @@ import { hydrateRoot } from "react-dom/client";
 import { renderToString } from "react-dom/server";
 import { beforeEach, expect, onTestFinished, test } from "vitest";
 import { page, userEvent } from "vitest/browser";
-import { notEverythingInDishes } from "../src/features/food/dish-words.ts";
+import { notEverything } from "../src/features/food/dish-words.ts";
 import { placesKey } from "../src/features/topics/places.ts";
 import { WordField } from "../src/features/words/word-field.tsx";
 import { mountApp, useAppPage, type AppSetup, type MountedApp } from "./app-harness.tsx";
@@ -137,6 +137,9 @@ test("a food finds its word, and no dish that has it in its description", async 
   await expect.element(howFound).not.toBeInTheDocument();
   await field().fill("numbers");
   await expect.poll(headings).toEqual(["Sets"]);
+  await expect.element(howFound).not.toBeInTheDocument();
+  await field().fill("num");
+  await expect.poll(headings).toEqual(["Sets"]);
   await expect.element(howFound).toBeVisible();
   const boxes = (heading: string) => ({
     line: boxOf(howFound.element()),
@@ -157,7 +160,7 @@ test("on a small phone with large text the line about allergies stands in full o
   await expect.poll(headings).toEqual(["How to order"]);
   await zoomText(2);
   const main = page.getByRole("main").element();
-  const line = page.getByText(notEverythingInDishes).element();
+  const line = page.getByText(notEverything).element();
   const dish = page.getByRole("link", { name: /curry/ }).first().element();
   expect(line.compareDocumentPosition(dish)).toBe(Node.DOCUMENT_POSITION_FOLLOWING);
   expect(boxOf(line).bottom).toBeLessThanOrEqual(boxOf(dish).top);

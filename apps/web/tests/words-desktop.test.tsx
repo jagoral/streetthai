@@ -30,8 +30,8 @@ test("Up and Down in the list go from set to set in silence and add no step to B
   await link("Words. 4 sets").click();
   await expect.element(link("Numbers, 14 words, open")).toHaveFocus();
   await userEvent.keyboard("{ArrowDown}{ArrowDown}");
-  await expect.poll(app.address).toBe("/phrases/words/colours");
-  await expect.element(link("Colours, 10 words, open")).toHaveFocus();
+  await expect.poll(app.address).toBe("/phrases/words/fruits");
+  await expect.element(link("Fruit, 11 words, open")).toHaveFocus();
   expect(app.audio.started).toEqual([]);
   app.router.history.back();
   await expect.poll(app.address).toBe("/phrases");

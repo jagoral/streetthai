@@ -388,7 +388,7 @@ describe("polite particles", () => {
         fc.property(lines(fc.constant(true)), (spaced) => {
           const line = { ...spaced, spaces: [] };
           const check = checkDish(
-            { id: "dish", name: "Dish", description: "A dish" },
+            { id: "dish", name: "Dish", dishKind: "rice", description: "A dish" },
             JSON.stringify({ line: written(line) }),
           );
           expect(check).toMatchObject({ ok: true });

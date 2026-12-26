@@ -47,7 +47,7 @@ A spike in `apps/web` (dev server and a production build serving the prerendered
 
 ## Desktop options and practice keys sound through our own small Web Audio adapter
 
-From 64rem, three rules decide what sounds, and the first that fits wins:
+From 1024px, three rules decide what sounds, and the first that fits wins:
 
 1. Picking an option (`data-option`) gives a low thump, by mouse or key: lines 1 and 2, a price, the polite word, a voice, Slower.
 2. A key that plays, stops or moves the practice on (Space on the stage, or a key on a control with `data-practice`) gives a soft key click.

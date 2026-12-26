@@ -1419,7 +1419,7 @@
       "title": "Everyday reactions",
       "about": {
         "access": "pass",
-        "story": "Nat is awake and comes over. First the photos: a puppy, a beach, a bad haircut. Then the news: lost sunglasses, a driving test, a new baby. Over coffee, you spill some.",
+        "story": "Nat is awake and comes over. First the photos: a puppy, a beach, a bad haircut. Then the news: lost sunglasses, a driving test, a new baby. Over coffee, you two make a plan.",
         "cultureNotes": [],
         "scenes": [
           {
@@ -1436,6 +1436,19 @@
             "id": "over-coffee",
             "title": "Over coffee",
             "phrases": ["really", "me-too", "up-to-you", "didnt-mean-to"]
+          },
+          {
+            "id": "nats-plan",
+            "title": "Nat has a plan",
+            "phrases": [
+              "good-idea",
+              "great",
+              "of-course",
+              "thats-fine-too",
+              "oh-i-see",
+              "lets-go",
+              "see-you-later"
+            ]
           }
         ],
         "bestKnown": "so-cute"
@@ -1610,6 +1623,104 @@
             "They may reply: It's a small thing.",
             "From an earlier review: Keep the two replies and the Word Meanings of the words that stay. The tip, in exactly these words: First say kɔ̌ɔ-tôot, sorry, with the polite word. Then say this, for a small accident such as a spilled drink."
           ]
+        },
+        {
+          "kind": "phrase",
+          "id": "good-idea",
+          "situation": "Everyday reactions, Nat has a plan",
+          "intent": "Welcome what a friend suggests, in two or three short words.",
+          "sentence": "statement",
+          "replies": 0,
+          "cue": "Nat says, \"Let us take the boat across the river.\"",
+          "notes": [
+            "The line means: Good idea!",
+            "Said to: A Thai friend, such as Nat. Address: Their nickname."
+          ]
+        },
+        {
+          "kind": "phrase",
+          "id": "great",
+          "situation": "Everyday reactions, Nat has a plan",
+          "intent": "Say that a plan suits you very well: shorter and happier than OK.",
+          "sentence": "statement",
+          "replies": 0,
+          "cue": "Nat can meet you at ten, the time you like best.",
+          "notes": [
+            "The line means: Great!",
+            "Said to: A Thai friend, such as Nat. Address: Their nickname."
+          ]
+        },
+        {
+          "kind": "phrase",
+          "id": "of-course",
+          "situation": "Everyday reactions, Nat has a plan",
+          "intent": "Say yes gladly when somebody asks you for something small or asks whether they may do something.",
+          "sentence": "statement",
+          "replies": 0,
+          "cue": "Nat asks, \"Can my friend come too?\"",
+          "notes": [
+            "The line means: Of course!",
+            "Said to: A Thai friend, such as Nat. Address: Their nickname.",
+            "From an earlier review: The warm, everyday yes to a request or a question for permission. Not the stiff word for certainly."
+          ]
+        },
+        {
+          "kind": "phrase",
+          "id": "thats-fine-too",
+          "situation": "Everyday reactions, Nat has a plan",
+          "intent": "Accept another choice than the one you had in mind, in a friendly tone.",
+          "sentence": "statement",
+          "replies": 0,
+          "cue": "The boat is full, so Nat wants to take the bus.",
+          "notes": [
+            "The line means: That's fine too.",
+            "Said to: A Thai friend, such as Nat. Address: Their nickname.",
+            "The wrong register can offend or mislead here.",
+            "How locals use it: Said flatly, it can sound as if you would like something else, so say it with a smile.",
+            "From an earlier review: It must sound content, not as if you give in. The tip says in one sentence how to keep it friendly."
+          ]
+        },
+        {
+          "kind": "phrase",
+          "id": "oh-i-see",
+          "situation": "Everyday reactions, Nat has a plan",
+          "intent": "Show that you have just understood why something is so.",
+          "sentence": "statement",
+          "replies": 0,
+          "cue": "Nat explains why the boat stops early today.",
+          "notes": [
+            "The line means: Oh, I see.",
+            "Said to: A Thai friend, such as Nat. Address: Their nickname.",
+            "A word-for-word translation goes wrong here.",
+            "From an earlier review: Two readers: the earlier version is not what people say at the moment they understand. They say the short ah of understanding, then: like this, this is it. It is not the line for I understand, which the library has."
+          ]
+        },
+        {
+          "kind": "phrase",
+          "id": "lets-go",
+          "situation": "Everyday reactions, Nat has a plan",
+          "intent": "Tell friends that it is time to leave together.",
+          "sentence": "statement",
+          "replies": 0,
+          "cue": "Everybody has their shoes on.",
+          "notes": [
+            "The line means: Let's go!",
+            "Said to: A Thai friend, such as Nat. Address: Their nickname.",
+            "From an earlier review: Keep the line and the tip. Only one Word Meaning changes: the last word means right away here."
+          ]
+        },
+        {
+          "kind": "phrase",
+          "id": "see-you-later",
+          "situation": "Everyday reactions, Nat has a plan",
+          "intent": "Part from a friend whom you will meet again soon, without a day or a time.",
+          "sentence": "statement",
+          "replies": 0,
+          "cue": "Nat has to go home first and meets you again at ten.",
+          "notes": [
+            "The line means: See you later!",
+            "Said to: A Thai friend, such as Nat. Address: Their nickname."
+          ]
         }
       ],
       "buildUps": []
@@ -1638,13 +1749,19 @@
           {
             "id": "getting-to-know-you",
             "title": "Getting to know you",
-            "phrases": ["im-thirty", "came-with-partner", "not-married-yet", "younger-brother"]
+            "phrases": [
+              "how-long-staying",
+              "im-thirty",
+              "what-to-call-you",
+              "came-with-partner",
+              "not-married-yet",
+              "younger-brother"
+            ]
           },
           {
             "id": "your-thai",
             "title": "Your Thai",
             "phrases": [
-              "what-to-call-you",
               "not-that-good-yet",
               "difficult-but-fun",
               "said-that-right",
@@ -1776,6 +1893,22 @@
         },
         {
           "kind": "phrase",
+          "id": "how-long-staying",
+          "situation": "About me, Getting to know you",
+          "intent": "Ask another traveller how much longer they will be here, looking ahead.",
+          "sentence": "question",
+          "replies": 2,
+          "notes": [
+            "The line means: How long are you staying?",
+            "Said to: Someone you have just met. Address: Their nickname once you know it. Before that, older sibling when unsure.",
+            "They may reply: Two more weeks.",
+            "They may reply: I don't know yet.",
+            "A word-for-word translation goes wrong here.",
+            "From an earlier review: It looks ahead and must differ clearly from How long have you been here?. The tip shows the difference between the two questions in one sentence."
+          ]
+        },
+        {
+          "kind": "phrase",
           "id": "im-thirty",
           "situation": "About me, Getting to know you",
           "intent": "Say your age.",
@@ -1790,6 +1923,21 @@
             "How locals use it: Your answer to \"How old are you?\", a normal question here, because age decides what people call each other. If you ask it back, ask people of about your own age.",
             "What a Learner swaps in: your age",
             "From an earlier review: The reply about age says clearly who is older: older than me."
+          ]
+        },
+        {
+          "kind": "phrase",
+          "id": "what-to-call-you",
+          "situation": "About me, Getting to know you",
+          "intent": "Ask a new friend, who may be older, which name to use. Polite and short; the friend answers with a nickname and often with older sibling in front.",
+          "sentence": "question",
+          "replies": 2,
+          "notes": [
+            "The line means: What should I call you?",
+            "Said to: Someone you have just met. Address: Their nickname once you know it. Before that, older sibling when unsure.",
+            "They may reply: Just call me Bee.",
+            "They may reply: Pîi Bee is fine.",
+            "From an earlier review: No word for you, unless the line needs it. The tip, in exactly these words: Dii, good, at the end asks what would be best. If they put pîi, older brother or sister, first, keep it."
           ]
         },
         {
@@ -1839,21 +1987,6 @@
             "They may reply: Does he live in Thailand too?",
             "A word-for-word translation goes wrong here.",
             "What a Learner swaps in: your own family"
-          ]
-        },
-        {
-          "kind": "phrase",
-          "id": "what-to-call-you",
-          "situation": "About me, Your Thai",
-          "intent": "Ask a new friend, who may be older, which name to use. Polite and short; the friend answers with a nickname and often with older sibling in front.",
-          "sentence": "question",
-          "replies": 2,
-          "notes": [
-            "The line means: What should I call you?",
-            "Said to: Someone you have just met. Address: Their nickname once you know it. Before that, older sibling when unsure.",
-            "They may reply: Just call me Bee.",
-            "They may reply: Pîi Bee is fine.",
-            "From an earlier review: No word for you, unless the line needs it. The tip, in exactly these words: Dii, good, at the end asks what would be best. If they put pîi, older brother or sister, first, keep it."
           ]
         },
         {
@@ -2474,7 +2607,7 @@
           },
           {
             "id": "who-is-paying",
-            "title": "Who is paying?",
+            "title": "Money and bills",
             "phrases": [
               "where-atm",
               "change-for-thousand",
@@ -2685,7 +2818,7 @@
         {
           "kind": "phrase",
           "id": "where-atm",
-          "situation": "Paying and shopping, Who is paying?",
+          "situation": "Paying and shopping, Money and bills",
           "intent": "On the street or in a shopping mall, needing cash. Ask where the ATM is.",
           "sentence": "question",
           "replies": 2,
@@ -2700,7 +2833,7 @@
         {
           "kind": "phrase",
           "id": "change-for-thousand",
-          "situation": "Paying and shopping, Who is paying?",
+          "situation": "Paying and shopping, Money and bills",
           "intent": "Paying at a small stall with a big note in your hand. Three short words: have, change, or not. The learner shows the note, so the line does not name it.",
           "sentence": "question",
           "replies": 2,
@@ -2715,7 +2848,7 @@
         {
           "kind": "phrase",
           "id": "write-it-down",
-          "situation": "Paying and shopping, Who is paying?",
+          "situation": "Paying and shopping, Money and bills",
           "intent": "Hand over your phone or a piece of paper when you did not understand a price or an address: write, for me, a little.",
           "sentence": "statement",
           "replies": 2,
@@ -2730,7 +2863,7 @@
         {
           "kind": "phrase",
           "id": "pay-by-card",
-          "situation": "Paying and shopping, Who is paying?",
+          "situation": "Paying and shopping, Money and bills",
           "intent": "Paying at a cafe, restaurant or shop with a foreign Visa or Mastercard. Ask whether they take credit or debit cards.",
           "sentence": "question",
           "replies": 2,
@@ -2745,7 +2878,7 @@
         {
           "kind": "phrase",
           "id": "bill-in-a-restaurant",
-          "situation": "Paying and shopping, Who is paying?. The longer or more polite version of: The bill, please.",
+          "situation": "Paying and shopping, Money and bills. The longer or more polite version of: The bill, please.",
           "intent": "Ask a waiter for the bill in a restaurant with table service. The short line chék bin with an opening kɔ̌ɔ and a closing nɔ̀i.",
           "sentence": "statement",
           "replies": 2,
@@ -2760,7 +2893,7 @@
         {
           "kind": "phrase",
           "id": "split-bill",
-          "situation": "Paying and shopping, Who is paying?",
+          "situation": "Paying and shopping, Money and bills",
           "intent": "Finished eating with friends at a restaurant. Ask whether you can pay separately.",
           "sentence": "question",
           "replies": 2,
@@ -2775,7 +2908,7 @@
         {
           "kind": "phrase",
           "id": "pay-together",
-          "situation": "Paying and shopping, Who is paying?",
+          "situation": "Paying and shopping, Money and bills",
           "intent": "Finished eating with friends at a restaurant, when the staff ask how you want to pay. Say \"Let's just pay it all together.\" One reply asks \"QR scan or cash?\"",
           "sentence": "statement",
           "replies": 2,
@@ -3248,8 +3381,9 @@
         "scenes": [
           {
             "id": "yes-no-or-maybe",
-            "title": "Yes, no or maybe",
+            "title": "Give your opinion",
             "phrases": [
+              "what-do-you-think",
               "why",
               "because-its-fun",
               "think-so-too",
@@ -3294,8 +3428,24 @@
       "items": [
         {
           "kind": "phrase",
+          "id": "what-do-you-think",
+          "situation": "What do you think?, Give your opinion",
+          "intent": "Ask a friend for their opinion on a film, a plan or a choice.",
+          "sentence": "question",
+          "replies": 2,
+          "notes": [
+            "The line means: What do you think?",
+            "Said to: A Thai friend, such as Nat. Address: Their nickname.",
+            "They may reply: I like it.",
+            "They may reply: It's a bit too long.",
+            "A word-for-word translation goes wrong here.",
+            "From an earlier review: The short everyday question, with no word for you unless the line needs it."
+          ]
+        },
+        {
+          "kind": "phrase",
           "id": "why",
-          "situation": "What do you think?, Yes, no or maybe",
+          "situation": "What do you think?, Give your opinion",
           "intent": "Ask for the reason, in the soft everyday form: why, and the softening question word at the end.",
           "sentence": "question",
           "replies": 2,
@@ -3312,7 +3462,7 @@
         {
           "kind": "phrase",
           "id": "because-its-fun",
-          "situation": "What do you think?, Yes, no or maybe",
+          "situation": "What do you think?, Give your opinion",
           "intent": "Give a reason in two or three short words: because, fun.",
           "sentence": "statement",
           "replies": 2,
@@ -3328,7 +3478,7 @@
         {
           "kind": "phrase",
           "id": "think-so-too",
-          "situation": "What do you think?, Yes, no or maybe",
+          "situation": "What do you think?, Give your opinion",
           "intent": "Agree with an opinion, in two short words: think, the same.",
           "sentence": "statement",
           "replies": 2,
@@ -3343,7 +3493,7 @@
         {
           "kind": "phrase",
           "id": "dont-think-so",
-          "situation": "What do you think?, Yes, no or maybe",
+          "situation": "What do you think?, Give your opinion",
           "intent": "Disagree gently with a friend's opinion. Short: not, think, like that.",
           "sentence": "statement",
           "replies": 2,
@@ -3360,7 +3510,7 @@
         {
           "kind": "phrase",
           "id": "maybe",
-          "situation": "What do you think?, Yes, no or maybe",
+          "situation": "What do you think?, Give your opinion",
           "intent": "Answer when you have not decided. One everyday word.",
           "sentence": "statement",
           "replies": 2,
@@ -3375,7 +3525,7 @@
         {
           "kind": "phrase",
           "id": "not-sure",
-          "situation": "What do you think?, Yes, no or maybe",
+          "situation": "What do you think?, Give your opinion",
           "intent": "Say that you do not know for certain. Two short words: not, sure.",
           "sentence": "statement",
           "replies": 2,
@@ -4183,7 +4333,7 @@
           },
           {
             "id": "buy-by-the-kilo",
-            "title": "Buy by the kilo",
+            "title": "Buy fruit and a shake",
             "phrases": [
               "price-per-kilo",
               "pick-them-myself",
@@ -4277,7 +4427,7 @@
         {
           "kind": "phrase",
           "id": "price-per-kilo",
-          "situation": "Fruit, Buy by the kilo",
+          "situation": "Fruit, Buy fruit and a shake",
           "intent": "Ask the price per kilo.",
           "sentence": "question",
           "replies": 2,
@@ -4293,7 +4443,7 @@
         {
           "kind": "phrase",
           "id": "pick-them-myself",
-          "situation": "Fruit, Buy by the kilo",
+          "situation": "Fruit, Buy fruit and a shake",
           "intent": "Ask to choose the fruit yourself.",
           "sentence": "question",
           "replies": 2,
@@ -4307,7 +4457,7 @@
         {
           "kind": "phrase",
           "id": "kilo-of-mangoes",
-          "situation": "Fruit, Buy by the kilo",
+          "situation": "Fruit, Buy fruit and a shake",
           "intent": "Order a kilo of one fruit.",
           "sentence": "statement",
           "replies": 2,
@@ -4324,7 +4474,7 @@
         {
           "kind": "phrase",
           "id": "ripe-for-today",
-          "situation": "Fruit, Buy by the kilo",
+          "situation": "Fruit, Buy fruit and a shake",
           "intent": "Tell the seller when you will eat the fruit, so that they pick ripe ones.",
           "sentence": "statement",
           "replies": 2,
@@ -4339,7 +4489,7 @@
         {
           "kind": "phrase",
           "id": "cut-it-for-me",
-          "situation": "Fruit, Buy by the kilo",
+          "situation": "Fruit, Buy fruit and a shake",
           "intent": "Ask the seller to peel the fruit you have bought. Three short words: peel, for me, a little. Sellers usually cut it up too.",
           "sentence": "statement",
           "replies": 2,
@@ -4355,7 +4505,7 @@
         {
           "kind": "phrase",
           "id": "cut-it-up",
-          "situation": "Fruit, Buy by the kilo",
+          "situation": "Fruit, Buy fruit and a shake",
           "intent": "At a fruit stall, ask the seller to cut the fruit you have chosen into pieces, ready to eat. Three short words: cut up, for me, a little.",
           "sentence": "statement",
           "replies": 2,
@@ -4370,7 +4520,7 @@
         {
           "kind": "phrase",
           "id": "watermelon-shake",
-          "situation": "Fruit, Buy by the kilo",
+          "situation": "Fruit, Buy fruit and a shake",
           "intent": "Order one fruit shake.",
           "sentence": "statement",
           "replies": 2,
@@ -4418,7 +4568,7 @@
       "title": "Colours and clothes",
       "about": {
         "access": "pass",
-        "story": "Two rows on, you and Nat both need a shirt for the temple. You cannot agree on a colour. The first one is too small, and the red one wins.",
+        "story": "At the market, you and Nat both need a shirt for the temple. You cannot agree on a colour. The first one is too small, and the red one wins.",
         "cultureNotes": [],
         "scenes": [
           {
@@ -5939,7 +6089,7 @@
       "title": "At the shop, bank and hairdresser's",
       "about": {
         "access": "pass",
-        "story": "Your phone needs a Thai SIM card, a parcel has to go home, and your hair is too long. You do all three in one morning, on the same street.",
+        "story": "Your phone needs a Thai SIM card, you change money, a parcel has to go home, and your hair is too long. You do it all in one morning, on the same street.",
         "cultureNotes": [],
         "scenes": [
           {
@@ -6258,7 +6408,7 @@
           },
           {
             "id": "the-next-plan",
-            "title": "The next plan",
+            "title": "Before you say goodbye",
             "phrases": [
               "want-to-go-to-the-sea",
               "want-to-come-along",
@@ -6545,7 +6695,7 @@
         {
           "kind": "phrase",
           "id": "want-to-go-to-the-sea",
-          "situation": "Plans with friends, The next plan",
+          "situation": "Plans with friends, Before you say goodbye",
           "intent": "Say where you would like to go.",
           "sentence": "statement",
           "replies": 2,
@@ -6561,7 +6711,7 @@
         {
           "kind": "phrase",
           "id": "want-to-come-along",
-          "situation": "Plans with friends, The next plan",
+          "situation": "Plans with friends, Before you say goodbye",
           "intent": "Invite someone to join a plan you already have.",
           "sentence": "question",
           "replies": 2,
@@ -6576,7 +6726,7 @@
         {
           "kind": "phrase",
           "id": "add-on-line",
-          "situation": "Plans with friends, The next plan",
+          "situation": "Plans with friends, Before you say goodbye",
           "intent": "Swap contacts in LINE, the chat app of Thailand, with someone you have a reason to write to.",
           "sentence": "question",
           "replies": 2,
@@ -6593,7 +6743,7 @@
         {
           "kind": "phrase",
           "id": "that-was-fun",
-          "situation": "Plans with friends, The next plan",
+          "situation": "Plans with friends, Before you say goodbye",
           "intent": "Say how much you enjoyed an evening or a trip.",
           "sentence": "statement",
           "replies": 0,
@@ -6870,7 +7020,7 @@
           },
           {
             "id": "time-to-go",
-            "title": "Time to go",
+            "title": "Say goodbye",
             "phrases": [
               "have-to-go-now",
               "thank-you-for-today",
@@ -7062,7 +7212,7 @@
         {
           "kind": "phrase",
           "id": "have-to-go-now",
-          "situation": "Visiting a friend, Time to go",
+          "situation": "Visiting a friend, Say goodbye",
           "intent": "Say that you must leave: must, go or go home, already.",
           "sentence": "statement",
           "replies": 2,
@@ -7077,7 +7227,7 @@
         {
           "kind": "phrase",
           "id": "thank-you-for-today",
-          "situation": "Visiting a friend, Time to go",
+          "situation": "Visiting a friend, Say goodbye",
           "intent": "Thank the host as you leave: thank you, for, today. Only if Thai people really say it so; if not, the closest everyday line.",
           "sentence": "statement",
           "replies": 2,
@@ -7092,7 +7242,7 @@
         {
           "kind": "phrase",
           "id": "come-and-visit-me",
-          "situation": "Visiting a friend, Time to go",
+          "situation": "Visiting a friend, Say goodbye",
           "intent": "Invite the host back: come, play or visit, my home, some time. A warm invitation, not a fixed plan.",
           "sentence": "statement",
           "replies": 2,
@@ -7107,7 +7257,7 @@
         {
           "kind": "phrase",
           "id": "get-home-safely",
-          "situation": "Visiting a friend, Time to go",
+          "situation": "Visiting a friend, Say goodbye",
           "intent": "Say it to somebody who leaves for home: travel or go home, well, safely.",
           "sentence": "statement",
           "replies": 2,
@@ -7292,7 +7442,7 @@
             "They may reply: Mine too!",
             "They may reply: That's next month!",
             "What a Learner swaps in: any word from the Word Set Months",
-            "From an earlier review: The tip, in exactly these words: Put your own month in place of May. You find the months in the Word Set Months."
+            "From an earlier review: The tip, in exactly these words: Put your own month in place of May, and keep dʉan, month, in front of it."
           ]
         },
         {
@@ -7623,7 +7773,7 @@
           },
           {
             "id": "catch-your-breath",
-            "title": "Catch your breath",
+            "title": "Rest and say goodbye",
             "phrases": [
               "worn-out",
               "go-harder",
@@ -7762,7 +7912,7 @@
         {
           "kind": "phrase",
           "id": "worn-out",
-          "situation": "Muay Thai, Catch your breath",
+          "situation": "Muay Thai, Rest and say goodbye",
           "intent": "Say, laughing, that you have no energy left.",
           "sentence": "statement",
           "replies": 0,
@@ -7785,7 +7935,7 @@
         {
           "kind": "phrase",
           "id": "get-some-water",
-          "situation": "Muay Thai, Catch your breath",
+          "situation": "Muay Thai, Rest and say goodbye",
           "intent": "Ask the trainer to let you leave the mat for a drink: ask to, go, drink, water, and the softening ná. Start with the request word kɔ̌ɔ.",
           "sentence": "statement",
           "replies": 2,
@@ -7800,7 +7950,7 @@
         {
           "kind": "phrase",
           "id": "short-rest",
-          "situation": "Muay Thai, Catch your breath",
+          "situation": "Muay Thai, Rest and say goodbye",
           "intent": "Training at a Muay Thai gym, talking to the trainer. Ask the trainer whether you can rest for a moment.",
           "sentence": "question",
           "replies": 2,
@@ -7815,7 +7965,7 @@
         {
           "kind": "phrase",
           "id": "leg-hurts",
-          "situation": "Muay Thai, Catch your breath",
+          "situation": "Muay Thai, Rest and say goodbye",
           "intent": "Say your leg hurts, so that the trainer changes the exercise.",
           "sentence": "statement",
           "replies": 2,
@@ -7830,7 +7980,7 @@
         {
           "kind": "phrase",
           "id": "come-again-on-thursday",
-          "situation": "Muay Thai, Catch your breath",
+          "situation": "Muay Thai, Rest and say goodbye",
           "intent": "Say goodbye to the trainer and name the day you will be back: meet, each other, Thursday, and the softening ná.",
           "sentence": "statement",
           "replies": 2,
@@ -7846,7 +7996,7 @@
         {
           "kind": "phrase",
           "id": "see-you-tomorrow",
-          "situation": "Muay Thai, Catch your breath",
+          "situation": "Muay Thai, Rest and say goodbye",
           "intent": "Leaving the gym or a regular food stall. Say see you tomorrow.",
           "sentence": "statement",
           "replies": 2,
@@ -8043,52 +8193,12 @@
       "items": [
         {
           "kind": "word",
-          "id": "word-thirty-five",
-          "situation": "The Word Set \"Building numbers\"",
-          "intent": "Say \"thirty-five\" on its own.",
-          "sentence": "statement",
-          "notes": [
-            "Prices often drop the last “ten” or “hundred”: rɔ́ɔi yîi is 120, pan sɔ̌ɔng is 1,200."
-          ]
-        },
-        {
-          "kind": "word",
-          "id": "word-forty-five",
-          "situation": "The Word Set \"Building numbers\"",
-          "intent": "Say \"forty-five\" on its own.",
-          "sentence": "statement",
-          "notes": [
-            "Prices often drop the last “ten” or “hundred”: rɔ́ɔi yîi is 120, pan sɔ̌ɔng is 1,200."
-          ]
-        },
-        {
-          "kind": "word",
-          "id": "word-sixty",
-          "situation": "The Word Set \"Building numbers\"",
-          "intent": "Say \"sixty\" on its own.",
-          "sentence": "statement",
-          "notes": [
-            "Prices often drop the last “ten” or “hundred”: rɔ́ɔi yîi is 120, pan sɔ̌ɔng is 1,200."
-          ]
-        },
-        {
-          "kind": "word",
-          "id": "word-hundred-and-twenty",
-          "situation": "The Word Set \"Building numbers\"",
-          "intent": "Say \"a hundred and twenty\" on its own.",
-          "sentence": "statement",
-          "notes": [
-            "Prices often drop the last “ten” or “hundred”: rɔ́ɔi yîi is 120, pan sɔ̌ɔng is 1,200."
-          ]
-        },
-        {
-          "kind": "word",
           "id": "word-eleven",
           "situation": "The Word Set \"Building numbers\"",
           "intent": "Say \"eleven\" on its own.",
           "sentence": "statement",
           "notes": [
-            "Prices often drop the last “ten” or “hundred”: rɔ́ɔi yîi is 120, pan sɔ̌ɔng is 1,200."
+            "Said short: rɔ́ɔi yîi 120, rɔ́ɔi hâa 150, pan sɔ̌ɔng 1,200. In full: nʉ̀ng rɔ́ɔi hâa bàat 105."
           ]
         },
         {
@@ -8098,7 +8208,7 @@
           "intent": "Say \"twelve\" on its own.",
           "sentence": "statement",
           "notes": [
-            "Prices often drop the last “ten” or “hundred”: rɔ́ɔi yîi is 120, pan sɔ̌ɔng is 1,200."
+            "Said short: rɔ́ɔi yîi 120, rɔ́ɔi hâa 150, pan sɔ̌ɔng 1,200. In full: nʉ̀ng rɔ́ɔi hâa bàat 105."
           ]
         },
         {
@@ -8108,7 +8218,47 @@
           "intent": "Say \"twenty-one\" on its own.",
           "sentence": "statement",
           "notes": [
-            "Prices often drop the last “ten” or “hundred”: rɔ́ɔi yîi is 120, pan sɔ̌ɔng is 1,200."
+            "Said short: rɔ́ɔi yîi 120, rɔ́ɔi hâa 150, pan sɔ̌ɔng 1,200. In full: nʉ̀ng rɔ́ɔi hâa bàat 105."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "word-thirty-five",
+          "situation": "The Word Set \"Building numbers\"",
+          "intent": "Say \"thirty-five\" on its own.",
+          "sentence": "statement",
+          "notes": [
+            "Said short: rɔ́ɔi yîi 120, rɔ́ɔi hâa 150, pan sɔ̌ɔng 1,200. In full: nʉ̀ng rɔ́ɔi hâa bàat 105."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "word-forty-five",
+          "situation": "The Word Set \"Building numbers\"",
+          "intent": "Say \"forty-five\" on its own.",
+          "sentence": "statement",
+          "notes": [
+            "Said short: rɔ́ɔi yîi 120, rɔ́ɔi hâa 150, pan sɔ̌ɔng 1,200. In full: nʉ̀ng rɔ́ɔi hâa bàat 105."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "word-sixty",
+          "situation": "The Word Set \"Building numbers\"",
+          "intent": "Say \"sixty\" on its own.",
+          "sentence": "statement",
+          "notes": [
+            "Said short: rɔ́ɔi yîi 120, rɔ́ɔi hâa 150, pan sɔ̌ɔng 1,200. In full: nʉ̀ng rɔ́ɔi hâa bàat 105."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "word-hundred-and-twenty",
+          "situation": "The Word Set \"Building numbers\"",
+          "intent": "Say \"a hundred and twenty\" on its own.",
+          "sentence": "statement",
+          "notes": [
+            "Said short: rɔ́ɔi yîi 120, rɔ́ɔi hâa 150, pan sɔ̌ɔng 1,200. In full: nʉ̀ng rɔ́ɔi hâa bàat 105."
           ]
         },
         {
@@ -8118,7 +8268,7 @@
           "intent": "Say \"a hundred and fifty\" on its own.",
           "sentence": "statement",
           "notes": [
-            "Prices often drop the last “ten” or “hundred”: rɔ́ɔi yîi is 120, pan sɔ̌ɔng is 1,200."
+            "Said short: rɔ́ɔi yîi 120, rɔ́ɔi hâa 150, pan sɔ̌ɔng 1,200. In full: nʉ̀ng rɔ́ɔi hâa bàat 105."
           ]
         },
         {
@@ -8128,7 +8278,7 @@
           "intent": "Say \"one thousand two hundred\" on its own.",
           "sentence": "statement",
           "notes": [
-            "Prices often drop the last “ten” or “hundred”: rɔ́ɔi yîi is 120, pan sɔ̌ɔng is 1,200."
+            "Said short: rɔ́ɔi yîi 120, rɔ́ɔi hâa 150, pan sɔ̌ɔng 1,200. In full: nʉ̀ng rɔ́ɔi hâa bàat 105."
           ]
         },
         {
@@ -8138,13 +8288,13 @@
           "intent": "Say \"twelve thousand\" on its own.",
           "sentence": "statement",
           "notes": [
-            "Prices often drop the last “ten” or “hundred”: rɔ́ɔi yîi is 120, pan sɔ̌ɔng is 1,200."
+            "Said short: rɔ́ɔi yîi 120, rɔ́ɔi hâa 150, pan sɔ̌ɔng 1,200. In full: nʉ̀ng rɔ́ɔi hâa bàat 105."
           ]
         }
       ],
       "buildUps": [],
       "wordSet": {
-        "note": "Prices often drop the last “ten” or “hundred”: rɔ́ɔi yîi is 120, pan sɔ̌ɔng is 1,200.",
+        "note": "Said short: rɔ́ɔi yîi 120, rɔ́ɔi hâa 150, pan sɔ̌ɔng 1,200. In full: nʉ̀ng rɔ́ɔi hâa bàat 105.",
         "endsOn": "how-much"
       }
     },
@@ -8950,14 +9100,14 @@
     },
     {
       "id": "days",
-      "title": "Days",
+      "title": "Days and weeks",
       "nativeReads": "sample",
       "isTestOnly": false,
       "items": [
         {
           "kind": "word",
           "id": "word-monday",
-          "situation": "The Word Set \"Days\"",
+          "situation": "The Word Set \"Days and weeks\"",
           "intent": "Say \"Monday\" on its own.",
           "sentence": "statement",
           "notes": [
@@ -8967,7 +9117,7 @@
         {
           "kind": "word",
           "id": "word-tuesday",
-          "situation": "The Word Set \"Days\"",
+          "situation": "The Word Set \"Days and weeks\"",
           "intent": "Say \"Tuesday\" on its own.",
           "sentence": "statement",
           "notes": [
@@ -8977,7 +9127,7 @@
         {
           "kind": "word",
           "id": "word-wednesday",
-          "situation": "The Word Set \"Days\"",
+          "situation": "The Word Set \"Days and weeks\"",
           "intent": "Say \"Wednesday\" on its own.",
           "sentence": "statement",
           "notes": [
@@ -8987,7 +9137,7 @@
         {
           "kind": "word",
           "id": "word-thursday",
-          "situation": "The Word Set \"Days\"",
+          "situation": "The Word Set \"Days and weeks\"",
           "intent": "Say \"Thursday\" on its own.",
           "sentence": "statement",
           "notes": [
@@ -8997,7 +9147,7 @@
         {
           "kind": "word",
           "id": "word-friday",
-          "situation": "The Word Set \"Days\"",
+          "situation": "The Word Set \"Days and weeks\"",
           "intent": "Say \"Friday\" on its own.",
           "sentence": "statement",
           "notes": [
@@ -9007,7 +9157,7 @@
         {
           "kind": "word",
           "id": "word-saturday",
-          "situation": "The Word Set \"Days\"",
+          "situation": "The Word Set \"Days and weeks\"",
           "intent": "Say \"Saturday\" on its own.",
           "sentence": "statement",
           "notes": [
@@ -9017,7 +9167,7 @@
         {
           "kind": "word",
           "id": "word-sunday",
-          "situation": "The Word Set \"Days\"",
+          "situation": "The Word Set \"Days and weeks\"",
           "intent": "Say \"Sunday\" on its own.",
           "sentence": "statement",
           "notes": [
@@ -9027,7 +9177,7 @@
         {
           "kind": "word",
           "id": "word-today",
-          "situation": "The Word Set \"Days\"",
+          "situation": "The Word Set \"Days and weeks\"",
           "intent": "Say \"today\" on its own.",
           "sentence": "statement",
           "notes": [
@@ -9037,7 +9187,7 @@
         {
           "kind": "word",
           "id": "word-tomorrow",
-          "situation": "The Word Set \"Days\"",
+          "situation": "The Word Set \"Days and weeks\"",
           "intent": "Say \"tomorrow\" on its own.",
           "sentence": "statement",
           "notes": [
@@ -9047,7 +9197,7 @@
         {
           "kind": "word",
           "id": "word-yesterday",
-          "situation": "The Word Set \"Days\"",
+          "situation": "The Word Set \"Days and weeks\"",
           "intent": "Say \"yesterday\" on its own.",
           "sentence": "statement",
           "notes": [
@@ -9057,7 +9207,7 @@
         {
           "kind": "word",
           "id": "word-weekend",
-          "situation": "The Word Set \"Days\"",
+          "situation": "The Word Set \"Days and weeks\"",
           "intent": "Say \"weekend\" on its own.",
           "sentence": "statement",
           "notes": [
@@ -9067,7 +9217,7 @@
         {
           "kind": "word",
           "id": "word-this-week",
-          "situation": "The Word Set \"Days\"",
+          "situation": "The Word Set \"Days and weeks\"",
           "intent": "Say \"this week\" on its own.",
           "sentence": "statement",
           "notes": [
@@ -9077,7 +9227,7 @@
         {
           "kind": "word",
           "id": "word-next-week",
-          "situation": "The Word Set \"Days\"",
+          "situation": "The Word Set \"Days and weeks\"",
           "intent": "Say \"next week\" on its own.",
           "sentence": "statement",
           "notes": [
@@ -9087,7 +9237,7 @@
         {
           "kind": "word",
           "id": "word-next-month",
-          "situation": "The Word Set \"Days\"",
+          "situation": "The Word Set \"Days and weeks\"",
           "intent": "Say \"next month\" on its own.",
           "sentence": "statement",
           "notes": [
@@ -10214,14 +10364,14 @@
     },
     {
       "id": "good-bad-easy-difficult",
-      "title": "Good, bad, easy, difficult",
+      "title": "What things are like",
       "nativeReads": "sample",
       "isTestOnly": false,
       "items": [
         {
           "kind": "word",
           "id": "word-good",
-          "situation": "The Word Set \"Good, bad, easy, difficult\"",
+          "situation": "The Word Set \"What things are like\"",
           "intent": "Say \"good\" on its own.",
           "sentence": "statement",
           "notes": [
@@ -10231,7 +10381,7 @@
         {
           "kind": "word",
           "id": "word-bad",
-          "situation": "The Word Set \"Good, bad, easy, difficult\"",
+          "situation": "The Word Set \"What things are like\"",
           "intent": "Say \"bad\" on its own.",
           "sentence": "statement",
           "notes": [
@@ -10241,7 +10391,7 @@
         {
           "kind": "word",
           "id": "word-easy",
-          "situation": "The Word Set \"Good, bad, easy, difficult\"",
+          "situation": "The Word Set \"What things are like\"",
           "intent": "Say \"easy\" on its own.",
           "sentence": "statement",
           "notes": [
@@ -10251,7 +10401,7 @@
         {
           "kind": "word",
           "id": "word-difficult",
-          "situation": "The Word Set \"Good, bad, easy, difficult\"",
+          "situation": "The Word Set \"What things are like\"",
           "intent": "Say \"difficult\" on its own.",
           "sentence": "statement",
           "notes": [
@@ -10261,7 +10411,7 @@
         {
           "kind": "word",
           "id": "word-clean",
-          "situation": "The Word Set \"Good, bad, easy, difficult\"",
+          "situation": "The Word Set \"What things are like\"",
           "intent": "Say \"clean\" on its own.",
           "sentence": "statement",
           "notes": [
@@ -10271,7 +10421,7 @@
         {
           "kind": "word",
           "id": "word-dirty",
-          "situation": "The Word Set \"Good, bad, easy, difficult\"",
+          "situation": "The Word Set \"What things are like\"",
           "intent": "Say \"dirty\" on its own.",
           "sentence": "statement",
           "notes": [
@@ -10281,7 +10431,7 @@
         {
           "kind": "word",
           "id": "word-open-now",
-          "situation": "The Word Set \"Good, bad, easy, difficult\"",
+          "situation": "The Word Set \"What things are like\"",
           "intent": "Say \"open\" on its own.",
           "sentence": "statement",
           "notes": [
@@ -10291,7 +10441,7 @@
         {
           "kind": "word",
           "id": "word-closed-now",
-          "situation": "The Word Set \"Good, bad, easy, difficult\"",
+          "situation": "The Word Set \"What things are like\"",
           "intent": "Say \"closed\" on its own.",
           "sentence": "statement",
           "notes": [
@@ -11108,105 +11258,74 @@
           "id": "word-shirt",
           "situation": "The Word Set \"Clothes\"",
           "intent": "Say \"shirt\" on its own.",
-          "sentence": "statement",
-          "notes": [
-            "Wear a swimsuit only on the beach or at a pool. Put on a shirt before you go to a shop."
-          ]
+          "sentence": "statement"
         },
         {
           "kind": "word",
           "id": "word-trousers",
           "situation": "The Word Set \"Clothes\"",
           "intent": "Say \"trousers\" on its own.",
-          "sentence": "statement",
-          "notes": [
-            "Wear a swimsuit only on the beach or at a pool. Put on a shirt before you go to a shop."
-          ]
+          "sentence": "statement"
         },
         {
           "kind": "word",
           "id": "word-skirt",
           "situation": "The Word Set \"Clothes\"",
           "intent": "Say \"skirt\" on its own.",
-          "sentence": "statement",
-          "notes": [
-            "Wear a swimsuit only on the beach or at a pool. Put on a shirt before you go to a shop."
-          ]
+          "sentence": "statement"
         },
         {
           "kind": "word",
           "id": "word-dress",
           "situation": "The Word Set \"Clothes\"",
           "intent": "Say \"dress\" on its own.",
-          "sentence": "statement",
-          "notes": [
-            "Wear a swimsuit only on the beach or at a pool. Put on a shirt before you go to a shop."
-          ]
+          "sentence": "statement"
         },
         {
           "kind": "word",
           "id": "word-shoes",
           "situation": "The Word Set \"Clothes\"",
           "intent": "Say \"shoes\" on its own.",
-          "sentence": "statement",
-          "notes": [
-            "Wear a swimsuit only on the beach or at a pool. Put on a shirt before you go to a shop."
-          ]
+          "sentence": "statement"
         },
         {
           "kind": "word",
           "id": "word-sandals",
           "situation": "The Word Set \"Clothes\"",
           "intent": "Say \"sandals\" on its own.",
-          "sentence": "statement",
-          "notes": [
-            "Wear a swimsuit only on the beach or at a pool. Put on a shirt before you go to a shop."
-          ]
+          "sentence": "statement"
         },
         {
           "kind": "word",
           "id": "word-hat",
           "situation": "The Word Set \"Clothes\"",
           "intent": "Say \"hat\" on its own.",
-          "sentence": "statement",
-          "notes": [
-            "Wear a swimsuit only on the beach or at a pool. Put on a shirt before you go to a shop."
-          ]
+          "sentence": "statement"
         },
         {
           "kind": "word",
           "id": "word-bag-to-carry",
           "situation": "The Word Set \"Clothes\"",
           "intent": "Say \"bag\" on its own.",
-          "sentence": "statement",
-          "notes": [
-            "Wear a swimsuit only on the beach or at a pool. Put on a shirt before you go to a shop."
-          ]
+          "sentence": "statement"
         },
         {
           "kind": "word",
           "id": "word-belt",
           "situation": "The Word Set \"Clothes\"",
           "intent": "Say \"belt\" on its own.",
-          "sentence": "statement",
-          "notes": [
-            "Wear a swimsuit only on the beach or at a pool. Put on a shirt before you go to a shop."
-          ]
+          "sentence": "statement"
         },
         {
           "kind": "word",
           "id": "word-swimsuit",
           "situation": "The Word Set \"Clothes\"",
           "intent": "Say \"swimsuit\" on its own.",
-          "sentence": "statement",
-          "notes": [
-            "Wear a swimsuit only on the beach or at a pool. Put on a shirt before you go to a shop."
-          ]
+          "sentence": "statement"
         }
       ],
       "buildUps": [],
       "wordSet": {
-        "note": "Wear a swimsuit only on the beach or at a pool. Put on a shirt before you go to a shop.",
         "endsOn": "try-this-shirt"
       }
     },
@@ -12495,187 +12614,218 @@
           "kind": "dish",
           "id": "pad-kra-pao",
           "name": "Pad kra pao",
+          "dishKind": "rice",
           "description": "Minced pork stir-fried with chili and holy basil, over rice",
           "note": "A fried egg is usually not included, so ask for one and pay a little more."
         },
         {
           "kind": "dish",
-          "id": "khao-soi",
-          "name": "Khao soi",
-          "description": "Northern coconut curry soup with egg noodles and chicken"
-        },
-        {
-          "kind": "dish",
-          "id": "som-tam",
-          "name": "Som tam",
-          "description": "Sweet, sour and spicy green papaya salad with dried shrimp"
-        },
-        {
-          "kind": "dish",
-          "id": "pad-thai",
-          "name": "Pad Thai",
-          "description": "Stir-fried rice noodles with fresh shrimp"
-        },
-        {
-          "kind": "dish",
-          "id": "tom-yum-goong",
-          "name": "Tom yum goong",
-          "description": "Hot and sour soup with shrimp"
-        },
-        {
-          "kind": "dish",
-          "id": "tom-kha-gai",
-          "name": "Tom kha gai",
-          "description": "Coconut soup with chicken and galangal"
-        },
-        {
-          "kind": "dish",
-          "id": "green-curry",
-          "name": "Green curry",
-          "description": "Green coconut curry with chicken"
-        },
-        {
-          "kind": "dish",
-          "id": "massaman-curry",
-          "name": "Massaman curry",
-          "description": "Mild, rich coconut curry with chicken"
-        },
-        {
-          "kind": "dish",
-          "id": "panang-curry",
-          "name": "Panang curry",
-          "description": "Thick, creamy coconut curry with pork"
-        },
-        {
-          "kind": "dish",
           "id": "khao-man-gai",
           "name": "Khao man gai",
+          "dishKind": "rice",
           "description": "Poached chicken on rice cooked in chicken fat"
         },
         {
           "kind": "dish",
           "id": "khao-pad",
           "name": "Khao pad",
+          "dishKind": "rice",
           "description": "Fried rice with pork"
         },
         {
           "kind": "dish",
           "id": "khao-kha-moo",
           "name": "Khao kha moo",
+          "dishKind": "rice",
           "description": "Stewed pork leg on rice"
-        },
-        {
-          "kind": "dish",
-          "id": "moo-ping",
-          "name": "Moo ping",
-          "description": "Grilled pork skewers, five sticks"
-        },
-        {
-          "kind": "dish",
-          "id": "gai-yang",
-          "name": "Gai yang",
-          "description": "Grilled chicken"
-        },
-        {
-          "kind": "dish",
-          "id": "larb-moo",
-          "name": "Larb moo",
-          "description": "Spicy minced pork salad from Isan"
-        },
-        {
-          "kind": "dish",
-          "id": "nam-tok-moo",
-          "name": "Nam tok moo",
-          "description": "Spicy grilled pork salad from Isan"
-        },
-        {
-          "kind": "dish",
-          "id": "pad-see-ew",
-          "name": "Pad see ew",
-          "description": "Wide noodles stir-fried with dark soy sauce and pork"
-        },
-        {
-          "kind": "dish",
-          "id": "rad-na",
-          "name": "Rad na",
-          "description": "Wide noodles in thick gravy with pork"
-        },
-        {
-          "kind": "dish",
-          "id": "boat-noodles",
-          "name": "Boat noodles",
-          "description": "Noodle soup with pork in a dark, spiced broth, usually with pork balls and thickened with blood"
         },
         {
           "kind": "dish",
           "id": "khao-mok-gai",
           "name": "Khao mok gai",
+          "dishKind": "rice",
           "description": "Spiced yellow rice with chicken"
         },
         {
           "kind": "dish",
           "id": "khao-kai-jiao",
           "name": "Khao kai jiao",
+          "dishKind": "rice",
           "description": "Crispy Thai omelette of beaten egg, on rice"
         },
         {
           "kind": "dish",
-          "id": "pad-pak-boong",
-          "name": "Pad pak boong",
-          "description": "Morning glory, a leafy green vegetable, stir-fried with garlic and chili in a savoury sauce"
+          "id": "joke",
+          "name": "Joke",
+          "dishKind": "rice",
+          "description": "Rice porridge with minced pork"
         },
         {
           "kind": "dish",
-          "id": "mango-sticky-rice",
-          "name": "Mango sticky rice",
-          "description": "Ripe mango with sweet sticky rice in coconut cream"
+          "id": "pad-thai",
+          "name": "Pad Thai",
+          "dishKind": "noodles",
+          "description": "Stir-fried rice noodles with fresh shrimp"
         },
         {
           "kind": "dish",
-          "id": "sticky-rice",
-          "name": "Sticky rice",
-          "description": "Plain sticky rice, one small pack"
+          "id": "khao-soi",
+          "name": "Khao soi",
+          "dishKind": "noodles",
+          "description": "Northern coconut curry soup with egg noodles and chicken"
+        },
+        {
+          "kind": "dish",
+          "id": "boat-noodles",
+          "name": "Boat noodles",
+          "dishKind": "noodles",
+          "description": "Noodle soup with pork in a dark, spiced broth, usually with pork balls and thickened with blood"
+        },
+        {
+          "kind": "dish",
+          "id": "pad-see-ew",
+          "name": "Pad see ew",
+          "dishKind": "noodles",
+          "description": "Wide noodles stir-fried with dark soy sauce and pork"
+        },
+        {
+          "kind": "dish",
+          "id": "tom-yum-noodles",
+          "name": "Tom yum noodles",
+          "dishKind": "noodles",
+          "description": "Hot and sour noodle soup with pork"
+        },
+        {
+          "kind": "dish",
+          "id": "rad-na",
+          "name": "Rad na",
+          "dishKind": "noodles",
+          "description": "Wide noodles in thick gravy with pork"
+        },
+        {
+          "kind": "dish",
+          "id": "tom-yum-goong",
+          "name": "Tom yum goong",
+          "dishKind": "curries-soups",
+          "description": "Hot and sour soup with shrimp"
+        },
+        {
+          "kind": "dish",
+          "id": "green-curry",
+          "name": "Green curry",
+          "dishKind": "curries-soups",
+          "description": "Green coconut curry with chicken"
+        },
+        {
+          "kind": "dish",
+          "id": "massaman-curry",
+          "name": "Massaman curry",
+          "dishKind": "curries-soups",
+          "description": "Mild, rich coconut curry with chicken"
+        },
+        {
+          "kind": "dish",
+          "id": "tom-kha-gai",
+          "name": "Tom kha gai",
+          "dishKind": "curries-soups",
+          "description": "Coconut soup with chicken and galangal"
+        },
+        {
+          "kind": "dish",
+          "id": "panang-curry",
+          "name": "Panang curry",
+          "dishKind": "curries-soups",
+          "description": "Thick, creamy coconut curry with pork"
+        },
+        {
+          "kind": "dish",
+          "id": "som-tam",
+          "name": "Som tam",
+          "dishKind": "grilled-salads",
+          "description": "Sweet, sour and spicy green papaya salad with dried shrimp"
+        },
+        {
+          "kind": "dish",
+          "id": "moo-ping",
+          "name": "Moo ping",
+          "dishKind": "grilled-salads",
+          "description": "Grilled pork skewers, five sticks"
+        },
+        {
+          "kind": "dish",
+          "id": "gai-yang",
+          "name": "Gai yang",
+          "dishKind": "grilled-salads",
+          "description": "Grilled chicken"
+        },
+        {
+          "kind": "dish",
+          "id": "larb-moo",
+          "name": "Larb moo",
+          "dishKind": "grilled-salads",
+          "description": "Spicy minced pork salad from Isan"
+        },
+        {
+          "kind": "dish",
+          "id": "nam-tok-moo",
+          "name": "Nam tok moo",
+          "dishKind": "grilled-salads",
+          "description": "Spicy grilled pork salad from Isan"
         },
         {
           "kind": "dish",
           "id": "sai-krok-isan",
           "name": "Sai krok Isan",
+          "dishKind": "grilled-salads",
           "description": "Sour, fermented sausage from Isan, usually pork"
         },
         {
           "kind": "dish",
           "id": "hoi-tod",
           "name": "Hoi tod",
+          "dishKind": "grilled-salads",
           "description": "Crispy pan-fried batter with mussels and egg"
         },
         {
           "kind": "dish",
-          "id": "joke",
-          "name": "Joke",
-          "description": "Rice porridge with minced pork"
+          "id": "pad-pak-boong",
+          "name": "Pad pak boong",
+          "dishKind": "vegetables-sides",
+          "description": "Morning glory, a leafy green vegetable, stir-fried with garlic and chili in a savoury sauce"
         },
         {
           "kind": "dish",
           "id": "kana-moo-krob",
           "name": "Kana moo krob",
+          "dishKind": "vegetables-sides",
           "description": "Chinese kale stir-fried with crispy pork"
         },
         {
           "kind": "dish",
-          "id": "tom-yum-noodles",
-          "name": "Tom yum noodles",
-          "description": "Hot and sour noodle soup with pork"
+          "id": "sticky-rice",
+          "name": "Sticky rice",
+          "dishKind": "vegetables-sides",
+          "description": "Plain sticky rice, one small pack"
+        },
+        {
+          "kind": "dish",
+          "id": "mango-sticky-rice",
+          "name": "Mango sticky rice",
+          "dishKind": "sweets",
+          "description": "Ripe mango with sweet sticky rice in coconut cream"
         },
         {
           "kind": "dish",
           "id": "thai-iced-tea",
           "name": "Thai iced tea",
+          "dishKind": "drinks",
           "description": "Iced milk tea, sweet and orange in colour"
         },
         {
           "kind": "dish",
           "id": "mango-smoothie",
           "name": "Mango smoothie",
+          "dishKind": "drinks",
           "description": "Cold, sweet drink of ripe mango blended with ice"
         }
       ],

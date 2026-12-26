@@ -25,7 +25,7 @@ export interface LegalPageProps {
 /**
  * The public legal page template (TOM-47): skip link, Back, title, meta line, always-expanded numbered
  * sections, the contact block and the merchant-of-record footer. It renders fully on the server, so the
- * prerendered HTML reads without JavaScript. A phone opens the contents in a sheet; from 64rem they stand
+ * prerendered HTML reads without JavaScript. A phone opens the contents in a sheet; from 1024px they stand
  * left of the text. Both mark the section being read.
  */
 export function LegalPage({ document }: LegalPageProps) {

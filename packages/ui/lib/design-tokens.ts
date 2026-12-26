@@ -42,7 +42,7 @@ const defaultFontSize = 16;
  * and tone stroke). Semantic variables never hold a raw value, so a Paper change is one edit in
  * `designTokens`.
  *
- * From 64rem, where desktop starts, a last block repeats type and spacing in rem, so a larger browser
+ * From 1024px, where desktop starts, a last block repeats type and spacing in rem, so a larger browser
  * font makes the whole desktop layout larger.
  */
 export const designTokensCss = themeCss();
@@ -214,7 +214,7 @@ function themeCss(): string {
       ? [[property, `${Number.parseFloat(value) / defaultFontSize}rem`] as const]
       : [],
   );
-  return `:root{${cssBody([...light, ...semanticVariables])}}.light{${cssBody([...lightAgain, ...semanticVariables])}}.dark{${cssBody([...darkOverrides, ...semanticVariables])}}@media (width >= 64rem){:root{${cssBody(desktop)}}}`;
+  return `:root{${cssBody([...light, ...semanticVariables])}}.light{${cssBody([...lightAgain, ...semanticVariables])}}.dark{${cssBody([...darkOverrides, ...semanticVariables])}}@media (width >= 1024px){:root{${cssBody(desktop)}}}`;
 }
 
 function semanticDeclarations(): readonly CssDeclaration[] {

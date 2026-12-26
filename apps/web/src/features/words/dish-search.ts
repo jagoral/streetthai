@@ -64,11 +64,11 @@ function dishesNamed(
   const spelled = dishes.filter(
     (dish) => asOneWord(dish.name) === whole || otherNamesOf(dish).includes(whole),
   );
-  if (spelled.length > 0) return spelled;
+  if (spelled.length > 0) return spelled.toSorted((one, other) => rankOf(one) - rankOf(other));
   return dishes
     .map((dish) => ({ dish, place: placeOf(dish, wanted) }))
     .filter(({ place }) => place < notFound)
-    .toSorted((one, other) => one.place - other.place)
+    .toSorted((one, other) => one.place - other.place || rankOf(one.dish) - rankOf(other.dish))
     .map(({ dish }) => dish);
 }
 
@@ -84,6 +84,11 @@ function placeOf(dish: DishSummary, wanted: readonly string[]): number {
     .filter(({ said }) => said.some((kind) => isName(wordsOf(kind), wanted)))
     .map(({ slugs }) => slugs.indexOf(dish.slug));
   return Math.min(notFound, ...places.map((place) => 3 + place));
+}
+
+/** How well known a dish is among its kind. It decides between two that fit alike, as "tom yum" does. */
+function rankOf(dish: DishSummary): number {
+  return Math.min(...namesOf(dish).kinds.map(({ slugs }) => slugs.indexOf(dish.slug)), notFound);
 }
 
 interface DishNames {

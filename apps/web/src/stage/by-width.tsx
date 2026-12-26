@@ -8,7 +8,7 @@ export interface ByWidthProps {
 }
 
 /**
- * A screen with its own layout from 64rem. The server sends both and CSS shows the right one, so the
+ * A screen with its own layout from 1024px. The server sends both and CSS shows the right one, so the
  * first paint is never the wrong layout; once the app runs, only the one that shows is mounted.
  */
 export function ByWidth({ phone, desktop }: ByWidthProps) {

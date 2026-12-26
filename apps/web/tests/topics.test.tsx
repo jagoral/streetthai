@@ -276,6 +276,7 @@ describe("a Topic on a phone", () => {
         await link("Next phrase").click();
         await expect.poll(app.address).toBe(`/phrases/${id}`);
       }
+      await expect.element(heading(last.title)).toBeVisible();
       if (by === "the browser") app.router.history.back();
       else await link("Back to First days").click();
       await expect.poll(app.address).toBe("/topics/first-days");

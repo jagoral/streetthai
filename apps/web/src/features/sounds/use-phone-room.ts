@@ -47,7 +47,7 @@ function isSameRoom(one: Room, other: Room): boolean {
 
 /** Follows the conditions of the classes in `sounds-screen.tsx`, which grow with the text size. */
 function gridOf(): PhoneGrid {
-  if (matchMedia("(height < 28rem) and (30rem <= width < 64rem)").matches) return "sideways";
+  if (matchMedia("(height < 28rem) and (30rem <= width < 1024px)").matches) return "sideways";
   return matchMedia("(width >= 22rem)").matches ? "wide" : "narrow";
 }
 
