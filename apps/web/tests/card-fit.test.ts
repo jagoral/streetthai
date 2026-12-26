@@ -66,6 +66,18 @@ test("a new sentence starts a row without meanings too", () => {
   expect(fitCardLine(line, tall, undefined, [1]).starts).toEqual([0, 1]);
 });
 
+test("with slack a new sentence starts a row where the page then scrolls a little", () => {
+  const line = lineOf("yang ləəi lɛ́ɛo pîi lâ kráp");
+  const low: CardRoom = { width: 312, heights: { large: 170, small: 170 } };
+  const withSlack: CardRoom = { ...low, slack: 24 };
+  expect(fitCardLine(line, low, undefined, [2])).toMatchObject({ rows: 1, fits: true });
+  expect(fitCardLine(line, withSlack, undefined, [2])).toMatchObject({
+    starts: [0, 2],
+    fits: false,
+  });
+  expect(fitCardLine(line, withSlack)).toEqual(fitCardLine(line, low));
+});
+
 test("a line in one row stays in one, whatever it says", () => {
   expect(fitCardLine(lineOf("maa gin kráp"), tall, undefined, [1])).toMatchObject({ rows: 1 });
 });

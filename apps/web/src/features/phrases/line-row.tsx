@@ -21,11 +21,13 @@ export interface LineRowPartsProps {
   /** What stands before the label, such as an arrow back. */
   lead?: ReactNode;
   /** The English of the line, without its last full stop. */
-  sentence: string;
+  sentence: ReactNode;
   /** What a tap does: a small Play, an arrow or a lock. Or `SavedMark` in a row that leads back. */
   sign?: ReactNode;
   /** Whether the row is the filled one, whose line is large. */
   isLarge?: boolean;
+  /** Whether it is a line of the Learner, so that its label looks like "You say". */
+  isYours?: boolean;
 }
 
 /**
@@ -33,13 +35,21 @@ export interface LineRowPartsProps {
  * what a tap does. With large text the label stands over the sentence. The element around it needs a
  * `@container` and one of the classes above.
  */
-export function LineRowParts({ label, lead, sentence, sign, isLarge = false }: LineRowPartsProps) {
+export function LineRowParts({
+  label,
+  lead,
+  sentence,
+  sign,
+  isLarge = false,
+  isYours = false,
+}: LineRowPartsProps) {
   return (
     <>
       <span
         className={cn(
-          "shrink-0 text-ui-sm leading-5.5 @max-[260px]:col-span-full",
-          !isLarge && "text-muted-foreground",
+          "shrink-0 leading-5.5 @max-[260px]:col-span-full",
+          isYours ? "text-ui-md font-medium" : "text-ui-sm",
+          !isLarge && !isYours && "text-muted-foreground",
         )}
       >
         {lead !== undefined && (
