@@ -1,5 +1,5 @@
-import type { Voice } from "@streetthai/content";
-import { useRouteContext } from "@tanstack/react-router";
+import { conversationTopic, type Voice } from "@streetthai/content";
+import { useHydrated, useRouteContext } from "@tanstack/react-router";
 import { useState } from "react";
 import { useSlower } from "../../audio/slower-store.ts";
 import { useClipPlayback } from "../../audio/use-clip-playback.ts";
@@ -24,11 +24,14 @@ export interface AnswerRowProps {
  * what it means. A tap plays it in its place. A very low screen has room for one of the two: what it means,
  * and after the tap how it sounds.
  */
-export function AnswerRow({ answer: { phrase, isExample }, voice }: AnswerRowProps) {
+export function AnswerRow({ answer, voice }: AnswerRowProps) {
   const { audio, clock, content, slower } = useRouteContext({ from: "__root__" });
   const isSlower = useSlower(slower);
+  const { phrase } = answer;
   const cards = usePhraseCards(content, [phrase.id], clock);
-  const line = cards.cardOf(phrase.id)?.lines[voice];
+  const topic = useHydrated() ? content.peekTopic(conversationTopic) : undefined;
+  const job = topic?.words.find(({ id, lines }) => id === answer.job && lines[voice].clip);
+  const line = (job ?? cards.cardOf(phrase.id))?.lines[voice];
   const clip = useClipPlayback({
     audio,
     url: line?.clip?.url,
@@ -39,8 +42,9 @@ export function AnswerRow({ answer: { phrase, isExample }, voice }: AnswerRowPro
   const [wasPlayed, setPlayed] = useState(false);
   if (isPlaying && !wasPlayed) setPlayed(true);
   const isSoundAlone = wasPlayed && line !== undefined;
-  const title = asTitle(phrase.meaning);
-  const sentence = isExample ? `${title}, for example` : title;
+  const title = asTitle((job ?? phrase).meaning);
+  if (answer.job !== undefined && job === undefined && cards.isWaiting) return null;
+  const sentence = answer.isExample && job === undefined ? `${title}, for example` : title;
   return (
     <button
       type="button"

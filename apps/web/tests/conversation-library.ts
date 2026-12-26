@@ -3,6 +3,7 @@ import {
   libraryFrom,
   moreConversationOccupations,
   parseStudioPack,
+  type StudioPack,
   type ConversationCard,
   type FirstConversation,
   type Voice,
@@ -97,12 +98,13 @@ const jobNames: Readonly<Record<(typeof moreConversationOccupations)[number], st
 
 /**
  * The same Topics with the jobs behind "Another job". Their names are real and their lines are not: each job
- * says "I'm studying", and the last one "I work at a company", because the jobs were not recorded yet.
+ * says "I'm studying", and the last one "I work at a company", because the jobs were not recorded yet. After
+ * "Nice to meet you" somebody asks for the job, as in the library of today.
  */
 export const jobCatalog = createContentCatalog(
   "internal",
   libraryFrom(
-    fixture.map(parseStudioPack).map((pack) => {
+    fixture.map(asksForWork).map((pack) => {
       const say = (id: string) => pack.phrases.find((phrase) => phrase.id === id);
       const [short, long] = [say("studying"), say("work-at-a-company")];
       if (short === undefined || long === undefined) return pack;
@@ -119,6 +121,13 @@ export const jobCatalog = createContentCatalog(
 const withJobs = await jobCatalog.getFirstConversation();
 if (withJobs === undefined) throw new Error("the jobs have no first conversation");
 export const manyJobs: FirstConversation = withJobs;
+
+function asksForWork(pack: unknown): StudioPack {
+  const text = JSON.stringify(pack);
+  return parseStudioPack(
+    JSON.parse(text.replaceAll("Is this your first time in Thailand?", "What do you do?")),
+  );
+}
 
 function fromCountry(name: string): ConversationCard {
   return {

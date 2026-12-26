@@ -184,6 +184,8 @@ export interface ContentCatalog {
   fullerVersion(this: void, id: string): PhraseSummary | undefined;
   /** Loads one Topic, or `undefined` when this build has no such Topic. */
   loadTopic(id: string): Promise<LoadedTopic | undefined>;
+  /** The Topic when its pack is loaded already. */
+  peekTopic(this: void, id: string): LoadedTopic | undefined;
   /** Loads the words that a Word Set shows, or `undefined` when this build has no such set. */
   loadWordSet(id: string): Promise<readonly WordCard[] | undefined>;
   /** The id a phrase has today, so that an old link leads to the phrase that replaced it. */
@@ -399,6 +401,7 @@ export function createContentCatalog(
     priceCount: admitted.flatMap(({ prices }) => prices.filter(shows)).length,
     fullerVersion: (id) => phrases.get(fullerIds.get(id) ?? ""),
     loadTopic,
+    peekTopic: (id) => opened.get(id),
     loadWordSet,
     currentId: (id) => currentPhraseId(id, retired),
     getPhrase,

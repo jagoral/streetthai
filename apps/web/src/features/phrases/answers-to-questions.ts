@@ -1,5 +1,5 @@
 import type { ContentCatalog, PhraseSummary } from "@streetthai/content";
-import { conversationOccupations } from "@streetthai/content";
+import { conversationOccupations, moreConversationOccupations } from "@streetthai/content";
 import type { Choices } from "../conversation/conversation-places.ts";
 
 /** What the Learner can say when somebody asks them something back. */
@@ -7,6 +7,8 @@ export interface AnswerToQuestion {
   readonly phrase: PhraseSummary;
   /** Whether it depends on the person, such as the name, and the app does not know theirs. */
   readonly isExample: boolean;
+  /** The job that the Learner chose and that is no phrase, but a line of the first conversation. */
+  readonly job?: string;
 }
 
 /**
@@ -22,10 +24,15 @@ export function answerTo(
   const found = answers.find((one) => one.card === card && one.question === question);
   if (found === undefined) return undefined;
   const own = question === "What do you do?" && isOccupation(occupation) ? occupation : undefined;
-  const phrase = phrases.find(({ id }) => id === (own ?? found.answer));
+  const ownPhrase = phrases.find(({ id }) => id === own);
+  const phrase = ownPhrase ?? phrases.find(({ id }) => id === found.answer);
   if (phrase === undefined) return undefined;
-  const isTheirs = own !== undefined || phrase.meaning !== found.meaning;
-  return { phrase, isExample: found.isExample === true && !isTheirs };
+  const isTheirs = ownPhrase !== undefined || phrase.meaning !== found.meaning;
+  return {
+    phrase,
+    isExample: found.isExample === true && !isTheirs,
+    ...(own !== undefined && ownPhrase === undefined && { job: own }),
+  };
 }
 
 interface KnownAnswer {
@@ -38,7 +45,7 @@ interface KnownAnswer {
 }
 
 function isOccupation(id: string | undefined): boolean {
-  return conversationOccupations.some((one) => one === id);
+  return [...conversationOccupations, ...moreConversationOccupations].some((one) => one === id);
 }
 
 /** The questions among the answers of the free Topics. The place of an answer on its card may change. */
