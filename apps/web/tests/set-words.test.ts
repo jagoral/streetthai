@@ -7,6 +7,7 @@ import {
   countSetsAndFree,
   hasLanes,
   letterParts,
+  keepWordWhole,
   noteParts,
   rowLabel,
 } from "../src/features/words/set-words.ts";
@@ -78,6 +79,11 @@ test.each([
     parts.flatMap(({ text, tone }) => (tone === undefined ? [] : [`${text} ${tone}`])).join("|"),
   ).toBe(expected);
   expect(parts.map(({ text }) => text).join("")).toBe(note);
+});
+
+test("no line of a note ends inside a Thai word", () => {
+  const shown = noteParts("Say mee-sǎa, April.").map(({ text }) => keepWordWhole(text));
+  expect(shown.join("")).toBe("Say mee-\u2060sǎa, April.");
 });
 
 test("every Thai syllable in the notes of the library has a tone", async () => {

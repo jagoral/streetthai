@@ -8982,207 +8982,295 @@
           "id": "word-the-uk",
           "situation": "The Word Set \"Countries\"",
           "intent": "Say \"the UK\" on its own.",
-          "sentence": "statement"
+          "sentence": "statement",
+          "notes": [
+            "Say maa jàak, come from, first: maa jàak sà-bpeen, I'm from Spain. End with kráp or kâ."
+          ]
         },
         {
           "kind": "word",
           "id": "word-the-us",
           "situation": "The Word Set \"Countries\"",
           "intent": "Say \"the US\" on its own.",
-          "sentence": "statement"
+          "sentence": "statement",
+          "notes": [
+            "Say maa jàak, come from, first: maa jàak sà-bpeen, I'm from Spain. End with kráp or kâ."
+          ]
         },
         {
           "kind": "word",
           "id": "word-australia",
           "situation": "The Word Set \"Countries\"",
           "intent": "Say \"Australia\" on its own.",
-          "sentence": "statement"
+          "sentence": "statement",
+          "notes": [
+            "Say maa jàak, come from, first: maa jàak sà-bpeen, I'm from Spain. End with kráp or kâ."
+          ]
         },
         {
           "kind": "word",
           "id": "word-canada",
           "situation": "The Word Set \"Countries\"",
           "intent": "Say \"Canada\" on its own.",
-          "sentence": "statement"
+          "sentence": "statement",
+          "notes": [
+            "Say maa jàak, come from, first: maa jàak sà-bpeen, I'm from Spain. End with kráp or kâ."
+          ]
         },
         {
           "kind": "word",
           "id": "word-ireland",
           "situation": "The Word Set \"Countries\"",
           "intent": "Say \"Ireland\" on its own.",
-          "sentence": "statement"
+          "sentence": "statement",
+          "notes": [
+            "Say maa jàak, come from, first: maa jàak sà-bpeen, I'm from Spain. End with kráp or kâ."
+          ]
         },
         {
           "kind": "word",
           "id": "word-new-zealand",
           "situation": "The Word Set \"Countries\"",
           "intent": "Say \"New Zealand\" on its own.",
-          "sentence": "statement"
+          "sentence": "statement",
+          "notes": [
+            "Say maa jàak, come from, first: maa jàak sà-bpeen, I'm from Spain. End with kráp or kâ."
+          ]
         },
         {
           "kind": "word",
           "id": "word-germany",
           "situation": "The Word Set \"Countries\"",
           "intent": "Say \"Germany\" on its own.",
-          "sentence": "statement"
+          "sentence": "statement",
+          "notes": [
+            "Say maa jàak, come from, first: maa jàak sà-bpeen, I'm from Spain. End with kráp or kâ."
+          ]
         },
         {
           "kind": "word",
           "id": "word-france",
           "situation": "The Word Set \"Countries\"",
           "intent": "Say \"France\" on its own.",
-          "sentence": "statement"
+          "sentence": "statement",
+          "notes": [
+            "Say maa jàak, come from, first: maa jàak sà-bpeen, I'm from Spain. End with kráp or kâ."
+          ]
         },
         {
           "kind": "word",
           "id": "word-spain",
           "situation": "The Word Set \"Countries\"",
           "intent": "Say \"Spain\" on its own.",
-          "sentence": "statement"
+          "sentence": "statement",
+          "notes": [
+            "Say maa jàak, come from, first: maa jàak sà-bpeen, I'm from Spain. End with kráp or kâ."
+          ]
         },
         {
           "kind": "word",
           "id": "word-italy",
           "situation": "The Word Set \"Countries\"",
           "intent": "Say \"Italy\" on its own.",
-          "sentence": "statement"
+          "sentence": "statement",
+          "notes": [
+            "Say maa jàak, come from, first: maa jàak sà-bpeen, I'm from Spain. End with kráp or kâ."
+          ]
         },
         {
           "kind": "word",
           "id": "word-the-netherlands",
           "situation": "The Word Set \"Countries\"",
           "intent": "Say \"the Netherlands\" on its own.",
-          "sentence": "statement"
+          "sentence": "statement",
+          "notes": [
+            "Say maa jàak, come from, first: maa jàak sà-bpeen, I'm from Spain. End with kráp or kâ."
+          ]
         },
         {
           "kind": "word",
           "id": "word-belgium",
           "situation": "The Word Set \"Countries\"",
           "intent": "Say \"Belgium\" on its own.",
-          "sentence": "statement"
+          "sentence": "statement",
+          "notes": [
+            "Say maa jàak, come from, first: maa jàak sà-bpeen, I'm from Spain. End with kráp or kâ."
+          ]
         },
         {
           "kind": "word",
           "id": "word-switzerland",
           "situation": "The Word Set \"Countries\"",
           "intent": "Say \"Switzerland\" on its own.",
-          "sentence": "statement"
+          "sentence": "statement",
+          "notes": [
+            "Say maa jàak, come from, first: maa jàak sà-bpeen, I'm from Spain. End with kráp or kâ."
+          ]
         },
         {
           "kind": "word",
           "id": "word-austria",
           "situation": "The Word Set \"Countries\"",
           "intent": "Say \"Austria\" on its own.",
-          "sentence": "statement"
+          "sentence": "statement",
+          "notes": [
+            "Say maa jàak, come from, first: maa jàak sà-bpeen, I'm from Spain. End with kráp or kâ."
+          ]
         },
         {
           "kind": "word",
           "id": "word-poland",
           "situation": "The Word Set \"Countries\"",
           "intent": "Say \"Poland\" on its own.",
-          "sentence": "statement"
+          "sentence": "statement",
+          "notes": [
+            "Say maa jàak, come from, first: maa jàak sà-bpeen, I'm from Spain. End with kráp or kâ."
+          ]
         },
         {
           "kind": "word",
           "id": "word-sweden",
           "situation": "The Word Set \"Countries\"",
           "intent": "Say \"Sweden\" on its own.",
-          "sentence": "statement"
+          "sentence": "statement",
+          "notes": [
+            "Say maa jàak, come from, first: maa jàak sà-bpeen, I'm from Spain. End with kráp or kâ."
+          ]
         },
         {
           "kind": "word",
           "id": "word-norway",
           "situation": "The Word Set \"Countries\"",
           "intent": "Say \"Norway\" on its own.",
-          "sentence": "statement"
+          "sentence": "statement",
+          "notes": [
+            "Say maa jàak, come from, first: maa jàak sà-bpeen, I'm from Spain. End with kráp or kâ."
+          ]
         },
         {
           "kind": "word",
           "id": "word-denmark",
           "situation": "The Word Set \"Countries\"",
           "intent": "Say \"Denmark\" on its own.",
-          "sentence": "statement"
+          "sentence": "statement",
+          "notes": [
+            "Say maa jàak, come from, first: maa jàak sà-bpeen, I'm from Spain. End with kráp or kâ."
+          ]
         },
         {
           "kind": "word",
           "id": "word-finland",
           "situation": "The Word Set \"Countries\"",
           "intent": "Say \"Finland\" on its own.",
-          "sentence": "statement"
+          "sentence": "statement",
+          "notes": [
+            "Say maa jàak, come from, first: maa jàak sà-bpeen, I'm from Spain. End with kráp or kâ."
+          ]
         },
         {
           "kind": "word",
           "id": "word-russia",
           "situation": "The Word Set \"Countries\"",
           "intent": "Say \"Russia\" on its own.",
-          "sentence": "statement"
+          "sentence": "statement",
+          "notes": [
+            "Say maa jàak, come from, first: maa jàak sà-bpeen, I'm from Spain. End with kráp or kâ."
+          ]
         },
         {
           "kind": "word",
           "id": "word-israel",
           "situation": "The Word Set \"Countries\"",
           "intent": "Say \"Israel\" on its own.",
-          "sentence": "statement"
+          "sentence": "statement",
+          "notes": [
+            "Say maa jàak, come from, first: maa jàak sà-bpeen, I'm from Spain. End with kráp or kâ."
+          ]
         },
         {
           "kind": "word",
           "id": "word-india",
           "situation": "The Word Set \"Countries\"",
           "intent": "Say \"India\" on its own.",
-          "sentence": "statement"
+          "sentence": "statement",
+          "notes": [
+            "Say maa jàak, come from, first: maa jàak sà-bpeen, I'm from Spain. End with kráp or kâ."
+          ]
         },
         {
           "kind": "word",
           "id": "word-china",
           "situation": "The Word Set \"Countries\"",
           "intent": "Say \"China\" on its own.",
-          "sentence": "statement"
+          "sentence": "statement",
+          "notes": [
+            "Say maa jàak, come from, first: maa jàak sà-bpeen, I'm from Spain. End with kráp or kâ."
+          ]
         },
         {
           "kind": "word",
           "id": "word-japan",
           "situation": "The Word Set \"Countries\"",
           "intent": "Say \"Japan\" on its own.",
-          "sentence": "statement"
+          "sentence": "statement",
+          "notes": [
+            "Say maa jàak, come from, first: maa jàak sà-bpeen, I'm from Spain. End with kráp or kâ."
+          ]
         },
         {
           "kind": "word",
           "id": "word-south-korea",
           "situation": "The Word Set \"Countries\"",
           "intent": "Say \"Korea\" on its own.",
-          "sentence": "statement"
+          "sentence": "statement",
+          "notes": [
+            "Say maa jàak, come from, first: maa jàak sà-bpeen, I'm from Spain. End with kráp or kâ."
+          ]
         },
         {
           "kind": "word",
           "id": "word-malaysia",
           "situation": "The Word Set \"Countries\"",
           "intent": "Say \"Malaysia\" on its own.",
-          "sentence": "statement"
+          "sentence": "statement",
+          "notes": [
+            "Say maa jàak, come from, first: maa jàak sà-bpeen, I'm from Spain. End with kráp or kâ."
+          ]
         },
         {
           "kind": "word",
           "id": "word-singapore",
           "situation": "The Word Set \"Countries\"",
           "intent": "Say \"Singapore\" on its own.",
-          "sentence": "statement"
+          "sentence": "statement",
+          "notes": [
+            "Say maa jàak, come from, first: maa jàak sà-bpeen, I'm from Spain. End with kráp or kâ."
+          ]
         },
         {
           "kind": "word",
           "id": "word-the-philippines",
           "situation": "The Word Set \"Countries\"",
           "intent": "Say \"the Philippines\" on its own.",
-          "sentence": "statement"
+          "sentence": "statement",
+          "notes": [
+            "Say maa jàak, come from, first: maa jàak sà-bpeen, I'm from Spain. End with kráp or kâ."
+          ]
         },
         {
           "kind": "word",
           "id": "word-thailand",
           "situation": "The Word Set \"Countries\"",
           "intent": "Say \"Thailand\" on its own.",
-          "sentence": "statement"
+          "sentence": "statement",
+          "notes": [
+            "Say maa jàak, come from, first: maa jàak sà-bpeen, I'm from Spain. End with kráp or kâ."
+          ]
         }
       ],
       "buildUps": [],
       "wordSet": {
+        "note": "Say maa jàak, come from, first: maa jàak sà-bpeen, I'm from Spain. End with kráp or kâ.",
         "endsOn": "from-uk"
       }
     },
