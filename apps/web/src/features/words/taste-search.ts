@@ -1,5 +1,5 @@
 import type { DishSummary } from "@streetthai/content";
-import { suits, type TasteChoice } from "../food/taste-choice.ts";
+import { suiting, type TasteChoice } from "../food/taste-choice.ts";
 import { asksAboutFood, smallWords, wordsOf } from "./matching.ts";
 
 /** The dishes of Food that a search by taste leads to. */
@@ -20,8 +20,8 @@ export function findTaste(dishes: readonly DishSummary[], text: string): FoundTa
     .join(" ");
   const chosen = tastes.get(said);
   if (chosen === undefined) return undefined;
-  const suiting = dishes.filter(({ slug }) => suits(slug, chosen));
-  return suiting.length === 0 ? undefined : { chosen, dishes: suiting };
+  const found = suiting(dishes, chosen);
+  return found.length === 0 ? undefined : { chosen, dishes: found };
 }
 
 const tastes: ReadonlyMap<string, readonly TasteChoice[]> = new Map([
