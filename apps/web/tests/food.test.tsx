@@ -101,6 +101,16 @@ test("with the keyboard a kind leads to its dishes, also where every dish is a s
   await expect.element(page.getByRole("link", { name: "Mango sticky rice" })).toHaveFocus();
 });
 
+test("a phone shows three dishes before the first scroll", async () => {
+  await page.viewport(390, 844);
+  mountFood(packDishes(), "/food");
+  const third = page.getByRole("main").getByRole("link").nth(2);
+  await expect.element(third).toBeVisible();
+  const plate = third.element().querySelector(".menu-plate");
+  if (plate === null) throw new Error("the third dish has no plate");
+  expect(boxOf(plate).bottom).toBeLessThan(844 - 88);
+});
+
 test("a choice by taste shows only the dishes that suit, with their taste and the warning over them", async () => {
   mountFood(packDishes(), "/food");
   await tasteButton("Not spicy").click();
@@ -155,14 +165,26 @@ test("the choice is still there after a look at a dish, and Show all dishes take
   expect(page.getByRole("main").getByRole("link").elements()).toHaveLength(packDishes().length);
 });
 
-test("a spicy dish says so in the whole menu, also to a screen reader", async () => {
+test("everything that can be hot says so in the whole menu, also to a screen reader", async () => {
   mountFood(packDishes(), "/food");
   await expect
     .element(page.getByRole("link", { name: "Som tam" }))
-    .toHaveAccessibleDescription(/^Usually spicy\./);
+    .toHaveAccessibleDescription(/^very spicy/i);
+  await expect
+    .element(page.getByRole("link", { name: "Khao soi" }))
+    .toHaveAccessibleDescription(/^a little spicy/i);
+  await expect
+    .element(page.getByRole("link", { name: "Pad Thai" }))
+    .toHaveAccessibleDescription(/^sometimes spicy/i);
+  await expect
+    .element(page.getByRole("link", { name: "Joke" }))
+    .toHaveAccessibleDescription(/^often peppery/i);
   await expect
     .element(page.getByRole("link", { name: "Khao man gai" }))
-    .toHaveAccessibleDescription(/^Poached chicken/);
+    .toHaveAccessibleDescription(/^spicy side sauce poached chicken/i);
+  await expect
+    .element(page.getByRole("link", { name: "Moo ping" }))
+    .toHaveAccessibleDescription(/^grilled pork/i);
 });
 
 test.each([320, 375, 390])(

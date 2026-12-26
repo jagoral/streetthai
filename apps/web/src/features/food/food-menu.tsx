@@ -378,7 +378,7 @@ interface MenuItemProps {
   readonly dish: Dish;
   readonly isStar: boolean;
   readonly isStop: boolean;
-  /** Whether the words of its taste stand under its name. Else only a spicy dish has a chili there. */
+  /** Whether all words of its taste stand under its name. Else only what can be hot stands there. */
   readonly withTaste: boolean;
   readonly onFocus: () => void;
 }
@@ -414,6 +414,18 @@ function TasteWords({ id, taste: { words, hotBeside } }: TasteWordsProps) {
   );
 }
 
+/** In the whole menu only what can be hot, so that a dish without a word here is a mild one. */
+function HeatWords({ id, taste: { heat, words, hotBeside } }: TasteWordsProps) {
+  const hot = heat === "not-spicy" ? hotBeside && hotOnTheSide[hotBeside] : words[0];
+  if (hot === undefined) return null;
+  return (
+    <span id={id} className="block pt-0.5 text-ui-md font-medium grand:text-ui-lead">
+      {hot.endsWith("peppery") || <Chili className="mr-1 size-[1.05em] -translate-y-[0.08em]" />}
+      <span className="inline-block first-letter:uppercase">{hot}</span>
+    </span>
+  );
+}
+
 const hotOnTheSide = {
   sauce: "Spicy side sauce",
   chilies: "Hot chilies beside it",
@@ -432,6 +444,7 @@ function MenuItem({ dish, isStar, isStop, withTaste, onFocus }: MenuItemProps) {
         aria-label={name}
         aria-describedby={`taste-${slug} dish-${slug}`}
         data-dish={slug}
+        data-kind={isStar ? kind : undefined}
         tabIndex={isStop ? 0 : -1}
         onFocus={onFocus}
         className="group/dish block scroll-mt-20 scroll-mb-4 rounded-3xl outline-offset-6 touch-control"
@@ -444,16 +457,13 @@ function MenuItem({ dish, isStar, isStop, withTaste, onFocus }: MenuItemProps) {
           hasPlate && <DishPlate dish={dish} className="menu-plate" />
         )}
         <span className="menu-words">
-          <span className="menu-name">
-            {name}
-            {!withTaste && taste?.heat === "spicy" && (
-              <span id={`taste-${slug}`}>
-                <Chili className="ml-1.5 size-[1.05em] -translate-y-[0.08em]" />
-                <span className="sr-only">Usually spicy.</span>
-              </span>
-            )}
-          </span>
-          {withTaste && taste !== undefined && <TasteWords id={`taste-${slug}`} taste={taste} />}
+          <span className="menu-name">{name}</span>
+          {taste !== undefined &&
+            (withTaste ? (
+              <TasteWords id={`taste-${slug}`} taste={taste} />
+            ) : (
+              <HeatWords id={`taste-${slug}`} taste={taste} />
+            ))}
           <span id={`dish-${slug}`} className="menu-description">
             {description}
           </span>

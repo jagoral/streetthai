@@ -44,7 +44,7 @@ def friedrice(p,lo):
     mt=G('Meat',*(slab(x,y,a,p,30,16,1 if not lo else 1.35,i,('psp','pkd','fat','psh'),1) for i,(x,y,a) in enumerate([(96,66,-16),(134,106,20),(62,106,24),(100,108,-20)] if not lo else [(116,74,-12),(78,108,20),(124,118,-24)])))
     top=''.join(grain(x,y,a,c) for x,y,a,c in(((110,76,30,'fr3'),(84,75,-40,'fr'),(126,115,10,'fr3'),(138,114,70,'fr'),(58,112,-20,'fr3'),(70,113,50,'fr'),(114,108,0,'fr3'),(102,107,60,'fr'),(76,79,20,'fr3'),(118,87,-30,'fr3')) if not lo else ((104,85,30,'fr3'),(122,84,-30,'fr'),(68,120,20,'fr3'),(86,120,-40,'fr'))))
     on=G('Spring onion',*(T(x,y,a,P('M-6 -2.600Q0 -4 6 -2.600V2.600Q0 4 -6 2.600Z',p['mg'])+P('M-6 -2.600Q0 -4 6 -2.600V0Q0 1.500 -6 0Z',p['mg2']),1 if not lo else 1.5) for x,y,a in(((104,58,20),(80,94,-40),(142,92,60),(112,124,10),(52,90,70),(120,66,-20)) if not lo else ((92,58,20),(134,102,-40),(98,102,60)))))
-    return plate(p)+G('Rice',o)+eg+mt+top+on+cucumber([(56,150,0),(78,160,20),(102,163,-10)] if not lo else [(62,154,0),(94,162,10)],p,lo,1.02 if not lo else 1.25)+G('Lime',lime(144,146,-30,p,1.05 if not lo else 1.3))
+    return plate(p)+G('Rice',o)+eg+mt+top+on+cucumber([(56,150,0),(78,160,20),(102,163,-10)] if not lo else [(62,154,0),(94,162,10)],p,lo,1.02 if not lo else 1.25)+G('Lime',lime(136,156,-14,p,1.05 if not lo else 1.2))+food.dip(p,lo,160,52,'#a9602f','#e0a46a',[(p['chili'],-6,5),(p['cuke2'],7,-1),(p['chili'],5,10),(p['cuke2'],-9,-4)])
 def khamoo(p,lo):
     "pork leg stewed in sweet soy sauce, in slices over rice: a broad shiny band of skin, white fat, soft brown meat; greens beside it"
     def cut(x,y,a,k,i):
@@ -55,7 +55,7 @@ def khamoo(p,lo):
     def stem(x,y,a,l):return T(x,y,a,S(f'M{f1(-l/2)} 2Q0 -2 {f1(l/2)} 1',p['kale'],9 if not lo else 13)+S(f'M{f1(-l/2)} 0Q0 -4 {f1(l/2)} -1',p['kale3'],5.500 if not lo else 8))
     wilt=lambda x,y,a,k,i:T(x,y,a,P(wob(1,3,20,12,i+3,11,.16,.08),p['kale2'])+P(wob(0,0,20,12,i+3,11,.16,.08),p['kale'])+S('M-11 -2Q-2 -8 9 -4M-5 5Q3 1 11 3',p['mg2'],2.200 if not lo else 3),k)
     gr=G('Greens',*(stem(*v) for v in([(46,62,-62,30),(56,70,-50,28),(38,112,70,30)] if not lo else [(48,68,-58,34)])),*(wilt(x,y,a,k,i) for i,(x,y,a,k) in enumerate([(50,88,20,1),(46,108,-24,1.05),(56,126,14,1)] if not lo else [(48,96,10,1.35),(54,122,-16,1.3)])),*(stem(*v) for v in([(60,104,-30,26),(48,136,24,28)] if not lo else [(58,108,-28,32)])))
-    return plate(p)+loose(p,lo,106,108,66,58,'gap',('rice','rice','rice'),3)+mt+gr
+    return plate(p)+loose(p,lo,106,108,66,58,'gap',('rice','rice','rice'),3)+mt+gr+food.dip(p,lo,146,150,'#d9a05a','#ffe0a0',[(p['chili'],-6,5),('#fbf0cf',7,-2),(p['chili'],6,9),('#fbf0cf',-8,-4)])
 def mooping(p,lo):
     "five sticks of sweet grilled pork, as many as the order asks for: thin strips folded onto the stick, glossy, charred at the edges"
     o='';Y=[-48,-24,0,24,48] if not lo else [-52,-26,0,26,52]

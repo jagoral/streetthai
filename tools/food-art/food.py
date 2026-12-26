@@ -43,6 +43,11 @@ def spread(seed,cx,cy,rx,ry,gap,n):
     return o
 def ball(x,y,r,p,shade,main,hi):return C(x,y,r,p[shade])+C(x-r*.09,y-r*.09,r*.88,p[main])+S(f'M{f1(x-r*.52)} {f1(y-r*.2)}Q{f1(x-r*.42)} {f1(y-r*.54)} {f1(x-r*.06)} {f1(y-r*.6)}',p[hi],max(2.6,r*.24))
 def plate(p,r=79):return G('Plate',C(100,100,95,p['plate']),C(100,100,r,p['well']))
+def dip(p,lo,x,y,sauce,hi,bits):
+    "a small white dish with the hot sauce that comes with the plate; `bits` are the pieces of chili and garlic in it: colour and place"
+    r=25.5 if not lo else 28
+    o=C(x+1,y+3,r,p['plate2'])+C(x,y,r,p['white'])+C(x,y+1,r*.79,sauce)+S(f'M{f1(x-r*.51)} {f1(y-r*.2)}Q{f1(x-r*.31)} {f1(y-r*.5)} {f1(x)} {f1(y-r*.54)}',hi,3 if not lo else 4)
+    return G('Sauce',o,*(P(wob(x+u,y+v,(3.4 if not lo else 5),(2.8 if not lo else 4.2),i+1,7,.15),c) for i,(c,u,v) in enumerate(bits if not lo else bits[:3])))
 def cooked(x,y,a,p,lo,s=1):
     "a fried basil leaf: dark, folded over itself"
     return T(x,y,a,P('M-17 3C-13 -9 2 -13 12 -6C19 -1 20 7 14 12C10 6 5 5 -1 7C-7 10 -14 9 -17 3Z',p['bas'])+P('M12 -6C19 -1 20 7 14 12C10 6 5 5 -1 7C5 3 10 -1 12 -6Z',p['bas2'])+('' if lo else S('M-11 2Q-3 -4 6 -4',p['bas3'],2)),s)
@@ -154,7 +159,7 @@ def omelette(p,lo):
         o+=T(x,y,r,P(wob(0,0,u,v,i+3,9,.2),p['egg3']))
     L=[(74,78,6.5),(98,74,8),(122,72,6),(140,94,7),(94,104,6.5),(122,108,6),(66,98,5),(142,68,5),(110,60,4),(84,92,4),(126,92,4),(104,118,4)] if not lo else [(80,92,8),(104,70,11),(138,84,7),(120,112,9)]
     o+=''.join(blister(x,y,r,p,i) for i,(x,y,r) in enumerate(L))
-    return plate(p)+rice(p,lo,92,112,77,70)+G('Omelette','<g transform="rotate(-10 108 88)">'+o+'</g>')
+    return plate(p)+rice(p,lo,92,112,77,70)+G('Omelette','<g transform="rotate(-10 108 88)">'+o+'</g>')+dip(p,lo,150,150,'#d8351f','#ff9a7d',[])
 def swirl(cx,cy,r0,r1,step,a0,sweep,w,cols,k=.8):
     "a twist of noodles curling round one centre"
     o='';r=r1;i=0
