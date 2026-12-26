@@ -65,7 +65,7 @@ function AmountTile({ amount, state, onPick }: AmountTileProps) {
         <Baht amount={amount} />
       </span>
       {state === "right" && (
-        <span className="absolute top-3 right-3 flex size-6.5 items-center justify-center rounded-full bg-primary text-primary-foreground motion-safe:animate-in motion-safe:duration-300 motion-safe:ease-settle motion-safe:fade-in-0 motion-safe:zoom-in-50">
+        <span className="absolute top-3 right-3 @max-[16.9rem]:top-1.5 @max-[16.9rem]:right-1.5 flex size-6.5 items-center justify-center rounded-full bg-primary text-primary-foreground motion-safe:animate-in motion-safe:duration-300 motion-safe:ease-settle motion-safe:fade-in-0 motion-safe:zoom-in-50">
           <svg
             aria-hidden="true"
             viewBox="0 0 24 24"
@@ -81,7 +81,7 @@ function AmountTile({ amount, state, onPick }: AmountTileProps) {
         </span>
       )}
       {state === "picked" && (
-        <CloseIcon className="absolute top-3 right-3 size-5 text-muted-foreground" />
+        <CloseIcon className="absolute top-3 right-3 @max-[16.9rem]:top-1.5 @max-[16.9rem]:right-1.5 size-5 text-muted-foreground" />
       )}
     </button>
   );

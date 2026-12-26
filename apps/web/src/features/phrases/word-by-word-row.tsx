@@ -138,7 +138,7 @@ function Words({ words, clip, audio, name }: WordsProps) {
             const part = partOf(clip, word);
             const drawn = (
               <>
-                <span className="flex">
+                <span className="flex flex-wrap gap-y-2">
                   {word.syllables.map((syllable, index) => (
                     <ToneSyllable
                       key={index}

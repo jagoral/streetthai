@@ -32,7 +32,7 @@ export function TopicRowLine({ topic, voice, progress, tune }: TopicRowLineProps
       </span>
       <span
         data-slot="topic-progress"
-        className="flex items-center gap-0.5 text-ui-sm leading-4.5 font-normal whitespace-nowrap text-foreground"
+        className="flex items-center gap-0.5 text-ui-sm leading-4.5 font-normal whitespace-nowrap text-foreground @max-[16rem]:whitespace-normal"
       >
         {progress.isFinished ? (
           <>
