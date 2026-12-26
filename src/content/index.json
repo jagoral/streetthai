@@ -7,7 +7,7 @@
     "topic": {
       "title": "First words",
       "access": "free",
-      "story": "You say hello to Bee, your new neighbour. Lek, at the food stall in your lane, talks fast, but you know what to say. You buy water and tell Bee that you are learning Thai.",
+      "story": "You say hello to Bee, your new neighbour. Lek, at the food stall in your lane, talks fast, but you know what to say. You buy water and tell Bee you speak a little Thai.",
       "cultureNotes": [],
       "scenes": [
         {
@@ -18,7 +18,7 @@
         {
           "id": "when-you-are-stuck",
           "title": "When it gets difficult",
-          "phrases": ["sorry", "no-worries", "dont-understand", "speak-slowly", "im-off-see-you"]
+          "phrases": ["sorry", "no-worries", "dont-understand", "speak-slowly", "say-that-again"]
         },
         {
           "id": "buy-something",
@@ -27,8 +27,14 @@
         },
         {
           "id": "yes-and-no",
-          "title": "Answer a question",
-          "phrases": ["thats-right", "it-isnt", "dont-know", "ok-can-do", "learning-thai"]
+          "title": "Answer, and say goodbye",
+          "phrases": [
+            "thats-right",
+            "it-isnt",
+            "ok-can-do",
+            "speak-a-little-thai",
+            "im-off-see-you"
+          ]
         }
       ],
       "bestKnown": "hello",
@@ -165,12 +171,12 @@
         "replies": 2
       },
       {
-        "id": "im-off-see-you",
+        "id": "say-that-again",
         "status": "generated",
-        "meaning": "I'm off!",
+        "meaning": "Could you say that again?",
         "tones": {
-          "male": "mid",
-          "female": "mid"
+          "male": "rising",
+          "female": "rising"
         },
         "replies": 2
       },
@@ -246,16 +252,6 @@
         "replies": 2
       },
       {
-        "id": "dont-know",
-        "status": "generated",
-        "meaning": "I don't know.",
-        "tones": {
-          "male": "falling",
-          "female": "falling"
-        },
-        "replies": 2
-      },
-      {
         "id": "ok-can-do",
         "status": "generated",
         "meaning": "OK, no problem.",
@@ -267,9 +263,19 @@
         "cue": "Bee asks, \"Shall we have lunch at one?\""
       },
       {
-        "id": "learning-thai",
+        "id": "speak-a-little-thai",
         "status": "generated",
-        "meaning": "I'm learning Thai.",
+        "meaning": "I can speak a little Thai.",
+        "tones": {
+          "male": "falling",
+          "female": "falling"
+        },
+        "replies": 2
+      },
+      {
+        "id": "im-off-see-you",
+        "status": "generated",
+        "meaning": "I'm off!",
         "tones": {
           "male": "mid",
           "female": "mid"
@@ -277,10 +283,52 @@
         "replies": 2
       }
     ],
-    "words": [],
+    "words": [
+      {
+        "id": "build-speak",
+        "status": "generated",
+        "meaning": "speak",
+        "isVoiced": true
+      },
+      {
+        "id": "build-speak-thai",
+        "status": "generated",
+        "meaning": "speak Thai",
+        "isVoiced": true
+      },
+      {
+        "id": "build-can-speak-thai",
+        "status": "generated",
+        "meaning": "can speak Thai",
+        "isVoiced": true
+      }
+    ],
     "prices": [],
     "dishes": [],
-    "buildUps": []
+    "buildUps": [
+      {
+        "id": "build-up-speak",
+        "steps": [
+          {
+            "word": "build-speak"
+          },
+          {
+            "word": "build-speak-thai"
+          },
+          {
+            "word": "build-can-speak-thai"
+          },
+          {
+            "phrase": "speak-a-little-thai"
+          }
+        ],
+        "meaning": "speak",
+        "tones": {
+          "male": ["falling", "mid", "falling", "high"],
+          "female": ["falling", "mid", "falling", "high"]
+        }
+      }
+    ]
   },
   {
     "id": "introducing-yourself",
@@ -727,7 +775,7 @@
         {
           "id": "more-ways-to-ask-again",
           "title": "When people talk fast",
-          "phrases": ["say-that-again", "sorry-what", "speak-a-little-thai", "thank-you-so-much"]
+          "phrases": ["sorry-what", "dont-know", "learning-thai", "thank-you-so-much"]
         },
         {
           "id": "just-how-you-like-it",
@@ -743,11 +791,11 @@
           "id": "friends-and-neighbours",
           "title": "Friends and neighbours",
           "phrases": [
+            "slept-well",
             "where-off-to",
             "out-for-walk",
             "take-care",
             "long-time-no-see",
-            "slept-well",
             "awesome"
           ]
         },
@@ -795,16 +843,6 @@
     },
     "phrases": [
       {
-        "id": "say-that-again",
-        "status": "generated",
-        "meaning": "Could you say that again?",
-        "tones": {
-          "male": "rising",
-          "female": "rising"
-        },
-        "replies": 2
-      },
-      {
         "id": "sorry-what",
         "status": "generated",
         "meaning": "Sorry, what was that?",
@@ -815,12 +853,22 @@
         "replies": 2
       },
       {
-        "id": "speak-a-little-thai",
+        "id": "dont-know",
         "status": "generated",
-        "meaning": "I can speak a little Thai.",
+        "meaning": "I don't know.",
         "tones": {
           "male": "falling",
           "female": "falling"
+        },
+        "replies": 2
+      },
+      {
+        "id": "learning-thai",
+        "status": "generated",
+        "meaning": "I'm learning Thai.",
+        "tones": {
+          "male": "mid",
+          "female": "mid"
         },
         "replies": 2
       },
@@ -916,6 +964,16 @@
         "replies": 2
       },
       {
+        "id": "slept-well",
+        "status": "generated",
+        "meaning": "Did you sleep well?",
+        "tones": {
+          "male": "low",
+          "female": "low"
+        },
+        "replies": 2
+      },
+      {
         "id": "where-off-to",
         "status": "generated",
         "meaning": "Where are you off to?",
@@ -952,16 +1010,6 @@
         "tones": {
           "male": "falling",
           "female": "falling"
-        },
-        "replies": 2
-      },
-      {
-        "id": "slept-well",
-        "status": "generated",
-        "meaning": "Did you sleep well?",
-        "tones": {
-          "male": "low",
-          "female": "low"
         },
         "replies": 2
       },
@@ -1043,24 +1091,6 @@
         "isVoiced": true
       },
       {
-        "id": "build-speak",
-        "status": "generated",
-        "meaning": "speak",
-        "isVoiced": true
-      },
-      {
-        "id": "build-speak-thai",
-        "status": "generated",
-        "meaning": "speak Thai",
-        "isVoiced": true
-      },
-      {
-        "id": "build-can-speak-thai",
-        "status": "generated",
-        "meaning": "can speak Thai",
-        "isVoiced": true
-      },
-      {
         "id": "build-put-in",
         "status": "generated",
         "meaning": "put in",
@@ -1112,28 +1142,6 @@
         "tones": {
           "male": ["falling", "high", "low"],
           "female": ["falling", "high", "low"]
-        }
-      },
-      {
-        "id": "build-up-speak",
-        "steps": [
-          {
-            "word": "build-speak"
-          },
-          {
-            "word": "build-speak-thai"
-          },
-          {
-            "word": "build-can-speak-thai"
-          },
-          {
-            "phrase": "speak-a-little-thai"
-          }
-        ],
-        "meaning": "speak",
-        "tones": {
-          "male": ["falling", "mid", "falling", "high"],
-          "female": ["falling", "mid", "falling", "high"]
         }
       },
       {
