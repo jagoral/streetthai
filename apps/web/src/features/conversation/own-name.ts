@@ -102,10 +102,8 @@ function withName(line: PhraseLine, own: Syllable): PhraseLine {
   if (word === undefined) return line;
   const { from, syllables } = word;
   const { clip } = line;
-  const [start, end] = [
-    clip?.timing?.ends[from - 1],
-    clip?.timing?.starts[from + syllables.length],
-  ];
+  const { starts = [], ends = [] } = clip?.timing ?? {};
+  const [before, example, end] = [ends[from - 1], starts[from], starts[from + syllables.length]];
   const { clip: _clip, ...silent } = line;
   return {
     ...silent,
@@ -113,14 +111,21 @@ function withName(line: PhraseLine, own: Syllable): PhraseLine {
     syllables: line.syllables.toSpliced(from, syllables.length, own),
     ...(line.wordMeanings && { wordMeanings: line.wordMeanings.with(nameAt, "your name") }),
     ...(clip !== undefined &&
-      start !== undefined &&
+      before !== undefined &&
+      example !== undefined &&
       end !== undefined && {
-        clip: { ...clip, url: withQuietPart(clip.url, { from: start, to: end }) },
+        clip: {
+          ...clip,
+          url: withQuietPart(clip.url, { from: Math.min(before, example - hiss), to: end }),
+        },
       }),
   };
 }
 
 const nameAt = 1;
+
+/** The "s" of the example sounds this long, in seconds, before the measured start of its word. */
+const hiss = 0.06;
 
 /** A tip without the sentence that is about the example. */
 function withoutSentence(tip: string, about: string | undefined): string {
