@@ -1,0 +1,2388 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <title>StreetThai</title>
+    <style>
+      :root {
+        --bg: #f9f7f8;
+        --ink: #112b4c;
+        --soft: #50607a;
+        --line: #dfe1e8;
+        --card: #fff;
+        --go: #112b4c;
+        --goink: #fff;
+        --m: #112b4c;
+        --l: #3b4fb0;
+        --f: #663808;
+        --h: #28753d;
+        --r: #99418f;
+        color-scheme: light;
+      }
+      :root[data-t="dark"] {
+        --bg: #0b0b0d;
+        --ink: #f3f3f6;
+        --soft: #a9abb5;
+        --line: #2c2d33;
+        --card: #1a1a1e;
+        --go: #f3f3f6;
+        --goink: #0b0b0d;
+        --m: #f3f3f6;
+        --l: #8fa6f8;
+        --f: #efb757;
+        --h: #96e39f;
+        --r: #e4a0e2;
+        color-scheme: dark;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        height: 100%;
+        margin: 0;
+      }
+      body {
+        background: var(--bg);
+        color: var(--ink);
+        font:
+          17px/1.45 "Schibsted Grotesk",
+          "Noto Sans",
+          system-ui,
+          -apple-system,
+          sans-serif;
+      }
+      button,
+      input {
+        font: inherit;
+        color: inherit;
+      }
+      button {
+        background: none;
+        border: 0;
+        padding: 0;
+        text-align: left;
+        cursor: pointer;
+      }
+      :focus-visible {
+        outline: 3px solid var(--l);
+        outline-offset: 2px;
+        border-radius: 12px;
+      }
+      h1,
+      h2,
+      h3,
+      p {
+        margin: 0;
+      }
+      h1 {
+        font-size: 28px;
+        line-height: 1.2;
+        font-weight: 500;
+      }
+      h2 {
+        font-size: 21px;
+        font-weight: 500;
+        line-height: 1.25;
+      }
+      h3 {
+        font-size: 15px;
+        font-weight: 600;
+        color: var(--soft);
+        margin: 22px 0 4px;
+      }
+      .s {
+        color: var(--soft);
+        font-size: 15px;
+      }
+      #app {
+        height: 100dvh;
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-rows: 1fr auto;
+        max-width: 560px;
+        margin: auto;
+      }
+      #left,
+      #right,
+      #top {
+        display: none;
+      }
+      #mid {
+        min-height: 0;
+        display: flex;
+        flex-direction: column;
+      }
+      .bar {
+        display: flex;
+        gap: 4px;
+        align-items: center;
+        padding: 6px 12px;
+        min-height: 56px;
+        border-bottom: 1px solid var(--line);
+      }
+      .bar .grow {
+        flex: 1;
+        min-width: 0;
+        padding: 4px 8px;
+        min-height: 44px;
+      }
+      .bar .grow span {
+        display: block;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .bar b {
+        font-weight: 600;
+        font-size: 15px;
+        display: block;
+        line-height: 1.3;
+      }
+      .ic {
+        width: 44px;
+        height: 44px;
+        display: grid;
+        place-items: center;
+        border-radius: 50%;
+        flex: none;
+      }
+      .ic svg {
+        width: 22px;
+        height: 22px;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 2;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+      .scroll {
+        flex: 1;
+        min-height: 0;
+        overflow: auto;
+        padding: 16px 24px;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+      .sheet {
+        gap: 0;
+        padding-bottom: 28px;
+      }
+      .act {
+        padding: 8px 24px 12px;
+        display: grid;
+        gap: 8px;
+      }
+      .two {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+      }
+      .three {
+        display: grid;
+        grid-template-columns: 1fr 1.3fr 1fr;
+        gap: 8px;
+      }
+      .go,
+      .b {
+        min-height: 52px;
+        border-radius: 28px;
+        text-align: center;
+        padding: 8px 14px;
+      }
+      .go {
+        background: var(--go);
+        color: var(--goink);
+        font-weight: 600;
+      }
+      .b {
+        background: var(--card);
+        border: 1px solid var(--line);
+      }
+      .t {
+        min-height: 44px;
+        text-decoration: underline;
+        text-underline-offset: 4px;
+        color: var(--ink);
+        text-align: center;
+        font-size: 16px;
+      }
+      details summary {
+        padding: 8px 0;
+        min-height: 52px;
+        cursor: pointer;
+        border-bottom: 1px solid var(--line);
+        list-style-position: outside;
+        margin-left: 18px;
+      }
+      details summary small {
+        display: block;
+        color: var(--soft);
+        font-size: 14px;
+        line-height: 1.35;
+      }
+      #need {
+        padding: 8px 16px calc(10px + env(safe-area-inset-bottom));
+        border-top: 1px solid var(--line);
+      }
+      .ask {
+        width: 100%;
+        min-height: 50px;
+        border-radius: 26px;
+        background: var(--card);
+        border: 1.5px solid var(--soft);
+        padding: 0 18px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .ask svg {
+        width: 20px;
+        height: 20px;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 2;
+        flex: none;
+      }
+      input.ask {
+        display: block;
+      }
+      .scroll > * {
+        flex-shrink: 0;
+      }
+      a.row {
+        color: inherit;
+        text-decoration: none;
+      }
+      .more {
+        margin-top: 14px;
+      }
+      .route {
+        display: block;
+        flex: none;
+        width: 100%;
+        max-width: 346px;
+        height: 26px;
+      }
+      .th {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px 12px;
+        margin: 4px 0;
+      }
+      .w {
+        display: flex;
+        flex-direction: column;
+      }
+      .w .y {
+        display: flex;
+      }
+      .sy {
+        display: flex;
+        flex-direction: column;
+        font-size: 33px;
+        line-height: 1.25;
+        font-weight: 600;
+        min-width: 34px;
+      }
+      .sy svg {
+        height: 32px;
+        width: 100%;
+        min-width: 34px;
+        overflow: visible;
+      }
+      .sy path {
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 7;
+        stroke-linecap: round;
+        vector-effect: non-scaling-stroke;
+      }
+      .sy i {
+        position: absolute;
+      }
+      .w small {
+        font-size: 14px;
+        color: var(--soft);
+        text-align: center;
+        margin-top: 4px;
+      }
+      .sm .sy {
+        font-size: 20px;
+        min-width: 20px;
+      }
+      .sm .sy svg,
+      .sm .w small {
+        display: none;
+      }
+      .sm {
+        gap: 0 7px;
+        margin: 0;
+      }
+      .m {
+        color: var(--m);
+      }
+      .l {
+        color: var(--l);
+      }
+      .f {
+        color: var(--f);
+      }
+      .h {
+        color: var(--h);
+      }
+      .r {
+        color: var(--r);
+      }
+      .sy.on {
+        background: color-mix(in srgb, currentColor 14%, transparent);
+        border-radius: 8px;
+      }
+      .hide {
+        border: 1.5px dashed var(--line);
+        border-radius: 20px;
+        padding: 14px 18px;
+        color: var(--soft);
+      }
+      .row {
+        display: flex;
+        width: 100%;
+        min-height: 52px;
+        align-items: center;
+        gap: 12px;
+        padding: 7px 0;
+        border-bottom: 1px solid var(--line);
+      }
+      .row > span:first-child {
+        flex: 1;
+        min-width: 0;
+      }
+      .row small {
+        display: block;
+        color: var(--soft);
+        font-size: 14px;
+      }
+      .row svg {
+        width: 18px;
+        height: 18px;
+        fill: currentColor;
+        flex: none;
+      }
+      .lock {
+        font-size: 13px;
+        color: var(--soft);
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        padding: 2px 8px;
+        white-space: nowrap;
+      }
+      .tiles {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+        margin-top: 12px;
+      }
+      .tile {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 18px;
+        padding: 10px 14px;
+        min-height: 56px;
+        line-height: 1.25;
+      }
+      .note {
+        background: var(--card);
+        border-radius: 16px;
+        padding: 12px 14px;
+        font-size: 15px;
+        margin: 10px 0;
+      }
+      .big {
+        font-size: 44px;
+        line-height: 1.5;
+        padding: 30px 0;
+        font-weight: 500;
+      }
+      .you {
+        text-align: right;
+      }
+      .chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin: 10px 0;
+      }
+      .chips button {
+        border: 1px solid var(--line);
+        background: var(--card);
+        border-radius: 22px;
+        min-height: 44px;
+        padding: 0 14px;
+      }
+      .chips .on {
+        border-color: var(--ink);
+        border-width: 2px;
+        font-weight: 600;
+      }
+      @media (max-height: 700px) {
+        h1 {
+          font-size: 24px;
+        }
+        .scroll {
+          padding: 10px 20px;
+          gap: 7px;
+        }
+        .sy {
+          font-size: 28px;
+        }
+        .sy svg {
+          height: 24px;
+        }
+        .go,
+        .b {
+          min-height: 48px;
+        }
+        .act {
+          padding: 4px 20px 8px;
+        }
+        .sheet {
+          padding-bottom: 20px;
+        }
+      }
+      @media (min-width: 1000px) {
+        #app {
+          max-width: none;
+          grid-template-columns: 320px minmax(0, 1fr) 380px;
+          grid-template-rows: auto minmax(0, 1fr);
+        }
+        #top {
+          display: flex;
+          grid-column: 1/-1;
+          gap: 14px;
+          align-items: center;
+          padding: 8px 24px;
+          border-bottom: 1px solid var(--line);
+          font-size: 14px;
+          color: var(--soft);
+        }
+        #left,
+        #right {
+          display: block;
+          overflow: auto;
+          padding: 20px 24px;
+        }
+        #left {
+          border-right: 1px solid var(--line);
+        }
+        #right {
+          border-left: 1px solid var(--line);
+        }
+        #mid {
+          max-width: 620px;
+          width: 100%;
+          margin: auto;
+          height: 100%;
+          padding: 20px 0;
+        }
+        #need {
+          display: none;
+        }
+        .bar .grow {
+          visibility: hidden;
+        }
+        .bar .grow.keep {
+          visibility: visible;
+        }
+        .bar {
+          border: 0;
+        }
+        .sy {
+          font-size: 44px;
+        }
+        .sy svg {
+          height: 42px;
+        }
+        h1 {
+          font-size: 36px;
+        }
+      }
+      @media (prefers-reduced-motion: no-preference) {
+        .card {
+          animation: a 0.22s ease-out;
+        }
+        @keyframes a {
+          from {
+            opacity: 0;
+            transform: translateY(8px);
+          }
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="app">
+      <div id="top"></div>
+      <aside id="left" aria-label="Earlier"></aside>
+      <main id="mid"></main>
+      <aside id="right" aria-label="Find a phrase"></aside>
+      <div id="need">
+        <button class="ask" data-a="open" data-v="need">
+          <svg viewBox="0 0 24 24">
+            <circle cx="11" cy="11" r="7" />
+            <path d="m16 16 5 5" /></svg
+          >What do you need to say?
+        </button>
+      </div>
+    </div>
+    <script src="content.js"></script>
+    <script>
+      const D = window.CONTENT,
+        $ = (s) => document.querySelector(s),
+        AU = "https://audio.streetthai.app/preview/",
+        PH = D.ph,
+        esc = (s) =>
+          String(s).replace(
+            /[&<>"]/g,
+            (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c],
+          );
+      const WIDE = matchMedia("(min-width:1000px)");
+      // The 13 small sets. A line that is not recorded in content.js is left out, and comes by itself with a newer file.
+      const PO = [
+        [
+          "first",
+          "Your first talk with Bee",
+          ["hello", "my-name-sam", "whats-your-name", "COUNTRY", "JOB", "nice-to-meet-you"],
+          [
+            ["hello", "You see Bee at the door."],
+            ["my-name-sam", "Bee asks for your name."],
+            ["whats-your-name", "You want to know Bee’s name."],
+            ["COUNTRY", "Bee asks where you are from."],
+            ["JOB", "Bee asks what you do."],
+            ["nice-to-meet-you", "You two have just met."],
+          ],
+        ],
+        [
+          "stuck",
+          "When it gets difficult",
+          ["sorry", "im-lost", "dont-understand", "speak-slowly", "say-that-again"],
+          [
+            ["sorry", "You want to stop somebody and ask."],
+            ["im-lost", "You do not know this street."],
+            ["dont-understand", "They say something long."],
+            ["speak-slowly", "They talk too fast."],
+            ["say-that-again", "You want to hear it once more."],
+          ],
+        ],
+        [
+          "buy",
+          "Buy something",
+          [
+            "bottle-of-water",
+            "how-much",
+            "have-this-one",
+            "no-thank-you",
+            "yes-please",
+            "thank-you",
+          ],
+          [
+            ["bottle-of-water", "It is hot, and you are thirsty."],
+            ["how-much", "You point at a snack."],
+            ["have-this-one", "You have chosen."],
+            ["no-thank-you", "They offer you a bag."],
+            ["yes-please", "They offer you a straw."],
+            ["thank-you", "They give you your change."],
+          ],
+        ],
+        [
+          "food",
+          "Food, just how you like it",
+          ["not-spicy", "no-chili", "less-sweet", "delicious", "check-bill"],
+          [
+            ["not-spicy", "You order your food."],
+            ["no-chili", "The cook reaches for the chili."],
+            ["less-sweet", "You order an iced tea."],
+            ["delicious", "You have eaten. They ask how it was."],
+            ["check-bill", "You want to pay and go."],
+          ],
+        ],
+        [
+          "pay",
+          "Take it home, and pay",
+          ["takeaway", "pay-by-scan", "pay-cash", "thank-you-so-much"],
+          [
+            ["takeaway", "You want to eat at home."],
+            ["pay-by-scan", "You see a QR code."],
+            ["pay-cash", "The code does not work."],
+            ["thank-you-so-much", "They give you some fruit for free."],
+          ],
+        ],
+        [
+          "small",
+          "Small talk",
+          ["hows-it-going", "im-good", "and-you", "out-for-walk", "where-off-to"],
+          [
+            ["hows-it-going", "You ask how they are."],
+            ["im-good", "They ask how you are."],
+            ["and-you", "You want to ask it back."],
+            ["out-for-walk", "They ask where you are going."],
+            ["where-off-to", "You ask where they are going."],
+          ],
+        ],
+        [
+          "out",
+          "Hungry, and out with Bee",
+          [
+            "eaten-yet",
+            "not-yet-hungry",
+            "table-for-two",
+            "where-toilet",
+            "really-really-delicious",
+          ],
+          [
+            ["eaten-yet", "You see your neighbour at noon."],
+            ["not-yet-hungry", "They ask you the same."],
+            ["table-for-two", "You come into a restaurant together."],
+            ["where-toilet", "You need it before the food comes."],
+            ["really-really-delicious", "You like the food very much."],
+          ],
+        ],
+        [
+          "wrong",
+          "When something goes wrong",
+          ["help-me", "to-hospital", "call-an-ambulance", "call-the-police"],
+          [
+            ["help-me", "You are in real danger."],
+            ["to-hospital", "You are ill and need a ride."],
+            ["call-an-ambulance", "Somebody is badly hurt."],
+            ["call-the-police", "Somebody took your bag."],
+          ],
+        ],
+        [
+          "taxi",
+          "In a taxi",
+          [
+            "sorry-what",
+            "speak-a-little-thai",
+            "learning-thai",
+            "yes-i-like-it",
+            "so-hot-today",
+            "stop-here",
+          ],
+          [
+            ["sorry-what", "The driver says something, and you do not hear it."],
+            ["speak-a-little-thai", "The driver asks if you speak Thai."],
+            ["learning-thai", "The driver wonders why you speak Thai."],
+            ["yes-i-like-it", "The driver asks if you like Thailand."],
+            ["so-hot-today", "You both feel the heat."],
+            ["stop-here", "You see your street."],
+          ],
+        ],
+        [
+          "yes",
+          "Answer, and say goodbye",
+          ["thats-right", "it-isnt", "dont-know", "ok-can-do", "no-worries", "im-off-see-you"],
+          [
+            ["thats-right", "They got it right."],
+            ["it-isnt", "They got it wrong."],
+            ["dont-know", "They ask you something that you cannot answer."],
+            ["ok-can-do", "They ask you for something small."],
+            ["no-worries", "They say sorry."],
+            ["im-off-see-you", "You leave."],
+          ],
+        ],
+        [
+          "new",
+          "Meeting somebody new",
+          ["where-from", "on-holiday", "three-days", "live-here"],
+          [
+            ["where-from", "You want to know where they come from."],
+            ["on-holiday", "They ask why you are here, and you are on holiday."],
+            ["three-days", "They ask how many days you have been here."],
+            ["live-here", "Or you are not on holiday: this is your home."],
+          ],
+        ],
+        [
+          "friends",
+          "A friend visits you",
+          ["long-time-no-see", "eaten-already", "awesome", "slept-well", "take-care"],
+          [
+            ["long-time-no-see", "You meet your friend after months."],
+            ["eaten-already", "Your friend asks if you have eaten."],
+            ["awesome", "Your friend tells you good news."],
+            ["slept-well", "It is the next morning."],
+            ["take-care", "Your friend leaves for a trip."],
+          ],
+        ],
+        [
+          "work",
+          "What you do",
+          [
+            "what-do-you-do",
+            "work-online",
+            "im-a-teacher",
+            "work-at-a-company",
+            "studying",
+            "retired",
+          ],
+          [
+            ["what-do-you-do", "You want to know their work."],
+            ["work-online", "You work on your laptop."],
+            ["im-a-teacher", "You teach."],
+            ["work-at-a-company", "You work in an office."],
+            ["studying", "You are a student."],
+            ["retired", "You do not work any more."],
+          ],
+        ],
+      ];
+      const CTX = {};
+      PO.forEach((p) => p[3].forEach((l) => (CTX[l[0]] ??= l[1])));
+      const po = (id) => PO.find((p) => p[0] == id),
+        JOBS = [
+          "work-online",
+          "work-at-a-company",
+          "studying",
+          "retired",
+          "on-holiday",
+          "im-a-nurse",
+          "im-a-doctor",
+          "im-an-engineer",
+          "im-a-teacher",
+          "im-a-programmer",
+          "im-a-chef",
+          "my-own-business",
+        ].filter((i) => PH[i]);
+      const LAND = [
+          "australia",
+          "canada",
+          "france",
+          "germany",
+          "india",
+          "japan",
+          "poland",
+          "uk",
+          "the-us",
+        ]
+          .map((k) => "from-" + k)
+          .filter((i) => PH[i]),
+        land = (i) => PH[i].m.replace(/^I'm from (the )?/, (_, t) => (t ? "The " : ""));
+      // The line of the learner's own country. Without a recorded line it stops before the gap, as in the app.
+      function ownLand() {
+        const c = S.country;
+        if (c != "another") return PH[c || "from-uk"];
+        const x = PH["from-uk"],
+          w = S.land || "…",
+          f = (l) => ({
+            t: l.t.replace("อังกฤษ", " " + w + " "),
+            s: [l.s[0], l.s[1], [w, "m", 0, 1], l.s.at(-1)],
+            w: ["come", "from", "your country"],
+            p: 1,
+            u: l.u,
+            i: l.i ? [l.i[0].slice(0, 2), l.i[1].slice(0, 2)] : 0,
+            stop: l.i ? l.i[0][2] : 0,
+          });
+        return {
+          m: "I’m from " + w,
+          tip: "Say your own country in the gap.",
+          r: x.r,
+          l: { m: f(x.l.m), f: f(x.l.f) },
+        };
+      }
+      Object.defineProperty(PH, "COUNTRY", { get: ownLand });
+      Object.defineProperty(PH, "JOB", {
+        get: () => PH[S.job && S.job != "none" ? S.job : "work-online"],
+      });
+      const lines = (p) =>
+        p[2].filter(
+          (i) => PH[i] && i != S.job && !(i == "JOB" && S.job == "none") && !(i == "from-uk"),
+        );
+      const byReply = (t) =>
+        Object.values(PH)
+          .flatMap((p) => p.r)
+          .find((r) => r.m.startsWith(t));
+      const HEAR = {
+        COUNTRY: () => PH["my-name-sam"].r[1],
+        JOB: () => PH["what-do-you-do"],
+        "my-name-sam": () => PH.hello.r[1],
+        "three-days": () => byReply("How many days have you"),
+        "im-good": () => PH["hows-it-going"],
+        "yes-i-like-it": () => PH["do-you-like-thailand"],
+        "eaten-already": () => PH["eaten-yet"],
+      };
+      const SYN = {
+        "where-toilet": "toilet wc bathroom loo washroom",
+        "help-me": "emergency danger help",
+        "call-an-ambulance": "emergency doctor accident",
+        "call-the-police": "emergency thief stolen",
+        "to-hospital": "doctor emergency ill sick",
+        "speak-slowly": "slow slowly slower fast",
+        "dont-understand": "understand confused",
+        "how-much": "price cost money",
+        "check-bill": "pay bill check",
+        "not-spicy": "spicy hot chili mild",
+        "no-chili": "spicy hot",
+        "stop-here": "taxi stop driver",
+        "pay-by-scan": "card qr pay",
+        "pay-cash": "money pay",
+        takeaway: "take away takeaway to go",
+        "bottle-of-water": "water drink thirsty",
+        "im-lost": "lost map way",
+        sorry: "excuse me",
+        "thank-you": "thanks",
+        "im-off-see-you": "goodbye bye",
+        "table-for-two": "table people",
+        "say-that-again": "repeat again",
+        "im-good": "fine",
+        "on-holiday": "tourist vacation",
+        "learning-thai": "learn",
+      };
+      let S,
+        stack = [],
+        ui = {};
+      const KEY = "streetthai-week";
+      const fresh = () => ({
+        v: 1,
+        voice: "",
+        their: "f",
+        theme: "",
+        country: "",
+        land: "",
+        job: "",
+        name: "",
+        start: 0,
+        at: 0,
+        day: 1,
+        gap: 0,
+        visits: 0,
+        log: {},
+        days: [],
+        kept: [],
+        plan: "first",
+        ses: null,
+      });
+      const save = () => {
+        try {
+          localStorage.setItem(KEY, JSON.stringify(S));
+        } catch (e) {}
+      };
+      function load() {
+        try {
+          S = JSON.parse(localStorage.getItem(KEY));
+        } catch (e) {}
+        if (!S || S.v != 1) S = fresh();
+      }
+      const dateNo = () => {
+        const d = new Date();
+        return Math.round(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 864e5);
+      };
+      // A new day begins when the date changes. A day without a visit loses nothing: only the gap is counted.
+      function newDay() {
+        const n = dateNo();
+        if (S.visits && n <= S.at && S.ses) return false;
+        S.gap = S.visits ? n - S.at : 0;
+        if (!S.visits) S.start = n;
+        S.at = n;
+        S.day = n - S.start + 1;
+        S.visits++;
+        stack = [];
+        ui = {};
+        begin();
+        return true;
+      }
+      const known = (i) => !!(S.log[i] && S.log[i].l),
+        left = (p) => lines(p).filter((i) => !known(i));
+      const ORDER = () => [...new Set(PO.flatMap(lines))];
+      const nextPlan = () => (PO.find((p) => left(p).length) || [""])[0];
+      const lookups = () =>
+        Object.keys(S.log)
+          .filter((i) => PH[i] && S.log[i].need && S.log[i].need < S.day)
+          .sort((a, b) => S.log[a].need - S.log[b].need)
+          .slice(0, 2);
+      // The rule: 6 old lines on the second visit and after a long gap, else at most 8. What was looked up first,
+      // then what was missed or never said on a later day, then the ones that rested longest.
+      // A line said on two later days rests for four days. After five days or more: the first talk, nothing new.
+      function pickOld() {
+        const w = S.gap >= 5,
+          o = ORDER(),
+          max = w || S.visits < 3 ? 6 : 8,
+          days = (i) => S.log[i].said.filter((x) => x > S.log[i].d).length,
+          first = new Set(lines(po("first")));
+        let c = Object.keys(S.log).filter(
+          (i) =>
+            PH[i] &&
+            known(i) &&
+            S.log[i].d < S.day &&
+            (w || days(i) < 2 || S.day - S.log[i].last >= 4),
+        );
+        const sc = (i) =>
+          (w && first.has(i) ? -50 : 0) +
+          (S.log[i].miss ? -10 : 0) +
+          days(i) * 4 +
+          S.log[i].last * 0.5 +
+          S.log[i].d * 0.1 +
+          (o.indexOf(i) + 1 || 99) / 1e4;
+        c.sort((a, b) => sc(a) - sc(b));
+        if (!w) {
+          const n = lookups(),
+            m = max - n.length;
+          c = c.filter((i) => !n.includes(i));
+          const y = c.filter((i) => !days(i)),
+            z = c.filter((i) => days(i)).sort((a, b) => S.log[a].last - S.log[b].last),
+            k = y.slice(0, Math.max(Math.min(4, m), m - z.length));
+          c = n.concat(k, z.slice(0, m - k.length));
+        }
+        return c.slice(0, max).sort((a, b) => o.indexOf(a) - o.indexOf(b));
+      }
+      function begin() {
+        if (!S.plan || !left(po(S.plan)).length) S.plan = nextPlan();
+        const old = pickOld(),
+          q = [],
+          x = (S.ses = {
+            q,
+            i: 0,
+            max: 0,
+            old,
+            miss: [],
+            said: [],
+            done: [],
+            nw: [],
+            comp: [],
+            only: 0,
+          });
+        if (!S.voice) q.push({ k: "word" });
+        const ups = S.gap >= 5 ? [] : lookups();
+        old.forEach((id) => {
+          q.push({ k: "ask", id, o: 1 });
+          if (ups.includes(id))
+            PH[id].r.slice(0, 2).forEach((_, n) => q.push({ k: "hear", id, n }));
+        });
+        // What goes with a looked-up line: the nearest lines of its own small set, two at most.
+        for (const u of ups) {
+          const p = PO.find((p) => lines(p).includes(u));
+          if (!p) continue;
+          const a = lines(p),
+            n = a.indexOf(u);
+          x.comp.push(
+            ...a
+              .filter((i) => i != u && !known(i))
+              .sort((a1, b1) => Math.abs(a.indexOf(a1) - n) - Math.abs(a.indexOf(b1) - n)),
+          );
+        }
+        x.comp = [...new Set(x.comp)].filter((i) => !ups.includes(i)).slice(0, 2);
+        if (S.gap >= 5 || !S.plan) {
+          x.only = 1;
+          q.push({ k: "end" });
+        } else if (!old.length) addNew();
+        else q.push({ k: "pause" });
+        save();
+      }
+      // Today's new lines. Lines that go with a look-up take places; the number stays the same.
+      function newLines() {
+        const x = S.ses,
+          ups = x.old,
+          p = po(S.plan);
+        if (!p) return [];
+        let a = left(p).filter((i) => !ups.includes(i));
+        if (!a.length) a = left(p);
+        const n = a.length < 3 ? 5 : a.length;
+        if (a.length < 3)
+          for (const q of PO) {
+            if (q != p) a.push(...left(q).filter((i) => !ups.includes(i)));
+            if (a.length >= n) break;
+          }
+        return [...new Set([...x.comp, ...a])].slice(0, Math.min(n, a.length));
+      }
+      function addNew() {
+        const x = S.ses;
+        x.nw = newLines();
+        x.q = x.q.filter((c) => c.k != "end");
+        x.nw.forEach((id, n) => x.q.push({ k: "new", id, n }));
+        if (x.nw.length) x.q.push({ k: "turn" });
+        x.nw.forEach((id) => x.q.push({ k: "ask", id }));
+        x.set = S.plan;
+        x.q.push({ k: "end" });
+      }
+      const today = () => {
+        let t = S.days.find((x) => x.d == S.day);
+        if (!t) S.days.push((t = { d: S.day, items: [], nw: [] }));
+        return t;
+      };
+      const note = (i) => {
+        const t = today();
+        t.items = t.items.filter((x) => x != i);
+        t.items.push(i);
+        save();
+      };
+      // Sound
+      const audio = new Audio();
+      let raf = 0;
+      function play(l, el, slow, part) {
+        if (!l || !l.u) return;
+        if (part) l = { ...l, stop: part[1] };
+        cancelAnimationFrame(raf);
+        document.querySelectorAll(".sy.on").forEach((x) => x.classList.remove("on"));
+        document.querySelectorAll(".ball").forEach((x) => x.remove());
+        audio.src = AU + l.u;
+        audio.ontimeupdate = l.stop
+          ? () => {
+              if (audio.currentTime >= l.stop) {
+                audio.pause();
+                audio.ontimeupdate = null;
+              }
+            }
+          : null;
+        audio.playbackRate = slow ? 0.7 : 1;
+        audio.preservesPitch = true;
+        if (part) audio.currentTime = part[0];
+        audio.play().catch((e) => {
+          if (e.name == "AbortError") return;
+          const n = $("#snd");
+          if (n) n.textContent = "The sound did not start. Tap Play again.";
+        });
+        const sy = el ? [...el.querySelectorAll(".sy")] : [];
+        if (!l.i || !sy.length) return;
+        const tick = () => {
+          const t = audio.currentTime;
+          sy.forEach((s, n) => {
+            if (!s.querySelector("svg")) return;
+            const on = t >= l.i[0][n] && t < l.i[1][n];
+            s.classList.toggle("on", on);
+            const p = s.querySelector("path"),
+              v = s.querySelector("svg");
+            let b = v.querySelector(".ball");
+            if (on && p) {
+              if (!b) {
+                b = document.createElementNS("http://www.w3.org/2000/svg", "ellipse");
+                b.setAttribute("class", "ball");
+                b.setAttribute("fill", "currentColor");
+                const r = v.getBoundingClientRect();
+                b.setAttribute("rx", (9 * 60) / r.width);
+                b.setAttribute("ry", (9 * 34) / r.height);
+                v.append(b);
+              }
+              const q = p.getPointAtLength(
+                (p.getTotalLength() * (t - l.i[0][n])) / (l.i[1][n] - l.i[0][n]),
+              );
+              b.setAttribute("cx", q.x);
+              b.setAttribute("cy", q.y);
+            } else if (b) b.remove();
+          });
+          if ((!audio.ended && !audio.paused) || t == 0) raf = requestAnimationFrame(tick);
+          else sy.forEach((s) => s.classList.remove("on"));
+        };
+        raf = requestAnimationFrame(tick);
+      }
+      const their = (l) => l[S.their];
+      const LN = {
+          m: "M4 17H56",
+          l: "M4 20Q30 28 56 30",
+          f: "M4 10Q26-6 56 31",
+          h: "M4 24Q36 23 56 6",
+          r: "M4 18Q24 40 56 5",
+        },
+        TN = { m: "mid", l: "low", f: "falling", h: "high", r: "rising" };
+      const mine = (id) => PH[id].l[S.voice || "m"],
+        isName = (id) => id == "my-name-sam";
+      function thai(l, o = {}) {
+        const ws = [];
+        let c = [];
+        l.s.forEach((s) => {
+          c.push(s);
+          if (!s[2]) {
+            ws.push(c);
+            c = [];
+          }
+        });
+        if (c.length) ws.push(c);
+        return (
+          `<div class="th ${o.sm ? "sm" : ""}" ${o.sm ? "" : "data-line"}>` +
+          ws
+            .map((w, n) => {
+              const last = l.p && n == ws.length - 1,
+                nm = (o.name && n == 1) || w[0][3];
+              return `<div class="w"><div class="y">${w.map((s, k) => (nm ? `<div class="sy m">${esc(o.name ? S.name || "…" : s[0])}</div>` : `<div class="sy ${s[1]}"><span>${s[0]}${k < w.length - 1 ? "-" : ""}</span><svg viewBox="0 0 60 34" preserveAspectRatio="none" role="img" aria-label="${TN[s[1]]} tone"><path d="${LN[s[1]]}"/></svg></div>`)).join("")}</div>${o.sm ? "" : `<small>${nm && o.name ? "your name" : last ? "polite word" : l.w[n] || ""}</small>`}</div>`;
+            })
+            .join("") +
+          "</div>"
+        );
+      }
+      const en = (id) => (isName(id) ? "My name’s " + esc(S.name || "…") : esc(PH[id].m));
+      const TRI = '<svg viewBox="0 0 20 20"><path d="M5 3v14l12-7z"/></svg>',
+        ICO = (p) => `<svg viewBox="0 0 24 24" aria-hidden="true">${p}</svg>`,
+        LEFT = ICO('<path d="m15 5-7 7 7 7"/>'),
+        GEAR = ICO('<circle cx="12" cy="8" r="4"/><path d="M4 21c1-5 4-7 8-7s7 2 8 7"/>');
+      const row = (t, sub, a, v, x = "") =>
+        `<button class="row" data-a="${a}" data-v="${v}"><span>${t}${sub ? `<small>${sub}</small>` : ""}</span>${x}</button>`;
+      const erow = (id) => row(en(id), "", "open", "ph:" + id, TRI);
+      const prow = (id) =>
+        row(
+          en(id),
+          "",
+          "open",
+          "ph:" + id,
+          thai(mine(id), { sm: 1, name: isName(id) }).replace(
+            /^<div/,
+            '<div style="max-width:46%;justify-content:flex-end"',
+          ),
+        );
+      const rrow = (id, n, lab) => {
+        const r = PH[id].r[n];
+        return `<button class="row" data-a="reply" data-v="${id}:${n}"><span><small>${lab}</small>${r.m}</span>${TRI}</button>`;
+      };
+      const reps = (id) => PH[id].r.map((r, n) => rrow(id, n, n ? "or" : "They may say")).join("");
+      const act = (...b) => `<div class="act">${b.join("")}</div>`,
+        go = (t, a, v = "") => `<button class="go" data-a="${a}" data-v="${v}">${t}</button>`,
+        b = (t, a, v = "") => `<button class="b" data-a="${a}" data-v="${v}">${t}</button>`,
+        tx = (t, a, v = "") => `<button class="t" data-a="${a}" data-v="${v}">${t}</button>`;
+      const ago = (d) => {
+        const n = S.day - d;
+        return n == 0
+          ? "Today"
+          : n == 1
+            ? "Yesterday"
+            : n < 7
+              ? n + " days ago"
+              : n == 7
+                ? "A week ago"
+                : n + " days ago";
+      };
+      const itemName = (i) => itemName0(i) || "";
+      function itemName0(i) {
+        const [k, v] = i.split(":");
+        return k == "ex"
+          ? { prices: "Listen to prices", answers: "Listen to answers", build: "Build a sentence" }[
+              v
+            ]
+          : k == "dish"
+            ? D.dishes.find((x) => x.id == v).n
+            : k == "ph"
+              ? en(v)
+              : "";
+      }
+      function lastSeen() {
+        const x = S.ses;
+        for (let i = x.i - 1; i >= 0; i--) if (x.q[i].id && x.q[i].k != "hear") return x.q[i].id;
+      }
+      const dayTitle = (d) =>
+        d.title || (d.nw.length ? en(d.nw[0]) : d.items.length ? itemName(d.items[0]) : "");
+      function strip() {
+        const p = lastSeen(),
+          x = [...S.days].reverse().find((q) => q.d < S.day);
+        return p
+          ? ["Before this", en(p)]
+          : x
+            ? [ago(x.d), dayTitle(x)]
+            : ["Nothing yet", "this is day 1"];
+      }
+      function route() {
+        const x = S.ses,
+          pts = x.q
+            .map((c, i) => ({ c, i }))
+            .filter((p) => (p.c.k == "ask" && p.c.o) || p.c.k == "new"),
+          fut = x.nw.length || x.only ? 0 : newLines().length,
+          n = pts.length + fut,
+          o = pts.filter((p) => p.c.o).length;
+        if (!n) return "";
+        const X = (i) => 10 + i * Math.min(30, 300 / n) + (i >= o && o ? 16 : 0);
+        let h = "";
+        for (let i = 0; i < n; i++) {
+          const p = pts[i],
+            old = i < o,
+            d = p && (p.c.o ? x.done.includes(p.c.id) : p.i < x.max);
+          h += `<circle cx="${X(i)}" cy="13" r="5" fill="${d ? "var(--ink)" : "var(--bg)"}" stroke="${old ? "var(--ink)" : "var(--h)"}" stroke-width="2"/>`;
+        }
+        const c = x.q[x.i],
+          cur = pts.findIndex((p) => p.c == c || (c.k == "hear" && p.c.id == c.id));
+        if (cur >= 0 || c.k == "pause")
+          h += `<circle cx="${c.k == "pause" ? X(o) - 23 : X(cur)}" cy="13" r="10" fill="var(--ink)"/>`;
+        return `<svg class="route" viewBox="0 0 346 26" preserveAspectRatio="xMinYMid meet" aria-hidden="true">${h}</svg>`;
+      }
+      const num = (n, w) => n + " " + w + (n == 1 ? "" : "s");
+      function head() {
+        const x = S.ses,
+          c = x.q[x.i],
+          o = x.old.length;
+        if (c.o && c == x.q.find((q) => q.o) && !ui.show && x.i == x.max && !x.done.length) {
+          const n = newLines().length;
+          return (
+            `<h2>${S.gap >= 5 ? "Good to see you again. It has been " + S.gap + " days." : S.visits == 2 ? "Day 2. You meet Bee again." : "Day " + S.visits + ". The talk goes on."}</h2><p class="s">${x.only ? `Today we only say ${num(o, "line")} you know. Nothing new.` : `First you say ${num(o, "line")} you know. Then ${n} new ${n == 1 ? "one" : "ones"}: “${po(S.plan)[1]}”.`}</p>` +
+            route()
+          );
+        }
+        const t = c.o
+          ? `You know this · ${x.old.indexOf(c.id) + 1} of ${o}`
+          : c.k == "hear"
+            ? "You looked this up"
+            : c.k == "new"
+              ? `New · ${c.n + 1} of ${x.nw.length}`
+              : c.k == "ask"
+                ? c.again
+                  ? "Once more"
+                  : `Now from memory · ${x.nw.indexOf(c.id) + 1} of ${x.nw.length}`
+                : "";
+        return (t ? `<p class="s">${t}</p>` : "") + route();
+      }
+      const heard = (id) => HEAR[id] && HEAR[id]();
+      const HIDDEN = "The words are hidden.",
+        SHOWN = "These are the words.";
+      const wide = (h) => h.replace(/class="(go|b)"/, 'class="$1" style="width:100%"');
+      function dayView() {
+        const x = S.ses,
+          c = x.q[x.i],
+          id = c.id,
+          back = x.i < x.max;
+        let m = "",
+          a = "";
+        if (c.k == "word") {
+          m = `<h1>Day 1. You meet your neighbour, Bee.</h1><p>You learn six short lines. Then you say the same talk from memory.</p><h2 style="margin-top:14px">Choose your polite word</h2><p class="s">It ends a polite sentence. Men usually say kráp and women kâ. You can choose either.</p><div class="two" style="margin-top:8px">${b("kráp", "voice1", "m")}${b("kâ", "voice1", "f")}</div>`;
+        }
+        const said = () =>
+            `<h2>${en(id)}</h2><p class="s">${SHOWN}</p>` +
+            thai(mine(id), { name: isName(id) }) +
+            `<p id="snd" class="s" role="status"></p>`,
+          sp = `<div class="two">${b("Slower", "slow", id)}${b("Play again", "play", id)}</div>`;
+        if (c.k == "ask" && back) {
+          m = head() + said();
+          a = act(sp, go("Go on", "next"));
+        } else if (c.k == "ask") {
+          const h = heard(id);
+          if (!ui.show) {
+            m =
+              head() +
+              (h
+                ? `<button class="row" data-a="hear" data-v="${id}"><span><small>${/^(COUNTRY|JOB|my-name-sam)$/.test(id) ? "Bee says" : "You hear"}</small>${h.m}</span>${TRI}</button>`
+                : `<p style="margin-top:10px">${CTX[id] || "You want to say this."}</p>`) +
+              `<p class="s" style="margin-top:8px">Say it aloud in Thai:</p><h1>${en(id)}</h1><div class="hide">${HIDDEN} ${
+                ui.hint
+                  ? `Here are the first sound and the tune.<div class="th" style="gap:4px">${mine(
+                      id,
+                    )
+                      .s.map(
+                        (y, k) =>
+                          `<div class="sy ${y[1]}" style="min-width:30px"><span>${k ? "&nbsp;" : y[0]}</span>${y[3] ? "" : `<svg viewBox="0 0 60 34" preserveAspectRatio="none"><path d="${LN[y[1]]}"/></svg>`}</div>`,
+                      )
+                      .join("")}</div>`
+                  : "Try first."
+              }</div>`;
+            const sk = c.o && !x.only ? tx("Go on to the new ones", "skip") : "",
+              hi = ui.hint ? "" : tx("Give me a hint", "hint");
+            a = act(
+              go("Show the words", "show"),
+              sk && hi ? `<div class="two">${hi}${sk}</div>` : hi + sk,
+            );
+          } else {
+            m =
+              head() +
+              said() +
+              (PH[id].r[0]
+                ? rrow(id, PH[id].r.length > 1 && id == "hello" ? 1 : 0, "They may say")
+                : "");
+            a = act(
+              sp,
+              `<p class="s" style="text-align:center">Did you say it?</p>`,
+              `<div class="two">${b("Not yet", "no")}${go("Yes, I said it", "yes")}</div>`,
+            );
+          }
+        }
+        if (c.k == "hear") {
+          const e = pickFor(c, id, c.n);
+          m =
+            head() +
+            `<p style="margin-top:8px">You say: ${en(id)}</p><h1>What do they answer?</h1>${wide(b("Play the answer", "playr", id + ":" + c.n))}` +
+            opts(e, "hans") +
+            (e.pick == null ? "" : right(PH[id].r[c.n])) +
+            `<p id="snd" class="s" role="status"></p>`;
+          a = e.pick == null ? "" : act(go("Next", "next"));
+        }
+        if (c.k == "pause") {
+          const p = po(S.plan),
+            ms = x.miss.length,
+            sk = x.old.filter((i) => !x.done.includes(i)).length,
+            nw = newLines();
+          m = `<h1>That was what you know.</h1><p>${x.said.length} of ${x.old.length} said from memory.${ms ? " " + (ms == 1 ? `“${en(x.miss[0])}” comes` : ms + " lines come") + " back at the end." : ""}${sk ? " The others come back another day." : ""}</p>${route()}<h2 style="margin-top:10px">New today: ${p[1]}</h2><div>${nw.map((i) => `<p style="padding:4px 0">${en(i)}${x.comp.includes(i) ? ' <span class="s">· goes with what you looked up</span>' : ""}</p>`).join("")}</div>`;
+          a = act(
+            go("Show me the first one", "addnew"),
+            `<div class="two">${b("Something else", "open", "plan")}${b("Stop for today", "stop")}</div>`,
+          );
+        }
+        if (c.k == "new") {
+          const ask = (id == "COUNTRY" && !S.country) || (id == "JOB" && !S.job),
+            h = heard(id);
+          const chips =
+            id == "COUNTRY"
+              ? `<div class="chips">${LAND.map((i) => `<button data-a="country" data-v="${i}" class="${i == S.country ? "on" : ""}">${land(i)}</button>`).join("")}${S.country && !LAND.includes(S.country) ? `<button class="on" data-a="open" data-v="countries">${S.country == "another" ? esc(S.land || "…") : land(S.country)}</button>` : ""}<button data-a="open" data-v="countries">Another country</button></div>`
+              : id == "JOB"
+                ? `<div class="chips">${JOBS.map((i) => `<button data-a="job" data-v="${i}" class="${i == S.job ? "on" : ""}">${PH[i].m}</button>`).join("")}<button data-a="job" data-v="none">None of these</button></div>`
+                : "";
+          if (ask) {
+            m =
+              head() +
+              `<button class="row" data-a="hear" data-v="${id}"><span><small>Bee says</small>${h.m}</span>${TRI}</button><h1 style="margin-top:10px">${id == "JOB" ? "Choose your answer" : "Choose your country"}</h1>${chips}<p id="snd" class="s" role="status"></p>`;
+          } else {
+            m =
+              head() +
+              `<h1>${en(id)}</h1>` +
+              thai(mine(id), { name: isName(id) }) +
+              (chips ||
+                `<p class="s">${isName(id) ? "Say your own name in the gap. The voice says Sam." : PH[id].tip}</p>` +
+                  reps(id)) +
+              '<p id="snd" class="s" role="status"></p>';
+            a = act(
+              `<div class="three">${b("Slower", "slow", id)}${b("Play", "play", id)}${go("Next", "next")}</div>`,
+            );
+          }
+        }
+        if (c.k == "turn") {
+          const ms = x.miss.filter((i) => !x.said.includes(i)).length;
+          m = `<h1>Now say them without the words.</h1><p>${num(x.nw.length, "new line")}${ms ? ", and " + ms + " from before" : ""}. After this, you are done for today.</p>${route()}`;
+          a = act(go("Ask me", "next"));
+        }
+        if (c.k == "end") {
+          const l = x.miss.filter((i) => !x.said.includes(i)),
+            ch = choices();
+          m = `<h1>That is enough for today.</h1><p>You said ${num(x.said.length, "line")} from memory. ${l.length ? `“${en(l[0])}” comes back next time.` : "See you tomorrow."}</p>${ch.length ? `<h2 style="margin-top:12px">What do you need tomorrow?</h2><p class="s">Bee first asks you some lines you know. Then you learn this.</p><div class="chips">${ch.map((p) => `<button data-a="plan" data-v="${p[0]}" class="${S.plan == p[0] ? "on" : ""}">${p[1]}</button>`).join("")}<button data-a="open" data-v="plan">Something else</button></div>` : ""}<h3>If you want one more thing</h3>${row("Listen to prices", "Pick the price you hear", "open", "ex:prices")}${row("Listen to answers", "What did they say back?", "open", "ex:answers")}${x.only && S.plan ? row("Learn something new today", po(S.plan)[1], "addnew", "") : row("The talk of day 1", "Say it with Bee again", "open", "talk")}`;
+        }
+        return bar(1) + `<div class="scroll card">${m}</div>${a}`;
+      }
+      const choices = () => {
+        const f = PO.filter((p) => left(p).length);
+        const c = f.filter((p) => p[0] == S.plan).concat(f.filter((p) => p[0] != S.plan));
+        return c.slice(0, 4);
+      };
+      function bar() {
+        const x = S.ses,
+          s = strip(),
+          can = x.i > 0;
+        return `<div class="bar">${can ? `<button class="ic" data-a="prev" aria-label="Go back one phrase">${LEFT}</button>` : ""}<button class="grow" data-a="open" data-v="earlier"><b>Earlier</b><span class="s">${s[0]}: ${s[1]}</span></button><button class="ic" data-a="open" data-v="you" aria-label="You and settings">${GEAR}</button></div>`;
+      }
+      // Sheets
+      const sheetBar = (t) =>
+        `<div class="bar"><button class="ic" data-a="back" aria-label="Back">${LEFT}</button><div class="grow keep" style="display:flex;align-items:center"><b>${t}</b></div><button class="ic" data-a="close" aria-label="Back to today">${ICO('<path d="M6 6l12 12M18 6 6 18"/>')}</button></div>`;
+      const EXS = () =>
+        row("Listen to prices", "Pick the price you hear", "open", "ex:prices") +
+        row("Listen to answers", "What did they say back?", "open", "ex:answers") +
+        row("Build a sentence", "Word by word", "open", "ex:build");
+      const SH = {
+        earlier() {
+          let h =
+            '<h1>Earlier</h1><p class="s">Everything we did, newest first. Tap a line to hear it.</p>';
+          const x = S.ses,
+            sn = [
+              ...new Set(
+                x.q
+                  .slice(0, x.i)
+                  .filter((c) => c.id)
+                  .map((c) => c.id)
+                  .reverse(),
+              ),
+            ],
+            td = S.days.find((d) => d.d == S.day);
+          if (known("nice-to-meet-you"))
+            h +=
+              "<h3>Where we began</h3>" +
+              row(
+                "<b>Your first talk with Bee</b>",
+                "Say it again from memory",
+                "open",
+                "talk",
+                TRI,
+              );
+          h += "<h3>Exercises</h3>" + EXS();
+          if (S.kept.length) h += "<h3>You kept</h3>" + S.kept.map(erow).join("");
+          const its = (d) =>
+            [...d.items]
+              .reverse()
+              .filter(
+                (i) =>
+                  !(
+                    i.startsWith("ph:") &&
+                    (d.nw.includes(i.slice(3)) || (d.d == S.day && sn.includes(i.slice(3))))
+                  ),
+              )
+              .map(it)
+              .join("");
+          if (sn.length || (td && td.items.length))
+            h += "<h3>Today</h3>" + sn.map(erow).join("") + (td ? its(td) : "");
+          S.days
+            .filter((d) => d.d < S.day)
+            .reverse()
+            .forEach((d, n) => {
+              h +=
+                `<h3>${ago(d.d)}${d.d == 1 ? " · your first day" : ""}</h3>` +
+                its(d) +
+                (d.nw.length
+                  ? `<details ${n == 0 ? "open" : ""}><summary><b>${dayTitle(d)}</b><small>${d.nw.map(en).join(" · ")}</small></summary>${d.nw.map(erow).join("")}</details>`
+                  : "");
+            });
+          return ["Earlier", h];
+        },
+        need() {
+          return ["Find a phrase", need()];
+        },
+        plan() {
+          return [
+            "What do you need?",
+            '<h1>What do you need?</h1><p class="s">You learn it next. Bee brings back the rest later.</p>' +
+              PO.filter((p) => left(p).length && (p[0] != "first" || S.plan == "first"))
+                .map((p) => row(p[1], left(p).slice(0, 3).map(en).join(" · "), "plan2", p[0]))
+                .join("") +
+              "<h3>With the Thailand Pass</h3>" +
+              D.topics
+                .filter((t) => !t.free)
+                .map((t) => row(t.t, "", "open", "topic:" + t.id, '<span class="lock">Pass</span>'))
+                .join(""),
+          ];
+        },
+        ph(id) {
+          const v = S.kept.includes(id),
+            l = mine(id);
+          const p = PO.find((p) => lines(p).includes(id)),
+            a = p ? lines(p) : [],
+            n = a.indexOf(id);
+          return [
+            "Phrase",
+            `<h1>${en(id)}</h1>` +
+              thai(l, { name: isName(id) }) +
+              `<p id="snd" class="s" role="status"></p><div class="three" style="margin:12px 0 8px">${b("Slower", "slow", id)}${go("Play", "play", id)}${b(v ? "Kept" : "Keep", "keep", id)}</div>${b("Show it to somebody", "open", "show:" + id).replace('class="b"', 'class="b" style="width:100%"')}` +
+              reps(id) +
+              (PH[id].tip ? `<div class="note">${PH[id].tip}</div>` : "") +
+              row("Hear each word", "", "open", "each:" + id) +
+              (!S.log[id] || S.log[id].need != S.day
+                ? ""
+                : '<p class="s">You looked this up. Bee will ask you tomorrow.</p>') +
+              (n >= 0
+                ? `<div class="two" style="margin-top:12px">${n ? b("‹ " + en(a[n - 1]), "swap", "ph:" + a[n - 1]) : "<i></i>"}${n < a.length - 1 ? b(en(a[n + 1]) + " ›", "swap", "ph:" + a[n + 1]) : ""}</div>`
+                : ""),
+          ];
+        },
+        each(id) {
+          const l = mine(id);
+          let c = 0;
+          const g = [];
+          l.s.forEach((y, k) => {
+            (g[c] ??= []).push(k);
+            if (!y[2]) c++;
+          });
+          return [
+            "Hear each word",
+            `<h1>${en(id)}</h1>` +
+              (l.i
+                ? g
+                    .filter((a) => l.i[0][a[0]] != null)
+                    .map(
+                      (a, n) =>
+                        `<button class="row" data-a="part" data-v="${id}:${l.i[0][a[0]]}:${l.i[1][a.at(-1)]}"><span>${a.map((k) => l.s[k][0]).join("-")}<small>${l.p && n == g.length - 1 ? "polite word" : l.w[n] || ""}</small></span>${TRI}</button>`,
+                    )
+                    .join("")
+                : "") +
+              '<p id="snd" class="s"></p>',
+          ];
+        },
+        show(id) {
+          const d = id.startsWith("d-")
+            ? D.dishes.find((x) => x.id == id.slice(2)).l[S.voice || "m"]
+            : mine(id);
+          return [
+            "Show it to somebody",
+            `<div class="big" lang="th">${isName(id) ? d.t.replace("แซม", " " + esc(S.name || "…") + " ") : d.t}</div>${go("Play it out loud", id.startsWith("d-") ? "pdish" : "play", id.startsWith("d-") ? id.slice(2) : id).replace('class="go"', 'class="go" style="width:100%"')}<p id="snd" class="s"></p>`,
+          ];
+        },
+        talk() {
+          const L = [
+            ["y", "hello"],
+            ["b", PH.hello.r[1], "hello:1"],
+            ["y", "my-name-sam"],
+            ["y", "whats-your-name"],
+            [
+              "b",
+              PH["whats-your-name"].r[0] || PH["my-name-sam"].r[0],
+              PH["whats-your-name"].r[0] ? "whats-your-name:0" : "my-name-sam:0",
+            ],
+            ["b", PH["my-name-sam"].r[1], "my-name-sam:1"],
+            ["y", "COUNTRY"],
+            ...(S.job == "none"
+              ? []
+              : [
+                  ["b", PH["what-do-you-do"], "what-do-you-do"],
+                  ["y", "JOB"],
+                ]),
+            ["y", "nice-to-meet-you"],
+            ["b", PH["nice-to-meet-you"].r[0], "nice-to-meet-you:0"],
+          ];
+          return [
+            "The talk of day 1",
+            `<h1>Your first talk with Bee</h1><div class="two" style="margin:12px 0">${ui.read ? b("Hide my lines", "read") : b("Show my lines", "read")}${b("Play the whole talk", "whole")}</div><p class="s">${ui.read ? "Tap a line to hear it." : "Your lines are hidden. Say each one, then tap it to check."}</p>` +
+              L.map((l, n) =>
+                l[0] == "b"
+                  ? `<button class="row" data-a="tl" data-v="${l[2]}"><span><small>Bee</small>${l[1].m}</span>${TRI}</button>`
+                  : `<button class="row" data-a="tshow" data-v="${l[1]}"><span class="you"><small>You</small>${en(l[1])}${ui.read || ui["t" + l[1]] ? thai(mine(l[1]), { sm: 1, name: isName(l[1]) }).replace(/^<div/, '<div style="justify-content:flex-end"') : ""}</span></button>`,
+              ).join("") +
+              '<p id="snd" class="s"></p>',
+          ];
+        },
+        topic(id) {
+          const t = D.topics.find((x) => x.id == id);
+          return [
+            t.t,
+            `<h1>${t.t}</h1><p class="s">${t.story}</p>${t.free ? "" : `<div class="note">These phrases open with the Thailand Pass. You can read what is inside.</div>${go("See the Thailand Pass", "open", "pass").replace('class="go"', 'class="go" style="width:100%"')}`}` +
+              t.sc
+                .map(
+                  (s) =>
+                    `<h3>${s.t}</h3>` +
+                    s.p
+                      .map((p) =>
+                        t.free
+                          ? prow(p)
+                          : `<div class="row"><span>${p}</span><span class="lock">Pass</span></div>`,
+                      )
+                      .join(""),
+                )
+                .join(""),
+          ];
+        },
+        topics() {
+          return [
+            "All phrases",
+            "<h1>All phrases</h1><h3>Free</h3>" +
+              D.topics
+                .filter((t) => t.free)
+                .map((t) => row(t.t, t.sc.map((s) => s.t).join(" · "), "open", "topic:" + t.id))
+                .join("") +
+              "<h3>With the Thailand Pass</h3>" +
+              D.topics
+                .filter((t) => !t.free)
+                .map((t) => row(t.t, "", "open", "topic:" + t.id, '<span class="lock">Pass</span>'))
+                .join(""),
+          ];
+        },
+        words() {
+          return [
+            "Words",
+            '<h1>Words</h1><p class="s">40 sets, 8 free.</p>' +
+              [...D.sets]
+                .sort((a, b) => !!b.w - !!a.w)
+                .map((s) =>
+                  row(
+                    s.t,
+                    s.n + " words",
+                    s.w ? "open" : "open",
+                    s.w ? "set:" + s.id : "pass",
+                    s.w ? "" : '<span class="lock">Pass</span>',
+                  ),
+                )
+                .join(""),
+          ];
+        },
+        countries() {
+          return [
+            "Your country",
+            `<h1>Your country</h1><input class="ask" id="land" maxlength="24" placeholder="Not in the list? Write it here" value="${esc(S.land)}"><div style="height:8px"></div>${wide(b("Use what I wrote", "landown"))}` +
+              Object.keys(PH)
+                .filter((i) => i.startsWith("from-"))
+                .map((i) => row(PH[i].m, "", "country2", i))
+                .join(""),
+          ];
+        },
+        set(id) {
+          const s = D.sets.find((x) => x.id == id);
+          return [
+            s.t,
+            `<h1>${s.t}</h1>${s.note ? `<p class="s">${s.note}</p>` : ""}` +
+              s.w
+                .map(
+                  (w, n) =>
+                    `<button class="row" data-a="word" data-v="${id}:${n}"><span>${w.m}</span>${thai(w.l[S.voice || "m"], { sm: 1 })}</button>`,
+                )
+                .join("") +
+              '<div style="height:12px"></div>' +
+              wide(b("Play all", "playall", id)) +
+              '<p id="snd" class="s"></p>' +
+              (id == "numbers"
+                ? '<div style="height:14px"></div>' +
+                  go("Listen to prices", "open", "ex:prices").replace(
+                    'class="go"',
+                    'class="go" style="width:100%"',
+                  )
+                : ""),
+          ];
+        },
+        food() {
+          const K = {
+            rice: "Rice dishes",
+            noodles: "Noodles",
+            "curries-soups": "Curries and soups",
+            "grilled-salads": "Salads, grilled and fried dishes",
+            "vegetables-sides": "Vegetables and sides",
+            sweets: "Sweets",
+            drinks: "Drinks",
+          };
+          const heat = (d) => (d.h.length ? "Usually " + d.h.join(" · ") : "");
+          return [
+            "Order food",
+            `<h1>Order food</h1><p class="s">Open a dish to learn how to order it in Thai.</p><div class="note">${ALL}</div>` +
+              Object.keys(K)
+                .map(
+                  (k) =>
+                    `<h3>${K[k]}</h3>` +
+                    D.dishes
+                      .filter((d) => d.k == k)
+                      .map((d) =>
+                        row(d.n, d.d + (heat(d) ? " · " + heat(d) : ""), "open", "dish:" + d.id),
+                      )
+                      .join(""),
+                )
+                .join(""),
+          ];
+        },
+        dish(id) {
+          const d = D.dishes.find((x) => x.id == id);
+          return [
+            d.n,
+            `<h1>${d.n}</h1><p class="s">${d.d}</p><p class="s">Usually ${d.h.join(" · ")}</p>` +
+              thai(d.l[S.voice || "m"]) +
+              `<p id="snd" class="s"></p><div class="two" style="margin:12px 0">${b("Slower", "sdish", id)}${go("Play", "pdish", id)}</div>${wide(b("Show the vendor", "open", "show:d-" + id))}${d.c.map((c) => `<button class="row" data-a="extra" data-v="${c}"><span>${D.order[c].n}<small>Say this after your order</small></span>${thai(D.order[c].l[S.voice || "m"], { sm: 1 }).replace(/^<div/, '<div style="max-width:56%;justify-content:flex-end"')}</button>`).join("")}${d.note.map((n) => `<div class="note">${n}</div>`).join("")}<div class="note">${ALL}</div>`,
+          ];
+        },
+        ex(k) {
+          if (k == "prices") return prices();
+          if (k == "answers") return answers();
+          return [
+            "Build a sentence",
+            '<h1>Build a sentence</h1><p class="s">Word by word, until it is a whole line.</p>' +
+              D.builds
+                .map((x) => row(PH[x.s.at(-1)].m, x.s.length + " steps", "open", "build:" + x.id))
+                .join(""),
+          ];
+        },
+        build(id) {
+          const x = D.builds.find((y) => y.id == id);
+          return [
+            "Build a sentence",
+            x.s
+              .map(
+                (i, n) =>
+                  `<h3>Step ${n + 1}</h3><button data-a="playin" data-v="${i}"><h2>${PH[i].m}</h2>${thai(mine(i))}</button>`,
+              )
+              .join(""),
+          ];
+        },
+        sounds() {
+          return [
+            "How to read the sounds",
+            "<h1>How to read the sounds</h1>" +
+              Object.entries(TN)
+                .map(
+                  ([k, t]) =>
+                    `<div class="row"><span>${t} tone</span><div class="sy ${k}" style="width:70px"><svg viewBox="0 0 60 34" preserveAspectRatio="none"><path d="${LN[k]}"/></svg></div></div>`,
+                )
+                .join("") +
+              D.intro
+                .map(
+                  (s, n) =>
+                    `<h2 style="margin-top:24px">${s.t}</h2><p class="s">${s.x}</p>` +
+                    s.w
+                      .map(
+                        (w, k) =>
+                          `<button class="row" data-a="iw" data-v="${n}:${k}"><span>${w.m}</span>${thai(w.l[S.voice || "m"], { sm: 1 })}</button>`,
+                      )
+                      .join(""),
+                )
+                .join("") +
+              '<p id="snd" class="s"></p>',
+          ];
+        },
+        pass() {
+          const F = D.topics.filter((t) => t.free).flatMap((t) => t.sc.flatMap((s) => s.p)).length,
+            K = D.topics.filter((t) => !t.free).flatMap((t) => t.sc.flatMap((s) => s.p)).length;
+          return [
+            "Thailand Pass",
+            `<h1>90-Day Thailand Pass</h1><p>$19.99 once, tax included. Never renews.</p><h3>You get</h3><p>${K} more phrases, in a male and a female voice. Both are AI voices for now.</p><p>${D.sets.filter((s) => !s.w).length} more sets of words.</p><h3>Always free</h3><p>${F} phrases with their replies, ${D.sets.filter((s) => s.w).length} sets of words, ${D.builds.length} sentences to build, ${D.dishes.length} dishes, “Listen to prices”, “Listen to answers” and the first conversation.</p><h3>After 90 days</h3><p>Everything under “You get” locks. Nothing else changes.</p>`,
+          ];
+        },
+        you() {
+          return [
+            "You",
+            '<h1>You</h1><h3>Your polite word</h3><div class="chips"><button data-a="voice" data-v="m" class="' +
+              (S.voice == "m" ? "on" : "") +
+              '">kráp</button><button data-a="voice" data-v="f" class="' +
+              (S.voice == "f" ? "on" : "") +
+              '">kâ</button></div><h3>Your name</h3><input class="ask" id="name" maxlength="20" placeholder="Only for reading, not in the voice" value="' +
+              esc(S.name) +
+              '">' +
+              row(
+                "Your country",
+                S.country ? esc(PH.COUNTRY.m) : "Choose it",
+                "open",
+                "countries",
+              ) +
+              '<h3>Their voice</h3><div class="chips">' +
+              [
+                ["f", "Female"],
+                ["m", "Male"],
+              ]
+                .map(
+                  (t) =>
+                    `<button data-a="their" data-v="${t[0]}" class="${S.their == t[0] ? "on" : ""}">${t[1]}</button>`,
+                )
+                .join("") +
+              "</div>" +
+              '<h3>Light or dark</h3><div class="chips">' +
+              [
+                ["", "Same as this phone"],
+                ["light", "Light"],
+                ["dark", "Dark"],
+              ]
+                .map(
+                  (t) =>
+                    `<button data-a="theme" data-v="${t[0]}" class="${S.theme == t[0] ? "on" : ""}">${t[1]}</button>`,
+                )
+                .join("") +
+              "</div>" +
+              row("Thailand Pass", "You have the free part", "open", "pass") +
+              row("Sign in", "An account keeps your Thailand Pass", "open", "signin") +
+              row("How to read the sounds", "", "open", "sounds") +
+              row("Contact, terms, privacy, refunds, licences", "", "open", "help"),
+          ];
+        },
+        signin() {
+          return [
+            "Sign in",
+            "<h1>Sign in</h1><p>An account keeps your Thailand Pass. Without one, this phone remembers your days.</p>",
+          ];
+        },
+        help() {
+          return [
+            "Help and legal",
+            "<h1>Help and legal</h1>" +
+              [
+                [
+                  "Contact us",
+                  "support@streetthai.app · We reply in English.",
+                  "mailto:support@streetthai.app",
+                ],
+                ["Terms", "", "https://staging.streetthai.app/terms"],
+                ["Privacy", "", "https://staging.streetthai.app/privacy"],
+                ["Refunds", "", "https://staging.streetthai.app/refund"],
+              ]
+                .map(
+                  (l) =>
+                    `<a class="row" href="${l[2]}" rel="noreferrer"><span>${l[0]}${l[1] ? `<small>${l[1]}</small>` : ""}</span></a>`,
+                )
+                .join("") +
+              row("How to read the sounds", "", "open", "sounds") +
+              row("Your first conversation", "", "open", "talk") +
+              '<h3>Licences</h3><p class="s">Schibsted Grotesk · SIL Open Font License 1.1<br>Noto Sans, Noto Sans Thai Looped · SIL Open Font License 1.1</p>',
+          ];
+        },
+      };
+      const ALL =
+        "If you have a food allergy, or a food makes you ill, don't use this app to decide what is safe to eat. Sauces, pastes and stock can have shrimp, fish or peanuts that are not named.";
+      const it = (i) => {
+        const [k, v] = i.split(":");
+        return k == "ph"
+          ? erow(v).replace("<span>", "<span><small>You looked this up</small>")
+          : row(
+              "<b>" + itemName(i) + "</b>",
+              k == "ex" ? "Exercise. Do it again" : "You looked at how to order it",
+              "open",
+              i,
+            );
+      };
+      const QU = [
+        "where-toilet",
+        "help-me",
+        "dont-understand",
+        "speak-slowly",
+        "how-much",
+        "not-spicy",
+      ];
+      function need() {
+        return `<input class="ask" id="q" type="search" placeholder="What do you need to say?" aria-label="What do you need to say?" autocomplete="off" value="${esc(ui.q || "")}"><div id="res">${results(ui.q || "")}</div>`;
+      }
+      function results(q) {
+        q = q.trim().toLowerCase();
+        const no =
+          '<p style="margin:16px 0 6px">We have no free phrase for this. These may help:</p>' +
+          ["help-me", "dont-understand", "speak-slowly"]
+            .map((i) => row(PH[i].m, "", "look", i, TRI))
+            .join("");
+        if (/allerg/.test(q)) return no;
+        if (!q)
+          return (
+            `<div class="tiles">${QU.map((i) => `<button class="tile" data-a="look" data-v="${i}">${PH[i].m}</button>`).join("")}</div>` +
+            "<h3>Everything else</h3>" +
+            row("Order food", "31 dishes, each in one line", "open", "food") +
+            row("All phrases", "24 subjects, 3 free", "open", "topics") +
+            row("Words", "Numbers, countries, jobs. 40 sets, 8 free", "open", "words") +
+            "<h3>Exercises</h3>" +
+            row("Listen to prices", "Pick the price you hear", "open", "ex:prices") +
+            row("Listen to answers", "What did they say back?", "open", "ex:answers") +
+            row("Build a sentence", "Word by word", "open", "ex:build") +
+            row("The talk of day 1", "With Bee, from memory", "open", "talk")
+          );
+        const w = q
+          .split(/\s+/)
+          .filter(
+            (x) =>
+              !/^(a|the|to|is|i|my|me|do|you|for|please|of|in|at|it|want|need|where|how)$/.test(x),
+          );
+        const T = w.length ? w : [q];
+        const hit = (s) => {
+          const k = s
+            .toLowerCase()
+            .replace(/[^a-z0-9 ]/g, "")
+            .split(" ");
+          return T.filter((t) =>
+            k.some((x) => x.startsWith(t) || (t.length > 4 && x.length > 3 && t.startsWith(x))),
+          ).length;
+        };
+        const all = T.length,
+          dn = D.dishes.filter((d) => hit(d.n) == all);
+        let F = [...new Set(ORDER())]
+          .map((i) => [
+            hit(PH[i].m) * 2 + hit(SYN[i] || ""),
+            i,
+            hit(PH[i].m + " " + (SYN[i] || "")),
+          ])
+          .filter((x) => x[0])
+          .sort((a, b) => b[2] - a[2] || b[0] - a[0]);
+        if (dn.length || F.some((x) => x[2] == all)) F = F.filter((x) => x[2] == all);
+        F = F.slice(0, 8);
+        const DI = (dn.length ? dn : D.dishes.filter((d) => hit(d.n))).slice(0, 5),
+          DD = DI.length ? [] : D.dishes.filter((d) => hit(d.d)).slice(0, 5),
+          W = D.sets
+            .filter((s) => s.w)
+            .flatMap((s) => s.w.map((x, n) => [s, n, x]))
+            .filter((x) => hit(x[2].m))
+            .slice(0, 5),
+          P = D.topics
+            .filter((t) => !t.free)
+            .flatMap((t) =>
+              (hit(t.t) ? [["", t]] : []).concat(
+                t.sc.flatMap((s) => s.p.filter(hit).map((p) => [p, t])),
+              ),
+            )
+            .sort((a, b) => hit(b[0] || b[1].t) - hit(a[0] || a[1].t));
+        let h =
+          F.map((x) => row(PH[x[1]].m, "", "look", x[1], TRI)).join("") +
+          [...DI, ...DD]
+            .map((d) => row(d.n, "A dish. Order it in one line", "open", "dish:" + d.id))
+            .join("") +
+          W.map(
+            (x) =>
+              `<button class="row" data-a="word" data-v="${x[0].id}:${x[1]}"><span>${x[2].m}<small>One word</small></span>${thai(x[2].l[S.voice || "m"], { sm: 1 })}</button>`,
+          ).join("");
+        if (dn.length)
+          h =
+            dn
+              .map((d) => row(d.n, "A dish. Order it in one line", "open", "dish:" + d.id))
+              .join("") + F.map((x) => row(PH[x[1]].m, "", "look", x[1], TRI)).join("");
+        const pr = (a) =>
+          a
+            .map((p) =>
+              row(
+                p[0] || p[1].t,
+                p[0] ? p[1].t : "A whole subject",
+                "open",
+                "topic:" + p[1].id,
+                '<span class="lock">Pass</span>',
+              ),
+            )
+            .join("");
+        if (h)
+          return (
+            h +
+            (P.length
+              ? `<details class="more"><summary>More with the Thailand Pass</summary>${pr(P.slice(0, 12))}</details>`
+              : "")
+          );
+        return no + (P.length ? "<h3>With the Thailand Pass</h3>" + pr(P.slice(0, 3)) : "");
+      }
+      const shuf = (a) =>
+        a
+          .map((x) => [Math.random(), x])
+          .sort((a, b) => a[0] - b[0])
+          .map((x) => x[1]);
+      // One question: the answer stays, marked, until the learner presses Next.
+      const opts = (e, a) =>
+        e.c
+          .map((c, k) => {
+            const d = e.pick != null,
+              ok = c == e.ok;
+            return `<button class="row" data-a="${a}" data-v="${k}" ${d ? "disabled" : ""} ${d && !ok && k != e.pick ? 'style="opacity:.45"' : ""}><span>${c}${d && ok ? '<small class="h"><b>✓ Right</b></small>' : d && k == e.pick ? '<small class="f"><b>✕ Not this one</b></small>' : ""}</span></button>`;
+          })
+          .join("");
+      const right = (r) =>
+        `<div class="note" role="status">${r.m ? `<p>${r.m}</p>` : ""}${thai(r.l[S.their])}</div>`;
+      function pickFor(e, id, n) {
+        if (!e.c) {
+          const m = PH[id].r[n].m,
+            own = PH[id].r.map((r) => r.m),
+            pool = [
+              ...new Set(
+                Object.keys(PH)
+                  .filter((i) => PH[i].l && PH[i].r)
+                  .flatMap((i) => PH[i].r.map((r) => r.m)),
+              ),
+            ].filter((t) => !own.includes(t));
+          e.ok = m;
+          e.c = shuf([m, ...shuf(pool).slice(0, 2)]);
+          e.pick = null;
+        }
+        return e;
+      }
+      function prices() {
+        const e = (ui.pr ??= { o: shuf(D.prices).slice(0, 8), n: 0, ok: 0, q: null });
+        if (e.n >= e.o.length) {
+          note("ex:prices");
+          return [
+            "Listen to prices",
+            `<h1>That was it.</h1><p>You heard ${e.ok} of ${e.o.length} prices.</p>${wide(go("Again", "again", "pr"))}`,
+          ];
+        }
+        const f = (x) => "฿" + x.id.slice(5),
+          p = e.o[e.n];
+        if (!e.q)
+          e.q = {
+            c: shuf([p, ...shuf(D.prices.filter((x) => x != p)).slice(0, 3)]).map(f),
+            ok: f(p),
+            pick: null,
+          };
+        return [
+          "Listen to prices",
+          `<p class="s">${e.n + 1} of ${e.o.length} · AI voice</p><h1>Which price did you hear?</h1><div style="margin:14px 0">${wide((e.q.pick == null ? go : b)("Play the price", "pprice"))}</div>${opts(e.q, "price")}${e.q.pick == null ? "" : right({ l: p.l }) + wide(go("Next", "qnext", "pr"))}<p id="snd" class="s"></p>`,
+        ];
+      }
+      function answers() {
+        const e = (ui.an ??= {
+          o: shuf(
+            Object.keys(S.log)
+              .filter((i) => known(i) && PH[i] && PH[i].r.length)
+              .map((i) => [i, Math.floor(Math.random() * PH[i].r.length)]),
+          ).slice(0, 6),
+          n: 0,
+          ok: 0,
+          q: null,
+        });
+        if (!e.o.length) {
+          ui.an = null;
+          return [
+            "Listen to answers",
+            "<h1>Listen to answers</h1><p>Here you hear answers to the phrases you know. Learn some phrases first.</p>",
+          ];
+        }
+        if (e.n >= e.o.length) {
+          note("ex:answers");
+          return [
+            "Listen to answers",
+            `<h1>That was it.</h1><p>You understood ${e.ok} of ${e.o.length} answers.</p>${wide(go("Again", "again", "an"))}`,
+          ];
+        }
+        const [i, n] = e.o[e.n];
+        e.q = pickFor(e.q || {}, i, n);
+        return [
+          "Listen to answers",
+          `<p class="s">${e.n + 1} of ${e.o.length} · AI voice</p><p>You say: ${en(i)}</p><h1>What do they answer?</h1><div style="margin:14px 0">${wide((e.q.pick == null ? go : b)("Play the answer", "pans"))}</div>${opts(e.q, "ans")}${e.q.pick == null ? "" : right(PH[i].r[n]) + wide(go("Next", "qnext", "an"))}<p id="snd" class="s"></p>`,
+        ];
+      }
+      function render(keep) {
+        if (document.activeElement?.id == "q" && WIDE.matches) keep = 1;
+        document.documentElement.dataset.t =
+          S.theme || (matchMedia("(prefers-color-scheme:dark)").matches ? "dark" : "light");
+        const mid = $("#mid"),
+          old = mid.querySelector(".scroll")?.scrollTop || 0;
+        let top = stack.at(-1);
+        if (WIDE.matches && (top == "earlier" || top == "need")) {
+          stack = [];
+          top = null;
+        }
+        if (top) {
+          const k = top.split(":")[0],
+            r = SH[k](top.slice(k.length + 1));
+          mid.innerHTML = sheetBar(r[0]) + `<div class="scroll sheet">${r[1]}</div>`;
+        } else mid.innerHTML = dayView();
+        if (keep) mid.querySelector(".scroll").scrollTop = old;
+        $("#need").style.display = top == "need" ? "none" : "";
+        if (WIDE.matches) {
+          $("#left").innerHTML = SH.earlier()[1];
+          if (!$("#right #q"))
+            $("#right").innerHTML = '<h1 style="margin-bottom:14px">Find a phrase</h1>' + need();
+          $("#top").textContent = "StreetThai";
+        } else {
+          $("#left").innerHTML = $("#right").innerHTML = "";
+        }
+        save();
+      }
+      const cur = () => S.ses.q[S.ses.i],
+        to = (i) => {
+          const x = S.ses;
+          x.i = Math.max(0, Math.min(x.q.length - 1, i));
+          x.max = Math.max(x.max || 0, x.i);
+          ui.show = ui.hint = 0;
+          enter();
+        };
+      function learn(i) {
+        const g = S.log[i];
+        if (!g) S.log[i] = { d: S.day, said: [], miss: 0, last: S.day, l: 1 };
+        else if (!g.l) {
+          g.l = 1;
+          g.last = S.day;
+          if (!S.ses.old.includes(i)) g.d = S.day;
+        }
+      }
+      function enter() {
+        const x = S.ses,
+          c = cur();
+        if (c.k == "new") {
+          learn(c.id);
+          const t = today();
+          if (!t.nw.includes(c.id)) t.nw.push(c.id);
+          t.title = po(x.set)[1];
+        }
+        if (c.k == "end" && !x.over) {
+          x.over = 1;
+          if (!S.plan || !left(po(S.plan)).length) S.plan = nextPlan();
+        }
+        render();
+        if (
+          (c.k == "new" && (c.id != "COUNTRY" || S.country) && (c.id != "JOB" || S.job)) ||
+          (c.k == "ask" && x.i < x.max)
+        )
+          play(mine(c.id), $("#mid [data-line]"));
+        else if (c.k == "new") play(their(heard(c.id).l));
+        else if (c.k == "hear" && c.pick == null) A.playr(c.id + ":" + c.n);
+      }
+      const push = (v) => {
+        if (stack.at(-1) != v) {
+          stack.push(v);
+          history.pushState({ n: stack.length }, "");
+        }
+        render();
+      };
+      function look(id) {
+        const g = S.log[id];
+        if (!g) S.log[id] = { d: S.day, said: [], miss: 0, last: S.day, need: S.day };
+        else if (!(g.d == S.day && g.l)) g.need = S.day;
+        note("ph:" + id);
+        push("ph:" + id);
+        play(mine(id), $("#mid [data-line]"));
+      }
+      const A = {
+        open(v) {
+          if (v == "talk") ui.read = 0;
+          if (v.startsWith("ph:") && !S.log[v.slice(3)]) return look(v.slice(3));
+          if (v.startsWith("dish:")) note(v);
+          if (v == "ex:build") note(v);
+          if (v == "ex:prices") ui.pr = null;
+          if (v == "ex:answers") ui.an = null;
+          push(v);
+          if (v.startsWith("ph:")) play(mine(v.slice(3)), $("#mid [data-line]"));
+          if (v == "need") $("#q")?.focus();
+        },
+        look,
+        back() {
+          history.back();
+        },
+        close() {
+          const n = stack.length;
+          stack = [];
+          ui.q = "";
+          if (n) history.go(-n);
+          render();
+        },
+        swap(v) {
+          stack[stack.length - 1] = v;
+          const id = v.slice(3);
+          render();
+          play(mine(id), $("#mid [data-line]"));
+        },
+        show() {
+          ui.show = 1;
+          render();
+          play(mine(cur().id), $("#mid [data-line]"));
+        },
+        hint() {
+          ui.hint = 1;
+          render();
+        },
+        yes() {
+          const c = cur(),
+            x = S.ses;
+          learn(c.id);
+          const g = S.log[c.id];
+          if (!ui.hint && !g.said.includes(S.day)) g.said.push(S.day);
+          g.last = S.day;
+          g.miss = 0;
+          if (c.o) delete g.need;
+          if (!x.said.includes(c.id)) x.said.push(c.id);
+          if (!x.done.includes(c.id)) x.done.push(c.id);
+          to(x.i + 1);
+        },
+        no() {
+          const c = cur(),
+            x = S.ses;
+          learn(c.id);
+          const g = S.log[c.id];
+          g.miss = 1;
+          g.last = S.day;
+          if (c.o) delete g.need;
+          if (!x.miss.includes(c.id)) x.miss.push(c.id);
+          if (!x.done.includes(c.id)) x.done.push(c.id);
+          if ((!c.o && !c.again) || (x.only && !c.again))
+            x.q.splice(
+              x.q.findIndex((q) => q.k == "end"),
+              0,
+              { k: "ask", id: c.id, again: 1 },
+            );
+          to(x.i + 1);
+        },
+        next() {
+          const x = S.ses;
+          to(x.i < x.max ? x.max : x.i + 1);
+        },
+        prev() {
+          to(S.ses.i - 1);
+        },
+        skip() {
+          to(S.ses.q.findIndex((c) => c.k == "pause"));
+        },
+        addnew() {
+          const x = S.ses;
+          if (x.i < x.max && x.nw.length) return A.next();
+          x.over = 0;
+          x.only = 0;
+          const m = x.miss.filter((i) => !x.said.includes(i)),
+            at = x.i,
+            e = x.q.findIndex((c) => c.k == "end");
+          addNew();
+          m.forEach((i) => x.q.splice(x.q.length - 1, 0, { k: "ask", id: i, again: 1 }));
+          to(x.q.findIndex((c) => c.k == "new"));
+        },
+        stop() {
+          const x = S.ses;
+          if (!x.q.some((c) => c.k == "end")) x.q.push({ k: "end" });
+          to(x.q.findIndex((c) => c.k == "end"));
+        },
+        plan(v) {
+          S.plan = v;
+          render(1);
+        },
+        plan2(v) {
+          S.plan = v;
+          A.close();
+        },
+        voice1(v) {
+          S.voice = v;
+          to(S.ses.i + 1);
+        },
+        their(v) {
+          S.their = v;
+          render(1);
+        },
+        voice(v) {
+          S.voice = v;
+          render(1);
+        },
+        theme(v) {
+          S.theme = v;
+          render(1);
+        },
+        keep(v) {
+          S.kept = S.kept.includes(v) ? S.kept.filter((x) => x != v) : [v, ...S.kept];
+          render(1);
+        },
+        country(v) {
+          S.country = v;
+          render(1);
+          if (cur().k == "new" && !stack.length) play(mine("COUNTRY"), $("#mid [data-line]"));
+        },
+        country2(v) {
+          A.back();
+          S.country = v;
+          save();
+        },
+        landown() {
+          const t = $("#land").value.trim();
+          if (!t) return $("#land").focus();
+          S.land = t;
+          S.country = "another";
+          A.back();
+        },
+        job(v) {
+          S.job = v;
+          const x = S.ses;
+          if (v == "none") {
+            const i = x.i;
+            x.q = x.q.filter((c) => c.id != "JOB");
+            x.nw = x.nw.filter((c) => c != "JOB");
+            x.q.filter((c) => c.k == "new").forEach((c, n) => (c.n = n));
+            delete S.log.JOB;
+            today().nw = today().nw.filter((c) => c != "JOB");
+            x.max = Math.min(x.max, i);
+            return to(i);
+          }
+          render(1);
+          play(mine("JOB"), $("#mid [data-line]"));
+        },
+        play(v) {
+          play(mine(v), $("#mid [data-line]"));
+        },
+        slow(v) {
+          play(mine(v), $("#mid [data-line]"), 1);
+        },
+        playin(v, e) {
+          play(mine(v), e);
+        },
+        hear(v) {
+          play(their(heard(v).l));
+        },
+        playr(v) {
+          const [i, n] = v.split(":");
+          play(their(PH[i].r[n].l));
+        },
+        hans(v) {
+          cur().pick = +v;
+          render(1);
+          $("#mid .note")?.scrollIntoView({ block: "nearest" });
+        },
+        part(v) {
+          const [i, a, z] = v.split(":");
+          play(mine(i), null, 0, [+a, +z]);
+        },
+        extra(v) {
+          play(D.order[v].l[S.voice || "m"]);
+        },
+        iw(v) {
+          const [a, k] = v.split(":");
+          play(D.intro[a].w[k].l[S.voice || "m"]);
+        },
+        playall(v) {
+          const w = D.sets.find((s) => s.id == v).w;
+          let n = 0;
+          const nx = () => {
+            if (n >= w.length || stack.at(-1) != "set:" + v) {
+              audio.onended = null;
+              return;
+            }
+            play(w[n++].l[S.voice || "m"]);
+          };
+          audio.onended = nx;
+          nx();
+        },
+        reply(v) {
+          const [i, n] = v.split(":");
+          play(their(PH[i].r[n].l));
+        },
+        pdish(v) {
+          play(D.dishes.find((x) => x.id == v).l[S.voice || "m"], $("#mid [data-line]"));
+        },
+        sdish(v) {
+          play(D.dishes.find((x) => x.id == v).l[S.voice || "m"], $("#mid [data-line]"), 1);
+        },
+        word(v) {
+          const [i, n] = v.split(":");
+          play(D.sets.find((s) => s.id == i).w[n].l[S.voice || "m"]);
+        },
+        read() {
+          ui.read = !ui.read;
+          render(1);
+        },
+        tl(v) {
+          const [i, n] = v.split(":");
+          play(their(n == null ? PH[i].l : PH[i].r[n].l));
+        },
+        tshow(v) {
+          ui["t" + v] = 1;
+          render(1);
+          play(mine(v));
+        },
+        whole() {
+          const bs = [...document.querySelectorAll("#mid [data-a=tl],#mid [data-a=tshow]")].map(
+            (e) => e.dataset,
+          );
+          let n = 0;
+          const nx = () => {
+            const d = bs[n++];
+            if (!d || stack.at(-1) != "talk") {
+              audio.onended = null;
+              return;
+            }
+            const [i, r] = d.v.split(":");
+            play(d.a == "tshow" ? mine(i) : their(r == null ? PH[i].l : PH[i].r[r].l));
+          };
+          audio.onended = nx;
+          nx();
+        },
+        pprice() {
+          const e = ui.pr;
+          play(their(e.o[e.n].l));
+        },
+        price(v) {
+          const e = ui.pr;
+          e.q.pick = +v;
+          if (e.q.c[v] == e.q.ok) e.ok++;
+          render(1);
+          $("#mid [data-a=qnext]")?.scrollIntoView({ block: "nearest" });
+        },
+        pans() {
+          const e = ui.an,
+            [i, n] = e.o[e.n];
+          play(their(PH[i].r[n].l));
+        },
+        ans(v) {
+          const e = ui.an;
+          e.q.pick = +v;
+          if (e.q.c[v] == e.q.ok) e.ok++;
+          render(1);
+          $("#mid [data-a=qnext]")?.scrollIntoView({ block: "nearest" });
+        },
+        qnext(v) {
+          const e = ui[v];
+          e.n++;
+          e.q = null;
+          render();
+          if (e.n < e.o.length) A[v == "pr" ? "pprice" : "pans"]();
+        },
+        again(v) {
+          ui[v] = null;
+          render();
+        },
+      };
+      document.addEventListener("click", (e) => {
+        const t = e.target.closest("[data-a]");
+        if (t) {
+          audio.onended = null;
+          A[t.dataset.a](t.dataset.v || "", t);
+        }
+      });
+      document.addEventListener("input", (e) => {
+        if (e.target.id == "q") {
+          ui.q = e.target.value;
+          $("#res").innerHTML = results(ui.q);
+        }
+        if (e.target.id == "name") {
+          S.name = e.target.value;
+          save();
+        }
+      });
+      addEventListener("popstate", (e) => {
+        const n = e.state?.n || 0;
+        if (stack.length > n) {
+          stack = stack.slice(0, n);
+          render();
+        }
+      });
+      WIDE.addEventListener("change", () => render());
+      document.addEventListener("visibilitychange", () => {
+        if (!document.hidden && newDay()) enter();
+      });
+      addEventListener("pageshow", (e) => {
+        if (e.persisted && newDay()) enter();
+      });
+      load();
+      newDay();
+      enter();
+    </script>
+  </body>
+</html>

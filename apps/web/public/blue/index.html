@@ -1,0 +1,2811 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="robots" content="noindex" />
+    <title>StreetThai</title>
+    <style>
+      :root {
+        --bg: #f9f7f7;
+        --fg: #112d4e;
+        --mut: #4a5d78;
+        --soft: #edf1f7;
+        --line: #dbe2ef;
+        --card: #fff;
+        --pri: #112d4e;
+        --prif: #fff;
+        --m: #112d4e;
+        --l: #384da9;
+        --f: #a35a10;
+        --h: #2a753f;
+        --r: #9e478f;
+        --ball: #112d4e;
+        color-scheme: light;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root:not([data-theme="light"]) {
+          --bg: #0e0e10;
+          --fg: #f1f1f3;
+          --mut: #b6b6bd;
+          --soft: #1f1f22;
+          --line: #37373b;
+          --card: #18181a;
+          --pri: #f4f4f6;
+          --prif: #0e0e10;
+          --m: #f1f1f3;
+          --l: #87a9ff;
+          --f: #fbb53f;
+          --h: #7ae399;
+          --r: #da85c9;
+          --ball: #fff;
+          color-scheme: dark;
+        }
+      }
+      :root[data-theme="dark"] {
+        --bg: #0e0e10;
+        --fg: #f1f1f3;
+        --mut: #b6b6bd;
+        --soft: #1f1f22;
+        --line: #37373b;
+        --card: #18181a;
+        --pri: #f4f4f6;
+        --prif: #0e0e10;
+        --m: #f1f1f3;
+        --l: #87a9ff;
+        --f: #fbb53f;
+        --h: #7ae399;
+        --r: #da85c9;
+        --ball: #fff;
+        color-scheme: dark;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--fg);
+        font:
+          400 17px/1.4 "Schibsted Grotesk",
+          "Noto Sans",
+          system-ui,
+          sans-serif;
+        -webkit-text-size-adjust: 100%;
+      }
+      button,
+      input,
+      a {
+        font: inherit;
+        color: inherit;
+      }
+      button {
+        background: none;
+        border: 0;
+        padding: 0;
+        cursor: pointer;
+        text-align: left;
+      }
+      a {
+        text-decoration: none;
+      }
+      :focus-visible {
+        outline: 3px solid #3f72af;
+        outline-offset: 2px;
+      }
+      h1 {
+        font-size: 28px;
+        line-height: 1.18;
+        font-weight: 600;
+        margin: 0;
+        letter-spacing: -0.01em;
+        text-wrap: balance;
+      }
+      h2 {
+        font-size: 17px;
+        font-weight: 600;
+        margin: 26px 0 6px;
+      }
+      p {
+        margin: 0;
+      }
+      #app {
+        max-width: 460px;
+        margin: 0 auto;
+      }
+      .scr {
+        min-height: 100dvh;
+        display: flex;
+        flex-direction: column;
+        padding: 0 20px 16px;
+      }
+      .top {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        min-height: 52px;
+        margin: 0 -6px;
+        gap: 8px;
+      }
+      .top > * {
+        min-height: 44px;
+        padding: 0 6px;
+        display: flex;
+        align-items: center;
+      }
+      .top .mid {
+        color: var(--mut);
+        font-size: 15px;
+      }
+      .mut {
+        color: var(--mut);
+      }
+      .sm {
+        font-size: 15px;
+      }
+      .grow {
+        flex: 1;
+      }
+      .u {
+        text-decoration: underline;
+        text-underline-offset: 3px;
+        min-height: 44px;
+      }
+      .pri {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 100%;
+        min-height: 58px;
+        border-radius: 29px;
+        background: var(--pri);
+        color: var(--prif);
+        font-weight: 600;
+        font-size: 18px;
+        text-align: center;
+        padding: 6px 18px;
+      }
+      .sec {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 100%;
+        min-height: 52px;
+        border-radius: 26px;
+        background: var(--soft);
+        font-weight: 500;
+        text-align: center;
+        padding: 6px 14px;
+      }
+      .two {
+        display: flex;
+        gap: 10px;
+      }
+      .bar {
+        display: flex;
+        gap: 10px;
+        margin-top: 12px;
+      }
+      .field {
+        flex: 1;
+        min-height: 52px;
+        border: 1.5px solid var(--line);
+        border-radius: 26px;
+        background: var(--card);
+        padding: 0 18px;
+        display: flex;
+        align-items: center;
+        color: var(--mut);
+        min-width: 0;
+      }
+      .food {
+        min-height: 52px;
+        border-radius: 26px;
+        background: var(--soft);
+        padding: 0 18px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-weight: 500;
+      }
+      .av {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        display: grid;
+        place-items: center;
+        font-weight: 600;
+        flex: none;
+        background: var(--soft);
+      }
+      .av.Bee {
+        background: #f6cfc4;
+        color: #5c2314;
+      }
+      .av.Lek {
+        background: #cfe3d2;
+        color: #173f22;
+      }
+      .av.Nat {
+        background: #d5d9f3;
+        color: #232d6b;
+      }
+      .av.q {
+        border: 1.5px dashed var(--mut);
+        background: none;
+      }
+      .plan {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+      }
+      .plan li {
+        display: flex;
+        gap: 12px;
+        align-items: center;
+      }
+      .plan b {
+        font-weight: 600;
+        display: block;
+      }
+      .plan div span {
+        display: block;
+      }
+      .card {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 24px;
+        padding: 14px 16px;
+      }
+      .tune {
+        display: block;
+        width: 100%;
+        position: relative;
+        padding: 4px 0;
+      }
+      .tl {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px 0;
+        position: relative;
+      }
+      .wd {
+        display: flex;
+        flex-direction: column;
+        margin-right: 14px;
+      }
+      .wd .row {
+        display: flex;
+      }
+      .sy {
+        display: flex;
+        flex-direction: column;
+        padding: 0 2px;
+      }
+      .sy i {
+        font-style: normal;
+        font-weight: 600;
+        font-size: 34px;
+        line-height: 1.2;
+        white-space: nowrap;
+      }
+      .wd small {
+        font-size: 14px;
+        color: var(--mut);
+        max-width: 130px;
+        line-height: 1.25;
+      }
+      .sy svg {
+        display: block;
+        overflow: visible;
+      }
+      .sm-t .sy i {
+        font-size: 25px;
+      }
+      .ball {
+        position: absolute;
+        width: 20px;
+        height: 20px;
+        border-radius: 50%;
+        background: var(--ball);
+        border: 3px solid var(--card);
+        left: 0;
+        top: 0;
+        transition: opacity 0.2s;
+        pointer-events: none;
+      }
+      .play {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        min-height: 44px;
+      }
+      .tri {
+        width: 44px;
+        height: 44px;
+        border-radius: 50%;
+        background: var(--pri);
+        color: var(--prif);
+        display: grid;
+        place-items: center;
+        flex: none;
+      }
+      .tri svg {
+        width: 16px;
+        fill: currentColor;
+        margin-left: 3px;
+      }
+      .rowb {
+        display: flex;
+        width: 100%;
+        min-height: 52px;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        border-bottom: 1px solid var(--line);
+        padding: 8px 0;
+      }
+      .rowb .lk {
+        color: var(--mut);
+        font-size: 14px;
+        white-space: nowrap;
+      }
+      .chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin: 12px 0;
+      }
+      .chip {
+        min-height: 44px;
+        border-radius: 22px;
+        padding: 0 14px;
+        background: var(--soft);
+        font-size: 15px;
+        display: flex;
+        align-items: center;
+      }
+      .day {
+        border-bottom: 1px solid var(--line);
+      }
+      .day summary {
+        list-style: none;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        min-height: 68px;
+        padding: 8px 0;
+        cursor: pointer;
+      }
+      .day summary::-webkit-details-marker {
+        display: none;
+      }
+      .day summary::after {
+        content: "+";
+        color: var(--mut);
+        font-size: 22px;
+        padding-left: 12px;
+      }
+      .day[open] summary::after {
+        content: "–";
+      }
+      .day b {
+        font-weight: 600;
+        display: block;
+      }
+      .day .rowb {
+        margin-left: 12px;
+        width: auto;
+      }
+      .err {
+        color: var(--mut);
+        font-size: 15px;
+      }
+      input {
+        width: 100%;
+        min-height: 54px;
+        border: 1.5px solid #808da2;
+        border-radius: 27px;
+        background: var(--card);
+        padding: 0 20px;
+        font-size: 17px;
+      }
+      .show {
+        position: fixed;
+        inset: 0;
+        background: #fff;
+        color: #112d4e;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        padding: 28px;
+        gap: 24px;
+        z-index: 9;
+      }
+      .show div {
+        font:
+          600 46px/1.6 "Noto Sans Thai Looped",
+          "Noto Sans Thai",
+          Thonburi,
+          sans-serif;
+      }
+      .aside {
+        display: none;
+      }
+      @media (min-width: 1000px) {
+        #app.wide {
+          max-width: 1000px;
+          display: grid;
+          grid-template-columns: 460px 1fr;
+          gap: 60px;
+        }
+        .aside {
+          display: block;
+          border-left: 1px solid var(--line);
+          padding: 0 0 40px 40px;
+          height: 100dvh;
+          overflow: auto;
+        }
+        #app.wide .past {
+          display: none;
+        }
+      }
+      @media (max-height: 700px) {
+        h1 {
+          font-size: 24px;
+        }
+        .plan {
+          gap: 8px;
+        }
+        .av {
+          width: 36px;
+          height: 36px;
+        }
+        .sy i {
+          font-size: 30px;
+        }
+        .scr {
+          padding-bottom: 12px;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .ball {
+          display: none;
+        }
+      }
+      .card .tl .wd {
+        margin-right: 8px;
+      }
+      .card .tl .wd:not(:has(small)) {
+        margin-right: 4px;
+      }
+      .av.Seller {
+        background: #f1dfb4;
+        color: #4d3608;
+      }
+      .av {
+        overflow: hidden;
+      }
+      @media (max-height: 700px) {
+        .card {
+          padding: 10px 14px;
+        }
+        .sy svg {
+          height: 42px;
+        }
+        .pri {
+          min-height: 54px;
+        }
+        .bar {
+          margin-top: 10px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="app"></div>
+    <script src="content.js"></script>
+    <script>
+      /* The week and the rule for old lines. No page code here, so that check-week.mjs can run the same code.
+   THE RULE  1. A line returns in the next talk, and once more after that. Missed lines come first, then lines that never came
+   back, then lines that came back once. 2. At most five old lines in a talk, six after a week away. 3. A line comes only when
+   a person can naturally say what leads to it, and not twice from the same person, unless it was missed. */
+      const CAP = 5,
+        CAP_BACK = 6,
+        GAP = 7;
+      const card = (x) => D.P[x] || D.more[x];
+      const said = (x, m) => x + ">" + m; // a reply, found by its words and not by its place
+      const has = (r) => {
+        const [a, m] = r.split(">");
+        const c = card(a);
+        return !!c && (!m || c.r.some((y) => y.m === m));
+      };
+      const DAYSQ = ["on-holiday", "live-here"]
+        .map((x) => said(x, "How many days have you been here?"))
+        .find(has);
+      const FULL = () => !!(DAYSQ && has("three-days")),
+        YES = () => has("yes-please");
+      const fresh = () => ({
+        v: 2,
+        voice: "f",
+        theme: "",
+        country: "",
+        job: "",
+        stay: "",
+        n: 1,
+        lines: {},
+        met: [],
+        log: [],
+        past: [],
+        want: [],
+        run: null,
+        open: null,
+        last: "",
+        greeted: 0,
+      });
+      const real = (S, x) =>
+        x === "FROM"
+          ? S.country || "from-uk"
+          : x === "JOB"
+            ? S.job || "work-online"
+            : x === "STAY"
+              ? S.stay || "live-here"
+              : x;
+      const gap = (a, b) =>
+        Math.round((Date.parse(b + "T12:00Z") - Date.parse(a + "T12:00Z")) / 864e5);
+      /* what leads to each line. nw: only somebody new asks it. food: only at the stall. by: only these people can answer.
+   tool: said to a question that comes next. end: what they say to it. */
+      const M = {
+        hello: { r: 0, say: "hello>Hello!", upto: 3, greet: 1 },
+        "my-name-sam": { r: 2, nw: 1, say: "whats-your-name" },
+        FROM: {
+          r: 3,
+          nw: 1,
+          say: "my-name-sam>Where are you from?",
+          Nat: "where-from>I'm from Bangkok. And you?",
+        },
+        "nice-to-meet-you": {
+          r: 4,
+          nw: 1,
+          say: "from-uk>I'm from Chiang Mai.",
+          Nat: 0,
+          cue: "Say that it is nice to meet them.",
+          end: "nice-to-meet-you>Nice to meet you too.",
+        },
+        "im-good": { r: 1, say: "hows-it-going", end: "im-good>Good to hear!" },
+        "hows-it-going": {
+          r: 1.5,
+          cue: "Now you ask how it is going.",
+          end: "hows-it-going>Busy with work.",
+        },
+        "speak-slowly": {
+          r: 5,
+          tool: 1,
+          cue: "That was too fast. Ask them to slow down.",
+          end: "speak-slowly>I'll speak slower.",
+        },
+        "dont-understand": {
+          r: 5,
+          tool: 1,
+          cue: "You did not follow. Say so.",
+          end: "dont-understand>I'll say it slowly.",
+        },
+        "three-days": { r: 6, say: DAYSQ },
+        "yes-i-like-it": { r: 7, say: "do-you-like-thailand", end: "yes-i-like-it>I'm so glad!" },
+        STAY: { r: 8, say: "from-uk>You live here, right?" },
+        JOB: { r: 9, say: "what-do-you-do" },
+        "what-do-you-do": {
+          r: 10,
+          by: ["Nat", "Bee"],
+          cue: "Ask what they do.",
+          end: {
+            Nat: "what-do-you-do>I work online.",
+            Bee: "what-do-you-do>I sell clothes at the market.",
+          },
+        },
+        "not-yet-hungry": { r: 11, say: "eaten-yet", end: "not-yet-hungry>Come and eat!" },
+        "out-for-walk": {
+          r: 12,
+          say: "where-off-to",
+          end: "out-for-walk>It's hot, take some water!",
+        },
+        "have-this-one": {
+          r: 20,
+          food: 1,
+          say: "not-yet-hungry>What would you like?",
+          cue: "Point at a dish and order it.",
+          end: "have-this-one>This one, right?",
+        },
+        "not-spicy": {
+          r: 21,
+          food: 1,
+          cue: "Say that you do not want it hot.",
+          end: "not-spicy>This dish isn't spicy.",
+        },
+        delicious: {
+          r: 22,
+          food: 1,
+          cue: "You have eaten. Praise the food.",
+          end: "delicious>Come back again next time!",
+        },
+        "yes-please": {
+          r: 23,
+          food: 1,
+          say: "bottle-of-water>Would you like ice with that?",
+          end: "yes-please>Here you are.",
+        },
+        "no-thank-you": {
+          r: 24,
+          food: 1,
+          say: "delicious>Would you like another plate?",
+          end: "no-thank-you>OK!",
+        },
+        "check-bill": { r: 25, food: 1, cue: "Ask for the bill.", end: "check-bill>Twenty baht." },
+        "how-much": { r: 26, food: 1, cue: "Ask for the price.", end: "how-much>Twenty baht." },
+        "eaten-already": {
+          r: 11,
+          cue: "You have eaten.",
+          say: "eaten-yet",
+          end: "eaten-already>Good to hear!",
+        },
+        "long-time-no-see": { r: 99, never: 1 },
+        "whats-your-name": { r: 99, never: 1 },
+      };
+      const meta = (x) => M[x] || { r: 50, cue: `Say: “${card(x)?.m}”` };
+
+      /* the second half of each day: the open question, its answer, and what the story needs */
+      const ask = (w, you, say, cue, end) => ({ k: "ask", w, you, say, cue, end }),
+        learn = (w, you, note, say, end) => ({ k: "learn", w, you, note, say, end }),
+        slow = (w, say, tool = "speak-slowly") => ({ k: "slow", w, say, tool });
+      const eaten = "eaten-yet",
+        plate = "delicious>Would you like another plate?",
+        like = "what would";
+      function day(n) {
+        const F = FULL(),
+          Y = YES();
+        return (
+          {
+            1: {
+              who: "Bee",
+              title: "You met Bee, your neighbour",
+              head: "Bee, your neighbour, says hello",
+              news: ["hello", "my-name-sam", "whats-your-name", "FROM", "nice-to-meet-you"],
+              olds: [],
+              s: [
+                { k: "voice", w: "Bee" },
+                { k: "country", w: "Bee" },
+                learn("Bee", "hello", "Say hello back.", "hello>Hello!"),
+                learn(
+                  "Bee",
+                  "my-name-sam",
+                  "Sam is an example. Say your own name in its place.",
+                  "whats-your-name",
+                ),
+                learn(
+                  "Bee",
+                  "whats-your-name",
+                  "Now ask for Bee’s name.",
+                  0,
+                  "whats-your-name>My name's Bee.",
+                ),
+                learn("Bee", "FROM", "This is your answer.", "my-name-sam>Where are you from?"),
+                learn(
+                  "Bee",
+                  "nice-to-meet-you",
+                  "Say this when you meet somebody for the first time.",
+                  "from-uk>I'm from Chiang Mai.",
+                  "nice-to-meet-you>Nice to meet you too.",
+                ),
+                {
+                  ...ask("Bee", "hello", "hello>Hello!"),
+                  first: "Now the same talk again, from memory.",
+                },
+                ask("Bee", "my-name-sam", "whats-your-name"),
+                ask(
+                  "Bee",
+                  "whats-your-name",
+                  0,
+                  "Ask for Bee’s name.",
+                  "whats-your-name>My name's Bee.",
+                ),
+                ask("Bee", "FROM", "my-name-sam>Where are you from?"),
+                ask(
+                  "Bee",
+                  "nice-to-meet-you",
+                  "from-uk>I'm from Chiang Mai.",
+                  "Say that it is nice to meet Bee.",
+                  "nice-to-meet-you>Nice to meet you too.",
+                ),
+              ],
+              open: ["Bee", "what-do-you-do"],
+            },
+            2: {
+              who: "Bee",
+              title: "Bee asked what you do",
+              news: ["speak-slowly", "JOB", "what-do-you-do"],
+              olds: [],
+              s: [
+                learn("Bee", "speak-slowly", "Bee talks fast. First, a line that gives you time."),
+                slow("Bee", "what-do-you-do"),
+                { k: "job", w: "Bee" },
+                learn("Bee", "JOB", "This is your answer.", "what-do-you-do"),
+                learn(
+                  "Bee",
+                  "what-do-you-do",
+                  "Then ask Bee back.",
+                  0,
+                  "what-do-you-do>I sell clothes at the market.",
+                ),
+                ask(
+                  "Bee",
+                  "speak-slowly",
+                  "what-do-you-do",
+                  "Bee is too fast. Ask Bee to slow down.",
+                ),
+                ask("Bee", "JOB", "what-do-you-do"),
+                ask(
+                  "Bee",
+                  "what-do-you-do",
+                  0,
+                  "Now ask Bee back.",
+                  "what-do-you-do>I sell clothes at the market.",
+                ),
+              ],
+              open: ["Bee", "do-you-like-thailand"],
+            },
+            3: {
+              who: "Bee",
+              title: "Bee asked if you like Thailand",
+              news: ["yes-i-like-it", "STAY", "dont-understand"],
+              olds: [],
+              s: [
+                slow("Bee", "do-you-like-thailand"),
+                learn(
+                  "Bee",
+                  "yes-i-like-it",
+                  "This is your answer.",
+                  "do-you-like-thailand",
+                  "yes-i-like-it>I'm so glad!",
+                ),
+                { k: "stay", w: "Bee", say: "from-uk>You live here, right?" },
+                learn("Bee", "STAY", "This is your answer.", "from-uk>You live here, right?"),
+                learn("Bee", "dont-understand", "And when you do not follow, say this."),
+                ask("Bee", "yes-i-like-it", "do-you-like-thailand"),
+                ask("Bee", "STAY", "from-uk>You live here, right?"),
+                ask(
+                  "Bee",
+                  "dont-understand",
+                  F ? DAYSQ : eaten,
+                  "You did not follow. Say so.",
+                  "dont-understand>I'll say it slowly.",
+                ),
+              ],
+              open: ["Bee", F ? DAYSQ : eaten],
+            },
+            4: F
+              ? {
+                  who: "Bee",
+                  title: "Bee asked how many days you have been here",
+                  news: ["three-days", "im-good", "not-yet-hungry"],
+                  olds: [],
+                  s: [
+                    slow("Bee", DAYSQ),
+                    learn("Bee", "three-days", "This is your answer.", DAYSQ),
+                    learn(
+                      "Bee",
+                      "im-good",
+                      "Bee also asks how you are.",
+                      "hows-it-going",
+                      "im-good>Good to hear!",
+                    ),
+                    learn("Bee", "not-yet-hungry", "And if you have eaten.", eaten),
+                    ask("Bee", "three-days", DAYSQ),
+                    ask("Bee", "im-good", "hows-it-going"),
+                    ask("Bee", "not-yet-hungry", eaten, "", "not-yet-hungry>Come and eat!"),
+                  ],
+                  open: ["Lek", "not-yet-hungry>What would you like?"],
+                }
+              : {
+                  who: "Bee",
+                  title: "Bee asked if you had eaten",
+                  news: ["not-yet-hungry", "im-good", "hows-it-going"],
+                  olds: [],
+                  s: [
+                    slow("Bee", eaten),
+                    learn("Bee", "not-yet-hungry", "This is your answer.", eaten),
+                    learn("Bee", "im-good", "Bee also asks how you are.", "hows-it-going"),
+                    learn(
+                      "Bee",
+                      "hows-it-going",
+                      "You can ask Bee the same.",
+                      0,
+                      "hows-it-going>Busy with work.",
+                    ),
+                    ask("Bee", "im-good", "hows-it-going"),
+                    ask(
+                      "Bee",
+                      "hows-it-going",
+                      0,
+                      "Now ask Bee the same.",
+                      "hows-it-going>Busy with work.",
+                    ),
+                    ask("Bee", "not-yet-hungry", eaten, "", "not-yet-hungry>Come and eat!"),
+                  ],
+                  open: ["Lek", "not-yet-hungry>What would you like?"],
+                },
+            5: {
+              who: "Lek",
+              title: "You ordered at Lek’s food stall",
+              place: "You are at Lek’s food stall.",
+              news: ["have-this-one", "not-spicy", "delicious"],
+              olds: [],
+              s: [
+                slow("Lek", "not-yet-hungry>What would you like?"),
+                learn(
+                  "Lek",
+                  "have-this-one",
+                  "Point at a dish and say this.",
+                  "not-yet-hungry>What would you like?",
+                ),
+                learn("Lek", "not-spicy", "Say it before they cook."),
+                learn("Lek", "delicious", "Say this after you have eaten."),
+                ask(
+                  "Lek",
+                  "have-this-one",
+                  "not-yet-hungry>What would you like?",
+                  "Point at a dish and order it.",
+                ),
+                ask(
+                  "Lek",
+                  "not-spicy",
+                  0,
+                  "Say that you do not want it hot.",
+                  "not-spicy>This dish isn't spicy.",
+                ),
+                ask("Lek", "delicious", 0, "You have eaten. Praise the food."),
+              ],
+              open: ["Lek", plate],
+            },
+            6: {
+              who: "Lek",
+              title: Y ? "Lek asked if you want another plate" : "You paid at Lek’s food stall",
+              place: "You are at Lek’s food stall again.",
+              news: Y ? ["yes-please", "no-thank-you"] : ["no-thank-you", "check-bill"],
+              olds: ["have-this-one", "not-spicy", "delicious"],
+              s: [
+                ask(
+                  "Lek",
+                  "have-this-one",
+                  "not-yet-hungry>What would you like?",
+                  "Point at a dish and order it.",
+                ),
+                ask(
+                  "Lek",
+                  "not-spicy",
+                  0,
+                  "Say that you do not want it hot.",
+                  "not-spicy>This dish isn't spicy.",
+                ),
+                ask("Lek", "delicious", 0, "You have eaten. Praise the food."),
+                slow("Lek", plate, "dont-understand"),
+                ...(Y
+                  ? [
+                      learn("Lek", "yes-please", "You want one more.", plate, "yes-please>Sure."),
+                      learn("Lek", "no-thank-you", "Now you are full.", plate, "no-thank-you>OK!"),
+                      ask("Lek", "yes-please", plate, "You want one more.", "yes-please>Sure."),
+                      ask("Lek", "no-thank-you", plate, "Now you are full.", "no-thank-you>OK!"),
+                    ]
+                  : [
+                      learn(
+                        "Lek",
+                        "no-thank-you",
+                        "You are full. Say this.",
+                        plate,
+                        "no-thank-you>OK!",
+                      ),
+                      learn("Lek", "check-bill", "Then ask for the bill."),
+                      ask("Lek", "no-thank-you", plate, "You are full."),
+                      ask("Lek", "check-bill", 0, "Ask for the bill.", "check-bill>Twenty baht."),
+                    ]),
+              ],
+              open: ["Bee", "where-off-to"],
+            },
+            7: {
+              who: "Bee",
+              title: "You went out to a small shop",
+              news: ["out-for-walk", "how-much"],
+              olds: Y
+                ? ["have-this-one", "yes-please", "no-thank-you"]
+                : ["have-this-one", "no-thank-you"],
+              x: ["#/prices", "Listen to prices"],
+              s: [
+                slow("Bee", "where-off-to"),
+                learn(
+                  "Bee",
+                  "out-for-walk",
+                  "This is your answer.",
+                  "where-off-to",
+                  "out-for-walk>It's hot, take some water!",
+                ),
+                learn(
+                  "Seller",
+                  "how-much",
+                  "You are at a small shop. Point at something and say this.",
+                ),
+                ask("Bee", "out-for-walk", "where-off-to"),
+                ask("Seller", "how-much", 0, "You are at the shop. Ask for the price."),
+                ask(
+                  "Seller",
+                  "have-this-one",
+                  "how-much>Which one?",
+                  "Point at it and take it.",
+                  "have-this-one>Twenty baht.",
+                ),
+                ...(Y
+                  ? [
+                      ask(
+                        "Seller",
+                        "yes-please",
+                        "bottle-of-water>Would you like ice with that?",
+                        "You want some.",
+                        "yes-please>Here you are.",
+                      ),
+                    ]
+                  : []),
+                ask(
+                  "Seller",
+                  "no-thank-you",
+                  0,
+                  "The seller shows you one more thing. You do not want it.",
+                  "no-thank-you>Just have a look!",
+                ),
+              ],
+              open: ["Nat", eaten],
+              openText: [
+                "Today your old answer is not true",
+                "You know this question. But now you have eaten. Next time you learn what to say.",
+              ],
+            },
+            8: {
+              who: "Nat",
+              title: "Nat asked if you had eaten",
+              news: ["eaten-already"],
+              olds: [],
+              s: [
+                learn("Nat", "eaten-already", "Now this is true. It is your answer.", eaten),
+                ask(
+                  "Nat",
+                  "eaten-already",
+                  eaten,
+                  "You have eaten.",
+                  "eaten-already>Good to hear!",
+                ),
+              ],
+              open: null,
+            },
+          }[n] || {
+            who: null,
+            title: "You said your old lines again",
+            news: [],
+            olds: [],
+            s: [],
+            open: null,
+          }
+        );
+      }
+
+      /* which old lines come today, and from whom */
+      function wants(S, x, who, o = {}) {
+        const m = meta(x),
+          L = S.lines[x];
+        if (!L || m.never || !card(real(S, x))) return 0;
+        const miss = L.miss;
+        if (m.say && !has(m.say)) return 0;
+        if (m.upto && S.n > m.upto && !miss) return 0;
+        if (m.upto && ((o.isNew && S.n > m.upto) || o.back)) return 0;
+        if (m.by && !m.by.includes(who)) return 0;
+        if (m.food && !(who === "Lek" && (o.back || miss || S.n >= 8))) return 0;
+        if (m.nw && !o.isNew && !miss && !o.askAgain) return 0;
+        if (!m.tool && !m.greet && !o.back && !miss && S.n < 9 && L.by.includes(who)) return 0;
+        const k = L.ret.length;
+        return o.isNew && m.nw
+          ? x === "my-name-sam"
+            ? 120
+            : miss
+              ? 110
+              : 90
+          : miss
+            ? 100
+            : k === 0
+              ? 80
+              : k === 1
+                ? 60 - (S.talks - L.at < 2 ? 20 : 0)
+                : 20 - k;
+      }
+      function pick(S, who, max, o = {}, not = []) {
+        return Object.keys(S.lines)
+          .filter((x) => !not.includes(x))
+          .map((x) => [x, wants(S, x, who, o), S.lines[x].at])
+          .filter((x) => x[1] > 0)
+          .sort((a, b) => b[1] - a[1] || a[2] - b[2] || meta(a[0]).r - meta(b[0]).r)
+          .slice(0, max)
+          .map((x) => x[0])
+          .sort((a, b) =>
+            o.isNew && S.n > 3
+              ? (meta(b).nw || 0) - (meta(a).nw || 0) || meta(a).r - meta(b).r
+              : meta(a).r - meta(b).r,
+          );
+      }
+      function steps(S, who, xs, o = {}) {
+        return xs.map((x, i) => {
+          const m = meta(x),
+            nx = xs.slice(i + 1).find((y) => meta(y).say),
+            say0 = (y) => {
+              const z = meta(y);
+              return who in z ? z[who] : z.say;
+            };
+          let say = m.tool ? (nx ? say0(nx) : o.toolSay || "where-from") : say0(x);
+          if (x === "my-name-sam" && o.isNew && S.n > 3) say = "hello>Hello! What's your name?";
+          const end = typeof m.end === "object" ? m.end[who] : m.end,
+            L = S.lines[x];
+          return {
+            k: "ask",
+            w: who,
+            you: x,
+            say: say || 0,
+            cue: m.cue ? m.cue.replace("them.", "them.") : "",
+            end: (i === xs.length - 1 || m.tool || m.by) && end && has(end) ? end : undefined,
+            again: 0,
+            note: !o.isNew && L.miss && L.by.includes(who) ? `${who} asks you again.` : "",
+            hint: o.back ? 1 : 0,
+            old: 1,
+          };
+        });
+      }
+      function isBack(S, date) {
+        return !!S.last && S.log.length > 0 && gap(S.last, date) >= GAP;
+      }
+      function plan(S, date) {
+        if (isBack(S, date)) {
+          let a = pick(S, "Bee", CAP_BACK, { back: 1 }).filter((x) => !meta(x).food),
+            b = pick(S, "Lek", CAP_BACK, { back: 1 }).filter((x) => meta(x).food);
+          if (a.length + b.length < 3)
+            a = pick(S, "Bee", CAP_BACK, { back: 1, askAgain: 1 }).filter((x) => !meta(x).food);
+          if (a.length + b.length > CAP_BACK) {
+            b = b.slice(0, 3);
+            a = pick(S, "Bee", CAP_BACK - b.length, { back: 1 }).filter((x) => !meta(x).food);
+          }
+          const g = S.greeted
+            ? ask(
+                "Bee",
+                "long-time-no-see",
+                "long-time-no-see",
+                "Say the same.",
+                "long-time-no-see>It really has been a long time!",
+              )
+            : learn(
+                "Bee",
+                "long-time-no-see",
+                "Bee says this today. You can say the same.",
+                "long-time-no-see",
+                "long-time-no-see>It really has been a long time!",
+              );
+          const A = [g, ...steps(S, "Bee", a, { back: 1, toolSay: S.open?.[1] })],
+            B = steps(S, "Lek", b, { back: 1 });
+          A[0].first = "You meet Bee again.";
+          if (B[0]) B[0].first = "You are at Lek’s food stall.";
+          return {
+            kind: "back",
+            n: S.n,
+            date,
+            who: "Bee",
+            parts: [
+              ["Bee", A],
+              ["Lek", B],
+            ].filter((p) => p[1].length),
+            olds: [...a, ...b],
+            news: S.greeted ? [] : ["long-time-no-see"],
+            open: S.open,
+          };
+        }
+        const d = day(S.n);
+        let who = null,
+          xs = [],
+          isNew = 0;
+        if (S.n > 1) {
+          const max = CAP - d.olds.length;
+          if ((S.n === 2 && !S.met.includes("Lek")) || (S.n === 5 && !S.met.includes("Nat"))) {
+            isNew = 1;
+            who = S.n === 2 ? "Lek" : "Nat";
+            xs = pick(S, who, max, { isNew }, d.olds);
+          } else {
+            const c = S.met.filter((w) => w !== d.who || S.n >= 9);
+            if (!c.length) c.push(...S.met);
+            c.sort((a, b) => (a === S.lastWho) - (b === S.lastWho));
+            let best = -1;
+            for (const w of c) {
+              const p = pick(S, w, max, {}, d.olds),
+                v = p.reduce((n, x) => n + wants(S, x, w), 0);
+              if (v > best) {
+                best = v;
+                who = w;
+                xs = p;
+              }
+            }
+          }
+        }
+        const A = steps(S, who, xs, { isNew, toolSay: d.open?.[1] });
+        if (A[0])
+          A[0].first = isNew
+            ? who === "Lek"
+              ? "Lek, from the food stall, does not know you yet."
+              : "Nat, a friend of Bee, does not know you yet."
+            : `You meet ${who} first.`;
+        const B = d.s.map((s) => ({ ...s }));
+        if (B[0] && S.n > 1) B[0].first = d.place || `Now ${d.who}.`;
+        return {
+          kind: "day",
+          n: S.n,
+          date,
+          who,
+          isNew,
+          parts: [...(A.length ? [[who, A]] : []), ...(B.length ? [[d.who, B]] : [])],
+          olds: [...xs, ...d.olds],
+          news: d.news,
+          open: d.open,
+          openText: d.openText,
+        };
+      }
+
+      /* what the app writes down */
+      function noteLearn(S, x, w, date) {
+        S.lines[x] ??= { n: S.n, at: S.talks || 0, ret: [], by: [w], miss: 0, day: date };
+      }
+      function noteSaid(S, x, w, date, ok) {
+        const L = S.lines[x];
+        if (!L) return;
+        S.log.push([date, x, ok ? 1 : 0]);
+        L.by.includes(w) || L.by.push(w);
+        if (L.day === date) return;
+        if (ok) {
+          if (!L.ret.includes(date)) L.ret.push(date);
+          if (L.missDay !== date) L.miss = 0;
+        } else {
+          L.miss = 1;
+          L.missDay = date;
+        }
+        L.at = S.talks || 0;
+      }
+      function noteDone(S, r, date) {
+        S.met = [
+          ...new Set([
+            ...S.met,
+            "Bee",
+            ...(r.n === 2 ? ["Lek"] : []),
+            ...(r.n === 5 ? ["Nat"] : []),
+          ]),
+        ];
+        S.talks = (S.talks || 0) + 1;
+        S.last = date;
+        S.lastWho = r.who;
+        S.done = date;
+        S.past.push({
+          kind: r.kind,
+          n: r.n,
+          date,
+          lines:
+            r.kind === "back" ? r.olds.concat("long-time-no-see") : r.news.length ? r.news : r.olds,
+        });
+        if (r.kind === "back") S.greeted = 1;
+        else {
+          S.n++;
+          S.open = r.open;
+        }
+      }
+      const { P, topics, sets, dishes, prices, extra, builds, sounds } = D,
+        A = "https://audio.streetthai.app/";
+      const $ = (h) => {
+        const t = document.createElement("template");
+        t.innerHTML = h.trim();
+        return t.content.firstChild;
+      };
+      const esc = (s) =>
+        String(s).replace(
+          /[&<>"]/g,
+          (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c],
+        );
+      const app = document.getElementById("app"),
+        KEY = "one-more-question-week";
+      const HIDDEN = "Your words are hidden.",
+        SHOWN = "Your words are shown.";
+      let S = fresh();
+      try {
+        const o = JSON.parse(localStorage.getItem(KEY) || "null");
+        if (o?.v === 2) S = { ...S, ...o };
+      } catch {}
+      const save = () => {
+        try {
+          localStorage.setItem(KEY, JSON.stringify(S));
+        } catch {}
+      };
+      const today = () => {
+        const d = new Date();
+        return [d.getFullYear(), d.getMonth() + 1, d.getDate()]
+          .map((n) => String(n).padStart(2, "0"))
+          .join("-");
+      };
+      const theme = () => {
+        S.theme
+          ? (document.documentElement.dataset.theme = S.theme)
+          : delete document.documentElement.dataset.theme;
+      };
+      theme();
+      const go = (h) => {
+        location.hash = h;
+      };
+      let before = "#/find";
+
+      /* ---------- lines, sound, tune ---------- */
+      const id = (x) => real(S, x);
+      // "hello" is the line itself, "hello>Hello!" is a reply to it. mine = the learner's voice.
+      function ref(x, mine) {
+        const [a, m] = x.split(">");
+        const c = card(id(a)),
+          o = m ? c.r.find((r) => r.m === m) : c;
+        return { m: o.m, l: o.l[mine ? S.voice : S.voice === "f" ? "m" : "f"] };
+      }
+      let au, raf;
+      function stop() {
+        au && au.pause();
+        cancelAnimationFrame(raf);
+      }
+      function play(l, el, rate = 1) {
+        return new Promise((res) => {
+          stop();
+          const a = (au = new Audio(A + l.a));
+          a.preservesPitch = true;
+          a.playbackRate = rate;
+          const fail = () => {
+            if (el && !el.nextElementSibling?.classList?.contains("err"))
+              el.after(
+                $('<p class="err">This recording did not load. You can go on without it.</p>'),
+              );
+            res();
+          };
+          a.onended = () => {
+            ballTo(el, 0, 0);
+            res();
+          };
+          a.onerror = fail;
+          a.onpause = () => res();
+          const tick = () => {
+            if (a !== au) return;
+            const t = a.currentTime,
+              b = l.b || [];
+            let i = b.findLastIndex((s) => s <= t);
+            if (i >= 0) ballTo(el, i, Math.min(1, (t - b[i]) / (l.e[i] - b[i] || 0.2)));
+            raf = requestAnimationFrame(tick);
+          };
+          a.play().then(tick, (e) => {
+            if (e.name === "NotAllowedError") res();
+            else if (e.name !== "AbortError") fail();
+          });
+        });
+      }
+      function ballTo(el, i, f) {
+        const p = el?.querySelectorAll("path")[i],
+          b = el?.querySelector(".ball");
+        if (!p || !b) return;
+        const pt = p.getPointAtLength(p.getTotalLength() * f),
+          r = p.ownerSVGElement.getBoundingClientRect(),
+          q = el.getBoundingClientRect();
+        b.style.transform = `translate(${r.left - q.left + pt.x - 10}px,${r.top - q.top + pt.y - 10}px)`;
+      }
+      const shape = {
+        m: (w) => `M4 22L${w - 4} 23`,
+        l: (w) => `M4 28Q${w / 2} 37 ${w - 4} 40`,
+        f: (w) => `M4 14Q${w * 0.4} -8 ${w - 4} 40`,
+        h: (w) => `M4 20Q${w * 0.6} 20 ${w - 4} 5`,
+        r: (w) => `M4 28Q${w * 0.4} 54 ${w - 4} 8`,
+      };
+      const tones = { m: "mid", l: "low", f: "falling", h: "high", r: "rising" };
+      function tune(l, { words = true, small = false, label = "Play" } = {}) {
+        // words=false: only the tune, for listening
+        const b = $(
+            `<button class="tune ${small ? "sm-t" : ""}" aria-label="${esc(label)}"><span class="tl"></span><span class="ball"></span></button>`,
+          ),
+          tl = b.firstChild;
+        let wi = 0,
+          g;
+        l.s.forEach(([t, tn, j], i) => {
+          if (!i || !l.s[i - 1][2]) {
+            g = $(
+              `<span class="wd"><span class="row"></span>${words ? `<small></small>` : ""}</span>`,
+            );
+            tl.append(g);
+            if (words)
+              g.lastChild.textContent = l.w[wi] ?? (l.s.length - 1 === i ? "polite word" : "");
+            wi++;
+          }
+          g.firstChild.append(
+            $(
+              `<span class="sy">${words ? `<i style="color:var(--${tn})">${esc(t)}${j ? "-" : ""}</i>` : ""}<svg height="46" width="40" role="img" aria-label="${tones[tn]} tone"><path fill="none" stroke-width="8" stroke-linecap="round" style="stroke:var(--${tn})"/></svg></span>`,
+            ),
+          );
+        });
+        b.onclick = () => play(l, b);
+        requestAnimationFrame(() => {
+          b.querySelectorAll(".sy").forEach((s, i) => {
+            const w = s.querySelector("i") ? Math.max(34, s.querySelector("i").offsetWidth) : 30,
+              v = s.querySelector("svg");
+            v.setAttribute("width", w);
+            v.firstChild.setAttribute("d", shape[l.s[i][1]](w));
+          });
+          ballTo(b, 0, 0);
+        });
+        return b;
+      }
+      const tri =
+        '<span class="tri"><svg viewBox="0 0 16 18"><path d="M1 1l14 8-14 8z"/></svg></span>';
+
+      /* ---------- the day ---------- */
+      const N = (w) => (w === "Seller" ? "The seller" : w),
+        n_ = (w) => (w === "Seller" ? "the seller" : w);
+      // A talk that was left on its last page the day before counts as done. Any other open talk starts again from its first page.
+      function wake() {
+        const t = today(),
+          r = S.run?.today;
+        if (r && r.date !== t) {
+          if (["open", "close"].includes(r.st[r.i].k)) finish(r);
+          S.run.today = null;
+        }
+        if (S.run?.old && S.run.old.date !== t) S.run.old = null;
+        S.run ??= {};
+        save();
+        return t;
+      }
+      const isDone = () => S.done === today();
+      function finish(r) {
+        noteDone(S, r.plan, r.date);
+        S.want = S.want.filter((w) => !r.st.some((x) => x.want === w));
+      }
+      function newTalk() {
+        const p = plan(S, today()),
+          st = p.parts.flatMap(([w, s]) =>
+            s
+              .filter((x) => !(S.country && S.n === 1 && (x.k === "voice" || x.k === "country")))
+              .map((x) => ({ ...x, part: w })),
+          );
+        st.push(
+          p.open
+            ? {
+                k: "open",
+                w: p.open[0],
+                say: p.open[1],
+                part: p.open[0],
+                text:
+                  p.kind === "back"
+                    ? [
+                        "This question is still open",
+                        "Next time you learn to answer. Your talk for today ends here.",
+                      ]
+                    : p.openText,
+              }
+            : { k: "close", part: p.who },
+        );
+        return {
+          kind: "today",
+          date: today(),
+          plan: { kind: p.kind, n: p.n, who: p.who, olds: p.olds, news: p.news, open: p.open },
+          st,
+          i: 0,
+          ph: 0,
+        };
+      }
+      function start() {
+        wake();
+        if (!S.run.today) {
+          S.run.today = newTalk();
+          S.last = today();
+        }
+        addWants(S.run.today);
+        save();
+        go("#/talk/today");
+      }
+      function addWants(r) {
+        S.want.forEach((w) => {
+          if (r.st.some((s) => s.want === w)) return;
+          r.st.splice(
+            r.st.length - 1,
+            0,
+            {
+              k: "learn",
+              you: w,
+              want: w,
+              w: "",
+              part: "You asked",
+              note: "You asked for this line.",
+            },
+            { k: "ask", w: "", you: w, want: w, part: "You asked", cue: `Say: “${card(w).m}”` },
+          );
+        });
+        r.st = r.st.filter((s) => !s.want || S.want.includes(s.want));
+        if (r.i >= r.st.length) r.i = r.st.length - 1;
+      }
+
+      /* ---------- screens ---------- */
+      const scr = (...k) => {
+        stop();
+        app.className = "";
+        app.replaceChildren(...k);
+        scrollTo(0, 0);
+      };
+      const top_ = (t, back = "#/") =>
+        $(
+          `<div class="top"><a href="${back}">‹ ${back === "#/" ? "Home" : "Back"}</a><span class="mid">${esc(t)}</span></div>`,
+        );
+      const av = (w) =>
+        `<span class="av ${w === "?" ? "q" : w}" aria-hidden="true">${w === "?" ? "?" : w[0]}</span>`;
+      const page = (t, back) => {
+        const s = $('<main class="scr"></main>');
+        s.append(top_("", back), $(`<h1>${esc(t)}</h1>`));
+        return s;
+      };
+      const rowp = (x, from = "") =>
+        $(
+          `<a class="rowb" href="#/phrase/${id(x)}${from}"><span>${esc(card(id(x)).m)}</span><span class="lk">›</span></a>`,
+        );
+      const link = (h, t, s = "›") =>
+        $(
+          `<a class="rowb" href="${h}"><span>${esc(t)}</span><span class="lk">${esc(s)}</span></a>`,
+        );
+      const btn = (c, t, f) => {
+        const b = $(`<button class="${c}">${esc(t)}</button>`);
+        b.onclick = f;
+        return b;
+      };
+      const cleanup = () => document.querySelectorAll(".show").forEach((x) => x.remove());
+
+      function pastTalks() {
+        const o = S.past.map((p) =>
+          p.kind === "back"
+            ? { label: "After a week away", t: "You met Bee again", p: p.lines, back: 1 }
+            : {
+                label: "Day " + p.n,
+                t: day(p.n).title,
+                p: p.lines,
+                n: p.n,
+                x: day(p.n).x,
+                first: p.n === 1,
+              },
+        );
+        const half = isDone()
+          ? []
+          : Object.keys(S.lines).filter((x) => S.lines[x].n === S.n && day(S.n).news.includes(x));
+        if (half.length)
+          o.push({ label: "Day " + S.n, t: day(S.n).title, p: half, n: S.n, half: 1 });
+        return o;
+      }
+      function again(g) {
+        const st =
+          g.n && day(g.n).s.length
+            ? day(g.n)
+                .s.filter((s) => s.k === "ask")
+                .map((s) => ({ ...s, part: s.w }))
+            : steps(S, "Bee", g.p).map((s) => ({ ...s, part: "Bee" }));
+        st.push({ k: "end", part: g.n ? day(g.n).who || "Bee" : "Bee" });
+        S.run.old = { kind: "old", date: today(), st, i: 0, ph: 0 };
+        save();
+        go("#/talk/old");
+      }
+      function pastList() {
+        const w = $("<div></div>"),
+          all = pastTalks();
+        if (!all.length)
+          w.append(
+            $(
+              '<p class="mut" style="margin:10px 0">Your talks will stand here. The first one is with Bee.</p>',
+            ),
+          );
+        all.forEach((g, i) => {
+          const b = $(
+            `<details class="day"><summary><span><b>${g.label}. ${esc(g.t)}</b><span class="mut sm">${g.first ? "Your first talk. " : ""}${g.p.length} ${g.p.length === 1 ? "phrase" : "phrases"}${g.x ? `, and the exercise “${g.x[1]}”` : ""}</span></span></summary></details>`,
+          );
+          g.p.forEach((x) => b.append(rowp(x, "/d" + i)));
+          if (g.x) b.append(link(g.x[0], g.x[1], "Exercise ›"));
+          if (!g.half) {
+            const r = btn(
+              "chip",
+              g.first
+                ? "Have this first talk again, from memory"
+                : "Have this talk again, from memory",
+              () => again(g),
+            );
+            r.style.margin = "12px 0";
+            b.append(r);
+          }
+          w.append(b);
+        });
+        return w;
+      }
+
+      function rows(p) {
+        const o = [],
+          a = p.parts[0]?.[1] || [],
+          nOld = a.filter((s) => s.old).length,
+          D_ = day(p.n);
+        if (p.kind === "back") {
+          o.push([
+            "Bee",
+            "Bee is happy to talk",
+            `1 greeting, ${nOld} old ${nOld === 1 ? "line" : "lines"}. Then you can stop`,
+          ]);
+          if (p.parts[1])
+            o.push(["Lek", "Then you eat at Lek’s", `${p.parts[1][1].length} lines you know`]);
+          if (p.open)
+            o.push(["?", `${p.open[0]}’s question is still open`, "Then you are done for today"]);
+          return o;
+        }
+        if (p.n === 1)
+          o.push(
+            ["Bee", "First, two questions about you", "Your polite word and your country"],
+            ["Bee", "Then you talk with Bee", "5 new lines, then the same talk from memory"],
+          );
+        else {
+          const k = p.olds.length - D_.olds.length;
+          if (k)
+            o.push([
+              p.who,
+              `${p.who} asks what you know`,
+              `${k} ${k === 1 ? "line" : "lines"} from memory. ${p.n < 9 ? "Then you can stop" : "Then you are done for today"}`,
+            ]);
+          if (p.news.length)
+            o.push([
+              D_.who,
+              p.n === 5
+                ? "Then you order at Lek’s"
+                : p.n === 7
+                  ? "Then you answer Bee and go out"
+                  : `Then you answer ${D_.who}`,
+              `${p.news.length} new ${p.news.length === 1 ? "line" : "lines"}${D_.olds.length ? `, ${D_.olds.length} you know` : ""}`,
+            ]);
+        }
+        if (p.open)
+          o.push([
+            "?",
+            `${p.open[0]} asks ${p.openText ? "you again" : "something new"}`,
+            "Then you are done for today",
+          ]);
+        return o;
+      }
+      function home() {
+        const t = wake(),
+          done = isDone(),
+          r = S.run.today,
+          on = r && !done && (r.i || r.ph),
+          p = done ? null : plan(S, t),
+          s = $('<main class="scr"></main>');
+        const back = r && !done ? r.plan.kind === "back" : p?.kind === "back",
+          lab = done
+            ? S.past.at(-1)?.kind === "back"
+              ? "Welcome back"
+              : "Day " + S.past.at(-1)?.n
+            : back
+              ? "Welcome back"
+              : "Day " + S.n;
+        s.append(
+          $(
+            `<div class="top"><a class="past" href="#/past">Past talks</a><span class="mid">${lab}</span><a href="#/more" aria-label="More">More</a></div>`,
+          ),
+        );
+        const w = S.open?.[0];
+        let h,
+          sub,
+          q = S.open?.[1];
+        if (done) {
+          h = "That was your talk for today";
+          sub = q
+            ? `${w} asked you this at the end. Next time you learn to answer.`
+            : "You can answer every question that you have heard.";
+        } else if (back) {
+          h = "Long time no see!";
+          sub = "Bee says this to you today. Nothing is lost.";
+          q = "long-time-no-see";
+        } else if (S.n === 1) {
+          h = "Bee, your neighbour, says hello";
+          sub = "This is your first talk. You say hello back.";
+          q = "hello>Hello!";
+        } else if (q) {
+          h = `${w} asked you something`;
+          sub =
+            S.n === 8
+              ? "You know this question, but your old answer is not true today."
+              : "You cannot answer yet. Today you learn how.";
+        } else {
+          h = "Your old lines come back";
+          sub = "There is no new question today.";
+        }
+        s.append(
+          $(`<h1 style="margin-top:4px">${esc(h)}</h1>`),
+          $(`<p class="mut" style="margin:6px 0 12px">${esc(sub)}</p>`),
+        );
+        if (q) {
+          const o = ref(q),
+            c = $(
+              '<div class="card"><div style="display:flex;gap:14px;align-items:center"></div></div>',
+            ),
+            tn = tune(o.l, { words: false, label: "Play" }),
+            b = $(`<button aria-label="Play">${tri}</button>`);
+          b.onclick = () => play(o.l, tn);
+          c.firstChild.append(b, tn);
+          if ((S.n > 1 && !back) || done)
+            c.append(
+              btn("u sm", "Tell me what it means", (e) =>
+                e.currentTarget.replaceWith(
+                  $(
+                    `<p class="sm" style="min-height:44px;display:flex;align-items:center">“${esc(o.m)}”</p>`,
+                  ),
+                ),
+              ),
+            );
+          s.append(c);
+          if (S.n === 1 && !done)
+            s.append(
+              $(
+                '<a class="u sm" style="display:flex;align-items:center" href="#/sounds">The line shows how the voice goes up and down.</a>',
+              ),
+            );
+        }
+        if (!done) {
+          const ul = $('<ul class="plan" style="margin-top:14px"></ul>'),
+            li = (a, x, y) =>
+              ul.append(
+                $(
+                  `<li>${av(a)}<div><b>${esc(x)}</b><span class="mut sm">${esc(y)}</span></div></li>`,
+                ),
+              ),
+            R_ = rows(r ? { ...p, ...r.plan, openText: p.openText, parts: p.parts } : p);
+          R_.forEach(([a, x, y]) => {
+            if (a === "?" && S.want.length)
+              li(
+                "+",
+                S.want.length === 1
+                  ? "The line you asked for"
+                  : S.want.length + " lines you asked for",
+                S.want.map((w) => card(w).m).join(" "),
+              );
+            li(a, x, y);
+          });
+          s.append(ul);
+        } else {
+          s.append(
+            $(
+              '<p style="margin-top:20px">You can stop here. If you meet somebody today, say one of your lines to them.</p>',
+            ),
+          );
+          const a = $('<div class="chips"></div>');
+          a.append(btn("chip", "Have today’s talk again", () => again(pastTalks().at(-1))));
+          if (S.open) a.append(btn("chip", "Put it in my calendar", cal));
+          s.append(a);
+          if (S.want.length)
+            s.append(
+              $(
+                `<p class="mut sm">Next time also: ${esc(S.want.map((w) => card(w).m).join(" "))}</p>`,
+              ),
+            );
+        }
+        s.append($('<div class="grow" style="min-height:10px"></div>'));
+        if (!done) {
+          const st = on ? r.st[r.i] : null,
+            f = p.parts[0]?.[0];
+          s.append(
+            btn(
+              "pri",
+              on
+                ? `Go on with ${st.part === "You asked" ? "your own line" : n_(st.part)}`
+                : back
+                  ? "Say hello to Bee"
+                  : S.n === 1
+                    ? "Meet Bee"
+                    : `Start with ${f}`,
+              start,
+            ),
+          );
+        }
+        s.append(
+          $(
+            '<div class="bar"><a class="field" href="#/find">Find a phrase</a><a class="food" href="#/food">Food</a></div>',
+          ),
+        );
+        scr(s);
+        app.className = "wide";
+        shownFor = t;
+        const as = $('<aside class="aside"><h2>Past talks</h2></aside>');
+        as.append(pastList());
+        app.append(as);
+      }
+      let shownFor = "";
+
+      function cal() {
+        const d = new Date(Date.now() + 864e5),
+          p = (n) => String(n).padStart(2, "0"),
+          day_ = `${d.getFullYear()}${p(d.getMonth() + 1)}${p(d.getDate())}`;
+        const ics = [
+          "BEGIN:VCALENDAR",
+          "VERSION:2.0",
+          "PRODID:-//StreetThai//EN",
+          "BEGIN:VEVENT",
+          `UID:${Date.now()}@streetthai`,
+          `DTSTAMP:${day_}T000000Z`,
+          `DTSTART:${day_}T190000`,
+          `DTEND:${day_}T190500`,
+          `SUMMARY:${S.open[0]} asked you something in Thai`,
+          "END:VEVENT",
+          "END:VCALENDAR",
+        ].join("\r\n");
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(new Blob([ics], { type: "text/calendar" }));
+        a.download = "tomorrow.ics";
+        a.click();
+      }
+
+      const first9 = [
+        "from-australia",
+        "from-canada",
+        "from-france",
+        "from-germany",
+        "from-india",
+        "from-japan",
+        "from-poland",
+        "from-uk",
+        "from-the-us",
+      ];
+      const jobs0 = ["work-online", "work-at-a-company", "studying", "retired", "im-a-teacher"];
+      function talk(kind) {
+        wake();
+        const r = S.run[kind];
+        if (!r) return go(kind === "old" ? "#/past" : "#/");
+        const st = r.st[r.i],
+          s = $('<main class="scr"></main>'),
+          home_ = kind === "old" ? "#/past" : "#/",
+          date = today();
+        const same = r.st.filter(
+            (x) => x.part === st.part && !["open", "end", "close"].includes(x.k),
+          ),
+          pos = same.indexOf(st) + 1;
+        const tp = $(
+          `<div class="top"><button>${r.i ? "‹ Line before" : "‹ Stop"}</button><span class="mid">${pos ? `${esc(N(st.part))}, ${pos} of ${same.length}` : ""}</span><a href="${home_}">${r.i ? "Stop" : ""}</a></div>`,
+        );
+        tp.firstChild.onclick = () => {
+          if (r.i) {
+            r.i--;
+            r.ph = r.st[r.i].k === "ask" ? 1 : 0;
+          } else return go(home_);
+          save();
+          talk(kind);
+        };
+        s.append(tp);
+        const next = () => {
+            r.i++;
+            r.ph = 0;
+            if (r.i >= r.st.length) r.i = r.st.length - 1;
+            save();
+            talk(kind);
+          },
+          ph = (n) => {
+            r.ph = n;
+            save();
+            talk(kind);
+          };
+        const mid = $('<div class="grow"></div>'),
+          foot = $(
+            '<div style="display:flex;flex-direction:column;gap:10px;padding-top:12px"></div>',
+          );
+        s.append(mid, foot);
+        if (!r.ph && (st.first || (st.note && st.k === "ask")))
+          mid.append(
+            $(`<p class="mut" style="margin-bottom:12px">${esc(st.first || st.note)}</p>`),
+          );
+        if (
+          !r.ph &&
+          st.first &&
+          r.i &&
+          kind === "today" &&
+          (r.plan.n > 1 || r.plan.kind === "back")
+        )
+          foot.append(btn("u sm", "Enough for today? Stop here.", () => go("#/")));
+        let auto;
+        const says = (w, x, { words = false, say = "says" } = {}) => {
+          const o = ref(x),
+            b = $(
+              `<section class="card" style="margin-bottom:14px"><div style="display:flex;gap:12px;align-items:center">${av(w)}<b style="font-weight:600">${N(w)} ${say}</b></div></section>`,
+            ),
+            t = tune(o.l, { words, small: true, label: `Play what ${n_(w)} says` });
+          if (words) b.append($(`<p style="margin:8px 0 2px">${esc(o.m)}</p>`));
+          b.append(t);
+          mid.append(b);
+          return { t, o, b };
+        };
+        const mine = (x, note) => {
+          const o = ref(x, 1),
+            b = $(
+              `<section><p class="mut">${esc(note)}</p><h1 style="margin:4px 0 8px">${esc(o.m)}</h1></section>`,
+            ),
+            t = tune(o.l, { label: "Play your line" });
+          b.append(t);
+          const c = $('<div class="chips"></div>');
+          c.append(
+            btn("chip", "Play", () => play(o.l, t)),
+            btn("chip", "Slower", () => play(o.l, t, 0.65)),
+          );
+          b.append(c);
+          mid.append(b);
+          return { t, o };
+        };
+        const list = (xs, f) =>
+          xs.forEach((x) =>
+            mid.append(
+              btn("rowb", card(x).m, () => {
+                f(x);
+                next();
+              }),
+            ),
+          );
+        if (st.k === "ask") {
+          if (!r.ph) {
+            let h;
+            if (st.say) {
+              h = says(st.w, st.say);
+              auto = () => play(h.o.l, h.t);
+              h.b.append(
+                btn("u sm", `What did ${n_(st.w)} say?`, (e) =>
+                  e.currentTarget.replaceWith(
+                    $(`<p style="padding:10px 0 4px">${N(st.w)} said: “${esc(h.o.m)}”</p>`),
+                  ),
+                ),
+              );
+            }
+            mid.append(
+              $(`<h1>${esc(st.cue || `Answer ${n_(st.w)} out loud`)}</h1>`),
+              $(`<p class="mut" style="margin-top:6px">${HIDDEN} Say them from memory.</p>`),
+            );
+            const o = ref(st.you, 1),
+              first = () =>
+                $(
+                  `<p style="margin-top:10px">It starts with <b style="color:var(--${o.l.s[0][1]});font-size:22px">${esc(o.l.s[0][0])}</b>.</p>`,
+                );
+            if (st.hint) mid.append(first());
+            const c = $('<div class="chips"></div>');
+            if (h) c.append(btn("chip", `Hear ${n_(st.w)} slower`, () => play(h.o.l, h.t, 0.65)));
+            if (!st.hint)
+              c.append(btn("chip", "First sound", (e) => e.currentTarget.replaceWith(first())));
+            mid.append(c);
+            foot.append(btn("pri", "I said it. Show my line", () => ph(1)));
+          } else if (r.ph === 1) {
+            const m = mine(st.you, `${SHOWN} Listen and compare.`);
+            auto = () => play(m.o.l, m.t);
+            const w = $('<div class="two"></div>');
+            w.append(
+              btn("sec", "Not yet", () => {
+                noteSaid(S, st.you, st.w, date, false);
+                const { first, note, ...c } = st;
+                let j = r.i;
+                while (j + 1 < r.st.length && r.st[j + 1].part === st.part) j++;
+                const last = j === r.i;
+                if (!last) j--;
+                if (r.st.filter((x) => x.you === st.you && x.again).length < 2) {
+                  r.st.splice(j + 1, 0, { ...c, again: 1 });
+                  if (last) st.end = undefined;
+                }
+                st.end ? ph(2) : next();
+              }),
+              btn("pri", "I knew it", () => {
+                noteSaid(S, st.you, st.w, date, true);
+                st.end ? ph(2) : next();
+              }),
+            );
+            foot.append(
+              $(
+                '<p class="mut sm" style="text-align:center">If you say “not yet”, it comes back in a minute.</p>',
+              ),
+              w,
+            );
+          } else {
+            const h = says(st.w, st.end, { words: true, say: "answers" });
+            auto = () => play(h.o.l, h.t);
+            foot.append(btn("pri", "Next", next));
+          }
+        }
+        if (st.k === "learn") {
+          const done_ = () => {
+            noteLearn(S, st.you, st.w, date);
+            st.end ? ph(2) : next();
+          };
+          if (!r.ph) {
+            let q;
+            if (st.say) {
+              q = ref(st.say);
+              const b = $(
+                `<button class="rowb" style="border:0;background:var(--soft);border-radius:18px;padding:8px 14px;margin-bottom:12px"><span>${N(st.w)}: “${esc(q.m)}”</span><span class="lk">Play</span></button>`,
+              );
+              b.onclick = () => play(q.l, null);
+              mid.append(b);
+            }
+            const m = mine(
+              st.you,
+              st.you === "FROM" && S.noCountry
+                ? "The UK is the example. Say your own country in its place."
+                : st.note,
+            );
+            auto = async () => {
+              if (q) await play(q.l, null);
+              if (m.t.isConnected) play(m.o.l, m.t);
+            };
+            mid.append(
+              $(`<p class="mut">${SHOWN} Listen, then say them out loud two or three times.</p>`),
+            );
+            foot.append(btn("pri", "Next", done_));
+          } else {
+            const h = says(st.w, st.end, { words: true, say: "answers" });
+            auto = () => play(h.o.l, h.t);
+            foot.append(btn("pri", "Next", next));
+          }
+        }
+        if (st.k === "slow") {
+          const tl = st.tool || "speak-slowly";
+          if (!r.ph) {
+            const h = says(st.w, st.say);
+            auto = () => play(h.o.l, h.t);
+            mid.append(
+              $(
+                `<h1>${tl === "speak-slowly" ? "Too fast? Use your line" : "What was that? Use your line"}</h1>`,
+              ),
+              $('<p class="mut" style="margin-top:8px">Say it out loud, then press it.</p>'),
+            );
+            foot.append(btn("pri", P[tl].m, () => ph(1)));
+          } else {
+            const h = says(st.w, st.say, { words: true, say: "says it slowly" });
+            auto = async () => {
+              await play(ref(tl, 1).l, null);
+              if (h.t.isConnected) await play(h.o.l, h.t, 0.65);
+            };
+            mid.append(btn("chip", "Hear it slowly again", () => play(h.o.l, h.t, 0.65)));
+            foot.append(btn("pri", "Learn to answer", next));
+          }
+        }
+        if (st.k === "voice") {
+          mid.append(
+            $("<h1>Which polite word do you say?</h1>"),
+            $(
+              '<p class="mut" style="margin:6px 0 14px">It stands at the end of a line. You can change it later in “More”.</p>',
+            ),
+          );
+          [
+            ["f", "kâ, as women say"],
+            ["m", "kráp, as men say"],
+          ].forEach(([k, t]) => {
+            const b = btn("sec", t, () => {
+              S.voice = k;
+              next();
+            });
+            b.style.marginBottom = "10px";
+            mid.append(b);
+          });
+        }
+        if (st.k === "country") {
+          const f = (x) => {
+              S.country = x;
+              S.noCountry = 0;
+            },
+            all = Object.keys(D.more)
+              .filter((x) => x.startsWith("from-"))
+              .concat("from-uk"),
+            a = first9.filter(card),
+            rest = all
+              .filter((x) => !a.includes(x))
+              .sort((x, y) => (card(x).m < card(y).m ? -1 : 1));
+          mid.append(
+            $("<h1>Where are you from?</h1>"),
+            $('<p class="mut" style="margin:6px 0 6px">You learn to say this one.</p>'),
+          );
+          list(a, f);
+          mid.append(
+            btn("rowb", "More countries", (e) => {
+              e.currentTarget.remove();
+              list(rest, f);
+              mid.append(
+                btn("rowb", "My country is not here", () => {
+                  S.country = "from-uk";
+                  S.noCountry = 1;
+                  next();
+                }),
+              );
+            }),
+          );
+        }
+        if (st.k === "stay") {
+          const h = says(st.w, st.say, { words: true });
+          auto = () => play(h.o.l, h.t);
+          mid.append($("<h1>What is true for you?</h1>"));
+          list(["live-here", "on-holiday"], (x) => {
+            S.stay = x;
+          });
+        }
+        if (st.k === "job") {
+          mid.append(
+            $("<h1>What is true for you?</h1>"),
+            $('<p class="mut" style="margin:6px 0 6px">You learn only this one.</p>'),
+          );
+          const f = (x) => {
+            S.job = x;
+          };
+          list(jobs0.filter(card), f);
+          const m = [
+            "im-a-nurse",
+            "im-a-doctor",
+            "im-an-engineer",
+            "im-a-programmer",
+            "im-a-chef",
+            "im-a-designer",
+            "my-own-business",
+          ].filter(card);
+          if (m.length)
+            mid.append(
+              btn("rowb", "Another job", (e) => {
+                e.currentTarget.remove();
+                list(m, f);
+              }),
+            );
+        }
+        const fin = () => {
+          finish(r);
+          S.run.today = null;
+          save();
+          go("#/");
+        };
+        if (st.k === "open") {
+          const h = says(st.w, st.say, { say: st.text ? "asks" : "asks something new" });
+          auto = () => play(h.o.l, h.t);
+          mid.append(
+            $(`<h1>${esc(st.text?.[0] || "You cannot answer this yet")}</h1>`),
+            $(
+              `<p style="margin-top:8px">${esc(st.text?.[1] || "Next time you learn how. Your talk for today ends here.")}</p>`,
+            ),
+          );
+          const c = $('<div class="chips"></div>');
+          c.append(
+            btn("chip", "Hear it again", () => play(h.o.l, h.t)),
+            btn("chip", "Tell me what it means", (e) =>
+              e.currentTarget.replaceWith($(`<p>“${esc(h.o.m)}”</p>`)),
+            ),
+          );
+          mid.append(c);
+          foot.append(btn("pri", "Done for today", fin));
+        }
+        if (st.k === "close") {
+          mid.append(
+            $("<h1>That was your talk for today</h1>"),
+            $('<p style="margin-top:8px">Your old lines go on coming back.</p>'),
+          );
+          foot.append(btn("pri", "Done for today", fin));
+        }
+        if (st.k === "end") {
+          mid.append(
+            $("<h1>That was the whole talk</h1>"),
+            $('<p style="margin-top:8px">These lines will also come back in your next talks.</p>'),
+          );
+          foot.append(
+            btn("pri", "Done", () => {
+              S.run.old = null;
+              save();
+              go("#/past");
+            }),
+          );
+        }
+        scr(s);
+        auto && requestAnimationFrame(() => requestAnimationFrame(auto));
+      }
+
+      function pastPage() {
+        const s = page("Past talks");
+        s.append(pastList());
+        scr(s);
+      }
+
+      const syn = {
+        toilet: "restroom",
+        bathroom: "restroom",
+        wc: "restroom",
+        loo: "restroom",
+        spice: "spicy",
+        hot: "spicy",
+        chilli: "chili",
+        doctor: "hospital",
+        emergency: "help",
+        sos: "help",
+        cost: "much",
+        price: "much",
+        cheap: "much",
+        pay: "pay",
+        card: "scan",
+        qr: "scan",
+        slowly: "slower",
+        slow: "slower",
+        repeat: "again",
+        taxi: "pull",
+        driver: "pull",
+        cab: "pull",
+        bye: "off",
+        goodbye: "off",
+        hi: "hello",
+        thanks: "thank",
+        hungry: "hungry",
+        understand: "understand",
+        water: "water",
+        job: "work",
+        country: "from",
+        cheque: "bill",
+        check: "bill",
+        tasty: "delicious",
+        yummy: "delicious",
+        sick: "ill",
+        ill: "ill",
+        vegetarian: "meat",
+        veggie: "meat",
+        drugstore: "medicine",
+        pharmacy: "medicine",
+        ambulance: "ambulance",
+        sugar: "sweet",
+      };
+      const tools = [
+        [
+          "#/past",
+          "Past talks: your first talk and every day since",
+          "first talk conversation yesterday repeat review day past bee",
+        ],
+        ["#/prices", "Listen to prices", "price numbers baht money exercise listen"],
+        ["#/answers", "Listen to answers", "answers exercise listen reply"],
+        ["#/words", "Words, 40 sets", "words numbers countries jobs sets vocabulary"],
+        ["#/build", "Build a sentence", "build sentence grammar"],
+        ["#/sounds", "How to read the sounds", "sounds letters read tones vowels"],
+        ["#/food", "Food: 31 dishes to order", "food dish menu order eat restaurant"],
+      ];
+      function find(q0 = "") {
+        const s = page("Find a phrase");
+        s.append(
+          $('<p class="mut" style="margin:4px 0 12px">Write it in English, in your own word.</p>'),
+        );
+        const i = $(
+            '<input type="search" aria-label="What do you want to say?" placeholder="What do you want to say?" autocomplete="off">',
+          ),
+          o = $('<div style="padding-top:8px"></div>');
+        i.value = find.q || "";
+        s.append(i, o);
+        const run = () => {
+          find.q = i.value;
+          const tk = i.value
+            .toLowerCase()
+            .replace(/[^a-z0-9' ]/g, "")
+            .split(/\s+/)
+            .filter(
+              (t) =>
+                t &&
+                ![
+                  "the",
+                  "a",
+                  "i",
+                  "is",
+                  "to",
+                  "my",
+                  "please",
+                  "me",
+                  "you",
+                  "do",
+                  "in",
+                  "of",
+                  "for",
+                  "want",
+                  "need",
+                  "where",
+                  "can",
+                  "it",
+                ].includes(t),
+            );
+          o.replaceChildren();
+          if (!i.value.trim()) {
+            o.append($('<h2 style="margin-top:14px">Needed right now</h2>'));
+            [
+              "help-me",
+              "call-an-ambulance",
+              "where-toilet",
+              "not-spicy",
+              "dont-understand",
+              "speak-slowly",
+              "how-much",
+            ]
+              .filter((x) => P[x])
+              .forEach((x) => o.append(rowp(x, "/find")));
+            o.append(
+              $("<h2>Everything in the app</h2>"),
+              link("#/topics", "All phrases by subject"),
+            );
+            tools.forEach((t) => o.append(link(t[0], t[1])));
+            return;
+          }
+          const words = tk.length ? tk : i.value.toLowerCase().split(/\s+/);
+          const score = (t) => {
+            t = t.toLowerCase();
+            return words.reduce(
+              (n, w) =>
+                n +
+                (new RegExp("\\b" + w.replace(/\W/g, "")).test(t)
+                  ? 2
+                  : syn[w] && new RegExp("\\b" + syn[w]).test(t)
+                    ? 2
+                    : 0),
+              0,
+            );
+          };
+          const full = 2 * words.length,
+            rank = [];
+          const add = (n, free, el) => n && rank.push([n, free, el]);
+          tools.forEach((t) =>
+            add(score(t[1] + " " + t[2]) >= full ? full + 1 : 0, 1, () => link(t[0], t[1])),
+          );
+          Object.keys(P).forEach((k) => add(score(P[k].m), 1, () => rowp(k, "/find")));
+          dishes.forEach((d) =>
+            add(score(d.n + " " + d.d), 1, () => link("#/food/" + d.id, d.n, "Food ›")),
+          );
+          topics.forEach((t) =>
+            add(score(t.title), t.free ? 1 : 0, () =>
+              link(
+                t.free ? "#/topic/" + t.id : "#/pass",
+                t.title,
+                t.free ? "Subject ›" : "🔒 Subject ›",
+              ),
+            ),
+          );
+          Object.keys(D.more).forEach((k) => add(score(D.more[k].m), 1, () => rowp(k, "/find")));
+          sets
+            .filter((x) => !x.lock)
+            .forEach((x) =>
+              x.w.forEach((w) =>
+                add(Math.max(0, score(w.m) - 1), 1, () =>
+                  link("#/words/" + x.id, w.m, `Word in “${x.title}” ›`),
+                ),
+              ),
+            );
+          const best = Math.max(0, ...rank.map((x) => x[0]));
+          rank
+            .filter((x) => x[0] >= Math.min(best, full) - 1)
+            .sort((a, b) => b[1] - a[1] || b[0] - a[0])
+            .slice(0, 16)
+            .forEach((x) => o.append(x[2]()));
+          if (!o.children.length)
+            o.append(
+              $(
+                '<p style="margin:14px 0">There is no phrase for this in the app. Try a shorter word.</p>',
+              ),
+              link("#/topics", "All phrases by subject"),
+            );
+        };
+        i.oninput = run;
+        run();
+        scr(s);
+        if (!("ontouchstart" in window)) i.focus({ preventScroll: true });
+      }
+
+      function showThai(l) {
+        const x = $(
+          `<div class="show" role="dialog" aria-label="Thai to show"><div lang="th">${esc(l.t)}</div><button class="sec" style="background:#edf1f7;color:#112d4e">Close</button></div>`,
+        );
+        x.lastChild.onclick = () => x.remove();
+        document.body.append(x);
+        x.lastChild.focus();
+      }
+      function phrasePage(x, from) {
+        const p = card(x);
+        if (!p) return go("#/find");
+        let list = [],
+          back = "#/topics",
+          place = "";
+        if (from?.[0] === "d") {
+          const g = pastTalks()[+from.slice(1)];
+          list = (g?.p || []).map(id);
+          back = "#/past";
+          place = g?.label || "";
+        } else if (from === "find") back = "#/find";
+        else {
+          const t = topics.find((t) => t.free && t.scenes.some((s) => s[1].includes(x)));
+          if (t) {
+            list = t.scenes.flatMap((s) => s[1]);
+            back = "#/topic/" + t.id;
+          }
+        }
+        const s = $('<main class="scr"></main>');
+        s.append(top_(place, back));
+        const l = p.l[S.voice];
+        s.append($(`<h1 style="margin-bottom:8px">${esc(p.m)}</h1>`));
+        const t = tune(l, { label: "Play your line" });
+        s.append(t);
+        const c = $('<div class="chips"></div>');
+        c.append(
+          btn("chip", "Play", () => play(l, t)),
+          btn("chip", "Slower", () => play(l, t, 0.65)),
+          btn("chip", "Show it in Thai", () => showThai(l)),
+        );
+        s.append(c);
+        const known = Object.keys(S.lines).map(id).includes(x),
+          wb = btn("sec", "", () => {
+            S.want = S.want.includes(x) ? S.want.filter((w) => w !== x) : [...S.want, x];
+            save();
+            lab();
+          }),
+          lab = () =>
+            (wb.textContent = S.want.includes(x)
+              ? "✓ It is in your next talk"
+              : "Put it in my next talk");
+        lab();
+        if (!known || from === "find") s.append(wb);
+        if (p.r.length) {
+          s.append($("<h2>They may answer</h2>"));
+          p.r.forEach((r) => {
+            const o = r.l[S.voice === "f" ? "m" : "f"],
+              b = $(
+                `<div><button class="rowb"><span>${esc(r.m)}</span><span class="lk">Play</span></button></div>`,
+              );
+            b.firstChild.onclick = () => {
+              if (!b.children[1]) b.append(tune(o, { small: true, label: "Play the answer" }));
+              play(o, b.children[1]);
+            };
+            s.append(b);
+          });
+        }
+        if (p.tip) s.append($(`<p class="mut" style="margin-top:16px">${esc(p.tip)}</p>`));
+        const i = list.indexOf(x),
+          suf = from ? "/" + from : "";
+        if (list.length) {
+          s.append($('<div class="grow"></div>'));
+          const n = $('<div class="two" style="margin-top:20px"></div>');
+          if (i > 0)
+            n.append($(`<a class="sec" href="#/phrase/${list[i - 1]}${suf}">‹ Phrase before</a>`));
+          if (i < list.length - 1)
+            n.append($(`<a class="sec" href="#/phrase/${list[i + 1]}${suf}">Next phrase ›</a>`));
+          s.append(n);
+        }
+        scr(s);
+        requestAnimationFrame(() => requestAnimationFrame(() => t.isConnected && play(l, t)));
+      }
+      function topicsPage() {
+        const s = page("All phrases by subject", "#/find");
+        [
+          ["Free", 1],
+          ["With the Thailand Pass", 0],
+        ].forEach(([h, f]) => {
+          s.append($(`<h2>${h}</h2>`));
+          topics
+            .filter((t) => +!!t.free === f)
+            .forEach((t) =>
+              s.append(
+                link(
+                  f ? "#/topic/" + t.id : "#/pass",
+                  t.title,
+                  f ? t.scenes.reduce((n, x) => n + x[1].length, 0) : "🔒 " + t.n,
+                ),
+              ),
+            );
+        });
+        scr(s);
+      }
+      function topicPage(x) {
+        const t = topics.find((t) => t.id === x && t.free);
+        if (!t) return go("#/topics");
+        const s = page(t.title, "#/topics");
+        t.scenes.forEach((c) => {
+          s.append($(`<h2>${esc(c[0])}</h2>`));
+          c[1].forEach((p) => s.append(rowp(p)));
+        });
+        scr(s);
+      }
+      // Word for word from the staging app, /food and /food/<dish>
+      const warn = () =>
+        $(
+          `<p style="margin:10px 0 14px">If you have a food allergy, or a food makes you ill, don't use this app to decide what is safe to eat. Sauces, pastes and stock can have shrimp, fish or peanuts that are not named.</p>`,
+        );
+      function food() {
+        const s = page("Food");
+        s.append(
+          $(
+            '<p class="mut" style="margin-top:4px">Order a dish in one line, or show it in Thai.</p>',
+          ),
+          warn(),
+        );
+        const n = {
+          rice: "Rice dishes",
+          noodles: "Noodles",
+          "curries-soups": "Curries and soups",
+          "grilled-salads": "Salads, grilled and fried dishes",
+          "vegetables-sides": "Vegetables and sides",
+          sweets: "Sweets",
+          drinks: "Drinks",
+        };
+        Object.keys(n).forEach((k) => {
+          s.append($(`<h2>${n[k]}</h2>`));
+          dishes
+            .filter((d) => d.k === k)
+            .forEach((d) =>
+              s.append(
+                $(
+                  `<a class="rowb" href="#/food/${d.id}"><span><b style="font-weight:600">${esc(d.n)}</b><br><span class="mut sm">${esc(d.d)}</span></span><span class="lk">›</span></a>`,
+                ),
+              ),
+            );
+        });
+        scr(s);
+      }
+      function dish(x) {
+        const d = dishes.find((d) => d.id === x),
+          l = d.l[S.voice],
+          s = page(d.n, "#/food");
+        s.append($(`<p class="mut" style="margin:4px 0 14px">${esc(d.d)}</p>`), warn());
+        const t = tune(l, { small: true, label: "Play your order" });
+        s.append(t);
+        const c = $('<div class="chips"></div>');
+        c.append(
+          btn("chip", "Play", () => play(l, t)),
+          btn("chip", "Slower", () => play(l, t, 0.65)),
+        );
+        s.append(
+          c,
+          btn("pri", "Show it in Thai", () => showThai(l)),
+          ...(d.c.length ? [$("<h2>Add how you like it</h2>")] : []),
+        );
+        d.c
+          .map((i) => extra[i])
+          .filter(Boolean)
+          .forEach((e) => {
+            const el = e.l[S.voice],
+              b = $(
+                `<div><button class="rowb"><span>${esc(e.m)}</span><span class="lk">Play</span></button></div>`,
+              );
+            b.firstChild.onclick = () => {
+              if (!b.children[1]) b.append(tune(el, { small: true }));
+              play(el, b.children[1]);
+            };
+            s.append(b);
+          });
+        scr(s);
+      }
+      const shuf = (a) =>
+        a
+          .map((x) => [Math.random(), x])
+          .sort((a, b) => a[0] - b[0])
+          .map((x) => x[1]);
+      function quiz(title, rounds, back) {
+        let n = 0;
+        const step = () => {
+          const s = page(title, back);
+          if (n >= rounds.length) {
+            s.append(
+              $('<p style="margin:14px 0 20px">That was all. You can do it again at any time.</p>'),
+              btn("pri", "Again", () => render()),
+            );
+            return scr(s);
+          }
+          const r = rounds[n],
+            o = r.l,
+            t = tune(o, { words: false, label: "Play" });
+          s.append(
+            $(
+              `<p class="mut" style="margin:4px 0 14px">${n + 1} of ${rounds.length}. ${esc(r.q)}</p>`,
+            ),
+          );
+          const c = $('<div class="card"></div>');
+          c.append(t);
+          s.append(c);
+          const w = $('<div class="chips"></div>');
+          w.append(
+            btn("chip", "Hear it again", () => play(o, t)),
+            btn("chip", "Slower", () => play(o, t, 0.65)),
+          );
+          s.append(w);
+          const a = $('<div style="display:grid;gap:10px"></div>');
+          shuf([r.a, ...r.x]).forEach((x) =>
+            a.append(
+              btn("sec", x, () => {
+                stop();
+                a.replaceChildren(
+                  $(`<p>${x === r.a ? "Yes." : "Not this one."} It was “${esc(r.a)}”.</p>`),
+                  tune(o, { small: true }),
+                  btn("pri", "Next", () => {
+                    n++;
+                    step();
+                  }),
+                );
+              }),
+            ),
+          );
+          s.append(a);
+          scr(s);
+          play(o, t);
+        };
+        step();
+      }
+      const ov = () => (S.voice === "f" ? "m" : "f");
+      function pricesPage() {
+        quiz(
+          "Listen to prices",
+          shuf(prices).map((p) => ({
+            q: "Which price did you hear?",
+            l: p.l[ov()],
+            a: "฿" + p.b,
+            x: shuf(prices.filter((z) => z !== p))
+              .slice(0, 3)
+              .map((z) => "฿" + z.b),
+          })),
+          before,
+        );
+      }
+      function answersPage() {
+        const all = Object.values(P)
+          .filter((p) => p.r.length)
+          .flatMap((p) => p.r.map((r) => [p, r]));
+        quiz(
+          "Listen to answers",
+          shuf(all)
+            .slice(0, 6)
+            .map(([p, r]) => ({
+              q: `You say: “${p.m}” What do they answer?`,
+              l: r.l[ov()],
+              a: r.m,
+              x: shuf([...new Set(all.map((z) => z[1].m))].filter((m) => m !== r.m)).slice(0, 2),
+            })),
+          before,
+        );
+      }
+      function wordsPage() {
+        const s = page("Words", "#/find");
+        [
+          ["Free", 0],
+          ["With the Thailand Pass", 1],
+        ].forEach(([h, k]) => {
+          s.append($(`<h2>${h}</h2>`));
+          sets
+            .filter((x) => +!!x.lock === k)
+            .forEach((x) =>
+              s.append(
+                link(
+                  k ? "#/pass" : "#/words/" + x.id,
+                  x.title,
+                  k ? "🔒 Pass" : x.w.length + " words",
+                ),
+              ),
+            );
+        });
+        scr(s);
+      }
+      function wordSet(x) {
+        const w = sets.find((z) => z.id === x),
+          s = page(w.title, "#/words");
+        if (w.note) s.append($(`<p class="mut" style="margin-top:6px">${esc(w.note)}</p>`));
+        w.w.forEach((z) => {
+          const l = z.l[S.voice],
+            b = $(`<div class="rowb" style="flex-wrap:wrap"><span>${esc(z.m)}</span></div>`),
+            t = tune(l, { small: true, label: "Play " + z.m });
+          t.style.width = "auto";
+          b.append(t);
+          s.append(b);
+        });
+        scr(s);
+      }
+      function buildPage() {
+        const s = page("Build a sentence", "#/find");
+        s.append(
+          $('<p class="mut" style="margin:4px 0 8px">Each sentence grows step by step.</p>'),
+        );
+        builds.forEach((b, i) =>
+          s.append(link("#/build/" + i, ((q) => q.m || P[q.p].m)(b.steps.at(-1)))),
+        );
+        scr(s);
+      }
+      function buildOne(i) {
+        const s = page("Step by step", "#/build");
+        builds[i].steps.forEach((q) => {
+          const o = q.p ? P[q.p] : q,
+            l = o.l[S.voice];
+          s.append($(`<h2>${esc(o.m)}</h2>`), tune(l, { small: true }));
+        });
+        scr(s);
+      }
+      function plain(t, ps, links = [], back = "#/more") {
+        const s = page(t, back);
+        ps.forEach((p) => s.append($(`<p style="margin-top:12px">${esc(p)}</p>`)));
+        s.append($('<div style="height:12px"></div>'));
+        links.forEach((l) => s.append(link(...l)));
+        scr(s);
+      }
+      /* text of "How to read the sounds", word for word from the app */
+      const soundText = [
+        [
+          "Tone changes meaning",
+          "The line and its colour show the tone. Only a rising tone dips first.",
+          ["rice, falling tone", "white, rising tone"],
+        ],
+        [
+          "Short and long vowels",
+          "A vowel written twice is long.",
+          ["card, short vowel", "baht, long vowel"],
+        ],
+        [
+          "Similar consonants",
+          "Listen and repeat. Say bp and g with no puff of air, as in s<u>p</u>ot and s<u>k</u>y.",
+          [
+            "b as in <u>b</u>ed",
+            "bp as in s<u>p</u>ot",
+            "p as in <u>p</u>et",
+            "g as in s<u>k</u>y",
+            "k as in <u>k</u>iss",
+          ],
+        ],
+        [
+          "Four new vowel letters",
+          "Listen to ʉ, ɛ, ɔ and ə, and repeat.",
+          [
+            "give back, mid tone",
+            "already, high tone",
+            "tell, low tone",
+            "you (to a close friend), mid tone",
+          ],
+        ],
+      ];
+      function soundsPage() {
+        const s = page("How to read the sounds", before);
+        soundText.forEach(([h, p, lb], i) => {
+          s.append($(`<h2>${h}</h2>`), $(`<p>${p}</p>`));
+          if (!i) {
+            const k = $('<div class="chips" aria-label="The five tones"></div>');
+            ["m", "l", "f", "h", "r"].forEach((t) =>
+              k.append(
+                $(
+                  `<span style="display:flex;flex-direction:column;align-items:center;width:54px"><svg width="44" height="46"><path d="${shape[t](44)}" fill="none" stroke-width="8" stroke-linecap="round" style="stroke:var(--${t})"/></svg><span class="sm mut">${tones[t]}</span></span>`,
+                ),
+              ),
+            );
+            s.append(k);
+          }
+          sounds[i][1].forEach((w, j) => {
+            const l = w.l[S.voice],
+              b = $(`<div class="rowb"><span>${lb[j]}</span></div>`),
+              t = tune(l, { small: true, words: true, label: "Play " + w.m });
+            t.querySelectorAll("small").forEach((x) => x.remove());
+            t.style.width = "auto";
+            b.append(t);
+            s.append(b);
+          });
+        });
+        scr(s);
+      }
+      function more() {
+        const s = page("More");
+        s.append($("<h2>Your polite word</h2>"));
+        const v = $('<div class="two"></div>');
+        [
+          ["f", "kâ, as women say"],
+          ["m", "kráp, as men say"],
+        ].forEach(([k, t]) =>
+          v.append(
+            btn(S.voice === k ? "pri" : "sec", t, () => {
+              S.voice = k;
+              save();
+              more();
+            }),
+          ),
+        );
+        s.append(v, $("<h2>Light or dark</h2>"));
+        const h = $('<div class="two"></div>');
+        [
+          ["", "Like phone"],
+          ["light", "Light"],
+          ["dark", "Dark"],
+        ].forEach(([k, t]) =>
+          h.append(
+            btn(S.theme === k ? "pri" : "sec", t, () => {
+              S.theme = k;
+              theme();
+              save();
+              more();
+            }),
+          ),
+        );
+        s.append(
+          h,
+          $("<h2>The rest</h2>"),
+          link("#/prices", "Listen to prices"),
+          link("#/answers", "Listen to answers"),
+          link("#/saved", "Lines you asked for"),
+          link("#/sounds", "How to read the sounds"),
+          link("#/pass", "Thailand Pass"),
+          link("#/account", "Sign in"),
+          link("#/help", "Help and legal"),
+        );
+        scr(s);
+      }
+      function saved() {
+        const s = page("Lines you asked for", "#/more");
+        S.want.length
+          ? S.want.forEach((x) => s.append(rowp(x, "/find")))
+          : s.append(
+              $(
+                '<p style="margin-top:12px">None yet. Open any phrase and press “Put it in my next talk”.</p>',
+              ),
+            );
+        s.append(link("#/find", "Find a phrase"));
+        scr(s);
+      }
+
+      function render() {
+        stop();
+        cleanup();
+        const [, a = "", b, c] = location.hash.split("/");
+        const m = {
+          "": home,
+          past: pastPage,
+          find,
+          food: () => (b ? dish(b) : food()),
+          talk: () => talk(b),
+          phrase: () => phrasePage(b, c),
+          topics: topicsPage,
+          topic: () => topicPage(b),
+          prices: pricesPage,
+          answers: answersPage,
+          words: () => (b ? wordSet(b) : wordsPage()),
+          build: () => (b ? buildOne(b) : buildPage()),
+          more,
+          saved,
+          sounds: soundsPage,
+          pass: () =>
+            plain(
+              "Thailand Pass",
+              [
+                "$19.99 once, tax included. Never renews. It lasts 90 days.",
+                `You get ${topics.filter((t) => !t.free).reduce((n, t) => n + t.n, 0)} more phrases and ${sets.filter((x) => x.lock).length} more sets of words.`,
+                `Always free: ${Object.keys(P).length} phrases with their replies, ${sets.filter((x) => !x.lock).length} sets of words, ${builds.length} sentences to build, ${dishes.length} dishes, “Listen to prices”, “Listen to answers” with the free phrases, “How to read the sounds” and the first conversation.`,
+              ],
+              [["#/topics", "All phrases by subject"]],
+            ),
+          account: () =>
+            plain("Sign in", [
+              "An account keeps your Thailand Pass. You do not need one to learn.",
+            ]),
+          help: () =>
+            plain(
+              "Help and legal",
+              [
+                "Contact us: support@streetthai.app. We reply in English.",
+                "The voices are AI voices.",
+              ],
+              [
+                ["#/sounds", "How to read the sounds"],
+                ["#/past", "Your first talk"],
+              ],
+            ),
+        };
+        (m[a] || home)();
+      }
+      const stay = ["#/sounds", "#/prices", "#/answers"];
+      addEventListener("hashchange", (e) => {
+        const o = new URL(e.oldURL).hash || "#/";
+        if (!stay.includes(o) && !o.startsWith("#/talk")) before = o;
+        render();
+      });
+      document.addEventListener("visibilitychange", () => {
+        if (!document.hidden && shownFor !== today() && /^#?\/?$/.test(location.hash)) render();
+      });
+      render();
+    </script>
+  </body>
+</html>
