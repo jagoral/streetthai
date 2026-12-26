@@ -29,16 +29,16 @@ export const wordSets: readonly MapWordSet[] = [
     id: "building-numbers",
     title: "Building numbers",
     endsOnPhraseId: "how-much",
+    note: "Said short: rɔ́ɔi yîi 120, rɔ́ɔi hâa 150, pan sɔ̌ɔng 1,200. In full: nʉ̀ng rɔ́ɔi hâa bàat 105.",
     buildsOn: "numbers",
-    note: "Prices often drop the last “ten” or “hundred”: rɔ́ɔi yîi is 120, pan sɔ̌ɔng is 1,200.",
     words: [
+      { id: "word-eleven", meaning: "eleven" },
+      { id: "word-twelve", meaning: "twelve" },
+      { id: "word-twenty-one", meaning: "twenty-one" },
       { id: "word-thirty-five", meaning: "thirty-five" },
       { id: "word-forty-five", meaning: "forty-five" },
       { id: "word-sixty", meaning: "sixty" },
       { id: "word-hundred-and-twenty", meaning: "a hundred and twenty" },
-      { id: "word-eleven", meaning: "eleven" },
-      { id: "word-twelve", meaning: "twelve" },
-      { id: "word-twenty-one", meaning: "twenty-one" },
       { id: "word-hundred-and-fifty", meaning: "a hundred and fifty" },
       { id: "word-twelve-hundred", meaning: "one thousand two hundred" },
       { id: "word-twelve-thousand", meaning: "twelve thousand" },
@@ -192,7 +192,7 @@ export const wordSets: readonly MapWordSet[] = [
   },
   {
     id: "days",
-    title: "Days",
+    title: "Days and weeks",
     endsOnPhraseId: "cant-go-today",
     note: "The card gives the full name of Thursday. People often say just wan pá-rʉ́-hàt.",
     words: [
@@ -419,7 +419,7 @@ export const wordSets: readonly MapWordSet[] = [
   },
   {
     id: "good-bad-easy-difficult",
-    title: "Good, bad, easy, difficult",
+    title: "What things are like",
     endsOnPhraseId: "its-easy",
     note: "For something that is only a little bad, people say mâi-kɔ̂i dii, not very good.",
     words: [
@@ -580,7 +580,6 @@ export const wordSets: readonly MapWordSet[] = [
     id: "clothes",
     title: "Clothes",
     endsOnPhraseId: "try-this-shirt",
-    note: "Wear a swimsuit only on the beach or at a pool. Put on a shirt before you go to a shop.",
     words: [
       { id: "word-shirt", meaning: "shirt" },
       { id: "word-trousers", meaning: "trousers" },

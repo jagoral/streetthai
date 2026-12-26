@@ -174,6 +174,11 @@
     "wordMeanings": ["happen", "what", "up"],
     "date": "2026-12-25"
   },
+  "0c6faea76973e441aa7aefe9308872a3f553e8b5e06e0e56a83c64f67ba2cc79": {
+    "thai": "ยังไม่รู้เลยครับ",
+    "wordMeanings": ["still", "not", "know", "at all"],
+    "date": "2026-12-26"
+  },
   "0d02bcf585cf387f4d3b8b75396ccd89b7ddda64ff3dc53d979fb8c658bfbb64": {
     "thai": "ปิดหน้าต่างหน่อยครับ",
     "wordMeanings": ["close", "window", "a little"],
@@ -1629,6 +1634,11 @@
     "wordMeanings": ["rest", "first"],
     "date": "2026-12-25"
   },
+  "7798752b3b2097710447393cf93ffff7266ea1df794bdc4dc1b7b8bc96647110": {
+    "thai": "ชอบนะครับ",
+    "wordMeanings": ["like", "softens"],
+    "date": "2026-12-26"
+  },
   "77a0528297acda9c4302a8fa7d145b6d8ba10af4f03174c43bdc248d4e191915": {
     "thai": "พูดเก่งมากเลยครับ",
     "wordMeanings": ["speak", "skilled", "very", "really"],
@@ -2210,6 +2220,11 @@
     "thai": "เอาอีกรูปไหมครับ",
     "wordMeanings": ["take", "one more", "photo", "or not?"],
     "date": "2026-12-25"
+  },
+  "99fddf02accd48fa440a5d61845f93c214f83efae6c9ebdc4c0cbab7939a961e": {
+    "thai": "อีกสองอาทิตย์ครับ",
+    "wordMeanings": ["another", "two", "week"],
+    "date": "2026-12-26"
   },
   "9a0d015da2a3bfc70d491089e63a7df389048824d129638dba283e5f44421595": {
     "thai": "ได้ ขึ้นมาเลยครับ",
@@ -3350,6 +3365,11 @@
     "thai": "คิดว่าไม่ตกนะครับ",
     "wordMeanings": ["think", "that", "not", "fall", "okay?"],
     "date": "2026-12-25"
+  },
+  "f256fb1e5323735f7998324b92cfdff762bb8c245ab7f1db416424c2f32027a8": {
+    "thai": "ยาวไปหน่อยครับ",
+    "wordMeanings": ["long", "too much", "a little"],
+    "date": "2026-12-26"
   },
   "f2ad108b07216705f6b84445022d28b41a267bf8571fe04d750cc3fa8f7b7062": {
     "thai": "กินเต็มที่เลยครับ",

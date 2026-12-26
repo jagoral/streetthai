@@ -446,11 +446,11 @@ describe("a published price", () => {
   });
 });
 
-test("a dish gets a new description and note without new audio, and loses a note that is gone", () => {
+test("a dish gets a new kind, description and note without new audio, and loses a note that is gone", () => {
   const { dishes: plain } = parseStudioPack(generatedPack());
   const dishes = plain.map((dish) => ({ ...dish, note: "The egg is extra." }));
   const food = parseStudioPack({ ...taxi, id: "food", topic: undefined, phrases: [], dishes });
-  const dishAfter = (now: Pick<DishBrief, "description" | "note">) => {
+  const dishAfter = (now: Pick<DishBrief, "dishKind" | "description" | "note">) => {
     const changed = withTopic(library([food]), "food", (topic) => ({
       ...topic,
       items: topic.items.map((item) =>
@@ -461,8 +461,9 @@ test("a dish gets a new description and note without new audio, and loses a note
   };
   const description = "Rice porridge with chicken";
   const note = "The ginger is extra.";
-  expect(dishAfter({ description, note })).toEqual({ ...plain[0], description, note });
-  expect(dishAfter({ description })).toEqual({ ...plain[0], description });
+  const now = { ...plain[0], kind: "noodles", description };
+  expect(dishAfter({ dishKind: "noodles", description, note })).toEqual({ ...now, note });
+  expect(dishAfter({ dishKind: "noodles", description })).toEqual(now);
 });
 
 test("only a culture note confirmed word for word leaves the map", () => {

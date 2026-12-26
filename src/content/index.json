@@ -1165,7 +1165,7 @@
     "topic": {
       "title": "Everyday reactions",
       "access": "pass",
-      "story": "Nat is awake and comes over. First the photos: a puppy, a beach, a bad haircut. Then the news: lost sunglasses, a driving test, a new baby. Over coffee, you spill some.",
+      "story": "Nat is awake and comes over. First the photos: a puppy, a beach, a bad haircut. Then the news: lost sunglasses, a driving test, a new baby. Over coffee, you two make a plan.",
       "cultureNotes": [],
       "scenes": [
         {
@@ -1389,18 +1389,18 @@
         {
           "id": "getting-to-know-you",
           "title": "Getting to know you",
-          "phrases": ["im-thirty", "came-with-partner", "not-married-yet", "younger-brother"]
+          "phrases": [
+            "im-thirty",
+            "what-to-call-you",
+            "came-with-partner",
+            "not-married-yet",
+            "younger-brother"
+          ]
         },
         {
           "id": "your-thai",
           "title": "Your Thai",
-          "phrases": [
-            "what-to-call-you",
-            "not-that-good-yet",
-            "difficult-but-fun",
-            "said-that-right",
-            "like-thailand"
-          ]
+          "phrases": ["not-that-good-yet", "difficult-but-fun", "said-that-right", "like-thailand"]
         },
         {
           "id": "what-you-eat",
@@ -1539,6 +1539,16 @@
         "replies": 2
       },
       {
+        "id": "what-to-call-you",
+        "status": "generated",
+        "meaning": "What should I call you?",
+        "tones": {
+          "male": "falling",
+          "female": "falling"
+        },
+        "replies": 2
+      },
+      {
         "id": "came-with-partner",
         "status": "generated",
         "meaning": "I came with my partner.",
@@ -1565,16 +1575,6 @@
         "tones": {
           "male": "mid",
           "female": "mid"
-        },
-        "replies": 2
-      },
-      {
-        "id": "what-to-call-you",
-        "status": "generated",
-        "meaning": "What should I call you?",
-        "tones": {
-          "male": "falling",
-          "female": "falling"
         },
         "replies": 2
       },
@@ -2056,7 +2056,7 @@
         },
         {
           "id": "who-is-paying",
-          "title": "Who is paying?",
+          "title": "Money and bills",
           "phrases": [
             "where-atm",
             "change-for-thousand",
@@ -2707,7 +2707,7 @@
       "scenes": [
         {
           "id": "yes-no-or-maybe",
-          "title": "Yes, no or maybe",
+          "title": "Give your opinion",
           "phrases": [
             "why",
             "because-its-fun",
@@ -3484,7 +3484,7 @@
         },
         {
           "id": "buy-by-the-kilo",
-          "title": "Buy by the kilo",
+          "title": "Buy fruit and a shake",
           "phrases": [
             "price-per-kilo",
             "pick-them-myself",
@@ -3713,7 +3713,7 @@
     "topic": {
       "title": "Colours and clothes",
       "access": "pass",
-      "story": "Two rows on, you and Nat both need a shirt for the temple. You cannot agree on a colour. The first one is too small, and the red one wins.",
+      "story": "At the market, you and Nat both need a shirt for the temple. You cannot agree on a colour. The first one is too small, and the red one wins.",
       "cultureNotes": [],
       "scenes": [
         {
@@ -5075,7 +5075,7 @@
     "topic": {
       "title": "At the shop, bank and hairdresser's",
       "access": "pass",
-      "story": "Your phone needs a Thai SIM card, a parcel has to go home, and your hair is too long. You do all three in one morning, on the same street.",
+      "story": "Your phone needs a Thai SIM card, you change money, a parcel has to go home, and your hair is too long. You do it all in one morning, on the same street.",
       "cultureNotes": [],
       "scenes": [
         {
@@ -5351,7 +5351,7 @@
         },
         {
           "id": "the-next-plan",
-          "title": "The next plan",
+          "title": "Before you say goodbye",
           "phrases": ["want-to-go-to-the-sea", "want-to-come-along", "add-on-line", "that-was-fun"]
         }
       ],
@@ -5904,7 +5904,7 @@
         },
         {
           "id": "time-to-go",
-          "title": "Time to go",
+          "title": "Say goodbye",
           "phrases": [
             "have-to-go-now",
             "thank-you-for-today",
@@ -6575,7 +6575,7 @@
         },
         {
           "id": "catch-your-breath",
-          "title": "Catch your breath",
+          "title": "Rest and say goodbye",
           "phrases": [
             "worn-out",
             "get-some-water",
@@ -6889,13 +6889,31 @@
     "isWhole": true,
     "wordSet": {
       "title": "Building numbers",
-      "note": "Prices often drop the last “ten” or “hundred”: rɔ́ɔi yîi is 120, pan sɔ̌ɔng is 1,200.",
+      "note": "Said short: rɔ́ɔi yîi 120, rɔ́ɔi hâa 150, pan sɔ̌ɔng 1,200. In full: nʉ̀ng rɔ́ɔi hâa bàat 105.",
       "endsOn": "how-much",
       "hasPreviewAudio": true,
       "specialLetters": ["ʉ", "ɔ"]
     },
     "phrases": [],
     "words": [
+      {
+        "id": "word-eleven",
+        "status": "generated",
+        "meaning": "eleven",
+        "isVoiced": true
+      },
+      {
+        "id": "word-twelve",
+        "status": "generated",
+        "meaning": "twelve",
+        "isVoiced": true
+      },
+      {
+        "id": "word-twenty-one",
+        "status": "generated",
+        "meaning": "twenty-one",
+        "isVoiced": true
+      },
       {
         "id": "word-thirty-five",
         "status": "generated",
@@ -6918,24 +6936,6 @@
         "id": "word-hundred-and-twenty",
         "status": "generated",
         "meaning": "a hundred and twenty",
-        "isVoiced": true
-      },
-      {
-        "id": "word-eleven",
-        "status": "generated",
-        "meaning": "eleven",
-        "isVoiced": true
-      },
-      {
-        "id": "word-twelve",
-        "status": "generated",
-        "meaning": "twelve",
-        "isVoiced": true
-      },
-      {
-        "id": "word-twenty-one",
-        "status": "generated",
-        "meaning": "twenty-one",
         "isVoiced": true
       },
       {
@@ -7631,7 +7631,7 @@
     "spotCheck": null,
     "isWhole": true,
     "wordSet": {
-      "title": "Days",
+      "title": "Days and weeks",
       "note": "The card gives the full name of Thursday. People often say just wan pá-rʉ́-hàt.",
       "endsOn": "cant-go-today",
       "saidWordId": "word-today",
@@ -8595,7 +8595,7 @@
     "spotCheck": null,
     "isWhole": true,
     "wordSet": {
-      "title": "Good, bad, easy, difficult",
+      "title": "What things are like",
       "note": "For something that is only a little bad, people say mâi-kɔ̂i dii, not very good.",
       "endsOn": "its-easy",
       "saidWordId": "word-easy",
@@ -9310,7 +9310,6 @@
     "isWhole": true,
     "wordSet": {
       "title": "Clothes",
-      "note": "Wear a swimsuit only on the beach or at a pool. Put on a shirt before you go to a shop.",
       "endsOn": "try-this-shirt",
       "saidWordId": "word-shirt",
       "hasPreviewAudio": true,
@@ -9864,186 +9863,217 @@
         "slug": "pad-kra-pao",
         "status": "generated",
         "name": "Pad kra pao",
+        "kind": "rice",
         "description": "Minced pork stir-fried with chili and holy basil, over rice"
-      },
-      {
-        "slug": "khao-soi",
-        "status": "generated",
-        "name": "Khao soi",
-        "description": "Northern coconut curry soup with egg noodles and chicken"
-      },
-      {
-        "slug": "som-tam",
-        "status": "generated",
-        "name": "Som tam",
-        "description": "Sweet, sour and spicy green papaya salad with dried shrimp"
-      },
-      {
-        "slug": "pad-thai",
-        "status": "generated",
-        "name": "Pad Thai",
-        "description": "Stir-fried rice noodles with fresh shrimp"
-      },
-      {
-        "slug": "tom-yum-goong",
-        "status": "generated",
-        "name": "Tom yum goong",
-        "description": "Hot and sour soup with shrimp"
-      },
-      {
-        "slug": "tom-kha-gai",
-        "status": "generated",
-        "name": "Tom kha gai",
-        "description": "Coconut soup with chicken and galangal"
-      },
-      {
-        "slug": "green-curry",
-        "status": "generated",
-        "name": "Green curry",
-        "description": "Green coconut curry with chicken"
-      },
-      {
-        "slug": "massaman-curry",
-        "status": "generated",
-        "name": "Massaman curry",
-        "description": "Mild, rich coconut curry with chicken"
-      },
-      {
-        "slug": "panang-curry",
-        "status": "generated",
-        "name": "Panang curry",
-        "description": "Thick, creamy coconut curry with pork"
       },
       {
         "slug": "khao-man-gai",
         "status": "generated",
         "name": "Khao man gai",
+        "kind": "rice",
         "description": "Poached chicken on rice cooked in chicken fat"
       },
       {
         "slug": "khao-pad",
         "status": "generated",
         "name": "Khao pad",
+        "kind": "rice",
         "description": "Fried rice with pork"
       },
       {
         "slug": "khao-kha-moo",
         "status": "generated",
         "name": "Khao kha moo",
+        "kind": "rice",
         "description": "Stewed pork leg on rice"
-      },
-      {
-        "slug": "moo-ping",
-        "status": "generated",
-        "name": "Moo ping",
-        "description": "Grilled pork skewers, five sticks"
-      },
-      {
-        "slug": "gai-yang",
-        "status": "generated",
-        "name": "Gai yang",
-        "description": "Grilled chicken"
-      },
-      {
-        "slug": "larb-moo",
-        "status": "generated",
-        "name": "Larb moo",
-        "description": "Spicy minced pork salad from Isan"
-      },
-      {
-        "slug": "nam-tok-moo",
-        "status": "generated",
-        "name": "Nam tok moo",
-        "description": "Spicy grilled pork salad from Isan"
-      },
-      {
-        "slug": "pad-see-ew",
-        "status": "generated",
-        "name": "Pad see ew",
-        "description": "Wide noodles stir-fried with dark soy sauce and pork"
-      },
-      {
-        "slug": "rad-na",
-        "status": "generated",
-        "name": "Rad na",
-        "description": "Wide noodles in thick gravy with pork"
-      },
-      {
-        "slug": "boat-noodles",
-        "status": "generated",
-        "name": "Boat noodles",
-        "description": "Noodle soup with pork in a dark, spiced broth, usually with pork balls and thickened with blood"
       },
       {
         "slug": "khao-mok-gai",
         "status": "generated",
         "name": "Khao mok gai",
+        "kind": "rice",
         "description": "Spiced yellow rice with chicken"
       },
       {
         "slug": "khao-kai-jiao",
         "status": "generated",
         "name": "Khao kai jiao",
+        "kind": "rice",
         "description": "Crispy Thai omelette of beaten egg, on rice"
       },
       {
-        "slug": "pad-pak-boong",
+        "slug": "joke",
         "status": "generated",
-        "name": "Pad pak boong",
-        "description": "Morning glory, a leafy green vegetable, stir-fried with garlic and chili in a savoury sauce"
+        "name": "Joke",
+        "kind": "rice",
+        "description": "Rice porridge with minced pork"
       },
       {
-        "slug": "mango-sticky-rice",
+        "slug": "pad-thai",
         "status": "generated",
-        "name": "Mango sticky rice",
-        "description": "Ripe mango with sweet sticky rice in coconut cream"
+        "name": "Pad Thai",
+        "kind": "noodles",
+        "description": "Stir-fried rice noodles with fresh shrimp"
       },
       {
-        "slug": "sticky-rice",
+        "slug": "khao-soi",
         "status": "generated",
-        "name": "Sticky rice",
-        "description": "Plain sticky rice, one small pack"
+        "name": "Khao soi",
+        "kind": "noodles",
+        "description": "Northern coconut curry soup with egg noodles and chicken"
+      },
+      {
+        "slug": "boat-noodles",
+        "status": "generated",
+        "name": "Boat noodles",
+        "kind": "noodles",
+        "description": "Noodle soup with pork in a dark, spiced broth, usually with pork balls and thickened with blood"
+      },
+      {
+        "slug": "pad-see-ew",
+        "status": "generated",
+        "name": "Pad see ew",
+        "kind": "noodles",
+        "description": "Wide noodles stir-fried with dark soy sauce and pork"
+      },
+      {
+        "slug": "tom-yum-noodles",
+        "status": "generated",
+        "name": "Tom yum noodles",
+        "kind": "noodles",
+        "description": "Hot and sour noodle soup with pork"
+      },
+      {
+        "slug": "rad-na",
+        "status": "generated",
+        "name": "Rad na",
+        "kind": "noodles",
+        "description": "Wide noodles in thick gravy with pork"
+      },
+      {
+        "slug": "tom-yum-goong",
+        "status": "generated",
+        "name": "Tom yum goong",
+        "kind": "curries-soups",
+        "description": "Hot and sour soup with shrimp"
+      },
+      {
+        "slug": "green-curry",
+        "status": "generated",
+        "name": "Green curry",
+        "kind": "curries-soups",
+        "description": "Green coconut curry with chicken"
+      },
+      {
+        "slug": "massaman-curry",
+        "status": "generated",
+        "name": "Massaman curry",
+        "kind": "curries-soups",
+        "description": "Mild, rich coconut curry with chicken"
+      },
+      {
+        "slug": "tom-kha-gai",
+        "status": "generated",
+        "name": "Tom kha gai",
+        "kind": "curries-soups",
+        "description": "Coconut soup with chicken and galangal"
+      },
+      {
+        "slug": "panang-curry",
+        "status": "generated",
+        "name": "Panang curry",
+        "kind": "curries-soups",
+        "description": "Thick, creamy coconut curry with pork"
+      },
+      {
+        "slug": "som-tam",
+        "status": "generated",
+        "name": "Som tam",
+        "kind": "grilled-salads",
+        "description": "Sweet, sour and spicy green papaya salad with dried shrimp"
+      },
+      {
+        "slug": "moo-ping",
+        "status": "generated",
+        "name": "Moo ping",
+        "kind": "grilled-salads",
+        "description": "Grilled pork skewers, five sticks"
+      },
+      {
+        "slug": "gai-yang",
+        "status": "generated",
+        "name": "Gai yang",
+        "kind": "grilled-salads",
+        "description": "Grilled chicken"
+      },
+      {
+        "slug": "larb-moo",
+        "status": "generated",
+        "name": "Larb moo",
+        "kind": "grilled-salads",
+        "description": "Spicy minced pork salad from Isan"
+      },
+      {
+        "slug": "nam-tok-moo",
+        "status": "generated",
+        "name": "Nam tok moo",
+        "kind": "grilled-salads",
+        "description": "Spicy grilled pork salad from Isan"
       },
       {
         "slug": "sai-krok-isan",
         "status": "generated",
         "name": "Sai krok Isan",
+        "kind": "grilled-salads",
         "description": "Sour, fermented sausage from Isan, usually pork"
       },
       {
         "slug": "hoi-tod",
         "status": "generated",
         "name": "Hoi tod",
+        "kind": "grilled-salads",
         "description": "Crispy pan-fried batter with mussels and egg"
       },
       {
-        "slug": "joke",
+        "slug": "pad-pak-boong",
         "status": "generated",
-        "name": "Joke",
-        "description": "Rice porridge with minced pork"
+        "name": "Pad pak boong",
+        "kind": "vegetables-sides",
+        "description": "Morning glory, a leafy green vegetable, stir-fried with garlic and chili in a savoury sauce"
       },
       {
         "slug": "kana-moo-krob",
         "status": "generated",
         "name": "Kana moo krob",
+        "kind": "vegetables-sides",
         "description": "Chinese kale stir-fried with crispy pork"
       },
       {
-        "slug": "tom-yum-noodles",
+        "slug": "sticky-rice",
         "status": "generated",
-        "name": "Tom yum noodles",
-        "description": "Hot and sour noodle soup with pork"
+        "name": "Sticky rice",
+        "kind": "vegetables-sides",
+        "description": "Plain sticky rice, one small pack"
+      },
+      {
+        "slug": "mango-sticky-rice",
+        "status": "generated",
+        "name": "Mango sticky rice",
+        "kind": "sweets",
+        "description": "Ripe mango with sweet sticky rice in coconut cream"
       },
       {
         "slug": "thai-iced-tea",
         "status": "generated",
         "name": "Thai iced tea",
+        "kind": "drinks",
         "description": "Iced milk tea, sweet and orange in colour"
       },
       {
         "slug": "mango-smoothie",
         "status": "generated",
         "name": "Mango smoothie",
+        "kind": "drinks",
         "description": "Cold, sweet drink of ripe mango blended with ice"
       }
     ],

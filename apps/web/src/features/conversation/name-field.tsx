@@ -42,7 +42,7 @@ export function NameField({ name, onDone, onCancel }: NameFieldProps) {
             event.preventDefault();
             onCancel();
           }}
-          className="min-h-15 w-full min-w-0 rounded-[20px] border-[1.5px] border-input bg-card px-4.5 text-[24px] leading-8 font-medium text-foreground"
+          className="min-h-15 w-full min-w-0 rounded-[20px] border-[1.5px] border-input bg-card px-4.5 text-[24px] leading-8 font-medium text-foreground lg:text-[1.5rem]"
         />
       </label>
     </form>

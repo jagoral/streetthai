@@ -2,7 +2,14 @@ import { existsSync } from "node:fs";
 import { mkdtemp, readdir, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { parseStudioPack, thaiWords, type PhraseCard, type StudioPack } from "@streetthai/content";
+import {
+  createContentCatalog,
+  parseStudioPack,
+  thaiWords,
+  type PhraseCard,
+  type StudioPack,
+} from "@streetthai/content";
+import { committedLibrary } from "@streetthai/content/committed";
 import { afterEach, describe, expect, test } from "vitest";
 import {
   aiApprovals,
@@ -41,6 +48,9 @@ import {
   reviewed,
   settled,
 } from "./library-builders.ts";
+
+/** What a Learner can open by its name and that is neither a Topic, a Scene nor a Word Set. */
+const drills = ["Your first conversation", "Listen to prices", "Listen to answers"];
 
 const pack = parseStudioPack(textPack());
 const start = libraryOf(explainedPack());
@@ -625,4 +635,36 @@ function saidWords(line: NamedLine["line"]): readonly SaidWord[] {
 
 function wordsOf(line: Pick<PhraseCard["lines"]["male"], "thai" | "syllables">): readonly string[] {
   return saidWords(line).map(({ thai }) => thai);
+}
+
+test("a tip, a note or a story sends nobody to a Word Set, Topic or phrase that the app does not have", async () => {
+  const { topics, wordSets: published } = createContentCatalog("user-testing", committedLibrary);
+  const names = new Set([
+    ...drills,
+    ...published.map(({ title }) => title),
+    ...topics.map(({ title }) => title),
+    ...topics.flatMap(({ scenes }) => scenes.map(({ title }) => title)),
+    ...topics.flatMap(({ scenes }) =>
+      scenes.flatMap((scene) => scene.phrases.map((one) => one.meaning)),
+    ),
+  ]);
+  const cards = libraryItems(await readLibrary(workingCopy(repoRoot))).flatMap(({ card }) =>
+    card !== undefined && "tip" in card ? [card.tip] : [],
+  );
+  const texts = [
+    ...cards,
+    ...mapTopics.map(({ story }) => story),
+    ...wordSets.flatMap(({ note }) => note ?? []),
+  ];
+  expect(cards.length).toBeGreaterThan(400);
+  expect(namesIn("Months stand in the Word Set Months.")).toEqual(["Months"]);
+  expect(texts.flatMap(namesIn).filter((name) => !names.has(name))).toEqual([]);
+});
+
+/** The names that a text sends a Learner to: after "Word Set" or "Topic", or in curly quotes. */
+function namesIn(text: string): readonly string[] {
+  return [
+    ...text.matchAll(/(?:Word Set|Topic|Scene) (\p{Lu}[^.,”]*)/gu),
+    ...text.matchAll(/“(\p{Lu}[^”?]+)”/gu),
+  ].flatMap(([, name]) => name ?? []);
 }

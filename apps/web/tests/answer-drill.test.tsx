@@ -130,7 +130,7 @@ test.each([
   await page.viewport(width, height);
   await answer(mountAnswers());
   const own = page.getByRole("button", { name: /^Play your line: / });
-  await expect.poll(() => own.element().textContent).toMatch(/^You (ask|say)/);
+  await expect.poll(() => own.query()?.textContent ?? "").toMatch(/^You (ask|say)/);
   await expect
     .poll(() => choices().every((one) => boxOf(one).bottom <= boxOf(own.element()).top))
     .toBe(true);

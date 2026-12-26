@@ -181,6 +181,23 @@
       }
     ]
   },
+  "how-long-staying": {
+    "meaning": "How long are you staying?",
+    "tip": "Jà, will, asks about the time ahead. For the time until now, ask yùu maa naan kɛ̂ɛ-nǎi lɛ́ɛo, how long have you been here?",
+    "line": "จะ=jà:l=will อยู่=yùu:l=stay นาน=naan:m=long_time แค่ไหน=kɛ̂ɛ:f-nǎi:r=how_much *",
+    "replies": [
+      {
+        "meaning": "Two more weeks.",
+        "question": false,
+        "line": "อีก=ìik:l สอง=sɔ̌ɔng:r อาทิตย์=aa:m-tít:h *"
+      },
+      {
+        "meaning": "I don't know yet.",
+        "question": false,
+        "line": "ยัง=yang:m ไม่=mâi:f รู้=rúu:h เลย=ləəi:m *"
+      }
+    ]
+  },
   "im-thirty": {
     "meaning": "I'm thirty.",
     "tip": "Put your own age after aa-yú, with no word for \"am\".",

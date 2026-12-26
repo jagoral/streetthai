@@ -103,6 +103,17 @@ export const aboutMe: MapTopic = {
       title: "Getting to know you",
       phrases: [
         {
+          id: "how-long-staying",
+          meaning: "How long are you staying?",
+          intent: "Ask another traveller how much longer they will be here, looking ahead.",
+          hint: "It looks ahead and must differ clearly from How long have you been here?. The tip shows the difference between the two questions in one sentence.",
+          sentence: "question",
+          to: "new-friend",
+          verbs: ["be-at"],
+          warnings: ["word-for-word"],
+          replies: ["Two more weeks.", "I don't know yet."],
+        },
+        {
           id: "im-thirty",
           meaning: "I'm thirty.",
           intent: "Say your age.",
@@ -115,6 +126,18 @@ export const aboutMe: MapTopic = {
           localUse:
             'Your answer to "How old are you?", a normal question here, because age decides what people call each other. If you ask it back, ask people of about your own age.',
           swapIn: "your age",
+        },
+        {
+          id: "what-to-call-you",
+          meaning: "What should I call you?",
+          intent:
+            "Ask a new friend, who may be older, which name to use. Polite and short; the friend answers with a nickname and often with older sibling in front.",
+          hint: "No word for you, unless the line needs it. The tip, in exactly these words: Dii, good, at the end asks what would be best. If they put pîi, older brother or sister, first, keep it.",
+          sentence: "question",
+          to: "new-friend",
+          verbs: [],
+          warnings: [],
+          replies: ["Just call me Bee.", "Pîi Bee is fine."],
         },
         {
           id: "came-with-partner",
@@ -159,18 +182,6 @@ export const aboutMe: MapTopic = {
       id: "your-thai",
       title: "Your Thai",
       phrases: [
-        {
-          id: "what-to-call-you",
-          meaning: "What should I call you?",
-          intent:
-            "Ask a new friend, who may be older, which name to use. Polite and short; the friend answers with a nickname and often with older sibling in front.",
-          hint: "No word for you, unless the line needs it. The tip, in exactly these words: Dii, good, at the end asks what would be best. If they put pîi, older brother or sister, first, keep it.",
-          sentence: "question",
-          to: "new-friend",
-          verbs: [],
-          warnings: [],
-          replies: ["Just call me Bee.", "Pîi Bee is fine."],
-        },
         {
           id: "not-that-good-yet",
           meaning: "I'm not that good yet!",

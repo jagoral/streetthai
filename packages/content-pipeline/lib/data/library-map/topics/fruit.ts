@@ -72,7 +72,7 @@ export const fruit: MapTopic = {
     },
     {
       id: "buy-by-the-kilo",
-      title: "Buy by the kilo",
+      title: "Buy fruit and a shake",
       phrases: [
         {
           id: "price-per-kilo",

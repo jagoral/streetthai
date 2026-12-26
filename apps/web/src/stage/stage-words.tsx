@@ -17,13 +17,14 @@ import {
   toneLineStyle,
   type OpeningPart,
 } from "../components/tone-syllables.tsx";
+import { spokenTones } from "../lib/spoken-tones.ts";
 import { cn } from "../lib/utils.ts";
 import type { BallRide } from "../ride/use-ball-ride.ts";
 import { useStageWindow } from "./stage-window.ts";
 
 export interface StageWordsProps {
   syllables: readonly Syllable[];
-  /** The same line in Thai script, which is what a screen reader reads. */
+  /** The same line in Thai script. A screen reader reads it, and then each syllable with its tone. */
   thai: string;
   /** The largest word and the largest word in two rows, in frame px. */
   largest: number;
@@ -127,6 +128,7 @@ export function StageWords({
       <p lang="th" className="sr-only">
         {thai}
       </p>
+      <p className="sr-only">{spokenTones(syllables)}</p>
       {meanings !== undefined && (
         <>
           <ul aria-label="Word by word" className="sr-only">

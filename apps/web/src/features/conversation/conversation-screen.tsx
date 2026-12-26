@@ -74,7 +74,7 @@ export interface ConversationScreenProps {
   visit?: string;
   /** Whether the app knows which line the address asks for. The page from the server does not. */
   isSettled?: boolean;
-  /** Whether it stands in a window of 64rem or more. */
+  /** Whether it stands in a window of 1024px or more. */
   isWide?: boolean;
   /** Hears the open place, and whether the Learner went on to it from another one. */
   onPlace?: ((place: Place, isNext: boolean) => void) | undefined;
