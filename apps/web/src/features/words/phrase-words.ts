@@ -36,6 +36,14 @@ export function phraseBehind(
   return phrases.find((phrase) => phrase.id === way?.phrase);
 }
 
+/** Whether the last row of the Word Set would open the phrase that the Learner came from. */
+export function leadsInCircle(
+  { id, phrase }: Pick<WordSetSummary, "id" | "phrase">,
+  from: SetOrigin | undefined,
+): boolean {
+  return from === "phrase" && ways.some((way) => way.set === id && way.phrase === phrase.id);
+}
+
 const ways = [
   { phrase: "how-much", label: "To understand the price", set: "numbers" },
   { phrase: "from-uk", label: "Not from the UK?", set: "countries" },
