@@ -1,0 +1,40 @@
+import { politeWords, voices, type Voice } from "@streetthai/content";
+import { useVoiced } from "../../components/device-marks.tsx";
+import { cn } from "../../lib/utils.ts";
+
+export interface WhoSaysWhatProps {
+  readonly voice: Voice;
+  readonly onChoose: (voice: Voice) => void;
+  readonly className?: string;
+}
+
+/** The polite word of the Learner as two buttons that also say who says which. */
+export function WhoSaysWhat({ voice, onChoose, className }: WhoSaysWhatProps) {
+  const voiced = useVoiced();
+  return (
+    <div
+      {...voiced}
+      role="group"
+      aria-label="Who says which polite word"
+      className={cn(
+        "grid grid-cols-[repeat(auto-fit,minmax(min(100%,8rem),1fr))] gap-2",
+        className,
+      )}
+    >
+      {voices.map((value) => (
+        <button
+          key={value}
+          type="button"
+          aria-pressed={value === voice}
+          onClick={() => onChoose(value)}
+          className="flex min-h-11 items-center justify-center gap-1.5 rounded-full border border-border bg-card px-2 text-ui-md text-card-foreground transition-[scale,background-color] duration-120 ease-settle active:scale-97 aria-pressed:border-transparent aria-pressed:bg-secondary motion-reduce:active:scale-100 forced-colors:aria-pressed:border-[Highlight]"
+        >
+          {value === "male" ? "Men" : "Women"} say
+          <span className="font-sound font-semibold">
+            {politeWords[value].syllable.soundSpelling}
+          </span>
+        </button>
+      ))}
+    </div>
+  );
+}

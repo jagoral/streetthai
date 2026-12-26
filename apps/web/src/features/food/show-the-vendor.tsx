@@ -1,77 +1,106 @@
-import type { DishSentence } from "@streetthai/content";
-import { useEffect, useRef, useState } from "react";
+import type { Dish, DishSentence, OrderChange, Voice } from "@streetthai/content";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import type { ClipPlayback } from "../../audio/use-clip-playback.ts";
-import { pillClassName, ShowThaiSheet, showThaiGutter } from "../../components/show-thai-sheet.tsx";
+import { ShowThaiSheet, showThaiGutter } from "../../components/show-thai-sheet.tsx";
 import { ThaiToShow } from "../../components/thai-to-show.tsx";
 import { Sheet, SheetTrigger } from "../../components/ui/sheet.tsx";
-import { useStageWindow } from "../../stage/stage-window.ts";
-import { notEverything } from "./dish-words.ts";
 import { useShownInHistory } from "../../lib/shown-in-history.ts";
 import { cn } from "../../lib/utils.ts";
+import { useStageWindow } from "../../stage/stage-window.ts";
+import { notEverything } from "./dish-words.ts";
+import { amountOf } from "./order-amount.ts";
+import { orderParts } from "./order-parts.ts";
+import { WhoSaysWhat } from "./polite-choice.tsx";
 
 export interface ShowTheVendorProps {
-  name: string;
-  description: string;
-  sentence: DishSentence;
-  /** What the Learner asks for after the order, each on rows of its own, and what they mean. */
-  after?: readonly DishSentence[];
-  afterMeanings?: readonly string[];
-  /** The dish page's own playback, so a clip goes on when the screen opens or closes. */
-  playback: ClipPlayback;
+  readonly dish: Dish;
+  readonly order: DishSentence;
+  /** What the Learner asks for after the order, each on rows of its own over what it means. */
+  readonly chosen: readonly OrderChange[];
+  readonly voice: Voice;
+  readonly onVoiceChange: (voice: Voice) => void;
+  /** Says the order and every change. It stops when the screen closes, because only this screen can stop it. */
+  readonly playback: ClipPlayback;
+  /** Hears that the screen opens, before anything on it can sound. */
+  readonly onOpen: () => void;
 }
 
 /**
- * The Show the vendor button and the full screen it opens: the stored Thai sentence as large
- * as the phone allows, the dish name for the learner, and Play. Only the words scroll. Closing gives
- * the focus back to the button. The browser's Back closes it too.
+ * The Show the vendor button and the full screen it opens: the stored Thai as large as the phone allows, each
+ * line over its English, and Play. The polite word stands over it, for somebody who meets it only here. Only the
+ * words scroll. Closing gives the focus back to the button. The browser's Back closes it too.
  */
 export function ShowTheVendor({
-  name,
-  description,
-  sentence,
-  after = [],
-  afterMeanings = [],
+  dish,
+  order,
+  chosen,
+  voice,
+  onVoiceChange,
   playback,
+  onOpen,
 }: ShowTheVendorProps) {
+  const shown = useShownInHistory("vendor");
+  const wasOpen = useRef(false);
+  const { height } = useStageWindow();
+  const isOneOfMany = chosen.length > 1 && height < tallPhone;
+  const amount = amountOf(order);
+
+  useEffect(() => {
+    if (wasOpen.current && !shown.open) playback.stop();
+    wasOpen.current = shown.open;
+  });
+
   return (
-    <Sheet {...useShownInHistory("vendor")}>
+    <Sheet {...shown}>
       <SheetTrigger
-        className={cn(pillClassName, "min-w-0 flex-1 bg-primary text-primary-foreground")}
+        onClick={onOpen}
+        className={cn(wayOnClassName, "bg-primary text-primary-foreground")}
       >
         Show the vendor
       </SheetTrigger>
       <ShowThaiSheet
         title="Show the vendor"
         playback={playback}
-        clipSource={sentence.clip?.source}
-        {...(after.length > 0 && { playLabel: playWith(after.length) })}
+        clipSource={order.clip?.source}
+        {...(chosen.length > 0 && { playLabel: playWith(chosen.length) })}
       >
-        <VendorWords
-          name={name}
-          description={description}
-          sentence={sentence}
-          after={after}
-          afterMeanings={afterMeanings}
-        />
+        <VendorWords>
+          <WhoSaysWhat voice={voice} onChoose={onVoiceChange} className="pb-1" />
+          {rowsOf(order).map((row) => (
+            <ThaiToShow key={row.thai} line={row} isOneOfMany={isOneOfMany} isEven />
+          ))}
+          <p className="text-ui-md text-muted-foreground">
+            {dish.name}
+            {amount !== undefined && `, ${amount}`}
+          </p>
+          {chosen.map(({ id, meaning, lines }) => (
+            <div
+              key={id}
+              className={cn(
+                "border-t border-border",
+                isOneOfMany ? "mt-0.5 *:first:pt-0.5" : "mt-1.5",
+              )}
+            >
+              <ThaiToShow line={lines[voice]} isOneOfMany={isOneOfMany} isOneRow />
+              <p className="text-ui-md text-muted-foreground">{meaning}</p>
+            </div>
+          ))}
+          <p className="pt-3 pb-1 text-ui-md text-pretty">{notEverything}</p>
+        </VendorWords>
       </ShowThaiSheet>
     </Sheet>
   );
 }
 
 interface VendorWordsProps {
-  name: string;
-  description: string;
-  sentence: DishSentence;
-  after: readonly DishSentence[];
-  afterMeanings: readonly string[];
+  readonly children: ReactNode;
 }
 
-function VendorWords({ name, description, sentence, after, afterMeanings }: VendorWordsProps) {
+/** The part that scrolls. It says "More below" while some of it is out of sight there. */
+function VendorWords({ children }: VendorWordsProps) {
   const page = useRef<HTMLDivElement>(null);
   const end = useRef<HTMLDivElement>(null);
   const [moreBelow, setMoreBelow] = useState(false);
-  const { height } = useStageWindow();
-  const isOneOfMany = after.length > 1 && height < tallPhone;
 
   useEffect(() => {
     if (end.current === null) return;
@@ -90,24 +119,12 @@ function VendorWords({ name, description, sentence, after, afterMeanings }: Vend
       <div
         ref={page}
         data-slot="vendor-words"
-        className={cn(showThaiGutter, "min-h-0 flex-1 overflow-y-auto overscroll-contain pt-2")}
+        className={cn(
+          showThaiGutter,
+          "min-h-0 flex-1 overflow-y-auto overscroll-contain leading-[1.45]",
+        )}
       >
-        <p className="text-ui-sm text-muted-foreground">In Thai (for the vendor)</p>
-        <ThaiToShow line={sentence} isOneOfMany={isOneOfMany} />
-        {after.map((line) => (
-          <div key={line.thai} className={isOneOfMany ? "pt-1" : "pt-5"}>
-            <ThaiToShow line={line} isOneOfMany={isOneOfMany} />
-          </div>
-        ))}
-        <p className="pt-7 text-ui-sm text-muted-foreground">Your order (for you)</p>
-        <p className="pt-1 text-ui-md font-medium wrap-anywhere">{name}</p>
-        {afterMeanings.map((meaning) => (
-          <p key={meaning} className="text-ui-md font-medium">
-            {meaning}
-          </p>
-        ))}
-        <p className="text-ui-md text-pretty wrap-anywhere">{description}</p>
-        <p className="pt-1 text-ui-md text-pretty">{notEverything}</p>
+        {children}
         <div ref={end} className="h-px" />
         <div className="h-4" />
       </div>
@@ -138,6 +155,22 @@ function VendorWords({ name, description, sentence, after, afterMeanings }: Vend
 /** What Play says when it says the order and the changes. */
 export function playWith(changes: number): string {
   return changes > 1 ? "Play all out loud" : "Play both out loud";
+}
+
+/** The classes of a button at the bottom of the dish page, of which two stand side by side. */
+export const wayOnClassName =
+  "min-h-15 min-w-0 flex-1 basis-32 rounded-full px-2 py-2 max-[359px]:px-1 text-ui-md font-medium transition-[scale] duration-120 ease-settle select-none active:scale-96 motion-reduce:active:scale-100 forced-colors:border";
+
+type VendorLine = Pick<DishSentence, "thai" | "syllables">;
+
+/** The dish and how many as lines of their own, so that no row holds the end of the one and the start of the other. */
+function rowsOf(order: DishSentence): readonly VendorLine[] {
+  const { firstRow, thaiRows } = orderParts(order);
+  if (firstRow === undefined || thaiRows === undefined) return [order];
+  return [
+    { thai: thaiRows[0], syllables: order.syllables.slice(0, firstRow) },
+    { thai: thaiRows[1], syllables: order.syllables.slice(firstRow) },
+  ];
 }
 
 /** From this height, in px, three lines stand whole at their full size. */

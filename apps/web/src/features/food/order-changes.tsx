@@ -1,4 +1,5 @@
 import type { DishSentence, OrderChange, OrderChangeId } from "@streetthai/content";
+import { inWholeNames } from "../../lib/in-whole-names.ts";
 import { cn } from "../../lib/utils.ts";
 import { keepFocus } from "../../stage/stage-keys.ts";
 
@@ -62,8 +63,8 @@ export function SaidAfter({ first, change }: SaidAfterProps) {
 }
 
 function spelled({ syllables }: DishSentence): string {
-  return syllables
-    .map(({ soundSpelling, joinsNext }) => soundSpelling + (joinsNext ? "-" : " "))
-    .join("")
-    .trimEnd();
+  const words = syllables.map(
+    ({ soundSpelling, joinsNext }) => soundSpelling + (joinsNext ? "-" : " "),
+  );
+  return inWholeNames(words.join("").trimEnd());
 }

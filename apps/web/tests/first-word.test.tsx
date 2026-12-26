@@ -190,6 +190,6 @@ function learnerWhoSaysKa(): DbConnection {
 
 /** The line and the chosen polite word that are in sight. The switch itself also names the other word. */
 function wordsSaid(container: HTMLElement): string {
-  const said = '[data-slot="tone-syllables"], [aria-pressed="true"]';
+  const said = '[data-slot="tone-syllables"], [data-slot="lesson-line"], [aria-pressed="true"]';
   return [...container.querySelectorAll<HTMLElement>(said)].map((part) => part.innerText).join(" ");
 }
