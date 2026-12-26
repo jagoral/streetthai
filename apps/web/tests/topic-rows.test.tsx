@@ -264,19 +264,13 @@ test("a second line that Start covers scrolls into view when its row plays", asy
 test("a line that needs one row stays in one, and one that needs two has them even", async () => {
   await mountList(phrasesWithTwoRows);
   await loadFonts();
-  for (let width = 320; width <= 430; width += 10) {
-    await page.viewport(width, 844);
-    await settle(page.getByRole("main").element());
-    for (const line of document.querySelectorAll('li [data-slot="tone-syllables"]')) {
-      const words = [...line.querySelectorAll('[data-slot="tone-word"]')];
-      const tops = words.map((word) => Math.round(word.getBoundingClientRect().top));
-      const wide = words.reduce((total, word) => total + word.getBoundingClientRect().width, 0);
-      const inOneRow = wide + 0.36 * 23 * (words.length - 1);
-      const full = line.parentElement?.getBoundingClientRect().width ?? 0;
-      expect(new Set(tops).size, `${line.textContent} at ${width}`).toBe(inOneRow > full ? 2 : 1);
-      const inLastRow = tops.filter((top) => top === tops.at(-1)).length;
-      expect(inLastRow, `${line.textContent} at ${width}`).toBeGreaterThan(1);
-    }
+  const list = document.querySelector<HTMLElement>("ul:has([data-slot='phrase-row'])");
+  const lines = [...document.querySelectorAll('li [data-slot="tone-syllables"]')];
+  if (list === null) throw new Error("the page has no list");
+  expect(lines).toHaveLength(phrasesWithTwoRows.length);
+  for (let width = 280; width <= 400; width += 10) {
+    list.style.width = `${width}px`;
+    await expect.poll(() => lines.filter(isUneven).map((line) => line.textContent)).toEqual([]);
   }
 });
 
@@ -333,6 +327,22 @@ async function mountList(
   await expect.element(page.getByRole("heading", { level: 1, name: "First days" })).toBeVisible();
   return { audio, motion };
 }
+
+/** Whether a line has its last word alone in a row, or takes two rows where one is enough. */
+function isUneven(line: Element): boolean {
+  const words = [...line.querySelectorAll('[data-slot="tone-word"]')].map((word) =>
+    word.getBoundingClientRect(),
+  );
+  const tops = words.map(({ top }) => Math.round(top));
+  const rows = new Set(tops).size;
+  const inOneRow = words.reduce((total, { width }) => total + width, wordGap * (words.length - 1));
+  const full = line.parentElement?.getBoundingClientRect().width ?? 0;
+  return (
+    rows !== (inOneRow > full ? 2 : 1) || tops.filter((top) => top === tops.at(-1)).length === 1
+  );
+}
+
+const wordGap = 0.36 * 23;
 
 function saidAs(card: TopicPhrase, id: string, spelling: string): TopicPhrase {
   const syllables = spelling.split(" ").flatMap((word) =>
