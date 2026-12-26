@@ -26,6 +26,7 @@ export interface OpenOptions {
   /** The talk at the stall, in the place of the first conversation. */
   readonly talk?: StallTalk;
   readonly isWide?: boolean;
+  readonly firstRound?: number;
   readonly isGreeted?: boolean;
 }
 
@@ -57,6 +58,7 @@ export async function openConversation(place: Place, options: OpenOptions = {}):
     conversation = whole,
     talk,
     isWide = false,
+    firstRound = 0,
     isGreeted = false,
     showsPriceCurves = false,
   } = options;
@@ -79,6 +81,7 @@ export async function openConversation(place: Place, options: OpenOptions = {}):
             wordMotion={wordMotion}
             soundStarts={soundStarts}
             firstPlace={place}
+            firstRound={firstRound}
             firstChoices={firstChoices}
             isWide={isWide}
             isGreeted={isGreeted}
