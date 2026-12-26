@@ -6388,11 +6388,11 @@
     "date": "2026-12-25"
   },
   "my-birthday-in-may": {
-    "textHash": "02947b752e146b3de819ab0f1ae933c342d91800a3d61b9a83e8db6f64687c76",
+    "textHash": "45de17a821d4541bba6e1510b40f43c0050007a06f8d5086f6d2550cc9d38747",
     "verdict": "approve",
     "risk": "medium",
     "reasons": [
-      "In speech people often use a shorter line: 'born in May', with the short form of the month name. The full month name is correct but a little formal.",
+      "A shorter respectful line is common: people often say just \"born\" in place of the full word for \"birthday\", and in speech they often drop the last syllable of the month. The line on the card is correct and clear, only a little full.",
       "Street reader (Claude Sonnet 5.6) would say \"เกิดเดือนพฤษภาครับ\"."
     ],
     "scores": {
@@ -6408,10 +6408,10 @@
       "Text and tone checks",
       "Dictionary (Wiktionary) and film subtitles (OpenSubtitles)",
       "Blind reviewer (Claude Opus)",
-      "Blind reader (Gemini 4 Neon)",
-      "Street reader (Claude Sonnet 5.6)"
+      "Street reader (Claude Sonnet 5.6)",
+      "Blind reader (Gemini 4 Neon)"
     ],
-    "date": "2026-12-25"
+    "date": "2026-12-26"
   },
   "my-friend-is-ill": {
     "textHash": "4abc96b6a205093d597022f2d73644041d3cca26ff3ebda5cc11a08f477f167b",

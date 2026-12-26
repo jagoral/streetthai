@@ -192,7 +192,7 @@ export const wordSets: readonly MapWordSet[] = [
   },
   {
     id: "days",
-    title: "Days",
+    title: "Days and weeks",
     endsOnPhraseId: "cant-go-today",
     note: "The card gives the full name of Thursday. People often say just wan pá-rʉ́-hàt.",
     words: [
@@ -419,7 +419,7 @@ export const wordSets: readonly MapWordSet[] = [
   },
   {
     id: "good-bad-easy-difficult",
-    title: "Good, bad, easy, difficult",
+    title: "What things are like",
     endsOnPhraseId: "its-easy",
     note: "For something that is only a little bad, people say mâi-kɔ̂i dii, not very good.",
     words: [
@@ -580,7 +580,6 @@ export const wordSets: readonly MapWordSet[] = [
     id: "clothes",
     title: "Clothes",
     endsOnPhraseId: "try-this-shirt",
-    note: "Wear a swimsuit only on the beach or at a pool. Put on a shirt before you go to a shop.",
     words: [
       { id: "word-shirt", meaning: "shirt" },
       { id: "word-trousers", meaning: "trousers" },

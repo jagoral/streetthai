@@ -8,7 +8,7 @@ export const coloursClothes: MapTopic = {
   promise: "Get the colour and the size you want.",
   bestKnown: "have-a-bigger-one",
   story:
-    "Two rows on, you and Nat both need a shirt for the temple. You cannot agree on a colour. The first one is too small, and the red one wins.",
+    "At the market, you and Nat both need a shirt for the temple. You cannot agree on a colour. The first one is too small, and the red one wins.",
   cultureNotes: [],
   scenes: [
     {

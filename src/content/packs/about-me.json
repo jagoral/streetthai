@@ -25,18 +25,18 @@
       {
         "id": "getting-to-know-you",
         "title": "Getting to know you",
-        "phrases": ["im-thirty", "came-with-partner", "not-married-yet", "younger-brother"]
+        "phrases": [
+          "im-thirty",
+          "what-to-call-you",
+          "came-with-partner",
+          "not-married-yet",
+          "younger-brother"
+        ]
       },
       {
         "id": "your-thai",
         "title": "Your Thai",
-        "phrases": [
-          "what-to-call-you",
-          "not-that-good-yet",
-          "difficult-but-fun",
-          "said-that-right",
-          "like-thailand"
-        ]
+        "phrases": ["not-that-good-yet", "difficult-but-fun", "said-that-right", "like-thailand"]
       },
       {
         "id": "what-you-eat",
@@ -2216,6 +2216,292 @@
       ]
     },
     {
+      "id": "what-to-call-you",
+      "status": "generated",
+      "meaning": "What should I call you?",
+      "tip": "Dii, good, at the end asks what would be best. If they put pîi, older brother or sister, first, keep it.",
+      "lines": {
+        "male": {
+          "thai": "ให้เรียกว่าอะไรดีครับ",
+          "particle": "kráp",
+          "syllables": [
+            {
+              "soundSpelling": "hâi",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "rîak",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "wâa",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "à",
+              "tone": "low",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "rai",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "dii",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kráp",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["let me", "call", "as", "what", "good"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/about-me/what-to-call-you-male-687f01fec92f.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.3, 0.48, 1.04, 1.28, 1.38, 1.62, 1.84],
+              "ends": [0.48, 1, 1.28, 1.38, 1.62, 1.84, 2.22],
+              "length": 2.43
+            }
+          }
+        },
+        "female": {
+          "thai": "ให้เรียกว่าอะไรดีคะ",
+          "particle": "ká",
+          "syllables": [
+            {
+              "soundSpelling": "hâi",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "rîak",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "wâa",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "à",
+              "tone": "low",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "rai",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "dii",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "ká",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["let me", "call", "as", "what", "good"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/about-me/what-to-call-you-female-f77ab5489f32.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.2, 0.44, 0.96, 1.2, 1.28, 1.54, 1.76],
+              "ends": [0.44, 0.92, 1.2, 1.28, 1.54, 1.76, 2.02],
+              "length": 2.22
+            }
+          }
+        }
+      },
+      "replyVariants": [
+        {
+          "meaning": "Just call me Bee.",
+          "lines": {
+            "male": {
+              "thai": "เรียกบีก็พอครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "rîak",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "bii",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "gɔ̂ɔ",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "pɔɔ",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["call", "Bee", "then", "enough"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/about-me/what-to-call-you-reply-1-male-2ff4488e52e4.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.16, 0.64, 0.96, 1.18, 1.48],
+                  "ends": [0.62, 0.96, 1.18, 1.48, 1.8],
+                  "length": 2.01
+                }
+              }
+            },
+            "female": {
+              "thai": "เรียกบีก็พอค่ะ",
+              "particle": "kâ",
+              "syllables": [
+                {
+                  "soundSpelling": "rîak",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "bii",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "gɔ̂ɔ",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "pɔɔ",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kâ",
+                  "tone": "falling",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["call", "Bee", "then", "enough"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/about-me/what-to-call-you-reply-1-female-3808a9cb5aea.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.14, 0.6, 0.96, 1.16, 1.52],
+                  "ends": [0.6, 0.94, 1.16, 1.52, 1.8],
+                  "length": 1.99
+                }
+              }
+            }
+          }
+        },
+        {
+          "meaning": "Pîi Bee is fine.",
+          "lines": {
+            "male": {
+              "thai": "พี่บีก็ได้ครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "pîi",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "bii",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "gɔ̂ɔ",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "dâai",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["older sibling", "Bee", "then", "can"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/about-me/what-to-call-you-reply-2-male-2ce16713e3a0.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.18, 0.48, 0.92, 1.08, 1.5],
+                  "ends": [0.46, 0.92, 1.08, 1.5, 1.82],
+                  "length": 2.09
+                }
+              }
+            },
+            "female": {
+              "thai": "พี่บีก็ได้ค่ะ",
+              "particle": "kâ",
+              "syllables": [
+                {
+                  "soundSpelling": "pîi",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "bii",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "gɔ̂ɔ",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "dâai",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kâ",
+                  "tone": "falling",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["older sibling", "Bee", "then", "can"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/about-me/what-to-call-you-reply-2-female-24d24e8dadb2.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.14, 0.44, 0.8, 0.94, 1.36],
+                  "ends": [0.42, 0.78, 0.92, 1.36, 1.62],
+                  "length": 1.88
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
       "id": "came-with-partner",
       "status": "generated",
       "meaning": "I came with my partner.",
@@ -3016,292 +3302,6 @@
                   "starts": [0.2, 0.6, 0.82, 1.12, 1.52, 1.7, 1.92],
                   "ends": [0.6, 0.82, 1.12, 1.5, 1.7, 1.92, 2.16],
                   "length": 2.38
-                }
-              }
-            }
-          }
-        }
-      ]
-    },
-    {
-      "id": "what-to-call-you",
-      "status": "generated",
-      "meaning": "What should I call you?",
-      "tip": "Dii, good, at the end asks what would be best. If they put pîi, older brother or sister, first, keep it.",
-      "lines": {
-        "male": {
-          "thai": "ให้เรียกว่าอะไรดีครับ",
-          "particle": "kráp",
-          "syllables": [
-            {
-              "soundSpelling": "hâi",
-              "tone": "falling",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "rîak",
-              "tone": "falling",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "wâa",
-              "tone": "falling",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "à",
-              "tone": "low",
-              "joinsNext": true
-            },
-            {
-              "soundSpelling": "rai",
-              "tone": "mid",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "dii",
-              "tone": "mid",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "kráp",
-              "tone": "high",
-              "joinsNext": false
-            }
-          ],
-          "wordMeanings": ["let me", "call", "as", "what", "good"],
-          "clip": {
-            "url": "https://audio.streetthai.app/preview/about-me/what-to-call-you-male-687f01fec92f.mp3",
-            "source": "preview",
-            "timing": {
-              "starts": [0.3, 0.48, 1.04, 1.28, 1.38, 1.62, 1.84],
-              "ends": [0.48, 1, 1.28, 1.38, 1.62, 1.84, 2.22],
-              "length": 2.43
-            }
-          }
-        },
-        "female": {
-          "thai": "ให้เรียกว่าอะไรดีคะ",
-          "particle": "ká",
-          "syllables": [
-            {
-              "soundSpelling": "hâi",
-              "tone": "falling",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "rîak",
-              "tone": "falling",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "wâa",
-              "tone": "falling",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "à",
-              "tone": "low",
-              "joinsNext": true
-            },
-            {
-              "soundSpelling": "rai",
-              "tone": "mid",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "dii",
-              "tone": "mid",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "ká",
-              "tone": "high",
-              "joinsNext": false
-            }
-          ],
-          "wordMeanings": ["let me", "call", "as", "what", "good"],
-          "clip": {
-            "url": "https://audio.streetthai.app/preview/about-me/what-to-call-you-female-f77ab5489f32.mp3",
-            "source": "preview",
-            "timing": {
-              "starts": [0.2, 0.44, 0.96, 1.2, 1.28, 1.54, 1.76],
-              "ends": [0.44, 0.92, 1.2, 1.28, 1.54, 1.76, 2.02],
-              "length": 2.22
-            }
-          }
-        }
-      },
-      "replyVariants": [
-        {
-          "meaning": "Just call me Bee.",
-          "lines": {
-            "male": {
-              "thai": "เรียกบีก็พอครับ",
-              "particle": "kráp",
-              "syllables": [
-                {
-                  "soundSpelling": "rîak",
-                  "tone": "falling",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "bii",
-                  "tone": "mid",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "gɔ̂ɔ",
-                  "tone": "falling",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "pɔɔ",
-                  "tone": "mid",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "kráp",
-                  "tone": "high",
-                  "joinsNext": false
-                }
-              ],
-              "wordMeanings": ["call", "Bee", "then", "enough"],
-              "clip": {
-                "url": "https://audio.streetthai.app/preview/about-me/what-to-call-you-reply-1-male-2ff4488e52e4.mp3",
-                "source": "preview",
-                "timing": {
-                  "starts": [0.16, 0.64, 0.96, 1.18, 1.48],
-                  "ends": [0.62, 0.96, 1.18, 1.48, 1.8],
-                  "length": 2.01
-                }
-              }
-            },
-            "female": {
-              "thai": "เรียกบีก็พอค่ะ",
-              "particle": "kâ",
-              "syllables": [
-                {
-                  "soundSpelling": "rîak",
-                  "tone": "falling",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "bii",
-                  "tone": "mid",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "gɔ̂ɔ",
-                  "tone": "falling",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "pɔɔ",
-                  "tone": "mid",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "kâ",
-                  "tone": "falling",
-                  "joinsNext": false
-                }
-              ],
-              "wordMeanings": ["call", "Bee", "then", "enough"],
-              "clip": {
-                "url": "https://audio.streetthai.app/preview/about-me/what-to-call-you-reply-1-female-3808a9cb5aea.mp3",
-                "source": "preview",
-                "timing": {
-                  "starts": [0.14, 0.6, 0.96, 1.16, 1.52],
-                  "ends": [0.6, 0.94, 1.16, 1.52, 1.8],
-                  "length": 1.99
-                }
-              }
-            }
-          }
-        },
-        {
-          "meaning": "Pîi Bee is fine.",
-          "lines": {
-            "male": {
-              "thai": "พี่บีก็ได้ครับ",
-              "particle": "kráp",
-              "syllables": [
-                {
-                  "soundSpelling": "pîi",
-                  "tone": "falling",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "bii",
-                  "tone": "mid",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "gɔ̂ɔ",
-                  "tone": "falling",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "dâai",
-                  "tone": "falling",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "kráp",
-                  "tone": "high",
-                  "joinsNext": false
-                }
-              ],
-              "wordMeanings": ["older sibling", "Bee", "then", "can"],
-              "clip": {
-                "url": "https://audio.streetthai.app/preview/about-me/what-to-call-you-reply-2-male-2ce16713e3a0.mp3",
-                "source": "preview",
-                "timing": {
-                  "starts": [0.18, 0.48, 0.92, 1.08, 1.5],
-                  "ends": [0.46, 0.92, 1.08, 1.5, 1.82],
-                  "length": 2.09
-                }
-              }
-            },
-            "female": {
-              "thai": "พี่บีก็ได้ค่ะ",
-              "particle": "kâ",
-              "syllables": [
-                {
-                  "soundSpelling": "pîi",
-                  "tone": "falling",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "bii",
-                  "tone": "mid",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "gɔ̂ɔ",
-                  "tone": "falling",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "dâai",
-                  "tone": "falling",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "kâ",
-                  "tone": "falling",
-                  "joinsNext": false
-                }
-              ],
-              "wordMeanings": ["older sibling", "Bee", "then", "can"],
-              "clip": {
-                "url": "https://audio.streetthai.app/preview/about-me/what-to-call-you-reply-2-female-24d24e8dadb2.mp3",
-                "source": "preview",
-                "timing": {
-                  "starts": [0.14, 0.44, 0.8, 0.94, 1.36],
-                  "ends": [0.42, 0.78, 0.92, 1.36, 1.62],
-                  "length": 1.88
                 }
               }
             }

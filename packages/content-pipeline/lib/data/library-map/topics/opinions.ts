@@ -13,7 +13,7 @@ export const opinions: MapTopic = {
   scenes: [
     {
       id: "yes-no-or-maybe",
-      title: "Yes, no or maybe",
+      title: "Give your opinion",
       phrases: [
         {
           id: "why",

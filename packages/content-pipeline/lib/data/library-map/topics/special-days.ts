@@ -118,7 +118,7 @@ export const specialDays: MapTopic = {
           id: "my-birthday-in-may",
           meaning: "My birthday is in May.",
           intent: "Say in which month your birthday is: birthday, month, May.",
-          hint: "The tip, in exactly these words: Put your own month in place of May. You find the months in the Word Set Months.",
+          hint: "The tip, in exactly these words: Put your own month in place of May, and keep dʉan, month, in front of it.",
           sentence: "statement",
           to: "friend",
           verbs: [],
