@@ -5,6 +5,13 @@ export const legalPageSlugs = ["terms", "privacy", "refund"] as const;
 
 export type LegalPageSlug = (typeof legalPageSlugs)[number];
 
+/** They stand apart from the texts, because the app knows the title of every page from its start. */
+export const legalTitles = {
+  terms: "Terms of Service",
+  privacy: "Privacy Policy",
+  refund: "Refund Policy",
+} as const satisfies Record<LegalPageSlug, string>;
+
 /**
  * A run of text, or a link inside a paragraph or table cell.
  */
