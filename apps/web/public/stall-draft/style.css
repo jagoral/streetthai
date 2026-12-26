@@ -990,3 +990,109 @@ s.j {
 .bye .got svg {
   max-height: 96px;
 }
+
+.stall.close {
+  flex: 1;
+  height: auto;
+  min-height: 236px;
+  max-height: 340px;
+}
+.close + .talk {
+  flex: none;
+  height: 92px;
+  min-height: 0;
+}
+.close .good:not(.on) {
+  display: none;
+}
+.close .goods {
+  justify-content: flex-start;
+  width: 100%;
+  padding-left: 14px;
+}
+.close .cat {
+  width: 38%;
+  max-width: 190px;
+  right: 6%;
+  bottom: 40px;
+  transform: none;
+}
+.bubble {
+  position: absolute;
+  z-index: 3;
+  top: 40px;
+  left: 14px;
+  max-width: calc(100% - 28px);
+  padding: 10px 16px 12px;
+  border-radius: 20px;
+  background: var(--card);
+}
+.bubble::after {
+  content: "";
+  position: absolute;
+  right: 22px;
+  bottom: -11px;
+  border: solid #0000;
+  border-width: 12px 0 0 16px;
+  border-top-color: var(--card);
+}
+.bubble .tl {
+  font-size: 25px;
+  line-height: 30px;
+}
+.bubble .wave {
+  width: 190px;
+  justify-content: space-between;
+}
+@media (min-width: 900px) {
+  .stall.close {
+    height: 100%;
+    max-height: none;
+  }
+  .close .cat {
+    bottom: 60px;
+  }
+  .bubble {
+    top: 64px;
+    left: 32px;
+    padding: 18px 26px 20px;
+  }
+  .bubble .tl {
+    font-size: 34px;
+    line-height: 40px;
+  }
+  .bubble .wave {
+    width: 260px;
+  }
+}
+
+.stall.close {
+  max-height: none;
+}
+.close .cat {
+  bottom: 22px;
+}
+.close + .talk {
+  height: auto;
+  min-height: 14px;
+}
+@media (min-width: 900px) {
+  .close .cat {
+    bottom: 40px;
+  }
+  .bubble {
+    top: auto;
+    left: auto;
+    right: 9%;
+    bottom: 262px;
+  }
+}
+
+@media (max-width: 899px) {
+  .bubble {
+    top: auto;
+    left: auto;
+    right: 9%;
+    bottom: 158px;
+  }
+}

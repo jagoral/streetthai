@@ -105,11 +105,13 @@ function draw() {
     S.you &&
     `<div class="said${S.lek ? " old" : ""}" data-who="you"><small>You</small>${lineOf(S.you, S.recalls && !S.shows ? "strokes" : "words")}<p>${esc(S.you.m)}</p></div>`;
   const lek = S.lek && `<div class="said" data-who="lek">${lekSaid()}</div>`;
-  const talk = you || lek ? `${you || ""}${lek || ""}` : intro(g);
-  const speaks = S.busy && S.lek;
+  /** While the price is not clear yet, only Lek and the thing are in sight, and Lek's words come from Lek. */
+  const close = g && !g.known && (S.step === "number" || (S.lek && isPrice(S.lek.k)));
+  const talk = close ? you || "" : you || lek ? `${you || ""}${lek || ""}` : intro(g);
+  const speaks = close || (S.busy && S.lek);
   app.className = `${S.busy ? "busy" : ""}`;
-  app.innerHTML = `<div class="top"><a href="/" aria-label="Back"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></a><b>Lek's stall</b><span class="purse">You have ${sum(S.purse)} baht</span></div>
-<div class="stall"><div class="goods${S.at === undefined ? "" : " some"}">${S.goods.map((x, i) => `<button class="good${i === (S.lekAt ?? S.at) ? " on" : ""}${i === S.lekAt ? " lek" : ""}" data-good="${i}" aria-label="${THINGS[x.k][0]}${x.help === 3 ? `, ${x.price} baht` : ""}" aria-pressed="${i === S.at}">${pics[x.k].replace("<svg", '<svg preserveAspectRatio="xMidYMax meet"')}<span class="tag">${x.help === 3 ? `<i>${x.price} baht</i>` : ""}</span></button>`).join("")}</div><div class="cat${speaks ? " up" : ""}" aria-hidden="true">${speaks ? pics.awake : pics.asleep}</div></div>
+  app.innerHTML = `<div class="top"><a href="/" aria-label="Back"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></a><b>Lek's stall</b>${g?.known ? `<span class="purse">You have ${sum(S.purse)} baht</span>` : ""}</div>
+<div class="stall${close ? " close" : ""}"><div class="goods${S.at === undefined ? "" : " some"}">${S.goods.map((x, i) => `<button class="good${i === (S.lekAt ?? S.at) ? " on" : ""}${i === S.lekAt ? " lek" : ""}" data-good="${i}" aria-label="${THINGS[x.k][0]}${x.help === 3 ? `, ${x.price} baht` : ""}" aria-pressed="${i === S.at}">${pics[x.k].replace("<svg", '<svg preserveAspectRatio="xMidYMax meet"')}<span class="tag">${x.help === 3 ? `<i>${x.price} baht</i>` : ""}</span></button>`).join("")}</div><div class="cat${speaks ? " up" : ""}" aria-hidden="true">${speaks ? pics.awake : pics.asleep}</div>${close && lek ? `<div class="bubble" aria-live="polite">${lek}</div>` : ""}</div>
 <div class="talk" aria-live="polite">${talk}</div><div class="acts">${acts(g)}</div>`;
   app
     .querySelectorAll(".say")
