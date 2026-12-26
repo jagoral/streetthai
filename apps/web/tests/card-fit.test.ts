@@ -28,6 +28,28 @@ test("the rows are even, so that the last word never stands alone", () => {
   expect(rowsAt(line, width)).toEqual(["maa gin kâao", "ləəi kráp"]);
 });
 
+test.each(["sà-wàt-dii kráp", "mâi-bpen-rai kráp", "yùu tîi-nîi kráp", "jàai ngən-sòt kráp"])(
+  "%s gets a little smaller rather than leave the polite word alone",
+  (spelling) => {
+    const line = lineOf(spelling);
+    const { rows, size } = fitCardLine(line, tall);
+    expect(rows).toBe(1);
+    expect(size.word).toBeGreaterThanOrEqual(34);
+  },
+);
+
+test("a line in one row for its last word is as large as the row allows", () => {
+  const { size } = fitCardLine(lineOf("sà-wàt-dii kráp"), tall);
+  expect(size.word).toBeGreaterThanOrEqual(46);
+});
+
+test("the last word stays alone when only words under 34 px would bring it to the others", () => {
+  const line = lineOf("pǒm mii nɔ́ɔng-chaai kráp");
+  const { rows, size } = fitCardLine(line, tall);
+  expect(rows).toBe(2);
+  expect(size.word).toBeGreaterThanOrEqual(30);
+});
+
 test("letters that a browser rounds up to whole pixels take no row more", () => {
   for (const spelling of [
     "ao à-rai dii kráp",
