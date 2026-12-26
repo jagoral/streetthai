@@ -80,34 +80,44 @@
   }
 }
 
-.light-height {
+.moving-look {
   [data-step="1"] & {
-    transform: translateY(-19px);
+    transform: rotate(9deg);
   }
 
   [data-step="2"] & {
-    transform: translateY(-14px);
+    transform: rotate(-9deg);
   }
 }
 
-.light-turn {
-  transform-origin: 82px -29px;
+.light-look {
+  transform-origin: 17px -24px;
+}
+
+.light-elephant {
+  transform: translate(118px, -5px);
 
   [data-step="1"] & {
-    transform: rotate(5deg);
+    transform: translate(86px, -43px) rotate(-4deg);
   }
 
   [data-step="2"] & {
-    transform: rotate(180deg);
+    transform: translate(66px, -36px) rotate(3deg);
   }
 }
 
 .light-shadow {
-  transform-origin: 82px -6px;
-
   [data-step="1"] &,
   [data-step="2"] & {
-    transform: scaleX(0.6);
+    opacity: 0;
+  }
+}
+
+.light-wing {
+  transform: rotate(165deg) scale(0.62);
+
+  [data-step="1"] & {
+    transform: rotate(-52deg) scale(1);
   }
 }
 
@@ -179,24 +189,44 @@
     animation: big-tail 700ms var(--ease-settle) 200ms;
   }
 
-  [data-step="1"] .light-height {
-    animation: light-rise 1200ms var(--ease-settle);
+  [data-step="1"] .moving-look {
+    animation: moving-look 420ms var(--ease-spring) 950ms backwards;
   }
 
-  [data-step="1"] .light-turn {
-    animation: light-sway 1400ms var(--ease-settle);
+  [data-step="2"] .moving-look {
+    animation: moving-look-again 420ms var(--ease-spring) 1350ms backwards;
   }
 
-  [data-step="1"] .light-shadow {
-    animation: light-shadow 1000ms var(--ease-settle);
+  [data-step="1"] .moving-gaze {
+    animation: moving-gaze 200ms var(--ease-settle) 900ms backwards;
   }
 
-  [data-step="2"] .light-height {
-    transition: transform 1500ms var(--ease-settle);
+  [data-step="1"] .big-size .moving-eye {
+    animation: moving-blink 200ms linear 1050ms;
   }
 
-  [data-step="2"] .light-turn {
-    animation: light-roll 1500ms cubic-bezier(0.77, 0, 0.175, 1);
+  [data-step="1"] .light-elephant {
+    animation: light-lift 900ms var(--ease-settle);
+  }
+
+  [data-step="1"] .light-wing {
+    animation: light-scoop 900ms var(--ease-settle);
+  }
+
+  [data-step="1"] .light-look {
+    animation: moving-blink 200ms linear 1100ms;
+  }
+
+  [data-step="2"] .light-elephant {
+    animation: light-drift 1600ms linear;
+  }
+
+  [data-step="2"] .light-wing {
+    animation: light-toss 520ms var(--ease-settle);
+  }
+
+  [data-step="2"] .light-look {
+    animation: moving-blink-again 200ms linear 800ms 2;
   }
 
   [data-step="1"] .long-front {
@@ -230,7 +260,15 @@
   }
 
   [data-step="2"] .fast-run {
-    animation: fast-laps 1300ms linear;
+    animation: fast-laps 900ms linear;
+  }
+
+  [data-step="1"] .fast-shadow {
+    animation: fast-lap 620ms linear;
+  }
+
+  [data-step="2"] .fast-shadow {
+    animation: fast-shadow 1450ms linear;
   }
 
   [data-step="1"] .fast-leg {
@@ -238,7 +276,7 @@
   }
 
   [data-step="2"] .fast-leg {
-    animation: moving-stride 70ms linear 18 alternate;
+    animation: moving-stride 70ms linear 13 alternate;
   }
 
   [data-step="1"] .fast-leg-front,
@@ -251,11 +289,11 @@
   }
 
   [data-step="2"] .fast-lean {
-    animation: fast-stop-late 1600ms var(--ease-settle);
+    animation: fast-stop-late 1150ms var(--ease-settle);
   }
 
   [data-step="2"] .fast-tongue {
-    animation: fast-pant 160ms ease-in-out 1300ms 4 alternate;
+    animation: fast-pant 160ms ease-in-out 950ms 4 alternate;
   }
 
   [data-step="2"] .big-trunk {
@@ -272,8 +310,16 @@
     transition: none !important;
   }
 
-  .moving-word:not([data-step="2"]) .light-height {
-    transform: translateY(-19px);
+  .moving-word:not([data-step="2"]) .light-elephant {
+    transform: translate(86px, -43px) rotate(-4deg);
+  }
+
+  .moving-word:not([data-step="2"]) .light-wing {
+    transform: rotate(-52deg) scale(1);
+  }
+
+  .moving-word:not([data-step="2"]) .light-shadow {
+    opacity: 0;
   }
 
   .moving-word:not([data-step="2"]) .long-front {
@@ -362,43 +408,91 @@
   }
 }
 
-@keyframes light-rise {
-  0% {
-    transform: none;
-  }
-
-  12% {
-    transform: translateY(1px) scaleY(0.95);
-  }
-
-  60% {
-    transform: translateY(-24px);
-  }
-}
-
-@keyframes light-sway {
-  0% {
-    transform: none;
-  }
-
-  45% {
-    transform: rotate(-8deg);
-  }
-}
-
-@keyframes light-shadow {
+/* When it stands still it tilts its head and looks at the learner, which says that there is more. */
+@keyframes moving-look {
   0% {
     transform: none;
   }
 }
 
-@keyframes light-roll {
+@keyframes moving-look-again {
   0% {
-    transform: rotate(5deg);
+    transform: none;
+  }
+}
+
+@keyframes moving-gaze {
+  0% {
+    transform: translateX(2px);
+  }
+}
+
+@keyframes moving-blink-again {
+  50% {
+    transform: scaleY(0.1);
+  }
+}
+
+@keyframes light-lift {
+  0%,
+  24% {
+    transform: translate(118px, -5px);
+  }
+
+  78% {
+    transform: translate(85px, -47px) rotate(-9deg);
+  }
+}
+
+@keyframes light-scoop {
+  0% {
+    transform: rotate(165deg) scale(0.62);
+  }
+
+  24% {
+    transform: rotate(4deg) scale(1);
+  }
+
+  78% {
+    transform: rotate(-57deg) scale(1);
+  }
+}
+
+@keyframes light-toss {
+  0% {
+    transform: rotate(-52deg) scale(1);
+  }
+
+  25% {
+    transform: rotate(-78deg) scale(1.05);
+  }
+}
+
+/* The wing throws it out of the row, and it comes down again like a feather. */
+@keyframes light-drift {
+  0% {
+    transform: translate(86px, -43px) rotate(-4deg);
+    animation-timing-function: var(--ease-settle);
+  }
+
+  24% {
+    transform: translate(80px, -130px) rotate(-14deg);
+    animation-timing-function: ease-in-out;
+  }
+
+  34% {
+    transform: translate(98px, -100px) rotate(18deg);
+    animation-timing-function: ease-in-out;
+  }
+
+  58% {
+    transform: translate(52px, -72px) rotate(-18deg);
+    animation-timing-function: ease-in-out;
   }
 
   80% {
-    transform: rotate(188deg);
+    transform: translate(76px, -50px) rotate(13deg);
+    animation-timing-function: ease-in-out;
   }
 }
 
@@ -444,28 +538,48 @@
     transform: none;
   }
 
-  14% {
+  20% {
     transform: translateX(240px);
   }
 
-  14.01% {
+  20.01% {
     transform: translateX(-190px);
   }
 
-  40% {
+  58% {
     transform: translateX(240px);
   }
 
-  40.01% {
+  58.01% {
     transform: translateX(-190px);
   }
+}
 
-  66% {
+/* It loses the dog in the second round, and slides under it when the dog has long stopped. */
+@keyframes fast-shadow {
+  0% {
+    transform: none;
+  }
+
+  12.4% {
     transform: translateX(240px);
   }
 
-  66.01% {
+  12.41% {
     transform: translateX(-190px);
+  }
+
+  48% {
+    transform: translateX(240px);
+  }
+
+  48.01%,
+  72% {
+    transform: translateX(-190px);
+  }
+
+  90% {
+    transform: translateX(16px) scaleX(1.12);
   }
 }
 

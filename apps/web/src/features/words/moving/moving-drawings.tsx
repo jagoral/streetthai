@@ -46,12 +46,34 @@ function BigElephant() {
 function LightElephant() {
   return (
     <>
-      <ellipse cx="82" cy="-6" rx="42" ry="3" className="moving-shadow light-shadow" />
-      <g className="light-height">
-        <g className="light-turn">
-          <g transform="translate(82 -29) scale(.6) translate(-83 -101)">
-            <Elephant />
-          </g>
+      <ellipse cx="60" cy="-5" rx="24" ry="3" className="moving-shadow" />
+      <ellipse cx="118" cy="-5" rx="32" ry="3" className="moving-shadow light-shadow" />
+      <g transform="translate(58 -19) scale(.5)">
+        <path
+          d="M-34 4C-20 10 -6 2 0 -8C-8 -18 -4 -36 12 -36C27 -36 34 -24 30 -13C28 -6 32 0 32 8C32 22 18 28 2 28C-18 28 -32 20 -34 4Z"
+          fill="#ffd83d"
+        />
+        <path
+          d="M30 -13C28 -6 32 0 32 8C32 22 18 28 2 28C-18 28 -32 20 -34 4C-26 22 18 22 22 2C22 -6 26 -10 30 -13Z"
+          fill="#e0c42c"
+        />
+        <path d="M29 -26L45 -21C45 -17 38 -15 30 -16Z" fill="#e0944a" />
+        <g className="light-look">
+          <circle cx="17" cy="-24" r="4" fill="#33201c" />
+          <circle cx="18.500" cy="-25.500" r="1.300" fill="#ffffff" />
+        </g>
+      </g>
+      <g className="light-elephant">
+        <g transform="scale(.44) translate(-83 -141)">
+          <Elephant />
+        </g>
+      </g>
+      <g transform="translate(58 -15) scale(.5)">
+        <g className="light-wing">
+          <path
+            d="M0 -8C20 -13 48 -11 68 -5C73 -3 71 4 64 5C66 11 58 13 52 10C50 15 40 14 36 11C24 13 8 11 0 8C-6 5 -6 -5 0 -8Z"
+            fill="#d1b322"
+          />
         </g>
       </g>
     </>
@@ -89,14 +111,18 @@ function LongCat() {
       <g className="long-front">
         <Leg x={28} coat="#f0b368" paw="#fdf0d8" className="long-leg long-leg-near" />
         <g transform="translate(47 -70)">
-          <CatHead />
+          <g className="moving-look">
+            <CatHead />
+          </g>
         </g>
       </g>
       <g className="long-back">
         <path d="M400 -114H214V-78H400Z" fill="#f0b368" />
         <path d="M400 -86H214V-78H400Z" fill="#d2914a" />
         <g transform="translate(202 -93)">
-          <CatHead />
+          <g className="moving-look">
+            <CatHead />
+          </g>
         </g>
       </g>
     </g>
@@ -111,8 +137,10 @@ const stripes = Array.from(
 function FastDog() {
   return (
     <g transform="translate(50 -5) scale(.62)">
-      <g className="fast-run">
+      <g className="fast-shadow">
         <ellipse cx="26" cy="0" rx="40" ry="5" className="moving-shadow" />
+      </g>
+      <g className="fast-run">
         <g className="fast-lean">
           <path
             d="M3 -52C-12 -56 -20 -66 -17 -80"
@@ -129,7 +157,9 @@ function FastDog() {
           <Leg x={4} coat="#e0a15e" paw="#f6e3c4" className="fast-leg" />
           <Leg x={34} coat="#e0a15e" paw="#f6e3c4" className="fast-leg fast-leg-front" />
           <g transform="translate(54 -72)">
-            <DogHead />
+            <g className="moving-look">
+              <DogHead />
+            </g>
           </g>
         </g>
       </g>
@@ -188,8 +218,10 @@ function CatHead() {
         {[-13, 13].map((x) => (
           <g key={x}>
             <circle cx={x} cy="0" r="6.8" fill="#ffffff" />
-            <circle cx={x + 1} cy="0.5" r="4.6" fill="#33201c" />
-            <circle cx={x + 2.6} cy="-1.4" r="1.4" fill="#ffffff" />
+            <g className="moving-gaze">
+              <circle cx={x} cy="0" r="4.6" fill="#33201c" />
+              <circle cx={x + 1.6} cy="-1.8" r="1.4" fill="#ffffff" />
+            </g>
           </g>
         ))}
       </g>
