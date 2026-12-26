@@ -128,17 +128,19 @@ export function PhraseMoreSheet({
               <Chevron direction="forward" className="size-4.5 shrink-0 text-muted-foreground" />
             </OpensSounds>
           )}
-          <button
-            type="button"
-            onClick={() => setOpen("local")}
-            className={cn(rowClassName, pressClassName)}
-          >
-            <RowIcon>
-              <path d="M5 7V5h14v2M12 5v14M9 19h6" />
-            </RowIcon>
-            <span className="min-w-0 flex-1">Show to a local</span>
-            <Chevron direction="forward" className="size-4.5 shrink-0 text-muted-foreground" />
-          </button>
+          {line.thai !== "" && (
+            <button
+              type="button"
+              onClick={() => setOpen("local")}
+              className={cn(rowClassName, pressClassName)}
+            >
+              <RowIcon>
+                <path d="M5 7V5h14v2M12 5v14M9 19h6" />
+              </RowIcon>
+              <span className="min-w-0 flex-1">Show to a local</span>
+              <Chevron direction="forward" className="size-4.5 shrink-0 text-muted-foreground" />
+            </button>
+          )}
           <VoiceRow
             label={reply === undefined ? "Voice" : "Your voice"}
             voice={voice}

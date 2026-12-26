@@ -128,6 +128,11 @@ export function soundWidth(soundSpelling: string): number {
   return width;
 }
 
+/** Tells `soundWidth` how wide a word is that is no Sound Spelling, such as a name, in em. */
+export function learnSoundWidth(word: string, width: number): void {
+  measured.set(word, width);
+}
+
 const measured = new Map<string, number>();
 
 const unknownWidth = 0.58;

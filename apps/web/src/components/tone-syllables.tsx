@@ -7,6 +7,7 @@ import {
   type PhraseSizeName,
   type Tone,
   lineJoinGap,
+  soundWidth,
 } from "@streetthai/ui";
 import { Fragment, useLayoutEffect, useRef, useState, type CSSProperties } from "react";
 import { cn } from "../lib/utils.ts";
@@ -254,7 +255,7 @@ export function ToneSyllable({
   opening: firstOpening,
 }: ToneSyllableProps) {
   const [opening] = useState(firstOpening);
-  const { tone, soundSpelling, joinsNext } = syllable;
+  const { tone, soundSpelling, joinsNext, ownScale } = syllable;
   const startInset = strokeInset(joinsPrevious ? gaps.join : gaps.word, size);
   const endInset = strokeInset(joinsNext ? gaps.join : gaps.word, size);
   const hyphenWidth = joinsNext ? gaps.join * size.word : 0;
@@ -263,12 +264,26 @@ export function ToneSyllable({
   return (
     <span
       data-tone={tone}
+      data-own={ownScale === undefined ? undefined : ""}
       data-joined={joinsPrevious ? "" : undefined}
       data-joins={joinsNext ? "" : undefined}
       className="tone-syllable"
     >
       <span data-slot="tone-syllable-text" className={opening && "motion-safe:animate-words-rise"}>
-        {soundSpelling}
+        {ownScale === undefined ? (
+          soundSpelling
+        ) : (
+          <span
+            dir="auto"
+            className="inline-block text-center font-interface font-medium"
+            style={{
+              fontSize: `${ownScale}em`,
+              width: `${soundWidth(soundSpelling) / ownScale}em`,
+            }}
+          >
+            {soundSpelling}
+          </span>
+        )}
         {joinsNext && <span aria-hidden="true" className="tone-hyphen" />}
       </span>
       <svg
@@ -311,7 +326,7 @@ export function ToneSyllable({
           }}
         />
       )}
-      <span className="sr-only">{` ${tone} tone`}</span>
+      {ownScale === undefined && <span className="sr-only">{` ${tone} tone`}</span>}
     </span>
   );
 }

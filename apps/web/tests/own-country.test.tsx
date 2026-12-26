@@ -73,10 +73,10 @@ test.each([
 ])(
   "what the page hid for %s is there again once the app knows the country",
   async (country, title) => {
-    document.documentElement.dataset["country"] = "";
+    document.documentElement.dataset["own"] = "";
     await mountApp("/phrases/from-uk", { content, local: chosen(country) });
     await expect.element(page.getByRole("heading", { name: title })).toBeVisible();
-    expect(document.documentElement.dataset["country"]).toBeUndefined();
+    expect(document.documentElement.dataset["own"]).toBeUndefined();
   },
 );
 

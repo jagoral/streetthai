@@ -198,7 +198,9 @@ export function PhraseStage({
       row
     ) : (
       <div className="flex flex-wrap items-baseline gap-x-7">
-        <p className="text-ui-md text-muted-foreground grand:text-ui-lead">{hint}</p>
+        <p data-slot="own-hint" className="text-ui-md text-muted-foreground grand:text-ui-lead">
+          {hint}
+        </p>
         {!isLow && row}
       </div>
     );
@@ -210,23 +212,25 @@ export function PhraseStage({
           {hasMeanings && (
             <WordSwitch ref={wordSwitch} isOn={words.isOn} onSwitch={words.onSwitch} />
           )}
-          <ThaiWindow
-            trigger={
-              <button type="button" className="stage-button">
-                Show to a local
-              </button>
-            }
-            onOpen={() => {
-              setStartUrl(undefined);
-              setReply(undefined);
-            }}
-            label="In Thai"
-            thai={card.lines[chosen.voice].thai}
-            nameLabel="What it says"
-            name={card.meaning}
-            playback={card.lines[chosen.voice].clip && playback}
-            note={previewNote(card.lines[chosen.voice])}
-          />
+          {card.lines[chosen.voice].thai !== "" && (
+            <ThaiWindow
+              trigger={
+                <button type="button" className="stage-button">
+                  Show to a local
+                </button>
+              }
+              onOpen={() => {
+                setStartUrl(undefined);
+                setReply(undefined);
+              }}
+              label="In Thai"
+              thai={card.lines[chosen.voice].thai}
+              nameLabel="What it says"
+              name={card.meaning}
+              playback={card.lines[chosen.voice].clip && playback}
+              note={previewNote(card.lines[chosen.voice])}
+            />
+          )}
           {save !== undefined && <StageSaveWithMessage save={save} isAway={reply !== undefined} />}
           <VoiceSwitch
             of={reply === undefined ? "learner" : "local"}
