@@ -1,17 +1,13 @@
+import { Link } from "@tanstack/react-router";
 import { useEffect, useId, useRef } from "react";
 import type { AudioPlayer } from "../../audio/audio-player.ts";
 import { ScreenFrame } from "../../components/screen-frame.tsx";
 import type { RideMotion } from "../../ride/ride-motion.ts";
 import { ExitLink } from "../price-drill/exit-link.tsx";
-import {
-  PillButton,
-  pillLook,
-  QuietButton,
-  quietLook,
-} from "../price-drill/price-question-screen.tsx";
+import { PillButton, pillLook, quietLook } from "../price-drill/price-question-screen.tsx";
 import type { PricesExit } from "../price-drill/prices-search.ts";
 import { answersToHear, countsOf, lineOf, missedAnswers, type AnswerRun } from "./answer-run.ts";
-import { comeBackNote, endTitle, moreAnswers } from "./answers-words.ts";
+import { endNote, endTitle, moreAnswers, toNextPhrase } from "./answers-words.ts";
 import { usePeek } from "./use-peek.ts";
 import { keepOnDoubleTap, MissedAnswers, RunBars, unlessDoubleTap } from "./missed-answers.tsx";
 
@@ -21,7 +17,7 @@ export interface AnswerEndProps {
   exit: PricesExit;
   /** Asks the missed answers again. */
   onRetry: () => void;
-  /** Starts a run with other answers. Without one it is not offered. */
+  /** Starts a run that asks about new phrases. Without one the way on is the next phrase. */
   onAgain: (() => void) | undefined;
   motion?: RideMotion | undefined;
 }
@@ -39,7 +35,7 @@ export function AnswerEndScreen({ run, audio, exit, onRetry, onAgain, motion }: 
   const isUnderstood = missed.length === 0;
   const answers = answersToHear(run);
   const counts = countsOf(run);
-  const note = comeBackNote(counts);
+  const note = endNote(counts);
 
   useEffect(() => {
     title.current?.focus({ preventScroll: true });
@@ -55,12 +51,16 @@ export function AnswerEndScreen({ run, audio, exit, onRetry, onAgain, motion }: 
       footer={
         isUnderstood ? (
           <>
-            <ExitLink exit={exit} onClick={keepOnDoubleTap} className={pillLook}>
+            {onAgain === undefined ? (
+              <Link to="/" onClick={keepOnDoubleTap} className={pillLook}>
+                {toNextPhrase}
+              </Link>
+            ) : (
+              <PillButton onClick={unlessDoubleTap(onAgain)}>{moreAnswers}</PillButton>
+            )}
+            <ExitLink exit={exit} onClick={keepOnDoubleTap} className={quietLook}>
               Done
             </ExitLink>
-            {onAgain !== undefined && (
-              <QuietButton onClick={unlessDoubleTap(onAgain)}>{moreAnswers}</QuietButton>
-            )}
           </>
         ) : (
           <>

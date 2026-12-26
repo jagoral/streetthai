@@ -22,15 +22,23 @@ import { StageClipError } from "../phrases/phrase-stage.tsx";
 import { useWordMeanings } from "../phrases/word-meanings.ts";
 import { bendLine } from "../price-drill/bend-line.ts";
 import { ExitLink } from "../price-drill/exit-link.tsx";
-import { HopLine, hopLine, useHops } from "../price-drill/hop-line.tsx";
+import { hopLine } from "../price-drill/hop-line.tsx";
 import { byWindow, rem } from "../price-drill/price-sizes.ts";
 import type { PricesExit } from "../price-drill/prices-search.ts";
 import { RunDashes } from "../price-drill/run-dashes.tsx";
+import { SoundLine, soundLineSize, useLineSound } from "../price-drill/sound-line.tsx";
 import { useHeard, useLostEnd, useStoppedClip } from "../price-drill/use-heard.ts";
 import { choiceState, choiceWords, PickNow, type ChoiceState } from "./answer-choices.tsx";
 import { stagePill, stageQuiet, stageTitle } from "./answer-end-stage.tsx";
 import { lineOf, type AskedAnswer } from "./answer-run.ts";
-import { asks, choicesName, howItWorks, leadIn, spokenResult } from "./answers-words.ts";
+import {
+  asks,
+  choicesName,
+  howItWorks,
+  leadIn,
+  spokenResult,
+  theyAnswered,
+} from "./answers-words.ts";
 import { OwnLine } from "./own-line.tsx";
 import { useSlowerEnd, useSlowReplay } from "./use-slow-replay.ts";
 import { CheckIcon } from "./check-icon.tsx";
@@ -93,7 +101,7 @@ export function AnswerQuestionStage({
     autoPlay: plays || slow.options.autoPlay,
     onEnd: heard.hear,
   });
-  const hops = useHops({ playback, window, motion });
+  const sound = useLineSound(playback, motion);
   useSlowerEnd(slow, playback.status);
   const ride = useBallRide({ playback, line, motion });
   const meanings = useWordMeanings(line);
@@ -109,7 +117,7 @@ export function AnswerQuestionStage({
 
   useLostEnd({
     ...heard,
-    isSounding: hops.dash !== undefined,
+    isSounding: sound.isSounding,
     clipTime: playback.clipTime,
     motion,
   });
@@ -127,8 +135,8 @@ export function AnswerQuestionStage({
     if (answered.current === null) return;
     bend.current = bendLine({
       stage: answered.current,
-      from: hopLine(window),
-      scale: window.scale,
+      from: soundLineSize(answered.current.clientWidth),
+      scale: 1,
       motion,
     });
   }
@@ -199,7 +207,7 @@ export function AnswerQuestionStage({
         className="flex w-full max-w-415 flex-1 shrink-0 flex-col pt-4.5 outline-none snug:pt-5.5 roomy:pt-8.5 grand:pt-13"
       >
         <div className="flex shrink-0 items-baseline gap-4 text-muted-foreground">
-          <p className="text-ui-lead">{leadIn(said)}</p>
+          <p className="text-ui-lead">{leadIn(question)}</p>
           <p className="min-h-5 text-ui-sm grand:text-ui-md">
             {line.clip?.source === "preview" && "AI voice"}
           </p>
@@ -207,26 +215,36 @@ export function AnswerQuestionStage({
         <h1 id={titleId} className={cn("mt-1", stageTitle)}>
           {said}
         </h1>
-        {isAnswered && <OwnLine line={own} said={said} audio={audio} onStage />}
+        {isAnswered && (
+          <OwnLine line={own} lead={leadIn(question)} said={said} audio={audio} onStage />
+        )}
         <div
           ref={answered}
           className="flex flex-1 shrink-0 flex-col justify-center py-4"
           style={{ minHeight: rem(hopLine(window).height) }}
         >
           {isAnswered ? (
-            <StageWords
-              syllables={line.syllables}
-              thai={line.thai}
-              largest={byWindow(window, [64, 72, 84, 96])}
-              largestInTwoRows={46}
-              smallest={28}
-              fit={fit}
-              meanings={meanings}
-              ride={ride}
-              centred
-            />
+            <>
+              <p className="pb-2 text-ui-md text-muted-foreground grand:text-ui-lead">
+                {theyAnswered}
+              </p>
+              <StageWords
+                syllables={line.syllables}
+                thai={line.thai}
+                largest={byWindow(window, [64, 72, 84, 96])}
+                largestInTwoRows={46}
+                smallest={28}
+                fit={fit}
+                meanings={meanings}
+                ride={ride}
+                centred
+              />
+            </>
           ) : (
-            <HopLine window={window} hops={hops} />
+            <SoundLine
+              isWaiting={playback.status === "playing" && !sound.isSounding}
+              sound={sound}
+            />
           )}
         </div>
         {isAnswered && note !== undefined && (
@@ -281,14 +299,12 @@ export function AnswerQuestionStage({
                 quiet={isAnswered}
                 ride={{
                   home: ride.home,
-                  ballIsOut: hops.dash !== undefined || (isAnswered && ride.ballIsOut),
+                  ballIsOut: isAnswered ? ride.ballIsOut : sound.ballIsOut,
                 }}
               />
             }
           >
-            {isAnswered && (
-              <StageSlower slower={slow.isSlower} onSlowerChange={slow.onSlowerChange} />
-            )}
+            <StageSlower slower={slow.isSlower} onSlowerChange={slow.onSlowerChange} />
             {isAnswered && (
               <button
                 type="button"
