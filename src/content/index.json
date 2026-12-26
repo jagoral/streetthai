@@ -8767,7 +8767,7 @@
       {
         "id": "word-count-bottles",
         "status": "generated",
-        "meaning": "bottle",
+        "meaning": "bottle (of a drink)",
         "isVoiced": true
       },
       {
@@ -8797,7 +8797,7 @@
       {
         "id": "word-count-kilos",
         "status": "generated",
-        "meaning": "kilo",
+        "meaning": "kilo (of fruit)",
         "isVoiced": true
       }
     ],
