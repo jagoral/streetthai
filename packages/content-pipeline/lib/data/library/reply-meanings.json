@@ -1659,6 +1659,11 @@
     "wordMeanings": ["hello", "name", "what"],
     "date": "2026-12-25"
   },
+  "723da8afe88541c6917de260639348e3e0a744dea0cdec7eeb99011fc923d9ee": {
+    "thai": "ได้ เดี๋ยวโทรให้ครับ",
+    "wordMeanings": ["can", "in a moment", "call by phone", "for you"],
+    "date": "2026-12-26"
+  },
   "7240823d6097ef9dfd40e7bee642f9ac27b37e4a70b65d5f44e9eab0831725af": {
     "thai": "แปลว่าทางออกครับ",
     "wordMeanings": ["mean", "that", "exit"],

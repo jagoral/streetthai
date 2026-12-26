@@ -1,7 +1,7 @@
 import type { Syllable } from "@streetthai/content";
 import { lineJoinGap, toneStrokePath, toneStrokePoint } from "@streetthai/ui";
 import type { CSSProperties } from "react";
-import { toneText } from "../../components/tone-syllables.tsx";
+import { LineHyphen, toneText } from "../../components/tone-syllables.tsx";
 import { cn } from "../../lib/utils.ts";
 import type { BallRide } from "../../ride/use-ball-ride.ts";
 
@@ -47,12 +47,7 @@ export function LandingWord({
             className="relative -top-[0.168em] block leading-[1.3]"
           >
             {soundSpelling}
-            {joinsNext && (
-              <span
-                className="absolute bottom-[0.23em] left-full h-[0.085em] w-[0.194em] -translate-x-1/2 rounded-full bg-muted-foreground"
-                style={{ marginLeft: `${lineJoinGap / 2}em` }}
-              />
-            )}
+            {joinsNext && <LineHyphen />}
           </span>
           <svg
             data-slot="tone-stroke"

@@ -51,8 +51,15 @@ afterEach(async () => {
 
 test("Settings opens on the account, and signed out that is where the email goes", async () => {
   const { server } = await mount("/settings");
-  await expect.element(row("Sign in, Your progress is only on this device, open")).toBeVisible();
+  await expect.element(row("Sign in, An account keeps your Thailand Pass, open")).toBeVisible();
   await expect.element(title("Sign in")).toBeVisible();
+  await expect
+    .element(
+      page.getByText(
+        "An account keeps your Thailand Pass, so you can use it on another device. Your saved phrases and your progress stay on this device.",
+      ),
+    )
+    .toBeVisible();
 
   await page.getByLabelText("Email").fill("alex.example.com");
   await page.getByRole("button", { name: "Send 6-digit code" }).click();
@@ -90,7 +97,7 @@ test.each([
 ])("a code asked for on $from is still asked for past 1024px", async ({ start, next }) => {
   await page.viewport(start, 800);
   const { server } = await mount("/settings");
-  if (start < 1024) await page.getByRole("button", { name: /^Sign in Your progress/ }).click();
+  if (start < 1024) await page.getByRole("button", { name: /^Sign in An account/ }).click();
   await page.getByLabelText("Email").fill("alex@example.com");
   await userEvent.keyboard("{Enter}");
   const dialog = page.getByRole("dialog", { name: "Check your inbox" });
@@ -100,7 +107,7 @@ test.each([
     await page.viewport(width, 800);
     await expect
       .poll(() => document.body.textContent)
-      .toContain(`only on this ${width < 1024 ? "phone" : "device"}`);
+      .toContain(`Same as this ${width < 1024 ? "phone" : "device"}`);
     await expect.element(dialog.getByText("alex@example.com")).toBeVisible();
   }
   await dialog.getByLabelText("6-digit code").fill(signInCode);
@@ -112,7 +119,7 @@ test("an email typed on a desktop is still there in the phone's sheet", async ()
   await mount("/settings");
   await page.getByLabelText("Email").fill("alex@example.com");
   await page.viewport(390, 800);
-  await page.getByRole("button", { name: /^Sign in Your progress/ }).click();
+  await page.getByRole("button", { name: /^Sign in An account/ }).click();
   await expect.element(page.getByLabelText("Email")).toHaveValue("alex@example.com");
 });
 
@@ -144,7 +151,7 @@ test("signed out, the account's own address goes to Settings, where the email go
   await expect.element(title("Sign in")).toBeVisible();
   await expect.poll(() => router.state.location.pathname).toBe("/settings");
   await expect
-    .element(row("Sign in, Your progress is only on this device, open"))
+    .element(row("Sign in, An account keeps your Thailand Pass, open"))
     .toHaveAttribute("href", "/settings");
 });
 
@@ -164,6 +171,13 @@ test("Help can be read before the app runs", async () => {
 test("signing out stays on the page, which then asks for the email", async () => {
   const { server } = await mount("/settings", learner);
   await expect.element(title(learner.email)).toBeVisible();
+  await expect
+    .element(
+      page.getByText(
+        "Your pass is saved to your account, so it works on any device. Your saved phrases and your progress stay on this device.",
+      ),
+    )
+    .toBeVisible();
   await expect
     .element(page.getByRole("link", { name: /^Withdraw from contract/ }))
     .toHaveAttribute("href", "/refund?from=app");

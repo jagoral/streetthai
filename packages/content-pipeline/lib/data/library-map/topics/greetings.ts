@@ -181,7 +181,7 @@ export const greetings: MapTopic = {
           id: "how-much",
           meaning: "How much is this?",
           intent: "Looking at something on a market stall. Ask how much this is.",
-          hint: "Keep the line, the Word Meanings and the replies. The tip, in exactly these words: Yîi-sìp is twenty, and baht is the money. You will find the numbers in Phrases, under Words, and can practise with “Listen to prices”.",
+          hint: "Keep the line, the Word Meanings and the replies. The tip, in exactly these words: Yîi-sìp is twenty, and baht is the money. The answer is nearly always a number, so learn the numbers early.",
           sentence: "question",
           to: "seller",
           verbs: [],

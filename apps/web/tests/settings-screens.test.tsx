@@ -25,6 +25,13 @@ describe("the account screen", () => {
       .element(page.getByRole("heading", { level: 1, name: learner.email }))
       .toBeVisible();
     await expect
+      .element(
+        page.getByText(
+          "Your pass is saved to your account, so it works on any phone. Your saved phrases and your progress stay on this phone.",
+        ),
+      )
+      .toBeVisible();
+    await expect
       .element(row(/^Withdraw from contract/))
       .toHaveAttribute("href", "/refund?from=app");
     await expect

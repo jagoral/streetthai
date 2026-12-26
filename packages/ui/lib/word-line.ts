@@ -1,4 +1,5 @@
 import type { Tone } from "./design-tokens.ts";
+import { sentenceRows } from "./sentence-rows.ts";
 import { soundWidth } from "./sound-widths.ts";
 import { toneStrokeTop, type PhraseSize } from "./tone-strokes.ts";
 
@@ -23,6 +24,11 @@ export interface FitLineOptions {
   readonly smallest?: number;
   /** How many syllables the first of two rows holds, where the sense breaks. */
   readonly firstRow?: number | undefined;
+  /**
+   * The words that open a new sentence, by their place in the line. The second row starts there when the words
+   * lose no more than a tenth of their size, which nobody sees.
+   */
+  readonly sentences?: readonly number[] | undefined;
   /** `home` has the thinner strokes of the one giant phrase on Home. */
   readonly look?: LineLook;
   /** The meanings that stand under the strokes. They make the words smaller, and the rows more only with `breaksForMeanings`. */
@@ -72,6 +78,7 @@ export function fitLine({
   largestInTwoRows,
   smallest = 40,
   firstRow,
+  sentences = [],
   look = "stage",
   meanings,
   breaksForMeanings = false,
@@ -93,12 +100,15 @@ export function fitLine({
     const height = size.rowHeight + below;
     return { rows: [{ from: 0, to: syllables.length, size }], gap: 0, height };
   }
-  return twoRows(syllables, firstRow ?? middleBreak(syllables), {
-    width,
-    room,
-    largest: Math.min(largest, largestInTwoRows),
-    meanings,
-  });
+  const space = { width, room, largest: Math.min(largest, largestInTwoRows), meanings };
+  const cut = firstRow ?? middleBreak(syllables);
+  const even = twoRows(syllables, cut, space);
+  const word = even.rows[0]?.size.word ?? leastInWidth;
+  const least = Math.ceil(word * leastBySentence);
+  const bySentence = sentenceCut(syllables, cut, sentences, least, space);
+  if (bySentence === undefined) return even;
+  const line = twoRows(syllables, bySentence, { ...space, largest: word });
+  return (line.rows[0]?.size.word ?? 0) >= least ? line : even;
 }
 
 /**
@@ -177,6 +187,7 @@ const leastInRoom = 28;
 const leastInTwoRows = 23;
 const leastInWidth = 21;
 const highInTwoRows = 1.2;
+const leastBySentence = 0.9;
 const topSpace = 6;
 const strokeOffset = 0.04;
 
@@ -248,6 +259,27 @@ function twoRows(
     size,
   }));
   return { rows, gap, height: heightOf(sizes) + below + gap };
+}
+
+/** How many syllables the first row holds when the second one starts with a sentence. */
+function sentenceCut(
+  syllables: readonly LineSyllable[],
+  cut: number,
+  sentences: readonly number[],
+  word: number,
+  { width, meanings }: TwoRowSpace,
+): number | undefined {
+  const said = spokenWords(syllables);
+  const gap = lineWordGap * word;
+  const words = said.map((one, index) =>
+    Math.max(
+      lineWidth(one) * word,
+      (meanings?.widths[index] ?? 0) + Math.max(0, (meanings?.gap ?? 0) - gap),
+    ),
+  );
+  const wordsBefore = (at: number) => spokenWords(syllables.slice(0, at)).length;
+  const starts = sentenceRows({ words, gap }, [0, wordsBefore(cut)], sentences, width);
+  return starts && said.slice(0, starts[1]).flat().length;
 }
 
 function heightOf(sizes: readonly PhraseSize[]): number {
