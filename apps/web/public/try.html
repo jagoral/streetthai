@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>Phrases from earlier days</title>
+    <style>
+      :root {
+        --bg: #f9f7f8;
+        --ink: #12304f;
+        --soft: #4b607c;
+        --card: #fff;
+        --line: #dbe2ee;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #0e0f11;
+          --ink: #eef2f7;
+          --soft: #a5b1c2;
+          --card: #191b1f;
+          --line: #2b2f36;
+        }
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font:
+          17px/1.5 system-ui,
+          sans-serif;
+      }
+      main {
+        max-width: 35rem;
+        margin: 0 auto;
+        padding: 28px 20px 48px;
+      }
+      h1 {
+        font-size: 28px;
+        line-height: 1.2;
+        margin: 0 0 6px;
+        font-weight: 600;
+      }
+      h2 {
+        font-size: 21px;
+        line-height: 1.3;
+        margin: 0 0 4px;
+        font-weight: 600;
+      }
+      p {
+        margin: 0 0 12px;
+      }
+      .soft {
+        color: var(--soft);
+      }
+      section {
+        background: var(--card);
+        border-radius: 24px;
+        padding: 20px;
+        margin-top: 20px;
+      }
+      ol {
+        margin: 0 0 12px;
+        padding-left: 22px;
+      }
+      li {
+        margin: 4px 0;
+      }
+      button {
+        display: block;
+        width: 100%;
+        min-height: 56px;
+        margin-top: 10px;
+        border: 0;
+        border-radius: 28px;
+        background: var(--ink);
+        color: var(--bg);
+        font: inherit;
+        font-weight: 600;
+        cursor: pointer;
+      }
+      button.second {
+        background: none;
+        color: var(--ink);
+        box-shadow: inset 0 0 0 1.5px var(--line);
+      }
+      button:focus-visible {
+        outline: 3px solid var(--soft);
+        outline-offset: 3px;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Phrases from earlier days</h1>
+      <p class="soft">
+        These buttons open the app as if you had already used it for some days. They change only
+        what this browser keeps for this test page. To come back here, open the link again.
+      </p>
+
+      <section>
+        <h2>Day 5</h2>
+        <p class="soft">You learned five phrases on each of the last four days.</p>
+        <button type="button" data-start="day5">Open the app on day 5</button>
+      </section>
+
+      <section>
+        <h2>After a week away</h2>
+        <p class="soft">You learned for four days, and then did not open the app for a week.</p>
+        <button type="button" class="second" data-start="away">Open the app after a week</button>
+      </section>
+    </main>
+    <script>
+      const scenes = [
+        ["hello", "my-name-sam", "whats-your-name", "and-you", "thank-you"],
+        ["sorry", "no-worries", "dont-understand", "speak-slowly", "say-that-again"],
+        ["how-much", "have-this-one", "no-thank-you", "bottle-of-water", "check-bill"],
+        ["thats-right", "it-isnt", "ok-can-do", "speak-a-little-thai", "im-off-see-you"],
+      ];
+      const daysAgo = (n) => {
+        const t = new Date();
+        t.setDate(t.getDate() - n);
+        return [
+          t.getFullYear(),
+          String(t.getMonth() + 1).padStart(2, "0"),
+          String(t.getDate()).padStart(2, "0"),
+        ].join("-");
+      };
+      const met = (ids, days, ago) => ids.map((id) => [id, { days, last: daysAgo(ago) }]);
+      const [a, b, c, d] = scenes;
+      const daysBefore = { day5: 0, away: 7 };
+      const put = (key, value) =>
+        localStorage.setItem(key, typeof value === "string" ? value : JSON.stringify(value));
+      const withoutOldCopy = (async () => {
+        try {
+          const workers = await navigator.serviceWorker.getRegistrations();
+          await Promise.all(workers.map((worker) => worker.unregister()));
+          const names = await caches.keys();
+          await Promise.all(names.map((name) => caches.delete(name)));
+        } catch {}
+      })();
+      document.addEventListener("click", async ({ target }) => {
+        if (!(target instanceof HTMLButtonElement)) return;
+        const away = daysBefore[target.dataset.start] ?? 0;
+        const opened = scenes.flat();
+        put("streetthai.started.v1", "1");
+        if (localStorage.getItem("streetthai.polite-word.v1") === null)
+          put("streetthai.polite-word.v1", "krap");
+        put("streetthai.places.v2", { opened, recent: [...opened].reverse() });
+        put("streetthai.met-days.v1", {
+          last: daysAgo(away + 1),
+          before: daysAgo(away + 2),
+          lines: [
+            ...met(a, 2, away + 3),
+            ...met(b, 2, away + 2),
+            ...met(c.slice(0, 1), 2, away + 1),
+            ...met(c.slice(1), 1, away + 2),
+            ...met(d, 1, away + 1),
+          ],
+        });
+        await withoutOldCopy;
+        location.assign("/");
+      });
+    </script>
+  </body>
+</html>
