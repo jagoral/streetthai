@@ -163,7 +163,14 @@ function isSetFirst(text: string) {
   return findWords({ sets, phrases: [], topics, dishes: [] }, text)?.setsFirst;
 }
 
-const nothing = { words: [], sets: [], phrases: [], dishes: [], leadsToFood: false };
+const nothing = {
+  words: [],
+  sets: [],
+  phrases: [],
+  dishes: [],
+  leadsToFood: false,
+  taste: undefined,
+};
 
 function count(text: string): string {
   return countFound(findWords({ sets, phrases: [], topics, dishes: [] }, text) ?? nothing);

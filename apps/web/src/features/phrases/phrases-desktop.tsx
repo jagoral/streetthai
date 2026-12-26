@@ -41,6 +41,8 @@ export interface PhrasesDesktopProps {
   fuller?: FullerLink | undefined;
   /** The Word Set that this phrase leads to. */
   words?: PhraseWords | undefined;
+  /** A sentence under the title that tells the Learner what to say in place of the example. */
+  hint?: string | undefined;
 }
 
 /**
