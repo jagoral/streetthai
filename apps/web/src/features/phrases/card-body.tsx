@@ -1,5 +1,6 @@
 import type { PhraseCard, Voice } from "@streetthai/content";
-import { useLayoutEffect, useRef, type ReactNode } from "react";
+import { useLayoutEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { TextRuler } from "../../components/text-ruler.tsx";
 import { ToneSyllables } from "../../components/tone-syllables.tsx";
 import { asTitle } from "../../lib/as-title.ts";
 import { cn } from "../../lib/utils.ts";
@@ -12,6 +13,8 @@ import {
   lineRowInGridClassName,
   lineRowsClassName,
 } from "./line-row.tsx";
+import { leastWidth } from "./card-fit.ts";
+import { useWordMeanings } from "./word-meanings.ts";
 import { warningOf } from "./phrase-warnings.ts";
 import type { PhraseVoices } from "./phrase-voices.tsx";
 import { useCardFit } from "./use-card-fit.ts";
@@ -44,6 +47,8 @@ export interface CardBodyProps {
    * its size while a reply is large, but nobody sees it then.
    */
   steps?: StepsInCard | undefined;
+  /** Whether the meaning of each word stands under the large line. */
+  showsMeanings?: boolean;
 }
 
 export interface StepsInCard {
@@ -71,6 +76,7 @@ export function CardBody({
   aside,
   foot,
   steps,
+  showsMeanings = false,
 }: CardBodyProps) {
   const body = useRef<HTMLDivElement>(null);
   const isBeingTapped = useRef(false);
@@ -78,7 +84,13 @@ export function CardBody({
   const large = reply === undefined ? undefined : card.replyVariants[reply];
   const own = card.lines[voices.voice];
   const line = large?.lines[voices.replyVoice] ?? own;
-  const fit = useCardFit(body, line.syllables);
+  const texts = useWordMeanings(showsMeanings ? line : undefined);
+  const [widths, setWidths] = useState<readonly number[]>([]);
+  const under = useMemo(
+    () => texts && { widths, gap: meaningGap, height: meaningHeight },
+    [texts, widths],
+  );
+  const fit = useCardFit(body, line.syllables, under);
   const leave = useLineChange(body, reply);
   const warning = warningOf(card);
   const isInSteps = steps !== undefined && large === undefined;
@@ -176,8 +188,21 @@ export function CardBody({
             data-slot="card-strokes"
             className="flex flex-1 flex-col justify-center py-3.5 group-data-[heading=small]/card:py-2"
           >
+            {texts !== undefined && (
+              <TextRuler texts={texts} className={meaningType} onWidths={setWidths} />
+            )}
             <ToneSyllables
               key={reply ?? "own"}
+              meanings={
+                texts &&
+                under &&
+                fit.meant && {
+                  texts,
+                  widths: texts.map((_text, index) => leastWidth(under, index, fit.size.word)),
+                  rows: fit.meant,
+                  className: meaningType,
+                }
+              }
               syllables={line.syllables}
               fitted={fit}
               ride={line.clip === undefined ? undefined : ride}
@@ -321,6 +346,11 @@ function showLine(body: HTMLElement): void {
 
 /** Rows that stand under the foot of the card on a short screen. */
 const afterFootClassName = "short:order-1";
+
+const meaningType = "text-ui-sm";
+/** In px. */
+const meaningGap = 10;
+const meaningHeight = 20;
 
 /** In px, so that the fade over the player leaves the row alone. */
 const rowSpace = 44;

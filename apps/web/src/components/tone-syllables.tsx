@@ -7,7 +7,7 @@ import {
   type PhraseSizeName,
   type Tone,
 } from "@streetthai/ui";
-import { useLayoutEffect, useRef, useState, type CSSProperties } from "react";
+import { Fragment, useLayoutEffect, useRef, useState, type CSSProperties } from "react";
 import { cn } from "../lib/utils.ts";
 import type { BallRide } from "../ride/use-ball-ride.ts";
 import { useVoiced } from "./device-marks.tsx";
@@ -48,6 +48,27 @@ export interface ToneSyllablesProps {
   ring?: boolean;
   /** What the line belongs to, by which it travels to the next screen (`tuneOf`). */
   tune?: string | undefined;
+  /** The meaning of each word, under its strokes. It needs `fitted`, which knows their widths. */
+  meanings?: MeaningsUnder | undefined;
+}
+
+export interface MeantRow {
+  /** Where the row starts and ends among the words, the end not included. */
+  readonly from: number;
+  readonly to: number;
+  /** Where its meanings start, in px. */
+  readonly meaningTop: number;
+  readonly height: number;
+}
+
+export interface MeaningsUnder {
+  readonly texts: readonly string[];
+  /** The least width of each word in px, so that its meaning keeps its space to the next one. */
+  readonly widths: readonly (number | undefined)[];
+  /** The row of each word. */
+  readonly rows: readonly MeantRow[];
+  /** The type of the texts. */
+  readonly className: string;
 }
 
 export interface FittedPhrase {
@@ -69,6 +90,7 @@ export function ToneSyllables({
   ride,
   ring = true,
   tune,
+  meanings,
 }: ToneSyllablesProps) {
   const voiced = useVoiced();
   const ownContainer = useRef<HTMLDivElement>(null);
@@ -109,21 +131,45 @@ export function ToneSyllables({
       className="tone-line transition-none **:transition-none"
       style={{ ...toneLineStyle(size, phraseGaps), maxWidth: fitted?.width }}
     >
-      {phrase.map((word, wordIndex) => (
-        <span key={wordIndex} data-slot="tone-word">
-          {word.map((syllable, syllableIndex) => (
-            <ToneSyllable
-              key={syllableIndex}
-              syllable={syllable}
-              joinsPrevious={syllableIndex > 0}
-              size={size}
-              gaps={phraseGaps}
-              ride={ride}
-              isFirst={ring && wordIndex === 0 && syllableIndex === 0}
-            />
-          ))}
-        </span>
-      ))}
+      {phrase.map((word, wordIndex) => {
+        const row = meanings?.rows.find(({ to }) => wordIndex < to);
+        return (
+          <Fragment key={wordIndex}>
+            {row !== undefined && row.from === wordIndex && wordIndex > 0 && (
+              <span className="basis-full" />
+            )}
+            <span
+              data-slot="tone-word"
+              className={row && "relative"}
+              style={row && { minWidth: meanings?.widths[wordIndex], height: row.height }}
+            >
+              {word.map((syllable, syllableIndex) => (
+                <ToneSyllable
+                  key={syllableIndex}
+                  syllable={syllable}
+                  joinsPrevious={syllableIndex > 0}
+                  size={size}
+                  gaps={phraseGaps}
+                  ride={ride}
+                  isFirst={ring && wordIndex === 0 && syllableIndex === 0}
+                />
+              ))}
+              {row !== undefined && (
+                <span
+                  data-slot="word-meaning"
+                  className={cn(
+                    "absolute left-0 font-interface font-normal whitespace-nowrap text-foreground",
+                    meanings?.className,
+                  )}
+                  style={{ top: row.meaningTop }}
+                >
+                  {meanings?.texts[wordIndex]}
+                </span>
+              )}
+            </span>
+          </Fragment>
+        );
+      })}
       {ride !== undefined && <RidingBall ride={ride} size={size} />}
     </div>
   );

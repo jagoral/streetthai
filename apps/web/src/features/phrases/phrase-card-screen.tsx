@@ -254,6 +254,7 @@ export function PhraseCardScreen({
         }}
         drawn={(other) => (
           <CardBody
+            showsMeanings
             card={other}
             voices={voices}
             also={also?.(other)}
@@ -263,6 +264,7 @@ export function PhraseCardScreen({
         )}
       >
         <CardBody
+          showsMeanings
           card={card}
           voices={voices}
           reply={reply}
