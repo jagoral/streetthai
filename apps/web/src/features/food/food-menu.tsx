@@ -16,7 +16,7 @@ import { prefersReducedMotion } from "../../lib/reduced-motion.ts";
 import { cn } from "../../lib/utils.ts";
 import type { StageMemory } from "../../stage/stage-memory.ts";
 import { useIsDesktop } from "../../stage/stage-window.ts";
-import { dishListName } from "./dish-desktop.tsx";
+import { dishListName } from "./dish-list-name.ts";
 import { dishGroups, inMenuOrder, type DishGroup } from "./dish-groups.ts";
 import { DishPlate, isWithoutPicture } from "./dish-plate.tsx";
 import { notEverything } from "./dish-words.ts";
