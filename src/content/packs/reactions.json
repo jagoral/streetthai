@@ -6,13 +6,21 @@
   "topic": {
     "title": "Everyday reactions",
     "access": "pass",
-    "story": "Nat is awake and comes over for coffee. First the photos: a puppy, a beach, a bad haircut. Then the news: lost sunglasses, a driving test, a new baby. Then your plans for today.",
+    "story": "Nat is awake and comes over for coffee. First the photos: a puppy, a beach, a bad haircut. Then the news: lost sunglasses, a driving test, a new baby.",
     "cultureNotes": [],
     "scenes": [
       {
         "id": "nats-photos",
         "title": "Nat's photos",
-        "phrases": ["so-cute", "so-beautiful", "so-funny", "so-good-at-this", "really"]
+        "phrases": [
+          "so-cute",
+          "so-beautiful",
+          "so-funny",
+          "so-good-at-this",
+          "really",
+          "me-too",
+          "up-to-you"
+        ]
       },
       {
         "id": "nats-news",
@@ -21,16 +29,10 @@
           "oh-no",
           "what-a-pity",
           "sorry-for-your-loss",
-          "no-worries",
           "didnt-mean-to",
           "you-can-do-it",
           "congratulations"
         ]
-      },
-      {
-        "id": "making-up-your-minds",
-        "title": "Making up your minds",
-        "phrases": ["thats-right", "it-isnt", "me-too", "ok-can-do", "up-to-you", "dont-know"]
       }
     ],
     "bestKnown": "so-cute"
@@ -417,6 +419,334 @@
       "replyVariants": []
     },
     {
+      "id": "me-too",
+      "status": "generated",
+      "meaning": "Me too!",
+      "tip": "Put the feeling first to say all of it, as in hǐu mʉ̌an-gan for \"I'm hungry too\".",
+      "lines": {
+        "male": {
+          "thai": "เหมือนกันครับ",
+          "particle": "kráp",
+          "syllables": [
+            {
+              "soundSpelling": "mʉ̌an",
+              "tone": "rising",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "gan",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kráp",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["also"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/fruit/like-mango-best-reply-1-male-3ac49225fcbc.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.32, 0.76, 1.1],
+              "ends": [0.74, 0.94, 1.38],
+              "length": 1.62
+            }
+          }
+        },
+        "female": {
+          "thai": "เหมือนกันค่ะ",
+          "particle": "kâ",
+          "syllables": [
+            {
+              "soundSpelling": "mʉ̌an",
+              "tone": "rising",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "gan",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kâ",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["also"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/fruit/like-mango-best-reply-1-female-694c8015f115.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.2, 0.64, 1.02],
+              "ends": [0.64, 1.02, 1.3],
+              "length": 1.57
+            }
+          }
+        }
+      },
+      "cue": "Nat says, \"I'm hungry.\"",
+      "replyVariants": []
+    },
+    {
+      "id": "up-to-you",
+      "status": "generated",
+      "meaning": "Up to you.",
+      "tip": "Say it with a smile, or it may sound as if you do not care. Keep it for friends, not a boss or an elder.",
+      "lines": {
+        "male": {
+          "thai": "แล้วแต่เลยครับ",
+          "particle": "kráp",
+          "syllables": [
+            {
+              "soundSpelling": "lɛ́ɛo",
+              "tone": "high",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "dtɛ̀ɛ",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "ləəi",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kráp",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["up to you", "completely"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/reactions/up-to-you-male-4cb3bba02725.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.3, 0.66, 0.94, 1.12],
+              "ends": [0.66, 0.88, 1.12, 1.42],
+              "length": 1.78
+            }
+          }
+        },
+        "female": {
+          "thai": "แล้วแต่เลยค่ะ",
+          "particle": "kâ",
+          "syllables": [
+            {
+              "soundSpelling": "lɛ́ɛo",
+              "tone": "high",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "dtɛ̀ɛ",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "ləəi",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kâ",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["up to you", "completely"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/reactions/up-to-you-female-ec9719a08d3a.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.24, 0.58, 0.84, 1.08],
+              "ends": [0.58, 0.84, 1.08, 1.4],
+              "length": 1.7
+            }
+          }
+        }
+      },
+      "replyVariants": [
+        {
+          "meaning": "Let's get noodles, then.",
+          "lines": {
+            "male": {
+              "thai": "งั้นกินก๋วยเตี๋ยวกันครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "ngán",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "gin",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "gǔai",
+                  "tone": "rising",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "dtǐao",
+                  "tone": "rising",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "gan",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["in that case", "eat", "noodles", "together"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/reactions/up-to-you-reply-1-male-18a0dfcc830c.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.2, 1.04, 1.24, 1.4, 1.68, 1.86],
+                  "ends": [1.04, 1.24, 1.4, 1.66, 1.86, 2.12],
+                  "length": 2.27
+                }
+              }
+            },
+            "female": {
+              "thai": "งั้นกินก๋วยเตี๋ยวกันค่ะ",
+              "particle": "kâ",
+              "syllables": [
+                {
+                  "soundSpelling": "ngán",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "gin",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "gǔai",
+                  "tone": "rising",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "dtǐao",
+                  "tone": "rising",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "gan",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kâ",
+                  "tone": "falling",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["in that case", "eat", "noodles", "together"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/reactions/up-to-you-reply-1-female-0b79a4d5a00c.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.18, 1.02, 1.26, 1.42, 1.74, 1.98],
+                  "ends": [1.02, 1.26, 1.42, 1.74, 1.96, 2.22],
+                  "length": 2.43
+                }
+              }
+            }
+          }
+        },
+        {
+          "meaning": "Are you sure?",
+          "lines": {
+            "male": {
+              "thai": "แน่ใจเหรอครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "nɛ̂ɛ",
+                  "tone": "falling",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "jai",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "rə̌ə",
+                  "tone": "rising",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["sure", "is it"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/reactions/up-to-you-reply-2-male-5d28ab7cdfa4.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.28, 0.68, 0.94, 1.16],
+                  "ends": [0.68, 0.94, 1.16, 1.42],
+                  "length": 1.65
+                }
+              }
+            },
+            "female": {
+              "thai": "แน่ใจเหรอคะ",
+              "particle": "ká",
+              "syllables": [
+                {
+                  "soundSpelling": "nɛ̂ɛ",
+                  "tone": "falling",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "jai",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "rə̌ə",
+                  "tone": "rising",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ká",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["sure", "is it"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/reactions/up-to-you-reply-2-female-4f13cdb951f6.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.18, 0.5, 0.74, 0.98],
+                  "ends": [0.5, 0.74, 0.96, 1.26],
+                  "length": 1.52
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
       "id": "oh-no",
       "status": "generated",
       "meaning": "Oh no!",
@@ -670,88 +1000,6 @@
         }
       },
       "cue": "A friend tells you that their grandmother has died.",
-      "replyVariants": []
-    },
-    {
-      "id": "no-worries",
-      "status": "generated",
-      "meaning": "No worries!",
-      "tip": "It also turns down an offer kindly, such as more food.",
-      "lines": {
-        "male": {
-          "thai": "ไม่เป็นไรครับ",
-          "particle": "kráp",
-          "syllables": [
-            {
-              "soundSpelling": "mâi",
-              "tone": "falling",
-              "joinsNext": true
-            },
-            {
-              "soundSpelling": "bpen",
-              "tone": "mid",
-              "joinsNext": true
-            },
-            {
-              "soundSpelling": "rai",
-              "tone": "mid",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "kráp",
-              "tone": "high",
-              "joinsNext": false
-            }
-          ],
-          "wordMeanings": ["never mind"],
-          "clip": {
-            "url": "https://audio.streetthai.app/preview/greetings/sorry-reply-1-male-67e89d0554d0.mp3",
-            "source": "preview",
-            "timing": {
-              "starts": [0.32, 0.52, 0.76, 1.08],
-              "ends": [0.52, 0.74, 1.08, 1.42],
-              "length": 1.65
-            }
-          }
-        },
-        "female": {
-          "thai": "ไม่เป็นไรค่ะ",
-          "particle": "kâ",
-          "syllables": [
-            {
-              "soundSpelling": "mâi",
-              "tone": "falling",
-              "joinsNext": true
-            },
-            {
-              "soundSpelling": "bpen",
-              "tone": "mid",
-              "joinsNext": true
-            },
-            {
-              "soundSpelling": "rai",
-              "tone": "mid",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "kâ",
-              "tone": "falling",
-              "joinsNext": false
-            }
-          ],
-          "wordMeanings": ["never mind"],
-          "clip": {
-            "url": "https://audio.streetthai.app/preview/greetings/sorry-reply-1-female-483a18814007.mp3",
-            "source": "preview",
-            "timing": {
-              "starts": [0.24, 0.44, 0.68, 1.06],
-              "ends": [0.44, 0.68, 1.06, 1.38],
-              "length": 1.65
-            }
-          }
-        }
-      },
-      "cue": "Nat spills a little coffee and says sorry.",
       "replyVariants": []
     },
     {
@@ -1163,970 +1411,6 @@
       },
       "cue": "Nat's sister has a new baby.",
       "replyVariants": []
-    },
-    {
-      "id": "thats-right",
-      "status": "generated",
-      "meaning": "That's right!",
-      "tip": "Use it when someone checks a fact about you, such as your name or your country, and has it right.",
-      "lines": {
-        "male": {
-          "thai": "ใช่ครับ",
-          "particle": "kráp",
-          "syllables": [
-            {
-              "soundSpelling": "châi",
-              "tone": "falling",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "kráp",
-              "tone": "high",
-              "joinsNext": false
-            }
-          ],
-          "wordMeanings": ["right"],
-          "clip": {
-            "url": "https://audio.streetthai.app/preview/reactions/thats-right-male-2840af4b129e.mp3",
-            "source": "preview",
-            "timing": {
-              "starts": [0.2, 0.8],
-              "ends": [0.8, 1.28],
-              "length": 1.57
-            }
-          }
-        },
-        "female": {
-          "thai": "ใช่ค่ะ",
-          "particle": "kâ",
-          "syllables": [
-            {
-              "soundSpelling": "châi",
-              "tone": "falling",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "kâ",
-              "tone": "falling",
-              "joinsNext": false
-            }
-          ],
-          "wordMeanings": ["right"],
-          "clip": {
-            "url": "https://audio.streetthai.app/preview/reactions/thats-right-female-59f1b40063c9.mp3",
-            "source": "preview",
-            "timing": {
-              "starts": [0.18, 0.72],
-              "ends": [0.7, 1.04],
-              "length": 1.31
-            }
-          }
-        }
-      },
-      "cue": "Nat asks, \"You're learning Thai, right?\"",
-      "replyVariants": []
-    },
-    {
-      "id": "it-isnt",
-      "status": "generated",
-      "meaning": "No, it isn't.",
-      "tip": "Use it for a wrong name, a wrong order or a wrong place. With an older person, say kɔ̌ɔ-tôot, sorry, first.",
-      "lines": {
-        "male": {
-          "thai": "ไม่ใช่ครับ",
-          "particle": "kráp",
-          "syllables": [
-            {
-              "soundSpelling": "mâi",
-              "tone": "falling",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "châi",
-              "tone": "falling",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "kráp",
-              "tone": "high",
-              "joinsNext": false
-            }
-          ],
-          "wordMeanings": ["not", "right"],
-          "clip": {
-            "url": "https://audio.streetthai.app/preview/reactions/it-isnt-male-3c128816db40.mp3",
-            "source": "preview",
-            "timing": {
-              "starts": [0.3, 0.56, 1.06],
-              "ends": [0.56, 1.06, 1.44],
-              "length": 1.72
-            }
-          }
-        },
-        "female": {
-          "thai": "ไม่ใช่ค่ะ",
-          "particle": "kâ",
-          "syllables": [
-            {
-              "soundSpelling": "mâi",
-              "tone": "falling",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "châi",
-              "tone": "falling",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "kâ",
-              "tone": "falling",
-              "joinsNext": false
-            }
-          ],
-          "wordMeanings": ["not", "right"],
-          "clip": {
-            "url": "https://audio.streetthai.app/preview/reactions/it-isnt-female-1a5594c67603.mp3",
-            "source": "preview",
-            "timing": {
-              "starts": [0.18, 0.44, 1],
-              "ends": [0.42, 1, 1.34],
-              "length": 1.59
-            }
-          }
-        }
-      },
-      "replyVariants": [
-        {
-          "meaning": "Oh, sorry!",
-          "lines": {
-            "male": {
-              "thai": "อ้าว ขอโทษครับ",
-              "particle": "kráp",
-              "syllables": [
-                {
-                  "soundSpelling": "âao",
-                  "tone": "falling",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "kɔ̌ɔ",
-                  "tone": "rising",
-                  "joinsNext": true
-                },
-                {
-                  "soundSpelling": "tôot",
-                  "tone": "falling",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "kráp",
-                  "tone": "high",
-                  "joinsNext": false
-                }
-              ],
-              "wordMeanings": ["oh", "sorry"],
-              "clip": {
-                "url": "https://audio.streetthai.app/preview/reactions/it-isnt-reply-1-male-aeef2b610e30.mp3",
-                "source": "preview",
-                "timing": {
-                  "starts": [0.2, 1.3, 1.46, 1.96],
-                  "ends": [0.6, 1.46, 1.96, 2.26],
-                  "length": 2.48
-                }
-              }
-            },
-            "female": {
-              "thai": "อ้าว ขอโทษค่ะ",
-              "particle": "kâ",
-              "syllables": [
-                {
-                  "soundSpelling": "âao",
-                  "tone": "falling",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "kɔ̌ɔ",
-                  "tone": "rising",
-                  "joinsNext": true
-                },
-                {
-                  "soundSpelling": "tôot",
-                  "tone": "falling",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "kâ",
-                  "tone": "falling",
-                  "joinsNext": false
-                }
-              ],
-              "wordMeanings": ["oh", "sorry"],
-              "clip": {
-                "url": "https://audio.streetthai.app/preview/reactions/it-isnt-reply-1-female-987d6a144ede.mp3",
-                "source": "preview",
-                "timing": {
-                  "starts": [0.14, 1.3, 1.5, 2],
-                  "ends": [0.66, 1.48, 2, 2.36],
-                  "length": 2.56
-                }
-              }
-            }
-          }
-        },
-        {
-          "meaning": "Which one, then?",
-          "lines": {
-            "male": {
-              "thai": "แล้วอันไหนล่ะครับ",
-              "particle": "kráp",
-              "syllables": [
-                {
-                  "soundSpelling": "lɛ́ɛo",
-                  "tone": "high",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "an",
-                  "tone": "mid",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "nǎi",
-                  "tone": "rising",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "lâ",
-                  "tone": "falling",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "kráp",
-                  "tone": "high",
-                  "joinsNext": false
-                }
-              ],
-              "wordMeanings": ["and", "thing", "which", "then"],
-              "clip": {
-                "url": "https://audio.streetthai.app/preview/reactions/it-isnt-reply-2-male-66a9aa6c3baa.mp3",
-                "source": "preview",
-                "timing": {
-                  "starts": [0.24, 0.88, 1.04, 1.3, 1.44],
-                  "ends": [0.88, 1.04, 1.3, 1.44, 1.72],
-                  "length": 1.91
-                }
-              }
-            },
-            "female": {
-              "thai": "แล้วอันไหนล่ะคะ",
-              "particle": "ká",
-              "syllables": [
-                {
-                  "soundSpelling": "lɛ́ɛo",
-                  "tone": "high",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "an",
-                  "tone": "mid",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "nǎi",
-                  "tone": "rising",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "lâ",
-                  "tone": "falling",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "ká",
-                  "tone": "high",
-                  "joinsNext": false
-                }
-              ],
-              "wordMeanings": ["and", "thing", "which", "then"],
-              "clip": {
-                "url": "https://audio.streetthai.app/preview/reactions/it-isnt-reply-2-female-95f03628b28a.mp3",
-                "source": "preview",
-                "timing": {
-                  "starts": [0.26, 0.94, 1.12, 1.4, 1.54],
-                  "ends": [0.94, 1.12, 1.4, 1.54, 1.78],
-                  "length": 2.04
-                }
-              }
-            }
-          }
-        }
-      ]
-    },
-    {
-      "id": "me-too",
-      "status": "generated",
-      "meaning": "Me too!",
-      "tip": "Put the feeling first to say all of it, as in hǐu mʉ̌an-gan for \"I'm hungry too\".",
-      "lines": {
-        "male": {
-          "thai": "เหมือนกันครับ",
-          "particle": "kráp",
-          "syllables": [
-            {
-              "soundSpelling": "mʉ̌an",
-              "tone": "rising",
-              "joinsNext": true
-            },
-            {
-              "soundSpelling": "gan",
-              "tone": "mid",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "kráp",
-              "tone": "high",
-              "joinsNext": false
-            }
-          ],
-          "wordMeanings": ["also"],
-          "clip": {
-            "url": "https://audio.streetthai.app/preview/fruit/like-mango-best-reply-1-male-3ac49225fcbc.mp3",
-            "source": "preview",
-            "timing": {
-              "starts": [0.32, 0.76, 1.1],
-              "ends": [0.74, 0.94, 1.38],
-              "length": 1.62
-            }
-          }
-        },
-        "female": {
-          "thai": "เหมือนกันค่ะ",
-          "particle": "kâ",
-          "syllables": [
-            {
-              "soundSpelling": "mʉ̌an",
-              "tone": "rising",
-              "joinsNext": true
-            },
-            {
-              "soundSpelling": "gan",
-              "tone": "mid",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "kâ",
-              "tone": "falling",
-              "joinsNext": false
-            }
-          ],
-          "wordMeanings": ["also"],
-          "clip": {
-            "url": "https://audio.streetthai.app/preview/fruit/like-mango-best-reply-1-female-694c8015f115.mp3",
-            "source": "preview",
-            "timing": {
-              "starts": [0.2, 0.64, 1.02],
-              "ends": [0.64, 1.02, 1.3],
-              "length": 1.57
-            }
-          }
-        }
-      },
-      "cue": "Nat says, \"I'm hungry.\"",
-      "replyVariants": []
-    },
-    {
-      "id": "ok-can-do",
-      "status": "generated",
-      "meaning": "OK, no problem.",
-      "tip": "Use it to say yes to a plan or a favour, not to say that you are fine.",
-      "lines": {
-        "male": {
-          "thai": "ได้เลยครับ",
-          "particle": "kráp",
-          "syllables": [
-            {
-              "soundSpelling": "dâai",
-              "tone": "falling",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "ləəi",
-              "tone": "mid",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "kráp",
-              "tone": "high",
-              "joinsNext": false
-            }
-          ],
-          "wordMeanings": ["can", "go ahead"],
-          "clip": {
-            "url": "https://audio.streetthai.app/preview/thin-slice/less-sweet-reply-1-male-f22a5a137388.mp3",
-            "source": "preview",
-            "timing": {
-              "starts": [0.2, 0.54, 0.82],
-              "ends": [0.54, 0.8, 1.2],
-              "length": 1.52
-            }
-          }
-        },
-        "female": {
-          "thai": "ได้เลยค่ะ",
-          "particle": "kâ",
-          "syllables": [
-            {
-              "soundSpelling": "dâai",
-              "tone": "falling",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "ləəi",
-              "tone": "mid",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "kâ",
-              "tone": "falling",
-              "joinsNext": false
-            }
-          ],
-          "wordMeanings": ["can", "go ahead"],
-          "clip": {
-            "url": "https://audio.streetthai.app/preview/thin-slice/less-sweet-reply-1-female-493c5ab7d756.mp3",
-            "source": "preview",
-            "timing": {
-              "starts": [0.18, 0.5, 0.8],
-              "ends": [0.5, 0.8, 1.18],
-              "length": 1.46
-            }
-          }
-        }
-      },
-      "cue": "Nat asks, \"Shall we have lunch at one?\"",
-      "replyVariants": []
-    },
-    {
-      "id": "up-to-you",
-      "status": "generated",
-      "meaning": "Up to you.",
-      "tip": "Say it with a smile, or it may sound as if you do not care. Keep it for friends, not a boss or an elder.",
-      "lines": {
-        "male": {
-          "thai": "แล้วแต่เลยครับ",
-          "particle": "kráp",
-          "syllables": [
-            {
-              "soundSpelling": "lɛ́ɛo",
-              "tone": "high",
-              "joinsNext": true
-            },
-            {
-              "soundSpelling": "dtɛ̀ɛ",
-              "tone": "low",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "ləəi",
-              "tone": "mid",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "kráp",
-              "tone": "high",
-              "joinsNext": false
-            }
-          ],
-          "wordMeanings": ["up to you", "completely"],
-          "clip": {
-            "url": "https://audio.streetthai.app/preview/reactions/up-to-you-male-4cb3bba02725.mp3",
-            "source": "preview",
-            "timing": {
-              "starts": [0.3, 0.66, 0.94, 1.12],
-              "ends": [0.66, 0.88, 1.12, 1.42],
-              "length": 1.78
-            }
-          }
-        },
-        "female": {
-          "thai": "แล้วแต่เลยค่ะ",
-          "particle": "kâ",
-          "syllables": [
-            {
-              "soundSpelling": "lɛ́ɛo",
-              "tone": "high",
-              "joinsNext": true
-            },
-            {
-              "soundSpelling": "dtɛ̀ɛ",
-              "tone": "low",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "ləəi",
-              "tone": "mid",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "kâ",
-              "tone": "falling",
-              "joinsNext": false
-            }
-          ],
-          "wordMeanings": ["up to you", "completely"],
-          "clip": {
-            "url": "https://audio.streetthai.app/preview/reactions/up-to-you-female-ec9719a08d3a.mp3",
-            "source": "preview",
-            "timing": {
-              "starts": [0.24, 0.58, 0.84, 1.08],
-              "ends": [0.58, 0.84, 1.08, 1.4],
-              "length": 1.7
-            }
-          }
-        }
-      },
-      "replyVariants": [
-        {
-          "meaning": "Let's get noodles, then.",
-          "lines": {
-            "male": {
-              "thai": "งั้นกินก๋วยเตี๋ยวกันครับ",
-              "particle": "kráp",
-              "syllables": [
-                {
-                  "soundSpelling": "ngán",
-                  "tone": "high",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "gin",
-                  "tone": "mid",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "gǔai",
-                  "tone": "rising",
-                  "joinsNext": true
-                },
-                {
-                  "soundSpelling": "dtǐao",
-                  "tone": "rising",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "gan",
-                  "tone": "mid",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "kráp",
-                  "tone": "high",
-                  "joinsNext": false
-                }
-              ],
-              "wordMeanings": ["in that case", "eat", "noodles", "together"],
-              "clip": {
-                "url": "https://audio.streetthai.app/preview/reactions/up-to-you-reply-1-male-18a0dfcc830c.mp3",
-                "source": "preview",
-                "timing": {
-                  "starts": [0.2, 1.04, 1.24, 1.4, 1.68, 1.86],
-                  "ends": [1.04, 1.24, 1.4, 1.66, 1.86, 2.12],
-                  "length": 2.27
-                }
-              }
-            },
-            "female": {
-              "thai": "งั้นกินก๋วยเตี๋ยวกันค่ะ",
-              "particle": "kâ",
-              "syllables": [
-                {
-                  "soundSpelling": "ngán",
-                  "tone": "high",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "gin",
-                  "tone": "mid",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "gǔai",
-                  "tone": "rising",
-                  "joinsNext": true
-                },
-                {
-                  "soundSpelling": "dtǐao",
-                  "tone": "rising",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "gan",
-                  "tone": "mid",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "kâ",
-                  "tone": "falling",
-                  "joinsNext": false
-                }
-              ],
-              "wordMeanings": ["in that case", "eat", "noodles", "together"],
-              "clip": {
-                "url": "https://audio.streetthai.app/preview/reactions/up-to-you-reply-1-female-0b79a4d5a00c.mp3",
-                "source": "preview",
-                "timing": {
-                  "starts": [0.18, 1.02, 1.26, 1.42, 1.74, 1.98],
-                  "ends": [1.02, 1.26, 1.42, 1.74, 1.96, 2.22],
-                  "length": 2.43
-                }
-              }
-            }
-          }
-        },
-        {
-          "meaning": "Are you sure?",
-          "lines": {
-            "male": {
-              "thai": "แน่ใจเหรอครับ",
-              "particle": "kráp",
-              "syllables": [
-                {
-                  "soundSpelling": "nɛ̂ɛ",
-                  "tone": "falling",
-                  "joinsNext": true
-                },
-                {
-                  "soundSpelling": "jai",
-                  "tone": "mid",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "rə̌ə",
-                  "tone": "rising",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "kráp",
-                  "tone": "high",
-                  "joinsNext": false
-                }
-              ],
-              "wordMeanings": ["sure", "is it"],
-              "clip": {
-                "url": "https://audio.streetthai.app/preview/reactions/up-to-you-reply-2-male-5d28ab7cdfa4.mp3",
-                "source": "preview",
-                "timing": {
-                  "starts": [0.28, 0.68, 0.94, 1.16],
-                  "ends": [0.68, 0.94, 1.16, 1.42],
-                  "length": 1.65
-                }
-              }
-            },
-            "female": {
-              "thai": "แน่ใจเหรอคะ",
-              "particle": "ká",
-              "syllables": [
-                {
-                  "soundSpelling": "nɛ̂ɛ",
-                  "tone": "falling",
-                  "joinsNext": true
-                },
-                {
-                  "soundSpelling": "jai",
-                  "tone": "mid",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "rə̌ə",
-                  "tone": "rising",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "ká",
-                  "tone": "high",
-                  "joinsNext": false
-                }
-              ],
-              "wordMeanings": ["sure", "is it"],
-              "clip": {
-                "url": "https://audio.streetthai.app/preview/reactions/up-to-you-reply-2-female-4f13cdb951f6.mp3",
-                "source": "preview",
-                "timing": {
-                  "starts": [0.18, 0.5, 0.74, 0.98],
-                  "ends": [0.5, 0.74, 0.96, 1.26],
-                  "length": 1.52
-                }
-              }
-            }
-          }
-        }
-      ]
-    },
-    {
-      "id": "dont-know",
-      "status": "generated",
-      "meaning": "I don't know.",
-      "tip": "Mʉ̌an-gan means also, but here it only makes the line sound softer.",
-      "lines": {
-        "male": {
-          "thai": "ไม่รู้เหมือนกันครับ",
-          "particle": "kráp",
-          "syllables": [
-            {
-              "soundSpelling": "mâi",
-              "tone": "falling",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "rúu",
-              "tone": "high",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "mʉ̌an",
-              "tone": "rising",
-              "joinsNext": true
-            },
-            {
-              "soundSpelling": "gan",
-              "tone": "mid",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "kráp",
-              "tone": "high",
-              "joinsNext": false
-            }
-          ],
-          "wordMeanings": ["not", "know", "also"],
-          "clip": {
-            "url": "https://audio.streetthai.app/preview/reactions/dont-know-male-fb0fa5518444.mp3",
-            "source": "preview",
-            "timing": {
-              "starts": [0.22, 0.46, 0.84, 1.14, 1.48],
-              "ends": [0.44, 0.84, 1.14, 1.32, 1.78],
-              "length": 2.04
-            }
-          }
-        },
-        "female": {
-          "thai": "ไม่รู้เหมือนกันค่ะ",
-          "particle": "kâ",
-          "syllables": [
-            {
-              "soundSpelling": "mâi",
-              "tone": "falling",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "rúu",
-              "tone": "high",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "mʉ̌an",
-              "tone": "rising",
-              "joinsNext": true
-            },
-            {
-              "soundSpelling": "gan",
-              "tone": "mid",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "kâ",
-              "tone": "falling",
-              "joinsNext": false
-            }
-          ],
-          "wordMeanings": ["not", "know", "also"],
-          "clip": {
-            "url": "https://audio.streetthai.app/preview/reactions/dont-know-female-21c6775bddcc.mp3",
-            "source": "preview",
-            "timing": {
-              "starts": [0.22, 0.42, 0.76, 1.06, 1.44],
-              "ends": [0.42, 0.76, 1.06, 1.44, 1.74],
-              "length": 2.04
-            }
-          }
-        }
-      },
-      "replyVariants": [
-        {
-          "meaning": "That's OK.",
-          "lines": {
-            "male": {
-              "thai": "ไม่เป็นไรครับ",
-              "particle": "kráp",
-              "syllables": [
-                {
-                  "soundSpelling": "mâi",
-                  "tone": "falling",
-                  "joinsNext": true
-                },
-                {
-                  "soundSpelling": "bpen",
-                  "tone": "mid",
-                  "joinsNext": true
-                },
-                {
-                  "soundSpelling": "rai",
-                  "tone": "mid",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "kráp",
-                  "tone": "high",
-                  "joinsNext": false
-                }
-              ],
-              "wordMeanings": ["never mind"],
-              "clip": {
-                "url": "https://audio.streetthai.app/preview/greetings/sorry-reply-1-male-67e89d0554d0.mp3",
-                "source": "preview",
-                "timing": {
-                  "starts": [0.32, 0.52, 0.76, 1.08],
-                  "ends": [0.52, 0.74, 1.08, 1.42],
-                  "length": 1.65
-                }
-              }
-            },
-            "female": {
-              "thai": "ไม่เป็นไรค่ะ",
-              "particle": "kâ",
-              "syllables": [
-                {
-                  "soundSpelling": "mâi",
-                  "tone": "falling",
-                  "joinsNext": true
-                },
-                {
-                  "soundSpelling": "bpen",
-                  "tone": "mid",
-                  "joinsNext": true
-                },
-                {
-                  "soundSpelling": "rai",
-                  "tone": "mid",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "kâ",
-                  "tone": "falling",
-                  "joinsNext": false
-                }
-              ],
-              "wordMeanings": ["never mind"],
-              "clip": {
-                "url": "https://audio.streetthai.app/preview/greetings/sorry-reply-1-female-483a18814007.mp3",
-                "source": "preview",
-                "timing": {
-                  "starts": [0.24, 0.44, 0.68, 1.06],
-                  "ends": [0.44, 0.68, 1.06, 1.38],
-                  "length": 1.65
-                }
-              }
-            }
-          }
-        },
-        {
-          "meaning": "Let's ask someone else.",
-          "lines": {
-            "male": {
-              "thai": "ไปถามคนอื่นกันครับ",
-              "particle": "kráp",
-              "syllables": [
-                {
-                  "soundSpelling": "bpai",
-                  "tone": "mid",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "tǎam",
-                  "tone": "rising",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "kon",
-                  "tone": "mid",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "ʉ̀ʉn",
-                  "tone": "low",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "gan",
-                  "tone": "mid",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "kráp",
-                  "tone": "high",
-                  "joinsNext": false
-                }
-              ],
-              "wordMeanings": ["go", "ask", "person", "other", "together"],
-              "clip": {
-                "url": "https://audio.streetthai.app/preview/reactions/dont-know-reply-2-male-dd0036713b43.mp3",
-                "source": "preview",
-                "timing": {
-                  "starts": [0.08, 0.32, 0.68, 0.86, 1.12, 1.34],
-                  "ends": [0.32, 0.66, 0.86, 1.12, 1.34, 1.62],
-                  "length": 1.85
-                }
-              }
-            },
-            "female": {
-              "thai": "ไปถามคนอื่นกันค่ะ",
-              "particle": "kâ",
-              "syllables": [
-                {
-                  "soundSpelling": "bpai",
-                  "tone": "mid",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "tǎam",
-                  "tone": "rising",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "kon",
-                  "tone": "mid",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "ʉ̀ʉn",
-                  "tone": "low",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "gan",
-                  "tone": "mid",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "kâ",
-                  "tone": "falling",
-                  "joinsNext": false
-                }
-              ],
-              "wordMeanings": ["go", "ask", "person", "other", "together"],
-              "clip": {
-                "url": "https://audio.streetthai.app/preview/reactions/dont-know-reply-2-female-d0c9adf14443.mp3",
-                "source": "preview",
-                "timing": {
-                  "starts": [0.08, 0.28, 0.62, 0.82, 1.08, 1.32],
-                  "ends": [0.28, 0.62, 0.82, 1.08, 1.3, 1.64],
-                  "length": 1.91
-                }
-              }
-            }
-          }
-        }
-      ]
     }
   ],
   "prices": [],

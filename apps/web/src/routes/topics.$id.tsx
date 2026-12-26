@@ -121,6 +121,7 @@ function TopicOnDesktop() {
       listAccess={useListAccess(access, lastAccess)}
       access={useTopicAccess(access, lastAccess)}
       best={cards.find(({ id }) => id === best) ?? loaded.cardOf(best)}
+      cardOf={(id) => cards.find((card) => card.id === id) ?? loaded.cardOf(id)}
       cards={loaded}
       places={usePlaces(places)}
       audio={audio}

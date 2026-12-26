@@ -44,30 +44,9 @@ const committedPackEntries: readonly PackEntry[] = [
     },
   },
   {
-    id: "opinions",
-    async load() {
-      const module = await import("../../../src/content/packs/opinions.json");
-      return module.default;
-    },
-  },
-  {
-    id: "weather",
-    async load() {
-      const module = await import("../../../src/content/packs/weather.json");
-      return module.default;
-    },
-  },
-  {
     id: "about-me",
     async load() {
       const module = await import("../../../src/content/packs/about-me.json");
-      return module.default;
-    },
-  },
-  {
-    id: "free-time",
-    async load() {
-      const module = await import("../../../src/content/packs/free-time.json");
       return module.default;
     },
   },
@@ -86,6 +65,34 @@ const committedPackEntries: readonly PackEntry[] = [
     },
   },
   {
+    id: "getting-around",
+    async load() {
+      const module = await import("../../../src/content/packs/getting-around.json");
+      return module.default;
+    },
+  },
+  {
+    id: "opinions",
+    async load() {
+      const module = await import("../../../src/content/packs/opinions.json");
+      return module.default;
+    },
+  },
+  {
+    id: "weather",
+    async load() {
+      const module = await import("../../../src/content/packs/weather.json");
+      return module.default;
+    },
+  },
+  {
+    id: "free-time",
+    async load() {
+      const module = await import("../../../src/content/packs/free-time.json");
+      return module.default;
+    },
+  },
+  {
     id: "fruit",
     async load() {
       const module = await import("../../../src/content/packs/fruit.json");
@@ -96,13 +103,6 @@ const committedPackEntries: readonly PackEntry[] = [
     id: "colours-clothes",
     async load() {
       const module = await import("../../../src/content/packs/colours-clothes.json");
-      return module.default;
-    },
-  },
-  {
-    id: "getting-around",
-    async load() {
-      const module = await import("../../../src/content/packs/getting-around.json");
       return module.default;
     },
   },

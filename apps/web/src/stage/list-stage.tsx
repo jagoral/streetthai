@@ -262,7 +262,7 @@ export function ListRow({
       )}
     >
       {picture}
-      <span className="stage-list-row-words">
+      <span className="row-words">
         {oneLine ? (
           <span className="truncate">{title}</span>
         ) : marked === undefined ? (
@@ -278,7 +278,7 @@ export function ListRow({
         )}
       </span>
       {count?.number !== undefined && <RowNumber>{count.number}</RowNumber>}
-      <span className={cn("stage-list-row-end", isTopic && "justify-center")}>
+      <span className={cn("row-end", isTopic && "justify-center")}>
         {locked ? (
           <LockIcon className="size-4 text-muted-foreground" />
         ) : (

@@ -12,6 +12,7 @@ export {
   conversationPhrases,
   conversationReplies,
   conversationTopic,
+  conversationTopicTitle,
 } from "./lib/data/first-conversation.ts";
 export {
   type ConversationCard,
