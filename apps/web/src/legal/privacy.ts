@@ -1,4 +1,4 @@
-import { link, p, type LegalDocument } from "./legal-document.ts";
+import { legalTitles, link, p, type LegalDocument } from "./legal-document.ts";
 import { legalTextDate, merchantOfRecord, sellerLine, supportEmail } from "./seller.ts";
 
 /**
@@ -6,7 +6,7 @@ import { legalTextDate, merchantOfRecord, sellerLine, supportEmail } from "./sel
  */
 export const privacyPolicy: LegalDocument = {
   slug: "privacy",
-  title: "Privacy Policy",
+  title: legalTitles.privacy,
   lastUpdated: legalTextDate,
   effective: legalTextDate,
   summary:

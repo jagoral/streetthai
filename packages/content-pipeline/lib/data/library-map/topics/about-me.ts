@@ -100,7 +100,7 @@ export const aboutMe: MapTopic = {
     },
     {
       id: "getting-to-know-you",
-      title: "Getting to know you",
+      title: "More about you",
       phrases: [
         {
           id: "what-to-call-you",

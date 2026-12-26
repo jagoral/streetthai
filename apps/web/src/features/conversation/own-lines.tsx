@@ -2,9 +2,10 @@ import type { RefObject } from "react";
 import { actionClassName } from "../../components/action-class.ts";
 import { cn } from "../../lib/utils.ts";
 import { ConversationLine } from "./conversation-line.tsx";
+import type { EndPage } from "./conversation-places.ts";
 import { endPageCopy, failedText, saidMeaning, spokenLine } from "./conversation-copy.ts";
 import type { ConversationRun } from "./conversation-run.ts";
-import { stopsAtGap, type ConversationStep, type EndPage } from "./conversation-steps.ts";
+import { stopsAtGap, type ConversationStep } from "./conversation-steps.ts";
 import type { FittedConversationLine } from "./line-fit.ts";
 
 export interface OwnLinesProps {

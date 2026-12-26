@@ -1,10 +1,10 @@
 import { afterEach, expect, test } from "vitest";
 import { page } from "vitest/browser";
-import type { Place } from "../src/features/conversation/conversation-run.ts";
+import type { Place } from "../src/features/conversation/conversation-places.ts";
 import { useRidePage } from "./ball-ride-harness.tsx";
 import { act } from "./build-up-harness.tsx";
 import { ball, openConversation } from "./conversation-harness.tsx";
-import { expectNoOverlap, expectTargets } from "./screen-checks.ts";
+import { expectNoOverlap, expectTargets, expectUnderWords } from "./screen-checks.ts";
 import { resetZoom, zoomText } from "./zoom-text.ts";
 
 useRidePage();
@@ -127,6 +127,15 @@ test.for(desktops)(
     expect(new Set(tops).size).toBe(1);
   },
 );
+
+test("the meanings stand under the middle of their words, as on a phrase page", async () => {
+  await page.viewport(390, 844);
+  await openConversation({ part: "learn", key: "ask-country" });
+  const line = document.querySelector('[data-slot="conversation-line"]') ?? document.body;
+  const meanings = [...line.querySelectorAll('[data-glide$="-meaning"] > span')];
+  expect(meanings.length).toBeGreaterThan(2);
+  expectUnderWords(line, meanings);
+});
 
 test("on the smallest desktop the countries stand in one row", async () => {
   await page.viewport(1024, 768);
