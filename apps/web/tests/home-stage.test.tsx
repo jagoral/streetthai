@@ -11,6 +11,7 @@ import { ClipPlaybackError } from "../src/audio/audio-player.ts";
 import { createSlowerStore } from "../src/audio/slower-store.ts";
 import { loadHomeContent } from "../src/features/home/home-content.ts";
 import { HomeStage } from "../src/features/home/home-stage.tsx";
+import { nextOnHome } from "../src/features/topics/next-phrase.ts";
 import type { PlaceStore } from "../src/features/topics/places.ts";
 import { createFocusReturn } from "../src/lib/focus-return.ts";
 import { StageWords } from "../src/stage/stage-words.tsx";
@@ -30,6 +31,7 @@ import { FakeAudioPlayer } from "./fake-audio-player.ts";
 import { FakeRideMotion } from "./fake-ride-motion.ts";
 import { courseUpTo, homeSource } from "./home-source.ts";
 import { frozenCatalog, frozenPack } from "./frozen-pack.ts";
+import { DEFAULT_REPLY_VOICE } from "../src/features/phrases/phrase-voices.tsx";
 import { asTitle } from "../src/lib/as-title.ts";
 import { createStageMemory } from "../src/stage/stage-memory.ts";
 import { boxOf, expectReadable, saidAfterSound, settle, soundBegins } from "./screen-checks.ts";
@@ -264,6 +266,34 @@ test("Next phrase counts the phrase it leaves, also one that never played", asyn
   await page.getByRole("button", { name: "Next phrase" }).click();
   await expect.element(phrase(shown.meaning)).toBeVisible();
   expect(places.read().opened).toEqual([...opened, left.id]);
+});
+
+test("without a signal Next phrase goes on and on, and the phrases that failed are new again in the next visit", async () => {
+  const { audio, places } = mountHome();
+  const [first, second, third] = freeTopicPhrases();
+  if (!first || !second || !third) throw new Error("the Topic is too short");
+  await expect.element(phrase(first.meaning)).toBeVisible();
+  await userEvent.keyboard(" ");
+  for (const { meaning } of [second, third]) {
+    audio.fail(new ClipPlaybackError("clip"));
+    await expect.element(page.getByRole("alert")).toBeVisible();
+    await nextPhrase().click();
+    await expect.element(phrase(meaning)).toBeVisible();
+  }
+  expect(places.read().opened).toEqual([]);
+  expect(nextOnHome(frozenCatalog.topics, places.read(), false)?.phrase.id).toBe(first.id);
+});
+
+test("on Home the replies load after the phrase, and the phrase of Next phrase after them", async () => {
+  const { audio } = mountHome();
+  const [first, second] = freeTopicPhrases().map(({ id }) => phraseCard(id));
+  if (!first || !second) throw new Error("the Topic is too short");
+  const clips = [first, second].flatMap(({ lines, replyVariants }) => [
+    lines.male.clip?.url,
+    ...replyVariants.map((reply) => reply.lines[DEFAULT_REPLY_VOICE].clip?.url),
+  ]);
+  await expect.poll(() => [...new Set(audio.loaded)]).toEqual(clips);
+  expect(audio.started).toEqual([]);
 });
 
 test("Home goes on where the Learner was, with colour for the opened phrases only", async () => {
