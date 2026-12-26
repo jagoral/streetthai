@@ -21,7 +21,7 @@
         Acquire          = inTurnAcrossTabs, one tab at a time (Web Locks)
 
   Last confirmed sync commit:
-    6a957b94ed292d05a71f4682b45e8a3eb5f9e8e7
+    dd46c424a8914160a994dc9d99d28b67cb3fa4e1
 
   Bounds (SavedNotes.cfg): two tabs, four taps, two crashes, one phrase.
 
