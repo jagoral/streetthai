@@ -31,6 +31,15 @@ export function judgeRun({ exitCode, output, budgetMs }: FinishedRun): Verdict {
   };
 }
 
+/**
+ * How `bun test` runs the suite: in one process for each of the four cores of a CI machine, because alone it uses
+ * one. The files of a process share their modules, as all files do without `--parallel`, so that each process
+ * reads the library once. A fresh start for every file costs as much as the cores bring.
+ */
+export function bunTestArgs(args: readonly string[]): readonly string[] {
+  return ["test", "--parallel=4", "--no-isolate", ...args];
+}
+
 const suiteBudgetMs = 15_000;
 const totalLine = /^Ran \d+ tests? across \d+ files?\. \[([\d.]+)(ms|s)\]$/m;
 
@@ -50,7 +59,7 @@ function reportedTotalMs(output: string): number | undefined {
 }
 
 function runBunTest(args: readonly string[]): Promise<Omit<FinishedRun, "budgetMs">> {
-  const child = spawn(process.execPath, ["test", ...args], {
+  const child = spawn(process.execPath, bunTestArgs(args), {
     stdio: ["inherit", "inherit", "pipe"],
     env: process.stderr.isTTY ? { FORCE_COLOR: "1", ...process.env } : process.env,
   });

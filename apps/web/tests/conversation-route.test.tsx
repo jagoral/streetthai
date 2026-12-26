@@ -328,7 +328,9 @@ describe("the ways in", () => {
       [conversationKey, JSON.stringify({ name: "", country: "from-uk" })],
     ]);
     await mountApp("/", { content, local, isNew: true });
-    await expect.element(page.getByRole("button", { name: "Go on from line 7" })).toBeVisible();
+    await expect
+      .element(page.getByRole("button", { name: "Go on with your first conversation" }))
+      .toBeVisible();
     await expect
       .element(page.getByRole("button", { name: "Start again from line 1" }))
       .toBeInTheDocument();
@@ -369,7 +371,7 @@ describe("the ways in", () => {
       [placeKey, "learn own-name"],
     ]);
     const app = await mountApp("/", { content, local, isNew: true });
-    const goOn = page.getByRole("button", { name: "Go on from line 2" });
+    const goOn = page.getByRole("button", { name: "Go on with your first conversation" });
     await expect.element(goOn).toBeVisible();
     expect(start.elements(), "Start has given way").toEqual([]);
     await goOn.click();
@@ -417,7 +419,7 @@ describe("the ways in", () => {
       [placeKey, "learn own-name"],
     ]);
     const app = await mountApp("/", { content, local, isNew: true });
-    await page.getByRole("button", { name: "Go on from line 2" }).click();
+    await page.getByRole("button", { name: "Go on with your first conversation" }).click();
     await seen("My name’s Sam.");
     await playerOpen();
     await page.getByRole("button", { name: "Next, without playing" }).click();

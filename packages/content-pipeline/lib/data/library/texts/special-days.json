@@ -16,27 +16,10 @@
       }
     ]
   },
-  "get-well-soon": {
-    "meaning": "Get well soon!",
-    "tip": "Hǎai also means missing, but here it means that an illness goes away. It fits a friend and an older person.",
-    "line": "หาย=hǎai:r=get_well เร็ว=reo:m=quickly ๆ=reo:m=quickly _ นะ=ná:h=softens *",
-    "replies": [
-      {
-        "meaning": "Thank you.",
-        "question": false,
-        "line": "ขอบคุณ=kɔ̀ɔp:l-kun:m *"
-      },
-      {
-        "meaning": "I feel better already.",
-        "question": false,
-        "line": "ดี=dii:m ขึ้น=kʉ̂n:f แล้ว=lɛ́ɛo:h *"
-      }
-    ]
-  },
   "good-luck": {
     "meaning": "Good luck!",
     "tip": "Say it before an exam or a new job. People also say chôok dii when they say goodbye.",
-    "line": "โชค=chôok:f=luck ดี=dii:m=good นะ=ná:h=softens *",
+    "line": "โชค=chôok:f=luck ดี=dii:m=good นะ=ná:h=friendly_word *",
     "replies": [
       {
         "meaning": "Thank you!",
@@ -104,7 +87,7 @@
   "hope-you-like-it": {
     "meaning": "I hope you like it.",
     "tip": "Say it as you give the present. It fits a friend and an older person.",
-    "line": "หวัง=wǎng:r=hope ว่า=wâa:f=that จะ=jà:l=will ชอบ=chɔ̂ɔp:f=like นะ=ná:h=softens *",
+    "line": "หวัง=wǎng:r=hope ว่า=wâa:f=that จะ=jà:l=will ชอบ=chɔ̂ɔp:f=like นะ=ná:h=friendly_word *",
     "replies": [
       {
         "meaning": "I love it!",

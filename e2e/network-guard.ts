@@ -41,13 +41,6 @@ export const test = base.extend<SpecFixtures>({
   networkGuard: [
     async ({ context }, use) => {
       const guard = await guardNetwork(context);
-      await context.route("https://audio.streetthai.app/**", (route) =>
-        route.fulfill({
-          contentType: "audio/mpeg",
-          headers: { "access-control-allow-origin": "*" },
-          path: fixtureClip,
-        }),
-      );
       await use(guard);
       guard.assertNoBlockedRequests();
     },
@@ -56,7 +49,8 @@ export const test = base.extend<SpecFixtures>({
 });
 
 /**
- * Aborts every request from `context` to a non-localhost origin and records its origin.
+ * Aborts every request from `context` to a non-localhost origin and records its origin. Audio Clips are answered
+ * from the local fixture.
  */
 export async function guardNetwork(context: BrowserContext): Promise<NetworkGuard> {
   const blocked: string[] = [];
@@ -69,6 +63,13 @@ export async function guardNetwork(context: BrowserContext): Promise<NetworkGuar
     blocked.push(url.origin);
     await route.abort("blockedbyclient");
   });
+  await context.route("https://audio.streetthai.app/**", (route) =>
+    route.fulfill({
+      contentType: "audio/mpeg",
+      headers: { "access-control-allow-origin": "*" },
+      path: fixtureClip,
+    }),
+  );
   return {
     blockedOrigins: () => [...blocked],
     assertNoBlockedRequests: () => {
