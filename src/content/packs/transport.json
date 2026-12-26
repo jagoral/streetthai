@@ -34,8 +34,16 @@
       },
       {
         "id": "tickets",
-        "title": "Tickets",
-        "phrases": ["return-ticket", "window-seat", "missed-my-bus", "how-long-stop"]
+        "title": "A longer trip",
+        "phrases": [
+          "ticket-to-chiang-mai",
+          "return-ticket",
+          "window-seat",
+          "what-time-leave",
+          "which-platform",
+          "missed-my-bus",
+          "how-long-stop"
+        ]
       }
     ],
     "bestKnown": "getting-off-here"
@@ -2778,6 +2786,322 @@
       ]
     },
     {
+      "id": "ticket-to-chiang-mai",
+      "status": "generated",
+      "meaning": "One ticket to Chiang Mai, please.",
+      "tip": "Swap chiang-mài for the place you are going to.",
+      "lines": {
+        "male": {
+          "thai": "ตั๋วไปเชียงใหม่หนึ่งใบครับ",
+          "particle": "kráp",
+          "syllables": [
+            {
+              "soundSpelling": "dtǔa",
+              "tone": "rising",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "bpai",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "chiang",
+              "tone": "mid",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "mài",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "nʉ̀ng",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "bai",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kráp",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["ticket", "go", "Chiang Mai", "one", "piece"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/out-and-about/ticket-to-chiang-mai-male-826668f34e0f.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.08, 0.38, 0.6, 0.94, 1.28, 1.6, 1.96],
+              "ends": [0.38, 0.56, 0.94, 1.28, 1.6, 1.96, 2.26],
+              "length": 2.35
+            }
+          }
+        },
+        "female": {
+          "thai": "ตั๋วไปเชียงใหม่หนึ่งใบค่ะ",
+          "particle": "kâ",
+          "syllables": [
+            {
+              "soundSpelling": "dtǔa",
+              "tone": "rising",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "bpai",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "chiang",
+              "tone": "mid",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "mài",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "nʉ̀ng",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "bai",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kâ",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["ticket", "go", "Chiang Mai", "one", "piece"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/out-and-about/ticket-to-chiang-mai-female-ae0a5bc455fd.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.1, 0.4, 0.6, 0.92, 1.24, 1.54, 1.94],
+              "ends": [0.36, 0.56, 0.92, 1.24, 1.52, 1.92, 2.2],
+              "length": 2.38
+            }
+          }
+        }
+      },
+      "replyVariants": [
+        {
+          "meaning": "For today or tomorrow?",
+          "lines": {
+            "male": {
+              "thai": "วันนี้หรือพรุ่งนี้ครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "wan",
+                  "tone": "mid",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "níi",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "rʉ̌ʉ",
+                  "tone": "rising",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "prûng",
+                  "tone": "falling",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "níi",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["today", "or", "tomorrow"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/out-and-about/ticket-to-chiang-mai-reply-1-male-ba428541adac.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.28, 0.56, 1.5, 1.74, 1.98, 2.2],
+                  "ends": [0.56, 1.5, 1.74, 1.98, 2.2, 2.48],
+                  "length": 2.56
+                }
+              }
+            },
+            "female": {
+              "thai": "วันนี้หรือพรุ่งนี้คะ",
+              "particle": "ká",
+              "syllables": [
+                {
+                  "soundSpelling": "wan",
+                  "tone": "mid",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "níi",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "rʉ̌ʉ",
+                  "tone": "rising",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "prûng",
+                  "tone": "falling",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "níi",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ká",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["today", "or", "tomorrow"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/out-and-about/ticket-to-chiang-mai-reply-1-female-632f8b37768a.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.22, 0.5, 1.38, 1.62, 1.86, 2.08],
+                  "ends": [0.48, 1.38, 1.62, 1.84, 2.08, 2.32],
+                  "length": 2.51
+                }
+              }
+            }
+          }
+        },
+        {
+          "meaning": "Sorry, it's sold out.",
+          "lines": {
+            "male": {
+              "thai": "ขอโทษด้วย ตั๋วหมดแล้วครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "kɔ̌ɔ",
+                  "tone": "rising",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "tôot",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "dûai",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "dtǔa",
+                  "tone": "rising",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "mòt",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "lɛ́ɛo",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["sorry", "softens", "ticket", "used up", "already"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/out-and-about/ticket-to-chiang-mai-reply-2-male-52e955d36e7c.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.22, 0.36, 0.78, 1.84, 2.04, 2.2, 2.38],
+                  "ends": [0.36, 0.78, 1.2, 2.04, 2.2, 2.38, 2.66],
+                  "length": 2.82
+                }
+              }
+            },
+            "female": {
+              "thai": "ขอโทษด้วย ตั๋วหมดแล้วค่ะ",
+              "particle": "kâ",
+              "syllables": [
+                {
+                  "soundSpelling": "kɔ̌ɔ",
+                  "tone": "rising",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "tôot",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "dûai",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "dtǔa",
+                  "tone": "rising",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "mòt",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "lɛ́ɛo",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kâ",
+                  "tone": "falling",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["sorry", "softens", "ticket", "used up", "already"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/out-and-about/ticket-to-chiang-mai-reply-2-female-1dad36f76020.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.14, 0.3, 0.74, 1.68, 1.9, 2.1, 2.4],
+                  "ends": [0.3, 0.74, 1.26, 1.9, 2.1, 2.4, 2.7],
+                  "length": 2.9
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
       "id": "return-ticket",
       "status": "generated",
       "meaning": "A return ticket, please.",
@@ -3262,6 +3586,528 @@
                   "starts": [0.2, 0.56, 0.94, 1.24, 1.54, 2],
                   "ends": [0.56, 0.94, 1.24, 1.54, 1.98, 2.26],
                   "length": 2.46
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "what-time-leave",
+      "status": "generated",
+      "meaning": "What time does it leave?",
+      "tip": "From 7 p.m., the hours are counted again from one with the word tûm. So sɔ̌ɔng tûm is 8 p.m., not two o'clock.",
+      "lines": {
+        "male": {
+          "thai": "ออกกี่โมงครับ",
+          "particle": "kráp",
+          "syllables": [
+            {
+              "soundSpelling": "ɔ̀ɔk",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "gìi",
+              "tone": "low",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "moong",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kráp",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["leave", "what time"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/out-and-about/what-time-leave-male-2fbf12e8054d.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.14, 0.44, 0.6, 0.94],
+              "ends": [0.44, 0.58, 0.92, 1.18],
+              "length": 1.44
+            }
+          }
+        },
+        "female": {
+          "thai": "ออกกี่โมงคะ",
+          "particle": "ká",
+          "syllables": [
+            {
+              "soundSpelling": "ɔ̀ɔk",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "gìi",
+              "tone": "low",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "moong",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "ká",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["leave", "what time"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/out-and-about/what-time-leave-female-a694b1ec2865.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.12, 0.44, 0.6, 0.98],
+              "ends": [0.44, 0.6, 0.96, 1.24],
+              "length": 1.49
+            }
+          }
+        }
+      },
+      "replyVariants": [
+        {
+          "meaning": "At eight in the evening.",
+          "lines": {
+            "male": {
+              "thai": "สองทุ่มครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "sɔ̌ɔng",
+                  "tone": "rising",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "tûm",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["two", "evening hour"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/out-and-about/what-time-leave-reply-1-male-714c1a6e5d32.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.24, 0.66, 1.1],
+                  "ends": [0.64, 1.1, 1.4],
+                  "length": 1.57
+                }
+              }
+            },
+            "female": {
+              "thai": "สองทุ่มค่ะ",
+              "particle": "kâ",
+              "syllables": [
+                {
+                  "soundSpelling": "sɔ̌ɔng",
+                  "tone": "rising",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "tûm",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kâ",
+                  "tone": "falling",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["two", "evening hour"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/out-and-about/what-time-leave-reply-1-female-6ba0f30d41c5.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.26, 0.7, 1.14],
+                  "ends": [0.68, 1.14, 1.46],
+                  "length": 1.62
+                }
+              }
+            }
+          }
+        },
+        {
+          "meaning": "In ten minutes!",
+          "lines": {
+            "male": {
+              "thai": "อีกสิบนาทีครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "ìik",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "sìp",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "naa",
+                  "tone": "mid",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "tii",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["another", "ten", "minute"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/out-and-about/what-time-leave-reply-2-male-dd366a3b724a.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.1, 0.38, 0.62, 0.8, 1.12],
+                  "ends": [0.36, 0.62, 0.8, 1.12, 1.44],
+                  "length": 1.59
+                }
+              }
+            },
+            "female": {
+              "thai": "อีกสิบนาทีค่ะ",
+              "particle": "kâ",
+              "syllables": [
+                {
+                  "soundSpelling": "ìik",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "sìp",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "naa",
+                  "tone": "mid",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "tii",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kâ",
+                  "tone": "falling",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["another", "ten", "minute"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/out-and-about/what-time-leave-reply-2-female-80c5c7ac804f.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.12, 0.38, 0.68, 0.88, 1.24],
+                  "ends": [0.38, 0.68, 0.86, 1.24, 1.52],
+                  "length": 1.75
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "which-platform",
+      "status": "generated",
+      "meaning": "Which platform?",
+      "tip": "Show your ticket as you ask, and listen for a number in the answer.",
+      "lines": {
+        "male": {
+          "thai": "ชานชาลาไหนครับ",
+          "particle": "kráp",
+          "syllables": [
+            {
+              "soundSpelling": "chaan",
+              "tone": "mid",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "chaa",
+              "tone": "mid",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "laa",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "nǎi",
+              "tone": "rising",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kráp",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["platform", "which"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/out-and-about/which-platform-male-874d996790ac.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.3, 0.62, 0.76, 1.02, 1.32],
+              "ends": [0.6, 0.76, 1.02, 1.32, 1.64],
+              "length": 1.93
+            }
+          }
+        },
+        "female": {
+          "thai": "ชานชาลาไหนคะ",
+          "particle": "ká",
+          "syllables": [
+            {
+              "soundSpelling": "chaan",
+              "tone": "mid",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "chaa",
+              "tone": "mid",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "laa",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "nǎi",
+              "tone": "rising",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "ká",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["platform", "which"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/out-and-about/which-platform-female-7d5febad7739.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.24, 0.54, 0.7, 0.9, 1.26],
+              "ends": [0.54, 0.7, 0.9, 1.26, 1.5],
+              "length": 1.72
+            }
+          }
+        }
+      },
+      "replyVariants": [
+        {
+          "meaning": "Platform five.",
+          "lines": {
+            "male": {
+              "thai": "ชานชาลาห้าครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "chaan",
+                  "tone": "mid",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "chaa",
+                  "tone": "mid",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "laa",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "hâa",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["platform", "five"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/out-and-about/which-platform-reply-1-male-5df2020855f2.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.22, 0.54, 0.7, 1.06, 1.48],
+                  "ends": [0.54, 0.7, 1.06, 1.48, 1.8],
+                  "length": 1.93
+                }
+              }
+            },
+            "female": {
+              "thai": "ชานชาลาห้าค่ะ",
+              "particle": "kâ",
+              "syllables": [
+                {
+                  "soundSpelling": "chaan",
+                  "tone": "mid",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "chaa",
+                  "tone": "mid",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "laa",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "hâa",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kâ",
+                  "tone": "falling",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["platform", "five"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/out-and-about/which-platform-reply-1-female-b130e19217b8.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.2, 0.5, 0.66, 1.02, 1.44],
+                  "ends": [0.5, 0.66, 1, 1.44, 1.74],
+                  "length": 1.91
+                }
+              }
+            }
+          }
+        },
+        {
+          "meaning": "Over there, on the left.",
+          "lines": {
+            "male": {
+              "thai": "อยู่ตรงโน้น ทางซ้ายมือครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "yùu",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "dtrong",
+                  "tone": "mid",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "nóon",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "taang",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "sáai",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "mʉʉ",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["is at", "over there", "way", "left", "hand"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/out-and-about/which-platform-reply-2-male-fd4652c187bd.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.24, 0.52, 0.8, 1.9, 2.16, 2.44, 2.68],
+                  "ends": [0.52, 0.8, 1.38, 2.16, 2.44, 2.68, 2.96],
+                  "length": 3
+                }
+              }
+            },
+            "female": {
+              "thai": "อยู่ตรงโน้น ทางซ้ายมือค่ะ",
+              "particle": "kâ",
+              "syllables": [
+                {
+                  "soundSpelling": "yùu",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "dtrong",
+                  "tone": "mid",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "nóon",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "taang",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "sáai",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "mʉʉ",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kâ",
+                  "tone": "falling",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["is at", "over there", "way", "left", "hand"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/out-and-about/which-platform-reply-2-female-bb39d1f3282a.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.16, 0.42, 0.72, 1.82, 2.12, 2.46, 2.78],
+                  "ends": [0.42, 0.72, 1.38, 2.12, 2.46, 2.78, 3],
+                  "length": 3.19
                 }
               }
             }
