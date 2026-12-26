@@ -357,7 +357,7 @@ function talkNote(
       key === "own-to-go"
         ? ` ${politeHelp}`
         : key === "own-ask-price" && voice === "female"
-          ? ` In a question, ${female} becomes ${lastSound(step)}.`
+          ? ` ${whyHighPoliteWord(voice, "question")}`
           : "";
     return { text: `Say it once more, or go on.${help}` };
   }
@@ -366,7 +366,6 @@ function talkNote(
   return { text: tasks[key] ?? "Say it aloud, then press Play." };
 }
 
-/** The polite word that ends the line, which a woman says in another tone in a question. */
 /** Its bar looks like deleted text inside a word, so it stands alone too. The sound intro teaches it again. */
 const newVowel: LetterHelp = {
   letter: "ʉ",
