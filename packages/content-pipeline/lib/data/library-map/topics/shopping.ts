@@ -151,7 +151,7 @@ export const shopping: MapTopic = {
     },
     {
       id: "who-is-paying",
-      title: "Who is paying?",
+      title: "Money and bills",
       phrases: [
         {
           id: "where-atm",

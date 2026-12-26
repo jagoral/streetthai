@@ -114,7 +114,7 @@ export const muayThai: MapTopic = {
     },
     {
       id: "catch-your-breath",
-      title: "Catch your breath",
+      title: "Rest and say goodbye",
       phrases: [
         {
           id: "worn-out",

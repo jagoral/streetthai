@@ -160,7 +160,7 @@ export const visiting: MapTopic = {
     },
     {
       id: "time-to-go",
-      title: "Time to go",
+      title: "Say goodbye",
       phrases: [
         {
           id: "have-to-go-now",
