@@ -153,12 +153,12 @@ def sheet_(k,lo,cx=106,cy=88,rx=72,ry=52,seed=5,fr=.045,grow=0,ph=0):
     return f'M{f1(m[-1][0])} {f1(m[-1][1])}'+''.join(f'Q{f1(pt[i][0])} {f1(pt[i][1])} {f1(m[i][0])} {f1(m[i][1])}' for i in range(n))+'Z'
 def omelette(p,lo):
     "deep-fried in a wok: one uneven, puffed sheet, browned in patches all over, crisp here and there at the edge"
-    o=T(1.5,4,0,P(sheet_(1.02,lo),p['egg2'],' fill-opacity=".5"'))+P(sheet_(1.02,lo),p['egg2'])+P(sheet_(1,lo,seed=9,fr=.05,grow=-3,ph=1.2),p['egg3'])+P(sheet_(1,lo,seed=3,fr=.03,grow=-5.5,ph=2.6),p['egg'])
+    o=P(sheet_(1.01,lo),p['egg2'])+P(sheet_(1.01,lo,seed=5,grow=-2.200),p['egg3'])+P(sheet_(1,lo,seed=3,fr=.05,grow=-5,ph=2.6),p['egg'])
     A=[(60,82,15,8,-30),(84,60,16,6,-12),(122,54,15,6,8),(156,76,10,12,20),(148,112,17,7,-18),(112,126,18,6,4),(78,112,15,7,24),(108,90,15,7,-14),(132,86,9,6,30)] if not lo else [(62,84,19,11,-30),(116,58,22,9,4),(146,108,20,10,-18),(100,108,20,9,10)]
     for i,(x,y,u,v,r) in enumerate(A):
         o+=T(x,y,r,P(wob(0,0,u,v,i+3,9,.2),p['egg3']))
-    L=[(74,78,6.5),(98,74,8),(122,72,6),(140,94,7),(94,104,6.5),(122,108,6),(66,98,5),(142,68,5),(110,60,4),(84,92,4),(126,92,4),(104,118,4)] if not lo else [(80,92,8),(104,70,11),(138,84,7),(120,112,9)]
-    o+=''.join(P(wob(x,y,r*1.05,r*.8,i,8,.14),p['egg3'])+P(wob(x-r*.1,y-r*.1,r*.72,r*.5,i,8,.12),p['egg4']) for i,(x,y,r) in enumerate(L))
+    folds=[('M52 92Q70 78 92 84T134 72',5),('M84 118Q108 104 130 112T162 96',5),('M98 58Q114 66 134 58',4)] if not lo else [('M54 94Q82 78 128 78',7),('M88 118Q118 102 158 98',7)]
+    o+=''.join(T(0,2.200,0,S(d,p['egg3'],w))+S(d,p['egg4'],w*.62) for d,w in folds)
     from more import loose,pal2
     return plate(p)+loose(pal2(p),lo,94,120,64,58,'gap',('rice','rice','rice'),3)+G('Omelette','<g transform="rotate(-10 108 88) translate(9 5) scale(.92)">'+o+'</g>')+dip(p,lo,150,150,'#d8351f','#ff9a7d',[('#8e1b12',-7,4),('#ffe3a3',6,-3),('#8e1b12',6,9),('#ffe3a3',-3,12),('#8e1b12',-1,-4),('#ffe3a3',11,3)])
 def swirl(cx,cy,r0,r1,step,a0,sweep,w,cols,k=.8):
