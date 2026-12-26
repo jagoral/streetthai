@@ -6,7 +6,7 @@ import { ExitLink } from "../price-drill/exit-link.tsx";
 import { useLateEnter } from "../price-drill/use-late-enter.ts";
 import type { AnswerEndProps } from "./answer-end-screen.tsx";
 import { answersToHear, countsOf, lineOf, missedAnswers } from "./answer-run.ts";
-import { endNote, endTitle, moreAnswers } from "./answers-words.ts";
+import { againLabel, endNote, endTitle } from "./answers-words.ts";
 import { keepOnDoubleTap, MissedAnswers, RunBars, unlessDoubleTap } from "./missed-answers.tsx";
 
 export interface AnswerEndStageProps extends AnswerEndProps {
@@ -24,6 +24,7 @@ export function AnswerEndStage({
   exit,
   onRetry,
   onAgain,
+  hasNew,
   onClose,
   motion = browserMotion,
 }: AnswerEndStageProps) {
@@ -36,18 +37,20 @@ export function AnswerEndStage({
   const note = endNote(counts);
 
   useEffect(() => title.current?.focus({ preventScroll: true }), []);
-  const enter = isUnderstood ? onClose : onRetry;
+  const goesOn = isUnderstood && hasNew && onAgain !== undefined;
+  const isDoneFilled = isUnderstood && !goesOn;
+  const enter = goesOn ? onAgain : isUnderstood ? onClose : onRetry;
   useStageKeys({ Escape: onClose, Enter: enter }, useLateEnter(motion));
 
   const done = (
     <ExitLink
       exit={exit}
       onClick={keepOnDoubleTap}
-      className={isUnderstood ? stagePill : stageQuiet}
-      {...(isUnderstood && { "aria-keyshortcuts": "Enter" })}
+      className={isDoneFilled ? stagePill : stageQuiet}
+      {...(isDoneFilled && { "aria-keyshortcuts": "Enter" })}
     >
       Done
-      {isUnderstood && <KeyHint>Enter</KeyHint>}
+      {isDoneFilled && <KeyHint>Enter</KeyHint>}
     </ExitLink>
   );
   return (
@@ -96,15 +99,27 @@ export function AnswerEndStage({
             <KeyHint>Enter</KeyHint>
           </button>
         )}
+        {goesOn && (
+          <button
+            type="button"
+            data-practice=""
+            onClick={unlessDoubleTap(onAgain)}
+            aria-keyshortcuts="Enter"
+            className={stagePill}
+          >
+            {againLabel(hasNew)}
+            <KeyHint>Enter</KeyHint>
+          </button>
+        )}
         {done}
-        {isUnderstood && onAgain !== undefined && (
+        {isDoneFilled && onAgain !== undefined && (
           <button
             type="button"
             data-practice=""
             onClick={unlessDoubleTap(onAgain)}
             className={stageQuiet}
           >
-            {moreAnswers}
+            {againLabel(hasNew)}
           </button>
         )}
       </div>

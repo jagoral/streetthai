@@ -16,7 +16,9 @@ import { catalogOf } from "./word-set-library.ts";
 import { resetZoom, zoomText } from "./zoom-text.ts";
 
 const freeName = "Listen to answers. Free. Pick what it means";
-const laterName = "Listen to answers. Opens after six phrases";
+const laterName = "Listen to answers. Opens after eight phrases";
+/** As many phrases as open the exercise. The last two are never asked. */
+const enoughIds = [...askedIds, "bottle-of-water", "how-much"];
 const phone: PageSize = [390, 640];
 const desktop: PageSize = [1280, 700];
 const withPass: AppSetup = {
@@ -39,7 +41,7 @@ describe.each<[string, PageSize]>([
   });
 
   test("the row stands right under Listen to prices", async () => {
-    await mountApp("/phrases", { local: deviceThatMet(...askedIds) });
+    await mountApp("/phrases", { local: deviceThatMet(...enoughIds) });
     await expect.element(row()).toBeVisible();
     const names = [...(row().element().closest("ul")?.querySelectorAll("a") ?? [])].map((one) =>
       one.getAttribute("aria-label"),
@@ -48,15 +50,15 @@ describe.each<[string, PageSize]>([
   });
 
   test("with a Pass the row does not speak of what is free", async () => {
-    await mountApp("/phrases", { ...withPass, local: deviceThatMet(...askedIds) });
+    await mountApp("/phrases", { ...withPass, local: deviceThatMet(...enoughIds) });
     await expect
       .element(page.getByRole("link", { name: "Listen to answers. Pick what it means" }))
       .toBeVisible();
   });
 
-  test("before the sixth phrase the row says when the exercise opens", async () => {
+  test("before the eighth phrase the row says when the exercise opens", async () => {
     await mountApp("/phrases", { local: deviceThatMet(...askedIds.slice(0, 5)) });
-    await expect.element(page.getByRole("link", { name: laterName })).toBeVisible();
+    await expect.element(page.getByRole("link", { name: `${laterName}. Five done` })).toBeVisible();
   });
 
   test("phrases that were only opened do not open the exercise", async () => {
@@ -76,7 +78,7 @@ describe.each<[string, PageSize]>([
   });
 
   test("the cross leads back to Phrases, and the row has the focus", async () => {
-    const app = await mountApp("/phrases", { local: deviceThatMet(...askedIds) });
+    const app = await mountApp("/phrases", { local: deviceThatMet(...enoughIds) });
     await row().click();
     await expect.element(play()).toBeVisible();
     expect(app.address()).toBe("/answers");
@@ -104,7 +106,7 @@ describe.each<[string, PageSize]>([
   });
 
   test("a missed answer is kept on the device", async () => {
-    const local = deviceThatMet(...askedIds);
+    const local = deviceThatMet(...enoughIds);
     const { audio } = await mountApp("/answers", { local });
     await play().click();
     const meaning = heardMeaning(audio);
@@ -149,7 +151,7 @@ test("Enter on a desktop leads a new Learner to their next phrase", async () => 
 
 test("Escape on a desktop leads back to the row in the list", async () => {
   await page.viewport(...desktop);
-  const app = await mountApp("/phrases", { local: deviceThatMet(...askedIds) });
+  const app = await mountApp("/phrases", { local: deviceThatMet(...enoughIds) });
   await row().click();
   await expect.element(play()).toBeVisible();
   await userEvent.keyboard("{Escape}");

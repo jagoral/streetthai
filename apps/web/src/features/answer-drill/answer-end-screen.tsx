@@ -11,7 +11,7 @@ import {
 } from "../price-drill/price-question-screen.tsx";
 import type { PricesExit } from "../price-drill/prices-search.ts";
 import { answersToHear, countsOf, lineOf, missedAnswers, type AnswerRun } from "./answer-run.ts";
-import { endNote, endTitle, moreAnswers } from "./answers-words.ts";
+import { againLabel, endNote, endTitle } from "./answers-words.ts";
 import { usePeek } from "./use-peek.ts";
 import { keepOnDoubleTap, MissedAnswers, RunBars, unlessDoubleTap } from "./missed-answers.tsx";
 
@@ -23,6 +23,8 @@ export interface AnswerEndProps {
   onRetry: () => void;
   /** Starts a run with other answers. Without one it is not offered. */
   onAgain: (() => void) | undefined;
+  /** Whether that run asks about a phrase that was not asked before. Then it is the way on, and not Done. */
+  hasNew: boolean;
   motion?: RideMotion | undefined;
 }
 
@@ -30,7 +32,15 @@ export interface AnswerEndProps {
  * The end of a run on a phone: the title says how many answers to hear again, and each of them is a row that
  * plays it. There is no score. With many of them the page scrolls behind the buttons.
  */
-export function AnswerEndScreen({ run, audio, exit, onRetry, onAgain, motion }: AnswerEndProps) {
+export function AnswerEndScreen({
+  run,
+  audio,
+  exit,
+  onRetry,
+  onAgain,
+  hasNew,
+  motion,
+}: AnswerEndProps) {
   const titleId = useId();
   const title = useRef<HTMLHeadingElement>(null);
   const list = useRef<HTMLDivElement>(null);
@@ -55,11 +65,18 @@ export function AnswerEndScreen({ run, audio, exit, onRetry, onAgain, motion }: 
       footer={
         isUnderstood ? (
           <>
-            <ExitLink exit={exit} onClick={keepOnDoubleTap} className={pillLook}>
+            {onAgain !== undefined && hasNew && (
+              <PillButton onClick={unlessDoubleTap(onAgain)}>{againLabel(hasNew)}</PillButton>
+            )}
+            <ExitLink
+              exit={exit}
+              onClick={keepOnDoubleTap}
+              className={onAgain !== undefined && hasNew ? quietLook : pillLook}
+            >
               Done
             </ExitLink>
-            {onAgain !== undefined && (
-              <QuietButton onClick={unlessDoubleTap(onAgain)}>{moreAnswers}</QuietButton>
+            {onAgain !== undefined && !hasNew && (
+              <QuietButton onClick={unlessDoubleTap(onAgain)}>{againLabel(hasNew)}</QuietButton>
             )}
           </>
         ) : (

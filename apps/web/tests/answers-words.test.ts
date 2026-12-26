@@ -1,5 +1,6 @@
 import { expect, test } from "vitest";
 import {
+  againLabel,
   answersDetail,
   endNote,
   endTitle,
@@ -28,15 +29,20 @@ test.each([
 );
 
 test("the page and the row say how many phrases are missing", () => {
-  const tasks = [0, 3, 5, 6].map((met) => opensLater(met).split(". ")[1]);
+  const tasks = [0, 3, 7, 8].map((met) => opensLater(met).split(". ")[1]);
   expect(tasks).toEqual([
-    "Listen to six phrases first, then come back.",
-    "Listen to three more phrases first, then come back.",
+    "Listen to eight phrases first, then come back.",
+    "Listen to five more phrases first, then come back.",
     "Listen to one more phrase first, then come back.",
     "Listen to a few more phrases first, then come back.",
   ]);
-  expect([5, 6].map((met) => answersDetail(undefined, met))).toEqual([
-    "Opens after six phrases",
+  expect([0, 2, 8].map((met) => answersDetail(undefined, met))).toEqual([
+    "Opens after eight phrases",
+    "Opens after eight phrases. Two done",
     "Free. Pick what it means",
   ]);
+});
+
+test("another run says when it asks about the same phrases", () => {
+  expect([true, false].map(againLabel)).toEqual(["More answers", "The same phrases again"]);
 });

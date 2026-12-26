@@ -147,13 +147,19 @@ test.each([
     .toBe(true);
 });
 
-test("Slower comes after the pick, plays the answer slowly at once, and goes off when it ends", async () => {
+test("Slower plays the answer slowly at once, before the pick too, and goes off when it ends", async () => {
   const mounted = mountAnswers();
   const { audio } = mounted;
   const slower = page.getByRole("button", { name: "Slower" });
   await expect.element(play()).toBeVisible();
-  await expect.element(slower).not.toBeInTheDocument();
-  await answer(mounted);
+  await slower.click();
+  expect(audio.speed).toBe(0.75);
+  expect(audio.started).toHaveLength(1);
+  audio.finish();
+  await expect.element(slower).toHaveAttribute("aria-pressed", "false");
+  await expect.poll(choiceStates).toEqual(["live", "live", "live"]);
+  await choice(heardMeaning(audio)).click();
+  await expect.element(next()).toBeVisible();
   const heard = audio.started.length;
   const clip = audio.started.at(-1);
   await slower.click();
@@ -220,7 +226,39 @@ test("the end lists the missed answers, plays them, and asks only them again in 
   expect(document.querySelectorAll('[data-slot="missed-answer"]')).toHaveLength(2);
 });
 
-test("More answers after a bad run asks other answers, and the missed ones stay on the list", async () => {
+test("a tap on Slower before the clip starts by itself does not stop it", async () => {
+  const mounted = mountAnswers();
+  const { audio, motion } = mounted;
+  await answer(mounted);
+  await next().click();
+  await expect.element(page.getByText("2 of 6")).toBeVisible();
+  const before = audio.started.length;
+  await page.getByRole("button", { name: "Slower" }).click();
+  motion.advance();
+  motion.advance(700);
+  await expect.element(play()).toHaveAttribute("aria-pressed", "true");
+  expect(audio.started).toHaveLength(before + 1);
+  expect(audio.speed).toBe(0.75);
+});
+
+test.each([false, true])(
+  "at the end More answers leads on while there are new phrases, on a desktop: %s",
+  async (onStage) => {
+    const met = cardsOf([...askedIds, "less-sweet"]);
+    const mounted = mountAnswers({ onStage, source: { met, starters: [] } });
+    await finishRound(mounted, 6);
+    const more = page.getByRole("button", { name: /^More answers/ });
+    await expect.element(more).toBeVisible();
+    const done = page.getByRole("link", { name: /^Done/ });
+    expect(more.element().compareDocumentPosition(done.element())).toBe(
+      Node.DOCUMENT_POSITION_FOLLOWING,
+    );
+    await more.click();
+    await expect.element(page.getByText("1 of 6")).toBeVisible();
+  },
+);
+
+test("The same phrases again after a bad run asks the other answers, and the missed ones stay on the list", async () => {
   const mounted = mountAnswers({ source: { met: cardsOf(askedIds), starters: [] } });
   const { audio, missed } = mounted;
   const all = [0, 1, 2, 3, 4, 5];
@@ -229,7 +267,7 @@ test("More answers after a bad run asks other answers, and the missed ones stay 
   await finishRound(mounted, 6);
   await expect.element(heading("You got all six after another try")).toHaveFocus();
   const started = audio.started.length;
-  await page.getByRole("button", { name: "More answers" }).click();
+  await page.getByRole("button", { name: "The same phrases again" }).click();
   await expect.element(page.getByText("1 of 6")).toBeVisible();
   expect(audio.started).toHaveLength(started);
   const second = await finishRound(mounted, 6);
@@ -298,7 +336,9 @@ test("an exercise that was left goes on at the same answer, silently, and a fini
 
 test("a Learner who met too few phrases reads what to do first, and can go there or close", async () => {
   mountAnswers({ source: { met: cardsOf(["takeaway"]), starters: cardsOf(askedIds) } });
-  await expect.element(page.getByText(/^Here you hear answers to the phrases/)).toBeVisible();
+  await expect
+    .element(page.getByText(/^Here you hear what stands under “They may say”/))
+    .toBeVisible();
   await expect
     .element(page.getByRole("link", { name: "Go to your next phrase" }))
     .toHaveAttribute("href", "/");

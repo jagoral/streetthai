@@ -200,14 +200,19 @@ export function AnswerQuestionScreen({
           <div
             ref={foot}
             key="asked"
-            className="scroll-fade-bottom flex min-h-23 items-center justify-center @max-[10rem]:min-h-19 @max-[10rem]:[&_button]:size-15 @max-[10rem]:[&_svg]:size-7"
+            className="scroll-fade-bottom grid min-h-23 grid-cols-[1fr_auto_1fr] items-center gap-5 @max-[10rem]:min-h-19 @max-[10rem]:[&_button]:size-15 @max-[10rem]:[&_svg]:size-7"
           >
-            <PlayButton
-              playback={{ ...playback, toggle: play }}
-              label={playLabel}
-              size="full"
-              ride={{ home: ride.home, ballIsOut: sound.ballIsOut }}
-            />
+            <div className="col-start-2">
+              <PlayButton
+                playback={{ ...playback, toggle: play }}
+                label={playLabel}
+                size="full"
+                ride={{ home: ride.home, ballIsOut: sound.ballIsOut }}
+              />
+            </div>
+            <div className="@max-[13rem]:hidden">
+              <SlowerToggle {...slower} />
+            </div>
           </div>
         )
       }

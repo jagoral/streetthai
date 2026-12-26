@@ -285,9 +285,7 @@ export function AnswerQuestionStage({
               />
             }
           >
-            {isAnswered && (
-              <StageSlower slower={slow.isSlower} onSlowerChange={slow.onSlowerChange} />
-            )}
+            <StageSlower slower={slow.isSlower} onSlowerChange={slow.onSlowerChange} />
             {isAnswered && (
               <button
                 type="button"

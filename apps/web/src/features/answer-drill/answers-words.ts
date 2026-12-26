@@ -26,7 +26,10 @@ export const couldNotPlay = "Couldn't play this answer.";
  * has met fewer phrases than a run needs, it says when the exercise opens.
  */
 export function answersDetail(access: ListAccess | undefined, met: number): string {
-  if (met < firstPhrases) return `Opens after ${inWords(firstPhrases)} phrases`;
+  if (met < firstPhrases) {
+    const opens = `Opens after ${inWords(firstPhrases)} phrases`;
+    return met === 0 ? opens : `${opens}. ${asTitle(inWords(met))} done`;
+  }
   const task = "Pick what it means";
   return access?.hasPaidAccess === true ? task : `Free. ${task}`;
 }
@@ -37,7 +40,7 @@ export function answersLabel(access: ListAccess | undefined, met: number): strin
 }
 
 /** After this many phrases of the library, in their order, the first run opens. */
-export const firstPhrases = 6;
+export const firstPhrases = 8;
 
 /** What stands over the phrase that the Learner says first. Only where the answer needs one, it names the place. */
 export function leadIn({ id, said }: Pick<AnswerQuestion, "id" | "said">): string {
@@ -61,7 +64,7 @@ export function opensLater(met: number): string {
         ? "one more phrase"
         : `${inWords(left)} more phrases`;
   const phrases = met === 0 ? `${inWords(firstPhrases)} phrases` : more;
-  return `Here you hear answers to the phrases you have listened to. Listen to ${phrases} first, then come back.`;
+  return `Here you hear what stands under “They may say”, and pick what it means. Listen to ${phrases} first, then come back.`;
 }
 
 /** The way on from there. */
@@ -96,8 +99,10 @@ export function endNote({ missed, comeBack }: RunCounts): string | undefined {
   return `You will hear ${which} again later.`;
 }
 
-/** Starts another run. The questions are not the same. */
-export const moreAnswers = "More answers";
+/** Starts another run. It says so when that run asks about the same phrases. */
+export function againLabel(hasNew: boolean): string {
+  return hasNew ? "More answers" : "The same phrases again";
+}
 
 function inWords(count: number): string {
   return countWords[count - 1] ?? `${count}`;
@@ -107,4 +112,4 @@ function asTitle(word: string): string {
   return word.charAt(0).toUpperCase() + word.slice(1);
 }
 
-const countWords = ["one", "two", "three", "four", "five", "six"] as const;
+const countWords = ["one", "two", "three", "four", "five", "six", "seven", "eight"] as const;
