@@ -20,6 +20,7 @@ import {
 import { cn } from "../../lib/utils.ts";
 import { AlsoSayParts, alsoSayClassName, alsoSaySlot } from "./also-say.tsx";
 import { LineRowParts, lineRowInGridClassName } from "./line-row.tsx";
+import { inWholeNames } from "../../lib/in-whole-names.ts";
 
 /** A Phrase Card with the note beside it, if it has one. */
 export interface NotedPhrase extends PhraseCard {
@@ -107,11 +108,4 @@ const label = "Good to know";
 function isInSight(replies: HTMLElement | null, player: HTMLElement | null): boolean {
   if (replies === null || player === null || replies.childElementCount === 0) return false;
   return replies.getBoundingClientRect().bottom <= player.getBoundingClientRect().top;
-}
-
-/** Keeps a word with a hyphen, such as 7-Eleven or grung-têep, and a number and its word such as 74 million, on one line. */
-function inWholeNames(text: string): string {
-  return text
-    .replace(/(?<=[\d\p{L}]-)(?=\p{L})/gu, "\u2060")
-    .replace(/(?<=\d) (?=\p{Ll})/gu, "\u00A0");
 }
