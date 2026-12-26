@@ -44,7 +44,7 @@ export function answersLabel(access: ListAccess | undefined, met: number): strin
   return `${answersTitle}. ${answersDetail(access, met)}`;
 }
 
-/** After this many phrases of the library, in their order, the first run opens. */
+/** After this many phrases the first run opens. */
 export const firstPhrases = 8;
 
 /** What stands over the phrase that the Learner says first. Only where the answer needs one, it names the place. */
