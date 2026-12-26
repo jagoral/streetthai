@@ -1,5 +1,5 @@
 import type { Voice, WordSetSummary } from "@streetthai/content";
-import { Link } from "@tanstack/react-router";
+import { getRouteApi, Link } from "@tanstack/react-router";
 import { useCallback, useState, type CSSProperties, type RefObject } from "react";
 import type { AudioPlayer } from "../../audio/audio-player.ts";
 import { Chevron } from "../../components/chevron.tsx";
@@ -11,6 +11,7 @@ import type { RowCard } from "../phrases/phrase-row.tsx";
 import { listSearch, originSearch, type SetOrigin } from "../saved/list-search.ts";
 import { SoundsLink, soundsTitle } from "../sounds/sounds-link.tsx";
 import { GLIDE_MS } from "./glide-scroll.ts";
+import { useSetPictures } from "./moving/use-set-pictures.ts";
 import { leadsInCircle } from "./phrase-words.ts";
 import {
   closingTitle,
@@ -155,6 +156,8 @@ export function WordRows({
   style,
   ...row
 }: WordRowsProps) {
+  const { movingPictures, seenPictures } = root.useRouteContext();
+  const pictures = useSetPictures(movingPictures, set.id);
   const [last, setLast] = useState<string | undefined>(undefined);
   const { state, tapRow, onBroken } = playAll;
   const { at, turn, failed } = state;
@@ -169,33 +172,44 @@ export function WordRows({
   );
   const lanes = hasLanes(cards);
   return (
-    <ul
-      aria-label={set.title}
-      data-ride-still={at === undefined ? undefined : ""}
-      data-slides={at?.slides === true ? "" : undefined}
-      data-still={isStill ? "" : undefined}
-      className={cn("word-rows", className)}
-      style={{ ...fillTimes, ...style }}
-    >
-      {cards.map((card, index) => (
-        <WordRow
-          key={card.id}
-          card={card}
-          index={index}
-          isLast={at === undefined ? card.id === last : index === at.index}
-          onTap={tap}
-          step={index === at?.index ? at.step : undefined}
-          turn={index === at?.index ? turn : 0}
-          isPassedOver={failed.includes(card.id)}
-          onHeard={onHeard}
-          onBroken={onBroken}
-          lanes={lanes}
-          {...row}
-        />
-      ))}
-    </ul>
+    <>
+      {pictures !== undefined && (
+        <style href={`moving-${set.id}`} precedence="moving">
+          {pictures.styles}
+        </style>
+      )}
+      <ul
+        aria-label={set.title}
+        data-ride-still={at === undefined ? undefined : ""}
+        data-slides={at?.slides === true ? "" : undefined}
+        data-still={isStill ? "" : undefined}
+        className={cn("word-rows", className)}
+        style={{ ...fillTimes, ...style }}
+      >
+        {cards.map((card, index) => (
+          <WordRow
+            key={card.id}
+            card={card}
+            index={index}
+            isLast={at === undefined ? card.id === last : index === at.index}
+            onTap={tap}
+            step={index === at?.index ? at.step : undefined}
+            turn={index === at?.index ? turn : 0}
+            isPassedOver={failed.includes(card.id)}
+            onHeard={onHeard}
+            onBroken={onBroken}
+            lanes={lanes}
+            drawing={pictures?.drawings[card.id]}
+            seenPictures={seenPictures}
+            {...row}
+          />
+        ))}
+      </ul>
+    </>
   );
 }
+
+const root = getRouteApi("__root__");
 
 const fillTimes: FillTimes = { "--fill-slide": `${GLIDE_MS}ms`, "--fill-fade": `${FADE_MS}ms` };
 

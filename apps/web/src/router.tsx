@@ -28,6 +28,8 @@ import { createSoundsMark } from "./features/sounds/sounds-mark.ts";
 import { createPlaceStore } from "./features/topics/places.ts";
 import { createMeaningsSetting } from "./features/phrases/meanings-setting.ts";
 import { createEnglishFirst } from "./features/words/english-first.ts";
+import { movingPictures } from "./features/words/moving/moving-pictures.ts";
+import { createSeenPictures } from "./features/words/moving/seen-pictures.ts";
 import { changeVersionCalmly, createSurroundings } from "./lib/change-version.ts";
 import { createFocusReturn } from "./lib/focus-return.ts";
 import { createListScroll } from "./lib/list-scroll.ts";
@@ -90,6 +92,8 @@ export function getRouter() {
     stage: createStageMemory(),
     soundsMark: createSoundsMark(() => window.localStorage),
     conversationStore: createConversationStore(() => window.localStorage),
+    movingPictures,
+    seenPictures: createSeenPictures(() => window.localStorage),
   };
   const screenChange = typeof window === "undefined" ? undefined : createScreenChange(window);
   const router = createRouter({

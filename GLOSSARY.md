@@ -102,6 +102,10 @@ _Avoid_: verb drill, exercise, pattern
 A small collection of single words of one kind, such as fruit or colours. It has a fixed place in one of the groups of the list, such as "Food and drink", and belongs to the **Topic** of the phrase that it ends on.
 _Avoid_: vocabulary list, word list
 
+**Moving Picture**:
+A small drawing at the end of a row of a **Word Set** that does what its word means, just after the word was said. The first time it shows the meaning, the second time a surprise. A Word Set has one for each of its words or for none.
+_Avoid_: Animation, animated icon, cartoon
+
 **Audio Clip**:
 A spoken clip (male or female voice, plus Chiang Mai `jâo` variants) of one Thai line, such as a **Phrase Card**, **Reply Variant**, **Build-up** step, price or dish order, either studio-recorded or **Preview Audio**.
 _Avoid_: recording, sound, TTS
