@@ -74,3 +74,17 @@ export const conversationOccupations = [
   "retired",
   "on-holiday",
 ] as const;
+
+/**
+ * The jobs behind "Another job", in the order they are shown. One without both clips is left out. Most are whole
+ * lines among the words of `conversationTopic`, as the countries are, and have no page.
+ */
+export const moreConversationOccupations = [
+  "im-a-nurse",
+  "im-a-doctor",
+  "im-an-engineer",
+  "im-a-teacher",
+  "im-a-programmer",
+  "im-a-chef",
+  "my-own-business",
+] as const;

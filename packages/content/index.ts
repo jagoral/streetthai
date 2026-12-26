@@ -15,6 +15,7 @@ export {
   conversationTopic,
   conversationTopicTitle,
   moreConversationCountries,
+  moreConversationOccupations,
 } from "./lib/data/first-conversation.ts";
 export {
   type ConversationCard,
