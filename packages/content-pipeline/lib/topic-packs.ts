@@ -86,16 +86,18 @@ export function packTopic(
   const [first] = scenes.flatMap(({ phrases }) => phrases);
   if (first === undefined) return undefined;
   const bestKnown = held.has(about.bestKnown) ? about.bestKnown : first;
-  const { fullerVersions = {}, ...rest } = about;
+  const { fullerVersions = {}, goodToKnow = {}, ...rest } = about;
   const pairs = Object.entries(fullerVersions).filter(
     ([fuller, simple]) => held.has(fuller) && known.has(simple),
   );
+  const notes = Object.entries(goodToKnow).filter(([id]) => held.has(id));
   return {
     title,
     ...rest,
     scenes,
     bestKnown,
     ...(pairs.length === 0 ? {} : { fullerVersions: Object.fromEntries(pairs) }),
+    ...(notes.length === 0 ? {} : { goodToKnow: Object.fromEntries(notes) }),
   };
 }
 

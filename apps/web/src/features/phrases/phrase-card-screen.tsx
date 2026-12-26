@@ -27,6 +27,7 @@ import { TrailBar } from "../steps/trail-bar.tsx";
 import { wordsTitle } from "../words/set-words.ts";
 import { CardBody } from "./card-body.tsx";
 import { noMeanings, type MeaningsSetting } from "./meanings-setting.ts";
+import type { NotedPhrase } from "./good-to-know.tsx";
 import { OnwardKey } from "./onward-key.tsx";
 import { PhraseMoreSheet } from "./phrase-more-sheet.tsx";
 import { PhrasePlayer } from "./phrase-player.tsx";
@@ -36,7 +37,7 @@ import { sceneTrail, type ScenePlace } from "./scene-place.ts";
 import { useLargeLine } from "./use-large-line.ts";
 
 export interface PhraseCardScreenProps {
-  card: PhraseCard;
+  card: NotedPhrase;
   audio: AudioPlayer;
   /** Shared by every card, so Slower stays on when the learner opens another one. */
   slower: SlowerStore;

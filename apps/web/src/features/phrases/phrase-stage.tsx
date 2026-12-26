@@ -1,7 +1,6 @@
 import { OpensSounds, soundsTitle, useSoundsOpener } from "../sounds/sounds-link.tsx";
 import { openerIn } from "../../lib/focus-return.ts";
 import { Chevron } from "../../components/chevron.tsx";
-import type { PhraseCard } from "@streetthai/content";
 import { useLayoutEffect, useRef, useState } from "react";
 import type { AudioPlayer } from "../../audio/audio-player.ts";
 import { useSlower, type SlowerStore } from "../../audio/slower-store.ts";
@@ -31,6 +30,7 @@ import { saveSlot, StageSaveWithMessage } from "../saved/save-button.tsx";
 import type { PhraseSave } from "../saved/use-saved.tsx";
 import type { PhraseWords } from "../words/phrase-words.ts";
 import { AlsoSay, alsoSaySlot, type FullerLink } from "./also-say.tsx";
+import { GoodToKnowLine, type NotedPhrase } from "./good-to-know.tsx";
 import { WordsLine } from "./words-row.tsx";
 import type { PhraseVoices } from "./phrase-voices.tsx";
 import {
@@ -46,7 +46,7 @@ import { meantWords, useWordMeanings } from "./word-meanings.ts";
 import { WordSwitch, useWordSwitch } from "./word-switch.tsx";
 
 export interface PhraseStageProps {
-  card: PhraseCard;
+  card: NotedPhrase;
   audio: AudioPlayer;
   slower: SlowerStore;
   voices: PhraseVoices;
@@ -116,6 +116,7 @@ export function PhraseStage({
   useHeard(playback, reply === undefined ? onMeet : undefined);
   const stage = useRef<HTMLDivElement>(null);
   const foot = useRef<HTMLDivElement>(null);
+  const replies = useRef<HTMLDivElement>(null);
   const wordSwitch = useRef<HTMLButtonElement>(null);
   const trade = useTrade(stage);
   const words = useWordSwitch(memory, useGlide(stage, '[data-slot="stage-syllable"]'));
@@ -165,12 +166,19 @@ export function PhraseStage({
   );
 
   const place = { memory, isLow };
-  const under =
-    fuller === undefined ? (
-      helpful && <WordsLine words={helpful} phrase={card.id} {...place} />
-    ) : (
-      <AlsoSay fuller={fuller} simple={card.id} {...place} />
-    );
+  const under = [
+    fuller && <AlsoSay fuller={fuller} simple={card.id} {...place} />,
+    helpful && <WordsLine words={helpful} phrase={card.id} {...place} />,
+    card.goodToKnow && (
+      <GoodToKnowLine
+        key={card.id}
+        note={card.goodToKnow}
+        over={replies}
+        above={foot}
+        isLow={isLow}
+      />
+    ),
+  ].find((row) => row !== undefined);
 
   return (
     <StageFrame
@@ -312,7 +320,10 @@ export function PhraseStage({
             <span className="min-w-0">{card.cue}</span>
           </p>
         )}
-        <div className="flex shrink-0 flex-col gap-2.5 snug:flex-row snug:gap-4 empty:hidden">
+        <div
+          ref={replies}
+          className="flex shrink-0 flex-col gap-2.5 snug:flex-row snug:gap-4 empty:hidden"
+        >
           {cards.map((line, index) => (
             <LineCard
               key={index}

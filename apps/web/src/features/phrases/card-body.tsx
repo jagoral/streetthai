@@ -1,4 +1,4 @@
-import type { PhraseCard, Voice } from "@streetthai/content";
+import type { Voice } from "@streetthai/content";
 import { useLayoutEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { TextRuler } from "../../components/text-ruler.tsx";
 import { Chevron } from "../../components/chevron.tsx";
@@ -8,6 +8,7 @@ import { cn } from "../../lib/utils.ts";
 import { SavedMark } from "../saved/save-button.tsx";
 import type { BallRide } from "../../ride/use-ball-ride.ts";
 import { PlayGlyph } from "../steps/step-player.tsx";
+import { GoodToKnowRow, type NotedPhrase } from "./good-to-know.tsx";
 import {
   LineRowParts,
   lineRowClassName,
@@ -22,7 +23,7 @@ import { useCardFit } from "./use-card-fit.ts";
 import { useLineChange } from "./use-line-change.ts";
 
 export interface CardBodyProps {
-  card: PhraseCard;
+  card: NotedPhrase;
   voices: Pick<PhraseVoices, "voice" | "replyVoice">;
   /** The place of the large Reply Variant, or `undefined` for the learner's own line. */
   reply?: number | undefined;
@@ -63,7 +64,7 @@ export interface StepsInCard {
  * The large line of a Phrase Card and the way to the others. The learner's own line has its place at the top,
  * as the title or, while a reply is large, as a row that leads back to it. What they may say back stands at the bottom, always in
  * the same order. A tap on a row makes its line large and plays it, and the row stays where it is. In a
- * reaction, which has no replies, its Cue stands there.
+ * reaction, which has no replies, its Cue stands there. A few phrases have a note under the replies.
  */
 export function CardBody({
   card,
@@ -261,7 +262,7 @@ export function CardBody({
 }
 
 interface ReplyRowsProps {
-  card: PhraseCard;
+  card: NotedPhrase;
   /** Says the replies. */
   voice: Voice;
   /** The place of the large one, if any. */
@@ -273,7 +274,10 @@ interface ReplyRowsProps {
   isAfterFoot: boolean;
 }
 
-/** What they may say back, one row for each Reply Variant. The row of the large one is filled. */
+/**
+ * What they may say back, one row for each Reply Variant, and the note of the phrase. The row of the large
+ * one is filled. A page of steps has no note.
+ */
 function ReplyRows({
   card,
   voice,
@@ -283,12 +287,11 @@ function ReplyRows({
   steps,
   isAfterFoot,
 }: ReplyRowsProps) {
-  if (card.replyVariants.length === 0) return null;
+  const note = steps === undefined ? card.goodToKnow : undefined;
+  if (card.replyVariants.length === 0 && note === undefined) return null;
   const isAway = steps !== undefined && !steps.isLast;
   return (
     <div
-      role="group"
-      aria-label="What they may say back"
       data-slot="card-replies"
       data-arrives={steps?.last}
       inert={isAway}
@@ -299,30 +302,39 @@ function ReplyRows({
         isAway && "pointer-events-none invisible absolute inset-x-6 bottom-0",
       )}
     >
-      {card.replyVariants.map(({ meaning, lines }, index) => {
-        const isLarge = index === reply;
-        const label = index === 0 ? "They may say" : "or";
-        const act = isLarge && isPlaying ? "Stop" : "Play";
-        const hasClip = lines[voice].clip !== undefined;
-        return (
-          <button
-            key={index}
-            type="button"
-            data-practice=""
-            aria-label={spoken(label, meaning, hasClip && act)}
-            aria-current={isLarge ? "true" : undefined}
-            onClick={({ timeStamp }) => onChoose(index, timeStamp)}
-            className={cn(lineRowInGridClassName, isLarge && "bg-tab-pill")}
-          >
-            <LineRowParts
-              label={label}
-              sentence={asTitle(meaning)}
-              isLarge={isLarge}
-              sign={hasClip && !isLarge && <PlayGlyph sounds={false} className="size-5" />}
-            />
-          </button>
-        );
-      })}
+      {card.replyVariants.length > 0 && (
+        <div
+          role="group"
+          aria-label="What they may say back"
+          className="col-span-full grid grid-cols-subgrid gap-y-1"
+        >
+          {card.replyVariants.map(({ meaning, lines }, index) => {
+            const isLarge = index === reply;
+            const label = index === 0 ? "They may say" : "or";
+            const act = isLarge && isPlaying ? "Stop" : "Play";
+            const hasClip = lines[voice].clip !== undefined;
+            return (
+              <button
+                key={index}
+                type="button"
+                data-practice=""
+                aria-label={spoken(label, meaning, hasClip && act)}
+                aria-current={isLarge ? "true" : undefined}
+                onClick={({ timeStamp }) => onChoose(index, timeStamp)}
+                className={cn(lineRowInGridClassName, isLarge && "bg-tab-pill")}
+              >
+                <LineRowParts
+                  label={label}
+                  sentence={asTitle(meaning)}
+                  isLarge={isLarge}
+                  sign={hasClip && !isLarge && <PlayGlyph sounds={false} className="size-5" />}
+                />
+              </button>
+            );
+          })}
+        </div>
+      )}
+      {note !== undefined && <GoodToKnowRow note={note} />}
     </div>
   );
 }

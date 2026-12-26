@@ -62,10 +62,12 @@ export interface AlsoSayPartsProps {
   label: string;
   sentence: string;
   gate: PhraseGate;
+  /** What it opens: another page, or a box further down on this one, which is less and has a quieter name. */
+  opens?: "page" | "box";
 }
 
 /** What stands in a row under the title on a desktop: a label, a sentence and an arrow or a lock. */
-export function AlsoSayParts({ label, sentence, gate }: AlsoSayPartsProps) {
+export function AlsoSayParts({ label, sentence, gate, opens = "page" }: AlsoSayPartsProps) {
   const words = sentence.split(" ");
   const last = words.pop();
   return (
@@ -73,7 +75,12 @@ export function AlsoSayParts({ label, sentence, gate }: AlsoSayPartsProps) {
       <span className="shrink-0 text-ui-sm leading-[1.375rem] text-muted-foreground grand:text-ui-md grand:leading-[1.625rem]">
         {label}
       </span>
-      <span className="min-w-0 text-ui-lead leading-[1.375rem] font-medium grand:text-ui-lead-lg grand:leading-[1.625rem]">
+      <span
+        className={cn(
+          "min-w-0 text-ui-lead leading-[1.375rem] grand:text-ui-lead-lg grand:leading-[1.625rem]",
+          opens === "page" ? "font-medium" : "font-normal text-muted-foreground",
+        )}
+      >
         {words.join(" ")}{" "}
         <span className="whitespace-nowrap">
           {last}
@@ -81,8 +88,12 @@ export function AlsoSayParts({ label, sentence, gate }: AlsoSayPartsProps) {
             <LockIcon className={cn(signClassName, "ml-3")} />
           ) : (
             <Chevron
-              direction="forward"
-              className={cn(signClassName, "ml-2.5", gate === "unknown" && "invisible")}
+              direction={opens === "page" ? "forward" : "down"}
+              className={cn(
+                signClassName,
+                "ml-2.5 in-data-popup-open:rotate-180",
+                gate === "unknown" && "invisible",
+              )}
             />
           )}
         </span>

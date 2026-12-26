@@ -210,6 +210,28 @@ export const sceneSchema = z.strictObject({
 /** What a native speaker confirmed about Thai manners, in English. */
 export const cultureNoteSchema = z.strictObject({ title: english, text: english });
 
+/** Who confirmed a note. A live build shows only what a native speaker confirmed. */
+export const noteConfirmations = ["ai", "native"] as const;
+
+/** The longest title of a note, which is one line beside "Good to know" on a phone of 390 px. */
+const longestNoteTitle = 26;
+
+/** The longest text of a note, which is two sentences. */
+const longestNoteText = 240;
+
+/** One interesting fact about Thailand beside a phrase, in English. */
+export const goodToKnowSchema = z.strictObject({
+  title: english.refine(
+    (title) => title.length <= longestNoteTitle,
+    `The title of a note has at most ${longestNoteTitle} characters.`,
+  ),
+  text: english.refine(
+    (text) => text.length <= longestNoteText,
+    `The text of a note has at most ${longestNoteText} characters.`,
+  ),
+  confirmedBy: z.enum(noteConfirmations),
+});
+
 /** What a Topic says about itself. The library map decides it, and `content:topics` writes it. */
 export const packTopicSchema = z.strictObject({
   title: english,
@@ -227,6 +249,8 @@ export const packTopicSchema = z.strictObject({
    * no text that somebody approved.
    */
   fullerVersions: z.record(z.string().trim().min(1), z.string().trim().min(1)).optional(),
+  /** The notes "Good to know", each by the id of its phrase. They stand here for the same reason. */
+  goodToKnow: z.record(z.string().trim().min(1), goodToKnowSchema).optional(),
 });
 
 /** The longest note of a Word Set, which is two lines on a phone. */
@@ -310,6 +334,8 @@ export type PackWordSet = z.infer<typeof packWordSetSchema>;
 export type Scene = z.infer<typeof sceneSchema>;
 
 export type CultureNote = z.infer<typeof cultureNoteSchema>;
+
+export type GoodToKnow = z.infer<typeof goodToKnowSchema>;
 
 interface ScenedPack {
   readonly topic?: PackTopic | undefined;
