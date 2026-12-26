@@ -574,6 +574,30 @@ describe("what a screen reader hears", () => {
     await pressText("Show the words");
     expect(section()?.textContent).toMatch(/tone, Kasia, /);
   });
+
+  test.each([
+    ["own-name", { name: "Kasia" }, "Kasia"],
+    ["own-country", { country: "another", ownCountry: "Atlantis" }, "Atlantis"],
+  ] as const)(
+    "the word that the Learner wrote for %s looks as on their card",
+    async (step, choices, own) => {
+      await openConversation({ part: "talk", key: step }, { choices });
+      await pressText("Show the words");
+      const word = section()?.querySelector('[data-word]:has([dir="auto"])');
+      const letters = word?.querySelector('[dir="auto"]');
+      expect(letters?.textContent).toBe(own);
+      expect(letters && getComputedStyle(letters).fontWeight).toBe("500");
+      const line = word?.querySelector('[data-slot="tone-stroke"]');
+      expect(line && getComputedStyle(line).visibility, "a line would claim a tone").toBe("hidden");
+    },
+  );
+
+  test("a gap without a word keeps its line, as a blank", async () => {
+    await openConversation({ part: "talk", key: "own-name" });
+    await pressText("Show the words");
+    const line = section()?.querySelector('[data-word="1"] [data-slot="tone-stroke"]');
+    expect(line && getComputedStyle(line).visibility).toBe("visible");
+  });
 });
 
 describe("on a desktop", () => {

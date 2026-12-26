@@ -7,6 +7,7 @@ import { PlayGlyph } from "../steps/step-player.tsx";
 import { gapWord, labelBefore, ownWord } from "./conversation-copy.ts";
 import type { ConversationRun } from "./conversation-run.ts";
 import { gapAt, spelled, stopsAtGap, type ConversationStep } from "./conversation-steps.ts";
+import { WrittenWord } from "./written-word.tsx";
 
 export interface SmallLineProps {
   run: ConversationRun;
@@ -88,7 +89,7 @@ export function SmallLine({
               )}
             >
               {isOwn ? (
-                <span dir="auto">{isEmpty ? "…" : written}</span>
+                <WrittenWord>{isEmpty ? "…" : written}</WrittenWord>
               ) : (
                 syllables.map(({ tone }, at) => (
                   <span key={at} data-tone={tone}>

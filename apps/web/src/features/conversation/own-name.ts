@@ -70,12 +70,14 @@ export function fitsName(written: string, ruler: NameRuler = widthInBrowser): bo
   return scaleOf(written.trim(), ruler) !== undefined;
 }
 
+/** How large a word that the Learner wrote stands beside Sound Spelling, in em of the line. */
+export const usualScale = 0.8;
+
 const { myName } = conversationPhrases;
 
 /** The most that a name takes of a line, in em of the line. */
 const widest = 6;
 
-const usualScale = 0.8;
 const smallestScale = 0.55;
 
 /** How large the name stands in the line, or `undefined` when there is none or it would be too small to read. */
