@@ -24,7 +24,7 @@ import { hasPicture, TopicPicture } from "../topics/topic-picture.tsx";
 import { seePass } from "../topics/topic-words.ts";
 import { EnglishFirstSwitch } from "./english-first-switch.tsx";
 import { PlayAllButton } from "./play-all-button.tsx";
-import { countSetWords, wordsOf, wordsTitle } from "./set-words.ts";
+import { countSetWords, rowsInTwoColumns, wordsOf, wordsTitle } from "./set-words.ts";
 import { rowsOf, usePlayAll, type PlayAllHere } from "./use-play-all.ts";
 import { WaitingWordRow } from "./word-row.tsx";
 import { ClosingRow, Hint, LettersLink, SaidLine, SetNote, WordRows } from "./word-set-parts.tsx";
@@ -99,14 +99,12 @@ export function WordSetStage({
             : undefined,
   });
 
-  const isTall = window.height >= 900;
+  const isTall = window.height >= 900 && window.width >= 1366;
   const headStays = window.height >= 700;
   const twoColumns = window.width >= 1240;
   const columns = {
     className: cn("-mx-4", twoColumns && "grid grid-flow-col grid-cols-2 gap-x-2"),
-    style: twoColumns
-      ? { gridTemplateRows: `repeat(${Math.ceil(set.words.length / 2)}, auto)` }
-      : {},
+    style: twoColumns ? { gridTemplateRows: `repeat(${rowsInTwoColumns(set)}, auto)` } : {},
   };
 
   return (
