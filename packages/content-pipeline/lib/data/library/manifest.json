@@ -6612,7 +6612,7 @@
             "They may reply: OK, see you there.",
             "They may reply: I may be a little late.",
             "A word-for-word translation goes wrong here.",
-            "What a Learner swaps in: any time from the Clock times Word Set",
+            "What a Learner swaps in: any time from the Word Set Telling the time",
             "From an earlier review: The tip, in exactly these words: Evening hours count from seven: nʉ̀ng tûm is seven, sɔ̌ɔng tûm is eight."
           ]
         },
@@ -8344,14 +8344,14 @@
     },
     {
       "id": "building-numbers",
-      "title": "Building numbers",
+      "title": "Bigger numbers",
       "nativeReads": "sample",
       "isTestOnly": false,
       "items": [
         {
           "kind": "word",
           "id": "word-eleven",
-          "situation": "The Word Set \"Building numbers\"",
+          "situation": "The Word Set \"Bigger numbers\"",
           "intent": "Say \"eleven\" on its own.",
           "sentence": "statement",
           "notes": [
@@ -8361,7 +8361,7 @@
         {
           "kind": "word",
           "id": "word-twelve",
-          "situation": "The Word Set \"Building numbers\"",
+          "situation": "The Word Set \"Bigger numbers\"",
           "intent": "Say \"twelve\" on its own.",
           "sentence": "statement",
           "notes": [
@@ -8371,7 +8371,7 @@
         {
           "kind": "word",
           "id": "word-twenty-one",
-          "situation": "The Word Set \"Building numbers\"",
+          "situation": "The Word Set \"Bigger numbers\"",
           "intent": "Say \"twenty-one\" on its own.",
           "sentence": "statement",
           "notes": [
@@ -8381,7 +8381,7 @@
         {
           "kind": "word",
           "id": "word-thirty-five",
-          "situation": "The Word Set \"Building numbers\"",
+          "situation": "The Word Set \"Bigger numbers\"",
           "intent": "Say \"thirty-five\" on its own.",
           "sentence": "statement",
           "notes": [
@@ -8391,7 +8391,7 @@
         {
           "kind": "word",
           "id": "word-forty-five",
-          "situation": "The Word Set \"Building numbers\"",
+          "situation": "The Word Set \"Bigger numbers\"",
           "intent": "Say \"forty-five\" on its own.",
           "sentence": "statement",
           "notes": [
@@ -8401,7 +8401,7 @@
         {
           "kind": "word",
           "id": "word-sixty",
-          "situation": "The Word Set \"Building numbers\"",
+          "situation": "The Word Set \"Bigger numbers\"",
           "intent": "Say \"sixty\" on its own.",
           "sentence": "statement",
           "notes": [
@@ -8411,7 +8411,7 @@
         {
           "kind": "word",
           "id": "word-hundred-and-twenty",
-          "situation": "The Word Set \"Building numbers\"",
+          "situation": "The Word Set \"Bigger numbers\"",
           "intent": "Say \"a hundred and twenty\" on its own.",
           "sentence": "statement",
           "notes": [
@@ -8421,7 +8421,7 @@
         {
           "kind": "word",
           "id": "word-hundred-and-fifty",
-          "situation": "The Word Set \"Building numbers\"",
+          "situation": "The Word Set \"Bigger numbers\"",
           "intent": "Say \"a hundred and fifty\" on its own.",
           "sentence": "statement",
           "notes": [
@@ -8431,7 +8431,7 @@
         {
           "kind": "word",
           "id": "word-twelve-hundred",
-          "situation": "The Word Set \"Building numbers\"",
+          "situation": "The Word Set \"Bigger numbers\"",
           "intent": "Say \"one thousand two hundred\" on its own.",
           "sentence": "statement",
           "notes": [
@@ -8441,7 +8441,7 @@
         {
           "kind": "word",
           "id": "word-twelve-thousand",
-          "situation": "The Word Set \"Building numbers\"",
+          "situation": "The Word Set \"Bigger numbers\"",
           "intent": "Say \"twelve thousand\" on its own.",
           "sentence": "statement",
           "notes": [
@@ -9172,14 +9172,14 @@
     },
     {
       "id": "times",
-      "title": "Clock times",
+      "title": "Telling the time",
       "nativeReads": "sample",
       "isTestOnly": false,
       "items": [
         {
           "kind": "word",
           "id": "word-seven-in-the-morning",
-          "situation": "The Word Set \"Clock times\"",
+          "situation": "The Word Set \"Telling the time\"",
           "intent": "Say \"seven in the morning\" on its own.",
           "sentence": "statement",
           "notes": ["Thais count the hours in their own way, so learn each time as one phrase."]
@@ -9187,7 +9187,7 @@
         {
           "kind": "word",
           "id": "word-ten-in-the-morning",
-          "situation": "The Word Set \"Clock times\"",
+          "situation": "The Word Set \"Telling the time\"",
           "intent": "Say \"ten in the morning\" on its own.",
           "sentence": "statement",
           "notes": ["Thais count the hours in their own way, so learn each time as one phrase."]
@@ -9195,7 +9195,7 @@
         {
           "kind": "word",
           "id": "word-noon",
-          "situation": "The Word Set \"Clock times\"",
+          "situation": "The Word Set \"Telling the time\"",
           "intent": "Say \"noon\" on its own.",
           "sentence": "statement",
           "notes": ["Thais count the hours in their own way, so learn each time as one phrase."]
@@ -9203,7 +9203,7 @@
         {
           "kind": "word",
           "id": "word-one-in-the-afternoon",
-          "situation": "The Word Set \"Clock times\"",
+          "situation": "The Word Set \"Telling the time\"",
           "intent": "Say \"one in the afternoon\" on its own.",
           "sentence": "statement",
           "notes": ["Thais count the hours in their own way, so learn each time as one phrase."]
@@ -9211,7 +9211,7 @@
         {
           "kind": "word",
           "id": "word-four-in-the-afternoon",
-          "situation": "The Word Set \"Clock times\"",
+          "situation": "The Word Set \"Telling the time\"",
           "intent": "Say \"four in the afternoon\" on its own.",
           "sentence": "statement",
           "notes": ["Thais count the hours in their own way, so learn each time as one phrase."]
@@ -9219,7 +9219,7 @@
         {
           "kind": "word",
           "id": "word-seven-in-the-evening",
-          "situation": "The Word Set \"Clock times\"",
+          "situation": "The Word Set \"Telling the time\"",
           "intent": "Say \"seven in the evening\" on its own.",
           "sentence": "statement",
           "notes": ["Thais count the hours in their own way, so learn each time as one phrase."]
@@ -9227,7 +9227,7 @@
         {
           "kind": "word",
           "id": "word-eight-in-the-evening",
-          "situation": "The Word Set \"Clock times\"",
+          "situation": "The Word Set \"Telling the time\"",
           "intent": "Say \"eight in the evening\" on its own.",
           "sentence": "statement",
           "notes": ["Thais count the hours in their own way, so learn each time as one phrase."]
@@ -9235,7 +9235,7 @@
         {
           "kind": "word",
           "id": "word-half-past-eight-in-the-evening",
-          "situation": "The Word Set \"Clock times\"",
+          "situation": "The Word Set \"Telling the time\"",
           "intent": "Say \"half past eight in the evening\" on its own.",
           "sentence": "statement",
           "notes": ["Thais count the hours in their own way, so learn each time as one phrase."]
@@ -9243,7 +9243,7 @@
         {
           "kind": "word",
           "id": "word-midnight",
-          "situation": "The Word Set \"Clock times\"",
+          "situation": "The Word Set \"Telling the time\"",
           "intent": "Say \"midnight\" on its own.",
           "sentence": "statement",
           "notes": ["Thais count the hours in their own way, so learn each time as one phrase."]
@@ -9574,14 +9574,14 @@
     },
     {
       "id": "useful-verbs",
-      "title": "The most useful verbs",
+      "title": "Useful verbs: have, want, can",
       "nativeReads": "sample",
       "isTestOnly": false,
       "items": [
         {
           "kind": "word",
           "id": "word-do-have",
-          "situation": "The Word Set \"The most useful verbs\"",
+          "situation": "The Word Set \"Useful verbs: have, want, can\"",
           "intent": "Say \"have\" on its own.",
           "sentence": "statement",
           "notes": [
@@ -9591,7 +9591,7 @@
         {
           "kind": "word",
           "id": "word-do-want",
-          "situation": "The Word Set \"The most useful verbs\"",
+          "situation": "The Word Set \"Useful verbs: have, want, can\"",
           "intent": "Say \"want to\" on its own.",
           "sentence": "statement",
           "notes": [
@@ -9601,7 +9601,7 @@
         {
           "kind": "word",
           "id": "word-do-take",
-          "situation": "The Word Set \"The most useful verbs\"",
+          "situation": "The Word Set \"Useful verbs: have, want, can\"",
           "intent": "Say \"take, want (a thing)\" on its own.",
           "sentence": "statement",
           "notes": [
@@ -9611,7 +9611,7 @@
         {
           "kind": "word",
           "id": "word-do-like",
-          "situation": "The Word Set \"The most useful verbs\"",
+          "situation": "The Word Set \"Useful verbs: have, want, can\"",
           "intent": "Say \"like\" on its own.",
           "sentence": "statement",
           "notes": [
@@ -9621,7 +9621,7 @@
         {
           "kind": "word",
           "id": "word-do-can",
-          "situation": "The Word Set \"The most useful verbs\"",
+          "situation": "The Word Set \"Useful verbs: have, want, can\"",
           "intent": "Say \"can\" on its own.",
           "sentence": "statement",
           "notes": [
@@ -9631,7 +9631,7 @@
         {
           "kind": "word",
           "id": "word-do-make",
-          "situation": "The Word Set \"The most useful verbs\"",
+          "situation": "The Word Set \"Useful verbs: have, want, can\"",
           "intent": "Say \"do, make\" on its own.",
           "sentence": "statement",
           "notes": [
@@ -9641,7 +9641,7 @@
         {
           "kind": "word",
           "id": "word-do-look",
-          "situation": "The Word Set \"The most useful verbs\"",
+          "situation": "The Word Set \"Useful verbs: have, want, can\"",
           "intent": "Say \"look, watch\" on its own.",
           "sentence": "statement",
           "notes": [
@@ -9651,7 +9651,7 @@
         {
           "kind": "word",
           "id": "word-do-speak",
-          "situation": "The Word Set \"The most useful verbs\"",
+          "situation": "The Word Set \"Useful verbs: have, want, can\"",
           "intent": "Say \"speak\" on its own.",
           "sentence": "statement",
           "notes": [
@@ -9661,7 +9661,7 @@
         {
           "kind": "word",
           "id": "word-do-live",
-          "situation": "The Word Set \"The most useful verbs\"",
+          "situation": "The Word Set \"Useful verbs: have, want, can\"",
           "intent": "Say \"be at, live\" on its own.",
           "sentence": "statement",
           "notes": [
@@ -9671,7 +9671,7 @@
         {
           "kind": "word",
           "id": "word-do-love",
-          "situation": "The Word Set \"The most useful verbs\"",
+          "situation": "The Word Set \"Useful verbs: have, want, can\"",
           "intent": "Say \"love\" on its own.",
           "sentence": "statement",
           "notes": [
@@ -9681,7 +9681,7 @@
         {
           "kind": "word",
           "id": "word-do-give",
-          "situation": "The Word Set \"The most useful verbs\"",
+          "situation": "The Word Set \"Useful verbs: have, want, can\"",
           "intent": "Say \"give\" on its own.",
           "sentence": "statement",
           "notes": [
@@ -9691,7 +9691,7 @@
         {
           "kind": "word",
           "id": "word-do-help",
-          "situation": "The Word Set \"The most useful verbs\"",
+          "situation": "The Word Set \"Useful verbs: have, want, can\"",
           "intent": "Say \"help\" on its own.",
           "sentence": "statement",
           "notes": [
@@ -9701,7 +9701,7 @@
         {
           "kind": "word",
           "id": "word-do-use",
-          "situation": "The Word Set \"The most useful verbs\"",
+          "situation": "The Word Set \"Useful verbs: have, want, can\"",
           "intent": "Say \"use\" on its own.",
           "sentence": "statement",
           "notes": [
@@ -9711,7 +9711,7 @@
         {
           "kind": "word",
           "id": "word-do-open",
-          "situation": "The Word Set \"The most useful verbs\"",
+          "situation": "The Word Set \"Useful verbs: have, want, can\"",
           "intent": "Say \"open, turn on\" on its own.",
           "sentence": "statement",
           "notes": [
@@ -9721,7 +9721,7 @@
         {
           "kind": "word",
           "id": "word-do-close",
-          "situation": "The Word Set \"The most useful verbs\"",
+          "situation": "The Word Set \"Useful verbs: have, want, can\"",
           "intent": "Say \"close, turn off\" on its own.",
           "sentence": "statement",
           "notes": [
@@ -9737,14 +9737,14 @@
     },
     {
       "id": "everyday-actions",
-      "title": "Everyday actions",
+      "title": "Go, eat, sleep, buy",
       "nativeReads": "sample",
       "isTestOnly": false,
       "items": [
         {
           "kind": "word",
           "id": "word-do-go",
-          "situation": "The Word Set \"Everyday actions\"",
+          "situation": "The Word Set \"Go, eat, sleep, buy\"",
           "intent": "Say \"go\" on its own.",
           "sentence": "statement",
           "notes": ["A Thai verb never changes. For drinks, people often say gin too."]
@@ -9752,7 +9752,7 @@
         {
           "kind": "word",
           "id": "word-do-come",
-          "situation": "The Word Set \"Everyday actions\"",
+          "situation": "The Word Set \"Go, eat, sleep, buy\"",
           "intent": "Say \"come\" on its own.",
           "sentence": "statement",
           "notes": ["A Thai verb never changes. For drinks, people often say gin too."]
@@ -9760,7 +9760,7 @@
         {
           "kind": "word",
           "id": "word-do-eat",
-          "situation": "The Word Set \"Everyday actions\"",
+          "situation": "The Word Set \"Go, eat, sleep, buy\"",
           "intent": "Say \"eat\" on its own.",
           "sentence": "statement",
           "notes": ["A Thai verb never changes. For drinks, people often say gin too."]
@@ -9768,7 +9768,7 @@
         {
           "kind": "word",
           "id": "word-do-drink",
-          "situation": "The Word Set \"Everyday actions\"",
+          "situation": "The Word Set \"Go, eat, sleep, buy\"",
           "intent": "Say \"drink\" on its own.",
           "sentence": "statement",
           "notes": ["A Thai verb never changes. For drinks, people often say gin too."]
@@ -9776,7 +9776,7 @@
         {
           "kind": "word",
           "id": "word-do-buy",
-          "situation": "The Word Set \"Everyday actions\"",
+          "situation": "The Word Set \"Go, eat, sleep, buy\"",
           "intent": "Say \"buy\" on its own.",
           "sentence": "statement",
           "notes": ["A Thai verb never changes. For drinks, people often say gin too."]
@@ -9784,7 +9784,7 @@
         {
           "kind": "word",
           "id": "word-do-sit",
-          "situation": "The Word Set \"Everyday actions\"",
+          "situation": "The Word Set \"Go, eat, sleep, buy\"",
           "intent": "Say \"sit\" on its own.",
           "sentence": "statement",
           "notes": ["A Thai verb never changes. For drinks, people often say gin too."]
@@ -9792,7 +9792,7 @@
         {
           "kind": "word",
           "id": "word-do-walk",
-          "situation": "The Word Set \"Everyday actions\"",
+          "situation": "The Word Set \"Go, eat, sleep, buy\"",
           "intent": "Say \"walk\" on its own.",
           "sentence": "statement",
           "notes": ["A Thai verb never changes. For drinks, people often say gin too."]
@@ -9800,7 +9800,7 @@
         {
           "kind": "word",
           "id": "word-do-sleep",
-          "situation": "The Word Set \"Everyday actions\"",
+          "situation": "The Word Set \"Go, eat, sleep, buy\"",
           "intent": "Say \"sleep\" on its own.",
           "sentence": "statement",
           "notes": ["A Thai verb never changes. For drinks, people often say gin too."]
@@ -9808,7 +9808,7 @@
         {
           "kind": "word",
           "id": "word-do-wake-up",
-          "situation": "The Word Set \"Everyday actions\"",
+          "situation": "The Word Set \"Go, eat, sleep, buy\"",
           "intent": "Say \"wake up\" on its own.",
           "sentence": "statement",
           "notes": ["A Thai verb never changes. For drinks, people often say gin too."]
@@ -9816,7 +9816,7 @@
         {
           "kind": "word",
           "id": "word-do-work",
-          "situation": "The Word Set \"Everyday actions\"",
+          "situation": "The Word Set \"Go, eat, sleep, buy\"",
           "intent": "Say \"work\" on its own.",
           "sentence": "statement",
           "notes": ["A Thai verb never changes. For drinks, people often say gin too."]
@@ -9824,7 +9824,7 @@
         {
           "kind": "word",
           "id": "word-do-wait",
-          "situation": "The Word Set \"Everyday actions\"",
+          "situation": "The Word Set \"Go, eat, sleep, buy\"",
           "intent": "Say \"wait\" on its own.",
           "sentence": "statement",
           "notes": ["A Thai verb never changes. For drinks, people often say gin too."]
@@ -9927,14 +9927,14 @@
     },
     {
       "id": "counting-words",
-      "title": "Counting words",
+      "title": "Words you need after a number",
       "nativeReads": "sample",
       "isTestOnly": false,
       "items": [
         {
           "kind": "word",
           "id": "word-count-people",
-          "situation": "The Word Set \"Counting words\"",
+          "situation": "The Word Set \"Words you need after a number\"",
           "intent": "Say \"person (for counting)\" on its own.",
           "sentence": "statement",
           "notes": [
@@ -9944,7 +9944,7 @@
         {
           "kind": "word",
           "id": "word-count-things",
-          "situation": "The Word Set \"Counting words\"",
+          "situation": "The Word Set \"Words you need after a number\"",
           "intent": "Say \"thing (for counting)\" on its own.",
           "sentence": "statement",
           "notes": [
@@ -9954,7 +9954,7 @@
         {
           "kind": "word",
           "id": "word-count-glasses",
-          "situation": "The Word Set \"Counting words\"",
+          "situation": "The Word Set \"Words you need after a number\"",
           "intent": "Say \"glass (of a drink)\" on its own.",
           "sentence": "statement",
           "notes": [
@@ -9964,7 +9964,7 @@
         {
           "kind": "word",
           "id": "word-count-bottles",
-          "situation": "The Word Set \"Counting words\"",
+          "situation": "The Word Set \"Words you need after a number\"",
           "intent": "Say \"bottle\" on its own.",
           "sentence": "statement",
           "notes": [
@@ -9974,7 +9974,7 @@
         {
           "kind": "word",
           "id": "word-count-plates",
-          "situation": "The Word Set \"Counting words\"",
+          "situation": "The Word Set \"Words you need after a number\"",
           "intent": "Say \"plate (of food)\" on its own.",
           "sentence": "statement",
           "notes": [
@@ -9984,7 +9984,7 @@
         {
           "kind": "word",
           "id": "word-count-tickets",
-          "situation": "The Word Set \"Counting words\"",
+          "situation": "The Word Set \"Words you need after a number\"",
           "intent": "Say \"ticket or bag (for counting)\" on its own.",
           "sentence": "statement",
           "notes": [
@@ -9994,7 +9994,7 @@
         {
           "kind": "word",
           "id": "word-count-pieces",
-          "situation": "The Word Set \"Counting words\"",
+          "situation": "The Word Set \"Words you need after a number\"",
           "intent": "Say \"piece (of something cut)\" on its own.",
           "sentence": "statement",
           "notes": [
@@ -10004,7 +10004,7 @@
         {
           "kind": "word",
           "id": "word-count-times",
-          "situation": "The Word Set \"Counting words\"",
+          "situation": "The Word Set \"Words you need after a number\"",
           "intent": "Say \"time (once, twice)\" on its own.",
           "sentence": "statement",
           "notes": [
@@ -10014,7 +10014,7 @@
         {
           "kind": "word",
           "id": "word-count-kilos",
-          "situation": "The Word Set \"Counting words\"",
+          "situation": "The Word Set \"Words you need after a number\"",
           "intent": "Say \"kilo\" on its own.",
           "sentence": "statement",
           "notes": [
@@ -12197,6 +12197,365 @@
       "wordSet": {
         "note": "Say bpen, to be, in front of the job: bpen kruu, I'm a teacher. To call people, say pîi.",
         "endsOn": "im-a-teacher"
+      }
+    },
+    {
+      "id": "minutes-hours-years",
+      "title": "Minutes, hours, years",
+      "nativeReads": "sample",
+      "isTestOnly": false,
+      "items": [
+        {
+          "kind": "word",
+          "id": "word-minute",
+          "situation": "The Word Set \"Minutes, hours, years\"",
+          "intent": "Say \"minute\" on its own.",
+          "sentence": "statement"
+        },
+        {
+          "kind": "word",
+          "id": "word-hour",
+          "situation": "The Word Set \"Minutes, hours, years\"",
+          "intent": "Say \"hour (how long)\" on its own.",
+          "sentence": "statement"
+        },
+        {
+          "kind": "word",
+          "id": "word-day",
+          "situation": "The Word Set \"Minutes, hours, years\"",
+          "intent": "Say \"day\" on its own.",
+          "sentence": "statement"
+        },
+        {
+          "kind": "word",
+          "id": "word-week",
+          "situation": "The Word Set \"Minutes, hours, years\"",
+          "intent": "Say \"week\" on its own.",
+          "sentence": "statement"
+        },
+        {
+          "kind": "word",
+          "id": "word-month",
+          "situation": "The Word Set \"Minutes, hours, years\"",
+          "intent": "Say \"month\" on its own.",
+          "sentence": "statement"
+        },
+        {
+          "kind": "word",
+          "id": "word-year",
+          "situation": "The Word Set \"Minutes, hours, years\"",
+          "intent": "Say \"year\" on its own.",
+          "sentence": "statement"
+        },
+        {
+          "kind": "word",
+          "id": "word-morning",
+          "situation": "The Word Set \"Minutes, hours, years\"",
+          "intent": "Say \"morning\" on its own.",
+          "sentence": "statement"
+        },
+        {
+          "kind": "word",
+          "id": "word-evening",
+          "situation": "The Word Set \"Minutes, hours, years\"",
+          "intent": "Say \"early evening\" on its own.",
+          "sentence": "statement"
+        },
+        {
+          "kind": "word",
+          "id": "word-night",
+          "situation": "The Word Set \"Minutes, hours, years\"",
+          "intent": "Say \"night (when it is dark)\" on its own.",
+          "sentence": "statement"
+        },
+        {
+          "kind": "word",
+          "id": "word-every-day",
+          "situation": "The Word Set \"Minutes, hours, years\"",
+          "intent": "Say \"every day\" on its own.",
+          "sentence": "statement"
+        }
+      ],
+      "buildUps": [],
+      "wordSet": {
+        "endsOn": "here-a-week"
+      }
+    },
+    {
+      "id": "more-everyday-verbs",
+      "title": "Meet, call, send, find",
+      "nativeReads": "sample",
+      "isTestOnly": false,
+      "items": [
+        {
+          "kind": "word",
+          "id": "word-do-meet",
+          "situation": "The Word Set \"Meet, call, send, find\"",
+          "intent": "Say \"meet\" on its own.",
+          "sentence": "statement"
+        },
+        {
+          "kind": "word",
+          "id": "word-do-call",
+          "situation": "The Word Set \"Meet, call, send, find\"",
+          "intent": "Say \"call (on the phone)\" on its own.",
+          "sentence": "statement"
+        },
+        {
+          "kind": "word",
+          "id": "word-do-send",
+          "situation": "The Word Set \"Meet, call, send, find\"",
+          "intent": "Say \"send\" on its own.",
+          "sentence": "statement"
+        },
+        {
+          "kind": "word",
+          "id": "word-do-find",
+          "situation": "The Word Set \"Meet, call, send, find\"",
+          "intent": "Say \"look for\" on its own.",
+          "sentence": "statement"
+        },
+        {
+          "kind": "word",
+          "id": "word-do-try",
+          "situation": "The Word Set \"Meet, call, send, find\"",
+          "intent": "Say \"try (to see how it is)\" on its own.",
+          "sentence": "statement"
+        },
+        {
+          "kind": "word",
+          "id": "word-do-teach",
+          "situation": "The Word Set \"Meet, call, send, find\"",
+          "intent": "Say \"teach\" on its own.",
+          "sentence": "statement"
+        },
+        {
+          "kind": "word",
+          "id": "word-do-start",
+          "situation": "The Word Set \"Meet, call, send, find\"",
+          "intent": "Say \"start\" on its own.",
+          "sentence": "statement"
+        },
+        {
+          "kind": "word",
+          "id": "word-do-stop",
+          "situation": "The Word Set \"Meet, call, send, find\"",
+          "intent": "Say \"stop (doing something)\" on its own.",
+          "sentence": "statement"
+        },
+        {
+          "kind": "word",
+          "id": "word-do-play",
+          "situation": "The Word Set \"Meet, call, send, find\"",
+          "intent": "Say \"play\" on its own.",
+          "sentence": "statement"
+        },
+        {
+          "kind": "word",
+          "id": "word-do-wash",
+          "situation": "The Word Set \"Meet, call, send, find\"",
+          "intent": "Say \"wash (hands, dishes)\" on its own.",
+          "sentence": "statement"
+        }
+      ],
+      "buildUps": [],
+      "wordSet": {
+        "endsOn": "where-shall-we-meet"
+      }
+    },
+    {
+      "id": "opposites",
+      "title": "Opposites",
+      "nativeReads": "sample",
+      "isTestOnly": false,
+      "items": [
+        {
+          "kind": "word",
+          "id": "word-is-near",
+          "situation": "The Word Set \"Opposites\"",
+          "intent": "Say \"near\" on its own.",
+          "sentence": "statement",
+          "notes": [
+            "Only your voice tells near from far: glâi, near, falls, and glai, far, stays level."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "word-is-far",
+          "situation": "The Word Set \"Opposites\"",
+          "intent": "Say \"far\" on its own.",
+          "sentence": "statement",
+          "notes": [
+            "Only your voice tells near from far: glâi, near, falls, and glai, far, stays level."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "word-is-cheap",
+          "situation": "The Word Set \"Opposites\"",
+          "intent": "Say \"cheap\" on its own.",
+          "sentence": "statement",
+          "notes": [
+            "Only your voice tells near from far: glâi, near, falls, and glai, far, stays level."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "word-is-expensive",
+          "situation": "The Word Set \"Opposites\"",
+          "intent": "Say \"expensive\" on its own.",
+          "sentence": "statement",
+          "notes": [
+            "Only your voice tells near from far: glâi, near, falls, and glai, far, stays level."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "word-is-quiet",
+          "situation": "The Word Set \"Opposites\"",
+          "intent": "Say \"quiet\" on its own.",
+          "sentence": "statement",
+          "notes": [
+            "Only your voice tells near from far: glâi, near, falls, and glai, far, stays level."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "word-is-noisy",
+          "situation": "The Word Set \"Opposites\"",
+          "intent": "Say \"noisy\" on its own.",
+          "sentence": "statement",
+          "notes": [
+            "Only your voice tells near from far: glâi, near, falls, and glai, far, stays level."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "word-is-the-same",
+          "situation": "The Word Set \"Opposites\"",
+          "intent": "Say \"the same (as each other)\" on its own.",
+          "sentence": "statement",
+          "notes": [
+            "Only your voice tells near from far: glâi, near, falls, and glai, far, stays level."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "word-is-different",
+          "situation": "The Word Set \"Opposites\"",
+          "intent": "Say \"different (from each other)\" on its own.",
+          "sentence": "statement",
+          "notes": [
+            "Only your voice tells near from far: glâi, near, falls, and glai, far, stays level."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "word-is-strong",
+          "situation": "The Word Set \"Opposites\"",
+          "intent": "Say \"strong (a person)\" on its own.",
+          "sentence": "statement",
+          "notes": [
+            "Only your voice tells near from far: glâi, near, falls, and glai, far, stays level."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "word-is-weak",
+          "situation": "The Word Set \"Opposites\"",
+          "intent": "Say \"weak (a person)\" on its own.",
+          "sentence": "statement",
+          "notes": [
+            "Only your voice tells near from far: glâi, near, falls, and glai, far, stays level."
+          ]
+        }
+      ],
+      "buildUps": [],
+      "wordSet": {
+        "note": "Only your voice tells near from far: glâi, near, falls, and glai, far, stays level.",
+        "endsOn": "bit-expensive"
+      }
+    },
+    {
+      "id": "fried-grilled-boiled",
+      "title": "Cooking and ingredients",
+      "nativeReads": "sample",
+      "isTestOnly": false,
+      "items": [
+        {
+          "kind": "word",
+          "id": "word-deep-fried",
+          "situation": "The Word Set \"Cooking and ingredients\"",
+          "intent": "Say \"deep-fried\" on its own.",
+          "sentence": "statement"
+        },
+        {
+          "kind": "word",
+          "id": "word-stir-fried",
+          "situation": "The Word Set \"Cooking and ingredients\"",
+          "intent": "Say \"stir-fried\" on its own.",
+          "sentence": "statement"
+        },
+        {
+          "kind": "word",
+          "id": "word-grilled",
+          "situation": "The Word Set \"Cooking and ingredients\"",
+          "intent": "Say \"grilled\" on its own.",
+          "sentence": "statement"
+        },
+        {
+          "kind": "word",
+          "id": "word-boiled",
+          "situation": "The Word Set \"Cooking and ingredients\"",
+          "intent": "Say \"boiled\" on its own.",
+          "sentence": "statement"
+        },
+        {
+          "kind": "word",
+          "id": "word-soup",
+          "situation": "The Word Set \"Cooking and ingredients\"",
+          "intent": "Say \"soup (Western style)\" on its own.",
+          "sentence": "statement"
+        },
+        {
+          "kind": "word",
+          "id": "word-garlic",
+          "situation": "The Word Set \"Cooking and ingredients\"",
+          "intent": "Say \"garlic\" on its own.",
+          "sentence": "statement"
+        },
+        {
+          "kind": "word",
+          "id": "word-chili",
+          "situation": "The Word Set \"Cooking and ingredients\"",
+          "intent": "Say \"chili\" on its own.",
+          "sentence": "statement"
+        },
+        {
+          "kind": "word",
+          "id": "word-lime",
+          "situation": "The Word Set \"Cooking and ingredients\"",
+          "intent": "Say \"lime\" on its own.",
+          "sentence": "statement"
+        },
+        {
+          "kind": "word",
+          "id": "word-tofu",
+          "situation": "The Word Set \"Cooking and ingredients\"",
+          "intent": "Say \"tofu\" on its own.",
+          "sentence": "statement"
+        },
+        {
+          "kind": "word",
+          "id": "word-mushroom",
+          "situation": "The Word Set \"Cooking and ingredients\"",
+          "intent": "Say \"mushroom\" on its own.",
+          "sentence": "statement"
+        }
+      ],
+      "buildUps": [],
+      "wordSet": {
+        "endsOn": "order-holy-basil"
       }
     },
     {

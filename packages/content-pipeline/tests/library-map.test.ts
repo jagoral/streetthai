@@ -295,13 +295,16 @@ test("each Word Set stands in the Topic it was given", () => {
       "reactions: animals",
       "about-me: family",
       "about-me: i-you-we",
+      "about-me: minutes-hours-years",
       "street-food: foods",
       "street-food: coffee",
       "street-food: drinks",
       "street-food: tastes",
       "street-food: thai-dishes",
       "street-food: on-the-table",
+      "street-food: fried-grilled-boiled",
       "shopping: toiletries",
+      "shopping: opposites",
       "getting-around: where-things-are",
       "opinions: joining-words",
       "opinions: useful-verbs",
@@ -320,6 +323,7 @@ test("each Word Set stands in the Topic it was given", () => {
       "errands: head-and-face",
       "plans: times",
       "plans: days",
+      "plans: more-everyday-verbs",
       "visiting: people",
       "special-days: months",
       "health: arms-legs-back",
@@ -327,7 +331,7 @@ test("each Word Set stands in the Topic it was given", () => {
   `);
 });
 
-test("the set Building numbers goes up, from eleven to twelve thousand", () => {
+test("the set Bigger numbers goes up, from eleven to twelve thousand", () => {
   const { words = [] } = wordSets.find(({ id }) => id === "building-numbers") ?? {};
   expect(words.map(({ meaning }) => meaning)).toEqual([
     "eleven",
