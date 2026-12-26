@@ -10,11 +10,12 @@ export interface MovingPictureProps extends PictureStepOptions {
  * takes the room that the word leaves, and shows nothing where that is too little.
  */
 export function MovingPicture({ drawing: Drawing, ...options }: MovingPictureProps) {
-  const state = usePictureStep(options);
+  const { state, picture } = usePictureStep(options);
   return (
     <span aria-hidden="true" className="moving-picture-room">
       {state !== undefined && (
         <span
+          ref={picture}
           data-slot="moving-picture"
           data-step={state.step}
           data-stands={state.stands || undefined}
