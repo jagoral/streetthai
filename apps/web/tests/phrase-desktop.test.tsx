@@ -167,7 +167,7 @@ test("both replies are loaded before a click", async () => {
   const { audio } = mount("how-much");
   await expect.element(heading(howMuch.meaning)).toBeVisible();
   const replies = howMuch.replyVariants.slice(0, 2).map(({ lines }) => lines.male.clip?.url);
-  expect(audio.loaded).toEqual(expect.arrayContaining(replies));
+  await expect.poll(() => audio.loaded).toEqual(expect.arrayContaining(replies));
 });
 
 test("a screen reader hears who says the large line, after its Thai and not over it", async () => {

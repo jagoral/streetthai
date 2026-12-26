@@ -95,11 +95,17 @@ test("a tap makes a line large and plays it, the rows stay in place, and your li
   expect(places()).toEqual(before);
 });
 
-test("the replies are loaded before a tap, because an iPhone needs up to two seconds after it", async () => {
-  const { audio } = await mount();
-  expect(audio.loaded).toEqual(
-    expect.arrayContaining([firstReply.lines.male.clip?.url, secondReply.lines.male.clip?.url]),
-  );
+test("the replies are loaded before a tap, and only once your own line is there", async () => {
+  const audio = new FakeAudioPlayer();
+  const { promise, resolve } = Promise.withResolvers<void>();
+  audio.line = promise;
+  await mount(card, { audio });
+  const own = card.lines.male.clip?.url;
+  expect(new Set(audio.loaded)).toEqual(new Set([own]));
+
+  resolve();
+  const replies = [firstReply, secondReply].map(({ lines }) => lines.male.clip?.url);
+  await expect.poll(() => new Set(audio.loaded)).toEqual(new Set([own, ...replies]));
   expect(audio.started).toEqual([]);
 });
 
@@ -313,6 +319,7 @@ test("with a page at 150% a reply opens with its title and the start of its stro
 });
 
 interface MountOptions {
+  audio?: FakeAudioPlayer;
   motion?: FakeRideMotion;
   opensWithReply?: boolean;
   also?: ReactNode;
@@ -325,6 +332,7 @@ interface MountOptions {
 async function mount(
   phrase: PhraseCard = card,
   {
+    audio = new FakeAudioPlayer(),
     motion = new FakeRideMotion(),
     opensWithReply = false,
     also,
@@ -332,7 +340,6 @@ async function mount(
     leaves = false,
   }: MountOptions = {},
 ) {
-  const audio = new FakeAudioPlayer();
   const shared = { audio, motion, slower: createSlowerStore(), memory: createStageMemory() };
   function Page() {
     const [open, setOpen] = useState(phrase);

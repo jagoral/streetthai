@@ -114,7 +114,7 @@ export function PhraseStage({
     autoPlay: url !== undefined && url === startUrl,
     playbackRate: isSlower ? slowerRate : 1,
   });
-  useRepliesAhead(audio, card, chosen.replyVoice);
+  useRepliesAhead(audio, card, chosen);
   const ride = useBallRide({ playback, line: large.line, motion });
   useHeard(playback, reply === undefined ? onMeet : undefined);
   const stage = useRef<HTMLDivElement>(null);

@@ -4,6 +4,7 @@ import { page } from "vitest/browser";
 import { createDbConnection } from "../src/db/use-street-thai-db.ts";
 import { paddleBuyerPortalUrl } from "../src/legal/refund.ts";
 import { daysAfter, learner, signInCode } from "./billing-harness.ts";
+import { clickLikeSafari } from "./like-safari.ts";
 import {
   choice,
   mountRoutesFor,
@@ -38,12 +39,7 @@ describe("the list", () => {
     const signIn = row("Sign in An account keeps your Thailand Pass");
     await expect.element(signIn).toBeVisible();
     row("Polite word Not set").element().focus();
-    document.addEventListener("mousedown", staysUnfocused, { capture: true });
-    try {
-      await signIn.click();
-    } finally {
-      document.removeEventListener("mousedown", staysUnfocused, { capture: true });
-    }
+    await clickLikeSafari(signIn);
     await page.getByRole("button", { name: "Close sign in" }).click();
     await expect.element(signIn).toHaveFocus();
   });
@@ -129,7 +125,3 @@ describe("the polite word", () => {
       .toBe("kráp");
   });
 });
-
-function staysUnfocused(event: MouseEvent): void {
-  event.preventDefault();
-}

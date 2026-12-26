@@ -75,7 +75,7 @@ export function useLargeLine({
     autoPlay: url !== undefined && chosen.url === url,
     playbackRate: isSlower ? slowerRate : 1,
   });
-  useRepliesAhead(audio, card, voices.replyVoice);
+  useRepliesAhead(audio, card, voices);
   const ride = useBallRide({ playback, line, motion, carry: audio });
 
   return {

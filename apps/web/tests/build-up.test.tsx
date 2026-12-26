@@ -33,9 +33,7 @@ useRidePage([390, 844]);
 
 test("Next prepares the clip in the tap, and the step plays once its new word stands", async () => {
   const { audio, motion } = await open("can");
-  expect(audio.loaded, "every step and both replies are loaded before the first tap").toHaveLength(
-    7,
-  );
+  expect(audio.loaded, "every step, then the whole line again and both replies").toHaveLength(8);
   await press("Play");
   expect(names()).toEqual(["Stop", "Next, without playing"]);
   await act(() => audio.finish());
