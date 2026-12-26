@@ -16,7 +16,7 @@ describe("the talk at the drinks stall", () => {
       "Wait a moment, please.",
       "Fifty baht.",
       "You can scan right here.",
-      "You're welcome.",
+      "Come again!",
     ]);
     for (const { lines } of Object.values(talk?.lines ?? {})) {
       expect([lines.male, lines.female].every(({ clip }) => clip !== undefined)).toBe(true);
@@ -64,7 +64,7 @@ const replies = {
   takeaway: ["Wait a moment, please.", "Do you want a spoon and fork?"],
   "pay-by-scan": ["You can scan right here.", "I only take cash."],
   "how-much": ["Twenty baht.", "Which one?"],
-  "thank-you": ["You're welcome.", "It's nothing."],
+  "thank-you": ["Come again!", "It's nothing."],
   "one-mat": ["Fifty baht.", "Would you like an umbrella too?"],
 } as const;
 

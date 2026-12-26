@@ -178,7 +178,7 @@ const stallLines = {
   "own-ask-to-scan": "askToScan",
   "scan-here": "scanHere",
   "own-thanks": "thanks",
-  welcome: "welcome",
+  "come-again": "comeAgain",
 } as const satisfies Record<string, StallLineId>;
 
 type StallKey = keyof typeof stallLines;
@@ -191,7 +191,7 @@ const stallKeys = [
   "own-ask-to-scan",
   "scan-here",
   "own-thanks",
-  "welcome",
+  "come-again",
 ] as const satisfies readonly StallKey[];
 
 /** What the other one says: the neighbour, or the seller. */
@@ -204,7 +204,7 @@ const neighbourKeys = [
   "wait",
   "price",
   "scan-here",
-  "welcome",
+  "come-again",
 ] as const satisfies readonly StepKey[];
 
 /** A line was asked for that belongs to the other talk. */

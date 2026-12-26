@@ -34,7 +34,7 @@ export function stallTalkFrom(source: readonly PhraseCard[]): StallTalk | undefi
   const wait = reply(stallReplies.wait);
   const price = reply(stallReplies.price);
   const scanHere = reply(stallReplies.scanHere);
-  const welcome = reply(stallReplies.welcome);
+  const comeAgain = reply(stallReplies.comeAgain);
   if (
     toGo === undefined ||
     askPrice === undefined ||
@@ -43,10 +43,10 @@ export function stallTalkFrom(source: readonly PhraseCard[]): StallTalk | undefi
     wait === undefined ||
     price === undefined ||
     scanHere === undefined ||
-    welcome === undefined
+    comeAgain === undefined
   )
     return undefined;
-  return { lines: { toGo, askPrice, askToScan, thanks, wait, price, scanHere, welcome } };
+  return { lines: { toGo, askPrice, askToScan, thanks, wait, price, scanHere, comeAgain } };
 }
 
 interface SellerLine {

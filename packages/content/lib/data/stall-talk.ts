@@ -17,5 +17,5 @@ export const stallReplies = {
   wait: { to: "takeaway", meaning: "Wait a moment, please." },
   price: { to: "one-mat", meaning: "Fifty baht." },
   scanHere: { to: "pay-by-scan", meaning: "You can scan right here." },
-  welcome: { to: "thank-you", meaning: "You're welcome." },
+  comeAgain: { to: "thank-you", meaning: "Come again!" },
 } as const;
