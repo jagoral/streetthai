@@ -403,7 +403,9 @@ function TasteWords({ id, taste: { words, hotBeside } }: TasteWordsProps) {
       {hotBeside !== undefined && (
         <span className="block">
           {" "}
-          <SideDish className="mr-1 size-[1.05em] -translate-y-[0.08em]" />
+          {hotBeside !== "pepper" && (
+            <SideDish className="mr-1 size-[1.05em] -translate-y-[0.08em]" />
+          )}
           {hotOnTheSide[hotBeside]}
         </span>
       )}
@@ -419,7 +421,7 @@ function HeatWords({ id, taste: { heat, words, hotBeside } }: TasteWordsProps) {
   const Mark = isMild ? SideDish : Chili;
   return (
     <span id={id} className="block pt-0.5 text-ui-md font-medium grand:text-ui-lead">
-      {hot.endsWith("peppery") || <Mark className="mr-1 size-[1.05em] -translate-y-[0.08em]" />}
+      {hotBeside !== "pepper" && <Mark className="mr-1 size-[1.05em] -translate-y-[0.08em]" />}
       <span className="inline-block first-letter:uppercase">{hot}</span>
     </span>
   );
@@ -428,6 +430,8 @@ function HeatWords({ id, taste: { heat, words, hotBeside } }: TasteWordsProps) {
 const hotOnTheSide = {
   sauce: "Spicy side sauce",
   chilies: "Hot chilies beside it",
+  "chili-powder": "Chili powder beside it",
+  pepper: "Often peppery",
 } as const;
 
 /** A dish that opens. Under the pointer its plate turns a little. One without a true picture is a card of words. */

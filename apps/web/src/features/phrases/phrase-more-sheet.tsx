@@ -1,5 +1,5 @@
 import type { PhraseCard, VendorLine, Voice } from "@streetthai/content";
-import { useCallback, useRef, useState, type ReactNode } from "react";
+import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 import type { AudioPlayer } from "../../audio/audio-player.ts";
 import type { ClipPlayback } from "../../audio/use-clip-playback.ts";
 import { iconButtonClassName } from "../../components/action-class.ts";
@@ -16,6 +16,7 @@ import { Sheet } from "../../components/ui/sheet.tsx";
 import { SwitchTrack } from "../../components/switch-track.tsx";
 import { useDeviceSwitch } from "../../lib/use-device-switch.ts";
 import { asTitle } from "../../lib/as-title.ts";
+import { takeEarlyTap } from "../../lib/early-tap.ts";
 import { openerIn } from "../../lib/focus-return.ts";
 import { cn } from "../../lib/utils.ts";
 import type { StageMemory } from "../../stage/stage-memory.ts";
@@ -55,7 +56,8 @@ export interface VoiceSetting {
  * hear, Show to a local, which opens the Thai full screen, the
  * voice of the learner's line, on a card with replies also the voice of the other person, and the Tip. A tap on
  * a voice switches it in place. A clip that plays goes on while the sheet is open. Closing either sheet
- * gives the focus back to the button, and Show to a local keeps it while it is open.
+ * gives the focus back to the button, and Show to a local keeps it while it is open. A tap on the button
+ * before the app ran opens the sheet as soon as it runs.
  */
 export function PhraseMoreSheet({
   card,
@@ -81,6 +83,9 @@ export function PhraseMoreSheet({
     },
     [soundsRef],
   );
+  useEffect(() => {
+    if (takeEarlyTap(button.current)) setOpen("more");
+  }, []);
 
   return (
     <>

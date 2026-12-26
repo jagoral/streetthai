@@ -1,10 +1,11 @@
-import type { PriceItem, Voice } from "@streetthai/content";
+import type { Voice } from "@streetthai/content";
 import { useNavigate } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import type { AudioPlayer } from "../../audio/audio-player.ts";
 import type { Random } from "../../lib/shuffled.ts";
 import type { RideMotion } from "../../ride/ride-motion.ts";
 import type { StageMemory } from "../../stage/stage-memory.ts";
+import { isFirstSentence, pricesForRun, type DrillPrice } from "./bare-numbers.ts";
 import type { PricesExit } from "./prices-search.ts";
 import { pricesTitle } from "./prices-words.ts";
 import { PriceQuestionStage } from "./price-question-stage.tsx";
@@ -12,7 +13,7 @@ import { PriceResultsStage } from "./price-results-stage.tsx";
 import { keepRun, keptRun, retryRun, startRun, vendorLine, type PriceRun } from "./price-run.ts";
 
 export interface PriceDrillStageProps {
-  prices: readonly PriceItem[];
+  prices: readonly DrillPrice[];
   audio: AudioPlayer;
   exit: PricesExit;
   /** Keeps an unfinished run while the learner is on another screen. */
@@ -36,7 +37,7 @@ export function PriceDrillStage({
 }: PriceDrillStageProps) {
   const navigate = useNavigate();
   const [run, setRun] = useState<PriceRun>(
-    () => keptRun(memory) ?? startRun(prices, firstVoice, random),
+    () => keptRun(memory) ?? startRun(pricesForRun(memory, prices), firstVoice, random),
   );
   const [playsNext, setPlaysNext] = useState(false);
   const question = run.questions[run.index];
@@ -62,7 +63,7 @@ export function PriceDrillStage({
         }}
         onAgain={() => {
           setPlaysNext(false);
-          setRun(startRun(prices, run.voice, random));
+          setRun(startRun(pricesForRun(memory, prices), run.voice, random));
         }}
         exit={exit}
         onClose={close}
@@ -90,6 +91,7 @@ export function PriceDrillStage({
       exit={exit}
       onClose={close}
       playAtOnce={playsNext}
+      isFirstSentence={isFirstSentence(run.questions, run.index)}
       motion={motion}
     />
   );
