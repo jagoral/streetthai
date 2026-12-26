@@ -63,6 +63,36 @@ test("Next phrase is done with the phrase it leaves, and the one it opens is sti
   await expect.element(page.getByRole("link", { name: "Start: No chili, please" })).toBeVisible();
 });
 
+test.each([
+  { screen: "a phone", width: 390, height: 844 },
+  { screen: "a desktop", width: 1280, height: 800 },
+])(
+  "on $screen Next phrase at the end of a Scene leaves the first phrase of the next Scene new",
+  async ({ width, height }) => {
+    await page.viewport(width, height);
+    const opened = courseUpTo(frozenCatalog, "delicious");
+    const local = new Map([[placesKey, JSON.stringify({ opened, recent: opened })]]);
+    const { address, router } = await mountApp("/phrases/check-bill", { local });
+    await expect
+      .element(page.getByRole("heading", { name: /^Could I get the bill, please/ }))
+      .toBeVisible();
+    if (width < 1000) await page.getByRole("link", { name: "Next phrase" }).click();
+    else {
+      page
+        .getByRole("main")
+        .getByRole("link", { name: /^Could I get the bill, please/ })
+        .element()
+        .focus();
+      await userEvent.keyboard("{Enter}");
+    }
+    await expect.poll(address).toBe("/phrases/how-much");
+    await router.navigate({ to: "/" });
+    const home = page.getByRole("main");
+    await expect.element(home.getByText("Iced tea and a snack")).toBeVisible();
+    await expect.element(home.getByText(/How much is this/).first()).toBeVisible();
+  },
+);
+
 test("a clip that never sounded does not count as heard", async () => {
   const { audio, router } = await mountApp("/phrases/not-spicy");
   await page.getByRole("button", { name: "Play your line" }).click();
