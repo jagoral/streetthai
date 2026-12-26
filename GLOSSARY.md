@@ -90,6 +90,10 @@ _Avoid_: gloss, word gloss, breakdown
 The first meeting with a neighbour, Bee, made of lines the free **Topics** "First words" and "Getting to know people" already have: the **Learner** says hello, their name, their country and their work.
 _Avoid_: onboarding, tutorial, role-play, dialogue
 
+**Talk at the Drinks Stall**:
+A short talk with a seller, made of four **Phrase Cards** the **Learner** has already opened and four **Reply Variants**: the Learner takes the drink to go, asks the price, pays by scanning and says thank you, with the words hidden at first.
+_Avoid_: role-play, dialogue, scenario, stall lesson
+
 **Fuller Version**:
 The longer or more polite **Phrase Card** for the same need as a simple one, which the simple one leads to with the row "You can also say".
 _Avoid_: longer version, polite version, alternative
