@@ -2,7 +2,8 @@ import type { OrderChange } from "@streetthai/content";
 import { orderChangesOf } from "@streetthai/content/order-lines";
 import { expect, test } from "vitest";
 import { page, userEvent } from "vitest/browser";
-import { notEverything } from "../src/features/food/dish-words.ts";
+import { notEverything, whatTheLinesAre } from "../src/features/food/dish-words.ts";
+import { vowelHelp } from "../src/features/sounds/vowel-help.ts";
 import { mountApp, useAppPage } from "./app-harness.tsx";
 import { changesOf, packDish, todaysCatalog } from "./dish-content.ts";
 import wideLines from "../../../src/content/fixtures/order-lines.json";
@@ -197,6 +198,25 @@ test("on a laptop a click on another line shows it silently, and ends the one th
     .element(page.getByRole("button", { name: "Play: Som tam" }))
     .toHaveAttribute("aria-pressed", "false");
   expect(audio.started).toHaveLength(1);
+});
+
+test("on a laptop the open line says how to say its one new vowel", async () => {
+  await page.viewport(1280, 800);
+  await mountApp("/food/pad-kra-pao", { content: today });
+  await expect.element(page.getByText(vowelHelp["ʉ"])).toBeVisible();
+  await changeButton("Fried egg").click();
+  await expect.element(page.getByText(vowelHelp["ə"])).toBeVisible();
+  await expect.element(page.getByText(vowelHelp["ʉ"])).not.toBeInTheDocument();
+  await changeButton("Less spicy").click();
+  await expect.element(page.getByText(vowelHelp["ɔ"])).toBeVisible();
+});
+
+test("on a laptop a line with two new vowels stays without help", async () => {
+  await page.viewport(1280, 800);
+  await mountApp("/food/massaman-curry", { content: today });
+  await expect.element(page.getByText(whatTheLinesAre)).toBeVisible();
+  for (const help of [vowelHelp["ʉ"], vowelHelp["ɛ"]])
+    await expect.element(page.getByText(help)).not.toBeInTheDocument();
 });
 
 test("on a laptop each dish keeps its own extras while the page is open", async () => {

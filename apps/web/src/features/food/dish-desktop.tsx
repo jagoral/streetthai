@@ -27,6 +27,8 @@ import { ThaiWindow } from "../../stage/thai-window.tsx";
 import { StageClipError } from "../phrases/phrase-stage.tsx";
 import { livingPlateFiles } from "./pictures/files.ts";
 import { SoundsLink, soundsTitle } from "../sounds/sounds-link.tsx";
+import { vowelHelp } from "../sounds/vowel-help.ts";
+import { onlyNewVowelIn } from "../sounds/vowels-in.ts";
 import { AddToOrder } from "./add-to-order.tsx";
 import { dishGroups, inMenuOrder, kindTitles } from "./dish-groups.ts";
 import { dishListName } from "./dish-list-name.ts";
@@ -343,6 +345,7 @@ function Order({
         ? "Listen, say it, listen again"
         : "The whole order";
   const advice = adviceFor(dish.slug);
+  const vowel = onlyNewVowelIn(sentence.syllables);
   const nameDiffers = whyTheNameDiffers[dish.slug];
   return (
     <div
@@ -441,14 +444,26 @@ function Order({
             ),
           )}
         </ol>
-        {change === undefined && nameDiffers !== undefined && (
+        {chosen.length === 0 && nameDiffers !== undefined && (
           <p className="text-ui-sm tall:pt-1 grand:text-ui-md">{nameDiffers}</p>
         )}
-        <p className="pt-0.5 text-ui-sm tall:pt-1 text-muted-foreground grand:text-ui-md">
-          {whatTheLinesAre}{" "}
+        <p
+          data-slot="about-sounds"
+          className="pt-0.5 text-ui-sm text-pretty text-muted-foreground tall:pt-1 tall:text-ui-md"
+        >
+          {vowel === undefined ? (
+            whatTheLinesAre
+          ) : (
+            <>
+              <span className="pr-0.5 font-sound leading-none font-semibold text-foreground">
+                {vowel}
+              </span>{" "}
+              {vowelHelp[vowel]}
+            </>
+          )}{" "}
           <SoundsLink
             name="dish-sounds"
-            className="underline underline-offset-4 hover:text-foreground"
+            className="whitespace-nowrap underline underline-offset-4 hover:text-foreground"
           >
             {soundsTitle}
           </SoundsLink>
