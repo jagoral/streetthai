@@ -36,6 +36,16 @@ test("Close pressed twice goes back once", async () => {
   expect(app.address()).toBe("/settings/help");
 });
 
+test("on a phone held sideways the row stands beside Start, and both over the tab bar", async () => {
+  await page.viewport(800, 360);
+  await mountApp("/", { content });
+  const row = await seen(way);
+  const act = (await seen(start)).getBoundingClientRect();
+  const bar = page.getByRole("navigation", { name: "Main" }).element().getBoundingClientRect();
+  expect(row.getBoundingClientRect().right).toBeLessThan(act.left);
+  expect(act.bottom).toBeLessThan(bar.top);
+});
+
 test("the cross of the row takes it away for good, and the focus goes to Start", async () => {
   const local = new Map<string, string>();
   await mountApp("/", { content, local });

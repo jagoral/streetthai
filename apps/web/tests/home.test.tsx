@@ -67,7 +67,7 @@ test("the phrases done in the Scene have their colour, and the ball waits at the
   expect(all("path-stroke-done")).toHaveLength(2);
   expectBallAt(2);
   await expect
-    .element(page.getByRole("link", { name: "Start: One bottle of plain water, please" }))
+    .element(page.getByRole("link", { name: "Continue: One bottle of plain water, please" }))
     .toBeVisible();
 });
 
@@ -206,7 +206,7 @@ test.each([
   async (width, height, opened) => {
     await page.viewport(width, height);
     mountHome({ opened: courseUpTo(frozenCatalog, opened) });
-    const start = page.getByRole("link", { name: /^Start: / });
+    const start = page.getByRole("link", { name: /^Continue: / });
     await expect.element(start).toBeVisible();
     const main = page.getByRole("main").element();
     const spaceAboveBar = 16;
