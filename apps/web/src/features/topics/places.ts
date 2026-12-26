@@ -10,8 +10,8 @@ export interface Places {
   /** The same ids, in the order they were opened for the last time. */
   readonly recent: readonly string[];
   /**
-   * The ids of the phrases that a Build-up ended in. They count as opened where the app says what is done and
-   * for Start of a Topic. They alone never move the place on Home.
+   * The ids of the phrases that a Build-up ended in. They count as opened, and they alone never begin a
+   * Topic.
    */
   readonly built?: readonly string[] | undefined;
   /** The ids of the phrases that Start of a Topic led to, each once. Missing on a device from before it. */

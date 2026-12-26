@@ -143,8 +143,24 @@ test("a sentence that was only built begins no Topic, and leaves no gap in one g
   store.build({ id: "rice" });
   expect(homeNow(store)).toBe("greetings/hello/bye 1");
   open(store, "lost");
-  expect(homeNow(store), "Home does not pass by what was only built").toBe("city/meal/rice 1");
+  expect(homeNow(store)).toBe("city/help/police 1");
   expect(shown(startOfTopic(city, store.read()))).toBe("city/help/police 1");
+});
+
+test("Home goes through all again once the last new phrase was built", () => {
+  const store = placeStore();
+  for (const id of ["hi", "bye", "thanks", "water"]) open(store, id);
+  store.build({ id: "bill" });
+  const home = nextOnHome(topics, store.read(), false);
+  expect(shown(home)).toBe("first-days/food/bill 1");
+  expect(home?.isRepeat).toBe(true);
+});
+
+test("a damaged list of what was built or started never costs an opened phrase", () => {
+  for (const list of ["built", "started"]) {
+    const kept = JSON.stringify({ opened: ["hi"], recent: ["hi"], [list]: 7 });
+    expect(parsePlaces(kept)?.opened, `${list}`).toEqual(["hi"]);
+  }
 });
 
 test("a Topic that a Build-up finished does not hold Home", () => {
@@ -497,16 +513,16 @@ function topicOf(
   };
 }
 
-test("a sentence that was only built counts as opened, and moves the place of nobody", () => {
+test("a sentence that was only built counts as opened, on Home and for Start", () => {
   const store = placeStore();
   open(store, "stop");
-  const home = shown(nextOnHome(topics, store.read(), true));
+  expect(shown(nextOnHome(topics, store.read(), true))).toBe("greetings/hello/hi 0");
   const before = shown(startOfTopic(taxi, store.read()));
   store.build({ id: "meter" });
   store.build({ id: "hi" });
   expect(openedIds(store.read())).toEqual(new Set(["stop", "meter", "hi"]));
   expect(progressIn(taxi, store.read()).isFinished).toBe(true);
-  expect(shown(nextOnHome(topics, store.read(), true))).toBe(home);
+  expect(shown(nextOnHome(topics, store.read(), true))).toBe("greetings/hello/bye 1");
   expect(shown(startOfTopic(taxi, store.read()))).toBe(before);
   expect(startOfTopic(taxi, store.read())?.isRepeat, "the Topic is finished everywhere").toBe(true);
   expect(phraseAfterBuildUp(taxi, { id: "meter" }, store.read())).toBeUndefined();

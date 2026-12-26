@@ -73,12 +73,17 @@ test("a press on Start and on Continue begins the Topic, and the ways on from a 
   expect(begunBy(everyFree)).toEqual(["Repeat this Topic"]);
 });
 
-test("a Topic that a Build-up finished leads to another Topic, never to itself", () => {
+test("a Topic that a Build-up finished is not named as the next one, by itself or by another", () => {
   const places = { ...placesOf(["how-much", "takeaway"]), built: ["delicious"] };
   const topic = topicNamed("greetings");
   expect(topicAct({ topic, topics, gate: "open", access: free, places })?.text).toBe(
     "Next: The Topic first-days",
   );
+  const shopping = topicNamed("shopping");
+  const [first, ...others] = ["pay-cash", "pay-by-card", "split-bill"];
+  const known = { ...placesOf(["how-much", "takeaway", ...others]), built: ["delicious"] };
+  const act = topicAct({ topic: shopping, topics, gate: "open", access: paid, places: known });
+  expect([act?.phrase.id, act?.text]).toEqual([first, "Next: The Topic first-days"]);
 });
 
 test("a finished Topic repeats when nothing new is left that the Learner may open", () => {

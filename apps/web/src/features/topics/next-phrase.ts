@@ -22,11 +22,11 @@ type Step = Omit<NextPhrase, "isRepeat">;
 
 /**
  * What Home shows: the next new phrase of the Topic that the Learner has begun last and not finished, or else
- * the first phrase of all that was not opened yet. A Topic is begun once its Start opened a phrase, or once its first two phrases were opened,
- * so a phrase from further on, or a few, never move Home away from the lesson. Paid Topics count
- * with paid access only; without it, or while access is not known, Home goes on in the free Topics. Once every
- * phrase was opened, it goes through them again, on from the one that was opened last. A sentence that was
- * only built is never passed by. Home never sells.
+ * the first phrase of all that was not opened yet. A Topic is begun once its Start opened a phrase, or once
+ * its first two phrases were opened, so a phrase from further on, or a few, never move Home away from the
+ * lesson. Paid Topics count with paid access only; without it, or while access is not known, Home goes on in
+ * the free Topics. Once every phrase was opened, it goes through them again, on from the one that was opened
+ * last. Home never sells.
  */
 export function nextOnHome(
   topics: readonly TopicSummary[],
@@ -36,7 +36,7 @@ export function nextOnHome(
   const open = openIn(topics, hasPaidAccess);
   const begun = begunLast(open, places);
   const walk = begun === undefined ? open.flatMap(phrasesIn) : phrasesIn(begun);
-  return nextIn(walk, places, { ...places, built: [] });
+  return nextIn(walk, places);
 }
 
 /** What follows on Home once `next` was opened. */
@@ -98,9 +98,8 @@ export function topicOpenedLast(
   return walk[latestIn(walk, recent)]?.topic;
 }
 
-/** The step that comes next after `passed`, which is all of `places` unless it says less. */
-function nextIn(walk: readonly Step[], places: Places, passed = places): NextPhrase | undefined {
-  const step = phraseToOpen(walk, passed);
+function nextIn(walk: readonly Step[], places: Places): NextPhrase | undefined {
+  const step = phraseToOpen(walk, places);
   const known = openedIds(places);
   return step && { ...step, isRepeat: walk.every(({ phrase }) => known.has(phrase.id)) };
 }

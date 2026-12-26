@@ -39,9 +39,8 @@ export interface TopicActSource {
 
 /**
  * Start opens the first new phrase of the Topic, and is called Continue once the first one of all was opened,
- * so it never sounds like going on after a phrase from further on. Once the Topic
- * is finished, the button goes on where Home does, into another Topic, and when nothing new is left
- * anywhere it repeats this one.
+ * so it never sounds like going on after a phrase from further on. Once the Topic is finished, the button goes
+ * on where Home does, into another Topic, and when nothing new is left anywhere it repeats this one.
  */
 export function topicAct({
   topic,
@@ -63,8 +62,7 @@ export function topicAct({
       isAllFinished: false,
     };
   }
-  const others = topics.filter(({ id }) => id !== topic.id);
-  const onward = nextOnHome(others, places, access?.hasPaidAccess === true);
+  const onward = nextOnHome(topics, places, access?.hasPaidAccess === true);
   if (onward === undefined || onward.isRepeat) {
     return {
       ...act(phrase, "Repeat this Topic"),
