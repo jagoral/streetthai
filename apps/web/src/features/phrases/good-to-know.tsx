@@ -76,9 +76,9 @@ export function GoodToKnowLine({ note: { title, text }, over, above, isLow }: Go
       <PopoverTrigger
         aria-label={`${label}: ${title}`}
         data-slot={alsoSaySlot}
-        className={cn(alsoSayClassName(isLow), "text-left")}
+        className={cn(alsoSayClassName(isLow), "text-left", isLow && "mt-1")}
       >
-        <AlsoSayParts label={label} sentence={title} gate="open" leads="down" />
+        <AlsoSayParts label={label} sentence={title} gate="open" opens="box" />
       </PopoverTrigger>
       <PopoverContent
         anchor={isOver ? over : above}
@@ -94,7 +94,14 @@ export function GoodToKnowLine({ note: { title, text }, over, above, isLow }: Go
             <CloseIcon className="size-5" />
           </PopoverClose>
         </div>
-        <p className="max-w-160 pr-3 text-ui-lead text-pretty">{inWholeNames(text)}</p>
+        <p
+          className={cn(
+            "max-w-160 pr-3 text-ui-lead text-pretty",
+            isOver && "max-snug:text-ui-lead-lg max-snug:leading-7",
+          )}
+        >
+          {inWholeNames(text)}
+        </p>
       </PopoverContent>
     </Popover>
   );

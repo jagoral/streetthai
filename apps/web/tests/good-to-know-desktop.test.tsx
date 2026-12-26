@@ -2,7 +2,14 @@ import { describe, expect, onTestFinished, test } from "vitest";
 import { page, userEvent } from "vitest/browser";
 import { mountApp, useAppPage } from "./app-harness.tsx";
 import { note, notedCatalog as content } from "./good-to-know-library.ts";
-import { boxOf, expectNoOverlap, expectReadable, loadFonts, settle } from "./screen-checks.ts";
+import {
+  boxOf,
+  expectNoOverlap,
+  expectReadable,
+  expectTargets,
+  loadFonts,
+  settle,
+} from "./screen-checks.ts";
 
 const line = page.getByRole("button", { name: `Good to know: ${note.title}`, exact: true });
 const box = page.getByRole("dialog", { name: note.title });
@@ -13,7 +20,10 @@ test("a click opens the note in silence, and Escape closes only the note", async
   const app = await mountApp("/phrases/how-much", { content });
   await line.click();
   await expect.element(box.getByText(/small sign/)).toBeVisible();
+  expectTargets(box.element());
+  await expect.element(line).toHaveAttribute("aria-expanded", "true");
   await userEvent.keyboard("{Escape}");
+  await expect.element(line).toHaveAttribute("aria-expanded", "false");
   await expect.element(box).not.toBeInTheDocument();
   await expect.element(line).toHaveFocus();
   expect(app.address()).toBe("/phrases/how-much");
@@ -88,7 +98,10 @@ describe.each([
     await expect.element(box).toBeVisible();
     await settle(box.element());
     expectInside(width, height);
+    const strokes = [...document.querySelectorAll('main [data-trade="large"] svg')];
+    expect(strokes).not.toEqual([]);
     expectNoOverlap([heading("How much is this?").element(), line.element(), box.element()]);
+    for (const stroke of strokes) expectNoOverlap([stroke, box.element()]);
     for (const reply of page.getByRole("button", { name: /^They may say/ }).elements()) {
       const [covered, cover] = [boxOf(reply), boxOf(box.element())];
       expect(cover.left).toBeLessThanOrEqual(covered.left + 1);
