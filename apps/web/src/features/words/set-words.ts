@@ -21,12 +21,17 @@ export function countSetWords({ words }: Pick<WordSetSummary, "words">): string 
   return `${words.length} ${words.length === 1 ? "word" : "words"}`;
 }
 
+/** "1 set" or "6 sets", and with a name "6 word sets". */
+export function countSets(sets: readonly unknown[], name = "set"): string {
+  return `${sets.length} ${name}${sets.length === 1 ? "" : "s"}`;
+}
+
 /** "34 sets, 7 free". How many are free matters only to a Learner who may lack the Thailand Pass. */
 export function countSetsAndFree(
   sets: readonly Pick<WordSetSummary, "access">[],
   access: ListAccess | undefined,
 ): string {
-  const count = `${sets.length} ${sets.length === 1 ? "set" : "sets"}`;
+  const count = countSets(sets);
   const free = sets.filter((set) => set.access === "free").length;
   const isMixed = free > 0 && free < sets.length;
   return isMixed && access?.hasPaidAccess !== true ? `${count}, ${free} free` : count;
