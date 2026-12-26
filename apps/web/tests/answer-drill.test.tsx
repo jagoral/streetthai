@@ -496,6 +496,44 @@ test("on a short phone the right choice stands over the buttons after every pick
 });
 
 test.each([
+  [390, 664],
+  [360, 600],
+  [375, 553],
+  [320, 568],
+])(
+  "at %ix%i a wrong pick stands beside the right choice, both over the buttons",
+  async (width, height) => {
+    await page.viewport(width, height);
+    const met = cardsOf(askedIds).map((card) => ({
+      ...card,
+      meaning: "A phrase that is so long that it needs three whole rows here, please.",
+    }));
+    const mounted = mountAnswers({ random: counting(), source: { met, starters: [] } });
+    const hidden: string[] = [];
+    for (let index = 0; index < 6; index += 1) {
+      await expect.element(page.getByText(`${index + 1} of 6`)).toBeVisible();
+      const meaning = await hear(mounted);
+      const others = choiceNames().filter((name) => name !== meaning);
+      await choice(others[index % 2] ?? "").click();
+      await expect.element(next()).toBeVisible();
+      await settle(mainOf());
+      await framesPassed();
+      const pair = [
+        choice(`${meaning} Correct answer`).element(),
+        mainOf().querySelector('[data-result="picked"]'),
+      ];
+      for (const one of pair) {
+        if (one === null) throw new Error("the page does not show what was picked");
+        const { top, bottom } = boxOf(one);
+        if (top < 0 || bottom > clearOfButtons()) hidden.push(`${index + 1}: ${one.textContent}`);
+      }
+      await next().click();
+    }
+    expect(hidden).toEqual([]);
+  },
+);
+
+test.each([
   [390, 664, 1.5],
   [320, 568, 2],
 ])(
@@ -568,6 +606,14 @@ function firstChoice() {
 function buttonsTop(): number {
   return boxOf(slot("screen-footer")).top;
 }
+
+/** Where the page ends for the eye: over the fade above the buttons, which goes at the end of the page. */
+function clearOfButtons(): number {
+  const { scrollHeight, clientHeight, scrollTop } = document.documentElement;
+  return buttonsTop() - (scrollHeight - clientHeight - scrollTop < 1 ? 0 : fade);
+}
+
+const fade = 24;
 
 function places(): number[][] {
   return [page.getByRole("heading", { level: 1 }).element(), ...choices()].map((part) => {

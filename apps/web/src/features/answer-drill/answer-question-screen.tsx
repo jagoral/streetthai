@@ -58,7 +58,8 @@ export interface AnswerQuestionScreenProps {
  * answer is a thin straight line, and nothing of its words is in the page. The choices wait until the clip was heard
  * once, and then come into sight where large text had pushed them down. After the pick the line bends into the strokes, each word gets its meaning, and Play opens into
  * Next with a small Play beside it, and the own line of the Learner shows under the title. A failed clip changes the buttons, and the one in their place takes the
- * focus. Key it by the question.
+ * focus. After a wrong pick both choices come into sight, and the right one when there is no room for both. Key it by
+ * the question.
  */
 export function AnswerQuestionScreen({
   question,
@@ -152,7 +153,11 @@ export function AnswerQuestionScreen({
     if (isLow || screen.scrollHeight > screen.clientHeight) setIsCrowded(true);
     const { current: large } = largeResult;
     if (large !== null && large.offsetParent !== null) large.scrollIntoView({ block: "start" });
-    else area.current?.querySelector('[data-result="right"]')?.scrollIntoView({ block: "nearest" });
+    else
+      for (const state of ["picked", "right"])
+        area.current
+          ?.querySelector(`[data-result="${state}"]`)
+          ?.scrollIntoView({ block: "nearest" });
   }
 
   function choose(picked: string) {
