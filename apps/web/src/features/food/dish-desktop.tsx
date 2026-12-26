@@ -22,7 +22,7 @@ import { StageClipError } from "../phrases/phrase-stage.tsx";
 import { dishGroups, inMenuOrder, kindTitles } from "./dish-groups.ts";
 import { DishPlate } from "./dish-plate.tsx";
 import { dishWayBack, type DishSearch } from "./dish-way-back.ts";
-import { notEverything } from "./dish-words.ts";
+import { notEverything, whatTheLinesAre } from "./dish-words.ts";
 import { orderParts } from "./order-parts.ts";
 import { OrderWords } from "./order-words.tsx";
 import { WhoSaysWhich } from "./who-says-which.tsx";
@@ -245,12 +245,9 @@ function Order({ dish, audio, slower, voice, onVoiceChange, memory, motion }: Or
         {notEverything}
       </p>
       <div className="flex flex-1 shrink-0 flex-col justify-center py-3 tall:py-6">
-        <div className="flex justify-between gap-4 pb-1 text-ui-sm text-muted-foreground tall:pb-2 grand:text-ui-md">
-          <p className="flex gap-4">
-            <span className="max-snug:hidden">You say</span>
-            {note !== undefined && <span>{note}</span>}
-          </p>
-          <WhoSaysWhich />
+        <div className="flex flex-wrap justify-between gap-x-4 pb-1 text-ui-sm text-muted-foreground tall:pb-2 grand:text-ui-md">
+          <p>{whatTheLinesAre}</p>
+          {note !== undefined && <p>{note}</p>}
         </div>
         <OrderWords
           sentence={sentence}
@@ -259,7 +256,7 @@ function Order({ dish, audio, slower, voice, onVoiceChange, memory, motion }: Or
         />
       </div>
       <ForTheVendor dish={dish} voice={voice} playback={playback} note={note} />
-      <div className="flex shrink-0 flex-wrap items-center gap-4 pt-2.5 max-snug:gap-2 tall:pt-4.5">
+      <div className="flex shrink-0 flex-wrap items-center gap-4 pt-2.5 max-snug:gap-2 max-roomy:[&_kbd]:hidden tall:pt-4.5">
         <StagePlayer
           play={
             url !== undefined && (
@@ -275,6 +272,7 @@ function Order({ dish, audio, slower, voice, onVoiceChange, memory, motion }: Or
           <StageSlower slower={isSlower} onSlowerChange={slower.set} />
         </StagePlayer>
         <div className="-mr-2 ml-auto flex items-center gap-2.5">
+          <WhoSaysWhich className="w-36 text-right text-ui-sm text-balance text-muted-foreground max-[1279px]:hidden grand:w-44 grand:text-ui-md" />
           <StageChoice
             label={politeLabel}
             options={voices.map((value) => ({ value, text: dish.sentences[value].particle }))}

@@ -13,12 +13,12 @@ export interface DishPlateProps {
 
 /**
  * A dish on a white plate, as large as `className` makes it, only for the eye. A dish without a true picture stands
- * as the sign of a stall with its Thai name, and never as the picture of another dish.
+ * with its name in Thai letters, and never as the picture of another dish.
  */
 export function DishPlate({ dish, className, isSmall = false }: DishPlateProps) {
   const file = dishPictureFiles[dish.slug];
   if (file === undefined) {
-    return <StallSign dish={dish} className={className} isSmall={isSmall} />;
+    return <ThaiName dish={dish} className={className} isSmall={isSmall} />;
   }
   return (
     <svg
@@ -32,18 +32,18 @@ export function DishPlate({ dish, className, isSmall = false }: DishPlateProps) 
   );
 }
 
-/** Whether a dish stands as a sign, because it has no true picture. */
-export function isSign({ slug }: Dish): boolean {
+/** Whether a dish has no true picture and shows its name in Thai letters. */
+export function isWithoutPicture({ slug }: Dish): boolean {
   return dishPictureFiles[slug] === undefined;
 }
 
-interface StallSignProps {
+interface ThaiNameProps {
   readonly dish: Dish;
   readonly className: string | undefined;
   readonly isSmall: boolean;
 }
 
-function StallSign({ dish, className, isSmall }: StallSignProps) {
+function ThaiName({ dish, className, isSmall }: ThaiNameProps) {
   const voiced = useVoiced();
   const words = nameInThai(dish);
   const longest = Math.max(...words.map(({ length }) => length));
@@ -51,19 +51,27 @@ function StallSign({ dish, className, isSmall }: StallSignProps) {
     <span
       {...voiced}
       aria-hidden="true"
-      lang="th"
       data-slot="dish-sign"
       data-plate={isSmall ? undefined : dish.slug}
-      className={cn("stall-sign aspect-square shrink-0", className)}
+      className={cn("thai-name aspect-square shrink-0 text-[#112d4e]", className)}
     >
       <span
-        className="stall-board flex max-w-full flex-wrap justify-center gap-x-[0.1em] font-thai leading-[1.6] text-[#112d4e]"
-        style={{ fontSize: `min(${Math.min(17, 110 / longest)}cqi, 22cqb)` }}
+        lang="th"
+        className={cn(
+          "flex max-w-full flex-wrap justify-center gap-x-[0.1em] font-thai leading-[1.6]",
+          isSmall && "rounded-[8cqmin] bg-[#fff] px-[5cqmin]",
+        )}
+        style={{ fontSize: `min(${Math.min(20, 130 / longest)}cqi, 26cqb)` }}
       >
         {words.map((word, index) => (
           <span key={index}>{word}</span>
         ))}
       </span>
+      {!isSmall && (
+        <span className="text-center text-ui-lead text-balance @max-[8rem]:hidden">
+          {dish.name} in Thai letters
+        </span>
+      )}
     </span>
   );
 }

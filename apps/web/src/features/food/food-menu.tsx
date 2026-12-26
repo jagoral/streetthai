@@ -17,7 +17,7 @@ import type { StageMemory } from "../../stage/stage-memory.ts";
 import { useIsDesktop } from "../../stage/stage-window.ts";
 import { dishListName } from "./dish-desktop.tsx";
 import { dishGroups, inMenuOrder, type DishGroup } from "./dish-groups.ts";
-import { DishPlate, isSign } from "./dish-plate.tsx";
+import { DishPlate, isWithoutPicture } from "./dish-plate.tsx";
 import { notEverything } from "./dish-words.ts";
 import { nearestDish } from "./nearest-dish.ts";
 
@@ -156,10 +156,10 @@ function KindLinks({ groups, menu, onChoose }: KindLinksProps) {
       if (pressed.current) return;
       const sections = [...(menu.current?.querySelectorAll<HTMLElement>("section") ?? [])];
       const isAtEnd = window.innerHeight + window.scrollY >= document.body.scrollHeight - 2;
-      const passed = sections.filter(
+      const inColumn = sections.filter(({ offsetLeft }) => offsetLeft === sections[0]?.offsetLeft);
+      const passed = inColumn.filter(
         (section) => section.getBoundingClientRect().top < window.innerHeight * 0.35,
       );
-      const inColumn = sections.filter(({ offsetLeft }) => offsetLeft === sections[0]?.offsetLeft);
       const last = isAtEnd && window.scrollY > 0 ? inColumn.at(-1) : passed.at(-1);
       setShown((last ?? sections[0])?.dataset["kind"]);
     };
@@ -256,12 +256,12 @@ interface MenuItemProps {
   readonly onFocus: () => void;
 }
 
-/** A dish that opens. Under the pointer its plate turns a little. */
+/** A dish that opens. Under the pointer its plate turns a little. One without a true picture is a card of words. */
 function MenuItem({ dish, isStar, isStop, onFocus }: MenuItemProps) {
   const { slug, kind, name, description } = dish;
-  const isLarge = isStar || isSign(dish);
+  const hasPlate = !isWithoutPicture(dish);
   return (
-    <li className={cn(isStar && "menu-star", isSign(dish) && "menu-sign")}>
+    <li className={cn(isStar && "menu-star", !hasPlate && "menu-text")}>
       <Link
         to="/food/$slug"
         params={{ slug }}
@@ -272,12 +272,12 @@ function MenuItem({ dish, isStar, isStop, onFocus }: MenuItemProps) {
         onFocus={onFocus}
         className="group/dish block rounded-3xl outline-offset-6 touch-control"
       >
-        {isLarge ? (
+        {isStar ? (
           <span data-kind={kind} data-cloth={slug} className="tablecloth menu-cloth">
             <DishPlate dish={dish} className="menu-plate" />
           </span>
         ) : (
-          <DishPlate dish={dish} className="menu-plate" />
+          hasPlate && <DishPlate dish={dish} className="menu-plate" />
         )}
         <span className="menu-words">
           <span className="menu-name">{name}</span>

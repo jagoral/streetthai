@@ -24,10 +24,11 @@ test("each dish has its own picture, the star over the whole row and the others 
   expect(right.left).toBeGreaterThan(left.right);
 });
 
-test("a dish without a true picture has none, only a sign with its Thai name", async () => {
-  await open([packDish("rad-na"), worstCaseDish()]);
+test("a dish without a true picture has none, only its name and what it is", async () => {
+  const radNa = packDish("rad-na");
+  await open([radNa, worstCaseDish()]);
   expect(pictures()).toEqual([]);
-  expect(document.querySelectorAll('[data-slot="dish-sign"]')).toHaveLength(2);
+  await expect.element(page.getByText(radNa.description)).toBeVisible();
 });
 
 test("a screen reader hears the name of the dish and no picture", async () => {

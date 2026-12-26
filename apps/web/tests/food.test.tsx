@@ -106,9 +106,9 @@ test("the dish page shows the name, the polite word, the strokes, Show the vendo
   expectStrokes(dish.sentences.male);
   expect(controlNames(main)).toEqual([
     "Back to Food",
-    "Slower",
     "kráp",
     "kâ",
+    "Slower",
     "Show the vendor",
     "Play your order",
   ]);

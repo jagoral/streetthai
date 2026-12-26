@@ -16,7 +16,7 @@ import { StageChoice, StageSlower } from "../../stage/stage-controls.tsx";
 import { useStageWindow } from "../../stage/stage-window.ts";
 import { dishWayBack, type DishSearch } from "./dish-way-back.ts";
 import { DishPlate } from "./dish-plate.tsx";
-import { notEverything } from "./dish-words.ts";
+import { notEverything, whatTheLinesAre } from "./dish-words.ts";
 import { OrderWords } from "./order-words.tsx";
 import { ShowTheVendor } from "./show-the-vendor.tsx";
 import { WhoSaysWhich } from "./who-says-which.tsx";
@@ -132,24 +132,18 @@ export function DishScreen({
           </p>
         )}
         <p className="pt-3 text-ui-md text-pretty compact:pt-1">{notEverything}</p>
-        <div className="flex flex-1 flex-col justify-center py-4 compact:py-3 short:pt-1">
+        <div className="flex flex-1 flex-col justify-center py-3 short:pt-1">
+          <p className="pb-1 text-ui-sm text-muted-foreground [@media(height<50rem)]:hidden">
+            {whatTheLinesAre}
+          </p>
           <OrderWords
             sentence={sentence}
             largest={largestWord(height)}
             ride={sentence.clip === undefined ? undefined : ride}
           />
-          {sentence.clip !== undefined && (
-            <div className="flex min-h-13 flex-wrap items-center justify-between gap-x-3 pt-3 compact:pt-2">
-              <p className="text-ui-sm text-muted-foreground">
-                {sentence.clip.source === "preview" && "Preview Audio"}
-              </p>
-              <StageSlower slower={isSlower} onSlowerChange={slower.set} />
-            </div>
-          )}
         </div>
-        <div className="@container pb-1 short:order-2">
+        <div className="@container flex flex-col gap-2 pb-1 short:order-2">
           <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
-            <WhoSaysWhich className="min-w-[min(100%,10rem)] flex-1 text-ui-md text-pretty" />
             <StageChoice
               label="Your polite word"
               options={voices.map((value) => ({ value, text: dish.sentences[value].particle }))}
@@ -157,7 +151,15 @@ export function DishScreen({
               onChoose={onVoiceChange}
               sound
             />
+            {sentence.clip !== undefined && (
+              <StageSlower slower={isSlower} onSlowerChange={slower.set} />
+            )}
           </div>
+          <WhoSaysWhich className="text-ui-md text-pretty" />
+          <p className="text-ui-md text-pretty [@media(height>=50rem)]:hidden">{whatTheLinesAre}</p>
+          {sentence.clip?.source === "preview" && (
+            <p className="text-ui-sm text-muted-foreground">Preview Audio</p>
+          )}
         </div>
       </div>
     </ScreenFrame>

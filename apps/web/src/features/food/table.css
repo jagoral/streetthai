@@ -56,30 +56,13 @@
   background-color: color-mix(in oklab, var(--cloth) 90%, black);
 }
 
-.stall-sign {
+.thai-name {
   display: flex;
+  flex-direction: column;
+  gap: 3cqmin;
   align-items: center;
   justify-content: center;
   container-type: size;
-}
-
-/* The board of a stall under its striped awning. */
-.stall-board {
-  position: relative;
-  padding: 11cqmin 5cqmin 2cqmin;
-  background-color: #ffffff;
-  border-radius: 0 0 4cqmin 4cqmin;
-  box-shadow: 0 0.25rem 0.5rem rgb(20 30 50 / 0.16);
-
-  &::before {
-    position: absolute;
-    inset: 0 0 auto;
-    height: 9cqmin;
-    content: "";
-    background: repeating-linear-gradient(90deg, #d8343f 0 5cqmin, #ffffff 5cqmin 10cqmin);
-    border-radius: 2cqmin 2cqmin 3cqmin 3cqmin;
-    box-shadow: 0 0.125rem 0.25rem rgb(20 30 50 / 0.2);
-  }
 }
 
 .menu-plates {
@@ -90,7 +73,7 @@
 }
 
 .menu-star,
-.menu-sign {
+.menu-text {
   grid-column: 1 / -1;
 }
 
@@ -115,10 +98,10 @@
   filter: drop-shadow(0 0.625rem 0.75rem rgb(20 30 50 / 0.22));
 }
 
-.menu-sign .menu-plate {
-  aspect-ratio: auto;
-  height: 8rem;
-  filter: none;
+.menu-text .menu-words {
+  padding: 1.25rem 1.5rem 1.375rem;
+  background-color: var(--card);
+  border-radius: 1.5rem;
 }
 
 .dark .menu-plate {
@@ -187,17 +170,9 @@
     grid-column: -3 / -1;
   }
 
-  .menu-sign {
+  .menu-text {
     grid-column: span 2;
-  }
-
-  .menu-sign .menu-cloth {
-    width: 93%;
-  }
-
-  .menu-sign .menu-plate {
-    height: auto;
-    aspect-ratio: 2.27;
+    align-self: center;
   }
 
   .menu-star .menu-cloth {
@@ -306,13 +281,13 @@
 }
 
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  [data-dish]:hover .menu-plate:not(.stall-sign) {
+  [data-dish]:hover .menu-plate {
     transform: rotate(-8deg) scale(1.05);
   }
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  [data-dish]:active .menu-plate:not(.stall-sign) {
+  [data-dish]:active .menu-plate {
     transform: scale(0.97);
   }
 }
@@ -426,7 +401,7 @@ html:active-view-transition-type(dish) {
   width: min(100%, 62dvh);
   filter: drop-shadow(0 0.625rem 0.75rem rgb(20 30 50 / 0.22));
 
-  &.stall-sign {
+  &.thai-name {
     filter: none;
   }
 }
@@ -442,10 +417,10 @@ html:active-view-transition-type(dish) {
 }
 
 .dish-plate-phone {
-  width: min(52%, 20dvh);
+  width: min(52%, 18.5dvh);
   filter: drop-shadow(0 0.5rem 0.625rem rgb(20 30 50 / 0.22));
 
-  &.stall-sign {
+  &.thai-name {
     filter: none;
   }
 }

@@ -7,7 +7,7 @@ import { ClipPlaybackError } from "../src/audio/audio-player.ts";
 import { createSlowerStore } from "../src/audio/slower-store.ts";
 import { DishDesktop } from "../src/features/food/dish-desktop.tsx";
 import { dishGroups, inMenuOrder } from "../src/features/food/dish-groups.ts";
-import { isSign } from "../src/features/food/dish-plate.tsx";
+import { isWithoutPicture } from "../src/features/food/dish-plate.tsx";
 import { FoodMenu } from "../src/features/food/food-menu.tsx";
 import { orderParts } from "../src/features/food/order-parts.ts";
 import { createStageMemory } from "../src/stage/stage-memory.ts";
@@ -60,24 +60,24 @@ test("the menu shows every dish once by kind, and the star of each kind first an
   );
   expect(new Set(menuLinks().map((link) => link.getAttribute("href"))).size).toBe(dishes.length);
   for (const { star, others, kind } of groups) {
-    const [other] = others.filter((dish) => !isSign(dish));
+    const [other] = others.filter((dish) => !isWithoutPicture(dish));
     if (other === undefined || kind === "drinks") continue;
     const [large, small] = [star, other].map(({ slug }) => boxOf(plateOf(slug)).width);
     expect(large, `${kind}`).toBeGreaterThan((small ?? 0) * 1.2);
   }
 });
 
-test("a dish without a true picture stands as a sign with its Thai name, on the menu and on its page", async () => {
+test("a dish without a true picture is only words on the menu, and its name in Thai letters on its page", async () => {
   const radNa = packDish("rad-na");
   const menu = mount("/food");
   await expect.element(menuLink(radNa.name)).toBeVisible();
-  const [name] = orderParts(radNa.sentences.male).thaiRows ?? [];
-  expect(plateOf(radNa.slug).textContent).toBe(name);
-  expect(plateOf(radNa.slug).closest("[aria-hidden]")).not.toBeNull();
+  expect(menuLink(radNa.name).element().querySelector("[data-plate], svg")).toBeNull();
   menu.unmount();
   mount(`/food/${radNa.slug}`);
   await expect.element(heading(radNa.name)).toBeVisible();
-  expect(plateOf(radNa.slug).textContent).toBe(name);
+  const [name] = orderParts(radNa.sentences.male).thaiRows ?? [];
+  expect(plateOf(radNa.slug).querySelector('[lang="th"]')?.textContent).toBe(name);
+  expect(plateOf(radNa.slug).closest("[aria-hidden]")).not.toBeNull();
 });
 
 test("a press on a kind brings its dishes to the top and marks it, also the last one", async () => {
