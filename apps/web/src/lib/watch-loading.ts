@@ -14,9 +14,10 @@ const watch = `addEventListener("error",function(f){f=f.target;(f.type=="module"
 
 /**
  * A tap on a button that cannot work yet brings a line after a second, and advice after eight. The line
- * stands at the top, or above the player when the button itself is at the top. More taps only move it.
+ * stands at the top, or above the player when the button itself is at the top. More taps only move it. The
+ * button stays in `document.tapped`, so that one which opens a window can still do so (`takeEarlyTap`).
  */
-const wait = `addEventListener("click",function(f){f=f.target.closest("button:not([data-early])");if(!f||n||e.dataset.hydrated=="true")return;if(!l){d.body.insertAdjacentHTML("beforeend","<p id=late role=status aria-atomic=false></p>");l=d.getElementById("late");setTimeout(function(){l.append("This page is still loading.")},1e3);setTimeout(function(){l.append(" If nothing changes, close it and open it again.")},8e3)}l.dataset.low=f.getBoundingClientRect().top<100})`;
+const wait = `addEventListener("click",function(f){f=f.target.closest("button:not([data-early])");if(!f||n||e.dataset.hydrated=="true")return;d.tapped=f;if(!l){d.body.insertAdjacentHTML("beforeend","<p id=late role=status aria-atomic=false></p>");l=d.getElementById("late");setTimeout(function(){l.append("This page is still loading.")},1e3);setTimeout(function(){l.append(" If nothing changes, close it and open it again.")},8e3)}l.dataset.low=f.getBoundingClientRect().top<100})`;
 
 /**
  * Helps a page whose app never starts because one of its files is missing, as while a new version replaces
