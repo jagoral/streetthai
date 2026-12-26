@@ -239,7 +239,7 @@
             "They may reply: This one, right?",
             "They may reply: Twenty baht.",
             "A word-for-word translation goes wrong here.",
-            "From an earlier review: Keep the line and the Word Meanings. The first reply checks the choice with the learner's own words, thing and this, and the softening ná, so that it needs no new word. The second is a price: yîi-sìp, twenty, and bàat. Keep the tip."
+            "From an earlier review: Keep the line and the Word Meanings and both replies. The tip, in exactly these words: If they repeat it to check, say châi, that's right. If you want two plates of it, add sɔ̌ɔng jaan after níi."
           ]
         },
         {
@@ -256,7 +256,7 @@
             "They may reply: Just have a look!",
             "A word-for-word translation goes wrong here.",
             "How locals use it: The Thai is built on \"never mind\", so it sounds kind and still clear. It works for touts, for more food and for leaving a shop.",
-            "From an earlier review: Keep the line, the Word Meanings and the replies. The tip, in exactly these words: Use it to turn down a street seller or more food, or when you leave a shop. Saying only mâi ao, don't want, sounds rude."
+            "From an earlier review: Keep the line and the Word Meanings and both replies. The tip, in exactly these words: Use it to turn down offers. Mâi ao, don't want, sounds rude without the polite word. To accept, say ao and your polite word."
           ]
         },
         {
@@ -412,7 +412,7 @@
       "title": "Getting to know people",
       "about": {
         "access": "free",
-        "story": "You and Bee tell each other where you are from and how you are. In “Your first conversation” you say it all in one talk. Later you eat together and talk about work.",
+        "story": "You and Bee tell each other where you are from and how you are. In “Your first conversation” you get to know each other in one talk. Later you eat together and talk about work.",
         "canSay": "You can say where you are from and what you do, and ask the same, in Thai.",
         "cultureNotes": [],
         "scenes": [
@@ -527,9 +527,9 @@
             "The line means: I'm here on holiday.",
             "Said to: Someone you have just met. Address: Their nickname once you know it. Before that, older sibling when unsure.",
             "They may reply: Where are you from?",
-            "They may reply: Where have you been so far?",
+            "They may reply: Do you like Thailand?",
             "What a Learner swaps in: work, or to study",
-            "From an earlier review: Keep the line, the Word Meanings and the replies. The tip, in exactly these words: If you came to work, say maa tam-ngaan; for study, maa rian. The question tam-ngaan à-rai means “What do you do?”"
+            "From an earlier review: Keep the line and the Word Meanings, the tip and the first reply. The second reply is the question of the card 'Do you like Thailand?', word for word, because the learner can answer it."
           ]
         },
         {
@@ -577,8 +577,8 @@
             "The line means: I'm good.",
             "Said to: A Thai friend, such as Nat. Address: Their nickname.",
             "They may reply: Good to hear!",
-            "They may reply: You look tired, though.",
-            "From an earlier review: Keep the line, the Word Meanings and the replies. The tip, in exactly these words: Use it to answer bpen ngai bâang, How's it going?, and then ask back with the nickname: lɛ́ɛo bii lâ, and you, Bee?"
+            "They may reply: Have you eaten yet?",
+            "From an earlier review: Keep the line and the Word Meanings, the tip and the first reply. The second reply is the question of the card 'Have you eaten yet?', word for word, because the learner can answer it."
           ]
         },
         {
@@ -640,8 +640,8 @@
             "The line means: I've eaten already.",
             "Said to: A food vendor, such as Lek. Address: Older sibling, or aunt or uncle for someone your parents' age.",
             "They may reply: What did you have?",
-            "They may reply: Good! Where are you off to?",
-            "From an earlier review: Keep the line, the Word Meanings and the replies. The tip, in exactly these words: Take the question, put lɛ́ɛo, already, in place of rʉ̌ʉ yang, and you have this answer."
+            "They may reply: Good to hear!",
+            "From an earlier review: Keep the line and the Word Meanings and the first reply. The second reply is the first reply of the card 'I'm good.', word for word. The tip, in exactly these words: In the question, change rʉ̌ʉ yang to lɛ́ɛo, already, and you have this answer. If asked what you had, name a dish: pàt tai."
           ]
         },
         {
@@ -762,11 +762,11 @@
           "notes": [
             "The line means: I'm a teacher.",
             "Said to: Someone you have just met. Address: Their nickname once you know it. Before that, older sibling when unsure.",
-            "They may reply: What do you teach?",
             "They may reply: Do you teach in Thailand?",
+            "They may reply: Great!",
             "A word-for-word translation goes wrong here.",
             "What a Learner swaps in: your job",
-            "From an earlier review: The tip gives two more jobs to swap in, each with its English beside it."
+            "From an earlier review: Keep the line and the Word Meanings and the tip. The first reply is the present second one, word for word. The second is the reply 'Great!' of the card 'The rain has stopped.', word for word."
           ]
         },
         {
@@ -780,9 +780,9 @@
             "The line means: I work at a company.",
             "Said to: Someone you have just met. Address: Their nickname once you know it. Before that, older sibling when unsure.",
             "They may reply: Whereabouts is your company?",
-            "They may reply: What does the company do?",
+            "They may reply: What kind of work?",
             "What a Learner swaps in: the place you work at",
-            "From an earlier review: Keep the line, the Word Meanings and the tip. Keep both replies word for word, but put the question about the place first, because it is the easier one."
+            "From an earlier review: Keep the line and the Word Meanings, the tip and the first reply. The second reply is the reply 'What kind of work?' of the card 'I work online.', word for word, because the learner can answer it with a job. Not 'You live here, right?', which would ask where the company is, and not 'Great!', which is too strong for a plain office job."
           ]
         },
         {
@@ -1325,10 +1325,10 @@
             "The line means: Sorry, what was that?",
             "Said to: Someone you have just met. Address: Their nickname once you know it. Before that, older sibling when unsure.",
             "They may reply: It's one hundred baht.",
-            "They may reply: Where are you going?",
+            "They may reply: What's your name?",
             "The wrong register can offend or mislead here.",
             "How locals use it: Everybody says it. With its polite word it is fine to a stranger too.",
-            "From an earlier review: Keep the line and the replies. The Word Meaning of ná is again? here, because it asks the person to repeat. The tip, in exactly these words: Say this when you missed a word. Keep the polite word at the end, because without it the line can sound annoyed."
+            "From an earlier review: Keep the line and the Word Meanings, the tip and the first reply. The Word Meaning of ná is again? here, because it asks the person to repeat. The second reply is the question of the card 'What's your name?', word for word, because the learner can answer it."
           ]
         },
         {
@@ -1479,7 +1479,7 @@
             "Said to: A market seller. Address: Older sibling, or aunt or uncle for someone your parents' age.",
             "They may reply: Sure, go ahead.",
             "They may reply: Do you have small change?",
-            "From an earlier review: The tip has nothing about sounds. It says that ngən-sòt alone is enough when they have just asked how you want to pay."
+            "From an earlier review: Keep the line and the Word Meanings and both replies. The tip, in exactly these words: Asked how you want to pay? Ngən-sòt is enough. Asked for small change? Say mii, I have some, or mâi mii, I don't."
           ]
         },
         {
@@ -2868,7 +2868,7 @@
             "A word-for-word translation goes wrong here.",
             "The wrong register can offend or mislead here.",
             "How locals use it: Said with a smile, it is a small mix-up and nobody loses face.",
-            "From an earlier review: The tip says that this is the more polite version, because it starts with excuse me. It keeps the note on mâi dâai from the current card."
+            "From an earlier review: Keep the line, the Word Meanings and the replies. The tip, in exactly these words: The softer version. To an older person or a stranger, say your polite word after ná too: kɔ̌ɔ-tôot ná kráp (women: ná ká)."
           ]
         },
         {
@@ -3299,7 +3299,7 @@
             "Said to: Temple, museum, cafe, massage, hotel or station staff. Address: Usually no word for \"you\". Older sibling when you need one.",
             "They may reply: One moment, please.",
             "They may reply: Will you pay in cash or by scanning?",
-            "From an earlier review: The tip, in exactly these words: Use it in a restaurant where a waiter comes to your table. At a stall, chék bin is enough."
+            "From an earlier review: Keep the line, the Word Meanings and the replies. The tip, in exactly these words: Chék bin is fine everywhere, also in a restaurant. This version is only a little softer."
           ]
         },
         {
@@ -5206,7 +5206,7 @@
             "They may reply: Sure, over there.",
             "They may reply: Of course. There is a mirror here.",
             "What a Learner swaps in: trousers, a skirt or a dress",
-            "From an earlier review: The tip, in exactly these words: You can say it for trousers and skirts too: put gaang-geeng or grà-bproong in place of sʉ̂a."
+            "From an earlier review: Keep the line, the Word Meanings and the replies. The tip, in exactly these words: Use it to make clear which one you mean, and point at it. For trousers or skirts, put gaang-geeng or grà-bproong in place of sʉ̂a."
           ]
         },
         {

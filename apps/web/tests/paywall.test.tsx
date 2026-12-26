@@ -46,10 +46,10 @@ describe("the offer", () => {
     for (const line of [
       "$19.99 once, tax included. Never renews.",
       "34 more phrases, in a male and a female voice. Both are AI voices for now.",
-      "68 replies you may hear back",
+      "Replies you may hear back to 34 of them",
       "20 more sets of words, and 5 more sentences to build",
       "Always free: 15 phrases with their replies, 7 sets of words, 3 sentences to build, 6 dishes, “Listen to prices”, “Listen to answers” with the free phrases, “How to read the sounds” and the first conversation.",
-      "After 90 days: everything under “You get” locks. Nothing else changes, and you can extend at any time.",
+      "After 90 days: everything under “You get” locks. Nothing else changes, and you can extend before it ends or get a new one later.",
       "Charged once by Paddle. Shows on your statement as PADDLE.NET* STREETTHAI.",
     ]) {
       expect(words).toContain(line);

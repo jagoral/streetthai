@@ -113,6 +113,8 @@ export interface AppSetup {
   before?: readonly string[];
   /** The moving pictures of the Word Sets, unless they are those of the app. */
   movingPictures?: MovingPictures;
+  /** What the browser answers when it is asked to keep the saves. */
+  persist?: () => Promise<boolean>;
   /** The library, unless it is the frozen one. */
   content?: ContentCatalog;
 }
@@ -184,7 +186,10 @@ export async function mountApp(path: string, setup: AppSetup = {}): Promise<Moun
       clock,
     }),
     saved: createSavedStore({ connection, clock }),
-    firstSave: createFirstSave(() => localStorage),
+    firstSave: createFirstSave(
+      () => localStorage,
+      () => (setup.persist === undefined ? undefined : { persist: setup.persist }),
+    ),
     places: createPlaceStore(() => localStorage, metDays),
     metDays,
     missedAnswers: createMissedStore(() => localStorage),
