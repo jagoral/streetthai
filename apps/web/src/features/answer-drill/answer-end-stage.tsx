@@ -64,7 +64,7 @@ export function AnswerEndStage({
           <div className="flex flex-1 shrink-0 flex-col justify-center py-8">
             <p className="min-h-5 pb-3 text-ui-sm text-muted-foreground grand:text-ui-md">
               {answers.some((answer) => lineOf(answer).clip?.source === "preview") &&
-                "Preview Audio"}
+                "AI voice"}
             </p>
             <MissedAnswers
               labelledBy={titleId}

@@ -86,7 +86,7 @@ export function PoliteStage({ audio, sample, motion, ...list }: PoliteStageProps
           <span className="text-ui-lead font-medium">{sample.meaning}</span>{" "}
           {voices.some((option) => sample.lines[option].clip?.source === "preview") && (
             <span className={cn(settingsLabelClassName, "text-muted-foreground")}>
-              Preview Audio
+              AI voice
             </span>
           )}
         </p>

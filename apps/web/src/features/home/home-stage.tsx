@@ -267,7 +267,7 @@ export function HomeStage({
                   </span>
                 )}
                 {line.clip?.source === "preview" && (
-                  <span className="ml-auto text-muted-foreground">Preview Audio</span>
+                  <span className="ml-auto text-muted-foreground">AI voice</span>
                 )}
               </p>
               <div className="flex flex-wrap items-center gap-x-5 gap-y-1">

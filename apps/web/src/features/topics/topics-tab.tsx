@@ -60,7 +60,7 @@ export function TopicsTab({
     <AppShell
       title="Phrases"
       gutter="close"
-      note={topics.some(({ hasPreviewAudio }) => hasPreviewAudio) ? "Preview Audio" : undefined}
+      note={topics.some(({ hasPreviewAudio }) => hasPreviewAudio) ? "AI voice" : undefined}
     >
       <DeviceMarks />
       <div data-settled={useHydrated()} className={cn("contents", hiddenForAccess)}>

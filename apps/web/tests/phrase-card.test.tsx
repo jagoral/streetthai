@@ -149,7 +149,7 @@ test("the player plays the learner's line, and a preview clip is labelled on the
   const audio = new FakeAudioPlayer();
   mountCard(cardWithClip("male"), audio);
   const play = page.getByRole("button", { name: "Play your line" });
-  await expect.element(page.getByRole("main").getByText("Preview Audio")).toBeVisible();
+  await expect.element(page.getByRole("main").getByText("AI voice")).toBeVisible();
 
   await play.click();
 
@@ -263,7 +263,7 @@ test("without a clip for the chosen voice there is no player, and a studio clip 
 
   await expect.element(page.getByRole("button", { name: "Play your line" })).toBeVisible();
   await expect.element(page.getByRole("button", { name: "Slower" })).toBeVisible();
-  await expect.element(page.getByText("Preview Audio")).not.toBeInTheDocument();
+  await expect.element(page.getByText("AI voice")).not.toBeInTheDocument();
 });
 
 test("More holds Show to a local, the voice and the Tip, and nothing for a missing feature", async () => {

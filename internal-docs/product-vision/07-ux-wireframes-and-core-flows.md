@@ -7,7 +7,7 @@
 ## 1. Key Screen Wireframes `[MVP v1.0]`
 
 ### A. Cold-Visitor First 10 Seconds (Zero Signup Wall)
-Cold pages lead with big Play buttons and plain English (Sound Spelling slightly smaller right beside `? Sound Guide` so symbols never intimidate first-time visitors). **Badge Discipline:** W6–7 preview pages display **`[Preview Audio]`** until W9–13 studio recordings replace them with **`[Studio ✓]`**.
+Cold pages lead with big Play buttons and plain English (Sound Spelling slightly smaller right beside `? Sound Guide` so symbols never intimidate first-time visitors). **Badge Discipline:** W6–7 preview pages display **`AI voice`** until W9–13 studio recordings replace them with **`[Studio ✓]`**.
 
 ```text
 ┌─────────────────── /muay-thai (Cold QR) ──────────────────┐
@@ -148,7 +148,7 @@ The Phrase Card fills the screen (`100dvh`) and has one focus: the large line wi
 ```text
 ┌──────────────────────────────────────────────────────────┐
 │  ‹                                                 [ ⋯ ] │
-│  You say  Preview Audio                                  │
+│  You say  AI voice                                       │
 │  Let's just pay it all together                          │
 │                                                          │
 │   jàai    ruam    gan    ləəi    ná     kráp             │
@@ -171,7 +171,7 @@ The Phrase Card fills the screen (`100dvh`) and has one focus: the large line wi
 - **A swipe across the phrase** does the same with a finger, and also goes back. The phrase follows the finger with its neighbour beside it, while Play stays in its place. Where the list ends, and in a phrase opened from a Word Set, it gives way a little and springs back. A swipe that starts at the edge of the screen belongs to the browser. A finger on the screen ends a slide at once, so quick taps on `Next phrase` all count. A screen reader hears the place of the new phrase in its list, and has a link to the phrase before, which shows when it has the focus.
 - **"Please help me!" says when to use it.** A phone keeps the tip of a phrase under More. This phrase shows the first words of its tip under the title: "When: Only for real danger". A desktop shows the whole tip.
 - **Slower** plays at 0.75x and stays on, also in the next Phrase Card, until it is tapped again or the app reloads. Its name stands under the clock in every player, because a clock alone does not say what it does, and the button turns ink while it is on. A tap while the phrase plays slows the voice and the ball from where they are.
-- **`Preview Audio`** stands beside `You say` or `They may say`, over the meaning, while the clip is a **Preview Audio** clip.
+- **`AI voice`** stands beside `You say` or `They may say`, over the meaning, while the clip is a **Preview Audio** clip. The Learner never reads the name "Preview Audio".
 - **More (⋯) sheet:** `Show to a local` (the Thai script full screen, at least 48px, with `Play it out loud`), `Voice` (Male or Female, for the learner's line; a tap switches it in place; `Your voice` and `Their voice` on a card with replies) and the `Tip`. The sheet follows the finger down and closes when it is let go. A clip that plays goes on while the sheet is open.
 - **`Word by word`** is the first row of More when the line has **Word Meanings**. It opens in place and shows each word over its meaning, and a tap on a word plays it. It stays open or closed for every phrase while the app is open.
 - **Save** is a bookmark beside More, on a desktop a button right of Show to a local. With nothing saved, Saved shows no phrase: it says so, and how to save one. It keeps the phrase in the **Memory Bank** on this device ([ADR-0008](../../docs/adr/0008-better-auth-and-rxdb-sync.md#the-memory-bank-is-one-document-per-saved-phrase-on-the-device-only)). The first save on a device says "Saved on this device" for 4 seconds, and a save that fails says "Couldn't save. Try again." A second tap takes the phrase off the list and says "Removed from Saved". It always keeps the whole phrase, never a reply alone, so while a reply is large the bookmark is not there and its place stays free. A small filled one in the row of the learner's own line, on a desktop in its card with the word Saved, then shows that the phrase is saved. On a desktop the lines about a tap on Save stand right under the button; in “Build a sentence” this needs a window of 1280 x 780 px, and a smaller one has them in the small line above the title. It comes back with the learner's own line. List rows, dishes and prices have no Save.
@@ -187,7 +187,7 @@ A tap on a reply makes it the large line, on the same screen. The learner's own 
 │  ‹                                                 [ ⋯ ] │
 │  You say  Let's just pay it all together              ▶  │
 │                                                          │
-│  They may say  Preview Audio                             │
+│  They may say  AI voice                                  │
 │  QR scan or cash?                                        │
 │                                                          │
 │   (tone syllables, strokes, with the ring)               │
@@ -221,7 +221,7 @@ The dish page in the app lets a learner hear one order and show it. It has the P
 ┌──────────────────────────────┐  ┌──────────────────────────────┐
 │  ‹                           │  │  ✕                           │
 │  Pad kra pao                 │  │  In Thai (for the vendor)    │
-│  Preview Audio               │  │  the stored sentence,        │
+│  AI voice                    │  │  the stored sentence,        │
 │                              │  │  as large as it fits         │
 │   (tone syllables, strokes)  │  │                              │
 │                              │  │  Your order (for you)        │
