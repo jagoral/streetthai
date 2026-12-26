@@ -110,6 +110,8 @@ test.each([
   ["where can i eat pad thai", "pad-thai"],
   ["sticky rice with mango", "mango-sticky-rice"],
   ["congee", "joke"],
+  ["jok", "joke"],
+  ["joke", "joke"],
   ["mango smoothies", "mango-smoothie"],
   ["mango shake", "mango-smoothie"],
 ])("“%s” finds the dish %s first", (typed, slug) => {
