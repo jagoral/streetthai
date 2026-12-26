@@ -1,5 +1,11 @@
 import type { Voice } from "@streetthai/content";
 import { describe, expect, test } from "vitest";
+import {
+  noChoices,
+  places,
+  type Choices,
+  type Place,
+} from "../src/features/conversation/conversation-places.ts";
 import { noteOf, plainNote, statusOf } from "../src/features/conversation/conversation-copy.ts";
 import {
   conversationButtons,
@@ -11,18 +17,14 @@ import {
   keyBefore,
   keyOf,
   openConversation,
-  places,
   type ConversationEvent,
   type ConversationRun,
-  type Place,
 } from "../src/features/conversation/conversation-run.ts";
 import {
   knownChoices,
-  noChoices,
   ownKeys,
   spelled,
   stepOf,
-  type Choices,
 } from "../src/features/conversation/conversation-steps.ts";
 import { writtenCountry } from "../src/features/conversation/written-country.ts";
 import { conversation, manyCountries } from "./conversation-library.ts";
