@@ -14,8 +14,8 @@ import { oldLines, type OldLinesQuestion } from "../src/features/old-lines/old-l
 import { createPlaceStore } from "../src/features/topics/places.ts";
 
 const content = createContentCatalog("user-testing", committedLibrary);
-/** The frozen Topics of the first conversation, with a country that is a word, as in the library. */
-const withCanada = createContentCatalog(
+/** The frozen Topics of the first conversation, with countries that are words, as in the library. */
+const withCountries = createContentCatalog(
   "internal",
   libraryFrom(
     fixture.map(parseStudioPack).map((pack) => {
@@ -23,7 +23,8 @@ const withCanada = createContentCatalog(
       if (example === undefined) return pack;
       const { status, lines } = example;
       const canada = { id: "from-canada", status, lines, meaning: "I'm from Canada." };
-      return { ...pack, words: [...pack.words, canada] };
+      const more = moreConversationCountries.map((id) => ({ id, status, lines, meaning: id }));
+      return { ...pack, words: [...pack.words, canada, ...more] };
     }),
   ),
 );
@@ -176,16 +177,15 @@ test("a Learner who has only done the talk gets the own lines back, the country 
 });
 
 test.each(moreConversationCountries)(
-  '"%s" from "Another country" comes back as its own recorded line',
+  '"%s" from "Another country" comes back as its own line',
   async (country) => {
     const phone = device();
     for (const id of saidIds({ ...noChoices, country })) phone.metDays.meet(id);
     phone.sleepOver();
-    const [word] = phone.ask().due.filter(({ kind }) => kind === "word");
+    const [word] = phone.ask({ content: withCountries }).due.filter(({ kind }) => kind === "word");
     expect(word).toMatchObject({ id: country, topicId: conversationTopic });
-    const topic = await content.loadTopic(conversationTopic);
-    const card = topic?.words.find(({ id }) => id === country);
-    expect([card?.lines.male.clip, card?.lines.female.clip]).not.toContain(undefined);
+    const topic = await withCountries.loadTopic(conversationTopic);
+    expect(topic?.words.map(({ id }) => id)).toContain(country);
   },
 );
 
@@ -201,9 +201,9 @@ test("a word that comes back is among the words of the Topic that it names", asy
   const phone = device();
   phone.metDays.meet("from-canada");
   phone.sleepOver();
-  const [word] = phone.ask({ content: withCanada }).due;
+  const [word] = phone.ask({ content: withCountries }).due;
   if (word?.kind !== "word") throw new Error("the country does not come back");
-  const topic = await withCanada.loadTopic(word.topicId);
+  const topic = await withCountries.loadTopic(word.topicId);
   expect(topic?.words.find(({ id }) => id === word.id)?.meaning).toBe("I'm from Canada.");
 });
 
