@@ -232,6 +232,7 @@ export default defineConfig({
   environments: {
     client: {
       build: {
+        sourcemap: true,
         rolldownOptions: { output: { codeSplitting: { groups: filesTogether } } },
       },
     },
