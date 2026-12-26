@@ -6,8 +6,9 @@ import {
   type PhraseSize,
   type Tone,
 } from "@streetthai/ui";
+import type { Choices } from "./conversation-places.ts";
 import { gapHint, ownWord } from "./conversation-copy.ts";
-import type { Choices, ConversationStep, StepWord } from "./conversation-steps.ts";
+import type { ConversationStep, StepWord } from "./conversation-steps.ts";
 
 /** Where every part of a line stands, in px from its top left. */
 export interface FittedConversationLine {

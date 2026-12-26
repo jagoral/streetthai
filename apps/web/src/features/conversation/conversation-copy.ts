@@ -1,6 +1,13 @@
 import { spokenTones } from "../../lib/spoken-tones.ts";
 import { conversationTopicTitle, politeWords, type Voice } from "@streetthai/content";
 import {
+  keysOf,
+  type Choices,
+  type EndPage,
+  type Place,
+  type StepKey,
+} from "./conversation-places.ts";
+import {
   asksOfBee,
   hidesLetters,
   isAsking,
@@ -9,18 +16,13 @@ import {
   isListening,
   keyOf,
   type ConversationRun,
-  type Place,
 } from "./conversation-run.ts";
 import {
   gapAt,
-  keysOf,
   spelled,
   stopsAtGap,
-  type Choices,
   type ConversationStep,
-  type EndPage,
   type Speaker,
-  type StepKey,
 } from "./conversation-steps.ts";
 import { highPoliteReason, whyHighPoliteWord } from "../../lib/high-polite-word.ts";
 
@@ -114,34 +116,6 @@ export function turnLabel(
   if (speaker === "you" || isAskingPrice({ place, pickedPrice })) return "Your turn";
   if (place.part === "stall") return `The ${seller} says`;
   return `${knowsName(place) ? other.name : other.stranger} says`;
-}
-
-/** The button that leads back to the place where the conversation was left. */
-export function goOnLabel(place: Place, choices: Pick<Choices, "occupation">): string {
-  if (!("key" in place)) return "Go on to your lines";
-  const line = keysOf(place.part, choices).indexOf(place.key) + 1;
-  if (place.part === "talk") return line === 0 ? "Go on with Bee" : `Go on with Bee, line ${line}`;
-  return line === 0 ? "Go on" : `Go on from line ${line}`;
-}
-
-/**
- * The quiet button under it, which opens the first line, or the line where a practice was left. After these
- * lines it says how many come, because the talk has a line 1 too. "Again" says that the Learner knows them,
- * and "first" that the talk still comes after them.
- */
-export function startAgainLabel(
-  place: Place,
-  choices: Pick<Choices, "occupation">,
-  practice?: Place,
-): string {
-  const lines = keysOf("learn", choices);
-  if (practice !== undefined && "key" in practice) {
-    const line = lines.indexOf(practice.key) + 1;
-    return line === 0 ? "Go on practising" : `Go on practising, line ${line}`;
-  }
-  return place.part === "learn"
-    ? "Start again from line 1"
-    : `Practise all ${lines.length} lines again first`;
 }
 
 /** The English of a line, with the Learner's own word when it stands there. */

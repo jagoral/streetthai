@@ -8,10 +8,10 @@ import {
 import {
   keysOf,
   noChoices,
-  stepOf,
   type Choices,
   type StepKey,
-} from "../src/features/conversation/conversation-steps.ts";
+} from "../src/features/conversation/conversation-places.ts";
+import { stepOf } from "../src/features/conversation/conversation-steps.ts";
 import { nameWords } from "../src/features/conversation/word-names.ts";
 import { conversation } from "./conversation-library.ts";
 

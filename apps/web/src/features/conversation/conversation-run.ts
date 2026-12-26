@@ -1,19 +1,14 @@
 import type { StepButtons } from "../steps/step-buttons.ts";
 import {
-  endPages,
-  gapAt,
+  isSamePlace,
   keysOf,
-  speakerOf,
-  stopsAtGap,
-  talkParts,
+  placesOf,
   type Choices,
-  type EndPage,
   type Part,
+  type Place,
   type StepKey,
-} from "./conversation-steps.ts";
-
-/** What the page shows: a line, the Learner's own lines, or the same page after Talk with Bee. */
-export type Place = { readonly part: Part; readonly key: StepKey } | { readonly part: EndPage };
+} from "./conversation-places.ts";
+import { endPages, gapAt, speakerOf, stopsAtGap, talkParts } from "./conversation-steps.ts";
 
 /** Where the Learner is in the first conversation, and what is said. */
 export interface ConversationRun {
@@ -304,23 +299,6 @@ export function keyBefore({
   );
   const before = keys[keys.indexOf(place.key) - 1];
   return before ?? (place.part === "learn" ? "own-hello" : undefined);
-}
-
-/** Every place in the order of the addresses, whatever the Learner chose. */
-export const places: readonly Place[] = [
-  ...placesOf("learn", { occupation: undefined }),
-  { part: "lines" },
-  ...placesOf("talk", { occupation: undefined }),
-  { part: "done" },
-];
-
-export function isSamePlace(one: Place, other: Place): boolean {
-  if (one.part !== other.part) return false;
-  return !("key" in one) || !("key" in other) || one.key === other.key;
-}
-
-function placesOf(part: Part, choices: Pick<Choices, "occupation">): readonly Place[] {
-  return keysOf(part, choices).map((key) => ({ part, key }));
 }
 
 /** Whether the line of the recording has not yet given way to the Learner's own word. */
