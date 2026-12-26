@@ -6211,6 +6211,58 @@
       "date": "2026-12-25"
     }
   ],
+  "from-austria": [
+    {
+      "textHash": "7f56fbb33dd66e195d56d78bbb1078dbe03407404b18160657a82e696e5df8d6",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "มาจากออสเตรียครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-26"
+    },
+    {
+      "textHash": "7f56fbb33dd66e195d56d78bbb1078dbe03407404b18160657a82e696e5df8d6",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "I'm from Austria; fine.",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-26"
+    }
+  ],
+  "from-belgium": [
+    {
+      "textHash": "01051f54f7c05a9b259fb61bf3540dbe1b1578a2d3692b78d2d51e4f2bfdc269",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "มาจากเบลเยียมครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-26"
+    },
+    {
+      "textHash": "01051f54f7c05a9b259fb61bf3540dbe1b1578a2d3692b78d2d51e4f2bfdc269",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "I'm from Belgium; fine.",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-26"
+    }
+  ],
   "from-canada": [
     {
       "textHash": "3d8c442a53997956f489d715e11285bcef423a4d213b4f83c0c9af72d32e6e31",
@@ -6235,6 +6287,84 @@
         }
       ],
       "date": "2026-12-25"
+    }
+  ],
+  "from-china": [
+    {
+      "textHash": "3a289ee59344e485c0ecc222d7758336383c6b7631dffca22fcfbfef7d597270",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "มาจากจีนครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-26"
+    },
+    {
+      "textHash": "3a289ee59344e485c0ecc222d7758336383c6b7631dffca22fcfbfef7d597270",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "I'm from China; fine.",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-26"
+    }
+  ],
+  "from-denmark": [
+    {
+      "textHash": "4c3965c3a093fa92d8b255ffbb720d28e74bf1cf6b5799a4cdb54301528c50b4",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "มาจากเดนมาร์กครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-26"
+    },
+    {
+      "textHash": "4c3965c3a093fa92d8b255ffbb720d28e74bf1cf6b5799a4cdb54301528c50b4",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "I'm from Denmark; fine.",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-26"
+    }
+  ],
+  "from-finland": [
+    {
+      "textHash": "0e092d3605d5025dd62ad5639f0ac3fe6c2e15b7f497e8ee4e1b1f7a3b608c0b",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "มาจากฟินแลนด์ครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-26"
+    },
+    {
+      "textHash": "0e092d3605d5025dd62ad5639f0ac3fe6c2e15b7f497e8ee4e1b1f7a3b608c0b",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "I'm from Finland; fine.",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-26"
     }
   ],
   "from-france": [
@@ -6315,6 +6445,84 @@
       "date": "2026-12-25"
     }
   ],
+  "from-ireland": [
+    {
+      "textHash": "5a480c07b1aac35695b1b2adc5be481792392d3a5fbc914a1f8fffc616d7e731",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "มาจากไอร์แลนด์ครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-26"
+    },
+    {
+      "textHash": "5a480c07b1aac35695b1b2adc5be481792392d3a5fbc914a1f8fffc616d7e731",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "I'm from Ireland; fine.",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-26"
+    }
+  ],
+  "from-israel": [
+    {
+      "textHash": "20b69d8eadd68f06ef7f10dffaf30333ef93ecc36332d3b3a860e973e0d8ab8d",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "มาจากอิสราเอลครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-26"
+    },
+    {
+      "textHash": "20b69d8eadd68f06ef7f10dffaf30333ef93ecc36332d3b3a860e973e0d8ab8d",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "I'm from Israel; fine.",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-26"
+    }
+  ],
+  "from-italy": [
+    {
+      "textHash": "6e86e04b6553f1a2157dd538de8aad5d56f7bbc7330b6dcf2b8bad96a90b93fb",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "มาจากอิตาลีครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-26"
+    },
+    {
+      "textHash": "6e86e04b6553f1a2157dd538de8aad5d56f7bbc7330b6dcf2b8bad96a90b93fb",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "I'm from Italy; fine.",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-26"
+    }
+  ],
   "from-japan": [
     {
       "textHash": "f63bfc0eb5208185247b669a859ba251d32cdbf140d5a8c50e5175ec246e788a",
@@ -6341,6 +6549,84 @@
       "date": "2026-12-25"
     }
   ],
+  "from-malaysia": [
+    {
+      "textHash": "144d8d1e981ecf890e36432655fb0a7d2f12e32972968226295a695f27d2338d",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "มาจากมาเลเซียครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-26"
+    },
+    {
+      "textHash": "144d8d1e981ecf890e36432655fb0a7d2f12e32972968226295a695f27d2338d",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "I'm from Malaysia; fine.",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-26"
+    }
+  ],
+  "from-new-zealand": [
+    {
+      "textHash": "68ef8e6e60562477edc917d2a953a6f840c0f89dd3eb5ad767b24a4cb46edbe8",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "มาจากนิวซีแลนด์ครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-26"
+    },
+    {
+      "textHash": "68ef8e6e60562477edc917d2a953a6f840c0f89dd3eb5ad767b24a4cb46edbe8",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "I'm from New Zealand; fine.",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-26"
+    }
+  ],
+  "from-norway": [
+    {
+      "textHash": "fb8954003d043faf0808cbe9ca4a83ef06171dbe1c8157d2042ab8098112328d",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "มาจากนอร์เวย์ครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-26"
+    },
+    {
+      "textHash": "fb8954003d043faf0808cbe9ca4a83ef06171dbe1c8157d2042ab8098112328d",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "I'm from Norway; fine.",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-26"
+    }
+  ],
   "from-poland": [
     {
       "textHash": "17f550a467a73c3bed8e3caf365b9a51109a8054282e6d792835cc14f0ab2389",
@@ -6365,6 +6651,214 @@
         }
       ],
       "date": "2026-12-25"
+    }
+  ],
+  "from-russia": [
+    {
+      "textHash": "846beb5147c9a058676fa8cbd352bea0b2707dc41d3d2ee44f0072755ef56196",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "มาจากรัสเซียครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-26"
+    },
+    {
+      "textHash": "846beb5147c9a058676fa8cbd352bea0b2707dc41d3d2ee44f0072755ef56196",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "I'm from Russia; fine.",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-26"
+    }
+  ],
+  "from-singapore": [
+    {
+      "textHash": "c8349905980cc8f25f9910691cc05013cb3674888f7ef881c4b65a0a4370faab",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "มาจากสิงคโปร์ครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-26"
+    },
+    {
+      "textHash": "c8349905980cc8f25f9910691cc05013cb3674888f7ef881c4b65a0a4370faab",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "I'm from Singapore; fine.",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-26"
+    }
+  ],
+  "from-south-korea": [
+    {
+      "textHash": "68cb568596266cb686bc0cfd8077e87dbb29f33b7dcf07667a9d66357fb1301a",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "มาจากเกาหลีใต้ครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-26"
+    },
+    {
+      "textHash": "68cb568596266cb686bc0cfd8077e87dbb29f33b7dcf07667a9d66357fb1301a",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "I'm from Korea (usually understood as South Korea); fine.",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-26"
+    }
+  ],
+  "from-spain": [
+    {
+      "textHash": "52fddee677bebd2dfc7af8d1ee3418def2d773551d9ca246b19a3cd8de13f963",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "มาจากสเปนครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-26"
+    },
+    {
+      "textHash": "52fddee677bebd2dfc7af8d1ee3418def2d773551d9ca246b19a3cd8de13f963",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "I'm from Spain; fine.",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-26"
+    }
+  ],
+  "from-sweden": [
+    {
+      "textHash": "c7180cbacc62e992214284fa9a79586359d62a52f5cc5dffe83d2e7e5cb29d84",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "มาจากสวีเดนครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-26"
+    },
+    {
+      "textHash": "c7180cbacc62e992214284fa9a79586359d62a52f5cc5dffe83d2e7e5cb29d84",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "I'm from Sweden; fine.",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-26"
+    }
+  ],
+  "from-switzerland": [
+    {
+      "textHash": "31167f9b57effded99e474d20b5fa896238ea987a994878f07803f7166999ac2",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "มาจากสวิตเซอร์แลนด์ครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-26"
+    },
+    {
+      "textHash": "31167f9b57effded99e474d20b5fa896238ea987a994878f07803f7166999ac2",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "I'm from Switzerland; fine (people also casually shorten it to สวิส).",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-26"
+    }
+  ],
+  "from-the-netherlands": [
+    {
+      "textHash": "300b1c8524106aeb6db87c14b82370de5956683542fdd2733b37f8d5dd446e71",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "มาจากเนเธอร์แลนด์ครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-26"
+    },
+    {
+      "textHash": "300b1c8524106aeb6db87c14b82370de5956683542fdd2733b37f8d5dd446e71",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "I'm from the Netherlands; fine (some Thai speakers also say ฮอลแลนด์ in casual speech).",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-26"
+    }
+  ],
+  "from-the-philippines": [
+    {
+      "textHash": "2d47012fd1f2e3d33f767841b24588d3d6d9159faff7d1bb2283982fff9b35f2",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "มาจากฟิลิปปินส์ครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-26"
+    },
+    {
+      "textHash": "2d47012fd1f2e3d33f767841b24588d3d6d9159faff7d1bb2283982fff9b35f2",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "I'm from the Philippines; fine.",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-26"
     }
   ],
   "from-the-us": [
@@ -25419,6 +25913,32 @@
       "date": "2026-12-25"
     }
   ],
+  "word-austria": [
+    {
+      "textHash": "7a43d9a548156e97d29c09701ca38501a5ba66b5c34fe0a5b978efa5bfe879a4",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "ออสเตรีย",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-26"
+    },
+    {
+      "textHash": "7a43d9a548156e97d29c09701ca38501a5ba66b5c34fe0a5b978efa5bfe879a4",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "Austria; fine.",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-26"
+    }
+  ],
   "word-back": [
     {
       "textHash": "d0cb15426d152c976af22d19945ff8a250a57669f69ad899b27571b3c3523bbf",
@@ -25755,6 +26275,32 @@
         }
       ],
       "date": "2026-12-25"
+    }
+  ],
+  "word-belgium": [
+    {
+      "textHash": "df7624f28f06d342448667754c4d6e2d472a411b879e05fa4839b284a3e33be5",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "เบลเยียม",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-26"
+    },
+    {
+      "textHash": "df7624f28f06d342448667754c4d6e2d472a411b879e05fa4839b284a3e33be5",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "Belgium; fine.",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-26"
     }
   ],
   "word-belt": [
@@ -26535,6 +27081,32 @@
       "date": "2026-12-26"
     }
   ],
+  "word-china": [
+    {
+      "textHash": "851455581e5fc5948d838f31a1d090c6154db90f0ff58ed124d35b39c7b75eab",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "จีน",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-26"
+    },
+    {
+      "textHash": "851455581e5fc5948d838f31a1d090c6154db90f0ff58ed124d35b39c7b75eab",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "China; fine.",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-26"
+    }
+  ],
   "word-chopsticks": [
     {
       "textHash": "db26d87f000a5aa45374a6632e1999253377a87c72667dd74933c9fbf42525c5",
@@ -27152,6 +27724,32 @@
       "lines": [
         {
           "first": "to fry / deep-fried; fine.",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-26"
+    }
+  ],
+  "word-denmark": [
+    {
+      "textHash": "41525e6b2ae510e57d7ac078cfb8996ab0b768bfa6bc642ad14bc7de56cc6b33",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "เดนมาร์ก",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-26"
+    },
+    {
+      "textHash": "41525e6b2ae510e57d7ac078cfb8996ab0b768bfa6bc642ad14bc7de56cc6b33",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "Denmark; fine.",
           "marks": "22222",
           "problem": null
         }
@@ -29231,6 +29829,32 @@
       "date": "2026-12-25"
     }
   ],
+  "word-finland": [
+    {
+      "textHash": "48c8b9244b28e7139e3e1eb567e0eaf91d8b47466955322bc3b77bb5c1134165",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "ฟินแลนด์",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-26"
+    },
+    {
+      "textHash": "48c8b9244b28e7139e3e1eb567e0eaf91d8b47466955322bc3b77bb5c1134165",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "Finland; fine.",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-26"
+    }
+  ],
   "word-fish": [
     {
       "textHash": "4f64b0de2dd6941dadb5649585d0af5beb20cef8fec155e51b100ff1c22c6fa5",
@@ -30809,6 +31433,32 @@
       "date": "2026-12-25"
     }
   ],
+  "word-ireland": [
+    {
+      "textHash": "602ed2bee6d7d9792754595500bc745403d179411fb0605c95f4c8f4135c6ff2",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "ไอร์แลนด์",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-26"
+    },
+    {
+      "textHash": "602ed2bee6d7d9792754595500bc745403d179411fb0605c95f4c8f4135c6ff2",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "Ireland; fine.",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-26"
+    }
+  ],
   "word-is-cheap": [
     {
       "textHash": "556ef0103bbba5bc42bc42616f71e235e7ce2f7a89399e213319f7c67f39859b",
@@ -31141,6 +31791,58 @@
         }
       ],
       "date": "2026-12-25"
+    }
+  ],
+  "word-israel": [
+    {
+      "textHash": "9d731f7fdbf629f651d6c1a5d4bd043df1cca558a0de8d671786b5c69e084e17",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "อิสราเอล",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-26"
+    },
+    {
+      "textHash": "9d731f7fdbf629f651d6c1a5d4bd043df1cca558a0de8d671786b5c69e084e17",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "Israel; fine.",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-26"
+    }
+  ],
+  "word-italy": [
+    {
+      "textHash": "2fb10d06d44916fd185d7cdf03a0022f10ee6af97f73d7fbb1e598ed31eb4313",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "อิตาลี",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-26"
+    },
+    {
+      "textHash": "2fb10d06d44916fd185d7cdf03a0022f10ee6af97f73d7fbb1e598ed31eb4313",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "Italy; fine.",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-26"
     }
   ],
   "word-january": [
@@ -31609,6 +32311,32 @@
         }
       ],
       "date": "2026-12-25"
+    }
+  ],
+  "word-malaysia": [
+    {
+      "textHash": "69120d24c7d4a84260855406bd2dbfce27dbc6fbc7063985de30c0968e57acb5",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "มาเลเซีย",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-26"
+    },
+    {
+      "textHash": "69120d24c7d4a84260855406bd2dbfce27dbc6fbc7063985de30c0968e57acb5",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "Malaysia; fine.",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-26"
     }
   ],
   "word-man": [
@@ -32287,6 +33015,32 @@
       "date": "2026-12-25"
     }
   ],
+  "word-new-zealand": [
+    {
+      "textHash": "e0c0e5c280d10877b8bc7a721c4a1ce345717d1075be9b1d27a316cbf49c462f",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "นิวซีแลนด์",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-26"
+    },
+    {
+      "textHash": "e0c0e5c280d10877b8bc7a721c4a1ce345717d1075be9b1d27a316cbf49c462f",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "New Zealand; fine.",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-26"
+    }
+  ],
   "word-next-month": [
     {
       "textHash": "75addaeca4e2ccbe0d7c598e98cab96e1d1837298c69d9eba28a3da19d29f7f5",
@@ -32467,6 +33221,32 @@
         }
       ],
       "date": "2026-12-25"
+    }
+  ],
+  "word-norway": [
+    {
+      "textHash": "46b812253e831d0c611235ab8e7064234fd91df264cb86293c11c9e78b2d96f8",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "นอร์เวย์",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-26"
+    },
+    {
+      "textHash": "46b812253e831d0c611235ab8e7064234fd91df264cb86293c11c9e78b2d96f8",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "Norway; fine.",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-26"
     }
   ],
   "word-nose": [
@@ -33741,6 +34521,32 @@
       "date": "2026-12-25"
     }
   ],
+  "word-russia": [
+    {
+      "textHash": "a8269dfc69bbd7abd248a28fee000cb7f4be17c0bf70ca2bc651569891b7fda6",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "รัสเซีย",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-26"
+    },
+    {
+      "textHash": "a8269dfc69bbd7abd248a28fee000cb7f4be17c0bf70ca2bc651569891b7fda6",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "Russia; fine.",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-26"
+    }
+  ],
   "word-sad": [
     {
       "textHash": "f524c14196ff1c35320b05cae5d50e5a207fc40968d1d0e4529c29d2adf107e8",
@@ -34285,6 +35091,32 @@
       "date": "2026-12-25"
     }
   ],
+  "word-singapore": [
+    {
+      "textHash": "7879c542389557de39452bdf2a11e0cf7701d6a9cabd9dd5d964438afc76f18e",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "สิงคโปร์",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-26"
+    },
+    {
+      "textHash": "7879c542389557de39452bdf2a11e0cf7701d6a9cabd9dd5d964438afc76f18e",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "Singapore; fine.",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-26"
+    }
+  ],
   "word-six": [
     {
       "textHash": "07eeae8349d596dd69dd354ed5ecab5025564cef6ed89fe707de6b6c4947e16f",
@@ -34775,6 +35607,58 @@
       "date": "2026-12-25"
     }
   ],
+  "word-south-korea": [
+    {
+      "textHash": "9d7c097786dbe4cd0312faf98f8b97a4a30a5b3970fa8cb8b25010bf05e2b461",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "เกาหลีใต้",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-26"
+    },
+    {
+      "textHash": "9d7c097786dbe4cd0312faf98f8b97a4a30a5b3970fa8cb8b25010bf05e2b461",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "Korea (usually understood as South Korea in everyday speech); fine.",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-26"
+    }
+  ],
+  "word-spain": [
+    {
+      "textHash": "e7a1109786f16bd6b699ee491e12683e118683f0221aac36765531b9e8e6adc9",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "สเปน",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-26"
+    },
+    {
+      "textHash": "e7a1109786f16bd6b699ee491e12683e118683f0221aac36765531b9e8e6adc9",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "Spain; fine.",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-26"
+    }
+  ],
   "word-spicy": [
     {
       "textHash": "4e3fb8e0da434ead06437f5299f5be423a9af784a26b175b0e43567f62cf5a4b",
@@ -35061,6 +35945,32 @@
       "date": "2026-12-25"
     }
   ],
+  "word-sweden": [
+    {
+      "textHash": "0ab378bc2765df24b595ede02202b1f811aa3b1eff7d66b0049bd527b1bc23b2",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "สวีเดน",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-26"
+    },
+    {
+      "textHash": "0ab378bc2765df24b595ede02202b1f811aa3b1eff7d66b0049bd527b1bc23b2",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "Sweden; fine.",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-26"
+    }
+  ],
   "word-sweet": [
     {
       "textHash": "e4e8b9c481e28268fe15425728d5dec8b634114ab9433353e76f18ae1773e3ea",
@@ -35137,6 +36047,32 @@
         }
       ],
       "date": "2026-12-25"
+    }
+  ],
+  "word-switzerland": [
+    {
+      "textHash": "fb5777c11f7db394121e81479a3f0555f929d4a4faca544b5dd4d521ba7b2737",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "สวิตเซอร์แลนด์",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-26"
+    },
+    {
+      "textHash": "fb5777c11f7db394121e81479a3f0555f929d4a4faca544b5dd4d521ba7b2737",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "Switzerland; fine (people also casually shorten it to สวิส).",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-26"
     }
   ],
   "word-table": [
@@ -35423,6 +36359,58 @@
         }
       ],
       "date": "2026-12-25"
+    }
+  ],
+  "word-the-netherlands": [
+    {
+      "textHash": "bf24b3862fe08b26d90bc03bf50c1c6eb48eb08e6036bb558bf95a79bcadfe81",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "เนเธอร์แลนด์",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-26"
+    },
+    {
+      "textHash": "bf24b3862fe08b26d90bc03bf50c1c6eb48eb08e6036bb558bf95a79bcadfe81",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "the Netherlands; fine (some Thai speakers also say ฮอลแลนด์ in casual speech).",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-26"
+    }
+  ],
+  "word-the-philippines": [
+    {
+      "textHash": "10cd733b1dd1b0965de14d0671e05e77b26de437409120474e4930d30943860b",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "ฟิลิปปินส์",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-26"
+    },
+    {
+      "textHash": "10cd733b1dd1b0965de14d0671e05e77b26de437409120474e4930d30943860b",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "the Philippines; fine.",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-26"
     }
   ],
   "word-the-uk": [

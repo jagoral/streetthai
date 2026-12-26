@@ -62,6 +62,26 @@ export const toneEvidence: readonly ProvenTone[] = [
     tones: ["mid", "mid", "falling"],
     source: wiktionary("โปรแกรมเมอร์", "bproo-grɛm-mə̂ə"),
   },
+  { word: "ออสเตรีย", tones: ["high", "mid"], source: wiktionary("ออสเตรีย", "ɔ́ɔs-dtriia") },
+  { word: "เบลเยียม", tones: ["mid", "falling"], source: wiktionary("เบลเยียม", "beel-yîiam") },
+  { word: "เดนมาร์ก", tones: ["mid", "low"], source: wiktionary("เดนมาร์ก", "den-màak") },
+  {
+    word: "อิสราเอล",
+    tones: ["low", "low", "mid", "mid"],
+    source: wiktionary("อิสราเอล", "ìt-sà-raa-eel"),
+  },
+  { word: "อิตาลี", tones: ["low", "mid", "falling"], source: wiktionary("อิตาลี", "ì-dtaa-lîi") },
+  { word: "สวีเดน", tones: ["low", "mid", "mid"], source: wiktionary("สวีเดน", "sà-wii-den") },
+  {
+    word: "สวิตเซอร์แลนด์",
+    tones: ["low", "high", "mid", "mid"],
+    source: wiktionary("สวิตเซอร์แลนด์", "sà-wít-səə-lɛɛn"),
+  },
+  {
+    word: "เนเธอร์แลนด์",
+    tones: ["mid", "falling", "mid"],
+    source: wiktionary("เนเธอร์แลนด์", "nee-tə̂ə-lɛɛn"),
+  },
 ];
 
 function wiktionary(word: string, reading: string): ToneSource {
