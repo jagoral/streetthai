@@ -20,7 +20,7 @@ export const aboutMe: MapTopic = {
           meaning: "How long have you been here?",
           intent:
             "Ask another newcomer, or anyone who came from somewhere else, how long they have been in this place so far.",
-          hint: "The short everyday question between new friends, without a word for you unless the line needs it. It asks about the time up to now, not about how long somebody will stay. Say it with the verb for being or living in a place, because with come alone it sounds as if a verb is missing. The replies are short, natural answers with the time first.",
+          hint: "The question that people really ask most, without a word for you: stay, here, long time, yet? (yùu thîi-nîi naan rʉ̌ʉ yang). The tip, in exactly these words: Word for word: “long yet?”. People also ask gìi wan lɛ́ɛo, how many days? Answer with your time: sɔ̌ɔng dʉan lɛ́ɛo, two months already. Keep both replies word for word.",
           sentence: "question",
           to: "new-friend",
           verbs: ["be-at"],
@@ -106,7 +106,7 @@ export const aboutMe: MapTopic = {
           id: "how-long-staying",
           meaning: "How long are you staying?",
           intent: "Ask another traveller how much longer they will be here, looking ahead.",
-          hint: "It looks ahead and must differ clearly from How long have you been here?. The tip shows the difference between the two questions in one sentence.",
+          hint: "It looks ahead and must differ clearly from How long have you been here?. Keep the line, the Word Meanings and the replies. The tip, in exactly these words: Jà, will, asks about the time ahead. For the time until now, people ask yùu tîi-nîi naan rʉ̌ʉ yang, how long have you been here?",
           sentence: "question",
           to: "new-friend",
           verbs: ["be-at"],
