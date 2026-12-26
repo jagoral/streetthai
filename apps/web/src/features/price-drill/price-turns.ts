@@ -1,6 +1,7 @@
 import type { PriceItem } from "@streetthai/content";
 import type { StageMemory } from "../../stage/stage-memory.ts";
 import type { Random } from "../../lib/shuffled.ts";
+import { noteRunEnd, type DrillPrice } from "./bare-numbers.ts";
 import {
   askedAnew,
   inOtherVoice,
@@ -27,7 +28,7 @@ export interface PriceScore {
   readonly of: number;
 }
 
-export function startTurns(prices: readonly PriceItem[], random: Random): PriceTurns {
+export function startTurns(prices: readonly DrillPrice[], random: Random): PriceTurns {
   const questions = questionsInTurns(prices, "female", random);
   return { questions, lastPicks: new Map(), round: { questions, index: 0, picks: [] } };
 }
@@ -99,8 +100,12 @@ export function scoreOf(turns: PriceTurns): PriceScore {
 
 /** Keeps an unfinished run for this visit. A finished one is forgotten, so the next starts at 1. */
 export function keepTurns(memory: StageMemory, turns: PriceTurns): void {
-  if (turns.round.index < turns.round.questions.length) keptRuns.set(memory, turns);
-  else keptRuns.delete(memory);
+  if (turns.round.index < turns.round.questions.length) {
+    keptRuns.set(memory, turns);
+    return;
+  }
+  keptRuns.delete(memory);
+  noteRunEnd(memory, stillMissed(turns));
 }
 
 /** The unfinished run of this visit, unless one of its prices is not among `prices` any more. */

@@ -25,8 +25,10 @@ export interface FitLineOptions {
   readonly firstRow?: number | undefined;
   /** `home` has the thinner strokes of the one giant phrase on Home. */
   readonly look?: LineLook;
-  /** The meanings that stand under the strokes. They make the words smaller, never the rows more. */
+  /** The meanings that stand under the strokes. They make the words smaller, and the rows more only with `breaksForMeanings`. */
   readonly meanings?: MeaningsBelow | undefined;
+  /** Whether a line takes two rows when its meanings are too wide for one at the `smallest` size. */
+  readonly breaksForMeanings?: boolean;
 }
 
 export interface MeaningsBelow {
@@ -72,15 +74,21 @@ export function fitLine({
   firstRow,
   look = "stage",
   meanings,
+  breaksForMeanings = false,
 }: FitLineOptions): FittedLine {
   const oneRow = largestFitting(syllables, width, largest, smallest);
-  if (oneRow !== undefined) {
+  const isTooWide =
+    breaksForMeanings &&
+    meanings !== undefined &&
+    widthWithMeanings(syllables, smallest, meanings) > width;
+  if (oneRow !== undefined && !isTooWide) {
     const below = meanings?.height ?? 0;
     const fits = (word: number) =>
       lineSize(word, look).rowHeight + below <= room &&
       (meanings === undefined || widthWithMeanings(syllables, word, meanings) <= width);
+    const least = breaksForMeanings ? Math.min(smallest, leastInRoom) : leastInRoom;
     let word = oneRow;
-    while (!fits(word) && word > leastInRoom) word -= 1;
+    while (!fits(word) && word > least) word -= 1;
     const size = lineSize(word, look);
     const height = size.rowHeight + below;
     return { rows: [{ from: 0, to: syllables.length, size }], gap: 0, height };

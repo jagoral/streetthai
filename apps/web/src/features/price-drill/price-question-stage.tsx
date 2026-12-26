@@ -20,6 +20,7 @@ import { StageWords } from "../../stage/stage-words.tsx";
 import { useSlowerEnd, useSlowReplay } from "../answer-drill/use-slow-replay.ts";
 import { StageClipError } from "../phrases/phrase-stage.tsx";
 import { meantWords } from "../phrases/word-meanings.ts";
+import { nowInSentence } from "./bare-numbers.ts";
 import { ExitLink } from "./exit-link.tsx";
 import type { PricesExit } from "./prices-search.ts";
 import { numberSum } from "./number-sum.ts";
@@ -50,6 +51,8 @@ export interface PriceQuestionStageProps {
   onClose: () => void;
   /** Plays the clip as soon as the question opens. */
   playAtOnce: boolean;
+  /** Whether the numbers before it stood alone, so that one line says what is new. */
+  isFirstSentence?: boolean;
   motion?: RideMotion | undefined;
 }
 
@@ -73,6 +76,7 @@ export function PriceQuestionStage({
   exit,
   onClose,
   playAtOnce,
+  isFirstSentence = false,
   motion = browserMotion,
 }: PriceQuestionStageProps) {
   const window = useStageWindow();
@@ -285,6 +289,8 @@ export function PriceQuestionStage({
               <div className="max-w-110 snug:max-w-120 grand:max-w-130">
                 <StageClipError playback={playback} />
               </div>
+            ) : isFirstSentence && !isAnswered ? (
+              <p className="text-ui-md">{nowInSentence}</p>
             ) : (
               index === 0 &&
               !isAnswered &&

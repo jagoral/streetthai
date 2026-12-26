@@ -20,6 +20,7 @@ import { KnownNote } from "./known-note.tsx";
 import { ScenePath } from "./scene-path.tsx";
 import { TopicFinishedNote } from "./topic-finished-note.tsx";
 import { useNextOnHome, type HomeSource } from "./use-next-on-home.ts";
+import { inWholeNames } from "../../lib/in-whole-names.ts";
 
 export interface HomeScreenProps extends HomeSource {
   voice: Voice;
@@ -176,7 +177,7 @@ function SceneOnHome({
                 id={isFinished || finishedTopic !== undefined ? undefined : "home-scene"}
                 className="text-[20px] leading-[28px] tracking-[-0.01em] wrap-anywhere short:text-ui-lead-lg"
               >
-                {finishedTopic === undefined ? scene.title : topic.title}
+                {finishedTopic === undefined ? inWholeNames(scene.title) : topic.title}
               </p>
             </div>
           </div>
@@ -191,7 +192,7 @@ function SceneOnHome({
           <div className="min-w-[min(100%,10rem)] flex-1">
             <p className="text-ui-lead text-muted-foreground">{topic.title}</p>
             <h2 id="home-scene" className="mt-0.5 text-ui-scene text-balance wrap-anywhere">
-              {scene.title}
+              {inWholeNames(scene.title)}
             </h2>
           </div>
         </div>

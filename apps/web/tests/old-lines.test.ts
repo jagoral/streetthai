@@ -3,10 +3,12 @@ import {
   createContentCatalog,
   libraryFrom,
   moreConversationCountries,
+  moreConversationOccupations,
   parseStudioPack,
 } from "@streetthai/content";
 import { committedLibrary } from "@streetthai/content/committed";
 import fixture from "../../../src/content/fixtures/first-conversation.json";
+import { jobCatalog } from "./conversation-library.ts";
 import { afterEach, expect, test } from "vitest";
 import { noChoices } from "../src/features/conversation/conversation-places.ts";
 import { saidIds } from "../src/features/conversation/conversation-steps.ts";
@@ -189,6 +191,17 @@ test.each(moreConversationCountries)(
     expect(topic?.words.map(({ id }) => id)).toContain(country);
   },
 );
+
+test.each(moreConversationOccupations)('"%s" from "Another job" comes back', (occupation) => {
+  const phone = device();
+  for (const id of saidIds({ ...noChoices, occupation })) phone.metDays.meet(id);
+  phone.sleepOver();
+  const { due } = phone.ask({ content: jobCatalog });
+  expect(due.find(({ id }) => id === occupation)).toMatchObject({
+    kind: "word",
+    topicId: conversationTopic,
+  });
+});
 
 test("a country that the Learner wrote does not come back, and no other country does in its place", () => {
   const phone = device();

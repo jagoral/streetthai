@@ -18,6 +18,7 @@ import { useStageKeys } from "../../stage/stage-keys.ts";
 import type { StageMemory } from "../../stage/stage-memory.ts";
 import { stagePlace } from "../../stage/stage-scroll.ts";
 import { OpenedTitle } from "../phrases/opened-title.tsx";
+import { warningOf } from "../phrases/phrase-warnings.ts";
 import { phraseLink } from "../phrases/phrase-link.ts";
 import { originSearch, type SetBehind, type SimpleBehind } from "../saved/list-search.ts";
 import { wordsOf, wordsTitle } from "../words/set-words.ts";
@@ -187,6 +188,7 @@ export function TopicPane({
               key={id}
               link={phraseLink(id, locked)}
               title={asTitle(meaning)}
+              detail={warningOf({ id })}
               marked={
                 locked || !opened.has(id)
                   ? undefined

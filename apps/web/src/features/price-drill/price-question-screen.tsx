@@ -24,6 +24,7 @@ import { useSlowerEnd, useSlowReplay } from "../answer-drill/use-slow-replay.ts"
 import { AmountTiles } from "./amount-tiles.tsx";
 import { bendLine } from "./bend-line.ts";
 import { ExitLink } from "./exit-link.tsx";
+import { nowInSentence } from "./bare-numbers.ts";
 import { numberSum } from "./number-sum.ts";
 import { PriceSum } from "./price-sum.tsx";
 import type { PricesExit } from "./prices-search.ts";
@@ -47,6 +48,8 @@ export interface PriceQuestionScreenProps {
   onSkip: () => void;
   /** Plays the clip a moment after the question opens. */
   playsByItself: boolean;
+  /** Whether the numbers before it stood alone, so that one line says what is new. */
+  isFirstSentence?: boolean;
   motion?: RideMotion | undefined;
 }
 
@@ -54,8 +57,8 @@ export interface PriceQuestionScreenProps {
  * One price on a phone. Before the pick the vendor's line is a thin straight line, and its words and
  * strokes are not in the page at all. The amounts wait until the clip was heard once. After the pick
  * the line bends into the strokes, each word shows its meaning, one line says how the number words make the
- * amount, on a crowded page above the words, Play opens into Next with a small Play beside it, and the amounts
- * keep their places. Key it by the question.
+ * amount, Play opens into Next with a small Play beside it, and the amounts keep their places: a crowded
+ * page makes the words smaller, and then sets that line above them. Key it by the question.
  */
 export function PriceQuestionScreen({
   prices,
@@ -69,9 +72,10 @@ export function PriceQuestionScreen({
   onNext,
   onSkip,
   playsByItself,
+  isFirstSentence = false,
   motion = browserMotion,
 }: PriceQuestionScreenProps) {
-  const [isTight, setIsTight] = useState(false);
+  const [crowding, setCrowding] = useState(0);
   const slow = useSlowReplay();
   const { playback, sound, isHeard, play } = useFirstHearing({
     audio,
@@ -102,9 +106,17 @@ export function PriceQuestionScreen({
   }, [isAnswered]);
 
   useLayoutEffect(() => {
+    const block = said.current?.firstElementChild;
+    if (!isAnswered || !block || crowding === sumAbove) return;
     const page = document.documentElement;
-    if (isAnswered && page.scrollHeight > page.clientHeight) setIsTight(true);
-  }, [isAnswered]);
+    const check = () => {
+      if (page.scrollHeight > page.clientHeight) setCrowding(crowding + 1);
+    };
+    check();
+    const observer = new ResizeObserver(check);
+    observer.observe(block);
+    return () => observer.disconnect();
+  }, [isAnswered, crowding]);
 
   useEffect(() => () => bend.current?.(), []);
 
@@ -197,8 +209,11 @@ export function PriceQuestionScreen({
             asks
           )}
         </h1>
-        <p className="min-h-5 pt-1.5 text-ui-sm text-muted-foreground">
-          {line.clip?.source === "preview" && !isSilent && "AI voice"}
+        <p className="flex min-h-5 flex-wrap gap-x-2 pt-1.5 text-ui-sm text-muted-foreground">
+          {line.clip?.source === "preview" && !isSilent && <span>AI voice</span>}{" "}
+          {isFirstSentence && !isAnswered && !isSilent && (
+            <span className="text-foreground @max-[330px]:tracking-tight">{nowInSentence}</span>
+          )}
         </p>
         <div
           ref={said}
@@ -211,13 +226,18 @@ export function PriceQuestionScreen({
             </div>
           ) : isAnswered && sum !== undefined ? (
             <div className="flex flex-col pt-3 pb-4">
-              <AnswerWords line={line} largest={isTight ? 19 : 30} ride={ride} marked={numbers} />
-              <PriceSum sum={sum} className={isTight ? "order-first pb-5" : "pt-3"} />
+              <AnswerWords
+                line={line}
+                largest={crowding < smallWords ? 30 : 19}
+                ride={ride}
+                marked={numbers}
+              />
+              <PriceSum sum={sum} className={crowding < sumAbove ? "pt-3" : "order-first pb-5"} />
             </div>
           ) : isAnswered ? (
             <ToneSyllables
               syllables={line.syllables}
-              size={isTight ? "list" : "long"}
+              size={crowding < smallWords ? "long" : "list"}
               ride={ride}
             />
           ) : (
@@ -349,3 +369,7 @@ const strokeIcon = {
   strokeLinecap: "round",
   strokeLinejoin: "round",
 } as const;
+
+/** What a page without room for the answer gives up, one after the other. */
+const smallWords = 1;
+const sumAbove = 2;

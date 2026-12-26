@@ -8,11 +8,13 @@ export interface EndLineProps {
   className?: string;
 }
 
-/** Says beside the player that a Scene or a Build-up begins or ends with what is open, and what follows. */
+/** Says beside the player that a Scene or a Build-up begins or ends with what is open, and what follows. Its last two words stay in one row. */
 export function EndLine({ children, next, className }: EndLineProps) {
+  const end = children.split(" ").slice(-2).join(" ");
   return (
     <p data-slot="end-line" className={cn("text-ui-md", className)}>
-      {children}
+      {children.slice(0, -end.length)}
+      <span className="whitespace-nowrap">{end}</span>
       {next !== undefined && (
         <>
           {" "}

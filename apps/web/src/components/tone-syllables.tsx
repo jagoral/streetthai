@@ -7,6 +7,7 @@ import {
   type PhraseSizeName,
   type Tone,
   lineJoinGap,
+  soundWidth,
 } from "@streetthai/ui";
 import { Fragment, useLayoutEffect, useRef, useState, type CSSProperties } from "react";
 import { cn } from "../lib/utils.ts";
@@ -21,6 +22,9 @@ export const toneText = {
   high: "text-tone-high",
   rising: "text-tone-rising",
 } as const satisfies Record<Tone, string>;
+
+/** How pale a stroke is while the ball rides and has not filled it yet. It keeps a contrast of 3 to 1. */
+export const strokeAhead = "opacity-75 dark:opacity-56";
 
 /**
  * The hyphen after a syllable of a large line whose syllables are placed one by one, `lineJoinGap` apart. It takes
@@ -95,8 +99,9 @@ export interface FittedPhrase {
  * A phrase as ch.06 tone syllables: each Sound Spelling syllable in its tone colour (mid is ink)
  * stands above its tone stroke. The words share one baseline; the strokes are as high as the voice. Syllables that join the next one form one
  * hyphenated word. Rows break between words; a word breaks after a hyphen only when it is wider than
- * a row at every size. With a `ride`, a ring waits on the first stroke until the clip sounds, then the
- * ball rides: strokes ahead dim and fill as it passes, and the words never move.
+ * a row at every size, and its meaning then stands under the last of its rows. With a `ride`, a ring waits on
+ * the first stroke until the clip sounds, then the ball rides: strokes ahead dim and fill as it passes, and the
+ * words never move.
  */
 export function ToneSyllables({
   syllables,
@@ -157,7 +162,12 @@ export function ToneSyllables({
             <span
               data-slot="tone-word"
               className={row && "relative"}
-              style={row && { minWidth: meanings?.widths[wordIndex], height: row.height }}
+              style={
+                row && {
+                  minWidth: meanings?.widths[wordIndex],
+                  marginBottom: row.height - size.rowHeight,
+                }
+              }
             >
               {word.map((syllable, syllableIndex) => (
                 <ToneSyllable
@@ -177,7 +187,7 @@ export function ToneSyllables({
                     "absolute inset-x-0 text-center font-interface font-normal whitespace-nowrap text-foreground",
                     meanings?.className,
                   )}
-                  style={{ top: row.meaningTop }}
+                  style={{ top: `calc(100% - ${size.rowHeight - row.meaningTop}px)` }}
                 >
                   {meanings?.texts[wordIndex]}
                 </span>
@@ -254,7 +264,7 @@ export function ToneSyllable({
   opening: firstOpening,
 }: ToneSyllableProps) {
   const [opening] = useState(firstOpening);
-  const { tone, soundSpelling, joinsNext } = syllable;
+  const { tone, soundSpelling, joinsNext, ownScale } = syllable;
   const startInset = strokeInset(joinsPrevious ? gaps.join : gaps.word, size);
   const endInset = strokeInset(joinsNext ? gaps.join : gaps.word, size);
   const hyphenWidth = joinsNext ? gaps.join * size.word : 0;
@@ -263,12 +273,26 @@ export function ToneSyllable({
   return (
     <span
       data-tone={tone}
+      data-own={ownScale === undefined ? undefined : ""}
       data-joined={joinsPrevious ? "" : undefined}
       data-joins={joinsNext ? "" : undefined}
       className="tone-syllable"
     >
       <span data-slot="tone-syllable-text" className={opening && "motion-safe:animate-words-rise"}>
-        {soundSpelling}
+        {ownScale === undefined ? (
+          soundSpelling
+        ) : (
+          <span
+            dir="auto"
+            className="inline-block text-center font-interface font-medium"
+            style={{
+              fontSize: `${ownScale}em`,
+              width: `${soundWidth(soundSpelling) / ownScale}em`,
+            }}
+          >
+            {soundSpelling}
+          </span>
+        )}
         {joinsNext && <span aria-hidden="true" className="tone-hyphen" />}
       </span>
       <svg
@@ -279,10 +303,7 @@ export function ToneSyllable({
         className={opening && "motion-safe:animate-line-draw"}
         style={opening && drawingTime(opening)}
       >
-        <path
-          d={toneStrokePath(tone)}
-          className={filling ? "opacity-75 dark:opacity-56" : undefined}
-        />
+        <path d={toneStrokePath(tone)} className={filling ? strokeAhead : undefined} />
         {ride !== undefined && (
           <path data-slot="tone-fill" className={filling ? undefined : "hidden"} />
         )}
@@ -311,7 +332,7 @@ export function ToneSyllable({
           }}
         />
       )}
-      <span className="sr-only">{` ${tone} tone`}</span>
+      {ownScale === undefined && <span className="sr-only">{` ${tone} tone`}</span>}
     </span>
   );
 }

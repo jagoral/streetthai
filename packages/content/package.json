@@ -4,7 +4,8 @@
   "type": "module",
   "exports": {
     ".": "./index.ts",
-    "./committed": "./committed.ts"
+    "./committed": "./committed.ts",
+    "./order-lines": "./order-lines.ts"
   },
   "scripts": {
     "typecheck": "bun check",

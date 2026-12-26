@@ -5,11 +5,11 @@ import food
 from food import C,E,P,S,G,T,f1,wob,spread,plate,bowl,rice,swirl,across,slab,slices,spoon,wholeleg,lime,oil,coriander,baton,crispy,bunch
 def pal2(p):
     return {**p,'gls':'#8fa3c0' if p['bg']!='#060607' else '#b9b9c6','gap':'#c9d5e6' if p['bg']!='#060607' else '#bdbdc9','mas':'#a05432','mas2':'#cf8a5c','oni':'#fbeedd','oni2':'#d3a988','legm':'#dd9a66','mas3':'#913b22','pot':'#efc76c','pot2':'#c08a3c','pot3':'#fae3a4','oilr':'#f3e4bd','oilr2':'#c9a96c','oilr3':'#fbf1d6','hen':'#fffaf2','hen2':'#cda27c','hskin':'#edcb90','hskin2':'#f1dcc2','sauce2':'#6b3a2e',
-     'fr':'#f6dda9','fr2':'#cf9f5e','fr3':'#fff3d6','fr4':'#eac68b','bits':'#b4694c','bits2':'#7f3f34','kha':'#9c4a30','kha2':'#5e241c','kha3':'#cf7e58','ksau':'#d9ab7c','kskin':'#7b3026','khaf':'#eab796','yr':'#efcd3b','yr2':'#b98a06','yr4':'#cead12','yr3':'#ffe48c',
+     'fr':'#f6dda9','fr2':'#cf9f5e','fr3':'#fff3d6','fr4':'#eac68b','bits':'#b4694c','bits2':'#7f3f34','kha':'#9c4a30','kha2':'#5e241c','kha3':'#cf7e58','ksau':'#d9ab7c','gsau':'#b07a4a','kskin':'#7b3026','khaf':'#eab796','yr':'#efcd3b','yr2':'#b98a06','yr4':'#cead12','yr3':'#ffe48c',
      'bir':'#d58933','bir2':'#9b5020','bir3':'#f7be6e','shal':'#a8562c','shal2':'#d38a4c','mint':'#86a544','mint2':'#b3c878','jok':'#fbf7ef','jok2':'#e9dcc4','jok3':'#dccfb5','mpork':'#c98f78','mpork2':'#8d5a49','mpork3':'#e3baa6','mpork4':'#ad725c','gin':'#f3e3a0','gin2':'#c7ad5a',
      'ping':'#c4653c','ping2':'#6e2820','ping3':'#efb079','tynd':'#b98f78','tyb':'#d8582c','tyb2':'#ee8a55','tea':'#cb6530','tea2':'#e39159','tea3':'#fbd5b0',
-     'shi':'#f7dbe3','mnt':'#7fae3c','mnt2':'#4d7420','mnt3':'#cfe39a','lar':'#d3a588','lar2':'#8f5a48','lar3':'#e2bfa2','lar4':'#c08d70','cab':'#edf3cf','cab2':'#a9be6a','cab3':'#c3d392','let':'#c4d87e','ntm':'#c68a69','ntm2':'#6b352a','ntm3':'#f0ccb0','ntm4':'#8f5240',
-     'grv':'#b87f4c','grv3':'#e3b27a','rn':'#f7e6c6','rn2':'#8a5446','rn3':'#ffffff','rn4':'#eed6ae','pbs':'#7c9f36','pbs2':'#95b54a','pbl':'#56782a','pbd':'#34501a','pbh':'#c4da86','gar2':'#c9a660','gar3':'#f7e9c0','skr':'#bf5c36','skr2':'#8f3b26','trp':'#f0c56c','ging':'#fbf3d2','cab4':'#f7f9e6','rnb':'#cf9a62','ntm5':'#d8a180','rpk':'#b9785f','pbs3':'#b3cc6c','bel':'#a8674c','bel2':'#5a2a24','bel3':'#cf9478'}
+     'shi':'#f7dbe3','mnt':'#7fae3c','mnt2':'#4d7420','mnt3':'#cfe39a','lar':'#c4917c','lar2':'#8f5a48','lar3':'#d2a593','lar4':'#ad7965','cab':'#edf3cf','cab2':'#a9be6a','cab3':'#c3d392','let':'#c4d87e','ntm':'#c68a69','ntm2':'#6b352a','ntm3':'#f0ccb0','ntm4':'#8f5240',
+     'grv':'#b87f4c','grv3':'#e3b27a','rn':'#f7e6c6','rn2':'#8a5446','rn3':'#ffffff','rn4':'#eed6ae','pbs':'#7c9f36','pbs2':'#95b54a','pbl':'#56782a','pbd':'#34501a','pbh':'#c4da86','gar2':'#b9b48f','gar3':'#fbf9ea','skr':'#bf5c36','skr2':'#8f3b26','ging':'#fbf3d2','cab4':'#f7f9e6','rnb':'#cf9a62','ntm5':'#d8a180','rpk':'#b9785f','pbs3':'#b3cc6c','bel':'#a8674c','bel2':'#5a2a24','bel3':'#cf9478'}
 def cucumber(L,p,lo,s=1):
     return G('Cucumber',*(T(x,y,a,E(0,0,14,13,p['cuke2'])+E(0,0,11.600,10.600,p['cuke3'])+('' if lo else ''.join(E(5*math.cos(t),4.700*math.sin(t),1.300,2.100,p['cuke'],math.degrees(t)+90) for t in(0,1.26,2.51,3.77,5.03))),s) for x,y,a in L))
 def cup(x,y,r,c,p,c2='gloss'):return G('Sauce',C(x,y+1,r,p['plate2']),C(x,y,r*.88,p['white']),C(x,y+.6,r*.72,p[c]),S(f'M{f1(x-r*.4)} {f1(y-r*.2)}Q{f1(x-r*.25)} {f1(y-r*.45)} {f1(x+r*.05)} {f1(y-r*.45)}',p[c2],2.600))
@@ -34,17 +34,17 @@ def massaman(p,lo):
 def friedrice(p,lo):
     "fried rice with pork and egg, loose grains all over, cucumber and lime at the side"
     R=random.Random(5)
-    def grain(x,y,a,c,k=1):return f'<ellipse cx="{f1(x)}" cy="{f1(y)}" rx="{f1((4.6 if not lo else 7.4)*k)}" ry="{f1((2.8 if not lo else 4.8)*k)}" fill="{p[c]}" transform="rotate({int(a)} {f1(x)} {f1(y)})"/>'
-    o=P(wob(98,94,60,50,4,22 if not lo else 16,.06,.06),p['fr2'])
-    rim=[(98+62*math.cos(k*6.283/(34 if not lo else 17))*R.uniform(.9,.98),94+52*math.sin(k*6.283/(34 if not lo else 17))*R.uniform(.9,.98)) for k in range(34 if not lo else 17)]
-    o+=''.join(grain(x,y,R.uniform(0,180),'fr' if i%2 else 'fr3') for i,(x,y) in enumerate(rim))
-    pt=spread(7,98,93,57,47,7.800 if not lo else 13,120 if not lo else 40)
-    o+=''.join(grain(x,y,R.uniform(0,180),('fr3','fr','fr3','fr4')[i%4]) for i,(x,y) in enumerate(pt))
-    eg=G('Egg',*(P(wob(x,y+2,r,r*.6,i,8,.25),p['egg5'])+P(wob(x,y,r,r*.58,i,8,.25),p['scr']) for i,(x,y,r) in enumerate([(68,74,12),(126,78,13),(88,126,11)] if not lo else [(76,70,17),(102,98,13)])))
-    mt=G('Meat',*(slab(x,y,a,p,30,16,1 if not lo else 1.35,i,('psp','pkd','fat','psh'),1) for i,(x,y,a) in enumerate([(96,66,-16),(134,106,20),(62,106,24),(100,108,-20)] if not lo else [(116,74,-12),(78,108,20),(124,118,-24)])))
+    def grain(x,y,a,c,k=1):return f'<ellipse cx="{f1(x)}" cy="{f1(y)}" rx="{f1((4.3 if not lo else 7)*k)}" ry="{f1((1.9 if not lo else 3.4)*k)}" fill="{p[c]}" transform="rotate({int(a)} {f1(x)} {f1(y)})"/>'
+    o=P(wob(98,94,60,50,4,22 if not lo else 16,.06,.06),p['fr4'])
+    n=34 if not lo else 17
+    rim=[(98+62*math.cos(k*6.283/n)*R.uniform(.9,.98),94+52*math.sin(k*6.283/n)*R.uniform(.9,.98)) for k in range(n)]+spread(7,98,93,57,47,6.400 if not lo else 10.500,180 if not lo else 60)
+    o+=''.join(grains(rim[k::4],p[c],4 if not lo else 7,k+3,2.500 if not lo else 4) for k,c in enumerate(('fr2','fr','fr3','fr3')))
+    def torn(x,y,a,k,i):return T(x,y,a,P(wob(-4,2,8,5.500,i,9,.24),p['egg3'])+P(wob(5,1,8.500,5,i+4,9,.24),p['egg3'])+P(wob(-4,0,8,5,i,9,.24),p['egg'])+P(wob(5,-1.500,8,4.500,i+4,9,.24),p['scr'])+S('M-9 -1Q-5 -4 -1 -1.500M3 -3.500Q7 -5 10 -2',p['egg4'],1.700)+P(wob(-1,3,4.200,2.200,i+2,9,.3),p['egg4']),k)
+    eg=G('Egg',*(torn(x,y,a,k,i) for i,(x,y,a,k) in enumerate([(66,76,-20,1),(128,82,24,1.05),(86,122,10,1),(104,88,-30,.8),(140,112,-12,.8)] if not lo else [(74,72,-16,1.6),(112,104,18,1.5)])))
+    mt=G('Meat',*(slab(x,y,a,p,27,12,k,i,('psp','bits','fat','psh'),1) for i,(x,y,a,k) in enumerate([(92,62,-16,1),(120,66,22,.92),(60,98,34,.95),(84,102,-24,1),(120,104,12,1.05),(104,126,-14,.95)] if not lo else [(114,70,-14,1.5),(74,106,24,1.45),(126,112,-24,1.4)])))
     top=''.join(grain(x,y,a,c) for x,y,a,c in(((110,76,30,'fr3'),(84,75,-40,'fr'),(126,115,10,'fr3'),(138,114,70,'fr'),(58,112,-20,'fr3'),(70,113,50,'fr'),(114,108,0,'fr3'),(102,107,60,'fr'),(76,79,20,'fr3'),(118,87,-30,'fr3')) if not lo else ((104,85,30,'fr3'),(122,84,-30,'fr'),(68,120,20,'fr3'),(86,120,-40,'fr'))))
     on=G('Spring onion',*(T(x,y,a,P('M-6 -2.600Q0 -4 6 -2.600V2.600Q0 4 -6 2.600Z',p['mg'])+P('M-6 -2.600Q0 -4 6 -2.600V0Q0 1.500 -6 0Z',p['mg2']),1 if not lo else 1.5) for x,y,a in(((104,58,20),(80,94,-40),(142,92,60),(112,124,10),(52,90,70),(120,66,-20)) if not lo else ((92,58,20),(134,102,-40),(98,102,60)))))
-    return plate(p)+G('Rice',o)+eg+mt+top+on+cucumber([(56,150,0),(78,160,20),(102,163,-10)] if not lo else [(62,154,0),(94,162,10)],p,lo,1.02 if not lo else 1.25)+G('Lime',lime(144,146,-30,p,1.05 if not lo else 1.3))
+    return plate(p)+G('Rice',o)+eg+mt+top+on+cucumber([(56,150,0),(78,160,20),(102,163,-10)] if not lo else [(62,154,0),(94,162,10)],p,lo,1.02 if not lo else 1.25)+G('Lime',lime(136,156,-14,p,1.05 if not lo else 1.2))+food.dip(p,lo,160,52,'#a9602f','#e0a46a',[(p['chili'],-6,5),(p['cuke2'],7,-1),(p['chili'],5,10),(p['cuke2'],-9,-4)])
 def khamoo(p,lo):
     "pork leg stewed in sweet soy sauce, in slices over rice: a broad shiny band of skin, white fat, soft brown meat; greens beside it"
     def cut(x,y,a,k,i):
@@ -52,10 +52,13 @@ def khamoo(p,lo):
         d=f'M{top[0]}L{top[1]}L{top[2]}L{top[3]}L{q(34,5)}L{q(22,12)}L{q(8,10)}L{q(-6,15)}L{q(-20,11)}L{q(-33,7)}Z';j=lambda f:f'<path d="{d}" fill="{f}" stroke="{f}" stroke-width="4" stroke-linejoin="round"/>';e='M'+'L'.join(top)
         return T(x,y,a,T(1,4.500,0,j(p['kha2']))+j(p['kha'])+T(0,6.500,0,S(e,p['khaf'],6.500))+S(e,p['kskin'],8)+T(0,-1.500,0,S(f'M{top[1]}L{top[2]}',p['gloss'],2.600))+S('M-20 6L-4 4M6 5L22 3',p['kha3'],2.400 if not lo else 3.200),k)
     mt=G('Meat',P(wob(118,96,50,46,3,14,.09),p['ksau']),*(cut(x,y,a,k,i) for i,(x,y,a,k) in enumerate([(116,54,-12,.95),(136,72,12,.92),(104,84,-20,.98),(128,98,6,.98),(108,116,-10,.95)] if not lo else [(114,60,-16,1.1),(130,88,12,1.08),(110,114,-10,1.14)])))
-    def stem(x,y,a,l):return T(x,y,a,S(f'M{f1(-l/2)} 2Q0 -2 {f1(l/2)} 1',p['kale'],9 if not lo else 13)+S(f'M{f1(-l/2)} 0Q0 -4 {f1(l/2)} -1',p['kale3'],5.500 if not lo else 8))
-    wilt=lambda x,y,a,k,i:T(x,y,a,P(wob(1,3,20,12,i+3,11,.16,.08),p['kale2'])+P(wob(0,0,20,12,i+3,11,.16,.08),p['kale'])+S('M-11 -2Q-2 -8 9 -4M-5 5Q3 1 11 3',p['mg2'],2.200 if not lo else 3),k)
-    gr=G('Greens',*(stem(*v) for v in([(46,62,-62,30),(56,70,-50,28),(38,112,70,30)] if not lo else [(48,68,-58,34)])),*(wilt(x,y,a,k,i) for i,(x,y,a,k) in enumerate([(50,88,20,1),(46,108,-24,1.05),(56,126,14,1)] if not lo else [(48,96,10,1.35),(54,122,-16,1.3)])),*(stem(*v) for v in([(60,104,-30,26),(48,136,24,28)] if not lo else [(58,108,-28,32)])))
-    return plate(p)+loose(p,lo,106,108,66,58,'gap',('rice','rice','rice'),3)+mt+gr
+    def leaf(x,y,a,k,i):
+        "one cooked leaf lying limp and folded, its stalk soft and bent with it"
+        bl=wob(4,1,23,11.500,i*3+1,13,.2,.1);fold=wob(9,-4,14,5,i*3+2,11,.22,.1)
+        st='M-24 6Q-14 7 -4 2Q4 -2 14 -1'
+        return T(x,y,a,T(1.500,3,0,P(bl,p['kale2']))+P(bl,p['kale'])+P(fold,p['mg'])+S(st,p['kale2'],7 if not lo else 10)+S(st,p['kale3'],4.400 if not lo else 6.500)+('' if lo else S('M4 5Q10 4 18 7M2 -4Q8 -7 14 -6',p['mg2'],1.700)),k)
+    gr=G('Greens',*(leaf(x,y,a,k,i) for i,(x,y,a,k) in enumerate([(68,72,-42,.86),(62,87,12,.86),(70,101,-18,.86),(62,115,22,.86),(72,128,-8,.84)] if not lo else [(70,78,-28,1.1),(66,102,14,1.1),(72,124,-10,1.05)])))
+    return plate(p)+loose(p,lo,106,108,66,58,'gap',('rice','rice','rice'),3)+mt+gr+food.dip(p,lo,146,150,'#d9702f','#ffc48f',[('#b3170f',-7,4),('#b3170f',7,8),('#fbf0cf',6,-4),('#b3170f',0,-3),('#fbf0cf',-2,12),('#b3170f',11,1),('#fbf0cf',-11,-3)])
 def mooping(p,lo):
     "five sticks of sweet grilled pork, as many as the order asks for: thin strips folded onto the stick, glossy, charred at the edges"
     o='';Y=[-48,-24,0,24,48] if not lo else [-52,-26,0,26,52]
@@ -80,12 +83,18 @@ def tomyumnoodles(p,lo):
     "rice noodles in hot and sour soup with slices of pork, crushed peanuts and lime"
     w=4.600 if not lo else 6.500;A=[p['noo'],p['noo'],p['noo2']]
     ol=oil([(40,108,5),(54,150,4),(126,164,4.500),(162,112,4),(146,62,4)] if not lo else [(46,136,7),(154,126,7)],p,'tyb2')
-    n=P(wob(88,120,52,42,6,14,.03),p['noo2' if not lo else 'tynd'])+''.join(swirl(x,y,6 if not lo else 24,r,5.400 if not lo else 10.500,a0,sw,w,A if not lo else A[:1]) for x,y,r,a0,sw in((68,114,30,120,315),(106,126,31,-70,320))[:2 if not lo else 2])+across(['M44 124C64 106 84 142 106 120S124 106 134 116','M58 146C78 130 96 152 120 136'] if not lo else ['M40 108C60 88 78 124 98 104S126 92 138 106','M40 122C60 102 78 138 98 118S126 106 138 120','M44 136C62 116 80 152 100 132S124 120 134 134','M54 151C72 135 90 161 116 145'],w*1.150 if lo else w,[p['noo']])
-    mt=G('Meat',*(slab(x,y,a,p,38,22,1 if not lo else 1.4,i+3,('psp','pkd','fat','psh')) for i,(x,y,a) in enumerate([(64,76,-24),(92,66,-10),(78,92,-16)] if not lo else [(74,80,-20)])))
+    curl=[(66,112,29,120,318),(108,122,31,-70,320),(84,142,20,30,300)] if not lo else [(66,114,28,120,318),(108,124,30,-70,320)]
+    n=''.join(S(d,p['tynd'],w*1.700) for d in('M44 128C64 108 84 146 106 124S126 108 138 120',))+''.join(swirl(x,y+2,5 if not lo else 8,r,5.200 if not lo else 11,a0,sw,w,[p['noo2']]) for x,y,r,a0,sw in curl)+''.join(swirl(x,y,5 if not lo else 8,r,5.200 if not lo else 11,a0,sw,w*.8,[p['noo']]) for x,y,r,a0,sw in curl)+across(['M42 126C62 106 82 144 104 122S124 106 136 118','M54 152C74 134 94 158 120 140'] if not lo else ['M40 124C60 104 78 140 98 120S126 108 138 122'],w,[p['noo']])
+    def soft(x,y,a,k,i):
+        "a thin slice of boiled pork: rounded, pale, a rim of fat"
+        b=wob(0,0,21,12.500,i+11,9,.07)
+        return T(x,y,a,T(1,3,0,P(b,p['mpork2']))+P(b,p['fat'])+T(1,1.800,0,P(wob(0,0,19,10,i+11,9,.07),p['mpork3']))+S('M-11 0Q-3 -4 5 -1M-6 5Q2 1 11 4',p['mpork'],1.800 if not lo else 2.600),k)
+    mt=G('Meat',*(soft(x,y,a,k,i) for i,(x,y,a,k) in enumerate([(58,80,-22,1),(90,68,-6,1),(76,92,-14,1.050)] if not lo else [(66,78,-20,1.350),(98,72,4,1.250)])))
     pn=G('Peanuts',*(T(x,y,a,E(0,0,8,5.600,p['nut2'])+E(-.6,-.9,7,4.500,p['nut'])+S('M-4 -2Q-1 -4 2 -3.500',p['seed'],1.600),1 if not lo else 1.45) for x,y,a in((124,78,20),(136,88,-30),(120,94,50),(146,76,10),(108,150,-20))[:5 if not lo else 2]))
     ch=slices([(104,104,20),(60,132,-30),(136,112,50),(84,152,10)] if not lo else [(122,104,20),(56,144,-30)],p,lo,4)
     cs=G('Lime',lime(142,132,-24,p,1.05 if not lo else 1.4))
-    return bowl(p,'tyb','tyb2',ol+G('Noodles',n)+mt+pn+ch+cs+coriander([(108,84,0),(90,112,30),(120,108,-20)] if not lo else [(112,76,0)],p,lo),G('Chopsticks',*(P(f'M{x} {y}L{u} {v}A4 4 0 0 1 {f1(u+4*z)} {f1(v+7*z)}L{f1(x+1.500*z)} {f1(y+3*z)}A1.700 1.700 0 0 1 {x} {y}Z',p[c]) for x,y,u,v,c in((112,50,180,2,'stick2'),(124,56,192,14,'stick')) for z in[1 if not lo else 1.5])),lo)
+    held=G('Held noodles',*(S(d,p[c],q) for c,q in(('noo2',w*1.250),('noo',w*.850)) for d in(['M100 96C104 78 116 78 121 96','M108 99C112 84 124 82 130 98','M94 92C99 74 110 74 114 90'] if not lo else ['M96 98C102 76 118 76 124 98'])))
+    return bowl(p,'tyb','tyb2',ol+G('Noodles',n)+mt+pn+ch+cs+coriander([(108,84,0),(90,112,30),(120,108,-20)] if not lo else [(112,76,0)],p,lo),G('Chopsticks',*(P(f'M{x} {y}L{u} {v}A4 4 0 0 1 {f1(u+4*z)} {f1(v+7*z)}L{f1(x+1.500*z)} {f1(y+3*z)}A1.700 1.700 0 0 1 {x} {y}Z',p[c]) for x,y,u,v,c in((104,88,176,2,'stick2'),(118,92,190,12,'stick')) for z in[1 if not lo else 1.5]))+held,lo)
 def icedtea(p,lo):
     "strong orange tea with ice, evaporated milk poured on top, in a tall glass with a straw"
     g='M52 34H148L136 180C135 188 130 192 122 192H78C70 192 65 188 64 180Z';t='M57 56C72 52 84 60 100 56S130 52 143 56L133 178C132 184 128 187 121 187H79C72 187 68 184 67 178Z'
@@ -112,7 +121,7 @@ def short(d,x,y,a):
     for m in pt[4::2]:u,v=round(m[0]-X,1),round(m[1]-Y,1);t+=[u,v];X+=u;Y+=v
     return (x+pt[0][0],y+pt[0][1]),'q'+join(q)+'t'+join(t)
 def larb(p,lo):
-    "minced pork with lime, chili and toasted rice powder: a loose heap of small crumbs, mint, shallots; raw beans and cabbage beside it"
+    "minced pork with lime and chili: a loose heap of small crumbs, mint, shallots; raw beans and cabbage beside it. Its toasted rice powder is not drawn, because specks read as sesame or chopped nuts"
     R=random.Random(4);o=P(wob(110,100,60,56,6,22,.05,.06),p['lar2']);near=[];layers=[]   # a crumb lies one layer above the last crumb it touches; a layer has one path per colour
     for i,(x,y) in enumerate(sorted(spread(9,110,98,57,52,8 if not lo else 14.500,140 if not lo else 42),key=lambda q:q[1])):
         r=R.uniform(4.200,8.200)*(1 if not lo else 1.600);d=wob(0,0,r,r*R.uniform(.55,.8),i,7,.12,.24);a=R.uniform(-60,60);m,q=short(d,x,y,a);u,v=turn(.6,2.2,a);c=('lar','lar3','lar','lar4','lar3')[i%5]
@@ -120,30 +129,30 @@ def larb(p,lo):
         if k==len(layers):layers.append({'':''})
         layers[k]['']+=f'M{f1(m[0]+u)} {f1(m[1]+v)}{q}';layers[k][c]=layers[k].get(c,'')+f'M{f1(m[0])} {f1(m[1])}{q}'
     o+=''.join(P(d,p[c]) if c else f'<path d="{d}"/>' for l in layers for c,d in l.items())
-    pw=ricepowder(110,98,52,48,p,lo,5)
     bn=G('Long beans',*(baton(x,y,a,66 if not lo else 70,p,lo=lo,w=8 if not lo else 11) for x,y,a in((42,88,-74),(52,86,-70),(36,100,-80))[:3 if not lo else 2]),*(T(x,y,a,S('M-28 -1.500H26',p['bas3'],2.200 if not lo else 3.200)) for x,y,a in((42,88,-74),(52,86,-70),(36,100,-80))[:3 if not lo else 2]))
-    return plate(p)+bn+G('Cabbage',cabbage(62,146,-34,p,lo,.95 if not lo else 1.05))+'<g data-n="Pork" fill="'+p['lar2']+'">'+o+'</g>'+pw+G('Shallots',*(shallot(x,y,a,p,lo) for x,y,a in(((84,84,20),(134,72,-30),(106,130,160),(150,108,60),(82,118,-50),(108,64,10)) if not lo else ((88,116,20),(142,112,-40)))))+onionbits(((116,54),(152,88),(92,102),(128,136),(72,96),(140,124),(94,68)) if not lo else ((92,70),(112,138)),p,lo)+slices([(146,96,20),(92,142,-30),(74,76,40)] if not lo else [(146,86,20)],p,lo,3)+G('Mint',*(mint(x,y,a,p,lo,1.15) for x,y,a in(((108,86,-28),(128,94,28),(112,106,96),(124,76,-70)) if not lo else ((106,86,-24),(120,104,44)))))
+    return plate(p)+bn+G('Cabbage',cabbage(62,146,-34,p,lo,.95 if not lo else 1.05))+'<g data-n="Pork" fill="'+p['lar2']+'">'+o+'</g>'+G('Shallots',*(shallot(x,y,a,p,lo) for x,y,a in(((84,84,20),(134,72,-30),(106,130,160),(150,108,60),(82,118,-50),(108,64,10)) if not lo else ((88,116,20),(142,112,-40)))))+onionbits(((116,54),(152,88),(92,102),(128,136),(72,96),(140,124),(94,68)) if not lo else ((92,70),(112,138)),p,lo)+slices([(146,96,20),(92,142,-30),(74,76,40)] if not lo else [(146,86,20)],p,lo,3)+G('Mint',*(mint(x,y,a,p,lo,1.15) for x,y,a in(((108,86,-28),(128,94,28),(112,106,96),(124,76,-70)) if not lo else ((106,86,-24),(120,104,44)))))
 def cabbage(x,y,a,p,lo,s=1):
     "a cupped raw cabbage leaf: a frilled edge, a broad white rib that branches"
     d='M-4 26C-16 24 -22 16 -29 14C-37 8 -33 0 -38 -7C-36 -16 -27 -15 -24 -23C-15 -30 -9 -24 -1 -29C8 -31 13 -24 22 -25C31 -21 28 -12 36 -7C38 2 32 6 31 13C24 19 17 22 6 26Z'
     o=P(d,p['cab2'])+T(0,-.500,0,P(d,p['cab']),.88)+S('M-1 6L-19 -9M2 4L19 -11M0 -4L0 -19'+('' if lo else 'M-3 14L-22 6M4 13L22 5M-12 -3L-13 -15M12 -5L11 -17'),p['cab3'],3.400 if not lo else 5)+P('M-7 25C-7 15 -4 8 -2 -4Q0 -8 2 -4C4 8 8 15 8 25Q0 28 -7 25Z',p['cab4'])
     return T(x,y,a,o,s)
-def ricepowder(x,y,rx,ry,p,lo,seed):
-    "toasted rice powder: fine golden specks"
-    return G('Toasted rice',S(''.join(f'M{f1(u)} {f1(v)}l{f1(1.4 if i%2 else -1.2)} .8' for i,(u,v) in enumerate(spread(seed,x,y,rx,ry,9 if not lo else 17,44 if not lo else 13))),p['trp'],2.800 if not lo else 4.400))
+def clove(x,y,a,p,s=1):
+    "a clove of garlic: white, straight, a pointed tip and a tan root end; an oval in cream reads as a nut, a bent one as a cashew"
+    d='M-7 -3.500C-3 -6 3 -4.500 11 0C3 4.500 -3 6 -7 3.500Q-8.500 0 -7 -3.500Z'
+    return T(x,y,a,T(.4,1.500,0,P(d,p['gar2']))+P(d,p['gar3'])+S('M-4 -1.800L5 -.500M-4 1.800L5 .700',p['gar2'],.900)+S('M-7.200 -2.500V2.500',p['rnb'],2.200),s)
 def namtok(p,lo):
-    "grilled pork in thin slices, pale inside with a charred edge, dressed with lime, chili and toasted rice; mint and shallots on top, cucumber beside it"
+    "grilled pork in thin slices, pale inside with a charred edge, dressed with lime and chili; mint and shallots on top, cucumber beside it"
     def cut(x,y,a,k,i):
         R=random.Random(i*5+2);q=lambda u,v:f'{f1(u+R.uniform(-2,2))} {f1(v+R.uniform(-1.500,1.500))}';A=[q(-20,-8),q(-7,-11),q(9,-10),q(20,-6)];d='M'+'L'.join(A+[q(21,5),q(7,10),q(-8,9),q(-21,7)])+'Z';j=lambda f,w=4:f'<path d="{d}" fill="{f}" stroke="{f}" stroke-width="{w}" stroke-linejoin="round"/>'
         return T(x,y,a,T(1,4,0,j(p['ntm2']))+j(p['ntm'],5)+T(.500,1.500,0,j(p['ntm5'],1),.72)+S('M'+'L'.join(A),p['char'],3.200)+S('M-12 3L-2 1M3 5L12 3',p['ntm4'],2.200 if not lo else 2.800),k)
     R=random.Random(12);L=sorted(((x,y,R.choice((-36,-16,14,34,60))+R.uniform(-8,8)) for x,y in spread(21,110,98,48,46,21 if not lo else 31,17 if not lo else 8)),key=lambda v:v[1])
-    return plate(p)+G('Dressing',P(wob(110,102,54,52,14,14,.07),p['ntm2']))+cucumber([(40,112,0),(46,136,14),(62,155,20)] if not lo else [(42,122,0),(60,150,20)],p,lo,1.1 if not lo else 1.35)+G('Pork',*(cut(x,y,a,1 if not lo else 1.3,i) for i,(x,y,a) in enumerate(L)))+ricepowder(110,98,48,46,p,lo,7)+G('Shallots',*(shallot(x,y,a,p,lo) for x,y,a in(((116,62,20),(152,112,-50),(82,92,160),(124,144,20)) if not lo else ((112,76,20),(146,108,-50)))))+slices([(82,70,20),(102,122,-30),(140,82,50)] if not lo else [(102,140,-20)],p,lo,3)+G('Mint',*(mint(x,y,a,p,lo,1.1) for x,y,a in(((104,94,-28),(126,98,28),(110,112,96)) if not lo else ((96,100,-28),(114,114,40)))))
+    return plate(p)+G('Dressing',P(wob(110,102,54,52,14,14,.07),p['ntm2']))+cucumber([(40,112,0),(46,136,14),(62,155,20)] if not lo else [(42,122,0),(60,150,20)],p,lo,1.1 if not lo else 1.35)+G('Pork',*(cut(x,y,a,1 if not lo else 1.3,i) for i,(x,y,a) in enumerate(L)))+G('Shallots',*(shallot(x,y,a,p,lo) for x,y,a in(((116,62,20),(152,112,-50),(82,92,160),(124,144,20)) if not lo else ((112,76,20),(146,108,-50)))))+slices([(82,70,20),(102,122,-30),(140,82,50)] if not lo else [(102,140,-20)],p,lo,3)+G('Mint',*(mint(x,y,a,p,lo,1.1) for x,y,a in(((104,94,-28),(126,98,28),(110,112,96)) if not lo else ((96,100,-28),(114,114,40)))))
 def stemleaf(x,y,a,p,lo,k=1):
     "Chinese broccoli: a thick pale stem and a dark soft leaf"
     return T(x,y,a,S('M-38 4Q-18 -2 6 0',p['kale2'],11)+S('M-38 3Q-18 -3 6 -1',p['kale3'],7.500)+P('M-4 -2C4 -17 24 -20 38 -10C46 -6 50 -1 53 3C44 13 28 17 14 14C4 11 -3 6 -4 2Z',p['kale'])+P('M53 3C44 13 28 17 14 14C5 11 1 8 -1 4C18 9 38 7 53 3Z',p['kale2'])+('' if lo else S('M0 0Q20 -3 42 1M13 -2L20 -11M24 -2L32 -9',p['kale3'],2)),k)
 def boong(p,lo):
     "morning glory fried fast: long pale hollow stems with the open end showing, slim limp leaves, garlic, red chili, a thin pool of sauce"
-    R=random.Random(6);o=G('Sauce',P(wob(100,108,66,54,14,14,.05),p['ksau']))+P(wob(100,100,58,46,5,16,.06,.05),p['pbd']);st=''
+    R=random.Random(6);o=G('Sauce',P(wob(100,108,66,54,14,14,.05),p['gsau']))+P(wob(100,100,58,46,5,16,.06,.05),p['pbd']);st=''
     def stem(x,y,a,l,b,i):
         w=7.400 if not lo else 12;d=f'M{f1(-l/2)} 0C{f1(-l/6)} {f1(b)} {f1(l/6)} {f1(-b)} {f1(l/2)} 0';t=math.degrees(math.atan2(b,l/3))
         return T(x,y,a,S(d,p['pbd'],w+2.600)+S(d,p[('pbs2','pbs3')[i%2]],w)+T(0,-w*.2,0,S(d,p['pbh'],1.800 if not lo else 2.800,' stroke-dasharray="22 24"'))+T(l/2+1,0,t,E(0,0,3.400 if not lo else 5.200,w*.62,p['pbh'])+E(.600,0,1.800 if not lo else 2.800,w*.36,p['pbd'])))
@@ -160,7 +169,7 @@ def boong(p,lo):
         return T(x,y,a,T(.600,3,0,P(d,p['pbd']))+P(d,p['pbl'])+S('M-18 1C-6 -2 12 0 25 12',p['pbh'],2.200 if not lo else 3.200),z)
     under=''.join(bent(*v) for v in([(72,86,-160,1),(130,72,-10,1),(138,126,20,1),(88,132,170,.95)] if not lo else [(128,112,6,1.350)]))
     st+=under+''.join(stem(x,y,a,l,8*(-1)**i,i) for i,(x,y,a,l) in enumerate([(84,80,-22,40),(124,86,-16,42),(122,128,-26,40),(98,122,-12,42)] if not lo else [(104,104,-20,54)]))
-    ga=G('Garlic',*(T(x,y,a,P(wob(1,2,8,5.500,i,7,.12),p['gar2'])+P(wob(0,0,8,5.500,i,7,.12),p['gar3']),1 if not lo else 1.5) for i,(x,y,a) in enumerate(((84,80,20),(112,126,-30),(134,92,50),(78,138,0)) if not lo else ((86,92,20),(116,124,-30)))))
+    ga=G('Garlic',*(clove(x,y,a,p,1.100 if not lo else 1.600) for x,y,a in(((84,80,20),(112,126,-30),(134,92,50),(78,138,0)) if not lo else ((86,92,20),(116,124,-30)))))
     return plate(p)+o+G('Morning glory',st)+ga+G('Chili',*(chilli(x,y,a,p,lo) for x,y,a in(((108,72,-20),(68,112,40),(136,118,70)) if not lo else ((106,80,-20),(80,126,30)))))
 def chilli(x,y,a,p,lo,s=1):
     "half a long red chili"
@@ -174,8 +183,8 @@ def kanakrob(p,lo):
     "Chinese broccoli fried with crispy pork belly, garlic and chili"
     ks=G('Chinese broccoli',*(stemleaf(x,y,a,p,lo,z) for x,y,a,z in([(74,66,-30,1),(126,62,24,.95),(146,104,70,.9),(56,112,60,.9),(118,146,-8,1.05),(74,142,18,1),(98,100,-14,1.1)] if not lo else [(80,66,-22,1.2),(130,84,62,.95),(66,116,40,1.2),(84,144,8,1.2),(120,130,-20,1)])))
     pk=G('Crispy pork',*(belly(x,y,a,p,lo,z,i) for i,(x,y,a,z) in enumerate([(92,74,-16,1),(130,86,18,1),(66,102,-10,1),(104,114,10,1.05),(136,124,-20,1),(82,140,14,1)] if not lo else [(90,78,-14,1.35),(128,102,18,1.35),(84,118,-8,1.35)])))
-    ga=G('Garlic',*(T(x,y,a,P(wob(1,2,7,5,i,7,.12),p['gar2'])+P(wob(0,0,7,5,i,7,.12),p['gar3'])) for i,(x,y,a) in enumerate(((110,92,20),(84,120,-30),(116,134,50))))) if not lo else ''
-    return plate(p)+G('Sauce',P(wob(101,110,50,46,14,14,.05),p['ksau']))+ks+pk+ga+G('Chili',*(chilli(x,y,a,p,lo,.95) for x,y,a in(((108,60,24),(58,82,-50),(122,106,-30)) if not lo else ((114,66,24),(108,142,-20)))))
+    ga=G('Garlic',*(clove(x,y,a,p) for x,y,a in((110,92,20),(84,120,-30),(116,134,50)))) if not lo else ''
+    return plate(p)+G('Sauce',P(wob(101,110,50,46,14,14,.05),p['gsau']))+ks+pk+ga+G('Chili',*(chilli(x,y,a,p,lo,.95) for x,y,a in(((108,60,24),(58,82,-50),(122,106,-30)) if not lo else ((114,66,24),(108,142,-20)))))
 def saikrok(p,lo):
     "one stick of plump sour sausages, grilled and shiny, tied into links; a cabbage leaf, young ginger and small chilies beside it"
     o=P('M-92 -2.600H98L102 0L98 2.600H-92Z',p['stk']);X=[(-54,28.500,19.500,-5),(0,29,21,3),(54,28.500,19.500,5)]

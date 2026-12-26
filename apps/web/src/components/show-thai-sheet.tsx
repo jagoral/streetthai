@@ -13,6 +13,8 @@ export interface ShowThaiSheetProps extends Pick<SheetContentProps, "finalFocus"
   playback: ClipPlayback;
   /** Where the clip comes from. Without a clip there is no Play. */
   clipSource: "preview" | "studio" | undefined;
+  /** What Play says, when the clip is more than one line. */
+  playLabel?: string;
   /** The Thai and the words around it. Only this part scrolls. */
   children: ReactNode;
 }
@@ -25,6 +27,7 @@ export function ShowThaiSheet({
   title,
   playback,
   clipSource,
+  playLabel = "Play it out loud",
   children,
   finalFocus,
 }: ShowThaiSheetProps) {
@@ -75,7 +78,7 @@ export function ShowThaiSheet({
                     />
                   )}
                 </svg>
-                {playing ? "Stop" : "Play it out loud"}
+                {playing ? "Stop" : playLabel}
               </span>
               {clipSource === "preview" && <span className="text-ui-sm opacity-80">AI voice</span>}
             </button>

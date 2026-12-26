@@ -1,5 +1,5 @@
 import type { PhraseCard, VendorLine, Voice } from "@streetthai/content";
-import { useCallback, useRef, useState, type ReactNode } from "react";
+import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 import type { AudioPlayer } from "../../audio/audio-player.ts";
 import type { ClipPlayback } from "../../audio/use-clip-playback.ts";
 import { iconButtonClassName } from "../../components/action-class.ts";
@@ -16,6 +16,7 @@ import { Sheet } from "../../components/ui/sheet.tsx";
 import { SwitchTrack } from "../../components/switch-track.tsx";
 import { useDeviceSwitch } from "../../lib/use-device-switch.ts";
 import { asTitle } from "../../lib/as-title.ts";
+import { takeEarlyTap } from "../../lib/early-tap.ts";
 import { openerIn } from "../../lib/focus-return.ts";
 import { cn } from "../../lib/utils.ts";
 import type { StageMemory } from "../../stage/stage-memory.ts";
@@ -23,6 +24,7 @@ import { OpensSounds, soundsTitle, useSoundsOpener } from "../sounds/sounds-link
 import type { MeaningsSetting } from "./meanings-setting.ts";
 import { meantWords } from "./word-meanings.ts";
 import { WordByWordRow, type LineLabel } from "./word-by-word-row.tsx";
+import { inWholeNames } from "../../lib/in-whole-names.ts";
 
 export interface PhraseMoreSheetProps {
   card: PhraseCard;
@@ -55,7 +57,8 @@ export interface VoiceSetting {
  * hear, Show to a local, which opens the Thai full screen, the
  * voice of the learner's line, on a card with replies also the voice of the other person, and the Tip. A tap on
  * a voice switches it in place. A clip that plays goes on while the sheet is open. Closing either sheet
- * gives the focus back to the button, and Show to a local keeps it while it is open.
+ * gives the focus back to the button, and Show to a local keeps it while it is open. A tap on the button
+ * before the app ran opens the sheet as soon as it runs.
  */
 export function PhraseMoreSheet({
   card,
@@ -81,6 +84,9 @@ export function PhraseMoreSheet({
     },
     [soundsRef],
   );
+  useEffect(() => {
+    if (takeEarlyTap(button.current)) setOpen("more");
+  }, []);
 
   return (
     <>
@@ -123,17 +129,19 @@ export function PhraseMoreSheet({
               <Chevron direction="forward" className="size-4.5 shrink-0 text-muted-foreground" />
             </OpensSounds>
           )}
-          <button
-            type="button"
-            onClick={() => setOpen("local")}
-            className={cn(rowClassName, pressClassName)}
-          >
-            <RowIcon>
-              <path d="M5 7V5h14v2M12 5v14M9 19h6" />
-            </RowIcon>
-            <span className="min-w-0 flex-1">Show to a local</span>
-            <Chevron direction="forward" className="size-4.5 shrink-0 text-muted-foreground" />
-          </button>
+          {line.thai !== "" && (
+            <button
+              type="button"
+              onClick={() => setOpen("local")}
+              className={cn(rowClassName, pressClassName)}
+            >
+              <RowIcon>
+                <path d="M5 7V5h14v2M12 5v14M9 19h6" />
+              </RowIcon>
+              <span className="min-w-0 flex-1">Show to a local</span>
+              <Chevron direction="forward" className="size-4.5 shrink-0 text-muted-foreground" />
+            </button>
+          )}
           <VoiceRow
             label={reply === undefined ? "Voice" : "Your voice"}
             voice={voice}
@@ -147,7 +155,7 @@ export function PhraseMoreSheet({
             </RowIcon>
             <div className="flex min-w-0 flex-1 flex-col gap-0.5">
               <p>Tip</p>
-              <p className="text-ui-md text-muted-foreground">{card.tip}</p>
+              <p className="text-ui-md text-muted-foreground">{inWholeNames(card.tip)}</p>
             </div>
           </div>
         </BottomSheetContent>

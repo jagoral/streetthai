@@ -1,5 +1,5 @@
 import type { PhraseCard } from "@streetthai/content";
-import { Suspense, useEffect } from "react";
+import { Suspense, useEffect, useRef } from "react";
 import type { AudioPlayer } from "../../audio/audio-player.ts";
 import type { BillingApiClient } from "../../billing/api-client.ts";
 import type { Clock } from "../../billing/clock.ts";
@@ -74,6 +74,7 @@ function SettingsRows({
   const session = useLearnerSession(billingApi.session);
   const access = useOfflineEntitlement(db, clock);
   const { voice } = useLearner(connection);
+  const signInRow = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     void refreshEntitlementFromServer(billingApi, db, clock);
@@ -85,6 +86,7 @@ function SettingsRows({
         <li>
           {session === null ? (
             <button
+              ref={signInRow}
               type="button"
               onClick={() => onSignInOpenChange(true)}
               className={settingsRowClassName}
@@ -134,6 +136,7 @@ function SettingsRows({
         onOpenChange={onSignInOpenChange}
         reason="settings"
         signIn={signIn}
+        finalFocus={signInRow}
       />
     </>
   );

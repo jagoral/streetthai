@@ -45,6 +45,8 @@ export interface CardBodyProps {
   foot?: ReactNode;
   /** What stands at the end of the line over the title. */
   aside?: ReactNode;
+  /** What the Learner can say to the large reply, as a row under its strokes. The note of the phrase waits then. */
+  answer?: ReactNode;
   /**
    * What a page of steps shows in the place of the title and the strokes of the learner's own line. It keeps
    * its size while a reply is large, but nobody sees it then.
@@ -77,6 +79,7 @@ export function CardBody({
   onChoose,
   also,
   aside,
+  answer,
   foot,
   steps,
   showsMeanings = false,
@@ -93,7 +96,8 @@ export function CardBody({
     () => texts && { widths, gap: meaningGap, height: meaningHeight },
     [texts, widths],
   );
-  const fit = useCardFit(body, line, under);
+  const hasAnswer = large !== undefined && answer !== undefined;
+  const fit = useCardFit(body, line, under, hasAnswer ? answerSlack : 0);
   const leave = useLineChange(body, reply);
   const warning = warningOf(card);
   const isInSteps = steps !== undefined && large === undefined;
@@ -167,6 +171,7 @@ export function CardBody({
             className={cn(
               "relative flex flex-col gap-1 pt-3",
               large !== undefined && "group-data-[heading=small]/card:pt-1",
+              hasAnswer && "[@media(max-height:659px)]:-mt-2",
             )}
           >
             <p className="flex flex-wrap items-baseline gap-x-3.5 text-ui-sm text-muted-foreground">
@@ -191,7 +196,10 @@ export function CardBody({
           )}
           <div
             data-slot="card-strokes"
-            className="flex flex-1 flex-col justify-center py-3.5 group-data-[heading=small]/card:py-2"
+            className={cn(
+              "flex flex-col py-3.5 group-data-[heading=small]/card:py-2",
+              hasAnswer ? "flex-auto justify-end" : "flex-1 justify-center",
+            )}
           >
             {texts !== undefined && (
               <TextRuler texts={texts} className={meaningType} onWidths={setWidths} />
@@ -214,6 +222,11 @@ export function CardBody({
               tune={large === undefined ? `phrases/${card.id}` : undefined}
             />
           </div>
+          {hasAnswer && (
+            <div data-slot="card-answer" className="flex flex-auto flex-col">
+              {answer}
+            </div>
+          )}
         </>
       )}
       <ReplyRows
@@ -223,6 +236,7 @@ export function CardBody({
         isPlaying={isPlaying}
         onChoose={choose}
         steps={steps}
+        hasAnswer={answer !== undefined}
         isAfterFoot={isInSteps && fit.isTall}
       />
       {card.cue !== undefined && (
@@ -272,6 +286,8 @@ interface ReplyRowsProps {
   isPlaying: boolean;
   onChoose: (reply: number, at: number) => void;
   steps?: Pick<StepsInCard, "last" | "isLast"> | undefined;
+  /** Whether the strokes have a row with what the Learner can say. */
+  hasAnswer: boolean;
   /** Whether they stand under the foot, because the page of steps is taller than the screen. */
   isAfterFoot: boolean;
 }
@@ -287,9 +303,10 @@ function ReplyRows({
   isPlaying,
   onChoose,
   steps,
+  hasAnswer,
   isAfterFoot,
 }: ReplyRowsProps) {
-  const note = steps === undefined ? card.goodToKnow : undefined;
+  const note = steps === undefined && !hasAnswer ? card.goodToKnow : undefined;
   if (card.replyVariants.length === 0 && note === undefined) return null;
   const isAway = steps !== undefined && !steps.isLast;
   return (
@@ -373,6 +390,9 @@ const meaningType = "text-[0.9375rem] leading-5 short:text-ui-sm";
 /** In px. */
 const meaningGap = 14;
 const meaningHeight = 20;
+
+/** In px. On a low screen the page scrolls so much rather than bring the answer close to the replies. */
+const answerSlack = 32;
 
 /** In px, so that the fade over the player leaves the row alone. */
 const rowSpace = 44;

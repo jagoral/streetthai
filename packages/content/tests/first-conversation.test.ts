@@ -52,6 +52,27 @@ describe("the first conversation", () => {
     expect(conversation?.moreCountries.map(({ id }) => id)).toEqual(["from-ireland", "from-spain"]);
   });
 
+  test("keeps the further jobs apart, in their order, and those without clips out", async () => {
+    const conversation = await catalogOf({
+      words: [
+        country("my-own-business"),
+        country("im-a-nurse"),
+        country("im-a-chef", { lines: { ...spoken(2), female: line(2, "female", false) } }),
+      ],
+    }).getFirstConversation();
+    expect(conversation?.occupations.map(({ id }) => id)).toEqual(["work-online", "studying"]);
+    expect(conversation?.moreOccupations.map(({ id }) => id)).toEqual([
+      "im-a-nurse",
+      "my-own-business",
+    ]);
+  });
+
+  test("has no further jobs while only one has its clips, as the teacher, who is a phrase", async () => {
+    const words = [country("im-a-teacher"), country("im-a-nurse", { lines: spoken(2, false) })];
+    const conversation = await catalogOf({ words }).getFirstConversation();
+    expect(conversation?.moreOccupations).toEqual([]);
+  });
+
   test("leaves out a country that has a clip of one voice only, or is a placeholder", async () => {
     const conversation = await catalogOf({
       words: [

@@ -101,6 +101,7 @@ interface Network {
 async function mountOnHome(network: Network, place: Places) {
   const local = new Map([[placesKey, JSON.stringify(place)]]);
   const content = createContentCatalog("internal", {
+    loadOrderLines: async () => [],
     index: libraryFrom(frozenPacks).index,
     entries: frozenPacks.map((pack) => ({
       id: pack.id,

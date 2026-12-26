@@ -4,6 +4,7 @@ import { supportEmail } from "../src/legal/refund.ts";
 import { legalTextDate } from "../src/legal/seller.ts";
 import { phraseCard } from "./ball-ride-harness.tsx";
 import { day0, daysAfter, learner, openTestConnection, signInCode } from "./billing-harness.ts";
+import { clickLikeSafari } from "./like-safari.ts";
 import {
   alert,
   buyWords,
@@ -110,6 +111,21 @@ describe("the offer", () => {
     await expect
       .element(page.getByRole("button", { name: "Already have a pass?" }))
       .not.toBeInTheDocument();
+  });
+
+  test("closing the sign-in gives the focus back to the button that opened it, as in Safari too", async () => {
+    await mountPaywall();
+    const close = page.getByRole("button", { name: "Close sign in" });
+    const restore = page.getByRole("button", { name: "Already have a pass?" });
+    const buy = page.getByRole("button", { name: buyWords });
+    await clickLikeSafari(restore);
+    await close.click();
+    await expect.element(restore).toHaveFocus();
+
+    await consent.click();
+    await clickLikeSafari(buy);
+    await close.click();
+    await expect.element(buy).toHaveFocus();
   });
 
   test("sells nothing while a Subscription is active", async () => {

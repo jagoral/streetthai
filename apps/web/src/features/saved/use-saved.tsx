@@ -136,8 +136,8 @@ function useSaved({
     if (!firstSave.isTold()) onFirstSave?.();
     void firstSave.askToKeep();
     try {
-      await (removed.length > 0 ? store.restore(removed) : store.save(id));
-      if (visit.read().tap === own && firstSave.take()) say("Saved on this device");
+      const isThere = await (removed.length > 0 ? store.restore(removed) : store.save(id));
+      if (isThere && visit.read().tap === own && firstSave.take()) say("Saved on this device");
     } catch {
       if (visit.read().tap === own) say("Couldn't save. Try again.");
     }
@@ -146,8 +146,8 @@ function useSaved({
   async function drop({ id, stored }: SavedRow) {
     const own = begin(id, stored);
     try {
-      await store.remove(stored);
-      if (visit.read().tap === own) say("Removed from Saved");
+      const isGone = await store.remove(stored);
+      if (isGone && visit.read().tap === own) say("Removed from Saved");
     } catch {
       if (visit.read().tap === own) say("Couldn't remove. Try again.");
     }

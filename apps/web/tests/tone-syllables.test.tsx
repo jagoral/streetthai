@@ -226,6 +226,45 @@ function spelled(syllables: readonly Syllable[]): string {
     .join("");
 }
 
+test("a word wider than the page takes the rows it needs, with its meaning under them, above the next word", async () => {
+  const long = ["prʉ́t", "sà", "paa", "kom"].map((soundSpelling, index, all) => ({
+    soundSpelling,
+    tone: "mid" as const,
+    joinsNext: index < all.length - 1,
+  }));
+  const size = phraseSizeAt(30);
+  const row = { meaningTop: size.rowHeight - 6, height: size.rowHeight - 6 + 24 };
+  await mountScreen(
+    <main style={{ width: 120 }}>
+      <ToneSyllables
+        syllables={[...long, syllableOf("high")]}
+        fitted={{ size, width: undefined }}
+        meanings={{
+          texts: ["May", "polite word"],
+          widths: [undefined, undefined],
+          rows: [
+            { from: 0, to: 1, ...row },
+            { from: 1, to: 2, ...row },
+          ],
+          className: "text-ui-sm",
+        }}
+      />
+    </main>,
+  );
+  const elements = toneElements();
+  const [last, next] = elements.slice(-2);
+  const [meaning, meaningOfNext] = phraseElement().querySelectorAll('[data-slot="word-meaning"]');
+  if (!last || !next || !meaning || !meaningOfNext) throw new Error("the line is not there");
+  expect(topOf(last), "the word has more than one row").toBeGreaterThan(topOf(elements[0] ?? last));
+  const strokeEnd = strokeOf(last).getBoundingClientRect().bottom;
+  expect(topOf(meaning)).toBeGreaterThanOrEqual(strokeEnd - 6);
+  expect(topOf(textOf(next))).toBeGreaterThanOrEqual(meaning.getBoundingClientRect().bottom - 1);
+  expect(topOf(meaningOfNext) - topOf(next), "a word in one row stays as it was").toBeCloseTo(
+    row.meaningTop,
+    0,
+  );
+});
+
 async function mountPhrase(syllables: readonly Syllable[]): Promise<void> {
   await mountScreen(
     <main className="px-6">
@@ -264,6 +303,10 @@ function sizeOf(phrase: HTMLElement): string | undefined {
 
 function toneElements(): HTMLElement[] {
   return [...phraseElement().querySelectorAll<HTMLElement>("[data-tone]")];
+}
+
+function topOf(element: Element): number {
+  return element.getBoundingClientRect().top;
 }
 
 function textOf(element: HTMLElement): Element {

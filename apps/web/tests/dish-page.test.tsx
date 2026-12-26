@@ -13,6 +13,7 @@ const content = {
   ...manySetsCatalog,
   getDish: frozenCatalog.getDish,
   listDishes: frozenCatalog.listDishes,
+  getOrderChanges: frozenCatalog.getOrderChanges,
 };
 
 useAppPage("dish-page-test", [390, 844]);
@@ -146,6 +147,9 @@ test("on a phone the arrow leads back to the place in Food where the dish was op
   await expect.poll(() => window.scrollY).toBe(place);
 });
 
+const lessonLines = () =>
+  document.querySelectorAll('[aria-labelledby="learn-to-say-it"] [data-slot="tone-syllables"]')
+    .length;
 const pageWidth = () => document.documentElement.scrollWidth;
 
 test.each([
@@ -184,7 +188,7 @@ test.each([
   },
 );
 
-test("on a common phone the polite word and Slower stand above the buttons", async () => {
+test("on a common phone the whole order card and Slower stand above the buttons", async () => {
   await mountApp("/food/pad-thai", { content });
   const slower = page.getByRole("button", { name: "Slower" });
   await expect.element(slower).toBeVisible();
@@ -192,6 +196,9 @@ test("on a common phone the polite word and Slower stand above the buttons", asy
   const footer = document.querySelector('[data-slot="screen-footer"]');
   if (footer === null) throw new Error("the page has no buttons");
   expect(boxOf(slower.element()).bottom).toBeLessThanOrEqual(boxOf(footer).top);
+  const card = document.querySelector('[data-slot="order-card"]');
+  if (card === null) throw new Error("the page has no order");
+  expect(boxOf(card).bottom).toBeLessThanOrEqual(boxOf(footer).top);
 });
 
 test.each([
@@ -207,33 +214,76 @@ test.each([
     await page.viewport(width, height);
     const app = await mountApp(`/food/${slug}`, { content });
     await expect.element(page.getByText(notEverything)).toBeVisible();
-    const strokes = [...document.querySelectorAll('main [data-slot="tone-syllables"] svg')];
+    const order = document.querySelector('[data-slot="order-card"] p');
     const footer = document.querySelector('[data-slot="screen-footer"]');
-    if (strokes.length === 0 || footer === null) throw new Error("the page has no order");
-    for (const stroke of strokes) {
-      const { right, bottom } = boxOf(stroke);
-      expect(right).toBeLessThanOrEqual(width);
-      expect(bottom, "the strokes stand above the buttons").toBeLessThanOrEqual(boxOf(footer).top);
+    const strokes = [...document.querySelectorAll('main [data-slot="tone-syllables"] svg')];
+    if (order === null || footer === null || strokes.length === 0) {
+      throw new Error("the page has no order");
     }
-    const words = document.querySelector('main [data-slot="tone-syllables"]');
-    if (words === null) throw new Error("the page has no order");
+    expect(boxOf(order).bottom).toBeLessThanOrEqual(boxOf(footer).top);
     const warning = boxOf(page.getByText(notEverything).element());
     expect(warning.bottom, "the warning stands over the order").toBeLessThanOrEqual(
-      boxOf(words).top,
+      boxOf(order).top,
     );
+    expect(Math.max(...strokes.map((stroke) => boxOf(stroke).right))).toBeLessThanOrEqual(width);
     await page.getByRole("link", { name: "Back to Food", exact: true }).click();
     await expect.poll(app.address).toBe("/food");
   },
 );
 
 test.each([
-  [320, 568, "under"],
-  [390, 844, "over"],
-  [1280, 720, "over"],
-  [1280, 800, "over"],
+  [360, 640],
+  [375, 667],
+  [390, 844],
 ])(
-  "at %i x %i the note stands %s the order, and is not for the vendor",
-  async (width, height, place) => {
+  "at %i x %i a guest sees who says which polite word, and can add the egg and take it back, without scrolling",
+  async (width, height) => {
+    await page.viewport(width, height);
+    await mountApp("/food/pad-kra-pao");
+    const egg = page.getByRole("button", { name: "Fried egg" });
+    await expect.element(egg).toBeVisible();
+    await settle(page.getByRole("main").element());
+    const who = page.getByText(/^Men usually say/).first();
+    const footer = document.querySelector('[data-slot="screen-footer"]');
+    if (footer === null) throw new Error("the page has no buttons");
+    expect(boxOf(egg.element()).bottom).toBeLessThanOrEqual(boxOf(footer).top);
+    expect(boxOf(who.element()).bottom).toBeLessThan(boxOf(egg.element()).top);
+    await egg.click();
+    await expect.element(page.getByText("Add a fried egg, please.")).toBeVisible();
+    await expect.poll(() => boxOf(egg.element()).bottom).toBeLessThanOrEqual(boxOf(footer).top);
+  },
+);
+
+test.each([
+  [195, 422],
+  [260, 560],
+  [360, 640],
+])("at %i x %i a name in several rows stands under the Back arrow", async (width, height) => {
+  await page.viewport(width, height);
+  await mountApp("/food/tom-yum-noodles", { content });
+  const name = page.getByRole("heading", { level: 1 });
+  await expect.element(name).toBeVisible();
+  const words = document.createRange();
+  words.selectNodeContents(name.element());
+  const back = page.getByRole("link", { name: "Back to Food", exact: true });
+  expect(words.getBoundingClientRect().top).toBeGreaterThanOrEqual(boxOf(back.element()).bottom);
+});
+
+test("the lesson keeps the dish when a change is chosen", async () => {
+  await mountApp("/food/pad-kra-pao");
+  await expect.poll(lessonLines).toBe(1);
+  await page.getByRole("button", { name: "Fried egg" }).click();
+  await expect.poll(lessonLines).toBe(2);
+});
+
+test.each([
+  [320, 568],
+  [390, 844],
+  [1280, 720],
+  [1280, 800],
+])(
+  "at %i x %i the note stands over the order, and is not for the vendor",
+  async (width, height) => {
     await page.viewport(width, height);
     const note = "A fried egg is usually not included, so ask for one and pay a little more.";
     const dishes = (await frozenCatalog.listDishes()).map((dish) => ({ ...dish, note }));
@@ -249,8 +299,7 @@ test.each([
     );
     if (words === null) throw new Error("the page has no order");
     const noteLine = page.getByText(note, { exact: false }).element();
-    const [upper, lower] = place === "over" ? [noteLine, words] : [words, noteLine];
-    expect(boxOf(upper).bottom).toBeLessThanOrEqual(boxOf(lower).top);
+    expect(boxOf(noteLine).bottom).toBeLessThanOrEqual(boxOf(words).top);
     await page.getByRole("button", { name: "Show the vendor" }).first().click();
     await expect.element(page.getByRole("dialog")).toBeVisible();
     await expect

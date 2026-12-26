@@ -8,7 +8,7 @@ import {
   type NextPhrase,
 } from "../topics/next-phrase.ts";
 import { doneIds } from "../topics/opened-phrases.ts";
-import { usePlaces, type PlaceStore } from "../topics/places.ts";
+import { placesAfter, usePlaces, type PlaceStore } from "../topics/places.ts";
 
 export interface HomeSource {
   readonly content: ContentCatalog;
@@ -52,8 +52,11 @@ export interface NextOnHome {
    * is not the same as the answer before it.
    */
   hearOut(answers: readonly string[]): void;
-  /** Goes on to the following phrase. The one it leaves is done, played or not. */
-  goOn(): void;
+  /**
+   * Goes on to the following phrase. The one it leaves is done, played or not, unless its clip failed. Then it
+   * is new again in the next visit.
+   */
+  goOn(hasFailed: boolean): void;
   /** Goes back to the previous phrase. Nothing new is done, and the way on stays the same. */
   goBack(): void;
 }
@@ -95,8 +98,9 @@ export function useNextOnHome({
   const next = isHeld ? held : current;
   const isFinished = next?.isRepeat === true && current?.isRepeat === true;
   const finishedTopic = next && finishedBefore(content.topics, known, next);
+  const passed = before.reduce((kept, { phrase }) => placesAfter(kept, phrase), known);
   const following =
-    after[0] ?? (next && followingOnHome(content.topics, known, hasPaidAccess, next));
+    after[0] ?? (next && followingOnHome(content.topics, passed, hasPaidAccess, next));
   const previous =
     before.at(-1) ?? (next && openedBefore(content.topics, known, hasPaidAccess, next));
 
@@ -132,9 +136,9 @@ export function useNextOnHome({
     });
   }
 
-  function goOn() {
+  function goOn(hasFailed: boolean) {
     if (next === undefined || following === undefined || isWaiting) return;
-    places.meet(next.phrase);
+    if (!hasFailed) places.meet(next.phrase);
     setVisit(({ heard }) => ({
       before: [...before, next],
       held: following,

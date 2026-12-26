@@ -1,7 +1,7 @@
 import { collectConsoleProblems } from "./console-problems.ts";
 import { signInWithPass } from "./fake-pass.ts";
 import { firstPhraseTitle } from "./first-phrase.ts";
-import { expect, test } from "./network-guard.ts";
+import { expect, guardNetwork, test } from "./network-guard.ts";
 
 test.use({ isNew: true });
 
@@ -11,6 +11,17 @@ const visitors = [
   { marks: { "streetthai.polite-word.v1": "ka" }, title: firstPhraseTitle() },
   { marks: { "streetthai.started.v1": "1" }, title: "StreetThai" },
 ] as const;
+
+// PLATFORM: vite@8 compiles the client on the first visit, which can take longer than a check waits.
+test.beforeAll(async ({ browser }) => {
+  const context = await browser.newContext();
+  const guard = await guardNetwork(context);
+  const page = await context.newPage();
+  await page.goto("/");
+  await expect(page.locator("html")).toHaveAttribute("data-hydrated", "true", { timeout: 25_000 });
+  await context.close();
+  guard.assertNoBlockedRequests();
+});
 
 test("the index route hydrates in the stored theme, signed in, without a hydration warning", async ({
   page,

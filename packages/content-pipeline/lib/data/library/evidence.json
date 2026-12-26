@@ -4225,6 +4225,11 @@
       "within": 63,
       "commonerOrder": null
     },
+    "มากี่วันแล้ว": {
+      "whole": 1,
+      "within": 30,
+      "commonerOrder": null
+    },
     "มาคนเดียว": {
       "whole": 18,
       "within": 791,
@@ -6353,11 +6358,6 @@
     "อยู่ที่นี่นานหรือยัง": {
       "whole": 0,
       "within": 4,
-      "commonerOrder": null
-    },
-    "อยู่ที่นี่เหมือนกัน": {
-      "whole": 0,
-      "within": 67,
       "commonerOrder": null
     },
     "อยู่ที่นี่ใช่ไหม": {

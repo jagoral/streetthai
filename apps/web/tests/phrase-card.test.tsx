@@ -279,6 +279,12 @@ test("More holds Show to a local, the voice and the Tip, and nothing for a missi
   ).toEqual(["Close", "Show to a local", "Voice Male"]);
 });
 
+test("a Thai word in the Tip does not break at its hyphen", async () => {
+  mountCard({ ...cardWithClip("male"), tip: "Say pîi-chaai." }, new FakeAudioPlayer());
+  await page.getByRole("button", { name: "More" }).click();
+  await expect.element(page.getByText("Say pîi-\u2060chaai.")).toBeVisible();
+});
+
 test("the voice chosen in More is the one the card shows and plays", async () => {
   const audio = new FakeAudioPlayer();
   const card = await longestCard();

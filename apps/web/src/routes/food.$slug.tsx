@@ -1,5 +1,6 @@
 import { createFileRoute, notFound } from "@tanstack/react-router";
-import { DishDesktop, dishListName } from "../features/food/dish-desktop.tsx";
+import { DishDesktop } from "../features/food/dish-desktop.tsx";
+import { dishListName } from "../features/food/dish-list-name.ts";
 import { DishScreen } from "../features/food/dish-screen.tsx";
 import { readDishSearch } from "../features/food/dish-search.parse.ts";
 import { useLearnerVoiceChoice } from "../features/learner/use-learner-voice.ts";
@@ -11,19 +12,23 @@ export const Route = createFileRoute("/food/$slug")({
   loader: async ({ params, context }) => {
     const dish = await context.content.getDish(params.slug);
     if (dish === undefined) throw notFound();
-    return { dish, dishes: await context.content.listDishes() };
+    const [changes, dishes] = await Promise.all([
+      context.content.getOrderChanges(params.slug),
+      context.content.listDishes(),
+    ]);
+    return { dish, changes, dishes };
   },
   head: ({ loaderData }) => pageTitle(loaderData?.dish.name),
   component: DishPage,
 });
 
 function DishPage() {
-  const { dish, dishes } = Route.useLoaderData();
+  const { dish, changes, dishes } = Route.useLoaderData();
   const { audio, db, listScroll, slower, stage } = Route.useRouteContext();
   const { voice, choose } = useLearnerVoiceChoice(db);
   const search = readDishSearch({ ...Route.useSearch() });
   const onBack = () => listScroll.returnTo(search.list ?? dishListName);
-  const order = { search, dish, audio, slower, voice, onVoiceChange: choose, onBack };
+  const order = { search, dish, changes, audio, slower, voice, onVoiceChange: choose, onBack };
   return (
     <ByWidth
       phone={<DishScreen key={dish.slug} {...order} />}

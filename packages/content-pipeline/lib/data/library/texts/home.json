@@ -206,7 +206,7 @@
   "rent-transferred": {
     "meaning": "I've transferred it already.",
     "tip": "Say it right after you pay by bank app; oon means to transfer, so it does not work for cash.",
-    "line": "โอน=oon:m=transfer แล้ว=lɛ́ɛo:h=already นะ=ná:h=softens *",
+    "line": "โอน=oon:m=transfer แล้ว=lɛ́ɛo:h=already นะ=ná:h=friendly_word *",
     "replies": [
       {
         "meaning": "The money's in, thank you.",
