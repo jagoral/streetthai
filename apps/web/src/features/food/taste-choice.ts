@@ -25,7 +25,7 @@ export const tasteChoices: readonly ChoiceWords[] = [
     promise: "usually without a chili taste",
     exception: "a sauce or chili beside it can be spicy",
     has: ({ heat }) => heat === "not-spicy",
-    distance: ({ hotBeside }) => (hotBeside === undefined ? 0 : 1),
+    distance: ({ hotBeside, isPeppery }) => (hotBeside === undefined && !isPeppery ? 0 : 1),
   },
   {
     id: "spicy",
@@ -82,6 +82,19 @@ export function suiting<T extends NamedDish>(
   return dishes
     .filter(({ slug }) => suits(slug, chosen))
     .toSorted((one, other) => distance(one) - distance(other));
+}
+
+/**
+ * The dishes that stand neither under Spicy nor under Not spicy, because they are a little spicy, but have
+ * everything else that is chosen. None when the choice says nothing about spicy.
+ */
+export function aLittleSpicy<T extends NamedDish>(
+  dishes: readonly T[],
+  chosen: readonly TasteChoice[],
+): readonly T[] {
+  const others = chosen.filter((id) => id !== "spicy" && id !== "not-spicy");
+  if (others.length === chosen.length) return [];
+  return dishes.filter(({ slug }) => dishTastes[slug]?.heat === "a-little" && suits(slug, others));
 }
 
 /** The heading over the chosen dishes, such as "Not spicy and not fried: 7 dishes". */

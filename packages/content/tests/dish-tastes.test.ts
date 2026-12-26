@@ -75,6 +75,10 @@ test("the words of a dish say the same about chili as its list", () => {
   expect(
     slugsWhere(({ hotBeside, words }) => hotBeside !== undefined && words[0] !== "not spicy"),
   ).toEqual([]);
+  expect(slugsWhere(({ isPeppery }) => isPeppery === true)).toEqual(["hoi-tod", "joke", "rad-na"]);
+  expect(
+    slugsWhere(({ isPeppery, words }) => isPeppery === true && words[0] !== "not spicy"),
+  ).toEqual([]);
 });
 
 test("a description calls no dish mild that can be spicy", () => {

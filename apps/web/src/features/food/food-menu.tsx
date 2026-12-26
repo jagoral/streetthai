@@ -22,6 +22,7 @@ import { DishPlate, isWithoutPicture } from "./dish-plate.tsx";
 import { notEverything } from "./dish-words.ts";
 import { nearestDish } from "./nearest-dish.ts";
 import {
+  aLittleSpicy,
   afterPress,
   chosenSays,
   chosenTitle,
@@ -136,7 +137,12 @@ export function FoodMenu({ dishes, memory }: FoodMenuProps) {
           )}
           <div ref={menu} onKeyDown={move} className="@container">
             {chosen.length > 0 ? (
-              <ChosenDishes chosen={chosen} count={found.length} onClear={() => choose([])}>
+              <ChosenDishes
+                chosen={chosen}
+                count={found.length}
+                littleSpicy={aLittleSpicy(inMenuOrder(dishes), chosen)}
+                onClear={() => choose([])}
+              >
                 {found.map((dish) => itemOf(dish, false))}
               </ChosenDishes>
             ) : (
@@ -210,12 +216,13 @@ function TasteRow({ row, chosen, onChoose }: TasteRowProps) {
 interface ChosenDishesProps {
   readonly chosen: readonly TasteChoice[];
   readonly count: number;
+  readonly littleSpicy: readonly Dish[];
   readonly onClear: () => void;
   readonly children: ReactNode;
 }
 
 /** The dishes that suit, under what the choice promises and the way back to all of them. */
-function ChosenDishes({ chosen, count, onClear, children }: ChosenDishesProps) {
+function ChosenDishes({ chosen, count, littleSpicy, onClear, children }: ChosenDishesProps) {
   return (
     <section aria-labelledby="chosen-dishes" className="pt-5 pb-9 lg:pt-7 lg:pb-14">
       <h2
@@ -241,7 +248,40 @@ function ChosenDishes({ chosen, count, onClear, children }: ChosenDishesProps) {
         </button>
       </p>
       <ul className="menu-plates menu-plates-wide">{children}</ul>
+      {littleSpicy.length > 0 && (
+        <LittleSpicy dishes={littleSpicy} isOnly={chosen.includes("spicy")} />
+      )}
     </section>
+  );
+}
+
+interface LittleSpicyProps {
+  readonly dishes: readonly Dish[];
+  /** Whether the list is of spicy dishes, for which these are not spicy enough. */
+  readonly isOnly: boolean;
+}
+
+/** Names the dishes that are missing from the list, so that nobody looks for them in vain. */
+function LittleSpicy({ dishes, isOnly }: LittleSpicyProps) {
+  return (
+    <div className="pt-7 text-ui-md lg:pt-9 lg:text-ui-lead">
+      <p id="little-spicy" className="text-pretty text-muted-foreground">
+        Not in this list, because they are {isOnly && "only "}a little spicy:
+      </p>
+      <ul aria-labelledby="little-spicy" className="flex flex-wrap gap-x-4.5">
+        {dishes.map(({ slug, name }) => (
+          <li key={slug}>
+            <Link
+              to="/food/$slug"
+              params={{ slug }}
+              className="inline-flex min-h-11 items-center font-medium underline decoration-1 underline-offset-3 touch-control"
+            >
+              {name}
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </div>
   );
 }
 
@@ -386,7 +426,8 @@ interface TasteWordsProps {
 }
 
 /** What a dish is like. A row breaks only between two words. What is hot beside a mild dish has its own row. */
-function TasteWords({ id, taste: { words, hotBeside } }: TasteWordsProps) {
+function TasteWords({ id, taste }: TasteWordsProps) {
+  const { words } = taste;
   return (
     <span id={id} className="block pt-0.5 text-ui-md font-medium grand:text-ui-lead">
       <span className="block first-letter:uppercase">
@@ -400,30 +441,43 @@ function TasteWords({ id, taste: { words, hotBeside } }: TasteWordsProps) {
           </Fragment>
         ))}
       </span>
-      {hotBeside !== undefined && (
-        <span className="block">
-          {" "}
-          {hotBeside !== "pepper" && (
-            <SideDish className="mr-1 size-[1.05em] -translate-y-[0.08em]" />
-          )}
-          {hotOnTheSide[hotBeside]}
-        </span>
-      )}
+      <HotWithIt taste={taste} />
     </span>
   );
 }
 
 /** In the whole menu only what can be hot, so that a dish without a word here is a mild one. */
-function HeatWords({ id, taste: { heat, words, hotBeside } }: TasteWordsProps) {
+function HeatWords({ id, taste }: TasteWordsProps) {
+  const { heat, words, hotBeside, isPeppery } = taste;
   const isMild = heat === "not-spicy";
-  const hot = isMild ? hotBeside && hotOnTheSide[hotBeside] : words[0];
-  if (hot === undefined) return null;
-  const Mark = isMild ? SideDish : Chili;
+  if (isMild && hotBeside === undefined && !isPeppery) return null;
   return (
     <span id={id} className="block pt-0.5 text-ui-md font-medium grand:text-ui-lead">
-      {hotBeside !== "pepper" && <Mark className="mr-1 size-[1.05em] -translate-y-[0.08em]" />}
-      <span className="inline-block first-letter:uppercase">{hot}</span>
+      {isMild ? (
+        <HotWithIt taste={taste} />
+      ) : (
+        <>
+          <Chili className="mr-1 size-[1.05em] -translate-y-[0.08em]" />
+          <span className="inline-block first-letter:uppercase">{words[0]}</span>
+        </>
+      )}
     </span>
+  );
+}
+
+/** What can taste hot with a mild dish, each in its own row. */
+function HotWithIt({ taste: { hotBeside, isPeppery } }: Pick<TasteWordsProps, "taste">) {
+  return (
+    <>
+      {hotBeside !== undefined && (
+        <span className="block">
+          {" "}
+          <SideDish className="mr-1 size-[1.05em] -translate-y-[0.08em]" />
+          {hotOnTheSide[hotBeside]}
+        </span>
+      )}
+      {isPeppery && <span className="block"> Often peppery</span>}
+    </>
   );
 }
 
@@ -431,7 +485,6 @@ const hotOnTheSide = {
   sauce: "Spicy side sauce",
   chilies: "Hot chilies beside it",
   "chili-powder": "Chili powder beside it",
-  pepper: "Often peppery",
 } as const;
 
 /** A dish that opens. Under the pointer its plate turns a little. One without a true picture is a card of words. */

@@ -117,7 +117,7 @@ test("a choice by taste shows only the dishes that suit, with their taste and th
   await tasteButton("Not fried").click();
   const title = page.getByRole("heading", { level: 2 });
   await expect.element(title).toHaveTextContent("Not spicy and not fried: 8 dishes");
-  expect(page.getByRole("main").getByRole("link").elements()).toHaveLength(8);
+  expect(chosenPlates()).toHaveLength(8);
   await expect
     .element(page.getByRole("link", { name: "Khao kha moo" }))
     .toHaveAccessibleDescription(
@@ -135,13 +135,56 @@ test("after a press on Not spicy the dishes with nothing hot beside them stand f
   await tasteButton("Not spicy").click();
   const title = page.getByRole("heading", { level: 2, name: /^Not spicy: \d+ dishes$/ });
   await expect.element(title).toBeVisible();
-  const hot = page
-    .getByRole("main")
-    .getByRole("listitem")
-    .elements()
-    .map((dish) => /Spicy side sauce|beside it|Often peppery/.test(dish.textContent));
+  const hot = chosenPlates().map((dish) =>
+    /Spicy side sauce|beside it|Often peppery/.test(dish.textContent),
+  );
   expect(hot).toEqual(hot.toSorted((one, other) => Number(one) - Number(other)));
   expect(new Set(hot).size).toBe(2);
+});
+
+test.each([
+  [
+    ["Not spicy"],
+    "because they are a little spicy:",
+    ["Khao soi", "Massaman curry", "Tom kha gai", "Pad pak boong", "Kana moo krob"],
+  ],
+  [
+    ["Spicy"],
+    "because they are only a little spicy:",
+    ["Khao soi", "Massaman curry", "Tom kha gai", "Pad pak boong", "Kana moo krob"],
+  ],
+  [
+    ["Not spicy", "Not fried"],
+    "because they are a little spicy:",
+    ["Massaman curry", "Tom kha gai"],
+  ],
+])("after %j the line under the list names what else suits", async (choices, reason, names) => {
+  mountFood(packDishes(), "/food");
+  for (const choice of choices) await tasteButton(choice).click();
+  const list = page.getByRole("list", { name: `Not in this list, ${reason}` });
+  await expect.element(list).toBeVisible();
+  const named = list.getByRole("link").elements();
+  expect(named.map(({ textContent }) => textContent).toSorted()).toEqual(names.toSorted());
+  const shown = chosenPlates().map((dish) => dish.getAttribute("href"));
+  expect(named.filter((link) => shown.includes(link.getAttribute("href")))).toEqual([]);
+});
+
+test("without a choice about spicy no line says that a dish is missing", async () => {
+  mountFood(packDishes(), "/food");
+  await expect.element(tasteButton("Not fried")).toBeVisible();
+  expect(page.getByText(/^Not in this list/).elements()).toEqual([]);
+  await tasteButton("Not fried").click();
+  await expect.element(page.getByText("Not fried: 16 dishes")).toBeVisible();
+  expect(page.getByText(/^Not in this list/).elements()).toEqual([]);
+});
+
+test("a name in the line opens its dish, and the way back leads to the same choice", async () => {
+  const { router } = mountFood(packDishes(), "/food");
+  await tasteButton("Not spicy").click();
+  await page.getByRole("link", { name: "Tom kha gai" }).click();
+  await expect.element(page.getByRole("heading", { level: 1, name: "Tom kha gai" })).toBeVisible();
+  router.history.back();
+  await expect.element(tasteButton("Not spicy")).toHaveAttribute("aria-pressed", "true");
 });
 
 test("a mild dish with something hot beside it or on it stands under Not spicy, and says so", async () => {
@@ -153,6 +196,9 @@ test("a mild dish with something hot beside it or on it stands under Not spicy, 
   await expect
     .element(page.getByRole("link", { name: "Rad na" }))
     .toHaveAccessibleDescription(/^not spicy · thick gravy Often peppery/i);
+  await expect
+    .element(page.getByRole("link", { name: "Hoi tod" }))
+    .toHaveAccessibleDescription(/^not spicy · fried until crisp Spicy side sauce Often peppery/i);
 });
 
 test("the choices stay in sight down the list, and another choice starts the list again", async () => {
@@ -579,4 +625,8 @@ function expectStrokes({ syllables }: DishSentence): void {
   expect(texts.map((text) => text?.childElementCount === 1)).toEqual(
     syllables.map(({ joinsNext }) => joinsNext),
   );
+}
+
+function chosenPlates(): readonly Element[] {
+  return [...document.querySelectorAll("main a[data-dish]")];
 }

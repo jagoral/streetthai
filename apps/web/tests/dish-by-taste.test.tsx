@@ -112,6 +112,7 @@ test.each([
   ["khao-man-gai", "Usually rich · not spicy, but the sauce is"],
   ["sai-krok-isan", "but the chilies beside it are"],
   ["joke", "Usually soft · light · not spicy, but often peppery"],
+  ["hoi-tod", "not spicy, but the sauce is · often peppery"],
   ["pad-thai", "Usually sweet and sour · not spicy, but the chili powder beside it is"],
   ["som-tam", "Usually very spicy · sour · light"],
 ])("the page of %s says what it is like, over the warning", async (slug, words) => {

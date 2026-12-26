@@ -31,8 +31,10 @@ export interface DishTaste {
   readonly heat: DishHeat;
   /** One to three words, how spicy it is first. */
   readonly words: readonly [string, ...string[]];
-  /** What can taste hot with a dish that is not spicy itself: something beside it, or white pepper on top. */
-  readonly hotBeside?: "sauce" | "chilies" | "chili-powder" | "pepper";
+  /** What is hot beside a dish that is not spicy itself. */
+  readonly hotBeside?: "sauce" | "chilies" | "chili-powder";
+  /** Whether white pepper on a dish that is not spicy itself can often be tasted. */
+  readonly isPeppery?: boolean;
   /** Whether its main part is fried, or something fried comes with it almost every time. Missing for a drink. */
   readonly isFried?: boolean;
   /** At most two, the most useful one first. */
@@ -100,7 +102,7 @@ export const dishTastes: Readonly<Record<string, DishTaste>> = {
   joke: {
     heat: "not-spicy",
     words: ["not spicy", "soft", "light"],
-    hotBeside: "pepper",
+    isPeppery: true,
     isFried: false,
     changes: ["no-pepper", "no-coriander"],
     advice: [whitePepper],
@@ -141,7 +143,7 @@ export const dishTastes: Readonly<Record<string, DishTaste>> = {
   "rad-na": {
     heat: "not-spicy",
     words: ["not spicy", "thick gravy"],
-    hotBeside: "pepper",
+    isPeppery: true,
     isFried: true,
     changes: ["more-vegetables"],
     advice: [whitePepper],
@@ -223,6 +225,7 @@ export const dishTastes: Readonly<Record<string, DishTaste>> = {
     heat: "not-spicy",
     words: ["not spicy", "fried until crisp"],
     hotBeside: "sauce",
+    isPeppery: true,
     isFried: true,
     changes: ["sauce-on-the-side"],
   },
