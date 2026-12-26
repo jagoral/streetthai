@@ -5299,12 +5299,9 @@
   },
   "im-a-chef": {
     "textHash": "31bf058bcc3322fdb8e1a8924092f231c2d57a9ba6a5670acd770f644b930ffb",
-    "verdict": "hold",
-    "risk": "high",
-    "reasons": [
-      "The library map proposes: Hold. The text is ready, but the owner has not decided yet whether the first conversation offers more jobs. Until then nothing is recorded.",
-      "\"เชฟ\" is said high, although its letters say falling."
-    ],
+    "verdict": "approve",
+    "risk": "medium",
+    "reasons": ["\"เชฟ\" is said high, although its letters say falling."],
     "scores": {
       "meaning": 2,
       "naturalness": 2,
@@ -5329,7 +5326,7 @@
     "risk": "high",
     "reasons": [
       "\"ดีไซเนอร์\" is written falling but spelled mid, and no dictionary we have confirms it.",
-      "The library map proposes: Hold. The text is ready, but the owner has not decided yet whether the first conversation offers more jobs. Until then nothing is recorded.",
+      "The library map proposes: Hold. No dictionary we have confirms the tone of the last syllable, so the voices do not say it yet.",
       "\"ดีไซเนอร์\" is said falling, although its letters say mid.",
       "No dictionary we have knows \"ดีไซเนอร์\", which we spell dii-sai-nə̂ə."
     ],
@@ -5353,11 +5350,9 @@
   },
   "im-a-doctor": {
     "textHash": "37bbd6d67da6e5e34091fd904cccd5d47f8f3719df15c359fc31b5904f2146e0",
-    "verdict": "hold",
-    "risk": "high",
-    "reasons": [
-      "The library map proposes: Hold. The text is ready, but the owner has not decided yet whether the first conversation offers more jobs. Until then nothing is recorded."
-    ],
+    "verdict": "approve",
+    "risk": "low",
+    "reasons": [],
     "scores": {
       "meaning": 2,
       "naturalness": 2,
@@ -5378,11 +5373,9 @@
   },
   "im-a-nurse": {
     "textHash": "699df5a69b6f7e0f54982e4781744769a6741cb2404f1c00644d02c26b220416",
-    "verdict": "hold",
-    "risk": "high",
-    "reasons": [
-      "The library map proposes: Hold. The text is ready, but the owner has not decided yet whether the first conversation offers more jobs. Until then nothing is recorded."
-    ],
+    "verdict": "approve",
+    "risk": "low",
+    "reasons": [],
     "scores": {
       "meaning": 2,
       "naturalness": 2,
@@ -5403,12 +5396,9 @@
   },
   "im-a-programmer": {
     "textHash": "1ee0c2eae61042dc8673c7555940caa503b2533da93bbe7cc21cfce4a299995d",
-    "verdict": "hold",
-    "risk": "high",
-    "reasons": [
-      "The library map proposes: Hold. The text is ready, but the owner has not decided yet whether the first conversation offers more jobs. Until then nothing is recorded.",
-      "\"โปรแกรมเมอร์\" is said falling, although its letters say mid."
-    ],
+    "verdict": "approve",
+    "risk": "medium",
+    "reasons": ["\"โปรแกรมเมอร์\" is said falling, although its letters say mid."],
     "scores": {
       "meaning": 2,
       "naturalness": 2,
@@ -5452,12 +5442,9 @@
   },
   "im-an-engineer": {
     "textHash": "16df00f0b613d1d6daa66f5d82054edb2fdda1412da40e0a20191676c97342a5",
-    "verdict": "hold",
-    "risk": "high",
-    "reasons": [
-      "The library map proposes: Hold. The text is ready, but the owner has not decided yet whether the first conversation offers more jobs. Until then nothing is recorded.",
-      "\"วิศวกร\" is said high, although its letters say low."
-    ],
+    "verdict": "approve",
+    "risk": "medium",
+    "reasons": ["\"วิศวกร\" is said high, although its letters say low."],
     "scores": {
       "meaning": 2,
       "naturalness": 2,
@@ -7115,12 +7102,14 @@
     "date": "2026-12-25"
   },
   "live-here": {
-    "textHash": "01fc427d5ff366ef282edfaeb826954c64d65c3db842a625885f49c9949fb4cf",
+    "textHash": "e959e79074792190884375d6becc6591bfb4ef5a830e7fba2881e45d58728a51",
     "verdict": "approve",
     "risk": "medium",
-    "reasons": ["Street reader (Claude Sonnet 5.6) would say \"ผมอยู่ที่นี่ครับ\"."],
+    "reasons": [
+      "Said without context, the line can also mean 'I'm here' or 'It's here', so the contrast with being on holiday is not in the words. It is clear only as an answer to a question such as 'Are you here on holiday?'. The tip admits this and offers the city name, but the card does not name the question that makes the line clear."
+    ],
     "scores": {
-      "meaning": 2,
+      "meaning": 1,
       "naturalness": 2,
       "wordOrder": 2,
       "register": 2,
@@ -7576,11 +7565,9 @@
   },
   "my-own-business": {
     "textHash": "625ff0f1e3c1d46060f786285b5163c702fa1b253d9276520e3655642ec0d9d8",
-    "verdict": "hold",
-    "risk": "high",
-    "reasons": [
-      "The library map proposes: Hold. The text is ready, but the owner has not decided yet whether the first conversation offers more jobs. Until then nothing is recorded."
-    ],
+    "verdict": "approve",
+    "risk": "low",
+    "reasons": [],
     "scores": {
       "meaning": 2,
       "naturalness": 2,
@@ -8336,7 +8323,7 @@
     "date": "2026-12-25"
   },
   "on-holiday": {
-    "textHash": "59e00d458ad672b3f26771fba30fa12fb81cc40befb014a63643f4bcb982a573",
+    "textHash": "2c3b52abb3ce67e07471a9c070301e51b7eb4b7e24de9916cea466a9d718d7fa",
     "verdict": "approve",
     "risk": "low",
     "reasons": [],
@@ -10835,6 +10822,31 @@
       "Street reader (Claude Sonnet 5.6)"
     ],
     "date": "2026-12-25"
+  },
+  "three-days": {
+    "textHash": "b15779d22e5a4517734bb1f541b495cc33f363c366ac1cfb51790c44f5494c39",
+    "verdict": "approve",
+    "risk": "medium",
+    "reasons": [
+      "The bare number and day does not say whether it is the time so far or the length of the whole trip. The learner wants to say how long they have been here, and a local would often add the short word for 'already' to make that clear. After a question that clearly asks about the time so far, the short line works."
+    ],
+    "scores": {
+      "meaning": 1,
+      "naturalness": 2,
+      "wordOrder": 2,
+      "register": 2,
+      "brevity": 2,
+      "replies": 2,
+      "consistency": 2
+    },
+    "reviewers": [
+      "Text and tone checks",
+      "Dictionary (Wiktionary) and film subtitles (OpenSubtitles)",
+      "Blind reviewer (Claude Opus)",
+      "Street reader (Claude Sonnet 5.6)",
+      "Blind reader (Gemini 4 Neon)"
+    ],
+    "date": "2026-12-26"
   },
   "ticket-to-chiang-mai": {
     "textHash": "d82fd195b08d350eb018a77e55c5a60fc96025a21232f2f0f44834805f9ca424",
@@ -23786,6 +23798,32 @@
     "risk": "medium",
     "reasons": [
       "Reply 1 is possible but a weak fit: a Thai person may thank a visitor who praises the country, but a bare thank you after a plain one-word yes to their own question sounds thin. They would sooner sound pleased, as in reply 2, or ask what the visitor likes."
+    ],
+    "scores": {
+      "meaning": 2,
+      "naturalness": 2,
+      "wordOrder": 2,
+      "register": 2,
+      "brevity": 2,
+      "replies": 1,
+      "consistency": 2
+    },
+    "reviewers": [
+      "Text and tone checks",
+      "Dictionary (Wiktionary) and film subtitles (OpenSubtitles)",
+      "Blind reviewer (Claude Opus)",
+      "Street reader (Claude Sonnet 5.6)",
+      "Blind reader (Gemini 4 Neon)"
+    ],
+    "date": "2026-12-26"
+  },
+  "yes-please": {
+    "textHash": "cacf6e111e4509db861e6942de17dc8afc4b5dc38ddc9f32ee8f97a7547627f1",
+    "verdict": "approve",
+    "risk": "medium",
+    "reasons": [
+      "Reply 1 (Sure.) is understandable, but it fits better as an answer to a request than to somebody accepting an offer; a vendor would more often just acknowledge with the polite particle or hand the thing over.",
+      "Minor, in the tip: it explains the word only as 'take', but in this line it also carries the sense 'I want it', so a learner may not see how 'take' becomes 'Yes, please'. A few words on that would help."
     ],
     "scores": {
       "meaning": 2,

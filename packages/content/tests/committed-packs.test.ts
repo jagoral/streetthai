@@ -207,6 +207,7 @@ test("exactly these everyday phrases are free, and the Thailand Pass opens other
       "help-me",
       "to-hospital",
       "call-an-ambulance",
+      "call-the-police",
       "no-worries",
       "have-this-one",
       "no-thank-you",

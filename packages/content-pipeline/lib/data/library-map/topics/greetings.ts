@@ -214,6 +214,18 @@ export const greetings: MapTopic = {
             'The Thai is built on "never mind", so it sounds kind and still clear. It works for touts, for more food and for leaving a shop.',
         },
         {
+          id: "yes-please",
+          meaning: "Yes, please.",
+          intent:
+            "Accept something that a vendor offers, such as ice. The partner of 'No, thank you.'.",
+          hint: "The line is the first reply of the card 'Do you want to try some?', word for word: ao alone. The first reply is dâai alone, as on the card 'Please say that again.'. The second is nîi alone, as on the card 'Can I have the menu, please?'. The tip, in exactly these words: Ao means take. Say it when somebody offers you something, such as ice. To confirm that something is right, say châi.",
+          sentence: "statement",
+          to: "vendor",
+          verbs: [],
+          warnings: [],
+          replies: ["Sure.", "Here you are."],
+        },
+        {
           id: "bottle-of-water",
           meaning: "One bottle of plain water, please.",
           intent: "At a small restaurant. Ask for one bottle of water.",

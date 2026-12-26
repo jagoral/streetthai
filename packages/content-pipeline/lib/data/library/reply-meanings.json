@@ -159,6 +159,11 @@
     "wordMeanings": ["can", "go ahead", "over there", "under", "tree"],
     "date": "2026-12-26"
   },
+  "096c6c12f663b84d088d7edbb3492686aecf13557bbd5b554f56b8a6d78b5e86": {
+    "thai": "มากี่วันแล้วครับ",
+    "wordMeanings": ["come", "how many", "day", "already"],
+    "date": "2026-12-26"
+  },
   "09f4b542660462e608427419bf1ce525fd5276b6ec7eb65ce88e1bcf7a4ce644": {
     "thai": "แยกกี่บิลครับ",
     "wordMeanings": ["split", "how many", "bill"],
@@ -818,6 +823,11 @@
     "thai": "ไม่เป็นไร อิ่มแล้วครับ",
     "wordMeanings": ["never mind", "full", "now"],
     "date": "2026-12-25"
+  },
+  "37d5ec701900a74ddb6c98276186e55dbb9c35ce8bb7a8fe4bb8bfdd0e4943cc": {
+    "thai": "อยู่ที่นี่นานหรือยังครับ",
+    "wordMeanings": ["live", "here", "long time", "or", "not yet"],
+    "date": "2026-12-26"
   },
   "38435d182c3aaab930e3a5c35cbdca99a4b20273fb88f6a77690709d7b0c4241": {
     "thai": "ได้เลย นี่ครับ",
@@ -2913,11 +2923,6 @@
   "c5e901efa7f13e0b87969e832201a68207f4aa8ce0ebdb87cfffda55dde8e17e": {
     "thai": "เจ็บตรงไหนครับ",
     "wordMeanings": ["hurts", "where"],
-    "date": "2026-12-25"
-  },
-  "c6167423b54ee9627835e83a7ec8df27eda3c41ddc8ad107f70b3cf380275bb7": {
-    "thai": "อยู่ที่นี่เหมือนกันครับ",
-    "wordMeanings": ["live", "here", "also"],
     "date": "2026-12-25"
   },
   "c6850d023fae2e8a018ed0cd74d9411123f371bc3c6951d10b71e2ec85ae7558": {

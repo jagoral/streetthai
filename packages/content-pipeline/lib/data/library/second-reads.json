@@ -16199,6 +16199,50 @@
         }
       ],
       "date": "2026-12-26"
+    },
+    {
+      "textHash": "e959e79074792190884375d6becc6591bfb4ef5a830e7fba2881e45d58728a51",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "อยู่ที่นี่ครับ",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "อยู่นานหรือยังครับ",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "ทำงานอะไรครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-26"
+    },
+    {
+      "textHash": "e959e79074792190884375d6becc6591bfb4ef5a830e7fba2881e45d58728a51",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "I live here.",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "Where are you from?",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "Have you lived here long? / Have you been here long?",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-26"
     }
   ],
   "live-near-here": [
@@ -19252,6 +19296,50 @@
         },
         {
           "first": "Do you like Thailand?",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-26"
+    },
+    {
+      "textHash": "2c3b52abb3ce67e07471a9c070301e51b7eb4b7e24de9916cea466a9d718d7fa",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "มาเที่ยวครับ",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "เที่ยวให้สนุกนะครับ",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "มากี่วันครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-26"
+    },
+    {
+      "textHash": "2c3b52abb3ce67e07471a9c070301e51b7eb4b7e24de9916cea466a9d718d7fa",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "I'm here on holiday / visiting for fun.",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "Where are you from?",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "How many days have you been here already? (Specifically 'so far'.)",
           "marks": "22222",
           "problem": null
         }
@@ -25701,6 +25789,52 @@
         }
       ],
       "date": "2026-12-25"
+    }
+  ],
+  "three-days": [
+    {
+      "textHash": "b15779d22e5a4517734bb1f541b495cc33f363c366ac1cfb51790c44f5494c39",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "สามวันครับ",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "อยู่กี่วันครับ",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "พูดไทยเก่งนะครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-26"
+    },
+    {
+      "textHash": "b15779d22e5a4517734bb1f541b495cc33f363c366ac1cfb51790c44f5494c39",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "Three days.",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "Do you like Thailand?",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "You speak really well!",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-26"
     }
   ],
   "ticket-to-chiang-mai": [
@@ -43228,6 +43362,52 @@
         },
         {
           "first": "I'm so glad!",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-26"
+    }
+  ],
+  "yes-please": [
+    {
+      "textHash": "cacf6e111e4509db861e6942de17dc8afc4b5dc38ddc9f32ee8f97a7547627f1",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "เอาครับ",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "ได้ครับ",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "รอสักครู่นะครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-26"
+    },
+    {
+      "textHash": "cacf6e111e4509db861e6942de17dc8afc4b5dc38ddc9f32ee8f97a7547627f1",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "Yes, I want it / I'll take it.",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "Sure / Okay / Yes, that's fine (or possible).",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "Here you go / Here it is.",
           "marks": "22222",
           "problem": null
         }
