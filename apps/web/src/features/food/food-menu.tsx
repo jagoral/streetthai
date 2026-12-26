@@ -128,6 +128,15 @@ export function FoodMenu({ dishes, connection, memory }: FoodMenuProps) {
   );
 }
 
+/** Brings the dish that has the focus into sight, when the arrow keys went on to it on the page of a dish. */
+export function showFocusedDish(): void {
+  const dish = document.activeElement?.closest("a[data-dish]");
+  if (dish === null || dish === undefined) return;
+  const { top, bottom } = dish.getBoundingClientRect();
+  if (top >= 0 && bottom <= window.innerHeight) return;
+  dish.scrollIntoView({ block: "center", behavior: "instant" });
+}
+
 /** Kinds with few dishes, which share the last part of a wide page. */
 const smallKinds: ReadonlySet<string> = new Set(["vegetables-sides", "sweets", "drinks"]);
 

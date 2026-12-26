@@ -37,6 +37,8 @@ export interface DishDesktopProps {
   motion?: RideMotion | undefined;
   /** Where the dish was opened. Back leads there, also from the next dish. */
   search?: DishSearch;
+  /** Hears that the way back is taken. */
+  onBack?: () => void;
 }
 
 /** What the scroll and the open dish of the menu are remembered under. */
@@ -47,7 +49,14 @@ export const dishListName = "Food";
  * order. A click on another dish opens it and plays it, the arrow keys go through the whole menu silently, and
  * Escape goes back to the menu, or to the search that found the dish.
  */
-export function DishDesktop({ dishes, dish, memory, search = {}, ...order }: DishDesktopProps) {
+export function DishDesktop({
+  dishes,
+  dish,
+  memory,
+  search = {},
+  onBack,
+  ...order
+}: DishDesktopProps) {
   const back = dishWayBack(search);
   const navigate = useNavigate();
   const { slug, kind } = dish;
@@ -65,7 +74,10 @@ export function DishDesktop({ dishes, dish, memory, search = {}, ...order }: Dis
     ArrowRight: () => step(1),
     ArrowUp: () => step(-1),
     ArrowLeft: () => step(-1),
-    Escape: () => void navigate(back.link),
+    Escape: () => {
+      onBack?.();
+      void navigate(back.link);
+    },
   });
 
   return (
@@ -78,6 +90,9 @@ export function DishDesktop({ dishes, dish, memory, search = {}, ...order }: Dis
         <div className="-ml-3 flex min-h-11 shrink-0 items-center gap-2">
           <Link
             {...back.link}
+            onClick={(event) => {
+              if (isPlainClick(event)) onBack?.();
+            }}
             aria-label={`Back to ${back.name}`}
             aria-keyshortcuts="Escape"
             className="flex h-11 items-center gap-2 rounded-full pr-4 pl-3 text-ui-xl transition-colors duration-120 hover:bg-[#ffffff59] grand:text-ui-xl-wide"
@@ -190,7 +205,7 @@ function SameKind({ dishes, dish, search, memory }: SameKindProps) {
   );
 }
 
-type OrderProps = Omit<DishDesktopProps, "dishes" | "search">;
+type OrderProps = Omit<DishDesktopProps, "dishes" | "search" | "onBack">;
 
 /** What the learner says, as large as the window allows, the same in Thai for the vendor, and Play. */
 function Order({ dish, audio, slower, voice, onVoiceChange, memory, motion }: OrderProps) {

@@ -1,5 +1,6 @@
 import { afterEach, expect, test } from "vitest";
 import { page, userEvent } from "vitest/browser";
+import { inMenuOrder } from "../src/features/food/dish-groups.ts";
 import { notEverything } from "../src/features/food/dish-words.ts";
 import { mountApp, useAppPage } from "./app-harness.tsx";
 import { worstCaseDish } from "./dish-content.ts";
@@ -46,6 +47,33 @@ test("on a desktop, Escape on a dish from the menu leads to Food", async () => {
   await expect.element(page.getByRole("link", { name: "Back to Food", exact: true })).toBeVisible();
   await userEvent.keyboard("{Escape}");
   await expect.poll(app.address).toBe("/food");
+});
+
+test("on a desktop, Escape leads back to the place in Food, and to the dish that the arrows went on to", async () => {
+  await page.viewport(1280, 800);
+  const app = await mountApp("/food", { content });
+  const som = page.getByRole("link", { name: "Som tam", exact: true });
+  await expect.element(som).toBeInTheDocument();
+  som.element().scrollIntoView({ block: "end", behavior: "instant" });
+  await expect.poll(() => window.scrollY).toBeGreaterThan(600);
+  const place = window.scrollY;
+  await som.click();
+  await expect.poll(app.address).toBe("/food/som-tam");
+  await userEvent.keyboard("{Escape}");
+  await expect.poll(app.address).toBe("/food");
+  await expect.element(som).toHaveFocus();
+  await expect.poll(() => window.scrollY).toBe(place);
+
+  await userEvent.keyboard("{Enter}");
+  await expect.poll(app.address).toBe("/food/som-tam");
+  const first = page.getByRole("link", { name: "Khao mok gai", exact: true });
+  const menu = inMenuOrder(await frozenCatalog.listDishes());
+  const steps = menu.findIndex(({ slug }) => slug === "som-tam");
+  await userEvent.keyboard("{ArrowUp}".repeat(steps));
+  await expect.poll(app.address).toBe("/food/khao-mok-gai");
+  await userEvent.keyboard("{Escape}");
+  await expect.element(first).toHaveFocus();
+  await expect.element(first).toBeInViewport();
 });
 
 test.each([

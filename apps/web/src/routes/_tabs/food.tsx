@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useLayoutEffect } from "react";
 import { dishListName } from "../../features/food/dish-desktop.tsx";
-import { FoodMenu } from "../../features/food/food-menu.tsx";
+import { FoodMenu, showFocusedDish } from "../../features/food/food-menu.tsx";
 import { pageTitle } from "../../lib/page-title.ts";
 
 export const Route = createFileRoute("/_tabs/food")({
@@ -12,6 +12,10 @@ export const Route = createFileRoute("/_tabs/food")({
 
 function FoodPage() {
   const { db, listScroll, stage } = Route.useRouteContext();
-  useLayoutEffect(() => listScroll.follow(dishListName), [listScroll]);
+  useLayoutEffect(() => {
+    const unfollow = listScroll.follow(dishListName);
+    showFocusedDish();
+    return unfollow;
+  }, [listScroll]);
   return <FoodMenu dishes={Route.useLoaderData()} connection={db} memory={stage} />;
 }
