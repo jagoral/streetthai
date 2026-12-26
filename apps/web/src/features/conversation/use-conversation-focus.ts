@@ -54,7 +54,8 @@ export function useConversationFocus({
       if ("key" in before.place || run.place.part !== before.place.part) focus(heading.current);
     } else if (run.showsWords && !before.showsWords) focus(words.current);
     else if (before.isWriting && !run.isWriting && before.place === run.place) {
-      focus(root.current?.querySelector<HTMLElement>('[data-slot="write-name"]'));
+      const write = root.current?.querySelector<HTMLElement>('[data-slot="write-name"]');
+      focus(write ?? comesNext.current);
     } else if (run.showsMoreCountries !== before.showsMoreCountries && before.place === run.place) {
       const slot = run.showsMoreCountries ? "answers-title" : "another-country";
       focus(root.current?.querySelector<HTMLElement>(`[data-slot="${slot}"]`));

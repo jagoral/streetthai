@@ -33,10 +33,12 @@ import {
 } from "./conversation-run.ts";
 import {
   endPages,
+  gapAt,
   keysOf,
   knownChoices,
   ownKeys,
   stepOf,
+  stopsAtGap,
   type Choices,
   type ConversationStep,
 } from "./conversation-steps.ts";
@@ -131,7 +133,7 @@ export function useConversation({
     useMemo(() => all.map(({ line }) => line), [all]),
   );
 
-  const said = lineOf(saying?.what, { step, before, own });
+  const said = stepIn(saying?.what, { step, before, own })?.line;
   const isSlower = isSlowed(run);
   const isSounding = saying?.part === "sounds";
   const { status, clipTime, prepare, stop } = useClipPlayback({
@@ -158,8 +160,26 @@ export function useConversation({
     if (waits && inTheTap) dispatch({ type: "landed" });
   }, [inTheTap, run.turn, waits]);
 
+  const saidStep = stepIn(saying?.what, { step, before, own });
+  const stopAt =
+    isSounding && saidStep !== undefined && stopsAtGap(saidStep.key, choices)
+      ? wordEnd(saidStep, gapAt(saidStep.key, choices))
+      : undefined;
+  const atStop = useRef<() => void>(() => {});
+  atStop.current = () => {
+    send({ type: "said", failed: false });
+    stop();
+  };
+  useEffect(
+    () =>
+      stopAt === undefined
+        ? undefined
+        : atTime({ motion, clipTime, time: stopAt, onTime: () => atStop.current() }),
+    [clipTime, motion, run.turn, stopAt],
+  );
+
   const pauses = isSounding && saying.what === "line" && key === "nice" && !run.hasPaused;
-  const pauseAt = pauses && part === "learn" ? firstWordEnd(step) : undefined;
+  const pauseAt = pauses && part === "learn" ? wordEnd(step, 1) : undefined;
   useEffect(
     () =>
       pauseAt === undefined
@@ -263,12 +283,12 @@ interface Lines {
   readonly own: readonly ConversationStep[];
 }
 
-function lineOf(
+function stepIn(
   what: Saying["what"] | undefined,
   { step, before, own }: Lines,
-): SpokenLine | undefined {
-  if (what === undefined || what === "line") return step?.line;
-  return what === "before" ? before?.line : own[what]?.line;
+): ConversationStep | undefined {
+  if (what === undefined || what === "line") return step;
+  return what === "before" ? before : own[what];
 }
 
 /** The line that will be said once the ball has landed. */
@@ -281,10 +301,32 @@ function lineAfter(
   return key && stepOf(conversation, key, { voice, choices }).line;
 }
 
-/** When the first word of a line ends, in seconds. */
-function firstWordEnd(step: ConversationStep | undefined): number | undefined {
-  const syllables = step?.words[0]?.syllables.length ?? 0;
+/** When the first words of a line are over, in seconds. */
+function wordEnd(
+  step: ConversationStep | undefined,
+  words: number | undefined,
+): number | undefined {
+  const syllables = step?.words.slice(0, words).flatMap((word) => word.syllables).length ?? 0;
   return step?.line.clip?.timing?.ends[syllables - 1];
+}
+
+interface TimeOptions {
+  readonly motion: RideMotion;
+  readonly clipTime: ClipPlayback["clipTime"];
+  /** In seconds. */
+  readonly time: number;
+  readonly onTime: () => void;
+}
+
+/** Hears that the clip has come to a time, a little before it, because a player is a little late. */
+function atTime({ motion, clipTime, time, onTime }: TimeOptions): () => void {
+  let cancel: () => void;
+  const look = () => {
+    if ((clipTime()?.position ?? 0) >= time - pauseLead) onTime();
+    else cancel = motion.nextFrame(look);
+  };
+  cancel = motion.nextFrame(look);
+  return () => cancel();
 }
 
 interface PauseOptions {
@@ -298,18 +340,17 @@ interface PauseOptions {
 
 /** Holds the clip once it reaches `pauseAt`, so that the Learner can repeat the first word. */
 function pauseClip({ audio, motion, clipTime, pauseAt, onPaused }: PauseOptions): () => void {
-  let cancel: () => void;
   let hasWaited = false;
-  const look = () => {
-    if ((clipTime()?.position ?? 0) < pauseAt - pauseLead) {
-      cancel = motion.nextFrame(look);
-      return;
-    }
-    audio.hold();
-    hasWaited = true;
-    cancel = afterTime(motion, pauseTime, () => audio.goOn());
-  };
-  cancel = motion.nextFrame(look);
+  let cancel = atTime({
+    motion,
+    clipTime,
+    time: pauseAt,
+    onTime: () => {
+      audio.hold();
+      hasWaited = true;
+      cancel = afterTime(motion, pauseTime, () => audio.goOn());
+    },
+  });
   return () => {
     cancel();
     if (hasWaited) onPaused();

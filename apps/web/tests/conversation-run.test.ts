@@ -24,9 +24,15 @@ import {
   stepOf,
   type Choices,
 } from "../src/features/conversation/conversation-steps.ts";
+import { writtenCountry } from "../src/features/conversation/written-country.ts";
 import { conversation, manyCountries } from "./conversation-library.ts";
 
-const polish: Choices = { name: "Jo", country: "from-poland", occupation: "studying" };
+const polish: Choices = {
+  ...noChoices,
+  name: "Jo",
+  country: "from-poland",
+  occupation: "studying",
+};
 
 describe("line by line", () => {
   test("the neighbour speaks once the ball has landed, and the Learner's line waits for Play", () => {
@@ -62,12 +68,34 @@ describe("line by line", () => {
     expect(after(answered, "next").place).toEqual({ part: "learn", key: "ask-work" });
   });
 
-  test("another country is said with an example first", () => {
+  test("a country without a line is written first, and no other country stands there", () => {
     const asks = at({ part: "learn", key: "ask-country" });
     const answered = conversationRun(asks, { type: "chose-country", country: "another" });
-    expect(step(answered).card.meaning).toBe("I'm from the UK.");
-    expect(plain(answered)).toContain("This is an example.");
-    expect(after(answered, "next").isOpen).toBe(true);
+    expect([answered.isWriting, answered.isOpen]).toEqual([true, true]);
+    expect(plain(answered)).toBe(
+      "The name of your country stays on this device. The recording does not say it.",
+    );
+    const wrote = conversationRun(answered, { type: "wrote", text: " Brazil " });
+    expect(wrote.choices).toMatchObject({ country: "another", ownCountry: "Brazil" });
+    expect(status(wrote)).toBe(
+      "Your turn: I’m from Brazil. maa jàak Brazil kráp. Listen first. The recording stops before your country.",
+    );
+    const sounds = after(wrote, "pressed", "landed");
+    expect([sounds.isOpen, status(sounds)]).toEqual([true, status(wrote)]);
+    expect(plain(said(sounds))).toContain("Now say it with your own country.");
+    expect(after(wrote, "next").place).toEqual({ part: "learn", key: "ask-work" });
+    expect(status(after(answered, "cancelled"))).toContain("I’m from … maa jàak your country kráp");
+  });
+
+  test("a country that has a line gives that line when it is written", () => {
+    const own = at({ part: "learn", key: "own-country" }, { ...noChoices, country: "another" });
+    const wrote = conversationRun(after(own, "writes"), {
+      type: "wrote",
+      text: "poland",
+      country: "from-poland",
+    });
+    expect([wrote.isOpen, wrote.isHeard, plain(wrote)]).toEqual([false, false, "Listen first."]);
+    expect(status(wrote)).toContain("I’m from Poland.");
   });
 
   test("the second list of countries closes with Back, and an answer from it goes on", () => {
@@ -199,9 +227,9 @@ describe("Talk with Bee", () => {
     expect(keyOf(after(bee, "next"))).toBe("own-name");
   });
 
-  test("the example of another country is called one while it sounds", () => {
+  test("another country is never an example while it sounds", () => {
     const own = at({ part: "talk", key: "own-country" }, { ...polish, country: "another" });
-    expect(plain(after(own, "pressed"))).toBe("The UK is an example.");
+    expect(plain(after(own, "pressed"))).toBe("The recording stops before your country.");
   });
 
   test("Bee's line that opens in silence shows its English", () => {
@@ -249,7 +277,7 @@ test("whoever says kâ reads why the first question ends in ká before, while an
 test("a written name stands in the line and is never empty space", () => {
   const writes = after(at({ part: "learn", key: "own-name" }), "next", "writes");
   expect(plain(writes)).toBe("Your name stays on this device. The recording does not say it.");
-  const wrote = conversationRun(writes, { type: "wrote", name: "  Jo " });
+  const wrote = conversationRun(writes, { type: "wrote", text: "  Jo " });
   expect([wrote.choices.name, status(wrote)]).toEqual([
     "Jo",
     "Your turn: My name’s Jo. chʉ̂ʉ Jo kráp. Now say it with your own name. ʉ: This letter is a vowel. Say “oo” as in “food”, with your lips spread, not round.",
@@ -258,8 +286,9 @@ test("a written name stands in the line and is never empty space", () => {
 });
 
 test("a kept country or occupation that is not there any more counts as another one, or none", () => {
-  const kept = { name: "Jo", country: "from-atlantis", occupation: "pirate" };
+  const kept = { ...noChoices, name: "Jo", country: "from-atlantis", occupation: "pirate" };
   expect(knownChoices(conversation, kept)).toEqual({
+    ...noChoices,
     name: "Jo",
     country: "another",
     occupation: "none",
@@ -319,3 +348,15 @@ function plain(run: ConversationRun, voice: Voice = "male"): string {
 function status(run: ConversationRun): string {
   return statusOf(run, step(run), "male");
 }
+
+test.each([
+  ["Spain", "from-spain"],
+  [" the netherlands ", "from-the-netherlands"],
+  ["Holland", "from-the-netherlands"],
+  ["USA", "from-the-us"],
+  ["U.K.", "from-uk"],
+  ["Brazil", undefined],
+  ["", undefined],
+])("the written country %j is the one of our list", (text, id) => {
+  expect(writtenCountry(manyCountries, text)?.id).toBe(id);
+});

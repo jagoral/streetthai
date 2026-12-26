@@ -12,6 +12,8 @@ export interface AnswersProps {
   asksCountry: boolean;
   /** The country that the Learner said before, when they come back to the question. */
   chosen: string | undefined;
+  /** What they wrote for a country that no list has. */
+  ownCountry: string;
   /** Whether the second list of countries stands in the place of the first. */
   showsMore: boolean;
   conversation: FirstConversation;
@@ -30,6 +32,7 @@ export interface AnswersProps {
 export function Answers({
   asksCountry,
   chosen,
+  ownCountry,
   showsMore,
   conversation,
   isWide,
@@ -80,6 +83,7 @@ export function Answers({
         <Countries
           conversation={conversation}
           chosen={chosen}
+          ownCountry={ownCountry}
           showsMore={showsMore}
           isWide={isWide}
           onCountry={onCountry}
@@ -124,12 +128,13 @@ export function Answers({
 
 interface CountriesProps extends Pick<
   AnswersProps,
-  "conversation" | "chosen" | "showsMore" | "isWide" | "onCountry" | "onMore"
+  "conversation" | "chosen" | "ownCountry" | "showsMore" | "isWide" | "onCountry" | "onMore"
 > {}
 
 function Countries({
   conversation: { countries, moreCountries },
   chosen,
+  ownCountry,
   showsMore,
   isWide,
   onCountry,
@@ -137,6 +142,7 @@ function Countries({
 }: CountriesProps) {
   const further = moreCountries.find(({ id }) => id === chosen);
   const isAnother = chosen === "another";
+  const another = further === undefined ? isAnother && ownCountry : countryName(further.meaning);
   const button = (isChosen: boolean, className: string) =>
     cn(
       answerClassName,
@@ -180,9 +186,9 @@ function Countries({
           onClick={onMore}
           className={button(isAnother || further !== undefined, "col-span-full gap-1.5 px-1.5")}
         >
-          {further === undefined
-            ? "Another country"
-            : `Another country: ${countryName(further.meaning)}`}
+          <span className="min-w-0 wrap-anywhere">
+            Another country{another ? `: ${another}` : ""}
+          </span>
           <Chevron direction="forward" className="size-4.5 shrink-0 text-muted-foreground" />
         </button>
       )}

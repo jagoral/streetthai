@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, test } from "vitest";
 import { page, userEvent } from "vitest/browser";
 import type { Choices } from "../src/features/conversation/conversation-steps.ts";
-import { useRidePage } from "./ball-ride-harness.tsx";
+import { timingOf, useRidePage } from "./ball-ride-harness.tsx";
 import { act, glide } from "./build-up-harness.tsx";
 import { openConversation, title, type Opened } from "./conversation-harness.tsx";
 import { manyCountries } from "./conversation-library.ts";
@@ -40,11 +40,37 @@ describe("“Another country”", () => {
     expect(document.querySelector('[aria-pressed="true"]')?.textContent).toBe("Ireland");
   });
 
-  test("“My country is not here” gives the example", async () => {
+  test("“My country is not here” lets the Learner write it, and the clip stops before it", async () => {
+    const { motion, kept, audio } = await opened();
+    await press("Another country", motion);
+    await press("My country is not here", motion);
+    expect(title()).toBe("I’m from …");
+    await write("Brazil");
+    expect([title(), kept.at(-1)?.ownCountry]).toEqual(["I’m from Brazil.", "Brazil"]);
+    const stops = audio.stops;
+    await act(() => document.querySelector<HTMLElement>('[aria-label="Play"]')?.click());
+    await glide(motion, 700);
+    expect(title()).toBe("I’m from Brazil.");
+    expect([audio.started.length, audio.stops]).toEqual([1, stops]);
+    await act(() => audio.setClipTime({ position: gapStart - 0.1, length }));
+    await glide(motion, 50);
+    expect(audio.stops).toBe(stops);
+    await act(() => audio.setClipTime({ position: gapStart, length }));
+    await glide(motion, 50);
+    expect(audio.stops).toBeGreaterThan(stops);
+    expect(document.body.textContent).toContain("Now say it with your own country.");
+    await act(() => document.querySelector<HTMLElement>('[aria-label="Back"]')?.click());
+    await glide(motion, 900);
+    expect(buttons().at(-1)).toBe("Another country: Brazil");
+  });
+
+  test("a written country that we have is the real line with its sound", async () => {
     const { motion, kept } = await opened();
     await press("Another country", motion);
     await press("My country is not here", motion);
-    expect([title(), kept.at(-1)?.country]).toEqual(["I’m from the UK.", "another"]);
+    await write("spain");
+    expect([title(), kept.at(-1)?.country]).toEqual(["I’m from Spain.", "from-spain"]);
+    expect(document.activeElement?.ariaLabel).toBe("Play");
   });
 
   test("the second half of a double tap chooses no country", async () => {
@@ -122,6 +148,15 @@ async function opened(choices: Partial<Choices> = {}, isWide = false): Promise<O
 async function press(name: string, motion: Opened["motion"]): Promise<void> {
   await act(() => find(name).click());
   await glide(motion, 900);
+}
+
+const { ends, length } = timingOf(manyCountries.lines.exampleCountry.lines.male);
+/** When "maa jàak" is over, in seconds. */
+const gapStart = ends[1] ?? 0;
+
+async function write(text: string): Promise<void> {
+  await userEvent.fill(page.getByRole("textbox"), text);
+  await act(() => userEvent.keyboard("{Enter}"));
 }
 
 function find(name: string): HTMLElement {
