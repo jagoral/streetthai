@@ -1,7 +1,7 @@
 import { currentPhraseId, type PhraseSummary } from "@streetthai/content";
 import { useSyncExternalStore } from "react";
 import type { SettingStorage } from "../../audio/click-sounds-setting.ts";
-import type { MetDaysStore } from "./met-days.ts";
+import type { MetDaysStore } from "../old-lines/met-days.ts";
 import { parsePlaces } from "./places.parse.ts";
 
 /** Where the Learner is in the Topics: the phrases that stood large. */
@@ -66,7 +66,7 @@ export const noPlaces: Places = { opened: [], recent: [] };
  */
 export function createPlaceStore(
   openStorage: () => SettingStorage,
-  metDays?: Pick<MetDaysStore, "note">,
+  metDays?: Pick<MetDaysStore, "meet">,
 ): PlaceStore {
   const listeners = new Set<() => void>();
   let places: Places | undefined;
@@ -109,7 +109,7 @@ export function createPlaceStore(
     read,
     open: (phrase) => change((kept) => placesOpened(kept, phrase)),
     meet(phrase) {
-      metDays?.note(phrase.id, isMet(read(), phrase));
+      metDays?.meet(phrase.id, isMet(read(), phrase));
       change((kept) => placesAfter(kept, phrase));
     },
     build: ({ id }) =>

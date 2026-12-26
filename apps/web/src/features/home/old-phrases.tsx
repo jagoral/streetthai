@@ -16,9 +16,9 @@ import { useCardPlayback } from "../phrases/use-card-playback.ts";
 import { usePhraseCards, type PhraseCards } from "../phrases/use-phrase-cards.ts";
 import { PlayGlyph } from "../steps/step-player.tsx";
 import { LineStrokes } from "../topics/line-strokes.tsx";
-import type { MetDaysStore } from "../topics/met-days.ts";
+import type { MetDaysStore } from "../old-lines/met-days.ts";
+import { oldLines } from "../old-lines/old-lines.ts";
 import type { PlaceStore } from "../topics/places.ts";
-import { chooseOldPhrases, oldPhrasesADay } from "./choose-old-phrases.ts";
 
 export interface OldPhrasesSource {
   content: ContentCatalog;
@@ -64,16 +64,22 @@ function ChosenPhrases({
   playbackRate = 1,
   children,
 }: OldPhrasesProps) {
-  const [{ phrases: chosen, areFromYesterday }] = useState(() =>
-    chooseOldPhrases({
-      phrases: content.phrases,
-      places: places.read(),
+  const [{ chosen, areFromYesterday }] = useState(() => {
+    const { due, heardToday } = oldLines({
+      content,
       metDays,
+      places: places.read(),
       hasPaidAccess: hasPaidAccess === true,
-      next,
-      room: oldPhrasesADay,
-    }),
-  );
+      except: next === undefined ? [] : [next],
+    });
+    const lines = due
+      .filter(({ kind }) => kind === "phrase")
+      .slice(0, Math.max(0, oldPhrasesADay - heardToday));
+    return {
+      chosen: lines.flatMap(({ id }) => content.phrases.find((phrase) => phrase.id === id) ?? []),
+      areFromYesterday: lines.every(({ lastMet }) => lastMet === "yesterday"),
+    };
+  });
   const [room, setRoom] = useState(() => roomFor(look));
   const [isTight, setTight] = useState(false);
   const [passed, setPassed] = useState<ReadonlySet<string>>(new Set());
@@ -178,7 +184,7 @@ function ChosenPhrases({
             playbackRate={playbackRate}
             keyName={String(index + 1)}
             onHeard={() => {
-              metDays.note(phrase.id, true);
+              metDays.repeat(phrase.id);
               setHeard((before) => new Set([...before, phrase.id]));
             }}
           />
@@ -275,6 +281,9 @@ function OldPhrase({
     </li>
   );
 }
+
+/** How many old phrases Home brings back on one day. */
+const oldPhrasesADay = 3;
 
 const rowLook = { length: 26, gap: 4, line: 5, high: 16 };
 

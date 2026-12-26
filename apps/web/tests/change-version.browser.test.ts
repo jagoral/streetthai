@@ -1,8 +1,10 @@
 import { createBrowserHistory } from "@tanstack/react-router";
-import { afterEach, expect, test } from "vitest";
+import { afterEach, describe, expect, test } from "vitest";
 import { changeVersionCalmly, createSurroundings } from "../src/lib/change-version.ts";
 
 const start = window.location.href;
+/** Tells the app that was opened last that a file is gone. It says whether it takes care of that. */
+let loseFile: () => boolean = () => false;
 afterEach(() => {
   window.history.replaceState(null, "", start);
   document.body.replaceChildren();
@@ -127,8 +129,65 @@ test("the version that the page came with is not a new one", () => {
   expect(app.loads).toEqual(["/food"]);
 });
 
+describe("on a first visit, when nothing is stored", () => {
+  test("a file that is gone loads the page that the tap leads to, and once", async () => {
+    const app = openAt("/");
+    app.history.push("/settings");
+    expect([loseFile(), loseFile(), loseFile()]).toEqual([true, true, true]);
+    await expect.poll(() => app.loads).not.toEqual([]);
+    loseFile();
+    await answered();
+    expect(app.loads).toEqual(["/settings"]);
+    const again = openAt("/settings", { isReload: true });
+    expect(loseFile()).toBe(true);
+    await answered();
+    expect(again.loads).toEqual([]);
+  });
+
+  test("a file that is gone while the page only prepares the next one loads nothing", async () => {
+    const app = openAt("/food");
+    app.history.push("/");
+    app.arrive();
+    expect(loseFile()).toBe(false);
+    await answered();
+    expect(app.loads).toEqual([]);
+  });
+
+  test("a page that leads on by itself never loads anew", async () => {
+    const app = openAt("/settings/pass");
+    app.history.replace("/settings");
+    loseFile();
+    await answered();
+    expect(app.loads).toEqual([]);
+  });
+
+  test("without a connection the page stays", async () => {
+    const app = openAt("/");
+    app.isOnline = false;
+    app.history.push("/settings");
+    loseFile();
+    await answered();
+    expect(app.loads).toEqual([]);
+  });
+
+  test("a Learner who goes on before the server answers is not held back", async () => {
+    const app = openAt("/");
+    app.history.push("/settings");
+    loseFile();
+    app.history.push("/food");
+    app.arrive();
+    await answered();
+    expect(app.loads).toEqual([]);
+  });
+});
+
+/** Long enough for the answer of the server in these tests, which is there at once. */
+async function answered(): Promise<void> {
+  await new Promise((resolve) => requestAnimationFrame(resolve));
+}
+
 /** The page of a test has no worker, so the first one that takes over is the one it came with. */
-function openAt(path: string) {
+function openAt(path: string, { isReload = false } = {}) {
   window.history.replaceState(null, "", path);
   const history = createBrowserHistory();
   const loads: string[] = [];
@@ -136,13 +195,25 @@ function openAt(path: string) {
     history,
     loads,
     isSounding: false,
+    isOnline: true,
+    arrive: () => {},
     takeOver: () => {
       changeWorker();
       changeWorker();
     },
   };
   changeVersionCalmly(history, {
-    ...createSurroundings(() => app.isSounding),
+    ...createSurroundings({
+      isSounding: () => app.isSounding,
+      onArrival: (tell) => {
+        app.arrive = tell;
+      },
+      doesServerAnswer: () => Promise.resolve(app.isOnline),
+    }),
+    isReload: () => isReload,
+    onFileGone: (tell) => {
+      loseFile = tell;
+    },
     reload: () => loads.push(window.location.pathname),
   });
   return app;
@@ -150,10 +221,6 @@ function openAt(path: string) {
 
 function changeWorker(): void {
   navigator.serviceWorker.dispatchEvent(new Event("controllerchange"));
-}
-
-function loseFile(): void {
-  window.dispatchEvent(new Event("vite:preloadError", { cancelable: true }));
 }
 
 function openWindow(): HTMLElement {

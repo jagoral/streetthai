@@ -31,7 +31,14 @@
         "phrases": ["thats-right", "it-isnt", "ok-can-do", "speak-a-little-thai", "im-off-see-you"]
       }
     ],
-    "bestKnown": "hello"
+    "bestKnown": "hello",
+    "goodToKnow": {
+      "whats-your-name": {
+        "title": "Thai names and nicknames",
+        "text": "Thai people have a formal name for official use, and nearly all of them also have a nickname, such as Bee or Lek. When somebody tells you a nickname, you can call them by it. You can give your own first name.",
+        "confirmedBy": "ai"
+      }
+    }
   },
   "phrases": [
     {

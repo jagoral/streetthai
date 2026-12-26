@@ -13889,6 +13889,58 @@
       "date": "2026-12-25"
     }
   ],
+  "less-oil": [
+    {
+      "textHash": "80072f26b84ae4ddf585c1185576bc273e27d023ed17a905876e78934da81ea4",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "น้ำมันน้อยหน่อยครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-26"
+    },
+    {
+      "textHash": "80072f26b84ae4ddf585c1185576bc273e27d023ed17a905876e78934da81ea4",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "Less oil, please (a bit less oil); fine.",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-26"
+    }
+  ],
+  "less-rice": [
+    {
+      "textHash": "f2697b507883f9c9a973173c72eff79125edfc223a48e91978a786ba92e08b66",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "ข้าวน้อยหน่อยครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-26"
+    },
+    {
+      "textHash": "f2697b507883f9c9a973173c72eff79125edfc223a48e91978a786ba92e08b66",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "Less rice, please; fine.",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-26"
+    }
+  ],
   "less-spicy": [
     {
       "textHash": "077fee38014e4f8c2b9d0d29e82c760df88a71b2b015e106e6f7047534d68d60",
@@ -15519,6 +15571,32 @@
       "date": "2026-12-25"
     }
   ],
+  "more-vegetables": [
+    {
+      "textHash": "61b2b22cc0e57cdf11ba4caee49462c06caf434da1047afa857aeacdddcc37ef",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "ขอผักเยอะๆ ครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-26"
+    },
+    {
+      "textHash": "61b2b22cc0e57cdf11ba4caee49462c06caf434da1047afa857aeacdddcc37ef",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "Lots of vegetables, please / Extra vegetables, please; fine.",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-26"
+    }
+  ],
   "my-birthday-in-may": [
     {
       "textHash": "02947b752e146b3de819ab0f1ae933c342d91800a3d61b9a83e8db6f64687c76",
@@ -16561,6 +16639,58 @@
         }
       ],
       "date": "2026-12-25"
+    }
+  ],
+  "no-pepper": [
+    {
+      "textHash": "9acfe6fb89de6cc9fbc1512ad716259a55906fbe5254b3d5b9f099e924439609",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "ไม่ใส่พริกไทยครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-26"
+    },
+    {
+      "textHash": "9acfe6fb89de6cc9fbc1512ad716259a55906fbe5254b3d5b9f099e924439609",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "No pepper (white/black pepper) / Don't put pepper in; fine.",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-26"
+    }
+  ],
+  "no-skin": [
+    {
+      "textHash": "d297da747b8defe8996103bfe576ec8a92c132f8a76876a723d277c2c6856096",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "ไม่เอาหนังครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-26"
+    },
+    {
+      "textHash": "d297da747b8defe8996103bfe576ec8a92c132f8a76876a723d277c2c6856096",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "No skin, please (I don't want skin); fine.",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-26"
     }
   ],
   "no-sugar": [

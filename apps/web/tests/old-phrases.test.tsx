@@ -7,7 +7,7 @@ import { HomeScreen } from "../src/features/home/home-screen.tsx";
 import { HomeStage } from "../src/features/home/home-stage.tsx";
 import type { OldPhrasesSource } from "../src/features/home/old-phrases.tsx";
 import { createSoundsMark } from "../src/features/sounds/sounds-mark.ts";
-import { createMetDaysStore } from "../src/features/topics/met-days.ts";
+import { createMetDaysStore } from "../src/features/old-lines/met-days.ts";
 import { asTitle } from "../src/lib/as-title.ts";
 import { createFocusReturn } from "../src/lib/focus-return.ts";
 import { createStageMemory } from "../src/stage/stage-memory.ts";
@@ -225,7 +225,7 @@ function mountHome(
     setItem: (key: string, value: string) => void kept.set(key, value),
   });
   const before = createMetDaysStore(storage, { now: () => new Date(2026, 0, 5, 9) });
-  for (const id of met) before.note(id, false);
+  for (const id of met) before.meet(id);
   const metDays = createMetDaysStore(storage, { now: () => today });
   const oldPhrases: OldPhrasesSource = {
     content: source.content,

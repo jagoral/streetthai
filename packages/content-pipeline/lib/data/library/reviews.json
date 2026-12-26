@@ -11000,6 +11000,48 @@
       "date": "2026-12-25"
     }
   ],
+  "less-oil": [
+    {
+      "textHash": "80072f26b84ae4ddf585c1185576bc273e27d023ed17a905876e78934da81ea4",
+      "backTranslation": {
+        "line": "A little less oil, please. (an order for food; polite, male speaker)",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-26"
+    }
+  ],
+  "less-rice": [
+    {
+      "textHash": "f2697b507883f9c9a973173c72eff79125edfc223a48e91978a786ba92e08b66",
+      "backTranslation": {
+        "line": "A little less rice, please. (a smaller portion of rice; polite, male speaker)",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-26"
+    }
+  ],
   "less-spicy": [
     {
       "textHash": "28079f2832066f9a2d086bce186af99444607d93832ad51aa75764c66c7859c2",
@@ -12431,6 +12473,27 @@
       "date": "2026-12-24"
     }
   ],
+  "more-vegetables": [
+    {
+      "textHash": "61b2b22cc0e57cdf11ba4caee49462c06caf434da1047afa857aeacdddcc37ef",
+      "backTranslation": {
+        "line": "Lots of vegetables, please. (an order for food; polite, male speaker)",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-26"
+    }
+  ],
   "my-birthday-in-may": [
     {
       "textHash": "02947b752e146b3de819ab0f1ae933c342d91800a3d61b9a83e8db6f64687c76",
@@ -13025,6 +13088,48 @@
       ],
       "better": null,
       "date": "2026-12-24"
+    }
+  ],
+  "no-pepper": [
+    {
+      "textHash": "9acfe6fb89de6cc9fbc1512ad716259a55906fbe5254b3d5b9f099e924439609",
+      "backTranslation": {
+        "line": "No pepper, please. (ground pepper, not chilli; an order, though it could also be a statement; polite, male speaker)",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-26"
+    }
+  ],
+  "no-skin": [
+    {
+      "textHash": "d297da747b8defe8996103bfe576ec8a92c132f8a76876a723d277c2c6856096",
+      "backTranslation": {
+        "line": "No skin, please. (as with chicken or pork; the same word also means film or leather, so it needs food in view; polite, male speaker)",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-26"
     }
   ],
   "no-sugar": [

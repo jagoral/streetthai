@@ -14,6 +14,7 @@ import {
   voices,
   type BuildUp,
   type BuildUpStep,
+  type PackTopic,
   type PackWordSet,
   type StudioPack,
   type Syllable,
@@ -55,6 +56,7 @@ const indexedPackSchema = z.strictObject({
   spotCheck: spotCheckSchema.nullable(),
   isWhole: z.boolean(),
   topic: packTopicSchema
+    .omit({ goodToKnow: true })
     .extend({
       /** The strokes of the best-known phrase, so a list of Topics loads no pack. */
       strokes: z.record(z.enum(voices), z.array(strokeSchema)),
@@ -111,7 +113,7 @@ export function indexOf(packs: readonly StudioPack[]): LibraryIndex {
         ? {}
         : {
             topic: {
-              ...topic,
+              ...withoutNotes(topic),
               strokes: {
                 male: strokesOf(best.lines.male.syllables),
                 female: strokesOf(best.lines.female.syllables),
@@ -151,6 +153,14 @@ export function indexOf(packs: readonly StudioPack[]): LibraryIndex {
       buildUps: buildUps.flatMap((buildUp) => indexedBuildUp(buildUp, said)),
     };
   });
+}
+
+/** The notes load with the pack, because only the page of a phrase shows them. */
+function withoutNotes({
+  goodToKnow: _goodToKnow,
+  ...topic
+}: PackTopic): Omit<PackTopic, "goodToKnow"> {
+  return topic;
 }
 
 function holdsConversation(packs: readonly StudioPack[]): boolean {

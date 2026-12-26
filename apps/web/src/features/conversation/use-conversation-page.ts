@@ -3,7 +3,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { useOpenStep } from "../steps/use-open-step.ts";
 import { addressOf, openPlace } from "./conversation-address.ts";
 import { places, type Place } from "./conversation-run.ts";
-import type { Choices } from "./conversation-steps.ts";
+import { saidIds, type Choices } from "./conversation-steps.ts";
 
 declare module "@tanstack/react-router" {
   interface HistoryState {
@@ -40,7 +40,7 @@ export interface ConversationPage {
 
 /** What the phone and the desktop page of the First Conversation share: the address, and the ways out. */
 export function useConversationPage(): ConversationPage {
-  const { conversationStore, db, focusReturn } = useRouteContext({ from: "__root__" });
+  const { conversationStore, db, focusReturn, metDays } = useRouteContext({ from: "__root__" });
   const { history } = useRouter();
   const navigate = useNavigate();
   const { opensAt, key, keep } = useOpenStep({ path: "/hello", steps: places.length });
@@ -61,6 +61,8 @@ export function useConversationPage(): ConversationPage {
   const keepPlace = useCallback(
     (place: Place, isNext: boolean) => {
       conversationStore.keepPlace(place);
+      if (place.part === "done" && isNext)
+        for (const id of saidIds(conversationStore.read())) metDays.meet(id);
       if (place.part === "done" && isNew()) db.learner.start();
       const hash = addressOf(place);
       if (!keep(hash)) return;
@@ -74,7 +76,7 @@ export function useConversationPage(): ConversationPage {
         hashScrollIntoView: false,
       });
     },
-    [conversationStore, db, history, isNew, keep, navigate],
+    [conversationStore, db, history, isNew, keep, metDays, navigate],
   );
 
   const keepChoices = useCallback(

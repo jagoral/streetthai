@@ -13,9 +13,11 @@ import { createMissedStore } from "../src/features/answer-drill/missed-store.ts"
 import { createSavedStore } from "../src/features/saved/saved-store.ts";
 import { createMeaningsSetting } from "../src/features/phrases/meanings-setting.ts";
 import { createEnglishFirst } from "../src/features/words/english-first.ts";
+import { movingPictures } from "../src/features/words/moving/moving-pictures.ts";
+import { createSeenPictures } from "../src/features/words/moving/seen-pictures.ts";
 import { createFocusReturn } from "../src/lib/focus-return.ts";
 import { createListScroll } from "../src/lib/list-scroll.ts";
-import { createMetDaysStore } from "../src/features/topics/met-days.ts";
+import { createMetDaysStore } from "../src/features/old-lines/met-days.ts";
 import { createStageMemory } from "../src/stage/stage-memory.ts";
 import type { RouterContext } from "../src/routes/__root.tsx";
 import { FakeAudioPlayer } from "./fake-audio-player.ts";
@@ -52,6 +54,8 @@ export function routerContext(content: ContentCatalog): RouterContext {
     stage: createStageMemory(),
     soundsMark: createSoundsMark(() => window.localStorage),
     conversationStore: createConversationStore(() => window.localStorage),
+    movingPictures,
+    seenPictures: createSeenPictures(() => window.localStorage),
   };
 }
 

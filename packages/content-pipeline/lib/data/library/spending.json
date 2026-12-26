@@ -587,6 +587,10 @@
     "characters": 145,
     "credits": 70
   },
+  "street-food 2026-12-26T05:09:56.738Z": {
+    "characters": 146,
+    "credits": 70
+  },
   "tastes 2026-12-25T09:45:39.939Z": {
     "characters": 521,
     "credits": 256
@@ -630,6 +634,10 @@
   "toiletries 2026-12-26T04:08:36.101Z": {
     "characters": 54,
     "credits": 28
+  },
+  "toiletries 2026-12-26T04:08:43.855Z": {
+    "characters": 50,
+    "credits": 26
   },
   "transport 2026-12-25T09:06:48.228Z": {
     "characters": 1785,
@@ -703,8 +711,8 @@
     "characters": 63,
     "credits": 30
   },
-  "toiletries 2026-12-26T04:08:43.855Z": {
-    "characters": 50,
-    "credits": 26
+  "street-food 2026-12-26T05:10:14.020Z": {
+    "characters": 203,
+    "credits": 99
   }
 }

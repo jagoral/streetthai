@@ -145,6 +145,7 @@ export {
 } from "./lib/spot-check.ts";
 export { accessChanges, LostCardError, refreshedPacks, waitingCuts } from "./lib/topic-packs.ts";
 export { confirmedNotes, cultureNoteHash, StaleConfirmationError } from "./lib/culture-notes.ts";
+export { goodToKnowOf } from "./lib/good-to-know.ts";
 export { chatCuts, nativeVerdicts, ownerDecisions } from "./lib/verdicts.ts";
 export {
   aiApprovalsSchema,
