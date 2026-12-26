@@ -9913,7 +9913,7 @@
         "status": "generated",
         "name": "Pad Thai",
         "kind": "noodles",
-        "description": "Stir-fried rice noodles with fresh shrimp, egg and peanuts"
+        "description": "Stir-fried rice noodles with shrimp, egg, tofu and peanuts"
       },
       {
         "slug": "khao-soi",
@@ -9941,7 +9941,7 @@
         "status": "generated",
         "name": "Tom yum noodles",
         "kind": "noodles",
-        "description": "Hot and sour noodle soup with pork and peanuts"
+        "description": "Hot, sour soup with pork and peanuts"
       },
       {
         "slug": "rad-na",
@@ -10046,7 +10046,7 @@
         "status": "generated",
         "name": "Kana moo krob",
         "kind": "vegetables-sides",
-        "description": "Chinese kale stir-fried with crispy pork"
+        "description": "Chinese kale stir-fried with crispy pork, garlic and chili"
       },
       {
         "slug": "sticky-rice",
@@ -10060,7 +10060,7 @@
         "status": "generated",
         "name": "Mango sticky rice",
         "kind": "sweets",
-        "description": "Ripe mango with sweet sticky rice in coconut cream"
+        "description": "Ripe mango with sweet sticky rice, coconut cream and crisp mung beans"
       },
       {
         "slug": "thai-iced-tea",
