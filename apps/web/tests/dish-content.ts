@@ -33,6 +33,7 @@ export function worstCaseDish(): Dish {
     slug: "worst-case",
     status: "placeholder",
     name: card.meaning,
+    kind: "noodles",
     description:
       "Wide rice noodles stir-fried with dark soy sauce, morning glory and slow-cooked pork, in a thick and savoury gravy that the stall keeps warm in a wide steel pot",
     sentences: { male: sentence(card.lines.male), female: sentence(card.lines.female) },

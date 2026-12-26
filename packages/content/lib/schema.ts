@@ -173,10 +173,22 @@ export const dishNoteSchema = english
   .max(120, "A dish has a note of at most 120 characters.")
   .regex(/^\p{Lu}.*\.$/u, "It is a sentence.");
 
+/** The parts of the menu, in the order Learners see them. The dishes of Food stand in this order too. */
+export const dishKinds = [
+  "rice",
+  "noodles",
+  "curries-soups",
+  "grilled-salads",
+  "vegetables-sides",
+  "sweets",
+  "drinks",
+] as const;
+
 export const dishSchema = z.strictObject({
   slug: z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/),
   status: z.enum(reviewStatuses),
   name: z.string().trim().min(1),
+  kind: z.enum(dishKinds),
   description: dishDescriptionSchema,
   note: dishNoteSchema.optional(),
   sentences: z.record(z.enum(voices), dishSentenceSchema).superRefine(eachMatchesItsVoice),
@@ -280,6 +292,8 @@ export type BuildUpStep = z.infer<typeof buildUpStepSchema>;
 export type PriceItem = z.infer<typeof priceItemSchema>;
 
 export type Dish = z.infer<typeof dishSchema>;
+
+export type DishKind = Dish["kind"];
 
 export type DishSentence = z.infer<typeof dishSentenceSchema>;
 

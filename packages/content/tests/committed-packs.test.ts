@@ -3,9 +3,11 @@ import {
   conversationTopic,
   conversationTopicTitle,
   createContentCatalog,
+  dishKinds,
   indexOf,
   parseStudioPack,
   voices,
+  type DishKind,
 } from "../index.ts";
 import { committedLibrary } from "../committed.ts";
 import { cardsOf } from "./builders.ts";
@@ -23,6 +25,61 @@ test("invited testers get phrases, prices and dishes, each generated and under i
   expect(new Set(ids).size).toBe(ids.length);
   const statuses = [...phrases, ...prices, ...dishes].map((item) => item.status);
   expect(new Set(statuses)).toEqual(new Set(["generated"]));
+});
+
+test("the dishes stand like a menu: kind after kind, the best known first", () => {
+  const menu = dishKinds.map((kind) => [kind, slugsOf(kind)] as const);
+  expect(Object.fromEntries(menu)).toMatchInlineSnapshot(`
+    {
+      "curries-soups": [
+        "tom-yum-goong",
+        "green-curry",
+        "massaman-curry",
+        "tom-kha-gai",
+        "panang-curry",
+      ],
+      "drinks": [
+        "thai-iced-tea",
+        "mango-smoothie",
+      ],
+      "grilled-salads": [
+        "som-tam",
+        "moo-ping",
+        "gai-yang",
+        "larb-moo",
+        "nam-tok-moo",
+        "sai-krok-isan",
+        "hoi-tod",
+      ],
+      "noodles": [
+        "pad-thai",
+        "khao-soi",
+        "boat-noodles",
+        "pad-see-ew",
+        "tom-yum-noodles",
+        "rad-na",
+      ],
+      "rice": [
+        "pad-kra-pao",
+        "khao-man-gai",
+        "khao-pad",
+        "khao-kha-moo",
+        "khao-mok-gai",
+        "khao-kai-jiao",
+        "joke",
+      ],
+      "sweets": [
+        "mango-sticky-rice",
+      ],
+      "vegetables-sides": [
+        "pad-pak-boong",
+        "kana-moo-krob",
+        "sticky-rice",
+      ],
+    }
+  `);
+  expect(catalog.dishes.map(({ slug }) => slug)).toEqual(menu.flatMap(([, slugs]) => slugs));
+  expect(dishes.map(({ slug }) => slug)).toEqual(catalog.dishes.map(({ slug }) => slug));
 });
 
 test("a simple phrase leads to its longer or more polite version, in another Topic too", () => {
@@ -189,3 +246,7 @@ test("every phrase has Reply Variants or a Cue, so a Learner knows when it is sa
   const alone = phrases.filter((card) => card.replyVariants.length === 0 && card.cue === undefined);
   expect(alone.map(({ id }) => id)).toEqual([]);
 });
+
+function slugsOf(wanted: DishKind): readonly string[] {
+  return catalog.dishes.filter(({ kind }) => kind === wanted).map(({ slug }) => slug);
+}

@@ -44,7 +44,7 @@ export interface PhraseSummary {
 }
 
 /** What the app knows about a dish of Food without loading its pack. Every dish is free. */
-export type DishSummary = Pick<Dish, "slug" | "name" | "description">;
+export type DishSummary = Pick<Dish, "slug" | "name" | "kind" | "description">;
 
 /** What the app knows about a Topic without loading its pack. */
 export interface TopicSummary {
@@ -351,7 +351,9 @@ export function createContentCatalog(
     phrases: [...phrases.values()],
     wordSets,
     dishes: admitted.flatMap((pack) =>
-      pack.dishes.filter(shows).map(({ slug, name, description }) => ({ slug, name, description })),
+      pack.dishes
+        .filter(shows)
+        .map(({ slug, name, kind, description }) => ({ slug, name, kind, description })),
     ),
     priceCount: admitted.flatMap(({ prices }) => prices.filter(shows)).length,
     fullerVersion: (id) => phrases.get(fullerIds.get(id) ?? ""),

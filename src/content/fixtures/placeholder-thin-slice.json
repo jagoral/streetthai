@@ -814,6 +814,7 @@
       "slug": "pad-kra-pao",
       "status": "placeholder",
       "name": "Pad kra pao",
+      "kind": "rice",
       "description": "Minced pork stir-fried with chili and holy basil, over rice",
       "sentences": {
         "male": {
