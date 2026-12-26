@@ -82,14 +82,17 @@ export type ParseResult<Value> =
   | { readonly ok: true; readonly value: Value }
   | { readonly ok: false; readonly problems: readonly string[] };
 
-export function parseGenerated<Value>(schema: z.ZodType<Value>, text: string): ParseResult<Value> {
+export function parseGenerated<Value>(
+  schema: z.core.$ZodType<Value>,
+  text: string,
+): ParseResult<Value> {
   let body: unknown;
   try {
     body = JSON.parse(text);
   } catch {
     return { ok: false, problems: ["The output is not JSON."] };
   }
-  const result = schema.safeParse(body);
+  const result = z.safeParse(schema, body);
   if (result.success) return { ok: true, value: result.data };
   return {
     ok: false,
