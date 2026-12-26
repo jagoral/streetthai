@@ -1,7 +1,7 @@
 {
   "bill-in-a-restaurant": {
     "meaning": "Could I have the bill, please?",
-    "tip": "Use it in a restaurant where a waiter comes to your table. At a stall, chék bin is enough.",
+    "tip": "Chék bin is fine everywhere, also in a restaurant. This version is only a little softer.",
     "line": "ขอ=kɔ̌ɔ:r=ask_to เช็ก=chék:h=check บิล=bin:m=bill หน่อย=nɔ̀i:l=please *",
     "replies": [
       {

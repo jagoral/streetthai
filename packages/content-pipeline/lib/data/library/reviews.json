@@ -1660,6 +1660,25 @@
       "problems": [],
       "better": null,
       "date": "2026-12-26"
+    },
+    {
+      "textHash": "02c367ce9f32e47e06ec53c5fab9fec4650ffebcf54efc73403393bf37431888",
+      "backTranslation": {
+        "line": "The bill, please. (polite, male speaker)",
+        "replies": ["Just a moment, please.", "Will you pay in cash or by scanning?"]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-26"
     }
   ],
   "bit-expensive": [
@@ -4623,6 +4642,27 @@
       ],
       "better": "ขอโทษครับ อันนี้ไม่ได้สั่งครับ",
       "date": "2026-12-25"
+    },
+    {
+      "textHash": "2339bfe333b44676582f22a12c04036547c9c9636d9e40073fb3748a00b338a6",
+      "backTranslation": {
+        "line": "Excuse me, I didn't order this. (polite, male speaker)",
+        "replies": ["Oh, sorry! What did you order?", "It's for the next table."]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 1
+      },
+      "problems": [
+        "The tip and the line do not quite agree. The tip says that a stranger should also hear the polite word after the opening \"excuse me\", but the staff at a stall are usually strangers, and the line on the card leaves it out there. The line is still polite, because the polite word stands at the end. Either add it to the line, or say in the tip that one polite word at the end is enough and a second one is extra polite."
+      ],
+      "better": "ขอโทษนะครับ อันนี้ไม่ได้สั่งครับ",
+      "date": "2026-12-26"
     }
   ],
   "difficult-but-fun": [
@@ -21748,6 +21788,25 @@
       "problems": [],
       "better": null,
       "date": "2026-12-25"
+    },
+    {
+      "textHash": "0c088b1dd46694824a9b54881f124f356bd7305eb90cbb8c7f76806b781df1ed",
+      "backTranslation": {
+        "line": "May I try on this shirt? (a shirt or another top; polite, male speaker)",
+        "replies": ["Sure, you can try it on over there.", "Go ahead, there's a mirror here."]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-26"
     }
   ],
   "turn-left-here": [

@@ -830,7 +830,7 @@
     "date": "2026-12-25"
   },
   "bill-in-a-restaurant": {
-    "textHash": "75ffa0704618c962d8e19f8972e4772588e5af5f95f05f74da5cd53e17d8d296",
+    "textHash": "02c367ce9f32e47e06ec53c5fab9fec4650ffebcf54efc73403393bf37431888",
     "verdict": "approve",
     "risk": "medium",
     "reasons": ["No dictionary we have knows \"แป๊บนึง\", which we spell bpɛ́p-nʉng."],
@@ -2325,11 +2325,11 @@
     "date": "2026-12-25"
   },
   "didnt-order-this": {
-    "textHash": "4508db6204e5068c28da54f396ae0ce5b9c6a602aebdc36407f1877e16ada177",
+    "textHash": "2339bfe333b44676582f22a12c04036547c9c9636d9e40073fb3748a00b338a6",
     "verdict": "approve",
     "risk": "medium",
     "reasons": [
-      "This is meant to be the more polite version, but the opening apology ends only in the softener, with no polite particle of its own. To a stranger or an older vendor that opening sounds casual, like talking to a friend. Put the polite particle on the apology as well.",
+      "The tip and the line do not quite agree. The tip says that a stranger should also hear the polite word after the opening \"excuse me\", but the staff at a stall are usually strangers, and the line on the card leaves it out there. The line is still polite, because the polite word stands at the end. Either add it to the line, or say in the tip that one polite word at the end is enough and a second one is extra polite.",
       "Street reader (Claude Sonnet 5.6) would say \"ขอโทษครับ ผมไม่ได้สั่งอันนี้ครับ\".",
       "Blind reader (Gemini 4 Neon), line: Bare ขอโทษนะ at the start sounds a bit casual to a server; ขอโทษนะครับ/นะคะ is softer and more polite."
     ],
@@ -2337,19 +2337,19 @@
       "meaning": 2,
       "naturalness": 2,
       "wordOrder": 2,
-      "register": 1,
+      "register": 2,
       "brevity": 2,
       "replies": 2,
-      "consistency": 2
+      "consistency": 1
     },
     "reviewers": [
       "Text and tone checks",
       "Dictionary (Wiktionary) and film subtitles (OpenSubtitles)",
       "Blind reviewer (Claude Opus)",
-      "Blind reader (Gemini 4 Neon)",
-      "Street reader (Claude Sonnet 5.6)"
+      "Street reader (Claude Sonnet 5.6)",
+      "Blind reader (Gemini 4 Neon)"
     ],
-    "date": "2026-12-25"
+    "date": "2026-12-26"
   },
   "difficult-but-fun": {
     "textHash": "fe43b3890c4f5a6c62e577e53088e9302d2be6062a9cec5baa4caf5c53f29427",
@@ -11090,7 +11090,7 @@
     "date": "2026-12-25"
   },
   "try-this-shirt": {
-    "textHash": "d0578d39c4460d0d1d3a0724c34d77236cd18bc9e690a94bb31077c6956d3e69",
+    "textHash": "0c088b1dd46694824a9b54881f124f356bd7305eb90cbb8c7f76806b781df1ed",
     "verdict": "approve",
     "risk": "low",
     "reasons": [],
@@ -11107,10 +11107,10 @@
       "Text and tone checks",
       "Dictionary (Wiktionary) and film subtitles (OpenSubtitles)",
       "Blind reviewer (Claude Opus)",
-      "Blind reader (Gemini 4 Neon)",
-      "Street reader (Claude Sonnet 5.6)"
+      "Street reader (Claude Sonnet 5.6)",
+      "Blind reader (Gemini 4 Neon)"
     ],
-    "date": "2026-12-25"
+    "date": "2026-12-26"
   },
   "turn-left-here": {
     "textHash": "6686563e40eca1c4e8e4c74f6d3f1568b93a99bdd953157c6c81071354534ca0",
