@@ -131,7 +131,7 @@ function wideLayout({ width, height, scale, asks, run, step }: WideOptions): Con
       };
     },
     line: {
-      width: column,
+      width: hasLetterHelp(run, step) ? column - letterHelpWidth * scale : column,
       largest: asks ? Math.min(tall, 68) : tall,
       largestInTwoRows: inTwoRows,
       smallest: asks ? 20 : Math.min(60, tall, inTwoRows),
@@ -148,6 +148,14 @@ function wideLayout({ width, height, scale, asks, run, step }: WideOptions): Con
     isLow,
   };
 }
+
+/** Whether a new letter is explained left of the line. */
+function hasLetterHelp({ place }: ConversationRun, step: ConversationStep | undefined): boolean {
+  return place.part === "learn" && step?.key === "own-name";
+}
+
+/** The explanation of a new letter and the space beside it, in frame px. */
+const letterHelpWidth = 400;
 
 /** How high a row of a line is on a desktop without its meanings, for each px of its letters. */
 const wideRowShare = 2.95;
