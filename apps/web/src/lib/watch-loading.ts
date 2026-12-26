@@ -9,8 +9,12 @@ const tell = `function t(w){l&&l.remove();d.body.insertAdjacentHTML("beforeend",
 /** Asks the server first: without an answer the page stays, because a reload would lose it. */
 const help = `function h(){if(e.dataset.hydrated=="true"||n++)return;fetch(location,{method:"HEAD",cache:"no-store"}).then(function(r){var v=performance.getEntriesByType("navigation")[0];r.ok&&v&&v.type!="reload"?location.reload():t(". Please reload the page.")},function(){t(", because there is no connection. Please reload the page when you are online again.")})}`;
 
-/** A script of the app or the styles did not come. Styles can fail before this script runs. */
-const watch = `addEventListener("error",function(f){f=f.target;(f.type=="module"||f.rel=="stylesheet")&&h()},!0);addEventListener("DOMContentLoaded",function(){d.querySelectorAll("link[rel=stylesheet]").forEach(function(l){l.sheet||h()})})`;
+/**
+ * A script of the app or the styles did not come. The browser runs this script only once the styles in the head
+ * have come or failed. It may tell of the failure before that, and a failed `link.sheet` looks like a good one,
+ * so the script also asks for a colour that only the styles know.
+ */
+const watch = `addEventListener("error",function(f){f=f.target;(f.type=="module"||f.rel=="stylesheet")&&h()},!0);getComputedStyle(e).getPropertyValue("--card")||h()`;
 
 /**
  * A tap on a button that cannot work yet brings a line after a second, and advice after eight. The line

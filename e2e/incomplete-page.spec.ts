@@ -64,6 +64,15 @@ test("a page without its styles loads again once, and the sentence can be read w
   expect(box?.width).toBeLessThanOrEqual(390 - 24);
 });
 
+test("styles that failed before the page could listen for it are noticed too", async ({ page }) => {
+  await page.addInitScript(() => {
+    addEventListener("error", (event) => event.stopImmediatePropagation(), true);
+  });
+  const pages = await openWithout(page, styles, { pages: 99, isAppHeld: true });
+  await expect(alert(page)).toBeVisible();
+  expect(pages()).toBe(2);
+});
+
 test("styles that come late, as on a slow line, bring no reload and no sentence", async ({
   page,
 }) => {
