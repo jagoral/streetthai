@@ -15,14 +15,14 @@ if (firstPaid === undefined)
   throw new Error("the frozen library has no phrase that needs the Pass");
 const metPaid = opened(firstPaid.id);
 
-test("a Learner who opened nothing has met nothing, and gets the first phrases of two Topics", async () => {
+test("a Learner who opened nothing has met nothing, and gets the first phrases of three Topics for the choices", async () => {
   expect(metPhrases(noPlaces, content)).toEqual([]);
   const { met, starters } = await loadAnswerSource({
     content,
     places: noPlaces,
     access: undefined,
   });
-  const firstTopics = content.topics.slice(0, 2).map(({ id }) => id);
+  const firstTopics = content.topics.slice(0, 3).map(({ id }) => id);
   expect(met).toEqual([]);
   expect([...new Set(starters.map(({ topicId }) => topicId))]).toEqual(firstTopics);
 });
