@@ -14,7 +14,7 @@ import { TopicsPane, type TopicsPaneProps } from "./topics-pane.tsx";
 export interface TopicsDesktopProps
   extends
     Omit<TopicStageProps, "topic" | "topics" | "sets" | "hasPrices">,
-    Pick<TopicsPaneProps, "topics" | "savedCount" | "hasAnswers"> {
+    Pick<TopicsPaneProps, "topics" | "savedCount" | "hasAnswers" | "source"> {
   /** All Word Sets. A Topic shows its own ones. */
   sets: readonly WordSetSummary[];
   /** Whether there are prices. The list leads to them, and so does the Topic about paying. */
@@ -37,6 +37,7 @@ export function TopicsDesktop({
   hasAnswers,
   listAccess,
   opensLast = false,
+  source,
   memory,
   ...stage
 }: TopicsDesktopProps) {
@@ -60,6 +61,8 @@ export function TopicsDesktop({
           sets={sets}
           hasPrices={hasPrices}
           hasAnswers={hasAnswers}
+          source={source}
+          keepsText={opensLast}
         />
       }
     >

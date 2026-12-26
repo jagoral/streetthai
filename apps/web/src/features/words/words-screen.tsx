@@ -15,7 +15,7 @@ import { findWords, isNothing } from "./find-words.ts";
 import { FoundStatus, FoundWords, type FoundWordsSource } from "./found-words.tsx";
 import { SetRow } from "./set-row.tsx";
 import { wordsList, wordsTitle } from "./set-words.ts";
-import { WordField } from "./word-field.tsx";
+import { WordField, putKeyboardAway } from "./word-field.tsx";
 import { isPaidSet, manySets, wordSections } from "./word-sections.ts";
 
 export interface WordsScreenProps {
@@ -43,7 +43,7 @@ export function WordsScreen({
   focusReturn,
   onBack,
 }: WordsScreenProps) {
-  const [text, setText] = useState(() => memory.findText);
+  const [text, setText] = useState(() => memory.findText.words);
   const hasField = sets.length >= manySets;
   const found = hasField ? findWords({ sets, ...source.content }, text) : undefined;
   const row = (set: WordSetSummary) => (
@@ -87,7 +87,7 @@ export function WordsScreen({
             <WordField
               text={text}
               onChange={(next) => {
-                memory.findText = next;
+                memory.findText.words = next;
                 setText(next);
               }}
               onEnter={(field) => field.blur()}
@@ -103,7 +103,7 @@ export function WordsScreen({
           ))
         ) : (
           <div className="-mx-4" onClick={putKeyboardAway}>
-            <FoundWords found={found} text={text} source={source}>
+            <FoundWords found={found} text={text} list={wordsList} source={source}>
               <ul className="@container flex flex-col px-1">{found.sets.map(row)}</ul>
             </FoundWords>
           </div>
@@ -111,10 +111,4 @@ export function WordsScreen({
       </div>
     </ScreenFrame>
   );
-}
-
-/** A word that plays leaves the focus where it was, and the keyboard would hide half of the words. */
-function putKeyboardAway(): void {
-  const { activeElement } = document;
-  if (activeElement instanceof HTMLInputElement) activeElement.blur();
 }
