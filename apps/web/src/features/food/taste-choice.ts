@@ -86,9 +86,13 @@ export function suiting<T extends NamedDish>(
 
 /** The heading over the chosen dishes, such as "Not spicy and not fried: 7 dishes". */
 export function chosenTitle(chosen: readonly TasteChoice[], count: number): string {
+  return `${chosenName(chosen)}: ${count} ${count === 1 ? "dish" : "dishes"}`;
+}
+
+/** The names of the choices together, such as "Not spicy and not fried". */
+export function chosenName(chosen: readonly TasteChoice[]): string {
   const [first = "", ...others] = chosenOf(chosen).map(({ name }) => name);
-  const names = [first, ...others.map((name) => name.toLowerCase())].join(" and ");
-  return `${names}: ${count} ${count === 1 ? "dish" : "dishes"}`;
+  return [first, ...others.map((name) => name.toLowerCase())].join(" and ");
 }
 
 /** What the choices promise together, in at most two sentences for two choices. */
