@@ -1,4 +1,5 @@
 import { politeWords } from "@streetthai/content";
+import { notSet } from "./polite-word-sheet.tsx";
 import { useNavigate, type LinkProps } from "@tanstack/react-router";
 import type { ClickSoundsSetting } from "../../audio/click-sounds-setting.ts";
 import type { BillingApiClient } from "../../billing/api-client.ts";
@@ -18,7 +19,7 @@ import { cn } from "../../lib/utils.ts";
 import { ListPane, ListRow, listStageRowClassName, useRowSteps } from "../../stage/list-stage.tsx";
 import { keepFocus, useStageKeys } from "../../stage/stage-keys.ts";
 import type { StageMemory } from "../../stage/stage-memory.ts";
-import { useLearnerVoice } from "../learner/use-learner-voice.ts";
+import { useLearner } from "../learner/use-learner-voice.ts";
 import { ThemeChoice } from "./theme-choice.tsx";
 
 export type SettingsPage = "account" | "pass" | "polite" | "help";
@@ -50,7 +51,7 @@ export function SettingsPane({
   const { db } = useStreetThaiDb(connection);
   const session = useLearnerSession(billingApi.session);
   const access = useOfflineEntitlement(db, clock);
-  const voice = useLearnerVoice(connection);
+  const { voice } = useLearner(connection);
   const navigate = useNavigate();
   const rows: readonly SettingsRow[] = [
     {
@@ -64,7 +65,7 @@ export function SettingsPane({
       page: "polite",
       link: { to: "/settings/polite" },
       title: "Polite word",
-      detail: politeWords[voice].syllable.soundSpelling,
+      detail: voice === undefined ? notSet : politeWords[voice].syllable.soundSpelling,
     },
     { page: "help", link: { to: "/settings/help" }, title: "Help and legal" },
   ];

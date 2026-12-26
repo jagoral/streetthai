@@ -9,6 +9,7 @@ export const hotel: MapTopic = {
   bestKnown: "have-a-room",
   story:
     "You arrive in a small town after dark. You look at a room first, then ask for a quieter one. In the morning you leave your bag at the desk.",
+  canSay: "You can ask for a room, change it and check out, in Thai.",
   cultureNotes: [],
   scenes: [
     {
@@ -26,6 +27,17 @@ export const hotel: MapTopic = {
           verbs: ["have"],
           warnings: [],
           replies: ["Yes. How many people are staying?", "Sorry, we're full."],
+        },
+        {
+          id: "see-the-room",
+          meaning: "Can I see the room?",
+          intent: "Ask to look at the room before you pay: ask to, look, room, a little.",
+          hint: "The tip, in exactly these words: It is normal to ask this before you pay.",
+          sentence: "statement",
+          to: "staff",
+          verbs: ["look", "ask-for"],
+          warnings: [],
+          replies: ["Of course, this way.", "One moment, I'll get the key."],
         },
         {
           id: "two-nights",
@@ -61,17 +73,6 @@ export const hotel: MapTopic = {
           verbs: ["have"],
           warnings: [],
           replies: ["Yes, but only with a fan.", "Sorry, this is the cheapest."],
-        },
-        {
-          id: "see-the-room",
-          meaning: "Can I see the room?",
-          intent: "Ask to look at the room before you pay: ask to, look, room, a little.",
-          hint: "The tip, in exactly these words: It is normal to ask this before you pay.",
-          sentence: "statement",
-          to: "staff",
-          verbs: ["look", "ask-for"],
-          warnings: [],
-          replies: ["Of course, this way.", "One moment, I'll get the key."],
         },
         {
           id: "breakfast-included",
@@ -111,17 +112,6 @@ export const hotel: MapTopic = {
           replies: ["Sure, one moment.", "I'll bring it up."],
         },
         {
-          id: "very-noisy",
-          meaning: "It's very noisy.",
-          intent: "Tell the front desk that you cannot sleep because of noise: noise, loud, very.",
-          hint: "The tip, in exactly these words: Say kɔ̌ɔ-tôot, sorry, first, and say it calmly at the desk. Then ask for another room.",
-          sentence: "statement",
-          to: "staff",
-          verbs: [],
-          warnings: [],
-          replies: ["I'm sorry about that.", "Would you like to change rooms?"],
-        },
-        {
           id: "clean-the-room",
           meaning: "Please clean the room.",
           intent:
@@ -132,6 +122,17 @@ export const hotel: MapTopic = {
           verbs: [],
           warnings: [],
           replies: ["Is now OK?", "OK, I'll do it at noon."],
+        },
+        {
+          id: "very-noisy",
+          meaning: "It's very noisy.",
+          intent: "Tell the front desk that you cannot sleep because of noise: noise, loud, very.",
+          hint: "The tip, in exactly these words: Say kɔ̌ɔ-tôot, sorry, first, and say it calmly at the desk. Then ask for another room.",
+          sentence: "statement",
+          to: "staff",
+          verbs: [],
+          warnings: [],
+          replies: ["I'm sorry about that.", "Would you like to change rooms?"],
         },
         {
           id: "change-rooms",

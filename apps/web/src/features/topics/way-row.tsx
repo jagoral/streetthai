@@ -17,12 +17,24 @@ export interface WayRowProps {
   /** A quiet second line. */
   detail?: string;
   count?: number;
+  /** Whether an arrow says that there is something to do. Without one the row only says what comes later. */
+  hasArrow?: boolean;
   /** Keeps the row still, as while a payment runs. */
   waiting: boolean;
 }
 
 /** A row over the Topics on a desktop that opens another list or an exercise. */
-export function WayRow({ name, link, label, lead, title, detail, count, waiting }: WayRowProps) {
+export function WayRow({
+  name,
+  link,
+  label,
+  lead,
+  title,
+  detail,
+  count,
+  hasArrow = true,
+  waiting,
+}: WayRowProps) {
   return (
     <li className="flex flex-col">
       <Link
@@ -49,7 +61,12 @@ export function WayRow({ name, link, label, lead, title, detail, count, waiting 
           )}
         </span>
         {count !== undefined && <RowNumber>{count}</RowNumber>}
-        <Chevron direction="forward" className="-mr-0.5 size-4.5 shrink-0 text-muted-foreground" />
+        {hasArrow && (
+          <Chevron
+            direction="forward"
+            className="-mr-0.5 size-4.5 shrink-0 text-muted-foreground"
+          />
+        )}
       </Link>
     </li>
   );

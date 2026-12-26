@@ -1,6 +1,7 @@
 import type { PhraseAccess, PhraseSummary, TopicSummary } from "@streetthai/content";
 import { expect, test } from "vitest";
 import {
+  finishedBefore,
   nextOnHome,
   phraseAfterBuildUp,
   startOfTopic,
@@ -266,6 +267,32 @@ test("paid Topics follow the free ones with paid access, and Home never opens on
   expect(shown(nextOnHome(topics, store.read(), false))).toBe("greetings/hello/hi 0");
 });
 
+test("a Topic that was just finished is named until a second phrase of the next one is done", () => {
+  const store = placeStore();
+  open(store, "hi");
+  open(store, "bye");
+  expect(justFinished(store)).toBeUndefined();
+  open(store, "thanks");
+  expect(justFinished(store)).toBe("greetings");
+  open(store, "bye");
+  expect(justFinished(store), "a look back at it").toBe("greetings");
+  const next = nextOnHome(course, store.read(), false);
+  open(store, "soup");
+  expect(next && finishedBefore(course, store.read(), next)?.id, "its sound plays").toBe(
+    "greetings",
+  );
+  expect(justFinished(store)).toBeUndefined();
+});
+
+test("no Topic is named when Home comes from one that is not finished, or when all is done", () => {
+  const ahead = placeStore();
+  for (const id of ["hi", "bye", "thanks", "lost"]) open(ahead, id);
+  expect(justFinished(ahead)).toBeUndefined();
+  const all = placeStore();
+  for (const id of course.flatMap(phrasesOf).map((one) => one.id)) open(all, id);
+  expect(justFinished(all)).toBeUndefined();
+});
+
 test("whatever was opened, Home shows a phrase the Learner may open, in its own Scene", () => {
   const ids = topics.flatMap((topic) => phrasesOf(topic).map(({ id }) => id));
   const walks = ids.flatMap((one) => ids.flatMap((two) => ids.map((three) => [one, two, three])));
@@ -503,6 +530,12 @@ function open(store: PlaceStore, id: string): void {
 /** Presses Start of a Topic, which leads to this phrase. */
 function start(store: PlaceStore, id: string): void {
   store.start(phraseOf(id));
+}
+
+/** The Topic that Home names as just finished in `course`, without the Pass. */
+function justFinished(store: PlaceStore): string | undefined {
+  const next = nextOnHome(course, store.read(), false);
+  return next && finishedBefore(course, store.read(), next)?.id;
 }
 
 /** What Home shows in `course` without the Pass. */

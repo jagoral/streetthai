@@ -23,6 +23,9 @@ import type { RideMotion } from "../../ride/ride-motion.ts";
 import { useBallRide } from "../../ride/use-ball-ride.ts";
 import { settingsRowClassName } from "./settings-row.tsx";
 
+/** What Settings says while the Learner has not chosen a polite word. The app then says the one for men. */
+export const notSet = "Not set";
+
 export interface PoliteWordRowProps {
   audio: AudioPlayer;
   /** The voice of the polite word, or `undefined` before the learner picks one. */
@@ -53,7 +56,7 @@ export function PoliteWordRow({ audio, chosen, onChoose, sample, motion }: Polit
         >
           <span className={cn("text-ui-lead", word !== undefined && "pt-1.75")}>Polite word</span>{" "}
           {word === undefined ? (
-            <span className="text-ui-md text-muted-foreground">Not set</span>
+            <span className="text-ui-md text-muted-foreground">{notSet}</span>
           ) : (
             <>
               <span lang="th" className="sr-only">

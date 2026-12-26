@@ -8,7 +8,8 @@ export const aboutMe: MapTopic = {
   promise: "Talk about your stay, your family and your Thai.",
   bestKnown: "im-thirty",
   story:
-    "Two of Nat's friends join you. They want to know how long you are staying, how old you are and who you came with. Then they praise your Thai.",
+    "Two of Nat's friends join you. They ask how long you are staying and what to call you. You say who you came with and what you do not eat. They praise your Thai.",
+  canSay: "You can talk about your stay and yourself, and say what you don't eat, in Thai.",
   cultureNotes: [],
   scenes: [
     {
@@ -20,7 +21,7 @@ export const aboutMe: MapTopic = {
           meaning: "How long have you been here?",
           intent:
             "Ask another newcomer, or anyone who came from somewhere else, how long they have been in this place so far.",
-          hint: "The short everyday question between new friends, without a word for you unless the line needs it. It asks about the time up to now, not about how long somebody will stay. Say it with the verb for being or living in a place, because with come alone it sounds as if a verb is missing. The replies are short, natural answers with the time first.",
+          hint: "The question that people really ask most, without a word for you: stay, here, long time, yet? (yùu thîi-nîi naan rʉ̌ʉ yang). The tip, in exactly these words: Word for word: “long yet?”. People also ask gìi wan lɛ́ɛo, how many days? Answer with your time: sɔ̌ɔng dʉan lɛ́ɛo, two months already. Keep both replies word for word.",
           sentence: "question",
           to: "new-friend",
           verbs: ["be-at"],
@@ -37,6 +38,17 @@ export const aboutMe: MapTopic = {
           warnings: ["word-for-word"],
           replies: ["Do you like it here?", "Your Thai is good already!"],
           swapIn: "your own time",
+        },
+        {
+          id: "how-long-staying",
+          meaning: "How long are you staying?",
+          intent: "Ask another traveller how much longer they will be here, looking ahead.",
+          hint: "It looks ahead and must differ clearly from How long have you been here?. Keep the line, the Word Meanings and the replies. The tip, in exactly these words: Jà, will, asks about the time ahead. For the time until now, people ask yùu tîi-nîi naan rʉ̌ʉ yang, how long have you been here?",
+          sentence: "question",
+          to: "new-friend",
+          verbs: ["be-at"],
+          warnings: ["word-for-word"],
+          replies: ["Two more weeks.", "I don't know yet."],
         },
         {
           id: "staying-another-month",
@@ -73,18 +85,6 @@ export const aboutMe: MapTopic = {
           replies: ["Which lane?", "Me too!"],
         },
         {
-          id: "came-alone",
-          meaning: "I came alone.",
-          intent: "Say you are travelling by yourself.",
-          sentence: "statement",
-          to: "new-friend",
-          verbs: ["come"],
-          warnings: [],
-          replies: ["You're brave!", "Is it fun on your own?"],
-          localUse: "To a stranger at night you can say that a friend is waiting for you.",
-          swapIn: "use this line or the next one, whichever is true",
-        },
-        {
           id: "came-for-the-food",
           meaning: "I came because I like Thai food.",
           intent: 'Answer "Why did you come to Thailand?" with one short reason.',
@@ -103,31 +103,6 @@ export const aboutMe: MapTopic = {
       title: "Getting to know you",
       phrases: [
         {
-          id: "how-long-staying",
-          meaning: "How long are you staying?",
-          intent: "Ask another traveller how much longer they will be here, looking ahead.",
-          hint: "It looks ahead and must differ clearly from How long have you been here?. The tip shows the difference between the two questions in one sentence.",
-          sentence: "question",
-          to: "new-friend",
-          verbs: ["be-at"],
-          warnings: ["word-for-word"],
-          replies: ["Two more weeks.", "I don't know yet."],
-        },
-        {
-          id: "im-thirty",
-          meaning: "I'm thirty.",
-          intent: "Say your age.",
-          hint: "The reply about age says clearly who is older: older than me.",
-          sentence: "statement",
-          to: "new-friend",
-          verbs: [],
-          warnings: ["word-for-word"],
-          replies: ["You look younger!", "So you're older than me."],
-          localUse:
-            'Your answer to "How old are you?", a normal question here, because age decides what people call each other. If you ask it back, ask people of about your own age.',
-          swapIn: "your age",
-        },
-        {
           id: "what-to-call-you",
           meaning: "What should I call you?",
           intent:
@@ -138,6 +113,18 @@ export const aboutMe: MapTopic = {
           verbs: [],
           warnings: [],
           replies: ["Just call me Bee.", "Pîi Bee is fine."],
+        },
+        {
+          id: "came-alone",
+          meaning: "I came alone.",
+          intent: "Say you are travelling by yourself.",
+          sentence: "statement",
+          to: "new-friend",
+          verbs: ["come"],
+          warnings: [],
+          replies: ["You're brave!", "Is it fun on your own?"],
+          localUse: "To a stranger at night you can say that a friend is waiting for you.",
+          swapIn: "use this line or the next one, whichever is true",
         },
         {
           id: "came-with-partner",
@@ -175,6 +162,20 @@ export const aboutMe: MapTopic = {
           warnings: ["word-for-word"],
           replies: ["How old is he?", "Does he live in Thailand too?"],
           swapIn: "your own family",
+        },
+        {
+          id: "im-thirty",
+          meaning: "I'm thirty.",
+          intent: "Say your age.",
+          hint: "The reply about age says clearly who is older: older than me.",
+          sentence: "statement",
+          to: "new-friend",
+          verbs: [],
+          warnings: ["word-for-word"],
+          replies: ["You look younger!", "So you're older than me."],
+          localUse:
+            'Your answer to "How old are you?", a normal question here, because age decides what people call each other. If you ask it back, ask people of about your own age.',
+          swapIn: "your age",
         },
       ],
     },

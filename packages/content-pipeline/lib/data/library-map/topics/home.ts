@@ -9,6 +9,7 @@ export const home: MapTopic = {
   bestKnown: "leave-at-lobby",
   story:
     "Back at the condo you rent for a month, a rider is at the wrong door and the air conditioner is warm. You drop off your washing and ask to stay another month.",
+  canSay: "You can talk to a delivery rider, say what is broken and ask about the rent, in Thai.",
   cultureNotes: [],
   scenes: [
     {

@@ -8,12 +8,14 @@ export const health: MapTopic = {
   promise: "Say what is wrong and get help.",
   bestKnown: "dont-feel-well",
   story:
-    "Too much sun, too much chili. A pharmacy is still open, and you say where it hurts. You also learn what to say after an accident, or when your phone is gone.",
+    "Too much sun, too much chili. A pharmacy is still open, and you say where it hurts. You also learn what to say after an accident, or when a friend has bad news.",
+  canSay:
+    "You can say where it hurts, ask for medicine and ask somebody to call the police, in Thai.",
   cultureNotes: [],
   scenes: [
     {
       id: "at-the-pharmacy",
-      title: "At the pharmacy",
+      title: "Where it hurts",
       phrases: [
         {
           id: "dont-feel-well",
@@ -70,6 +72,25 @@ export const health: MapTopic = {
           warnings: [],
           replies: ["Does it hurt a lot?", "Did you fall?"],
         },
+      ],
+    },
+    {
+      id: "medicine-for-a-friend",
+      title: "For a friend",
+      phrases: [
+        {
+          id: "my-friend-is-ill",
+          meaning: "My friend is ill.",
+          intent:
+            "Tell a pharmacist, a nurse or hotel staff that the person with you is not well, not you.",
+          hint: 'Built like "I don\'t feel well.", with the word for friend in front. The tip says only how to swap the person. Claim nothing about any illness and give no advice.',
+          sentence: "statement",
+          to: "pharmacist",
+          verbs: [],
+          warnings: [],
+          replies: ["What's wrong?", "Since when?"],
+          swapIn: "Another person, such as my child or my partner.",
+        },
         {
           id: "medicine-for-this",
           meaning: "Do you have medicine for this?",
@@ -90,12 +111,47 @@ export const health: MapTopic = {
           warnings: ["word-for-word"],
           replies: ["Three times, after food.", "Once, before bed."],
         },
+        {
+          id: "get-well-soon",
+          meaning: "Get well soon!",
+          intent:
+            "Wish a friend who has a cold that they feel better soon: recover, quickly. Only the wish, no advice and nothing about medicine.",
+          hint: "Keep the line, the Word Meanings and the replies. The tip, in exactly these words: Hǎai also means missing, but here it means that an illness goes away. It fits a friend and an older person.",
+          sentence: "statement",
+          to: "friend",
+          verbs: [],
+          warnings: [],
+          replies: ["Thank you.", "I feel better already."],
+        },
       ],
     },
     {
       id: "when-it-goes-wrong",
-      title: "Trouble and accidents",
+      title: "Trouble and bad news",
       phrases: [
+        {
+          id: "fell-off-scooter",
+          meaning: "I fell off my scooter.",
+          intent:
+            "Say what happened after a scooter fall. Thais say that the bike fell over, not that they fell off it.",
+          sentence: "statement",
+          to: "stranger",
+          verbs: [],
+          warnings: ["word-for-word"],
+          replies: ["Where does it hurt?", "Did you hit your head?"],
+        },
+        {
+          id: "call-the-police",
+          meaning: "Please call the police!",
+          intent: "Ask a passer-by to phone the police.",
+          hint: "The tip gives both numbers: tourist police 1155, who speak English, and police 191.",
+          sentence: "statement",
+          to: "stranger",
+          verbs: [],
+          warnings: [],
+          replies: ["What happened?", "I'm calling them now."],
+          localUse: "The tourist police answer in English on 1155.",
+        },
         {
           id: "lost-my-phone",
           meaning: "I've lost my phone.",
@@ -123,52 +179,17 @@ export const health: MapTopic = {
             'Only when "No, thank you" did not work. Firm and steady, not angry. Say it once, then walk towards other people.',
         },
         {
-          id: "fell-off-scooter",
-          meaning: "I fell off my scooter.",
+          id: "sorry-for-your-loss",
+          meaning: "I'm so sorry for your loss.",
           intent:
-            "Say what happened after a scooter fall. Thais say that the bike fell over, not that they fell off it.",
+            "Tell a friend that you feel for them when somebody has died or something very sad has happened: feel sad, too, softener (sǐa-jai dûai ná). Quiet and sincere.",
+          hint: "Keep the line and the Word Meanings. The tip, in exactly these words: Say it quietly, and do not smile. At a funeral, put your palms together (a wai) as you say it.",
           sentence: "statement",
-          to: "stranger",
-          verbs: [],
-          warnings: ["word-for-word"],
-          replies: ["Where does it hurt?", "Did you hit your head?"],
-        },
-        {
-          id: "call-the-police",
-          meaning: "Please call the police!",
-          intent: "Ask a passer-by to phone the police.",
-          hint: "The tip gives both numbers: tourist police 1155, who speak English, and police 191.",
-          sentence: "statement",
-          to: "stranger",
+          to: "friend",
           verbs: [],
           warnings: [],
-          replies: ["What happened?", "I'm calling them now."],
-          localUse: "The tourist police answer in English on 1155.",
-        },
-        {
-          id: "that-hurts",
-          meaning: "Ow, that hurts!",
-          intent:
-            "Say it at once when something that somebody does to you hurts, such as a strong massage.",
-          hint: "It is a cry and still polite. The tip says only when to say it.",
-          sentence: "statement",
-          to: "staff",
-          verbs: [],
-          warnings: [],
-          replies: ["Sorry! I will be gentler.", "Where does it hurt?"],
-        },
-        {
-          id: "my-friend-is-ill",
-          meaning: "My friend is ill.",
-          intent:
-            "Tell a pharmacist, a nurse or hotel staff that the person with you is not well, not you.",
-          hint: 'Built like "I don\'t feel well.", with the word for friend in front. The tip says only how to swap the person. Claim nothing about any illness and give no advice.',
-          sentence: "statement",
-          to: "pharmacist",
-          verbs: [],
-          warnings: [],
-          replies: ["What's wrong?", "Since when?"],
-          swapIn: "Another person, such as my child or my partner.",
+          replies: [],
+          cue: "A friend tells you that their grandmother has died.",
         },
       ],
     },
