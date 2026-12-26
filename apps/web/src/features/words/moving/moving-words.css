@@ -98,7 +98,7 @@
   transform: translate(118px, -5px);
 
   [data-step="1"] & {
-    transform: translate(86px, -43px) rotate(-4deg);
+    transform: translate(94px, -40px) rotate(-4deg);
   }
 
   [data-step="2"] & {
@@ -114,10 +114,10 @@
 }
 
 .light-wing {
-  transform: rotate(165deg) scale(0.62);
+  transform: rotate(165deg) scale(0.4);
 
   [data-step="1"] & {
-    transform: rotate(-52deg) scale(1);
+    transform: rotate(-40deg) scale(1);
   }
 }
 
@@ -311,11 +311,11 @@
   }
 
   .moving-word:not([data-step="2"]) .light-elephant {
-    transform: translate(86px, -43px) rotate(-4deg);
+    transform: translate(94px, -40px) rotate(-4deg);
   }
 
   .moving-word:not([data-step="2"]) .light-wing {
-    transform: rotate(-52deg) scale(1);
+    transform: rotate(-40deg) scale(1);
   }
 
   .moving-word:not([data-step="2"]) .light-shadow {
@@ -440,13 +440,13 @@
   }
 
   78% {
-    transform: translate(85px, -47px) rotate(-9deg);
+    transform: translate(93px, -44px) rotate(-9deg);
   }
 }
 
 @keyframes light-scoop {
   0% {
-    transform: rotate(165deg) scale(0.62);
+    transform: rotate(165deg) scale(0.4);
   }
 
   24% {
@@ -454,13 +454,13 @@
   }
 
   78% {
-    transform: rotate(-57deg) scale(1);
+    transform: rotate(-46deg) scale(1);
   }
 }
 
 @keyframes light-toss {
   0% {
-    transform: rotate(-52deg) scale(1);
+    transform: rotate(-40deg) scale(1);
   }
 
   25% {
@@ -471,7 +471,7 @@
 /* The wing throws it out of the row, and it comes down again like a feather. */
 @keyframes light-drift {
   0% {
-    transform: translate(86px, -43px) rotate(-4deg);
+    transform: translate(94px, -40px) rotate(-4deg);
     animation-timing-function: var(--ease-settle);
   }
 
