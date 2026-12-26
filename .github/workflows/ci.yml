@@ -5,8 +5,9 @@ on:
   push:
     branches: [main]
 
+# A newer push to a PR cancels its older run. On main each merge has its own run, so that a red main is seen.
 concurrency:
-  group: ci-${{ github.ref }}
+  group: ci-${{ github.event_name == 'pull_request' && github.ref || github.sha }}
   cancel-in-progress: true
 
 permissions:
@@ -45,6 +46,10 @@ jobs:
 
   browser:
     name: Browser tests, part ${{ matrix.part }} of 3
+    # On main a running part finishes, and the part that waits gives way to the one of the newest merge.
+    concurrency:
+      group: ci-browser-${{ matrix.part }}-${{ github.ref }}
+      cancel-in-progress: false
     runs-on: ubuntu-latest
     timeout-minutes: 15
     strategy:
@@ -76,10 +81,12 @@ jobs:
         run: bun x playwright install chromium
       - run: bun run test:browser --shard=${{ matrix.part }}/3
 
+  # Not `always()`: in a cancelled run it would wait for a machine, and the next run waits for this one to end.
+  # GitHub requires it for a merge, so only a PR needs it.
   check:
     name: bun run check
     needs: [static, browser]
-    if: always()
+    if: ${{ !cancelled() && github.event_name == 'pull_request' }}
     runs-on: ubuntu-latest
     timeout-minutes: 2
     steps:
