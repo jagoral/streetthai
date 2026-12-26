@@ -8,7 +8,7 @@ import {
   type PhraseSummary,
   type TopicPhrase,
 } from "@streetthai/content";
-import { useRouteContext, useRouter, useRouterState } from "@tanstack/react-router";
+import { useHydrated, useRouteContext, useRouter, useRouterState } from "@tanstack/react-router";
 import { useEffect } from "react";
 import { conversationKey } from "./conversation-store.ts";
 
@@ -122,6 +122,24 @@ interface OpenedTopic {
   readonly own: LoadedTopic;
 }
 
+/**
+ * What stands under the title of the example for a Learner whose country has no line of its own, or `undefined` for
+ * everybody else and on every other card. The name of the country that they wrote stays out of it: the app makes no
+ * Thai for it.
+ */
+export function useCountryHint(): (id: string) => string | undefined {
+  const { content, conversationStore } = useRouteContext({ from: "__root__" });
+  const isHydrated = useHydrated();
+  if (!isHydrated) return () => undefined;
+  const { country } = conversationStore.read();
+  const hasNoLine =
+    country !== undefined &&
+    country !== exampleCountry &&
+    !owns.has(content) &&
+    contentWithCountry(content, country) === content;
+  return (id) => (hasNoLine && id === exampleCountry ? countryHint : undefined);
+}
+
 /** Shows what `countryMark` hid, once the open card says the country of the Learner, or when its page goes. */
 export function useCountryMark(card: Pick<TopicPhrase, "id" | "meaning">): void {
   const { content, conversationStore } = useRouteContext({ from: "__root__" });
@@ -137,6 +155,8 @@ export function useCountryMark(card: Pick<TopicPhrase, "id" | "meaning">): void 
  * hidden, in its place, until `useCountryMark` finds it right: on a slow line the UK would stand there for long.
  */
 export const countryMark = `try{if(/"country":"from-(?!uk")/.test(localStorage.getItem(${JSON.stringify(conversationKey)})))document.documentElement.dataset.country=""}catch(e){}`;
+
+const countryHint = "Say your own country in place of the UK.";
 
 function dropMark(): void {
   delete document.documentElement.dataset["country"];

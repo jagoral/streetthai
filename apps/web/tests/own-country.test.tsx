@@ -13,7 +13,7 @@ test("the page of the UK says and plays the country of the Learner, at the same 
   expect(app.address()).toBe("/phrases/from-uk");
   await page.getByRole("button", { name: /^Play/u }).first().click();
   await expect.poll(() => app.audio.started.at(-1)).toContain("from-canada");
-  expect(document.body.textContent).not.toContain("from the UK");
+  expect(document.body.textContent).not.toContain("the UK");
 });
 
 test("the saved phrases, the list of the Topic and the end of the Countries say the same country", async () => {
@@ -29,11 +29,35 @@ test("the saved phrases, the list of the Topic and the end of the Countries say 
   await expect.element(page.getByRole("link", { name: /I'm from Canada/u })).toBeVisible();
 });
 
+const hint = "Say your own country in place of the UK.";
+
 test("a Learner who chose no country meets the example", async () => {
   await mountApp("/phrases/from-uk", { content });
   await expect.element(page.getByRole("heading", { name: "I'm from the UK" })).toBeVisible();
   await expect.element(page.getByText("Not from the UK?")).toBeVisible();
+  await expect.element(page.getByText(hint)).not.toBeInTheDocument();
 });
+
+test.each([
+  [360, 640],
+  [1280, 800],
+] as const)(
+  "at %i x %i a country without a recording is told so, and its name makes no Thai",
+  async (width, height) => {
+    await page.viewport(width, height);
+    const local = new Map([
+      [conversationKey, JSON.stringify({ country: "another", ownCountry: "Atlantis" })],
+    ]);
+    const app = await mountApp("/phrases/from-uk", { content, local });
+    await expect.element(page.getByText(hint)).toBeVisible();
+    await expect.element(page.getByText("Not from the UK?")).toBeVisible();
+    expect(document.body.textContent).not.toContain("Atlantis");
+    expect(document.documentElement.scrollWidth).toBeLessThanOrEqual(width);
+    await app.router.navigate({ to: "/phrases/$id", params: { id: "nice-to-meet-you" } });
+    await expect.element(page.getByText(hint)).not.toBeInTheDocument();
+    expect(app.address()).toBe("/phrases/nice-to-meet-you");
+  },
+);
 
 test("a choice made now shows on the card as soon as the Learner leaves the conversation", async () => {
   const local = new Map<string, string>();

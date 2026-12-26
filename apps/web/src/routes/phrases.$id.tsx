@@ -4,7 +4,11 @@ import { Navigate, ScriptOnce, createFileRoute, notFound, redirect } from "@tans
 import { useEffect } from "react";
 import { useAccess } from "../billing/access-store.ts";
 import { ScreenFrame } from "../components/screen-frame.tsx";
-import { countryMark, useCountryMark } from "../features/conversation/own-country.ts";
+import {
+  countryMark,
+  useCountryHint,
+  useCountryMark,
+} from "../features/conversation/own-country.ts";
 import { useLearnerVoiceChoice } from "../features/learner/use-learner-voice.ts";
 import { PhrasePageOnPhone } from "../features/phrases/phrase-page-on-phone.tsx";
 import { PhraseVoicesProvider, usePhraseVoices } from "../features/phrases/phrase-voices.tsx";
@@ -123,6 +127,7 @@ function PhraseOnDesktop({ onMeet }: PhrasePageProps) {
   const fuller = content.fullerVersion(card.id);
   const standsAlone = saved.list !== undefined || set !== undefined || simple !== undefined;
   const opensReplies = useAtReplies();
+  const countryHint = useCountryHint();
   if (phraseGate(card, access) === "locked") {
     const search = { phrase: card.id, ...listSearch(saved.list), ...simpleSearch(simple) };
     return <Navigate to="/plans" search={search} replace />;
@@ -145,6 +150,7 @@ function PhraseOnDesktop({ onMeet }: PhrasePageProps) {
       set={set}
       simple={simple}
       words={standsAlone ? undefined : wordsOfPhrase(content, card.id)}
+      hint={countryHint(card.id)}
       fuller={
         fuller && {
           id: fuller.id,
