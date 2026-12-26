@@ -99,7 +99,7 @@ A short path from one Thai verb, a word at a time, to a full **Phrase Card**.
 _Avoid_: verb drill, exercise, pattern
 
 **Word Set**:
-A small collection of single words of one kind, such as fruit or colours, that belongs to a **Topic**.
+A small collection of single words of one kind, such as fruit or colours. It has a fixed place in one of the groups of the list, such as "Food and drink", and belongs to the **Topic** of the phrase that it ends on.
 _Avoid_: vocabulary list, word list
 
 **Audio Clip**:
