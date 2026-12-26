@@ -21,6 +21,8 @@ export {
   type ConversationSource,
   type FirstConversation,
 } from "./lib/first-conversation.ts";
+export { stallPhrases, stallTopic } from "./lib/data/stall-talk.ts";
+export type { StallLineId, StallPrice, StallTalk } from "./lib/stall-talk.ts";
 export {
   dishTastes,
   orderChanges,

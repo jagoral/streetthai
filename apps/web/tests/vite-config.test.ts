@@ -174,6 +174,7 @@ test("the four root tabs, the page that stands in for others, the Settings scree
     ...catalog.wordSets.map(({ id }) => `/phrases/words/${id}`),
     ...(catalog.hasSoundIntro ? ["/sounds"] : []),
     ...(catalog.hasFirstConversation ? ["/hello"] : []),
+    ...(catalog.hasStallTalk ? ["/stall"] : []),
     "/saved",
     "/food",
     ...dishPages,
@@ -197,6 +198,7 @@ test("the four root tabs, the page that stands in for others, the Settings scree
   expect(filter({ path: "/sounds" })).toBe(catalog.hasSoundIntro);
   expect(filter({ path: "/phrases/words/" })).toBe(catalog.wordSets.length > 0);
   expect(filter({ path: "/hello" })).toBe(catalog.hasFirstConversation);
+  expect(filter({ path: "/stall" })).toBe(catalog.hasStallTalk);
   expect(filter({ path: "/plans" })).toBe(true);
   expect(nitroOptions.routeRules).toEqual({
     ...indexingRules(BUILD_MODE),
