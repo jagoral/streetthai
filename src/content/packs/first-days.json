@@ -236,6 +236,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["name", "what"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/introducing-yourself/whats-your-name-male-bc4ad0320856.mp3",
                 "source": "preview",
@@ -271,6 +272,7 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["name", "what"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/introducing-yourself/whats-your-name-female-f142c64b76c6.mp3",
                 "source": "preview",

@@ -37,9 +37,10 @@ class WorkingCopyError extends Error {
 
 /**
  * Fills a checkout with a pack for every Topic of the library map, so its build has the size the app
- * will have. Each phrase of the map, and each step of its Build-ups, gets its own id, meaning and clip
- * addresses and the lines of a published card, its own if it has one, so nothing here is new Thai. So does
- * each word of the Sound Spelling intro and of each Word Set. A line without Word Meanings gets some of
+ * will have. Each phrase of the map, each step of its Build-ups, and each line that belongs to a phrase, as
+ * "Less oil" belongs to "Less spicy", gets its own id, meaning and clip addresses and the lines of a published
+ * card, its own if it has one, so nothing here is new Thai. So does each word of the Sound Spelling intro and
+ * of each Word Set. A line without Word Meanings gets some of
  * usual length. The result is measured and never committed.
  */
 const repoRoot = resolve(import.meta.dirname, "../..");
@@ -100,9 +101,12 @@ function packOf(topic: (typeof topics)[number]) {
     phrases: phrases.map(cardOf),
     prices: [],
     dishes: [],
-    words: own.flatMap(({ steps }) =>
-      steps.flatMap((step, index) => ("id" in step ? [wordOf(step, index)] : [])),
-    ),
+    words: [
+      ...own.flatMap(({ steps }) =>
+        steps.flatMap((step, index) => ("id" in step ? [wordOf(step, index)] : [])),
+      ),
+      ...phrases.flatMap(({ moreLines }) => (moreLines?.lines ?? []).map(wordOf)),
+    ],
     buildUps: own.map(({ verb, steps }) => ({
       id: `build-up-${verb}`,
       steps: steps.map((step) => ("id" in step ? { word: step.id } : { phrase: step.phraseId })),

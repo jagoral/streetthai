@@ -254,6 +254,21 @@ test.each([
   },
 );
 
+test.each([
+  [195, 422],
+  [260, 560],
+  [360, 640],
+])("at %i x %i a name in several rows stands under the Back arrow", async (width, height) => {
+  await page.viewport(width, height);
+  await mountApp("/food/tom-yum-noodles", { content });
+  const name = page.getByRole("heading", { level: 1 });
+  await expect.element(name).toBeVisible();
+  const words = document.createRange();
+  words.selectNodeContents(name.element());
+  const back = page.getByRole("link", { name: "Back to Food", exact: true });
+  expect(words.getBoundingClientRect().top).toBeGreaterThanOrEqual(boxOf(back.element()).bottom);
+});
+
 test("the lesson keeps the dish when a change is chosen", async () => {
   await mountApp("/food/pad-kra-pao");
   await expect.poll(lessonLines).toBe(1);

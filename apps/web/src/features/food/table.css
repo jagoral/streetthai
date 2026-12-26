@@ -549,7 +549,7 @@ html:active-view-transition-type(dish) {
     z-index: 1;
     align-self: end;
     max-width: calc(100% - 16dvh);
-    padding-block: 0 0.875rem;
+    padding-block: 3rem 0.875rem;
     font-size: 1.875rem;
     line-height: 1.125;
     color: #112d4e;

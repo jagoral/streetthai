@@ -129,17 +129,18 @@ test("without the Pass a dish says these lines of a paid Topic and no others, an
   const said = await Promise.all((await listDishes()).map(({ slug }) => getOrderChanges(slug)));
   const open = new Set(said.flat().map(({ id }) => id));
   const paidAndOpen = lines.filter(({ id, packId }) => open.has(id) && paid.has(packId));
-  const phrases = ["fried-egg", "less-ice", "less-spicy", "no-coriander", "no-sugar"];
-  const versionsOfPhrases = [
+  expect(paidAndOpen.map(({ id }) => id).toSorted()).toEqual([
+    "fried-egg",
+    "less-ice",
     "less-oil",
     "less-rice",
+    "less-spicy",
     "more-vegetables",
+    "no-coriander",
     "no-pepper",
     "no-skin",
+    "no-sugar",
     "sauce-on-the-side",
-  ];
-  const ids = paidAndOpen.map(({ id }) => String(id));
-  expect(ids).toEqual(expect.arrayContaining(phrases));
-  expect(ids.filter((id) => ![...phrases, ...versionsOfPhrases].includes(id))).toEqual([]);
+  ]);
   expect([...loaded].filter((id) => paid.has(id))).toEqual([]);
 });
