@@ -386,13 +386,16 @@ function Order({
       </Caution>
       <section
         aria-label="Learn to say it"
-        className="flex flex-1 shrink-0 flex-col py-0.5 [@media(44rem<height<=50rem)]:pt-3.5 tall:pt-5 tall:pb-3"
+        className="flex flex-1 shrink-0 flex-col py-0.5 [@media(44rem<height<=50rem)]:pt-2.5 tall:pt-5 tall:pb-3"
       >
         <ol aria-label="Your order, line by line" className="flex flex-1 flex-col">
           {lines.map(({ id, says, line }, index) =>
             id === change?.id ? (
-              <li key={id ?? "order"} className="flex flex-1 flex-col">
-                <div className="flex flex-wrap items-baseline gap-x-3 pt-0.5 text-ui-md tall:pb-2 grand:text-ui-lead-lg">
+              <li
+                key={id ?? "order"}
+                className="flex flex-1 flex-col [@media(height>44rem)]:not-last:pb-2.5"
+              >
+                <div className="flex flex-wrap items-baseline gap-x-3 pt-0.5 text-ui-md [@media(44rem<height<=50rem)]:pb-2 tall:pb-3 grand:text-ui-lead-lg">
                   <LineNumber place={index} of={lines.length} />
                   <p className="font-medium">{says}</p>
                   <p aria-live="polite" className="text-muted-foreground">
