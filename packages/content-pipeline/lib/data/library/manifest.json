@@ -2974,14 +2974,15 @@
           "kind": "phrase",
           "id": "no-bag",
           "situation": "Paying and shopping, At the 7-Eleven",
-          "intent": "Paying at a convenience store. Say you do not need a bag.",
+          "intent": "Paying at a 7-Eleven. Turn down the plastic bag, in the words people really use at the till.",
           "sentence": "statement",
           "replies": 2,
           "notes": [
-            "The line means: I don't need a bag.",
+            "The line means: I don't want a bag.",
             "Said to: Shop or rental staff. Address: Usually no word for \"you\". Older sibling when you need one.",
             "They may reply: Sure, okay.",
-            "They may reply: Would you like a receipt?"
+            "They may reply: Would you like a receipt?",
+            "From an earlier review: The owner asked for exactly this line: mâi ao tǔng, not want bag. Not mâi ráp tǔng. Keep both replies word for word. The tip, in exactly these words: Say it while your things are being scanned. Keep the polite word: mâi ao without it sounds blunt."
           ]
         },
         {
