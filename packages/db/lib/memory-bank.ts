@@ -1,13 +1,13 @@
 import { createCollection, type Collection } from "@tanstack/db";
 import { rxdbCollectionOptions } from "@tanstack/rxdb-db-collection";
 import { prepareQuery, type RxCollection, type RxDatabase, type RxJsonSchema } from "rxdb";
-import { z } from "zod";
+import * as z from "zod/mini";
 import { createQueue, DocumentWriteError } from "./documents.ts";
 
 /** Zod schema for one phrase in the Memory Bank. */
 export const savedPhraseSchema = z.object({
   /** The id of the Phrase Card when it was saved. That card may have been retired since. */
-  id: z.string().min(1),
+  id: z.string().check(z.minLength(1)),
   savedAt: z.iso.datetime(),
 });
 
