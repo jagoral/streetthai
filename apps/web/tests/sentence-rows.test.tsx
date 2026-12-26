@@ -1,15 +1,36 @@
 import { expect, test } from "vitest";
 import { page } from "vitest/browser";
-import { mountApp, useAppPage } from "./app-harness.tsx";
+import { mountApp, useAppPage, type AppSetup } from "./app-harness.tsx";
+import { daysAfter, learner } from "./billing-harness.ts";
 import { buildUpCatalog } from "./build-up-library.ts";
 import { note, notedCatalog } from "./good-to-know-library.ts";
 
 useAppPage("streetthai-sentence-rows-test", [360, 640]);
 
+const withPass: AppSetup = {
+  signedInAs: learner,
+  serve: (server) => server.passUntil(daysAfter(30)),
+};
+
 test("in an answer of two sentences the second one starts a row", async () => {
   await mountApp("/phrases/eaten-yet", { content: buildUpCatalog });
   await page.getByRole("button", { name: /Not yet\. Have you\?/ }).click();
   await expect.poll(rows).toEqual(["yang ləəi", "lɛ́ɛo pîi lâ kráp"]);
+});
+
+test("on a laptop a new sentence starts the second row too", async () => {
+  await page.viewport(1024, 768);
+  await mountApp("/phrases/said-that-right", { content: buildUpCatalog, ...withPass });
+  await page.getByRole("button", { name: /Almost\. Say it like this\./ }).click();
+  await expect
+    .poll(() =>
+      [...document.querySelectorAll('[data-slot="stage-row"]')].map((row) =>
+        [...row.querySelectorAll('[data-slot="tone-syllable-text"]')]
+          .map(({ textContent }) => textContent)
+          .join(" "),
+      ),
+    )
+    .toEqual(["gʉ̀ap lɛ́ɛo", "pûut bɛ̀ɛp níi ná kráp"]);
 });
 
 test("on a low phone the line about the Scene makes room while a reply is large", async () => {
