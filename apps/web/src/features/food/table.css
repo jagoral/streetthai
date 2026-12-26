@@ -23,7 +23,8 @@
 }
 
 .tablecloth,
-.dish-head {
+.dish-head,
+.menu-star > a {
   &[data-kind="rice"] {
     --cloth: #68a4d9;
   }
@@ -138,6 +139,54 @@
 .menu-star .menu-description {
   font-size: 1.0625rem;
   line-height: 1.5rem;
+}
+
+/* On a phone the first dish of a kind lies low, with its name on the cloth, so that the next two are in sight.
+   With very large text it stands over its name, as the others do. */
+@media (width < 1024px) {
+  @container (width >= 16rem) {
+    .menu-star:not(.menu-text) > a {
+      display: grid;
+      grid-template-columns: 45% minmax(0, 1fr);
+      align-items: center;
+      background-color: var(--cloth);
+      border-radius: 1.75rem;
+    }
+
+    .dark .menu-star:not(.menu-text) > a {
+      background-color: color-mix(in oklab, var(--cloth) 90%, black);
+    }
+
+    .menu-star:not(.menu-text) .menu-cloth {
+      grid-area: 1 / 1 / 2 / 3;
+      align-self: stretch;
+      justify-items: start;
+      padding: 0.625rem;
+      border-radius: 1.75rem;
+    }
+
+    .menu-star:not(.menu-text) .menu-plate {
+      width: 42%;
+    }
+
+    .menu-star:not(.menu-text) .menu-words {
+      z-index: 1;
+      grid-area: 1 / 2 / 2 / 3;
+      padding: 0.75rem 1rem 0.75rem 0.5rem;
+      color: #112d4e;
+    }
+
+    .menu-star:not(.menu-text) .menu-name {
+      font-size: 1.5rem;
+      line-height: 1.75rem;
+    }
+
+    .menu-star:not(.menu-text) .menu-description {
+      font-size: 1rem;
+      line-height: 1.375rem;
+      color: inherit;
+    }
+  }
 }
 
 @container (width < 16rem) {
