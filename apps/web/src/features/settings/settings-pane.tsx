@@ -19,6 +19,7 @@ import { cn } from "../../lib/utils.ts";
 import { ListPane, ListRow, listStageRowClassName, useRowSteps } from "../../stage/list-stage.tsx";
 import { keepFocus, useStageKeys } from "../../stage/stage-keys.ts";
 import type { StageMemory } from "../../stage/stage-memory.ts";
+import { signInRowDetail } from "../account/sign-in-copy.ts";
 import { useLearner } from "../learner/use-learner-voice.ts";
 import { ThemeChoice } from "./theme-choice.tsx";
 
@@ -58,7 +59,7 @@ export function SettingsPane({
       page: "account",
       link: { to: session === null ? "/settings" : "/settings/account" },
       title: session?.email ?? "Sign in",
-      detail: session === null ? "Your progress is only on this device" : "Signed in with email",
+      detail: session === null ? signInRowDetail : "Signed in with email",
     },
     { page: "pass", ...accessRow(access, clock.now()) },
     {
