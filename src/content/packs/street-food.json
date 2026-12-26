@@ -335,7 +335,7 @@
               "joinsNext": false
             }
           ],
-          "wordMeanings": ["may I have", "menu", "a little"],
+          "wordMeanings": ["may I have", "menu", "please"],
           "clip": {
             "url": "https://audio.streetthai.app/preview/street-food/menu-please-male-473d5943d72e.mp3",
             "source": "preview",
@@ -376,7 +376,7 @@
               "joinsNext": false
             }
           ],
-          "wordMeanings": ["may I have", "menu", "a little"],
+          "wordMeanings": ["may I have", "menu", "please"],
           "clip": {
             "url": "https://audio.streetthai.app/preview/street-food/menu-please-female-9b7e8ac5a34f.mp3",
             "source": "preview",
@@ -591,7 +591,7 @@
               "joinsNext": false
             }
           ],
-          "wordMeanings": ["order", "food", "a little"],
+          "wordMeanings": ["order", "food", "please"],
           "clip": {
             "url": "https://audio.streetthai.app/preview/street-food/can-i-order-male-4b5628da8aec.mp3",
             "source": "preview",
@@ -632,7 +632,7 @@
               "joinsNext": false
             }
           ],
-          "wordMeanings": ["order", "food", "a little"],
+          "wordMeanings": ["order", "food", "please"],
           "clip": {
             "url": "https://audio.streetthai.app/preview/street-food/can-i-order-female-113bf7cdcfce.mp3",
             "source": "preview",
@@ -1633,7 +1633,7 @@
       "id": "less-spicy",
       "status": "generated",
       "meaning": "A bit less spicy, please.",
-      "tip": "Nɔ̀i means a little, but here it only softens the request. For no chili at all, say mâi sài prík.",
+      "tip": "For no chili at all, say mâi sài prík.",
       "lines": {
         "male": {
           "thai": "เผ็ดน้อยหน่อยครับ",

@@ -102,6 +102,14 @@ _Avoid_: verb drill, exercise, pattern
 A small collection of single words of one kind, such as fruit or colours. It has a fixed place in one of the groups of the list, such as "Food and drink", and belongs to the **Topic** of the phrase that it ends on.
 _Avoid_: vocabulary list, word list
 
+**Dish Taste**:
+One to three words on what the usual plate of a dish is like, such as "very spicy, sour, light". It decides which dishes stand under "Not spicy", "Spicy" and "Not fried", and never says that an ingredient is missing.
+_Avoid_: trait, tag, dietary label
+
+**Order Change**:
+A short line that a **Learner** says right after the order to have a dish cooked in another way, such as "A bit less spicy, please."
+_Avoid_: customisation, modifier, option
+
 **Audio Clip**:
 A spoken clip (male or female voice, plus Chiang Mai `jâo` variants) of one Thai line, such as a **Phrase Card**, **Reply Variant**, **Build-up** step, price or dish order, either studio-recorded or **Preview Audio**.
 _Avoid_: recording, sound, TTS
