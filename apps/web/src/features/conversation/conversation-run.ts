@@ -116,8 +116,6 @@ export function conversationRun(run: ConversationRun, event: ConversationEvent):
     }
     case "back": {
       if (hasInnerPage(run)) return stayed({ ...run, isWriting: false, showsMoreCountries: false });
-      if (choices.occupation === "none" && run.place.part === "learn" && keyOf(run) === "nice")
-        return went(run, { part: "learn", key: "ask-work" }, "back");
       return went(run, placeBefore(run), "back");
     }
     case "returned":
@@ -237,13 +235,15 @@ export function keyOf({ place }: Pick<ConversationRun, "place">): StepKey | unde
   return "key" in place ? place.key : undefined;
 }
 
-/** The line that was said before this one, also the last one of the part before. */
+/** The line that was said before this one, also the last one of the part before. No question without an answer. */
 export function keyBefore({
   place,
   choices,
 }: Pick<ConversationRun, "place" | "choices">): StepKey | undefined {
   if (!("key" in place)) return undefined;
-  const keys = keysOf(place.part, choices);
+  const keys = keysOf(place.part, choices).filter(
+    (key) => key === place.key || key !== "ask-work" || choices.occupation !== "none",
+  );
   const before = keys[keys.indexOf(place.key) - 1];
   return before ?? (place.part === "learn" ? "own-hello" : undefined);
 }
@@ -305,8 +305,6 @@ function stayed(run: ConversationRun): ConversationRun {
 function chose(run: ConversationRun, key: StepKey, choices: Choices): ConversationRun {
   if (!isAsking(run) || keyOf(run) !== key) return run;
   const next = { ...run, choices };
-  if (choices.occupation === "none" && key === "ask-work")
-    return went(next, { part: "learn", key: "nice" }, "next");
   const answered = went(next, nextPlace(next), "next");
   return keepsGap(answered) ? { ...answered, isWriting: true } : answered;
 }
@@ -371,8 +369,6 @@ function went(run: ConversationRun, to: Place | undefined, way: "next" | "back")
 function arrived(run: ConversationRun): ConversationRun {
   const key = keyOf(run);
   if (key === undefined) return run;
-  if (isAsking(run) && key === "ask-work" && run.choices.occupation === "none")
-    return arrived({ ...run, choices: { ...run.choices, occupation: undefined } });
   const speaks = run.change.way === "next" && speakerOf(key) === "neighbour";
   const hasGap = gapAt(key, run.choices) !== undefined;
   return {

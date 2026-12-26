@@ -116,7 +116,25 @@ describe("line by line", () => {
     const none = conversationRun(asks, { type: "chose-occupation", occupation: "none" });
     expect([keyOf(none), keyBefore(none)]).toEqual(["nice", "own-country"]);
     const back = after(none, "back");
-    expect([keyOf(back), back.choices.occupation]).toEqual(["ask-work", undefined]);
+    expect([keyOf(back), back.choices.occupation]).toEqual(["ask-work", "none"]);
+  });
+
+  test("whoever chose “None of these” and starts the lines again is asked again", () => {
+    const none: Choices = { ...polish, occupation: "none" };
+    const country = at({ part: "learn", key: "own-country" }, none);
+    const asks = after(country, "next");
+    expect(keyOf(asks)).toBe("ask-work");
+    expect(asks.choices.occupation, "opening the question deletes nothing").toBe("none");
+    const online = conversationRun(asks, { type: "chose-occupation", occupation: "work-online" });
+    expect([keyOf(online), online.choices.occupation]).toEqual(["own-work", "work-online"]);
+  });
+
+  test("a kept answer stays while the lines start again, and can be changed", () => {
+    const country = at({ part: "learn", key: "own-country" }, polish);
+    const asks = after(country, "next");
+    expect([keyOf(asks), asks.choices]).toEqual(["ask-work", polish]);
+    const other = conversationRun(asks, { type: "chose-occupation", occupation: "retired" });
+    expect(other.choices.occupation).toBe("retired");
   });
 
   test("Back is silent and shows the line as heard", () => {
@@ -306,7 +324,7 @@ test("every place has its own address, also one that the choices leave out", () 
   const none: Choices = { ...polish, occupation: "none" };
   expect(keyOf(at({ part: "talk", key: "own-work" }, none))).toBe("nice");
   const asks = at({ part: "learn", key: "ask-work" }, none);
-  expect([keyOf(asks), asks.choices.occupation]).toEqual(["ask-work", undefined]);
+  expect([keyOf(asks), asks.choices.occupation]).toEqual(["ask-work", "none"]);
 });
 
 type Simple = Extract<ConversationEvent, { type: PlainType }>["type"];

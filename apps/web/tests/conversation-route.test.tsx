@@ -116,6 +116,23 @@ test("what the Learner says about themselves stays on the device and is there ne
   expect(local.get(conversationKey)).toContain("studying");
 });
 
+test("after “None of these” Bee asks again in the lines, and opening them deletes no answer", async () => {
+  const kept = JSON.stringify({
+    name: "Jo",
+    country: "from-uk",
+    ownCountry: "",
+    occupation: "none",
+  });
+  const local = new Map([[conversationKey, kept]]);
+  const app = await mountApp("/hello#6", { content, local });
+  await seen("I’m from the UK.");
+  await playerOpen();
+  await next.click();
+  await seen("What do you do?");
+  await expect.poll(app.address).toBe("/hello#7");
+  expect(local.get(conversationKey)).toBe(kept);
+});
+
 test("the lines of the last time open with the kept answers, also on a desktop, where Esc leads to Home", async () => {
   await page.viewport(1440, 900);
   const kept = JSON.stringify({ name: "Jo", country: "from-uk", occupation: "retired" });
