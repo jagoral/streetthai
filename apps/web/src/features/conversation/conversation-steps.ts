@@ -2,6 +2,7 @@ import type {
   ConversationCard,
   FirstConversation,
   StallLineId,
+  StallPrice,
   StallTalk,
   Syllable,
   Voice,
@@ -74,6 +75,8 @@ export interface ConversationStep {
   readonly card: ConversationCard;
   readonly line: WordLine;
   readonly words: readonly StepWord[];
+  /** The price that the seller names in this line. */
+  readonly baht?: number;
 }
 
 export const noChoices: Choices = { name: "", country: undefined, occupation: undefined };
@@ -104,10 +107,10 @@ export function gapAt(key: StepKey, { country }: Pick<Choices, "country">): numb
 export function stepOf(
   conversation: TalkLines,
   key: StepKey,
-  { voice, choices }: StepLook,
+  { voice, choices, round = 0 }: StepLook,
 ): ConversationStep {
   const speaker = speakerOf(key);
-  const card = cardOf(conversation, key, choices);
+  const card = cardOf(conversation, key, { choices, round });
   const line = card.lines[speaker === "you" ? voice : otherVoice(voice)];
   const gap = gapAt(key, choices);
   const words = meantWords(line).map(({ syllables, meaning }, index) => ({
@@ -115,13 +118,22 @@ export function stepOf(
     meaning,
     isGap: index === gap,
   }));
-  return { key, speaker, card, line, words };
+  const price =
+    key === "price" && "prices" in conversation ? priceOf(conversation, round) : undefined;
+  return { key, speaker, card, line, words, ...(price && { baht: price.baht }) };
 }
 
 export interface StepLook {
   /** The voice of the Learner's polite word. */
   readonly voice: Voice;
   readonly choices: Choices;
+  /** Counts the talks at the stall, where each one has the next price. */
+  readonly round?: number;
+}
+
+/** The price that the seller names in this round. */
+export function priceOf({ prices }: Pick<StallTalk, "prices">, round: number): StallPrice {
+  return prices[round % prices.length] ?? prices[0];
 }
 
 /** What was kept, without the countries and occupations that this conversation does not have. */
@@ -174,14 +186,13 @@ const stallLines = {
   "own-to-go": "toGo",
   wait: "wait",
   "own-ask-price": "askPrice",
-  price: "price",
   "own-ask-to-scan": "askToScan",
   "scan-here": "scanHere",
   "own-thanks": "thanks",
   "come-again": "comeAgain",
 } as const satisfies Record<string, StallLineId>;
 
-type StallKey = keyof typeof stallLines;
+type StallKey = keyof typeof stallLines | "price";
 
 const stallKeys = [
   "own-to-go",
@@ -216,20 +227,24 @@ class ForeignLineError extends Error {
 }
 
 function isStallKey(key: StepKey): key is StallKey {
-  return key in stallLines;
+  return key === "price" || key in stallLines;
 }
 
 function knows(cards: readonly ConversationCard[], id: string): boolean {
   return cards.some((card) => card.id === id);
 }
 
-function cardOf(talk: TalkLines, key: StepKey, choices: Choices): ConversationCard {
+function cardOf(
+  talk: TalkLines,
+  key: StepKey,
+  { choices, round }: Required<Pick<StepLook, "choices" | "round">>,
+): ConversationCard {
   if ("countries" in talk) {
     if (isStallKey(key)) throw new ForeignLineError(key);
     return beeCardOf(talk, key, choices);
   }
   if (!isStallKey(key)) throw new ForeignLineError(key);
-  return talk.lines[stallLines[key]];
+  return key === "price" ? priceOf(talk, round).card : talk.lines[stallLines[key]];
 }
 
 function beeCardOf(

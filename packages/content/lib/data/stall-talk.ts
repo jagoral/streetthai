@@ -11,11 +11,17 @@ export const stallPhrases = {
 
 /**
  * What the seller says back: a Reply Variant by its English, so that it stays the same line when the replies
- * change places. The price is a reply to another phrase, because fifty baht is a usual price for an iced tea.
+ * change places.
  */
 export const stallReplies = {
   wait: { to: "takeaway", meaning: "Wait a moment, please." },
-  price: { to: "one-mat", meaning: "Fifty baht." },
   scanHere: { to: "pay-by-scan", meaning: "You can scan right here." },
   comeAgain: { to: "thank-you", meaning: "Come again!" },
 } as const;
+
+/** What an iced tea can cost, in baht. The seller names one price in each talk, so the Learner has to listen. */
+export const stallPrices = [
+  { baht: 20, to: "how-much", meaning: "Twenty baht." },
+  { baht: 50, to: "one-mat", meaning: "Fifty baht." },
+  { baht: 100, to: "sorry-what", meaning: "It's one hundred baht." },
+] as const;

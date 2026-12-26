@@ -6,7 +6,7 @@ export const stallTitle = "Talk at the drinks stall";
 const ownLines = Object.values(stallPhrases);
 
 /** What the row says under the name. */
-export const stallDetail = `Your ${ownLines.length} lines. You can show the words`;
+export const stallDetail = `Say ${ownLines.length} phrases you know. No recording`;
 
 /**
  * Whether the Learner met every line that they say at the stall, in whatever Topic it stands. Before

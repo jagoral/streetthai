@@ -6,7 +6,7 @@ import { pack, phraseCard } from "./builders.ts";
 const passed = { passed: true, reviewer: "TFL reviewer", date: "2026-12-01" };
 
 describe("the talk at the drinks stall", () => {
-  test("has its eight lines in the library, each in both voices with every Word Meaning", async () => {
+  test("has its lines and three prices in the library, each in both voices with every Word Meaning", async () => {
     const talk = await createContentCatalog("user-testing", committedLibrary).getStallTalk();
     expect(Object.values(talk?.lines ?? {}).map(({ meaning }) => meaning)).toEqual([
       "I'll take it to go, please.",
@@ -14,11 +14,17 @@ describe("the talk at the drinks stall", () => {
       "Can I scan to pay?",
       "Thank you.",
       "Wait a moment, please.",
-      "Fifty baht.",
       "You can scan right here.",
       "Come again!",
     ]);
-    for (const { lines } of Object.values(talk?.lines ?? {})) {
+    const prices = talk?.prices ?? [];
+    expect(prices.map((price) => [price.baht, price.card.meaning])).toEqual([
+      [20, "Twenty baht."],
+      [50, "Fifty baht."],
+      [100, "It's one hundred baht."],
+    ]);
+    const cards = [...Object.values(talk?.lines ?? {}), ...prices.map((price) => price.card)];
+    for (const { lines } of cards) {
       expect([lines.male, lines.female].every(({ clip }) => clip !== undefined)).toBe(true);
       expect(lines.male.wordMeanings?.length).toBeGreaterThan(0);
     }
@@ -32,7 +38,7 @@ describe("the talk at the drinks stall", () => {
 
   test.each([
     ["a phrase of the Learner is missing", { without: "pay-by-scan" }],
-    ["the phrase with the price is missing", { without: "one-mat" }],
+    ["a phrase with a price is missing", { without: "one-mat" }],
     ["a phrase is a placeholder", { placeholder: "how-much" }],
     ["a line has a clip of one voice only", { silent: "thank-you" }],
   ])("is nowhere while %s", async (_reason, setup: Setup) => {
@@ -65,12 +71,13 @@ const replies = {
   "pay-by-scan": ["You can scan right here.", "I only take cash."],
   "how-much": ["Twenty baht.", "Which one?"],
   "thank-you": ["Come again!", "It's nothing."],
+  "sorry-what": ["It's one hundred baht.", "Where are you going?"],
   "one-mat": ["Fifty baht.", "Would you like an umbrella too?"],
 } as const;
 
 function catalogOf({ checked = [], mode = "user-testing", ...setup }: Setup = {}) {
   const packs = [
-    ["first-days", ["takeaway", "pay-by-scan"]],
+    ["first-days", ["takeaway", "pay-by-scan", "sorry-what"]],
     ["greetings", ["how-much", "thank-you"]],
     ["sea", ["one-mat"]],
   ] as const;

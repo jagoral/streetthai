@@ -1,8 +1,10 @@
 import { spokenTones } from "../../lib/spoken-tones.ts";
 import { conversationTopicTitle, politeWords, type Voice } from "@streetthai/content";
 import {
-  hidesWords,
+  asksOfBee,
+  hidesLetters,
   isAsking,
+  isAskingPrice,
   isFromMemory,
   isListening,
   keyOf,
@@ -19,7 +21,7 @@ import {
   type Speaker,
   type StepKey,
 } from "./conversation-steps.ts";
-import { whyHighPoliteWord } from "../../lib/high-polite-word.ts";
+import { highPoliteReason, whyHighPoliteWord } from "../../lib/high-polite-word.ts";
 
 /** A note under the line. The part in `now` is what the Learner does now, and stands out. */
 export interface Note {
@@ -76,8 +78,8 @@ export const endPageCopy: Readonly<Record<EndPage, EndPageCopy>> = {
     ],
   },
   paid: {
-    title: "You can ask the price and pay in Thai.",
-    text: "Try it at a stall today. These are your lines:",
+    title: "Your tea is paid for.",
+    text: "Say the same lines at a stall today:",
     showsPlay: true,
     buttons: [
       { leads: "away", label: "Done" },
@@ -96,11 +98,6 @@ export function sceneOf(place: Place): Scene | undefined {
 export interface Scene {
   readonly place: string;
   readonly text: string;
-}
-
-/** What happened since the line before, over the turn of the Learner. */
-export function newsOf(place: Place): string | undefined {
-  return "key" in place && place.key === "own-ask-price" ? "Your tea is ready." : undefined;
 }
 
 /** English as the screens write it, with a curly apostrophe. */
@@ -154,6 +151,7 @@ export function meaningOfStep({ key, card }: ConversationStep, choices: Choices)
 export function titleOfStep(run: ConversationRun, step: ConversationStep): string {
   if (isListening(run))
     return `Listen to ${run.place.part === "stall" ? `the ${seller}` : other.name}.`;
+  if (isAskingPrice(run)) return "How much is it?";
   return run.isOpen ? meaningOfStep(step, run.choices) : asCopy(step.card.meaning);
 }
 
@@ -189,15 +187,23 @@ export function spokenLineTones({ isOpen, choices }: SpokenLook, { key, words }:
 
 export type SpokenLook = Pick<ConversationRun, "isOpen" | "choices">;
 
+/** How many words of a hidden line stand there. */
+export function hintsOf(key: StepKey, { showsFirstWord }: Pick<ConversationRun, "showsFirstWord">) {
+  return showsFirstWord ? 1 : usualHints(key);
+}
+
 /** How many words of a long line stay while the Learner remembers the rest. */
-export function hintsOf(key: StepKey): number {
+function usualHints(key: StepKey): number {
   if (key === "own-country") return 2;
   return key === "own-work" || key === "nice" ? 1 : 0;
 }
 
 /** What stands for the hidden words for a screen reader. */
-export function hiddenLine({ key, words }: ConversationStep): string {
-  const start = words.slice(0, hintsOf(key)).map(({ syllables }) => spelled(syllables));
+export function hiddenLine(
+  run: Pick<ConversationRun, "showsFirstWord">,
+  { key, words }: ConversationStep,
+): string {
+  const start = words.slice(0, hintsOf(key, run)).map(({ syllables }) => spelled(syllables));
   return [
     "The words are hidden.",
     ...(start.length > 0 ? [`It starts with ${start.join(" ")}.`] : []),
@@ -306,18 +312,17 @@ export function statusOf(run: ConversationRun, step: ConversationStep, voice: Vo
   if (run.isWriting) return "";
   const note = noteOf(run, step, voice);
   const label = turnLabel(run.place, step.speaker);
-  const news = newsOf(run.place);
   return [
-    ...(news === undefined ? [] : [news]),
     `${label}: ${titleOfStep(run, step)}`,
-    ...(hidesWords(run) ? [] : [`${spokenLine(run, step)}.`]),
+    ...(hidesLetters(run) ? [] : [`${spokenLine(run, step)}.`]),
     ...(note === undefined ? [] : [plainNote(note)]),
     ...(isAsking(run) ? [questionOf(run)] : []),
   ].join(" ");
 }
 
-/** What the Learner chooses under a question of Bee. */
+/** What the Learner chooses under a question of Bee, or once the seller named the price. */
 export function questionOf(run: Pick<ConversationRun, "place">): string {
+  if (!asksOfBee(run)) return `${choosePrice}.`;
   return keyOf(run) === "ask-country" ? "Choose your country." : "Choose your answer.";
 }
 
@@ -342,12 +347,13 @@ interface TalkNoteOptions {
 }
 
 function talkNote(
-  { isHeard, choices, place }: ConversationRun,
+  run: ConversationRun,
   step: ConversationStep,
   { isPlaying, voice }: TalkNoteOptions,
 ): Note | undefined {
+  const { isHeard, choices, place } = run;
   const { key, speaker, card } = step;
-  if (speaker === "neighbour") return undefined;
+  if (speaker === "neighbour") return sellerNote(run, step, voice);
   if (isPlaying && key === "own-name") return { text: "Sam is an example." };
   if (isPlaying && gapAt(key, choices) !== undefined)
     return { text: `${countryName(card.meaning)} is an example.` };
@@ -366,11 +372,29 @@ function talkNote(
   return { text: tasks[key] ?? "Say it aloud, then press Play." };
 }
 
+/** Whether the Learner heard the right price, and why the first line of a woman ends in another polite word. */
+function sellerNote(
+  { pickedPrice, isHeard }: ConversationRun,
+  { key, line, baht }: ConversationStep,
+  voice: Voice,
+): Note | undefined {
+  if (key === "price" && pickedPrice !== undefined)
+    return pickedPrice === baht
+      ? { now: "Right.", text: "" }
+      : { now: "Not quite.", text: "Play it once more, or go on." };
+  const reason = highPoliteReason(line);
+  if (key !== "wait" || !isHeard || reason === undefined) return undefined;
+  return { text: whyHighPoliteWord(voice, reason) };
+}
+
 /** Its bar looks like deleted text inside a word, so it stands alone too. The sound intro teaches it again. */
 const newVowel: LetterHelp = {
   letter: "ʉ",
   text: "This letter is a vowel. Say “oo” as in “food”, with your lips spread, not round.",
 };
+/** What stands over the prices. */
+export const choosePrice = "Choose the price you hear";
+
 /** The one who talks with the Learner, before and after they said their name. */
 const other = { stranger: "Your neighbour", name: "Bee" } as const;
 
@@ -381,6 +405,7 @@ const female = politeWords.female.syllable.soundSpelling;
 const politeHelp = `Women usually say ${female}, and men say ${male}.`;
 
 const tasks: Partial<Record<StepKey, string>> = {
+  "own-ask-price": "Your tea is ready. Ask the price aloud.",
   "own-hello": "Say hello. Then press Play to check yourself.",
   "ask-name": "Ask for Bee’s name.",
   "own-country": "Say where you are from.",

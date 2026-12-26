@@ -20,7 +20,7 @@ export {
   type FirstConversation,
 } from "./lib/first-conversation.ts";
 export { stallPhrases, stallTopic } from "./lib/data/stall-talk.ts";
-export type { StallLineId, StallTalk } from "./lib/stall-talk.ts";
+export type { StallLineId, StallPrice, StallTalk } from "./lib/stall-talk.ts";
 export { freeTopics } from "./lib/data/free-topics.ts";
 export { wordGroups, type WordGroup } from "./lib/data/word-groups.ts";
 export {

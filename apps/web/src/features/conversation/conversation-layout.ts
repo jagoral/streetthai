@@ -1,5 +1,5 @@
 import type { TrailSize } from "../steps/trail.ts";
-import { isAsking, isFromMemory, type ConversationRun } from "./conversation-run.ts";
+import { asksOfBee, isFromMemory, type ConversationRun } from "./conversation-run.ts";
 import type { ConversationStep } from "./conversation-steps.ts";
 import type { FittedConversationLine, LineRoom } from "./line-fit.ts";
 import type { PageRoom } from "./use-page-room.ts";
@@ -41,7 +41,7 @@ export function conversationLayout(
   { width, height }: PageRoom,
   { isWide, scale, run, step }: LayoutOptions,
 ): ConversationLayout {
-  const asks = isAsking(run);
+  const asks = asksOfBee(run);
   if (isWide) return wideLayout({ width, height, scale, asks, run, step });
   const pad = width < 360 ? 20 : 24;
   const column = width - 2 * pad;
@@ -49,11 +49,12 @@ export function conversationLayout(
   const lineRoom =
     height -
     (isLow ? besidesLine - 34 : besidesLine) -
-    noteHeight(step) -
+    noteHeight(step, isLow) -
     (hasTextButton(run, step) ? 44 : 0);
+  const leastLarge = run.place.part === "stall" ? 19 : 34;
   const inRows = (rows: number) =>
     (lineRoom - rows * meaningRow - (rows - 1) * 14) / (rows * rowShare);
-  const largest = Math.min(height < 700 ? 44 : 60, Math.max(34, Math.floor(inRows(1))));
+  const largest = Math.min(height < 700 ? 44 : 60, Math.max(leastLarge, Math.floor(inRows(1))));
   return {
     pad,
     spaceAround(line) {
@@ -69,7 +70,7 @@ export function conversationLayout(
       width: column,
       largest: asks ? (height < 700 ? 44 : 60) : largest,
       largestInTwoRows: Math.min(46, Math.max(22, Math.floor(inRows(2)))),
-      smallest: step?.key === "ask-country" || step?.key === "ask-work" ? 20 : 34,
+      smallest: asks ? 20 : leastLarge,
       least: 19,
       meaningHeight: meaningRow,
     },
@@ -88,9 +89,9 @@ const meaningRow = 26;
 const besidesLine = 382;
 
 /** The room for the note under a line on a phone. */
-function noteHeight(step: ConversationStep | undefined): number {
+function noteHeight(step: ConversationStep | undefined, isLow: boolean): number {
   if (step?.key === "hello") return 84;
-  if (step?.key === "own-ask-price") return 78;
+  if (step?.key === "own-ask-price" && !isLow) return 78;
   return step?.key === "nice" ? 62 : 40;
 }
 
@@ -169,12 +170,8 @@ interface LowLineOptions extends Pick<LayoutOptions, "step"> {
 function besidesLowLine({ step, hasTwoRows }: LowLineOptions): number {
   if (step?.key === "ask-work" && hasTwoRows) return 526;
   if (step?.key === "own-hello") return 486;
-  if (step?.key === "own-ask-price") return 468 + newsHeight;
   return step?.key === "hello" ? 476 : 468;
 }
-
-/** What happened since the line before stands over the turn, in frame px. */
-const newsHeight = 44;
 
 function besidesHighLine(run: ConversationRun, step: ConversationStep | undefined): number {
   return (
@@ -183,7 +180,6 @@ function besidesHighLine(run: ConversationRun, step: ConversationStep | undefine
     120 +
     268 +
     (step?.key === "hello" ? 30 : 0) +
-    (step?.key === "own-ask-price" ? newsHeight : 0) +
     (step?.key === "own-name" || isFromMemory(run) ? 46 : 0)
   );
 }

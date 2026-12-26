@@ -1,17 +1,28 @@
-import { stallPhrases, stallReplies } from "./data/stall-talk.ts";
+import { stallPhrases, stallPrices, stallReplies } from "./data/stall-talk.ts";
 import { isReal, voiced, type ConversationCard } from "./first-conversation.ts";
 import type { PhraseCard } from "./schema.ts";
 
 /** What the Learner and the seller say to each other at the drinks stall. */
 export interface StallTalk {
   readonly lines: Readonly<Record<StallLineId, ConversationCard>>;
+  /** What the tea can cost, from low to high. There is at least one. */
+  readonly prices: readonly [StallPrice, ...StallPrice[]];
+}
+
+export interface StallPrice {
+  readonly baht: number;
+  /** How the seller says it. */
+  readonly card: ConversationCard;
 }
 
 export type StallLineId = keyof typeof stallPhrases | keyof typeof stallReplies;
 
 /** The phrases that hold a line of the talk. */
 export const stallPhraseIds: readonly string[] = [
-  ...new Set([...Object.values(stallPhrases), ...Object.values(stallReplies).map(({ to }) => to)]),
+  ...new Set([
+    ...Object.values(stallPhrases),
+    ...[...Object.values(stallReplies), ...stallPrices].map(({ to }) => to),
+  ]),
 ];
 
 /**
@@ -32,7 +43,10 @@ export function stallTalkFrom(source: readonly PhraseCard[]): StallTalk | undefi
   const askToScan = phrase(stallPhrases.askToScan);
   const thanks = phrase(stallPhrases.thanks);
   const wait = reply(stallReplies.wait);
-  const price = reply(stallReplies.price);
+  const [price, ...otherPrices] = stallPrices.flatMap(({ baht, ...line }) => {
+    const card = reply(line);
+    return card === undefined ? [] : [{ baht, card }];
+  });
   const scanHere = reply(stallReplies.scanHere);
   const comeAgain = reply(stallReplies.comeAgain);
   if (
@@ -42,11 +56,15 @@ export function stallTalkFrom(source: readonly PhraseCard[]): StallTalk | undefi
     thanks === undefined ||
     wait === undefined ||
     price === undefined ||
+    otherPrices.length < stallPrices.length - 1 ||
     scanHere === undefined ||
     comeAgain === undefined
   )
     return undefined;
-  return { lines: { toGo, askPrice, askToScan, thanks, wait, price, scanHere, comeAgain } };
+  return {
+    lines: { toGo, askPrice, askToScan, thanks, wait, scanHere, comeAgain },
+    prices: [price, ...otherPrices],
+  };
 }
 
 interface SellerLine {

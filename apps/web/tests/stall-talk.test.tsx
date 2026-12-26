@@ -1,7 +1,7 @@
 import { createContentCatalog } from "@streetthai/content";
 import { committedLibrary } from "@streetthai/content/committed";
 import { expect, test } from "vitest";
-import { page } from "vitest/browser";
+import { page, userEvent } from "vitest/browser";
 import { ball, largeWords, openTalk, title, voice, type Opened } from "./conversation-harness.tsx";
 import { useRidePage } from "./ball-ride-harness.tsx";
 import { act, glide } from "./build-up-harness.tsx";
@@ -28,11 +28,14 @@ test("the first line says where the Learner is, and hides its words until they a
   expect(largeWords()).toEqual([]);
   expect(voice()).toContain("Say it aloud, then press Play.");
   expect(voice()).not.toContain("glàp");
-  await page.getByRole("button", { name: "Show the words" }).click();
-  await expect.poll(largeWords).toContain("ao");
+  await page.getByRole("button", { name: "Show the first word" }).click();
+  await expect.poll(largeWords).toEqual(["ao"]);
+  expect(voice()).not.toContain("glàp");
+  await page.getByRole("button", { name: "Show all the words" }).click();
+  await expect.poll(largeWords).toContain("bâan");
   await page.getByRole("button", { name: "Hide the words" }).click();
   await expect.poll(largeWords).toEqual([]);
-  await expect.element(page.getByRole("button", { name: "Show the words" })).toBeVisible();
+  await expect.element(page.getByRole("button", { name: "Show the first word" })).toBeVisible();
 });
 
 test("the note goes along with the sound, and the first line explains the polite word", async () => {
@@ -82,7 +85,9 @@ test("the seller is heard before the English shows, and then stands small over t
   await glide(motion, 1500);
   await expect.element(page.getByRole("button", { name: /Seller: Wait a moment/ })).toBeVisible();
   expect(title()).toBe("How much is this?");
-  await expect.element(page.getByText("Your tea is ready.", { exact: true }).first()).toBeVisible();
+  await expect
+    .element(page.getByText("Your tea is ready. Ask the price aloud.").first())
+    .toBeVisible();
   expect(ball().isSeen).toBe(true);
 });
 
@@ -98,7 +103,7 @@ test.each([
   for (let line = 0; line < 4; line += 1) {
     expect(document.documentElement.scrollHeight).toBeLessThanOrEqual(height);
     const player = document.querySelector('[data-slot="conversation-player"]');
-    const words = page.getByRole("button", { name: "Show the words" }).element();
+    const words = page.getByRole("button", { name: /^Show the/ }).element();
     expect(boxOf(words).bottom).toBeLessThanOrEqual(player?.getBoundingClientRect().top ?? 0);
     if (line === 3) break;
     await goOn(opened);
@@ -119,7 +124,7 @@ test("the talk has eight lines and ends on the four of the Learner, which play",
     "Thank you.",
     "Listen to the seller.",
   ]);
-  expect(title()).toBe("You can ask the price and pay in Thai.");
+  expect(title()).toBe("Your tea is paid for.");
   await expect.element(page.getByText("Preview Audio")).toBeVisible();
   const rows = page.getByRole("button", { name: /^Play\. / });
   expect(rows.all()).toHaveLength(4);
@@ -133,6 +138,88 @@ test("the talk has eight lines and ends on the four of the Learner, which play",
   await page.getByRole("button", { name: "Done" }).click();
   expect(opened.log).toEqual(["home"]);
 });
+
+test("the Learner picks the price by ear, and only then reads it", async () => {
+  const { audio, motion } = await openPrice();
+  await page.getByRole("button", { name: "Play", exact: true }).click();
+  await glide(motion, 400);
+  expect(audio.started).toEqual([stall?.prices[0].card.lines.female.clip?.url]);
+  const twenty = page.getByRole("button", { name: "20 baht" });
+  await twenty.click({ force: true });
+  expect(title()).toBe("Listen to the seller.");
+  await hearAll({ audio, motion });
+  expect(title()).toBe("How much is it?");
+  expect(largeWords()).toEqual([]);
+  expect(voice()).toContain("Choose the price you hear.");
+  expect(voice()).not.toMatch(/baht|yîi/);
+  await expect.element(page.getByRole("button", { name: /^Next/ })).not.toBeInTheDocument();
+  await twenty.click();
+  await expect.poll(title).toBe("Twenty baht.");
+  await expect.element(page.getByText("Right.").first()).toBeVisible();
+  await expect.element(page.getByRole("button", { name: /^Next/ })).toHaveFocus();
+});
+
+test("a wrong price is corrected, and the talk goes on", async () => {
+  const { audio, motion } = await openPrice();
+  await page.getByRole("button", { name: "Play", exact: true }).click();
+  await glide(motion, 400);
+  await hearAll({ audio, motion });
+  await page.getByRole("button", { name: "50 baht" }).click();
+  await expect.poll(title).toBe("Twenty baht.");
+  await expect.element(page.getByText("Not quite.").first()).toBeVisible();
+  await next();
+  await expect.poll(title).toBe("Can I scan to pay?");
+});
+
+test("on a desktop the numbers pick a price", async () => {
+  await page.viewport(1280, 720);
+  const { audio, motion } = await openPrice(true);
+  await page.getByRole("button", { name: "Play", exact: true }).click();
+  await glide(motion, 400);
+  await hearAll({ audio, motion });
+  await userEvent.keyboard("1");
+  await expect.poll(title).toBe("Twenty baht.");
+});
+
+test("the next talk has another price", async () => {
+  const opened = await open();
+  await playAll(opened);
+  await page.getByRole("button", { name: "Say it all again" }).click();
+  await glide(opened.motion, 1500);
+  for (let line = 0; line < 3; line += 1) await goOn(opened);
+  expect(opened.audio.started.at(-1)).toBe(stall?.prices[1]?.card.lines.female.clip?.url);
+});
+
+test.each([
+  [320, 568, false, 8],
+  [390, 664, false, 1],
+  [390, 844, false, 1],
+  [1024, 768, true, 1],
+  [1440, 900, true, 1],
+])(
+  "at %i x %i each own line is whole and over the player, and its title does not jump",
+  async (width, height, isWide, mostJump) => {
+    await page.viewport(width, height);
+    const opened = await open(isWide);
+    const tops: number[] = [];
+    const lefts: number[] = [];
+    for (let line = 0; line < 4; line += 1) {
+      const { top, left } = boxOf(page.getByRole("heading", { level: 1 }).element());
+      tops.push(top);
+      lefts.push(left);
+      const strokes = [...document.querySelectorAll('main section [data-slot="tone-stroke"]')];
+      const player = document.querySelector('[data-slot="conversation-player"]');
+      const lowest = Math.max(...strokes.map((stroke) => boxOf(stroke).bottom));
+      expect(lowest).toBeLessThanOrEqual(player?.getBoundingClientRect().top ?? 0);
+      expect(new Set(strokes.map((stroke) => boxOf(stroke).top)).size).toBe(1);
+      if (line === 3) break;
+      await goOn(opened);
+      await goOn(opened);
+    }
+    expect(Math.max(...tops) - Math.min(...tops)).toBeLessThanOrEqual(mostJump);
+    expect(isWide ? Math.max(...lefts) - Math.min(...lefts) : 0).toBeLessThanOrEqual(1);
+  },
+);
 
 test("Back on the first line and Skip leave the talk", async () => {
   const { log } = await open();
@@ -158,11 +245,21 @@ test.each([
     expectTargets(main);
     if (line === 8) break;
     await hearAll(opened);
+    if (line === 3) {
+      expectNoOverlap([...main.querySelectorAll(apart)]);
+      expectReadable(main, "h1, [data-glide$='-letters'], [data-glide$='-letters'] *");
+      expectTargets(main);
+      await pick(20);
+    }
     await next();
     await glide(opened.motion, 1500);
   }
-  expect(title()).toBe("You can ask the price and pay in Thai.");
+  expect(title()).toBe("Your tea is paid for.");
 });
+
+function openPrice(isWide = false): Promise<Opened> {
+  return openTalk({ part: "stall", key: "price" }, stall, { isWide });
+}
 
 function open(isWide = false): Promise<Opened> {
   return openTalk(start, stall, { isWide });
@@ -173,6 +270,7 @@ async function playAll({ audio, motion }: Opened): Promise<readonly string[]> {
   for (let line = 0; line < 8; line += 1) {
     titles.push(title() ?? "");
     await hearAll({ audio, motion });
+    if (line === 3) await pick(20);
     await next();
     await glide(motion, 1500);
   }
@@ -181,6 +279,7 @@ async function playAll({ audio, motion }: Opened): Promise<readonly string[]> {
 
 async function goOn(opened: Opened): Promise<void> {
   await hearAll(opened);
+  if (document.querySelector('[data-glide="answers-price"]') !== null) await pick(20);
   await next();
   await glide(opened.motion, 1500);
 }
@@ -189,6 +288,11 @@ async function goOn(opened: Opened): Promise<void> {
 async function hearAll({ audio, motion }: Pick<Opened, "audio" | "motion">): Promise<void> {
   await act(() => audio.finish());
   await glide(motion, 400);
+}
+
+async function pick(baht: number): Promise<void> {
+  await page.getByRole("button", { name: new RegExp(`^${baht} baht`) }).click();
+  await expect.element(page.getByRole("button", { name: /^Next/ })).toBeVisible();
 }
 
 async function next(): Promise<void> {

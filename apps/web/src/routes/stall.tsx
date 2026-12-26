@@ -1,5 +1,6 @@
 import { stallTopic } from "@streetthai/content";
 import { createFileRoute, redirect, useHydrated } from "@tanstack/react-router";
+import { useState } from "react";
 import type { Place } from "../features/conversation/conversation-run.ts";
 import { ConversationScreen } from "../features/conversation/conversation-screen.tsx";
 import { useLearnerVoice } from "../features/learner/use-learner-voice.ts";
@@ -32,14 +33,19 @@ function Stall({ isWide }: StallProps) {
   const { talk } = Route.useLoaderData();
   const { audio, db } = Route.useRouteContext();
   const leave = useStallPage();
+  const isHydrated = useHydrated();
+  const [firstRound] = useState(() =>
+    isHydrated ? Math.floor(Math.random() * talk.prices.length) : 0,
+  );
   return (
     <ConversationScreen
       conversation={talk}
       voice={useLearnerVoice(db)}
       audio={audio}
       isWide={isWide}
-      isSettled={useHydrated()}
+      isSettled={isHydrated}
       firstPlace={firstLine}
+      firstRound={firstRound}
       onLeave={leave}
       onSkip={leave}
       onDone={leave}

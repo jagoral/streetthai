@@ -24,6 +24,12 @@ export interface ConversationRun {
   readonly isOpen: boolean;
   /** Whether the hidden words of a line in Talk with Bee were asked for. */
   readonly showsWords: boolean;
+  /** Whether the first of the hidden words was asked for, as at the stall. */
+  readonly showsFirstWord: boolean;
+  /** The price in baht that the Learner picked for what the seller said. */
+  readonly pickedPrice: number | undefined;
+  /** Counts the talks at the stall, where each one has the next price. */
+  readonly round: number;
   readonly isWriting: boolean;
   readonly saying: Saying | undefined;
   /** Counts the times that something was asked for, so that a line can be said again while it sounds. */
@@ -67,6 +73,8 @@ export type ConversationEvent =
   | { readonly type: "chose-occupation"; readonly occupation: string }
   /** The clip has waited after the first word of the longest line. */
   | { readonly type: "paused" }
+  | { readonly type: "picked-price"; readonly baht: number }
+  | { readonly type: "showed-first-word" }
   | { readonly type: "showed-words" }
   | { readonly type: "hid-words" }
   | { readonly type: "writes" | "cancelled" }
@@ -80,6 +88,7 @@ export function openConversation(
   place: Place,
   choices: Choices,
   isGreeted = false,
+  round = 0,
 ): ConversationRun {
   const isTakenBack = "key" in place && !keysOf(place.part, choices).includes(place.key);
   const run = arrived({
@@ -88,7 +97,10 @@ export function openConversation(
     isHeard: false,
     isOpen: false,
     showsWords: false,
+    showsFirstWord: false,
+    pickedPrice: undefined,
     isWriting: false,
+    round,
     saying: undefined,
     turn: 0,
     hasFailed: false,
@@ -149,10 +161,16 @@ export function conversationRun(run: ConversationRun, event: ConversationEvent):
       return chose(run, "ask-country", { ...choices, country: event.country });
     case "chose-occupation":
       return chose(run, "ask-work", { ...choices, occupation: event.occupation });
+    case "picked-price":
+      return isAskingPrice(run) && hasHeardPrice(run)
+        ? stayed({ ...run, saying: undefined, isHeard: true, pickedPrice: event.baht })
+        : run;
+    case "showed-first-word":
+      return stayed({ ...run, showsFirstWord: true });
     case "showed-words":
       return stayed({ ...run, showsWords: true });
     case "hid-words":
-      return stayed({ ...run, showsWords: false, isHeard: false });
+      return stayed({ ...run, showsWords: false, showsFirstWord: false, isHeard: false });
     case "writes":
       return stayed({ ...run, saying: undefined, isWriting: true });
     case "cancelled":
@@ -160,7 +178,9 @@ export function conversationRun(run: ConversationRun, event: ConversationEvent):
     case "wrote":
       return stayed({ ...run, isWriting: false, choices: { ...choices, name: event.name.trim() } });
     case "talks":
-      return "key" in run.place ? run : went(run, startOf(endPages[run.place.part].next), "next");
+      return "key" in run.place
+        ? run
+        : went({ ...run, round: run.round + 1 }, startOf(endPages[run.place.part].next), "next");
   }
 }
 
@@ -178,9 +198,27 @@ export function conversationButtons(run: ConversationRun): StepButtons {
   };
 }
 
-/** Whether the neighbour waits for the Learner to choose an answer. */
-export function isAsking({ place }: Pick<ConversationRun, "place">): boolean {
+/** Whether the Learner has to choose before they can go on. */
+export function isAsking(run: Pick<ConversationRun, "place" | "pickedPrice">): boolean {
+  return asksOfBee(run) || isAskingPrice(run);
+}
+
+/** Whether Bee waits for the Learner to choose an answer. */
+export function asksOfBee({ place }: Pick<ConversationRun, "place">): boolean {
   return place.part === "learn" && (place.key === "ask-country" || place.key === "ask-work");
+}
+
+/** Whether the Learner still has to pick the price that the seller says. */
+export function isAskingPrice({
+  place,
+  pickedPrice,
+}: Pick<ConversationRun, "place" | "pickedPrice">): boolean {
+  return place.part === "stall" && place.key === "price" && pickedPrice === undefined;
+}
+
+/** Whether the price may be picked: it was heard once, or its recording did not load. */
+export function hasHeardPrice({ isHeard, hasFailed }: ConversationRun): boolean {
+  return isHeard || hasFailed;
 }
 
 /** Whether the Learner says their lines from memory. */
@@ -206,6 +244,11 @@ export function hidesWords(run: ConversationRun): boolean {
     !run.isHeard &&
     run.saying?.what !== "line"
   );
+}
+
+/** Whether the words of the line are not on the page, because the Learner remembers them or listens for the price. */
+export function hidesLetters(run: ConversationRun): boolean {
+  return hidesWords(run) || isAskingPrice(run);
 }
 
 /** Whether the words of the Learner's line stand there and can be hidden again. */
@@ -271,7 +314,7 @@ function opened(run: ConversationRun): ConversationRun {
 function started(run: ConversationRun, isSlow: boolean): ConversationRun {
   return stayed({
     ...run,
-    isHeard: false,
+    isHeard: isAskingPrice(run) && hasHeardPrice(run),
     isOpen: false,
     hasFailed: false,
     turn: run.turn + 1,
@@ -333,6 +376,8 @@ function went(run: ConversationRun, to: Place | undefined, way: "next" | "back")
     isHeard: way === "back",
     isOpen: false,
     showsWords: false,
+    showsFirstWord: false,
+    pickedPrice: undefined,
     isWriting: false,
     hasFailed: false,
     turn: run.turn + 1,
