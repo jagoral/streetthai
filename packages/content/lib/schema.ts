@@ -1,5 +1,5 @@
 import { tones } from "@streetthai/ui";
-import { z } from "zod";
+import * as z from "zod/mini";
 import { particleScript } from "./data/particles.ts";
 
 export const voices = ["male", "female"] as const;
@@ -38,13 +38,16 @@ export type PhraseAccess = (typeof phraseAccesses)[number];
 
 export type ClipSource = (typeof clipSources)[number];
 
+/** A text that is not empty, without the spaces around it. */
+const filled = z.string().check(z.trim(), z.minLength(1));
+
 export const syllableSchema = z.strictObject({
-  soundSpelling: z.string().trim().min(1),
+  soundSpelling: filled,
   tone: z.enum(tones),
-  joinsNext: z.boolean().default(false),
+  joinsNext: z.prefault(z.boolean(), false),
 });
 
-const seconds = z.number().nonnegative();
+const seconds = z.number().check(z.nonnegative());
 
 /**
  * When a clip says each syllable of its line, in seconds from its start, measured from the audio.
@@ -52,34 +55,36 @@ const seconds = z.number().nonnegative();
  */
 export const clipTimingSchema = z
   .strictObject({
-    starts: z.array(seconds).readonly(),
-    ends: z.array(seconds).readonly(),
+    starts: z.readonly(z.array(seconds)),
+    ends: z.readonly(z.array(seconds)),
     length: seconds,
   })
-  .refine(runsForward, "Syllables must follow one another inside the clip.");
+  .check(z.refine(runsForward, "Syllables must follow one another inside the clip."));
 
 export const clipSchema = z.strictObject({
-  url: z.string().trim().min(1),
+  url: filled,
   source: z.enum(clipSources),
-  timing: clipTimingSchema.optional(),
+  timing: z.optional(clipTimingSchema),
 });
 
-const english = z
-  .string()
-  .trim()
-  .min(1)
-  .refine((text) => !/\p{Script=Thai}/u.test(text), "Thai script is not allowed here.");
+const english = z.string().check(
+  z.trim(),
+  z.minLength(1),
+  z.refine((text) => !/\p{Script=Thai}/u.test(text), "Thai script is not allowed here."),
+);
 
 const learnerLineSchema = z
   .strictObject({
-    thai: z.string().trim().min(1),
+    thai: filled,
     particle: z.enum(particles),
-    syllables: z.array(syllableSchema).min(1),
-    wordMeanings: z.array(english).optional(),
-    clip: clipSchema.optional(),
+    syllables: z.array(syllableSchema).check(z.minLength(1)),
+    wordMeanings: z.optional(z.array(english)),
+    clip: z.optional(clipSchema),
   })
-  .refine(timesEverySyllable, timesEverySyllableRule)
-  .refine(meansEveryWord, meansEveryWordRule);
+  .check(
+    z.refine(timesEverySyllable, timesEverySyllableRule),
+    z.refine(meansEveryWord, meansEveryWordRule),
+  );
 
 export const phraseLineSchema = learnerLineSchema;
 
@@ -88,21 +93,23 @@ export const dishSentenceSchema = learnerLineSchema;
 /** A line of a single word or a Build-up step, which may stand without a polite particle. */
 export const wordLineSchema = z
   .strictObject({
-    thai: z.string().trim().min(1),
-    particle: z.enum(particles).optional(),
-    syllables: z.array(syllableSchema).min(1),
-    wordMeanings: z.array(english).optional(),
-    clip: clipSchema.optional(),
+    thai: filled,
+    particle: z.optional(z.enum(particles)),
+    syllables: z.array(syllableSchema).check(z.minLength(1)),
+    wordMeanings: z.optional(z.array(english)),
+    clip: z.optional(clipSchema),
   })
-  .refine(timesEverySyllable, timesEverySyllableRule)
-  .refine(meansEveryWord, meansEveryWordRule);
+  .check(
+    z.refine(timesEverySyllable, timesEverySyllableRule),
+    z.refine(meansEveryWord, meansEveryWordRule),
+  );
 
 /** A line of the other person. Not every reply has its Word Meanings yet. */
 export const vendorLineSchema = wordLineSchema;
 
 export const replyVariantSchema = z.strictObject({
-  meaning: z.string().trim().min(1),
-  lines: z.record(z.enum(voices), vendorLineSchema).superRefine(eachMatchesItsVoice),
+  meaning: filled,
+  lines: z.record(z.enum(voices), vendorLineSchema).check(z.superRefine(eachMatchesItsVoice)),
 });
 
 /** The most Reply Variants a Phrase Card has. */
@@ -110,68 +117,75 @@ export const mostReplies = 2;
 
 export const phraseCardSchema = z
   .strictObject({
-    id: z.string().trim().min(1),
+    id: filled,
     status: z.enum(reviewStatuses),
-    meaning: z.string().trim().min(1),
-    tip: z.string().trim().min(1),
+    meaning: filled,
+    tip: filled,
     /** How many syllables the first of two rows holds, where the sense breaks, for a long phrase. */
-    firstRow: z.number().int().min(1).optional(),
-    lines: z.record(z.enum(voices), phraseLineSchema).superRefine(eachMatchesItsVoice),
+    firstRow: z.optional(z.int().check(z.minimum(1))),
+    lines: z.record(z.enum(voices), phraseLineSchema).check(z.superRefine(eachMatchesItsVoice)),
     /** When to say a reaction, in English. It stands in place of Reply Variants. */
-    cue: english.optional(),
-    replyVariants: z.array(replyVariantSchema).max(mostReplies).default([]),
+    cue: z.optional(english),
+    replyVariants: z.prefault(z.array(replyVariantSchema).check(z.maxLength(mostReplies)), []),
   })
-  .refine(({ cue, replyVariants }) => cue === undefined || replyVariants.length === 0, {
-    path: ["cue"],
-    message: "A reaction has a Cue or Reply Variants, not both.",
-  });
+  .check(
+    z.refine(({ cue, replyVariants }) => cue === undefined || replyVariants.length === 0, {
+      path: ["cue"],
+      message: "A reaction has a Cue or Reply Variants, not both.",
+    }),
+  );
 
 /** One spoken item that is not a Phrase Card: a single word, or a Build-up step of a few words. */
 export const wordCardSchema = z.strictObject({
-  id: z.string().trim().min(1),
+  id: filled,
   status: z.enum(reviewStatuses),
   meaning: english,
-  lines: z.record(z.enum(voices), wordLineSchema).superRefine(eachMatchesItsVoice),
+  lines: z.record(z.enum(voices), wordLineSchema).check(z.superRefine(eachMatchesItsVoice)),
 });
 
 /** A step says a word card or a Phrase Card, which may belong to another Topic. */
 export const buildUpStepSchema = z.union([
-  z.strictObject({ word: z.string().trim().min(1) }),
-  z.strictObject({ phrase: z.string().trim().min(1) }),
+  z.strictObject({ word: filled }),
+  z.strictObject({ phrase: filled }),
 ]);
 
 /** A Build-up: its verb first, and a full Phrase Card last. */
 export const buildUpSchema = z.strictObject({
-  id: z.string().trim().min(1),
-  steps: z
-    .array(buildUpStepSchema)
-    .min(3)
-    .max(5)
-    .refine((steps) => {
+  id: filled,
+  steps: z.array(buildUpStepSchema).check(
+    z.minLength(3),
+    z.maxLength(5),
+    z.refine((steps) => {
       const [first, last] = [steps[0], steps.at(-1)];
       return first !== undefined && "word" in first && last !== undefined && "phrase" in last;
     }, "A Build-up starts with a word and ends on a Phrase Card."),
+  ),
 });
 
 export const priceItemSchema = z.strictObject({
-  id: z.string().trim().min(1),
+  id: filled,
   status: z.enum(reviewStatuses),
-  amount: z.number().int().positive(),
-  lines: z
-    .partialRecord(z.enum(voices), vendorLineSchema)
-    .refine((lines) => Object.keys(lines).length > 0, "A price needs a line in at least one voice.")
-    .superRefine(eachMatchesItsVoice),
+  amount: z.int().check(z.positive()),
+  lines: z.partialRecord(z.enum(voices), vendorLineSchema).check(
+    z.refine(
+      (lines) => Object.keys(lines).length > 0,
+      "A price needs a line in at least one voice.",
+    ),
+    z.superRefine(eachMatchesItsVoice),
+  ),
 });
 
 /** What comes on the plate, in English: the main things of the dish and never everything in it. */
-export const dishDescriptionSchema = english
-  .max(160, "A dish is described in at most 160 characters.")
-  .regex(/^\p{Lu}/u, "It starts with a capital letter.");
+export const dishDescriptionSchema = english.check(
+  z.maxLength(160, "A dish is described in at most 160 characters."),
+  z.regex(/^\p{Lu}/u, "It starts with a capital letter."),
+);
 
 /** One English sentence about an order that its picture alone would get wrong. Only the Learner reads it. */
-export const dishNoteSchema = english
-  .max(120, "A dish has a note of at most 120 characters.")
-  .regex(/^\p{Lu}.*\.$/u, "It is a sentence.");
+export const dishNoteSchema = english.check(
+  z.maxLength(120, "A dish has a note of at most 120 characters."),
+  z.regex(/^\p{Lu}.*\.$/u, "It is a sentence."),
+);
 
 /** The parts of the menu, in the order Learners see them. The dishes of Food stand in this order too. */
 export const dishKinds = [
@@ -185,26 +199,26 @@ export const dishKinds = [
 ] as const;
 
 export const dishSchema = z.strictObject({
-  slug: z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/),
+  slug: z.string().check(z.regex(/^[a-z0-9]+(-[a-z0-9]+)*$/)),
   status: z.enum(reviewStatuses),
-  name: z.string().trim().min(1),
+  name: filled,
   kind: z.enum(dishKinds),
   description: dishDescriptionSchema,
-  note: dishNoteSchema.optional(),
-  sentences: z.record(z.enum(voices), dishSentenceSchema).superRefine(eachMatchesItsVoice),
+  note: z.optional(dishNoteSchema),
+  sentences: z.record(z.enum(voices), dishSentenceSchema).check(z.superRefine(eachMatchesItsVoice)),
 });
 
 export const spotCheckSchema = z.strictObject({
   passed: z.boolean(),
-  reviewer: z.string().trim().min(1),
+  reviewer: filled,
   date: z.iso.date(),
 });
 
 /** A run of Phrase Cards by id, in the order Learners see them. */
 export const sceneSchema = z.strictObject({
-  id: z.string().trim().min(1),
+  id: filled,
   title: english,
-  phrases: z.array(z.string().trim().min(1)).min(1),
+  phrases: z.array(filled).check(z.minLength(1)),
 });
 
 /** What a native speaker confirmed about Thai manners, in English. */
@@ -221,13 +235,17 @@ const longestNoteText = 240;
 
 /** One interesting fact about Thailand beside a phrase, in English. */
 export const goodToKnowSchema = z.strictObject({
-  title: english.refine(
-    (title) => title.length <= longestNoteTitle,
-    `The title of a note has at most ${longestNoteTitle} characters.`,
+  title: english.check(
+    z.refine(
+      (title) => title.length <= longestNoteTitle,
+      `The title of a note has at most ${longestNoteTitle} characters.`,
+    ),
   ),
-  text: english.refine(
-    (text) => text.length <= longestNoteText,
-    `The text of a note has at most ${longestNoteText} characters.`,
+  text: english.check(
+    z.refine(
+      (text) => text.length <= longestNoteText,
+      `The text of a note has at most ${longestNoteText} characters.`,
+    ),
   ),
   confirmedBy: z.enum(noteConfirmations),
 });
@@ -238,19 +256,19 @@ export const packTopicSchema = z.strictObject({
   access: z.enum(phraseAccesses),
   story: english,
   /** One sentence for the Learner who has finished the Topic, such as "You can order food in Thai." */
-  canSay: english.optional(),
+  canSay: z.optional(english),
   cultureNotes: z.array(cultureNoteSchema),
-  scenes: z.array(sceneSchema).min(1),
+  scenes: z.array(sceneSchema).check(z.minLength(1)),
   /** The id of the phrase that stands for the Topic in a list. */
-  bestKnown: z.string().trim().min(1),
+  bestKnown: filled,
   /**
    * The phrases of the Topic that are the longer or more polite version of a simple phrase, each with the id
    * of the simple one, which may be in another Topic. It stands here and not on the card, because it changes
    * no text that somebody approved.
    */
-  fullerVersions: z.record(z.string().trim().min(1), z.string().trim().min(1)).optional(),
+  fullerVersions: z.optional(z.record(filled, filled)),
   /** The notes "Good to know", each by the id of its phrase. They stand here for the same reason. */
-  goodToKnow: z.record(z.string().trim().min(1), goodToKnowSchema).optional(),
+  goodToKnow: z.optional(z.record(filled, goodToKnowSchema)),
 });
 
 /** The longest note of a Word Set, which is two lines on a phone. */
@@ -259,38 +277,45 @@ const longestNote = 95;
 /** What a Word Set says about itself. Its words are the words of its pack, in the order they are said. */
 export const packWordSetSchema = z.strictObject({
   title: english,
-  note: english
-    .refine((note) => note.length <= longestNote, `A note has at most ${longestNote} characters.`)
-    .optional(),
+  note: z.optional(
+    english.check(
+      z.refine(
+        (note) => note.length <= longestNote,
+        `A note has at most ${longestNote} characters.`,
+      ),
+    ),
+  ),
   /** The id of the phrase it ends on. The set belongs to the Topic of that phrase. */
-  endsOn: z.string().trim().min(1),
+  endsOn: filled,
 });
 
 /** One Topic with its phrases, one Word Set, or the prices and dishes, which belong to none and are free. */
 export const studioPackSchema = z
   .strictObject({
-    id: z.string().trim().min(1),
+    id: filled,
     automatedChecksPassed: z.boolean(),
-    spotCheck: spotCheckSchema.nullable(),
+    spotCheck: z.nullable(spotCheckSchema),
     /**
      * Whether it has held every item of its part of the library that nobody held or cut. It stays true,
      * so an item added or rewritten later does not take the pack from a live build.
      */
     isWhole: z.boolean(),
-    topic: packTopicSchema.optional(),
-    wordSet: packWordSetSchema.optional(),
+    topic: z.optional(packTopicSchema),
+    wordSet: z.optional(packWordSetSchema),
     phrases: z.array(phraseCardSchema),
     prices: z.array(priceItemSchema),
     dishes: z.array(dishSchema),
-    words: z.array(wordCardSchema).default([]),
-    buildUps: z.array(buildUpSchema).default([]),
+    words: z.prefault(z.array(wordCardSchema), []),
+    buildUps: z.prefault(z.array(buildUpSchema), []),
   })
-  .superRefine(scenesHoldEveryPhrase)
-  .refine(
-    ({ wordSet, phrases, prices, dishes, buildUps }) =>
-      wordSet === undefined ||
-      phrases.length + prices.length + dishes.length + buildUps.length === 0,
-    { path: ["wordSet"], message: "A Word Set holds only words." },
+  .check(
+    z.superRefine(scenesHoldEveryPhrase),
+    z.refine(
+      ({ wordSet, phrases, prices, dishes, buildUps }) =>
+        wordSet === undefined ||
+        phrases.length + prices.length + dishes.length + buildUps.length === 0,
+      { path: ["wordSet"], message: "A Word Set holds only words." },
+    ),
   );
 
 export type Syllable = z.infer<typeof syllableSchema>;
@@ -342,7 +367,7 @@ interface ScenedPack {
   readonly phrases: readonly Pick<PhraseCard, "id" | "status">[];
 }
 
-function scenesHoldEveryPhrase({ topic, phrases }: ScenedPack, ctx: z.RefinementCtx): void {
+function scenesHoldEveryPhrase({ topic, phrases }: ScenedPack, ctx: z.core.$RefinementCtx): void {
   const refuse = (path: (string | number)[], message: string) =>
     ctx.addIssue({ code: "custom", path, message });
   if (topic === undefined) {
@@ -419,7 +444,7 @@ interface VoiceCheckedLine {
 
 function eachMatchesItsVoice(
   lines: Partial<Readonly<Record<Voice, VoiceCheckedLine>>>,
-  ctx: z.RefinementCtx,
+  ctx: z.core.$RefinementCtx,
 ): void {
   for (const voice of voices) {
     const line = lines[voice];
@@ -427,7 +452,7 @@ function eachMatchesItsVoice(
   }
 }
 
-function matchVoice(voice: Voice, line: VoiceCheckedLine, ctx: z.RefinementCtx): void {
+function matchVoice(voice: Voice, line: VoiceCheckedLine, ctx: z.core.$RefinementCtx): void {
   if (line.particle === undefined) return;
   const allowed: readonly Particle[] = particlesByVoice[voice];
   if (!allowed.includes(line.particle)) {

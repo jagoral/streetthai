@@ -239,7 +239,7 @@
             "They may reply: This one, right?",
             "They may reply: Twenty baht.",
             "A word-for-word translation goes wrong here.",
-            "From an earlier review: Keep the line and the Word Meanings. The first reply checks the choice with the learner's own words, thing and this, and the softening ná, so that it needs no new word. The second is a price: yîi-sìp, twenty, and bàat. Keep the tip."
+            "From an earlier review: Keep the line and the Word Meanings and both replies. The tip, in exactly these words: If they repeat it to check, say châi, that's right. If you want two plates of it, add sɔ̌ɔng jaan after níi."
           ]
         },
         {
@@ -256,7 +256,7 @@
             "They may reply: Just have a look!",
             "A word-for-word translation goes wrong here.",
             "How locals use it: The Thai is built on \"never mind\", so it sounds kind and still clear. It works for touts, for more food and for leaving a shop.",
-            "From an earlier review: Keep the line, the Word Meanings and the replies. The tip, in exactly these words: Use it to turn down a street seller or more food, or when you leave a shop. Saying only mâi ao, don't want, sounds rude."
+            "From an earlier review: Keep the line and the Word Meanings and both replies. The tip, in exactly these words: Use it to turn down offers. Mâi ao, don't want, sounds rude without the polite word. To accept, say ao and your polite word."
           ]
         },
         {
@@ -412,7 +412,7 @@
       "title": "Getting to know people",
       "about": {
         "access": "free",
-        "story": "You and Bee tell each other where you are from and how you are. In “Your first conversation” you say it all in one talk. Later you eat together and talk about work.",
+        "story": "You and Bee tell each other where you are from and how you are. In “Your first conversation” you get to know each other in one talk. Later you eat together and talk about work.",
         "canSay": "You can say where you are from and what you do, and ask the same, in Thai.",
         "cultureNotes": [],
         "scenes": [
@@ -527,9 +527,9 @@
             "The line means: I'm here on holiday.",
             "Said to: Someone you have just met. Address: Their nickname once you know it. Before that, older sibling when unsure.",
             "They may reply: Where are you from?",
-            "They may reply: Where have you been so far?",
+            "They may reply: Do you like Thailand?",
             "What a Learner swaps in: work, or to study",
-            "From an earlier review: Keep the line, the Word Meanings and the replies. The tip, in exactly these words: If you came to work, say maa tam-ngaan; for study, maa rian. The question tam-ngaan à-rai means “What do you do?”"
+            "From an earlier review: Keep the line and the Word Meanings, the tip and the first reply. The second reply is the question of the card 'Do you like Thailand?', word for word, because the learner can answer it."
           ]
         },
         {
@@ -577,8 +577,8 @@
             "The line means: I'm good.",
             "Said to: A Thai friend, such as Nat. Address: Their nickname.",
             "They may reply: Good to hear!",
-            "They may reply: You look tired, though.",
-            "From an earlier review: Keep the line, the Word Meanings and the replies. The tip, in exactly these words: Use it to answer bpen ngai bâang, How's it going?, and then ask back with the nickname: lɛ́ɛo bii lâ, and you, Bee?"
+            "They may reply: Have you eaten yet?",
+            "From an earlier review: Keep the line and the Word Meanings, the tip and the first reply. The second reply is the question of the card 'Have you eaten yet?', word for word, because the learner can answer it."
           ]
         },
         {
@@ -640,8 +640,8 @@
             "The line means: I've eaten already.",
             "Said to: A food vendor, such as Lek. Address: Older sibling, or aunt or uncle for someone your parents' age.",
             "They may reply: What did you have?",
-            "They may reply: Good! Where are you off to?",
-            "From an earlier review: Keep the line, the Word Meanings and the replies. The tip, in exactly these words: Take the question, put lɛ́ɛo, already, in place of rʉ̌ʉ yang, and you have this answer."
+            "They may reply: Good to hear!",
+            "From an earlier review: Keep the line and the Word Meanings and the first reply. The second reply is the first reply of the card 'I'm good.', word for word. The tip, in exactly these words: In the question, change rʉ̌ʉ yang to lɛ́ɛo, already, and you have this answer. If asked what you had, name a dish: pàt tai."
           ]
         },
         {
@@ -762,11 +762,11 @@
           "notes": [
             "The line means: I'm a teacher.",
             "Said to: Someone you have just met. Address: Their nickname once you know it. Before that, older sibling when unsure.",
-            "They may reply: What do you teach?",
             "They may reply: Do you teach in Thailand?",
+            "They may reply: Great!",
             "A word-for-word translation goes wrong here.",
             "What a Learner swaps in: your job",
-            "From an earlier review: The tip gives two more jobs to swap in, each with its English beside it."
+            "From an earlier review: Keep the line and the Word Meanings and the tip. The first reply is the present second one, word for word. The second is the reply 'Great!' of the card 'The rain has stopped.', word for word."
           ]
         },
         {
@@ -780,9 +780,9 @@
             "The line means: I work at a company.",
             "Said to: Someone you have just met. Address: Their nickname once you know it. Before that, older sibling when unsure.",
             "They may reply: Whereabouts is your company?",
-            "They may reply: What does the company do?",
+            "They may reply: What kind of work?",
             "What a Learner swaps in: the place you work at",
-            "From an earlier review: Keep the line, the Word Meanings and the tip. Keep both replies word for word, but put the question about the place first, because it is the easier one."
+            "From an earlier review: Keep the line and the Word Meanings, the tip and the first reply. The second reply is the reply 'What kind of work?' of the card 'I work online.', word for word, because the learner can answer it with a job. Not 'You live here, right?', which would ask where the company is, and not 'Great!', which is too strong for a plain office job."
           ]
         },
         {
@@ -1325,10 +1325,10 @@
             "The line means: Sorry, what was that?",
             "Said to: Someone you have just met. Address: Their nickname once you know it. Before that, older sibling when unsure.",
             "They may reply: It's one hundred baht.",
-            "They may reply: Where are you going?",
+            "They may reply: What's your name?",
             "The wrong register can offend or mislead here.",
             "How locals use it: Everybody says it. With its polite word it is fine to a stranger too.",
-            "From an earlier review: Keep the line and the replies. The Word Meaning of ná is again? here, because it asks the person to repeat. The tip, in exactly these words: Say this when you missed a word. Keep the polite word at the end, because without it the line can sound annoyed."
+            "From an earlier review: Keep the line and the Word Meanings, the tip and the first reply. The Word Meaning of ná is again? here, because it asks the person to repeat. The second reply is the question of the card 'What's your name?', word for word, because the learner can answer it."
           ]
         },
         {
@@ -1479,7 +1479,7 @@
             "Said to: A market seller. Address: Older sibling, or aunt or uncle for someone your parents' age.",
             "They may reply: Sure, go ahead.",
             "They may reply: Do you have small change?",
-            "From an earlier review: The tip has nothing about sounds. It says that ngən-sòt alone is enough when they have just asked how you want to pay."
+            "From an earlier review: Keep the line and the Word Meanings and both replies. The tip, in exactly these words: Asked how you want to pay? Ngən-sòt is enough. Asked for small change? Say mii, I have some, or mâi mii, I don't."
           ]
         },
         {
@@ -2078,7 +2078,7 @@
           },
           {
             "id": "getting-to-know-you",
-            "title": "Getting to know you",
+            "title": "More about you",
             "phrases": [
               "what-to-call-you",
               "came-alone",
@@ -2224,7 +2224,7 @@
         {
           "kind": "phrase",
           "id": "what-to-call-you",
-          "situation": "About me, Getting to know you",
+          "situation": "About me, More about you",
           "intent": "Ask a new friend, who may be older, which name to use. Polite and short; the friend answers with a nickname and often with older sibling in front.",
           "sentence": "question",
           "replies": 2,
@@ -2239,7 +2239,7 @@
         {
           "kind": "phrase",
           "id": "came-alone",
-          "situation": "About me, Getting to know you",
+          "situation": "About me, More about you",
           "intent": "Say you are travelling by yourself.",
           "sentence": "statement",
           "replies": 2,
@@ -2255,7 +2255,7 @@
         {
           "kind": "phrase",
           "id": "came-with-partner",
-          "situation": "About me, Getting to know you",
+          "situation": "About me, More about you",
           "intent": "Say you came with your partner, with a word that fits any couple.",
           "sentence": "statement",
           "replies": 2,
@@ -2272,7 +2272,7 @@
         {
           "kind": "phrase",
           "id": "not-married-yet",
-          "situation": "About me, Getting to know you",
+          "situation": "About me, More about you",
           "intent": "The light, normal answer to \"Are you married?\", with \"yet\".",
           "sentence": "statement",
           "replies": 2,
@@ -2288,7 +2288,7 @@
         {
           "kind": "phrase",
           "id": "younger-brother",
-          "situation": "About me, Getting to know you",
+          "situation": "About me, More about you",
           "intent": "Say one thing about your family. Thai always says whether a brother or sister is older or younger.",
           "sentence": "statement",
           "replies": 2,
@@ -2304,7 +2304,7 @@
         {
           "kind": "phrase",
           "id": "im-thirty",
-          "situation": "About me, Getting to know you",
+          "situation": "About me, More about you",
           "intent": "Say your age.",
           "sentence": "statement",
           "replies": 2,
@@ -2868,7 +2868,7 @@
             "A word-for-word translation goes wrong here.",
             "The wrong register can offend or mislead here.",
             "How locals use it: Said with a smile, it is a small mix-up and nobody loses face.",
-            "From an earlier review: The tip says that this is the more polite version, because it starts with excuse me. It keeps the note on mâi dâai from the current card."
+            "From an earlier review: Keep the line, the Word Meanings and the replies. The tip, in exactly these words: The softer version. To an older person or a stranger, say your polite word after ná too: kɔ̌ɔ-tôot ná kráp (women: ná ká)."
           ]
         },
         {
@@ -3299,7 +3299,7 @@
             "Said to: Temple, museum, cafe, massage, hotel or station staff. Address: Usually no word for \"you\". Older sibling when you need one.",
             "They may reply: One moment, please.",
             "They may reply: Will you pay in cash or by scanning?",
-            "From an earlier review: The tip, in exactly these words: Use it in a restaurant where a waiter comes to your table. At a stall, chék bin is enough."
+            "From an earlier review: Keep the line, the Word Meanings and the replies. The tip, in exactly these words: Chék bin is fine everywhere, also in a restaurant. This version is only a little softer."
           ]
         },
         {
@@ -5206,7 +5206,7 @@
             "They may reply: Sure, over there.",
             "They may reply: Of course. There is a mirror here.",
             "What a Learner swaps in: trousers, a skirt or a dress",
-            "From an earlier review: The tip, in exactly these words: You can say it for trousers and skirts too: put gaang-geeng or grà-bproong in place of sʉ̂a."
+            "From an earlier review: Keep the line, the Word Meanings and the replies. The tip, in exactly these words: Use it to make clear which one you mean, and point at it. For trousers or skirts, put gaang-geeng or grà-bproong in place of sʉ̂a."
           ]
         },
         {
@@ -5990,7 +5990,7 @@
     },
     {
       "id": "out-and-about",
-      "title": "Out and about",
+      "title": "Temple, cafe and massage",
       "about": {
         "access": "pass",
         "story": "You and Nat see the temple and its small museum. Then you find a cafe, charge your phone, and end the afternoon with a massage.",
@@ -6047,7 +6047,7 @@
         {
           "kind": "phrase",
           "id": "can-i-go-in",
-          "situation": "Out and about, Temple and museum",
+          "situation": "Temple, cafe and massage, Temple and museum",
           "intent": "Ask whether you may enter.",
           "sentence": "question",
           "replies": 2,
@@ -6061,7 +6061,7 @@
         {
           "kind": "phrase",
           "id": "shoes-off-here",
-          "situation": "Out and about, Temple and museum",
+          "situation": "Temple, cafe and massage, Temple and museum",
           "intent": "Check at the door whether to remove your shoes: have to, take off, shoes, or not.",
           "sentence": "question",
           "replies": 2,
@@ -6076,7 +6076,7 @@
         {
           "kind": "phrase",
           "id": "admission-fee",
-          "situation": "Out and about, Temple and museum",
+          "situation": "Temple, cafe and massage, Temple and museum",
           "intent": "At the ticket desk of a museum or national park. Ask \"How much is the admission fee?\" One reply says \"The admission fee is 95 baht.\", with the number in full.",
           "sentence": "question",
           "replies": 2,
@@ -6091,7 +6091,7 @@
         {
           "kind": "phrase",
           "id": "two-tickets",
-          "situation": "Out and about, Temple and museum",
+          "situation": "Temple, cafe and massage, Temple and museum",
           "intent": "Buy two entrance tickets.",
           "sentence": "statement",
           "replies": 2,
@@ -6107,7 +6107,7 @@
         {
           "kind": "phrase",
           "id": "take-photo",
-          "situation": "Out and about, Temple and museum",
+          "situation": "Temple, cafe and massage, Temple and museum",
           "intent": "At a market or temple. Ask whether photos are allowed. Four short words: take, photo, can, or not.",
           "sentence": "question",
           "replies": 2,
@@ -6122,7 +6122,7 @@
         {
           "kind": "phrase",
           "id": "photo-please",
-          "situation": "Out and about, Temple and museum",
+          "situation": "Temple, cafe and massage, Temple and museum",
           "intent": "Hold out your phone and ask someone to take a photo of you and a friend: take, photo, for us, a little.",
           "sentence": "statement",
           "replies": 2,
@@ -6137,7 +6137,7 @@
         {
           "kind": "phrase",
           "id": "photo-of-us",
-          "situation": "Out and about, Temple and museum. The longer or more polite version of: Please take a photo of us.",
+          "situation": "Temple, cafe and massage, Temple and museum. The longer or more polite version of: Please take a photo of us.",
           "intent": "Ask a stranger to take a photo of you and a friend.",
           "sentence": "question",
           "replies": 2,
@@ -6152,7 +6152,7 @@
         {
           "kind": "phrase",
           "id": "can-i-sit-here",
-          "situation": "Out and about, At a cafe",
+          "situation": "Temple, cafe and massage, At a cafe",
           "intent": "Ask whether a seat is free.",
           "sentence": "question",
           "replies": 2,
@@ -6166,7 +6166,7 @@
         {
           "kind": "phrase",
           "id": "whats-this",
-          "situation": "Out and about, At a cafe",
+          "situation": "Temple, cafe and massage, At a cafe",
           "intent": "Point at anything you do not know, such as a dish, a fruit or a sign. Three short words: thing, this, what.",
           "sentence": "question",
           "replies": 2,
@@ -6181,7 +6181,7 @@
         {
           "kind": "phrase",
           "id": "whats-this-in-thai",
-          "situation": "Out and about, At a cafe. The longer or more polite version of: What's this?",
+          "situation": "Temple, cafe and massage, At a cafe. The longer or more polite version of: What's this?",
           "intent": "Point at anything and learn its name.",
           "sentence": "question",
           "replies": 2,
@@ -6196,7 +6196,7 @@
         {
           "kind": "phrase",
           "id": "wifi-password",
-          "situation": "Out and about, At a cafe",
+          "situation": "Temple, cafe and massage, At a cafe",
           "intent": "In a cafe. Ask what the Wi-Fi password is.",
           "sentence": "question",
           "replies": 2,
@@ -6211,7 +6211,7 @@
         {
           "kind": "phrase",
           "id": "is-the-internet-fast",
-          "situation": "Out and about, At a cafe",
+          "situation": "Temple, cafe and massage, At a cafe",
           "intent": "Ask before you sit down to work or rent a room.",
           "sentence": "question",
           "replies": 2,
@@ -6226,7 +6226,7 @@
         {
           "kind": "phrase",
           "id": "charge-my-phone",
-          "situation": "Out and about, At a cafe",
+          "situation": "Temple, cafe and massage, At a cafe",
           "intent": "Ask to use a socket. Four short words: charge, phone, can, or not.",
           "sentence": "question",
           "replies": 2,
@@ -6241,7 +6241,7 @@
         {
           "kind": "phrase",
           "id": "what-time-close",
-          "situation": "Out and about, At a cafe",
+          "situation": "Temple, cafe and massage, At a cafe",
           "intent": "Ask when the place closes today.",
           "sentence": "question",
           "replies": 2,
@@ -6256,7 +6256,7 @@
         {
           "kind": "phrase",
           "id": "one-hour-massage",
-          "situation": "Out and about, At the massage shop",
+          "situation": "Temple, cafe and massage, At the massage shop",
           "intent": "Ask for one hour of Thai massage at the front desk of a massage shop.",
           "sentence": "statement",
           "replies": 2,
@@ -6272,7 +6272,7 @@
         {
           "kind": "phrase",
           "id": "softer-please",
-          "situation": "Out and about, At the massage shop",
+          "situation": "Temple, cafe and massage, At the massage shop",
           "intent": "During a massage, ask the massage therapist to press with less force.",
           "sentence": "statement",
           "replies": 2,
@@ -6287,7 +6287,7 @@
         {
           "kind": "phrase",
           "id": "harder-please",
-          "situation": "Out and about, At the massage shop",
+          "situation": "Temple, cafe and massage, At the massage shop",
           "intent": "During a massage, ask the massage therapist to press with more force.",
           "sentence": "statement",
           "replies": 2,
@@ -6302,7 +6302,7 @@
         {
           "kind": "phrase",
           "id": "that-hurts",
-          "situation": "Out and about, At the massage shop",
+          "situation": "Temple, cafe and massage, At the massage shop",
           "intent": "Say it at once when something that somebody does to you hurts, such as a strong massage.",
           "sentence": "statement",
           "replies": 2,
@@ -6317,7 +6317,7 @@
         {
           "kind": "phrase",
           "id": "please-stop",
-          "situation": "Out and about, At the massage shop",
+          "situation": "Temple, cafe and massage, At the massage shop",
           "intent": "During a massage or a treatment, ask somebody to stop now, politely and clearly.",
           "sentence": "statement",
           "replies": 2,
@@ -6724,7 +6724,7 @@
     },
     {
       "id": "errands",
-      "title": "At the shop, bank and hairdresser's",
+      "title": "SIM card, bank and haircut",
       "about": {
         "access": "pass",
         "story": "Your phone needs a Thai SIM card, you change money, a parcel has to go home, and your hair is too long. You do it all in one morning, on the same street.",
@@ -6768,7 +6768,7 @@
         {
           "kind": "phrase",
           "id": "sim-card",
-          "situation": "At the shop, bank and hairdresser's, A new SIM card",
+          "situation": "SIM card, bank and haircut, A new SIM card",
           "intent": "Buy a SIM card in a phone shop or at a convenience store. Two short words: buy, SIM. Asking for one instead could sound like asking for a free one.",
           "sentence": "statement",
           "replies": 2,
@@ -6783,7 +6783,7 @@
         {
           "kind": "phrase",
           "id": "for-one-month",
-          "situation": "At the shop, bank and hairdresser's, A new SIM card",
+          "situation": "SIM card, bank and haircut, A new SIM card",
           "intent": "Answer how long you need the SIM card or a package: one, month.",
           "sentence": "statement",
           "replies": 2,
@@ -6799,7 +6799,7 @@
         {
           "kind": "phrase",
           "id": "top-up",
-          "situation": "At the shop, bank and hairdresser's, A new SIM card",
+          "situation": "SIM card, bank and haircut, A new SIM card",
           "intent": "Add credit to a phone at a shop or a convenience store: top up, money, phone. As short as people say it.",
           "sentence": "statement",
           "replies": 2,
@@ -6815,7 +6815,7 @@
         {
           "kind": "phrase",
           "id": "doesnt-work",
-          "situation": "At the shop, bank and hairdresser's, A new SIM card",
+          "situation": "SIM card, bank and haircut, A new SIM card",
           "intent": "Say that a SIM card, a charger or a machine does not work: use, cannot.",
           "sentence": "statement",
           "replies": 2,
@@ -6830,7 +6830,7 @@
         {
           "kind": "phrase",
           "id": "set-it-up",
-          "situation": "At the shop, bank and hairdresser's, A new SIM card",
+          "situation": "SIM card, bank and haircut, A new SIM card",
           "intent": "Hand over your phone and ask the shop to set up the SIM card: help, set up or do, for me, a little.",
           "sentence": "statement",
           "replies": 2,
@@ -6845,7 +6845,7 @@
         {
           "kind": "phrase",
           "id": "what-time-open",
-          "situation": "At the shop, bank and hairdresser's, At the bank and the post office",
+          "situation": "SIM card, bank and haircut, At the bank and the post office",
           "intent": "Ask when a shop, a bank or an office opens. The partner of 'What time do you close?'.",
           "sentence": "question",
           "replies": 2,
@@ -6859,7 +6859,7 @@
         {
           "kind": "phrase",
           "id": "where-to-queue",
-          "situation": "At the shop, bank and hairdresser's, At the bank and the post office",
+          "situation": "SIM card, bank and haircut, At the bank and the post office",
           "intent": "Ask where the queue starts or where to get a queue number: queue, where.",
           "sentence": "question",
           "replies": 2,
@@ -6874,7 +6874,7 @@
         {
           "kind": "phrase",
           "id": "change-money",
-          "situation": "At the shop, bank and hairdresser's, At the bank and the post office",
+          "situation": "SIM card, bank and haircut, At the bank and the post office",
           "intent": "Exchange foreign money at a counter: exchange, money, a little.",
           "sentence": "statement",
           "replies": 2,
@@ -6889,7 +6889,7 @@
         {
           "kind": "phrase",
           "id": "send-this",
-          "situation": "At the shop, bank and hairdresser's, At the bank and the post office",
+          "situation": "SIM card, bank and haircut, At the bank and the post office",
           "intent": "Hand over a parcel or a letter at the post office: send, this, a little.",
           "sentence": "statement",
           "replies": 2,
@@ -6903,7 +6903,7 @@
         {
           "kind": "phrase",
           "id": "where-to-sign",
-          "situation": "At the shop, bank and hairdresser's, At the bank and the post office",
+          "situation": "SIM card, bank and haircut, At the bank and the post office",
           "intent": "Ask where your signature goes on a form: sign, where. The everyday word that offices use.",
           "sentence": "question",
           "replies": 2,
@@ -6917,7 +6917,7 @@
         {
           "kind": "phrase",
           "id": "need-my-passport",
-          "situation": "At the shop, bank and hairdresser's, At the bank and the post office",
+          "situation": "SIM card, bank and haircut, At the bank and the post office",
           "intent": "Ask before you look for your passport: use, passport, or not.",
           "sentence": "question",
           "replies": 2,
@@ -6932,7 +6932,7 @@
         {
           "kind": "phrase",
           "id": "a-haircut",
-          "situation": "At the shop, bank and hairdresser's, At the hairdresser's",
+          "situation": "SIM card, bank and haircut, At the hairdresser's",
           "intent": "Say why you have come in: cut, hair. As short as people say it.",
           "sentence": "statement",
           "replies": 2,
@@ -6946,7 +6946,7 @@
         {
           "kind": "phrase",
           "id": "just-a-trim",
-          "situation": "At the shop, bank and hairdresser's, At the hairdresser's",
+          "situation": "SIM card, bank and haircut, At the hairdresser's",
           "intent": "Ask for only a little to be cut off. The everyday line for a trim.",
           "sentence": "statement",
           "replies": 2,
@@ -6961,7 +6961,7 @@
         {
           "kind": "phrase",
           "id": "like-this-photo",
-          "situation": "At the shop, bank and hairdresser's, At the hairdresser's",
+          "situation": "SIM card, bank and haircut, At the hairdresser's",
           "intent": "Show a photo of the haircut you want, in two short words: take, like this. Leave out the word for photo, because the learner holds it out.",
           "sentence": "statement",
           "replies": 2,
@@ -6976,7 +6976,7 @@
         {
           "kind": "phrase",
           "id": "a-bit-shorter",
-          "situation": "At the shop, bank and hairdresser's, At the hairdresser's",
+          "situation": "SIM card, bank and haircut, At the hairdresser's",
           "intent": "Ask for more to be cut off after a look in the mirror: short, more, a little.",
           "sentence": "statement",
           "replies": 2,
@@ -6991,7 +6991,7 @@
         {
           "kind": "phrase",
           "id": "not-too-short",
-          "situation": "At the shop, bank and hairdresser's, At the hairdresser's",
+          "situation": "SIM card, bank and haircut, At the hairdresser's",
           "intent": "Say it before the hairdresser starts: not want, too, short.",
           "sentence": "statement",
           "replies": 2,

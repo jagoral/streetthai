@@ -1,4 +1,4 @@
-import { z } from "zod";
+import * as z from "zod/mini";
 import type { Places } from "./places.ts";
 
 /**
@@ -17,7 +17,7 @@ export function parsePlaces(kept: string | null): Places | undefined {
 const placesSchema = z.object({
   opened: z.array(z.string()),
   recent: z.array(z.string()),
-  unheard: z.array(z.string()).optional().catch(undefined),
-  built: z.array(z.string()).optional().catch(undefined),
-  started: z.array(z.string()).optional().catch(undefined),
+  unheard: z.catch(z.optional(z.array(z.string())), undefined),
+  built: z.catch(z.optional(z.array(z.string())), undefined),
+  started: z.catch(z.optional(z.array(z.string())), undefined),
 });
