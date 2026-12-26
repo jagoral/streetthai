@@ -1,6 +1,6 @@
 import { expect, test } from "vitest";
 import { committedLibrary } from "../committed.ts";
-import { createContentCatalog, dishTastes } from "../index.ts";
+import { createContentCatalog, dishTastes, orderChanges } from "../index.ts";
 
 const catalog = createContentCatalog("internal", committedLibrary);
 const tastes = Object.entries(dishTastes);
@@ -93,4 +93,19 @@ test("a dish that is always hot can be asked for with less, or says why not", ()
         heat === "spicy" && !changes.includes("less-spicy") && advice.length === 0,
     ),
   ).toEqual([]);
+});
+
+test("a dish says only changes with sound, in its own order", async () => {
+  const [less, none] = await catalog.getOrderChanges("som-tam");
+  expect(less).toMatchObject({ id: "less-spicy", name: "Less spicy" });
+  expect(none).toMatchObject({ id: "no-chili", name: "No chili" });
+  expect(less?.lines.male.clip?.url).toMatch(/less-spicy-male/);
+  expect(less?.lines.female.particle).toBe("kâ");
+  expect(await catalog.getOrderChanges("green-curry")).toEqual([]);
+  expect(await catalog.getOrderChanges("a-new-dish")).toEqual([]);
+});
+
+test("every change that has a name is asked for by a dish, so no other line goes to the browser", () => {
+  const asked = new Set<string>(tastes.flatMap(([, { changes }]) => changes));
+  expect(Object.keys(orderChanges).toSorted()).toEqual([...asked].toSorted());
 });

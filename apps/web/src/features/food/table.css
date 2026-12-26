@@ -409,15 +409,15 @@ html:active-view-transition-type(dish) {
 .dish-band {
   display: grid;
   place-items: center;
-  padding-block: 0.75rem 0.875rem;
+  padding-block: 0.625rem 0.75rem;
 }
 
 .dish-title {
-  padding-top: 1rem;
+  padding-top: 0.5rem;
 }
 
 .dish-plate-phone {
-  width: min(52%, 18.5dvh);
+  width: min(52%, 15dvh);
   filter: drop-shadow(0 0.5rem 0.625rem rgb(20 30 50 / 0.22));
 
   &.thai-name {
@@ -558,4 +558,10 @@ html:active-view-transition-type(dish) {
 
 :root:active-view-transition-type(dish) {
   --screen-ground: var(--background);
+}
+
+@media (width < 40rem) {
+  .dish-body [data-slot="word-meaning"] {
+    translate: 0 -0.5rem;
+  }
 }

@@ -12,6 +12,8 @@ export interface ShowTheVendorProps {
   name: string;
   description: string;
   sentence: DishSentence;
+  /** What the Learner asks for after the order, on rows of its own. */
+  after?: DishSentence | undefined;
   /** The dish page's own playback, so a clip goes on when the screen opens or closes. */
   playback: ClipPlayback;
 }
@@ -21,7 +23,13 @@ export interface ShowTheVendorProps {
  * as the phone allows, the dish name for the learner, and Play. Only the words scroll. Closing gives
  * the focus back to the button. The browser's Back closes it too.
  */
-export function ShowTheVendor({ name, description, sentence, playback }: ShowTheVendorProps) {
+export function ShowTheVendor({
+  name,
+  description,
+  sentence,
+  after,
+  playback,
+}: ShowTheVendorProps) {
   return (
     <Sheet {...useShownInHistory("vendor")}>
       <SheetTrigger
@@ -30,7 +38,7 @@ export function ShowTheVendor({ name, description, sentence, playback }: ShowThe
         Show the vendor
       </SheetTrigger>
       <ShowThaiSheet title="Show the vendor" playback={playback} clipSource={sentence.clip?.source}>
-        <VendorWords name={name} description={description} sentence={sentence} />
+        <VendorWords name={name} description={description} sentence={sentence} after={after} />
       </ShowThaiSheet>
     </Sheet>
   );
@@ -40,9 +48,10 @@ interface VendorWordsProps {
   name: string;
   description: string;
   sentence: DishSentence;
+  after: DishSentence | undefined;
 }
 
-function VendorWords({ name, description, sentence }: VendorWordsProps) {
+function VendorWords({ name, description, sentence, after }: VendorWordsProps) {
   const page = useRef<HTMLDivElement>(null);
   const end = useRef<HTMLDivElement>(null);
   const [moreBelow, setMoreBelow] = useState(false);
@@ -68,6 +77,7 @@ function VendorWords({ name, description, sentence }: VendorWordsProps) {
       >
         <p className="text-ui-sm text-muted-foreground">In Thai (for the vendor)</p>
         <ThaiToShow line={sentence} />
+        {after !== undefined && <ThaiToShow line={after} />}
         <p className="pt-7 text-ui-sm text-muted-foreground">Your order (for you)</p>
         <p className="pt-1 text-ui-md font-medium wrap-anywhere">{name}</p>
         <p className="text-ui-md text-pretty wrap-anywhere">{description}</p>

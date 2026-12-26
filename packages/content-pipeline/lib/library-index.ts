@@ -1,6 +1,6 @@
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
-import { indexOf, type LibraryIndex } from "@streetthai/content";
+import { indexOf, orderLinesOf, type LibraryIndex, type StudioPack } from "@streetthai/content";
 import { repoRoot, writeJson } from "./draft.ts";
 import { workingCopy } from "./library-source.ts";
 import { readLibrary, type Library } from "./library.ts";
@@ -8,16 +8,24 @@ import { readLibrary, type Library } from "./library.ts";
 /** The index the app reads before it loads a pack, relative to the repository root. */
 export const indexFile = "src/content/index.json";
 
+/** What a Learner can say after ordering a dish, relative to the repository root. */
+export const orderLinesFile = "src/content/order-lines.json";
+
 /** The index of the published packs, in the order of the library map. */
-export function publishedIndex({ manifest, published }: Library): LibraryIndex {
-  const packs = new Map(published.map((pack) => [pack.id, pack]));
-  const inMapOrder = manifest.topics.map(({ id }) => packs.get(id));
-  return indexOf(inMapOrder.filter((pack) => pack !== undefined));
+export function publishedIndex(library: Library): LibraryIndex {
+  return indexOf(inMapOrder(library));
 }
 
-/** Writes the index of the packs on disk. Every command that writes a pack ends with it. */
+/** Writes the index of the packs on disk, and the lines that the dishes take out of them. Every command that writes a pack ends with it. */
 export async function writeIndex(): Promise<void> {
-  await writeJson(indexFile, publishedIndex(await readLibrary(workingCopy(repoRoot))));
+  const library = await readLibrary(workingCopy(repoRoot));
+  await writeJson(indexFile, publishedIndex(library));
+  await writeJson(orderLinesFile, orderLinesOf(inMapOrder(library)));
+}
+
+function inMapOrder({ manifest, published }: Library): readonly StudioPack[] {
+  const packs = new Map(published.map((pack) => [pack.id, pack]));
+  return manifest.topics.flatMap(({ id }) => packs.get(id) ?? []);
 }
 
 /**

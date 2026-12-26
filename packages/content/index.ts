@@ -56,6 +56,7 @@ export {
   type SpecialLetter,
   type Stroke,
 } from "./lib/library-index.ts";
+export { orderLinesOf, type OrderChange, type OrderLine } from "./lib/order-lines.ts";
 export { lineWords, matchWords, type LineWord, type WordedLine } from "./lib/line-words.ts";
 export { parseStudioPack, StudioPackError } from "./lib/parse/studio-pack.ts";
 export { phraseGate, type PaidAccess, type PhraseGate } from "./lib/phrase-gate.ts";

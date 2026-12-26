@@ -1,5 +1,6 @@
 import type { BuildMode } from "./build-mode.ts";
 import { currentPhraseId } from "./current-phrase-id.ts";
+import { dishesSayPaidLines, dishTastes, orderChanges } from "./data/dish-tastes.ts";
 import { conversationTopic, helloTopic } from "./data/first-conversation.ts";
 import { notYetLive } from "./data/not-yet-live.ts";
 import { soundIntroPack, soundIntroScreens } from "./data/sound-intro.ts";
@@ -14,6 +15,7 @@ import {
   type Stroke,
 } from "./library-index.ts";
 import { isLiveReady } from "./live-ready.ts";
+import { orderLinesOf, parseOrderLines, type OrderChange } from "./order-lines.ts";
 import type { PackEntry, PackLibrary } from "./packs.ts";
 import { parseStudioPack } from "./parse/studio-pack.ts";
 import type {
@@ -201,6 +203,8 @@ export interface ContentCatalog {
   listDishes(): Promise<readonly Dish[]>;
   /** Loads one dish by its slug. */
   getDish(slug: string): Promise<Dish | undefined>;
+  /** What a Learner can ask for after the order of a dish, only with sound. Often nothing. */
+  getOrderChanges(this: void, slug: string): Promise<readonly OrderChange[]>;
 }
 
 /**
@@ -209,7 +213,7 @@ export interface ContentCatalog {
  */
 export function createContentCatalog(
   mode: BuildMode,
-  { index, entries }: PackLibrary,
+  { index, entries, loadOrderLines }: PackLibrary,
   waiting: readonly string[] = notYetLive,
   retired: ReadonlyMap<string, string> = retiredPhrases,
 ): ContentCatalog {
@@ -356,6 +360,24 @@ export function createContentCatalog(
     });
   }
 
+  async function getOrderChanges(slug: string): Promise<readonly OrderChange[]> {
+    const wanted = dishTastes[slug]?.changes ?? [];
+    if (wanted.length === 0) return [];
+    const lines = parseOrderLines(await loadOrderLines()).filter(
+      (line) =>
+        shows(line) &&
+        admitted.some(
+          ({ id, topic }) => id === line.packId && (dishesSayPaidLines || topic?.access !== "pass"),
+        ),
+    );
+    return wanted.flatMap((id) => {
+      const line = lines.find((candidate) => candidate.id === id);
+      return line === undefined
+        ? []
+        : [{ id, name: orderChanges[id], meaning: line.meaning, lines: line.lines }];
+    });
+  }
+
   const listDishes = () =>
     loadAll(
       ({ dishes }) => dishes,
@@ -392,6 +414,7 @@ export function createContentCatalog(
     async getDish(slug) {
       return (await listDishes()).find((dish) => dish.slug === slug);
     },
+    getOrderChanges,
   };
 }
 
@@ -400,6 +423,7 @@ export function libraryFrom(packs: readonly StudioPack[]): PackLibrary {
   return {
     index: indexOf(packs),
     entries: packs.map((pack) => ({ id: pack.id, load: async () => pack })),
+    loadOrderLines: async () => orderLinesOf(packs),
   };
 }
 

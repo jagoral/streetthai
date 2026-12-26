@@ -1,4 +1,4 @@
-import { voices, type Dish, type Voice } from "@streetthai/content";
+import { voices, type Dish, type OrderChange, type Voice } from "@streetthai/content";
 import { Link } from "@tanstack/react-router";
 import type { AudioPlayer } from "../../audio/audio-player.ts";
 import { useSlower, type SlowerStore } from "../../audio/slower-store.ts";
@@ -18,11 +18,18 @@ import { dishWayBack, type DishSearch } from "./dish-way-back.ts";
 import { DishPlate } from "./dish-plate.tsx";
 import { notEverything, whatTheLinesAre } from "./dish-words.ts";
 import { OrderWords } from "./order-words.tsx";
+import { OrderChanges, SaidAfter } from "./order-changes.tsx";
 import { ShowTheVendor } from "./show-the-vendor.tsx";
+import { adviceFor, TasteAdvice, TasteLine } from "./taste-line.tsx";
+import { Caution } from "./taste-marks.tsx";
+import { useDishOrder } from "./use-dish-order.ts";
+import { useSpokenLines } from "./use-spoken-lines.ts";
 import { WhoSaysWhich } from "./who-says-which.tsx";
 
 export interface DishScreenProps {
   dish: Dish;
+  /** What the Learner can ask for after the order. */
+  changes?: readonly OrderChange[];
   audio: AudioPlayer;
   slower: SlowerStore;
   voice: Voice;
@@ -43,6 +50,7 @@ export interface DishScreenProps {
  */
 export function DishScreen({
   dish,
+  changes = noChanges,
   audio,
   slower,
   voice,
@@ -52,15 +60,19 @@ export function DishScreen({
   onBack,
 }: DishScreenProps) {
   const back = dishWayBack(search);
-  const sentence = dish.sentences[voice];
-  const isSlower = useSlower(slower);
+  const { change, choose, order, after, urls } = useDishOrder(dish, changes, voice);
+  const sentence = after ?? order;
+  const playbackRate = useSlower(slower) ? slowerRate : 1;
   const playback = useClipPlayback({
     audio,
     url: sentence.clip?.url,
-    playbackRate: isSlower ? slowerRate : 1,
+    playbackRate,
   });
+  const spokenLines = useSpokenLines({ audio, urls, playbackRate });
   const ride = useBallRide({ playback, line: sentence, motion, carry: audio });
   const { height } = useStageWindow();
+  const advice = adviceFor(dish.slug);
+  const near = changes.length === 0 ? 1 : 0;
 
   return (
     <ScreenFrame
@@ -78,7 +90,7 @@ export function DishScreen({
           <Chevron direction="back" className="size-5.5" />
         </Link>
       }
-      footerClassName="bg-background pt-3.5 pb-[max(34px,env(safe-area-inset-bottom,0px))] compact:pt-2.5 compact:pb-[max(16px,env(safe-area-inset-bottom,0px))] short:pt-1.5 short:pb-[max(10px,env(safe-area-inset-bottom,0px))]"
+      footerClassName="bg-background before:pointer-events-none before:absolute before:inset-x-0 before:bottom-full before:h-1.5 before:bg-linear-to-t before:from-background before:to-transparent pt-2 pb-[max(34px,env(safe-area-inset-bottom,0px))] compact:pt-2.5 compact:pb-[max(16px,env(safe-area-inset-bottom,0px))] short:pt-1.5 short:pb-[max(10px,env(safe-area-inset-bottom,0px))]"
       footer={
         <div className="@container mx-auto max-w-[390px]">
           <div className="flex flex-col gap-3 px-3 @min-[320px]:px-6">
@@ -87,8 +99,9 @@ export function DishScreen({
               <ShowTheVendor
                 name={dish.name}
                 description={dish.description}
-                sentence={sentence}
-                playback={playback}
+                sentence={order}
+                after={after}
+                playback={after === undefined ? playback : spokenLines}
               />
               {sentence.clip && (
                 <PlayButton
@@ -122,27 +135,35 @@ export function DishScreen({
         </div>
         <p
           data-slot="dish-description"
-          className="pt-0.5 text-ui-lead text-pretty wrap-anywhere compact:text-ui-md"
+          className="pt-1.5 text-ui-lead text-pretty wrap-anywhere compact:text-ui-md short:pt-0.5"
         >
           {dish.description}
         </p>
+        <TasteLine slug={dish.slug} className="pt-1 text-ui-lead compact:text-ui-md" />
         {dish.note !== undefined && (
           <p className="pt-2 text-ui-md text-pretty compact:pt-1 short:order-1 short:pb-3">
             {dish.note}
           </p>
         )}
-        <p className="pt-2 text-ui-md text-pretty compact:pt-1">{notEverything}</p>
-        <div className="flex flex-1 flex-col justify-center py-1.5 short:pt-1">
-          <p className="pb-1 text-ui-sm text-muted-foreground [@media(height<50rem)]:hidden">
-            {whatTheLinesAre}
-          </p>
+        <Caution className="pt-2 text-ui-md text-pretty compact:pt-1">{notEverything}</Caution>
+        <div className="flex flex-1 flex-col justify-center pt-4 short:pt-1">
+          {change !== undefined && <SaidAfter order={order} change={change} />}
           <OrderWords
             sentence={sentence}
+            isOneRow={after !== undefined}
+            takenHeight={after === undefined ? undefined : saidAfterHeight}
             largest={largestWord(height)}
             ride={sentence.clip === undefined ? undefined : ride}
           />
+          <OrderChanges
+            changes={changes}
+            chosen={change?.id}
+            onChoose={choose}
+            className="-mt-1 pb-1"
+          />
+          <TasteAdvice sentences={advice.slice(0, near)} className="pb-1.5 text-ui-md" />
         </div>
-        <div className="@container flex flex-col gap-2 pb-1 short:order-2">
+        <div className="@container flex flex-col gap-1 pb-1 short:order-2">
           <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
             <StageChoice
               label="Your polite word"
@@ -152,11 +173,12 @@ export function DishScreen({
               sound
             />
             {sentence.clip !== undefined && (
-              <StageSlower slower={isSlower} onSlowerChange={slower.set} />
+              <StageSlower slower={playbackRate !== 1} onSlowerChange={slower.set} />
             )}
           </div>
           <WhoSaysWhich className="text-ui-md text-pretty" />
-          <p className="text-ui-md text-pretty [@media(height>=50rem)]:hidden">{whatTheLinesAre}</p>
+          <TasteAdvice sentences={advice.slice(near)} className="text-ui-md" />
+          <p className="text-ui-md text-pretty">{whatTheLinesAre}</p>
           {sentence.clip?.source === "preview" && (
             <p className="text-ui-sm text-muted-foreground">AI voice</p>
           )}
@@ -166,7 +188,11 @@ export function DishScreen({
   );
 }
 
+const noChanges: readonly OrderChange[] = [];
+/** The two rows of "First" and "Then" over a change, in px. */
+const saidAfterHeight = 26;
+
 /** The largest word in frame px, so that the whole order stands above the buttons on a phone of this height. */
 function largestWord(height: number): number {
-  return Math.max(24, Math.min(42, Math.round(height * 0.043)));
+  return Math.max(24, Math.min(42, Math.round(height * 0.034)));
 }

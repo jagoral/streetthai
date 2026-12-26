@@ -13,6 +13,7 @@ const content = {
   ...manySetsCatalog,
   getDish: frozenCatalog.getDish,
   listDishes: frozenCatalog.listDishes,
+  getOrderChanges: frozenCatalog.getOrderChanges,
 };
 
 useAppPage("dish-page-test", [390, 844]);

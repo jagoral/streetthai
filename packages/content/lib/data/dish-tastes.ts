@@ -22,6 +22,12 @@ export const orderChanges = {
 export type OrderChangeId = keyof typeof orderChanges;
 
 /**
+ * Whether the page of a dish says the lines of a paid Topic too, with their sound. Only the line is free there: its
+ * Phrase Card, the replies and the Topic need the Thailand Pass. `false` leaves the lines of the free Topics.
+ */
+export const dishesSayPaidLines: boolean = true;
+
+/**
  * What the usual plate of a dish is like. It never says that something is missing from a dish, because
  * somebody with an allergy would read that as a promise.
  */

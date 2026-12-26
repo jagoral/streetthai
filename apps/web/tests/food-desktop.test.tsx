@@ -12,7 +12,7 @@ import { FoodMenu } from "../src/features/food/food-menu.tsx";
 import { orderParts } from "../src/features/food/order-parts.ts";
 import { createStageMemory } from "../src/stage/stage-memory.ts";
 import { mountPaths, useRidePage } from "./ball-ride-harness.tsx";
-import { packDish, packDishes, worstCaseDish } from "./dish-content.ts";
+import { changesOf, packDish, packDishes, worstCaseDish } from "./dish-content.ts";
 import { FakeAudioPlayer } from "./fake-audio-player.ts";
 import { FakeRideMotion } from "./fake-ride-motion.ts";
 import type { MountedRoutes } from "./router-harness.tsx";
@@ -287,6 +287,11 @@ test.each([
       expect(stage.scrollWidth, `${slug}`).toBeLessThanOrEqual(stage.clientWidth);
       expect(stage.scrollHeight, `${slug}`).toBeLessThanOrEqual(stage.clientHeight);
       expect(rowsOfWords(), `${slug}`).toBe(2);
+      for (const change of changesOf(slug)) {
+        await page.getByRole("button", { name: change.name }).click();
+        await expect.element(page.getByText(change.meaning)).toBeVisible();
+        expect(stage.scrollHeight, `${slug}, ${change.id}`).toBeLessThanOrEqual(stage.clientHeight);
+      }
     }
   },
 );
@@ -335,6 +340,7 @@ function mount(initialPath: string, shown: readonly Dish[] = dishes): MountedFoo
       <DishDesktop
         dishes={shown}
         dish={dish}
+        changes={changesOf(dish.slug)}
         audio={audio}
         slower={slower}
         voice={voice}
