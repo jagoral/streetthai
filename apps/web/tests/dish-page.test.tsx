@@ -236,7 +236,7 @@ test.each([
   [375, 667],
   [390, 844],
 ])(
-  "at %i x %i a guest sees who says which polite word, and can add the egg, without scrolling",
+  "at %i x %i a guest sees who says which polite word, and can add the egg and take it back, without scrolling",
   async (width, height) => {
     await page.viewport(width, height);
     await mountApp("/food/pad-kra-pao");
@@ -248,6 +248,9 @@ test.each([
     if (footer === null) throw new Error("the page has no buttons");
     expect(boxOf(egg.element()).bottom).toBeLessThanOrEqual(boxOf(footer).top);
     expect(boxOf(who.element()).bottom).toBeLessThan(boxOf(egg.element()).top);
+    await egg.click();
+    await expect.element(page.getByText("Add a fried egg, please.")).toBeVisible();
+    await expect.poll(() => boxOf(egg.element()).bottom).toBeLessThanOrEqual(boxOf(footer).top);
   },
 );
 

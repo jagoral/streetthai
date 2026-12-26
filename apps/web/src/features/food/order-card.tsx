@@ -1,6 +1,7 @@
 import { voices, type Dish, type OrderChange, type Voice } from "@streetthai/content";
-import { useId } from "react";
+import { useEffect, useId, useRef } from "react";
 import { useVoiced } from "../../components/device-marks.tsx";
+import { prefersReducedMotion } from "../../lib/reduced-motion.ts";
 import { StageChoice } from "../../stage/stage-controls.tsx";
 import { meantWords } from "../phrases/word-meanings.ts";
 import { orderParts } from "./order-parts.ts";
@@ -18,7 +19,7 @@ export interface OrderCardProps {
 
 /**
  * What a guest is about to ask for, in plain words and with its English: the order, and under it the change that
- * is chosen. The polite word and the changes stand here too, because they change what the vendor hears. Very large
+ * is chosen, which a low phone brings into sight whole, with its button. The polite word and the changes stand here too, because they change what the vendor hears. Very large
  * text takes the room of the frame.
  */
 export function OrderCard({
@@ -31,15 +32,25 @@ export function OrderCard({
 }: OrderCardProps) {
   const heading = useId();
   const voiced = useVoiced();
+  const card = useRef<HTMLElement>(null);
+  const chosen = change?.id;
+  useEffect(() => {
+    if (chosen === undefined) return;
+    card.current?.scrollIntoView({
+      block: "nearest",
+      behavior: prefersReducedMotion() ? "instant" : "smooth",
+    });
+  }, [chosen]);
   const order = dish.sentences[voice];
   const { firstRow = order.syllables.length } = orderParts(order);
   const amount = amountOf(order);
   return (
     <div className="@container pt-3.5">
       <section
+        ref={card}
         aria-labelledby={heading}
         data-slot="order-card"
-        className="flex flex-col gap-2 compact:gap-1 rounded-3xl border border-border bg-card px-4.5 pt-2 pb-3.5 text-card-foreground max-[359px]:px-3.5 @max-[16rem]:border-none @max-[16rem]:bg-transparent @max-[16rem]:px-0"
+        className="scroll-mb-28 flex flex-col gap-2 compact:gap-1 rounded-3xl border border-border bg-card px-4.5 pt-2 pb-3.5 text-card-foreground max-[359px]:px-3.5 @max-[16rem]:border-none @max-[16rem]:bg-transparent @max-[16rem]:px-0"
       >
         <div className="@container flex flex-wrap items-center justify-between gap-x-3">
           <h2 id={heading} className="text-ui-md font-medium">

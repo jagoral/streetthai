@@ -173,12 +173,14 @@ export function DishScreen({
             ride={order.clip === undefined ? undefined : orderRide}
           />
           {after !== undefined && (
-            <OrderWords
-              sentence={after}
-              isOneRow
-              largest={largestWord}
-              ride={after.clip === undefined ? undefined : afterRide}
-            />
+            <div className="pt-5">
+              <OrderWords
+                sentence={after}
+                isOneRow
+                largest={largestWord}
+                ride={after.clip === undefined ? undefined : afterRide}
+              />
+            </div>
           )}
           {order.clip?.source === "preview" && (
             <p className="text-ui-sm text-muted-foreground">AI voice</p>
