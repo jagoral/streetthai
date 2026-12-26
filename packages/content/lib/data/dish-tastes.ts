@@ -1,7 +1,10 @@
 /** How a dish usually tastes of chili. A dish with `a-little` stands neither under "Not spicy" nor under "Spicy". */
 export type DishHeat = "not-spicy" | "a-little" | "spicy";
 
-/** What a Learner can ask for after the order: the id of the card that says it, and its short name. */
+/**
+ * What a Learner can ask for after the order: the id of the card that says it, and its short name. The page of a
+ * dish says these lines without the Thailand Pass, also those of a paid Topic (ADR-0012), and no others.
+ */
 export const orderChanges = {
   "less-spicy": "Less spicy",
   "no-chili": "No chili",
