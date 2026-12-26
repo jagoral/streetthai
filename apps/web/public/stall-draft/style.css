@@ -915,3 +915,78 @@ s.j {
     bottom: 58px;
   }
 }
+
+.keys {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  margin-bottom: 14px;
+}
+.keys button {
+  min-height: 56px;
+  border-radius: 16px;
+  background: var(--card);
+  color: var(--fg);
+  font-size: 20px;
+  font-weight: 600;
+}
+.keys button:active {
+  transform: scale(0.97);
+}
+.busy .keys {
+  opacity: 0.4;
+}
+.lost em {
+  display: none;
+}
+@media (min-width: 900px) {
+  .lost em {
+    display: block;
+    margin-top: 4px;
+    font-size: 13px;
+  }
+}
+.ear {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  margin-left: 10px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0.45;
+}
+.hearing .ear {
+  opacity: 1;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .hearing .ear {
+    animation: hear 0.7s ease-in-out infinite alternate;
+  }
+  @keyframes hear {
+    to {
+      transform: scale(1.18);
+    }
+  }
+}
+
+.keys button {
+  display: grid;
+  place-items: center;
+  padding: 0;
+  text-align: center;
+}
+.lost em {
+  font-style: normal;
+}
+.ear {
+  align-self: center;
+}
+.bye h1 {
+  margin-bottom: 24px;
+}
+.bye .got svg {
+  max-height: 96px;
+}
