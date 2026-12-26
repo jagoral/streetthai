@@ -279,6 +279,11 @@
     "wordMeanings": ["dish", "which"],
     "date": "2026-12-26"
   },
+  "119b4486c15c06bf1946fc8182693a558f2e44446a3584448339c7133a896dd2": {
+    "thai": "ชื่ออะไรครับ",
+    "wordMeanings": ["name", "what"],
+    "date": "2026-12-26"
+  },
   "12573f85c8e29b0c87e55d48c9fccbe5343760db3c594eeafa84e586213daff2": {
     "thai": "ชอบมากครับ",
     "wordMeanings": ["like", "very much"],
@@ -3141,6 +3146,11 @@
     "wordMeanings": ["eat", "here", "or", "go back", "home"],
     "date": "2026-12-25"
   },
+  "d639e00ad9c321989fed901d4738c10655ed33d9c73ce31aee6fa3e6af96de60": {
+    "thai": "ชอบเมืองไทยไหมครับ",
+    "wordMeanings": ["like", "country", "Thai", "or not?"],
+    "date": "2026-12-26"
+  },
   "d6965c66c9b675851ce389e94ff0632e9645746d55c74704ac61fe33e916fb07": {
     "thai": "ใส่น้ำเชื่อมไหมครับ",
     "wordMeanings": ["put in", "syrup", "or not?"],
@@ -3569,6 +3579,11 @@
   "f4f7a28a8632680563625af190445c045265b45e8b3cec147fc261f37f7b5ddd": {
     "thai": "เดือนหน้าแล้วนะครับ",
     "wordMeanings": ["month", "next", "already", "softens"],
+    "date": "2026-12-26"
+  },
+  "f527aa4f76b8f63e28750e7164b919336fdccd8e09ab25fa2668443c0f036f6a": {
+    "thai": "กินข้าวหรือยังครับ",
+    "wordMeanings": ["eat", "meal", "or", "not yet"],
     "date": "2026-12-26"
   },
   "f5cd6a66327de573b33010052bdeda7f6e6082a10d2b3fbee31515efc7793524": {

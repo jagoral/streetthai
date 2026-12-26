@@ -25,6 +25,7 @@ const wait = `addEventListener("click",function(f){f=f.target.closest("button:no
  * there is no circle, also where storage is blocked. Once the app runs, the app speaks about its own errors.
  * While it waits for the app, a tap on a button brings a line.
  *
- * It stands in the HTML of every page and runs without the app, so each letter of it counts.
+ * It stands in the HTML of every page and runs without the app, so each letter of it counts. Its place is the
+ * body: a script in the head waits for the styles, and until then Chromium asks for no more code files.
  */
 export const loadingScript = `(function(){var d=document,e=d.documentElement,n=0,l;${tell}${help}${watch};${wait}})()`;

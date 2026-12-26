@@ -334,6 +334,16 @@ test("the app a Learner installs stays under its ceiling", () => {
   expect(size.compressed).toBeLessThanOrEqual(allowed(ceiling.compressed));
 });
 
+test("no page has a script in its head, where it would hold back the code files until the styles are there", () => {
+  const names = precachedUrls().filter((url) => !/\.\w+$/.test(url));
+  expect(names.length).toBeGreaterThan(topics.length);
+  const heads = names.map((name) => {
+    const [head = ""] = builtFile(name).toString("utf8").split("<body");
+    return { name, scripts: head.match(/<script/g)?.length ?? 0 };
+  });
+  expect(heads.filter(({ scripts }) => scripts > 0)).toEqual([]);
+});
+
 test("Home loads no window for signing in, and none of the code of dialogs, before it can be used", () => {
   const html = builtFile("/").toString("utf8");
   const scripts = new Set([...html.matchAll(scriptInPage)].flatMap(([, url]) => url ?? []));
