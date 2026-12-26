@@ -2,7 +2,7 @@
   "get-past": {
     "meaning": "Excuse me, can I get past?",
     "tip": "Say it softly and lower your head a little as you go past.",
-    "line": "ขอ=kɔ̌ɔ:r=may_I_have ทาง=taang:m=way หน่อย=nɔ̀i:l=a_little *",
+    "line": "ขอ=kɔ̌ɔ:r=may_I_have ทาง=taang:m=way หน่อย=nɔ̀i:l=please *",
     "replies": [
       {
         "meaning": "Of course.",

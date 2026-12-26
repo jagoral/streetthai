@@ -19,6 +19,13 @@ export {
   type ConversationSource,
   type FirstConversation,
 } from "./lib/first-conversation.ts";
+export {
+  dishTastes,
+  orderChanges,
+  type DishHeat,
+  type DishTaste,
+  type OrderChangeId,
+} from "./lib/data/dish-tastes.ts";
 export { freeTopics } from "./lib/data/free-topics.ts";
 export { setsOfPairs, wordGroups, type WordGroup } from "./lib/data/word-groups.ts";
 export {

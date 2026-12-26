@@ -10,7 +10,7 @@
   "cut-it-for-me": {
     "meaning": "Please peel it for me.",
     "tip": "Hand over the fruit as you ask. To have it cut up, say hàn hâi nɔ̀i.",
-    "line": "ปอก=bpɔ̀ɔk:l=peel ให้=hâi:f=for_me หน่อย=nɔ̀i:l=a_little *",
+    "line": "ปอก=bpɔ̀ɔk:l=peel ให้=hâi:f=for_me หน่อย=nɔ̀i:l=please *",
     "replies": [
       {
         "meaning": "Sure, one moment.",
@@ -27,7 +27,7 @@
   "cut-it-up": {
     "meaning": "Please cut it up for me.",
     "tip": "Say it after you have chosen the fruit. To have it peeled and cut, say bpɔ̀ɔk lɛ́ɛo hàn hâi nɔ̀i.",
-    "line": "หั่น=hàn:l=cut_up ให้=hâi:f=for_me หน่อย=nɔ̀i:l=a_little *",
+    "line": "หั่น=hàn:l=cut_up ให้=hâi:f=for_me หน่อย=nɔ̀i:l=please *",
     "replies": [
       {
         "meaning": "Sure, one moment.",

@@ -138,7 +138,7 @@
   "photo-of-us": {
     "meaning": "Could you take a photo of us, please?",
     "tip": "This is the more polite version, good for a stranger. Hold out your phone with the camera already open.",
-    "line": "ถ่าย=tàai:l=take รูป=rûup:f=photo ให้=hâi:f=for_us หน่อย=nɔ̀i:l=a_little ได้=dâai:f=can ไหม=mái:h=or_not? *",
+    "line": "ถ่าย=tàai:l=take รูป=rûup:f=photo ให้=hâi:f=for_us หน่อย=nɔ̀i:l=please ได้=dâai:f=can ไหม=mái:h=or_not? *",
     "replies": [
       {
         "meaning": "Sure. One, two, three!",
@@ -155,7 +155,7 @@
   "photo-please": {
     "meaning": "Please take a photo of us.",
     "tip": "Say kɔ̌ɔ-tôot, excuse me, first, then hold out your phone. Hâi means for us, and nɔ̀i, a little, only softens the request.",
-    "line": "ถ่าย=tàai:l=take รูป=rûup:f=photo ให้=hâi:f=for_us หน่อย=nɔ̀i:l=a_little *",
+    "line": "ถ่าย=tàai:l=take รูป=rûup:f=photo ให้=hâi:f=for_us หน่อย=nɔ̀i:l=please *",
     "replies": [
       {
         "meaning": "Sure. One, two, three!",
