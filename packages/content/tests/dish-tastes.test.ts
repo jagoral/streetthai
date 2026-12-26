@@ -108,6 +108,22 @@ test("a dish that is always hot can be asked for with less, or says why not", ()
   ).toEqual([]);
 });
 
+test("nobody is offered the sauce on the side where it comes in its own bowl", () => {
+  const inItsOwnBowl = tastes.filter(([, { advice = [] }]) =>
+    advice.some((sentence) => sentence.includes("in its own bowl")),
+  );
+  expect(inItsOwnBowl.map(([slug]) => slug).toSorted()).toEqual([
+    "gai-yang",
+    "khao-man-gai",
+    "khao-mok-gai",
+  ]);
+  expect(
+    inItsOwnBowl.flatMap(([slug, { changes }]) =>
+      changes.includes("sauce-on-the-side") ? [slug] : [],
+    ),
+  ).toEqual([]);
+});
+
 test("a dish says only changes with sound, in its own order", async () => {
   const [less, none] = await catalog.getOrderChanges("som-tam");
   expect(less).toMatchObject({ id: "less-spicy", name: "Less spicy" });
