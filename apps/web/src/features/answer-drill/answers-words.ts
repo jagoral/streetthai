@@ -29,6 +29,11 @@ export function answersDetail(access: ListAccess | undefined, met: number): stri
   return access?.hasPaidAccess === true ? task : `Free. ${task}`;
 }
 
+/** Whether the exercise is still closed for a Learner who met this many phrases. Its row then has no arrow. */
+export function opensLaterThan(met: number): boolean {
+  return met < firstPhrases;
+}
+
 /** What a screen reader says for the way to it. */
 export function answersLabel(access: ListAccess | undefined, met: number): string {
   return `${answersTitle}. ${answersDetail(access, met)}`;
