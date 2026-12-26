@@ -64,6 +64,28 @@ const largestTopicPage: Readonly<Record<PhraseAccess, number>> = {
   pass: 62_000,
 };
 
+/**
+ * The most code that a page may ask for before it can be used, compressed, in bytes: up to 2% over the
+ * builds of 26 December 2026. On a line of 1.6 Mbit/s each 20 kB take 0.1 s. Code that a page
+ * needs only later belongs in a dynamic import, which this does not count.
+ */
+const mostCodeBeforeUse = {
+  "/": 334_000,
+  phrases: 337_500,
+  "phrases/hello": 370_000,
+  "topics/greetings": 339_000,
+  food: 350_000,
+  prices: 362_500,
+  answers: 366_000,
+} as const;
+
+/** What a red run says. The list of all phrases is part of this code, so a content PR can be the one. */
+const codeCeilingHelp =
+  "Raise the number in mostCodeBeforeUse in this PR and give the reason in its text, as for new phrases, or let the page load less code.";
+
+/** The address of a script that a page starts, or asks for ahead of time. */
+const scriptInPage = /<(?:script|link)\b[^>]*?\b(?:src|href)="\/(assets\/[^"]+\.js)"/g;
+
 /** An id in an address, or in the data that the page hands to the app. */
 const idInPage = /(?:phrases\/|phrase=|\bid:")([a-z0-9-]+)/g;
 
@@ -181,6 +203,18 @@ test("no phrase page is larger than its ceiling, however many phrases there are"
   const tooLarge = sizes
     .filter(({ access, bytes }) => bytes > largestPage[access])
     .map(({ route, bytes }) => `${route}: ${bytes}`);
+  expect(tooLarge).toEqual([]);
+});
+
+test("no page asks for more code than its ceiling before it can be used", () => {
+  const tooLarge = Object.entries(mostCodeBeforeUse).flatMap(([route, most]) => {
+    const html = builtFile(route).toString("utf8");
+    const scripts = new Set([...html.matchAll(scriptInPage)].flatMap(([, url]) => url ?? []));
+    const bytes = total([...scripts].map((url) => gzipSync(builtFile(url)).length));
+    expect(scripts.size).toBeGreaterThan(1);
+    noteLargest(`Code before ${route} can be used`, [{ route, bytes }], most);
+    return bytes <= most ? [] : [`${route}: ${bytes} bytes of ${most}. ${codeCeilingHelp}`];
+  });
   expect(tooLarge).toEqual([]);
 });
 
