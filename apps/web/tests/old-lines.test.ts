@@ -8,7 +8,8 @@ import {
 import { committedLibrary } from "@streetthai/content/committed";
 import fixture from "../../../src/content/fixtures/first-conversation.json";
 import { afterEach, expect, test } from "vitest";
-import { noChoices, saidIds } from "../src/features/conversation/conversation-steps.ts";
+import { noChoices } from "../src/features/conversation/conversation-places.ts";
+import { saidIds } from "../src/features/conversation/conversation-steps.ts";
 import { createMetDaysStore, metDaysKey } from "../src/features/old-lines/met-days.ts";
 import { oldLines, type OldLinesQuestion } from "../src/features/old-lines/old-lines.ts";
 import { createPlaceStore } from "../src/features/topics/places.ts";
