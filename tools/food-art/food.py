@@ -109,11 +109,11 @@ def pieces(p,lo,meat,cx,cy,k=1):
     return ''.join(o)
 def mound(p,lo,cx,cy,rx,ry,covered):
     "a heap of rice with small grains and an edge of its own, so that it stands out from the plate; no grains where something covers them"
-    from more import grains,pal2
-    R=random.Random(7);n=46 if not lo else 24;q=pal2(p)
+    from more import pal2
+    l=1.700 if not lo else 2.400;R=random.Random(7);n=46 if not lo else 24;q=pal2(p)
     L=[(cx+rx*.93*math.cos(6.283*k/n)*R.uniform(.97,1.02),cy+ry*.93*math.sin(6.283*k/n)*R.uniform(.97,1.02)) for k in range(n)]+spread(9,cx,cy,rx*.84,ry*.84,5.700 if not lo else 8.600,300 if not lo else 110)
     L=[v for v in L if not covered(*v)]
-    return G('Rice',P(wob(cx,cy+1.500,rx+(3 if not lo else 4.500),ry+(3 if not lo else 4.500),7,20,.02,.02),p['rice2']),P(wob(cx,cy,rx,ry,7,20,.02,.02),q['gap']),grains(L,p['white'],5 if not lo else 7.600,7,1.700 if not lo else 2.400))
+    return G('Rice',P(wob(cx,cy+1.500,rx+(3 if not lo else 4.500),ry+(3 if not lo else 4.500),7,20,.02,.02),p['rice2']),P(wob(cx,cy,rx,ry,7,20,.02,.02),q['gap']),S(''.join(f'M{f1(x-u)} {f1(y-v)}l{f1(2*u)} {f1(2*v)}' for x,y,u,v in ((x,y,l*math.cos(a),l*math.sin(a)) for x,y in L for a in [R.uniform(0,3.14)])),p['white'],5 if not lo else 7.600))
 def basil_rice(p,lo,meat,spice,egg,omelette):
     "holy basil the way a stall plates it: rice on one side, the stir-fry beside it, the egg on the rice"
     cx,cy=134,103;R=random.Random(11);c=('pork','pork3','pork','pork2','pork3')
