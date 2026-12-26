@@ -41,6 +41,8 @@
     "กิจ": ["gìt"],
     "กิน": ["gin"],
     "กิโล": ["gì-loo"],
+    "กี": ["gii"],
+    "กีฬา": ["gii-laa"],
     "กี่": ["gìi"],
     "กี่โมง": ["gìi-moong"],
     "กุญแจ": ["gun-jɛɛ"],
@@ -95,7 +97,10 @@
     "คน": ["kon"],
     "คนเดียว": ["kon-diao"],
     "คม": ["kom"],
+    "ครอบ": ["krɔ̂ɔp"],
+    "ครอบครัว": ["krɔ̂ɔp-kruua"],
     "ครับ": ["kráp"],
+    "ครัว": ["kruua"],
     "ครั้ง": ["kráng"],
     "คราว": ["kraao"],
     "ครีม": ["kriim"],
@@ -420,6 +425,7 @@
     "ผู้ชาย": ["pûu-chaai"],
     "ผู้หญิง": ["pûu-yǐng"],
     "ผู้ใหญ่": ["pûu-yài"],
+    "ผ่อน": ["pɔ̀n"],
     "ผ่า": ["pàa"],
     "ผ้า": ["pâa"],
     "ผ้าเช็ดตัว": ["pâa-chét-dtuua"],
@@ -451,6 +457,7 @@
     "พอดี": ["pɔɔ-dii"],
     "พะแนง": ["pá-nɛɛng"],
     "พัก": ["pák"],
+    "พักผ่อน": ["pák-pɔ̀n"],
     "พัด": ["pát"],
     "พัดลม": ["pát-lom"],
     "พัน": ["pan"],
@@ -466,6 +473,8 @@
     "พ่อ": ["pɔ̂ɔ"],
     "ฟัง": ["fang"],
     "ฟัน": ["fan"],
+    "ฟุต": ["fút"],
+    "ฟุตบอล": ["fút-bɔn", "fút-bɔl"],
     "ฟ้า": ["fáa"],
     "ภรรยา": ["pan-yaa", "pan-rá-yaa"],
     "ภัย": ["pai"],
@@ -742,6 +751,7 @@
     "ห้า": ["hâa"],
     "ห้าม": ["hâam"],
     "ห้าสิบ": ["hâa-sìp"],
+    "ฬา": ["laa"],
     "อ": ["ɔɔ", "ɔɔ-àang", "à-"],
     "อยาก": ["yàak"],
     "อยู่": ["yùu"],
@@ -901,6 +911,7 @@
     "เรื่อย": ["rʉ̂ai"],
     "เร็ว": ["reo"],
     "เลย": ["ləəi"],
+    "เลิก": ["lə̂ək"],
     "เลีย": ["liia"],
     "เลี้ยง": ["líiang"],
     "เลี้ยว": ["líao"],
@@ -1027,6 +1038,7 @@
     "ใกล้": ["glâi"],
     "ใคร": ["krai"],
     "ใจ": ["jai"],
+    "ใจดี": ["jai-dii"],
     "ใช่": ["châi"],
     "ใช้": ["chái"],
     "ใน": ["nai"],
@@ -1848,6 +1860,11 @@
       "within": 122,
       "commonerOrder": null
     },
+    "คนที่นี่ใจดีทุกคนเลย": {
+      "whole": 0,
+      "within": 0,
+      "commonerOrder": null
+    },
     "คนละสามร้อยบาท": {
       "whole": 0,
       "within": 0,
@@ -2243,6 +2260,11 @@
       "within": 55,
       "commonerOrder": null
     },
+    "ชอบฟังเพลงแบบไหน": {
+      "whole": 1,
+      "within": 4,
+      "commonerOrder": null
+    },
     "ชอบมะม่วง": {
       "whole": 0,
       "within": 1,
@@ -2281,6 +2303,11 @@
     "ชอบอันไหน": {
       "whole": 0,
       "within": 32,
+      "commonerOrder": null
+    },
+    "ชอบเพลงเก่า": {
+      "whole": 0,
+      "within": 2,
       "commonerOrder": null
     },
     "ชอบเพลงไทยไหม": {
@@ -3803,6 +3830,11 @@
       "within": 104247,
       "commonerOrder": null
     },
+    "พี่ก็ใจดีเหมือนกัน": {
+      "whole": 0,
+      "within": 0,
+      "commonerOrder": null
+    },
     "พี่ชาย": {
       "whole": 868,
       "within": 11065,
@@ -3871,6 +3903,11 @@
     "ฟัง": {
       "whole": 148,
       "within": 57868,
+      "commonerOrder": null
+    },
+    "ฟังทุกแบบเลย": {
+      "whole": 0,
+      "within": 0,
       "commonerOrder": null
     },
     "ฟังเพลง": {
@@ -4168,6 +4205,16 @@
       "within": 0,
       "commonerOrder": "ลอง มี ใบ นี้ ดู"
     },
+    "มีลูกไหม": {
+      "whole": 2,
+      "within": 90,
+      "commonerOrder": null
+    },
+    "มีสองคน": {
+      "whole": 1,
+      "within": 100,
+      "commonerOrder": null
+    },
     "มีสีดำกับสีขาว": {
       "whole": 0,
       "within": 0,
@@ -4187,6 +4234,11 @@
       "whole": 0,
       "within": 0,
       "commonerOrder": null
+    },
+    "มีหมาสองตัว": {
+      "whole": 0,
+      "within": 1,
+      "commonerOrder": "มี หมา ตัว สอง"
     },
     "มีห้องไหม": {
       "whole": 1,
@@ -4331,6 +4383,11 @@
     "ยังไม่มาเลย": {
       "whole": 6,
       "within": 92,
+      "commonerOrder": null
+    },
+    "ยังไม่มี": {
+      "whole": 71,
+      "within": 3433,
       "commonerOrder": null
     },
     "ยังไม่รวมค่าน้ำค่าไฟนะ": {
@@ -5148,6 +5205,11 @@
       "within": 254,
       "commonerOrder": null
     },
+    "สอนให้ได้นะ": {
+      "whole": 0,
+      "within": 1,
+      "commonerOrder": null
+    },
     "สะอาด": {
       "whole": 15,
       "within": 6039,
@@ -5763,6 +5825,11 @@
       "within": 0,
       "commonerOrder": null
     },
+    "อยากเรียนทำอาหารไทย": {
+      "whole": 0,
+      "within": 0,
+      "commonerOrder": null
+    },
     "อยากได้เท่าไหร่": {
       "whole": 1,
       "within": 28,
@@ -5796,6 +5863,16 @@
     "อยู่": {
       "whole": 166,
       "within": 443798,
+      "commonerOrder": null
+    },
+    "อยู่กับครอบครัวไหม": {
+      "whole": 0,
+      "within": 1,
+      "commonerOrder": null
+    },
+    "อยู่กับพ่อแม่": {
+      "whole": 0,
+      "within": 98,
       "commonerOrder": null
     },
     "อยู่ชั้นสอง": {
@@ -5856,6 +5933,11 @@
     "อยู่บ้าน": {
       "whole": 16,
       "within": 3842,
+      "commonerOrder": null
+    },
+    "อยู่บ้านพักผ่อน": {
+      "whole": 0,
+      "within": 9,
       "commonerOrder": null
     },
     "อยู่มานานแค่ไหนแล้ว": {
@@ -6808,6 +6890,11 @@
       "within": 0,
       "commonerOrder": "เปล่า มา ซื้อ จาก ตลาด"
     },
+    "เปล่าอยู่คนเดียว": {
+      "whole": 0,
+      "within": 0,
+      "commonerOrder": null
+    },
     "เปิด": {
       "whole": 138,
       "within": 31620,
@@ -6946,6 +7033,11 @@
     "เมนูอยู่บนผนัง": {
       "whole": 0,
       "within": 0,
+      "commonerOrder": null
+    },
+    "เมนูไหน": {
+      "whole": 1,
+      "within": 3,
       "commonerOrder": null
     },
     "เมษายน": {
@@ -7093,6 +7185,21 @@
       "within": 1318,
       "commonerOrder": null
     },
+    "เลิกงานกี่โมง": {
+      "whole": 2,
+      "within": 29,
+      "commonerOrder": null
+    },
+    "เลี้ยงสัตว์ไหม": {
+      "whole": 0,
+      "within": 0,
+      "commonerOrder": null
+    },
+    "เลี้ยงแมวตัวหนึ่ง": {
+      "whole": 0,
+      "within": 0,
+      "commonerOrder": null
+    },
     "เลี้ยวขวา": {
       "whole": 40,
       "within": 321,
@@ -7133,6 +7240,16 @@
       "within": 1,
       "commonerOrder": null
     },
+    "เล่นกีฬาไหม": {
+      "whole": 0,
+      "within": 2,
+      "commonerOrder": null
+    },
+    "เล่นฟุตบอล": {
+      "whole": 2,
+      "within": 356,
+      "commonerOrder": null
+    },
     "เล่นโยคะ": {
       "whole": 0,
       "within": 61,
@@ -7161,6 +7278,11 @@
     "เสาร์อาทิตย์": {
       "whole": 0,
       "within": 99,
+      "commonerOrder": null
+    },
+    "เสาร์อาทิตย์ชอบทำอะไร": {
+      "whole": 0,
+      "within": 0,
       "commonerOrder": null
     },
     "เสียงดังมาก": {
@@ -7656,6 +7778,11 @@
     "แล้วเจอกัน": {
       "whole": 1100,
       "within": 3713,
+      "commonerOrder": null
+    },
+    "แล้วแต่วัน": {
+      "whole": 1,
+      "within": 8,
       "commonerOrder": null
     },
     "แล้วแต่เลย": {
@@ -8308,6 +8435,11 @@
       "within": 3301,
       "commonerOrder": null
     },
+    "ไปเที่ยวกับเพื่อน": {
+      "whole": 3,
+      "within": 52,
+      "commonerOrder": null
+    },
     "ไปเที่ยวด้วยกันนะ": {
       "whole": 3,
       "within": 13,
@@ -8611,6 +8743,11 @@
     "ไม่เผ็ด": {
       "whole": 0,
       "within": 70,
+      "commonerOrder": null
+    },
+    "ไม่เล่นแต่ชอบดู": {
+      "whole": 0,
+      "within": 0,
       "commonerOrder": null
     },
     "ไม่เหนื่อยเลย": {

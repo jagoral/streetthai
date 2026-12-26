@@ -4035,6 +4035,17 @@
             ]
           },
           {
+            "id": "ask-bee-back",
+            "title": "Ask Bee back",
+            "phrases": [
+              "at-the-weekend",
+              "what-kind-of-music",
+              "play-any-sports",
+              "finish-work-when",
+              "learn-to-cook"
+            ]
+          },
+          {
             "id": "how-do-you-feel",
             "title": "How do you feel?",
             "phrases": [
@@ -4215,6 +4226,80 @@
             "Said to: Someone you have just met. Address: Their nickname once you know it. Before that, older sibling when unsure.",
             "They may reply: It's really fun.",
             "They may reply: Not so much."
+          ]
+        },
+        {
+          "kind": "phrase",
+          "id": "at-the-weekend",
+          "situation": "Free time, Ask Bee back",
+          "intent": "Ask a new friend what they usually do on Saturday and Sunday. A habit, not a plan for this weekend.",
+          "sentence": "question",
+          "replies": 2,
+          "notes": [
+            "The line means: What do you do at the weekend?",
+            "Said to: Someone you have just met. Address: Their nickname once you know it. Before that, older sibling when unsure.",
+            "They may reply: I stay at home and rest.",
+            "They may reply: I go out with friends.",
+            "From an earlier review: The short everyday question, with no word for you unless the line needs it. It must not sound like an invitation."
+          ]
+        },
+        {
+          "kind": "phrase",
+          "id": "what-kind-of-music",
+          "situation": "Free time, Ask Bee back",
+          "intent": "Ask back about music: like, listen, song, kind, what. In the words people really use.",
+          "sentence": "question",
+          "replies": 2,
+          "notes": [
+            "The line means: What kind of music do you like?",
+            "Said to: Someone you have just met. Address: Their nickname once you know it. Before that, older sibling when unsure.",
+            "They may reply: I like old songs.",
+            "They may reply: I listen to everything."
+          ]
+        },
+        {
+          "kind": "phrase",
+          "id": "play-any-sports",
+          "situation": "Free time, Ask Bee back",
+          "intent": "Ask whether the person plays a sport.",
+          "sentence": "question",
+          "replies": 2,
+          "notes": [
+            "The line means: Do you play any sports?",
+            "Said to: Someone you have just met. Address: Their nickname once you know it. Before that, older sibling when unsure.",
+            "They may reply: I play football.",
+            "They may reply: No, but I like watching.",
+            "From an earlier review: Keep everything exactly. Only the Sound Spelling of football changes, in the first reply and in the tip: the dictionary and the word ball in the library have the short vowel, bɔn and not bɔɔn."
+          ]
+        },
+        {
+          "kind": "phrase",
+          "id": "finish-work-when",
+          "situation": "Free time, Ask Bee back",
+          "intent": "Ask a new friend at what time their working day ends.",
+          "sentence": "question",
+          "replies": 2,
+          "notes": [
+            "The line means: What time do you finish work?",
+            "Said to: Someone you have just met. Address: Their nickname once you know it. Before that, older sibling when unsure.",
+            "They may reply: At six in the evening.",
+            "They may reply: It depends on the day.",
+            "From an earlier review: Finish work is one everyday expression. Use the same words for what time as the other cards."
+          ]
+        },
+        {
+          "kind": "phrase",
+          "id": "learn-to-cook",
+          "situation": "Free time, Ask Bee back",
+          "intent": "Say what you want to learn: want, learn, make, Thai food.",
+          "sentence": "statement",
+          "replies": 2,
+          "notes": [
+            "The line means: I want to learn to cook Thai food.",
+            "Said to: Someone you have just met. Address: Their nickname once you know it. Before that, older sibling when unsure.",
+            "They may reply: I can teach you!",
+            "They may reply: Which dish?",
+            "From an earlier review: Put another thing to learn in place of cooking: the tip says so in one sentence."
           ]
         },
         {
@@ -7019,6 +7104,16 @@
             ]
           },
           {
+            "id": "after-dinner",
+            "title": "After dinner",
+            "phrases": [
+              "live-with-family",
+              "have-any-children",
+              "have-any-pets",
+              "everyone-is-kind"
+            ]
+          },
+          {
             "id": "time-to-go",
             "title": "Say goodbye",
             "phrases": [
@@ -7207,6 +7302,68 @@
             "They may reply: Are you sure?",
             "They may reply: You only ate a little!",
             "From an earlier review: The tip, in exactly these words: Smile, and add à-rɔ̀i mâak, it was delicious. You can also say ìm lɛ́ɛo, I'm full."
+          ]
+        },
+        {
+          "kind": "phrase",
+          "id": "live-with-family",
+          "situation": "Visiting a friend, After dinner",
+          "intent": "Ask a new friend at the table whether they live with their family. In Thailand many adults do, so the question is normal and warm.",
+          "sentence": "question",
+          "replies": 2,
+          "notes": [
+            "The line means: Do you live with your family?",
+            "Said to: Someone you have just met. Address: Their nickname once you know it. Before that, older sibling when unsure.",
+            "They may reply: Yes, with my parents.",
+            "They may reply: No, I live alone.",
+            "From an earlier review: Keep the line, the Word Meanings, the tip and the first reply exactly. Only the second reply changes: it must not begin with a bare not, because without a pause that says the opposite."
+          ]
+        },
+        {
+          "kind": "phrase",
+          "id": "have-any-children",
+          "situation": "Visiting a friend, After dinner",
+          "intent": "Ask a new friend whether they have children, in the friendly everyday way.",
+          "sentence": "question",
+          "replies": 2,
+          "notes": [
+            "The line means: Do you have any children?",
+            "Said to: Someone you have just met. Address: Their nickname once you know it. Before that, older sibling when unsure.",
+            "They may reply: I have two.",
+            "They may reply: Not yet.",
+            "The wrong register can offend or mislead here.",
+            "How locals use it: People ask this early and mean it kindly. If somebody answers in one word, talk about something else.",
+            "From an earlier review: The everyday word for sons and daughters. The tip says in one sentence that this is a normal question in Thailand, and whom not to press."
+          ]
+        },
+        {
+          "kind": "phrase",
+          "id": "have-any-pets",
+          "situation": "Visiting a friend, After dinner",
+          "intent": "Ask whether the person keeps an animal at home. If people more often ask for a dog or a cat, use that.",
+          "sentence": "question",
+          "replies": 2,
+          "notes": [
+            "The line means: Do you have any pets?",
+            "Said to: Someone you have just met. Address: Their nickname once you know it. Before that, older sibling when unsure.",
+            "They may reply: I have a cat.",
+            "They may reply: I have two dogs.",
+            "A word-for-word translation goes wrong here.",
+            "From an earlier review: Only what people really say aloud: a stiff word for pet is wrong."
+          ]
+        },
+        {
+          "kind": "phrase",
+          "id": "everyone-is-kind",
+          "situation": "Visiting a friend, After dinner",
+          "intent": "Praise the people of the house or the neighbourhood: people here, kind, every person.",
+          "sentence": "statement",
+          "replies": 2,
+          "notes": [
+            "The line means: Everyone here is so kind.",
+            "Said to: Someone you have just met. Address: Their nickname once you know it. Before that, older sibling when unsure.",
+            "They may reply: Thank you!",
+            "They may reply: You are kind too."
           ]
         },
         {
