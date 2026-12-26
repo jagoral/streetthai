@@ -16,6 +16,7 @@ import {
   type ButtonNames,
   type StepButtons,
 } from "../steps/step-buttons.ts";
+import { keysOf, type Choices, type Place } from "./conversation-places.ts";
 import {
   conversationButtons,
   conversationRun,
@@ -28,18 +29,15 @@ import {
   openConversation,
   type ConversationEvent,
   type ConversationRun,
-  type Place,
   type Saying,
 } from "./conversation-run.ts";
 import {
   endPages,
   gapAt,
-  keysOf,
   knownChoices,
   ownKeys,
   stepOf,
   stopsAtGap,
-  type Choices,
   type ConversationStep,
 } from "./conversation-steps.ts";
 
