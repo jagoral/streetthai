@@ -22,7 +22,10 @@ import {
   wordSets,
 } from "../library-map.ts";
 
-/** Agreed with the owner on 25 December 2026 (TOM-131). The first six Scenes are a day each. */
+/**
+ * Agreed with the owner on 25 December 2026 (TOM-131). The first six Scenes are a day each. Since
+ * TOM-178 the four lines for an emergency stand in one Scene.
+ */
 const firstWeek = {
   greetings: [
     ["hello", "my-name-sam", "whats-your-name", "and-you", "thank-you"],
@@ -40,15 +43,16 @@ const firstWeek = {
       "table-for-two",
       "so-hot-today",
       "where-toilet",
-      "help-me",
+      "delicious",
     ],
     ["what-do-you-do", "work-online", "im-a-teacher", "work-at-a-company", "studying", "retired"],
   ],
   "first-days": [
     ["say-that-again", "sorry-what", "speak-a-little-thai", "thank-you-so-much"],
-    ["not-spicy", "no-chili", "less-sweet", "takeaway", "delicious", "really-really-delicious"],
-    ["pay-by-scan", "pay-cash", "stop-here", "im-lost", "to-hospital", "call-an-ambulance"],
+    ["not-spicy", "no-chili", "less-sweet", "really-really-delicious"],
+    ["takeaway", "pay-by-scan", "pay-cash", "stop-here"],
     ["where-off-to", "out-for-walk", "long-time-no-see", "slept-well", "awesome", "take-care"],
+    ["im-lost", "help-me", "to-hospital", "call-an-ambulance"],
   ],
 } as const;
 

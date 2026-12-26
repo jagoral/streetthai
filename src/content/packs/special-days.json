@@ -11,14 +11,15 @@
     "scenes": [
       {
         "id": "good-wishes",
-        "title": "Good wishes",
+        "title": "Holidays and wishes",
         "phrases": [
           "happy-birthday",
           "happy-new-year",
           "happy-songkran",
           "dont-splash-me",
           "good-luck",
-          "get-well-soon"
+          "get-well-soon",
+          "sorry-for-your-loss"
         ]
       },
       {
@@ -1612,6 +1613,98 @@
           }
         }
       ]
+    },
+    {
+      "id": "sorry-for-your-loss",
+      "status": "generated",
+      "meaning": "I'm so sorry for your loss.",
+      "tip": "Say it quietly, and do not smile. At a funeral, put your palms together (a wai) as you say it.",
+      "lines": {
+        "male": {
+          "thai": "เสียใจด้วยนะครับ",
+          "particle": "kráp",
+          "syllables": [
+            {
+              "soundSpelling": "sǐa",
+              "tone": "rising",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "jai",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "dûai",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "ná",
+              "tone": "high",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kráp",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["feel sad", "with you", "softens"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/reactions/sorry-for-your-loss-male-1ff3ce423a46.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.24, 0.6, 0.92, 1.14, 1.3],
+              "ends": [0.6, 0.9, 1.14, 1.3, 1.6],
+              "length": 1.78
+            }
+          }
+        },
+        "female": {
+          "thai": "เสียใจด้วยนะคะ",
+          "particle": "ká",
+          "syllables": [
+            {
+              "soundSpelling": "sǐa",
+              "tone": "rising",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "jai",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "dûai",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "ná",
+              "tone": "high",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "ká",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["feel sad", "with you", "softens"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/reactions/sorry-for-your-loss-female-d5131db03c55.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.22, 0.54, 0.86, 1.08, 1.24],
+              "ends": [0.54, 0.84, 1.08, 1.24, 1.56],
+              "length": 1.85
+            }
+          }
+        }
+      },
+      "cue": "A friend tells you that their grandmother has died.",
+      "replyVariants": []
     },
     {
       "id": "when-is-your-birthday",

@@ -184,7 +184,7 @@ test("a click on a word leaves Enter to Play all, and Down goes on from that wor
   const { audio } = await open("/phrases/words", withPass);
   await link("Fruit, 11 words").click();
   await word(/^pineapple/).click();
-  expect(marked()).toEqual(["pineapple, low tone, low tone, high tone"]);
+  expect(marked()).toEqual(["pineapple, sàp low tone, bpà low tone, rót high tone"]);
   await userEvent.keyboard("{ArrowDown}");
   await expect.element(word(/^watermelon/)).toHaveFocus();
   await word(/^mango,/).click();

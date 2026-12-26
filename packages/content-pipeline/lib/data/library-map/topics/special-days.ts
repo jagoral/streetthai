@@ -13,7 +13,7 @@ export const specialDays: MapTopic = {
   scenes: [
     {
       id: "good-wishes",
-      title: "Good wishes",
+      title: "Holidays and wishes",
       phrases: [
         {
           id: "happy-birthday",
@@ -82,6 +82,19 @@ export const specialDays: MapTopic = {
           verbs: [],
           warnings: [],
           replies: ["Thank you.", "I feel better already."],
+        },
+        {
+          id: "sorry-for-your-loss",
+          meaning: "I'm so sorry for your loss.",
+          intent:
+            "Tell a friend that you feel for them when somebody has died or something very sad has happened: feel sad, too, softener (sǐa-jai dûai ná). Quiet and sincere.",
+          hint: "Keep the line and the Word Meanings. The tip, in exactly these words: Say it quietly, and do not smile. At a funeral, put your palms together (a wai) as you say it.",
+          sentence: "statement",
+          to: "friend",
+          verbs: [],
+          warnings: [],
+          replies: [],
+          cue: "A friend tells you that their grandmother has died.",
         },
       ],
     },
