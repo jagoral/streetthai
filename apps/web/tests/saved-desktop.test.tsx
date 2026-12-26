@@ -3,17 +3,18 @@ import { cdp, page, userEvent } from "vitest/browser";
 import { watchPointerFocus } from "../src/lib/pointer-focus.ts";
 import { mountApp, useAppPage } from "./app-harness.tsx";
 import { learner } from "./billing-harness.ts";
+import { buildUpCatalog } from "./build-up-library.ts";
 import { boxOf, expectNoOverlap, expectReadable, settle } from "./screen-checks.ts";
 
 useAppPage("saved-desktop-test", [1280, 800]);
 
-test("Save is as wide on as off, left of Show to Local, and its message stands under it", async () => {
+test("Save is as wide on as off, right of Show to Local, and its message stands under it", async () => {
   const app = await mountApp("/phrases/how-much");
   app.clock.hold();
   await expect.element(save).toHaveTextContent("Save");
   const off = boxOf(save.element());
   const local = boxOf(page.getByRole("button", { name: "Show to Local" }).element());
-  expect([off.width, off.height, local.left - off.right]).toEqual([102, 44, 8]);
+  expect([off.width, off.height, off.left - local.right]).toEqual([102, 44, 8]);
   const title = boxOf(heading("How much is this?").element());
   await save.click();
   await expect.element(save).toHaveTextContent("Saved");
@@ -22,7 +23,7 @@ test("Save is as wide on as off, left of Show to Local, and its message stands u
   expect(boxOf(heading("How much is this?").element())).toEqual(title);
   const message = boxOf(status.element());
   expect(Math.abs(message.left - off.left - frameInset)).toBeLessThanOrEqual(textWidthGive);
-  expect(message.top).toBeGreaterThan(off.bottom);
+  expect(message.top - off.bottom).toBeCloseTo(0, 0);
 });
 
 test.each([1024, 1280, 1440, 1920])(
@@ -33,29 +34,103 @@ test.each([1024, 1280, 1440, 1920])(
     app.clock.hold();
     await expect.element(heading("One hundred baht.")).toBeVisible();
     const title = boxOf(heading("One hundred baht.").element());
+    await userEvent.keyboard("1");
     await save.click();
     await expect.element(status).toHaveTextContent("Saved on this device");
     await expect.poll(app.stored).toEqual(["how-much"]);
-    expect(boxOf(heading("One hundred baht.").element())).toEqual(title);
-    const line = status.element().parentElement;
-    expectNoOverlap([...(line?.children ?? [])]);
-    expect(boxOf(status.element()).right).toBeLessThanOrEqual(width);
     expect(boxOf(save.element()).width).toBe(width < 1200 ? 44 : 102);
+    await userEvent.keyboard("1");
+    await expect.element(heading("One hundred baht.")).toBeVisible();
+    expect(boxOf(heading("One hundred baht.").element())).toEqual(title);
+    const label = page.getByText("They may say", { exact: true }).first().element().parentElement;
+    expectNoOverlap([status.element(), ...(label?.children ?? [])]);
+    expect(boxOf(status.element()).right).toBeLessThanOrEqual(width);
   },
 );
 
-test.each([1280, 1440, 1920])(
-  "at %i px the message stands under Save, also beside a reply",
-  async (width) => {
-    await page.viewport(width, 800);
-    const app = await mountApp("/phrases/how-much/replies");
-    app.clock.hold();
-    await save.click();
-    await expect.element(status).toHaveTextContent("Saved on this device");
-    const inset = boxOf(status.element()).left - boxOf(save.element()).left;
-    expect(Math.abs(inset - frameInset)).toBeLessThanOrEqual(textWidthGive);
+test.each([1280, 1440, 1920])("at %i px the message stands under Save", async (width) => {
+  await page.viewport(width, 800);
+  const app = await mountApp("/phrases/how-much");
+  app.clock.hold();
+  await save.click();
+  await expect.element(status).toHaveTextContent("Saved on this device");
+  const inset = boxOf(status.element()).left - boxOf(save.element()).left;
+  expect(Math.abs(inset - frameInset)).toBeLessThanOrEqual(textWidthGive);
+});
+
+test.each(["/phrases/how-much", "/phrases/build/can#4"])(
+  "on a reply of %s nothing removes the saved phrase, and the focus on Save goes on",
+  async (path) => {
+    const id = path.includes("build") ? "pay-by-scan" : "how-much";
+    const app = await mountApp(path, { content: buildUpCatalog, saved: [id] });
+    await expect.element(save).toHaveAttribute("aria-pressed", "true");
+    const local = page.getByRole("button", { name: "Show to Local" });
+    const [place, before] = [boxOf(save.element()), boxOf(local.element())];
+    save.element().focus();
+    await userEvent.keyboard("1");
+    await expect.element(page.getByText("They may say").first()).toBeVisible();
+    await expect.element(save).not.toBeInTheDocument();
+    expect(document.activeElement).not.toBe(document.body);
+    const address = app.address();
+    await userEvent.keyboard(" ");
+    expect(app.address()).toBe(address);
+    await expect.element(page.getByRole("button", { name: /^You say: .+ Saved\.$/ })).toBeVisible();
+    expect(boxOf(local.element())).toEqual(before);
+    await userEvent.keyboard("1");
+    await expect.element(save).toHaveAttribute("aria-pressed", "true");
+    expect(boxOf(save.element())).toEqual(place);
+    await userEvent.keyboard(" ");
+    expect(app.address()).toBe(address);
+    expect(await app.stored()).toEqual([id]);
   },
 );
+
+test.each([720, 800])(
+  "in a Build-up %i px high the message leaves the sentence at the end in its place",
+  async (height) => {
+    await page.viewport(1280, height);
+    const app = await mountApp("/phrases/build/can#4", {
+      content: buildUpCatalog,
+      saved: ["pay-by-scan"],
+    });
+    app.clock.hold();
+    const ends = page.getByText(/^The sentence is complete\./);
+    await expect.element(ends).toBeVisible();
+    await expect.element(save).toHaveAttribute("aria-pressed", "true");
+    const place = boxOf(ends.element());
+    await save.click();
+    const message = page.getByText("Removed from Saved", { exact: true });
+    await expect.element(message).toBeVisible();
+    expect(boxOf(ends.element())).toEqual(place);
+  },
+);
+
+test("in a Build-up the message stands right under Save, which keeps the focus in a lower window", async () => {
+  await page.viewport(1280, 800);
+  const app = await mountApp("/phrases/build/can#4", {
+    content: buildUpCatalog,
+    saved: ["pay-by-scan"],
+  });
+  app.clock.hold();
+  await expect.element(save).toHaveAttribute("aria-pressed", "true");
+  save.element().focus();
+  await userEvent.keyboard("{Enter}");
+  const message = page.getByText("Removed from Saved", { exact: true });
+  await expect.element(message).toBeVisible();
+  expect(boxOf(message.element()).top - boxOf(save.element()).bottom).toBeLessThan(4);
+  await page.viewport(1280, 720);
+  await expect.element(save).toHaveFocus();
+});
+
+test("beside a reply a phrase that is not saved shows no mark", async () => {
+  await mountApp("/phrases/how-much");
+  await expect.element(save).toHaveAttribute("aria-pressed", "false");
+  await userEvent.keyboard("1");
+  const own = page.getByRole("button", { name: /^You say: / });
+  await expect.element(own).toBeVisible();
+  expect(own.element().ariaLabel).not.toContain("Saved");
+  expect(own.element().querySelector('[data-slot="bookmark"]')).toBeNull();
+});
 
 test("a mouse click on Save leaves the focus on the row, so Space still plays", async () => {
   const { audio } = await mountApp("/phrases/how-much");
@@ -371,6 +446,6 @@ async function scrollList(inside: Element, to: number): Promise<void> {
 }
 
 /** How far, in px, the message stands in from the left edge of Save in the frame. */
-const frameInset = 18;
+const frameInset = 14;
 /** The words beside Save are up to this many px wider or narrower on another system. */
 const textWidthGive = 1.5;

@@ -146,6 +146,7 @@ function useSaved({
     const own = begin(id, stored);
     try {
       await store.remove(stored);
+      if (visit.read().tap === own) say("Removed from Saved");
     } catch {
       if (visit.read().tap === own) say("Couldn't remove. Try again.");
     }
