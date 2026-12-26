@@ -336,7 +336,9 @@ function ReplyRows({
           })}
         </div>
       )}
-      {note !== undefined && <GoodToKnowRow note={note} />}
+      {note !== undefined && (
+        <GoodToKnowRow note={note} className={reply === undefined ? undefined : "compact:hidden"} />
+      )}
     </div>
   );
 }

@@ -2,6 +2,7 @@ import { expect, test } from "vitest";
 import { page } from "vitest/browser";
 import { mountApp, useAppPage } from "./app-harness.tsx";
 import { buildUpCatalog } from "./build-up-library.ts";
+import { note, notedCatalog } from "./good-to-know-library.ts";
 
 useAppPage("streetthai-sentence-rows-test", [360, 640]);
 
@@ -22,6 +23,25 @@ test("on a low phone the line about the Scene makes room while a reply is large"
   await back.click();
   await expect.element(ends).toBeVisible();
 });
+
+test.each([
+  ["leaves it out", 360, 640, false],
+  ["keeps it", 390, 844, true],
+])(
+  "the note belongs to the learner's own line: under a large reply a phone %s at %i x %i",
+  async (_what, width, height, isKept) => {
+    await page.viewport(width, height);
+    await mountApp("/phrases/how-much", { content: notedCatalog });
+    const row = page.getByRole("button", { name: `Good to know: ${note.title}` });
+    await expect.element(row).toBeVisible();
+    await page.getByRole("button", { name: /^They may say: / }).click();
+    const back = page.getByRole("button", { name: /^Back to / });
+    await expect.element(back).toBeVisible();
+    await expect.poll(() => row.elements().length).toBe(isKept ? 1 : 0);
+    await back.click();
+    await expect.element(row).toBeVisible();
+  },
+);
 
 /** The words of the large line, row by row. */
 function rows(): readonly string[] {
