@@ -20529,6 +20529,32 @@
       "date": "2026-12-25"
     }
   ],
+  "sauce-on-the-side": [
+    {
+      "textHash": "cf1ca6593ba397c019587575b838c143fac32f2f64be4b5443ce9d8b458c5921",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "แยกน้ำจิ้มครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-26"
+    },
+    {
+      "textHash": "cf1ca6593ba397c019587575b838c143fac32f2f64be4b5443ce9d8b458c5921",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "Dipping sauce on the side / Please put the dipping sauce separately.",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-26"
+    }
+  ],
   "say-that-again": [
     {
       "textHash": "b800a42bb1d3389d1c56ed1f55fa7308a71574a821a86d533c9f19caf9c87a81",

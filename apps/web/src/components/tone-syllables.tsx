@@ -6,6 +6,7 @@ import {
   type PhraseSize,
   type PhraseSizeName,
   type Tone,
+  lineJoinGap,
 } from "@streetthai/ui";
 import { Fragment, useLayoutEffect, useRef, useState, type CSSProperties } from "react";
 import { cn } from "../lib/utils.ts";
@@ -20,6 +21,14 @@ export const toneText = {
   high: "text-tone-high",
   rising: "text-tone-rising",
 } as const satisfies Record<Tone, string>;
+
+/**
+ * The hyphen after a syllable of a large line whose syllables are placed one by one, `lineJoinGap` apart. It takes
+ * no space of its own, and it stands as high as in every other line.
+ */
+export function LineHyphen() {
+  return <span aria-hidden="true" className="tone-hyphen" style={lineHyphenStyle} />;
+}
 
 /** The syllables of a line, word by word. */
 export function wordsOfLine(syllables: readonly Syllable[]): Syllable[][] {
@@ -448,3 +457,8 @@ function estimatedWidths(phrase: readonly (readonly Syllable[])[]): readonly (re
     ),
   );
 }
+
+const lineHyphenStyle: CSSProperties & Record<"--line-join-gap", string> = {
+  "--line-join-gap": `${lineJoinGap}em`,
+  marginRight: `-${lineJoinGap}em`,
+};
