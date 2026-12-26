@@ -1,0 +1,392 @@
+{
+  "id": "more-everyday-verbs",
+  "automatedChecksPassed": true,
+  "spotCheck": null,
+  "isWhole": false,
+  "wordSet": {
+    "title": "Meet, send, play, stop",
+    "endsOn": "where-shall-we-meet"
+  },
+  "phrases": [],
+  "prices": [],
+  "dishes": [],
+  "words": [
+    {
+      "id": "word-do-meet",
+      "status": "generated",
+      "meaning": "meet",
+      "lines": {
+        "male": {
+          "thai": "เจอ",
+          "syllables": [
+            {
+              "soundSpelling": "jəə",
+              "tone": "mid",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["meet"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/more-everyday-verbs/word-do-meet-male-3099802ac819.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.16],
+              "ends": [0.54],
+              "length": 0.89
+            }
+          }
+        },
+        "female": {
+          "thai": "เจอ",
+          "syllables": [
+            {
+              "soundSpelling": "jəə",
+              "tone": "mid",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["meet"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/more-everyday-verbs/word-do-meet-female-7ea4eabbc9a9.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.08],
+              "ends": [0.6],
+              "length": 0.84
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "word-do-send",
+      "status": "generated",
+      "meaning": "send",
+      "lines": {
+        "male": {
+          "thai": "ส่ง",
+          "syllables": [
+            {
+              "soundSpelling": "sòng",
+              "tone": "low",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["send"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/more-everyday-verbs/word-do-send-male-a36857ef3e4f.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.18],
+              "ends": [0.58],
+              "length": 0.76
+            }
+          }
+        },
+        "female": {
+          "thai": "ส่ง",
+          "syllables": [
+            {
+              "soundSpelling": "sòng",
+              "tone": "low",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["send"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/more-everyday-verbs/word-do-send-female-f338c8ab8b9c.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.18],
+              "ends": [0.62],
+              "length": 0.78
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "word-do-try",
+      "status": "generated",
+      "meaning": "try (to see how it is)",
+      "lines": {
+        "male": {
+          "thai": "ลอง",
+          "syllables": [
+            {
+              "soundSpelling": "lɔɔng",
+              "tone": "mid",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["try"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/more-everyday-verbs/word-do-try-male-c63076acc274.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.18],
+              "ends": [0.62],
+              "length": 0.81
+            }
+          }
+        },
+        "female": {
+          "thai": "ลอง",
+          "syllables": [
+            {
+              "soundSpelling": "lɔɔng",
+              "tone": "mid",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["try"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/more-everyday-verbs/word-do-try-female-c54b8125a5b6.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.18],
+              "ends": [0.62],
+              "length": 0.81
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "word-do-teach",
+      "status": "generated",
+      "meaning": "teach",
+      "lines": {
+        "male": {
+          "thai": "สอน",
+          "syllables": [
+            {
+              "soundSpelling": "sɔ̌ɔn",
+              "tone": "rising",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["teach"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/more-everyday-verbs/word-do-teach-male-7ca3d849371a.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.18],
+              "ends": [0.66],
+              "length": 0.86
+            }
+          }
+        },
+        "female": {
+          "thai": "สอน",
+          "syllables": [
+            {
+              "soundSpelling": "sɔ̌ɔn",
+              "tone": "rising",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["teach"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/more-everyday-verbs/word-do-teach-female-53e68c8d8bad.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.18],
+              "ends": [0.7],
+              "length": 0.86
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "word-do-start",
+      "status": "generated",
+      "meaning": "start",
+      "lines": {
+        "male": {
+          "thai": "เริ่ม",
+          "syllables": [
+            {
+              "soundSpelling": "rə̂əm",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["start"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/more-everyday-verbs/word-do-start-male-202ed53bc9b7.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.16],
+              "ends": [0.64],
+              "length": 0.89
+            }
+          }
+        },
+        "female": {
+          "thai": "เริ่ม",
+          "syllables": [
+            {
+              "soundSpelling": "rə̂əm",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["start"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/more-everyday-verbs/word-do-start-female-51f8fbd4cf0a.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.14],
+              "ends": [0.7],
+              "length": 0.86
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "word-do-stop",
+      "status": "generated",
+      "meaning": "stop (doing something)",
+      "lines": {
+        "male": {
+          "thai": "หยุด",
+          "syllables": [
+            {
+              "soundSpelling": "yùt",
+              "tone": "low",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["stop"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/more-everyday-verbs/word-do-stop-male-40c9513c3d25.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.18],
+              "ends": [0.52],
+              "length": 0.71
+            }
+          }
+        },
+        "female": {
+          "thai": "หยุด",
+          "syllables": [
+            {
+              "soundSpelling": "yùt",
+              "tone": "low",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["stop"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/more-everyday-verbs/word-do-stop-female-f14bf7792e80.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.18],
+              "ends": [0.6],
+              "length": 0.68
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "word-do-play",
+      "status": "generated",
+      "meaning": "play",
+      "lines": {
+        "male": {
+          "thai": "เล่น",
+          "syllables": [
+            {
+              "soundSpelling": "lên",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["play"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/more-everyday-verbs/word-do-play-male-ad09f9c60bdb.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.16],
+              "ends": [0.58],
+              "length": 0.86
+            }
+          }
+        },
+        "female": {
+          "thai": "เล่น",
+          "syllables": [
+            {
+              "soundSpelling": "lên",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["play"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/more-everyday-verbs/word-do-play-female-8eed9d8dbf5b.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.16],
+              "ends": [0.7],
+              "length": 0.89
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "word-do-wash",
+      "status": "generated",
+      "meaning": "wash (hands, dishes)",
+      "lines": {
+        "male": {
+          "thai": "ล้าง",
+          "syllables": [
+            {
+              "soundSpelling": "láang",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["wash"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/more-everyday-verbs/word-do-wash-male-d49f5c615556.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.18],
+              "ends": [0.64],
+              "length": 0.89
+            }
+          }
+        },
+        "female": {
+          "thai": "ล้าง",
+          "syllables": [
+            {
+              "soundSpelling": "láang",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["wash"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/more-everyday-verbs/word-do-wash-female-dbb78e5a4c7e.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.18],
+              "ends": [0.7],
+              "length": 0.86
+            }
+          }
+        }
+      }
+    }
+  ],
+  "buildUps": []
+}

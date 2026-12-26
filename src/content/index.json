@@ -9993,6 +9993,73 @@
     "buildUps": []
   },
   {
+    "id": "more-everyday-verbs",
+    "automatedChecksPassed": true,
+    "spotCheck": null,
+    "isWhole": false,
+    "wordSet": {
+      "title": "Meet, send, play, stop",
+      "endsOn": "where-shall-we-meet",
+      "saidWordId": "word-do-meet",
+      "hasPreviewAudio": true,
+      "specialLetters": ["ɔ", "ə"]
+    },
+    "phrases": [],
+    "words": [
+      {
+        "id": "word-do-meet",
+        "status": "generated",
+        "meaning": "meet",
+        "isVoiced": true
+      },
+      {
+        "id": "word-do-send",
+        "status": "generated",
+        "meaning": "send",
+        "isVoiced": true
+      },
+      {
+        "id": "word-do-try",
+        "status": "generated",
+        "meaning": "try (to see how it is)",
+        "isVoiced": true
+      },
+      {
+        "id": "word-do-teach",
+        "status": "generated",
+        "meaning": "teach",
+        "isVoiced": true
+      },
+      {
+        "id": "word-do-start",
+        "status": "generated",
+        "meaning": "start",
+        "isVoiced": true
+      },
+      {
+        "id": "word-do-stop",
+        "status": "generated",
+        "meaning": "stop (doing something)",
+        "isVoiced": true
+      },
+      {
+        "id": "word-do-play",
+        "status": "generated",
+        "meaning": "play",
+        "isVoiced": true
+      },
+      {
+        "id": "word-do-wash",
+        "status": "generated",
+        "meaning": "wash (hands, dishes)",
+        "isVoiced": true
+      }
+    ],
+    "prices": [],
+    "dishes": [],
+    "buildUps": []
+  },
+  {
     "id": "opposites",
     "automatedChecksPassed": true,
     "spotCheck": null,
@@ -10065,6 +10132,85 @@
         "id": "word-is-weak",
         "status": "generated",
         "meaning": "weak (a person)",
+        "isVoiced": true
+      }
+    ],
+    "prices": [],
+    "dishes": [],
+    "buildUps": []
+  },
+  {
+    "id": "fried-grilled-boiled",
+    "automatedChecksPassed": true,
+    "spotCheck": null,
+    "isWhole": true,
+    "wordSet": {
+      "title": "Cooking and ingredients",
+      "endsOn": "order-holy-basil",
+      "saidWordId": "word-chili",
+      "hasPreviewAudio": true,
+      "specialLetters": ["ɔ"]
+    },
+    "phrases": [],
+    "words": [
+      {
+        "id": "word-deep-fried",
+        "status": "generated",
+        "meaning": "deep-fried",
+        "isVoiced": true
+      },
+      {
+        "id": "word-stir-fried",
+        "status": "generated",
+        "meaning": "stir-fried",
+        "isVoiced": true
+      },
+      {
+        "id": "word-grilled",
+        "status": "generated",
+        "meaning": "grilled",
+        "isVoiced": true
+      },
+      {
+        "id": "word-boiled",
+        "status": "generated",
+        "meaning": "boiled",
+        "isVoiced": true
+      },
+      {
+        "id": "word-soup",
+        "status": "generated",
+        "meaning": "soup (Western style)",
+        "isVoiced": true
+      },
+      {
+        "id": "word-garlic",
+        "status": "generated",
+        "meaning": "garlic",
+        "isVoiced": true
+      },
+      {
+        "id": "word-chili",
+        "status": "generated",
+        "meaning": "chili",
+        "isVoiced": true
+      },
+      {
+        "id": "word-lime",
+        "status": "generated",
+        "meaning": "lime",
+        "isVoiced": true
+      },
+      {
+        "id": "word-tofu",
+        "status": "generated",
+        "meaning": "tofu",
+        "isVoiced": true
+      },
+      {
+        "id": "word-mushroom",
+        "status": "generated",
+        "meaning": "mushroom",
         "isVoiced": true
       }
     ],
