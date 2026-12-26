@@ -201,10 +201,13 @@ export function noteOf(
 ): Note | undefined {
   const { key, words } = step;
   if (run.hasFailed) return { text: failedText };
-  if (run.isWriting) {
-    const what = key === "own-name" ? "Your name" : "The name of your country";
-    return { text: `${what} stays on this device. The recording does not say it.` };
-  }
+  if (run.isWriting)
+    return {
+      text:
+        key === "own-name"
+          ? "Your name stays on this device. The recording does not say it."
+          : "The English name is fine for now. If we have the Thai name, you will hear it. What you write stays on this device.",
+    };
   const isPlaying = run.saying?.what === "line";
   if (isFromMemory(run)) return talkNote(run, step, isPlaying);
   const isNow = run.isHeard && !isPlaying;
@@ -253,7 +256,7 @@ export function noteOf(
             now: "Now say it with your own country.",
             text: run.choices.ownCountry === "" ? "You can use its English name for now." : "",
           }
-        : { text: `Listen first. ${stopsBefore}` };
+        : { ...saysOnly(words), text: "Listen first. The recording says only" };
     case "own-work":
       return listenFirst;
     case "nice":
@@ -325,12 +328,12 @@ function knowsName(place: Place): boolean {
 
 function talkNote(
   { isHeard, choices }: ConversationRun,
-  { key, speaker }: ConversationStep,
+  { key, speaker, words }: ConversationStep,
   isPlaying: boolean,
 ): Note | undefined {
   if (speaker === "neighbour") return undefined;
   if (isPlaying && key === "own-name") return { text: "Sam is an example." };
-  if (isPlaying && gapAt(key, choices) !== undefined) return { text: stopsBefore };
+  if (isPlaying && gapAt(key, choices) !== undefined) return saysOnly(words);
   if (isHeard) return { text: "Say it once more, or go on." };
   if (key === "own-name")
     return { text: "Say your name, lips spread for", sound: newVowel.letter, after: "." };
@@ -343,7 +346,18 @@ const newVowel: LetterHelp = {
   letter: "ʉ",
   text: "This letter is a vowel. Say “oo” as in “food”, with your lips spread, not round.",
 };
-const stopsBefore = "The recording stops before your country.";
+/** What a recording says that stops before the word of the Learner. */
+function saysOnly(words: ConversationStep["words"]): Note {
+  const said = words.slice(
+    0,
+    words.findIndex(({ isGap }) => isGap),
+  );
+  return {
+    text: "The recording says only",
+    sound: said.map(({ syllables }) => spelled(syllables)).join(" "),
+    after: ". You say the rest.",
+  };
+}
 
 /** The one who talks with the Learner, before and after they said their name. */
 const other = { stranger: "Your neighbour", name: "Bee" } as const;

@@ -69,13 +69,13 @@ export function Answers({
         >
           {label}
         </p>
-        {showsMore && (
+        {asksCountry && conversation.moreCountries.length > 0 && (
           <button
             type="button"
             onClick={() => onCountry("another")}
             className="-my-2 flex min-h-11 touch-control items-center text-ui-md underline underline-offset-4"
           >
-            My country is not here
+            Write your country
           </button>
         )}
       </div>

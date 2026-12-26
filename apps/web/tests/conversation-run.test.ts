@@ -73,12 +73,12 @@ describe("line by line", () => {
     const answered = conversationRun(asks, { type: "chose-country", country: "another" });
     expect([answered.isWriting, answered.isOpen]).toEqual([true, true]);
     expect(plain(answered)).toBe(
-      "The name of your country stays on this device. The recording does not say it.",
+      "The English name is fine for now. If we have the Thai name, you will hear it. What you write stays on this device.",
     );
     const wrote = conversationRun(answered, { type: "wrote", text: " Brazil " });
     expect(wrote.choices).toMatchObject({ country: "another", ownCountry: "Brazil" });
     expect(status(wrote)).toBe(
-      "Your turn: I’m from Brazil. maa jàak Brazil kráp. Listen first. The recording stops before your country.",
+      "Your turn: I’m from Brazil. maa jàak Brazil kráp. Listen first. The recording says only maa jàak. You say the rest.",
     );
     const sounds = after(wrote, "pressed", "landed");
     expect([sounds.isOpen, status(sounds)]).toEqual([true, status(wrote)]);
@@ -229,7 +229,9 @@ describe("Talk with Bee", () => {
 
   test("another country is never an example while it sounds", () => {
     const own = at({ part: "talk", key: "own-country" }, { ...polish, country: "another" });
-    expect(plain(after(own, "pressed"))).toBe("The recording stops before your country.");
+    expect(plain(after(own, "pressed"))).toBe(
+      "The recording says only maa jàak. You say the rest.",
+    );
   });
 
   test("Bee's line that opens in silence shows its English", () => {

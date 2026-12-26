@@ -15,14 +15,14 @@ afterEach(resetZoom);
 describe("“Another country”", () => {
   test("opens the further countries in the order of the alphabet, and Back leads to the nine", async () => {
     const { motion, log } = await opened();
-    expect(buttons()).toHaveLength(10);
+    expect(buttons()).toHaveLength(11);
     await press("Another country", motion);
     const names = buttons().slice(1);
     expect(names).toEqual(names.toSorted((one, other) => one.localeCompare(other, "en")));
-    expect([names.length, buttons()[0]]).toEqual([19, "My country is not here"]);
+    expect([names.length, buttons()[0]]).toEqual([19, "Write your country"]);
     expect(document.activeElement?.textContent).toBe("More countries");
     await act(() => document.querySelector<HTMLElement>('[aria-label="Back"]')?.click());
-    expect(buttons()).toHaveLength(10);
+    expect(buttons()).toHaveLength(11);
     expect(document.activeElement?.textContent).toBe("Another country");
     expect(log).toEqual([]);
   });
@@ -40,10 +40,9 @@ describe("“Another country”", () => {
     expect(document.querySelector('[aria-pressed="true"]')?.textContent).toBe("Ireland");
   });
 
-  test("“My country is not here” lets the Learner write it, and the clip stops before it", async () => {
+  test("“Write your country” stands beside the nine too, and the clip stops before what is written", async () => {
     const { motion, kept, audio } = await opened();
-    await press("Another country", motion);
-    await press("My country is not here", motion);
+    await press("Write your country", motion);
     expect(title()).toBe("I’m from …");
     await write("Brazil");
     expect([title(), kept.at(-1)?.ownCountry]).toEqual(["I’m from Brazil.", "Brazil"]);
@@ -67,7 +66,7 @@ describe("“Another country”", () => {
   test("a written country that we have is the real line with its sound", async () => {
     const { motion, kept } = await opened();
     await press("Another country", motion);
-    await press("My country is not here", motion);
+    await press("Write your country", motion);
     await write("spain");
     expect([title(), kept.at(-1)?.country]).toEqual(["I’m from Spain.", "from-spain"]);
     expect(document.activeElement?.ariaLabel).toBe("Play");
@@ -86,7 +85,7 @@ describe("“Another country”", () => {
     await userEvent.keyboard("{Enter}");
     await glide(motion, 900);
     await userEvent.keyboard("{ArrowLeft}");
-    expect(buttons()).toHaveLength(10);
+    expect(buttons()).toHaveLength(11);
     await glide(motion, 900);
     await userEvent.keyboard("{Enter}");
     await glide(motion, 900);
@@ -128,12 +127,12 @@ test.for([
   { width: 390, height: 664 },
   { width: 1024, height: 640 },
   { width: 1280, height: 720 },
-])("“My country is not here” is in sight at once at $width x $height", async (room) => {
+])("“Write your country” is in sight at once at $width x $height", async (room) => {
   await page.viewport(room.width, room.height);
   const { motion } = await opened({}, room.width >= 1024);
+  expect(find("Write your country").getBoundingClientRect().bottom).toBeLessThan(room.height);
   await press("Another country", motion);
-  const { bottom } = find("My country is not here").getBoundingClientRect();
-  expect(bottom).toBeLessThan(room.height);
+  expect(find("Write your country").getBoundingClientRect().bottom).toBeLessThan(room.height);
 });
 
 async function opened(choices: Partial<Choices> = {}, isWide = false): Promise<Opened> {
