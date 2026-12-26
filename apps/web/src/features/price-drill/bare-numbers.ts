@@ -1,5 +1,6 @@
 import type { ContentCatalog, PriceItem } from "@streetthai/content";
 import type { StageMemory } from "../../stage/stage-memory.ts";
+import type { PriceQuestion } from "./price-questions.ts";
 import type { MissedPrice } from "./price-run.ts";
 
 /** A price of the exercise: a vendor's sentence, or only the number as its Word Set says it. */
@@ -37,13 +38,23 @@ export function pricesForRun(
   return knowsNumbers.has(memory) ? prices.filter(({ isBare }) => isBare !== true) : prices;
 }
 
-/** Notes the end of a run. */
-export function noteRunEnd(memory: StageMemory, missed: readonly MissedPrice[]): void {
-  if (!missed.some(isBareNumber)) knowsNumbers.add(memory);
+/** Whether the question at `index` is the first whole sentence of a run that began with a bare number. */
+export function isFirstSentence(questions: readonly PriceQuestion[], index: number): boolean {
+  const [first] = questions;
+  if (first === undefined || !isBareNumber(first)) return false;
+  return questions.findIndex((question) => !isBareNumber(question)) === index;
 }
 
-function isBareNumber({ question }: MissedPrice): boolean {
-  return bareNumbers.some(({ word }) => word === question.id);
+/** What the page says on that question, where the Learner may still wait for the number alone. */
+export const nowInSentence = "Now the number is in a sentence.";
+
+/** Notes the end of a run. */
+export function noteRunEnd(memory: StageMemory, missed: readonly MissedPrice[]): void {
+  if (!missed.some(({ question }) => isBareNumber(question))) knowsNumbers.add(memory);
+}
+
+function isBareNumber({ id }: PriceQuestion): boolean {
+  return bareNumbers.some(({ word }) => word === id);
 }
 
 /** The only amounts below 100 that both a Word Set and a price say, but for 21, whose "one" sounds different. */

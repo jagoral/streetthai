@@ -155,6 +155,33 @@ test("skipping every price on a phone leaves the same way, and only the first on
   await expect.poll(app.address).toBe("/phrases/words/numbers");
 });
 
+test("the first sentence after the bare numbers says so, and nothing moves for it", async () => {
+  await page.viewport(360, 640);
+  const app = await open("/prices", { content: onePrice });
+  const line = page.getByText("Now the number is in a sentence.");
+  const tile = page.getByRole("button", { name: /^\d+ baht/ }).first();
+  const topOfTile = () => Math.round(boxOf(tile.element()).top);
+  const hear = async () => {
+    await expect
+      .element(page.getByRole("button", { name: /^Play the price/ }))
+      .toHaveAttribute("aria-pressed", "true");
+    app.audio.finish();
+    await expect.element(tile).toHaveAttribute("data-result", "live");
+  };
+  await page.getByRole("button", { name: /^Play the price/ }).click();
+  await hear();
+  await expect.element(line).not.toBeInTheDocument();
+  const top = topOfTile();
+  await tile.click();
+  await page.getByRole("button", { name: "Next" }).click();
+  await expect.element(page.getByText("2 of 2")).toBeVisible();
+  await expect.element(line).toBeVisible();
+  expect(topOfTile()).toBe(top);
+  await hear();
+  await tile.click();
+  await expect.element(line).not.toBeInTheDocument();
+});
+
 test("only Numbers and the Topic about paying lead to the exercise", async () => {
   const app = await open("/phrases/words/fruits", withPass);
   await expect.element(page.getByRole("link", { name: /in a phrase/ })).toBeVisible();
