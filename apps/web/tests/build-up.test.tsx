@@ -427,7 +427,7 @@ test("only the last step has Save, More and the replies", async () => {
   await glide(motion, 700);
   expect(extras()).toEqual([1, 1, 1]);
   await page.getByRole("button", { name: "More" }).click();
-  await expect.element(page.getByRole("button", { name: "Show to Local" })).toBeVisible();
+  await expect.element(page.getByRole("button", { name: "Show to a local" })).toBeVisible();
 });
 
 interface OpenOptions {

@@ -159,7 +159,7 @@ test.each([
   }
 });
 
-test("the last step has Save, Show to Local and two replies, and the other steps have none of them", async () => {
+test("the last step has Save, Show to a local and two replies, and the other steps have none of them", async () => {
   const { motion } = await open("can", { step: 2, isHeard: false });
   expect(extras()).toEqual([0, 0, 0]);
   await key("1");
@@ -376,7 +376,7 @@ function buttons(): readonly string[] {
 }
 
 function extras(): readonly number[] {
-  return [/^Save/, "Show to Local", /^They may say/].map(
+  return [/^Save/, "Show to a local", /^They may say/].map(
     (name) => page.getByRole("button", { name }).elements().length,
   );
 }
