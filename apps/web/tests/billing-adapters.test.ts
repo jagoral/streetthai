@@ -289,7 +289,7 @@ describe("pollEntitlementActivation", () => {
     try {
       await db.entitlement.preload();
       const clock = createFakeClock("2026-01-01T00:00:00.000Z");
-      const reported: z.ZodError[] = [];
+      const reported: z.core.$ZodError[] = [];
       let attempt = 0;
 
       const result = await pollEntitlementActivation({
@@ -319,7 +319,7 @@ describe("pollEntitlementActivation", () => {
       expect(result.kind).toBe("activated");
       expect(attempt).toBe(3);
       expect(reported).toHaveLength(1);
-      expect(reported[0]).toBeInstanceOf(z.ZodError);
+      expect(reported[0]).toBeInstanceOf(z.core.$ZodError);
     } finally {
       await db.close();
     }
@@ -391,7 +391,7 @@ describe("refreshEntitlementFromServer", () => {
       const session = createSessionStore();
       session.write({ learnerId: "learner-1", email: "maya@example.com", token: "tok_1" });
 
-      const reported: z.ZodError[] = [];
+      const reported: z.core.$ZodError[] = [];
       let mode: "malformed" | "offline" = "malformed";
       const billingApi = createHttpBillingApiClient({
         session,
@@ -409,9 +409,9 @@ describe("refreshEntitlementFromServer", () => {
       const driftResult = await refreshEntitlementFromServer(billingApi, db, clock, {
         onSchemaError: (error) => reported.push(error),
       });
-      expect(driftResult).toEqual({ refreshed: false, error: expect.any(z.ZodError) });
+      expect(driftResult).toEqual({ refreshed: false, error: expect.any(z.core.$ZodError) });
       expect(reported).toHaveLength(1);
-      expect(reported[0]).toBeInstanceOf(z.ZodError);
+      expect(reported[0]).toBeInstanceOf(z.core.$ZodError);
       expect(db.readOfflineEntitlement(clock.now()).status).toBe("thailand_pass");
 
       mode = "offline";

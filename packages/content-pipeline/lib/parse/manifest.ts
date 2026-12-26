@@ -8,6 +8,7 @@ import {
   packWordSetSchema,
 } from "@streetthai/content";
 import { z } from "zod";
+import { omit } from "zod/mini";
 
 /** Every item StreetThai gives a voice, by Topic, with the brief the owner agreed to. */
 export type Manifest = z.infer<typeof manifestSchema>;
@@ -181,7 +182,7 @@ const dishSchema = z.strictObject({
   /** The part of the menu it stands in. The dishes are listed in the order of the menu. */
   dishKind: z.enum(dishKinds),
   description: dishDescriptionSchema,
-  note: dishNoteSchema.optional(),
+  note: z.optional(dishNoteSchema),
 });
 
 const itemSchema = z.discriminatedUnion("kind", [
@@ -195,9 +196,9 @@ const topicSchema = z.strictObject({
   id,
   title: english,
   /** What a Topic of phrases says about itself. The owner decides its access. */
-  about: packTopicSchema.omit({ title: true }).optional(),
+  about: z.optional(omit(packTopicSchema, { title: true })),
   /** What a Word Set says about itself, and the phrase of the map it ends on. */
-  wordSet: packWordSetSchema.omit({ title: true }).optional(),
+  wordSet: z.optional(omit(packWordSetSchema, { title: true })),
   /** Whether the native speaker reads every item of the Topic, or a sample of it. */
   nativeReads: z.enum(["all", "sample"]),
   /** Recorded for a test of the voice, and never published to Learners. */
