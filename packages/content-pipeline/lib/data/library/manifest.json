@@ -8043,52 +8043,12 @@
       "items": [
         {
           "kind": "word",
-          "id": "word-thirty-five",
-          "situation": "The Word Set \"Building numbers\"",
-          "intent": "Say \"thirty-five\" on its own.",
-          "sentence": "statement",
-          "notes": [
-            "Prices often drop the last “ten” or “hundred”: rɔ́ɔi yîi is 120, pan sɔ̌ɔng is 1,200."
-          ]
-        },
-        {
-          "kind": "word",
-          "id": "word-forty-five",
-          "situation": "The Word Set \"Building numbers\"",
-          "intent": "Say \"forty-five\" on its own.",
-          "sentence": "statement",
-          "notes": [
-            "Prices often drop the last “ten” or “hundred”: rɔ́ɔi yîi is 120, pan sɔ̌ɔng is 1,200."
-          ]
-        },
-        {
-          "kind": "word",
-          "id": "word-sixty",
-          "situation": "The Word Set \"Building numbers\"",
-          "intent": "Say \"sixty\" on its own.",
-          "sentence": "statement",
-          "notes": [
-            "Prices often drop the last “ten” or “hundred”: rɔ́ɔi yîi is 120, pan sɔ̌ɔng is 1,200."
-          ]
-        },
-        {
-          "kind": "word",
-          "id": "word-hundred-and-twenty",
-          "situation": "The Word Set \"Building numbers\"",
-          "intent": "Say \"a hundred and twenty\" on its own.",
-          "sentence": "statement",
-          "notes": [
-            "Prices often drop the last “ten” or “hundred”: rɔ́ɔi yîi is 120, pan sɔ̌ɔng is 1,200."
-          ]
-        },
-        {
-          "kind": "word",
           "id": "word-eleven",
           "situation": "The Word Set \"Building numbers\"",
           "intent": "Say \"eleven\" on its own.",
           "sentence": "statement",
           "notes": [
-            "Prices often drop the last “ten” or “hundred”: rɔ́ɔi yîi is 120, pan sɔ̌ɔng is 1,200."
+            "Said short: rɔ́ɔi yîi 120, rɔ́ɔi hâa 150, pan sɔ̌ɔng 1,200. In full: nʉ̀ng rɔ́ɔi hâa bàat 105."
           ]
         },
         {
@@ -8098,7 +8058,7 @@
           "intent": "Say \"twelve\" on its own.",
           "sentence": "statement",
           "notes": [
-            "Prices often drop the last “ten” or “hundred”: rɔ́ɔi yîi is 120, pan sɔ̌ɔng is 1,200."
+            "Said short: rɔ́ɔi yîi 120, rɔ́ɔi hâa 150, pan sɔ̌ɔng 1,200. In full: nʉ̀ng rɔ́ɔi hâa bàat 105."
           ]
         },
         {
@@ -8108,7 +8068,47 @@
           "intent": "Say \"twenty-one\" on its own.",
           "sentence": "statement",
           "notes": [
-            "Prices often drop the last “ten” or “hundred”: rɔ́ɔi yîi is 120, pan sɔ̌ɔng is 1,200."
+            "Said short: rɔ́ɔi yîi 120, rɔ́ɔi hâa 150, pan sɔ̌ɔng 1,200. In full: nʉ̀ng rɔ́ɔi hâa bàat 105."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "word-thirty-five",
+          "situation": "The Word Set \"Building numbers\"",
+          "intent": "Say \"thirty-five\" on its own.",
+          "sentence": "statement",
+          "notes": [
+            "Said short: rɔ́ɔi yîi 120, rɔ́ɔi hâa 150, pan sɔ̌ɔng 1,200. In full: nʉ̀ng rɔ́ɔi hâa bàat 105."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "word-forty-five",
+          "situation": "The Word Set \"Building numbers\"",
+          "intent": "Say \"forty-five\" on its own.",
+          "sentence": "statement",
+          "notes": [
+            "Said short: rɔ́ɔi yîi 120, rɔ́ɔi hâa 150, pan sɔ̌ɔng 1,200. In full: nʉ̀ng rɔ́ɔi hâa bàat 105."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "word-sixty",
+          "situation": "The Word Set \"Building numbers\"",
+          "intent": "Say \"sixty\" on its own.",
+          "sentence": "statement",
+          "notes": [
+            "Said short: rɔ́ɔi yîi 120, rɔ́ɔi hâa 150, pan sɔ̌ɔng 1,200. In full: nʉ̀ng rɔ́ɔi hâa bàat 105."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "word-hundred-and-twenty",
+          "situation": "The Word Set \"Building numbers\"",
+          "intent": "Say \"a hundred and twenty\" on its own.",
+          "sentence": "statement",
+          "notes": [
+            "Said short: rɔ́ɔi yîi 120, rɔ́ɔi hâa 150, pan sɔ̌ɔng 1,200. In full: nʉ̀ng rɔ́ɔi hâa bàat 105."
           ]
         },
         {
@@ -8118,7 +8118,7 @@
           "intent": "Say \"a hundred and fifty\" on its own.",
           "sentence": "statement",
           "notes": [
-            "Prices often drop the last “ten” or “hundred”: rɔ́ɔi yîi is 120, pan sɔ̌ɔng is 1,200."
+            "Said short: rɔ́ɔi yîi 120, rɔ́ɔi hâa 150, pan sɔ̌ɔng 1,200. In full: nʉ̀ng rɔ́ɔi hâa bàat 105."
           ]
         },
         {
@@ -8128,7 +8128,7 @@
           "intent": "Say \"one thousand two hundred\" on its own.",
           "sentence": "statement",
           "notes": [
-            "Prices often drop the last “ten” or “hundred”: rɔ́ɔi yîi is 120, pan sɔ̌ɔng is 1,200."
+            "Said short: rɔ́ɔi yîi 120, rɔ́ɔi hâa 150, pan sɔ̌ɔng 1,200. In full: nʉ̀ng rɔ́ɔi hâa bàat 105."
           ]
         },
         {
@@ -8138,13 +8138,13 @@
           "intent": "Say \"twelve thousand\" on its own.",
           "sentence": "statement",
           "notes": [
-            "Prices often drop the last “ten” or “hundred”: rɔ́ɔi yîi is 120, pan sɔ̌ɔng is 1,200."
+            "Said short: rɔ́ɔi yîi 120, rɔ́ɔi hâa 150, pan sɔ̌ɔng 1,200. In full: nʉ̀ng rɔ́ɔi hâa bàat 105."
           ]
         }
       ],
       "buildUps": [],
       "wordSet": {
-        "note": "Prices often drop the last “ten” or “hundred”: rɔ́ɔi yîi is 120, pan sɔ̌ɔng is 1,200.",
+        "note": "Said short: rɔ́ɔi yîi 120, rɔ́ɔi hâa 150, pan sɔ̌ɔng 1,200. In full: nʉ̀ng rɔ́ɔi hâa bàat 105.",
         "endsOn": "how-much"
       }
     },

@@ -6889,13 +6889,31 @@
     "isWhole": true,
     "wordSet": {
       "title": "Building numbers",
-      "note": "Prices often drop the last “ten” or “hundred”: rɔ́ɔi yîi is 120, pan sɔ̌ɔng is 1,200.",
+      "note": "Said short: rɔ́ɔi yîi 120, rɔ́ɔi hâa 150, pan sɔ̌ɔng 1,200. In full: nʉ̀ng rɔ́ɔi hâa bàat 105.",
       "endsOn": "how-much",
       "hasPreviewAudio": true,
       "specialLetters": ["ʉ", "ɔ"]
     },
     "phrases": [],
     "words": [
+      {
+        "id": "word-eleven",
+        "status": "generated",
+        "meaning": "eleven",
+        "isVoiced": true
+      },
+      {
+        "id": "word-twelve",
+        "status": "generated",
+        "meaning": "twelve",
+        "isVoiced": true
+      },
+      {
+        "id": "word-twenty-one",
+        "status": "generated",
+        "meaning": "twenty-one",
+        "isVoiced": true
+      },
       {
         "id": "word-thirty-five",
         "status": "generated",
@@ -6918,24 +6936,6 @@
         "id": "word-hundred-and-twenty",
         "status": "generated",
         "meaning": "a hundred and twenty",
-        "isVoiced": true
-      },
-      {
-        "id": "word-eleven",
-        "status": "generated",
-        "meaning": "eleven",
-        "isVoiced": true
-      },
-      {
-        "id": "word-twelve",
-        "status": "generated",
-        "meaning": "twelve",
-        "isVoiced": true
-      },
-      {
-        "id": "word-twenty-one",
-        "status": "generated",
-        "meaning": "twenty-one",
         "isVoiced": true
       },
       {
