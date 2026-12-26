@@ -11,6 +11,7 @@ import { AnswerEndStage } from "./answer-end-stage.tsx";
 import { AnswerQuestionScreen } from "./answer-question-screen.tsx";
 import { AnswerQuestionStage } from "./answer-question-stage.tsx";
 import type { Random } from "../../lib/shuffled.ts";
+import { whyHighPoliteWord } from "../../lib/high-polite-word.ts";
 import { answerQuestions, type AnswerSource } from "./answer-questions.ts";
 import {
   heardBefore,
@@ -18,6 +19,7 @@ import {
   keepAsked,
   keepRun,
   keptRun,
+  newHighPoliteReason,
   nextAnswer,
   openAnswer,
   pickMeaning,
@@ -141,12 +143,14 @@ function Drill({
   }
 
   if (question !== undefined) {
+    const reason = newHighPoliteReason(run);
     const shared = {
       question,
       own: question.own[ownVoice],
       total: round.ids.length,
       audio,
       exit,
+      note: reason && whyHighPoliteWord(ownVoice, reason),
       pick: round.pick,
       onPick: pick,
       onNext: () => goOn(nextAnswer(run)),

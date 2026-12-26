@@ -33,6 +33,8 @@ export interface AnswerQuestionScreenProps {
   total: number;
   audio: AudioPlayer;
   exit: PricesExit;
+  /** What the Learner reads under the words after the pick, such as why the polite word is another one. */
+  note?: string | undefined;
   pick: string | undefined;
   onPick: (meaning: string) => void;
   onNext: () => void;
@@ -57,6 +59,7 @@ export function AnswerQuestionScreen({
   total,
   audio,
   exit,
+  note,
   pick,
   onPick,
   onNext,
@@ -260,7 +263,14 @@ export function AnswerQuestionScreen({
               <p className="text-ui-lead-lg">{couldNotPlay}</p>
             </div>
           ) : isAnswered ? (
-            <AnswerWords line={line} largest={30} ride={ride} />
+            <>
+              <AnswerWords line={line} largest={30} ride={ride} />
+              {note !== undefined && (
+                <p className="pt-4 text-ui-md text-muted-foreground [@media(height<43.5rem)]:pt-2 [@media(height<43.5rem)]:text-ui-sm">
+                  {note}
+                </p>
+              )}
+            </>
           ) : (
             <div className="relative">
               <SoundLine

@@ -2,6 +2,7 @@ import type { VendorLine, Voice } from "@streetthai/content";
 import type { StageMemory } from "../../stage/stage-memory.ts";
 import type { RunCounts } from "./answers-words.ts";
 import type { Missed } from "./missed-store.ts";
+import { highPoliteReason, type HighPoliteReason } from "../../lib/high-polite-word.ts";
 import { reordered, type Random } from "../../lib/shuffled.ts";
 import type { AnswerQuestion, HeardAnswer } from "./answer-questions.ts";
 
@@ -51,6 +52,16 @@ export function openAnswer({ questions, round }: AnswerRun): AskedAnswer | undef
 
 export function lineOf({ lines, voice }: AskedAnswer): VendorLine {
   return lines[voice];
+}
+
+/** Why the open answer ends in ká, but only at the first answer of the round with this reason. */
+export function newHighPoliteReason(run: AnswerRun): HighPoliteReason | undefined {
+  const reasons = run.round.ids.map((_id, index) => {
+    const question = openAnswer({ ...run, round: { ...run.round, index } });
+    return question && highPoliteReason(lineOf(question));
+  });
+  const reason = reasons[run.round.index];
+  return reasons.indexOf(reason) === run.round.index ? reason : undefined;
 }
 
 export function pickMeaning(run: AnswerRun, meaning: string): AnswerRun {

@@ -331,6 +331,25 @@ test.each([
   expect(boxOf(shown).bottom).toBeLessThanOrEqual(footer);
 });
 
+test("an answer with ká says why, once in a run, over the buttons on a low phone", async () => {
+  await page.viewport(390, 664);
+  const mounted = mountAnswers();
+  const told: string[] = [];
+  const room: number[] = [];
+  for (let index = 0; index < 6; index += 1) {
+    await expect.element(page.getByText(`${index + 1} of 6`)).toBeVisible();
+    await answer(mounted);
+    await settle(mainOf());
+    for (const why of page.getByText(/women say ká\.$/).elements()) {
+      told.push(why.textContent);
+      room.push(boxOf(why).top, boxOf(slot("screen-footer")).top - boxOf(why).bottom);
+    }
+    await next().click();
+  }
+  expect(told).toEqual(["After ná, women say ká."]);
+  expect(Math.min(...room)).toBeGreaterThanOrEqual(0);
+});
+
 test("with large text the page goes to the result in one movement", async () => {
   await page.viewport(320, 640);
   const mounted = mountAnswers({ motion: new FakeRideMotion(true) });
