@@ -25,6 +25,7 @@ import { createConversationStore } from "./features/conversation/conversation-st
 import { createFirstSave } from "./features/saved/first-save.ts";
 import { createSavedStore } from "./features/saved/saved-store.ts";
 import { createSoundsMark } from "./features/sounds/sounds-mark.ts";
+import { createMetDaysStore } from "./features/old-lines/met-days.ts";
 import { createPlaceStore } from "./features/topics/places.ts";
 import { createMeaningsSetting } from "./features/phrases/meanings-setting.ts";
 import { createEnglishFirst } from "./features/words/english-first.ts";
@@ -58,6 +59,7 @@ export function getRouter() {
   const parts = createPartPlayer();
   if (typeof window !== "undefined") unlockOnFirstTap(parts, window);
   const access = createAccessStore({ connection: db, billingApi, clock });
+  const metDays = createMetDaysStore(() => window.localStorage, clock);
   const context: RouterContext = {
     db,
     registerServiceWorker,
@@ -85,7 +87,8 @@ export function getRouter() {
     }),
     saved: createSavedStore({ connection: db, clock }),
     firstSave: createFirstSave(() => window.localStorage),
-    places: createPlaceStore(() => window.localStorage),
+    places: createPlaceStore(() => window.localStorage, metDays),
+    metDays,
     missedAnswers: createMissedStore(() => window.localStorage),
     focusReturn: createFocusReturn(),
     listScroll: createListScroll(),

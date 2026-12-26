@@ -1,0 +1,257 @@
+import { createContentCatalog } from "@streetthai/content";
+import { committedLibrary } from "@streetthai/content/committed";
+import { afterEach, expect, test } from "vitest";
+import { noChoices, saidIds } from "../src/features/conversation/conversation-steps.ts";
+import { createMetDaysStore, metDaysKey } from "../src/features/old-lines/met-days.ts";
+import { oldLines, type OldLinesQuestion } from "../src/features/old-lines/old-lines.ts";
+import { createPlaceStore } from "../src/features/topics/places.ts";
+
+const content = createContentCatalog("user-testing", committedLibrary);
+const free = content.phrases.filter(({ access }) => access === "free").map(({ id }) => id);
+const paid = content.phrases.filter(({ access }) => access !== "free").map(({ id }) => id);
+const [a = "", b = "", c = "", d = "", e = ""] = free;
+const zone = process.env["TZ"];
+
+afterEach(() => {
+  if (zone === undefined) delete process.env["TZ"];
+  else process.env["TZ"] = zone;
+});
+
+test("nothing comes back on the first day, and everything of it does on the next", () => {
+  const phone = device();
+  phone.meet(a, b, c, d);
+  expect(phone.ask()).toEqual({ due: [], heardToday: 0, daysAway: undefined });
+  phone.sleepOver();
+  expect(phone.due()).toEqual([a, b, c, d]);
+  expect(phone.ask().due[0]?.lastMet).toBe("yesterday");
+  expect(phone.ask().daysAway).toBe(1);
+});
+
+test("the lines met on the fewest days come first, then those met the longest ago", () => {
+  const phone = device();
+  phone.meet(a, b, c);
+  phone.sleepOver();
+  phone.meet(d, a);
+  phone.sleepOver();
+  phone.meet(e);
+  phone.sleepOver();
+  expect(phone.due()).toEqual([b, c, d, e, a]);
+  expect(phone.ask().due.map(({ lastMet }) => lastMet)).toEqual([
+    "earlier",
+    "earlier",
+    "earlier",
+    "yesterday",
+    "earlier",
+  ]);
+});
+
+test("the order stays the same all day, and a line that was heard again waits for tomorrow", () => {
+  const phone = device();
+  phone.meet(a, b, c, d);
+  phone.sleepOver();
+  phone.metDays.repeat(a);
+  phone.metDays.repeat(a);
+  phone.metDays.repeat(b);
+  phone.meet(e);
+  phone.restart();
+  expect(phone.due()).toEqual([c, d]);
+  expect(phone.ask().heardToday).toBe(2);
+  expect(phone.ask().daysAway).toBe(1);
+  phone.sleepOver();
+  expect(phone.due()).toEqual([c, d, e, a, b]);
+  expect(phone.ask().heardToday).toBe(0);
+});
+
+test("a new day begins at midnight where the Learner is", () => {
+  process.env["TZ"] = "Asia/Bangkok";
+  const phone = device(new Date("2026-12-31T16:59:00Z"));
+  phone.meet(a);
+  phone.at("2026-12-31T16:59:59Z");
+  expect(phone.due()).toEqual([]);
+  phone.at("2026-12-31T17:00:00Z");
+  expect(phone.metDays.today()).toBe("2027-01-01");
+  expect(phone.ask().due.map(({ id, lastMet }) => [id, lastMet])).toEqual([[a, "yesterday"]]);
+});
+
+test("the night that the clocks change is one day long", () => {
+  process.env["TZ"] = "Europe/Warsaw";
+  const phone = device(new Date("2026-10-24T12:00:00Z"));
+  phone.meet(a);
+  phone.at("2026-10-25T22:30:00Z");
+  expect(phone.metDays.yesterday()).toBe("2026-10-24");
+  expect(phone.ask().daysAway).toBe(1);
+});
+
+test("a flight to the west does not count a line twice, and brings nothing back before the next day", () => {
+  process.env["TZ"] = "Asia/Bangkok";
+  const phone = device(new Date("2026-12-25T18:00:00Z"));
+  phone.meet(a);
+  expect(phone.metDays.today()).toBe("2026-12-26");
+  process.env["TZ"] = "America/Los_Angeles";
+  phone.at("2026-12-26T01:00:00Z");
+  expect(phone.metDays.today()).toBe("2026-12-25");
+  phone.metDays.repeat(a);
+  expect(phone.metDays.read().get(a)?.days).toBe(1);
+  expect(phone.due()).toEqual([]);
+  phone.at("2026-12-27T20:00:00Z");
+  expect(phone.due()).toEqual([a]);
+});
+
+test("a day from a clock that was years ahead does not hold a line back once it is met again", () => {
+  const phone = device(new Date(2036, 0, 5, 9));
+  phone.meet(a);
+  phone.at(new Date(2026, 0, 5, 9));
+  phone.metDays.repeat(a);
+  phone.sleepOver();
+  expect(phone.due()).toEqual([a]);
+  expect(phone.ask().daysAway).toBe(1);
+});
+
+test("after a week away everything comes back, and the screen learns how long it was, all day", () => {
+  const phone = device();
+  phone.meet(a, b);
+  phone.sleepOver(8);
+  expect(phone.due()).toEqual([a, b]);
+  expect(phone.ask().daysAway).toBe(8);
+  phone.metDays.repeat(a);
+  phone.metDays.repeat(b);
+  expect(phone.ask()).toEqual({ due: [], heardToday: 2, daysAway: 8 });
+});
+
+test("a Learner who has met every free phrase gets all of them, and a paid one only with the Pass", () => {
+  const phone = device();
+  phone.meet(...free, ...paid.slice(0, 2));
+  phone.sleepOver();
+  expect(phone.due()).toEqual(free);
+  expect(phone.due({ hasPaidAccess: true })).toHaveLength(free.length + 2);
+  expect(phone.due({ except: [a, c] })).toEqual(free.filter((id) => id !== a && id !== c));
+});
+
+test("a Learner who has only done the talk gets the own lines back, the country as a word", async () => {
+  const phone = device();
+  const said = saidIds({ name: "Kim", country: "from-canada", occupation: "on-holiday" });
+  for (const id of said) phone.metDays.meet(id);
+  expect(phone.due()).toEqual([]);
+  phone.sleepOver();
+  expect(phone.due()).toEqual([
+    "hello",
+    "my-name-sam",
+    "whats-your-name",
+    "from-canada",
+    "on-holiday",
+    "nice-to-meet-you",
+  ]);
+  const country = phone.ask().due.find(({ kind }) => kind === "word");
+  expect(country).toEqual({
+    kind: "word",
+    id: "from-canada",
+    topicId: "introducing-yourself",
+    lastMet: "yesterday",
+  });
+  const topic = await content.loadTopic("introducing-yourself");
+  expect(topic?.words.find(({ id }) => id === "from-canada")?.meaning).toBe("I'm from Canada.");
+});
+
+test("a line that the Learner did not say in the talk is not one of the own lines", () => {
+  expect(saidIds(noChoices)).toEqual([
+    "hello",
+    "my-name-sam",
+    "whats-your-name",
+    "nice-to-meet-you",
+  ]);
+  expect(saidIds({ name: "", country: "another", occupation: "none" })).toEqual(saidIds(noChoices));
+});
+
+test("a phrase met before the device kept days comes back, on a day that nobody knows", () => {
+  const phone = device();
+  createPlaceStore(() => phone.storage).meet({ id: a });
+  phone.restart();
+  expect(phone.ask().due).toMatchObject([{ id: a, lastMet: "unknown" }]);
+  phone.meet(a);
+  expect(phone.metDays.read().get(a)?.days).toBe(2);
+  expect(phone.ask()).toEqual({ due: [], heardToday: 1, daysAway: undefined });
+});
+
+test("another tab loses nothing", () => {
+  const phone = device();
+  phone.meet(a);
+  const other = createMetDaysStore(() => phone.storage, { now: phone.now });
+  other.meet(b);
+  phone.meet(c);
+  phone.sleepOver();
+  phone.restart();
+  expect(phone.due({ places: { opened: [], recent: [] } })).toEqual([a, b, c]);
+});
+
+test.each(["", "[]", "{", '{"last":"soon","lines":[]}', '{"last":"2026-01-05","lines":[["x",1]]}'])(
+  "a broken record counts as none: %s",
+  (text) => {
+    const phone = device();
+    phone.storage.setItem(metDaysKey, text);
+    phone.restart();
+    expect(phone.ask()).toEqual({ due: [], heardToday: 0, daysAway: undefined });
+    phone.meet(a);
+    expect(phone.metDays.read().get(a)?.days).toBe(1);
+  },
+);
+
+test("a blocked or full storage keeps the days until the app reloads", () => {
+  let now = new Date(2026, 0, 5, 9);
+  const blocked = createMetDaysStore(
+    () => {
+      throw new Error("blocked");
+    },
+    { now: () => now },
+  );
+  blocked.meet(a);
+  blocked.meet(b);
+  now = new Date(2026, 0, 6, 9);
+  const places = { opened: [a, b], recent: [a, b] };
+  expect(
+    oldLines({ content, metDays: blocked, places, hasPaidAccess: false }).due.map(({ id }) => id),
+  ).toEqual([a, b]);
+});
+
+function device(start = new Date(2026, 0, 5, 9)) {
+  const kept = new Map<string, string>();
+  const storage = {
+    getItem: (key: string) => kept.get(key) ?? null,
+    setItem: (key: string, value: string) => void kept.set(key, value),
+  };
+  let time = start;
+  const now = () => time;
+  const open = () => {
+    const metDays = createMetDaysStore(() => storage, { now });
+    return { metDays, places: createPlaceStore(() => storage, metDays) };
+  };
+  let app = open();
+  const ask = (asked: Partial<OldLinesQuestion> = {}) =>
+    oldLines({
+      content,
+      metDays: app.metDays,
+      places: app.places.read(),
+      hasPaidAccess: false,
+      ...asked,
+    });
+  return {
+    storage,
+    now,
+    ask,
+    due: (asked?: Partial<OldLinesQuestion>) => ask(asked).due.map(({ id }) => id),
+    get metDays() {
+      return app.metDays;
+    },
+    meet(...ids: readonly string[]) {
+      for (const id of ids) app.places.meet({ id });
+    },
+    restart() {
+      app = open();
+    },
+    at(next: string | Date) {
+      time = new Date(next);
+    },
+    sleepOver(days = 1) {
+      time = new Date(time.getFullYear(), time.getMonth(), time.getDate() + days, 9);
+    },
+  };
+}
