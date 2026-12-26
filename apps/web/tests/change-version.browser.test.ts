@@ -131,10 +131,11 @@ describe("on a first visit, when nothing is stored", () => {
   test("a file that is gone loads the page that the tap leads to, and once", async () => {
     const app = openAt("/");
     app.history.push("/settings");
-    loseFile();
+    expect(loseFile()).toBe("taken care of");
     await expect.poll(() => app.loads).toEqual(["/settings"]);
+    app.arrive();
     const again = openAt("/settings");
-    loseFile();
+    expect(loseFile()).toBe("left to the router");
     await answered();
     expect(again.loads).toEqual([]);
   });
@@ -214,8 +215,9 @@ function changeWorker(): void {
   navigator.serviceWorker.dispatchEvent(new Event("controllerchange"));
 }
 
-function loseFile(): void {
-  window.dispatchEvent(new Event("vite:preloadError", { cancelable: true }));
+function loseFile(): "taken care of" | "left to the router" {
+  const goesOn = window.dispatchEvent(new Event("vite:preloadError", { cancelable: true }));
+  return goesOn ? "left to the router" : "taken care of";
 }
 
 function openWindow(): HTMLElement {

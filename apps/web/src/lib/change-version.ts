@@ -5,8 +5,11 @@ import { isTab } from "./screen-change.ts";
 export interface Surroundings {
   /** Tells when a new version has taken over from the one that is open, before the files of that one go. */
   readonly onTakeover: (tell: () => void) => void;
-  /** Tells when a file of the open version could not be loaded, because the new one replaced it. */
-  readonly onFileGone: (tell: () => void) => void;
+  /**
+   * Tells when a file of the open version could not be loaded, because the new one replaced it. `true` as the
+   * answer says that this is taken care of, so that the router does not load the page anew as well.
+   */
+  readonly onFileGone: (tell: () => boolean) => void;
   /** Tells when the page that a move leads to has loaded, or has failed. */
   readonly onArrival: (tell: () => void) => void;
   /** Whether the server answers, so that a full load does not end on the browser's own error page. */
@@ -60,9 +63,10 @@ export function changeVersionCalmly(history: RouterHistory, surroundings: Surrou
   });
   surroundings.onFileGone(() => {
     const inUse = openWindow() ?? openField();
-    if (inUse !== null && inUse !== left) return;
+    if (inUse !== null && inUse !== left) return false;
     if (isWaiting) change();
     else if (isOnTheWay) void changeWithServer();
+    return isWaiting || isOnTheWay;
   });
   surroundings.onArrival(() => {
     isOnTheWay = false;
@@ -89,7 +93,10 @@ export function createSurroundings(
         isFirst = false;
       });
     },
-    onFileGone: (tell) => window.addEventListener("vite:preloadError", tell),
+    onFileGone: (tell) =>
+      window.addEventListener("vite:preloadError", (event) => {
+        if (tell()) event.preventDefault();
+      }),
     reload: () => window.location.reload(),
   };
 }
