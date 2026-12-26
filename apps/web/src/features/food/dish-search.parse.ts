@@ -1,4 +1,4 @@
-import { z } from "zod";
+import * as z from "zod/mini";
 import { wordsList } from "../words/set-words.ts";
 import type { DishSearch } from "./dish-way-back.ts";
 

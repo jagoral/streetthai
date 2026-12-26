@@ -192,7 +192,7 @@ export const greetings: MapTopic = {
           id: "have-this-one",
           meaning: "I'll have this one.",
           intent: "Point at a picture or a tray and order that one.",
-          hint: "Keep the line and the Word Meanings. The first reply checks the choice with the learner's own words, thing and this, and the softening ná, so that it needs no new word. The second is a price: yîi-sìp, twenty, and bàat. Keep the tip.",
+          hint: "Keep the line and the Word Meanings and both replies. The tip, in exactly these words: If they repeat it to check, say châi, that's right. If you want two plates of it, add sɔ̌ɔng jaan after níi.",
           sentence: "statement",
           to: "vendor",
           verbs: ["take"],
@@ -204,7 +204,7 @@ export const greetings: MapTopic = {
           meaning: "No, thank you.",
           intent:
             'The warm everyday refusal, built on "never mind", for an offer, a tout or more food. Not a bare "don\'t want", which is blunt.',
-          hint: "Keep the line, the Word Meanings and the replies. The tip, in exactly these words: Use it to turn down a street seller or more food, or when you leave a shop. Saying only mâi ao, don't want, sounds rude.",
+          hint: "Keep the line and the Word Meanings and both replies. The tip, in exactly these words: Use it to turn down offers. Mâi ao, don't want, sounds rude without the polite word. To accept, say ao and your polite word.",
           sentence: "statement",
           to: "seller",
           verbs: [],
