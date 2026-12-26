@@ -8,7 +8,7 @@ export const believableAnswers: Readonly<Record<string, readonly string[]>> = {
   "whats-your-name": ["Where are you from?", "I'm from Chiang Mai.", "I'm good."],
   "thank-you": ["It's nothing.", "See you!", "OK!"],
   sorry: ["What happened?", "Oh, sorry!", "Which one?"],
-  "speak-slowly": ["I'll write it down.", "Where did you learn?", "OK!"],
+  "speak-slowly": ["I'll say it slowly.", "Just a moment, please.", "OK!"],
   "have-this-one": ["Just a moment, please.", "Which one, then?", "Sure."],
   "bottle-of-water": ["Twenty baht.", "Just a moment, please.", "OK!"],
   "where-from": ["I'm going to the market.", "I work online.", "My name's Bee."],
