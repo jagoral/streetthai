@@ -43,6 +43,19 @@ test("a choice made now shows on the card as soon as the Learner leaves the conv
   await expect.element(page.getByRole("heading", { name: "I'm from Spain" })).toBeVisible();
 });
 
+test.each([
+  ["from-canada", "I'm from Canada"],
+  ["another", "I'm from the UK"],
+])(
+  "what the page hid for %s is there again once the app knows the country",
+  async (country, title) => {
+    document.documentElement.dataset["country"] = "";
+    await mountApp("/phrases/from-uk", { content, local: chosen(country) });
+    await expect.element(page.getByRole("heading", { name: title })).toBeVisible();
+    expect(document.documentElement.dataset["country"]).toBeUndefined();
+  },
+);
+
 function chosen(country: string): Map<string, string> {
   return new Map([[conversationKey, JSON.stringify({ country })]]);
 }

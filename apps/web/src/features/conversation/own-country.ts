@@ -10,6 +10,7 @@ import {
 } from "@streetthai/content";
 import { useRouteContext, useRouter, useRouterState } from "@tanstack/react-router";
 import { useEffect } from "react";
+import { conversationKey } from "./conversation-store.ts";
 
 /**
  * The library for a Learner who named a country in the first conversation: the card "I'm from the UK." says
@@ -119,6 +120,26 @@ interface OwnLibrary {
 interface OpenedTopic {
   readonly from: LoadedTopic;
   readonly own: LoadedTopic;
+}
+
+/** Shows what `countryMark` hid, once the open card says the country of the Learner, or when its page goes. */
+export function useCountryMark(card: Pick<TopicPhrase, "id" | "meaning">): void {
+  const { content, conversationStore } = useRouteContext({ from: "__root__" });
+  useEffect(() => {
+    const { phrases } = contentWithCountry(content, conversationStore.read().country);
+    if (phrases.some(({ id, meaning }) => id === card.id && meaning === card.meaning)) dropMark();
+  }, [card, content, conversationStore]);
+  useEffect(() => dropMark, []);
+}
+
+/**
+ * Marks the page of the example before it is painted when the Learner named another country. What will change stays
+ * hidden, in its place, until `useCountryMark` finds it right: on a slow line the UK would stand there for long.
+ */
+export const countryMark = `try{if(/"country":"from-(?!uk")/.test(localStorage.getItem(${JSON.stringify(conversationKey)})))document.documentElement.dataset.country=""}catch(e){}`;
+
+function dropMark(): void {
+  delete document.documentElement.dataset["country"];
 }
 
 /** The library behind each one with a country, so that another choice starts from it. */

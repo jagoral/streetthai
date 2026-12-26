@@ -1,9 +1,10 @@
 import { wordsOfPhrase } from "../features/words/phrase-words.ts";
-import { phraseGate, type TopicPhrase } from "@streetthai/content";
-import { Navigate, createFileRoute, notFound, redirect } from "@tanstack/react-router";
+import { conversationPhrases, phraseGate, type TopicPhrase } from "@streetthai/content";
+import { Navigate, ScriptOnce, createFileRoute, notFound, redirect } from "@tanstack/react-router";
 import { useEffect } from "react";
 import { useAccess } from "../billing/access-store.ts";
 import { ScreenFrame } from "../components/screen-frame.tsx";
+import { countryMark, useCountryMark } from "../features/conversation/own-country.ts";
 import { useLearnerVoiceChoice } from "../features/learner/use-learner-voice.ts";
 import { PhrasePageOnPhone } from "../features/phrases/phrase-page-on-phone.tsx";
 import { PhraseVoicesProvider, usePhraseVoices } from "../features/phrases/phrase-voices.tsx";
@@ -41,6 +42,7 @@ export const Route = createFileRoute("/phrases/$id")({
 function PhrasePages() {
   const { card } = Route.useLoaderData();
   const { content, db, stage, saved, firstSave, clock, listScroll } = Route.useRouteContext();
+  useCountryMark(card);
   const list = useListName();
   const { list: otherList, set, simple } = Route.useSearch();
   const onMeet = useRememberPlace(card, (otherList ?? set ?? simple) === undefined);
@@ -55,6 +57,7 @@ function PhrasePages() {
         phraseId={card.id}
         onFirstSave={() => listScroll.forget("phrases")}
       >
+        {card.id === conversationPhrases.exampleCountry && <ScriptOnce>{countryMark}</ScriptOnce>}
         <ByWidth
           phone={<PhraseOnPhone onMeet={onMeet} />}
           desktop={<PhraseOnDesktop onMeet={onMeet} />}
