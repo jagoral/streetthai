@@ -70,7 +70,7 @@
   "get-home-safely": {
     "meaning": "Get home safely!",
     "tip": "Dii dii together means safely here. Say it to friends at the end of an evening.",
-    "line": "กลับ=glàp:l=go_back บ้าน=bâan:f=home ดี=dii:m=good ๆ=dii:m=good _ นะ=ná:h=softens *",
+    "line": "กลับ=glàp:l=go_back บ้าน=bâan:f=home ดี=dii:m=good ๆ=dii:m=good _ นะ=ná:h=friendly_word *",
     "replies": [
       {
         "meaning": "Thank you. You too!",
@@ -274,7 +274,7 @@
   "thank-you-for-today": {
     "meaning": "Thank you so much for today.",
     "tip": "Say it at the door as you leave. After a meal, add à-rɔ̀i mâak, it was delicious.",
-    "line": "วันนี้=wan:m-níi:h=today ขอบคุณ=kɔ̀ɔp:l-kun:m=thank_you มาก=mâak:f=very_much นะ=ná:h=softens *",
+    "line": "วันนี้=wan:m-níi:h=today ขอบคุณ=kɔ̀ɔp:l-kun:m=thank_you มาก=mâak:f=very_much นะ=ná:h=friendly_word *",
     "replies": [
       {
         "meaning": "Thank you for coming.",

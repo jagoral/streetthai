@@ -8,6 +8,7 @@ Dishes and drinks as inline SVG, drawn in code. No image files, no generated pic
 - Rad na (`rad-na`) is drawn but not shown: average 8.47, newcomers 7.42. At 72 px its noodles read as onion or squid. It stays in the list without a picture, as the owner agreed on 25 December 2026.
 - Larb moo (`larb`), nam tok moo (`nam-tok`) and pad pak boong (`morning-glory`) are below the bar too (averages 8.83, 8.82 and 8.70; newcomers 8.2, 8.15 and 8.1). They are shown on the owner's word of 25 December 2026.
 - Sticky rice (`sticky-rice`), joke (`rice-porridge`) and hoi tod (`hoi-tod`) are below the bar as well (averages 8.79, 8.76 and 8.75; newcomers 8.08, 7.98 and 8.25), on the owner's word of the same day. The bar, an average of 9.0 with no score below 8.5, stays the same for later pictures.
+- Sticky rice (`sticky-rice`) and tom yum noodles (`tom-yum-noodles`) were drawn again on 26 December 2026. Five AI judges saw the old and the new drawing side by side, without knowing which was new, and all five chose the new one: sticky rice 7.4 against 6.2, tom yum noodles 7.4 against 5.7. Both are below the bar. These scores come from another panel, so do not compare them with the averages above.
 - **The app has no allergy or diet setting yet.** The change that adds one must also hide these pictures when any card or diet is on.
 
 | File | What it is |

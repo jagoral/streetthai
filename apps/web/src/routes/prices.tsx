@@ -1,5 +1,6 @@
 import { createFileRoute, useHydrated } from "@tanstack/react-router";
 import { useState, type ReactNode } from "react";
+import { drillPrices } from "../features/price-drill/bare-numbers.ts";
 import { PriceDrillScreen } from "../features/price-drill/price-drill-screen.tsx";
 import { PriceDrillStage } from "../features/price-drill/price-drill-stage.tsx";
 import { readPricesSearch } from "../features/price-drill/prices-search.parse.ts";
@@ -17,7 +18,7 @@ import { createStageMemory } from "../stage/stage-memory.ts";
 
 export const Route = createFileRoute("/prices")({
   validateSearch: readPricesSearch,
-  loader: ({ context }) => context.content.listPrices(),
+  loader: ({ context }) => drillPrices(context.content),
   head: () => pageTitle(pricesTitle),
   component: PriceDrillPage,
 });
