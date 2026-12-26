@@ -20,8 +20,9 @@ export interface AnswerRowProps {
 }
 
 /**
- * What the Learner can say to the question that is large, under its title. A tap plays it
- * in its place, and then it shows how it sounds.
+ * What the Learner can say to the question that is large, under its strokes: how it sounds and
+ * what it means. A tap plays it in its place. A very low screen has room for one of the two: what it means,
+ * and after the tap how it sounds.
  */
 export function AnswerRow({ answer: { phrase, isExample }, voice }: AnswerRowProps) {
   const { audio, clock, content, slower } = useRouteContext({ from: "__root__" });
@@ -37,36 +38,48 @@ export function AnswerRow({ answer: { phrase, isExample }, voice }: AnswerRowPro
   const isPlaying = playback.status === "playing";
   const [wasPlayed, setPlayed] = useState(false);
   if (isPlaying && !wasPlayed) setPlayed(true);
-  const label = isExample ? "For example" : "You can say";
-  const sentence = asTitle(phrase.meaning);
+  const isSoundAlone = wasPlayed && line !== undefined;
+  const title = asTitle(phrase.meaning);
+  const sentence = isExample ? `${title}, for example` : title;
   return (
     <button
       type="button"
       data-slot="answer-row"
       data-practice=""
-      aria-label={`${label}: ${sentence}${/[.!?]$/u.test(sentence) ? "" : "."} ${isPlaying ? "Stop" : "Play"}`}
+      aria-label={`You can say: ${sentence}${/[.!?]$/u.test(sentence) ? "" : "."} ${isPlaying ? "Stop" : "Play"}`}
       onClick={playback.toggle}
-      className={cn("mt-1 scroll-mb-56 compact:-mt-1.5 compact:-mb-4", lineRowClassName)}
+      className={cn(
+        "mb-3 scroll-mb-56 compact:-mt-2 compact:mb-0 [@media(max-height:659px)]:-mt-3 [@media(max-height:659px)]:-mb-2.5",
+        lineRowClassName,
+      )}
     >
       <LineRowParts
-        label={label}
+        label="You can say"
         sentence={
-          wasPlayed && line !== undefined ? (
-            <span className="flex flex-wrap gap-x-[0.4em] font-sound font-medium">
-              {wordsOfLine(line.syllables).map((word, index) => (
-                <span key={index}>
-                  {word.map(({ soundSpelling, tone }, place) => (
-                    <span key={place} className={toneText[tone]}>
-                      {place > 0 && <span className="text-muted-foreground">-</span>}
-                      {soundSpelling}
-                    </span>
-                  ))}
-                </span>
-              ))}
+          <span className="flex flex-wrap gap-x-3">
+            {line !== undefined && (
+              <span
+                className={cn(
+                  "flex flex-wrap gap-x-[0.4em] font-sound font-medium",
+                  !isSoundAlone && "[@media(max-height:659px)]:hidden",
+                )}
+              >
+                {wordsOfLine(line.syllables).map((word, index) => (
+                  <span key={index}>
+                    {word.map(({ soundSpelling, tone }, place) => (
+                      <span key={place} className={toneText[tone]}>
+                        {place > 0 && <span className="text-muted-foreground">-</span>}
+                        {soundSpelling}
+                      </span>
+                    ))}
+                  </span>
+                ))}
+              </span>
+            )}{" "}
+            <span className={cn(isSoundAlone && "[@media(max-height:659px)]:hidden")}>
+              {sentence}
             </span>
-          ) : (
-            sentence
-          )
+          </span>
         }
         sign={<PlayGlyph sounds={isPlaying} className="size-5" />}
       />
