@@ -197,7 +197,7 @@ describe("designTokensCss", () => {
     expect(semanticEntries(light)).toEqual(semanticEntries(dark));
   });
 
-  test("from 64rem type and spacing follow the browser's font size", () => {
+  test("from 1024px type and spacing follow the browser's font size", () => {
     expect(desktop.get("--st-space-1")).toBe("0.25rem");
     expect(desktop.get("--st-text-ui-md-size")).toBe("1rem");
     expect(desktop.get("--st-text-ui-title-line-height")).toBe("2.75rem");
@@ -286,7 +286,7 @@ interface ThemeBlocks {
 
 function themeBlocks(css: string): ThemeBlocks {
   const match =
-    /^:root\{(.*)\}\.light\{(.*)\}\.dark\{(.*)\}@media \(width >= 64rem\)\{:root\{(.*)\}\}$/.exec(
+    /^:root\{(.*)\}\.light\{(.*)\}\.dark\{(.*)\}@media \(width >= 1024px\)\{:root\{(.*)\}\}$/.exec(
       css,
     );
   expect(

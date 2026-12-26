@@ -37,8 +37,8 @@ test("bun run check starts without an older web build, whose files Turbo leaves 
 test("CI runs every part of bun run check, and its required check fails unless all of them pass", () => {
   const ci = readFileSync(join(repoRoot, ".github/workflows/ci.yml"), "utf8");
   expect(ci).toContain("      - run: bun run check:no-browser\n");
-  expect(ci).toContain("        part: [1, 2]\n");
-  expect(ci).toContain("      - run: bun run test:browser --shard=${{ matrix.part }}/2\n");
+  expect(ci).toContain("        part: [1, 2, 3]\n");
+  expect(ci).toContain("      - run: bun run test:browser --shard=${{ matrix.part }}/3\n");
   expect(ci).toContain(
     [
       "    name: bun run check",

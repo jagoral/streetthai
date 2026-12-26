@@ -31,6 +31,12 @@
 /* The pages without a rail and a tab bar, until somebody has pressed Start. */
 @custom-variant landing (html[data-landing] &);
 @custom-variant not-landing (html:not([data-landing]) &);
+/* A phone that is not tall, where the head of a page must leave the room to the words. */
+@custom-variant compact {
+  @media (height < 43.75rem) and (width < 1024px) {
+    @slot;
+  }
+}
 /* A very short phone held upright. */
 @custom-variant short {
   @media (height < 37rem) and (width < 30rem) {
@@ -45,7 +51,7 @@
 }
 /* A phone held sideways. */
 @custom-variant sideways {
-  @media (height < 28rem) and (30rem <= width < 64rem) {
+  @media (height < 28rem) and (30rem <= width < 1024px) {
     @slot;
   }
 }
@@ -188,6 +194,7 @@
 }
 
 @theme {
+  --breakpoint-lg: 1024px;
   --breakpoint-snug: 75rem;
   --breakpoint-roomy: 87.5rem;
   --breakpoint-grand: 112.5rem;
@@ -1158,7 +1165,7 @@ html[data-hydrated="false"]:has([data-early][data-pressed]) body::after {
     overscroll-behavior: none;
   }
 
-  @media (width < 64rem) {
+  @media (width < 1024px) {
     html:has([data-learner-shell]) {
       scroll-padding-bottom: var(--tab-clear);
     }
@@ -1166,6 +1173,16 @@ html[data-hydrated="false"]:has([data-early][data-pressed]) body::after {
     html:has([data-slot="topic"]) {
       scroll-padding-top: calc(3.5rem + env(safe-area-inset-top, 0px));
       scroll-padding-bottom: 148px;
+    }
+  }
+
+  /*
+   * A larger browser font makes the desktop layout larger, as far as the window has room for it: never under
+   * 64rem wide, and past 20px never under 44rem high, where the large words would shrink.
+   */
+  @media (width >= 1024px) {
+    html {
+      font-size: min(100%, 100vw / 64, max(20px, 100vh / 44));
     }
   }
 
@@ -1192,7 +1209,7 @@ html[data-hydrated="false"]:has([data-early][data-pressed]) body::after {
     touch-action: manipulation;
   }
 
-  @media (width < 64rem) {
+  @media (width < 1024px) {
     button,
     [role="button"] {
       -webkit-touch-callout: none;

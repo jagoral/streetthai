@@ -39,6 +39,18 @@
       }
     ]
   },
+  "good-idea": {
+    "meaning": "Good idea!",
+    "tip": "Ai-dia is the English word idea, said in the Thai way. Say it when a friend suggests something.",
+    "line": "ไอเดีย=ai:m-dia:m=idea ดี=dii:m=good จัง=jang:m=so *",
+    "replies": []
+  },
+  "great": {
+    "meaning": "Great!",
+    "tip": "Say it when a plan suits you. For big good news, say sùt-yɔ̂ɔt ləəi, awesome.",
+    "line": "ดี=dii:m=good เลย=ləəi:m=really *",
+    "replies": []
+  },
   "it-isnt": {
     "meaning": "No, it isn't.",
     "tip": "Use it for a wrong name, a wrong order or a wrong place. With an older person, say kɔ̌ɔ-tôot, sorry, first.",
@@ -56,10 +68,28 @@
       }
     ]
   },
+  "lets-go": {
+    "meaning": "Let's go!",
+    "tip": "Say it to one friend or to a whole group, when everybody is ready to leave.",
+    "line": "ไป=bpai:m=go กัน=gan:m=together เลย=ləəi:m=right_away *",
+    "replies": []
+  },
   "me-too": {
     "meaning": "Me too!",
     "tip": "Put the feeling first to say all of it, as in hǐu mʉ̌an-gan for \"I'm hungry too\".",
     "line": "เหมือนกัน=mʉ̌an:r-gan:m=also *",
+    "replies": []
+  },
+  "of-course": {
+    "meaning": "Of course!",
+    "tip": "Say it when a friend asks for something small, or asks if they may do something. The sì makes your yes warm.",
+    "line": "ได้=dâai:f=can สิ=sì:l=surely *",
+    "replies": []
+  },
+  "oh-i-see": {
+    "meaning": "Oh, I see.",
+    "tip": "Say it when somebody has just told you the reason. Make ɔ̌ɔ a little longer, and say the rest quickly, as one piece.",
+    "line": "อ๋อ=ɔ̌ɔ:r=oh _ แบบนี้=bɛ̀ɛp:l-níi:h=like_this นี่เอง=nîi:f-eeng:m=this_is_it *",
     "replies": []
   },
   "oh-no": {
@@ -72,6 +102,12 @@
     "meaning": "Really?",
     "tip": "Say it with a surprised smile. Without one, it can sound as if you do not believe them.",
     "line": "จริง=jing:m=true เหรอ=rə̌ə:r=is_it *",
+    "replies": []
+  },
+  "see-you-later": {
+    "meaning": "See you later!",
+    "tip": "If you will meet again in a short time, you can also say dǐao jəə gan, see you soon.",
+    "line": "แล้ว=lɛ́ɛo:h=and_then เจอ=jəə:m=meet กัน=gan:m=each_other *",
     "replies": []
   },
   "so-beautiful": {
@@ -102,6 +138,12 @@
     "meaning": "I'm so sorry for your loss.",
     "tip": "Say it quietly, and do not smile. At a funeral, put your palms together (a wai) as you say it.",
     "line": "เสียใจ=sǐa:r-jai:m=feel_sad ด้วย=dûai:f=with_you นะ=ná:h=softens *",
+    "replies": []
+  },
+  "thats-fine-too": {
+    "meaning": "That's fine too.",
+    "tip": "Say it with a smile, because said flatly it can sound as if you would like something else.",
+    "line": "ก็=gɔ̂ɔ:f=then ดี=dii:m=good เหมือนกัน=mʉ̌an:r-gan:m=also *",
     "replies": []
   },
   "up-to-you": {

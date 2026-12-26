@@ -90,15 +90,15 @@
         "line": "เอา=ao:m หมู=mǔu:r ไหม=mái:h *"
       },
       {
-        "meaning": "No problem.",
-        "question": false,
-        "line": "ไม่=mâi:f มี=mii:m ปัญหา=bpan:m-hǎa:r *"
+        "meaning": "What would you like?",
+        "question": true,
+        "line": "เอา=ao:m อะไร=à:l-rai:m ดี=dii:m *"
       }
     ]
   },
   "dont-eat-meat": {
     "meaning": "I don't eat meat.",
-    "tip": "Nʉ́a-sàt is the meat of any animal. If a friend invites you home, say it before the day, not at the table.",
+    "tip": "Nʉ́a-sàt is the word for meat. A dish without meat can still have fish sauce, oyster sauce, shrimp paste or meat stock in it.",
     "line": "ไม่=mâi:f=not กิน=gin:m=eat เนื้อสัตว์=nʉ́a:h-sàt:l=meat *",
     "replies": [
       {
@@ -107,15 +107,15 @@
         "line": "แล้ว=lɛ́ɛo:h ไข่=kài:l ล่ะ=lâ:f *"
       },
       {
-        "meaning": "No problem.",
-        "question": false,
-        "line": "ไม่=mâi:f มี=mii:m ปัญหา=bpan:m-hǎa:r *"
+        "meaning": "Do you eat fish?",
+        "question": true,
+        "line": "กิน=gin:m ปลา=bplaa:m ไหม=mái:h *"
       }
     ]
   },
   "dont-eat-pork": {
     "meaning": "I don't eat pork.",
-    "tip": "Say it before you order, because many dishes come with pork.",
+    "tip": "Say it before you order, because many dishes come with pork. A dish without it can still have pork stock in it.",
     "line": "ไม่=mâi:f=not กิน=gin:m=eat หมู=mǔu:r=pork *",
     "replies": [
       {
@@ -124,9 +124,9 @@
         "line": "เอา=ao:m ไก่=gài:l ไหม=mái:h *"
       },
       {
-        "meaning": "No problem.",
-        "question": false,
-        "line": "ไม่=mâi:f มี=mii:m ปัญหา=bpan:m-hǎa:r *"
+        "meaning": "What would you like?",
+        "question": true,
+        "line": "เอา=ao:m อะไร=à:l-rai:m ดี=dii:m *"
       }
     ]
   },
@@ -178,6 +178,23 @@
         "meaning": "I've only just come.",
         "question": false,
         "line": "เพิ่ง=pə̂ng:f มา=maa:m *"
+      }
+    ]
+  },
+  "how-long-staying": {
+    "meaning": "How long are you staying?",
+    "tip": "Jà, will, asks about the time ahead. For the time until now, ask yùu maa naan kɛ̂ɛ-nǎi lɛ́ɛo, how long have you been here?",
+    "line": "จะ=jà:l=will อยู่=yùu:l=stay นาน=naan:m=long_time แค่ไหน=kɛ̂ɛ:f-nǎi:r=how_much *",
+    "replies": [
+      {
+        "meaning": "Two more weeks.",
+        "question": false,
+        "line": "อีก=ìik:l สอง=sɔ̌ɔng:r อาทิตย์=aa:m-tít:h *"
+      },
+      {
+        "meaning": "I don't know yet.",
+        "question": false,
+        "line": "ยัง=yang:m ไม่=mâi:f รู้=rúu:h เลย=ləəi:m *"
       }
     ]
   },
@@ -302,7 +319,7 @@
   },
   "vegetarian": {
     "meaning": "I'm vegetarian.",
-    "tip": "Some people who say this still eat egg and milk. Eating jee is stricter: gin jee, I eat strict vegan food.",
+    "tip": "Some vegetarians eat egg and milk. A dish without meat can still have fish sauce, oyster sauce, shrimp paste or meat stock in it.",
     "line": "กิน=gin:m=eat มังสวิรัติ=mang:m-sà:l-wí:h-rát:h=vegetarian *",
     "replies": [
       {

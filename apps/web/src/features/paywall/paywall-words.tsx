@@ -11,7 +11,6 @@ import { passName } from "./pass-name.ts";
 export { passName };
 
 export const priceTerms = ["once, tax included.", "Never renews."] as const;
-export const audioLine = "Audio is a machine voice for now.";
 
 export const checkingLabel = "Checking your payment...";
 export const activatingLabel = "Activating your pass...";

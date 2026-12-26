@@ -69,6 +69,19 @@ export const streetFood: MapTopic = {
           warnings: [],
           replies: ["It's a bit spicy, OK?", "Good choice!"],
         },
+        {
+          id: "one-pad-thai",
+          meaning: "One pad thai, please.",
+          intent:
+            "Order one plate of a dish by its name, the same way as the iced coffee line: pad thai, plate, one. No word for ask for.",
+          hint: "The tip, in exactly these words: Put another dish in place of pàt-tai. For a curry use tûai, bowl, and for khao soi use chaam, noodle bowl.",
+          sentence: "statement",
+          to: "vendor",
+          verbs: [],
+          warnings: [],
+          replies: ["Is that all?", "Shrimp or pork?"],
+          swapIn: "another dish from the Word Set Thai dishes",
+        },
       ],
     },
     {
@@ -272,18 +285,6 @@ export const streetFood: MapTopic = {
           warnings: ["word-for-word", "register"],
           replies: ["Oh, sorry! What did you order?", "It's for the next table."],
           localUse: "Said with a smile, it is a small mix-up and nobody loses face.",
-        },
-        {
-          id: "so-full",
-          meaning: "I'm so full!",
-          intent:
-            "Say happily that you cannot eat any more. It also turns down more food politely.",
-          hint: "Keep the line, the Word Meanings, the tip and the other reply exactly. Only the reply that asked 'Really?' changes: the recorded voice says that word wrongly, so do not use it.",
-          sentence: "statement",
-          to: "friend",
-          verbs: [],
-          warnings: [],
-          replies: ["Have a little more!", "Was it good?"],
         },
       ],
     },

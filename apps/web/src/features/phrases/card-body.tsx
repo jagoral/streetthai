@@ -36,6 +36,8 @@ export interface CardBodyProps {
    * stands above them on a low screen too.
    */
   foot?: ReactNode;
+  /** What stands at the end of the line over the title. */
+  aside?: ReactNode;
   /**
    * What a page of steps shows in the place of the title and the strokes of the learner's own line. It keeps
    * its size while a reply is large, but nobody sees it then.
@@ -65,6 +67,7 @@ export function CardBody({
   ride,
   onChoose,
   also,
+  aside,
   foot,
   steps,
 }: CardBodyProps) {
@@ -143,7 +146,7 @@ export function CardBody({
           <div
             data-slot="card-head"
             className={cn(
-              "flex flex-col gap-1 pt-3",
+              "relative flex flex-col gap-1 pt-3",
               large !== undefined && "group-data-[heading=small]/card:pt-1",
             )}
           >
@@ -159,6 +162,7 @@ export function CardBody({
             >
               {asTitle((large ?? card).meaning)}
             </h1>
+            {large === undefined && aside}
           </div>
           {large === undefined && also}
           <div

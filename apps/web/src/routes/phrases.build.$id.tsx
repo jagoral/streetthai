@@ -3,6 +3,7 @@ import { Navigate, createFileRoute, notFound } from "@tanstack/react-router";
 import { useEffect } from "react";
 import { useAccess } from "../billing/access-store.ts";
 import { ScreenFrame } from "../components/screen-frame.tsx";
+import { readBuildUpSearch } from "../features/build-up/build-up-search.parse.ts";
 import { BuildUpDesktop } from "../features/build-up/build-up-desktop.tsx";
 import { BuildUpScreen } from "../features/build-up/build-up-screen.tsx";
 import { PlaceMark } from "../features/steps/place-mark.tsx";
@@ -16,6 +17,7 @@ import { ByWidth } from "../stage/by-width.tsx";
 import { pageTitle } from "../lib/page-title.ts";
 
 export const Route = createFileRoute("/phrases/build/$id")({
+  validateSearch: readBuildUpSearch,
   loader: async ({ params, context: { content } }) => {
     const buildUp = await content.getBuildUp(params.id);
     if (buildUp === undefined) throw notFound();
@@ -67,13 +69,14 @@ function BuildUpPages() {
 function BuildUpOnPhone() {
   const { buildUp } = Route.useLoaderData();
   const { audio, focusReturn, listScroll, slower, stage } = Route.useRouteContext();
+  const isFromPhrase = Route.useSearch().from === "phrase";
   const voices = usePhraseVoices();
   const { save } = useSavedHere();
   const { topic, following, key, opensAt, opensWithReply, keepStep, goOn } = useBuildUpPage();
   const { summary } = buildUp;
   useEffect(() => {
-    focusReturn.follow(phrasesOf(summary.topicId), buildUpKey(summary));
-  }, [focusReturn, summary]);
+    if (!isFromPhrase) focusReturn.follow(phrasesOf(summary.topicId), buildUpKey(summary));
+  }, [focusReturn, isFromPhrase, summary]);
   if (topic === undefined) return null;
   return (
     <BuildUpScreen
@@ -89,11 +92,15 @@ function BuildUpOnPhone() {
       save={save}
       isSettled={opensAt !== undefined}
       {...(opensAt === undefined ? {} : { opensAt, onStep: keepStep })}
+      isFromPhrase={isFromPhrase}
       onDone={() => {
         if (following === undefined) listScroll.returnTo(phrasesOf(topic.id));
+        focusReturn.forget(summary.phrase.id);
         goOn();
       }}
-      onBack={() => listScroll.returnTo(phrasesOf(topic.id))}
+      onBack={() => {
+        if (!isFromPhrase) listScroll.returnTo(phrasesOf(topic.id));
+      }}
     />
   );
 }

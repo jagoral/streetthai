@@ -9,7 +9,7 @@ export interface PressesOptions {
 }
 
 /**
- * Sounds what the learner does, just before it takes effect, from 64rem:
+ * Sounds what the learner does, just before it takes effect, from 1024px:
  *
  * 1. Picking an option, marked `[data-option]`, thumps, by mouse or key. With the value `over-clip` a
  *    clip that plays goes on, so the thump is quieter then.

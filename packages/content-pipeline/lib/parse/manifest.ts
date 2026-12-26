@@ -1,6 +1,7 @@
 import {
   buildUpSchema,
   dishDescriptionSchema,
+  dishKinds,
   dishNoteSchema,
   mostReplies,
   packTopicSchema,
@@ -177,6 +178,8 @@ const dishSchema = z.strictObject({
   kind: z.literal("dish"),
   id,
   name: english,
+  /** The part of the menu it stands in. The dishes are listed in the order of the menu. */
+  dishKind: z.enum(dishKinds),
   description: dishDescriptionSchema,
   note: dishNoteSchema.optional(),
 });

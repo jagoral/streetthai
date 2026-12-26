@@ -18,6 +18,7 @@ import type { RideMotion } from "../../ride/ride-motion.ts";
 import { isPlainClick } from "../../stage/list-stage.tsx";
 import type { StageMemory } from "../../stage/stage-memory.ts";
 import { DishPicture } from "../food/dish-picture.tsx";
+import { notEverything } from "../food/dish-words.ts";
 import { phraseLink } from "../phrases/phrase-link.ts";
 import { countFound, isNothing, type Found, type FoundPhrase } from "./find-words.ts";
 import { namesFood } from "./foods.ts";
@@ -118,7 +119,7 @@ export function FoundWords({
     </FoundPart>
   );
   const dishes = found.dishes.length > 0 && (
-    <FoundPart heading="How to order" before="A description does not name everything in a dish.">
+    <FoundPart heading="How to order" before={notEverything}>
       <ul className="@container">
         {found.dishes.map(({ slug, name, description }) => (
           <SilentRow
@@ -142,7 +143,7 @@ export function FoundWords({
     </FoundPart>
   );
 
-  const line = found.dishes.length === 0 && (
+  const line = found.saysHowDishesAreFound && (
     <p className="shrink-0 px-4 pt-4.5 text-ui-sm text-pretty text-muted-foreground">
       {howDishesAreFound}
     </p>
@@ -240,7 +241,11 @@ export function FoundStatus({ found, text }: FoundStatusProps) {
       {hasNothing ? (
         <>
           Nothing found for “{text.trim()}”. <span className="inline-block">Try another word.</span>{" "}
-          <span className="block pt-1.5 text-ui-sm text-muted-foreground">{howDishesAreFound}</span>
+          {found.saysHowDishesAreFound && (
+            <span className="block pt-1.5 text-ui-sm text-muted-foreground">
+              {howDishesAreFound}
+            </span>
+          )}
         </>
       ) : (
         found && countFound(found)
@@ -251,7 +256,8 @@ export function FoundStatus({ found, text }: FoundStatusProps) {
 
 /**
  * It stands wherever a search finds no dish, whatever else it finds: "pla" is fish and finds "plane". Without
- * it, a Learner who avoids a food could think that no dish has it.
+ * it, a Learner who avoids a food could think that no dish has it. Only a search that is plainly about
+ * something else, such as "friend", goes without it.
  */
 const howDishesAreFound = "Dishes are found by their name or kind, not by what is in them.";
 
@@ -292,9 +298,7 @@ function FoundPart({ heading, ref, before, note, children }: FoundPartProps) {
       >
         {heading}
       </h2>
-      {before !== undefined && (
-        <p className="px-4 pb-1.5 text-ui-sm text-pretty text-muted-foreground">{before}</p>
-      )}
+      {before !== undefined && <p className="px-4 pb-1.5 text-ui-md text-pretty">{before}</p>}
       {children}
       {note !== undefined && (
         <p className="px-4 pt-1.5 pb-1 text-ui-sm text-pretty text-muted-foreground">{note}</p>

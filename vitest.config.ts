@@ -1,6 +1,7 @@
 import tailwindcss from "@tailwindcss/vite";
 import { playwright } from "@vitest/browser-playwright";
 import { configDefaults, defineConfig } from "vitest/config";
+import { EvenSequencer } from "./tools/vitest/even-sequencer.ts";
 import { StuckSuiteReporter } from "./tools/vitest/stuck-suite-reporter.ts";
 import { SuiteBudgetReporter } from "./tools/vitest/suite-budget-reporter.ts";
 
@@ -15,6 +16,7 @@ const exclude = [
 export default defineConfig({
   test: {
     retry: 0,
+    sequence: { sequencer: EvenSequencer },
     reporters: [
       ...configDefaults.reporters,
       new SuiteBudgetReporter({ budgetMs: 60_000, shardBudgetMs: 90_000 }),

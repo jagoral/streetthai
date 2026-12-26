@@ -8,6 +8,7 @@ import { Chevron } from "../../components/chevron.tsx";
 import { useVoiced } from "../../components/device-marks.tsx";
 import { PlayButton } from "../../components/play-button.tsx";
 import { slowerRate } from "../../components/slower-toggle.tsx";
+import { useShownInHistory } from "../../lib/shown-in-history.ts";
 import { cn } from "../../lib/utils.ts";
 import type { RideMotion } from "../../ride/ride-motion.ts";
 import { useBallRide } from "../../ride/use-ball-ride.ts";
@@ -27,6 +28,8 @@ import { StageWords } from "../../stage/stage-words.tsx";
 import { ThaiWindow, thaiRowSize } from "../../stage/thai-window.tsx";
 import { StageClipError, type StagePlayback } from "../phrases/phrase-stage.tsx";
 import { dishWayBack, type DishSearch } from "./dish-way-back.ts";
+import { DishPicture } from "./dish-picture.tsx";
+import { notEverything } from "./dish-words.ts";
 import { orderParts } from "./order-parts.ts";
 
 export interface DishDesktopProps {
@@ -149,6 +152,8 @@ function DishStage({
   useLayoutEffect(() => onPlayback({ playing, toggle }), [onPlayback, playing, toggle]);
   useStageKeys({ " ": url === undefined ? undefined : toggle });
 
+  const fromButton = useShownInHistory("vendor");
+  const fromCard = useShownInHistory("vendor-card");
   const isWide = window.width >= 1200;
   const isGrand = window.width >= 1800;
   const note = sentence.clip?.source === "preview" ? "Preview Audio" : undefined;
@@ -158,6 +163,8 @@ function DishStage({
     rows: thaiRows,
     nameLabel: "Your order (for you)",
     name: dish.name,
+    detail: dish.description,
+    remark: notEverything,
     playback: sentence.clip && playback,
     note,
   };
@@ -168,6 +175,7 @@ function DishStage({
         <>
           <ThaiWindow
             {...vendor}
+            {...fromButton}
             trigger={
               <button
                 type="button"
@@ -234,7 +242,20 @@ function DishStage({
         style={{ height: `${(headingTop(window) - (isGrand ? grandLift : 0)) / 16}rem` }}
         className="shrink-0"
       />
-      <StageHeading label="You say" note={note} title={dish.name} />
+      <div className="flex shrink-0 items-center gap-5">
+        {window.height >= 780 && (
+          <DishPicture slug={dish.slug} className="mb-4.5 size-[96px] grand:size-[128px]" />
+        )}
+        <div className="min-w-0 flex-1">
+          <StageHeading
+            label="You say"
+            note={note}
+            title={dish.name}
+            detail={dish.description}
+            remark={[dish.note, notEverything].filter((line) => line !== undefined).join("\n")}
+          />
+        </div>
+      </div>
       <div className="flex flex-1 shrink-0 flex-col pb-5.25 grand:pb-13.5">
         <StageWords
           syllables={sentence.syllables}
@@ -245,7 +266,11 @@ function DishStage({
           ride={url === undefined ? undefined : ride}
         />
       </div>
-      <ThaiWindow {...vendor} trigger={<VendorCard thai={sentence.thai} window={window} />} />
+      <ThaiWindow
+        {...vendor}
+        {...fromCard}
+        trigger={<VendorCard thai={sentence.thai} window={window} />}
+      />
     </StageFrame>
   );
 }

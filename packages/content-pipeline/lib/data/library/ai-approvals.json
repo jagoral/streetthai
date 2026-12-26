@@ -2377,7 +2377,7 @@
     "date": "2026-12-25"
   },
   "dont-eat-beef": {
-    "textHash": "6494d0dc3182c84ef1af4e4e82af18103b13089836345f7d15508945ecfb2f2b",
+    "textHash": "24407d2635d7d31f72ece214a5ccc5289589ad2fa0abbc6999003241fbc28c15",
     "verdict": "approve",
     "risk": "low",
     "reasons": [],
@@ -2394,13 +2394,13 @@
       "Text and tone checks",
       "Dictionary (Wiktionary) and film subtitles (OpenSubtitles)",
       "Blind reviewer (Claude Opus)",
-      "Blind reader (Gemini 4 Neon)",
-      "Street reader (Claude Sonnet 5.6)"
+      "Street reader (Claude Sonnet 5.6)",
+      "Blind reader (Gemini 4 Neon)"
     ],
-    "date": "2026-12-25"
+    "date": "2026-12-26"
   },
   "dont-eat-meat": {
-    "textHash": "697472e83514199a5ec97a13457a5f216c757a774cbaa59bac12353f10a85b65",
+    "textHash": "28266817cef65228e586f11f666dd5b3646343697ef1d4ade295921ef0fca4bf",
     "verdict": "approve",
     "risk": "medium",
     "reasons": ["Film subtitles have these words far more often in the order \"ไข่ แล้ว ล่ะ\"."],
@@ -2417,13 +2417,13 @@
       "Text and tone checks",
       "Dictionary (Wiktionary) and film subtitles (OpenSubtitles)",
       "Blind reviewer (Claude Opus)",
-      "Blind reader (Gemini 4 Neon)",
-      "Street reader (Claude Sonnet 5.6)"
+      "Street reader (Claude Sonnet 5.6)",
+      "Blind reader (Gemini 4 Neon)"
     ],
-    "date": "2026-12-25"
+    "date": "2026-12-26"
   },
   "dont-eat-pork": {
-    "textHash": "ecea46f8f5fea52632c015465900bf3238f30f14035e649f12a3a2e2d52723ad",
+    "textHash": "166247b48da4f9a0eadec66b9f53988f007cda37a5ea8d38bf26483ba286dfbf",
     "verdict": "approve",
     "risk": "low",
     "reasons": [],
@@ -2440,10 +2440,10 @@
       "Text and tone checks",
       "Dictionary (Wiktionary) and film subtitles (OpenSubtitles)",
       "Blind reviewer (Claude Opus)",
-      "Blind reader (Gemini 4 Neon)",
-      "Street reader (Claude Sonnet 5.6)"
+      "Street reader (Claude Sonnet 5.6)",
+      "Blind reader (Gemini 4 Neon)"
     ],
-    "date": "2026-12-25"
+    "date": "2026-12-26"
   },
   "dont-feel-well": {
     "textHash": "ab5f3460f95e07a6b1bca309139fd205e6659c504455453dc0eab6eb118f0c82",
@@ -3450,6 +3450,29 @@
     ],
     "date": "2026-12-25"
   },
+  "good-idea": {
+    "textHash": "2d4c3bf0982546b6af949c4deb2180d6fdd121ea668ab2cbcd587bdf59f007ed",
+    "verdict": "approve",
+    "risk": "medium",
+    "reasons": ["Street reader (Claude Sonnet 5.6) would say \"ดีเลยครับ\"."],
+    "scores": {
+      "meaning": 2,
+      "naturalness": 2,
+      "wordOrder": 2,
+      "register": 2,
+      "brevity": 2,
+      "replies": 2,
+      "consistency": 2
+    },
+    "reviewers": [
+      "Text and tone checks",
+      "Dictionary (Wiktionary) and film subtitles (OpenSubtitles)",
+      "Blind reviewer (Claude Opus)",
+      "Street reader (Claude Sonnet 5.6)",
+      "Blind reader (Gemini 4 Neon)"
+    ],
+    "date": "2026-12-26"
+  },
   "good-luck": {
     "textHash": "756e65f3336cfcccd44de938b9647d78c5e15c32995b325b1426b2518a49568e",
     "verdict": "approve",
@@ -3472,6 +3495,29 @@
       "Street reader (Claude Sonnet 5.6)"
     ],
     "date": "2026-12-25"
+  },
+  "great": {
+    "textHash": "4243fc382e13240f7a3b876a2e03da491e123d0dc0d06c46e2a33459d6085d70",
+    "verdict": "approve",
+    "risk": "low",
+    "reasons": [],
+    "scores": {
+      "meaning": 2,
+      "naturalness": 2,
+      "wordOrder": 2,
+      "register": 2,
+      "brevity": 2,
+      "replies": 2,
+      "consistency": 2
+    },
+    "reviewers": [
+      "Text and tone checks",
+      "Dictionary (Wiktionary) and film subtitles (OpenSubtitles)",
+      "Blind reviewer (Claude Opus)",
+      "Street reader (Claude Sonnet 5.6)",
+      "Blind reader (Gemini 4 Neon)"
+    ],
+    "date": "2026-12-26"
   },
   "happy-birthday": {
     "textHash": "5bf82b04fa4d3ed486ac71a6c5c0f1b775951955825f7177b63869c1d7de5b33",
@@ -4048,6 +4094,29 @@
     "verdict": "approve",
     "risk": "medium",
     "reasons": ["Street reader (Claude Sonnet 5.6) would say \"อยู่นานแค่ไหนแล้วครับ\"."],
+    "scores": {
+      "meaning": 2,
+      "naturalness": 2,
+      "wordOrder": 2,
+      "register": 2,
+      "brevity": 2,
+      "replies": 2,
+      "consistency": 2
+    },
+    "reviewers": [
+      "Text and tone checks",
+      "Dictionary (Wiktionary) and film subtitles (OpenSubtitles)",
+      "Blind reviewer (Claude Opus)",
+      "Street reader (Claude Sonnet 5.6)",
+      "Blind reader (Gemini 4 Neon)"
+    ],
+    "date": "2026-12-26"
+  },
+  "how-long-staying": {
+    "textHash": "ede546beb9a9bb61f1d01c0012b3ca582ef122d11a570ef47c953b8cab612782",
+    "verdict": "approve",
+    "risk": "medium",
+    "reasons": ["Street reader (Claude Sonnet 5.6) would say \"อยู่อีกนานไหมครับ\"."],
     "scores": {
       "meaning": 2,
       "naturalness": 2,
@@ -5777,6 +5846,29 @@
     ],
     "date": "2026-12-25"
   },
+  "lets-go": {
+    "textHash": "d6fc26cbc3d421f88b6288af936bd36976a98d89b3fd434aa1d8e9709d5b2883",
+    "verdict": "approve",
+    "risk": "medium",
+    "reasons": ["Street reader (Claude Sonnet 5.6) would say \"ไปกันเถอะครับ\"."],
+    "scores": {
+      "meaning": 2,
+      "naturalness": 2,
+      "wordOrder": 2,
+      "register": 2,
+      "brevity": 2,
+      "replies": 2,
+      "consistency": 2
+    },
+    "reviewers": [
+      "Text and tone checks",
+      "Dictionary (Wiktionary) and film subtitles (OpenSubtitles)",
+      "Blind reviewer (Claude Opus)",
+      "Street reader (Claude Sonnet 5.6)",
+      "Blind reader (Gemini 4 Neon)"
+    ],
+    "date": "2026-12-26"
+  },
   "lets-go-eat": {
     "textHash": "0348096a49f4634a1a57f414e504ca2893737b764b60d377c7f063c1faaa7321",
     "verdict": "approve",
@@ -6388,11 +6480,11 @@
     "date": "2026-12-25"
   },
   "my-birthday-in-may": {
-    "textHash": "02947b752e146b3de819ab0f1ae933c342d91800a3d61b9a83e8db6f64687c76",
+    "textHash": "45de17a821d4541bba6e1510b40f43c0050007a06f8d5086f6d2550cc9d38747",
     "verdict": "approve",
     "risk": "medium",
     "reasons": [
-      "In speech people often use a shorter line: 'born in May', with the short form of the month name. The full month name is correct but a little formal.",
+      "A shorter respectful line is common: people often say just \"born\" in place of the full word for \"birthday\", and in speech they often drop the last syllable of the month. The line on the card is correct and clear, only a little full.",
       "Street reader (Claude Sonnet 5.6) would say \"เกิดเดือนพฤษภาครับ\"."
     ],
     "scores": {
@@ -6408,10 +6500,10 @@
       "Text and tone checks",
       "Dictionary (Wiktionary) and film subtitles (OpenSubtitles)",
       "Blind reviewer (Claude Opus)",
-      "Blind reader (Gemini 4 Neon)",
-      "Street reader (Claude Sonnet 5.6)"
+      "Street reader (Claude Sonnet 5.6)",
+      "Blind reader (Gemini 4 Neon)"
     ],
-    "date": "2026-12-25"
+    "date": "2026-12-26"
   },
   "my-friend-is-ill": {
     "textHash": "4abc96b6a205093d597022f2d73644041d3cca26ff3ebda5cc11a08f477f167b",
@@ -7030,6 +7122,55 @@
       "Blind reader (Gemini 4 Neon)"
     ],
     "date": "2026-12-25"
+  },
+  "of-course": {
+    "textHash": "3fdf5a47db6a91271112c37928034b0026d538dacfeab1416eecda4b672d199f",
+    "verdict": "approve",
+    "risk": "medium",
+    "reasons": ["Street reader (Claude Sonnet 5.6) would say \"ได้เลยครับ\"."],
+    "scores": {
+      "meaning": 2,
+      "naturalness": 2,
+      "wordOrder": 2,
+      "register": 2,
+      "brevity": 2,
+      "replies": 2,
+      "consistency": 2
+    },
+    "reviewers": [
+      "Text and tone checks",
+      "Dictionary (Wiktionary) and film subtitles (OpenSubtitles)",
+      "Blind reviewer (Claude Opus)",
+      "Street reader (Claude Sonnet 5.6)",
+      "Blind reader (Gemini 4 Neon)"
+    ],
+    "date": "2026-12-26"
+  },
+  "oh-i-see": {
+    "textHash": "7151d4bc436f51ff9dd45cce0e44944030d99f3118bb2f23a0a2c0ba52c3fdd3",
+    "verdict": "approve",
+    "risk": "medium",
+    "reasons": [
+      "No dictionary we have knows \"อ๋อ\", which we spell ɔ̌ɔ.",
+      "Street reader (Claude Sonnet 5.6) would say \"อ๋อ อย่างนี้นี่เองครับ\"."
+    ],
+    "scores": {
+      "meaning": 2,
+      "naturalness": 2,
+      "wordOrder": 2,
+      "register": 2,
+      "brevity": 2,
+      "replies": 2,
+      "consistency": 2
+    },
+    "reviewers": [
+      "Text and tone checks",
+      "Dictionary (Wiktionary) and film subtitles (OpenSubtitles)",
+      "Blind reviewer (Claude Opus)",
+      "Street reader (Claude Sonnet 5.6)",
+      "Blind reader (Gemini 4 Neon)"
+    ],
+    "date": "2026-12-26"
   },
   "oh-no": {
     "textHash": "e39a338518ffb4df28b8869f32f326c2762eae1052ace0591b09017dd631133c",
@@ -8051,6 +8192,29 @@
       "Street reader (Claude Sonnet 5.6)"
     ],
     "date": "2026-12-25"
+  },
+  "see-you-later": {
+    "textHash": "d026c4acb3b2524bd23cb0b3b89dfa73adcb1fbfbad4df4114d8184016dd9c6a",
+    "verdict": "approve",
+    "risk": "medium",
+    "reasons": ["Street reader (Claude Sonnet 5.6) would say \"ไว้เจอกันครับ\"."],
+    "scores": {
+      "meaning": 2,
+      "naturalness": 2,
+      "wordOrder": 2,
+      "register": 2,
+      "brevity": 2,
+      "replies": 2,
+      "consistency": 2
+    },
+    "reviewers": [
+      "Text and tone checks",
+      "Dictionary (Wiktionary) and film subtitles (OpenSubtitles)",
+      "Blind reviewer (Claude Opus)",
+      "Street reader (Claude Sonnet 5.6)",
+      "Blind reader (Gemini 4 Neon)"
+    ],
+    "date": "2026-12-26"
   },
   "see-you-tomorrow": {
     "textHash": "fba12905185fca471e124dbd74009ed92d1cc88bfc3b42b8a8e19fe5a042b3fb",
@@ -9212,6 +9376,29 @@
     ],
     "date": "2026-12-25"
   },
+  "thats-fine-too": {
+    "textHash": "55259368e0422d73191273fca91f24aaf347860b9322acec82cbad4e87c2c440",
+    "verdict": "approve",
+    "risk": "medium",
+    "reasons": ["Street reader (Claude Sonnet 5.6) would say \"ก็ได้ครับ\"."],
+    "scores": {
+      "meaning": 2,
+      "naturalness": 2,
+      "wordOrder": 2,
+      "register": 2,
+      "brevity": 2,
+      "replies": 2,
+      "consistency": 2
+    },
+    "reviewers": [
+      "Text and tone checks",
+      "Dictionary (Wiktionary) and film subtitles (OpenSubtitles)",
+      "Blind reviewer (Claude Opus)",
+      "Street reader (Claude Sonnet 5.6)",
+      "Blind reader (Gemini 4 Neon)"
+    ],
+    "date": "2026-12-26"
+  },
   "thats-right": {
     "textHash": "8300f8ecfb98d806a07a03a8d56b6c6f0a6e85fb7df4e7c9bf15c73f7ea963d3",
     "verdict": "approve",
@@ -9808,7 +9995,7 @@
     "date": "2026-12-25"
   },
   "vegetarian": {
-    "textHash": "6c173d20f96706b0368deef4e1d4f5df1f0a8fbca9625dfdcaa5a27528fd055a",
+    "textHash": "425b6619d562fb7daa62329202acad475cda9ce9858082d267014e7801065dd3",
     "verdict": "approve",
     "risk": "medium",
     "reasons": [
@@ -9828,10 +10015,10 @@
       "Text and tone checks",
       "Dictionary (Wiktionary) and film subtitles (OpenSubtitles)",
       "Blind reviewer (Claude Opus)",
-      "Blind reader (Gemini 4 Neon)",
-      "Street reader (Claude Sonnet 5.6)"
+      "Street reader (Claude Sonnet 5.6)",
+      "Blind reader (Gemini 4 Neon)"
     ],
-    "date": "2026-12-25"
+    "date": "2026-12-26"
   },
   "very-noisy": {
     "textHash": "b69c98f17a72000bedced3dea456728cb931e2d0c46ae6efd35fc0c32ffb350b",
@@ -10313,6 +10500,29 @@
       "Street reader (Claude Sonnet 5.6)"
     ],
     "date": "2026-12-25"
+  },
+  "what-do-you-think": {
+    "textHash": "82248f9b01b18b44087e1828d00de6fdf4c7e68927b2dafbcfa40f4fadf27786",
+    "verdict": "approve",
+    "risk": "medium",
+    "reasons": ["Street reader (Claude Sonnet 5.6) would say \"คิดยังไงครับ\"."],
+    "scores": {
+      "meaning": 2,
+      "naturalness": 2,
+      "wordOrder": 2,
+      "register": 2,
+      "brevity": 2,
+      "replies": 2,
+      "consistency": 2
+    },
+    "reviewers": [
+      "Text and tone checks",
+      "Dictionary (Wiktionary) and film subtitles (OpenSubtitles)",
+      "Blind reviewer (Claude Opus)",
+      "Street reader (Claude Sonnet 5.6)",
+      "Blind reader (Gemini 4 Neon)"
+    ],
+    "date": "2026-12-26"
   },
   "what-does-this-mean": {
     "textHash": "c63b8462a4a68d4329df497ee793be814b5d5e1dde686dfa64552cad9072a4bd",

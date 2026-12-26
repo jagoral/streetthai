@@ -1,5 +1,5 @@
 import { createFileRoute, notFound } from "@tanstack/react-router";
-import { DishDesktop } from "../features/food/dish-desktop.tsx";
+import { DishDesktop, dishListName } from "../features/food/dish-desktop.tsx";
 import { DishScreen } from "../features/food/dish-screen.tsx";
 import { readDishSearch } from "../features/food/dish-search.parse.ts";
 import { useLearnerVoiceChoice } from "../features/learner/use-learner-voice.ts";
@@ -29,9 +29,7 @@ function DishPage() {
         <DishScreen
           key={dish.slug}
           {...order}
-          onBack={() => {
-            if (search.list !== undefined) listScroll.returnTo(search.list);
-          }}
+          onBack={() => listScroll.returnTo(search.list ?? dishListName)}
         />
       }
       desktop={<DishDesktop {...order} dishes={dishes} slower={slower} memory={stage} />}

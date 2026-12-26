@@ -29,7 +29,7 @@ export interface AppFrameProps {
   children: ReactNode;
 }
 
-/** The frame of the whole app: from 64rem every screen but a whole one stands right of the rail. */
+/** The frame of the whole app: from 1024px every screen but a whole one stands right of the rail. */
 export function AppFrame({ foot, isWhole = false, children }: AppFrameProps) {
   useEffect(() => watchPointerFocus(document), []);
   return (

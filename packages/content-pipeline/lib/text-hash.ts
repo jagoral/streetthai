@@ -4,11 +4,14 @@ import type { LibraryCard } from "./map-lines.ts";
 
 /**
  * A hash of everything a Learner reads or hears in an item. Where it stands, whether it is free, its
- * layout and its clips are left out, so moving or recording a phrase keeps every verdict on its text. So
- * are the Word Meanings of its replies, which have a check of their own.
+ * part of the menu, its layout and its clips are left out, so moving or recording a phrase keeps every
+ * verdict on its text. So are the Word Meanings of its replies, which have a check of their own.
  */
 export function textHash(card: LibraryCard): string {
-  return hashOf(withoutReplyMeanings(card), new Set(["id", "slug", "status", "firstRow", "clip"]));
+  return hashOf(
+    withoutReplyMeanings(card),
+    new Set(["id", "slug", "status", "kind", "firstRow", "clip"]),
+  );
 }
 
 /**
@@ -22,7 +25,7 @@ export function spokenHash(card: LibraryCard): string {
 
 /** A hash of the text and the clips of a card, which a spot-check is tied to. Nobody hears Word Meanings of a reply. */
 export function heardHash(card: LibraryCard): string {
-  return hashOf(withoutReplyMeanings(card), new Set(["status", "firstRow"]));
+  return hashOf(withoutReplyMeanings(card), new Set(["status", "kind", "firstRow"]));
 }
 
 export function hashOf(value: object, leftOut: ReadonlySet<string> = new Set()): string {

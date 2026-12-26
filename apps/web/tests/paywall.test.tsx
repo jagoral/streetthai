@@ -45,12 +45,11 @@ describe("the offer", () => {
     const words = page.getByRole("main").element().textContent;
     for (const line of [
       "$19.99 once, tax included. Never renews.",
-      "34 more phrases, in a male and a female voice",
+      "34 more phrases, in a male and a female voice. Both are machine voices for now.",
       "68 replies you may hear back",
       "20 more sets of words, and 5 more sentences to build",
       "Always free: 15 phrases with their replies, 7 sets of words, 3 sentences to build, 6 dishes, “Listen to prices”, “Listen to answers” with the free phrases, “How to read the sounds” and the first conversation.",
       "After 90 days: everything under “You get” locks. Nothing else changes, and you can extend at any time.",
-      "Audio is a machine voice for now.",
       "Charged once by Paddle. Shows on your statement as PADDLE.NET* STREETTHAI.",
     ]) {
       expect(words).toContain(line);

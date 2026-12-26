@@ -34,7 +34,6 @@ import {
   activatingWords,
   AfterThePass,
   AlwaysFree,
-  audioLine,
   checkingLabel,
   declinedWords,
   delayedWords,
@@ -66,7 +65,7 @@ export interface PaywallPhoneProps {
   onGoToSettings: () => void;
 }
 
-/** The Paywall below 64rem: one column, with the button at the bottom edge. */
+/** The Paywall below 1024px: one column, with the button at the bottom edge. */
 export function PaywallPhone({
   paywall,
   connection,
@@ -209,9 +208,7 @@ export function PaywallPhone({
                 <p>{priceLine}</p>
               </div>
               <OfferDetails counts={counts} />
-              <SmallPrint className="pt-9">
-                <p>{audioLine}</p>
-              </SmallPrint>
+              <SmallPrint className="pt-9" />
             </>
           ) : (
             <Extension top={top} activeUntil={activeUntil} now={now} canExtend={canExtend} />
@@ -355,13 +352,11 @@ function OfferRow({ icon, children }: OfferRowProps) {
 
 interface SmallPrintProps {
   className: string;
-  children?: ReactNode;
 }
 
-function SmallPrint({ className, children }: SmallPrintProps) {
+function SmallPrint({ className }: SmallPrintProps) {
   return (
     <div className={cn("flex flex-col gap-1 px-6 text-ui-sm text-muted-foreground", className)}>
-      {children}
       <a
         href="/refund"
         target="_blank"

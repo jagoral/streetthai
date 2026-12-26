@@ -331,6 +331,7 @@
     "นิดเดียว": [],
     "นิ้ว": ["níu"],
     "นี่": ["nîi"],
+    "นี่เอง": [],
     "นี้": ["níi"],
     "นึง": [],
     "นุก": ["núk"],
@@ -1067,6 +1068,8 @@
     "ไหน": ["nǎi"],
     "ไหม": ["mǎi", "mái"],
     "ไหล่": ["lài"],
+    "ไอ": ["ai"],
+    "ไอเดีย": ["ai-diia"],
     "ๆ": []
   },
   "lines": {
@@ -1265,6 +1268,11 @@
       "within": 1,
       "commonerOrder": null
     },
+    "กินปลาไหม": {
+      "whole": 3,
+      "within": 7,
+      "commonerOrder": null
+    },
     "กินมังสวิรัติ": {
       "whole": 0,
       "within": 11,
@@ -1358,6 +1366,11 @@
     "กุ๊ก": {
       "whole": 1,
       "within": 3369,
+      "commonerOrder": null
+    },
+    "ก็ดีเหมือนกัน": {
+      "whole": 36,
+      "within": 289,
       "commonerOrder": null
     },
     "ก็เอาร่มไปสิ": {
@@ -1910,6 +1923,11 @@
       "within": 225276,
       "commonerOrder": null
     },
+    "คิดว่าไง": {
+      "whole": 147,
+      "within": 2006,
+      "commonerOrder": null
+    },
     "คิดว่าไม่ตกนะ": {
       "whole": 0,
       "within": 0,
@@ -2085,6 +2103,11 @@
       "within": 1,
       "commonerOrder": null
     },
+    "จะอยู่นานแค่ไหน": {
+      "whole": 2,
+      "within": 38,
+      "commonerOrder": null
+    },
     "จะออกแล้วขึ้นเรือเลย": {
       "whole": 0,
       "within": 0,
@@ -2208,6 +2231,11 @@
     "ชอบที่นี่ไหม": {
       "whole": 1,
       "within": 11,
+      "commonerOrder": null
+    },
+    "ชอบนะ": {
+      "whole": 3,
+      "within": 887,
       "commonerOrder": null
     },
     "ชอบฟังเพลง": {
@@ -4310,6 +4338,11 @@
       "within": 0,
       "commonerOrder": null
     },
+    "ยังไม่รู้เลย": {
+      "whole": 55,
+      "within": 619,
+      "commonerOrder": null
+    },
     "ยังไม่เก่ง": {
       "whole": 0,
       "within": 30,
@@ -4353,6 +4386,11 @@
     "ยาวประมาณนี้ไหม": {
       "whole": 0,
       "within": 0,
+      "commonerOrder": null
+    },
+    "ยาวไปหน่อย": {
+      "whole": 0,
+      "within": 20,
       "commonerOrder": null
     },
     "ยาสีฟัน": {
@@ -6110,6 +6148,11 @@
       "within": 24,
       "commonerOrder": null
     },
+    "อีกสองอาทิตย์": {
+      "whole": 3,
+      "within": 52,
+      "commonerOrder": null
+    },
     "อีกสิบนาที": {
       "whole": 3,
       "within": 84,
@@ -6173,6 +6216,11 @@
     "อ๋อเข้าใจแล้ว": {
       "whole": 31,
       "within": 48,
+      "commonerOrder": null
+    },
+    "อ๋อแบบนี้นี่เอง": {
+      "whole": 3,
+      "within": 3,
       "commonerOrder": null
     },
     "เกษียณแล้ว": {
@@ -8055,6 +8103,11 @@
       "within": 0,
       "commonerOrder": null
     },
+    "ได้สิ": {
+      "whole": 1908,
+      "within": 6483,
+      "commonerOrder": null
+    },
     "ได้เชิญเลย": {
       "whole": 12,
       "within": 18,
@@ -8425,11 +8478,6 @@
       "within": 164359,
       "commonerOrder": null
     },
-    "ไม่มีปัญหา": {
-      "whole": 711,
-      "within": 3447,
-      "commonerOrder": null
-    },
     "ไม่มีอะไร": {
       "whole": 2045,
       "within": 26617,
@@ -8663,6 +8711,11 @@
     "ไหล่": {
       "whole": 4,
       "within": 1645,
+      "commonerOrder": null
+    },
+    "ไอเดียดีจัง": {
+      "whole": 0,
+      "within": 0,
       "commonerOrder": null
     }
   }

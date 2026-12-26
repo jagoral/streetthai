@@ -5,6 +5,7 @@ import {
   conversationReplies,
   parseStudioPack,
   soundIntroScreens,
+  wordGroups,
 } from "@streetthai/content";
 import frozenLibrary from "../../../src/content/fixtures/frozen-library.json";
 import greetings from "../lib/data/library/texts/greetings.json";
@@ -21,7 +22,10 @@ import {
   wordSets,
 } from "../library-map.ts";
 
-/** Agreed with the owner on 25 December 2026 (TOM-131). The first six Scenes are a day each. */
+/**
+ * Agreed with the owner on 25 December 2026 (TOM-131). The first six Scenes are a day each. Since
+ * TOM-178 the four lines for an emergency stand in one Scene.
+ */
 const firstWeek = {
   greetings: [
     ["hello", "my-name-sam", "whats-your-name", "and-you", "thank-you"],
@@ -39,15 +43,16 @@ const firstWeek = {
       "table-for-two",
       "so-hot-today",
       "where-toilet",
-      "help-me",
+      "delicious",
     ],
     ["what-do-you-do", "work-online", "im-a-teacher", "work-at-a-company", "studying", "retired"],
   ],
   "first-days": [
     ["say-that-again", "sorry-what", "speak-a-little-thai", "thank-you-so-much"],
-    ["not-spicy", "no-chili", "less-sweet", "takeaway", "delicious", "really-really-delicious"],
-    ["pay-by-scan", "pay-cash", "stop-here", "im-lost", "to-hospital", "call-an-ambulance"],
+    ["not-spicy", "no-chili", "less-sweet", "really-really-delicious"],
+    ["takeaway", "pay-by-scan", "pay-cash", "stop-here"],
     ["where-off-to", "out-for-walk", "long-time-no-see", "slept-well", "awesome", "take-care"],
+    ["im-lost", "help-me", "to-hospital", "call-an-ambulance"],
   ],
 } as const;
 
@@ -255,6 +260,89 @@ test("every Word Set ends on a phrase of the map", () => {
   expect(wordSets.filter(({ endsOnPhraseId }) => !phraseIds.has(endsOnPhraseId))).toEqual([]);
 });
 
+test("a Word Set comes after the easier one that it builds on", () => {
+  const met = wordGroups.flatMap(({ setIds }) => setIds);
+  const tooEarly = wordSets.filter(
+    ({ id, buildsOn }) =>
+      buildsOn !== undefined &&
+      !(met.indexOf(buildsOn) >= 0 && met.indexOf(buildsOn) < met.indexOf(id)),
+  );
+  expect(wordSets.find(({ id }) => id === "building-numbers")?.buildsOn).toBe("numbers");
+  expect(tooEarly.map(({ id }) => id)).toEqual([]);
+  expect(met[0]).toBe("numbers");
+});
+
+test("each Word Set has its place in one group of the list, and no group names a set that is not there", () => {
+  const listed = wordGroups.flatMap(({ setIds }) => setIds);
+  expect(listed.toSorted()).toEqual(wordSets.map(({ id }) => id).toSorted());
+  const titles = wordGroups.map(({ title }) => title);
+  const taken = new Set([...topics, ...wordSets].map(({ title }) => title));
+  expect(titles.filter((title) => taken.has(title))).toEqual([]);
+  expect(new Set(titles).size).toBe(titles.length);
+});
+
+test("each Word Set stands in the Topic it was given", () => {
+  expect(wordSetsInOrder().map(({ id, topicId }) => `${topicId}: ${id}`)).toMatchInlineSnapshot(`
+    [
+      "greetings: numbers",
+      "greetings: building-numbers",
+      "greetings: counting-words",
+      "introducing-yourself: countries",
+      "introducing-yourself: question-words",
+      "introducing-yourself: when-and-how-often",
+      "introducing-yourself: jobs",
+      "first-days: everyday-actions",
+      "reactions: animals",
+      "about-me: family",
+      "about-me: i-you-we",
+      "street-food: foods",
+      "street-food: coffee",
+      "street-food: drinks",
+      "street-food: tastes",
+      "street-food: thai-dishes",
+      "street-food: on-the-table",
+      "shopping: toiletries",
+      "getting-around: where-things-are",
+      "opinions: joining-words",
+      "opinions: useful-verbs",
+      "opinions: speaking-and-thinking",
+      "opinions: good-bad-easy-difficult",
+      "weather: weather-and-nature",
+      "free-time: feelings",
+      "free-time: free-time-activities",
+      "fruit: fruits",
+      "colours-clothes: colours",
+      "colours-clothes: size-weight-age-speed",
+      "colours-clothes: clothes",
+      "transport: transport-words",
+      "transport: places-in-town",
+      "hotel: in-your-room",
+      "errands: head-and-face",
+      "plans: times",
+      "plans: days",
+      "visiting: people",
+      "special-days: months",
+      "health: arms-legs-back",
+    ]
+  `);
+});
+
+test("the set Building numbers goes up, from eleven to twelve thousand", () => {
+  const { words = [] } = wordSets.find(({ id }) => id === "building-numbers") ?? {};
+  expect(words.map(({ meaning }) => meaning)).toEqual([
+    "eleven",
+    "twelve",
+    "twenty-one",
+    "thirty-five",
+    "forty-five",
+    "sixty",
+    "a hundred and twenty",
+    "a hundred and fifty",
+    "one thousand two hundred",
+    "twelve thousand",
+  ]);
+});
+
 test("the words of a tone group have different tones and one bare spelling", () => {
   const groups = Map.groupBy(toneItems, ({ group }) => group);
   const wrong = [...groups.values()].filter((items) => {
@@ -298,4 +386,14 @@ function wordCount(text: string): number {
 
 function withoutTone(spelling: string): string {
   return spelling.normalize("NFD").replaceAll(/[\u0300\u0301\u0302\u030C]/g, "");
+}
+
+/** The Word Sets as Learners meet them: by the Topic of the phrase each ends on, then as in the map. */
+function wordSetsInOrder() {
+  return topics.flatMap((topic) => {
+    const own = new Set(topic.scenes.flatMap((scene) => scene.phrases.map(({ id }) => id)));
+    return wordSets
+      .filter(({ endsOnPhraseId }) => own.has(endsOnPhraseId))
+      .map(({ id, buildsOn }) => ({ id, buildsOn, topicId: topic.id }));
+  });
 }
