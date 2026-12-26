@@ -4,7 +4,7 @@ import math,random
 f1=lambda v:f'{v:.1f}'.rstrip('0').rstrip('.')
 def pal(dark):
     d=dict(bg='#060607',plate='#6a6a73',plate2='#4d4d55',well='#2f2f34',white='#ffffff',white2='#dcdce4',rice='#f6f6f9',rice2='#cfcfd9',
-     pork='#ad6246',pork2='#8a4234',pork3='#cf9068',sauce='#4a1c1c',pmd='#642b22',gloss='#e0a68a',bas='#55702a',bas2='#384c1c',bas3='#7c9440',
+     pork='#ad6246',pork2='#8a4234',pork3='#cf9068',mince='#bb7860',sauce='#4a1c1c',pmd='#642b22',gloss='#e0a68a',bas='#55702a',bas2='#384c1c',bas3='#7c9440',
      chili='#ee3b2f',chili2='#ffb0a6',crisp='#b8643a',crisp2='#eec07c',yolk='#ffd83d',yolk2='#fff3b0',yolk3='#e6ca2f',
      egg='#f6d85e',egg2='#a9552f',egg3='#dca256',egg4='#fdf0b4',egg5='#c27a40',
      pap='#eff3d3',pap2='#d9e3ac',pap3='#aebd74',tom='#e8402f',tom2='#ff8b78',tom3='#b92a22',seed='#ffd9a8',bean='#6d8a2c',bean2='#4f6820',nut='#e0b27a',nut2='#a9713f',shr='#ef7d5a',shr2='#b94a33',dress='#c9744f',
@@ -115,15 +115,15 @@ def mound(p,lo,cx,cy,rx,ry,covered):
     L=[v for v in L if not covered(*v)]
     return G('Rice',P(wob(cx,cy+1.500,rx+(3 if not lo else 4.500),ry+(3 if not lo else 4.500),7,20,.02,.02),p['rice2']),P(wob(cx,cy,rx,ry,7,20,.02,.02),q['gap']),S(''.join(f'M{f1(x-u)} {f1(y-v)}l{f1(2*u)} {f1(2*v)}' for x,y,u,v in ((x,y,l*math.cos(a),l*math.sin(a)) for x,y in L for a in [R.uniform(0,3.14)])),p['white'],5 if not lo else 7.600))
 def basil_rice(p,lo,meat,spice,egg,omelette):
-    "holy basil the way a stall plates it: rice on one side, the stir-fry beside it, the egg on the rice"
-    cx,cy=134,103;R=random.Random(11);c=('pork','pork3','pork','pork2','pork3')
+    "holy basil the way a stall plates it: rice on one side, the stir-fry beside it, the egg on the rice; the mince is pink-brown and never tan, because pale lumps read as peanuts"
+    cx,cy=134,103;R=random.Random(11);c=('pork','mince','pork','pork2','mince')
     m=P(wob(cx,cy+2,41,59,6,15,.07,.06),p['sauce' if meat!='minced pork' else 'pmd'])
     if meat=='minced pork':
         for i,(x,y) in enumerate(sorted(spread(3,cx,cy,38,55,9.200 if not lo else 16,57 if not lo else 17),key=lambda q:q[1])):
             r=R.uniform(4.400,7.400)*(1 if not lo else 1.75);m+=P(wob(x,y,r*1.150,r*R.uniform(.65,.95),i,5,.34),p[c[R.randrange(5)]])
         if not lo:
             crumb=spread(21,cx,cy,40,57,9,30)
-            m+=''.join(S(''.join(f'M{f1(x)} {f1(y)}l{f1(R.uniform(-1.600,1.600))} 1.200' for x,y in crumb[k::2]),p[q],w) for k,(q,w) in enumerate((('gloss',2.200),('pork2',2.800))))
+            m+=''.join(S(''.join(f'M{f1(x)} {f1(y)}l{f1(R.uniform(-1.600,1.600))} 1.200' for x,y in crumb[k::2]),p[q],w) for k,(q,w) in enumerate((('pork',2.200),('pork2',2.800))))
     else:
         L=[(134,62,8),(116,80,-18),(152,84,20),(132,102,-14),(112,122,14),(156,116,-12),(136,134,12),(120,152,-10),(150,148,24)] if not lo else [(132,68,-10),(148,104,16),(118,122,-12),(142,146,12)]
         m+=''.join(piece(p,lo,meat,i,x-(7 if meat in('shrimp','seafood') and x>130 else 0),y-5,a,.86 if not lo else 1.2) for i,(x,y,a) in enumerate(L))
