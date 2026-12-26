@@ -13,6 +13,8 @@ import { usePlaces } from "../topics/places.ts";
 import { phrasesOf } from "../topics/topic-words.ts";
 import { wordsOf } from "../words/set-words.ts";
 import { wordsOfPhrase } from "../words/phrase-words.ts";
+import { AnswerRow } from "./answer-row.tsx";
+import { answerTo } from "./answers-to-questions.ts";
 import { AlsoSayRow } from "./also-say-row.tsx";
 import { useReturnToRow } from "./also-say.tsx";
 import { PhraseCardScreen, type PhraseCardScreenProps } from "./phrase-card-screen.tsx";
@@ -41,6 +43,7 @@ export function PhrasePageOnPhone({ onMeet }: Pick<PhraseCardScreenProps, "onMee
     listScroll,
     places,
     meaningsSetting,
+    conversationStore,
   } = phrase.useRouteContext();
   const here = usePlaces(places);
   const { built = [] } = here;
@@ -100,6 +103,11 @@ export function PhrasePageOnPhone({ onMeet }: Pick<PhraseCardScreenProps, "onMee
       sceneText={isInTopic ? sceneNews(topic, card)?.text : undefined}
       foot={isInTopic ? (other) => <SceneLine topic={topic} card={other} /> : undefined}
       aside={aside}
+      answerTo={({ id }, question) => {
+        const answer = answerTo(content, conversationStore.read(), id, question);
+        if (answer === undefined || phraseGate(answer.phrase, access) !== "open") return undefined;
+        return <AnswerRow key={`${id} ${question}`} answer={answer} voice={voices.voice} />;
+      }}
       card={card}
       topic={topic}
       set={set}
