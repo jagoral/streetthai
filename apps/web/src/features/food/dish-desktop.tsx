@@ -289,10 +289,11 @@ function Order({
   const window = useStageWindow();
   const playbackRate = useSlower(slower) ? slowerRate : 1;
   const { order, chosen } = said;
-  const [picked, setPicked] = useState<Picked>({ id: undefined, chosen });
-  const added = chosen.find((change) => !picked.chosen.includes(change));
-  if (added !== undefined || picked.chosen.length !== chosen.length)
-    setPicked({ id: added?.id ?? picked.id, chosen });
+  const ids = chosen.map(({ id }) => id);
+  const [picked, setPicked] = useState<Picked>({ id: undefined, among: ids });
+  const added = ids.find((id) => !picked.among.includes(id));
+  if (added !== undefined || picked.among.length !== ids.length)
+    setPicked({ id: added ?? picked.id, among: ids });
   const whole = useSpokenLines({ audio, urls: said.urls, playbackRate });
   const change =
     whole.at === undefined ? chosen.find(({ id }) => id === picked.id) : chosen[whole.at - 1];
@@ -345,6 +346,7 @@ function Order({
         ? "Listen, say it, listen again"
         : "The whole order";
   const advice = adviceFor(dish.slug);
+  const hasRoom = window.width >= 1800 || (window.width >= 1200 && dish.name.length <= longName);
   const vowel = onlyNewVowelIn(sentence.syllables);
   const nameDiffers = whyTheNameDiffers[dish.slug];
   return (
@@ -353,7 +355,7 @@ function Order({
       className="flex min-w-0 flex-1 flex-col overflow-y-auto px-10 pt-2 pb-2.5 [@media(44rem<height<=50rem)]:pt-5 tall:snug:px-14 tall:pt-8 tall:pb-6 grand:px-20 grand:pt-12"
     >
       <div className="flex flex-wrap items-center justify-between gap-x-4">
-        <h1 className="text-[2.25rem] leading-9 font-medium tracking-[-0.03em] text-balance wrap-anywhere tall:text-[3.75rem] tall:leading-16 grand:text-[5.5rem] grand:leading-23">
+        <h1 className="text-[2.25rem] leading-9 font-medium tracking-[-0.03em] text-balance wrap-anywhere tall:text-[2.75rem] tall:leading-13 grand:text-[5.5rem] grand:leading-23">
           {dish.name}
         </h1>
         <div className="-mr-2 shrink-0">
@@ -361,7 +363,7 @@ function Order({
             label={politeLabel}
             options={voices.map((value) => ({
               value,
-              text: politeText(dish.sentences[value].particle, value, window),
+              text: politeText(dish.sentences[value].particle, value, hasRoom),
             }))}
             chosen={voice}
             onChoose={(next) => {
@@ -432,7 +434,7 @@ function Order({
                   onMouseDown={keepFocus}
                   onClick={() => {
                     endLine(running);
-                    setPicked({ id, chosen });
+                    setPicked({ id, among: ids });
                   }}
                   className="-mx-3 flex h-8 w-[calc(100%+1.5rem)] flex-wrap items-center gap-x-3 overflow-hidden rounded-full px-3 text-left text-ui-md leading-8 transition-colors duration-120 hover:bg-secondary tall:h-11 tall:leading-11 grand:text-ui-lead-lg"
                 >
@@ -509,8 +511,8 @@ function Order({
 interface Picked {
   /** The extra whose line stands large, or `undefined` for the order. */
   readonly id: OrderChangeId | undefined;
-  /** What was in the order when it was picked. */
-  readonly chosen: readonly OrderChange[];
+  /** The extras in the order when it was picked, by id, because a page that loads again brings new objects. */
+  readonly among: readonly OrderChangeId[];
 }
 
 interface LineNumberProps {
@@ -529,12 +531,13 @@ function soundOf({ syllables }: DishSentence): string {
     .join(" ");
 }
 
-/** The polite word, with who says it where the player has the room. */
-function politeText(word: string, voice: Voice, { width }: StageWindow): string {
-  if (width < 1200) return word;
-  return `${voice === "male" ? "Men" : "Women"} say ${word}`;
+/** The polite word, with who says it where that stands beside the name of the dish. */
+function politeText(word: string, voice: Voice, hasRoom: boolean): string {
+  return hasRoom ? `${voice === "male" ? "Men" : "Women"} say ${word}` : word;
 }
 
+/** The longest name, in letters, that leaves room for who says which polite word. */
+const longName = 13;
 const smallPlate = "w-11 max-w-full snug:w-12.5 roomy:w-15 grand:w-21";
 const politeLabel = "Polite word";
 const noChanges: readonly OrderChange[] = [];

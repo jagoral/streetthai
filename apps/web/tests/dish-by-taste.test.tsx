@@ -20,6 +20,12 @@ const today = {
   getOrderChanges: todaysCatalog.getOrderChanges,
 };
 
+/** Gives new objects each time, as the app does when it loads a page again. */
+const loadedAgain = {
+  ...today,
+  getOrderChanges: async (slug: string) => structuredClone(await today.getOrderChanges(slug)),
+};
+
 useAppPage("dish-by-taste-test", [390, 844]);
 
 const sizes = [
@@ -217,6 +223,27 @@ test("on a laptop a line with two new vowels stays without help", async () => {
   await expect.poll(aboutSounds).toContain(whatTheLinesAre);
   for (const help of Object.values(vowelHelp)) expect(aboutSounds()).not.toContain(help);
 });
+
+test.each([0, 1, 2])(
+  "on a laptop line %i of the order is still open after a look at the vendor's screen",
+  async (place) => {
+    await page.viewport(1280, 800);
+    await mountApp("/food/pad-kra-pao", { content: loadedAgain });
+    await changeButton("Fried egg").click();
+    await changeButton("Less spicy").click();
+    const spice = orderOf("pad-kra-pao", "less-spicy").change.meaning;
+    await expect.poll(openLine).toContain(spice);
+    const closed = document.querySelectorAll<HTMLElement>('[data-slot="closed-line"]')[place];
+    closed?.click();
+    await expect.poll(openLine).toMatch(new RegExp(`^${place + 1}`));
+    await page.getByRole("button", { name: "Show the vendor" }).click();
+    await expect.element(page.getByRole("dialog")).toBeVisible();
+    await userEvent.keyboard("{Escape}");
+    await expect.element(page.getByRole("dialog")).not.toBeInTheDocument();
+    await settle(page.getByRole("main").element());
+    expect(openLine()).toMatch(new RegExp(`^${place + 1}`));
+  },
+);
 
 test("on a laptop each dish keeps its own extras while the page is open", async () => {
   await page.viewport(1280, 800);
