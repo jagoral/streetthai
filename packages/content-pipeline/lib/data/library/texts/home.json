@@ -19,7 +19,7 @@
   "aircon-technician": {
     "meaning": "Please call a technician for me.",
     "tip": "Châng is a skilled worker, here a repairer. To be more polite, put chûai, help, in front.",
-    "line": "เรียก=rîak:f=call ช่าง=châng:f=technician ให้=hâi:f=for_me หน่อย=nɔ̀i:l=a_little *",
+    "line": "เรียก=rîak:f=call ช่าง=châng:f=technician ให้=hâi:f=for_me หน่อย=nɔ̀i:l=please *",
     "replies": [
       {
         "meaning": "Which room are you in?",
@@ -325,7 +325,7 @@
   "wash-these": {
     "meaning": "Please wash these for me.",
     "tip": "Fàak means leaving something with someone, so hand over the bag as you ask.",
-    "line": "ฝาก=fàak:l=leave_with_you ซัก=sák:h=wash ผ้า=pâa:f=laundry หน่อย=nɔ̀i:l=a_little *",
+    "line": "ฝาก=fàak:l=leave_with_you ซัก=sák:h=wash ผ้า=pâa:f=laundry หน่อย=nɔ̀i:l=please *",
     "replies": [
       {
         "meaning": "Forty baht a kilo.",

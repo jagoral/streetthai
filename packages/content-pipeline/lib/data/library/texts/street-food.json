@@ -27,7 +27,7 @@
   "can-i-order": {
     "meaning": "I'd like to order, please.",
     "tip": "Call the vendor first with pîi, older sibling, and your polite word. Nɔ̀i means a little, but here it only softens the request.",
-    "line": "สั่ง=sàng:l=order อาหาร=aa:m-hǎan:r=food หน่อย=nɔ̀i:l=a_little *",
+    "line": "สั่ง=sàng:l=order อาหาร=aa:m-hǎan:r=food หน่อย=nɔ̀i:l=please *",
     "replies": [
       {
         "meaning": "Coming!",
@@ -162,7 +162,7 @@
   },
   "less-spicy": {
     "meaning": "A bit less spicy, please.",
-    "tip": "Nɔ̀i means a little, but here it only softens the request. For no chili at all, say mâi sài prík.",
+    "tip": "For no chili at all, say mâi sài prík.",
     "line": "เผ็ด=pèt:l=spicy น้อย=nɔ́ɔi:h=not_much หน่อย=nɔ̀i:l=a_little *",
     "replies": [
       {
@@ -180,7 +180,7 @@
   "menu-please": {
     "meaning": "Can I have the menu, please?",
     "tip": "If there is no menu, point at a dish and say ao an níi, I'll have this one.",
-    "line": "ขอ=kɔ̌ɔ:r=may_I_have เมนู=mee:m-nuu:m=menu หน่อย=nɔ̀i:l=a_little *",
+    "line": "ขอ=kɔ̌ɔ:r=may_I_have เมนู=mee:m-nuu:m=menu หน่อย=nɔ̀i:l=please *",
     "replies": [
       {
         "meaning": "Here you are.",

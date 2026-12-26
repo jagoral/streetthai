@@ -2198,7 +2198,7 @@
               "joinsNext": false
             }
           ],
-          "wordMeanings": ["may I have", "ice", "a little"],
+          "wordMeanings": ["may I have", "ice", "please"],
           "clip": {
             "url": "https://audio.streetthai.app/preview/sea/some-ice-male-0cdbd0f25f92.mp3",
             "source": "preview",
@@ -2239,7 +2239,7 @@
               "joinsNext": false
             }
           ],
-          "wordMeanings": ["may I have", "ice", "a little"],
+          "wordMeanings": ["may I have", "ice", "please"],
           "clip": {
             "url": "https://audio.streetthai.app/preview/sea/some-ice-female-ca57f59d160a.mp3",
             "source": "preview",
@@ -4118,7 +4118,7 @@
       "id": "have-a-fork",
       "status": "generated",
       "meaning": "Can I have a fork, please?",
-      "tip": "For a spoon, change sɔ̂m (fork) to chɔ́ɔn (spoon). For chopsticks, say kɔ̌ɔ dtà-gìap nɔ̀i (may I have, chopsticks, a little).",
+      "tip": "For a spoon, change sɔ̂m (fork) to chɔ́ɔn (spoon). For chopsticks, say kɔ̌ɔ dtà-gìap nɔ̀i (may I have, chopsticks, please).",
       "lines": {
         "male": {
           "thai": "ขอส้อมคันนึงครับ",

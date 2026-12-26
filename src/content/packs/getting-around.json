@@ -684,7 +684,7 @@
               "joinsNext": false
             }
           ],
-          "wordMeanings": ["point", "let me", "see", "a little", "can", "or not?"],
+          "wordMeanings": ["point", "let me", "see", "please", "can", "or not?"],
           "clip": {
             "url": "https://audio.streetthai.app/preview/getting-around/show-me-on-the-map-male-65f7bffe55dc.mp3",
             "source": "preview",
@@ -735,7 +735,7 @@
               "joinsNext": false
             }
           ],
-          "wordMeanings": ["point", "let me", "see", "a little", "can", "or not?"],
+          "wordMeanings": ["point", "let me", "see", "please", "can", "or not?"],
           "clip": {
             "url": "https://audio.streetthai.app/preview/getting-around/show-me-on-the-map-female-1ecdc2868e05.mp3",
             "source": "preview",
@@ -4425,7 +4425,7 @@
                   "joinsNext": false
                 }
               ],
-              "wordMeanings": ["ask to", "look at", "passport", "a little", "can", "or not?"],
+              "wordMeanings": ["ask to", "look at", "passport", "please", "can", "or not?"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/getting-around/for-three-days-reply-1-male-d6183169831e.mp3",
                 "source": "preview",
@@ -4486,7 +4486,7 @@
                   "joinsNext": false
                 }
               ],
-              "wordMeanings": ["ask to", "look at", "passport", "a little", "can", "or not?"],
+              "wordMeanings": ["ask to", "look at", "passport", "please", "can", "or not?"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/getting-around/for-three-days-reply-1-female-b2a902edecef.mp3",
                 "source": "preview",
@@ -5070,7 +5070,7 @@
                   "joinsNext": false
                 }
               ],
-              "wordMeanings": ["ask to", "look", "a little"],
+              "wordMeanings": ["ask to", "look", "please"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/getting-around/brakes-not-right-reply-1-male-d84995a36daf.mp3",
                 "source": "preview",
@@ -5106,7 +5106,7 @@
                   "joinsNext": false
                 }
               ],
-              "wordMeanings": ["ask to", "look", "a little"],
+              "wordMeanings": ["ask to", "look", "please"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/getting-around/brakes-not-right-reply-1-female-4104afdc80d7.mp3",
                 "source": "preview",
