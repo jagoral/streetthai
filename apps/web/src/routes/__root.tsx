@@ -152,7 +152,10 @@ function RootComponent() {
   );
   const isWhole = useChildMatches({
     select: (matches) =>
-      matches.some(({ routeId }) => routeId === "/sounds" || routeId === "/hello"),
+      matches.some(
+        ({ routeId }) =>
+          routeId === "/sounds" || routeId === "/hello" || routeId === "/stop-the-moment",
+      ),
   });
   return (
     <AppFrame
