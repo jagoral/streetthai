@@ -42,7 +42,7 @@ interface SaidAfterProps {
 /** Stands over the words of a change: the order comes first, and then what the words mean. */
 export function SaidAfter({ order, change }: SaidAfterProps) {
   return (
-    <div className="flex flex-col gap-1 pb-1 text-ui-lead text-pretty lg:max-tall:gap-0 lg:max-tall:pb-0 lg:max-tall:text-ui-md">
+    <div className="flex flex-col gap-1 pb-1 text-ui-lead text-pretty lg:gap-0 lg:pb-0 lg:text-ui-md tall:gap-1 tall:pb-1 tall:text-ui-lead">
       <p>
         <span className="text-muted-foreground">First: </span>
         <span className="font-sound font-semibold">{spelled(order)}</span>

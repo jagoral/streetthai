@@ -147,7 +147,7 @@ export function DishScreen({
           </p>
         )}
         <Caution className="pt-2 text-ui-md text-pretty compact:pt-1">{notEverything}</Caution>
-        <div className="flex flex-1 flex-col justify-center pt-4 short:pt-1">
+        <div className="flex flex-1 flex-col justify-center pt-2 short:pt-1">
           {change !== undefined && <SaidAfter order={order} change={change} />}
           <OrderWords
             sentence={sentence}

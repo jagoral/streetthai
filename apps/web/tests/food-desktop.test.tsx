@@ -1,4 +1,11 @@
-import { particles, voices, type Dish, type Voice } from "@streetthai/content";
+import {
+  createContentCatalog,
+  particles,
+  voices,
+  type Dish,
+  type Voice,
+} from "@streetthai/content";
+import { committedLibrary } from "@streetthai/content/committed";
 import { useParams } from "@tanstack/react-router";
 import { useState } from "react";
 import { expect, test } from "vitest";
@@ -12,7 +19,7 @@ import { FoodMenu } from "../src/features/food/food-menu.tsx";
 import { orderParts } from "../src/features/food/order-parts.ts";
 import { createStageMemory } from "../src/stage/stage-memory.ts";
 import { mountPaths, useRidePage } from "./ball-ride-harness.tsx";
-import { changesOf, packDish, packDishes, worstCaseDish } from "./dish-content.ts";
+import { packDish, packDishes, worstCaseDish } from "./dish-content.ts";
 import { FakeAudioPlayer } from "./fake-audio-player.ts";
 import { FakeRideMotion } from "./fake-ride-motion.ts";
 import type { MountedRoutes } from "./router-harness.tsx";
@@ -25,6 +32,14 @@ import {
 } from "./screen-checks.ts";
 
 const dishes = packDishes();
+const library = createContentCatalog("internal", committedLibrary);
+const changes = new Map(
+  await Promise.all(
+    (await library.listDishes()).map(
+      async ({ slug }) => [slug, await library.getOrderChanges(slug)] as const,
+    ),
+  ),
+);
 const [first, second] = dishes;
 if (first === undefined || second === undefined) throw new Error("the pack has no dishes");
 
@@ -267,18 +282,21 @@ test.each([
   [1440, 900],
   [1920, 1080],
 ])(
-  "at %ix%i the menu fits the width, and every order with its warning fits the window",
+  "at %ix%i the menu fits the width, and every order with its warning fits the window, with the committed dishes and their word meanings",
   async (width, height) => {
     await page.viewport(width, height);
-    const menu = mount("/food");
-    await expect.element(menuLink(first.name)).toBeVisible();
+    const committed = await library.listDishes();
+    const [firstDish] = committed;
+    if (firstDish === undefined) throw new Error("the library has no dishes");
+    const menu = mount("/food", committed);
+    await expect.element(menuLink(firstDish.name)).toBeVisible();
     const screen = page.getByRole("main").element();
     expectNoHorizontalOverflow(screen);
     expectTargets(screen);
     menu.unmount();
 
-    const { router } = mount(`/food/${first.slug}`);
-    for (const { slug, name } of dishes) {
+    const { router } = mount(`/food/${firstDish.slug}`, committed);
+    for (const { slug, name } of committed) {
       await router.navigate({ to: `/food/${slug}`, replace: true });
       await expect.element(heading(name)).toBeVisible();
       const stage = document.querySelector("[data-ride-scroller]");
@@ -287,7 +305,7 @@ test.each([
       expect(stage.scrollWidth, `${slug}`).toBeLessThanOrEqual(stage.clientWidth);
       expect(stage.scrollHeight, `${slug}`).toBeLessThanOrEqual(stage.clientHeight);
       expect(rowsOfWords(), `${slug}`).toBe(2);
-      for (const change of changesOf(slug)) {
+      for (const change of await library.getOrderChanges(slug)) {
         await page.getByRole("button", { name: change.name }).click();
         await expect.element(page.getByText(change.meaning)).toBeVisible();
         expect(stage.scrollHeight, `${slug}, ${change.id}`).toBeLessThanOrEqual(stage.clientHeight);
@@ -340,7 +358,7 @@ function mount(initialPath: string, shown: readonly Dish[] = dishes): MountedFoo
       <DishDesktop
         dishes={shown}
         dish={dish}
-        changes={changesOf(dish.slug)}
+        changes={changes.get(dish.slug) ?? []}
         audio={audio}
         slower={slower}
         voice={voice}
