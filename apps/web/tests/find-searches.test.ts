@@ -3,7 +3,7 @@ import { committedLibrary } from "@streetthai/content/committed";
 import { expect, test } from "vitest";
 import { dishKinds, findDishes } from "../src/features/words/dish-search.ts";
 import { extraDishWords, extraSetWords, extraWords } from "../src/features/words/extra-words.ts";
-import { foodNamed, foods, isPlainlyNoFood, namesFood } from "../src/features/words/foods.ts";
+import { foods, isPlainlyNoFood, namesFood } from "../src/features/words/foods.ts";
 import { findWords, isNothing } from "../src/features/words/find-words.ts";
 
 const {
@@ -72,6 +72,17 @@ const searches: readonly (readonly [typed: string, phraseId: string])[] = [
   ["my friend is sick", "my-friend-is-ill"],
   ["booking", "have-a-booking"],
   ["where can i buy a sim card", "sim-card"],
+  ["yes", "thats-right"],
+  ["yeah", "thats-right"],
+  ["yep", "thats-right"],
+  ["correct", "thats-right"],
+  ["no", "it-isnt"],
+  ["nope", "it-isnt"],
+  ["ok", "ok-can-do"],
+  ["okay", "ok-can-do"],
+  ["of course", "ok-can-do"],
+  ["sure", "ok-can-do"],
+  ["maybe", "maybe"],
 ];
 
 test.each(searches)("“%s” finds %s first", (typed, id) => {
@@ -437,29 +448,24 @@ test("food as such leads to all dishes, and a single food, a diet or a refusal n
   expect([...foods, ...others].filter((text) => find(text).leadsToFood)).toEqual([]);
 });
 
-test("the line on dishes names a food only when the text is that one food", () => {
+test("the line on dishes stands first for a food, a diet and a refusal, and not for a plain no", () => {
+  const first = ["shrimp", "eggs", "vegan", "halal", "no shrimp", "without egg", "gluten free"];
+  const alsoFirst = ["no durian", "i do not eat pork", "i can't eat", "papaya salad", "without it"];
+  expect([...first, ...alsoFirst].filter((text) => !namesFood(text))).toEqual([]);
+  expect([...first, ...alsoFirst].filter((text) => !saysHowDishesAreFound(text))).toEqual([]);
+  const others = ["no", "not", "free", "no problem", "no, thank you", "i don't understand", "yes"];
+  expect(others.filter(namesFood)).toEqual([]);
+});
+
+test("the phrases stand over the words only when the first is the answer itself", () => {
+  expect(["yes", "no", " No "].filter((text) => !find(text).phrasesFirst)).toEqual([]);
   expect(
-    ["shrimp", " Shrimp ", "eggs", "Peanuts", "fish sauce", "holy basil"].map(foodNamed),
-  ).toEqual(["shrimp", "shrimp", "eggs", "peanuts", "fish sauce", "holy basil"]);
-  const others = [
-    "no shrimp",
-    "without egg",
-    "shrimp free",
-    "with shrimp",
-    "shrimp and egg",
-    "is there egg",
-    "shrim",
-    "eg",
-    "vegetarian",
-    "vegan",
-    "halal",
-    "moo",
-    "goong",
-    "friend",
-    "allergic to egg",
-    "",
-  ];
-  expect(others.filter((text) => foodNamed(text) !== undefined)).toEqual([]);
+    ["now", "not", "nope", "no egg", "maybe"].filter((text) => find(text).phrasesFirst),
+  ).toEqual([]);
+});
+
+test("the examples of how dishes are found do find dishes", () => {
+  expect(["Pad Thai", "soup", "noodles"].filter((text) => slugs(text).length === 0)).toEqual([]);
 });
 
 test("a food still finds its word, and the phrases that say it", () => {

@@ -17,8 +17,9 @@ export function namesFood(text: string): boolean {
   const words = wordsOf(text);
   const typed = ` ${words.join(" ")} `;
   return (
-    words.some((word) => refusals.has(word) || formsOf(word).some((form) => known.has(form))) ||
-    foods.some((food) => typed.includes(` ${food} `))
+    words.some((word) => formsOf(word).some((form) => known.has(form))) ||
+    foods.some((food) => typed.includes(` ${food} `)) ||
+    mayRefuseFood(words)
   );
 }
 
@@ -46,6 +47,7 @@ export interface TextsOfApp {
  */
 export function isPlainlyNoFood(text: string, where: TextsOfApp): boolean {
   const typed = wordsOf(text);
+  if (typed.every((word) => refusals.has(word))) return false;
   if (namesFood(text) || asksAboutFood(text) || typed.some(isAboutEating)) return false;
   if (typed.some(startsFood)) return false;
   const meant = typed.filter((word) => !smallWords.has(word));
@@ -60,47 +62,32 @@ export function isPlainlyNoFood(text: string, where: TextsOfApp): boolean {
   });
 }
 
-/** What people avoid, in English, as the line on dishes can name it. */
-const englishFoods = [
+/** What people avoid, in English and as menus write it in Latin letters. None of them finds a dish. */
+export const foods = [
   "almond bacon banana basil bean beef blood broth butter cashew celery cheese chicken chili chilli cockle",
   "clam coconut coriander crab cream dairy duck egg eggplant fish galangal garlic gluten honey kale",
-  "lard leek lime liver lobster lupin mango meat milk mollusc mushroom mussel mustard nut offal",
+  "lard leek lime liver lobster lupin mango meat milk mollusc msg mushroom mussel mustard noodle nut offal",
   "onion oyster papaya peanut pepper pork prawn rice salt sausage seafood sesame shallot shellfish",
-  "shrimp soy squid sugar tamarind tofu tomato vegetable wheat potato",
+  "shrimp soy squid sugar tamarind tofu tomato vegetable wheat",
+  "moo mu goong kung gung gai kai khai nuea neua pla poo pu hoi pak phak kana het tua khao mamuang",
+  "som horapa manao tomato potato mussels",
 ]
   .flatMap((line) => line.split(" "))
+  .filter((food) => food !== "noodle")
   .concat(
     ["coconut milk", "crispy pork", "dried shrimp", "fish sauce", "holy basil", "minced pork"],
     ["morning glory", "oyster sauce", "peanut butter", "pork leg", "shrimp paste", "soy sauce"],
-    ["thai basil", "water spinach", "chicken fat", "dark soy sauce", "fried mussels"],
-    ["grilled pork", "pork sausage"],
+    [
+      "thai basil",
+      "water spinach",
+      "chicken fat",
+      "pak bung",
+      "pak boong",
+      "bai krapao",
+      "kha moo",
+    ],
+    ["moo krob", "dark soy sauce", "fried mussels", "eggs on rice", "grilled pork", "pork sausage"],
   );
-
-/** What people avoid, in English and as menus write it in Latin letters. None of them finds a dish. */
-export const foods = [
-  "msg moo mu goong kung gung gai kai khai nuea neua pla poo pu hoi pak phak kana het tua khao mamuang",
-  "som horapa manao",
-]
-  .flatMap((line) => line.split(" "))
-  .concat(
-    englishFoods,
-    ["pak bung", "pak boong", "bai krapao", "kha moo", "moo krob"],
-    ["eggs on rice", "mussels"],
-  );
-
-const nameable: ReadonlySet<string> = new Set(englishFoods);
-
-/**
- * The food that the text is, in small letters, when it is one food in English and nothing else. With a "no",
- * with a second word or half typed it is none, because a sentence that names it could then be read as an answer.
- */
-export function foodNamed(text: string): string | undefined {
-  const typed = text.trim().toLowerCase();
-  const isFood =
-    nameable.has(typed) ||
-    (!typed.includes(" ") && formsOf(typed).some((form) => nameable.has(form)));
-  return isFood ? typed : undefined;
-}
 
 const known: ReadonlySet<string> = new Set([
   ...foods,
@@ -114,6 +101,22 @@ const known: ReadonlySet<string> = new Set([
 ]);
 
 const refusals: ReadonlySet<string> = new Set([no, "free"]);
+
+/** What stands beside a "no" in everyday sentences such as "no problem" and "I don't understand". */
+const besideNo: ReadonlySet<string> = new Set(
+  "problem problems worry worries thank thanks idea mind sure yet now understand know remember speak".split(
+    " ",
+  ),
+);
+
+/** "No shrimp" and "sugar free", but neither "no" alone nor "no problem". */
+function mayRefuseFood(words: readonly string[]): boolean {
+  if (words.length < 2 || !words.some((word) => refusals.has(word))) return false;
+  const others = words.filter(
+    (word) => !refusals.has(word) && (word === "eat" || !smallWords.has(word)),
+  );
+  return others.length === 0 || !others.every((word) => besideNo.has(word));
+}
 
 /** Words around food that name none. A text with one of them says nothing about its other words. */
 const aroundFood: ReadonlySet<string> = new Set(
