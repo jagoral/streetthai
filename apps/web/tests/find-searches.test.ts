@@ -56,6 +56,12 @@ const searches: readonly (readonly [typed: string, phraseId: string])[] = [
   ["doctor", "to-hospital"],
   ["i need a doctor", "to-hospital"],
   ["emergency", "help-me"],
+  ["help", "help-me"],
+  ["help me", "help-me"],
+  ["ambulance", "call-an-ambulance"],
+  ["hospital", "to-hospital"],
+  ["police", "call-the-police"],
+  ["hurt", "call-an-ambulance"],
   ["i am sick", "dont-feel-well"],
   ["i'm lost", "im-lost"],
   ["i cannot", "i-cant"],
@@ -91,6 +97,24 @@ const searches: readonly (readonly [typed: string, phraseId: string])[] = [
 
 test.each(searches)("“%s” finds %s first", (typed, id) => {
   expect(phraseIds(typed)[0]).toBe(id);
+});
+
+test.each(["help", "emergency", "ambulance", "hospital", "doctor", "police"])(
+  "“%s” shows its free phrase over the words",
+  (typed) => {
+    const found = findWords({ sets, phrases, topics, dishes }, typed);
+    expect(found?.phrasesFirst).toBe(true);
+    expect(found?.phrases[0]?.phrase.access).toBe("free");
+  },
+);
+
+test("“help” shows every free phrase that calls for help before the locked ones", () => {
+  expect(phraseIds("help").slice(0, 4).toSorted()).toEqual([
+    "call-an-ambulance",
+    "call-the-police",
+    "help-me",
+    "to-hospital",
+  ]);
 });
 
 test.each([

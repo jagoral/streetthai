@@ -18,6 +18,7 @@ import { cn } from "../../lib/utils.ts";
 import type { RideMotion } from "../../ride/ride-motion.ts";
 import { isPlainClick } from "../../stage/list-stage.tsx";
 import type { StageMemory } from "../../stage/stage-memory.ts";
+import type { FoundIn } from "../saved/list-search.ts";
 import { DishPicture } from "../food/dish-picture.tsx";
 import { dishListName } from "../food/dish-list-name.ts";
 import { notEverything } from "../food/dish-words.ts";
@@ -26,7 +27,7 @@ import { phraseLink } from "../phrases/phrase-link.ts";
 import { warningOf } from "../phrases/phrase-warnings.ts";
 import { countFound, isNothing, type Found, type FoundPhrase } from "./find-words.ts";
 import { namesFood } from "./foods.ts";
-import { hasLanes, wordsList } from "./set-words.ts";
+import { hasLanes } from "./set-words.ts";
 import { useFoundCards } from "./use-found-cards.ts";
 import { WaitingWordRow, WordRow } from "./word-row.tsx";
 
@@ -47,6 +48,8 @@ export interface FoundWordsProps {
   found: Found;
   /** What the Learner looks for. */
   text: string;
+  /** The list that has the field. Back from a result leads there. */
+  list: FoundIn;
   source: FoundWordsSource;
   /** Whether an open phrase plays at once when it opens, as on a desktop. */
   playsPhrases?: boolean;
@@ -65,6 +68,7 @@ export interface FoundWordsProps {
 export function FoundWords({
   found,
   text,
+  list,
   source,
   playsPhrases = false,
   children,
@@ -116,6 +120,7 @@ export function FoundWords({
             phrase={phrase}
             topic={topic}
             gate={phraseGate(phrase, access)}
+            list={list}
             focusReturn={focusReturn}
             {...(playsPhrases && { onOpen: () => memory.playNext(phrase.id) })}
           />
@@ -128,6 +133,7 @@ export function FoundWords({
     <FoundPart heading="Dishes" before={notEverything}>
       <ul className="@container">
         <SilentRow
+          list={list}
           way={{ to: "/food" }}
           name="food"
           title={chosenName(taste.chosen)}
@@ -155,6 +161,7 @@ export function FoundWords({
       <ul className="@container">
         {found.leadsToFood && firstDish !== undefined && (
           <SilentRow
+            list={list}
             way={{ to: "/food" }}
             name="food"
             title="All dishes"
@@ -167,8 +174,9 @@ export function FoundWords({
         )}
         {found.dishes.map(({ slug, name, description }) => (
           <SilentRow
+            list={list}
             key={slug}
-            way={{ to: "/food/$slug", params: { slug }, search: { list: wordsList } }}
+            way={{ to: "/food/$slug", params: { slug }, search: { list } }}
             name={`dish/${slug}`}
             title={name}
             from={description}
@@ -236,6 +244,7 @@ export function FoundWords({
                 const isLocked = phraseGate(set, access) === "locked";
                 return (
                   <SilentRow
+                    list={list}
                     key={word.id}
                     way={
                       isLocked
@@ -387,18 +396,20 @@ function FoundPart({ heading, ref, before, note, children }: FoundPartProps) {
 interface PhraseFoundProps extends FoundPhrase {
   /** While it is not known whether the phrase is open, its row has no arrow and no lock. */
   gate: PhraseGate;
+  list: FoundIn;
   focusReturn: FocusReturn;
   /** Hears a plain click that opens the phrase. */
   onOpen?: () => void;
 }
 
 /** A phrase that was found. It opens large, and Back leads here again. */
-function PhraseFound({ phrase, topic, gate, focusReturn, onOpen }: PhraseFoundProps) {
+function PhraseFound({ phrase, topic, gate, list, focusReturn, onOpen }: PhraseFoundProps) {
   const isLocked = gate === "locked";
   const warning = warningOf(phrase);
   return (
     <SilentRow
-      way={phraseLink(phrase.id, isLocked, wordsList)}
+      list={list}
+      way={phraseLink(phrase.id, isLocked, list)}
       name={`phrase/${phrase.id}`}
       title={asTitle(phrase.meaning)}
       from={warning === undefined ? topic.title : `${topic.title}. ${warning}`}
@@ -411,6 +422,7 @@ function PhraseFound({ phrase, topic, gate, focusReturn, onOpen }: PhraseFoundPr
 }
 
 interface SilentRowProps {
+  list: FoundIn;
   way: SilentWay;
   /** Its name in the list, under which it takes the focus back. */
   name: string;
@@ -430,6 +442,7 @@ type SilentWay = Pick<LinkProps, "to" | "params" | "search">;
 
 /** A row without Thai: a word whose Thai is not here, a phrase or a dish. A locked one leads to the Thailand Pass. */
 function SilentRow({
+  list,
   way,
   name,
   title,
@@ -440,7 +453,7 @@ function SilentRow({
   hasArrow = false,
   onOpen,
 }: SilentRowProps) {
-  const opener = useOpener(focusReturn, openerIn(wordsList, name));
+  const opener = useOpener(focusReturn, openerIn(list, name));
   return (
     <li data-slot="silent-word-row">
       <Link
