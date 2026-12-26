@@ -8,8 +8,8 @@ export interface DishBox {
 
 /**
  * The index of the box that an arrow key leads to from `from`, or `undefined` at the edge of the menu. The
- * plates have different sizes, so the nearest one in the direction of the arrow counts, and Left and Right
- * stay beside the box that they start from.
+ * plates have different sizes, so the nearest one in the direction of the arrow counts. Left and Right stay
+ * beside the box that they start from, and Up and Down leave everything beside it.
  */
 export function nearestDish(
   boxes: readonly DishBox[],
@@ -27,7 +27,7 @@ export function nearestDish(
     const [x, y] = [there.x - here.x, there.y - here.y];
     const along = x * right + y * down;
     const aside = Math.abs(right === 0 ? x : y);
-    if (index === from || along < leastStep || (right !== 0 && !isBeside(box, start))) continue;
+    if (index === from || along < leastStep || isBeside(box, start) !== (right !== 0)) continue;
     const distance = along + aside * (right === 0 ? 2 : 5);
     if (distance >= shortest) continue;
     [nearest, shortest] = [index, distance];

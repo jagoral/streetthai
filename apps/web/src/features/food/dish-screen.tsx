@@ -91,20 +91,22 @@ export function DishScreen({
         </div>
       }
     >
-      <div className="flex flex-1 flex-col px-6 short:px-4">
-        <div
-          data-kind={dish.kind}
-          data-cloth={dish.slug}
-          className="tablecloth -mx-6 -mt-13 grid shrink-0 place-items-center rounded-b-4xl pt-3.5 pb-4 short:-mx-4"
-        >
-          <DishPlate dish={dish} className="dish-plate-phone" />
+      <div className="dish-body flex flex-1 flex-col px-6 short:px-4">
+        <div className="dish-head -mx-6 -mt-13 short:-mx-4">
+          <div
+            data-kind={dish.kind}
+            data-cloth={dish.slug}
+            className="tablecloth dish-band rounded-b-4xl"
+          >
+            <DishPlate dish={dish} className="dish-plate-phone" />
+          </div>
+          <h1
+            tabIndex={-1}
+            className="dish-title px-6 text-[2rem] leading-9.5 font-medium tracking-[-0.025em] text-balance wrap-anywhere outline-none short:px-4"
+          >
+            {dish.name}
+          </h1>
         </div>
-        <h1
-          tabIndex={-1}
-          className="pt-4 text-[2rem] leading-9.5 font-medium tracking-[-0.025em] text-balance wrap-anywhere outline-none compact:pt-2.5 compact:text-ui-xl"
-        >
-          {dish.name}
-        </h1>
         <p
           data-slot="dish-description"
           className="pt-0.5 text-ui-lead text-pretty wrap-anywhere compact:text-ui-md"
@@ -121,13 +123,14 @@ export function DishScreen({
           <OrderWords
             sentence={sentence}
             largest={42}
+            largestWhenLow={34}
             ride={sentence.clip === undefined ? undefined : ride}
           />
           {sentence.clip?.source === "preview" && (
             <p className="pt-3 text-ui-sm text-muted-foreground compact:pt-2">Preview Audio</p>
           )}
         </div>
-        <div className="@container short:order-2">
+        <div className="@container pb-1 short:order-2">
           <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
             <p className="text-ui-md">Your polite word</p>
             <StageChoice

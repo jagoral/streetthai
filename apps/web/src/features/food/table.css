@@ -409,6 +409,16 @@ html:active-view-transition-type(dish) {
   }
 }
 
+.dish-band {
+  display: grid;
+  place-items: center;
+  padding-block: 0.875rem 1rem;
+}
+
+.dish-title {
+  padding-top: 1rem;
+}
+
 .dish-plate-phone {
   width: min(52%, 26dvh);
   filter: drop-shadow(0 0.5rem 0.625rem rgb(20 30 50 / 0.22));
@@ -472,9 +482,63 @@ html:active-view-transition-type(dish) {
   }
 }
 
-@media (height < 43.75rem) and (width < 1024px) {
+/* On a low phone the name stands on the cloth beside the plate, so that the order stays above the buttons. */
+@media (height < 43.75rem) and (width < 40rem) {
+  .dish-head {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+
+    & > * {
+      grid-area: 1 / 1;
+    }
+  }
+
+  .dish-band {
+    justify-items: end;
+    padding: 0.5rem 1rem 0.625rem;
+  }
+
+  .dish-title {
+    z-index: 1;
+    align-self: end;
+    max-width: calc(100% - 15dvh);
+    padding-block: 0 0.625rem;
+    font-size: 1.5rem;
+    line-height: 1.75rem;
+    color: #112d4e;
+  }
+
   .dish-plate-phone {
     width: 15dvh;
+  }
+}
+
+/* A phone on its side: the cloth on the left, the words and the order on the right. */
+@media (height < 28rem) and (width >= 40rem) and (width < 1024px) {
+  .dish-body {
+    display: block;
+    padding-left: 38%;
+  }
+
+  .dish-band {
+    position: fixed;
+    inset: 0 auto 0 env(safe-area-inset-left, 0px);
+    width: 34%;
+    border-radius: 0;
+  }
+
+  .dish-title {
+    padding-top: 0.25rem;
+    font-size: 1.75rem;
+    line-height: 1.875rem;
+  }
+
+  .dish-plate-phone {
+    width: min(86%, 70dvh);
+  }
+
+  [data-slot="dish-page"] > [data-slot="screen-footer"] {
+    margin-left: 34%;
   }
 }
 

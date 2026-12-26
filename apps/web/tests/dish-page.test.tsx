@@ -4,7 +4,7 @@ import { notEverything } from "../src/features/food/dish-words.ts";
 import { mountApp, useAppPage } from "./app-harness.tsx";
 import { worstCaseDish } from "./dish-content.ts";
 import { frozenCatalog } from "./frozen-pack.ts";
-import { boxOf, expectNoHorizontalOverflow, expectReadable } from "./screen-checks.ts";
+import { boxOf, expectNoHorizontalOverflow, expectReadable, settle } from "./screen-checks.ts";
 import { resetZoom, zoomText } from "./zoom-text.ts";
 import { manySetsCatalog } from "./word-set-library.ts";
 
@@ -51,7 +51,6 @@ test("on a desktop, Escape on a dish from the menu leads to Food", async () => {
 test.each([
   [390, "Show the vendor"],
   [1280, "Show the vendor"],
-  [1280, /^In Thai/],
 ])("at %i px the browser's Back closes %s and stays on the dish", async (width, name) => {
   await page.viewport(width, 800);
   const app = await mountApp("/food/khao-soi", { content, before: ["/food"] });
@@ -119,6 +118,8 @@ test("on a phone the arrow leads back to the place in Food where the dish was op
   await expect.poll(() => window.scrollY).toBe(place);
 });
 
+const pageWidth = () => document.documentElement.scrollWidth;
+
 test.each([
   [320, 568, 1],
   [360, 740, 2],
@@ -138,6 +139,8 @@ test.each([
     await expect.element(line).toBeVisible();
     if (zoom > 1) await zoomText(zoom);
     const main = page.getByRole("main").element();
+    await settle(main);
+    await expect.poll(pageWidth, { interval: 4 }).toBeLessThanOrEqual(width);
     if (width < 1000) expectNoHorizontalOverflow(main);
     expectReadable(main);
     const words = document.querySelector(
@@ -156,6 +159,8 @@ test.each([
 test.each([
   [320, 568, "pad-kra-pao"],
   [320, 568, "boat-noodles"],
+  [320, 568, "tom-yum-noodles"],
+  [320, 568, "pad-pak-boong"],
   [360, 640, "pad-kra-pao"],
   [375, 667, "pad-kra-pao"],
 ])(
@@ -164,12 +169,14 @@ test.each([
     await page.viewport(width, height);
     const app = await mountApp(`/food/${slug}`, { content });
     await expect.element(page.getByText(notEverything)).toBeVisible();
-    const lastWord = [...document.querySelectorAll('main [data-slot="tone-syllables"] *')]
-      .filter((part) => part.childElementCount === 0 && part.textContent !== "")
-      .at(-1);
+    const strokes = [...document.querySelectorAll('main [data-slot="tone-syllables"] svg')];
     const footer = document.querySelector('[data-slot="screen-footer"]');
-    if (lastWord === undefined || footer === null) throw new Error("the page has no order");
-    expect(boxOf(lastWord).bottom).toBeLessThanOrEqual(boxOf(footer).top);
+    if (strokes.length === 0 || footer === null) throw new Error("the page has no order");
+    for (const stroke of strokes) {
+      const { right, bottom } = boxOf(stroke);
+      expect(right).toBeLessThanOrEqual(width);
+      expect(bottom, "the strokes stand above the buttons").toBeLessThanOrEqual(boxOf(footer).top);
+    }
     const words = document.querySelector('main [data-slot="tone-syllables"]');
     if (words === null) throw new Error("the page has no order");
     const warning = boxOf(page.getByText(notEverything).element());

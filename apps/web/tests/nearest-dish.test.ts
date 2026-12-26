@@ -14,10 +14,12 @@ test("the arrows lead to the nearest plate in their direction, also beside a lar
   expect(step(fourth, "ArrowUp")).toBe(first);
   expect(step(fourth, "ArrowLeft")).toBe(star);
   expect(step(fifth, "ArrowDown")).toBe(nextStar);
+  expect(step(star, "ArrowDown")).toBe(nextStar);
 });
 
 test("at the edge of the menu and with another key nothing is next", () => {
   expect(step(star, "ArrowLeft")).toBeUndefined();
+  expect(step(star, "ArrowUp")).toBeUndefined();
   expect(step(third, "ArrowRight")).toBeUndefined();
   expect(step(nextStar, "ArrowLeft")).toBeUndefined();
   expect(step(nextStar, "ArrowDown")).toBeUndefined();

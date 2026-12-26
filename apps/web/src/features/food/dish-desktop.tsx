@@ -212,9 +212,9 @@ function Order({ dish, audio, slower, voice, onVoiceChange, memory, motion }: Or
   return (
     <div
       data-ride-scroller=""
-      className="flex min-w-0 flex-1 flex-col overflow-y-auto px-10 pt-5 pb-4 snug:px-14 tall:pt-8 tall:pb-6 grand:px-20 grand:pt-12"
+      className="flex min-w-0 flex-1 flex-col overflow-y-auto px-10 pt-5 pb-4 max-snug:pt-3 snug:px-14 tall:pt-8 tall:pb-6 grand:px-20 grand:pt-12"
     >
-      <h1 className="text-[2.75rem] leading-12 font-medium tracking-[-0.03em] text-balance wrap-anywhere tall:text-[3.75rem] tall:leading-16 grand:text-[5.5rem] grand:leading-23">
+      <h1 className="text-[2.75rem] leading-12 max-snug:text-[2.375rem] max-snug:leading-10 font-medium tracking-[-0.03em] text-balance wrap-anywhere tall:text-[3.75rem] tall:leading-16 grand:text-[5.5rem] grand:leading-23">
         {dish.name}
       </h1>
       <p className="pt-1 text-ui-lead-lg text-pretty tall:pt-2 tall:text-[1.3125rem] tall:leading-7.25 grand:text-[1.6875rem] grand:leading-9">
@@ -225,6 +225,9 @@ function Order({ dish, audio, slower, voice, onVoiceChange, memory, motion }: Or
           {dish.note}
         </p>
       )}
+      <p className="pt-2 text-ui-md text-pretty tall:pt-3 grand:text-[1.1875rem] grand:leading-6.75">
+        {notEverything}
+      </p>
       <div className="flex flex-1 shrink-0 flex-col justify-center py-3 tall:py-6">
         <p className="flex gap-4 pb-1 text-ui-sm text-muted-foreground tall:pb-2 grand:text-ui-md">
           <span>You say</span>
@@ -269,9 +272,6 @@ function Order({ dish, audio, slower, voice, onVoiceChange, memory, motion }: Or
         </div>
       </div>
       <StageClipError playback={playback} />
-      <p className="shrink-0 pt-2.5 text-ui-md text-pretty tall:pt-4 grand:text-[1.1875rem] grand:leading-6.75">
-        {notEverything}
-      </p>
     </div>
   );
 }
@@ -280,7 +280,7 @@ const politeLabel = "Polite word";
 
 function largestWord({ width, height }: StageWindow): number {
   if (width >= 1800 && height >= 900) return 88;
-  return Math.min(66, Math.round(height * 0.069));
+  return Math.min(66, Math.round(height * 0.069), Math.round(width * 0.042));
 }
 
 /** The size of the Thai beside "Show the vendor", in frame px, in one row where the window allows it. */
@@ -320,6 +320,7 @@ function ForTheVendor({ dish, voice, playback, note }: ForTheVendorProps) {
       trigger={
         <button
           type="button"
+          aria-label="Show the vendor"
           className="flex shrink-0 items-center justify-between gap-4 rounded-[1.625rem] bg-card py-2 pr-5 pl-6.5 text-left text-card-foreground transition-[scale,background-color] duration-120 ease-settle hover:bg-muted/70 active:scale-98 motion-reduce:active:scale-100 tall:py-3.5"
         >
           <span
