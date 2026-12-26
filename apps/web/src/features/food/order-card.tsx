@@ -39,7 +39,7 @@ export function OrderCard({
       <section
         aria-labelledby={heading}
         data-slot="order-card"
-        className="flex flex-col gap-2 rounded-3xl border border-border bg-card px-4.5 pt-2 pb-3.5 text-card-foreground max-[359px]:px-3.5 @max-[16rem]:border-none @max-[16rem]:bg-transparent @max-[16rem]:px-0"
+        className="flex flex-col gap-2 compact:gap-1 rounded-3xl border border-border bg-card px-4.5 pt-2 pb-3.5 text-card-foreground max-[359px]:px-3.5 @max-[16rem]:border-none @max-[16rem]:bg-transparent @max-[16rem]:px-0"
       >
         <div className="@container flex flex-wrap items-center justify-between gap-x-3">
           <h2 id={heading} className="text-ui-md font-medium">
@@ -53,6 +53,10 @@ export function OrderCard({
             sound
           />
         </div>
+        <WhoSaysWhich
+          isShort
+          className="-mt-1 compact:-mt-1.5 text-ui-sm text-pretty text-muted-foreground"
+        />
         <div>
           <p
             {...voiced}
@@ -83,7 +87,6 @@ export function OrderCard({
           onChoose={onChoose}
           className="pt-0.5"
         />
-        <WhoSaysWhich className="text-ui-sm text-pretty text-muted-foreground" />
       </section>
     </div>
   );

@@ -31,8 +31,11 @@ test.each(sizes)(
     await expect.element(button).toHaveAttribute("aria-pressed", "true");
     await expect.element(page.getByText(change.meaning)).toBeVisible();
     await page.getByRole("button", { name: /^Play(:| your order)/ }).click();
-    expect(audio.started.at(-1)).toBe(after.clip?.url);
-    audio.finish();
+    const said = (width < 1000 ? [order, after] : [after]).map(({ clip }) => clip?.url);
+    for (const [index] of said.entries()) {
+      await expect.poll(() => audio.started).toEqual(said.slice(0, index + 1));
+      audio.finish();
+    }
     await button.click();
     await expect.element(page.getByText(change.meaning)).not.toBeInTheDocument();
     await page.getByRole("button", { name: /^Play(:| your order)/ }).click();

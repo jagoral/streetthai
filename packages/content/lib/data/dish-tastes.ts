@@ -20,6 +20,7 @@ export const orderChanges = {
   "less-sweet": "Less sweet",
   "no-sugar": "No sugar",
   "less-ice": "Less ice",
+  "fried-egg": "Fried egg",
 } as const;
 
 export type OrderChangeId = keyof typeof orderChanges;
@@ -57,7 +58,7 @@ export const dishTastes: Readonly<Record<string, DishTaste>> = {
     heat: "spicy",
     words: ["spicy", "stir-fried"],
     isFried: true,
-    changes: ["less-spicy", "less-oil"],
+    changes: ["fried-egg", "less-spicy"],
   },
   "khao-man-gai": {
     heat: "not-spicy",

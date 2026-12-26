@@ -147,6 +147,9 @@ test("on a phone the arrow leads back to the place in Food where the dish was op
   await expect.poll(() => window.scrollY).toBe(place);
 });
 
+const lessonLines = () =>
+  document.querySelectorAll('[aria-labelledby="learn-to-say-it"] [data-slot="tone-syllables"]')
+    .length;
 const pageWidth = () => document.documentElement.scrollWidth;
 
 test.each([
@@ -227,6 +230,33 @@ test.each([
     await expect.poll(app.address).toBe("/food");
   },
 );
+
+test.each([
+  [360, 640],
+  [375, 667],
+  [390, 844],
+])(
+  "at %i x %i a guest sees who says which polite word, and can add the egg, without scrolling",
+  async (width, height) => {
+    await page.viewport(width, height);
+    await mountApp("/food/pad-kra-pao");
+    const egg = page.getByRole("button", { name: "Fried egg" });
+    await expect.element(egg).toBeVisible();
+    await settle(page.getByRole("main").element());
+    const who = page.getByText(/^Men usually say/).first();
+    const footer = document.querySelector('[data-slot="screen-footer"]');
+    if (footer === null) throw new Error("the page has no buttons");
+    expect(boxOf(egg.element()).bottom).toBeLessThanOrEqual(boxOf(footer).top);
+    expect(boxOf(who.element()).bottom).toBeLessThan(boxOf(egg.element()).top);
+  },
+);
+
+test("the lesson keeps the dish when a change is chosen", async () => {
+  await mountApp("/food/pad-kra-pao");
+  await expect.poll(lessonLines).toBe(1);
+  await page.getByRole("button", { name: "Fried egg" }).click();
+  await expect.poll(lessonLines).toBe(2);
+});
 
 test.each([
   [320, 568],

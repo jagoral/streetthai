@@ -10,7 +10,7 @@ import { ScreenFrame } from "../../components/screen-frame.tsx";
 import { slowerRate } from "../../components/slower-toggle.tsx";
 import { cn } from "../../lib/utils.ts";
 import type { RideMotion } from "../../ride/ride-motion.ts";
-import { useBallRide } from "../../ride/use-ball-ride.ts";
+import { useBallRide, type BallRideOptions } from "../../ride/use-ball-ride.ts";
 import { isPlainClick } from "../../stage/list-stage.tsx";
 import { StageSlower } from "../../stage/stage-controls.tsx";
 import { dishWayBack, type DishSearch } from "./dish-way-back.ts";
@@ -22,7 +22,7 @@ import { ShowTheVendor } from "./show-the-vendor.tsx";
 import { adviceFor, TasteAdvice, TasteLine } from "./taste-line.tsx";
 import { Caution } from "./taste-marks.tsx";
 import { useDishOrder } from "./use-dish-order.ts";
-import { useSpokenLines } from "./use-spoken-lines.ts";
+import { useSpokenLines, type SpokenLines } from "./use-spoken-lines.ts";
 
 export interface DishScreenProps {
   dish: Dish;
@@ -42,8 +42,8 @@ export interface DishScreenProps {
 /**
  * The core dish page, a pushed screen, for somebody who is about to order and for somebody who learns. First the
  * dish with what it is and the warning, then the order in plain words with the polite word (kráp or kâ), which is
- * saved for the whole app, and the changes. One scroll below, the same words large as tone syllables, with Slower.
- * At the bottom always Show the vendor, the main button, with a quiet Play beside it, whose ball rides the strokes.
+ * saved for the whole app, and the changes. One scroll below, all of it large as tone syllables, with Slower.
+ * At the bottom always Show the vendor, the main button, with a quiet Play beside it, which says the order and the change, and whose ball rides the strokes of both.
  * Each polite word has its own stored sentence and clip; the page never splices a particle onto a
  * shared stem. The Thai script is only in Show the vendor.
  */
@@ -60,15 +60,23 @@ export function DishScreen({
 }: DishScreenProps) {
   const back = dishWayBack(search);
   const { change, choose, order, after, urls } = useDishOrder(dish, changes, voice);
-  const sentence = after ?? order;
   const playbackRate = useSlower(slower) ? slowerRate : 1;
-  const playback = useClipPlayback({
-    audio,
-    url: sentence.clip?.url,
-    playbackRate,
+  const alone = useClipPlayback({ audio, url: order.clip?.url, playbackRate });
+  const both = useSpokenLines({ audio, urls, playbackRate });
+  const playback = after === undefined ? alone : both;
+  const orderRide = useBallRide({
+    playback: after === undefined ? alone : whileOn(both, 0),
+    line: order,
+    motion,
+    carry: audio,
   });
-  const spokenLines = useSpokenLines({ audio, urls, playbackRate });
-  const ride = useBallRide({ playback, line: sentence, motion, carry: audio });
+  const afterRide = useBallRide({
+    playback: whileOn(both, 1),
+    line: after ?? order,
+    motion,
+    carry: audio,
+  });
+  const ride = both.at === 1 ? afterRide : orderRide;
   const advice = adviceFor(dish.slug);
 
   return (
@@ -99,9 +107,9 @@ export function DishScreen({
                 sentence={order}
                 after={after}
                 afterMeaning={change?.meaning}
-                playback={after === undefined ? playback : spokenLines}
+                playback={playback}
               />
-              {sentence.clip && (
+              {order.clip && (
                 <PlayButton
                   playback={playback}
                   label="Play your order"
@@ -154,24 +162,36 @@ export function DishScreen({
             <h2 id="learn-to-say-it" className="text-[1.5rem] leading-7.5 tracking-[-0.02em]">
               Learn to say it
             </h2>
-            {sentence.clip !== undefined && (
+            {order.clip !== undefined && (
               <StageSlower slower={playbackRate !== 1} onSlowerChange={slower.set} />
             )}
           </div>
           <p className="pb-3 text-ui-md text-pretty text-muted-foreground">{whatTheLinesAre}</p>
           <OrderWords
-            sentence={sentence}
-            isOneRow={after !== undefined}
+            sentence={order}
             largest={largestWord}
-            ride={sentence.clip === undefined ? undefined : ride}
+            ride={order.clip === undefined ? undefined : orderRide}
           />
-          {sentence.clip?.source === "preview" && (
+          {after !== undefined && (
+            <OrderWords
+              sentence={after}
+              isOneRow
+              largest={largestWord}
+              ride={after.clip === undefined ? undefined : afterRide}
+            />
+          )}
+          {order.clip?.source === "preview" && (
             <p className="text-ui-sm text-muted-foreground">AI voice</p>
           )}
         </section>
       </div>
     </ScreenFrame>
   );
+}
+
+/** The playback of the line at `index`, for a ball that rides only that line. */
+function whileOn({ at, clipTime }: SpokenLines, index: number): BallRideOptions["playback"] {
+  return { status: at === index ? "playing" : "idle", clipTime };
 }
 
 const noChanges: readonly OrderChange[] = [];
