@@ -1,6 +1,8 @@
 import { expect, test } from "vitest";
 import { createFirstClip } from "../src/audio/first-clip.ts";
+import { createSystemClock } from "../src/billing/clock.ts";
 import { createDbConnection } from "../src/db/use-street-thai-db.ts";
+import { createSavedStore } from "../src/features/saved/saved-store.ts";
 
 const askWithin = 1;
 const comeWithin = 2;
@@ -44,7 +46,39 @@ test("a clip that does not come is waited for only so long", async () => {
   expect(there.isDone).toBe(true);
 });
 
-test("the database does not load anything before it may", async () => {
+test("an opening that can wait loads nothing before the first clip is there", async () => {
+  const { load, clips, db, loads } = visitWithDatabase();
+  void load("/own.mp3");
+  const opened = db.open({ canWait: true }).catch(() => "refused");
+  await settle();
+  expect(loads()).toBe(0);
+
+  clips.get("/own.mp3")?.();
+
+  expect(await opened).toBe("refused");
+  expect(loads()).toBe(1);
+});
+
+test.each(["Save", "polite word"])(
+  "a write of the learner (%s) opens the database while the first clip still loads",
+  async (write) => {
+    const { load, db, loads } = visitWithDatabase();
+    const saved = createSavedStore({ connection: db, clock: createSystemClock() });
+    void load("/own.mp3");
+    void saved.load();
+    db.learner.subscribe(() => {});
+    await settle();
+    expect(loads()).toBe(0);
+
+    if (write === "Save") void saved.save("hello").catch(() => {});
+    else db.learner.choose("female");
+    await settle();
+
+    expect(loads()).toBe(1);
+  },
+);
+
+function visitWithDatabase() {
   const { firstClip, load, clips } = visit();
   let loads = 0;
   const db = createDbConnection({
@@ -54,16 +88,8 @@ test("the database does not load anything before it may", async () => {
       return Promise.reject(new Error("this test has no storage"));
     },
   });
-  void load("/own.mp3");
-  const opened = db.open().catch(() => "refused");
-  await settle();
-  expect(loads).toBe(0);
-
-  clips.get("/own.mp3")?.();
-
-  expect(await opened).toBe("refused");
-  expect(loads).toBe(1);
-});
+  return { load, clips, db, loads: () => loads };
+}
 
 function visit() {
   const clips = new Map<string, () => void>();

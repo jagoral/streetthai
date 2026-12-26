@@ -55,7 +55,7 @@ export function createSavedStore({ connection, clock }: SavedStoreOptions): Save
   }
 
   async function watch(): Promise<MemoryBank> {
-    const { memoryBank } = (await connection.open()).db;
+    const { memoryBank } = (await connection.open({ canWait: true })).db;
     memoryBank.subscribe(() => {
       stored = memoryBank.phrases();
       show();
@@ -86,6 +86,7 @@ export function createSavedStore({ connection, clock }: SavedStoreOptions): Save
     edits = [...edits, edit];
     show();
     try {
+      await connection.open();
       await ask(await open());
       await load();
     } finally {

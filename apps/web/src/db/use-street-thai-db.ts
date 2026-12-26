@@ -9,7 +9,7 @@ export interface DbConnectionOptions<TInternals, TInstanceCreationOptions> {
   readonly loadStorage: () => Promise<
     CreateDbOptions<TInternals, TInstanceCreationOptions>["storage"]
   >;
-  /** Resolves when the code of the database may load. Without it, that is at once. */
+  /** Resolves when an opening that can wait may load the database's code. Without it, that is at once. */
   readonly whenToLoad?: () => Promise<void>;
   /** Database name isolating persisted data (defaults to the `@streetthai/db` default). */
   readonly name?: string;
@@ -27,10 +27,19 @@ export interface OpenStreetThaiDb {
   readonly politeParticles: readonly PoliteParticle[];
 }
 
+/** How soon somebody needs the database. */
+export interface OpenOptions {
+  /** For an opening that the Learner did not ask for. It lets the first clip of the page go first. */
+  readonly canWait?: boolean;
+}
+
 /** Shared handle that opens the StreetThai database at most once per connection. */
 export interface DbConnection {
-  /** Opens the database on first call and returns the same promise afterwards. */
-  open(): Promise<OpenStreetThaiDb>;
+  /**
+   * Opens the database on first call and returns the same promise afterwards. A call without `canWait`, as
+   * for a write, also ends the wait of an earlier one.
+   */
+  open(options?: OpenOptions): Promise<OpenStreetThaiDb>;
   /** The database once it is open. */
   current(): OpenStreetThaiDb | undefined;
   /** The Learner's polite word, which is there before the database is, and without it. */
@@ -43,13 +52,16 @@ export function createDbConnection<TInternals, TInstanceCreationOptions>(
 ): DbConnection {
   let opening: Promise<OpenStreetThaiDb> | undefined;
   let opened: OpenStreetThaiDb | undefined;
+  const { promise: isNeeded, resolve: need } = Promise.withResolvers<void>();
 
   async function openAndKeep(): Promise<OpenStreetThaiDb> {
+    await Promise.race([isNeeded, options.whenToLoad?.()]);
     opened = await openStreetThaiDb(options);
     return opened;
   }
 
-  function open(): Promise<OpenStreetThaiDb> {
+  function open({ canWait = false }: OpenOptions = {}): Promise<OpenStreetThaiDb> {
+    if (!canWait) need();
     opening ??= openAndKeep();
     return opening;
   }
@@ -84,7 +96,6 @@ async function openStreetThaiDb<TInternals, TInstanceCreationOptions>(
   if (import.meta.env.SSR) {
     throw new ClientOnlyDbError();
   }
-  await options.whenToLoad?.();
   const [module, storage] = await Promise.all([import("@streetthai/db"), options.loadStorage()]);
   const db = await module.createDb({
     storage,

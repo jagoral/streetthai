@@ -1,6 +1,7 @@
 import type { Voice } from "@streetthai/content";
 import type { PoliteParticle, StreetThaiDb } from "@streetthai/db";
 import type { SettingStorage } from "../audio/click-sounds-setting.ts";
+import type { OpenOptions } from "./use-street-thai-db.ts";
 
 /** What this device knows about the Learner's polite word. */
 export interface LearnerVoice {
@@ -34,7 +35,7 @@ export interface LearnerVoiceStore {
 }
 
 export interface LearnerVoiceStoreOptions {
-  readonly open: () => Promise<{ readonly db: PoliteWordDb }>;
+  readonly open: (options?: OpenOptions) => Promise<{ readonly db: PoliteWordDb }>;
   /** When the browser blocks it, a choice lasts until the app closes. */
   readonly openStorage: () => SettingStorage;
   readonly sleep: (ms: number) => Promise<void>;
@@ -154,7 +155,7 @@ export function createLearnerVoiceStore({
   async function load(): Promise<void> {
     void sleep(SAVED_WORD_WAIT_MS).then(goOn);
     try {
-      const { db } = await open();
+      const { db } = await open({ canWait: true });
       const saved = () => {
         const particle = db.politeParticle();
         return particle === undefined ? undefined : voiceForPoliteParticle(particle);
