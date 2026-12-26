@@ -1,7 +1,7 @@
 import { stallTopic } from "@streetthai/content";
 import { createFileRoute, redirect, useHydrated } from "@tanstack/react-router";
 import { useState } from "react";
-import { z } from "zod";
+import * as z from "zod/mini";
 import type { Place } from "../features/conversation/conversation-places.ts";
 import { ConversationScreen } from "../features/conversation/conversation-screen.tsx";
 import { useLearnerVoice } from "../features/learner/use-learner-voice.ts";
@@ -13,9 +13,9 @@ import { ByWidth } from "../stage/by-width.tsx";
 
 export const Route = createFileRoute("/stall")({
   validateSearch: z.object({
-    price: z.literal("curves").optional().catch(undefined),
-    from: z.literal("price").optional().catch(undefined),
-    round: z.number().optional().catch(undefined),
+    price: z.catch(z.optional(z.literal("curves")), undefined),
+    from: z.catch(z.optional(z.literal("price")), undefined),
+    round: z.catch(z.optional(z.number()), undefined),
   }),
   loader: async ({ context: { content } }) => {
     const talk = await content.getStallTalk();

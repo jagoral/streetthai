@@ -1,4 +1,4 @@
-import { z } from "zod";
+import * as z from "zod/mini";
 import { conversationTopic, helloTopic } from "./data/first-conversation.ts";
 import { stallTopic } from "./data/stall-talk.ts";
 import { firstConversationFrom } from "./first-conversation.ts";
@@ -24,25 +24,25 @@ import {
   type WordLine,
 } from "./schema.ts";
 
-const id = z.string().min(1);
+const id = z.string().check(z.minLength(1));
 const status = z.enum(reviewStatuses);
 
 /** One stroke of a tone, without what is said. */
-const strokeSchema = syllableSchema.pick({ tone: true, joinsNext: true });
+const strokeSchema = z.pick(syllableSchema, { tone: true, joinsNext: true });
 
 const indexedPhraseSchema = z.strictObject({
   id,
   status,
-  meaning: z.string().min(1),
+  meaning: z.string().check(z.minLength(1)),
   /** The tone of the first syllable, so a path of phrases is drawn without a pack. */
   tones: z.record(z.enum(voices), syllableSchema.shape.tone),
-  replies: z.number().int().min(0).max(mostReplies),
-  cue: z.string().min(1).optional(),
+  replies: z.int().check(z.minimum(0), z.maximum(mostReplies)),
+  cue: z.optional(z.string().check(z.minLength(1))),
 });
 
-const indexedBuildUpSchema = buildUpSchema.extend({
+const indexedBuildUpSchema = z.extend(buildUpSchema, {
   /** What its first step means, which names the Build-up. */
-  meaning: z.string().min(1),
+  meaning: z.string().check(z.minLength(1)),
   /** The tone of the first new word of each step, so its strokes are drawn without a pack. */
   tones: z.record(z.enum(voices), z.array(syllableSchema.shape.tone)),
 });
@@ -55,39 +55,45 @@ export type SpecialLetter = (typeof specialLetters)[number];
 const indexedPackSchema = z.strictObject({
   id,
   automatedChecksPassed: z.boolean(),
-  spotCheck: spotCheckSchema.nullable(),
+  spotCheck: z.nullable(spotCheckSchema),
   isWhole: z.boolean(),
-  topic: packTopicSchema
-    .omit({ goodToKnow: true })
-    .extend({
+  topic: z.optional(
+    z.extend(z.omit(packTopicSchema, { goodToKnow: true }), {
       /** The strokes of the best-known phrase, so a list of Topics loads no pack. */
       strokes: z.record(z.enum(voices), z.array(strokeSchema)),
       /** Whether a line of the Topic is Preview Audio, which its screens say. */
       hasPreviewAudio: z.boolean(),
-    })
-    .optional(),
-  wordSet: packWordSetSchema
-    .extend({
+    }),
+  ),
+  wordSet: z.optional(
+    z.extend(packWordSetSchema, {
       /** A word with sound that the phrase says as it is, best one that its English has too. */
-      saidWordId: id.optional(),
+      saidWordId: z.optional(id),
       /** Whether a word is Preview Audio, which its screen says. */
       hasPreviewAudio: z.boolean(),
       /** The letters of its Sound Spelling that English does not have. */
       specialLetters: z.array(z.enum(specialLetters)),
-    })
-    .optional(),
+    }),
+  ),
   phrases: z.array(indexedPhraseSchema),
   /** `isVoiced` says that both voices have a clip of the word. */
-  words: z.array(z.strictObject({ id, status, meaning: z.string().min(1), isVoiced: z.boolean() })),
+  words: z.array(
+    z.strictObject({
+      id,
+      status,
+      meaning: z.string().check(z.minLength(1)),
+      isVoiced: z.boolean(),
+    }),
+  ),
   prices: z.array(z.strictObject({ id, status })),
   /** The English of a dish, so that a search finds it without its pack. */
   dishes: z.array(
-    dishSchema.pick({ slug: true, status: true, name: true, kind: true, description: true }),
+    z.pick(dishSchema, { slug: true, status: true, name: true, kind: true, description: true }),
   ),
   /** Whether both voices have a clip of every line that the first conversation needs. */
-  holdsFirstConversation: z.literal(true).optional(),
+  holdsFirstConversation: z.optional(z.literal(true)),
   /** The packs with the lines of the talk at the drinks stall, when both voices have a clip of each. */
-  stallTalkPacks: z.array(id).optional(),
+  stallTalkPacks: z.optional(z.array(id)),
   /** Only those whose every step is published with a clip in both voices. */
   buildUps: z.array(indexedBuildUpSchema),
 });

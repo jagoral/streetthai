@@ -1,5 +1,5 @@
 import { spokenTones } from "../../lib/spoken-tones.ts";
-import { conversationTopicTitle, politeWords, type Voice } from "@streetthai/content";
+import { politeWords, type Voice } from "@streetthai/content";
 import {
   keysOf,
   type Choices,
@@ -74,7 +74,7 @@ export const endPageCopy: Readonly<Record<EndPage, EndPageCopy>> = {
   },
   done: {
     title: "You can introduce yourself in Thai.",
-    text: `Say hello to someone today. Your lines are in the Topic “${conversationTopicTitle}”.`,
+    text: "Say hello to someone today.",
     buttons: [
       { leads: "away", label: "Go to Home" },
       { leads: "to-talk", label: "Talk with Bee again" },

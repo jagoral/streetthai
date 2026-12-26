@@ -1,5 +1,15 @@
 import type { Proposal } from "./types.ts";
 
+const waitingJobs = [
+  "im-a-nurse",
+  "im-a-doctor",
+  "im-a-programmer",
+  "im-an-engineer",
+  "im-a-designer",
+  "im-a-chef",
+  "my-own-business",
+];
+
 /** Items that need a decision other than Approve. Phrases the map replaced are in `verdicts`. */
 export const proposals: readonly Proposal[] = [
   {
@@ -37,4 +47,10 @@ export const proposals: readonly Proposal[] = [
     reason:
       "The man's voice cannot say it: the tone of the word rises, and in the recording it measures high. A learner would copy another word.",
   },
+  ...waitingJobs.map((id) => ({
+    id,
+    decision: "Hold" as const,
+    reason:
+      "The text is ready, but the owner has not decided yet whether the first conversation offers more jobs. Until then nothing is recorded.",
+  })),
 ];

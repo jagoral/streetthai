@@ -1,4 +1,4 @@
-import { z } from "zod";
+import * as z from "zod/mini";
 import { readSetSearch } from "../saved/list-search.parse.ts";
 import type { PricesSearch } from "./prices-search.ts";
 
@@ -13,4 +13,4 @@ export function readPricesSearch(search: Record<string, unknown>): PricesSearch 
   };
 }
 
-const id = z.string().min(1);
+const id = z.string().check(z.minLength(1));

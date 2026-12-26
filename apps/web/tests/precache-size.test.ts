@@ -90,6 +90,9 @@ const codeCeilingHelp =
 /** The address of a script that a page starts, or asks for ahead of time. */
 const scriptInPage = /<(?:script|link)\b[^>]*?\b(?:src|href)="\/(assets\/[^"]+\.js)"/g;
 
+/** An error text that only `zod` brings, and `zod/mini` does not. */
+const textOfLargeZod = "Invalid input: expected";
+
 /** An id in an address, or in the data that the page hands to the app. */
 const idInPage = /(?:phrases\/|phrase=|\bid:")([a-z0-9-]+)/g;
 
@@ -220,6 +223,13 @@ test("no page asks for more code than its ceiling before it can be used", () => 
     return bytes <= most ? [] : [`${route}: ${bytes} bytes of ${most}. ${codeCeilingHelp}`];
   });
   expect(tooLarge).toEqual([]);
+});
+
+test("Home loads the small edition of Zod, because the other one is 17 kB larger", () => {
+  const html = builtFile("/").toString("utf8");
+  const scripts = new Set([...html.matchAll(scriptInPage)].flatMap(([, url]) => url ?? []));
+  const large = [...scripts].filter((url) => builtFile(url).includes(textOfLargeZod));
+  expect(large).toEqual([]);
 });
 
 test("Home has the titles of the legal pages, and not their texts, before it can be used", () => {
