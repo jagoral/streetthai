@@ -24,8 +24,11 @@
   }
 }
 
-/* It reaches to the edges of the white ground, cuts off what does not fit, and needs room to be readable. */
+/* `--voice-at` and `--voice-for` say when the voice is heard. A step moves with it and comes to rest after it.
+   It reaches to the edges of the white ground, cuts off what does not fit, and needs room to be readable. */
 .moving-picture {
+  --voice-at: 160ms;
+  --voice-for: 450ms;
   display: none;
   position: absolute;
   inset: -8px -16px -3px auto;
@@ -41,13 +44,6 @@
   @container (min-width: 110px) {
     display: block;
   }
-}
-
-/* While it stands, it shows how the last step ended, and does not play it again. */
-.moving-picture[data-stands] g,
-.moving-picture[data-stands] path {
-  animation: none !important;
-  transition: none !important;
 }
 
 .moving-drawing {
@@ -66,6 +62,10 @@
   }
 }
 
+.moving-spark {
+  fill: #f4c23c;
+}
+
 .moving-shadow {
   fill: var(--picture-sh);
   opacity: 0.55;
@@ -73,14 +73,6 @@
 
 .moving-eye {
   transform-origin: 43px 83px;
-}
-
-.duck-eye {
-  transform-origin: 17px -24px;
-}
-
-.moving-spark {
-  fill: #f4c23c;
 }
 
 @keyframes moving-blink {
@@ -97,9 +89,14 @@
   transform-origin: 9.5px -10.5px;
 }
 
+.ant-leg {
+  transform-box: fill-box;
+  transform-origin: top;
+}
+
 @media (prefers-reduced-motion: no-preference) {
-  [data-step] g:nth-of-type(even) > .ant-leg {
-    animation-direction: alternate-reverse !important;
+  [data-next] g:nth-of-type(even) > .ant-leg {
+    animation-direction: alternate-reverse;
   }
 }
 

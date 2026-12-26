@@ -321,7 +321,7 @@ export const streetFood: MapTopic = {
           fullerVersionOf: "not-my-order",
           intent:
             'Say kindly that a wrong dish has arrived, without blaming anyone. Open softly, with the everyday "excuse me". Beware: the word that means "can" after a verb means "did" before one.',
-          hint: "The tip says that this is the more polite version, because it starts with excuse me. It keeps the note on mâi dâai from the current card.",
+          hint: "Keep the line, the Word Meanings and the replies. The tip, in exactly these words: The softer version. To an older person or a stranger, say your polite word after ná too: kɔ̌ɔ-tôot ná kráp (women: ná ká).",
           sentence: "statement",
           to: "vendor",
           verbs: [],

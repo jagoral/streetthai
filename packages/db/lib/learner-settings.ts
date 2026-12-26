@@ -1,5 +1,5 @@
 import type { RxJsonSchema } from "rxdb";
-import { z } from "zod";
+import * as z from "zod/mini";
 
 /** Primary key of the single Learner-settings document. */
 export const LEARNER_SETTINGS_ID = "default" as const;

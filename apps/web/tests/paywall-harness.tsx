@@ -38,7 +38,7 @@ export const paysByCard = { type: "checkout.payment_started", inOwnWindow: false
 
 const counts = {
   pass: { phrases: 34, wordSets: 20, buildUps: 5 },
-  passReplies: 68,
+  passAnswered: 34,
   free: { phrases: 15, wordSets: 7, buildUps: 3 },
   dishes: 6,
   hasPrices: true,

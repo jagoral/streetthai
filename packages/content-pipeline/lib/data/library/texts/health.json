@@ -50,6 +50,23 @@
       }
     ]
   },
+  "get-well-soon": {
+    "meaning": "Get well soon!",
+    "tip": "Hǎai also means missing, but here it means that an illness goes away. It fits a friend and an older person.",
+    "line": "หาย=hǎai:r=get_well เร็ว=reo:m=quickly ๆ=reo:m=quickly _ นะ=ná:h=friendly_word *",
+    "replies": [
+      {
+        "meaning": "Thank you.",
+        "question": false,
+        "line": "ขอบคุณ=kɔ̀ɔp:l-kun:m *"
+      },
+      {
+        "meaning": "I feel better already.",
+        "question": false,
+        "line": "ดี=dii:m ขึ้น=kʉ̂n:f แล้ว=lɛ́ɛo:h *"
+      }
+    ]
+  },
   "have-a-fever": {
     "meaning": "I have a fever.",
     "tip": "If they ask for how many days, hold up fingers, or say, for example, sɔ̌ɔng wan (two days).",
@@ -185,6 +202,12 @@
         "line": "ตั้งแต่=dtâng:f-dtɛ̀ɛ:l เมื่อไหร่=mʉ̂a:f-rài:l *"
       }
     ]
+  },
+  "sorry-for-your-loss": {
+    "meaning": "I'm so sorry for your loss.",
+    "tip": "Say it quietly, and do not smile. At a funeral, put your palms together (a wai) as you say it.",
+    "line": "เสียใจ=sǐa:r-jai:m=feel_sad ด้วย=dûai:f=with_you นะ=ná:h=friendly_word *",
+    "replies": []
   },
   "stomach-hurts": {
     "meaning": "My stomach hurts.",

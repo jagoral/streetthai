@@ -1,7 +1,7 @@
-import { Duck } from "./duck.tsx";
+import { Ant } from "./ant.tsx";
 import { Elephant } from "./elephant.tsx";
 
-/** It grows until it fills its row. Then a duck walks along its feet, and has to look up. */
+/** It grows, and then it grows until it fills its row, with an ant beside it that has to look up. */
 export function BigElephant() {
   return (
     <>
@@ -11,14 +11,9 @@ export function BigElephant() {
           <Elephant />
         </g>
       </g>
-      <g className="big-duck">
-        <g transform="translate(47 -3) scale(-.21 .21)">
-          <ellipse cx="0" cy="0" rx="36" ry="7" className="moving-shadow" />
-          <g className="big-duck-look">
-            <g transform="translate(0 -28)">
-              <Duck />
-            </g>
-          </g>
+      <g className="big-ant">
+        <g transform="translate(153 -4) scale(-.95 .95)">
+          <Ant />
         </g>
       </g>
     </>

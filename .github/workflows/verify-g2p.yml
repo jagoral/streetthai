@@ -29,7 +29,8 @@ on:
 
 concurrency:
   group: verify-g2p-${{ github.ref }}
-  cancel-in-progress: true
+  # On main a running one finishes, so that a red main is seen. Only the one that waits gives way to the newest.
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 permissions:
   contents: read

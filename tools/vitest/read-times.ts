@@ -1,6 +1,6 @@
 /**
- * Writes the times that `even-sequencer.ts` splits the browser tests by, from the log of a run on CI:
- * `gh run view <id> --log | bun tools/vitest/read-times.ts`
+ * Writes the times that `even-sequencer.ts` splits the browser tests by, from the logs of a few green runs on CI:
+ * `for id in <id> <id> <id>; do gh run view $id --log; done | bun tools/vitest/read-times.ts`
  */
 import { writeFileSync } from "node:fs";
 import { join } from "node:path";

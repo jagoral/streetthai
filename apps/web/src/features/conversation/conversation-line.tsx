@@ -1,9 +1,10 @@
 import type { Syllable } from "@streetthai/content";
 import { lineJoinGap, soundWidth, toneStrokePath } from "@streetthai/ui";
 import type { ReactNode } from "react";
-import { LineHyphen, toneText } from "../../components/tone-syllables.tsx";
+import { LineHyphen, strokeAhead, toneText } from "../../components/tone-syllables.tsx";
 import { cn } from "../../lib/utils.ts";
 import type { FittedConversationLine, PlacedWord } from "./line-fit.ts";
+import { WrittenWord } from "./written-word.tsx";
 
 export interface ConversationLineProps {
   line: FittedConversationLine;
@@ -77,6 +78,7 @@ export function ConversationLine({
                       preserveAspectRatio="none"
                       className={cn(
                         "absolute top-0 overflow-visible",
+                        placed.own !== undefined && "invisible",
                         stroke.tone === undefined ? "text-stroke-locked" : toneText[stroke.tone],
                       )}
                       style={{ left: stroke.x - placed.x, width: stroke.width, height: size.high }}
@@ -90,7 +92,7 @@ export function ConversationLine({
                         vectorEffect="non-scaling-stroke"
                         className={cn(
                           "transition-opacity duration-160 motion-reduce:transition-none",
-                          isFilling && "opacity-30",
+                          isFilling && strokeAhead,
                         )}
                       />
                       <path data-slot="tone-fill" vectorEffect="non-scaling-stroke" />
@@ -103,7 +105,7 @@ export function ConversationLine({
               <Part name={`${glide}-meaning`} isHidden={isHidden} top={meaningTop} isOver>
                 <span
                   className={cn(
-                    "block font-interface whitespace-nowrap",
+                    "block text-center font-interface whitespace-nowrap",
                     isGapWord(placed)
                       ? "font-medium text-foreground"
                       : "font-normal text-muted-foreground",
@@ -156,13 +158,12 @@ function Letters({ placed }: LettersProps) {
     return (
       placed.own !== undefined && (
         <span
-          dir="auto"
           className={cn(
             "word-edge block text-foreground",
-            placed.letterRows > 1 ? "break-all" : "whitespace-nowrap",
+            placed.letterRows > 1 ? "break-all" : "text-center whitespace-nowrap",
           )}
         >
-          {placed.own}
+          <WrittenWord>{placed.own}</WrittenWord>
         </span>
       )
     );

@@ -1,4 +1,4 @@
-import { link, p, type LegalDocument } from "./legal-document.ts";
+import { legalTitles, link, p, type LegalDocument } from "./legal-document.ts";
 import { legalTextDate, merchantOfRecord, supportEmail } from "./seller.ts";
 
 export { supportEmail };
@@ -18,7 +18,7 @@ export const paywallRefundLine = "Your local consumer rights still apply.";
  */
 export const refundPolicy: LegalDocument = {
   slug: "refund",
-  title: "Refund Policy",
+  title: legalTitles.refund,
   lastUpdated: legalTextDate,
   effective: legalTextDate,
   summary: paywallRefundLine,

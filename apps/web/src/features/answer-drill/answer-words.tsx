@@ -1,5 +1,5 @@
 import type { VendorLine } from "@streetthai/content";
-import { lineWordGap, phraseSizeAt } from "@streetthai/ui";
+import { lineWidth, lineWordGap, phraseSizeAt } from "@streetthai/ui";
 import { useLayoutEffect, useMemo, useState } from "react";
 import { TextRuler } from "../../components/text-ruler.tsx";
 import {
@@ -79,10 +79,13 @@ export function AnswerWords({ line, largest, ride, ring = true, marked }: Answer
       <span
         data-slot="word-meaning"
         className={cn(
-          "block font-interface whitespace-nowrap text-muted-foreground motion-safe:animate-meaning-in",
+          "block min-w-max text-center font-interface whitespace-nowrap text-muted-foreground motion-safe:animate-meaning-in",
           marked?.has(from) === true ? cn(markedType, "text-foreground") : meaningType,
         )}
-        style={{ paddingRight: index < words.length - 1 ? meaningGap : undefined }}
+        style={{
+          width: lineWidth(syllables) * size.word,
+          marginRight: index < words.length - 1 ? meaningGap : undefined,
+        }}
       >
         {meaning}
       </span>

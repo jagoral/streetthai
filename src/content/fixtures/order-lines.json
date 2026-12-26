@@ -1,0 +1,182 @@
+[
+  {
+    "id": "less-oil",
+    "packId": "street-food",
+    "status": "generated",
+    "meaning": "A bit less oil, please.",
+    "lines": {
+      "male": {
+        "thai": "น้ำมันน้อยหน่อยครับ",
+        "particle": "kráp",
+        "syllables": [
+          {
+            "soundSpelling": "nám",
+            "tone": "high",
+            "joinsNext": true
+          },
+          {
+            "soundSpelling": "man",
+            "tone": "mid",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "nɔ́ɔi",
+            "tone": "high",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "nɔ̀i",
+            "tone": "low",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "kráp",
+            "tone": "high",
+            "joinsNext": false
+          }
+        ],
+        "wordMeanings": ["oil", "not much", "a little"],
+        "clip": {
+          "url": "https://audio.streetthai.app/preview/street-food/less-oil-male-de7a137e3ddf.mp3",
+          "source": "preview",
+          "timing": {
+            "starts": [0.18, 0.34, 0.54, 0.76, 1],
+            "ends": [0.34, 0.54, 0.76, 0.98, 1.22],
+            "length": 1.33
+          }
+        }
+      },
+      "female": {
+        "thai": "น้ำมันน้อยหน่อยค่ะ",
+        "particle": "kâ",
+        "syllables": [
+          {
+            "soundSpelling": "nám",
+            "tone": "high",
+            "joinsNext": true
+          },
+          {
+            "soundSpelling": "man",
+            "tone": "mid",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "nɔ́ɔi",
+            "tone": "high",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "nɔ̀i",
+            "tone": "low",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "kâ",
+            "tone": "falling",
+            "joinsNext": false
+          }
+        ],
+        "wordMeanings": ["oil", "not much", "a little"],
+        "clip": {
+          "url": "https://audio.streetthai.app/preview/street-food/less-oil-female-b2bcae986654.mp3",
+          "source": "preview",
+          "timing": {
+            "starts": [0.16, 0.36, 0.58, 0.84, 1.14],
+            "ends": [0.36, 0.56, 0.84, 1.14, 1.38],
+            "length": 1.54
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "more-vegetables",
+    "packId": "street-food",
+    "status": "generated",
+    "meaning": "Lots of vegetables, please.",
+    "lines": {
+      "male": {
+        "thai": "ขอผักเยอะๆ ครับ",
+        "particle": "kráp",
+        "syllables": [
+          {
+            "soundSpelling": "kɔ̌ɔ",
+            "tone": "rising",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "pàk",
+            "tone": "low",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "yə́",
+            "tone": "high",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "yə́",
+            "tone": "high",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "kráp",
+            "tone": "high",
+            "joinsNext": false
+          }
+        ],
+        "wordMeanings": ["may I have", "vegetables", "a lot", "a lot"],
+        "clip": {
+          "url": "https://audio.streetthai.app/preview/street-food/more-vegetables-male-ca5d35b07178.mp3",
+          "source": "preview",
+          "timing": {
+            "starts": [0.16, 0.52, 0.7, 0.88, 1.16],
+            "ends": [0.38, 0.7, 0.88, 1.1, 1.4],
+            "length": 1.57
+          }
+        }
+      },
+      "female": {
+        "thai": "ขอผักเยอะๆ ค่ะ",
+        "particle": "kâ",
+        "syllables": [
+          {
+            "soundSpelling": "kɔ̌ɔ",
+            "tone": "rising",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "pàk",
+            "tone": "low",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "yə́",
+            "tone": "high",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "yə́",
+            "tone": "high",
+            "joinsNext": false
+          },
+          {
+            "soundSpelling": "kâ",
+            "tone": "falling",
+            "joinsNext": false
+          }
+        ],
+        "wordMeanings": ["may I have", "vegetables", "a lot", "a lot"],
+        "clip": {
+          "url": "https://audio.streetthai.app/preview/street-food/more-vegetables-female-db5cd3605455.mp3",
+          "source": "preview",
+          "timing": {
+            "starts": [0.16, 0.46, 0.68, 0.9, 1.28],
+            "ends": [0.46, 0.68, 0.9, 1.22, 1.54],
+            "length": 1.75
+          }
+        }
+      }
+    }
+  }
+]

@@ -1,4 +1,10 @@
-import type { ContentCatalog, SpokenLine, TopicSummary } from "@streetthai/content";
+import {
+  conversationTopic,
+  moreConversationOccupations,
+  type ContentCatalog,
+  type SpokenLine,
+  type TopicSummary,
+} from "@streetthai/content";
 import type { AccessStore } from "../../billing/access-store.ts";
 import type { Clock } from "../../billing/clock.ts";
 import type { RowCard } from "../phrases/phrase-row.tsx";
@@ -22,7 +28,8 @@ export async function loadTopicCards(
   topic: TopicSummary,
 ): Promise<readonly RowCard[]> {
   if (topic.access === "free") {
-    return loadRowCards(content, phraseIds(topic));
+    const cards = await loadRowCards(content, phraseIds(topic));
+    return topic.id === conversationTopic ? [...cards, ...(await loadJobs(content))] : cards;
   }
   if (access.read()?.hasPaidAccess === true) {
     await Promise.race([
@@ -39,17 +46,26 @@ export async function loadRowCards(
   ids: readonly string[],
 ): Promise<readonly RowCard[]> {
   const cards = await Promise.all(ids.map((id) => content.getPhrase(id)));
-  return cards
-    .filter((card) => card !== undefined)
-    .map(({ id, meaning, lines }) => ({
-      id,
-      meaning,
-      lines: { male: spokenLine(lines.male), female: spokenLine(lines.female) },
-    }));
+  return cards.filter((card) => card !== undefined).map(rowCard);
 }
 
 export function phraseIds({ scenes }: TopicSummary): readonly string[] {
   return scenes.flatMap(({ phrases }) => phrases.map(({ id }) => id));
+}
+
+/** The jobs behind "Another job", because the row of the first conversation shows the one that was chosen. */
+async function loadJobs(content: ContentCatalog): Promise<readonly RowCard[]> {
+  const { words = [] } = (await content.loadTopic(conversationTopic)) ?? {};
+  const jobs: ReadonlySet<string> = new Set(moreConversationOccupations);
+  return words.filter(({ id }) => jobs.has(id)).map(rowCard);
+}
+
+function rowCard({ id, meaning, lines }: RowCard): RowCard {
+  return {
+    id,
+    meaning,
+    lines: { male: spokenLine(lines.male), female: spokenLine(lines.female) },
+  };
 }
 
 function spokenLine({ syllables, clip }: SpokenLine): SpokenLine {

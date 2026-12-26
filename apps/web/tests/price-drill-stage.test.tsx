@@ -163,13 +163,18 @@ test("a clip that cannot load says so, the prices stay, and Space tries again", 
   expect(audio.started).toHaveLength(2);
 });
 
-test("Escape closes, and Prices opens again at the same answered price, silently", async () => {
+test("Escape shows the result so far and then closes, and Prices opens again at the same answered price, silently", async () => {
   const { audio, routes } = mountDrill();
   await expect.element(asks()).toBeVisible();
   await answer(0);
   await userEvent.keyboard("1");
   await expect.element(page.getByRole("button", { name: "Next" })).toBeVisible();
   const started = audio.started.length;
+  await userEvent.keyboard("{Escape}");
+  await expect.element(page.getByRole("heading", { name: /of 2 heard right$/ })).toHaveFocus();
+  await expect
+    .element(page.getByRole("button", { name: "Go on with price 3" }))
+    .toBeInTheDocument();
   await userEvent.keyboard("{Escape}");
   await expect.element(page.getByText("Phrases")).toBeVisible();
 

@@ -8,15 +8,15 @@
 
 [data-step="1"] {
   & .short-body {
-    transform: scaleX(0.12);
+    transform: scaleX(0.3);
   }
 
   & .short-point {
-    transform: translateX(-93.28px);
+    transform: translateX(-74.2px);
   }
 
   & .short-shadow {
-    transform: scaleX(0.2933);
+    transform: scaleX(0.4379);
   }
 }
 
@@ -34,80 +34,32 @@
   }
 }
 
-.short-ant {
-  transform: translateX(160px);
-
-  [data-step="2"] & {
-    transform: none;
-  }
-}
-
-.short-lift {
-  transform-origin: 34px -16px;
-
-  [data-step="2"] & {
-    transform: translateY(-19px) rotate(-5deg);
-  }
-}
-
 @media (prefers-reduced-motion: no-preference) {
-  [data-step="1"] {
+  :is([data-step="1"], [data-step="2"]):not([data-next]) {
     & .short-body {
-      animation: short-body 900ms;
+      animation: short-body calc(var(--voice-for) * 1.15) var(--voice-at) backwards;
     }
 
     & .short-point {
-      animation: short-point 900ms;
+      animation: short-point calc(var(--voice-for) * 1.15) var(--voice-at) backwards;
     }
 
     & .short-shadow {
-      animation: short-shadow 900ms;
+      animation: short-shadow calc(var(--voice-for) * 1.15) var(--voice-at) backwards;
     }
   }
 
-  [data-step="2"] {
+  [data-step="2"]:not([data-next]) {
     & .short-body {
-      animation: short-again-body 500ms;
+      animation-name: short-again-body;
     }
 
     & .short-point {
-      animation: short-again-point 500ms;
+      animation-name: short-again-point;
     }
 
     & .short-shadow {
-      animation: short-again-shadow 500ms;
-    }
-
-    & .short-ant {
-      animation: short-come 1000ms linear;
-    }
-
-    & .short-ant .ant-leg {
-      animation: ant-stride 90ms linear 11 alternate;
-    }
-
-    & .short-lift {
-      animation: short-lift 560ms var(--ease-settle) 1100ms backwards;
-    }
-
-    & .short-ant .ant-eye {
-      animation: moving-blink 200ms linear 1950ms;
-    }
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  [data-step="0"] {
-    & .short-body {
-      transform: scaleX(0.12);
-    }
-
-    & .short-point {
-      transform: translateX(-93.28px);
-    }
-
-    & .short-shadow {
-      transform: scaleX(0.2933);
+      animation-name: short-again-shadow;
     }
   }
 }
@@ -120,27 +72,27 @@
   }
 
   18% {
-    transform: scaleX(0.68);
+    transform: scaleX(0.76);
     animation-timing-function: linear;
   }
 
   40% {
-    transform: scaleX(0.68);
+    transform: scaleX(0.76);
     animation-timing-function: linear;
   }
 
   58% {
-    transform: scaleX(0.38);
+    transform: scaleX(0.52);
     animation-timing-function: linear;
   }
 
   80% {
-    transform: scaleX(0.38);
+    transform: scaleX(0.52);
     animation-timing-function: linear;
   }
 
   100% {
-    transform: scaleX(0.12);
+    transform: scaleX(0.3);
     animation-timing-function: linear;
   }
 }
@@ -152,27 +104,27 @@
   }
 
   18% {
-    transform: translateX(-33.92px);
+    transform: translateX(-25.44px);
     animation-timing-function: linear;
   }
 
   40% {
-    transform: translateX(-33.92px);
+    transform: translateX(-25.44px);
     animation-timing-function: linear;
   }
 
   58% {
-    transform: translateX(-65.72px);
+    transform: translateX(-50.88px);
     animation-timing-function: linear;
   }
 
   80% {
-    transform: translateX(-65.72px);
+    transform: translateX(-50.88px);
     animation-timing-function: linear;
   }
 
   100% {
-    transform: translateX(-93.28px);
+    transform: translateX(-74.2px);
     animation-timing-function: linear;
   }
 }
@@ -184,44 +136,44 @@
   }
 
   18% {
-    transform: scaleX(0.743);
+    transform: scaleX(0.8073);
     animation-timing-function: linear;
   }
 
   40% {
-    transform: scaleX(0.743);
+    transform: scaleX(0.8073);
     animation-timing-function: linear;
   }
 
   58% {
-    transform: scaleX(0.5021);
+    transform: scaleX(0.6145);
     animation-timing-function: linear;
   }
 
   80% {
-    transform: scaleX(0.5021);
+    transform: scaleX(0.6145);
     animation-timing-function: linear;
   }
 
   100% {
-    transform: scaleX(0.2933);
+    transform: scaleX(0.4379);
     animation-timing-function: linear;
   }
 }
 
 @keyframes short-again-body {
   0% {
-    transform: scaleX(0.12);
+    transform: scaleX(0.3);
     animation-timing-function: linear;
   }
 
   30% {
-    transform: scaleX(0.06);
+    transform: scaleX(0.14);
     animation-timing-function: linear;
   }
 
   60% {
-    transform: scaleX(0.06);
+    transform: scaleX(0.14);
     animation-timing-function: linear;
   }
 
@@ -233,17 +185,17 @@
 
 @keyframes short-again-point {
   0% {
-    transform: translateX(-93.28px);
+    transform: translateX(-74.2px);
     animation-timing-function: linear;
   }
 
   30% {
-    transform: translateX(-99.64px);
+    transform: translateX(-91.16px);
     animation-timing-function: linear;
   }
 
   60% {
-    transform: translateX(-99.64px);
+    transform: translateX(-91.16px);
     animation-timing-function: linear;
   }
 
@@ -255,42 +207,22 @@
 
 @keyframes short-again-shadow {
   0% {
-    transform: scaleX(0.2933);
+    transform: scaleX(0.4379);
     animation-timing-function: linear;
   }
 
   30% {
-    transform: scaleX(0.2452);
+    transform: scaleX(0.3094);
     animation-timing-function: linear;
   }
 
   60% {
-    transform: scaleX(0.2452);
+    transform: scaleX(0.3094);
     animation-timing-function: linear;
   }
 
   100% {
     transform: scaleX(0.201);
     animation-timing-function: linear;
-  }
-}
-
-@keyframes short-come {
-  0% {
-    transform: translateX(160px);
-  }
-}
-
-@keyframes short-lift {
-  0% {
-    transform: none;
-  }
-
-  40% {
-    transform: translateY(-10px) rotate(4deg);
-  }
-
-  55% {
-    transform: translateY(-6px);
   }
 }

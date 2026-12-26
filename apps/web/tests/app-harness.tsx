@@ -24,12 +24,12 @@ import { createMissedStore } from "../src/features/answer-drill/missed-store.ts"
 import { createMetDaysStore } from "../src/features/old-lines/met-days.ts";
 import { createPlaceStore } from "../src/features/topics/places.ts";
 import { createMeaningsSetting } from "../src/features/phrases/meanings-setting.ts";
+import { createNumbersFirst } from "../src/features/price-drill/numbers-first.tsx";
 import { createEnglishFirst } from "../src/features/words/english-first.ts";
 import {
   movingPictures,
   type MovingPictures,
 } from "../src/features/words/moving/moving-pictures.ts";
-import { createSeenPictures } from "../src/features/words/moving/seen-pictures.ts";
 import { createFocusReturn } from "../src/lib/focus-return.ts";
 import { createListScroll } from "../src/lib/list-scroll.ts";
 import { Route as rootRoute, type RouterContext } from "../src/routes/__root.tsx";
@@ -66,6 +66,7 @@ import {
 import { FakeAudioPlayer } from "./fake-audio-player.ts";
 import { FakeClickSounds, clickSoundsSetting } from "./fake-click-sounds.ts";
 import { frozenCatalog } from "./frozen-pack.ts";
+import { mapStorage } from "./map-storage.ts";
 import { loadFonts, type PageSize } from "./screen-checks.ts";
 
 let dbName = "";
@@ -112,6 +113,8 @@ export interface AppSetup {
   before?: readonly string[];
   /** The moving pictures of the Word Sets, unless they are those of the app. */
   movingPictures?: MovingPictures;
+  /** What the browser answers when it is asked to keep the saves. */
+  persist?: () => Promise<boolean>;
   /** The library, unless it is the frozen one. */
   content?: ContentCatalog;
 }
@@ -128,6 +131,8 @@ export interface MountedApp {
   stored: () => Promise<readonly string[]>;
   /** The address without its origin. */
   address: () => string;
+  /** Closes the app and leaves the device as it is. */
+  close: () => Promise<void>;
 }
 
 /** Home, the Topics, the phrase pages, Saved and the Paywall with their real routes, on a device of their own. */
@@ -142,10 +147,7 @@ export async function mountApp(path: string, setup: AppSetup = {}): Promise<Moun
     local = new Map<string, string>(),
   } = setup;
   if (setup.isNew !== true) local.set(startedKey, "1");
-  const localStorage = {
-    getItem: (key: string) => local.get(key) ?? null,
-    setItem: (key: string, value: string) => void local.set(key, value),
-  };
+  const localStorage = mapStorage(local);
   const own = openTestConnection(dbName, () => localStorage);
   const { db } = await own.open();
   for (const id of saved) await db.memoryBank.save(id, day0);
@@ -170,6 +172,7 @@ export async function mountApp(path: string, setup: AppSetup = {}): Promise<Moun
     clickSounds,
     clickSoundsSetting: clickSoundsSetting(),
     englishFirst: createEnglishFirst(() => window.localStorage),
+    numbersFirst: createNumbersFirst(() => localStorage),
     meaningsSetting: createMeaningsSetting(() => window.localStorage),
     slower: createSlowerStore(),
     clock,
@@ -182,8 +185,16 @@ export async function mountApp(path: string, setup: AppSetup = {}): Promise<Moun
       session: server.api.session,
       clock,
     }),
-    saved: createSavedStore({ connection, clock }),
-    firstSave: createFirstSave(() => localStorage),
+    saved: createSavedStore({
+      connection,
+      clock,
+      openStorage: () => localStorage,
+      inTurn: (work) => work(),
+    }),
+    firstSave: createFirstSave(
+      () => localStorage,
+      () => (setup.persist === undefined ? undefined : { persist: setup.persist }),
+    ),
     places: createPlaceStore(() => localStorage, metDays),
     metDays,
     missedAnswers: createMissedStore(() => localStorage),
@@ -193,7 +204,6 @@ export async function mountApp(path: string, setup: AppSetup = {}): Promise<Moun
     soundsMark: createSoundsMark(() => localStorage),
     conversationStore: createConversationStore(() => localStorage),
     movingPictures: setup.movingPictures ?? movingPictures,
-    seenPictures: createSeenPictures(() => localStorage),
   };
   const router = createRouter({
     routeTree,
@@ -206,11 +216,14 @@ export async function mountApp(path: string, setup: AppSetup = {}): Promise<Moun
   document.body.append(container);
   const root = createRoot(container);
   root.render(<RouterProvider router={router} />);
-  onTestFinished(async () => {
+  let closing: Promise<void> | undefined;
+  const close = () => {
+    closing ??= db.close();
     root.unmount();
     container.remove();
-    await db.close();
-  });
+    return closing;
+  };
+  onTestFinished(close);
   await expect.poll(() => container.querySelector("main")).not.toBeNull();
   return {
     router,
@@ -224,6 +237,7 @@ export async function mountApp(path: string, setup: AppSetup = {}): Promise<Moun
       return (db.memoryBank.phrases() ?? []).map(({ id }) => id);
     },
     address: () => router.state.location.href,
+    close,
   };
 }
 

@@ -43,13 +43,28 @@ test("CI runs every part of bun run check, and its required check fails unless a
     [
       "    name: bun run check",
       "    needs: [static, browser]",
-      "    if: always()",
+      "    if: ${{ !cancelled() && github.event_name == 'pull_request' }}",
       "    runs-on: ubuntu-latest",
       "    timeout-minutes: 2",
       "    steps:",
       "      - run: test '${{ needs.static.result }} ${{ needs.browser.result }}' = 'success success'",
     ].join("\n"),
   );
+});
+
+test("each merge to main has a CI run of its own, which no later merge cancels", () => {
+  const ci = readFileSync(join(repoRoot, ".github/workflows/ci.yml"), "utf8");
+  expect(ci).toContain(
+    "  group: ci-${{ github.event_name == 'pull_request' && github.ref || github.sha }}\n",
+  );
+});
+
+test("only a draft leaves out the browser tests with every phrase, and Ready for review starts them", () => {
+  const size = readFileSync(join(repoRoot, ".github/workflows/library-size.yml"), "utf8");
+  expect(size).toContain("    types: [opened, synchronize, reopened, ready_for_review]\n");
+  expect(size.match(/^    if: .*$/gm)).toEqual([
+    "    if: github.event_name != 'pull_request' || !github.event.pull_request.draft",
+  ]);
 });
 
 test("OXLint bans focused, skipped and todo tests and fixed Playwright timeouts", () => {
@@ -124,15 +139,11 @@ test("Playwright e2e runs in Chromium with the browser project's context, no ret
     retries: 0,
     forbidOnly: true,
     globalTimeout: 60_000,
+    workers: 3,
     use: { timezoneId: "UTC", locale: "en-US", reducedMotion: "reduce" },
     projects: [
+      { name: "chromium-dev", use: { defaultBrowserType: "chromium" } },
       { name: "chromium", use: { defaultBrowserType: "chromium" } },
-      { name: "dev-server", use: { defaultBrowserType: "chromium" } },
-      {
-        name: "chromium-dev",
-        dependencies: ["dev-server"],
-        use: { defaultBrowserType: "chromium" },
-      },
     ],
   });
 });

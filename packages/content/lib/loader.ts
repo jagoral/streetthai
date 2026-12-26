@@ -14,6 +14,7 @@ import {
   type Stroke,
 } from "./library-index.ts";
 import { isLiveReady } from "./live-ready.ts";
+import type { OrderChange } from "./order-lines.ts";
 import type { PackEntry, PackLibrary } from "./packs.ts";
 import { parseStudioPack } from "./parse/studio-pack.ts";
 import type {
@@ -183,6 +184,8 @@ export interface ContentCatalog {
   fullerVersion(this: void, id: string): PhraseSummary | undefined;
   /** Loads one Topic, or `undefined` when this build has no such Topic. */
   loadTopic(id: string): Promise<LoadedTopic | undefined>;
+  /** The Topic when its pack is loaded already. */
+  peekTopic(this: void, id: string): LoadedTopic | undefined;
   /** Loads the words that a Word Set shows, or `undefined` when this build has no such set. */
   loadWordSet(id: string): Promise<readonly WordCard[] | undefined>;
   /** The id a phrase has today, so that an old link leads to the phrase that replaced it. */
@@ -201,6 +204,8 @@ export interface ContentCatalog {
   listDishes(): Promise<readonly Dish[]>;
   /** Loads one dish by its slug. */
   getDish(slug: string): Promise<Dish | undefined>;
+  /** What a Learner can ask for after the order of a dish, only with sound. Often nothing. */
+  getOrderChanges(this: void, slug: string): Promise<readonly OrderChange[]>;
 }
 
 /**
@@ -209,7 +214,7 @@ export interface ContentCatalog {
  */
 export function createContentCatalog(
   mode: BuildMode,
-  { index, entries }: PackLibrary,
+  { index, entries, loadOrderLines }: PackLibrary,
   waiting: readonly string[] = notYetLive,
   retired: ReadonlyMap<string, string> = retiredPhrases,
 ): ContentCatalog {
@@ -356,6 +361,28 @@ export function createContentCatalog(
     });
   }
 
+  let dishChanges: Promise<(slug: string) => readonly OrderChange[]> | undefined;
+
+  async function loadDishChanges() {
+    const [{ orderChangesOf }, lines] = await Promise.all([
+      import("./order-lines.ts"),
+      loadOrderLines(),
+    ]);
+    return orderChangesOf(
+      lines,
+      (line) => shows(line) && admitted.some(({ id }) => id === line.packId),
+    );
+  }
+
+  /** Loads the lines once, so that the arrow keys go from dish to dish without a wait. */
+  async function getOrderChanges(slug: string): Promise<readonly OrderChange[]> {
+    dishChanges ??= loadDishChanges().catch((error: unknown) => {
+      dishChanges = undefined;
+      throw error;
+    });
+    return (await dishChanges)(slug);
+  }
+
   const listDishes = () =>
     loadAll(
       ({ dishes }) => dishes,
@@ -374,6 +401,7 @@ export function createContentCatalog(
     priceCount: admitted.flatMap(({ prices }) => prices.filter(shows)).length,
     fullerVersion: (id) => phrases.get(fullerIds.get(id) ?? ""),
     loadTopic,
+    peekTopic: (id) => opened.get(id),
     loadWordSet,
     currentId: (id) => currentPhraseId(id, retired),
     getPhrase,
@@ -392,6 +420,7 @@ export function createContentCatalog(
     async getDish(slug) {
       return (await listDishes()).find((dish) => dish.slug === slug);
     },
+    getOrderChanges,
   };
 }
 
@@ -400,6 +429,10 @@ export function libraryFrom(packs: readonly StudioPack[]): PackLibrary {
   return {
     index: indexOf(packs),
     entries: packs.map((pack) => ({ id: pack.id, load: async () => pack })),
+    async loadOrderLines() {
+      const { orderLinesOf } = await import("./order-lines.ts");
+      return orderLinesOf(packs);
+    },
   };
 }
 

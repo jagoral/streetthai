@@ -408,7 +408,8 @@ const free = [
 ];
 const save = page.getByRole("button", { name: "Save phrase", exact: true });
 const status = page.getByRole("main").getByRole("status");
-const notice = "Saved on this device only. Clearing your browser data removes them.";
+const notice =
+  "Saved on this device only. Clearing your browser data removes them, and Safari can remove them after seven days without a visit.";
 
 function heading(name: string) {
   return page.getByRole("heading", { name, exact: true });

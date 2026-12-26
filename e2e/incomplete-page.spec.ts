@@ -64,6 +64,15 @@ test("a page without its styles loads again once, and the sentence can be read w
   expect(box?.width).toBeLessThanOrEqual(390 - 24);
 });
 
+test("styles that failed before the page could listen for it are noticed too", async ({ page }) => {
+  await page.addInitScript(() => {
+    addEventListener("error", (event) => event.stopImmediatePropagation(), true);
+  });
+  const pages = await openWithout(page, styles, { pages: 99, isAppHeld: true });
+  await expect(alert(page)).toBeVisible();
+  expect(pages()).toBe(2);
+});
+
 test("styles that come late, as on a slow line, bring no reload and no sentence", async ({
   page,
 }) => {
@@ -118,6 +127,29 @@ test("a tap on Play before the app runs brings one line, which goes when Play wo
   await plays;
 });
 
+test("a tap on More before the app runs opens its window as soon as the app runs", async ({
+  page,
+}) => {
+  const app = Promise.withResolvers<void>();
+  await page.route(/\/assets\/[^/]+\.js$/, async (route) => {
+    await app.promise;
+    await route.fallback();
+  });
+  await page.goto("/phrases/hello", { waitUntil: "commit" });
+  const more = page.getByRole("button", { name: "More", exact: true });
+  const sheet = page.getByRole("dialog", { name: "More" });
+  await more.click();
+  await expect(page.locator("html")).not.toHaveAttribute("data-hydrated", "true");
+  app.resolve();
+  await expect(sheet).toBeVisible();
+  await sheet.getByRole("button", { name: "Close" }).click();
+  await expect(sheet).toBeHidden();
+  await expect(more).toBeFocused();
+  await page.getByRole("link", { name: "Next phrase" }).click();
+  await expect(page).toHaveURL("/phrases/my-name-sam");
+  await expect(sheet).toBeHidden();
+});
+
 test.describe("with the app stored on the phone", () => {
   test.use({ serviceWorkers: "allow" });
 
@@ -149,7 +181,7 @@ for (const [name, viewport] of [
   ["phone", { width: 390, height: 844 }],
   ["laptop", { width: 1280, height: 800 }],
 ] as const) {
-  test(`on a first visit on a ${name}, a tab whose files are gone opens by itself from the new version`, async ({
+  test(`on a first visit on a ${name}, a tab whose files are gone opens by itself from the new version, and shows no error before`, async ({
     page,
   }) => {
     await page.setViewportSize(viewport);
@@ -161,10 +193,18 @@ for (const [name, viewport] of [
         ? route.fallback()
         : route.fulfill({ status: 404, contentType: "application/json", body: "{}" }),
     );
+    const answer = Promise.withResolvers<void>();
+    await page.route("**/sw.js", async (route) => {
+      await answer.promise;
+      await route.fallback();
+    });
     await page
       .getByRole("navigation", { name: "Main" })
       .getByRole("link", { name: "Settings" })
       .click();
+    await expect(page.locator("main[aria-busy=true]")).toBeAttached();
+    await expect(page.getByRole("button", { name: "Try again" })).toHaveCount(0);
+    answer.resolve();
     await expect.poll(pages).toBe(2);
     await expect(page.locator("html")).toHaveAttribute("data-hydrated", "true");
     await expect(page).toHaveURL("/settings");

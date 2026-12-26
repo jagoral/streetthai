@@ -2,9 +2,12 @@ import type { Syllable } from "@streetthai/content";
 import {
   fitLine,
   lineJoinGap,
+  lineWidth,
   lineWordGap,
   spokenWords,
   wordAdvances,
+  type FitLineOptions,
+  type FittedLine,
   type LineLook,
   type PhraseSize,
 } from "@streetthai/ui";
@@ -22,6 +25,8 @@ import { cn } from "../lib/utils.ts";
 import type { BallRide } from "../ride/use-ball-ride.ts";
 import { useStageWindow } from "./stage-window.ts";
 
+export type LineFit = (options: FitLineOptions) => FittedLine;
+
 export interface StageWordsProps {
   syllables: readonly Syllable[];
   /** The same line in Thai script. A screen reader reads it, and then each syllable with its tone. */
@@ -34,13 +39,15 @@ export interface StageWordsProps {
   /** How many syllables the first of two rows holds. */
   firstRow?: number | undefined;
   /**
-   * The words that open a new sentence, where the second row starts if it can (`sentenceStarts`). Home leaves
-   * them out, because finding them needs more code than it may load.
+   * Sets the line, `fitLine` unless a page has lines of two sentences (`useSentenceFit`). That one needs more
+   * code, which a page without such lines, or Home, does not load.
    */
-  sentences?: readonly number[] | undefined;
+  fit?: LineFit;
   look?: LineLook;
   /** The meaning of each word, on one line under the strokes of its row. */
   meanings?: readonly string[] | undefined;
+  /** Whether a line takes two rows when its meanings are too wide for one. */
+  breaksForMeanings?: boolean;
   /** The words whose meaning stands out, by their place in the line, such as the number in a price. */
   marked?: ReadonlySet<number> | undefined;
   /** The ball that rides these strokes. Leave it out for a line that has no clip. */
@@ -64,9 +71,10 @@ export function StageWords({
   largestInTwoRows,
   smallest = 40,
   firstRow,
-  sentences,
+  fit = fitLine,
   look = "stage",
   meanings,
+  breaksForMeanings = false,
   marked,
   ride,
   centred = false,
@@ -94,7 +102,7 @@ export function StageWords({
   }, []);
 
   const fitted = (room: number, width: number) =>
-    fitLine({
+    fit({
       syllables,
       width,
       room,
@@ -102,8 +110,8 @@ export function StageWords({
       largestInTwoRows: largestInTwoRows * scale,
       smallest: smallest * scale,
       firstRow,
-      sentences,
       look,
+      breaksForMeanings,
       meanings: meanings && {
         widths: meaningWidths,
         gap: meaningGap,
@@ -221,6 +229,7 @@ export function WordRow({
   meanings,
 }: WordRowProps) {
   const starts = wordStarts(syllables);
+  const words = spokenWords(syllables);
   const extra = meanings === undefined ? [] : extraSpace(syllables, size.word, meanings.widths);
   return (
     <div
@@ -257,12 +266,15 @@ export function WordRow({
             <span
               data-slot="word-meaning"
               className={cn(
-                "absolute left-0 font-interface text-muted-foreground motion-safe:animate-meaning-in",
+                "absolute left-0 text-center font-interface text-muted-foreground motion-safe:animate-meaning-in",
                 meanings.marks?.[starts.indexOf(index)] === true
                   ? cn(markedType, "text-foreground")
                   : meaningType,
               )}
-              style={{ top: size.rowHeight + meaningTop * meanings.scale }}
+              style={{
+                top: size.rowHeight + meaningTop * meanings.scale,
+                width: lineWidth(words[starts.indexOf(index)] ?? []) * size.word,
+              }}
             >
               {meanings.texts[starts.indexOf(index)]}
             </span>

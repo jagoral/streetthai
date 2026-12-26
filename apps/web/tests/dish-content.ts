@@ -1,5 +1,5 @@
-import type { Dish, DishSentence, PhraseLine } from "@streetthai/content";
-import { frozenPack } from "./frozen-pack.ts";
+import type { Dish, DishSentence, OrderChange, PhraseLine } from "@streetthai/content";
+import { frozenCatalog, frozenPack } from "./frozen-pack.ts";
 import { worstCaseCard } from "./phrase-content.ts";
 
 /** Every dish of the frozen pack. */
@@ -11,6 +11,19 @@ export function packDish(slug: string): Dish {
   const dish = frozenPack.dishes.find((candidate) => candidate.slug === slug);
   if (dish === undefined) throw new Error(`the pack has no ${slug}`);
   return dish;
+}
+
+const orderChanges = new Map(
+  await Promise.all(
+    frozenPack.dishes.map(
+      async ({ slug }) => [slug, await frozenCatalog.getOrderChanges(slug)] as const,
+    ),
+  ),
+);
+
+/** What a Learner can ask for after the order of a dish of the frozen pack. */
+export function changesOf(slug: string): readonly OrderChange[] {
+  return orderChanges.get(slug) ?? [];
 }
 
 /** The dish with the longest Thai sentence in the pack. */

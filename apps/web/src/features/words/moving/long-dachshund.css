@@ -44,75 +44,57 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  [data-step="1"] {
+  :is([data-step="1"], [data-step="2"]):not([data-next]) {
     & .long-front {
-      animation: long-front 1100ms linear;
+      animation: long-front calc(var(--voice-for) * 1.35) linear var(--voice-at) backwards;
     }
 
     & .long-middle {
-      animation: long-middle 1100ms linear;
+      animation: long-middle calc(var(--voice-for) * 1.35) linear var(--voice-at) backwards;
     }
 
     & .long-step {
-      animation: long-step 110ms linear 10 alternate;
+      animation: long-step calc(var(--voice-for) / 5) linear var(--voice-at) 6 alternate;
     }
 
-    & .long-head {
-      animation: long-look 380ms var(--ease-spring) 1200ms backwards;
+    & .long-step-far {
+      animation-direction: alternate-reverse;
     }
 
     & .long-eye {
-      animation: moving-blink 200ms linear 1480ms;
+      animation: moving-blink 200ms linear calc(var(--voice-at) + var(--voice-for) + 500ms);
     }
   }
 
-  [data-step="2"] {
+  [data-step="1"]:not([data-next]) .long-head {
+    animation: long-look 380ms var(--ease-spring) calc(var(--voice-at) + var(--voice-for) * 1.35)
+      backwards;
+  }
+
+  [data-step="2"]:not([data-next]) {
     & .long-front {
-      animation: long-front-on 1200ms linear;
+      animation-name: long-front-on;
     }
 
     & .long-middle {
-      animation: long-middle-on 1200ms linear;
-    }
-
-    & .long-step {
-      animation: long-step 100ms linear 12 alternate;
+      animation-name: long-middle-on;
     }
 
     & .long-tail {
-      animation: long-wag 120ms ease-in-out 1250ms 4 alternate;
-    }
-
-    & .long-eye {
-      animation: moving-blink 200ms linear 1500ms;
-    }
-  }
-
-  [data-step] .long-step-far {
-    animation-direction: alternate-reverse;
-  }
-}
-
-/* As one still picture it has to be far too long at once. */
-@media (prefers-reduced-motion: reduce) {
-  .moving-picture {
-    & .long-front {
-      transform: translateX(158px);
-    }
-
-    & .long-middle {
-      transform: scaleX(5.9375);
+      animation: long-wag 120ms ease-in-out calc(var(--voice-at) + var(--voice-for) * 1.35) 4
+        alternate;
     }
   }
 }
 
+/* The body gets longer as long as the word lasts. */
 @keyframes long-front {
   0% {
     transform: none;
   }
 
-  88% {
-    transform: translateX(77px);
+  74% {
+    transform: translateX(78px);
   }
 }
 
@@ -121,8 +103,8 @@
     transform: none;
   }
 
-  88% {
-    transform: scaleX(3.40625);
+  74% {
+    transform: scaleX(3.4375);
   }
 }
 
@@ -130,21 +112,29 @@
   0% {
     transform: translateX(72px);
   }
+
+  74% {
+    transform: translateX(162px);
+  }
 }
 
 @keyframes long-middle-on {
   0% {
     transform: scaleX(3.25);
   }
+
+  74% {
+    transform: scaleX(6.0625);
+  }
 }
 
 @keyframes long-step {
   from {
-    transform: rotate(-16deg);
+    transform: rotate(-20deg);
   }
 
   to {
-    transform: rotate(16deg);
+    transform: rotate(20deg);
   }
 }
 

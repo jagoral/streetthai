@@ -1,6 +1,6 @@
 import { phraseGate, type WordSetSummary } from "@streetthai/content";
 import { createFileRoute, notFound } from "@tanstack/react-router";
-import { useLayoutEffect, useMemo } from "react";
+import { useEffect, useLayoutEffect, useMemo } from "react";
 import { useAccess } from "../billing/access-store.ts";
 import { useTopicAccess } from "../billing/last-access.ts";
 import { useLearnerVoice } from "../features/learner/use-learner-voice.ts";
@@ -33,8 +33,11 @@ export const Route = createFileRoute("/phrases/words/$id")({
 
 function WordSetPage() {
   const { id } = Route.useParams();
-  const found = Route.useRouteContext().content.wordSets.find((one) => one.id === id);
-  const set = useMemo(() => openSet(found), [found]);
+  const { content, numbersFirst } = Route.useRouteContext();
+  const set = content.wordSets.find((one) => one.id === id);
+  useEffect(() => {
+    if (id === pricesSet) numbersFirst.set(false);
+  }, [id, numbersFirst]);
   if (set === undefined) throw notFound();
   return (
     <ByWidth

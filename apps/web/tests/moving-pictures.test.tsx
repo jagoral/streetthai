@@ -91,35 +91,43 @@ test("pictures that do not load leave the words as they are", async () => {
   expect(shown()).toHaveLength(0);
 });
 
-test("no picture is there while the voice speaks, and it goes one step further the next time", async () => {
+test("the first voice has no picture, and the second one moves it, a step further at each tap", async () => {
+  await setMotion("no-preference");
   const app = await open();
-  for (const wanted of ["1", "2", "1"]) {
+  for (const wanted of ["1", "2"]) {
+    const clips = app.audio.started.length;
     await word("big").click();
-    app.audio.setClipTime({ position: 0.8, length: 0.8 });
+    app.audio.setClipTime({ position: 0.4, length: 0.8 });
     await framesPassed();
     expect(shown()).toHaveLength(0);
     await say(app, "big");
+    await expect.poll(() => app.audio.started.length).toBe(clips + 2);
+    expect(next()).toBe(wanted);
+    expect(step()).toBe(wanted === "1" ? "0" : "1");
+    app.audio.setClipTime({ position: 0.02, length: 0.8 });
     await expect.poll(step).toBe(wanted);
+    expect(next()).toBeNull();
+    await say(app, "big");
+    expect(step()).toBe(wanted);
+  }
+  expect(new Set(app.audio.started).size).toBe(1);
+});
+
+test("after its second step the picture starts again, and every tap sounds the word twice", async () => {
+  const app = await open();
+  for (const wanted of ["1", "2", "1", "2"]) {
+    const clips = app.audio.started.length;
+    await seeStep(app, "big");
+    expect(step()).toBe(wanted);
+    await pausesPassed();
+    expect(app.audio.started).toHaveLength(clips + 2);
   }
 });
 
-test("on the first two taps the word sounds once more when its picture rests, and then no more", async () => {
-  const { audio } = await open();
-  for (const clips of [2, 4]) {
-    await word("big").click();
-    await say({ audio }, "big");
-    await expect.poll(() => audio.started.length).toBe(clips);
-    await expect.element(word("big")).toHaveAttribute("aria-current", "true");
-    expect(shown()).toHaveLength(1);
-    await say({ audio }, "big");
-    expect(step()).toBe(String(clips / 2));
-  }
-  expect(new Set(audio.started).size).toBe(1);
-  await word("big").click();
-  await say({ audio }, "big");
-  await expect.poll(step).toBe("1");
-  await pausesPassed();
-  expect(audio.started).toHaveLength(5);
+test("a word that comes back without a sound still shows its picture", async () => {
+  const app = await open();
+  await seeStep(app, "big");
+  expect(step()).toBe("1");
 });
 
 test("a tap on another word before the word comes back plays only the other word", async () => {
@@ -182,22 +190,6 @@ test("a word that is stopped before its end shows no picture", async () => {
   expect(shown()).toHaveLength(0);
 });
 
-test("once both steps were seen, there is only the first, also on another day", async () => {
-  const local = new Map<string, string>();
-  const app = await open({ local });
-  for (const wanted of ["1", "2", "1", "1"]) {
-    await word("big").click();
-    await say(app, "big");
-    await expect.poll(step).toBe(wanted);
-  }
-  for (const wanted of ["1", "2"]) {
-    await word("fast").click();
-    await say(app, "fast");
-    await expect.poll(step).toBe(wanted);
-  }
-  await expect.poll(() => [...local.values()]).toContain("word-big word-fast");
-});
-
 test("only the word that played last has a picture", async () => {
   const app = await open();
   for (const meaning of ["big", "fast"]) {
@@ -208,42 +200,32 @@ test("only the word that played last has a picture", async () => {
   }
 });
 
-test("with reduced motion nothing moves on both steps", async () => {
+test("with reduced motion the picture is there at once as it is in the end, and nothing moves", async () => {
   const app = await open();
   for (const wanted of ["1", "2"]) {
+    const clips = app.audio.started.length;
     await word("fast").click();
     await say(app, "fast");
     await expect.poll(step).toBe(wanted);
+    expect(next()).toBeNull();
+    expect(movements()).toEqual([]);
+    await expect.poll(() => app.audio.started.length).toBe(clips + 2);
+    await say(app, "fast");
+    expect(step()).toBe(wanted);
     expect(movements()).toEqual([]);
   }
 });
 
-test("without that wish the picture moves, and stands still in the end", async () => {
+test("without that wish the picture stands until the voice comes, moves, and stands still in the end", async () => {
   await setMotion("no-preference");
   const app = await open();
   await word("fast").click();
   await say(app, "fast");
+  await expect.poll(() => app.audio.started.length).toBe(2);
+  expect(movements()).toEqual([]);
+  app.audio.setClipTime({ position: 0.02, length: 0.8 });
   await expect.poll(movements).not.toEqual([]);
   await expect.poll(movements, { timeout: 3000 }).toEqual([]);
-});
-
-test("a picture that comes back stands still before it moves again", async () => {
-  await setMotion("no-preference");
-  const app = await open();
-  await word("big").click();
-  await say(app, "big");
-  await expect.poll(step).toBe("1");
-  await word("big").click();
-  expect(shown()).toHaveLength(0);
-  const movedWhileStanding: string[] = [];
-  const watcher = new MutationObserver(() => {
-    if (document.querySelector(`${picture}[data-stands]`)) movedWhileStanding.push(...movements());
-  });
-  watcher.observe(document.body, { childList: true, subtree: true });
-  await say(app, "big");
-  await expect.poll(step).toBe("2");
-  watcher.disconnect();
-  expect(movedWhileStanding).toEqual([]);
 });
 
 test("Play all shows no pictures", async () => {
@@ -265,7 +247,7 @@ test.each([
   for (const { meaning } of moving) {
     await word(meaning).click();
     await say(app, meaning);
-    await expect.poll(step).toBe("1");
+    await expect.poll(() => shown().length).toBe(1);
     const row = rowOf(meaning);
     const [english, thai] = row.querySelectorAll(".word-lanes > div");
     const drawn = row.querySelector(picture);
@@ -328,6 +310,15 @@ async function say({ audio }: Pick<MountedApp, "audio">, meaning: string): Promi
   await expect.element(word(meaning)).not.toHaveAttribute("aria-current");
 }
 
+/** One tap from the first voice to the end of the second. */
+async function seeStep(app: MountedApp, meaning: string): Promise<void> {
+  const clips = app.audio.started.length;
+  await word(meaning).click();
+  await say(app, meaning);
+  await expect.poll(() => app.audio.started.length).toBe(clips + 2);
+  await say(app, meaning);
+}
+
 /** Longer than all pauses of a picture together. */
 async function pausesPassed(): Promise<void> {
   for (const _ of Array.from({ length: 10 })) await framesPassed();
@@ -349,6 +340,10 @@ function shown(): readonly Element[] {
 
 function step(): string | null | undefined {
   return document.querySelector(picture)?.getAttribute("data-step");
+}
+
+function next(): string | null | undefined {
+  return document.querySelector(picture)?.getAttribute("data-next");
 }
 
 function places(): readonly number[] {

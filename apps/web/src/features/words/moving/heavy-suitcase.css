@@ -1,5 +1,5 @@
 .heavy-case {
-  transform: translateY(-90px);
+  transform: translateY(-56px);
 
   :is([data-step="1"], [data-step="2"]) & {
     transform: none;
@@ -15,6 +15,10 @@
 }
 
 .heavy-elephant {
+  [data-next="2"] & {
+    transform: translateX(-37px);
+  }
+
   [data-step="2"] & {
     transform: translateX(-14px);
   }
@@ -41,79 +45,72 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  [data-step="1"] {
+  [data-next="2"] .heavy-elephant {
+    transition: transform 460ms var(--ease-settle);
+
+    @starting-style {
+      transform: none;
+    }
+  }
+
+  [data-step="1"]:not([data-next]) {
     & .heavy-case {
-      animation: heavy-fall 620ms;
+      animation: heavy-fall calc(var(--voice-for) * 1.7) var(--voice-at) backwards;
     }
 
     & .heavy-earth {
-      animation: heavy-earth 620ms;
+      animation: heavy-earth calc(var(--voice-for) * 1.7) var(--voice-at) backwards;
     }
 
     & .heavy-top {
-      animation: heavy-top 620ms step-end;
+      animation: heavy-top calc(var(--voice-for) * 1.7) var(--voice-at) step-end backwards;
     }
 
     & .heavy-elephant {
-      animation: heavy-jump 560ms 330ms;
+      animation: heavy-jump 560ms calc(var(--voice-at) + var(--voice-for));
     }
 
     & .moving-eye {
-      animation: moving-blink 200ms linear 1250ms;
+      animation: moving-blink 200ms linear calc(var(--voice-at) + var(--voice-for) + 800ms);
     }
   }
 
   [data-step="2"] {
     & .heavy-elephant {
-      animation: heavy-come 1900ms;
+      animation: heavy-come calc(var(--voice-for) * 2) var(--voice-at) backwards;
     }
 
     & .heavy-pull {
-      animation: heavy-pull 1900ms;
+      animation: heavy-pull calc(var(--voice-for) * 2) var(--voice-at) backwards;
     }
 
-    & .heavy-flat {
-      :is([data-step="1"], [data-step="2"]) & {
-        opacity: 0;
-      }
-    }
-
-    .heavy-handle {
-      animation: heavy-handle 1400ms step-end;
+    & .heavy-handle {
+      animation: heavy-handle calc(var(--voice-at) + var(--voice-for)) step-end;
     }
 
     & .heavy-broken {
-      animation: heavy-broken 1400ms step-end;
+      animation: heavy-broken calc(var(--voice-at) + var(--voice-for)) step-end;
     }
 
     & .moving-eye {
-      animation: moving-blink 200ms linear 1800ms;
+      animation: moving-blink 200ms linear calc(var(--voice-at) + var(--voice-for) + 900ms);
     }
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .moving-picture .heavy-case {
-    transform: none;
-  }
-
-  .moving-picture .heavy-earth {
-    opacity: 0;
-  }
-}
-
+/* It hits the ground on the last sound of the word. */
 @keyframes heavy-fall {
   0% {
-    transform: translateY(-90px);
-    animation-timing-function: cubic-bezier(0.55, 0, 0.9, 0.5);
+    transform: translateY(-56px);
+    animation-timing-function: cubic-bezier(0.6, 0, 0.9, 0.5);
   }
 
-  54% {
+  52% {
     transform: translateY(-13px);
     animation-timing-function: var(--ease-settle);
   }
 
-  72% {
+  70% {
     transform: translateY(-1px);
   }
 }
@@ -123,14 +120,14 @@
     opacity: 1;
   }
 
-  54% {
+  52% {
     opacity: 0;
   }
 }
 
 @keyframes heavy-earth {
   0%,
-  54% {
+  52% {
     opacity: 1;
     transform: none;
     animation-timing-function: var(--ease-settle);
@@ -159,61 +156,48 @@
   }
 }
 
+/* It pulls as long as the word lasts. Then the handle comes off. */
 @keyframes heavy-come {
-  0% {
-    transform: none;
-    animation-timing-function: ease-in-out;
-  }
-
-  24%,
-  73.6% {
+  0%,
+  50% {
     transform: translateX(-37px);
     animation-timing-function: var(--ease-settle);
   }
 
-  90% {
+  80% {
     transform: translateX(-10px);
   }
 }
 
 @keyframes heavy-pull {
-  0%,
-  28% {
+  0% {
     transform: none;
     animation-timing-function: ease-in-out;
   }
 
-  40% {
-    transform: rotate(5deg);
-  }
-
-  46% {
-    transform: rotate(2deg);
-  }
-
-  58% {
-    transform: rotate(7deg);
-  }
-
-  62% {
-    transform: rotate(5.5deg);
-  }
-
-  66% {
-    transform: rotate(7.5deg);
-  }
-
-  70% {
+  18% {
     transform: rotate(6deg);
   }
 
-  73.6% {
-    transform: rotate(8deg);
+  26% {
+    transform: rotate(4deg);
+  }
+
+  36% {
+    transform: rotate(7.5deg);
+  }
+
+  43% {
+    transform: rotate(6deg);
+  }
+
+  50% {
+    transform: rotate(8.5deg);
     animation-timing-function: var(--ease-settle);
   }
 
-  84% {
-    transform: rotate(-3deg);
+  70% {
+    transform: rotate(-4deg);
   }
 }
 

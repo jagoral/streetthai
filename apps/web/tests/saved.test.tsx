@@ -1,3 +1,4 @@
+import type { SavedPhrase } from "@streetthai/db";
 import { designTokens } from "@streetthai/ui";
 import { expect, test } from "vitest";
 import { page, userEvent } from "vitest/browser";
@@ -42,6 +43,45 @@ test("Save keeps the phrase on the device, and the first one says where, once pe
   await expect.poll(app.stored).toEqual(["pay-cash", "how-much"]);
   await expect.element(status).toHaveTextContent("");
   expect(local.get("streetthai.first-save.v1")).toBe("told");
+});
+
+test("a phrase saved while the database still loads is there after the app was closed and opened again", async () => {
+  const local = new Map<string, string>();
+  const app = await mountApp("/phrases/how-much", {
+    local,
+    device: (own) => ({ ...own, open: () => new Promise(() => {}) }),
+  });
+  await save.click();
+  await expect.element(save).toHaveAttribute("aria-pressed", "true");
+  await expect.element(status).toHaveTextContent("");
+  expect(await app.stored()).toEqual([]);
+  await app.close();
+
+  const next = await mountApp("/phrases/how-much", { local });
+  await expect.element(save).toHaveAttribute("aria-pressed", "true");
+  await expect.poll(next.stored).toEqual(["how-much"]);
+});
+
+test("the first Save asks the browser to keep the saves, and a no or an error changes nothing", async () => {
+  let asked = 0;
+  const persist = () => {
+    asked += 1;
+    return Promise.reject(new TypeError("not here"));
+  };
+  const app = await mountApp("/phrases/how-much", { persist });
+  app.clock.hold();
+  await expect.element(save).toHaveAttribute("aria-pressed", "false");
+  expect(asked).toBe(0);
+  await save.click();
+  await expect.poll(() => asked).toBe(1);
+  await expect.element(save).toHaveAttribute("aria-pressed", "true");
+  await expect.element(status).toHaveTextContent("Saved on this device");
+  await expect.poll(app.stored).toEqual(["how-much"]);
+  await save.click();
+  await expect.poll(app.stored).toEqual([]);
+  await save.click();
+  await expect.poll(app.stored).toEqual(["how-much"]);
+  expect(asked).toBe(1);
 });
 
 test("a second tap takes the phrase away and says so, and a third one brings it back", async () => {
@@ -227,7 +267,7 @@ test("Saved says nothing about being empty until the saves are read", async () =
     device: (own) => ({
       ...own,
       current: () => undefined,
-      open: () => opening.promise.then(own.open),
+      open: () => opening.promise.then(() => own.open()),
     }),
   }).catch(() => undefined);
   expect(page.getByText("Nothing saved yet.").query()).toBeNull();
@@ -324,7 +364,7 @@ test("after a locked phrase was removed the focus goes to the arrow", async () =
 test("a first save that is still being written when the Learner leaves tells where saves live next time", async () => {
   const writing = Promise.withResolvers<void>();
   const app = await mountApp("/phrases/how-much", {
-    device: (own) => ({ ...own, open: () => writing.promise.then(own.open) }),
+    device: (own) => ({ ...own, open: () => writing.promise.then(() => own.open()) }),
   });
   app.clock.hold();
   await save.click();
@@ -523,7 +563,8 @@ test("with reduced motion the ink fades at once, without a ball, and a saved phr
 
 const save = page.getByRole("button", { name: "Save phrase", exact: true });
 const status = page.getByRole("status");
-const notice = "Saved on this device only. Clearing your browser data removes them.";
+const notice =
+  "Saved on this device only. Clearing your browser data removes them, and Safari can remove them after seven days without a visit.";
 
 function heading(name: string) {
   return page.getByRole("heading", { name, exact: true });
@@ -553,6 +594,8 @@ function refusing(own: DbConnection, disk: FullDisk): DbConnection {
         memoryBank: {
           ...memoryBank,
           save: (id: string) => unlessFull(disk, () => memoryBank.save(id, day0)),
+          restore: (phrases: readonly SavedPhrase[]) =>
+            unlessFull(disk, () => memoryBank.restore(phrases)),
           remove: (ids: readonly string[]) => unlessFull(disk, () => memoryBank.remove(ids)),
         },
       },

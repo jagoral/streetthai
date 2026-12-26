@@ -1,4 +1,4 @@
-import { z } from "zod";
+import * as z from "zod/mini";
 
 /**
  * Signed-in Learner identity and bearer token persisted on the device.
@@ -79,9 +79,9 @@ export function createBrowserSessionStore(
 const SESSION_STORAGE_KEY = "streetthai.session.v1";
 
 const learnerSessionSchema = z.object({
-  learnerId: z.string().min(1),
-  email: z.string().min(1),
-  token: z.string().min(1),
+  learnerId: z.string().check(z.minLength(1)),
+  email: z.string().check(z.minLength(1)),
+  token: z.string().check(z.minLength(1)),
 });
 
 function parseStoredSession(raw: string | null): LearnerSession | null {

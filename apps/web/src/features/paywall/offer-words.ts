@@ -10,7 +10,7 @@ export interface PassLine {
 }
 
 /** Everything the Thailand Pass opens. A kind that this build does not sell is left out. */
-export function passLines({ pass, passReplies }: OfferCounts): readonly PassLine[] {
+export function passLines({ pass, passAnswered }: OfferCounts): readonly PassLine[] {
   const practice = [
     counted(pass.wordSets, "more set of words", "more sets of words"),
     counted(pass.buildUps, "more sentence to build", "more sentences to build"),
@@ -20,7 +20,7 @@ export function passLines({ pass, passReplies }: OfferCounts): readonly PassLine
       icon: "phrases",
       text: `${pass.phrases} more ${pass.phrases === 1 ? "phrase" : "phrases"}, in a male and a female voice. Both are AI voices for now.`,
     },
-    { icon: "replies", text: `${passReplies} replies you may hear back` },
+    { icon: "replies", text: `Replies you may hear back to ${passAnswered} of them` },
     ...(practice.length === 0 ? [] : [{ icon: "words", text: practice.join(", and ") } as const]),
   ];
 }
@@ -43,7 +43,7 @@ export function alwaysFree(counts: OfferCounts): string {
 
 /** What ends with the Pass. It points at the list, so that the two never differ. */
 export const afterThePass =
-  "everything under “You get” locks. Nothing else changes, and you can extend at any time.";
+  "everything under “You get” locks. Nothing else changes, and you can extend before it ends or get a new one later.";
 
 function counted(count: number, one: string, more: string): string | undefined {
   return count === 0 ? undefined : `${count} ${count === 1 ? one : more}`;

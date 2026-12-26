@@ -4,6 +4,7 @@ import { page } from "vitest/browser";
 import { createDbConnection } from "../src/db/use-street-thai-db.ts";
 import { paddleBuyerPortalUrl } from "../src/legal/refund.ts";
 import { daysAfter, learner, signInCode } from "./billing-harness.ts";
+import { clickLikeSafari } from "./like-safari.ts";
 import {
   choice,
   mountRoutesFor,
@@ -31,6 +32,16 @@ describe("the list", () => {
     expect(theme.element().querySelectorAll("button")).toHaveLength(3);
     expect(main.querySelectorAll("a, button")).toHaveLength(4 + 3);
     expect(main.textContent).not.toMatch(/\bPro\b|\bplans?\b|monthly|annual|offline/i);
+  });
+
+  test("closing the sign-in sheet gives the focus back to its row, also where a tap focuses nothing, as in Safari", async () => {
+    await mountSettings();
+    const signIn = row("Sign in An account keeps your Thailand Pass");
+    await expect.element(signIn).toBeVisible();
+    row("Polite word Not set").element().focus();
+    await clickLikeSafari(signIn);
+    await page.getByRole("button", { name: "Close sign in" }).click();
+    await expect.element(signIn).toHaveFocus();
   });
 
   test("signing in on the row replaces it with the account", async () => {
@@ -84,7 +95,11 @@ describe("the list", () => {
       name: TEST_DB_NAME,
     });
     mountRoutesFor(connection, null, "/settings");
-    await expect.element(page.getByRole("alert")).toHaveTextContent("storage unavailable");
+    await expect
+      .element(page.getByRole("alert"))
+      .toHaveTextContent(
+        "The code of the database could not be loaded: Error: storage unavailable",
+      );
   });
 });
 

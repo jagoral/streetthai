@@ -226,6 +226,14 @@ test("when the browser blocks storage, the rail says so in the dialog and the ap
   await expect.element(page.getByRole("button", { name: "Sign in" })).toHaveFocus();
 });
 
+test("when the window for signing in cannot load, Sign in opens Settings, which signs in as well", async () => {
+  const { router } = await mount("/rail-without-its-window");
+  await page.getByRole("button", { name: "Sign in" }).click();
+  await expect.element(title("Sign in")).toBeVisible();
+  await expect.element(page.getByLabelText("Email")).toBeVisible();
+  expect(router.state.location.pathname).toBe("/settings");
+});
+
 test("Help stays readable when the browser blocks storage", async () => {
   const blocked = createDbConnection({
     loadStorage: () => Promise.reject(new Error("blocked")),
@@ -429,6 +437,17 @@ async function mount(
         ),
       },
       { path: "/settings/help", component: () => <HelpStage {...list} /> },
+      {
+        path: "/rail-without-its-window",
+        component: () => (
+          <RailAccount
+            connection={connection}
+            billingApi={server.api}
+            clock={clock}
+            loadSignIn={() => Promise.reject(new Error("gone"))}
+          />
+        ),
+      },
       {
         path: "/rail",
         component: () => (

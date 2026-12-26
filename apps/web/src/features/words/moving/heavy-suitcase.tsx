@@ -1,6 +1,5 @@
 import { Elephant } from "./elephant.tsx";
-
-const handle = "M-5 -18V-23H5V-18";
+import { purple, Suitcase, SuitcaseHandle } from "./suitcase.tsx";
 
 /** A small suitcase that bends the ground. The elephant pulls at it, and only the handle comes off. */
 export function HeavySuitcase() {
@@ -24,9 +23,7 @@ export function HeavySuitcase() {
       </g>
       <g className="heavy-case">
         <g transform="translate(47 -6)">
-          <rect x="-13" y="-18" width="26" height="18" rx="3" fill="#a08bc4" />
-          <path d="M-13 -5H13V-3Q13 0 10 0H-10Q-13 0 -13 -3Z" fill="#7f6aa6" />
-          <path d="M-7 -18V0M7 -18V0" stroke="#5d4a7a" strokeWidth="2.2" />
+          <Suitcase {...purple} />
         </g>
       </g>
       <g className="heavy-elephant">
@@ -35,21 +32,17 @@ export function HeavySuitcase() {
             <Elephant />
           </g>
           <g className="heavy-broken">
-            <Handle />
+            <SuitcaseHandle strap={purple.strap} />
           </g>
         </g>
       </g>
       <g className="heavy-case">
         <g className="heavy-handle">
           <g transform="translate(47 -6)">
-            <Handle />
+            <SuitcaseHandle strap={purple.strap} />
           </g>
         </g>
       </g>
     </>
   );
-}
-
-function Handle() {
-  return <path d={handle} fill="none" stroke="#5d4a7a" strokeWidth="2.6" strokeLinejoin="round" />;
 }

@@ -3,6 +3,8 @@ import { Fragment, useLayoutEffect, useMemo, useRef, useState } from "react";
 
 export interface ThaiToShowProps {
   line: Pick<PhraseLine, "thai" | "syllables">;
+  /** For one of three lines on a low phone: 40px at most, so that somebody sees all three at once. */
+  isOneOfMany?: boolean;
 }
 
 /**
@@ -12,8 +14,9 @@ export interface ThaiToShowProps {
  * a phone narrower than 360px, breaks between its syllables. Thai that cannot be divided wraps as the
  * browser does it.
  */
-export function ThaiToShow({ line }: ThaiToShowProps) {
+export function ThaiToShow({ line, isOneOfMany = false }: ThaiToShowProps) {
   const text = useRef<HTMLParagraphElement>(null);
+  const [largest, smallest] = isOneOfMany ? [40, 36] : [54, 48];
   const [fontSize, setFontSize] = useState(largest);
   const words = useMemo(() => thaiWords(line), [line]);
 
@@ -33,7 +36,7 @@ export function ThaiToShow({ line }: ThaiToShowProps) {
     const observer = new ResizeObserver(fit);
     for (const watched of [element, ...wordBoxes]) observer.observe(watched);
     return () => observer.disconnect();
-  }, [words]);
+  }, [words, largest, smallest]);
 
   return (
     <p
@@ -65,8 +68,6 @@ export function ThaiToShow({ line }: ThaiToShowProps) {
   );
 }
 
-const largest = 54;
-const smallest = 48;
 const slack = 0.5;
 const wordSelector = "[data-word]";
 

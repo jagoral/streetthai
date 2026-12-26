@@ -1,4 +1,4 @@
-import { link, p, type LegalDocument } from "./legal-document.ts";
+import { legalTitles, link, p, type LegalDocument } from "./legal-document.ts";
 import { legalTextDate, merchantOfRecord, sellerLine, supportEmail } from "./seller.ts";
 
 /**
@@ -6,7 +6,7 @@ import { legalTextDate, merchantOfRecord, sellerLine, supportEmail } from "./sel
  */
 export const termsOfService: LegalDocument = {
   slug: "terms",
-  title: "Terms of Service",
+  title: legalTitles.terms,
   lastUpdated: legalTextDate,
   effective: legalTextDate,
   summary: `These terms cover using StreetThai and buying the 90-Day Thailand Pass. Payments go through Paddle, our merchant of record.`,

@@ -52,9 +52,9 @@ export const factChecks: readonly FactCheck[] = [
   },
   {
     id: "im-a-teacher",
-    textHash: "f7a309ab15d162aeac74af4167f636793976506fb1f431ea899583903579dbe7",
+    textHash: "b79893100373deeec45ef33e164e850bd3c124adad9dc874b57f6367aaf1bbfb",
     facts: [{ claim: "The tip gives the words for the jobs doctor and nurse.", source: null }],
-    date: "2026-12-25",
+    date: "2026-12-26",
   },
   {
     id: "im-a-nurse",
@@ -300,7 +300,7 @@ export const factChecks: readonly FactCheck[] = [
   },
   {
     id: "get-well-soon",
-    textHash: "5afaf1fb1624240dadbf75e91175f5efe5d76cfdfb69f42760b6872f4d83cef4",
+    textHash: "13b8d88f3b10c9221acce606c802b5b8e936344df1a8389520b5bbe17f39cfcf",
     facts: [
       {
         claim:
@@ -308,7 +308,7 @@ export const factChecks: readonly FactCheck[] = [
         source: null,
       },
     ],
-    date: "2026-12-25",
+    date: "2026-12-26",
   },
   {
     id: "word-doctor",

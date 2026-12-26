@@ -57,6 +57,7 @@ function open(id: string, access: EntitlementView | undefined) {
   const time = Promise.withResolvers<void>();
   const waits: number[] = [];
   const content = createContentCatalog("internal", {
+    loadOrderLines: async () => [],
     index: indexOf(frozenPacks),
     entries: frozenPacks.map((pack) => ({
       id: pack.id,

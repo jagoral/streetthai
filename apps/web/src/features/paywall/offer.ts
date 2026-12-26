@@ -20,7 +20,8 @@ export type KindCounts = Readonly<Record<keyof typeof passKinds, number>>;
 /** What the Thailand Pass unlocks and what is free, counted from the content of this build. */
 export interface OfferCounts {
   readonly pass: KindCounts;
-  readonly passReplies: number;
+  /** How many phrases of the Pass come with a reply. Many replies return after other phrases, so they are not counted. */
+  readonly passAnswered: number;
   readonly free: KindCounts;
   readonly dishes: number;
   readonly hasPrices: boolean;
@@ -51,9 +52,8 @@ export function countOffer(catalog: ContentCatalog): OfferCounts {
   };
   return {
     pass: countOf("pass"),
-    passReplies: catalog.phrases
-      .filter(({ access }) => access === "pass")
-      .reduce((total, { replies }) => total + replies, 0),
+    passAnswered: catalog.phrases.filter(({ access, replies }) => access === "pass" && replies > 0)
+      .length,
     free: countOf("free"),
     dishes: catalog.dishes.length,
     hasPrices: catalog.priceCount > 0,

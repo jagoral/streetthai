@@ -1,5 +1,6 @@
 import { createFileRoute, useHydrated } from "@tanstack/react-router";
 import { useState, type ReactNode } from "react";
+import { drillPrices } from "../features/price-drill/bare-numbers.ts";
 import { PriceDrillScreen } from "../features/price-drill/price-drill-screen.tsx";
 import { PriceDrillStage } from "../features/price-drill/price-drill-stage.tsx";
 import { readPricesSearch } from "../features/price-drill/prices-search.parse.ts";
@@ -11,20 +12,20 @@ import {
 import { phrasesOf } from "../features/topics/topic-words.ts";
 import { wordsOf } from "../features/words/set-words.ts";
 import { ByWidth } from "../stage/by-width.tsx";
-import { pricesTitle } from "../features/price-drill/prices-words.ts";
+import { pricesSet, pricesTitle } from "../features/price-drill/prices-words.ts";
 import { pageTitle } from "../lib/page-title.ts";
 import { createStageMemory } from "../stage/stage-memory.ts";
 
 export const Route = createFileRoute("/prices")({
   validateSearch: readPricesSearch,
-  loader: ({ context }) => context.content.listPrices(),
+  loader: ({ context }) => drillPrices(context.content),
   head: () => pageTitle(pricesTitle),
   component: PriceDrillPage,
 });
 
 function PriceDrillPage() {
   const prices = Route.useLoaderData();
-  const { audio, listScroll, stage } = Route.useRouteContext();
+  const { audio, content, listScroll, numbersFirst, stage } = Route.useRouteContext();
   const opened = useOpenedIn();
   const link = pricesBack(opened);
   const list = listOf(opened);
@@ -43,6 +44,8 @@ function PriceDrillPage() {
     audio,
     memory: isRunning ? stage : untouched,
     random: isRunning ? random : unmixed,
+    numbersFirst:
+      isRunning && content.wordSets.some(({ id }) => id === pricesSet) ? numbersFirst : undefined,
   };
   const phone = <PriceDrillScreen {...shared} exit={onPhone} />;
   const desktop = <PriceDrillStage {...shared} exit={onDesktop} />;

@@ -1,0 +1,69 @@
+.small-size {
+  transform: translate(50px, -5px) scale(2.8);
+
+  [data-step="1"] & {
+    transform: translate(62px, -5px) scale(1.5);
+  }
+
+  [data-step="2"] & {
+    transform: translate(70px, -5px) scale(0.8);
+  }
+}
+
+.small-size .ant-head {
+  [data-step="2"] & {
+    transform: rotate(-24deg);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-step="1"]:not([data-next]) .small-size {
+    animation: small-shrink calc(var(--voice-for) * 1.5) var(--voice-at) backwards;
+  }
+
+  [data-step="2"] {
+    & .small-size {
+      animation: small-shrink-on calc(var(--voice-for) * 1.5) var(--voice-at) backwards;
+    }
+
+    & .small-size .ant-head {
+      animation: small-look 420ms var(--ease-spring)
+        calc(var(--voice-at) + var(--voice-for) + 200ms) backwards;
+    }
+  }
+
+  :is([data-step="1"], [data-step="2"]):not([data-next]) .small-size .ant-eye {
+    animation: moving-blink 200ms linear calc(var(--voice-at) + var(--voice-for) + 700ms);
+  }
+}
+
+/* It shrinks as long as the word lasts, a little too far, and comes back. */
+@keyframes small-shrink {
+  0% {
+    transform: translate(50px, -5px) scale(2.8);
+    animation-timing-function: cubic-bezier(0.4, 0, 0.4, 1);
+  }
+
+  66% {
+    transform: translate(62px, -5px) scale(1.3);
+    animation-timing-function: ease-in-out;
+  }
+}
+
+@keyframes small-shrink-on {
+  0% {
+    transform: translate(62px, -5px) scale(1.5);
+    animation-timing-function: cubic-bezier(0.4, 0, 0.4, 1);
+  }
+
+  66% {
+    transform: translate(70px, -5px) scale(0.68);
+    animation-timing-function: ease-in-out;
+  }
+}
+
+@keyframes small-look {
+  0% {
+    transform: none;
+  }
+}

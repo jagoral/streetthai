@@ -11,7 +11,6 @@ import { useBallRide } from "../../ride/use-ball-ride.ts";
 import { ignoreHeldKey, keepFocus } from "../../stage/stage-keys.ts";
 import type { RowCard } from "../phrases/phrase-row.tsx";
 import { MovingPicture } from "./moving/moving-picture.tsx";
-import type { SeenPictures } from "./moving/seen-pictures.ts";
 import type { PlayAllPlace } from "./play-all.ts";
 import { rowLabel } from "./set-words.ts";
 import { swatches } from "./swatches.ts";
@@ -41,8 +40,6 @@ export interface WordRowProps {
   /** The drawing that does what the word means, once the word has played. */
   drawing?: ComponentType | undefined;
   pictureMotion?: RideMotion | undefined;
-  /** The words whose drawing the Learner knows. */
-  seenPictures?: SeenPictures | undefined;
   /** Whether the Thai came after the page. It fades in then, and the English stays. */
   isLate: boolean;
   /** The name of its set, on a list of words from several sets. */
@@ -70,7 +67,6 @@ export const WordRow = memo(function WordRow({
   lanes,
   drawing,
   pictureMotion,
-  seenPictures,
   isLate,
   from,
 }: WordRowProps) {
@@ -139,21 +135,16 @@ export const WordRow = memo(function WordRow({
             ring={isTurn}
           />
         </div>
-        {isPlayable &&
-          isLast &&
-          step === undefined &&
-          drawing !== undefined &&
-          seenPictures !== undefined && (
-            <MovingPicture
-              key={line.clip?.url}
-              drawing={drawing}
-              wordId={id}
-              heard={heard}
-              playback={playback}
-              motion={pictureMotion}
-              seen={seenPictures}
-            />
-          )}
+        {isPlayable && isLast && step === undefined && drawing !== undefined && (
+          <MovingPicture
+            key={line.clip?.url}
+            drawing={drawing}
+            heard={heard}
+            timing={line.clip?.timing}
+            playback={playback}
+            motion={pictureMotion}
+          />
+        )}
         {from === undefined ? (
           <YourTurn isOn={isTurn} />
         ) : (

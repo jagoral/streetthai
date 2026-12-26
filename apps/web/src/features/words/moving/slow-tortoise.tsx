@@ -1,18 +1,18 @@
 import { Tortoise } from "./tortoise.tsx";
 
-/** It wants to win, and moves by the width of a finger. A snail overtakes it. */
+/** It wants to win, and moves by the length of its own head. A snail overtakes it. */
 export function SlowTortoise() {
   return (
     <>
-      <path d="M146 -5V-32" stroke="#8f6038" strokeWidth="2" strokeLinecap="round" />
-      <path d="M146 -32L159 -27.500L146 -22Z" fill="#e2583e" />
+      <path d="M160 -5V-36" stroke="#8f6038" strokeWidth="2" strokeLinecap="round" />
+      <path d="M160 -36L145 -31L160 -26Z" fill="#e2583e" />
       <g className="slow-walk">
         <g transform="translate(38 -5)">
           <Tortoise hasHeadband />
         </g>
       </g>
       <g className="slow-snail">
-        <g transform="translate(130 -2)">
+        <g transform="translate(124 -2)">
           <ellipse cx="0" cy="0" rx="17" ry="2" className="moving-shadow" />
           <g className="slow-slide">
             <path d="M-15 0Q-14 -5 -6 -5H8Q9 -14 14 -15Q19 -15 18 -9Q17 0 9 0Z" fill="#e8c9a0" />

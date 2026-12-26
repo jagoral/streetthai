@@ -70,7 +70,7 @@ export const endPageCopy: Readonly<Record<EndPage, EndPageCopy>> = {
   },
   done: {
     title: "You can introduce yourself in Thai.",
-    text: `Say hello to someone today. Your lines are in the Topic “${conversationTopicTitle}”.`,
+    text: `Say hello to someone today. You will find this conversation again in the Topic “${conversationTopicTitle}”.`,
     buttons: [
       { leads: "away", label: "Go to Home" },
       { leads: "to-talk", label: "Talk with Bee again" },

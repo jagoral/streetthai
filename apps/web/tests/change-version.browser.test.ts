@@ -134,10 +134,12 @@ describe("on a first visit, when nothing is stored", () => {
     const app = openAt("/");
     app.history.push("/settings");
     expect([loseFile(), loseFile(), loseFile()]).toEqual([true, true, true]);
+    expect(app.isAsking).toBe(true);
     await expect.poll(() => app.loads).not.toEqual([]);
     loseFile();
     await answered();
     expect(app.loads).toEqual(["/settings"]);
+    expect(app.isAsking).toBe(true);
     const again = openAt("/settings", { isReload: true });
     expect(loseFile()).toBe(true);
     await answered();
@@ -168,6 +170,20 @@ describe("on a first visit, when nothing is stored", () => {
     loseFile();
     await answered();
     expect(app.loads).toEqual([]);
+    expect(app.isAsking).toBe(false);
+  });
+
+  test("a server that never answers is asked only for a while", async () => {
+    const app = openAt("/");
+    app.isSilent = true;
+    app.history.push("/settings");
+    loseFile();
+    await answered();
+    expect(app.isAsking).toBe(true);
+    app.losePatience();
+    await answered();
+    expect(app.isAsking).toBe(false);
+    expect(app.loads).toEqual([]);
   });
 
   test("a Learner who goes on before the server answers is not held back", async () => {
@@ -178,6 +194,7 @@ describe("on a first visit, when nothing is stored", () => {
     app.arrive();
     await answered();
     expect(app.loads).toEqual([]);
+    expect(app.isAsking).toBe(false);
   });
 });
 
@@ -196,6 +213,9 @@ function openAt(path: string, { isReload = false } = {}) {
     loads,
     isSounding: false,
     isOnline: true,
+    isSilent: false,
+    isAsking: false,
+    losePatience: () => {},
     arrive: () => {},
     takeOver: () => {
       changeWorker();
@@ -208,8 +228,16 @@ function openAt(path: string, { isReload = false } = {}) {
       onArrival: (tell) => {
         app.arrive = tell;
       },
-      doesServerAnswer: () => Promise.resolve(app.isOnline),
+      doesServerAnswer: () =>
+        app.isSilent ? new Promise(() => {}) : Promise.resolve(app.isOnline),
+      onAsking: (isAsking) => {
+        app.isAsking = isAsking;
+      },
     }),
+    patience: () =>
+      new Promise((resolve) => {
+        app.losePatience = () => resolve(false);
+      }),
     isReload: () => isReload,
     onFileGone: (tell) => {
       loseFile = tell;

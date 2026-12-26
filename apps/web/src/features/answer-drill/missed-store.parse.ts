@@ -1,4 +1,4 @@
-import { z } from "zod";
+import * as z from "zod/mini";
 import type { Missed } from "./missed-store.ts";
 
 /** Reads what the device kept, or `undefined` when it kept nothing that can be read. */

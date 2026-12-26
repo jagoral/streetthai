@@ -37,4 +37,10 @@ export const proposals: readonly Proposal[] = [
     reason:
       "The man's voice cannot say it: the tone of the word rises, and in the recording it measures high. A learner would copy another word.",
   },
+  {
+    id: "im-a-designer",
+    decision: "Hold",
+    reason:
+      "No dictionary we have confirms the tone of the last syllable, so the voices do not say it yet.",
+  },
 ];

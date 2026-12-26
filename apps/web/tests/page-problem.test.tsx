@@ -3,6 +3,7 @@ import { expect, test } from "vitest";
 import { page } from "vitest/browser";
 import { AppErrorView } from "../src/components/app-error-view.tsx";
 import { LearnerShell } from "../src/components/app-shell.tsx";
+import { createAsking } from "../src/lib/change-version.ts";
 import { PageNotFound, PageNotLoaded } from "../src/components/page-problem.tsx";
 import { mountPaths, useRidePage } from "./ball-ride-harness.tsx";
 import {
@@ -77,6 +78,24 @@ test("from 1024px a page that failed has Try again too, as wide as its words", a
   expect(boxOf(button.element()).width).toBeLessThan(240);
   expectReadable(page.getByRole("main").element());
 });
+
+test.each([
+  ["phone", 390, "heading", "This page didn't load"],
+  ["laptop", 1280, "button", "Try again"],
+] as const)(
+  "on a %s the page stays empty while the app asks the server, and then says what is wrong",
+  async (_name, width, role, name) => {
+    await page.viewport(width, 844);
+    const asking = createAsking();
+    asking.set(true);
+    mountProblem(() => <AppErrorView asking={asking} />, LearnerShell);
+    const main = page.getByRole("main");
+    await expect.element(main).toHaveAttribute("aria-busy", "true");
+    expect(main.element().textContent).toBe("");
+    asking.set(false);
+    await expect.element(page.getByRole(role, { name })).toBeVisible();
+  },
+);
 
 function mountProblem(component: RouteComponent, layout?: RouteComponent) {
   return mountPaths({

@@ -1,3 +1,5 @@
+import { useSyncExternalStore } from "react";
+import { createAsking, type Asking } from "../lib/change-version.ts";
 import { cn } from "../lib/utils.ts";
 import { ByWidth } from "../stage/by-width.tsx";
 import { actionClassName } from "./action-class.ts";
@@ -10,12 +12,19 @@ export const appErrorCopy = {
   message: "Please reload StreetThai to try again.",
 } as const;
 
+export interface AppErrorViewProps {
+  /** Whether the app may be about to load the page anew by itself. The page stays empty until that is known. */
+  asking?: Asking;
+}
+
 /**
  * The app's single UI error boundary view: every error a screen does not handle lands here with
  * the same learner-facing copy, whatever its cause. Trying again loads the whole page anew, because
  * what failed may be the app's own files or its database.
  */
-export function AppErrorView() {
+export function AppErrorView({ asking = neverAsking }: AppErrorViewProps) {
+  const isAsking = useSyncExternalStore(asking.subscribe, asking.isOn, neverAsking.isOn);
+  if (isAsking) return <main aria-busy="true" className="min-h-dvh bg-background" />;
   return (
     <ByWidth
       phone={<PageNotLoaded onTryAgain={tryAgain} />}
@@ -37,6 +46,8 @@ export function AppErrorView() {
     />
   );
 }
+
+const neverAsking = createAsking();
 
 function tryAgain(): void {
   window.location.reload();

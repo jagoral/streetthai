@@ -4,6 +4,7 @@ import type { ClipPlayback } from "../../audio/use-clip-playback.ts";
 import { pillClassName, ShowThaiSheet, showThaiGutter } from "../../components/show-thai-sheet.tsx";
 import { ThaiToShow } from "../../components/thai-to-show.tsx";
 import { Sheet, SheetTrigger } from "../../components/ui/sheet.tsx";
+import { useStageWindow } from "../../stage/stage-window.ts";
 import { notEverything } from "./dish-words.ts";
 import { useShownInHistory } from "../../lib/shown-in-history.ts";
 import { cn } from "../../lib/utils.ts";
@@ -12,6 +13,9 @@ export interface ShowTheVendorProps {
   name: string;
   description: string;
   sentence: DishSentence;
+  /** What the Learner asks for after the order, each on rows of its own, and what they mean. */
+  after?: readonly DishSentence[];
+  afterMeanings?: readonly string[];
   /** The dish page's own playback, so a clip goes on when the screen opens or closes. */
   playback: ClipPlayback;
 }
@@ -21,7 +25,14 @@ export interface ShowTheVendorProps {
  * as the phone allows, the dish name for the learner, and Play. Only the words scroll. Closing gives
  * the focus back to the button. The browser's Back closes it too.
  */
-export function ShowTheVendor({ name, description, sentence, playback }: ShowTheVendorProps) {
+export function ShowTheVendor({
+  name,
+  description,
+  sentence,
+  after = [],
+  afterMeanings = [],
+  playback,
+}: ShowTheVendorProps) {
   return (
     <Sheet {...useShownInHistory("vendor")}>
       <SheetTrigger
@@ -29,8 +40,19 @@ export function ShowTheVendor({ name, description, sentence, playback }: ShowThe
       >
         Show the vendor
       </SheetTrigger>
-      <ShowThaiSheet title="Show the vendor" playback={playback} clipSource={sentence.clip?.source}>
-        <VendorWords name={name} description={description} sentence={sentence} />
+      <ShowThaiSheet
+        title="Show the vendor"
+        playback={playback}
+        clipSource={sentence.clip?.source}
+        {...(after.length > 0 && { playLabel: playWith(after.length) })}
+      >
+        <VendorWords
+          name={name}
+          description={description}
+          sentence={sentence}
+          after={after}
+          afterMeanings={afterMeanings}
+        />
       </ShowThaiSheet>
     </Sheet>
   );
@@ -40,12 +62,16 @@ interface VendorWordsProps {
   name: string;
   description: string;
   sentence: DishSentence;
+  after: readonly DishSentence[];
+  afterMeanings: readonly string[];
 }
 
-function VendorWords({ name, description, sentence }: VendorWordsProps) {
+function VendorWords({ name, description, sentence, after, afterMeanings }: VendorWordsProps) {
   const page = useRef<HTMLDivElement>(null);
   const end = useRef<HTMLDivElement>(null);
   const [moreBelow, setMoreBelow] = useState(false);
+  const { height } = useStageWindow();
+  const isOneOfMany = after.length > 1 && height < tallPhone;
 
   useEffect(() => {
     if (end.current === null) return;
@@ -67,9 +93,19 @@ function VendorWords({ name, description, sentence }: VendorWordsProps) {
         className={cn(showThaiGutter, "min-h-0 flex-1 overflow-y-auto overscroll-contain pt-2")}
       >
         <p className="text-ui-sm text-muted-foreground">In Thai (for the vendor)</p>
-        <ThaiToShow line={sentence} />
+        <ThaiToShow line={sentence} isOneOfMany={isOneOfMany} />
+        {after.map((line) => (
+          <div key={line.thai} className={isOneOfMany ? "pt-1" : "pt-5"}>
+            <ThaiToShow line={line} isOneOfMany={isOneOfMany} />
+          </div>
+        ))}
         <p className="pt-7 text-ui-sm text-muted-foreground">Your order (for you)</p>
         <p className="pt-1 text-ui-md font-medium wrap-anywhere">{name}</p>
+        {afterMeanings.map((meaning) => (
+          <p key={meaning} className="text-ui-md font-medium">
+            {meaning}
+          </p>
+        ))}
         <p className="text-ui-md text-pretty wrap-anywhere">{description}</p>
         <p className="pt-1 text-ui-md text-pretty">{notEverything}</p>
         <div ref={end} className="h-px" />
@@ -98,6 +134,14 @@ function VendorWords({ name, description, sentence }: VendorWordsProps) {
     </div>
   );
 }
+
+/** What Play says when it says the order and the changes. */
+export function playWith(changes: number): string {
+  return changes > 1 ? "Play all out loud" : "Play both out loud";
+}
+
+/** From this height, in px, three lines stand whole at their full size. */
+const tallPhone = 780;
 
 /** Words that were scrolled past are not below. */
 const everythingAbove = "100000px 0px 0px 0px";

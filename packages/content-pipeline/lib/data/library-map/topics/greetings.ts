@@ -30,7 +30,7 @@ export const greetings: MapTopic = {
           id: "hello",
           meaning: "Hello!",
           intent: "The everyday polite hello, said to anyone at any time of day.",
-          hint: "Keep the line and the Word Meanings. Keep the tip in exactly these words: It works at any time of day. Men end a line with kráp, women with kâ. In a question, and after ná, kâ becomes ká. The first reply is only the same hello. The second is the hello and then chʉ̂ʉ à-rai, the question that the card 'What's your name?' teaches.",
+          hint: "Keep the line and the Word Meanings. Keep the tip in exactly these words: It works at any time of day. Men end a line with kráp, women with kâ. In a question, kâ becomes ká. The first reply is only the same hello. The second is the hello and then chʉ̂ʉ à-rai, the question that the card 'What's your name?' teaches.",
           sentence: "statement",
           to: "neighbour",
           verbs: [],
@@ -192,7 +192,7 @@ export const greetings: MapTopic = {
           id: "have-this-one",
           meaning: "I'll have this one.",
           intent: "Point at a picture or a tray and order that one.",
-          hint: "Keep the line and the Word Meanings. The first reply checks the choice with the learner's own words, thing and this, and the softening ná, so that it needs no new word. The second is a price: yîi-sìp, twenty, and bàat. Keep the tip.",
+          hint: "Keep the line and the Word Meanings and both replies. The tip, in exactly these words: If they repeat it to check, say châi, that's right. If you want two plates of it, add sɔ̌ɔng jaan after níi.",
           sentence: "statement",
           to: "vendor",
           verbs: ["take"],
@@ -204,7 +204,7 @@ export const greetings: MapTopic = {
           meaning: "No, thank you.",
           intent:
             'The warm everyday refusal, built on "never mind", for an offer, a tout or more food. Not a bare "don\'t want", which is blunt.',
-          hint: "Keep the line, the Word Meanings and the replies. The tip, in exactly these words: Use it to turn down a street seller or more food, or when you leave a shop. Saying only mâi ao, don't want, sounds rude.",
+          hint: "Keep the line and the Word Meanings and both replies. The tip, in exactly these words: Use it to turn down offers. Mâi ao, don't want, sounds rude without the polite word. To accept, say ao and your polite word.",
           sentence: "statement",
           to: "seller",
           verbs: [],
@@ -212,6 +212,18 @@ export const greetings: MapTopic = {
           replies: ["OK!", "Just have a look!"],
           localUse:
             'The Thai is built on "never mind", so it sounds kind and still clear. It works for touts, for more food and for leaving a shop.',
+        },
+        {
+          id: "yes-please",
+          meaning: "Yes, please.",
+          intent:
+            "Accept something that a vendor offers, such as ice. The partner of 'No, thank you.'.",
+          hint: "The line is the first reply of the card 'Do you want to try some?', word for word: ao alone. The first reply is dâai alone, as on the card 'Please say that again.'. The second is nîi alone, as on the card 'Can I have the menu, please?'. The tip, in exactly these words: Ao means take. Say it when somebody offers you something, such as ice. To confirm that something is right, say châi.",
+          sentence: "statement",
+          to: "vendor",
+          verbs: [],
+          warnings: [],
+          replies: ["Sure.", "Here you are."],
         },
         {
           id: "bottle-of-water",

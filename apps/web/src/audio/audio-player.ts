@@ -1,4 +1,5 @@
 import type { ClipTime } from "@streetthai/content";
+import { quietPartOf, silenced } from "./quiet-part.ts";
 import { createPartPlayer, type ClipPart, type PartPlayer } from "./part-player.ts";
 
 /**
@@ -101,7 +102,13 @@ export function createHtmlAudioPlayer(
   async function keepInMemory(url: string): Promise<void> {
     try {
       const response = await fetch(url, { priority: "low" });
-      if (response.ok) inMemory.set(url, URL.createObjectURL(await response.blob()));
+      if (!response.ok) return;
+      const quiet = quietPartOf(url);
+      const clip =
+        quiet === undefined
+          ? await response.blob()
+          : await silenced(await response.arrayBuffer(), quiet);
+      inMemory.set(url, URL.createObjectURL(clip));
     } catch {
       return;
     } finally {
@@ -140,13 +147,26 @@ export function createHtmlAudioPlayer(
     element?.pause();
   }
 
+  function load(url: string): Promise<void> {
+    const loading = loads.get(url) ?? keepInMemory(url);
+    loads.set(url, loading);
+    return loading;
+  }
+
+  /** Whether only the clip in memory is silent where it must be, and it is not there yet. */
+  const waitsForSilence = (url: string) => quietPartOf(url) !== undefined && !inMemory.has(url);
+
   return {
-    load(url) {
-      const loading = loads.get(url) ?? keepInMemory(url);
-      loads.set(url, loading);
-      return loading;
-    },
+    load,
     async play(url, { playbackRate = 1 } = {}) {
+      if (waitsForSilence(url)) {
+        stop();
+        const left = new Promise<"left">((resolve) => {
+          finishCurrent = () => resolve("left");
+        });
+        if ((await Promise.race([left, load(url)])) === "left") return;
+        if (!inMemory.has(url)) throw new ClipPlaybackError(url);
+      }
       const waiting = prepared?.url === url && isRunning(prepared.audio) ? prepared : undefined;
       prepared = undefined;
       const audio = waiting?.audio ?? open(url, playbackRate);
@@ -183,6 +203,11 @@ export function createHtmlAudioPlayer(
       }
     },
     prepare(url, { playbackRate = 1 } = {}) {
+      if (waitsForSilence(url)) {
+        stop();
+        void load(url);
+        return;
+      }
       const audio = open(url, playbackRate);
       currentClip = undefined;
       finishCurrent = undefined;

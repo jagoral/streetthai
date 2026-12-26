@@ -15,7 +15,7 @@ export interface MovingPictures {
   readonly load: (setId: string) => Promise<SetPictures | undefined>;
 }
 
-/** A set shows its pictures only when all its words have one. */
+/** A set shows its pictures only when all its words have one: a word without looks as if it had not loaded. */
 export const movingPictures: MovingPictures = {
   load: async (setId) => {
     if (setId !== "size-weight-age-speed") return undefined;

@@ -1,11 +1,11 @@
 import { OpensSounds, soundsTitle, useSoundsOpener } from "../sounds/sounds-link.tsx";
 import { openerIn } from "../../lib/focus-return.ts";
 import { Chevron } from "../../components/chevron.tsx";
-import { sentenceStarts } from "@streetthai/content";
-import { useLayoutEffect, useMemo, useRef, useState } from "react";
+import { useLayoutEffect, useRef, useState } from "react";
 import type { AudioPlayer } from "../../audio/audio-player.ts";
 import { useSlower, type SlowerStore } from "../../audio/slower-store.ts";
-import { useHeard } from "../../audio/use-heard.ts";
+import { useHasFailed, useHeard } from "../../audio/use-heard.ts";
+import { useRepliesAhead } from "../../audio/use-clips-ahead.ts";
 import { useClipPlayback, type ClipPlayback } from "../../audio/use-clip-playback.ts";
 import { ClipError, PlayButton } from "../../components/play-button.tsx";
 import { SaidAfterSound } from "../../components/said-after-sound.tsx";
@@ -26,6 +26,7 @@ import { useStageKeys } from "../../stage/stage-keys.ts";
 import type { StageMemory } from "../../stage/stage-memory.ts";
 import { useStageWindow } from "../../stage/stage-window.ts";
 import { StageWords } from "../../stage/stage-words.tsx";
+import { useSentenceFit } from "../../stage/use-sentence-fit.ts";
 import { ThaiWindow } from "../../stage/thai-window.tsx";
 import { saveSlot, StageSaveWithMessage } from "../saved/save-button.tsx";
 import type { PhraseSave } from "../saved/use-saved.tsx";
@@ -45,6 +46,7 @@ import {
 import { VoiceSwitch } from "./voice-switch.tsx";
 import { meantWords, useWordMeanings } from "./word-meanings.ts";
 import { WordSwitch, useWordSwitch } from "./word-switch.tsx";
+import { inWholeNames } from "../../lib/in-whole-names.ts";
 
 export interface PhraseStageProps {
   card: NotedPhrase;
@@ -68,11 +70,15 @@ export interface PhraseStageProps {
   fuller?: FullerLink | undefined;
   /** The Word Set that the same row leads to, for a phrase without a Fuller Version. */
   words?: PhraseWords | undefined;
+  /** A sentence under the title that tells the Learner what to say in place of the example. */
+  hint?: string | undefined;
 }
 
 export interface StagePlayback {
   readonly playing: boolean;
   readonly toggle: () => void;
+  /** Whether the learner wanted to hear their own line and its clip failed. */
+  readonly hasFailed?: boolean;
 }
 
 /**
@@ -98,6 +104,7 @@ export function PhraseStage({
   save,
   fuller,
   words: helpful,
+  hint,
 }: PhraseStageProps) {
   const window = useStageWindow();
   const isSlower = useSlower(slower);
@@ -113,8 +120,11 @@ export function PhraseStage({
     autoPlay: url !== undefined && url === startUrl,
     playbackRate: isSlower ? slowerRate : 1,
   });
+  useRepliesAhead(audio, card, chosen);
   const ride = useBallRide({ playback, line: large.line, motion });
   useHeard(playback, reply === undefined ? onMeet : undefined);
+  const ownUrl = card.lines[chosen.voice].clip?.url;
+  const hasFailed = useHasFailed(reply === undefined ? playback : silent, ownUrl);
   const stage = useRef<HTMLDivElement>(null);
   const foot = useRef<HTMLDivElement>(null);
   const replies = useRef<HTMLDivElement>(null);
@@ -125,7 +135,10 @@ export function PhraseStage({
   const hasMeanings = meanings !== undefined;
   const { playing, toggle } = { playing: playback.status === "playing", toggle: playback.toggle };
 
-  useLayoutEffect(() => onPlayback?.({ playing, toggle }), [onPlayback, playing, toggle]);
+  useLayoutEffect(
+    () => onPlayback?.({ playing, toggle, hasFailed }),
+    [hasFailed, onPlayback, playing, toggle],
+  );
 
   function choose(index: number) {
     const picked = cards[index];
@@ -158,17 +171,17 @@ export function PhraseStage({
   const isWide = window.width >= 1200;
   const isLow = window.height < 780;
   const firstRow = reply === undefined ? card.firstRow : undefined;
-  const sentences = useMemo(() => sentenceStarts(large.line), [large.line]);
+  const fit = useSentenceFit(large.line);
   const cardWord = cardWordSize(lines, window, firstRow);
   const tip = (
     <>
       <span className="font-medium text-foreground">Tip </span>
-      {card.tip}
+      {inWholeNames(card.tip)}
     </>
   );
 
   const place = { memory, isLow };
-  const under = [
+  const row = [
     fuller && <AlsoSay fuller={fuller} simple={card.id} {...place} />,
     helpful && <WordsLine words={helpful} phrase={card.id} {...place} />,
     card.goodToKnow && (
@@ -180,7 +193,18 @@ export function PhraseStage({
         isLow={isLow}
       />
     ),
-  ].find((row) => row !== undefined);
+  ].find((one) => one !== undefined);
+  const under =
+    hint === undefined ? (
+      row
+    ) : (
+      <div className="flex flex-wrap items-baseline gap-x-7">
+        <p data-slot="own-hint" className="text-ui-md text-muted-foreground grand:text-ui-lead">
+          {hint}
+        </p>
+        {!isLow && row}
+      </div>
+    );
 
   return (
     <StageFrame
@@ -189,23 +213,25 @@ export function PhraseStage({
           {hasMeanings && (
             <WordSwitch ref={wordSwitch} isOn={words.isOn} onSwitch={words.onSwitch} />
           )}
-          <ThaiWindow
-            trigger={
-              <button type="button" className="stage-button">
-                Show to a local
-              </button>
-            }
-            onOpen={() => {
-              setStartUrl(undefined);
-              setReply(undefined);
-            }}
-            label="In Thai"
-            thai={card.lines[chosen.voice].thai}
-            nameLabel="What it says"
-            name={card.meaning}
-            playback={card.lines[chosen.voice].clip && playback}
-            note={previewNote(card.lines[chosen.voice])}
-          />
+          {card.lines[chosen.voice].thai !== "" && (
+            <ThaiWindow
+              trigger={
+                <button type="button" className="stage-button">
+                  Show to a local
+                </button>
+              }
+              onOpen={() => {
+                setStartUrl(undefined);
+                setReply(undefined);
+              }}
+              label="In Thai"
+              thai={card.lines[chosen.voice].thai}
+              nameLabel="What it says"
+              name={card.meaning}
+              playback={card.lines[chosen.voice].clip && playback}
+              note={previewNote(card.lines[chosen.voice])}
+            />
+          )}
           {save !== undefined && <StageSaveWithMessage save={save} isAway={reply !== undefined} />}
           <VoiceSwitch
             of={reply === undefined ? "learner" : "local"}
@@ -252,7 +278,7 @@ export function PhraseStage({
                     className="flex min-h-32.5 w-142 flex-col gap-1.5"
                   >
                     <PopoverTitle className="text-ui-sm text-muted-foreground">Tip</PopoverTitle>
-                    <p className="text-ui-lead">{card.tip}</p>
+                    <p className="text-ui-lead">{inWholeNames(card.tip)}</p>
                     {sounds !== undefined && (
                       <OpensSounds onClick={sounds.onClick} className={soundsClassName}>
                         {soundsTitle}
@@ -309,7 +335,7 @@ export function PhraseStage({
             thai={large.line.thai}
             {...largestWords(window)}
             firstRow={firstRow}
-            sentences={sentences}
+            fit={fit}
             meanings={words.isOn ? meanings : undefined}
             ride={url === undefined ? undefined : ride}
           />
@@ -350,6 +376,8 @@ export function StageClipError({ playback }: StageClipErrorProps) {
     </div>
   );
 }
+
+const silent = { status: "idle" } as const;
 
 export interface StageClipErrorProps {
   playback: Pick<ClipPlayback, "status">;

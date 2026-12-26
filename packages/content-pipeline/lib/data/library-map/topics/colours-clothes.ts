@@ -94,7 +94,7 @@ export const coloursClothes: MapTopic = {
           fullerVersionOf: "try-it-on",
           intent:
             "Name what you want to try on: ask to, try, shirt, the counting word for clothes, this. No softener at the end.",
-          hint: "The tip, in exactly these words: You can say it for trousers and skirts too: put gaang-geeng or grà-bproong in place of sʉ̂a.",
+          hint: "Keep the line, the Word Meanings and the replies. The tip, in exactly these words: Use it to make clear which one you mean, and point at it. For trousers or skirts, put gaang-geeng or grà-bproong in place of sʉ̂a.",
           sentence: "statement",
           to: "seller",
           verbs: [],

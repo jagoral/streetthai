@@ -40,7 +40,7 @@
       {
         "id": "when-something-goes-wrong",
         "title": "When something goes wrong",
-        "phrases": ["im-lost", "help-me", "to-hospital", "call-an-ambulance"]
+        "phrases": ["im-lost", "help-me", "to-hospital", "call-an-ambulance", "call-the-police"]
       }
     ],
     "bestKnown": "not-spicy",
@@ -209,20 +209,25 @@
           }
         },
         {
-          "meaning": "Where are you going?",
+          "meaning": "What's your name?",
           "lines": {
             "male": {
-              "thai": "ไปไหนครับ",
+              "thai": "ชื่ออะไรครับ",
               "particle": "kráp",
               "syllables": [
                 {
-                  "soundSpelling": "bpai",
-                  "tone": "mid",
+                  "soundSpelling": "chʉ̂ʉ",
+                  "tone": "falling",
                   "joinsNext": false
                 },
                 {
-                  "soundSpelling": "nǎi",
-                  "tone": "rising",
+                  "soundSpelling": "à",
+                  "tone": "low",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "rai",
+                  "tone": "mid",
                   "joinsNext": false
                 },
                 {
@@ -231,29 +236,34 @@
                   "joinsNext": false
                 }
               ],
-              "wordMeanings": ["go", "where"],
+              "wordMeanings": ["name", "what"],
               "clip": {
-                "url": "https://audio.streetthai.app/preview/introducing-yourself/sorry-what-reply-2-male-30a6e22fa164.mp3",
+                "url": "https://audio.streetthai.app/preview/introducing-yourself/whats-your-name-male-bc4ad0320856.mp3",
                 "source": "preview",
                 "timing": {
-                  "starts": [0.18, 0.38, 0.66],
-                  "ends": [0.34, 0.66, 0.98],
-                  "length": 1.15
+                  "starts": [0.28, 0.72, 0.78, 1.08],
+                  "ends": [0.7, 0.78, 1.06, 1.38],
+                  "length": 1.52
                 }
               }
             },
             "female": {
-              "thai": "ไปไหนคะ",
+              "thai": "ชื่ออะไรคะ",
               "particle": "ká",
               "syllables": [
                 {
-                  "soundSpelling": "bpai",
-                  "tone": "mid",
+                  "soundSpelling": "chʉ̂ʉ",
+                  "tone": "falling",
                   "joinsNext": false
                 },
                 {
-                  "soundSpelling": "nǎi",
-                  "tone": "rising",
+                  "soundSpelling": "à",
+                  "tone": "low",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "rai",
+                  "tone": "mid",
                   "joinsNext": false
                 },
                 {
@@ -262,14 +272,14 @@
                   "joinsNext": false
                 }
               ],
-              "wordMeanings": ["go", "where"],
+              "wordMeanings": ["name", "what"],
               "clip": {
-                "url": "https://audio.streetthai.app/preview/introducing-yourself/sorry-what-reply-2-female-6ea3c1f38b9c.mp3",
+                "url": "https://audio.streetthai.app/preview/introducing-yourself/whats-your-name-female-f142c64b76c6.mp3",
                 "source": "preview",
                 "timing": {
-                  "starts": [0.06, 0.28, 0.7],
-                  "ends": [0.26, 0.68, 0.94],
-                  "length": 1.15
+                  "starts": [0.3, 0.7, 0.8, 1.1],
+                  "ends": [0.7, 0.8, 1.1, 1.38],
+                  "length": 1.57
                 }
               }
             }
@@ -2551,7 +2561,7 @@
       "id": "pay-cash",
       "status": "generated",
       "meaning": "I'll pay in cash.",
-      "tip": "If they have just asked how you want to pay, ngən-sòt alone is enough.",
+      "tip": "Asked how you want to pay? Ngən-sòt is enough. Asked for small change? Say mii, I have some, or mâi mii, I don't.",
       "lines": {
         "male": {
           "thai": "จ่ายเงินสดครับ",
@@ -3644,7 +3654,7 @@
                   "joinsNext": false
                 }
               ],
-              "wordMeanings": ["hot", "softens", "take", "water", "go", "with you"],
+              "wordMeanings": ["hot", "friendly word", "take", "water", "go", "with you"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/greetings/out-for-walk-reply-1-male-9a5627680369.mp3",
                 "source": "preview",
@@ -3695,7 +3705,7 @@
                   "joinsNext": false
                 }
               ],
-              "wordMeanings": ["hot", "softens", "take", "water", "go", "with you"],
+              "wordMeanings": ["hot", "friendly word", "take", "water", "go", "with you"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/greetings/out-for-walk-reply-1-female-ee94ea5073f2.mp3",
                 "source": "preview",
@@ -3848,7 +3858,7 @@
               "joinsNext": false
             }
           ],
-          "wordMeanings": ["travel", "safely", "softens"],
+          "wordMeanings": ["travel", "safely", "friendly word"],
           "clip": {
             "url": "https://audio.streetthai.app/preview/greetings/take-care-male-7c533e3b8fe4.mp3",
             "source": "preview",
@@ -3894,7 +3904,7 @@
               "joinsNext": false
             }
           ],
-          "wordMeanings": ["travel", "safely", "softens"],
+          "wordMeanings": ["travel", "safely", "friendly word"],
           "clip": {
             "url": "https://audio.streetthai.app/preview/greetings/take-care-female-e3f7f44dcc31.mp3",
             "source": "preview",
@@ -4067,7 +4077,7 @@
                   "joinsNext": false
                 }
               ],
-              "wordMeanings": ["thank you", "take care of", "yourself", "too", "softens"],
+              "wordMeanings": ["thank you", "take care of", "yourself", "too", "friendly word"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/greetings/take-care-reply-1-male-0a1ca364d230.mp3",
                 "source": "preview",
@@ -4128,7 +4138,7 @@
                   "joinsNext": false
                 }
               ],
-              "wordMeanings": ["thank you", "take care of", "yourself", "too", "softens"],
+              "wordMeanings": ["thank you", "take care of", "yourself", "too", "friendly word"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/greetings/take-care-reply-1-female-2419c13debdd.mp3",
                 "source": "preview",
@@ -5303,7 +5313,7 @@
       "id": "call-an-ambulance",
       "status": "generated",
       "meaning": "Please call an ambulance!",
-      "tip": "The ambulance number is 1669, so show it on your phone as you say this.",
+      "tip": "Chûai and dûai both make this a polite request. The ambulance number is 1669, so show it on your phone as you say this.",
       "lines": {
         "male": {
           "thai": "ช่วยเรียกรถพยาบาลด้วยครับ",
@@ -5420,6 +5430,93 @@
       },
       "replyVariants": [
         {
+          "meaning": "OK, I'll call for you.",
+          "lines": {
+            "male": {
+              "thai": "ได้ เดี๋ยวโทรให้ครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "dâai",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "dǐao",
+                  "tone": "rising",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "too",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "hâi",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["can", "in a moment", "call by phone", "for you"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/first-days/call-an-ambulance-reply-1-male-e41a077f1f23.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.28, 1.5, 1.72, 1.96, 2.2],
+                  "ends": [0.82, 1.72, 1.96, 2.2, 2.5],
+                  "length": 2.64
+                }
+              }
+            },
+            "female": {
+              "thai": "ได้ เดี๋ยวโทรให้ค่ะ",
+              "particle": "kâ",
+              "syllables": [
+                {
+                  "soundSpelling": "dâai",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "dǐao",
+                  "tone": "rising",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "too",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "hâi",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kâ",
+                  "tone": "falling",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["can", "in a moment", "call by phone", "for you"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/first-days/call-an-ambulance-reply-1-female-9d30d5d9caa6.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.18, 1.42, 1.64, 1.94, 2.22],
+                  "ends": [0.74, 1.64, 1.94, 2.22, 2.48],
+                  "length": 2.66
+                }
+              }
+            }
+          }
+        },
+        {
           "meaning": "They're on their way.",
           "lines": {
             "male": {
@@ -5515,32 +5612,134 @@
               }
             }
           }
+        }
+      ]
+    },
+    {
+      "id": "call-the-police",
+      "status": "generated",
+      "meaning": "Please call the police!",
+      "tip": "You can also call yourself: the tourist police on 1155, who speak English, or the police on 191.",
+      "lines": {
+        "male": {
+          "thai": "ช่วยเรียกตำรวจด้วยครับ",
+          "particle": "kráp",
+          "syllables": [
+            {
+              "soundSpelling": "chûai",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "rîak",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "dtam",
+              "tone": "mid",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "rùat",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "dûai",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kráp",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["please", "call", "police", "please"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/health/call-the-police-male-35bae8e43819.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.24, 0.54, 0.88, 1.1, 1.34, 1.56],
+              "ends": [0.52, 0.88, 1.08, 1.34, 1.56, 1.92],
+              "length": 2.19
+            }
+          }
         },
+        "female": {
+          "thai": "ช่วยเรียกตำรวจด้วยค่ะ",
+          "particle": "kâ",
+          "syllables": [
+            {
+              "soundSpelling": "chûai",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "rîak",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "dtam",
+              "tone": "mid",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "rùat",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "dûai",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kâ",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["please", "call", "police", "please"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/health/call-the-police-female-98eb59ac735c.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.24, 0.54, 0.88, 1.08, 1.34, 1.6],
+              "ends": [0.52, 0.88, 1.08, 1.34, 1.6, 1.92],
+              "length": 2.17
+            }
+          }
+        }
+      },
+      "replyVariants": [
         {
-          "meaning": "Don't move.",
+          "meaning": "What happened?",
           "lines": {
             "male": {
-              "thai": "อย่าขยับนะครับ",
+              "thai": "เกิดอะไรขึ้นครับ",
               "particle": "kráp",
               "syllables": [
                 {
-                  "soundSpelling": "yàa",
+                  "soundSpelling": "gə̀ət",
                   "tone": "low",
                   "joinsNext": false
                 },
                 {
-                  "soundSpelling": "kà",
+                  "soundSpelling": "à",
                   "tone": "low",
                   "joinsNext": true
                 },
                 {
-                  "soundSpelling": "yàp",
-                  "tone": "low",
+                  "soundSpelling": "rai",
+                  "tone": "mid",
                   "joinsNext": false
                 },
                 {
-                  "soundSpelling": "ná",
-                  "tone": "high",
+                  "soundSpelling": "kʉ̂n",
+                  "tone": "falling",
                   "joinsNext": false
                 },
                 {
@@ -5549,39 +5748,39 @@
                   "joinsNext": false
                 }
               ],
-              "wordMeanings": ["do not", "move", "okay?"],
+              "wordMeanings": ["happen", "what", "up"],
               "clip": {
-                "url": "https://audio.streetthai.app/preview/first-days/call-an-ambulance-reply-2-male-e9994c9d4729.mp3",
+                "url": "https://audio.streetthai.app/preview/first-days/help-me-reply-1-male-beb243f90be8.mp3",
                 "source": "preview",
                 "timing": {
-                  "starts": [0.26, 0.62, 0.7, 1.12, 1.26],
-                  "ends": [0.62, 0.7, 1.12, 1.26, 1.56],
-                  "length": 1.75
+                  "starts": [0.2, 0.52, 0.6, 0.88, 1.2],
+                  "ends": [0.52, 0.6, 0.86, 1.2, 1.48],
+                  "length": 1.72
                 }
               }
             },
             "female": {
-              "thai": "อย่าขยับนะคะ",
+              "thai": "เกิดอะไรขึ้นคะ",
               "particle": "ká",
               "syllables": [
                 {
-                  "soundSpelling": "yàa",
+                  "soundSpelling": "gə̀ət",
                   "tone": "low",
                   "joinsNext": false
                 },
                 {
-                  "soundSpelling": "kà",
+                  "soundSpelling": "à",
                   "tone": "low",
                   "joinsNext": true
                 },
                 {
-                  "soundSpelling": "yàp",
-                  "tone": "low",
+                  "soundSpelling": "rai",
+                  "tone": "mid",
                   "joinsNext": false
                 },
                 {
-                  "soundSpelling": "ná",
-                  "tone": "high",
+                  "soundSpelling": "kʉ̂n",
+                  "tone": "falling",
                   "joinsNext": false
                 },
                 {
@@ -5590,14 +5789,101 @@
                   "joinsNext": false
                 }
               ],
-              "wordMeanings": ["do not", "move", "okay?"],
+              "wordMeanings": ["happen", "what", "up"],
               "clip": {
-                "url": "https://audio.streetthai.app/preview/first-days/call-an-ambulance-reply-2-female-536aaec59582.mp3",
+                "url": "https://audio.streetthai.app/preview/first-days/help-me-reply-1-female-288a29623fe7.mp3",
                 "source": "preview",
                 "timing": {
-                  "starts": [0.2, 0.46, 0.58, 0.9, 1.08],
-                  "ends": [0.46, 0.56, 0.9, 1.06, 1.42],
-                  "length": 1.67
+                  "starts": [0.08, 0.4, 0.48, 0.78, 1.1],
+                  "ends": [0.4, 0.48, 0.74, 1.1, 1.34],
+                  "length": 1.57
+                }
+              }
+            }
+          }
+        },
+        {
+          "meaning": "I'm calling them now.",
+          "lines": {
+            "male": {
+              "thai": "กำลังโทรอยู่ครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "gam",
+                  "tone": "mid",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "lang",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "too",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "yùu",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["in the middle of", "phone", "right now"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/health/call-the-police-reply-2-male-73044503a066.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.18, 0.4, 0.7, 1.14, 1.4],
+                  "ends": [0.4, 0.7, 1.12, 1.4, 1.78],
+                  "length": 1.99
+                }
+              }
+            },
+            "female": {
+              "thai": "กำลังโทรอยู่ค่ะ",
+              "particle": "kâ",
+              "syllables": [
+                {
+                  "soundSpelling": "gam",
+                  "tone": "mid",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "lang",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "too",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "yùu",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kâ",
+                  "tone": "falling",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["in the middle of", "phone", "right now"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/health/call-the-police-reply-2-female-ce1e9c33ad17.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.1, 0.3, 0.56, 0.96, 1.28],
+                  "ends": [0.3, 0.56, 0.96, 1.28, 1.58],
+                  "length": 1.85
                 }
               }
             }

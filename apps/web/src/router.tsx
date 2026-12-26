@@ -2,6 +2,7 @@ import { createContentCatalog } from "@streetthai/content";
 import { committedLibrary } from "@streetthai/content/committed";
 import { createRouter } from "@tanstack/react-router";
 import { createClientOnlyFn } from "@tanstack/react-start";
+import { createFirstClip } from "./audio/first-clip.ts";
 import { createHtmlAudioPlayer } from "./audio/audio-player.ts";
 import { createClickSoundsSetting } from "./audio/click-sounds-setting.ts";
 import { createWebClickSounds } from "./audio/click-sounds.ts";
@@ -28,11 +29,12 @@ import { createSoundsMark } from "./features/sounds/sounds-mark.ts";
 import { createMetDaysStore } from "./features/old-lines/met-days.ts";
 import { createPlaceStore } from "./features/topics/places.ts";
 import { createMeaningsSetting } from "./features/phrases/meanings-setting.ts";
+import { createNumbersFirst } from "./features/price-drill/numbers-first.tsx";
 import { createEnglishFirst } from "./features/words/english-first.ts";
 import { movingPictures } from "./features/words/moving/moving-pictures.ts";
-import { createSeenPictures } from "./features/words/moving/seen-pictures.ts";
-import { changeVersionCalmly, createSurroundings } from "./lib/change-version.ts";
+import { changeVersionCalmly, createAsking, createSurroundings } from "./lib/change-version.ts";
 import { createFocusReturn } from "./lib/focus-return.ts";
+import { inTurnAcrossTabs } from "./lib/in-turn.ts";
 import { createListScroll } from "./lib/list-scroll.ts";
 import { createScreenChange, landScreen } from "./lib/screen-change.ts";
 import { createConnection, stayWithoutSignal } from "./lib/stay-without-signal.ts";
@@ -47,8 +49,14 @@ import type { RouterContext } from "./routes/__root.tsx";
 export function getRouter() {
   const session = createBrowserSessionStore();
   const clock = createSystemClock();
+  const connection = createConnection();
+  const firstClip = createFirstClip({ sleep: clock.sleep, askWithin: 150, comeWithin: 2_000 });
+  const lineIsFree = async () => {
+    if (!connection.isAppStored()) await firstClip.isThere();
+  };
   const db = createDbConnection({
     loadStorage: loadDexieStorage,
+    whenToLoad: lineIsFree,
     openStorage: () => window.localStorage,
     sleep: clock.sleep,
   });
@@ -62,7 +70,7 @@ export function getRouter() {
   const metDays = createMetDaysStore(() => window.localStorage, clock);
   const context: RouterContext = {
     db,
-    registerServiceWorker,
+    registerServiceWorker: () => void lineIsFree().then(registerServiceWorker),
     content: createContentCatalog(BUILD_MODE, committedLibrary),
     ...putThaiFirst(
       createHtmlAudioPlayer(undefined, parts),
@@ -73,6 +81,7 @@ export function getRouter() {
     ),
     clickSoundsSetting: createClickSoundsSetting(() => window.localStorage),
     englishFirst: createEnglishFirst(() => window.localStorage),
+    numbersFirst: createNumbersFirst(() => window.localStorage),
     meaningsSetting: createMeaningsSetting(() => window.localStorage),
     slower: createSlowerStore(),
     clock,
@@ -85,7 +94,12 @@ export function getRouter() {
       session,
       clock,
     }),
-    saved: createSavedStore({ connection: db, clock }),
+    saved: createSavedStore({
+      connection: db,
+      clock,
+      openStorage: () => window.localStorage,
+      inTurn: inTurnAcrossTabs("streetthai.saved"),
+    }),
     firstSave: createFirstSave(() => window.localStorage),
     places: createPlaceStore(() => window.localStorage, metDays),
     metDays,
@@ -96,21 +110,21 @@ export function getRouter() {
     soundsMark: createSoundsMark(() => window.localStorage),
     conversationStore: createConversationStore(() => window.localStorage),
     movingPictures,
-    seenPictures: createSeenPictures(() => window.localStorage),
   };
+  const { audio } = context;
   const screenChange = typeof window === "undefined" ? undefined : createScreenChange(window);
+  const asking = createAsking();
   const router = createRouter({
     routeTree,
-    context,
+    context: { ...context, audio: { ...audio, load: firstClip.watch(audio.load) } },
     scrollRestoration: true,
     ...(screenChange && { defaultViewTransition: screenChange }),
-    defaultErrorComponent: AppErrorView,
+    defaultErrorComponent: () => <AppErrorView asking={asking} />,
     defaultNotFoundComponent: PageNotFound,
   });
   if (screenChange) router.subscribe("onRendered", landScreen);
   if (typeof window !== "undefined") {
     focusNewTitles(router);
-    const connection = createConnection();
     stayWithoutSignal(router, connection);
     changeVersionCalmly(
       router.history,
@@ -118,6 +132,7 @@ export function getRouter() {
         isSounding: () => context.audio.clipTime() !== undefined,
         onArrival: (tell) => router.subscribe("onResolved", tell),
         doesServerAnswer: connection.doesServerAnswer,
+        onAsking: asking.set,
       }),
     );
   }
