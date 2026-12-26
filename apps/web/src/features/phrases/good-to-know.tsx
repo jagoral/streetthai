@@ -28,16 +28,17 @@ export interface NotedPhrase extends PhraseCard {
 
 export interface GoodToKnowRowProps {
   note: GoodToKnow;
+  className?: string | undefined;
 }
 
 /** The row under the replies on a phone. A tap opens the note in a sheet, and nothing opens by itself. */
-export function GoodToKnowRow({ note: { title, text } }: GoodToKnowRowProps) {
+export function GoodToKnowRow({ note: { title, text }, className }: GoodToKnowRowProps) {
   return (
     <BottomSheet>
       <BottomSheetTrigger
         aria-label={`${label}: ${title}`}
         data-slot="good-to-know"
-        className={cn(lineRowInGridClassName, "mt-2")}
+        className={cn(lineRowInGridClassName, "mt-2", className)}
       >
         <LineRowParts
           label={label}
@@ -55,7 +56,7 @@ export function GoodToKnowRow({ note: { title, text } }: GoodToKnowRowProps) {
   );
 }
 
-export interface GoodToKnowLineProps extends GoodToKnowRowProps {
+export interface GoodToKnowLineProps extends Pick<GoodToKnowRowProps, "note"> {
   /** The replies, which the open note covers, so that the sentence stays in sight. */
   over: RefObject<HTMLElement | null>;
   /** What it opens above when the replies are not in sight as a whole, as with very large text. */
