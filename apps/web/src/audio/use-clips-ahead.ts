@@ -1,5 +1,6 @@
 import type { PhraseCard, SpokenLine, Voice } from "@streetthai/content";
 import { useEffect } from "react";
+import { savesData } from "../lib/saves-data.ts";
 import type { AudioPlayer } from "./audio-player.ts";
 
 /** Loads the clips that a screen says one after another, so that none waits for the network later. */
@@ -10,27 +11,37 @@ export function useClipsAhead(audio: AudioPlayer, lines: readonly SpokenLine[]):
 }
 
 /**
- * Loads what they may say back to a phrase, so that a tap on a reply sounds at once. The learner's own line
- * comes first: on a slow line, all of them together would make its Play wait.
+ * Loads what they may say back to a phrase, so that a tap on a reply sounds at once, and then the clips of the
+ * phrase that Next phrase leads to, so that it sounds without a signal. The learner's own line comes first, and
+ * each step waits for the one before it: on a slow line, all of them together would make Play wait. Nothing of
+ * the next phrase loads when the browser asks to save data.
  */
-export function useRepliesAhead(audio: AudioPlayer, card: PhraseCard, voices: Voices): void {
-  const { lines, replyVariants } = card;
-  const { voice, replyVoice } = voices;
+export function useRepliesAhead(
+  audio: AudioPlayer,
+  card: PhraseCard | undefined,
+  { voice, replyVoice }: Voices,
+  next?: PhraseCard | undefined,
+): void {
   useEffect(() => {
-    const own = lines[voice].clip;
     let isGone = false;
-    const loadReplies = () => {
+    const load = async (lines: readonly SpokenLine[]) => {
       if (isGone) return;
-      for (const reply of replyVariants) {
-        const { clip } = reply.lines[replyVoice];
-        if (clip !== undefined) void audio.load(clip.url);
-      }
+      await Promise.all(lines.flatMap(({ clip }) => (clip ? [audio.load(clip.url)] : [])));
     };
-    void (own === undefined ? Promise.resolve() : audio.load(own.url)).then(loadReplies);
+    const loadPhrase = async ({ lines, replyVariants }: PhraseCard) => {
+      await load([lines[voice]]);
+      await load(replyVariants.map((reply) => reply.lines[replyVoice]));
+    };
+    const loadAll = async () => {
+      if (card === undefined) return;
+      await loadPhrase(card);
+      if (next !== undefined && !savesData()) await loadPhrase(next);
+    };
+    void loadAll();
     return () => {
       isGone = true;
     };
-  }, [audio, lines, replyVariants, voice, replyVoice]);
+  }, [audio, card, next, voice, replyVoice]);
 }
 
 interface Voices {

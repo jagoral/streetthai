@@ -4,7 +4,7 @@ import { Chevron } from "../../components/chevron.tsx";
 import { useLayoutEffect, useRef, useState } from "react";
 import type { AudioPlayer } from "../../audio/audio-player.ts";
 import { useSlower, type SlowerStore } from "../../audio/slower-store.ts";
-import { useHeard } from "../../audio/use-heard.ts";
+import { useHasFailed, useHeard } from "../../audio/use-heard.ts";
 import { useRepliesAhead } from "../../audio/use-clips-ahead.ts";
 import { useClipPlayback, type ClipPlayback } from "../../audio/use-clip-playback.ts";
 import { ClipError, PlayButton } from "../../components/play-button.tsx";
@@ -74,6 +74,8 @@ export interface PhraseStageProps {
 export interface StagePlayback {
   readonly playing: boolean;
   readonly toggle: () => void;
+  /** Whether the learner wanted to hear their own line and its clip failed. */
+  readonly hasFailed?: boolean;
 }
 
 /**
@@ -117,6 +119,8 @@ export function PhraseStage({
   useRepliesAhead(audio, card, chosen);
   const ride = useBallRide({ playback, line: large.line, motion });
   useHeard(playback, reply === undefined ? onMeet : undefined);
+  const ownUrl = card.lines[chosen.voice].clip?.url;
+  const hasFailed = useHasFailed(reply === undefined ? playback : silent, ownUrl);
   const stage = useRef<HTMLDivElement>(null);
   const foot = useRef<HTMLDivElement>(null);
   const replies = useRef<HTMLDivElement>(null);
@@ -127,7 +131,10 @@ export function PhraseStage({
   const hasMeanings = meanings !== undefined;
   const { playing, toggle } = { playing: playback.status === "playing", toggle: playback.toggle };
 
-  useLayoutEffect(() => onPlayback?.({ playing, toggle }), [onPlayback, playing, toggle]);
+  useLayoutEffect(
+    () => onPlayback?.({ playing, toggle, hasFailed }),
+    [hasFailed, onPlayback, playing, toggle],
+  );
 
   function choose(index: number) {
     const picked = cards[index];
@@ -352,6 +359,8 @@ export function StageClipError({ playback }: StageClipErrorProps) {
     </div>
   );
 }
+
+const silent = { status: "idle" } as const;
 
 export interface StageClipErrorProps {
   playback: Pick<ClipPlayback, "status">;
