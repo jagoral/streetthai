@@ -6,6 +6,7 @@ import { soundIntroPack, soundIntroScreens } from "./data/sound-intro.ts";
 import { wordGroups } from "./data/word-groups.ts";
 import { retiredPhrases } from "./data/retired-phrases.ts";
 import { firstConversationFrom, type FirstConversation } from "./first-conversation.ts";
+import { stallTalkFrom, type StallTalk } from "./stall-talk.ts";
 import {
   indexOf,
   stepId,
@@ -177,6 +178,8 @@ export interface ContentCatalog {
   readonly hasSoundIntro: boolean;
   /** Whether this build has every line that the first conversation needs, each with both clips. */
   readonly hasFirstConversation: boolean;
+  /** Whether this build has every line of the talk at the drinks stall, each with both clips. */
+  readonly hasStallTalk: boolean;
   /**
    * The longer or more polite version of a simple phrase. Nothing when it has none, or when this build does
    * not show it.
@@ -198,6 +201,8 @@ export interface ContentCatalog {
   getSoundIntro(): Promise<SoundIntro | undefined>;
   /** Loads the first conversation, or `undefined` while a line that it needs is missing. */
   getFirstConversation(): Promise<FirstConversation | undefined>;
+  /** Loads the talk at the drinks stall, or `undefined` while a line that it needs is missing. */
+  getStallTalk(): Promise<StallTalk | undefined>;
   listPrices(): Promise<readonly PriceItem[]>;
   listDishes(): Promise<readonly Dish[]>;
   /** Loads one dish by its slug. */
@@ -247,6 +252,10 @@ export function createContentCatalog(
   const hasFirstConversation =
     admitted.some(({ holdsFirstConversation }) => holdsFirstConversation === true) &&
     admitted.some(({ id }) => id === helloTopic);
+  const stallTalkPacks = admitted.flatMap(({ stallTalkPacks: ids = [] }) => ids);
+  const hasStallTalk =
+    stallTalkPacks.length > 0 &&
+    stallTalkPacks.every((id) => admitted.some((pack) => pack.id === id));
   const opened = new Map<string, LoadedTopic>();
 
   async function loadTopic(id: string): Promise<LoadedTopic | undefined> {
@@ -381,6 +390,12 @@ export function createContentCatalog(
     return (await dishChanges)(slug);
   }
 
+  async function getStallTalk(): Promise<StallTalk | undefined> {
+    if (!hasStallTalk) return undefined;
+    const packs = await Promise.all(stallTalkPacks.map((id) => load(id)));
+    return stallTalkFrom(packs.flatMap(({ phrases: said }) => said));
+  }
+
   const listDishes = () =>
     loadAll(
       ({ dishes }) => dishes,
@@ -408,6 +423,8 @@ export function createContentCatalog(
     getSoundIntro,
     hasFirstConversation,
     getFirstConversation,
+    hasStallTalk,
+    getStallTalk,
     listPrices: () =>
       loadAll(
         ({ prices }) => prices,
