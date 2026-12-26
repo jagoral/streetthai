@@ -1,4 +1,5 @@
 import { otherWordsFor } from "./other-words.ts";
+import { remembered } from "./remembered.ts";
 
 /** What the Learner looks for, as a question to one text of the app. */
 export interface Matching {
@@ -26,13 +27,14 @@ export function matchText(text: string): Matching | undefined {
   if (wanted.length < 2) return undefined;
   const others = otherWordsFor(wanted);
   const forms = formsOf(wanted);
+  const named = [...forms, ...others.flatMap(withPlurals)];
   const inFull = wanted.includes(" ") ? wordsOf(text).join(" ") : undefined;
   const fits = (english: string) =>
     (inFull !== undefined && has(fullText(english), inFull)) ||
     [wanted, ...others].some((part) => has(english, part)) ||
     forms.some((form) => hasWhole(english, form));
   const rank = (english: string) => {
-    const said = english.replaceAll(/\(.*?\)/g, "");
+    const said = unexplained(english);
     const isFirst = (parts: readonly string[]) =>
       parts.some((part) => plain(said).startsWith(part)) ? 0 : 1;
     if (forms.includes(plain(said)) || fullText(said) === inFull) return exact;
@@ -45,8 +47,7 @@ export function matchText(text: string): Matching | undefined {
     fits: (english, extra = []) =>
       fits(english) ||
       extra.some((word) => forms.includes(word) || (wanted.length >= 6 && word.startsWith(wanted))),
-    isNamed: (english) =>
-      [...forms, ...others.flatMap(withPlurals)].some((form) => hasWhole(english, form)),
+    isNamed: (english) => named.some((form) => hasWhole(english, form)),
     hasPhrases: true,
     isAside: (english) => rank(english) >= onlyExplained,
     rank,
@@ -72,10 +73,12 @@ export function matchWords(text: string): Matching | undefined {
   const refused = new Set(
     hasMeaning && looked.includes(no) && behind.length === 0 ? looked : behind,
   );
+  const formsIn = remembered((word) => [
+    ...formsOf(word),
+    ...otherWordsFor(word).flatMap(withPlurals),
+  ]);
   const isIn = (english: string, word: string) =>
-    [...formsOf(word), ...otherWordsFor(word).flatMap(withPlurals)].some((form) =>
-      hasWhole(english, form),
-    ) ||
+    formsIn(word).some((form) => hasWhole(english, form)) ||
     (word === last && word.length > 2 && has(english, word));
   const fits = (english: string, extra: readonly string[] = []) => {
     if (extra.includes(whole)) return true;
@@ -97,7 +100,7 @@ export function matchWords(text: string): Matching | undefined {
     fits,
     isNamed: (english) => fits(english),
     hasPhrases: !asksWhatIsInside.test(typed.join(" ")),
-    isAside: (english) => !fits(english.replaceAll(/\(.*?\)/g, "")),
+    isAside: (english) => !fits(unexplained(english)),
     rank(english) {
       const missing = typed.filter((word) => !clausesOf(english).some((one) => isIn(one, word)));
       if (looked.length === 1 || !hasWhole(english, whole)) return missing.length;
@@ -185,11 +188,11 @@ export const smallWords: ReadonlySet<string> = new Set(
 );
 
 function has(english: string, part: string): boolean {
-  return ` ${plain(english)}`.includes(` ${part}`);
+  return spaced(english).includes(` ${part}`);
 }
 
 function hasWhole(english: string, part: string): boolean {
-  return ` ${plain(english)} `.includes(` ${part} `);
+  return spaced(english).includes(` ${part} `);
 }
 
 export function formsOf(wanted: string): readonly string[] {
@@ -210,20 +213,14 @@ function withPlurals(single: string): readonly string[] {
   return [single, `${single}s`, `${single}es`, single.replace(/y$/, "ies")];
 }
 
+/** A text without its explanation in brackets. */
+const unexplained = remembered((english: string) => english.replaceAll(/\(.*?\)/g, ""));
+
+/** A text in small letters without signs, with a space at both ends. */
+const spaced = remembered((english: string) => ` ${plain(english)} `);
+
 /** A text of the app without short forms. */
 const fullText = remembered((english: string) => wordsOf(english).join(" "));
-
-/** Keeps every answer, because each letter that the Learner types asks for all texts of the app again. */
-function remembered<Answer>(answer: (text: string) => Answer): (text: string) => Answer {
-  const known = new Map<string, Answer>();
-  return (text) => {
-    const before = known.get(text);
-    if (before !== undefined) return before;
-    const now = answer(text);
-    known.set(text, now);
-    return now;
-  };
-}
 
 /**
  * Small letters without accents, and one space for everything between them. "I'm" is "im", as people type it,

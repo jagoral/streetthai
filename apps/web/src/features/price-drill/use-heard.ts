@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import type { ClipPlayback } from "../../audio/use-clip-playback.ts";
 import type { RideMotion } from "../../ride/ride-motion.ts";
 import { afterTime } from "./after-time.ts";
@@ -30,6 +30,20 @@ export function useLostEnd({ isHeard, hear, isSounding, clipTime, motion }: Lost
     const left = (clip.length - clip.position) * 1000;
     return afterTime(motion, left + lostEndAfter, hear);
   }, [clipTime, hear, isHeard, isSounding, motion]);
+}
+
+/** Counts a clip as heard also when the Learner stopped it, so that a tap on Stop never leaves nothing to pick. */
+export function useStoppedClip(
+  { hear }: Pick<Heard, "hear">,
+  status: ClipPlayback["status"],
+  counts = true,
+): void {
+  const last = useRef(status);
+  useEffect(() => {
+    const before = last.current;
+    last.current = status;
+    if (counts && before === "playing" && status === "idle") hear();
+  }, [counts, hear, status]);
 }
 
 /** How long after its length a clip counts as heard when its end is never reported, in ms. */

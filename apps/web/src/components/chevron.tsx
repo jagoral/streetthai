@@ -4,7 +4,7 @@ export interface ChevronProps {
 }
 
 /**
- * A decorative line chevron: `forward` ends a row that opens a screen, `back` leads a link back.
+ * A decorative line chevron: `forward` ends a row that opens a screen, `back` leads a link back, `down` leads down the page.
  */
 export function Chevron({ direction, className }: ChevronProps) {
   return (
@@ -17,4 +17,5 @@ export function Chevron({ direction, className }: ChevronProps) {
 const chevronPaths = {
   forward: "M9 6l6 6-6 6",
   back: "M15 18l-6-6 6-6",
+  down: "M6 9l6 6 6-6",
 } as const;

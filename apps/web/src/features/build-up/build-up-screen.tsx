@@ -183,7 +183,7 @@ export function BuildUpScreen({
               isSettled={isSettled}
               isAway={isLast && save.message !== undefined}
               className={cn(
-                "absolute left-1/2 -translate-x-1/2 max-[359px]:left-[calc(50%-10px)] transition-opacity duration-120 ease-settle",
+                "absolute left-1/2 -translate-x-1/2 max-[359px]:left-[calc(50%-10px)] max-[279px]:hidden transition-opacity duration-120 ease-settle",
                 isLast && save.message !== undefined && "pointer-events-none opacity-0",
               )}
             />

@@ -252,7 +252,7 @@ test("without a clip for the chosen voice there is no player, and a studio clip 
   await expect.element(page.getByText("Preview Audio")).not.toBeInTheDocument();
 });
 
-test("More holds Show to Local, the voice and the Tip, and nothing for a missing feature", async () => {
+test("More holds Show to a local, the voice and the Tip, and nothing for a missing feature", async () => {
   const card = cardWithClip("male");
   mountCard(card, new FakeAudioPlayer());
   await page.getByRole("button", { name: "More" }).click();
@@ -262,7 +262,7 @@ test("More holds Show to Local, the voice and the Tip, and nothing for a missing
   const controls = sheet.getByRole("button").elements();
   expect(
     controls.map((control) => control.getAttribute("aria-label") ?? control.textContent),
-  ).toEqual(["Close", "Show to Local", "Voice Male"]);
+  ).toEqual(["Close", "Show to a local", "Voice Male"]);
 });
 
 test("the voice chosen in More is the one the card shows and plays", async () => {
@@ -285,7 +285,7 @@ test("the voice chosen in More is the one the card shows and plays", async () =>
   );
 });
 
-test("focus moves into More, Escape and Close give it back, and so does Show to Local", async () => {
+test("focus moves into More, Escape and Close give it back, and so does Show to a local", async () => {
   mountCard(cardWithClip("male"), new FakeAudioPlayer());
   const more = page.getByRole("button", { name: "More" });
   const sheet = page.getByRole("dialog", { name: "More" });
@@ -303,7 +303,7 @@ test("focus moves into More, Escape and Close give it back, and so does Show to 
   await expect.element(more).toHaveFocus();
 
   await more.click();
-  await sheet.getByRole("button", { name: /Show to Local/ }).click();
+  await sheet.getByRole("button", { name: /Show to a local/ }).click();
   await expect.element(sheet).not.toBeInTheDocument();
   await expect.element(page.getByRole("dialog")).toBeVisible();
   await settle(page.getByRole("dialog").element());
@@ -353,7 +353,7 @@ describe.each(["light", "dark"] as const)("in %s, the longest phrase at 360px", 
     await settle(sheet.element());
     expectWholeSheet(sheet.element());
 
-    await sheet.getByRole("button", { name: /Show to Local/ }).click();
+    await sheet.getByRole("button", { name: /Show to a local/ }).click();
     await expect.element(sheet).not.toBeInTheDocument();
     const full = page.getByRole("dialog").element();
     await settle(full);
@@ -361,7 +361,7 @@ describe.each(["light", "dark"] as const)("in %s, the longest phrase at 360px", 
   });
 });
 
-test("Show to Local fills the screen with the Thai of the chosen voice and plays that line", async () => {
+test("Show to a local fills the screen with the Thai of the chosen voice and plays that line", async () => {
   const audio = new FakeAudioPlayer();
   const card = cardWithClip("male");
   mountCard(card, audio);
@@ -370,7 +370,7 @@ test("Show to Local fills the screen with the Thai of the chosen voice and plays
   const sheet = page.getByRole("dialog", { name: "More" });
   await expect.element(sheet).toBeVisible();
   expect(sheet.element().textContent).not.toMatch(thaiScript);
-  await sheet.getByRole("button", { name: "Show to Local" }).click();
+  await sheet.getByRole("button", { name: "Show to a local" }).click();
 
   const full = page.getByRole("dialog", { name: asTitle(card.meaning) });
   await expect.element(full).toBeVisible();
@@ -426,7 +426,7 @@ test.each(["light", "dark"])(
     await settle(sheet.element());
     expectNoHorizontalOverflow(sheet.element());
 
-    await sheet.getByRole("button", { name: "Show to Local" }).click();
+    await sheet.getByRole("button", { name: "Show to a local" }).click();
     const full = page.getByRole("dialog", { name: asTitle(card.meaning) });
     await expect.element(full).toBeVisible();
     expect(full.element().querySelector('[lang="th"]')?.textContent).toBe(card.lines.female.thai);

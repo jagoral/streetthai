@@ -1096,7 +1096,7 @@ html[data-hydrated="false"]:has([data-early][data-pressed]) body::after {
   }
 
   .topic-stage-row {
-    @apply -mx-3.5 flex min-h-9 items-center rounded-xl px-3.5 py-1 text-ui-note leading-5.5 wrap-anywhere pointer-coarse:min-h-11 grand:min-h-10 grand:text-ui-lead;
+    @apply -mx-3.5 flex min-h-9 items-center rounded-xl px-3.5 py-1.75 text-ui-note leading-5.5 wrap-anywhere pointer-coarse:min-h-11 grand:min-h-10 grand:py-2 grand:text-ui-lead;
   }
 
   .topic-stage-link {

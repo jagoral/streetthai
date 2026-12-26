@@ -1182,6 +1182,19 @@
           "id": "over-coffee",
           "title": "Over coffee",
           "phrases": ["really", "me-too", "up-to-you", "didnt-mean-to"]
+        },
+        {
+          "id": "nats-plan",
+          "title": "Nat has a plan",
+          "phrases": [
+            "good-idea",
+            "great",
+            "of-course",
+            "thats-fine-too",
+            "oh-i-see",
+            "lets-go",
+            "see-you-later"
+          ]
         }
       ],
       "bestKnown": "so-cute",
@@ -1355,6 +1368,83 @@
           "female": "falling"
         },
         "replies": 2
+      },
+      {
+        "id": "good-idea",
+        "status": "generated",
+        "meaning": "Good idea!",
+        "tones": {
+          "male": "mid",
+          "female": "mid"
+        },
+        "replies": 0,
+        "cue": "Nat says, \"Let us take the boat across the river.\""
+      },
+      {
+        "id": "great",
+        "status": "generated",
+        "meaning": "Great!",
+        "tones": {
+          "male": "mid",
+          "female": "mid"
+        },
+        "replies": 0,
+        "cue": "Nat can meet you at ten, the time you like best."
+      },
+      {
+        "id": "of-course",
+        "status": "generated",
+        "meaning": "Of course!",
+        "tones": {
+          "male": "falling",
+          "female": "falling"
+        },
+        "replies": 0,
+        "cue": "Nat asks, \"Can my friend come too?\""
+      },
+      {
+        "id": "thats-fine-too",
+        "status": "generated",
+        "meaning": "That's fine too.",
+        "tones": {
+          "male": "falling",
+          "female": "falling"
+        },
+        "replies": 0,
+        "cue": "The boat is full, so Nat wants to take the bus."
+      },
+      {
+        "id": "oh-i-see",
+        "status": "generated",
+        "meaning": "Oh, I see.",
+        "tones": {
+          "male": "rising",
+          "female": "rising"
+        },
+        "replies": 0,
+        "cue": "Nat explains why the boat stops early today."
+      },
+      {
+        "id": "lets-go",
+        "status": "generated",
+        "meaning": "Let's go!",
+        "tones": {
+          "male": "mid",
+          "female": "mid"
+        },
+        "replies": 0,
+        "cue": "Everybody has their shoes on."
+      },
+      {
+        "id": "see-you-later",
+        "status": "generated",
+        "meaning": "See you later!",
+        "tones": {
+          "male": "high",
+          "female": "high"
+        },
+        "replies": 0,
+        "cue": "Nat has to go home first and meets you again at ten."
       }
     ],
     "words": [],
@@ -1390,6 +1480,7 @@
           "id": "getting-to-know-you",
           "title": "Getting to know you",
           "phrases": [
+            "how-long-staying",
             "im-thirty",
             "what-to-call-you",
             "came-with-partner",
@@ -1525,6 +1616,16 @@
         "tones": {
           "male": "mid",
           "female": "mid"
+        },
+        "replies": 2
+      },
+      {
+        "id": "how-long-staying",
+        "status": "generated",
+        "meaning": "How long are you staying?",
+        "tones": {
+          "male": "low",
+          "female": "low"
         },
         "replies": 2
       },
@@ -2709,6 +2810,7 @@
           "id": "yes-no-or-maybe",
           "title": "Give your opinion",
           "phrases": [
+            "what-do-you-think",
             "why",
             "because-its-fun",
             "think-so-too",
@@ -2780,6 +2882,16 @@
       "hasPreviewAudio": true
     },
     "phrases": [
+      {
+        "id": "what-do-you-think",
+        "status": "generated",
+        "meaning": "What do you think?",
+        "tones": {
+          "male": "high",
+          "female": "high"
+        },
+        "replies": 2
+      },
       {
         "id": "why",
         "status": "generated",
@@ -3238,6 +3350,17 @@
           ]
         },
         {
+          "id": "ask-bee-back",
+          "title": "Ask Bee back",
+          "phrases": [
+            "at-the-weekend",
+            "what-kind-of-music",
+            "play-any-sports",
+            "finish-work-when",
+            "learn-to-cook"
+          ]
+        },
+        {
           "id": "how-do-you-feel",
           "title": "How do you feel?",
           "phrases": [
@@ -3388,6 +3511,56 @@
         "id": "is-it-fun",
         "status": "generated",
         "meaning": "Is it fun?",
+        "tones": {
+          "male": "low",
+          "female": "low"
+        },
+        "replies": 2
+      },
+      {
+        "id": "at-the-weekend",
+        "status": "generated",
+        "meaning": "What do you do at the weekend?",
+        "tones": {
+          "male": "rising",
+          "female": "rising"
+        },
+        "replies": 2
+      },
+      {
+        "id": "what-kind-of-music",
+        "status": "generated",
+        "meaning": "What kind of music do you like?",
+        "tones": {
+          "male": "falling",
+          "female": "falling"
+        },
+        "replies": 2
+      },
+      {
+        "id": "play-any-sports",
+        "status": "generated",
+        "meaning": "Do you play any sports?",
+        "tones": {
+          "male": "falling",
+          "female": "falling"
+        },
+        "replies": 2
+      },
+      {
+        "id": "finish-work-when",
+        "status": "generated",
+        "meaning": "What time do you finish work?",
+        "tones": {
+          "male": "falling",
+          "female": "falling"
+        },
+        "replies": 2
+      },
+      {
+        "id": "learn-to-cook",
+        "status": "generated",
+        "meaning": "I want to learn to cook Thai food.",
         "tones": {
           "male": "low",
           "female": "low"
@@ -5903,6 +6076,11 @@
           ]
         },
         {
+          "id": "after-dinner",
+          "title": "After dinner",
+          "phrases": ["live-with-family", "have-any-children", "have-any-pets", "everyone-is-kind"]
+        },
+        {
           "id": "time-to-go",
           "title": "Say goodbye",
           "phrases": [
@@ -6061,6 +6239,46 @@
         "id": "thats-enough",
         "status": "generated",
         "meaning": "That's enough, thank you.",
+        "tones": {
+          "male": "mid",
+          "female": "mid"
+        },
+        "replies": 2
+      },
+      {
+        "id": "live-with-family",
+        "status": "generated",
+        "meaning": "Do you live with your family?",
+        "tones": {
+          "male": "low",
+          "female": "low"
+        },
+        "replies": 2
+      },
+      {
+        "id": "have-any-children",
+        "status": "generated",
+        "meaning": "Do you have any children?",
+        "tones": {
+          "male": "mid",
+          "female": "mid"
+        },
+        "replies": 2
+      },
+      {
+        "id": "have-any-pets",
+        "status": "generated",
+        "meaning": "Do you have any pets?",
+        "tones": {
+          "male": "high",
+          "female": "high"
+        },
+        "replies": 2
+      },
+      {
+        "id": "everyone-is-kind",
+        "status": "generated",
+        "meaning": "Everyone here is so kind.",
         "tones": {
           "male": "mid",
           "female": "mid"
@@ -9696,6 +9914,165 @@
     "buildUps": []
   },
   {
+    "id": "minutes-hours-years",
+    "automatedChecksPassed": true,
+    "spotCheck": null,
+    "isWhole": true,
+    "wordSet": {
+      "title": "Minutes, hours, years",
+      "endsOn": "here-a-week",
+      "saidWordId": "word-week",
+      "hasPreviewAudio": true,
+      "specialLetters": ["ʉ", "ɔ"]
+    },
+    "phrases": [],
+    "words": [
+      {
+        "id": "word-minute",
+        "status": "generated",
+        "meaning": "minute",
+        "isVoiced": true
+      },
+      {
+        "id": "word-hour",
+        "status": "generated",
+        "meaning": "hour (how long)",
+        "isVoiced": true
+      },
+      {
+        "id": "word-day",
+        "status": "generated",
+        "meaning": "day",
+        "isVoiced": true
+      },
+      {
+        "id": "word-week",
+        "status": "generated",
+        "meaning": "week",
+        "isVoiced": true
+      },
+      {
+        "id": "word-month",
+        "status": "generated",
+        "meaning": "month",
+        "isVoiced": true
+      },
+      {
+        "id": "word-year",
+        "status": "generated",
+        "meaning": "year",
+        "isVoiced": true
+      },
+      {
+        "id": "word-morning",
+        "status": "generated",
+        "meaning": "morning",
+        "isVoiced": true
+      },
+      {
+        "id": "word-evening",
+        "status": "generated",
+        "meaning": "early evening",
+        "isVoiced": true
+      },
+      {
+        "id": "word-night",
+        "status": "generated",
+        "meaning": "night (when it is dark)",
+        "isVoiced": true
+      },
+      {
+        "id": "word-every-day",
+        "status": "generated",
+        "meaning": "every day",
+        "isVoiced": true
+      }
+    ],
+    "prices": [],
+    "dishes": [],
+    "buildUps": []
+  },
+  {
+    "id": "opposites",
+    "automatedChecksPassed": true,
+    "spotCheck": null,
+    "isWhole": true,
+    "wordSet": {
+      "title": "Opposites",
+      "note": "Only your voice tells near from far: glâi, near, falls, and glai, far, stays level.",
+      "endsOn": "bit-expensive",
+      "saidWordId": "word-is-expensive",
+      "hasPreviewAudio": true,
+      "specialLetters": ["ʉ", "ɛ", "ɔ"]
+    },
+    "phrases": [],
+    "words": [
+      {
+        "id": "word-is-near",
+        "status": "generated",
+        "meaning": "near",
+        "isVoiced": true
+      },
+      {
+        "id": "word-is-far",
+        "status": "generated",
+        "meaning": "far",
+        "isVoiced": true
+      },
+      {
+        "id": "word-is-cheap",
+        "status": "generated",
+        "meaning": "cheap",
+        "isVoiced": true
+      },
+      {
+        "id": "word-is-expensive",
+        "status": "generated",
+        "meaning": "expensive",
+        "isVoiced": true
+      },
+      {
+        "id": "word-is-quiet",
+        "status": "generated",
+        "meaning": "quiet",
+        "isVoiced": true
+      },
+      {
+        "id": "word-is-noisy",
+        "status": "generated",
+        "meaning": "noisy",
+        "isVoiced": true
+      },
+      {
+        "id": "word-is-the-same",
+        "status": "generated",
+        "meaning": "the same (as each other)",
+        "isVoiced": true
+      },
+      {
+        "id": "word-is-different",
+        "status": "generated",
+        "meaning": "different (from each other)",
+        "isVoiced": true
+      },
+      {
+        "id": "word-is-strong",
+        "status": "generated",
+        "meaning": "strong (a person)",
+        "isVoiced": true
+      },
+      {
+        "id": "word-is-weak",
+        "status": "generated",
+        "meaning": "weak (a person)",
+        "isVoiced": true
+      }
+    ],
+    "prices": [],
+    "dishes": [],
+    "buildUps": []
+  },
+  {
     "id": "sound-spelling-intro",
     "automatedChecksPassed": true,
     "spotCheck": null,
@@ -9904,7 +10281,7 @@
       {
         "slug": "joke",
         "status": "generated",
-        "name": "Joke",
+        "name": "Jok",
         "kind": "rice",
         "description": "Rice porridge with minced pork"
       },

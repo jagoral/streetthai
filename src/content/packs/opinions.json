@@ -12,7 +12,15 @@
       {
         "id": "yes-no-or-maybe",
         "title": "Give your opinion",
-        "phrases": ["why", "because-its-fun", "think-so-too", "dont-think-so", "maybe", "not-sure"]
+        "phrases": [
+          "what-do-you-think",
+          "why",
+          "because-its-fun",
+          "think-so-too",
+          "dont-think-so",
+          "maybe",
+          "not-sure"
+        ]
       },
       {
         "id": "good-or-bad",
@@ -46,6 +54,232 @@
     "bestKnown": "maybe"
   },
   "phrases": [
+    {
+      "id": "what-do-you-think",
+      "status": "generated",
+      "meaning": "What do you think?",
+      "tip": "Ask it about a film, a plan or a choice. With an older person, say yang-ngai, how, in place of ngai.",
+      "lines": {
+        "male": {
+          "thai": "คิดว่าไงครับ",
+          "particle": "kráp",
+          "syllables": [
+            {
+              "soundSpelling": "kít",
+              "tone": "high",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "wâa",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "ngai",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kráp",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["think", "that", "how"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/opinions/what-do-you-think-male-a26cff98f6e0.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.18, 0.48, 0.64, 0.96],
+              "ends": [0.48, 0.64, 0.96, 1.24],
+              "length": 1.46
+            }
+          }
+        },
+        "female": {
+          "thai": "คิดว่าไงคะ",
+          "particle": "ká",
+          "syllables": [
+            {
+              "soundSpelling": "kít",
+              "tone": "high",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "wâa",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "ngai",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "ká",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["think", "that", "how"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/opinions/what-do-you-think-female-f942cb633cb2.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.14, 0.54, 0.74, 1.1],
+              "ends": [0.52, 0.74, 1.1, 1.36],
+              "length": 1.62
+            }
+          }
+        }
+      },
+      "replyVariants": [
+        {
+          "meaning": "I like it.",
+          "lines": {
+            "male": {
+              "thai": "ชอบนะครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "chɔ̂ɔp",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ná",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["like", "softens"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/opinions/what-do-you-think-reply-1-male-ab21b09102da.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.24, 0.82, 0.98],
+                  "ends": [0.8, 0.98, 1.3],
+                  "length": 1.67
+                }
+              }
+            },
+            "female": {
+              "thai": "ชอบนะคะ",
+              "particle": "ká",
+              "syllables": [
+                {
+                  "soundSpelling": "chɔ̂ɔp",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ná",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ká",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["like", "softens"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/opinions/what-do-you-think-reply-1-female-39d58d4c48cd.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.2, 0.68, 0.86],
+                  "ends": [0.68, 0.86, 1.22],
+                  "length": 1.52
+                }
+              }
+            }
+          }
+        },
+        {
+          "meaning": "It's a bit too long.",
+          "lines": {
+            "male": {
+              "thai": "ยาวไปหน่อยครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "yaao",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "bpai",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "nɔ̀i",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["long", "too much", "a little"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/opinions/what-do-you-think-reply-2-male-1f2cef406f80.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.28, 0.58, 0.72, 1.02],
+                  "ends": [0.58, 0.72, 1.02, 1.34],
+                  "length": 1.59
+                }
+              }
+            },
+            "female": {
+              "thai": "ยาวไปหน่อยค่ะ",
+              "particle": "kâ",
+              "syllables": [
+                {
+                  "soundSpelling": "yaao",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "bpai",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "nɔ̀i",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kâ",
+                  "tone": "falling",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["long", "too much", "a little"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/opinions/what-do-you-think-reply-2-female-5c7b12fa2eee.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.22, 0.56, 0.72, 1.1],
+                  "ends": [0.54, 0.72, 1.1, 1.44],
+                  "length": 1.75
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
     {
       "id": "why",
       "status": "generated",

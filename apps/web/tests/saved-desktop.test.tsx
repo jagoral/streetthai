@@ -8,12 +8,12 @@ import { boxOf, expectNoOverlap, expectReadable, settle } from "./screen-checks.
 
 useAppPage("saved-desktop-test", [1280, 800]);
 
-test("Save is as wide on as off, right of Show to Local, and its message stands under it", async () => {
+test("Save is as wide on as off, right of Show to a local, and its message stands under it", async () => {
   const app = await mountApp("/phrases/how-much");
   app.clock.hold();
   await expect.element(save).toHaveTextContent("Save");
   const off = boxOf(save.element());
-  const local = boxOf(page.getByRole("button", { name: "Show to Local" }).element());
+  const local = boxOf(page.getByRole("button", { name: "Show to a local" }).element());
   expect([off.width, off.height, off.left - local.right]).toEqual([102, 44, 8]);
   const title = boxOf(heading("How much is this?").element());
   await save.click();
@@ -64,7 +64,7 @@ test.each(["/phrases/how-much", "/phrases/build/can#4"])(
     const id = path.includes("build") ? "pay-by-scan" : "how-much";
     const app = await mountApp(path, { content: buildUpCatalog, saved: [id] });
     await expect.element(save).toHaveAttribute("aria-pressed", "true");
-    const local = page.getByRole("button", { name: "Show to Local" });
+    const local = page.getByRole("button", { name: "Show to a local" });
     const [place, before] = [boxOf(save.element()), boxOf(local.element())];
     save.element().focus();
     await userEvent.keyboard("1");
@@ -153,7 +153,7 @@ test("the rows over the Topics are Tab stops of their own, outside Up and Down",
     .toEqual([
       "Saved, 1 phrase",
       "Listen to prices. Free. Pick the price you hear",
-      "Listen to answers. Free. Pick what it means",
+      "Listen to answers. Opens after your first phrases",
       "First days, 15 phrases, open",
     ]);
   await userEvent.keyboard("{ArrowUp}");
@@ -262,11 +262,21 @@ test("removing the last one says so, takes the notice away, and the arrow leads 
   await expect.element(page.getByText(notice)).toBeVisible();
   await save.click();
   await expect
-    .element(page.getByText("Nothing saved yet. Tap the bookmark on a phrase to keep it here."))
+    .element(page.getByText("Nothing saved yet. Press Save above a phrase to keep it here."))
     .toBeVisible();
   expect(page.getByText(notice).query()).toBeNull();
   await page.getByRole("link", { name: "Back to Phrases" }).click();
   await expect.element(row("First days, 15 phrases, open")).toHaveFocus();
+});
+
+test("an empty Saved shows no phrase, only how to save one, and Escape leads back to Phrases", async () => {
+  const app = await mountApp("/saved");
+  await expect.element(page.getByText("Nothing saved yet.")).toBeVisible();
+  await expect.element(page.getByText("Press Save above a phrase to keep it here.")).toBeVisible();
+  expect(app.address()).toBe("/saved");
+  expect(save.query()).toBeNull();
+  await userEvent.keyboard("{Escape}");
+  await expect.element(heading("Phrases")).toBeVisible();
 });
 
 test("Escape brings the Saved row into sight, and a click on the arrow leaves the list where it is", async () => {

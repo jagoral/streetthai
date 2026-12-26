@@ -14,9 +14,9 @@ import { isPlainClick } from "../../stage/list-stage.tsx";
 import type { StageMemory } from "../../stage/stage-memory.ts";
 import { LockedPhraseLink, PhraseRow, PlainRow } from "../phrases/phrase-row.tsx";
 import { usePhraseCards } from "../phrases/use-phrase-cards.ts";
-import { EmptyBookmark } from "./empty-bookmark.tsx";
+import { NothingSavedYet } from "./nothing-saved-yet.tsx";
 import type { SavedRow } from "./saved-rows.ts";
-import { nothingSavedHelp, nothingSavedTitle, savedNotice, savedTitle } from "./saved-words.ts";
+import { nothingSavedHelp, savedNotice, savedTitle } from "./saved-words.ts";
 
 export interface SavedScreenProps {
   /** `undefined` while the device's saves are not loaded. */
@@ -150,13 +150,7 @@ function NothingSaved() {
       <h1 tabIndex={-1} className="text-ui-xl font-medium outline-none">
         {savedTitle}
       </h1>
-      <div className="flex flex-col items-center gap-7 pt-[min(11.875rem,22.5dvh)] text-center">
-        <EmptyBookmark />
-        <div className="flex max-w-57.5 flex-col gap-1 text-ui-lead">
-          <p className="font-medium">{nothingSavedTitle}</p>
-          <p className="text-muted-foreground">{nothingSavedHelp}</p>
-        </div>
-      </div>
+      <NothingSavedYet help={nothingSavedHelp} className="pt-[min(11.875rem,22.5dvh)]" />
     </div>
   );
 }

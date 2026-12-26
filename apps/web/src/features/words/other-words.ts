@@ -1,14 +1,16 @@
+import { remembered } from "./remembered.ts";
+
 /**
  * What else the field "Find a word" looks for, because a Learner may use another English word for the same
  * thing than the app does. Only words with the same meaning stand here, so that nobody learns a wrong one.
  */
-export function otherWordsFor(wanted: string): readonly string[] {
+export const otherWordsFor = remembered((wanted: string): readonly string[] => {
   const isMeant = (other: string) =>
     other === wanted ||
     (other.length > 2 && `${other}s` === wanted) ||
     (wanted.length >= 5 && other.startsWith(wanted));
   return sameMeaning.flatMap(([others, own]) => (others.some(isMeant) ? own : []));
-}
+});
 
 /** Whether the word itself stands there, and not only its beginning. */
 export function isOtherWord(word: string): boolean {

@@ -72,6 +72,21 @@ const searches: readonly (readonly [typed: string, phraseId: string])[] = [
   ["my friend is sick", "my-friend-is-ill"],
   ["booking", "have-a-booking"],
   ["where can i buy a sim card", "sim-card"],
+  ["yes", "thats-right"],
+  ["yeah", "thats-right"],
+  ["yep", "thats-right"],
+  ["correct", "thats-right"],
+  ["no", "it-isnt"],
+  ["nope", "it-isnt"],
+  ["ok", "ok-can-do"],
+  ["okay", "ok-can-do"],
+  ["sure", "ok-can-do"],
+  ["maybe", "maybe"],
+  ["of course", "of-course"],
+  ["great", "great"],
+  ["good idea", "good-idea"],
+  ["i see", "oh-i-see"],
+  ["see you later", "see-you-later"],
 ];
 
 test.each(searches)("“%s” finds %s first", (typed, id) => {
@@ -110,6 +125,8 @@ test.each([
   ["where can i eat pad thai", "pad-thai"],
   ["sticky rice with mango", "mango-sticky-rice"],
   ["congee", "joke"],
+  ["jok", "joke"],
+  ["joke", "joke"],
   ["mango smoothies", "mango-smoothie"],
   ["mango shake", "mango-smoothie"],
 ])("“%s” finds the dish %s first", (typed, slug) => {
@@ -418,6 +435,41 @@ test("a search that is plainly about something else does not say how dishes are 
     "passport",
   ];
   expect(typed.filter(saysHowDishesAreFound)).toEqual([]);
+});
+
+test("food as such leads to all dishes, and a single food, a diet or a refusal never does", () => {
+  const typed = ["food", "Foods", "dish", "dishes", "menu", "eat", " Menu "];
+  expect(typed.filter((text) => !find(text).leadsToFood)).toEqual([]);
+  const others = [
+    "no food",
+    "food without egg",
+    "vegetarian",
+    "vegan food",
+    "friend",
+    "noodles",
+    "fo",
+  ];
+  expect([...foods, ...others].filter((text) => find(text).leadsToFood)).toEqual([]);
+});
+
+test("the line on dishes stands first for a food, a diet and a refusal, and not for a plain no", () => {
+  const first = ["shrimp", "eggs", "vegan", "halal", "no shrimp", "without egg", "gluten free"];
+  const alsoFirst = ["no durian", "i do not eat pork", "i can't eat", "papaya salad", "without it"];
+  expect([...first, ...alsoFirst].filter((text) => !namesFood(text))).toEqual([]);
+  expect([...first, ...alsoFirst].filter((text) => !saysHowDishesAreFound(text))).toEqual([]);
+  const others = ["no", "not", "free", "no problem", "no, thank you", "i don't understand", "yes"];
+  expect(others.filter(namesFood)).toEqual([]);
+});
+
+test("the phrases stand over the words only when the first is the answer itself", () => {
+  expect(["yes", "no", " No "].filter((text) => !find(text).phrasesFirst)).toEqual([]);
+  expect(
+    ["now", "not", "nope", "no egg", "maybe"].filter((text) => find(text).phrasesFirst),
+  ).toEqual([]);
+});
+
+test("the examples of how dishes are found do find dishes", () => {
+  expect(["Pad Thai", "soup", "noodles"].filter((text) => slugs(text).length === 0)).toEqual([]);
 });
 
 test("a food still finds its word, and the phrases that say it", () => {

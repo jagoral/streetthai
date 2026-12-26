@@ -86,12 +86,20 @@ const step = record({
   minutes: integer({ min: -60, max: 60 }),
 });
 
+/** A database takes about 10 ms to close, alone or beside others. RxDB lets 13 collections be open, and each has 3. */
+const closedTogether = 4;
+
 test("any run of quick saves, removals and restores ends as if each had waited for the last", async () => {
   let run = 0;
-  await assert(
-    asyncProperty(array(step, { maxLength: 12 }), async (steps) => {
-      run += 1;
-      await withMemoryBank(`property-${run}`, async (db) => {
+  const open: Db[] = [];
+  const closeAll = () => Promise.all(open.splice(0).map((db) => db.close()));
+  try {
+    await assert(
+      asyncProperty(array(step, { maxLength: 12 }), async (steps) => {
+        if (open.length === closedTogether) await closeAll();
+        run += 1;
+        const db = await openMemoryBank(`property-${run}`);
+        open.push(db);
         let expected: string[] = [];
         const writes: Promise<unknown>[] = [];
         for (const { kind, id, minutes } of steps) {
@@ -111,10 +119,12 @@ test("any run of quick saves, removals and restores ends as if each had waited f
         }
         await Promise.all(writes);
         expect(savedIds(db)).toEqual(expected);
-      });
-    }),
-    { seed, numRuns: 40 },
-  );
+      }),
+      { seed, numRuns: 40 },
+    );
+  } finally {
+    await closeAll();
+  }
 });
 
 type Db = Awaited<ReturnType<typeof createDb>>;
@@ -124,11 +134,16 @@ function savedIds(db: Db): string[] {
 }
 
 async function withMemoryBank(name: string, use: (db: Db) => Promise<void>): Promise<void> {
-  const db = await createDb({ storage: getRxStorageMemory(), name: `memory-bank-${name}` });
+  const db = await openMemoryBank(name);
   try {
-    await db.memoryBank.preload();
     await use(db);
   } finally {
     await db.close();
   }
+}
+
+async function openMemoryBank(name: string): Promise<Db> {
+  const db = await createDb({ storage: getRxStorageMemory(), name: `memory-bank-${name}` });
+  await db.memoryBank.preload();
+  return db;
 }

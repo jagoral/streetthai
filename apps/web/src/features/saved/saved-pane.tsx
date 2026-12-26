@@ -17,12 +17,18 @@ import { useStageKeys } from "../../stage/stage-keys.ts";
 import type { StageMemory } from "../../stage/stage-memory.ts";
 import { passHeading } from "../phrases/pass-heading.ts";
 import { phraseLink } from "../phrases/phrase-link.ts";
-import { nothingSavedHelp, nothingSavedTitle, savedNotice, savedTitle } from "./saved-words.ts";
+import {
+  nothingSavedHelpOnStage,
+  nothingSavedTitle,
+  savedNotice,
+  savedTitle,
+} from "./saved-words.ts";
 import type { SavedRow } from "./saved-rows.ts";
 import type { SavedHere } from "./use-saved.tsx";
 
 export interface SavedPaneProps {
-  saved: SavedHere;
+  saved: Pick<SavedHere, "rows" | "walk">;
+  /** `undefined` when no phrase is open. Then the stage says that nothing is saved, and the list does not. */
   openId: string | undefined;
   /** The Learner's access, or `undefined` while the app does not know it: then no row has a lock. */
   access: ListAccess | undefined;
@@ -119,10 +125,10 @@ export function SavedPane({
       memory={memory}
       scroller={scroller}
     >
-      {rows?.length === 0 && (
+      {rows?.length === 0 && openId !== undefined && (
         <p className="px-3.5 text-ui-md text-muted-foreground">
           <span className="font-medium text-foreground">{nothingSavedTitle}</span>{" "}
-          {nothingSavedHelp}
+          {nothingSavedHelpOnStage}
         </p>
       )}
       {rows?.map((item) => {

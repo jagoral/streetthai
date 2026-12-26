@@ -1,6 +1,6 @@
 import type { PriceItem } from "@streetthai/content";
 import { StrictMode } from "react";
-import { expect, test } from "vitest";
+import { expect, onTestFinished, test } from "vitest";
 import { page, userEvent } from "vitest/browser";
 import { ClipPlaybackError } from "../src/audio/audio-player.ts";
 import { PriceDrillScreen } from "../src/features/price-drill/price-drill-screen.tsx";
@@ -232,6 +232,34 @@ test("on a low screen a keyboard finds each amount over Play, and the result and
   await page.getByRole("button", { name: "Next" }).click();
   await expect.element(heading(question)).toBeVisible();
   await expect.poll(() => window.scrollY).toBe(0);
+});
+
+test.each([160, 180])(
+  "at 200% zoom, %i px wide, Next stays one word in one line",
+  async (width) => {
+    await page.viewport(width, 284);
+    const { audio } = mountDrill();
+    await hear(audio, "female");
+    await page.getByRole("button", { name: "14 baht" }).click();
+    const next = page.getByRole("button", { name: "Next" });
+    await expect.element(next).toBeVisible();
+    const range = document.createRange();
+    range.selectNodeContents(next.element());
+    expect(range.getClientRects()).toHaveLength(1);
+  },
+);
+
+test("with a large browser font the tick stands clear of the amount", async () => {
+  await page.viewport(320, 568);
+  document.documentElement.style.fontSize = "24px";
+  onTestFinished(() => void document.documentElement.style.removeProperty("font-size"));
+  const { audio } = mountDrill();
+  await hear(audio, "female");
+  await page.getByRole("button", { name: "20 baht" }).click();
+  const tile = document.querySelector('[data-result="right"]');
+  const [amount, tick] = [...(tile?.children ?? [])].map(boxOf);
+  const spaceOverDigits = 16;
+  expect(tick?.bottom).toBeLessThanOrEqual((amount?.top ?? 0) + spaceOverDigits);
 });
 
 test("a tap on Play just after the clip started by itself does not stop it", async () => {

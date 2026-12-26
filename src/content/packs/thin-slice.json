@@ -1579,6 +1579,7 @@
               "joinsNext": false
             }
           ],
+          "wordMeanings": ["holy basil", "minced pork", "over", "rice", "one", "plate"],
           "clip": {
             "url": "https://audio.streetthai.app/preview/thin-slice/pad-kra-pao-male-956ca8b33c19.mp3",
             "source": "preview",
@@ -1639,6 +1640,7 @@
               "joinsNext": false
             }
           ],
+          "wordMeanings": ["holy basil", "minced pork", "over", "rice", "one", "plate"],
           "clip": {
             "url": "https://audio.streetthai.app/preview/thin-slice/pad-kra-pao-female-ba54f32677bb.mp3",
             "source": "preview",
@@ -1665,12 +1667,12 @@
             {
               "soundSpelling": "kâao",
               "tone": "falling",
-              "joinsNext": true
+              "joinsNext": false
             },
             {
               "soundSpelling": "man",
               "tone": "mid",
-              "joinsNext": true
+              "joinsNext": false
             },
             {
               "soundSpelling": "gài",
@@ -1693,6 +1695,7 @@
               "joinsNext": false
             }
           ],
+          "wordMeanings": ["rice", "oily", "chicken", "one", "plate"],
           "clip": {
             "url": "https://audio.streetthai.app/preview/thin-slice/khao-man-gai-male-45f0a3659caf.mp3",
             "source": "preview",
@@ -1710,12 +1713,12 @@
             {
               "soundSpelling": "kâao",
               "tone": "falling",
-              "joinsNext": true
+              "joinsNext": false
             },
             {
               "soundSpelling": "man",
               "tone": "mid",
-              "joinsNext": true
+              "joinsNext": false
             },
             {
               "soundSpelling": "gài",
@@ -1738,6 +1741,7 @@
               "joinsNext": false
             }
           ],
+          "wordMeanings": ["rice", "oily", "chicken", "one", "plate"],
           "clip": {
             "url": "https://audio.streetthai.app/preview/thin-slice/khao-man-gai-female-8f86a84e5aeb.mp3",
             "source": "preview",
@@ -1764,7 +1768,7 @@
             {
               "soundSpelling": "kâao",
               "tone": "falling",
-              "joinsNext": true
+              "joinsNext": false
             },
             {
               "soundSpelling": "pàt",
@@ -1792,6 +1796,7 @@
               "joinsNext": false
             }
           ],
+          "wordMeanings": ["rice", "stir fry", "pork", "one", "plate"],
           "clip": {
             "url": "https://audio.streetthai.app/preview/thin-slice/khao-pad-male-eb7b5b0eb8de.mp3",
             "source": "preview",
@@ -1809,7 +1814,7 @@
             {
               "soundSpelling": "kâao",
               "tone": "falling",
-              "joinsNext": true
+              "joinsNext": false
             },
             {
               "soundSpelling": "pàt",
@@ -1837,6 +1842,7 @@
               "joinsNext": false
             }
           ],
+          "wordMeanings": ["rice", "stir fry", "pork", "one", "plate"],
           "clip": {
             "url": "https://audio.streetthai.app/preview/thin-slice/khao-pad-female-35f76ff62f2b.mp3",
             "source": "preview",
@@ -1891,6 +1897,7 @@
               "joinsNext": false
             }
           ],
+          "wordMeanings": ["rice", "leg", "pork", "plate", "one"],
           "clip": {
             "url": "https://audio.streetthai.app/preview/thin-slice/khao-kha-moo-male-21dd19d8a478.mp3",
             "source": "preview",
@@ -1936,6 +1943,7 @@
               "joinsNext": false
             }
           ],
+          "wordMeanings": ["rice", "leg", "pork", "plate", "one"],
           "clip": {
             "url": "https://audio.streetthai.app/preview/thin-slice/khao-kha-moo-female-b5e601c2970c.mp3",
             "source": "preview",
@@ -1962,7 +1970,7 @@
             {
               "soundSpelling": "kâao",
               "tone": "falling",
-              "joinsNext": false
+              "joinsNext": true
             },
             {
               "soundSpelling": "mòk",
@@ -1990,6 +1998,7 @@
               "joinsNext": false
             }
           ],
+          "wordMeanings": ["spiced rice", "chicken", "one", "plate"],
           "clip": {
             "url": "https://audio.streetthai.app/preview/thin-slice/khao-mok-gai-male-2fbbd04ec81e.mp3",
             "source": "preview",
@@ -2007,7 +2016,7 @@
             {
               "soundSpelling": "kâao",
               "tone": "falling",
-              "joinsNext": false
+              "joinsNext": true
             },
             {
               "soundSpelling": "mòk",
@@ -2035,6 +2044,7 @@
               "joinsNext": false
             }
           ],
+          "wordMeanings": ["spiced rice", "chicken", "one", "plate"],
           "clip": {
             "url": "https://audio.streetthai.app/preview/thin-slice/khao-mok-gai-female-e056ddee0649.mp3",
             "source": "preview",
@@ -2089,6 +2099,7 @@
               "joinsNext": false
             }
           ],
+          "wordMeanings": ["rice", "omelette", "one", "plate"],
           "clip": {
             "url": "https://audio.streetthai.app/preview/thin-slice/khao-kai-jiao-male-3f467e8ebd5f.mp3",
             "source": "preview",
@@ -2134,6 +2145,7 @@
               "joinsNext": false
             }
           ],
+          "wordMeanings": ["rice", "omelette", "one", "plate"],
           "clip": {
             "url": "https://audio.streetthai.app/preview/thin-slice/khao-kai-jiao-female-8d1fbd362c62.mp3",
             "source": "preview",
@@ -2149,7 +2161,7 @@
     {
       "slug": "joke",
       "status": "generated",
-      "name": "Joke",
+      "name": "Jok",
       "kind": "rice",
       "description": "Rice porridge with minced pork",
       "sentences": {
@@ -2188,6 +2200,7 @@
               "joinsNext": false
             }
           ],
+          "wordMeanings": ["rice porridge", "minced pork", "one", "bowl"],
           "clip": {
             "url": "https://audio.streetthai.app/preview/thin-slice/joke-male-83263663533c.mp3",
             "source": "preview",
@@ -2233,6 +2246,7 @@
               "joinsNext": false
             }
           ],
+          "wordMeanings": ["rice porridge", "minced pork", "one", "bowl"],
           "clip": {
             "url": "https://audio.streetthai.app/preview/thin-slice/joke-female-62263b2782ab.mp3",
             "source": "preview",
@@ -2292,6 +2306,7 @@
               "joinsNext": false
             }
           ],
+          "wordMeanings": ["pad thai", "shrimp", "fresh", "one", "plate"],
           "clip": {
             "url": "https://audio.streetthai.app/preview/thin-slice/pad-thai-male-a81f350b8402.mp3",
             "source": "preview",
@@ -2342,6 +2357,7 @@
               "joinsNext": false
             }
           ],
+          "wordMeanings": ["pad thai", "shrimp", "fresh", "one", "plate"],
           "clip": {
             "url": "https://audio.streetthai.app/preview/thin-slice/pad-thai-female-621e762e1cfc.mp3",
             "source": "preview",
@@ -2396,6 +2412,7 @@
               "joinsNext": false
             }
           ],
+          "wordMeanings": ["khao soi", "chicken", "one", "bowl"],
           "clip": {
             "url": "https://audio.streetthai.app/preview/thin-slice/khao-soi-male-c8c4b1b621c5.mp3",
             "source": "preview",
@@ -2441,6 +2458,7 @@
               "joinsNext": false
             }
           ],
+          "wordMeanings": ["khao soi", "chicken", "one", "bowl"],
           "clip": {
             "url": "https://audio.streetthai.app/preview/thin-slice/khao-soi-female-5d3231f660fb.mp3",
             "source": "preview",
@@ -2500,6 +2518,7 @@
               "joinsNext": false
             }
           ],
+          "wordMeanings": ["noodles", "boat", "pork", "one", "bowl"],
           "clip": {
             "url": "https://audio.streetthai.app/preview/thin-slice/boat-noodles-male-09e94cc161bc.mp3",
             "source": "preview",
@@ -2550,6 +2569,7 @@
               "joinsNext": false
             }
           ],
+          "wordMeanings": ["noodles", "boat", "pork", "one", "bowl"],
           "clip": {
             "url": "https://audio.streetthai.app/preview/thin-slice/boat-noodles-female-3ff5f4905a90.mp3",
             "source": "preview",
@@ -2576,7 +2596,7 @@
             {
               "soundSpelling": "pàt",
               "tone": "low",
-              "joinsNext": true
+              "joinsNext": false
             },
             {
               "soundSpelling": "sii",
@@ -2609,6 +2629,7 @@
               "joinsNext": false
             }
           ],
+          "wordMeanings": ["stir fry", "soy sauce", "pork", "one", "plate"],
           "clip": {
             "url": "https://audio.streetthai.app/preview/thin-slice/pad-see-ew-male-5deda7f765db.mp3",
             "source": "preview",
@@ -2626,7 +2647,7 @@
             {
               "soundSpelling": "pàt",
               "tone": "low",
-              "joinsNext": true
+              "joinsNext": false
             },
             {
               "soundSpelling": "sii",
@@ -2659,6 +2680,7 @@
               "joinsNext": false
             }
           ],
+          "wordMeanings": ["stir fry", "soy sauce", "pork", "one", "plate"],
           "clip": {
             "url": "https://audio.streetthai.app/preview/thin-slice/pad-see-ew-female-d09f25a64078.mp3",
             "source": "preview",
@@ -2723,6 +2745,7 @@
               "joinsNext": false
             }
           ],
+          "wordMeanings": ["noodles", "tom yum", "pork", "one", "bowl"],
           "clip": {
             "url": "https://audio.streetthai.app/preview/thin-slice/tom-yum-noodles-male-f1552b7feff0.mp3",
             "source": "preview",
@@ -2778,6 +2801,7 @@
               "joinsNext": false
             }
           ],
+          "wordMeanings": ["noodles", "tom yum", "pork", "one", "bowl"],
           "clip": {
             "url": "https://audio.streetthai.app/preview/thin-slice/tom-yum-noodles-female-643cb9add2bb.mp3",
             "source": "preview",
@@ -2842,6 +2866,7 @@
               "joinsNext": false
             }
           ],
+          "wordMeanings": ["gravy on top", "wide noodles", "pork", "one", "plate"],
           "clip": {
             "url": "https://audio.streetthai.app/preview/thin-slice/rad-na-male-2599c7ff62d9.mp3",
             "source": "preview",
@@ -2897,6 +2922,7 @@
               "joinsNext": false
             }
           ],
+          "wordMeanings": ["gravy on top", "wide noodles", "pork", "one", "plate"],
           "clip": {
             "url": "https://audio.streetthai.app/preview/thin-slice/rad-na-female-42e1a38ee406.mp3",
             "source": "preview",
@@ -2951,6 +2977,7 @@
               "joinsNext": false
             }
           ],
+          "wordMeanings": ["tom yum", "shrimp", "one", "small bowl"],
           "clip": {
             "url": "https://audio.streetthai.app/preview/thin-slice/tom-yum-goong-male-42dafbd9388b.mp3",
             "source": "preview",
@@ -2996,6 +3023,7 @@
               "joinsNext": false
             }
           ],
+          "wordMeanings": ["tom yum", "shrimp", "one", "small bowl"],
           "clip": {
             "url": "https://audio.streetthai.app/preview/thin-slice/tom-yum-goong-female-07179ffcf09a.mp3",
             "source": "preview",
@@ -3022,12 +3050,12 @@
             {
               "soundSpelling": "gɛɛng",
               "tone": "mid",
-              "joinsNext": true
+              "joinsNext": false
             },
             {
               "soundSpelling": "kǐao",
               "tone": "rising",
-              "joinsNext": true
+              "joinsNext": false
             },
             {
               "soundSpelling": "wǎan",
@@ -3055,6 +3083,7 @@
               "joinsNext": false
             }
           ],
+          "wordMeanings": ["curry", "green", "sweet", "chicken", "one", "small bowl"],
           "clip": {
             "url": "https://audio.streetthai.app/preview/thin-slice/green-curry-male-9e10471ac151.mp3",
             "source": "preview",
@@ -3072,12 +3101,12 @@
             {
               "soundSpelling": "gɛɛng",
               "tone": "mid",
-              "joinsNext": true
+              "joinsNext": false
             },
             {
               "soundSpelling": "kǐao",
               "tone": "rising",
-              "joinsNext": true
+              "joinsNext": false
             },
             {
               "soundSpelling": "wǎan",
@@ -3105,6 +3134,7 @@
               "joinsNext": false
             }
           ],
+          "wordMeanings": ["curry", "green", "sweet", "chicken", "one", "small bowl"],
           "clip": {
             "url": "https://audio.streetthai.app/preview/thin-slice/green-curry-female-620d004e4aa6.mp3",
             "source": "preview",
@@ -3169,6 +3199,7 @@
               "joinsNext": false
             }
           ],
+          "wordMeanings": ["curry", "massaman", "chicken", "one", "small bowl"],
           "clip": {
             "url": "https://audio.streetthai.app/preview/thin-slice/massaman-curry-male-78ed39ca67ef.mp3",
             "source": "preview",
@@ -3224,6 +3255,7 @@
               "joinsNext": false
             }
           ],
+          "wordMeanings": ["curry", "massaman", "chicken", "one", "small bowl"],
           "clip": {
             "url": "https://audio.streetthai.app/preview/thin-slice/massaman-curry-female-76d84b5cd785.mp3",
             "source": "preview",
@@ -3250,12 +3282,12 @@
             {
               "soundSpelling": "dtôm",
               "tone": "falling",
-              "joinsNext": true
+              "joinsNext": false
             },
             {
               "soundSpelling": "kàa",
               "tone": "low",
-              "joinsNext": true
+              "joinsNext": false
             },
             {
               "soundSpelling": "gài",
@@ -3278,6 +3310,7 @@
               "joinsNext": false
             }
           ],
+          "wordMeanings": ["boiled", "galangal", "chicken", "one", "small bowl"],
           "clip": {
             "url": "https://audio.streetthai.app/preview/thin-slice/tom-kha-gai-male-a7cdc403200a.mp3",
             "source": "preview",
@@ -3295,12 +3328,12 @@
             {
               "soundSpelling": "dtôm",
               "tone": "falling",
-              "joinsNext": true
+              "joinsNext": false
             },
             {
               "soundSpelling": "kàa",
               "tone": "low",
-              "joinsNext": true
+              "joinsNext": false
             },
             {
               "soundSpelling": "gài",
@@ -3323,6 +3356,7 @@
               "joinsNext": false
             }
           ],
+          "wordMeanings": ["boiled", "galangal", "chicken", "one", "small bowl"],
           "clip": {
             "url": "https://audio.streetthai.app/preview/thin-slice/tom-kha-gai-female-e7f6f1205926.mp3",
             "source": "preview",
@@ -3377,6 +3411,7 @@
               "joinsNext": false
             }
           ],
+          "wordMeanings": ["panang", "pork", "one", "small bowl"],
           "clip": {
             "url": "https://audio.streetthai.app/preview/thin-slice/panang-curry-male-5795572ad72f.mp3",
             "source": "preview",
@@ -3422,6 +3457,7 @@
               "joinsNext": false
             }
           ],
+          "wordMeanings": ["panang", "pork", "one", "small bowl"],
           "clip": {
             "url": "https://audio.streetthai.app/preview/thin-slice/panang-curry-female-9566eb015b9d.mp3",
             "source": "preview",
@@ -3476,6 +3512,7 @@
               "joinsNext": false
             }
           ],
+          "wordMeanings": ["papaya salad", "Thai", "one", "plate"],
           "clip": {
             "url": "https://audio.streetthai.app/preview/thin-slice/som-tam-male-6c2d07c6aefe.mp3",
             "source": "preview",
@@ -3521,6 +3558,7 @@
               "joinsNext": false
             }
           ],
+          "wordMeanings": ["papaya salad", "Thai", "one", "plate"],
           "clip": {
             "url": "https://audio.streetthai.app/preview/thin-slice/som-tam-female-0e36787c759f.mp3",
             "source": "preview",
@@ -3547,7 +3585,7 @@
             {
               "soundSpelling": "mǔu",
               "tone": "rising",
-              "joinsNext": true
+              "joinsNext": false
             },
             {
               "soundSpelling": "bpîng",
@@ -3570,6 +3608,7 @@
               "joinsNext": false
             }
           ],
+          "wordMeanings": ["pork", "barbecued", "five", "stick"],
           "clip": {
             "url": "https://audio.streetthai.app/preview/thin-slice/moo-ping-male-bd2f8b35d4ef.mp3",
             "source": "preview",
@@ -3587,7 +3626,7 @@
             {
               "soundSpelling": "mǔu",
               "tone": "rising",
-              "joinsNext": true
+              "joinsNext": false
             },
             {
               "soundSpelling": "bpîng",
@@ -3610,6 +3649,7 @@
               "joinsNext": false
             }
           ],
+          "wordMeanings": ["pork", "barbecued", "five", "stick"],
           "clip": {
             "url": "https://audio.streetthai.app/preview/thin-slice/moo-ping-female-65e440ff0067.mp3",
             "source": "preview",
@@ -3636,7 +3676,7 @@
             {
               "soundSpelling": "gài",
               "tone": "low",
-              "joinsNext": true
+              "joinsNext": false
             },
             {
               "soundSpelling": "yâang",
@@ -3659,6 +3699,7 @@
               "joinsNext": false
             }
           ],
+          "wordMeanings": ["chicken", "grilled", "one", "plate"],
           "clip": {
             "url": "https://audio.streetthai.app/preview/thin-slice/gai-yang-male-5edb575ddedf.mp3",
             "source": "preview",
@@ -3676,7 +3717,7 @@
             {
               "soundSpelling": "gài",
               "tone": "low",
-              "joinsNext": true
+              "joinsNext": false
             },
             {
               "soundSpelling": "yâang",
@@ -3699,6 +3740,7 @@
               "joinsNext": false
             }
           ],
+          "wordMeanings": ["chicken", "grilled", "one", "plate"],
           "clip": {
             "url": "https://audio.streetthai.app/preview/thin-slice/gai-yang-female-f21cc77d000a.mp3",
             "source": "preview",
@@ -3748,6 +3790,7 @@
               "joinsNext": false
             }
           ],
+          "wordMeanings": ["minced meat salad", "pork", "one", "plate"],
           "clip": {
             "url": "https://audio.streetthai.app/preview/thin-slice/larb-moo-male-dcff961ca8f1.mp3",
             "source": "preview",
@@ -3788,6 +3831,7 @@
               "joinsNext": false
             }
           ],
+          "wordMeanings": ["minced meat salad", "pork", "one", "plate"],
           "clip": {
             "url": "https://audio.streetthai.app/preview/thin-slice/larb-moo-female-d0cd89f332de.mp3",
             "source": "preview",
@@ -3842,6 +3886,7 @@
               "joinsNext": false
             }
           ],
+          "wordMeanings": ["waterfall", "pork", "one", "plate"],
           "clip": {
             "url": "https://audio.streetthai.app/preview/thin-slice/nam-tok-moo-male-fb3f4250e13a.mp3",
             "source": "preview",
@@ -3887,6 +3932,7 @@
               "joinsNext": false
             }
           ],
+          "wordMeanings": ["waterfall", "pork", "one", "plate"],
           "clip": {
             "url": "https://audio.streetthai.app/preview/thin-slice/nam-tok-moo-female-361b6b62b1fb.mp3",
             "source": "preview",
@@ -3946,6 +3992,7 @@
               "joinsNext": false
             }
           ],
+          "wordMeanings": ["sausage", "Isan", "one", "stick"],
           "clip": {
             "url": "https://audio.streetthai.app/preview/thin-slice/sai-krok-isan-male-fd2eb8be19ec.mp3",
             "source": "preview",
@@ -3996,6 +4043,7 @@
               "joinsNext": false
             }
           ],
+          "wordMeanings": ["sausage", "Isan", "one", "stick"],
           "clip": {
             "url": "https://audio.streetthai.app/preview/thin-slice/sai-krok-isan-female-1605db184b4f.mp3",
             "source": "preview",
@@ -4045,6 +4093,7 @@
               "joinsNext": false
             }
           ],
+          "wordMeanings": ["fried mussels", "one", "plate"],
           "clip": {
             "url": "https://audio.streetthai.app/preview/thin-slice/hoi-tod-male-be232110831b.mp3",
             "source": "preview",
@@ -4085,6 +4134,7 @@
               "joinsNext": false
             }
           ],
+          "wordMeanings": ["fried mussels", "one", "plate"],
           "clip": {
             "url": "https://audio.streetthai.app/preview/thin-slice/hoi-tod-female-9b28418da07b.mp3",
             "source": "preview",
@@ -4139,6 +4189,7 @@
               "joinsNext": false
             }
           ],
+          "wordMeanings": ["stir fry", "morning glory", "one", "plate"],
           "clip": {
             "url": "https://audio.streetthai.app/preview/thin-slice/pad-pak-boong-male-1b6d4ebbde9a.mp3",
             "source": "preview",
@@ -4184,6 +4235,7 @@
               "joinsNext": false
             }
           ],
+          "wordMeanings": ["stir fry", "morning glory", "one", "plate"],
           "clip": {
             "url": "https://audio.streetthai.app/preview/thin-slice/pad-pak-boong-female-5d22a04b41e6.mp3",
             "source": "preview",
@@ -4243,6 +4295,7 @@
               "joinsNext": false
             }
           ],
+          "wordMeanings": ["Chinese kale", "pork", "crispy", "one", "plate"],
           "clip": {
             "url": "https://audio.streetthai.app/preview/thin-slice/kana-moo-krob-male-add343950992.mp3",
             "source": "preview",
@@ -4293,6 +4346,7 @@
               "joinsNext": false
             }
           ],
+          "wordMeanings": ["Chinese kale", "pork", "crispy", "one", "plate"],
           "clip": {
             "url": "https://audio.streetthai.app/preview/thin-slice/kana-moo-krob-female-6aae3991c4ea.mp3",
             "source": "preview",
@@ -4319,7 +4373,7 @@
             {
               "soundSpelling": "kâao",
               "tone": "falling",
-              "joinsNext": true
+              "joinsNext": false
             },
             {
               "soundSpelling": "nǐao",
@@ -4342,6 +4396,7 @@
               "joinsNext": false
             }
           ],
+          "wordMeanings": ["rice", "sticky", "one", "pack"],
           "clip": {
             "url": "https://audio.streetthai.app/preview/thin-slice/sticky-rice-male-a19c92bd8be3.mp3",
             "source": "preview",
@@ -4359,7 +4414,7 @@
             {
               "soundSpelling": "kâao",
               "tone": "falling",
-              "joinsNext": true
+              "joinsNext": false
             },
             {
               "soundSpelling": "nǐao",
@@ -4382,6 +4437,7 @@
               "joinsNext": false
             }
           ],
+          "wordMeanings": ["rice", "sticky", "one", "pack"],
           "clip": {
             "url": "https://audio.streetthai.app/preview/thin-slice/sticky-rice-female-e3525f06267a.mp3",
             "source": "preview",
@@ -4408,12 +4464,12 @@
             {
               "soundSpelling": "kâao",
               "tone": "falling",
-              "joinsNext": true
+              "joinsNext": false
             },
             {
               "soundSpelling": "nǐao",
               "tone": "rising",
-              "joinsNext": true
+              "joinsNext": false
             },
             {
               "soundSpelling": "má",
@@ -4441,6 +4497,7 @@
               "joinsNext": false
             }
           ],
+          "wordMeanings": ["rice", "sticky", "mango", "one", "box"],
           "clip": {
             "url": "https://audio.streetthai.app/preview/thin-slice/mango-sticky-rice-male-e06579d10bdb.mp3",
             "source": "preview",
@@ -4458,12 +4515,12 @@
             {
               "soundSpelling": "kâao",
               "tone": "falling",
-              "joinsNext": true
+              "joinsNext": false
             },
             {
               "soundSpelling": "nǐao",
               "tone": "rising",
-              "joinsNext": true
+              "joinsNext": false
             },
             {
               "soundSpelling": "má",
@@ -4491,6 +4548,7 @@
               "joinsNext": false
             }
           ],
+          "wordMeanings": ["rice", "sticky", "mango", "one", "box"],
           "clip": {
             "url": "https://audio.streetthai.app/preview/thin-slice/mango-sticky-rice-female-146389f27ce0.mp3",
             "source": "preview",
@@ -4517,7 +4575,7 @@
             {
               "soundSpelling": "chaa",
               "tone": "mid",
-              "joinsNext": true
+              "joinsNext": false
             },
             {
               "soundSpelling": "yen",
@@ -4540,6 +4598,7 @@
               "joinsNext": false
             }
           ],
+          "wordMeanings": ["tea", "iced", "one", "glass"],
           "clip": {
             "url": "https://audio.streetthai.app/preview/thin-slice/thai-iced-tea-male-d066d49a7772.mp3",
             "source": "preview",
@@ -4557,7 +4616,7 @@
             {
               "soundSpelling": "chaa",
               "tone": "mid",
-              "joinsNext": true
+              "joinsNext": false
             },
             {
               "soundSpelling": "yen",
@@ -4580,6 +4639,7 @@
               "joinsNext": false
             }
           ],
+          "wordMeanings": ["tea", "iced", "one", "glass"],
           "clip": {
             "url": "https://audio.streetthai.app/preview/thin-slice/thai-iced-tea-female-46c8f862773d.mp3",
             "source": "preview",
@@ -4634,6 +4694,7 @@
               "joinsNext": false
             }
           ],
+          "wordMeanings": ["mango", "blended", "one", "glass"],
           "clip": {
             "url": "https://audio.streetthai.app/preview/thin-slice/mango-smoothie-male-81c13ed14247.mp3",
             "source": "preview",
@@ -4679,6 +4740,7 @@
               "joinsNext": false
             }
           ],
+          "wordMeanings": ["mango", "blended", "one", "glass"],
           "clip": {
             "url": "https://audio.streetthai.app/preview/thin-slice/mango-smoothie-female-9596ed82b198.mp3",
             "source": "preview",

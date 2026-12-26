@@ -48,7 +48,7 @@ export function StepPlayer({
   const press = pressProps(onPressStart);
   return (
     <section aria-label="Player" className="@container mx-auto max-w-[390px]">
-      <div className="flex min-h-23 items-center justify-between px-2 @max-[200px]:flex-wrap @max-[200px]:gap-3 @max-[200px]:pb-8 @min-[320px]:px-6">
+      <div className="flex min-h-23 items-center justify-between px-2 @max-[240px]:min-h-15 @max-[240px]:pb-3 @max-[172px]:px-0.5 @min-[320px]:px-6">
         <SlowerToggle slower={isSlower} onSlowerChange={slower.set} />
         <button
           ref={ride.home}
@@ -59,14 +59,14 @@ export function StepPlayer({
           onClick={onMain}
           className={cn(
             "screen-act relative size-23 shrink-0 rounded-full forced-colors:outline-1 forced-colors:focus-visible:outline-3 transition-[scale,background-color] duration-260 ease-settle touch-control active:scale-96 motion-reduce:transition-none motion-reduce:active:scale-100",
-            "@max-[200px]:order-first @max-[200px]:mx-[calc(50%-46px)]",
+            "@max-[240px]:size-15",
             ride.ballIsOut
               ? "text-foreground inset-ring-[2.5px] inset-ring-secondary"
               : "bg-primary text-primary-foreground",
           )}
         >
           <span className="absolute inset-0 flex items-center justify-center">
-            <PlayGlyph sounds={main === "stop"} className="size-8.5" />
+            <PlayGlyph sounds={main === "stop"} className="size-8.5 @max-[240px]:size-7" />
           </span>
         </button>
         <div className="relative flex shrink-0">

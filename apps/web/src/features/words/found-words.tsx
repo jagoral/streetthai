@@ -55,7 +55,7 @@ export interface FoundWordsProps {
  * the sets, the phrases, which open and say which Topic they are from, and the dishes of Food. The sets go
  * before the words when no word has the text itself. When nothing over them is open, the open phrases go
  * first and then the dishes, which are all free. What is locked shows no Thai and leads to the Thailand Pass,
- * and a line under the first part with a lock says so.
+ * and a line under the first part with a lock says so. For "food" or "menu" the page of all dishes goes first.
  */
 export function FoundWords({
   found,
@@ -85,7 +85,7 @@ export function FoundWords({
   const phraseGates = found.phrases.map(({ phrase }) => phraseGate(phrase, access));
   const setsFirst = found.setsFirst && found.sets.length > 0;
   const isLockedAbove = openSets.size === 0 && !(setsFirst && found.sets.some(isOpen));
-  const phrasesFirst = phraseGates.includes("open") && isLockedAbove;
+  const phrasesFirst = phraseGates.includes("open") && (found.phrasesFirst || isLockedAbove);
   const isAnyLocked = (sets: readonly WordSetSummary[]) =>
     sets.some((set) => phraseGate(set, access) === "locked");
   const locked = [
@@ -118,9 +118,22 @@ export function FoundWords({
       </ul>
     </FoundPart>
   );
-  const dishes = found.dishes.length > 0 && (
-    <FoundPart heading="How to order" before={notEverything}>
+  const [firstDish] = content.dishes;
+  const dishes = (found.dishes.length > 0 || found.leadsToFood) && (
+    <FoundPart heading="How to order" before={found.dishes.length > 0 ? notEverything : undefined}>
       <ul className="@container">
+        {found.leadsToFood && firstDish !== undefined && (
+          <SilentRow
+            way={{ to: "/food" }}
+            name="food"
+            title="All dishes"
+            from={`${content.dishes.length} in Food`}
+            picture={<DishPicture slug={firstDish.slug} />}
+            isLocked={false}
+            focusReturn={focusReturn}
+            hasArrow
+          />
+        )}
         {found.dishes.map(({ slug, name, description }) => (
           <SilentRow
             key={slug}
@@ -143,18 +156,24 @@ export function FoundWords({
     </FoundPart>
   );
 
+  const lineFirst = namesFood(text);
   const line = found.saysHowDishesAreFound && (
-    <p className="shrink-0 px-4 pt-4.5 text-ui-sm text-pretty text-muted-foreground">
-      {howDishesAreFound}
+    <p
+      className={cn(
+        "shrink-0 px-4 pt-4.5 text-pretty",
+        lineFirst ? "pb-3 text-ui-md" : "text-ui-sm text-muted-foreground",
+      )}
+    >
+      {lineFirst ? whatIsInDishes : howDishesAreFound}
     </p>
   );
-  const lineFirst = namesFood(text);
 
   return (
     <>
       {lineFirst && line}
+      {found.leadsToFood && dishes}
       {phrasesFirst && phrases}
-      {isLockedAbove && dishes}
+      {!found.leadsToFood && isLockedAbove && dishes}
       {setsFirst && sets}
       {found.words.length > 0 && (
         <FoundPart
@@ -220,7 +239,7 @@ export function FoundWords({
       )}
       {!setsFirst && sets}
       {!phrasesFirst && phrases}
-      {!isLockedAbove && dishes}
+      {!found.leadsToFood && !isLockedAbove && dishes}
       {!lineFirst && line}
     </>
   );
@@ -242,8 +261,13 @@ export function FoundStatus({ found, text }: FoundStatusProps) {
         <>
           Nothing found for “{text.trim()}”. <span className="inline-block">Try another word.</span>{" "}
           {found.saysHowDishesAreFound && (
-            <span className="block pt-1.5 text-ui-sm text-muted-foreground">
-              {howDishesAreFound}
+            <span
+              className={cn(
+                "block pt-1.5",
+                namesFood(text) ? "text-ui-md" : "text-ui-sm text-muted-foreground",
+              )}
+            >
+              {namesFood(text) ? whatIsInDishes : howDishesAreFound}
             </span>
           )}
         </>
@@ -254,12 +278,21 @@ export function FoundStatus({ found, text }: FoundStatusProps) {
   );
 }
 
+/** The examples have to find dishes, because a reader takes them as the way to search. */
+const byName = "by name, such as Pad Thai, or by words such as soup and noodles";
+
+/**
+ * It stands first for a food, a diet and a refusal, also over a dish that was found. It never names the food,
+ * because "which dishes have shrimp", read fast, can turn into "no dishes have shrimp".
+ */
+const whatIsInDishes = `This search cannot tell you what is in a dish. It finds dishes ${byName}.`;
+
 /**
  * It stands wherever a search finds no dish, whatever else it finds: "pla" is fish and finds "plane". Without
  * it, a Learner who avoids a food could think that no dish has it. Only a search that is plainly about
  * something else, such as "friend", goes without it.
  */
-const howDishesAreFound = "Dishes are found by their name or kind, not by what is in them.";
+const howDishesAreFound = `Dishes are found ${byName}, not by what is in them.`;
 
 const listFormat = new Intl.ListFormat("en-GB");
 
@@ -277,7 +310,7 @@ interface FoundPartProps {
   /** The heading, which takes the focus from a button that goes. */
   ref?: Ref<HTMLHeadingElement>;
   /** A line between the heading and the rows, which has to be read before them. */
-  before?: string;
+  before?: string | undefined;
   /** A line under the rows, which says what a lock means. */
   note?: string | undefined;
   children: ReactNode;

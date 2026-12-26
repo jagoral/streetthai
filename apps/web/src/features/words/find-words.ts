@@ -6,8 +6,8 @@ import type {
   WordSummary,
 } from "@streetthai/content";
 import { findDishes } from "./dish-search.ts";
-import { extraSetWords, extraWords } from "./extra-words.ts";
-import { isPlainlyNoFood } from "./foods.ts";
+import { answers, extraSetWords, extraWords } from "./extra-words.ts";
+import { asksForAllDishes, isPlainlyNoFood, namesFood } from "./foods.ts";
 import { endsInNo, exact, matchText, matchWords, type Matching } from "./matching.ts";
 
 export interface FoundWord {
@@ -26,13 +26,17 @@ export interface Found {
   readonly sets: readonly WordSetSummary[];
   /** Whether a set has the text as a whole word in its name and no word has it, so that the set is the answer. */
   readonly setsFirst: boolean;
+  /** Whether the first phrase is the answer itself, as for "no", so that it stands over the words. */
+  readonly phrasesFirst: boolean;
   readonly phrases: readonly FoundPhrase[];
   readonly dishes: readonly DishSummary[];
-  /** Whether the page says how dishes are found: without a dish here, unless the text is plainly no food. */
+  /** Whether the page of all dishes is an answer too, as for "menu". Never for a single food. */
+  readonly leadsToFood: boolean;
+  /** Whether the page says how dishes are found: for a food, and without a dish here unless the text is plainly no food. */
   readonly saysHowDishesAreFound: boolean;
 }
 
-type FoundParts = Pick<Found, "words" | "sets" | "phrases" | "dishes">;
+type FoundParts = Pick<Found, "words" | "sets" | "phrases" | "dishes" | "leadsToFood">;
 
 /** Where the field "Find a word" looks. */
 export interface FindIn {
@@ -51,6 +55,7 @@ export interface FindIn {
  * After them come those that fit only in their explanation, such as "person (for counting)", and last those
  * that fit through another English word, such as "restroom" for "toilet" and a phrase for the driver for
  * "taxi". When nothing has `text` as it stands, its words are looked for one by one.
+ * "Yes" and "no" alone find first the phrase that is this answer.
  * A dish is found by what it is, never by what is in it.
  */
 export function findWords(where: FindIn, text: string): Found | undefined {
@@ -58,14 +63,22 @@ export function findWords(where: FindIn, text: string): Found | undefined {
   if (asTyped === undefined) return undefined;
   const wordByWord = matchWords(text);
   const dishes = findDishes(where.dishes, text);
-  const saysHowDishesAreFound = dishes.length === 0 && !isPlainlyNoFood(text, where);
-  const rest = { dishes, saysHowDishesAreFound };
-  const found = { ...look(where, asTyped), ...rest };
+  const saysHowDishesAreFound =
+    namesFood(text) || (dishes.length === 0 && !isPlainlyNoFood(text, where));
+  const leadsToFood = where.dishes.length > 0 && asksForAllDishes(text);
+  const rest = { dishes, leadsToFood, saysHowDishesAreFound };
+  const looked = look(where, asTyped);
+  const answer = answers.get(text.trim().toLowerCase());
+  const phrases = looked.phrases.toSorted(
+    (one, other) => Number(other.phrase.id === answer) - Number(one.phrase.id === answer),
+  );
+  const phrasesFirst = answer !== undefined && phrases[0]?.phrase.id === answer;
+  const found = { ...looked, phrases, phrasesFirst, ...rest };
   const isExact = found.phrases.some(({ phrase }) => asTyped.rank(phrase.meaning) === exact);
   if (wordByWord === undefined) return found;
   const isRefused = endsInNo(text) && !isExact;
-  return isRefused || isNothing({ ...found, dishes: [] })
-    ? { ...look(where, wordByWord), ...rest }
+  return isRefused || isNothing({ ...found, dishes: [], leadsToFood: false })
+    ? { ...look(where, wordByWord), phrasesFirst: false, ...rest }
     : found;
 }
 
@@ -74,19 +87,20 @@ export function isNothing(found: Found): boolean {
 }
 
 /** "1 word, 4 sets, 2 phrases, 1 dish", and nothing for a part without a result. */
-export function countFound({ words, sets, phrases, dishes }: FoundParts): string {
+export function countFound({ words, sets, phrases, dishes, leadsToFood }: FoundParts): string {
   return [
     ...count(words, "word"),
     ...count(sets, "set"),
     ...count(phrases, "phrase"),
     ...count(dishes, "dish", "dishes"),
+    ...(leadsToFood ? ["all dishes in Food"] : []),
   ].join(", ");
 }
 
 function look(
   { sets, phrases, topics }: FindIn,
   matching: Matching,
-): Omit<Found, "dishes" | "saysHowDishesAreFound"> {
+): Omit<Found, "phrasesFirst" | "dishes" | "leadsToFood" | "saysHowDishesAreFound"> {
   const { fits, isNamed, isAside, rank, hasPhrases } = matching;
   const order = (one: Ranked, other: Ranked) =>
     Number(rank(one.meaning) !== exact) - Number(rank(other.meaning) !== exact) ||

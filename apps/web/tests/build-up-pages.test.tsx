@@ -1,5 +1,5 @@
 import type { ContentCatalog } from "@streetthai/content";
-import { expect, test } from "vitest";
+import { describe, expect, test } from "vitest";
 import { page, userEvent } from "vitest/browser";
 import { placesKey } from "../src/features/topics/places.ts";
 import { mountApp, useAppPage } from "./app-harness.tsx";
@@ -8,6 +8,7 @@ import { slot } from "./ball-ride-harness.tsx";
 import { buildUpCatalog, meantReplyCatalog } from "./build-up-library.ts";
 import { frozenCatalog } from "./frozen-pack.ts";
 import { courseUpTo } from "./home-source.ts";
+import { boxOf, expectOnTop } from "./screen-checks.ts";
 
 const content = buildUpCatalog;
 
@@ -440,6 +441,39 @@ test("before the last step nobody sees or hears that the sentence is complete", 
   await mountApp("/phrases/build/can#3", { content });
   await expect.element(page.getByRole("button", { name: /^Next/ }).first()).toBeVisible();
   await expect.element(page.getByText(/^The sentence is complete/)).not.toBeVisible();
+});
+
+describe.each([
+  [160, 284],
+  [180, 320],
+  [195, 422],
+])("at 200% zoom, %i x %i", (width, height) => {
+  test.each([
+    ["the first step", "/phrases/build/can", "Can"],
+    ["the last step", "/phrases/build/can#4", "Can I pay by scanning a QR code?"],
+  ])("the words of %s can be read over the buttons", async (_, address, title) => {
+    await page.viewport(width, height);
+    await mountApp(address, { content });
+    const heading = page.getByRole("heading", { level: 1, name: title, exact: true });
+    await expect.element(heading).toBeVisible();
+    const player = page.getByRole("region", { name: "Player" });
+    const [slower, play, next] = [...player.element().querySelectorAll("button")].map(boxOf);
+    expect([slower?.right, play?.right]).toEqual([
+      expect.toSatisfy((right) => right <= (play?.left ?? 0)),
+      expect.toSatisfy((right) => right <= (next?.left ?? 0)),
+    ]);
+    const said = [...document.querySelectorAll('main [data-slot="tone-syllable-text"]')].filter(
+      (word) => word.checkVisibility({ visibilityProperty: true }),
+    );
+    expect(said.length).toBeGreaterThan(0);
+    for (const word of said) {
+      word.scrollIntoView({ block: "center", behavior: "instant" });
+      await expectOnTop(page.elementLocator(word));
+    }
+    const back = page.getByRole("link", { name: "Back to First days" });
+    back.element().scrollIntoView({ block: "center", behavior: "instant" });
+    await expectOnTop(back);
+  });
 });
 
 test.each([

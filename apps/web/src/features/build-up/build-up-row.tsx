@@ -1,6 +1,7 @@
 import type { BuildUpSummary, PhraseGate } from "@streetthai/content";
 import { Link } from "@tanstack/react-router";
 import { Chevron } from "../../components/chevron.tsx";
+import { LockIcon } from "../../components/lock-icon.tsx";
 import { asTitle } from "../../lib/as-title.ts";
 import { useOpener, type FocusReturn } from "../../lib/focus-return.ts";
 import { cn } from "../../lib/utils.ts";
@@ -15,8 +16,9 @@ export interface BuildUpRowProps {
 }
 
 /**
- * The way into a Build-up, above the Scene that it ends in, and on a desktop under the title of that Scene. In a locked Topic it leads to the Thailand Pass,
- * and while the access is not known it is text.
+ * The way into a Build-up, above the Scene that it ends in, and on a desktop under the title of that Scene.
+ * In a locked Topic it has a lock, as a locked Word Set has, and leads to the Thailand Pass.
+ * While the access is not known it is text.
  */
 export function BuildUpRow({ buildUp, gate, opener: name, focusReturn }: BuildUpRowProps) {
   const opener = useOpener(focusReturn, name);
@@ -38,7 +40,11 @@ export function BuildUpRow({ buildUp, gate, opener: name, focusReturn }: BuildUp
         )}
       >
         {words}
-        <Chevron direction="forward" className="size-5 shrink-0 text-muted-foreground" />
+        {isLocked ? (
+          <LockIcon className="size-4.5 shrink-0 text-muted-foreground" />
+        ) : (
+          <Chevron direction="forward" className="size-5 shrink-0 text-muted-foreground" />
+        )}
       </Link>
     </li>
   );
@@ -55,7 +61,9 @@ function RowWords({ buildUp }: RowWordsProps) {
   const { phrase, tones } = buildUp;
   return (
     <span className="flex min-w-0 flex-1 flex-col gap-0.5">
-      <span className="text-ui-lead font-medium lg:text-balance">{buildUpName(buildUp)}</span>{" "}
+      <span className="text-ui-lead font-medium lg:text-ui-note lg:text-balance">
+        {buildUpName(buildUp)}
+      </span>{" "}
       <span className="text-ui-sm text-balance text-muted-foreground">
         In {tones.male.length} steps: “{asTitle(phrase.meaning)}”
       </span>
