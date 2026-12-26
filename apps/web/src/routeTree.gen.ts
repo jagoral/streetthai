@@ -16,6 +16,7 @@ import { Route as PlansRouteImport } from './routes/plans'
 import { Route as PricesRouteImport } from './routes/prices'
 import { Route as SavedRouteImport } from './routes/saved'
 import { Route as SoundsRouteImport } from './routes/sounds'
+import { Route as StallRouteImport } from './routes/stall'
 import { Route as MarketingPrivacyRouteImport } from './routes/_marketing/privacy'
 import { Route as MarketingRefundRouteImport } from './routes/_marketing/refund'
 import { Route as MarketingTermsRouteImport } from './routes/_marketing/terms'
@@ -70,6 +71,11 @@ const SavedRoute = SavedRouteImport.update({
 const SoundsRoute = SoundsRouteImport.update({
   id: '/sounds',
   path: '/sounds',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const StallRoute = StallRouteImport.update({
+  id: '/stall',
+  path: '/stall',
   getParentRoute: () => rootRouteImport,
 } as any)
 const MarketingPrivacyRoute = MarketingPrivacyRouteImport.update({
@@ -186,6 +192,7 @@ export interface FileRoutesByFullPath {
   '/prices': typeof PricesRoute
   '/saved': typeof SavedRoute
   '/sounds': typeof SoundsRoute
+  '/stall': typeof StallRoute
   '/privacy': typeof MarketingPrivacyRoute
   '/refund': typeof MarketingRefundRoute
   '/terms': typeof MarketingTermsRoute
@@ -214,6 +221,7 @@ export interface FileRoutesByTo {
   '/prices': typeof PricesRoute
   '/saved': typeof SavedRoute
   '/sounds': typeof SoundsRoute
+  '/stall': typeof StallRoute
   '/privacy': typeof MarketingPrivacyRoute
   '/refund': typeof MarketingRefundRoute
   '/terms': typeof MarketingTermsRoute
@@ -245,6 +253,7 @@ export interface FileRoutesById {
   '/prices': typeof PricesRoute
   '/saved': typeof SavedRoute
   '/sounds': typeof SoundsRoute
+  '/stall': typeof StallRoute
   '/_marketing/privacy': typeof MarketingPrivacyRoute
   '/_marketing/refund': typeof MarketingRefundRoute
   '/_marketing/terms': typeof MarketingTermsRoute
@@ -277,6 +286,7 @@ export interface FileRouteTypes {
     | '/prices'
     | '/saved'
     | '/sounds'
+    | '/stall'
     | '/privacy'
     | '/refund'
     | '/terms'
@@ -305,6 +315,7 @@ export interface FileRouteTypes {
     | '/prices'
     | '/saved'
     | '/sounds'
+    | '/stall'
     | '/privacy'
     | '/refund'
     | '/terms'
@@ -335,6 +346,7 @@ export interface FileRouteTypes {
     | '/prices'
     | '/saved'
     | '/sounds'
+    | '/stall'
     | '/_marketing/privacy'
     | '/_marketing/refund'
     | '/_marketing/terms'
@@ -366,6 +378,7 @@ export interface RootRouteChildren {
   PricesRoute: typeof PricesRoute
   SavedRoute: typeof SavedRoute
   SoundsRoute: typeof SoundsRoute
+  StallRoute: typeof StallRoute
   MarketingPrivacyRoute: typeof MarketingPrivacyRoute
   MarketingRefundRoute: typeof MarketingRefundRoute
   MarketingTermsRoute: typeof MarketingTermsRoute
@@ -432,6 +445,13 @@ declare module '@tanstack/react-router' {
       path: '/sounds'
       fullPath: '/sounds'
       preLoaderRoute: typeof SoundsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/stall': {
+      id: '/stall'
+      path: '/stall'
+      fullPath: '/stall'
+      preLoaderRoute: typeof StallRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/_marketing/privacy': {
@@ -632,6 +652,7 @@ const rootRouteChildren: RootRouteChildren = {
   PricesRoute: PricesRoute,
   SavedRoute: SavedRoute,
   SoundsRoute: SoundsRoute,
+  StallRoute: StallRoute,
   MarketingPrivacyRoute: MarketingPrivacyRoute,
   MarketingRefundRoute: MarketingRefundRoute,
   MarketingTermsRoute: MarketingTermsRoute,

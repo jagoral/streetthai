@@ -1,7 +1,7 @@
 import type { Voice } from "@streetthai/content";
 
-/** The lines in the order they are said. */
-const stepKeys = [
+/** The lines with Bee in the order they are said. */
+const beeKeys = [
   "own-hello",
   "hello",
   "own-name",
@@ -13,6 +13,18 @@ const stepKeys = [
   "own-work",
   "nice",
   "nice-too",
+] as const;
+
+/** The lines at the stall in the order they are said. */
+const stallKeys = [
+  "own-to-go",
+  "wait",
+  "own-ask-price",
+  "price",
+  "own-ask-to-scan",
+  "scan-here",
+  "own-thanks",
+  "come-again",
 ] as const;
 
 /** What the Learner said about themselves. It stays on this device. */
@@ -27,13 +39,20 @@ export interface Choices {
   readonly occupation: string | undefined;
 }
 
-export type StepKey = (typeof stepKeys)[number];
+export type StepKey = BeeKey | StallKey;
 
-/** `learn`: line by line. `talk`: the same conversation from memory, which the Learner begins. */
-export type Part = "learn" | "talk";
+export type BeeKey = (typeof beeKeys)[number];
 
-/** A page with the Learner's lines. `lines`: before Talk with Bee. `done`: after it. */
-export type EndPage = "lines" | "done";
+export type StallKey = (typeof stallKeys)[number];
+
+/**
+ * `learn`: line by line. `talk`: the same conversation from memory, which the Learner begins. `stall`: the talk
+ * at the drinks stall, from memory too, because its lines were learned as phrases.
+ */
+export type Part = "learn" | "talk" | "stall";
+
+/** A page with the Learner's lines. `lines`: before Talk with Bee. `done`: after it. `paid`: after the stall. */
+export type EndPage = "lines" | "done" | "paid";
 
 /** What the page shows: a line, the Learner's own lines, or the same page after Talk with Bee. */
 export type Place = { readonly part: Part; readonly key: StepKey } | { readonly part: EndPage };
@@ -53,7 +72,8 @@ export function keysOf(
   part: Part,
   { occupation }: Pick<Choices, "occupation">,
 ): readonly StepKey[] {
-  return stepKeys.filter((key) => {
+  if (part === "stall") return stallKeys;
+  return beeKeys.filter((key) => {
     if (key === "own-hello") return part === "talk";
     if (occupation !== "none") return true;
     return key !== "own-work" && (key !== "ask-work" || part === "learn");

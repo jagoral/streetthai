@@ -1,0 +1,59 @@
+import { createContentCatalog, stallPhrases } from "@streetthai/content";
+import { committedLibrary } from "@streetthai/content/committed";
+import { expect, test } from "vitest";
+import { page } from "vitest/browser";
+import { placesKey } from "../src/features/topics/places.ts";
+import { mountApp, useAppPage } from "./app-harness.tsx";
+import { boxOf, expectNoHorizontalOverflow, expectReadable, soundBegins } from "./screen-checks.ts";
+
+const own = Object.values(stallPhrases);
+const lastMet = stallPhrases.toGo;
+const others = own.filter((id) => id !== lastMet);
+const content = createContentCatalog("user-testing", committedLibrary);
+
+useAppPage("stall-row-test", [390, 844]);
+
+test.each([
+  [390, 844],
+  [320, 568],
+  [1280, 800],
+])("at %i x %i the row stands on First days and opens the talk", async (width, height) => {
+  await page.viewport(width, height);
+  const app = await open("/topics/first-days", own);
+  await expect.element(row()).toBeVisible();
+  const element = row().element();
+  expectNoHorizontalOverflow(element);
+  expectReadable(element);
+  expect(boxOf(element).height).toBeGreaterThanOrEqual(44);
+  await row().click();
+  await expect.poll(app.address).toBe("/stall");
+});
+
+test("the row waits until the last of the Learner's four lines was heard, in whatever Topic", async () => {
+  const app = await open("/topics/first-days", others);
+  await expect.element(page.getByRole("heading", { name: "First days", level: 1 })).toBeVisible();
+  await expect.element(row()).not.toBeInTheDocument();
+  await app.router.navigate({ to: "/phrases/$id", params: { id: lastMet } });
+  await expect.poll(app.address).toBe(`/phrases/${lastMet}`);
+  await page.getByRole("button", { name: "Play your line" }).click();
+  await soundBegins(app.audio, 1);
+  await app.router.navigate({ to: "/topics/$id", params: { id: "first-days" } });
+  await expect.element(row()).toBeVisible();
+});
+
+test("no other Topic has the row", async () => {
+  await open("/topics/greetings", own);
+  await expect.element(page.getByRole("heading", { name: "First words", level: 1 })).toBeVisible();
+  await expect.element(row()).not.toBeInTheDocument();
+});
+
+function open(path: string, ids: readonly string[]) {
+  const local = new Map([[placesKey, JSON.stringify({ opened: ids, recent: ids })]]);
+  return mountApp(path, { content, local });
+}
+
+function row() {
+  return page.getByRole("link", {
+    name: "Talk at the drinks stall. Say “How much is this?” and 3 more phrases you know. No recording",
+  });
+}
