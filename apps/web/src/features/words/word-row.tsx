@@ -110,7 +110,7 @@ export const WordRow = memo(function WordRow({
           className="word-row-play"
         />
       )}
-      {isPlayable && isLast && isMovingWord(id) && (
+      {isPlayable && isLast && step === undefined && isMovingWord(id) && (
         <MovingWord id={id} phase={ride.phase} isPlaying={playback.status === "playing"} />
       )}
       <WordLanes id={id} lanes={lanes} isNamed={from !== undefined}>
