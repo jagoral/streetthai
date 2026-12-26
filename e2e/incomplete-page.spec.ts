@@ -78,6 +78,46 @@ test("styles that come late, as on a slow line, bring no reload and no sentence"
   await expect(alert(page)).toBeHidden();
 });
 
+test("a tap on Play before the app runs brings one line, which goes when Play works", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 360, height: 740 });
+  const app = Promise.withResolvers<void>();
+  await page.route(/\/assets\/[^/]+\.js$/, async (route) => {
+    await app.promise;
+    await route.fallback();
+  });
+  await page.clock.install();
+  await page.goto("/phrases/hello", { waitUntil: "commit" });
+  const line = page.getByText("This page is still loading.");
+  const play = page.getByRole("button", { name: "Play your line" });
+  await expect(play).toBeVisible();
+  await play.click();
+  await play.click();
+  await page.clock.fastForward(1000);
+  await expect(line).toBeVisible();
+  await expect(line).toHaveText("This page is still loading.");
+  await page.clock.fastForward(7000);
+  await expect(line).toHaveText(
+    "This page is still loading. If nothing changes, close it and open it again.",
+  );
+  app.resolve();
+  await expect(page.locator("html")).toHaveAttribute("data-hydrated", "true");
+  await expect(line).toBeHidden();
+  const plays = page.evaluate(
+    () =>
+      new Promise<void>((resolve) => {
+        const start = HTMLMediaElement.prototype.play;
+        HTMLMediaElement.prototype.play = function playAndTell(this: HTMLMediaElement) {
+          resolve();
+          return start.call(this);
+        };
+      }),
+  );
+  await play.click();
+  await plays;
+});
+
 test.describe("with the app stored on the phone", () => {
   test.use({ serviceWorkers: "allow" });
 
