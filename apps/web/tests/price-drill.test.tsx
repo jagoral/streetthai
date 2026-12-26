@@ -13,6 +13,7 @@ import { packPrices, seedPrices } from "./price-content.ts";
 import {
   boxOf,
   expectNoHorizontalOverflow,
+  expectCoversNothing,
   expectInSightByTab,
   expectOnTop,
   expectReadable,
@@ -106,6 +107,21 @@ test("a pick turns the line into strokes, keeps the amounts in place, and Next p
   motion.advance(700);
   await expect.poll(() => audio.started.at(-1)).toBe(clipOf(1, "male"));
   await expect.element(play("male")).toHaveAttribute("aria-pressed", "true");
+});
+
+test.each([
+  [320, 568],
+  [375, 553],
+  [375, 629],
+  [390, 664],
+])("at %i x %i the hint about silent mode covers nothing", async (width, height) => {
+  await page.viewport(width, height);
+  const { audio, motion } = mountDrill();
+  await play("female").click();
+  await soundTo({ audio, motion }, 1);
+  const hint = page.getByText("Can't hear it? Check volume or silent mode");
+  await expect.element(hint).toBeVisible();
+  expectCoversNothing(hint.element());
 });
 
 test("with reduced motion the ring stays at the start of the line", async () => {
