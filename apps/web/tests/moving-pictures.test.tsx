@@ -1,7 +1,8 @@
-import { createContentCatalog } from "@streetthai/content";
+import { createContentCatalog, parseStudioPack, type StudioPack } from "@streetthai/content";
 import { committedLibrary } from "@streetthai/content/committed";
 import { afterEach, beforeEach, expect, test } from "vitest";
 import { cdp, page } from "vitest/browser";
+import frozenSet from "../../../src/content/fixtures/size-weight-age-speed.json";
 import {
   movingPictures,
   type MovingPictures,
@@ -10,10 +11,15 @@ import { sizeWeightAgeSpeed } from "../src/features/words/moving/size-weight-age
 import { mountApp, useAppPage, type AppSetup, type MountedApp } from "./app-harness.tsx";
 import { daysAfter, learner } from "./billing-harness.ts";
 import { boxOf, expectNoOverlap, framesPassed } from "./screen-checks.ts";
+import { catalogOf, wordSetPacks } from "./word-set-library.ts";
 import { resetZoom, zoomText } from "./zoom-text.ts";
 
-const content = createContentCatalog("internal", committedLibrary);
 const setId = "size-weight-age-speed";
+/** The set as the checked library had it on 26 December 2026, because the room for a picture depends on the words. */
+const content = catalogOf([
+  ...wordSetPacks,
+  endingOn(parseStudioPack(frozenSet), "see-you-at-seven"),
+]);
 const pictures: MovingPictures = {
   load: (id) => Promise.resolve(id === setId ? sizeWeightAgeSpeed : undefined),
 };
@@ -27,8 +33,11 @@ beforeEach(resetZoom);
 afterEach(() => setMotion("reduce"));
 
 test("a picture that is drawn belongs to a word of the set, and the page is empty before a tap", async () => {
-  await open();
+  const { wordSets } = createContentCatalog("internal", committedLibrary);
+  const ids = wordSets.find(({ id }) => id === setId)?.words.map(({ id }) => id);
+  expect(ids).toEqual(expect.arrayContaining(Object.keys(sizeWeightAgeSpeed.drawings)));
   expect(moving).toHaveLength(Object.keys(sizeWeightAgeSpeed.drawings).length);
+  await open();
   expect(shown()).toHaveLength(0);
 });
 
@@ -182,6 +191,11 @@ test("with text twice as large there is no room, so no picture shows", async () 
   await expect.poll(() => shown().length).toBe(1);
   expect(shown()[0]?.checkVisibility()).toBe(false);
 });
+
+/** The phrase that the set ends on in the library is not in the small one. */
+function endingOn(pack: StudioPack, endsOn: string): StudioPack {
+  return pack.wordSet === undefined ? pack : { ...pack, wordSet: { ...pack.wordSet, endsOn } };
+}
 
 const picture = '[data-slot="moving-picture"]';
 
