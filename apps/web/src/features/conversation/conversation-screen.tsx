@@ -314,6 +314,9 @@ export function ConversationScreen({
             "grid shrink-0 grid-cols-[1fr_auto_1fr] items-center",
             "-mx-3",
             isWide ? (look.isLow ? "min-h-16" : "min-h-22") : "min-h-13",
+            place.part === "stall" &&
+              !isWide &&
+              "sticky top-[env(safe-area-inset-top,0px)] z-3 bg-background",
           )}
         >
           <button
