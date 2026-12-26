@@ -6178,6 +6178,27 @@
       "date": "2026-12-25"
     }
   ],
+  "good-idea": [
+    {
+      "textHash": "2d4c3bf0982546b6af949c4deb2180d6fdd121ea668ab2cbcd587bdf59f007ed",
+      "backTranslation": {
+        "line": "What a good idea! (polite, male speaker)",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-26"
+    }
+  ],
   "good-luck": [
     {
       "textHash": "756e65f3336cfcccd44de938b9647d78c5e15c32995b325b1426b2518a49568e",
@@ -6197,6 +6218,27 @@
       "problems": [],
       "better": null,
       "date": "2026-12-25"
+    }
+  ],
+  "great": [
+    {
+      "textHash": "4243fc382e13240f7a3b876a2e03da491e123d0dc0d06c46e2a33459d6085d70",
+      "backTranslation": {
+        "line": "Great! / That'd be great! (welcomes a plan, an offer or good timing; polite, male speaker)",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-26"
     }
   ],
   "green-curry": [
@@ -7266,6 +7308,27 @@
       "backTranslation": {
         "line": "How long have you been living here? (or \"staying here\"; who and where are left out; polite, male speaker)",
         "replies": ["Two years now.", "I have only just come. (just arrived)"]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-26"
+    }
+  ],
+  "how-long-staying": [
+    {
+      "textHash": "ede546beb9a9bb61f1d01c0012b3ca582ef122d11a570ef47c953b8cab612782",
+      "backTranslation": {
+        "line": "How long will you stay? (who and where are left out; polite, male speaker)",
+        "replies": ["Another two weeks.", "I don't know yet."]
       },
       "scores": {
         "meaning": 2,
@@ -10079,6 +10142,27 @@
       "date": "2026-12-25"
     }
   ],
+  "lets-go": [
+    {
+      "textHash": "d6fc26cbc3d421f88b6288af936bd36976a98d89b3fd434aa1d8e9709d5b2883",
+      "backTranslation": {
+        "line": "Let's go! (right now, together; polite, male speaker)",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-26"
+    }
+  ],
   "lets-go-eat": [
     {
       "textHash": "9f7e77b2dfa884bc98a6d22762e72604780b10c69b29912f84ca1f869ad3985b",
@@ -12273,6 +12357,48 @@
       "problems": [],
       "better": null,
       "date": "2026-12-24"
+    }
+  ],
+  "of-course": [
+    {
+      "textHash": "3fdf5a47db6a91271112c37928034b0026d538dacfeab1416eecda4b672d199f",
+      "backTranslation": {
+        "line": "Of course! / Sure you can! (a warm yes to a request or to \"can I?\"; polite, male speaker)",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-26"
+    }
+  ],
+  "oh-i-see": [
+    {
+      "textHash": "7151d4bc436f51ff9dd45cce0e44944030d99f3118bb2f23a0a2c0ba52c3fdd3",
+      "backTranslation": {
+        "line": "Oh, so that's it! / Oh, so that's why! (sudden understanding after an explanation; polite, male speaker)",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-26"
     }
   ],
   "oh-no": [
@@ -14578,6 +14704,27 @@
       "problems": [],
       "better": null,
       "date": "2026-12-25"
+    }
+  ],
+  "see-you-later": [
+    {
+      "textHash": "d026c4acb3b2524bd23cb0b3b89dfa73adcb1fbfbad4df4114d8184016dd9c6a",
+      "backTranslation": {
+        "line": "See you later. (polite, male speaker)",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-26"
     }
   ],
   "see-you-tomorrow": [
@@ -17357,6 +17504,27 @@
       ],
       "better": "อิ่มแล้ว ขอบคุณครับ",
       "date": "2026-12-25"
+    }
+  ],
+  "thats-fine-too": [
+    {
+      "textHash": "55259368e0422d73191273fca91f24aaf347860b9322acec82cbad4e87c2c440",
+      "backTranslation": {
+        "line": "That's not a bad idea either. / Sounds good too. (mild agreement, less than excited; polite, male speaker)",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-26"
     }
   ],
   "thats-right": [
@@ -20381,6 +20549,27 @@
       "problems": [],
       "better": null,
       "date": "2026-12-25"
+    }
+  ],
+  "what-do-you-think": [
+    {
+      "textHash": "82248f9b01b18b44087e1828d00de6fdf4c7e68927b2dafbcfa40f4fadf27786",
+      "backTranslation": {
+        "line": "What do you think? (casual but polite; male speaker)",
+        "replies": ["I like it.", "It's a bit too long. (of an object, clothes, hair or a text)"]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-26"
     }
   ],
   "what-does-this-mean": [

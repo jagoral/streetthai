@@ -1419,7 +1419,7 @@
       "title": "Everyday reactions",
       "about": {
         "access": "pass",
-        "story": "Nat is awake and comes over. First the photos: a puppy, a beach, a bad haircut. Then the news: lost sunglasses, a driving test, a new baby. Over coffee, you spill some.",
+        "story": "Nat is awake and comes over. First the photos: a puppy, a beach, a bad haircut. Then the news: lost sunglasses, a driving test, a new baby. Over coffee, you two make a plan.",
         "cultureNotes": [],
         "scenes": [
           {
@@ -1436,6 +1436,19 @@
             "id": "over-coffee",
             "title": "Over coffee",
             "phrases": ["really", "me-too", "up-to-you", "didnt-mean-to"]
+          },
+          {
+            "id": "nats-plan",
+            "title": "Nat has a plan",
+            "phrases": [
+              "good-idea",
+              "great",
+              "of-course",
+              "thats-fine-too",
+              "oh-i-see",
+              "lets-go",
+              "see-you-later"
+            ]
           }
         ],
         "bestKnown": "so-cute"
@@ -1610,6 +1623,104 @@
             "They may reply: It's a small thing.",
             "From an earlier review: Keep the two replies and the Word Meanings of the words that stay. The tip, in exactly these words: First say kɔ̌ɔ-tôot, sorry, with the polite word. Then say this, for a small accident such as a spilled drink."
           ]
+        },
+        {
+          "kind": "phrase",
+          "id": "good-idea",
+          "situation": "Everyday reactions, Nat has a plan",
+          "intent": "Welcome what a friend suggests, in two or three short words.",
+          "sentence": "statement",
+          "replies": 0,
+          "cue": "Nat says, \"Let us take the boat across the river.\"",
+          "notes": [
+            "The line means: Good idea!",
+            "Said to: A Thai friend, such as Nat. Address: Their nickname."
+          ]
+        },
+        {
+          "kind": "phrase",
+          "id": "great",
+          "situation": "Everyday reactions, Nat has a plan",
+          "intent": "Say that a plan suits you very well: shorter and happier than OK.",
+          "sentence": "statement",
+          "replies": 0,
+          "cue": "Nat can meet you at ten, the time you like best.",
+          "notes": [
+            "The line means: Great!",
+            "Said to: A Thai friend, such as Nat. Address: Their nickname."
+          ]
+        },
+        {
+          "kind": "phrase",
+          "id": "of-course",
+          "situation": "Everyday reactions, Nat has a plan",
+          "intent": "Say yes gladly when somebody asks you for something small or asks whether they may do something.",
+          "sentence": "statement",
+          "replies": 0,
+          "cue": "Nat asks, \"Can my friend come too?\"",
+          "notes": [
+            "The line means: Of course!",
+            "Said to: A Thai friend, such as Nat. Address: Their nickname.",
+            "From an earlier review: The warm, everyday yes to a request or a question for permission. Not the stiff word for certainly."
+          ]
+        },
+        {
+          "kind": "phrase",
+          "id": "thats-fine-too",
+          "situation": "Everyday reactions, Nat has a plan",
+          "intent": "Accept another choice than the one you had in mind, in a friendly tone.",
+          "sentence": "statement",
+          "replies": 0,
+          "cue": "The boat is full, so Nat wants to take the bus.",
+          "notes": [
+            "The line means: That's fine too.",
+            "Said to: A Thai friend, such as Nat. Address: Their nickname.",
+            "The wrong register can offend or mislead here.",
+            "How locals use it: Said flatly, it can sound as if you would like something else, so say it with a smile.",
+            "From an earlier review: It must sound content, not as if you give in. The tip says in one sentence how to keep it friendly."
+          ]
+        },
+        {
+          "kind": "phrase",
+          "id": "oh-i-see",
+          "situation": "Everyday reactions, Nat has a plan",
+          "intent": "Show that you have just understood why something is so.",
+          "sentence": "statement",
+          "replies": 0,
+          "cue": "Nat explains why the boat stops early today.",
+          "notes": [
+            "The line means: Oh, I see.",
+            "Said to: A Thai friend, such as Nat. Address: Their nickname.",
+            "A word-for-word translation goes wrong here.",
+            "From an earlier review: Two readers: the earlier version is not what people say at the moment they understand. They say the short ah of understanding, then: like this, this is it. It is not the line for I understand, which the library has."
+          ]
+        },
+        {
+          "kind": "phrase",
+          "id": "lets-go",
+          "situation": "Everyday reactions, Nat has a plan",
+          "intent": "Tell friends that it is time to leave together.",
+          "sentence": "statement",
+          "replies": 0,
+          "cue": "Everybody has their shoes on.",
+          "notes": [
+            "The line means: Let's go!",
+            "Said to: A Thai friend, such as Nat. Address: Their nickname.",
+            "From an earlier review: Keep the line and the tip. Only one Word Meaning changes: the last word means right away here."
+          ]
+        },
+        {
+          "kind": "phrase",
+          "id": "see-you-later",
+          "situation": "Everyday reactions, Nat has a plan",
+          "intent": "Part from a friend whom you will meet again soon, without a day or a time.",
+          "sentence": "statement",
+          "replies": 0,
+          "cue": "Nat has to go home first and meets you again at ten.",
+          "notes": [
+            "The line means: See you later!",
+            "Said to: A Thai friend, such as Nat. Address: Their nickname."
+          ]
         }
       ],
       "buildUps": []
@@ -1639,6 +1750,7 @@
             "id": "getting-to-know-you",
             "title": "Getting to know you",
             "phrases": [
+              "how-long-staying",
               "im-thirty",
               "what-to-call-you",
               "came-with-partner",
@@ -1777,6 +1889,22 @@
             "They may reply: Is there Thai food in your country?",
             "What a Learner swaps in: your own reason",
             "From an earlier review: Teaches because inside a sentence: come, because, like, Thai food. The everyday words and no word for I. The first reply asks about Thai food in general, so it does not say plate or dish. The tip: put your own reason after because."
+          ]
+        },
+        {
+          "kind": "phrase",
+          "id": "how-long-staying",
+          "situation": "About me, Getting to know you",
+          "intent": "Ask another traveller how much longer they will be here, looking ahead.",
+          "sentence": "question",
+          "replies": 2,
+          "notes": [
+            "The line means: How long are you staying?",
+            "Said to: Someone you have just met. Address: Their nickname once you know it. Before that, older sibling when unsure.",
+            "They may reply: Two more weeks.",
+            "They may reply: I don't know yet.",
+            "A word-for-word translation goes wrong here.",
+            "From an earlier review: It looks ahead and must differ clearly from How long have you been here?. The tip shows the difference between the two questions in one sentence."
           ]
         },
         {
@@ -3255,6 +3383,7 @@
             "id": "yes-no-or-maybe",
             "title": "Give your opinion",
             "phrases": [
+              "what-do-you-think",
               "why",
               "because-its-fun",
               "think-so-too",
@@ -3297,6 +3426,22 @@
       "nativeReads": "sample",
       "isTestOnly": false,
       "items": [
+        {
+          "kind": "phrase",
+          "id": "what-do-you-think",
+          "situation": "What do you think?, Give your opinion",
+          "intent": "Ask a friend for their opinion on a film, a plan or a choice.",
+          "sentence": "question",
+          "replies": 2,
+          "notes": [
+            "The line means: What do you think?",
+            "Said to: A Thai friend, such as Nat. Address: Their nickname.",
+            "They may reply: I like it.",
+            "They may reply: It's a bit too long.",
+            "A word-for-word translation goes wrong here.",
+            "From an earlier review: The short everyday question, with no word for you unless the line needs it."
+          ]
+        },
         {
           "kind": "phrase",
           "id": "why",
