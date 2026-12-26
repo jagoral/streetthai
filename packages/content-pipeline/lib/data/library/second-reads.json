@@ -4495,6 +4495,50 @@
         }
       ],
       "date": "2026-12-25"
+    },
+    {
+      "textHash": "24407d2635d7d31f72ece214a5ccc5289589ad2fa0abbc6999003241fbc28c15",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "ไม่กินเนื้อวัวครับ",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "เอาไก่ไหมครับ",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "เอาหมูแทนไหมครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-26"
+    },
+    {
+      "textHash": "24407d2635d7d31f72ece214a5ccc5289589ad2fa0abbc6999003241fbc28c15",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "I don't eat beef; fine.",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "Would you like pork?; fine.",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "What would you like to have?; fine.",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-26"
     }
   ],
   "dont-eat-meat": [
@@ -4541,6 +4585,50 @@
         }
       ],
       "date": "2026-12-25"
+    },
+    {
+      "textHash": "28266817cef65228e586f11f666dd5b3646343697ef1d4ade295921ef0fca4bf",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "ไม่กินเนื้อสัตว์ครับ",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "กินไข่ไหมครับ",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "กินปลาไหมครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-26"
+    },
+    {
+      "textHash": "28266817cef65228e586f11f666dd5b3646343697ef1d4ade295921ef0fca4bf",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "I don't eat meat (animal meat); fine.",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "And what about eggs?; fine.",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "Do you eat fish?; fine.",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-26"
     }
   ],
   "dont-eat-pork": [
@@ -4587,6 +4675,50 @@
         }
       ],
       "date": "2026-12-25"
+    },
+    {
+      "textHash": "166247b48da4f9a0eadec66b9f53988f007cda37a5ea8d38bf26483ba286dfbf",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "ไม่กินหมูครับ",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "เอาไก่ไหมครับ",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "เอาอะไรดีครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-26"
+    },
+    {
+      "textHash": "166247b48da4f9a0eadec66b9f53988f007cda37a5ea8d38bf26483ba286dfbf",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "I don't eat pork; fine.",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "Would you like chicken?; fine.",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "What would you like to have?; fine.",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-26"
     }
   ],
   "dont-feel-well": [
@@ -8171,6 +8303,52 @@
         }
       ],
       "date": "2026-12-25"
+    }
+  ],
+  "how-long-here": [
+    {
+      "textHash": "cb851b9b09e268d369a8b8816eafeed82efeb1341f096cc6bbfd3f7102955e82",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "อยู่นานแค่ไหนแล้วครับ",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "เพิ่งมาครับ",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "สองเดือนแล้วครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-26"
+    },
+    {
+      "textHash": "cb851b9b09e268d369a8b8816eafeed82efeb1341f096cc6bbfd3f7102955e82",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "How long have you lived/been here already?; fine.",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "Two years already; fine.",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "I just arrived / just got here; fine.",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-26"
     }
   ],
   "how-long-stop": [
@@ -15101,6 +15279,52 @@
       "date": "2026-12-25"
     }
   ],
+  "one-more-please": [
+    {
+      "textHash": "2e757148ec8788edc14725d72acd5108c62c03c62d2de48cebd45fca74576ac8",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "ขออีกแก้วครับ",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "ได้ครับ",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "สักครู่นะครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-26"
+    },
+    {
+      "textHash": "2e757148ec8788edc14725d72acd5108c62c03c62d2de48cebd45fca74576ac8",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "Another glass/cup, please; fine.",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "The same as before? / Same again?; fine.",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "Sure, wait a moment, okay?; fine.",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-26"
+    }
+  ],
   "one-more-round": [
     {
       "textHash": "fa20f9451763ec3d7edfb20516c3f093334169797a1df09e84f14a9a68049e8e",
@@ -20843,6 +21067,50 @@
         }
       ],
       "date": "2026-12-25"
+    },
+    {
+      "textHash": "425b6619d562fb7daa62329202acad475cda9ce9858082d267014e7801065dd3",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "กินมังสวิรัติครับ",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "กินไข่ได้ไหมครับ",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "มีร้านเจอยู่แถวนี้ครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-26"
+    },
+    {
+      "textHash": "425b6619d562fb7daa62329202acad475cda9ce9858082d267014e7801065dd3",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "I'm vegetarian (I eat vegetarian food); fine.",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "Do you eat eggs?; fine.",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "There's a vegetarian restaurant around here, you know; fine.",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-26"
     }
   ],
   "very-noisy": [
@@ -22657,6 +22925,52 @@
         }
       ],
       "date": "2026-12-25"
+    }
+  ],
+  "where-do-you-live": [
+    {
+      "textHash": "502c805f54c52045ff87fa153c20da0af2c7d84b6bafbfc8c6ae81d70d0090b2",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "อยู่แถวไหนครับ",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "อยู่ใกล้ ๆ นี่เองครับ",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "อยู่ซอยเดียวกันเลยครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-26"
+    },
+    {
+      "textHash": "502c805f54c52045ff87fa153c20da0af2c7d84b6bafbfc8c6ae81d70d0090b2",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "What area / Roughly where do you live (or stay)?; fine.",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "Near the market; fine.",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "In this lane / soi; fine.",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-26"
     }
   ],
   "where-from": [

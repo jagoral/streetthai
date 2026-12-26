@@ -1,5 +1,5 @@
 import type { LoadedBuildUp, TopicSummary } from "@streetthai/content";
-import { Link } from "@tanstack/react-router";
+import { Link, linkOptions } from "@tanstack/react-router";
 import { useEffect, useMemo, useRef } from "react";
 import type { AudioPlayer } from "../../audio/audio-player.ts";
 import type { SlowerStore } from "../../audio/slower-store.ts";
@@ -40,6 +40,8 @@ export interface BuildUpScreenProps {
   topic: Pick<TopicSummary, "id" | "title">;
   /** The English of the phrase that Next on the last step opens, or `undefined` when it is Done. */
   following: string | undefined;
+  /** Whether its phrase opened it. Back then leads there, and not to the Topic. */
+  isFromPhrase?: boolean;
   audio: AudioPlayer;
   slower: SlowerStore;
   voices: PhraseVoices;
@@ -71,6 +73,7 @@ export function BuildUpScreen({
   buildUp: loaded,
   topic,
   following,
+  isFromPhrase = false,
   audio,
   slower,
   voices,
@@ -153,13 +156,17 @@ export function BuildUpScreen({
         header={
           <>
             <Link
-              to="/topics/$id"
-              params={{ id: topic.id }}
-              resetScroll={false}
+              {...(isFromPhrase
+                ? linkOptions({ to: "/phrases/$id", params: { id: card.id } })
+                : linkOptions({
+                    to: "/topics/$id",
+                    params: { id: topic.id },
+                    resetScroll: false,
+                  }))}
               onClick={(event) => {
                 if (isPlainClick(event)) onBack?.();
               }}
-              aria-label={`Back to ${topic.title}`}
+              aria-label={`Back to ${isFromPhrase ? asTitle(card.meaning) : topic.title}`}
               className={iconButtonClassName}
             >
               <Chevron direction="back" className="size-5.5" />
@@ -186,7 +193,7 @@ export function BuildUpScreen({
               style={{ visibility: isLast ? undefined : "hidden" }}
             >
               <SaveMessage save={save} className="mr-0.5 min-w-0 text-right text-ui-sm" />
-              <SaveButton save={save} />
+              <SaveButton save={save} isAway={isReply} />
               <PhraseMoreSheet
                 card={card}
                 audio={audio}
@@ -236,6 +243,7 @@ export function BuildUpScreen({
             card={card}
             voices={voices}
             reply={isReply ? reply : undefined}
+            isSaved={save.isSaved}
             isPlaying={large.playback.status === "playing"}
             ride={large.ride}
             onChoose={choose}
@@ -279,7 +287,7 @@ export function BuildUpScreen({
                   </div>
                   <div
                     data-slot="step-area"
-                    className="relative flex flex-1 flex-col justify-center py-3"
+                    className="relative flex flex-1 flex-col justify-center py-3 short:py-1"
                   >
                     <div className="relative" style={{ top: lowered[step] }}>
                       <StepLine

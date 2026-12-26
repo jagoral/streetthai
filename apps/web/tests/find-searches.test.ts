@@ -142,6 +142,17 @@ test("a question about what is there finds no dish, because a description does n
   expect(phraseIds("is there wifi")).toEqual(["wifi-password"]);
 });
 
+test("a food finds no dish, also when the description of every dish names it", () => {
+  for (const food of ["peanut", "peanuts", "with peanuts", "shrimp", "egg"]) {
+    const named = dishes.map((dish) => ({
+      ...dish,
+      description: `${dish.description} It comes with ${food}.`,
+    }));
+    expect(findDishes(named, food)).toEqual([]);
+    expect(findWords({ sets, phrases, topics, dishes: named }, food)?.dishes).toEqual([]);
+  }
+});
+
 test("a search for food without something, for an allergy or for a diet finds no dish", () => {
   const typed = [
     "no pork",

@@ -1265,6 +1265,11 @@
       "within": 1,
       "commonerOrder": null
     },
+    "กินปลาไหม": {
+      "whole": 3,
+      "within": 7,
+      "commonerOrder": null
+    },
     "กินมังสวิรัติ": {
       "whole": 0,
       "within": 11,
@@ -1563,6 +1568,11 @@
     "ขออีกหน่อย": {
       "whole": 3,
       "within": 17,
+      "commonerOrder": null
+    },
+    "ขออีกแก้ว": {
+      "whole": 23,
+      "within": 74,
       "commonerOrder": null
     },
     "ขอเช็กบิลหน่อย": {
@@ -5070,6 +5080,11 @@
       "within": 36,
       "commonerOrder": null
     },
+    "สองปีแล้ว": {
+      "whole": 2,
+      "within": 156,
+      "commonerOrder": null
+    },
     "สองร้อยบาท": {
       "whole": 0,
       "within": 0,
@@ -5810,6 +5825,11 @@
       "within": 3842,
       "commonerOrder": null
     },
+    "อยู่มานานแค่ไหนแล้ว": {
+      "whole": 2,
+      "within": 14,
+      "commonerOrder": null
+    },
     "อยู่หน้าตลาด": {
       "whole": 0,
       "within": 1,
@@ -5848,6 +5868,11 @@
     "อยู่แถวนี้เหมือนกัน": {
       "whole": 0,
       "within": 8,
+      "commonerOrder": null
+    },
+    "อยู่แถวไหน": {
+      "whole": 0,
+      "within": 52,
       "commonerOrder": null
     },
     "อยู่ไหน": {
@@ -6845,6 +6870,11 @@
       "within": 21,
       "commonerOrder": null
     },
+    "เพิ่งมา": {
+      "whole": 14,
+      "within": 1391,
+      "commonerOrder": null
+    },
     "เพิ่มสิบบาท": {
       "whole": 0,
       "within": 0,
@@ -7163,6 +7193,11 @@
     "เหมือนเดิม": {
       "whole": 58,
       "within": 4330,
+      "commonerOrder": null
+    },
+    "เหมือนเดิมไหม": {
+      "whole": 1,
+      "within": 41,
       "commonerOrder": null
     },
     "เหลือแค่ริมทางเดิน": {
@@ -7760,6 +7795,11 @@
       "within": 0,
       "commonerOrder": null
     },
+    "ใกล้ตลาด": {
+      "whole": 0,
+      "within": 1,
+      "commonerOrder": null
+    },
     "ใกล้ถึงแล้ว": {
       "whole": 33,
       "within": 154,
@@ -7838,6 +7878,11 @@
     "ใช้ไม่ได้": {
       "whole": 23,
       "within": 1107,
+      "commonerOrder": null
+    },
+    "ในซอยนี้": {
+      "whole": 0,
+      "within": 3,
       "commonerOrder": null
     },
     "ใบ": {
@@ -7999,6 +8044,11 @@
       "whole": 0,
       "within": 0,
       "commonerOrder": "ได้ บัตร นี่ รับ กระเป๋า"
+    },
+    "ได้รอเดี๋ยวนะ": {
+      "whole": 6,
+      "within": 11,
+      "commonerOrder": null
     },
     "ได้รอแป๊บหนึ่งนะ": {
       "whole": 1,
@@ -8378,11 +8428,6 @@
     "ไม่มี": {
       "whole": 1938,
       "within": 164359,
-      "commonerOrder": null
-    },
-    "ไม่มีปัญหา": {
-      "whole": 711,
-      "within": 3447,
       "commonerOrder": null
     },
     "ไม่มีอะไร": {

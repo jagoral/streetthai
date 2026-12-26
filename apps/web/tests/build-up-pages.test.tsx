@@ -7,6 +7,7 @@ import { daysAfter, learner } from "./billing-harness.ts";
 import { slot } from "./ball-ride-harness.tsx";
 import { buildUpCatalog, meantReplyCatalog } from "./build-up-library.ts";
 import { frozenCatalog } from "./frozen-pack.ts";
+import { courseUpTo } from "./home-source.ts";
 
 const content = buildUpCatalog;
 
@@ -216,8 +217,9 @@ test("Next on the last step opens a new phrase of the Scene, and does not move t
   await expect.poll(app.address).toBe("/phrases/takeaway");
 });
 
-test("a sentence that was built has its tick in the Topic, and Home stays where it was", async () => {
-  const app = await mountApp("/phrases/build/can#3", { content, local: opened("how-much") });
+test("a sentence that was built has its tick in the Topic, and Home counts it and stays at its phrase", async () => {
+  const local = opened(...courseUpTo(content, "how-much"));
+  const app = await mountApp("/phrases/build/can#3", { content, local });
   await expect.element(page.getByRole("heading", { level: 1, name: "Can I pay?" })).toBeVisible();
   const name = "Open: Can I pay by scanning a QR code?";
   const row = page.getByRole("link", { name, exact: true });
@@ -228,13 +230,14 @@ test("a sentence that was built has its tick in the Topic, and Home stays where 
     return page.getByRole("main").element().textContent;
   };
   const home = await homeText();
+  expect(home).toContain(" 2 of 5.");
   await app.router.navigate({ to: "/topics/$id", params: { id: "first-days" } });
   await expect.element(row).toBeVisible();
   await app.router.navigate({ to: "/phrases/build/$id", params: { id: "can" }, hash: "4" });
   await expect.element(page.getByText(/^The sentence is complete/)).toBeVisible();
   await app.router.navigate({ to: "/topics/$id", params: { id: "first-days" } });
   await expect.element(ticked).toBeVisible();
-  expect(await homeText()).toBe(home);
+  expect(await homeText()).toBe(home.replace(" 2 of 5.", " 2 of 5. 2 opened."));
 });
 
 test("after the last step Next says which new phrase comes, and opens it", async () => {
@@ -442,18 +445,24 @@ test("before the last step nobody sees or hears that the sentence is complete", 
 test.each([
   [320, 568],
   [375, 553],
+  [360, 592],
   [360, 640],
-])("at %i x %i “The sentence is complete.” stands over the player", async (width, height) => {
-  await page.viewport(width, height);
-  await mountApp("/phrases/build/can#4", { content });
-  const ends = page.getByText(/^The sentence is complete\./);
-  await expect.element(ends).toBeVisible();
-  const player = document.querySelector('[data-slot="screen-footer"]');
-  const replies = page.getByRole("group", { name: "What they may say back" }).element();
-  const underSentence = page
-    .getByText(/^Next: “How much is this\?”$/)
-    .element()
-    .getBoundingClientRect();
-  expect(underSentence.top).toBeLessThanOrEqual(player?.getBoundingClientRect().top ?? 0);
-  expect(underSentence.bottom).toBeLessThanOrEqual(replies.getBoundingClientRect().top);
-});
+  [375, 667],
+])(
+  "at %i x %i “The sentence is complete.” stands clear of the player and its soft edge",
+  async (width, height) => {
+    await page.viewport(width, height);
+    await mountApp("/phrases/build/can#4", { content });
+    const ends = page.getByText(/^The sentence is complete\./);
+    await expect.element(ends).toBeVisible();
+    const player = document.querySelector('[data-slot="screen-footer"]');
+    const edge = document.querySelector('[data-slot="scroll-fade"]') ?? player;
+    const replies = page.getByRole("group", { name: "What they may say back" }).element();
+    const underSentence = page
+      .getByText(/^Next: “How much is this\?”$/)
+      .element()
+      .getBoundingClientRect();
+    expect(underSentence.top).toBeLessThanOrEqual(edge?.getBoundingClientRect().top ?? 0);
+    expect(underSentence.bottom).toBeLessThanOrEqual(replies.getBoundingClientRect().top);
+  },
+);

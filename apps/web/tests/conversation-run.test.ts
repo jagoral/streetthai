@@ -118,6 +118,17 @@ describe("line by line", () => {
     expect([again.saying?.part, isSlowed(again), again.turn]).toEqual(["sounds", false, slow.turn]);
   });
 
+  test("the new vowel is explained before and after the line is heard, and called to mind in Talk with Bee", () => {
+    const own = after(first(), "next");
+    const helps = [own, said(after(own, "pressed", "landed")), after(own, "next", "next")].map(
+      (run) => noteOf(run, step(run), "male")?.letter?.letter,
+    );
+    expect(helps).toEqual(["ʉ", "ʉ", undefined]);
+    expect(plain(at({ part: "talk", key: "own-name" }, polish))).toBe(
+      "Say your name, lips spread for ʉ.",
+    );
+  });
+
   test("the first note says what a line and its colour show, and that a tone can change a word", () => {
     expect(plain(first())).toContain(
       "The line and its colour show the tone of each syllable. Another tone can make another word.",
@@ -219,7 +230,7 @@ test("a written name stands in the line and is never empty space", () => {
   const wrote = conversationRun(writes, { type: "wrote", name: "  Jo " });
   expect([wrote.choices.name, status(wrote)]).toEqual([
     "Jo",
-    "Your turn: My name’s Jo. chʉ̂ʉ Jo kráp. Now say it with your own name.",
+    "Your turn: My name’s Jo. chʉ̂ʉ Jo kráp. Now say it with your own name. ʉ: This letter is a vowel. Say “oo” as in “food”, with your lips spread, not round.",
   ]);
   expect(after(writes, "cancelled").choices.name).toBe("");
 });

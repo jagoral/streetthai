@@ -4361,6 +4361,28 @@
       "problems": [],
       "better": null,
       "date": "2026-12-25"
+    },
+    {
+      "textHash": "24407d2635d7d31f72ece214a5ccc5289589ad2fa0abbc6999003241fbc28c15",
+      "backTranslation": {
+        "line": "I don't eat beef. (polite, male speaker)",
+        "replies": [
+          "Would you like pork?",
+          "What would you like? (literally \"what would be good to have?\"; as a seller asks a customer who is choosing)"
+        ]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-26"
     }
   ],
   "dont-eat-meat": [
@@ -4382,6 +4404,25 @@
       "problems": [],
       "better": null,
       "date": "2026-12-25"
+    },
+    {
+      "textHash": "28266817cef65228e586f11f666dd5b3646343697ef1d4ade295921ef0fca4bf",
+      "backTranslation": {
+        "line": "I don't eat meat. (meat of any animal; it does not say anything about eggs, fish sauce or stock; polite, male speaker)",
+        "replies": ["And what about eggs?", "Do you eat fish?"]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-26"
     }
   ],
   "dont-eat-pork": [
@@ -4403,6 +4444,28 @@
       "problems": [],
       "better": null,
       "date": "2026-12-25"
+    },
+    {
+      "textHash": "166247b48da4f9a0eadec66b9f53988f007cda37a5ea8d38bf26483ba286dfbf",
+      "backTranslation": {
+        "line": "I don't eat pork. (polite, male speaker)",
+        "replies": [
+          "Would you like chicken?",
+          "What would you like? (as a seller asks a customer who is choosing)"
+        ]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-26"
     }
   ],
   "dont-feel-well": [
@@ -7195,6 +7258,27 @@
       ],
       "better": null,
       "date": "2026-12-25"
+    }
+  ],
+  "how-long-here": [
+    {
+      "textHash": "cb851b9b09e268d369a8b8816eafeed82efeb1341f096cc6bbfd3f7102955e82",
+      "backTranslation": {
+        "line": "How long have you been living here? (or \"staying here\"; who and where are left out; polite, male speaker)",
+        "replies": ["Two years now.", "I have only just come. (just arrived)"]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-26"
     }
   ],
   "how-long-stop": [
@@ -12448,6 +12532,46 @@
       "problems": [],
       "better": null,
       "date": "2026-12-25"
+    }
+  ],
+  "one-more-please": [
+    {
+      "textHash": "26753809651301d85801ea6f54c4849e5d15cde3644bd50dc2da41d0469b3f0c",
+      "backTranslation": {
+        "line": "Another glass, please. (one more drink in a glass or cup; polite, male speaker)",
+        "replies": ["The same again?", "Sure, just a moment."]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-26"
+    },
+    {
+      "textHash": "2e757148ec8788edc14725d72acd5108c62c03c62d2de48cebd45fca74576ac8",
+      "backTranslation": {
+        "line": "Another glass, please. (one more drink in a glass or cup; polite, male speaker)",
+        "replies": ["The same again?", "Sure, just a moment."]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-26"
     }
   ],
   "one-more-round": [
@@ -19357,6 +19481,25 @@
       "problems": [],
       "better": null,
       "date": "2026-12-25"
+    },
+    {
+      "textHash": "425b6619d562fb7daa62329202acad475cda9ce9858082d267014e7801065dd3",
+      "backTranslation": {
+        "line": "I'm vegetarian. (literally \"I eat vegetarian food\"; polite, male speaker)",
+        "replies": ["Do you eat eggs?", "There's a vegetarian restaurant around here."]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-26"
     }
   ],
   "very-noisy": [
@@ -20818,6 +20961,27 @@
       "problems": [],
       "better": null,
       "date": "2026-12-25"
+    }
+  ],
+  "where-do-you-live": [
+    {
+      "textHash": "502c805f54c52045ff87fa153c20da0af2c7d84b6bafbfc8c6ae81d70d0090b2",
+      "backTranslation": {
+        "line": "Whereabouts do you live? (could also be \"Whereabouts are you?\" or \"Whereabouts is it?\", because who or what is left out; polite, male speaker)",
+        "replies": ["Near the market.", "In this lane. (the small side street where they are now)"]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-26"
     }
   ],
   "where-from": [

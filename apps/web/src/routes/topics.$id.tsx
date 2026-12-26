@@ -85,6 +85,7 @@ function TopicOnPhone() {
       voice={useLearnerVoice(db)}
       focusReturn={focusReturn}
       memory={stage}
+      onStart={places.start}
       onBack={() => listScroll.returnTo("phrases")}
     />
   );
@@ -127,6 +128,7 @@ function TopicOnDesktop() {
       audio={audio}
       voice={voice}
       onVoiceChange={choose}
+      onStart={places.start}
       memory={stage}
       focusReturn={focusReturn}
     />

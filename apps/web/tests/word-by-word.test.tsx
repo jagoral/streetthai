@@ -161,7 +161,8 @@ test.each([1024, 1280, 1920])(
     const show = page.getByRole("button", { name: "Show to Local" });
     const save = page.getByRole("button", { name: "Save phrase" });
     await expect.element(row).toBeVisible();
-    const lefts = () => [row, save, show].map((one) => boxOf(one.element()).left);
+    const places = [row, show, save].map((one) => one.element());
+    const lefts = () => places.map((place) => boxOf(place).left);
     const before = lefts();
     expect(before).toEqual(before.toSorted((one, other) => one - other));
 
@@ -169,6 +170,7 @@ test.each([1024, 1280, 1920])(
     const label = page.getByText("Their voice", { exact: true });
     await expect.element(label).toBeVisible();
     expect(lefts()).toEqual(before);
+    await expect.element(save).not.toBeInTheDocument();
     expect(boxOf(label.element()).left - boxOf(show.element()).right).toBeGreaterThanOrEqual(16);
   },
 );

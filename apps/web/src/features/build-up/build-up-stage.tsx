@@ -25,7 +25,7 @@ import {
 } from "../phrases/stage-cards.tsx";
 import { VoiceSwitch } from "../phrases/voice-switch.tsx";
 import { useWordMeanings } from "../phrases/word-meanings.ts";
-import { SaveMessage, StageSave } from "../saved/save-button.tsx";
+import { SaveMessage, saveSlot, StageSaveWithMessage } from "../saved/save-button.tsx";
 import { SentenceEnds } from "./sentence-ends.tsx";
 import { fromTheStart } from "../steps/use-open-step.ts";
 import type { BuildUpScreenProps } from "./build-up-screen.tsx";
@@ -40,7 +40,10 @@ import { TrailBar } from "../steps/trail-bar.tsx";
 import { useBuildUp } from "./use-build-up.ts";
 import { stageMeanings, useStageSteps } from "./use-stage-steps.ts";
 
-export interface BuildUpStageProps extends Omit<BuildUpScreenProps, "topic" | "onBack"> {
+export interface BuildUpStageProps extends Omit<
+  BuildUpScreenProps,
+  "topic" | "onBack" | "isFromPhrase"
+> {
   /** Which Reply Variant stands in the large place first, on the last step. */
   startWithReply?: number | undefined;
   /** Hears whether a clip plays, and how to play or stop it. */
@@ -115,6 +118,7 @@ export function BuildUpStage({
   const isWide = window.width >= 1200;
   /** Whether there is room for a sentence of two or three lines between Next and Slower. */
   const hasRoom = window.width >= 1280;
+  const isUnderSave = hasRoom && window.height >= 780;
   const cardWord = cardWordSize(lines, window, reply === undefined ? card.firstRow : undefined);
 
   function toggle() {
@@ -151,6 +155,10 @@ export function BuildUpStage({
     const picked = cards[index];
     if (!isLast || picked === undefined) return;
     if (reply === undefined && (sounds || run.waits !== undefined)) buildUp.stop();
+    if (document.activeElement?.matches(`[data-slot="${saveSlot}"]`) === true) {
+      const openStroke = '[data-slot="trail"] [aria-current="step"]';
+      page.current?.querySelector<HTMLElement>(openStroke)?.focus({ preventScroll: true });
+    }
     trade(index);
     setChosen(picked.reply);
     setStartUrl(picked.reply === undefined ? undefined : picked.line.clip?.url);
@@ -182,7 +190,8 @@ export function BuildUpStage({
     style: { visibility: isLast ? undefined : "hidden" },
   } as const;
   const note = previewNote(reply?.line ?? buildUp.line);
-  const ends = isLast && save.message === undefined && playback.status !== "failed" && (
+  const hasEndsRoom = hasRoom || save.message === undefined;
+  const ends = isLast && hasEndsRoom && playback.status !== "failed" && (
     <SentenceEnds
       following={following}
       hasRoom={hasRoom}
@@ -198,7 +207,6 @@ export function BuildUpStage({
         controls={
           <>
             <div {...arrives} className="flex gap-2">
-              <StageSave save={save} />
               <ThaiWindow
                 trigger={
                   <button
@@ -215,6 +223,11 @@ export function BuildUpStage({
                 name={card.meaning}
                 playback={card.lines[voice].clip && { ...buildUp.playback, toggle }}
                 note={previewNote(card.lines[voice])}
+              />
+              <StageSaveWithMessage
+                save={save}
+                isAway={reply !== undefined}
+                isMessageElsewhere={!isUnderSave}
               />
             </div>
             <VoiceSwitch
@@ -282,10 +295,12 @@ export function BuildUpStage({
               note !== undefined && <span className="shrink-0">{note}</span>
             )}
             {!hasRoom && ends}
-            <SaveMessage
-              save={save}
-              className={cn("min-w-0 text-right", (hasRoom || !ends) && "ml-auto")}
-            />
+            {!isUnderSave && (
+              <SaveMessage
+                save={save}
+                className={cn("min-w-0 text-right", (hasRoom || !ends) && "ml-auto")}
+              />
+            )}
           </div>
           <div className="grid">
             {steps.map(({ meaning }, index) => {
@@ -349,6 +364,7 @@ export function BuildUpStage({
                   key={index}
                   line={line}
                   number={index + 1}
+                  isSaved={save.isSaved}
                   word={cardWord && cardWord * window.scale}
                   onChoose={() => choose(index)}
                 />

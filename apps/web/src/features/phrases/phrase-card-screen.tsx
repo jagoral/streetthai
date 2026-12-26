@@ -65,6 +65,8 @@ export interface PhraseCardScreenProps {
   also?: ((card: PhraseCard) => ReactNode) | undefined;
   /** What stands at the foot of a card, such as the name of the Scene that ends with it. */
   foot?: ((card: PhraseCard) => ReactNode) | undefined;
+  /** What stands at the end of the line over the title of a card. */
+  aside?: ((card: PhraseCard) => ReactNode) | undefined;
   /** Hears a tap on the arrow back to the list. */
   onBack?: () => void;
   /** Hears a tap on Done, which leads to the list too. */
@@ -106,6 +108,7 @@ export function PhraseCardScreen({
   opensWithReply = false,
   also,
   foot,
+  aside,
   onBack,
   onDone,
 }: PhraseCardScreenProps) {
@@ -174,6 +177,7 @@ export function PhraseCardScreen({
               <>
                 <SaveMessage save={saved.save} className="mr-0.5 min-w-0 text-right text-ui-sm" />
                 <SaveButton
+                  isAway={large !== undefined}
                   save={{
                     ...saved.save,
                     toggle: () => {
@@ -230,18 +234,26 @@ export function PhraseCardScreen({
           ride.endNow();
         }}
         drawn={(other) => (
-          <CardBody card={other} voices={voices} also={also?.(other)} foot={foot?.(other)} />
+          <CardBody
+            card={other}
+            voices={voices}
+            also={also?.(other)}
+            foot={foot?.(other)}
+            aside={aside?.(other)}
+          />
         )}
       >
         <CardBody
           card={card}
           voices={voices}
           reply={reply}
+          isSaved={saved?.save.isSaved}
           isPlaying={playback.status === "playing"}
           ride={ride}
           onChoose={choose}
           also={also?.(card)}
           foot={foot?.(card)}
+          aside={aside?.(card)}
         />
       </PhraseSwipe>
       <SaidAfterSound

@@ -36,7 +36,7 @@ import { FinishedNote } from "./finished-note.tsx";
 import type { StrokeLook } from "./line-strokes.tsx";
 import { openedIds, progressIn } from "./opened-phrases.ts";
 import type { Places } from "./places.ts";
-import { topicAct } from "./topic-act.ts";
+import { pressAct, topicAct } from "./topic-act.ts";
 import { NotOpenedLine } from "./not-opened-line.tsx";
 import { TopicActWords } from "./topic-act-words.tsx";
 import { TopicPicture } from "./topic-picture.tsx";
@@ -62,6 +62,8 @@ export interface TopicStageProps {
   audio: AudioPlayer;
   voice: Voice;
   onVoiceChange: (voice: Voice) => void;
+  /** Hears that Start or Continue opens a phrase of the Topic, so that Home goes on there. */
+  onStart: (phrase: PhraseSummary) => void;
   memory: StageMemory;
   focusReturn: FocusReturn;
   motion?: RideMotion | undefined;
@@ -87,6 +89,7 @@ export function TopicStage({
   audio,
   voice,
   onVoiceChange,
+  onStart,
   memory,
   focusReturn,
   motion,
@@ -122,6 +125,7 @@ export function TopicStage({
       act &&
       (() => {
         focusReturn.opened(actName, leadsTo);
+        pressAct(open, onStart);
         void navigate(act);
       }),
   });
@@ -169,7 +173,11 @@ export function TopicStage({
             <>
               <Link
                 {...act}
-                {...actOpener}
+                ref={actOpener.ref}
+                onClick={(event) => {
+                  actOpener.onClick(event);
+                  pressAct(open, onStart);
+                }}
                 aria-label={open?.name}
                 aria-keyshortcuts="Enter"
                 className="flex min-h-16 items-center rounded-full bg-primary px-10 text-ui-lead-lg font-medium text-primary-foreground transition-[scale] duration-120 ease-settle active:scale-98 motion-reduce:active:scale-100"

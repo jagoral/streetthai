@@ -1659,8 +1659,10 @@
             "id": "your-stay",
             "title": "Your stay in Thailand",
             "phrases": [
+              "how-long-here",
               "here-a-week",
               "staying-another-month",
+              "where-do-you-live",
               "live-near-here",
               "came-alone",
               "came-for-the-food"
@@ -1695,6 +1697,22 @@
       "items": [
         {
           "kind": "phrase",
+          "id": "how-long-here",
+          "situation": "About me, Your stay in Thailand",
+          "intent": "Ask another newcomer, or anyone who came from somewhere else, how long they have been in this place so far.",
+          "sentence": "question",
+          "replies": 2,
+          "notes": [
+            "The line means: How long have you been here?",
+            "Said to: Someone you have just met. Address: Their nickname once you know it. Before that, older sibling when unsure.",
+            "They may reply: Two years already.",
+            "They may reply: I've only just come.",
+            "A word-for-word translation goes wrong here.",
+            "From an earlier review: The short everyday question between new friends, without a word for you unless the line needs it. It asks about the time up to now, not about how long somebody will stay. Say it with the verb for being or living in a place, because with come alone it sounds as if a verb is missing. The replies are short, natural answers with the time first."
+          ]
+        },
+        {
+          "kind": "phrase",
           "id": "here-a-week",
           "situation": "About me, Your stay in Thailand",
           "intent": "Say how long you have been in Thailand so far.",
@@ -1724,6 +1742,22 @@
             "A word-for-word translation goes wrong here.",
             "What a Learner swaps in: your own time",
             "From an earlier review: Put the number after the month in its short spoken form, nʉng. The tip: for two months, say ìik sɔ̌ɔng dʉan, without nʉng. Here ìik means more time from now."
+          ]
+        },
+        {
+          "kind": "phrase",
+          "id": "where-do-you-live",
+          "situation": "About me, Your stay in Thailand",
+          "intent": "Ask a new friend which part of town they live in, in the shortest natural form.",
+          "sentence": "question",
+          "replies": 2,
+          "notes": [
+            "The line means: Where do you live?",
+            "Said to: Someone you have just met. Address: Their nickname once you know it. Before that, older sibling when unsure.",
+            "They may reply: Near the market.",
+            "They may reply: In this lane.",
+            "A word-for-word translation goes wrong here.",
+            "From an earlier review: No word for you, unless the line needs it. It must ask where somebody lives, not where they are at this moment. The replies name a kind of place and no address."
           ]
         },
         {
@@ -1927,8 +1961,8 @@
             "The line means: I don't eat meat.",
             "Said to: A food vendor, such as Lek. Address: Older sibling, or aunt or uncle for someone your parents' age.",
             "They may reply: What about egg?",
-            "They may reply: No problem.",
-            "From an earlier review: This is about what you choose to eat. Say nothing about health, illness or safety, and give no reason, in the tip and in the replies. The tip, in exactly these words: Nʉ́a-sàt is the meat of any animal. If a friend invites you home, say it before the day, not at the table."
+            "They may reply: Do you eat fish?",
+            "From an earlier review: This is about what you choose to eat. Say nothing about health, illness or safety, and give no reason, in the tip and in the replies. The tip, in exactly these words: Nʉ́a-sàt is the word for meat. A dish without meat can still have fish sauce, oyster sauce, shrimp paste or meat stock in it. Keep the line, the Word Meanings, the tip and the first reply exactly. The second reply is new: the vendor asks whether you eat fish, in the shortest everyday form. No reply says what a dish has or has not, because two beginners took that as a promise about the next dish."
           ]
         },
         {
@@ -1942,8 +1976,8 @@
             "The line means: I don't eat pork.",
             "Said to: A food vendor, such as Lek. Address: Older sibling, or aunt or uncle for someone your parents' age.",
             "They may reply: Would you like chicken?",
-            "They may reply: No problem.",
-            "From an earlier review: This is about what you choose to eat. Say nothing about health, illness or safety, and give no reason, in the tip and in the replies. The tip, in exactly these words: Say it before you order, because many dishes come with pork."
+            "They may reply: What would you like?",
+            "From an earlier review: This is about what you choose to eat. Say nothing about health, illness or safety, and give no reason, in the tip and in the replies. The tip, in exactly these words: Say it before you order, because many dishes come with pork. A dish without it can still have pork stock in it. Keep the line, the Word Meanings, the tip and the first reply exactly. The second reply is new: the everyday question of a vendor, with the same words as the reply on We'll eat here. No reply says what a dish has or has not, because two beginners took that as a promise about the next dish."
           ]
         },
         {
@@ -1957,8 +1991,8 @@
             "The line means: I don't eat beef.",
             "Said to: A food vendor, such as Lek. Address: Older sibling, or aunt or uncle for someone your parents' age.",
             "They may reply: Would you like pork?",
-            "They may reply: No problem.",
-            "From an earlier review: This is about what you choose to eat. Say nothing about health, illness or safety, and give no reason, in the tip and in the replies."
+            "They may reply: What would you like?",
+            "From an earlier review: This is about what you choose to eat. Say nothing about health, illness or safety, and give no reason, in the tip and in the replies. Keep the line, the Word Meanings, the tip and the first reply exactly. The second reply is new: the everyday question of a vendor, with the same words as the reply on We'll eat here. It promises nothing."
           ]
         },
         {
@@ -1974,7 +2008,7 @@
             "They may reply: Do you eat eggs?",
             "They may reply: There is a vegetarian place near here.",
             "A word-for-word translation goes wrong here.",
-            "From an earlier review: This is about what people choose to eat. Say nothing about health, illness or safety, give no personal reason, and never say what a dish contains or is free of. The tip, in exactly these words: Some people who say this still eat egg and milk. Eating jee is stricter: gin jee, I eat strict vegan food."
+            "From an earlier review: This is about what people choose to eat. Say nothing about health, illness or safety, give no personal reason, and never say that a dish is free of something. Keep the line, the Word Meanings and the replies exactly. The tip, in exactly these words: Some vegetarians eat egg and milk. A dish without meat can still have fish sauce, oyster sauce, shrimp paste or meat stock in it."
           ]
         },
         {
@@ -2008,7 +2042,14 @@
           {
             "id": "sit-down-and-choose",
             "title": "Sit down and choose",
-            "phrases": ["eat-here", "menu-please", "can-i-order", "whats-good", "want-to-try-this"]
+            "phrases": [
+              "eat-here",
+              "menu-please",
+              "can-i-order",
+              "whats-good",
+              "want-to-try-this",
+              "one-pad-thai"
+            ]
           },
           {
             "id": "order-it-your-way",
@@ -2027,19 +2068,12 @@
           {
             "id": "coffee-and-cold-drinks",
             "title": "Coffee and cold drinks",
-            "phrases": ["iced-coffee", "no-sugar", "less-ice", "same-again"]
+            "phrases": ["iced-coffee", "no-sugar", "less-ice", "one-more-please", "same-again"]
           },
           {
             "id": "at-the-table",
             "title": "At the table",
-            "phrases": [
-              "food-not-here",
-              "no-ice",
-              "too-spicy",
-              "not-my-order",
-              "didnt-order-this",
-              "so-full"
-            ]
+            "phrases": ["food-not-here", "no-ice", "too-spicy", "not-my-order", "didnt-order-this"]
           }
         ],
         "bestKnown": "less-spicy",
@@ -2124,6 +2158,22 @@
             "Said to: A food vendor, such as Lek. Address: Older sibling, or aunt or uncle for someone your parents' age.",
             "They may reply: It's a bit spicy, OK?",
             "They may reply: Good choice!"
+          ]
+        },
+        {
+          "kind": "phrase",
+          "id": "one-pad-thai",
+          "situation": "Street food and drinks, Sit down and choose",
+          "intent": "Order one plate of a dish by its name, the same way as the iced coffee line: pad thai, plate, one. No word for ask for.",
+          "sentence": "statement",
+          "replies": 2,
+          "notes": [
+            "The line means: One pad thai, please.",
+            "Said to: A food vendor, such as Lek. Address: Older sibling, or aunt or uncle for someone your parents' age.",
+            "They may reply: Is that all?",
+            "They may reply: Shrimp or pork?",
+            "What a Learner swaps in: another dish from the Word Set Thai dishes",
+            "From an earlier review: The tip, in exactly these words: Put another dish in place of pàt-tai. For a curry use tûai, bowl, and for khao soi use chaam, noodle bowl."
           ]
         },
         {
@@ -2287,6 +2337,22 @@
         },
         {
           "kind": "phrase",
+          "id": "one-more-please",
+          "situation": "Street food and drinks, Coffee and cold drinks",
+          "intent": "Order one more glass of what you are drinking: ask for, more, and the word that counts glasses.",
+          "sentence": "statement",
+          "replies": 2,
+          "notes": [
+            "The line means: One more, please.",
+            "Said to: A food vendor, such as Lek. Address: Older sibling, or aunt or uncle for someone your parents' age.",
+            "They may reply: The same again?",
+            "They may reply: Sure, one moment.",
+            "A word-for-word translation goes wrong here.",
+            "From an earlier review: Three short words. No number is needed, because the counting word alone means one. The tip: for one more plate, use the word that counts plates instead of the one for glasses."
+          ]
+        },
+        {
+          "kind": "phrase",
           "id": "same-again",
           "situation": "Street food and drinks, Coffee and cold drinks",
           "intent": "Order the same thing as before: another round now, or your usual dish on the next visit.",
@@ -2372,21 +2438,6 @@
             "The wrong register can offend or mislead here.",
             "How locals use it: Said with a smile, it is a small mix-up and nobody loses face.",
             "From an earlier review: The tip says that this is the more polite version, because it starts with excuse me. It keeps the note on mâi dâai from the current card."
-          ]
-        },
-        {
-          "kind": "phrase",
-          "id": "so-full",
-          "situation": "Street food and drinks, At the table",
-          "intent": "Say happily that you cannot eat any more. It also turns down more food politely.",
-          "sentence": "statement",
-          "replies": 2,
-          "notes": [
-            "The line means: I'm so full!",
-            "Said to: A Thai friend, such as Nat. Address: Their nickname.",
-            "They may reply: Have a little more!",
-            "They may reply: Was it good?",
-            "From an earlier review: Keep the line, the Word Meanings, the tip and the other reply exactly. Only the reply that asked 'Really?' changes: the recorded voice says that word wrongly, so do not use it."
           ]
         },
         {
@@ -6234,8 +6285,8 @@
               "where-are-you-now",
               "in-front-of-7-eleven",
               "sorry-im-late",
-              "one-pad-thai",
               "cheers",
+              "so-full",
               "what-did-you-do-yesterday"
             ]
           },
@@ -6483,22 +6534,6 @@
         },
         {
           "kind": "phrase",
-          "id": "one-pad-thai",
-          "situation": "Plans with friends, At dinner",
-          "intent": "Order one plate of a dish by its name, the same way as the iced coffee line: pad thai, plate, one. No word for ask for.",
-          "sentence": "statement",
-          "replies": 2,
-          "notes": [
-            "The line means: One pad thai, please.",
-            "Said to: A food vendor, such as Lek. Address: Older sibling, or aunt or uncle for someone your parents' age.",
-            "They may reply: Is that all?",
-            "They may reply: Shrimp or pork?",
-            "What a Learner swaps in: another dish from the Word Set Thai dishes",
-            "From an earlier review: The tip, in exactly these words: Put another dish in place of pàt-tai. For a curry use tûai, bowl, and for khao soi use chaam, noodle bowl."
-          ]
-        },
-        {
-          "kind": "phrase",
           "id": "cheers",
           "situation": "Plans with friends, At dinner",
           "intent": "Said when glasses touch.",
@@ -6508,6 +6543,21 @@
           "notes": [
             "The line means: Cheers!",
             "Said to: A Thai friend, such as Nat. Address: Their nickname."
+          ]
+        },
+        {
+          "kind": "phrase",
+          "id": "so-full",
+          "situation": "Plans with friends, At dinner",
+          "intent": "Say happily that you cannot eat any more. It also turns down more food politely.",
+          "sentence": "statement",
+          "replies": 2,
+          "notes": [
+            "The line means: I'm so full!",
+            "Said to: A Thai friend, such as Nat. Address: Their nickname.",
+            "They may reply: Have a little more!",
+            "They may reply: Was it good?",
+            "From an earlier review: Keep the line, the Word Meanings, the tip and the other reply exactly. Only the reply that asked 'Really?' changes: the recorded voice says that word wrongly, so do not use it."
           ]
         },
         {
@@ -8001,7 +8051,7 @@
       "buildUps": [],
       "wordSet": {
         "note": "52 is “five ten two”. In 20, two becomes yîi. One at the end becomes èt, as in 11, 21 and 31.",
-        "endsOn": "table-for-two"
+        "endsOn": "bottle-of-water"
       }
     },
     {
@@ -8627,7 +8677,7 @@
       "buildUps": [],
       "wordSet": {
         "note": "Nám and a fruit make a drink: nám-sôm, orange juice, and nám-má-práao, coconut water.",
-        "endsOn": "get-some-water"
+        "endsOn": "one-more-please"
       }
     },
     {
@@ -9067,7 +9117,7 @@
       "buildUps": [],
       "wordSet": {
         "note": "The card gives the full name of Thursday. People often say just wan pá-rʉ́-hàt.",
-        "endsOn": "see-you-tomorrow"
+        "endsOn": "cant-go-today"
       }
     },
     {
@@ -10003,7 +10053,7 @@
       ],
       "buildUps": [],
       "wordSet": {
-        "endsOn": "in-front-of-7-eleven"
+        "endsOn": "turn-left-up-ahead"
       }
     },
     {
@@ -10724,7 +10774,7 @@
       "buildUps": [],
       "wordSet": {
         "note": "Thai often leaves out “I” and “you”. Not sure of an adult's age? Say pîi, not bpâa or lung.",
-        "endsOn": "this-is-my-friend"
+        "endsOn": "what-to-call-you"
       }
     },
     {
@@ -10817,7 +10867,7 @@
       "buildUps": [],
       "wordSet": {
         "note": "You will often hear fà-ràng for a Westerner. It is casual, and usually not meant to be rude.",
-        "endsOn": "came-alone"
+        "endsOn": "this-is-my-friend"
       }
     },
     {
@@ -11364,7 +11414,7 @@
       "buildUps": [],
       "wordSet": {
         "note": "Do not point at people or things with your foot, because people find it rude.",
-        "endsOn": "leg-hurts"
+        "endsOn": "stomach-hurts"
       }
     },
     {
