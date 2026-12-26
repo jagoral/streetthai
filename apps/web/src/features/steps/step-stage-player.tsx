@@ -3,44 +3,36 @@ import { useSlower } from "../../audio/slower-store.ts";
 import { Chevron } from "../../components/chevron.tsx";
 import { cn } from "../../lib/utils.ts";
 import { KeyHint, StageSlower } from "../../stage/stage-controls.tsx";
-import { ignoreHeldKey, keepFocus } from "../../stage/stage-keys.ts";
-import {
-  PlayGlyph,
-  Tick,
-  awayClassName,
-  faceClassName,
-  type StepControls,
-} from "./step-player.tsx";
+import { keepFocus } from "../../stage/stage-keys.ts";
+import { PlayGlyph, Tick, pressProps, type StepControls } from "./step-player.tsx";
 
 export interface StepStagePlayerProps extends StepControls {
-  /** The large button, for a screen that has to put the focus somewhere. */
+  /** Play, for a screen that has to put the focus somewhere. */
   main: RefObject<HTMLButtonElement | null>;
   /** What may stand right of Next. The player then takes the whole row, with Slower at its end. */
   beside?: ReactNode;
 }
 
 /**
- * The player of a page of steps on a desktop stage: the large button and the key that presses it, the small one
- * and its key, and Slower. Both buttons keep their elements while they change into each other's work.
+ * The player of a page of steps on a desktop stage: Play and its key, Next and its key, and Slower. Once the
+ * step was heard, Next turns dark. While Play has the focus, Enter still belongs to Next.
  */
 export function StepStagePlayer({
   buttons,
   names,
   isEnd = false,
+  onward = "Next",
   ride,
-  home,
   onMain,
-  onSide,
+  onNext,
   onPressStart,
   slower,
   main,
+  next,
   beside,
 }: StepStagePlayerProps) {
   const isSlower = useSlower(slower);
-  const isNext = buttons.main === "next";
-  const goesOn = buttons.side === "next";
-  const isHome = home === "main";
-  const isAway = ride.ballIsOut;
+  const press = pressProps(onPressStart);
   return (
     <section
       aria-label="Player"
@@ -52,77 +44,45 @@ export function StepStagePlayer({
       <button
         ref={(button) => {
           main.current = button;
-          if (isHome) ride.home.current = button;
+          ride.home.current = button;
         }}
         type="button"
         aria-label={names.main}
-        aria-keyshortcuts={isNext ? "Enter" : "Space"}
+        aria-keyshortcuts="Space"
         data-practice=""
+        data-stage-keys=""
         onMouseDown={keepFocus}
-        onKeyDown={(event) => {
-          ignoreHeldKey(event);
-          if (!event.repeat) onPressStart?.();
-        }}
-        onPointerDown={onPressStart}
+        {...press}
         onClick={onMain}
         className={cn(
-          "relative shrink-0 rounded-full forced-colors:outline-1 forced-colors:focus-visible:outline-3 transition-[width,height,scale,background-color] duration-260 ease-settle active:scale-96 motion-reduce:transition-none motion-reduce:active:scale-100",
-          isNext ? "h-17 w-45" : "size-21",
-          isAway && isHome && !isNext
+          "relative flex size-21 shrink-0 items-center justify-center rounded-full forced-colors:outline-1 forced-colors:focus-visible:outline-3 transition-[scale,background-color] duration-260 ease-settle active:scale-96 motion-reduce:transition-none motion-reduce:active:scale-100",
+          ride.ballIsOut
             ? "text-foreground inset-ring-[2.5px] inset-ring-secondary"
             : "bg-primary text-primary-foreground",
         )}
       >
-        <span className={cn(faceClassName, isNext && awayClassName)}>
-          <PlayGlyph sounds={buttons.main === "stop"} className="size-8" />
-        </span>
-        <span
-          aria-hidden="true"
-          className={cn(faceClassName, "text-ui-lead-lg font-medium", !isNext && awayClassName)}
-        >
-          {isEnd ? "Done" : "Next"}
-        </span>
+        <PlayGlyph sounds={buttons.main === "stop"} className="size-8" />
       </button>
-      <KeyHint>{isNext ? "Enter" : "Space"}</KeyHint>
+      <KeyHint>Space</KeyHint>
       <button
-        ref={isHome ? undefined : ride.home}
+        ref={next}
         type="button"
-        aria-label={names.side}
-        aria-keyshortcuts={goesOn ? "Enter" : "Space"}
+        aria-label={names.next}
+        aria-keyshortcuts="Enter"
         data-practice=""
+        data-ready={buttons.isReady}
         onMouseDown={keepFocus}
-        onKeyDown={(event) => {
-          ignoreHeldKey(event);
-          if (!event.repeat) onPressStart?.();
-        }}
-        onPointerDown={onPressStart}
-        onClick={onSide}
+        {...press}
+        onClick={onNext}
         className={cn(
-          "relative ml-6 h-13 shrink-0 rounded-full forced-colors:outline-1 forced-colors:focus-visible:outline-3 transition-[width,scale,background-color] duration-260 ease-settle hover:bg-muted active:scale-96 motion-reduce:transition-none motion-reduce:active:scale-100",
-          goesOn ? "w-25.25" : "w-13",
-          isAway && !isHome ? "inset-ring-[2.5px] inset-ring-secondary" : "bg-card",
+          "ml-6 flex h-13 shrink-0 items-center gap-1.5 rounded-full pr-5 pl-6.5 text-ui-lead font-medium forced-colors:outline-1 forced-colors:focus-visible:outline-3 transition-[scale,background-color,color] duration-180 ease-settle active:scale-96 motion-reduce:transition-none motion-reduce:active:scale-100",
+          buttons.isReady ? "bg-primary text-primary-foreground" : "bg-card hover:bg-muted",
         )}
       >
-        <span
-          aria-hidden="true"
-          className={cn(
-            faceClassName,
-            "gap-1.5 pl-1.5 text-ui-md font-medium",
-            !goesOn && awayClassName,
-          )}
-        >
-          {isEnd ? "Done" : "Next"}
-          {isEnd ? (
-            <Tick className="size-5" />
-          ) : (
-            <Chevron direction="forward" className="size-4.5" />
-          )}
-        </span>
-        <span className={cn(faceClassName, goesOn && awayClassName)}>
-          <PlayGlyph sounds={buttons.side === "stop"} className="size-5" />
-        </span>
+        {isEnd ? "Done" : onward}
+        {isEnd ? <Tick className="size-5" /> : <Chevron direction="forward" className="size-4.5" />}
       </button>
-      <KeyHint>{goesOn ? "Enter" : "Space"}</KeyHint>
+      <KeyHint>Enter</KeyHint>
       {beside}
       <div className={cn("shrink-0", beside !== undefined && "ml-auto")}>
         <StageSlower slower={isSlower} onSlowerChange={slower.set} />

@@ -144,7 +144,8 @@ describe("the ball and the voice", () => {
     await glide(motion, 400);
     const last = [...document.querySelectorAll("section [data-stroke]")].at(-1);
     expect(ball().x).toBeCloseTo(last?.getBoundingClientRect().right ?? 0, 0);
-    expect(document.activeElement?.ariaLabel).toBe("Next");
+    expect(document.querySelector("[data-ready]")?.getAttribute("data-ready")).toBe("true");
+    expect(document.activeElement?.ariaLabel, "the same key says it again").toBe("Play");
   });
 
   test("the first time, the longest line waits after its first word and then goes on", async () => {
@@ -547,12 +548,28 @@ describe("on a desktop", () => {
     expect(log).toEqual(["left"]);
   });
 
+  test("while Play has the focus, Space says the line again and Enter goes on", async () => {
+    const { audio, motion } = await openConversation({ part: "learn", key: "ask-name" }, wide);
+    expect(document.activeElement?.ariaLabel).toBe("Play");
+    for (const times of [1, 2]) {
+      await userEvent.keyboard(" ");
+      await glide(motion, 700);
+      expect(audio.started).toHaveLength(times);
+      await act(() => audio.finish());
+      expect(document.activeElement?.ariaLabel).toBe("Play");
+      expect(title()).toBe("What’s your name?");
+      await glide(motion, 350);
+    }
+    await userEvent.keyboard("{Enter}");
+    expect(title()).not.toBe("What’s your name?");
+  });
+
   test("a key that is pressed twice in a hurry does not skip a line", async () => {
     const { motion } = await openConversation({ part: "talk", key: "own-hello" }, wide);
     blur();
     await userEvent.keyboard("{Enter}{Enter}");
     expect(title()).toBe("Listen to Bee.");
-    expect(document.activeElement?.ariaLabel).toBe("Stop");
+    expect(document.activeElement?.ariaLabel).toBe("Next, without playing");
     await key("ArrowRight");
     expect(title()).toBe("Listen to Bee.");
     await glide(motion, 450);

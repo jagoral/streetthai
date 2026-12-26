@@ -48,7 +48,7 @@ test("Play says both words with a pause of 400 ms, and the line bends over in it
   expect([letters("intro-white"), ghost()]).toEqual([1, null]);
   await act(() => audio.finish());
   await glide(motion, 200);
-  expect(names()).toEqual(["Next", "Play"]);
+  expect(names()).toEqual(["Play", "Next"]);
   expect(rings()).toBe(1);
 });
 
@@ -80,7 +80,7 @@ test("a stop ends the sound, and the line finishes its way", async () => {
   await glide(motion, 400);
   expect([letters("intro-white"), ghost()]).toEqual([1, null]);
   expect(audio.started).toHaveLength(1);
-  expect(names()).toEqual(["Next", "Play"]);
+  expect(names()).toEqual(["Play", "Next"]);
 });
 
 test("a tap on a word says only that word, and does not count as hearing the screen", async () => {
@@ -161,7 +161,7 @@ test("a word that cannot play goes on, the line stays to the end, and no word mo
   expect(document.querySelector('[role="alert"]')).not.toBeNull();
   expect(tops()).toEqual(before);
   await press("Stop");
-  expect(names()).toEqual(["Next", "Play"]);
+  expect(names()).toEqual(["Play", "Next"]);
 });
 
 test("a pause from outside the app stops the list", async () => {
@@ -171,7 +171,7 @@ test("a pause from outside the app stops the list", async () => {
   await glide(motion, 1000);
   expect(audio.started).toHaveLength(1);
   expect(document.querySelector('[role="alert"]')).toBeNull();
-  expect(names()).toEqual(["Next", "Play"]);
+  expect(names()).toEqual(["Play", "Next"]);
 });
 
 test("with less motion both words stand there all the time, and screens change at once", async () => {
@@ -268,7 +268,7 @@ test("the last word is repeated too, while Next is there at once", async () => {
   }
   await act(() => audio.finish());
   await glide(motion, 1500);
-  expect([names()[0], ball("intro-egg"), rings()]).toEqual(["Next", true, 0]);
+  expect([names()[1], ball("intro-egg"), rings()]).toEqual(["Next", true, 0]);
   await glide(motion, 700);
   expect([ball("intro-egg"), rings()]).toEqual([false, 1]);
   await press("Next");
@@ -316,7 +316,12 @@ test("Stop, or a tap on the word, ends the time to repeat it at once", async () 
   await glide(motion, 500);
   await press("Stop");
   await glide(motion, 3000);
-  expect([audio.started.length, ball("intro-return"), names()[0]]).toEqual([3, false, "Done"]);
+  expect([audio.started.length, ball("intro-return"), ...names()]).toEqual([
+    3,
+    false,
+    "Play",
+    "Done",
+  ]);
 });
 
 test("the female voice says and shows her own lines", async () => {
@@ -492,7 +497,7 @@ test("on a desktop Space, Enter, the numbers, Left, Right and Esc do what the sh
   await key(" ");
   expect(audio.started).toHaveLength(1);
   await key(" ");
-  expect(names()).toEqual(["Next", "Play"]);
+  expect(names()).toEqual(["Play", "Next"]);
   await glide(motion, 310);
   await key("Enter");
   await glide(motion, 300);

@@ -158,13 +158,12 @@ export function repeatTimeOf(clipSeconds: number, playbackRate: number): number 
   return (clipSeconds / playbackRate) * 1000 + timeToBegin;
 }
 
-/** What the two buttons do. A single word that is said can be stopped, and does not count as the list. */
+/** What the buttons are. A single word that is said can be stopped, and does not count as the list. */
 export function soundsButtons({ screen, heard, saying, waits }: SoundsRun): StepButtons {
-  const sounds = saying !== undefined;
-  if (heard.has(screen)) return { main: "next", side: sounds ? "stop" : "play" };
-  if (sounds) return { main: "stop", side: "next" };
-  if (waits) return { main: "next", side: "play" };
-  return { main: "play", side: "next" };
+  return {
+    main: saying === undefined ? "play" : "stop",
+    isReady: heard.has(screen) || (waits && saying === undefined),
+  };
 }
 
 const timeToBegin = 800;
