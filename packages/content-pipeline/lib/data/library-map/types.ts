@@ -93,7 +93,10 @@ export interface PhraseStep {
 export interface MapWordSet {
   readonly id: string;
   readonly title: string;
+  /** The phrase after the last word. Its Topic is where Learners find the set, so moving it moves the set. */
   readonly endsOnPhraseId: string;
+  /** The id of the easier set whose words this one puts together. Learners must meet that one first. */
+  readonly buildsOn?: string;
   readonly note?: string;
   readonly words: readonly MapWord[];
 }

@@ -255,6 +255,64 @@ test("every Word Set ends on a phrase of the map", () => {
   expect(wordSets.filter(({ endsOnPhraseId }) => !phraseIds.has(endsOnPhraseId))).toEqual([]);
 });
 
+test("a Word Set comes after the easier one that it builds on", () => {
+  const met = wordSetsInOrder().map(({ id }) => id);
+  const tooEarly = wordSets.filter(
+    ({ id, buildsOn }) =>
+      buildsOn !== undefined &&
+      !(met.indexOf(buildsOn) >= 0 && met.indexOf(buildsOn) < met.indexOf(id)),
+  );
+  expect(wordSets.find(({ id }) => id === "building-numbers")?.buildsOn).toBe("numbers");
+  expect(tooEarly.map(({ id }) => id)).toEqual([]);
+  expect(met[0]).toBe("numbers");
+});
+
+test("each Word Set stands in the Topic it was given", () => {
+  expect(wordSetsInOrder().map(({ id, topicId }) => `${topicId}: ${id}`)).toMatchInlineSnapshot(`
+    [
+      "greetings: numbers",
+      "greetings: building-numbers",
+      "greetings: counting-words",
+      "introducing-yourself: countries",
+      "introducing-yourself: question-words",
+      "introducing-yourself: when-and-how-often",
+      "introducing-yourself: jobs",
+      "first-days: everyday-actions",
+      "reactions: animals",
+      "about-me: family",
+      "about-me: i-you-we",
+      "street-food: foods",
+      "street-food: coffee",
+      "street-food: drinks",
+      "street-food: tastes",
+      "street-food: thai-dishes",
+      "street-food: on-the-table",
+      "shopping: toiletries",
+      "getting-around: where-things-are",
+      "opinions: joining-words",
+      "opinions: useful-verbs",
+      "opinions: speaking-and-thinking",
+      "opinions: good-bad-easy-difficult",
+      "weather: weather-and-nature",
+      "free-time: feelings",
+      "free-time: free-time-activities",
+      "fruit: fruits",
+      "colours-clothes: colours",
+      "colours-clothes: size-weight-age-speed",
+      "colours-clothes: clothes",
+      "transport: transport-words",
+      "transport: places-in-town",
+      "hotel: in-your-room",
+      "errands: head-and-face",
+      "plans: times",
+      "plans: days",
+      "visiting: people",
+      "special-days: months",
+      "health: arms-legs-back",
+    ]
+  `);
+});
+
 test("the words of a tone group have different tones and one bare spelling", () => {
   const groups = Map.groupBy(toneItems, ({ group }) => group);
   const wrong = [...groups.values()].filter((items) => {
@@ -298,4 +356,14 @@ function wordCount(text: string): number {
 
 function withoutTone(spelling: string): string {
   return spelling.normalize("NFD").replaceAll(/[\u0300\u0301\u0302\u030C]/g, "");
+}
+
+/** The Word Sets as Learners meet them: by the Topic of the phrase each ends on, then as in the map. */
+function wordSetsInOrder() {
+  return topics.flatMap((topic) => {
+    const own = new Set(topic.scenes.flatMap((scene) => scene.phrases.map(({ id }) => id)));
+    return wordSets
+      .filter(({ endsOnPhraseId }) => own.has(endsOnPhraseId))
+      .map(({ id, buildsOn }) => ({ id, buildsOn, topicId: topic.id }));
+  });
 }

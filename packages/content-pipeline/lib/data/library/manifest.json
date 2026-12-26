@@ -2042,7 +2042,14 @@
           {
             "id": "sit-down-and-choose",
             "title": "Sit down and choose",
-            "phrases": ["eat-here", "menu-please", "can-i-order", "whats-good", "want-to-try-this"]
+            "phrases": [
+              "eat-here",
+              "menu-please",
+              "can-i-order",
+              "whats-good",
+              "want-to-try-this",
+              "one-pad-thai"
+            ]
           },
           {
             "id": "order-it-your-way",
@@ -2066,14 +2073,7 @@
           {
             "id": "at-the-table",
             "title": "At the table",
-            "phrases": [
-              "food-not-here",
-              "no-ice",
-              "too-spicy",
-              "not-my-order",
-              "didnt-order-this",
-              "so-full"
-            ]
+            "phrases": ["food-not-here", "no-ice", "too-spicy", "not-my-order", "didnt-order-this"]
           }
         ],
         "bestKnown": "less-spicy",
@@ -2158,6 +2158,22 @@
             "Said to: A food vendor, such as Lek. Address: Older sibling, or aunt or uncle for someone your parents' age.",
             "They may reply: It's a bit spicy, OK?",
             "They may reply: Good choice!"
+          ]
+        },
+        {
+          "kind": "phrase",
+          "id": "one-pad-thai",
+          "situation": "Street food and drinks, Sit down and choose",
+          "intent": "Order one plate of a dish by its name, the same way as the iced coffee line: pad thai, plate, one. No word for ask for.",
+          "sentence": "statement",
+          "replies": 2,
+          "notes": [
+            "The line means: One pad thai, please.",
+            "Said to: A food vendor, such as Lek. Address: Older sibling, or aunt or uncle for someone your parents' age.",
+            "They may reply: Is that all?",
+            "They may reply: Shrimp or pork?",
+            "What a Learner swaps in: another dish from the Word Set Thai dishes",
+            "From an earlier review: The tip, in exactly these words: Put another dish in place of pàt-tai. For a curry use tûai, bowl, and for khao soi use chaam, noodle bowl."
           ]
         },
         {
@@ -2422,21 +2438,6 @@
             "The wrong register can offend or mislead here.",
             "How locals use it: Said with a smile, it is a small mix-up and nobody loses face.",
             "From an earlier review: The tip says that this is the more polite version, because it starts with excuse me. It keeps the note on mâi dâai from the current card."
-          ]
-        },
-        {
-          "kind": "phrase",
-          "id": "so-full",
-          "situation": "Street food and drinks, At the table",
-          "intent": "Say happily that you cannot eat any more. It also turns down more food politely.",
-          "sentence": "statement",
-          "replies": 2,
-          "notes": [
-            "The line means: I'm so full!",
-            "Said to: A Thai friend, such as Nat. Address: Their nickname.",
-            "They may reply: Have a little more!",
-            "They may reply: Was it good?",
-            "From an earlier review: Keep the line, the Word Meanings, the tip and the other reply exactly. Only the reply that asked 'Really?' changes: the recorded voice says that word wrongly, so do not use it."
           ]
         },
         {
@@ -6284,8 +6285,8 @@
               "where-are-you-now",
               "in-front-of-7-eleven",
               "sorry-im-late",
-              "one-pad-thai",
               "cheers",
+              "so-full",
               "what-did-you-do-yesterday"
             ]
           },
@@ -6533,22 +6534,6 @@
         },
         {
           "kind": "phrase",
-          "id": "one-pad-thai",
-          "situation": "Plans with friends, At dinner",
-          "intent": "Order one plate of a dish by its name, the same way as the iced coffee line: pad thai, plate, one. No word for ask for.",
-          "sentence": "statement",
-          "replies": 2,
-          "notes": [
-            "The line means: One pad thai, please.",
-            "Said to: A food vendor, such as Lek. Address: Older sibling, or aunt or uncle for someone your parents' age.",
-            "They may reply: Is that all?",
-            "They may reply: Shrimp or pork?",
-            "What a Learner swaps in: another dish from the Word Set Thai dishes",
-            "From an earlier review: The tip, in exactly these words: Put another dish in place of pàt-tai. For a curry use tûai, bowl, and for khao soi use chaam, noodle bowl."
-          ]
-        },
-        {
-          "kind": "phrase",
           "id": "cheers",
           "situation": "Plans with friends, At dinner",
           "intent": "Said when glasses touch.",
@@ -6558,6 +6543,21 @@
           "notes": [
             "The line means: Cheers!",
             "Said to: A Thai friend, such as Nat. Address: Their nickname."
+          ]
+        },
+        {
+          "kind": "phrase",
+          "id": "so-full",
+          "situation": "Plans with friends, At dinner",
+          "intent": "Say happily that you cannot eat any more. It also turns down more food politely.",
+          "sentence": "statement",
+          "replies": 2,
+          "notes": [
+            "The line means: I'm so full!",
+            "Said to: A Thai friend, such as Nat. Address: Their nickname.",
+            "They may reply: Have a little more!",
+            "They may reply: Was it good?",
+            "From an earlier review: Keep the line, the Word Meanings, the tip and the other reply exactly. Only the reply that asked 'Really?' changes: the recorded voice says that word wrongly, so do not use it."
           ]
         },
         {
@@ -8051,7 +8051,7 @@
       "buildUps": [],
       "wordSet": {
         "note": "52 is “five ten two”. In 20, two becomes yîi. One at the end becomes èt, as in 11, 21 and 31.",
-        "endsOn": "table-for-two"
+        "endsOn": "bottle-of-water"
       }
     },
     {
@@ -8677,7 +8677,7 @@
       "buildUps": [],
       "wordSet": {
         "note": "Nám and a fruit make a drink: nám-sôm, orange juice, and nám-má-práao, coconut water.",
-        "endsOn": "get-some-water"
+        "endsOn": "one-more-please"
       }
     },
     {
@@ -9117,7 +9117,7 @@
       "buildUps": [],
       "wordSet": {
         "note": "The card gives the full name of Thursday. People often say just wan pá-rʉ́-hàt.",
-        "endsOn": "see-you-tomorrow"
+        "endsOn": "cant-go-today"
       }
     },
     {
@@ -10053,7 +10053,7 @@
       ],
       "buildUps": [],
       "wordSet": {
-        "endsOn": "in-front-of-7-eleven"
+        "endsOn": "turn-left-up-ahead"
       }
     },
     {
@@ -10774,7 +10774,7 @@
       "buildUps": [],
       "wordSet": {
         "note": "Thai often leaves out “I” and “you”. Not sure of an adult's age? Say pîi, not bpâa or lung.",
-        "endsOn": "this-is-my-friend"
+        "endsOn": "what-to-call-you"
       }
     },
     {
@@ -10867,7 +10867,7 @@
       "buildUps": [],
       "wordSet": {
         "note": "You will often hear fà-ràng for a Westerner. It is casual, and usually not meant to be rude.",
-        "endsOn": "came-alone"
+        "endsOn": "this-is-my-friend"
       }
     },
     {
@@ -11414,7 +11414,7 @@
       "buildUps": [],
       "wordSet": {
         "note": "Do not point at people or things with your foot, because people find it rude.",
-        "endsOn": "leg-hurts"
+        "endsOn": "stomach-hurts"
       }
     },
     {
