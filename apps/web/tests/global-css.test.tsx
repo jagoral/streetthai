@@ -23,7 +23,7 @@ const packs = import.meta.glob<string>("../../../src/content/packs/*.json", {
 const librarySpellings = [
   ...new Set(
     Object.values(packs).flatMap((pack) =>
-      [...pack.matchAll(/"soundSpelling": "([^"]+)"/g)].map(([, spelling]) => spelling),
+      [...pack.matchAll(/"soundSpelling":\s*"([^"]+)"/g)].map(([, spelling]) => spelling),
     ),
   ),
 ].join(" ");

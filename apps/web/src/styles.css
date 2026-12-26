@@ -11,7 +11,7 @@
 @import "./features/food/table.css";
 
 /**
- * Letters that a name can have and no Sound Spelling. The ranges of the two faces share no letter, so a page
+ * Letters that a name can have and no Sound Spelling. The ranges of these faces share no letter, so a page
  * without a rare one never loads this large file.
  */
 @font-face {
@@ -27,15 +27,23 @@
     U+A720-A7FF;
 }
 
-/** The Sound Spelling letters that Noto Sans latin lacks. */
+/** The Sound Spelling letters of that large file, alone. */
+@font-face {
+  font-family: "Noto Sans";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 600;
+  src: url("./fonts/noto-sans-caron-letters-600-normal.woff2") format("woff2");
+  unicode-range: U+011B, U+01CE, U+01D0, U+01D2, U+01D4;
+}
+
 @font-face {
   font-family: "Noto Sans";
   font-style: normal;
   font-display: swap;
   font-weight: 600;
   src: url("./fonts/noto-sans-sound-spelling-600-normal.woff2") format("woff2");
-  unicode-range:
-    U+011B, U+01CE, U+01D0, U+01D2, U+01D4, U+0254, U+0259, U+025B, U+0289, U+0300-0302, U+030C;
+  unicode-range: U+0254, U+0259, U+025B, U+0289, U+0300-0302, U+030C;
 }
 
 @custom-variant dark (&:is(.dark *));
