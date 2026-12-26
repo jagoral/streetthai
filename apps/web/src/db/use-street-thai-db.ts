@@ -9,6 +9,8 @@ export interface DbConnectionOptions<TInternals, TInstanceCreationOptions> {
   readonly loadStorage: () => Promise<
     CreateDbOptions<TInternals, TInstanceCreationOptions>["storage"]
   >;
+  /** Resolves when the code of the database may load. Without it, that is at once. */
+  readonly whenToLoad?: () => Promise<void>;
   /** Database name isolating persisted data (defaults to the `@streetthai/db` default). */
   readonly name?: string;
   /** Where the polite word is marked for the first moment of the app. Without it, nothing is marked. */
@@ -82,6 +84,7 @@ async function openStreetThaiDb<TInternals, TInstanceCreationOptions>(
   if (import.meta.env.SSR) {
     throw new ClientOnlyDbError();
   }
+  await options.whenToLoad?.();
   const [module, storage] = await Promise.all([import("@streetthai/db"), options.loadStorage()]);
   const db = await module.createDb({
     storage,
