@@ -6,6 +6,7 @@ import { beforeAll, describe, expect, test } from "vitest";
 import { page, userEvent } from "vitest/browser";
 import { ClipPlaybackError } from "../src/audio/audio-player.ts";
 import { DishScreen } from "../src/features/food/dish-screen.tsx";
+import { createSlowerStore } from "../src/audio/slower-store.ts";
 import { notEverything } from "../src/features/food/dish-words.ts";
 import { FoodMenu } from "../src/features/food/food-menu.tsx";
 import { createStageMemory } from "../src/stage/stage-memory.ts";
@@ -105,6 +106,7 @@ test("the dish page shows the name, the polite word, the strokes, Show the vendo
   expectStrokes(dish.sentences.male);
   expect(controlNames(main)).toEqual([
     "Back to Food",
+    "Slower",
     "kráp",
     "kâ",
     "Show the vendor",
@@ -348,12 +350,13 @@ function mountFood(
 ): MountedDish {
   const audio = new FakeAudioPlayer();
   const memory = createStageMemory();
+  const slower = createSlowerStore();
   const routes = mountPaths({
     initialPath,
     routes: [
       {
         path: "/food",
-        component: () => <FoodMenu dishes={dishes} connection={undefined} memory={memory} />,
+        component: () => <FoodMenu dishes={dishes} memory={memory} />,
       },
       {
         path: "/food/$slug",
@@ -365,6 +368,7 @@ function mountFood(
             <DishScreen
               dish={dish}
               audio={audio}
+              slower={slower}
               voice={voice}
               onVoiceChange={setVoice}
               motion={motion}

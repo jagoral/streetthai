@@ -57,7 +57,7 @@ function StallSign({ dish, className, isSmall }: StallSignProps) {
       className={cn("stall-sign aspect-square shrink-0", className)}
     >
       <span
-        className="flex max-w-full flex-wrap justify-center gap-x-[0.1em] rounded-[4cqmin] bg-[#fff] px-[5cqmin] py-[1cqmin] font-thai leading-[1.6] text-[#112d4e] shadow-[0_0.25rem_0.5rem_rgb(20_30_50/0.16)]"
+        className="stall-board flex max-w-full flex-wrap justify-center gap-x-[0.1em] font-thai leading-[1.6] text-[#112d4e]"
         style={{ fontSize: `min(${Math.min(17, 110 / longest)}cqi, 22cqb)` }}
       >
         {words.map((word, index) => (

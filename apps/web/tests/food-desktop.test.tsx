@@ -2,7 +2,7 @@ import { particles, voices, type Dish, type Voice } from "@streetthai/content";
 import { useParams } from "@tanstack/react-router";
 import { useState } from "react";
 import { expect, test } from "vitest";
-import { cdp, page, userEvent } from "vitest/browser";
+import { page, userEvent } from "vitest/browser";
 import { ClipPlaybackError } from "../src/audio/audio-player.ts";
 import { createSlowerStore } from "../src/audio/slower-store.ts";
 import { DishDesktop } from "../src/features/food/dish-desktop.tsx";
@@ -95,46 +95,7 @@ test("a press on a kind brings its dishes to the top and marks it, also the last
   }
 });
 
-test("the strokes of a dish are there only under the pointer, and with reduced motion the ball is at the end at once", async () => {
-  mount("/food");
-  const link = menuLink("Pad Thai");
-  const ball = () => link.element().querySelector('[data-slot="dish-ball"]');
-  await expect.element(link).toBeVisible();
-  expect(strokeCount()).toBe(0);
-  await link.hover();
-  await expect.poll(ball).not.toBeNull();
-  expect(strokeCount()).toBe(4);
-  expect(ball()?.getAnimations()).toEqual([]);
-  await menuLink("Khao soi").hover();
-  await expect.poll(ball).toBeNull();
-});
-
-test("the ball rides a dish once while the pointer rests on it, also when the focus moves", async () => {
-  await cdp().send("Emulation.setEmulatedMedia", {
-    features: [{ name: "prefers-reduced-motion", value: "no-preference" }],
-  });
-  await cdp().send("Animation.setPlaybackRate", { playbackRate: 0 });
-  try {
-    mount("/food");
-    const link = menuLink("Pad Thai");
-    await menuLink("Khao soi").hover();
-    await link.hover();
-    const ride = () =>
-      link.element().querySelector('[data-slot="dish-ball"]')?.getAnimations().at(0);
-    await expect.poll(ride).toBeDefined();
-    const started = ride();
-    await userEvent.tab();
-    await userEvent.keyboard("{ArrowDown}{ArrowDown}");
-    expect(ride()).toBe(started);
-  } finally {
-    await cdp().send("Animation.setPlaybackRate", { playbackRate: 1 });
-    await cdp().send("Emulation.setEmulatedMedia", {
-      features: [{ name: "prefers-reduced-motion", value: "reduce" }],
-    });
-  }
-});
-
-test("the menu is one stop for Tab, the arrows move to the nearest plate and Enter opens the dish and plays it", async () => {
+test("the menu is one stop for Tab, the arrows move to the nearest plate and Enter opens the dish, which waits for Play", async () => {
   const { audio, router } = mount("/food");
   await expect.element(menuLink("Khao mok gai")).toBeVisible();
   expect(menuLinks().filter(({ tabIndex }) => tabIndex === 0)).toHaveLength(1);
@@ -157,7 +118,7 @@ test("the menu is one stop for Tab, the arrows move to the nearest plate and Ent
   const opened = packDish("pad-kra-pao");
   await expect.element(heading(opened.name)).toBeVisible();
   expect(router.state.location.pathname).toBe(`/food/${opened.slug}`);
-  expect(audio.started).toEqual([opened.sentences.male.clip?.url]);
+  expect(audio.started).toEqual([]);
   await expect.element(row(opened.name)).toHaveFocus();
 });
 
@@ -365,7 +326,7 @@ function mount(initialPath: string, shown: readonly Dish[] = dishes): MountedFoo
     routes: [
       {
         path: "/food",
-        component: () => <FoodMenu dishes={shown} connection={undefined} memory={memory} />,
+        component: () => <FoodMenu dishes={shown} memory={memory} />,
       },
       { path: "/food/$slug", component: OpenDish },
     ],
@@ -385,10 +346,6 @@ function plateOf(slug: string): Element {
   const plate = document.querySelector(`[data-plate="${slug}"]`);
   if (plate === null) throw new Error(`no plate of ${slug}`);
   return plate;
-}
-
-function strokeCount(): number {
-  return document.querySelectorAll('[data-slot="dish-stroke"]').length;
 }
 
 function rowsOfWords(): number {

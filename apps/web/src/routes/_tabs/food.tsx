@@ -11,11 +11,11 @@ export const Route = createFileRoute("/_tabs/food")({
 });
 
 function FoodPage() {
-  const { db, listScroll, stage } = Route.useRouteContext();
+  const { listScroll, stage } = Route.useRouteContext();
   useLayoutEffect(() => {
     const unfollow = listScroll.follow(dishListName);
     showFocusedDish();
     return unfollow;
   }, [listScroll]);
-  return <FoodMenu dishes={Route.useLoaderData()} connection={db} memory={stage} />;
+  return <FoodMenu dishes={Route.useLoaderData()} memory={stage} />;
 }

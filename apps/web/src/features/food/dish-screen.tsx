@@ -1,26 +1,30 @@
 import { voices, type Dish, type Voice } from "@streetthai/content";
 import { Link } from "@tanstack/react-router";
 import type { AudioPlayer } from "../../audio/audio-player.ts";
+import { useSlower, type SlowerStore } from "../../audio/slower-store.ts";
 import { useClipPlayback } from "../../audio/use-clip-playback.ts";
 import { iconButtonClassName } from "../../components/action-class.ts";
 import { Chevron } from "../../components/chevron.tsx";
 import { ClipError, PlayButton } from "../../components/play-button.tsx";
 import { ScreenFrame } from "../../components/screen-frame.tsx";
+import { slowerRate } from "../../components/slower-toggle.tsx";
 import { cn } from "../../lib/utils.ts";
 import type { RideMotion } from "../../ride/ride-motion.ts";
 import { useBallRide } from "../../ride/use-ball-ride.ts";
 import { isPlainClick } from "../../stage/list-stage.tsx";
-import { StageChoice } from "../../stage/stage-controls.tsx";
+import { StageChoice, StageSlower } from "../../stage/stage-controls.tsx";
 import { useStageWindow } from "../../stage/stage-window.ts";
 import { dishWayBack, type DishSearch } from "./dish-way-back.ts";
 import { DishPlate } from "./dish-plate.tsx";
 import { notEverything } from "./dish-words.ts";
 import { OrderWords } from "./order-words.tsx";
 import { ShowTheVendor } from "./show-the-vendor.tsx";
+import { WhoSaysWhich } from "./who-says-which.tsx";
 
 export interface DishScreenProps {
   dish: Dish;
   audio: AudioPlayer;
+  slower: SlowerStore;
   voice: Voice;
   onVoiceChange: (voice: Voice) => void;
   motion?: RideMotion | undefined;
@@ -32,7 +36,7 @@ export interface DishScreenProps {
 
 /**
  * The core dish page, a pushed screen: the picture and the name of the dish with what it is, the order as tone syllables, the polite word
- * choice (kráp or kâ), which is saved for the whole app, and at the bottom Show the vendor, the main
+ * choice (kráp or kâ), which is saved for the whole app, Slower, and at the bottom Show the vendor, the main
  * button, with a quiet Play beside it, whose ball rides the strokes.
  * Each polite word has its own stored sentence and clip; the page never splices a particle onto a
  * shared stem. The Thai script is only in Show the vendor.
@@ -40,6 +44,7 @@ export interface DishScreenProps {
 export function DishScreen({
   dish,
   audio,
+  slower,
   voice,
   onVoiceChange,
   motion,
@@ -48,7 +53,12 @@ export function DishScreen({
 }: DishScreenProps) {
   const back = dishWayBack(search);
   const sentence = dish.sentences[voice];
-  const playback = useClipPlayback({ audio, url: sentence.clip?.url });
+  const isSlower = useSlower(slower);
+  const playback = useClipPlayback({
+    audio,
+    url: sentence.clip?.url,
+    playbackRate: isSlower ? slowerRate : 1,
+  });
   const ride = useBallRide({ playback, line: sentence, motion, carry: audio });
   const { height } = useStageWindow();
 
@@ -128,13 +138,18 @@ export function DishScreen({
             largest={largestWord(height)}
             ride={sentence.clip === undefined ? undefined : ride}
           />
-          {sentence.clip?.source === "preview" && (
-            <p className="pt-3 text-ui-sm text-muted-foreground compact:pt-2">Preview Audio</p>
+          {sentence.clip !== undefined && (
+            <div className="flex min-h-13 flex-wrap items-center justify-between gap-x-3 pt-3 compact:pt-2">
+              <p className="text-ui-sm text-muted-foreground">
+                {sentence.clip.source === "preview" && "Preview Audio"}
+              </p>
+              <StageSlower slower={isSlower} onSlowerChange={slower.set} />
+            </div>
           )}
         </div>
         <div className="@container pb-1 short:order-2">
           <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
-            <p className="text-ui-md">Your polite word</p>
+            <WhoSaysWhich className="min-w-[min(100%,10rem)] flex-1 text-ui-md text-pretty" />
             <StageChoice
               label="Your polite word"
               options={voices.map((value) => ({ value, text: dish.sentences[value].particle }))}

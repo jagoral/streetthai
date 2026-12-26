@@ -25,6 +25,7 @@ import { dishWayBack, type DishSearch } from "./dish-way-back.ts";
 import { notEverything } from "./dish-words.ts";
 import { orderParts } from "./order-parts.ts";
 import { OrderWords } from "./order-words.tsx";
+import { WhoSaysWhich } from "./who-says-which.tsx";
 
 export interface DishDesktopProps {
   dishes: readonly Dish[];
@@ -244,10 +245,13 @@ function Order({ dish, audio, slower, voice, onVoiceChange, memory, motion }: Or
         {notEverything}
       </p>
       <div className="flex flex-1 shrink-0 flex-col justify-center py-3 tall:py-6">
-        <p className="flex gap-4 pb-1 text-ui-sm text-muted-foreground tall:pb-2 grand:text-ui-md">
-          <span>You say</span>
-          {note !== undefined && <span>{note}</span>}
-        </p>
+        <div className="flex justify-between gap-4 pb-1 text-ui-sm text-muted-foreground tall:pb-2 grand:text-ui-md">
+          <p className="flex gap-4">
+            <span className="max-snug:hidden">You say</span>
+            {note !== undefined && <span>{note}</span>}
+          </p>
+          <WhoSaysWhich />
+        </div>
         <OrderWords
           sentence={sentence}
           largest={largestWord(window)}
@@ -271,12 +275,6 @@ function Order({ dish, audio, slower, voice, onVoiceChange, memory, motion }: Or
           <StageSlower slower={isSlower} onSlowerChange={slower.set} />
         </StagePlayer>
         <div className="-mr-2 ml-auto flex items-center gap-2.5">
-          <span
-            aria-hidden="true"
-            className="text-ui-sm text-muted-foreground max-snug:hidden grand:text-ui-md"
-          >
-            {politeLabel}
-          </span>
           <StageChoice
             label={politeLabel}
             options={voices.map((value) => ({ value, text: dish.sentences[value].particle }))}

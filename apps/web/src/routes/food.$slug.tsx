@@ -23,11 +23,11 @@ function DishPage() {
   const { voice, choose } = useLearnerVoiceChoice(db);
   const search = readDishSearch({ ...Route.useSearch() });
   const onBack = () => listScroll.returnTo(search.list ?? dishListName);
-  const order = { search, dish, audio, voice, onVoiceChange: choose, onBack };
+  const order = { search, dish, audio, slower, voice, onVoiceChange: choose, onBack };
   return (
     <ByWidth
       phone={<DishScreen key={dish.slug} {...order} />}
-      desktop={<DishDesktop {...order} dishes={dishes} slower={slower} memory={stage} />}
+      desktop={<DishDesktop {...order} dishes={dishes} memory={stage} />}
     />
   );
 }

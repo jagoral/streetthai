@@ -1,4 +1,4 @@
-import type { Dish, Voice } from "@streetthai/content";
+import type { Dish } from "@streetthai/content";
 import { Link } from "@tanstack/react-router";
 import {
   useEffect,
@@ -11,35 +11,26 @@ import {
   type RefObject,
 } from "react";
 import { NavGlyph, navItems } from "../../components/nav-items.tsx";
-import type { DbConnection } from "../../db/use-street-thai-db.ts";
 import { prefersReducedMotion } from "../../lib/reduced-motion.ts";
 import { cn } from "../../lib/utils.ts";
-import { isPlainClick } from "../../stage/list-stage.tsx";
 import type { StageMemory } from "../../stage/stage-memory.ts";
 import { useIsDesktop } from "../../stage/stage-window.ts";
-import { useLearnerVoice } from "../learner/use-learner-voice.ts";
 import { dishListName } from "./dish-desktop.tsx";
 import { dishGroups, inMenuOrder, type DishGroup } from "./dish-groups.ts";
 import { DishPlate, isSign } from "./dish-plate.tsx";
-import { DishTune, type TuneSize } from "./dish-tune.tsx";
 import { notEverything } from "./dish-words.ts";
 import { nearestDish } from "./nearest-dish.ts";
-import { orderParts } from "./order-parts.ts";
 
 export interface FoodMenuProps {
   dishes: readonly Dish[];
-  /** Tells the menu the polite word, so that a dish it opens plays in the right voice at once. */
-  connection: DbConnection | undefined;
   memory: StageMemory;
 }
 
 /**
  * Food as a menu, on every screen: the dishes by kind, the star of each kind large on a tablecloth, the others on
- * plates around it. On a desktop the menu is one stop for Tab, which the arrow keys move, a dish plays when it opens,
- * and coming back the focus is on the dish that was open.
+ * plates around it. On a desktop the menu is one stop for Tab, which the arrow keys move, and coming back the focus is on the dish that was open.
  */
-export function FoodMenu({ dishes, connection, memory }: FoodMenuProps) {
-  const voice = useLearnerVoice(connection);
+export function FoodMenu({ dishes, memory }: FoodMenuProps) {
   const isDesktop = useIsDesktop();
   const menu = useRef<HTMLDivElement>(null);
   const groups = useMemo(() => dishGroups(dishes), [dishes]);
@@ -70,12 +61,8 @@ export function FoodMenu({ dishes, connection, memory }: FoodMenuProps) {
       key={dish.slug}
       dish={dish}
       isStar={isStar}
-      voice={voice}
       isStop={!isDesktop || dish.slug === stop}
       onFocus={() => setStop(dish.slug)}
-      onOpen={() => {
-        if (isDesktop) memory.playNext(dish.slug);
-      }}
     />
   );
   const large = groups.filter(({ kind }) => !smallKinds.has(kind));
@@ -84,12 +71,19 @@ export function FoodMenu({ dishes, connection, memory }: FoodMenuProps) {
   return (
     <main className="min-h-dvh bg-background px-6 pt-[env(safe-area-inset-top,0px)] pb-(--tab-clear) text-foreground max-[359px]:px-4 lg:px-10 lg:pt-8 snug:px-14 grand:px-22 grand:pt-11">
       <header className="flex flex-col gap-x-14 gap-y-1 lg:flex-row lg:items-start lg:justify-between">
-        <h1
-          tabIndex={-1}
-          className="flex min-h-13 items-center text-ui-xl outline-none lg:min-h-0 lg:text-[3.5rem] lg:leading-15 lg:tracking-[-0.035em] grand:text-[4.75rem] grand:leading-20.5"
-        >
-          Food
-        </h1>
+        <div>
+          <h1
+            tabIndex={-1}
+            className="flex min-h-13 items-center text-ui-xl outline-none lg:min-h-0 lg:text-[3.5rem] lg:leading-15 lg:tracking-[-0.035em] grand:text-[4.75rem] grand:leading-20.5"
+          >
+            Food
+          </h1>
+          {dishes.length > 0 && (
+            <p className="pb-2 text-ui-lead text-pretty lg:pt-1 lg:pb-0 lg:text-ui-lead-lg grand:text-[1.4375rem] grand:leading-7.75">
+              Open a dish to learn how to order it in Thai.
+            </p>
+          )}
+        </div>
         {dishes.length > 0 && (
           <p className="max-w-140 text-ui-md text-pretty lg:pt-2.25 grand:max-w-170 grand:pt-3.5 grand:text-[1.1875rem] grand:leading-6.75">
             {notEverything}
@@ -165,7 +159,8 @@ function KindLinks({ groups, menu, onChoose }: KindLinksProps) {
       const passed = sections.filter(
         (section) => section.getBoundingClientRect().top < window.innerHeight * 0.35,
       );
-      const last = isAtEnd && window.scrollY > 0 ? sections.at(-1) : passed.at(-1);
+      const inColumn = sections.filter(({ offsetLeft }) => offsetLeft === sections[0]?.offsetLeft);
+      const last = isAtEnd && window.scrollY > 0 ? inColumn.at(-1) : passed.at(-1);
       setShown((last ?? sections[0])?.dataset["kind"]);
     };
     const letGo = () => {
@@ -257,15 +252,12 @@ function MenuGroup({ group, isMirrored = false, isSmall = false, children }: Men
 interface MenuItemProps {
   readonly dish: Dish;
   readonly isStar: boolean;
-  readonly voice: Voice;
   readonly isStop: boolean;
   readonly onFocus: () => void;
-  readonly onOpen: () => void;
 }
 
-/** A dish that opens. Under the pointer its plate turns a little and the ball rides the tune of its name. */
-function MenuItem({ dish, isStar, voice, isStop, onFocus, onOpen }: MenuItemProps) {
-  const [isPointed, setIsPointed] = useState(false);
+/** A dish that opens. Under the pointer its plate turns a little. */
+function MenuItem({ dish, isStar, isStop, onFocus }: MenuItemProps) {
   const { slug, kind, name, description } = dish;
   const isLarge = isStar || isSign(dish);
   return (
@@ -276,14 +268,8 @@ function MenuItem({ dish, isStar, voice, isStop, onFocus, onOpen }: MenuItemProp
         aria-label={name}
         aria-describedby={`dish-${slug}`}
         data-dish={slug}
-        data-practice=""
         tabIndex={isStop ? 0 : -1}
         onFocus={onFocus}
-        onClick={(event) => {
-          if (isPlainClick(event)) onOpen();
-        }}
-        onPointerEnter={({ pointerType }) => setIsPointed(pointerType !== "touch")}
-        onPointerLeave={() => setIsPointed(false)}
         className="group/dish block rounded-3xl outline-offset-6 touch-control"
       >
         {isLarge ? (
@@ -294,10 +280,7 @@ function MenuItem({ dish, isStar, voice, isStop, onFocus, onOpen }: MenuItemProp
           <DishPlate dish={dish} className="menu-plate" />
         )}
         <span className="menu-words">
-          <span className="relative flex items-center gap-3">
-            <span className="menu-name">{name}</span>
-            {isPointed && <PointedTune dish={dish} voice={voice} isStar={isStar} />}
-          </span>
+          <span className="menu-name">{name}</span>
           <span id={`dish-${slug}`} className="menu-description">
             {description}
           </span>
@@ -306,45 +289,3 @@ function MenuItem({ dish, isStar, voice, isStop, onFocus, onOpen }: MenuItemProp
     </li>
   );
 }
-
-interface PointedTuneProps {
-  readonly dish: Dish;
-  readonly voice: Voice;
-  readonly isStar: boolean;
-}
-
-/** The tune of a dish beside its name, as wide as the room there allows. */
-function PointedTune({ dish, voice, isStar }: PointedTuneProps) {
-  const place = useRef<HTMLSpanElement>(null);
-  const [size, setSize] = useState<TuneSize | undefined>(undefined);
-  const sentence = dish.sentences[voice];
-  const syllables = useMemo(
-    () => sentence.syllables.slice(0, orderParts(sentence).firstRow),
-    [sentence],
-  );
-  useLayoutEffect(() => {
-    const row = place.current?.parentElement;
-    const name = row?.firstElementChild;
-    if (row === null || row === undefined || name === null || name === undefined) return;
-    const free = row.clientWidth + gutter - name.getBoundingClientRect().width - 12;
-    const { step, height, line } = isStar ? tuneSizes.star : tuneSizes.plate;
-    const fits = Math.max(leastStep, Math.min(step, free / syllables.length));
-    setSize({ step: fits, height, line: Math.min(line, fits * 0.27) });
-  }, [isStar, syllables]);
-  return (
-    <span ref={place} className="h-0 w-0 shrink-0">
-      {size !== undefined && (
-        <span className="absolute top-1/2 -translate-y-1/2">
-          <DishTune syllables={syllables} size={size} />
-        </span>
-      )}
-    </span>
-  );
-}
-
-const tuneSizes = {
-  star: { step: 44, height: 28, line: 8.5 },
-  plate: { step: 27, height: 18, line: 5.6 },
-} as const satisfies Record<string, TuneSize>;
-const leastStep = 14;
-const gutter = 20;

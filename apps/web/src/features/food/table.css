@@ -63,6 +63,25 @@
   container-type: size;
 }
 
+/* The board of a stall under its striped awning. */
+.stall-board {
+  position: relative;
+  padding: 11cqmin 5cqmin 2cqmin;
+  background-color: #ffffff;
+  border-radius: 0 0 4cqmin 4cqmin;
+  box-shadow: 0 0.25rem 0.5rem rgb(20 30 50 / 0.16);
+
+  &::before {
+    position: absolute;
+    inset: 0 0 auto;
+    height: 9cqmin;
+    content: "";
+    background: repeating-linear-gradient(90deg, #d8343f 0 5cqmin, #ffffff 5cqmin 10cqmin);
+    border-radius: 2cqmin 2cqmin 3cqmin 3cqmin;
+    box-shadow: 0 0.125rem 0.25rem rgb(20 30 50 / 0.2);
+  }
+}
+
 .menu-plates {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -122,7 +141,7 @@
 .menu-description {
   display: block;
   padding-top: 0.125rem;
-  color: var(--muted-foreground);
+  color: color-mix(in oklab, var(--foreground) 78%, var(--background));
   overflow-wrap: anywhere;
   text-wrap: pretty;
 }
