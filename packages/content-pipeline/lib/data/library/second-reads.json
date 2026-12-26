@@ -16243,6 +16243,50 @@
         }
       ],
       "date": "2026-12-26"
+    },
+    {
+      "textHash": "d36978a8086a58c14b20d6991ad732bec3f7cf483b22cf3f5a22b5c9d2293a18",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "อยู่ที่นี่ครับ",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "อยู่นานหรือยังครับ",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "อยู่แถวไหนครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-26"
+    },
+    {
+      "textHash": "d36978a8086a58c14b20d6991ad732bec3f7cf483b22cf3f5a22b5c9d2293a18",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "I live here (or I'm staying here). Natural everyday Thai, correct endings.",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "Where are you from? Natural everyday Thai, correct endings.",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "Have you lived here long? / Have you been here long? Natural everyday Thai, correct endings.",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-26"
     }
   ],
   "live-near-here": [

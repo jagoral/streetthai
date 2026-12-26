@@ -12511,6 +12511,32 @@
       ],
       "better": "อยู่ที่นี่เลยครับ",
       "date": "2026-12-26"
+    },
+    {
+      "textHash": "d36978a8086a58c14b20d6991ad732bec3f7cf483b22cf3f5a22b5c9d2293a18",
+      "backTranslation": {
+        "line": "I'm here. (Said by a man, polite. With no context this is first heard as \"I'm here, at this place\"; it can also mean \"I live here\" or \"I'm staying here\", or \"It's here\" about a thing or another person. The subject is not said, so which one is meant is unclear.)",
+        "replies": [
+          "Where are you from? / Where have you come from? (polite, male speaker)",
+          "Have you been here long? (polite, male speaker; also understood as \"Have you lived here long?\")"
+        ]
+      },
+      "scores": {
+        "meaning": 1,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 1
+      },
+      "problems": [
+        "Said without a question before it, the line is first heard as \"I'm here, at this place\". It means \"I live here\" only when the talk is already about living or visiting, so it does not clearly say that the learner is not a tourist. Naming the city makes it clearer.",
+        "The tip says the verb means \"live\", not \"right now\". \"Right now\" is not the other meaning of this verb: the other meaning is \"be at a place\". The tip should contrast \"live\" with \"be here at the moment\".",
+        "The tip itself says that another line is clearer, so the card teaches the less clear line as the main one. The Sound Spelling in the tip is correct."
+      ],
+      "better": "อยู่กรุงเทพครับ",
+      "date": "2026-12-26"
     }
   ],
   "live-near-here": [

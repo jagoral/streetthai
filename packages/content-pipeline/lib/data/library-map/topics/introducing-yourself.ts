@@ -84,7 +84,7 @@ export const introducingYourself: MapTopic = {
           meaning: "I live here.",
           intent:
             "Say that you live in this place and are not a tourist. The opposite of being here on holiday.",
-          hint: "Keep the line and the Word Meanings. The first reply is word for word the reply 'Where are you from?' of the phrase on-holiday; the second is the line of the card 'How long have you been here?', word for word, with English that is closer to it, because it starts with the same words as this card, and the card 'Three days.' answers it. The tip, in exactly these words: Here yùu means “live”, not “right now”. It is clearer with the city: yùu chiang-mài, I live in Chiang Mai.",
+          hint: "Keep the line and the Word Meanings. The first reply is word for word the reply 'Where are you from?' of the phrase on-holiday; the second is the line of the card 'How long have you been here?', word for word, with English that is closer to it, because it starts with the same words as this card, and the card 'Three days.' answers it. The tip, in exactly these words: Here yùu means “live”, not “right now”. It is clearer with the city: yùu grung-têep, I live in Bangkok.",
           sentence: "statement",
           to: "new-friend",
           verbs: ["be-at"],
