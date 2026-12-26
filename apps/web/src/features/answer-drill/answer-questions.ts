@@ -98,7 +98,8 @@ export function answerQuestions(
       if (questions.some(({ id }) => id === phrase.id)) continue;
       const asked = new Set(questions.map(({ meaning }) => meaning));
       const last = heard.get(phrase.id);
-      const question = questionFor({ phrase, pool, asked, last, mayRepeat, random });
+      const shown = new Set(questions.flatMap(({ choices }) => choices));
+      const question = questionFor({ phrase, pool, asked, shown, last, mayRepeat, random });
       if (question !== undefined) questions.push(question);
     }
   }
@@ -150,6 +151,8 @@ interface NextQuestion {
   readonly pool: readonly Answer[];
   /** The meanings that this run asks already. */
   readonly asked: ReadonlySet<string>;
+  /** The meanings that stood among the choices of this run already. */
+  readonly shown: ReadonlySet<string>;
   /** The answer that the phrase got last. */
   readonly last: HeardAnswer | undefined;
   /** Whether an answer that was understood may be asked again. */
@@ -161,6 +164,7 @@ function questionFor({
   phrase,
   pool,
   asked,
+  shown,
   last,
   mayRepeat,
   random,
@@ -174,10 +178,11 @@ function questionFor({
       : (open.find((one) => !isLast(one)) ??
         (mayRepeat && last?.isHeld !== true ? open[0] : undefined));
   if (answer === undefined) return undefined;
+  const fitness = (other: Answer) => likeness(other, answer) - (shown.has(other.meaning) ? 4 : 0);
   const others = shuffled(
     pool.filter(({ phraseId }) => phraseId !== phrase.id),
     random,
-  ).toSorted((one, other) => likeness(other, answer) - likeness(one, answer));
+  ).toSorted((one, other) => fitness(other) - fitness(one));
   const choices = [answer];
   for (const other of [...answers, ...others]) {
     if (choices.length === choiceCount) break;
@@ -197,10 +202,20 @@ function questionFor({
   };
 }
 
-/** How well a choice from another phrase hides beside the right one: the same Topic, then the same form. */
+/**
+ * How well a choice from another phrase hides beside the right one: the same Topic, then the same form, which is
+ * a question or not, and somebody who speaks of themselves or not.
+ */
 function likeness(other: Answer, answer: Answer): number {
   const isLikeInForm = other.meaning.endsWith("?") === answer.meaning.endsWith("?");
-  return (other.topicId === answer.topicId ? 2 : 0) + (isLikeInForm ? 1 : 0);
+  const isLikeInPerson = speaksOfSelf(other) === speaksOfSelf(answer);
+  return (
+    (other.topicId === answer.topicId ? 2 : 0) + (isLikeInForm ? 1 : 0) + (isLikeInPerson ? 1 : 0)
+  );
+}
+
+function speaksOfSelf({ meaning }: Answer): boolean {
+  return /^(?:I|My)\b/u.test(meaning);
 }
 
 function isShort({ syllables, particle }: VendorLine): boolean {

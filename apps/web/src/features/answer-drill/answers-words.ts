@@ -7,7 +7,8 @@ export const answersTitle = "Listen to answers";
 export const answersPicture = "answers-by-ear";
 
 /** What stands over the choices: on the first answer how it works, and then the question alone. */
-export const howItWorks = "Listen. Then pick what the answer means.";
+export const howItWorks =
+  "Listen. Then pick what the answer means. A guess is fine: after it you see every word.";
 export const asks = "What did they answer?";
 
 /** What a screen reader calls the choices once the line over them holds the result. */
@@ -43,7 +44,7 @@ export function spokenResult(meaning: string, pick: string): string {
 
 /** What stands there while the Learner met too few phrases for a run, and the way on. */
 export const opensLater =
-  "Here you hear answers to the phrases you have opened. Open a few more phrases first, then come back.";
+  "Here you hear answers to the phrases you have opened. Open about five phrases first, then come back.";
 export const toNextPhrase = "Go to your next phrase";
 
 /** How a run went, in numbers of answers. */

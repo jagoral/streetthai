@@ -1,5 +1,6 @@
 import { expect, test } from "vitest";
 import { page, userEvent } from "vitest/browser";
+import { howItWorks } from "../src/features/answer-drill/answers-words.ts";
 import { ClipPlaybackError } from "../src/audio/audio-player.ts";
 import {
   answer,
@@ -40,9 +41,7 @@ test("the first answer waits silently, and nothing gives it away", async () => {
   expect(audio.started).toEqual([]);
   expect(mainOf().querySelector(spoken)).toBeNull();
   expect(choiceStates()).toEqual(["dim", "dim", "dim"]);
-  await expect
-    .element(page.getByRole("group", { name: "Listen. Then pick what the answer means." }))
-    .toBeVisible();
+  await expect.element(page.getByRole("group", { name: howItWorks })).toBeVisible();
   await choice(choiceNames()[0] ?? "").click({ force: true });
   expect(choiceStates()).toEqual(["dim", "dim", "dim"]);
 });
@@ -86,6 +85,17 @@ test("a right pick shows the words with their meanings, and Next plays the next 
   await expect
     .element(page.getByRole("button", { name: "Play the answer, male voice" }))
     .toHaveAttribute("aria-pressed", "true");
+});
+
+test("a tap on Stop leaves choices to pick, also in the first hearing", async () => {
+  const { audio } = mountAnswers();
+  await play().click();
+  await expect.element(play()).toHaveAttribute("aria-pressed", "true");
+  expect(choiceStates()).not.toContain("live");
+  await play().click();
+  await expect.element(play()).toHaveAttribute("aria-pressed", "false");
+  await expect.poll(choiceStates).toEqual(["live", "live", "live"]);
+  expect(audio.started).toHaveLength(1);
 });
 
 test("a wrong pick says what they answered and what was picked", async () => {

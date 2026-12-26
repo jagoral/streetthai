@@ -8,13 +8,15 @@ import {
 import type { RideMotion } from "../../ride/ride-motion.ts";
 import { afterTime } from "./after-time.ts";
 import { useLineSound, type LineSound } from "./sound-line.tsx";
-import { useHeard, useLostEnd } from "./use-heard.ts";
+import { useHeard, useLostEnd, useStoppedClip } from "./use-heard.ts";
 
 export interface FirstHearingOptions {
   audio: AudioPlayer;
   url: string;
   /** Plays the clip a moment after the question opens. */
   playsByItself: boolean;
+  /** Whether the Learner may pick once they stopped the clip. A price needs its whole clip. */
+  stopCounts?: boolean;
   /** Another speed, and a start of the clip by something else than Play. */
   replay?: Pick<ClipPlaybackOptions, "autoPlay" | "turn" | "playbackRate">;
   motion: RideMotion;
@@ -23,7 +25,7 @@ export interface FirstHearingOptions {
 export interface FirstHearing {
   readonly playback: ClipPlayback;
   readonly sound: LineSound;
-  /** Whether the clip came to its end once, so that the Learner may pick. */
+  /** Whether the clip came to its end once, or was stopped where that counts, so that the Learner may pick. */
   readonly isHeard: boolean;
   /**
    * Plays or stops the clip on a tap, which also calls off the start by itself. A tap right after that start was
@@ -37,6 +39,7 @@ export function useFirstHearing({
   audio,
   url,
   playsByItself,
+  stopCounts = false,
   replay,
   motion,
 }: FirstHearingOptions): FirstHearing {
@@ -62,6 +65,7 @@ export function useFirstHearing({
   }, [justStarted, motion]);
 
   useLostEnd({ ...heard, isSounding: sound.isSounding, clipTime, motion });
+  useStoppedClip(heard, playback.status, stopCounts);
 
   return {
     playback,

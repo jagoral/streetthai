@@ -62,6 +62,34 @@ test("in the library a run opens after the first Scene, and asks only about what
   for (const { id } of questions) expect(opened).toContain(id);
 });
 
+test("a wrong choice from another phrase does not come back in the run while there are others", () => {
+  const met = [0, 1, 2].map((index) =>
+    phrase(`single-${index}`, [[`Only${index}.`, `only${index}`]]),
+  );
+  for (let seed = 1; seed <= 20; seed += 1) {
+    const wrong = answerQuestions({ met, starters: library }, randomFrom(seed)).flatMap(
+      ({ choices, meaning }) => choices.filter((choice) => choice !== meaning),
+    );
+    expect(new Set(wrong).size).toBe(wrong.length);
+  }
+});
+
+test("beside somebody who speaks of themselves stand others who do", () => {
+  const met = [phrase("name", [["My name's Bee.", "bee"]]), ...library.slice(0, 1)];
+  const starters = [
+    phrase("from", [["I'm from Chiang Mai.", "mai"]]),
+    phrase("ice", [["Ice?", "ice"]]),
+    phrase("slow", [["I'll speak slowly.", "slow"]]),
+    phrase("ok", [["Fine.", "fine"]]),
+  ];
+  const questions = answerQuestions({ met, starters }, randomFrom(2));
+  expect(questions.find(({ id }) => id === "name")?.choices.toSorted()).toEqual([
+    "I'll speak slowly.",
+    "I'm from Chiang Mai.",
+    "My name's Bee.",
+  ]);
+});
+
 test("a run does not open for a Learner who met one phrase or none", () => {
   expect(answerQuestions({ met: [], starters: library }, randomFrom(4))).toEqual([]);
   expect(answerQuestions({ met: library.slice(0, 1), starters: library }, randomFrom(4))).toEqual(

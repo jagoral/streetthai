@@ -25,7 +25,7 @@ import { HopLine, hopLine, useHops } from "../price-drill/hop-line.tsx";
 import { byWindow, rem } from "../price-drill/price-sizes.ts";
 import type { PricesExit } from "../price-drill/prices-search.ts";
 import { RunDashes } from "../price-drill/run-dashes.tsx";
-import { useHeard, useLostEnd } from "../price-drill/use-heard.ts";
+import { useHeard, useLostEnd, useStoppedClip } from "../price-drill/use-heard.ts";
 import { choiceState, choiceWords, PickNow, type ChoiceState } from "./answer-choices.tsx";
 import { stagePill, stageQuiet, stageTitle } from "./answer-end-stage.tsx";
 import { lineOf, type AskedAnswer } from "./answer-run.ts";
@@ -108,6 +108,7 @@ export function AnswerQuestionStage({
     clipTime: playback.clipTime,
     motion,
   });
+  useStoppedClip(heard, playback.status);
 
   useEffect(() => {
     (isAnswered ? result : area).current?.focus({ preventScroll: true });

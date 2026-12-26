@@ -73,6 +73,7 @@ export function AnswerQuestionScreen({
     audio,
     url,
     playsByItself,
+    stopCounts: true,
     replay: slow.options,
     motion,
   });
