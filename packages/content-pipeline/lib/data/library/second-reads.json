@@ -729,6 +729,52 @@
       "date": "2026-12-25"
     }
   ],
+  "at-the-weekend": [
+    {
+      "textHash": "1e6722829b61168280ccac3b363940ddfa93bc705526e6f1855d3ae37fa8adb1",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "เสาร์อาทิตย์ทำอะไรครับ",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "อยู่บ้านพักผ่อนครับ",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "ไปเที่ยวครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-26"
+    },
+    {
+      "textHash": "1e6722829b61168280ccac3b363940ddfa93bc705526e6f1855d3ae37fa8adb1",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "What do you like to do on weekends?; fine.",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "I stay home and rest/relax; fine.",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "I go out / hang out with friends; fine.",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-26"
+    }
+  ],
   "awesome": [
     {
       "textHash": "8a13bbf6ba860d6c5af380ada22b45b441b0f6e8d84aebc328c18a106c5129bf",
@@ -5497,6 +5543,52 @@
       "date": "2026-12-25"
     }
   ],
+  "everyone-is-kind": [
+    {
+      "textHash": "718daa49fb164cd1fd9e76b02ea5976a715133feb2f211f0acd4e4caebf21b3c",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "คนที่นี่ใจดีทุกคนเลยครับ",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "ดีใจที่ชอบนะครับ",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "ใช่ครับ คนแถวนี้น่ารักครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-26"
+    },
+    {
+      "textHash": "718daa49fb164cd1fd9e76b02ea5976a715133feb2f211f0acd4e4caebf21b3c",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "Everyone here is so kind!; fine.",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "Thank you; fine.",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "You're kind too! (addressing the listener as พี่); fine.",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-26"
+    }
+  ],
   "fell-off-scooter": [
     {
       "textHash": "c321f662ef741d4a379c1a01ff18598b1be9e285b7931bd1ce2f8186c6cd6c49",
@@ -5587,6 +5679,52 @@
         }
       ],
       "date": "2026-12-25"
+    }
+  ],
+  "finish-work-when": [
+    {
+      "textHash": "c0ea4d6f5dd3d84ddc8d39248d31e82e68a902f43ca9c74d4df16fdd0501f005",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "เลิกงานกี่โมงครับ",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "ห้าโมงเย็นครับ",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "แล้วแต่วันครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-26"
+    },
+    {
+      "textHash": "c0ea4d6f5dd3d84ddc8d39248d31e82e68a902f43ca9c74d4df16fdd0501f005",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "What time do you get off work?; fine.",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "Six in the evening / 6 p.m.; fine.",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "It depends on the day; fine.",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-26"
     }
   ],
   "first-time": [
@@ -7493,6 +7631,98 @@
         }
       ],
       "date": "2026-12-25"
+    }
+  ],
+  "have-any-children": [
+    {
+      "textHash": "07e08ee99dd2b5b08a263f26532af9fdac51a009db5bfccf47f5d5547bd2d2d8",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "มีลูกไหมครับ",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "มีสองคนครับ",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "ยังไม่มีครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-26"
+    },
+    {
+      "textHash": "07e08ee99dd2b5b08a263f26532af9fdac51a009db5bfccf47f5d5547bd2d2d8",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "Do you have children?; fine.",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "I have two [children/people]; fine.",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "I don't have any yet; fine.",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-26"
+    }
+  ],
+  "have-any-pets": [
+    {
+      "textHash": "f72166eda5a382273c937b4445bbef0c9a13c8c9cc9b5dfa9e1858ab3249f24f",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "เลี้ยงหมาแมวไหมครับ",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "มีแมวตัวหนึ่งครับ",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "เลี้ยงหมาครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-26"
+    },
+    {
+      "textHash": "f72166eda5a382273c937b4445bbef0c9a13c8c9cc9b5dfa9e1858ab3249f24f",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "Do you have/keep pets?; fine.",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "I have/keep one cat; fine.",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "I have two dogs; fine.",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-26"
     }
   ],
   "have-it-in-black": [
@@ -11505,6 +11735,52 @@
       "date": "2026-12-25"
     }
   ],
+  "learn-to-cook": [
+    {
+      "textHash": "182da42b71578cbc1683ebe9ed66fdbe8804078ec32edd659f2c1ff9cd4a6bcb",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "อยากเรียนทำอาหารไทยครับ",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "เดี๋ยวสอนให้ครับ",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "ดีเลยครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-26"
+    },
+    {
+      "textHash": "182da42b71578cbc1683ebe9ed66fdbe8804078ec32edd659f2c1ff9cd4a6bcb",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "I want to learn how to cook Thai food; fine.",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "I can teach you, you know; fine.",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "Which dish / menu item?; fine.",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-26"
+    }
+  ],
   "learning-thai": [
     {
       "textHash": "02e2cb59d2fc7fc75f12bb01d7cf30e1a3d5a92863759c658920b5e565946c63",
@@ -12851,6 +13127,52 @@
         }
       ],
       "date": "2026-12-25"
+    }
+  ],
+  "live-with-family": [
+    {
+      "textHash": "01cda8d972ea41d6ed1cb9175ae0d4502b55a249bf4431fa01d1dc2188d25b10",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "อยู่กับครอบครัวไหมครับ",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "ใช่ครับ อยู่กับพ่อแม่ครับ",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "เปล่าครับ อยู่คนเดียว",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-26"
+    },
+    {
+      "textHash": "01cda8d972ea41d6ed1cb9175ae0d4502b55a249bf4431fa01d1dc2188d25b10",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "Do you live with your family?; fine.",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "I live with my parents; fine.",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "No (not so), I live alone; fine (เปล่า is very natural everyday spoken Thai for \"no\").",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-26"
     }
   ],
   "long-time-no-see": [
@@ -16367,6 +16689,96 @@
         }
       ],
       "date": "2026-12-25"
+    }
+  ],
+  "play-any-sports": [
+    {
+      "textHash": "a696f1a638822f75d8288b18873ba394cdbaac88e388c1b8096f51d8815ac756",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "เล่นกีฬาอะไรไหมครับ",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "ตีแบดครับ",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "ไม่ค่อยได้เล่นครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-26"
+    },
+    {
+      "textHash": "a696f1a638822f75d8288b18873ba394cdbaac88e388c1b8096f51d8815ac756",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "Do you play sports?; fine.",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "I play football/soccer; fine.",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "I don't play, but I like watching; fine.",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-26"
+    },
+    {
+      "textHash": "207c4b66722bc61eded8e99b0793bed9bc4145dc7970ac8fb31fc657c69181b8",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "เล่นกีฬาอะไรไหมครับ",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "ตีแบดครับ",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "ไม่ค่อยได้เล่นครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-26"
+    },
+    {
+      "textHash": "207c4b66722bc61eded8e99b0793bed9bc4145dc7970ac8fb31fc657c69181b8",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "Do you play sports?; fine.",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "I play football/soccer; fine.",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "I don't play, but I like watching; fine.",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-26"
     }
   ],
   "please-stop": [
@@ -22463,6 +22875,52 @@
         }
       ],
       "date": "2026-12-25"
+    }
+  ],
+  "what-kind-of-music": [
+    {
+      "textHash": "76e853be462b47fbd0f95570062fb04950ea7aaad3232e487372ad7a9a9f63c9",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "ชอบฟังเพลงแนวไหนครับ",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "ชอบเพลงป๊อปครับ",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "ฟังได้ทุกแนวครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-26"
+    },
+    {
+      "textHash": "76e853be462b47fbd0f95570062fb04950ea7aaad3232e487372ad7a9a9f63c9",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "What kind of music do you like listening to?; fine.",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "I like old music/songs; fine.",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "I listen to all kinds; fine.",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-26"
     }
   ],
   "what-time": [

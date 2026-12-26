@@ -8,6 +8,7 @@ import {
   boxOf,
   expectNoHorizontalOverflow,
   expectReadable,
+  expectInSightByTab,
   expectTargets,
   settle,
 } from "./screen-checks.ts";
@@ -71,6 +72,13 @@ describe("in Phrases", () => {
     await expect.element(link(freeName)).toBeVisible();
     await expect.element(page.getByRole("link", { name: /^Words/ })).not.toBeInTheDocument();
   });
+});
+
+test("a keyboard finds the row of a Word Set over Play all", async () => {
+  await page.viewport(640, 360);
+  await open("/phrases/words/numbers");
+  await expect.element(link(freeName)).toBeInTheDocument();
+  await expectInSightByTab(link(freeName));
 });
 
 const waysIn = [

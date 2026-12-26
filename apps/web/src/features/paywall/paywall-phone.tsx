@@ -225,7 +225,7 @@ export function PaywallPhone({
               >
                 <ConsentBox
                   paywall={paywall}
-                  className="transition-colors duration-120 ease-settle not-checked:in-[label:active]:bg-muted shadow-[inset_0_0_0_2px_var(--muted-foreground)] aria-invalid:shadow-[inset_0_0_0_2px_var(--foreground),0_0_0_3px_var(--background),0_0_0_5px_var(--foreground)]"
+                  className="scroll-mb-32 transition-colors duration-120 ease-settle not-checked:in-[label:active]:bg-muted shadow-[inset_0_0_0_2px_var(--muted-foreground)] aria-invalid:shadow-[inset_0_0_0_2px_var(--foreground),0_0_0_3px_var(--background),0_0_0_5px_var(--foreground)]"
                 />
                 <span className="min-w-0 flex-1 pt-0.5">{EU_ART_16M_CONSENT_LABEL}</span>
               </label>
@@ -363,7 +363,7 @@ function SmallPrint({ className }: SmallPrintProps) {
         rel="noopener"
         className={cn(
           textPressClassName,
-          "relative self-start underline underline-offset-3 after:absolute after:inset-x-0 after:-inset-y-3",
+          "relative scroll-mb-32 self-start underline underline-offset-3 after:absolute after:inset-x-0 after:-inset-y-3",
         )}
       >
         {paywallRefundLine}

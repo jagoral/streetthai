@@ -96,6 +96,7 @@ export function PriceQuestionScreen({
 
   useEffect(() => {
     (isAnswered ? title : area).current?.focus({ preventScroll: true });
+    window.scrollTo(0, 0);
   }, [isAnswered]);
 
   useLayoutEffect(() => {

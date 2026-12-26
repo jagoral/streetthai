@@ -13,7 +13,7 @@ import {
   paysByCard,
   usePaywallPage,
 } from "./paywall-harness.tsx";
-import { boxOf } from "./screen-checks.ts";
+import { boxOf, expectInSightByTab } from "./screen-checks.ts";
 
 const DB_NAME = "streetthai-paywall-test";
 const lockedPhrase = phraseCard("less-spicy");
@@ -62,6 +62,21 @@ describe("the offer", () => {
       .element(page.getByRole("link", { name: "Your local consumer rights still apply." }))
       .toHaveAttribute("href", "/refund");
   });
+
+  test.each([
+    [390, 664],
+    [640, 360],
+    [960, 540],
+  ])(
+    "at %ix%i a keyboard finds the consent box and the link over it above the button",
+    async (width, height) => {
+      await page.viewport(width, height);
+      await mountPaywall();
+      await expectInSightByTab(page.getByRole("link", { name: /^Your local consumer rights/ }));
+      await expectInSightByTab(consent);
+      await expect.element(consent).toHaveFocus();
+    },
+  );
 
   test("says when the last Pass ended and when a new one would end", async () => {
     const { server } = await mountPaywall({

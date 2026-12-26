@@ -12,7 +12,7 @@ import { FakeAudioPlayer } from "./fake-audio-player.ts";
 import { PhraseCardPage } from "./phrase-card-page.tsx";
 import { cardWithClip, seedPhrases } from "./phrase-content.ts";
 import { mountRoutes, type MountedRoutes } from "./router-harness.tsx";
-import { loadFonts, saidAfterSound } from "./screen-checks.ts";
+import { expectInSightByTab, expectOnTop, loadFonts, saidAfterSound } from "./screen-checks.ts";
 
 const [previous, card, next] = seedPhrases();
 if (previous === undefined || card === undefined || next === undefined) {
@@ -167,13 +167,8 @@ test.each([
   await page.viewport(width, height);
   await mountBetween(between);
   const link = page.getByRole("link", { name: /^Previous phrase: / });
-  const tabs = document.querySelectorAll("a, button").length;
-  for (let press = 0; press < tabs && document.activeElement !== link.query(); press += 1) {
-    await userEvent.tab();
-  }
-
+  await expectInSightByTab(link);
   await expect.element(link).toHaveFocus();
-  await expect.poll(() => isOnTop(link.element())).toBe(true);
 });
 
 test("Next phrase leads on also while the card of that phrase is not loaded", async () => {
@@ -210,6 +205,19 @@ test("the way back to the first phrase leaves the focus on its title, and Save w
   expect(toggled).toEqual([deckCard(0).id]);
 });
 
+test("each press on the way back leaves its link over the buttons on a low screen", async () => {
+  await page.viewport(640, 360);
+  await mountDeck(3);
+  const link = page.getByRole("link", { name: /^Previous phrase: / });
+  await expectInSightByTab(link);
+  for (const at of [2, 1]) {
+    await userEvent.keyboard("{Enter}");
+    await expectOpen(at);
+    await expect.element(link).toHaveFocus();
+    await expectOnTop(link);
+  }
+});
+
 test("a reply that still plays is not named while its phrase slides away", async () => {
   await animated(async () => {
     const audio = new FakeAudioPlayer();
@@ -225,14 +233,6 @@ test("a reply that still plays is not named while its phrase slides away", async
     expect(opened).toEqual([next.id]);
   });
 });
-
-/** Whether nothing lies over the first line or the last line of the element. */
-function isOnTop(element: Element): boolean {
-  const { left, width, top, bottom } = element.getBoundingClientRect();
-  return [top + 4, bottom - 4].every((y) =>
-    element.contains(document.elementFromPoint(left + width / 2, y)),
-  );
-}
 
 function onward(name: string) {
   return page.getByRole("link", { name, exact: true });

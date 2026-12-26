@@ -50,6 +50,23 @@
       }
     ]
   },
+  "everyone-is-kind": {
+    "meaning": "Everyone here is so kind.",
+    "tip": "Say it when people have welcomed or helped you. To one person, say jai-dii jang, you are so kind.",
+    "line": "คน=kon:m=people ที่นี่=tîi:f-nîi:f=here ใจดี=jai:m-dii:m=kind ทุกคน=túk:h-kon:m=everyone เลย=ləəi:m=really *",
+    "replies": [
+      {
+        "meaning": "Thank you!",
+        "question": false,
+        "line": "ขอบคุณ=kɔ̀ɔp:l-kun:m *"
+      },
+      {
+        "meaning": "You are kind too.",
+        "question": false,
+        "line": "พี่=pîi:f ก็=gɔ̂ɔ:f ใจดี=jai:m-dii:m เหมือนกัน=mʉ̌an:r-gan:m *"
+      }
+    ]
+  },
   "get-home-safely": {
     "meaning": "Get home safely!",
     "tip": "Dii dii together means safely here. Say it to friends at the end of an evening.",
@@ -64,6 +81,40 @@
         "meaning": "See you!",
         "question": false,
         "line": "แล้ว=lɛ́ɛo:h เจอ=jəə:m กัน=gan:m *"
+      }
+    ]
+  },
+  "have-any-children": {
+    "meaning": "Do you have any children?",
+    "tip": "This is a normal question in Thailand. If somebody answers in one word, do not ask more, and talk about something else.",
+    "line": "มี=mii:m=have ลูก=lûuk:f=child ไหม=mái:h=or_not? *",
+    "replies": [
+      {
+        "meaning": "I have two.",
+        "question": false,
+        "line": "มี=mii:m สอง=sɔ̌ɔng:r คน=kon:m *"
+      },
+      {
+        "meaning": "Not yet.",
+        "question": false,
+        "line": "ยัง=yang:m ไม่=mâi:f มี=mii:m *"
+      }
+    ]
+  },
+  "have-any-pets": {
+    "meaning": "Do you have any pets?",
+    "tip": "Líang here means to keep an animal. To ask about one kind, say líang mɛɛo mái, do you have a cat?",
+    "line": "เลี้ยง=líang:h=keep สัตว์=sàt:l=animal ไหม=mái:h=or_not? *",
+    "replies": [
+      {
+        "meaning": "I have a cat.",
+        "question": false,
+        "line": "เลี้ยง=líang:h แมว=mɛɛo:m ตัว=dtua:m นึง=nʉng:m *"
+      },
+      {
+        "meaning": "I have two dogs.",
+        "question": false,
+        "line": "มี=mii:m หมา=mǎa:r สอง=sɔ̌ɔng:r ตัว=dtua:m *"
       }
     ]
   },
@@ -132,6 +183,23 @@
         "meaning": "Have some more!",
         "question": false,
         "line": "กิน=gin:m อีก=ìik:l สิ=sì:l *"
+      }
+    ]
+  },
+  "live-with-family": {
+    "meaning": "Do you live with your family?",
+    "tip": "Many adults in Thailand live with their family, so this is a normal and warm question.",
+    "line": "อยู่=yùu:l=live กับ=gàp:l=with ครอบครัว=krɔ̂ɔp:f-krua:m=family ไหม=mái:h=or_not? *",
+    "replies": [
+      {
+        "meaning": "Yes, with my parents.",
+        "question": false,
+        "line": "อยู่=yùu:l กับ=gàp:l พ่อ=pɔ̂ɔ:f แม่=mɛ̂ɛ:f *"
+      },
+      {
+        "meaning": "No, I live alone.",
+        "question": false,
+        "line": "เปล่า=bplàao:l _ อยู่=yùu:l คนเดียว=kon:m-diao:m *"
       }
     ]
   },

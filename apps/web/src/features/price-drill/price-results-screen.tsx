@@ -55,7 +55,10 @@ export function PriceResultsScreen({
   const isWholeRun = isPerfect && of === turns.questions.length;
   const activeId = last ?? missed[0]?.question.id;
 
-  useEffect(() => title.current?.focus({ preventScroll: true }), []);
+  useEffect(() => {
+    title.current?.focus({ preventScroll: true });
+    window.scrollTo(0, 0);
+  }, []);
 
   return (
     <ScreenFrame

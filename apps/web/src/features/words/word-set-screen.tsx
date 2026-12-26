@@ -266,7 +266,7 @@ export function WordSetScreen({
               className="scroll-mt-20 scroll-mb-32"
             />
             {hasPrices && (
-              <div className="px-1">
+              <div className="px-1 [&>a]:scroll-mt-20 [&>a]:scroll-mb-32">
                 <PricesRow
                   access={access}
                   list={wordsOf(set.id)}
