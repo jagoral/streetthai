@@ -1,6 +1,7 @@
 import { expect, test } from "vitest";
 import { page, userEvent } from "vitest/browser";
-import { mountApp, useAppPage } from "./app-harness.tsx";
+import { mountApp, useAppPage, type AppSetup } from "./app-harness.tsx";
+import { daysAfter, learner } from "./billing-harness.ts";
 import {
   buildUpCatalog,
   meantCard,
@@ -11,6 +12,10 @@ import { boxOf } from "./screen-checks.ts";
 
 useAppPage("streetthai-word-by-word-test");
 
+const withPass: AppSetup = {
+  signedInAs: learner,
+  serve: (server) => server.passUntil(daysAfter(30)),
+};
 const scan = "/phrases/pay-by-scan";
 const row = page.getByRole("button", { name: "Word by word" });
 const more = page.getByRole("button", { name: "More" });
@@ -66,6 +71,20 @@ test("More explains the large line, also a reply, says whose it is, and has no r
   await expect.element(row).toHaveAttribute("aria-expanded", "true");
   const yours = page.getByRole("list", { name: "You say: Can I pay by scanning a QR code?" });
   expect(meaningsIn(yours.element())).toEqual(["scan", "pay", "can", "or not?", "polite word"]);
+});
+
+test("with 200% zoom on a small phone a long word goes on in the next line and is not cut off", async () => {
+  await page.viewport(160, 284);
+  await mountApp("/phrases/have-sunscreen", { content: buildUpCatalog, ...withPass });
+  await more.click();
+  await row.click();
+  await expect.element(words.getByRole("button").first()).toBeVisible();
+  const syllables = [...words.element().querySelectorAll("[data-tone]")].map(boxOf);
+  expect(syllables.length).toBeGreaterThan(3);
+  for (const { left, right } of syllables) {
+    expect(left).toBeGreaterThanOrEqual(0);
+    expect(right).toBeLessThanOrEqual(160);
+  }
 });
 
 test("a phrase without Word Meanings has no row, no switch, and W does nothing", async () => {

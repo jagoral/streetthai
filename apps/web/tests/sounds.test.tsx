@@ -52,6 +52,21 @@ test("Play says both words with a pause of 400 ms, and the line bends over in it
   expect(rings()).toBe(1);
 });
 
+test.each([160, 180, 195])(
+  "at 200% zoom, %i px wide, nothing is wider than the page",
+  async (width) => {
+    await page.viewport(width, 320);
+    await open();
+    expect(document.documentElement.scrollWidth).toBe(width);
+    const [slower, play, next] = [
+      ...page.getByRole("region", { name: "Player" }).element().querySelectorAll("button"),
+    ].map((button) => button.getBoundingClientRect());
+    expect(slower?.right).toBeLessThanOrEqual(play?.left ?? 0);
+    expect(play?.right).toBeLessThanOrEqual(next?.left ?? 0);
+    expect(play?.height).toBe(60);
+  },
+);
+
 test("the ball fades out on its word and does not come back for a frame", async () => {
   const { audio, motion } = await open();
   await press("Play");

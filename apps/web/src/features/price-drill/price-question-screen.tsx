@@ -130,9 +130,12 @@ export function PriceQuestionScreen({
         ) : isAnswered ? (
           <div
             key="answered"
-            className="scroll-fade-bottom flex items-center gap-3 pt-6.5 pb-1.5 @max-[10rem]:gap-2"
+            className="scroll-fade-bottom flex items-center gap-3 pt-6.5 pb-1.5 @max-[10rem]:-mx-3 @max-[10rem]:gap-2"
           >
-            <PillButton onClick={onNext} className="min-w-0 flex-1 animate-ball-to-pill">
+            <PillButton
+              onClick={onNext}
+              className="min-w-0 flex-1 animate-ball-to-pill @max-[15rem]:px-1"
+            >
               Next
             </PillButton>
             <div className="@max-[13rem]:hidden">
@@ -153,7 +156,10 @@ export function PriceQuestionScreen({
             </div>
           </div>
         ) : (
-          <div key="asked" className="flex min-h-23 items-center justify-center">
+          <div
+            key="asked"
+            className="flex min-h-23 items-center justify-center @max-[10rem]:min-h-19 @max-[10rem]:[&_button]:size-15 @max-[10rem]:[&_svg]:size-7"
+          >
             <PlayButton
               playback={{ ...playback, toggle: play }}
               label={playLabel}
