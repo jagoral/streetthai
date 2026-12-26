@@ -59,7 +59,7 @@ test.each(["light", "dark"] as const)(
   },
 );
 
-test("from 64rem the page stands beside the rail with a button as wide as its words", async () => {
+test("from 1024px the page stands beside the rail with a button as wide as its words", async () => {
   await page.viewport(1280, 800);
   mountProblem(() => <PageNotFound />);
   const home = page.getByRole("link", { name: "Go to Home" });

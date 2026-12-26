@@ -40,7 +40,7 @@ export interface SignInSheetProps {
 
 /**
  * Signs in with a 6-digit code by email (`useSignIn`), against the Better Auth `/api/v1/auth/*` routes:
- * a sheet from the bottom on a phone, and a dialog in the middle from 64rem.
+ * a sheet from the bottom on a phone, and a dialog in the middle from 1024px.
  */
 export function SignInSheet({
   onOpenChange,

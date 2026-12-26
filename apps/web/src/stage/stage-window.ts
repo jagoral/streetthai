@@ -24,7 +24,7 @@ export function isDesktopWindow(): boolean {
   return matchMedia(desktopQuery).matches;
 }
 
-const desktopQuery = "(width >= 64rem)";
+const desktopQuery = "(width >= 1024px)";
 const defaultFontSize = 16;
 const assumed: StageWindow = { width: 1280, height: 800, scale: 1 };
 let last = assumed;
