@@ -45,7 +45,7 @@ export interface CardBodyProps {
   foot?: ReactNode;
   /** What stands at the end of the line over the title. */
   aside?: ReactNode;
-  /** What the Learner can say to the large reply, as a row under its title. The note of the phrase waits then. */
+  /** What the Learner can say to the large reply, as a row under its strokes. The note of the phrase waits then. */
   answer?: ReactNode;
   /**
    * What a page of steps shows in the place of the title and the strokes of the learner's own line. It keeps
@@ -170,7 +170,7 @@ export function CardBody({
             className={cn(
               "relative flex flex-col gap-1 pt-3",
               large !== undefined && "group-data-[heading=small]/card:pt-1",
-              large !== undefined && answer !== undefined && "compact:-mt-2",
+              large !== undefined && answer !== undefined && "[@media(max-height:659px)]:-mt-2",
             )}
           >
             <p className="flex flex-wrap items-baseline gap-x-3.5 text-ui-sm text-muted-foreground">
@@ -187,7 +187,7 @@ export function CardBody({
             </h1>
             {large === undefined && aside}
           </div>
-          {large === undefined ? also : answer}
+          {large === undefined && also}
           {large === undefined && warning !== undefined && (
             <p className={cn("mt-1", lineRowClassName, "active:bg-transparent")}>
               <LineRowParts label="When" sentence={warning} />
@@ -218,6 +218,7 @@ export function CardBody({
               tune={large === undefined ? `phrases/${card.id}` : undefined}
             />
           </div>
+          {large !== undefined && answer}
         </>
       )}
       <ReplyRows
@@ -277,7 +278,7 @@ interface ReplyRowsProps {
   isPlaying: boolean;
   onChoose: (reply: number, at: number) => void;
   steps?: Pick<StepsInCard, "last" | "isLast"> | undefined;
-  /** Whether the title has a row with what the Learner can say. */
+  /** Whether the strokes have a row with what the Learner can say. */
   hasAnswer: boolean;
   /** Whether they stand under the foot, because the page of steps is taller than the screen. */
   isAfterFoot: boolean;
