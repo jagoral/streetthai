@@ -14,7 +14,7 @@ import {
   type PriceTurns,
 } from "../src/features/price-drill/price-turns.ts";
 import { createStageMemory } from "../src/stage/stage-memory.ts";
-import { committedDrillPrices, committedPrices } from "./committed-prices.ts";
+import { catalog, committedDrillPrices, committedPrices } from "./committed-prices.ts";
 import { randomFrom } from "./random-from.ts";
 
 const bare = ["word-twenty", "word-sixty"];
@@ -39,13 +39,25 @@ test("a run opens with the bare numbers 20 and 60, then says them in a sentence,
   expect(sentences.size, "the ear decides which sentence comes first").toBe(2);
 });
 
-test("a bare number has its recording in both voices, no other word, and the amounts of a price beside it", () => {
+test("a bare number is the word of its Word Set in both voices, with the amounts of a price beside it", async () => {
+  const twentyWord = await wordOf("numbers", "word-twenty");
+  const sixtyWord = await wordOf("building-numbers", "word-sixty");
   for (const voice of ["female", "male"] as const) {
     const [twenty, sixty] = priceQuestions(committedDrillPrices, voice, randomFrom(3));
-    expect([twenty?.line.wordMeanings, sixty?.line.wordMeanings]).toEqual([["twenty"], ["sixty"]]);
-    expect([twenty?.clipUrl, sixty?.clipUrl].every((url) => url?.includes(`-${voice}-`))).toBe(
-      true,
-    );
+    for (const [question, word, amount] of [
+      [twenty, twentyWord, 20],
+      [sixty, sixtyWord, 60],
+    ] as const) {
+      const line = word?.lines[voice];
+      expect(line?.clip?.url).toBeDefined();
+      expect(question).toMatchObject({
+        id: word?.id,
+        amount,
+        voice,
+        line,
+        clipUrl: line?.clip?.url,
+      });
+    }
     expect([twenty?.options, sixty?.options].every((options) => options?.length === 4)).toBe(true);
     expect(sixty?.options, "16 and 60 always stand together").toContain(16);
   }
@@ -76,6 +88,10 @@ test("without the Word Sets, or without a price of the same amount, the exercise
   const prices = await drillPrices({ listPrices: async () => without20, loadWordSet });
   expect(prices.map(({ id }) => id)).toEqual(["word-sixty", ...without20.map(({ id }) => id)]);
 });
+
+async function wordOf(set: string, id: string) {
+  return (await catalog.loadWordSet(set))?.find((word) => word.id === id);
+}
 
 /** Answers every price right but those with these ids. */
 function answerAll(start: PriceTurns, wrong: readonly string[]): PriceTurns {

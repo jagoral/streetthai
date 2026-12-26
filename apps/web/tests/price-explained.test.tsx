@@ -1,11 +1,11 @@
-import type { PriceItem } from "@streetthai/content";
+import { numberWords, type PriceItem, type VendorLine } from "@streetthai/content";
 import { expect, test } from "vitest";
 import { page } from "vitest/browser";
 import { PriceDrillScreen } from "../src/features/price-drill/price-drill-screen.tsx";
 import { PriceDrillStage } from "../src/features/price-drill/price-drill-stage.tsx";
 import { createStageMemory } from "../src/stage/stage-memory.ts";
 import { mountPaths, slot, useRidePage } from "./ball-ride-harness.tsx";
-import { committedDrillPrices, committedPrices, pricesOf } from "./committed-prices.ts";
+import { committedPrices, pricesOf } from "./committed-prices.ts";
 import { FakeAudioPlayer } from "./fake-audio-player.ts";
 import { FakeRideMotion } from "./fake-ride-motion.ts";
 import { toPhrases } from "./prices-exit.ts";
@@ -76,8 +76,8 @@ test.each([
   "at %i x %i the amounts keep their places when a bare number is explained",
   async (width, height) => {
     await page.viewport(width, height);
-    const bare = committedDrillPrices.filter(({ isBare }) => isBare === true);
-    expect(bare.length).toBeGreaterThan(0);
+    const bare = pricesOf(20, 60).map(onlyNumber);
+    expect(bare).toHaveLength(2);
     for (const price of bare) {
       const { audio, unmount } = mount(price.amount, 1, false, [price, ...pricesOf(14, 100, 250)]);
       await hear(audio);
@@ -212,6 +212,27 @@ function mount(amount = 1500, length = 1, onStage = false, given?: readonly Pric
     ],
   });
   return { audio, routes, unmount: routes.unmount };
+}
+
+/** The price said as its number alone, as a Word Set says it. */
+function onlyNumber({ lines: { female, male }, ...price }: PriceItem): PriceItem {
+  return {
+    ...price,
+    lines: {
+      ...(female && { female: numberLine(female) }),
+      ...(male && { male: numberLine(male) }),
+    },
+  };
+}
+
+function numberLine(line: VendorLine): VendorLine {
+  const words = numberWords(line);
+  return {
+    thai: line.thai,
+    clip: line.clip,
+    syllables: words.flatMap(({ syllables }) => syllables),
+    wordMeanings: words.flatMap(({ meaning }) => meaning ?? []),
+  };
 }
 
 /** The same lines without clips, so that they are not asked but still give their words. */

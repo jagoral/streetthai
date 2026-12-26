@@ -2,7 +2,8 @@ import { createContentCatalog, type PriceItem } from "@streetthai/content";
 import { committedLibrary } from "@streetthai/content/committed";
 import { drillPrices } from "../src/features/price-drill/bare-numbers.ts";
 
-const catalog = createContentCatalog("internal", committedLibrary);
+/** The catalog of the library as it is now. */
+export const catalog = createContentCatalog("internal", committedLibrary);
 
 /** The prices of the library as it is now, whose lines have Word Meanings. */
 export const committedPrices = await catalog.listPrices();
