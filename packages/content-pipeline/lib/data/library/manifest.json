@@ -4011,17 +4011,17 @@
           {
             "id": "before-the-rain",
             "title": "Before the rain",
-            "phrases": ["rain-today", "going-to-rain", "not-going-if-it-rains", "like-rainy-season"]
+            "phrases": ["rain-today", "going-to-rain", "have-an-umbrella", "not-going-if-it-rains"]
           },
           {
             "id": "the-rain",
             "title": "In the rain",
             "phrases": [
               "its-raining",
-              "have-an-umbrella",
               "wait-until-rain-stops",
               "rain-has-stopped",
-              "nice-and-cool"
+              "nice-and-cool",
+              "like-rainy-season"
             ]
           }
         ],
@@ -4119,6 +4119,21 @@
         },
         {
           "kind": "phrase",
+          "id": "have-an-umbrella",
+          "situation": "The weather, Before the rain",
+          "intent": "Ask a friend or a shop for an umbrella: have, umbrella, or not.",
+          "sentence": "question",
+          "replies": 2,
+          "notes": [
+            "The line means: Do you have an umbrella?",
+            "Said to: A Thai friend, such as Nat. Address: Their nickname.",
+            "They may reply: Yes, I do.",
+            "They may reply: No, but it will stop soon.",
+            "From an earlier review: Keep the line, the Word Meanings and the second reply. The first reply is only the word for have, with the polite word. The tip, in exactly these words: In a shop it asks if they sell umbrellas."
+          ]
+        },
+        {
+          "kind": "phrase",
           "id": "not-going-if-it-rains",
           "situation": "The weather, Before the rain",
           "intent": "Tell a friend that a plan for tomorrow depends on the weather.",
@@ -4136,21 +4151,6 @@
         },
         {
           "kind": "phrase",
-          "id": "like-rainy-season",
-          "situation": "The weather, Before the rain",
-          "intent": "Say which season you like: like, season, rain. The everyday word for season, not the formal one. The word for I may stay out.",
-          "sentence": "statement",
-          "replies": 2,
-          "notes": [
-            "The line means: I like the rainy season.",
-            "Said to: A Thai friend, such as Nat. Address: Their nickname.",
-            "They may reply: Me too. It's not hot.",
-            "They may reply: I like the cool season more.",
-            "From an earlier review: Keep the line and the Word Meanings. Keep the replies. The tip, in exactly these words: Thai often leaves out the word for I. The hot season is nâa rɔ́ɔn, and the cool season is nâa nǎao."
-          ]
-        },
-        {
-          "kind": "phrase",
           "id": "its-raining",
           "situation": "The weather, In the rain",
           "intent": "Say that it is raining: rain, fall.",
@@ -4161,21 +4161,6 @@
             "Said to: A Thai friend, such as Nat. Address: Their nickname.",
             "They may reply: Shall we wait a bit?",
             "They may reply: Do you have an umbrella?"
-          ]
-        },
-        {
-          "kind": "phrase",
-          "id": "have-an-umbrella",
-          "situation": "The weather, In the rain",
-          "intent": "Ask a friend or a shop for an umbrella: have, umbrella, or not.",
-          "sentence": "question",
-          "replies": 2,
-          "notes": [
-            "The line means: Do you have an umbrella?",
-            "Said to: A Thai friend, such as Nat. Address: Their nickname.",
-            "They may reply: Yes, I do.",
-            "They may reply: No, but it will stop soon.",
-            "From an earlier review: Keep the line, the Word Meanings and the second reply. The first reply is only the word for have, with the polite word. The tip, in exactly these words: In a shop it asks if they sell umbrellas."
           ]
         },
         {
@@ -4220,6 +4205,21 @@
             "They may reply: Yes, it feels good.",
             "They may reply: It's not hot at all.",
             "From an earlier review: This is about the weather, not about a person who feels cold."
+          ]
+        },
+        {
+          "kind": "phrase",
+          "id": "like-rainy-season",
+          "situation": "The weather, In the rain",
+          "intent": "Say which season you like: like, season, rain. The everyday word for season, not the formal one. The word for I may stay out.",
+          "sentence": "statement",
+          "replies": 2,
+          "notes": [
+            "The line means: I like the rainy season.",
+            "Said to: A Thai friend, such as Nat. Address: Their nickname.",
+            "They may reply: Me too. It's not hot.",
+            "They may reply: I like the cool season more.",
+            "From an earlier review: Keep the line and the Word Meanings. Keep the replies. The tip, in exactly these words: Thai often leaves out the word for I. The hot season is nâa rɔ́ɔn, and the cool season is nâa nǎao."
           ]
         }
       ],
@@ -5421,15 +5421,15 @@
         "scenes": [
           {
             "id": "is-there-a-room",
-            "title": "Is there a room?",
+            "title": "When you arrive",
             "phrases": [
+              "have-a-booking",
               "have-a-room",
               "see-the-room",
               "two-nights",
               "how-much-a-night",
               "a-cheaper-one",
-              "breakfast-included",
-              "have-a-booking"
+              "breakfast-included"
             ]
           },
           {
@@ -5468,8 +5468,22 @@
       "items": [
         {
           "kind": "phrase",
+          "id": "have-a-booking",
+          "situation": "At a hotel, When you arrive",
+          "intent": "Say at a hotel, guesthouse or bus counter that you have already booked.",
+          "sentence": "statement",
+          "replies": 2,
+          "notes": [
+            "The line means: I have a booking.",
+            "Said to: Temple, museum, cafe, massage, hotel or station staff. Address: Usually no word for \"you\". Older sibling when you need one.",
+            "They may reply: What name is it under?",
+            "They may reply: Can I see your passport?"
+          ]
+        },
+        {
+          "kind": "phrase",
           "id": "have-a-room",
-          "situation": "At a hotel, Is there a room?",
+          "situation": "At a hotel, When you arrive",
           "intent": "Ask at the front desk of a hotel or guesthouse without a booking: have, room, or not. Short, with the word for free or empty only if people need it.",
           "sentence": "question",
           "replies": 2,
@@ -5484,7 +5498,7 @@
         {
           "kind": "phrase",
           "id": "see-the-room",
-          "situation": "At a hotel, Is there a room?",
+          "situation": "At a hotel, When you arrive",
           "intent": "Ask to look at the room before you pay: ask to, look, room, a little.",
           "sentence": "statement",
           "replies": 2,
@@ -5499,7 +5513,7 @@
         {
           "kind": "phrase",
           "id": "two-nights",
-          "situation": "At a hotel, Is there a room?",
+          "situation": "At a hotel, When you arrive",
           "intent": "Say how long you want to stay: two, night.",
           "sentence": "statement",
           "replies": 2,
@@ -5515,7 +5529,7 @@
         {
           "kind": "phrase",
           "id": "how-much-a-night",
-          "situation": "At a hotel, Is there a room?",
+          "situation": "At a hotel, When you arrive",
           "intent": "Ask the price of a room: night, per, how much. The same pattern as for a kilo or a month.",
           "sentence": "question",
           "replies": 2,
@@ -5529,7 +5543,7 @@
         {
           "kind": "phrase",
           "id": "a-cheaper-one",
-          "situation": "At a hotel, Is there a room?",
+          "situation": "At a hotel, When you arrive",
           "intent": "Ask at the front desk for a room that costs less, after you hear the price. The line names no room, so that it also works in a shop.",
           "sentence": "question",
           "replies": 2,
@@ -5544,7 +5558,7 @@
         {
           "kind": "phrase",
           "id": "breakfast-included",
-          "situation": "At a hotel, Is there a room?",
+          "situation": "At a hotel, When you arrive",
           "intent": "Ask whether the price covers breakfast: have or include, breakfast, or not.",
           "sentence": "question",
           "replies": 2,
@@ -5553,20 +5567,6 @@
             "Said to: Temple, museum, cafe, massage, hotel or station staff. Address: Usually no word for \"you\". Older sibling when you need one.",
             "They may reply: Yes, from seven o'clock.",
             "They may reply: No, breakfast is extra."
-          ]
-        },
-        {
-          "kind": "phrase",
-          "id": "have-a-booking",
-          "situation": "At a hotel, Is there a room?",
-          "intent": "Say at a hotel, guesthouse or bus counter that you have already booked.",
-          "sentence": "statement",
-          "replies": 2,
-          "notes": [
-            "The line means: I have a booking.",
-            "Said to: Temple, museum, cafe, massage, hotel or station staff. Address: Usually no word for \"you\". Older sibling when you need one.",
-            "They may reply: What name is it under?",
-            "They may reply: Can I see your passport?"
           ]
         },
         {
@@ -6832,11 +6832,11 @@
             "phrases": [
               "what-are-you-doing",
               "free-tonight",
-              "cant-go-today",
               "lets-go-eat",
               "where-shall-we-meet",
               "what-time",
-              "see-you-at-seven"
+              "see-you-at-seven",
+              "cant-go-today"
             ]
           },
           {
@@ -6900,22 +6900,6 @@
         },
         {
           "kind": "phrase",
-          "id": "cant-go-today",
-          "situation": "Plans with friends, Nat texts",
-          "intent": "Turn down an invitation without a long excuse.",
-          "sentence": "statement",
-          "replies": 2,
-          "notes": [
-            "The line means: I can't go today.",
-            "Said to: A Thai friend, such as Nat. Address: Their nickname.",
-            "They may reply: What a pity!",
-            "They may reply: That's OK, next time.",
-            "A word-for-word translation goes wrong here.",
-            "From an earlier review: The tip has no grammar. It gives prûng-níi dâai mái (is tomorrow OK?) to offer another day."
-          ]
-        },
-        {
-          "kind": "phrase",
           "id": "lets-go-eat",
           "situation": "Plans with friends, Nat texts",
           "intent": "Suggest going out for food together.",
@@ -6975,6 +6959,22 @@
             "A word-for-word translation goes wrong here.",
             "What a Learner swaps in: any time from the Word Set Telling the time",
             "From an earlier review: The tip, in exactly these words: Evening hours count from seven: nʉ̀ng tûm is seven, sɔ̌ɔng tûm is eight."
+          ]
+        },
+        {
+          "kind": "phrase",
+          "id": "cant-go-today",
+          "situation": "Plans with friends, Nat texts",
+          "intent": "Turn down an invitation without a long excuse.",
+          "sentence": "statement",
+          "replies": 2,
+          "notes": [
+            "The line means: I can't go today.",
+            "Said to: A Thai friend, such as Nat. Address: Their nickname.",
+            "They may reply: What a pity!",
+            "They may reply: That's OK, next time.",
+            "A word-for-word translation goes wrong here.",
+            "From an earlier review: The tip has no grammar. It gives prûng-níi dâai mái (is tomorrow OK?) to offer another day."
           ]
         },
         {

@@ -3259,17 +3259,17 @@
         {
           "id": "before-the-rain",
           "title": "Before the rain",
-          "phrases": ["rain-today", "going-to-rain", "not-going-if-it-rains", "like-rainy-season"]
+          "phrases": ["rain-today", "going-to-rain", "have-an-umbrella", "not-going-if-it-rains"]
         },
         {
           "id": "the-rain",
           "title": "In the rain",
           "phrases": [
             "its-raining",
-            "have-an-umbrella",
             "wait-until-rain-stops",
             "rain-has-stopped",
-            "nice-and-cool"
+            "nice-and-cool",
+            "like-rainy-season"
           ]
         }
       ],
@@ -3368,19 +3368,19 @@
         "replies": 2
       },
       {
-        "id": "not-going-if-it-rains",
+        "id": "have-an-umbrella",
         "status": "generated",
-        "meaning": "If it rains, I'm not going.",
+        "meaning": "Do you have an umbrella?",
         "tones": {
-          "male": "falling",
-          "female": "falling"
+          "male": "mid",
+          "female": "mid"
         },
         "replies": 2
       },
       {
-        "id": "like-rainy-season",
+        "id": "not-going-if-it-rains",
         "status": "generated",
-        "meaning": "I like the rainy season.",
+        "meaning": "If it rains, I'm not going.",
         "tones": {
           "male": "falling",
           "female": "falling"
@@ -3394,16 +3394,6 @@
         "tones": {
           "male": "rising",
           "female": "rising"
-        },
-        "replies": 2
-      },
-      {
-        "id": "have-an-umbrella",
-        "status": "generated",
-        "meaning": "Do you have an umbrella?",
-        "tones": {
-          "male": "mid",
-          "female": "mid"
         },
         "replies": 2
       },
@@ -3434,6 +3424,16 @@
         "tones": {
           "male": "mid",
           "female": "mid"
+        },
+        "replies": 2
+      },
+      {
+        "id": "like-rainy-season",
+        "status": "generated",
+        "meaning": "I like the rainy season.",
+        "tones": {
+          "male": "falling",
+          "female": "falling"
         },
         "replies": 2
       }
@@ -4507,15 +4507,15 @@
       "scenes": [
         {
           "id": "is-there-a-room",
-          "title": "Is there a room?",
+          "title": "When you arrive",
           "phrases": [
+            "have-a-booking",
             "have-a-room",
             "see-the-room",
             "two-nights",
             "how-much-a-night",
             "a-cheaper-one",
-            "breakfast-included",
-            "have-a-booking"
+            "breakfast-included"
           ]
         },
         {
@@ -4578,6 +4578,16 @@
     },
     "phrases": [
       {
+        "id": "have-a-booking",
+        "status": "generated",
+        "meaning": "I have a booking.",
+        "tones": {
+          "male": "mid",
+          "female": "mid"
+        },
+        "replies": 2
+      },
+      {
         "id": "have-a-room",
         "status": "generated",
         "meaning": "Do you have a room?",
@@ -4631,16 +4641,6 @@
         "id": "breakfast-included",
         "status": "generated",
         "meaning": "Is breakfast included?",
-        "tones": {
-          "male": "mid",
-          "female": "mid"
-        },
-        "replies": 2
-      },
-      {
-        "id": "have-a-booking",
-        "status": "generated",
-        "meaning": "I have a booking.",
         "tones": {
           "male": "mid",
           "female": "mid"
@@ -5645,11 +5645,11 @@
           "phrases": [
             "what-are-you-doing",
             "free-tonight",
-            "cant-go-today",
             "lets-go-eat",
             "where-shall-we-meet",
             "what-time",
-            "see-you-at-seven"
+            "see-you-at-seven",
+            "cant-go-today"
           ]
         },
         {
@@ -5747,16 +5747,6 @@
         "replies": 2
       },
       {
-        "id": "cant-go-today",
-        "status": "generated",
-        "meaning": "I can't go today.",
-        "tones": {
-          "male": "mid",
-          "female": "mid"
-        },
-        "replies": 2
-      },
-      {
         "id": "lets-go-eat",
         "status": "generated",
         "meaning": "Let's go eat!",
@@ -5790,6 +5780,16 @@
         "id": "see-you-at-seven",
         "status": "generated",
         "meaning": "See you at seven in the evening.",
+        "tones": {
+          "male": "mid",
+          "female": "mid"
+        },
+        "replies": 2
+      },
+      {
+        "id": "cant-go-today",
+        "status": "generated",
+        "meaning": "I can't go today.",
         "tones": {
           "male": "mid",
           "female": "mid"
