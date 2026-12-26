@@ -195,6 +195,18 @@ export const streetFood: MapTopic = {
           replies: ["Is this much okay?", "This glass has less ice."],
         },
         {
+          id: "one-more-please",
+          meaning: "One more, please.",
+          intent:
+            "Order one more glass of what you are drinking: ask for, more, and the word that counts glasses.",
+          hint: "Three short words. No number is needed, because the counting word alone means one. The tip: for one more plate, use the word that counts plates instead of the one for glasses.",
+          sentence: "statement",
+          to: "vendor",
+          verbs: ["ask-for"],
+          warnings: ["word-for-word"],
+          replies: ["The same again?", "Sure, one moment."],
+        },
+        {
           id: "same-again",
           meaning: "Same again, please.",
           intent:

@@ -1659,8 +1659,10 @@
             "id": "your-stay",
             "title": "Your stay in Thailand",
             "phrases": [
+              "how-long-here",
               "here-a-week",
               "staying-another-month",
+              "where-do-you-live",
               "live-near-here",
               "came-alone",
               "came-for-the-food"
@@ -1695,6 +1697,22 @@
       "items": [
         {
           "kind": "phrase",
+          "id": "how-long-here",
+          "situation": "About me, Your stay in Thailand",
+          "intent": "Ask another newcomer, or anyone who came from somewhere else, how long they have been in this place so far.",
+          "sentence": "question",
+          "replies": 2,
+          "notes": [
+            "The line means: How long have you been here?",
+            "Said to: Someone you have just met. Address: Their nickname once you know it. Before that, older sibling when unsure.",
+            "They may reply: Two years already.",
+            "They may reply: I've only just come.",
+            "A word-for-word translation goes wrong here.",
+            "From an earlier review: The short everyday question between new friends, without a word for you unless the line needs it. It asks about the time up to now, not about how long somebody will stay. Say it with the verb for being or living in a place, because with come alone it sounds as if a verb is missing. The replies are short, natural answers with the time first."
+          ]
+        },
+        {
+          "kind": "phrase",
           "id": "here-a-week",
           "situation": "About me, Your stay in Thailand",
           "intent": "Say how long you have been in Thailand so far.",
@@ -1724,6 +1742,22 @@
             "A word-for-word translation goes wrong here.",
             "What a Learner swaps in: your own time",
             "From an earlier review: Put the number after the month in its short spoken form, nʉng. The tip: for two months, say ìik sɔ̌ɔng dʉan, without nʉng. Here ìik means more time from now."
+          ]
+        },
+        {
+          "kind": "phrase",
+          "id": "where-do-you-live",
+          "situation": "About me, Your stay in Thailand",
+          "intent": "Ask a new friend which part of town they live in, in the shortest natural form.",
+          "sentence": "question",
+          "replies": 2,
+          "notes": [
+            "The line means: Where do you live?",
+            "Said to: Someone you have just met. Address: Their nickname once you know it. Before that, older sibling when unsure.",
+            "They may reply: Near the market.",
+            "They may reply: In this lane.",
+            "A word-for-word translation goes wrong here.",
+            "From an earlier review: No word for you, unless the line needs it. It must ask where somebody lives, not where they are at this moment. The replies name a kind of place and no address."
           ]
         },
         {
@@ -2027,7 +2061,7 @@
           {
             "id": "coffee-and-cold-drinks",
             "title": "Coffee and cold drinks",
-            "phrases": ["iced-coffee", "no-sugar", "less-ice", "same-again"]
+            "phrases": ["iced-coffee", "no-sugar", "less-ice", "one-more-please", "same-again"]
           },
           {
             "id": "at-the-table",
@@ -2283,6 +2317,22 @@
             "Said to: A food vendor, such as Lek. Address: Older sibling, or aunt or uncle for someone your parents' age.",
             "They may reply: Is this much okay?",
             "They may reply: This glass has less ice."
+          ]
+        },
+        {
+          "kind": "phrase",
+          "id": "one-more-please",
+          "situation": "Street food and drinks, Coffee and cold drinks",
+          "intent": "Order one more glass of what you are drinking: ask for, more, and the word that counts glasses.",
+          "sentence": "statement",
+          "replies": 2,
+          "notes": [
+            "The line means: One more, please.",
+            "Said to: A food vendor, such as Lek. Address: Older sibling, or aunt or uncle for someone your parents' age.",
+            "They may reply: The same again?",
+            "They may reply: Sure, one moment.",
+            "A word-for-word translation goes wrong here.",
+            "From an earlier review: Three short words. No number is needed, because the counting word alone means one. The tip: for one more plate, use the word that counts plates instead of the one for glasses."
           ]
         },
         {

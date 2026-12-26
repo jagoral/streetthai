@@ -7197,6 +7197,27 @@
       "date": "2026-12-25"
     }
   ],
+  "how-long-here": [
+    {
+      "textHash": "cb851b9b09e268d369a8b8816eafeed82efeb1341f096cc6bbfd3f7102955e82",
+      "backTranslation": {
+        "line": "How long have you been living here? (or \"staying here\"; who and where are left out; polite, male speaker)",
+        "replies": ["Two years now.", "I have only just come. (just arrived)"]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-26"
+    }
+  ],
   "how-long-stop": [
     {
       "textHash": "5498d49a506088ae3951c72557be6aa4d2f2e01941c794cbbf7eb5411e161d3c",
@@ -12448,6 +12469,46 @@
       "problems": [],
       "better": null,
       "date": "2026-12-25"
+    }
+  ],
+  "one-more-please": [
+    {
+      "textHash": "26753809651301d85801ea6f54c4849e5d15cde3644bd50dc2da41d0469b3f0c",
+      "backTranslation": {
+        "line": "Another glass, please. (one more drink in a glass or cup; polite, male speaker)",
+        "replies": ["The same again?", "Sure, just a moment."]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-26"
+    },
+    {
+      "textHash": "2e757148ec8788edc14725d72acd5108c62c03c62d2de48cebd45fca74576ac8",
+      "backTranslation": {
+        "line": "Another glass, please. (one more drink in a glass or cup; polite, male speaker)",
+        "replies": ["The same again?", "Sure, just a moment."]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-26"
     }
   ],
   "one-more-round": [
@@ -20818,6 +20879,27 @@
       "problems": [],
       "better": null,
       "date": "2026-12-25"
+    }
+  ],
+  "where-do-you-live": [
+    {
+      "textHash": "502c805f54c52045ff87fa153c20da0af2c7d84b6bafbfc8c6ae81d70d0090b2",
+      "backTranslation": {
+        "line": "Whereabouts do you live? (could also be \"Whereabouts are you?\" or \"Whereabouts is it?\", because who or what is left out; polite, male speaker)",
+        "replies": ["Near the market.", "In this lane. (the small side street where they are now)"]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-26"
     }
   ],
   "where-from": [
