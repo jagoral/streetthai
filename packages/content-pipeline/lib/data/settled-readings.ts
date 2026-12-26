@@ -10,11 +10,22 @@ const longLetters =
 
 const shortWater = "น้ำ is short in a compound, as the dictionary itself says for น้ำแข็ง and น้ำเปล่า";
 
+const finalL =
+  "the closing ล is said n, as in every Thai word, and the dictionary writes the foreign l";
+
 /**
  * Differences somebody looked at. Each stays a doubt for the native speaker, and none counts for a
  * live build.
  */
 export const settledReadings: readonly SettledReading[] = [
+  {
+    word: "ออสเตรีย",
+    soundSpelling: "ɔ́t-dtria",
+    reason:
+      "its first syllable is written and said as in Australia, which the dictionary gives short",
+  },
+  { word: "เบลเยียม", soundSpelling: "been-yîam", reason: finalL },
+  { word: "อิสราเอล", soundSpelling: "ìt-sà-raa-een", reason: finalL },
   {
     word: "บ้าง",
     soundSpelling: "bâang",

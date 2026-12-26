@@ -3,9 +3,29 @@
     "meaning": "Australia",
     "line": "ออสเตรเลีย=ɔ́t:h-dtree:m-lia:m=Australia"
   },
+  "word-austria": {
+    "meaning": "Austria",
+    "line": "ออสเตรีย=ɔ́t:h-dtria:m=Austria"
+  },
+  "word-belgium": {
+    "meaning": "Belgium",
+    "line": "เบลเยียม=been:m-yîam:f=Belgium"
+  },
   "word-canada": {
     "meaning": "Canada",
     "line": "แคนาดา=kɛɛ:m-naa:m-daa:m=Canada"
+  },
+  "word-china": {
+    "meaning": "China",
+    "line": "จีน=jiin:m=China"
+  },
+  "word-denmark": {
+    "meaning": "Denmark",
+    "line": "เดนมาร์ก=den:m-màak:l=Denmark"
+  },
+  "word-finland": {
+    "meaning": "Finland",
+    "line": "ฟินแลนด์=fin:m-lɛɛn:m=Finland"
   },
   "word-france": {
     "meaning": "France",
@@ -19,17 +39,73 @@
     "meaning": "India",
     "line": "อินเดีย=in:m-dia:m=India"
   },
+  "word-ireland": {
+    "meaning": "Ireland",
+    "line": "ไอร์แลนด์=ai:m-lɛɛn:m=Ireland"
+  },
+  "word-israel": {
+    "meaning": "Israel",
+    "line": "อิสราเอล=ìt:l-sà:l-raa:m-een:m=Israel"
+  },
+  "word-italy": {
+    "meaning": "Italy",
+    "line": "อิตาลี=ì:l-dtaa:m-lîi:f=Italy"
+  },
   "word-japan": {
     "meaning": "Japan",
     "line": "ญี่ปุ่น=yîi:f-bpùn:l=Japan"
+  },
+  "word-malaysia": {
+    "meaning": "Malaysia",
+    "line": "มาเลเซีย=maa:m-lee:m-sia:m=Malaysia"
+  },
+  "word-new-zealand": {
+    "meaning": "New Zealand",
+    "line": "นิวซีแลนด์=niu:m-sii:m-lɛɛn:m=New_Zealand"
+  },
+  "word-norway": {
+    "meaning": "Norway",
+    "line": "นอร์เวย์=nɔɔ:m-wee:m=Norway"
   },
   "word-poland": {
     "meaning": "Poland",
     "line": "โปแลนด์=bpoo:m-lɛɛn:m=Poland"
   },
+  "word-russia": {
+    "meaning": "Russia",
+    "line": "รัสเซีย=rát:h-sia:m=Russia"
+  },
+  "word-singapore": {
+    "meaning": "Singapore",
+    "line": "สิงคโปร์=sǐng:r-ká:h-bpoo:m=Singapore"
+  },
+  "word-south-korea": {
+    "meaning": "Korea",
+    "line": "เกาหลี=gao:m-lǐi:r=Korea"
+  },
+  "word-spain": {
+    "meaning": "Spain",
+    "line": "สเปน=sà:l-bpeen:m=Spain"
+  },
+  "word-sweden": {
+    "meaning": "Sweden",
+    "line": "สวีเดน=sà:l-wii:m-den:m=Sweden"
+  },
+  "word-switzerland": {
+    "meaning": "Switzerland",
+    "line": "สวิตเซอร์แลนด์=sà:l-wít:h-səə:m-lɛɛn:m=Switzerland"
+  },
   "word-thailand": {
     "meaning": "Thailand",
     "line": "เมือง=mʉang:m=country ไทย=tai:m=Thai"
+  },
+  "word-the-netherlands": {
+    "meaning": "the Netherlands",
+    "line": "เนเธอร์แลนด์=nee:m-tə̂ə:f-lɛɛn:m=the_Netherlands"
+  },
+  "word-the-philippines": {
+    "meaning": "the Philippines",
+    "line": "ฟิลิปปินส์=fí:h-líp:h-bpin:m=the_Philippines"
   },
   "word-the-uk": {
     "meaning": "the UK",
