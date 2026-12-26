@@ -650,9 +650,39 @@
         "isVoiced": true
       },
       {
+        "id": "from-austria",
+        "status": "generated",
+        "meaning": "I'm from Austria.",
+        "isVoiced": true
+      },
+      {
+        "id": "from-belgium",
+        "status": "generated",
+        "meaning": "I'm from Belgium.",
+        "isVoiced": true
+      },
+      {
         "id": "from-canada",
         "status": "generated",
         "meaning": "I'm from Canada.",
+        "isVoiced": true
+      },
+      {
+        "id": "from-china",
+        "status": "generated",
+        "meaning": "I'm from China.",
+        "isVoiced": true
+      },
+      {
+        "id": "from-denmark",
+        "status": "generated",
+        "meaning": "I'm from Denmark.",
+        "isVoiced": true
+      },
+      {
+        "id": "from-finland",
+        "status": "generated",
+        "meaning": "I'm from Finland.",
         "isVoiced": true
       },
       {
@@ -674,15 +704,99 @@
         "isVoiced": true
       },
       {
+        "id": "from-ireland",
+        "status": "generated",
+        "meaning": "I'm from Ireland.",
+        "isVoiced": true
+      },
+      {
+        "id": "from-israel",
+        "status": "generated",
+        "meaning": "I'm from Israel.",
+        "isVoiced": true
+      },
+      {
+        "id": "from-italy",
+        "status": "generated",
+        "meaning": "I'm from Italy.",
+        "isVoiced": true
+      },
+      {
         "id": "from-japan",
         "status": "generated",
         "meaning": "I'm from Japan.",
         "isVoiced": true
       },
       {
+        "id": "from-malaysia",
+        "status": "generated",
+        "meaning": "I'm from Malaysia.",
+        "isVoiced": true
+      },
+      {
+        "id": "from-the-netherlands",
+        "status": "generated",
+        "meaning": "I'm from the Netherlands.",
+        "isVoiced": true
+      },
+      {
+        "id": "from-new-zealand",
+        "status": "generated",
+        "meaning": "I'm from New Zealand.",
+        "isVoiced": true
+      },
+      {
+        "id": "from-norway",
+        "status": "generated",
+        "meaning": "I'm from Norway.",
+        "isVoiced": true
+      },
+      {
+        "id": "from-the-philippines",
+        "status": "generated",
+        "meaning": "I'm from the Philippines.",
+        "isVoiced": true
+      },
+      {
         "id": "from-poland",
         "status": "generated",
         "meaning": "I'm from Poland.",
+        "isVoiced": true
+      },
+      {
+        "id": "from-russia",
+        "status": "generated",
+        "meaning": "I'm from Russia.",
+        "isVoiced": true
+      },
+      {
+        "id": "from-singapore",
+        "status": "generated",
+        "meaning": "I'm from Singapore.",
+        "isVoiced": true
+      },
+      {
+        "id": "from-south-korea",
+        "status": "generated",
+        "meaning": "I'm from Korea.",
+        "isVoiced": true
+      },
+      {
+        "id": "from-spain",
+        "status": "generated",
+        "meaning": "I'm from Spain.",
+        "isVoiced": true
+      },
+      {
+        "id": "from-sweden",
+        "status": "generated",
+        "meaning": "I'm from Sweden.",
+        "isVoiced": true
+      },
+      {
+        "id": "from-switzerland",
+        "status": "generated",
+        "meaning": "I'm from Switzerland.",
         "isVoiced": true
       },
       {
@@ -7364,6 +7478,18 @@
         "isVoiced": true
       },
       {
+        "id": "word-ireland",
+        "status": "generated",
+        "meaning": "Ireland",
+        "isVoiced": true
+      },
+      {
+        "id": "word-new-zealand",
+        "status": "generated",
+        "meaning": "New Zealand",
+        "isVoiced": true
+      },
+      {
         "id": "word-germany",
         "status": "generated",
         "meaning": "Germany",
@@ -7376,9 +7502,81 @@
         "isVoiced": true
       },
       {
+        "id": "word-spain",
+        "status": "generated",
+        "meaning": "Spain",
+        "isVoiced": true
+      },
+      {
+        "id": "word-italy",
+        "status": "generated",
+        "meaning": "Italy",
+        "isVoiced": true
+      },
+      {
+        "id": "word-the-netherlands",
+        "status": "generated",
+        "meaning": "the Netherlands",
+        "isVoiced": true
+      },
+      {
+        "id": "word-belgium",
+        "status": "generated",
+        "meaning": "Belgium",
+        "isVoiced": true
+      },
+      {
+        "id": "word-switzerland",
+        "status": "generated",
+        "meaning": "Switzerland",
+        "isVoiced": true
+      },
+      {
+        "id": "word-austria",
+        "status": "generated",
+        "meaning": "Austria",
+        "isVoiced": true
+      },
+      {
         "id": "word-poland",
         "status": "generated",
         "meaning": "Poland",
+        "isVoiced": true
+      },
+      {
+        "id": "word-sweden",
+        "status": "generated",
+        "meaning": "Sweden",
+        "isVoiced": true
+      },
+      {
+        "id": "word-norway",
+        "status": "generated",
+        "meaning": "Norway",
+        "isVoiced": true
+      },
+      {
+        "id": "word-denmark",
+        "status": "generated",
+        "meaning": "Denmark",
+        "isVoiced": true
+      },
+      {
+        "id": "word-finland",
+        "status": "generated",
+        "meaning": "Finland",
+        "isVoiced": true
+      },
+      {
+        "id": "word-russia",
+        "status": "generated",
+        "meaning": "Russia",
+        "isVoiced": true
+      },
+      {
+        "id": "word-israel",
+        "status": "generated",
+        "meaning": "Israel",
         "isVoiced": true
       },
       {
@@ -7388,9 +7586,39 @@
         "isVoiced": true
       },
       {
+        "id": "word-china",
+        "status": "generated",
+        "meaning": "China",
+        "isVoiced": true
+      },
+      {
         "id": "word-japan",
         "status": "generated",
         "meaning": "Japan",
+        "isVoiced": true
+      },
+      {
+        "id": "word-south-korea",
+        "status": "generated",
+        "meaning": "Korea",
+        "isVoiced": true
+      },
+      {
+        "id": "word-malaysia",
+        "status": "generated",
+        "meaning": "Malaysia",
+        "isVoiced": true
+      },
+      {
+        "id": "word-singapore",
+        "status": "generated",
+        "meaning": "Singapore",
+        "isVoiced": true
+      },
+      {
+        "id": "word-the-philippines",
+        "status": "generated",
+        "meaning": "the Philippines",
         "isVoiced": true
       },
       {
