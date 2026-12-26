@@ -35,6 +35,7 @@ import { usePhraseCards } from "../phrases/use-phrase-cards.ts";
 import type { FocusReturn } from "../../lib/focus-return.ts";
 import { SkippedNote } from "../conversation/skipped-note.tsx";
 import { FinishedNote } from "../topics/finished-note.tsx";
+import { PhraseWarning } from "../phrases/phrase-warning.tsx";
 import { TopicPicture } from "../topics/topic-picture.tsx";
 import type { HomeContent } from "./home-content.ts";
 import { HomeRow } from "./home-row.tsx";
@@ -319,6 +320,7 @@ export function HomeStage({
                   />
                 )}
               </div>
+              <PhraseWarning phrase={next.phrase} />
             </div>
           </div>
           <div

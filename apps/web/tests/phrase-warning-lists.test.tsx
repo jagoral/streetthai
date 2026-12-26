@@ -73,3 +73,30 @@ test("on a laptop the Topic, the list beside the phrase and Saved say it", async
     .element(page.getByRole("link", { name: `${title}, ${warning}, open` }))
     .toBeVisible();
 });
+
+test.each([
+  [1280, 720],
+  [1024, 640],
+])(
+  "Home says it at %i x %i, where the phrase plays, and nothing scrolls",
+  async (width, height) => {
+    await page.viewport(width, height);
+    const opened = ["how-much"];
+    const local = new Map([[placesKey, JSON.stringify({ opened, recent: opened })]]);
+    await mountApp("/", { content, local });
+    const heading = page.getByRole("heading", { level: 2, name: `${title}.` });
+    const words = page.getByText(warning, { exact: true });
+    await expect.element(words).toBeVisible();
+    await expect.poll(() => syllables().length).toBeGreaterThan(0);
+    const [strokes] = syllables();
+    if (strokes === undefined) throw new Error("Home shows no Thai");
+    expect(boxOf(words.element()).top).toBeGreaterThanOrEqual(boxOf(heading.element()).bottom);
+    expect(boxOf(words.element()).bottom).toBeLessThanOrEqual(boxOf(strokes).top);
+    const main = page.getByRole("main").element();
+    expect(main.scrollHeight).toBeLessThanOrEqual(main.clientHeight);
+  },
+);
+
+function syllables(): NodeListOf<Element> {
+  return document.querySelectorAll('[data-slot="stage-syllable"]');
+}
