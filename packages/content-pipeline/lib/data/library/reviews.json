@@ -7873,6 +7873,48 @@
       "problems": [],
       "better": null,
       "date": "2026-12-26"
+    },
+    {
+      "textHash": "a46619608c7b2cea033ddc79f1bd63d83a2881bdaf7ad819eeb35846c0bc3fe1",
+      "backTranslation": {
+        "line": "Have you been here long? (living or staying here; polite, male speaker)",
+        "replies": ["Two years now.", "I've only just come. (just arrived)"]
+      },
+      "scores": {
+        "meaning": 1,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [
+        "The Thai asks \"Have you been here long?\", not exactly \"How long have you been here?\". People do answer it with a length of time, so it serves the purpose, but the closer English would match the Word Meanings better. The tip is true but packs three ideas into one: explain the literal question, then show one full answer with a time and \"already\"."
+      ],
+      "better": null,
+      "date": "2026-12-26"
+    },
+    {
+      "textHash": "2bd8c8b08142937dc0b3f74e4702489d274a9b0f5343bc2ba710b0a8e750f82b",
+      "backTranslation": {
+        "line": "Have you been here long? (living or staying here; polite, male speaker)",
+        "replies": ["Two years now.", "I have only just come. (just arrived)"]
+      },
+      "scores": {
+        "meaning": 1,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [
+        "The Thai asks \"Have you been here long?\", not exactly \"How long have you been here?\". It serves the same purpose, because people answer with a length of time, and the tip now explains the literal question, so this is a small difference in the English and not a fault in the Thai."
+      ],
+      "better": null,
+      "date": "2026-12-26"
     }
   ],
   "how-long-staying": [
@@ -7881,6 +7923,44 @@
       "backTranslation": {
         "line": "How long will you stay? (who and where are left out; polite, male speaker)",
         "replies": ["Another two weeks.", "I don't know yet."]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-26"
+    },
+    {
+      "textHash": "3e1d506d48b0ed7070b5bc00c30cc420f8bcb7f7d090d06af9c937b037cac28a",
+      "backTranslation": {
+        "line": "How long will you stay? (who and where are left out; polite, male speaker)",
+        "replies": ["Another two weeks.", "I don't know yet."]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-26"
+    },
+    {
+      "textHash": "3acd50e316496a1682f8871ce78c18cb2304c176e304b197b5d24dcca7141bc3",
+      "backTranslation": {
+        "line": "How long will you stay? (who and where are left out; polite, male speaker)",
+        "replies": ["Another two weeks.", "I do not know yet."]
       },
       "scores": {
         "meaning": 2,
@@ -10335,6 +10415,25 @@
       "problems": [],
       "better": null,
       "date": "2026-12-25"
+    },
+    {
+      "textHash": "6118d4ca2cbd0be099feefb834aa8a2bb12b7d8be1865f18145ef25d1ef69e20",
+      "backTranslation": {
+        "line": "I'm learning Thai. (in progress at present; polite, male speaker)",
+        "replies": ["I'll speak slowly, okay?", "You're really good! (praise for a skill)"]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-26"
     }
   ],
   "leave-at-lobby": [
@@ -11254,6 +11353,28 @@
       "problems": [],
       "better": null,
       "date": "2026-12-25"
+    },
+    {
+      "textHash": "01fc427d5ff366ef282edfaeb826954c64d65c3db842a625885f49c9949fb4cf",
+      "backTranslation": {
+        "line": "I live here. (could also be \"I'm staying here\" or \"I'm here\", depending on the situation; polite, male speaker)",
+        "replies": [
+          "Where are you from? (can also mean \"Where have you just come from?\")",
+          "I live here too."
+        ]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-26"
     }
   ],
   "live-near-here": [
@@ -15245,6 +15366,25 @@
       "problems": [],
       "better": null,
       "date": "2026-12-25"
+    },
+    {
+      "textHash": "87694e807c7bf8f3e4d07b33699a5389a85f21377f7a5c5437c5f5f5d3e90751",
+      "backTranslation": {
+        "line": "Once more, please. (asks for something to be said or done again; what it is depends on the situation; polite, male speaker)",
+        "replies": ["I'll speak slowly, okay?", "Sure."]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-26"
     }
   ],
   "sea-is-beautiful": [
@@ -17048,6 +17188,25 @@
       "problems": [],
       "better": null,
       "date": "2026-12-25"
+    },
+    {
+      "textHash": "c7f771b7874cc6d260c37072ba36ab03de8f7e6ffbbb6abcd937b9b800cc7653",
+      "backTranslation": {
+        "line": "I can speak a little Thai. (polite, male speaker)",
+        "replies": ["I'll speak slowly, okay?", "You speak really well!"]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-26"
     }
   ],
   "speak-english": [

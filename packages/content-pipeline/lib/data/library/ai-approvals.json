@@ -4701,12 +4701,15 @@
     "date": "2026-12-25"
   },
   "how-long-here": {
-    "textHash": "cb851b9b09e268d369a8b8816eafeed82efeb1341f096cc6bbfd3f7102955e82",
+    "textHash": "2bd8c8b08142937dc0b3f74e4702489d274a9b0f5343bc2ba710b0a8e750f82b",
     "verdict": "approve",
     "risk": "medium",
-    "reasons": ["Street reader (Claude Sonnet 5.6) would say \"อยู่นานแค่ไหนแล้วครับ\"."],
+    "reasons": [
+      "The Thai asks \"Have you been here long?\", not exactly \"How long have you been here?\". It serves the same purpose, because people answer with a length of time, and the tip now explains the literal question, so this is a small difference in the English and not a fault in the Thai.",
+      "Street reader (Claude Sonnet 5.6) would say \"อยู่มานานยังครับ\"."
+    ],
     "scores": {
-      "meaning": 2,
+      "meaning": 1,
       "naturalness": 2,
       "wordOrder": 2,
       "register": 2,
@@ -4724,7 +4727,7 @@
     "date": "2026-12-26"
   },
   "how-long-staying": {
-    "textHash": "ede546beb9a9bb61f1d01c0012b3ca582ef122d11a570ef47c953b8cab612782",
+    "textHash": "3acd50e316496a1682f8871ce78c18cb2304c176e304b197b5d24dcca7141bc3",
     "verdict": "approve",
     "risk": "medium",
     "reasons": ["Street reader (Claude Sonnet 5.6) would say \"อยู่อีกนานไหมครับ\"."],
@@ -6287,10 +6290,10 @@
     "date": "2026-12-26"
   },
   "learning-thai": {
-    "textHash": "1f2946031c5fe86ffbfd187dca30505ffeac6767bf98f29e78496202376edd87",
+    "textHash": "6118d4ca2cbd0be099feefb834aa8a2bb12b7d8be1865f18145ef25d1ef69e20",
     "verdict": "approve",
     "risk": "medium",
-    "reasons": ["Street reader (Claude Sonnet 5.6) would say \"กำลังเรียนภาษาไทยอยู่ครับ\"."],
+    "reasons": ["Street reader (Claude Sonnet 5.6) would say \"กำลังเรียนภาษาไทยครับ\"."],
     "scores": {
       "meaning": 2,
       "naturalness": 2,
@@ -6307,7 +6310,7 @@
       "Street reader (Claude Sonnet 5.6)",
       "Blind reader (Gemini 4 Neon)"
     ],
-    "date": "2026-12-25"
+    "date": "2026-12-26"
   },
   "leave-at-lobby": {
     "textHash": "4948559e04d1602e842e942ccd8c975e3e651c4e082fa6edf81a7d7f75060ded",
@@ -6817,7 +6820,7 @@
     "date": "2026-12-25"
   },
   "live-here": {
-    "textHash": "471845b2b408133a2781ff1b61586e26145a1e785feaa574685b620cc4936653",
+    "textHash": "01fc427d5ff366ef282edfaeb826954c64d65c3db842a625885f49c9949fb4cf",
     "verdict": "approve",
     "risk": "medium",
     "reasons": ["Street reader (Claude Sonnet 5.6) would say \"ผมอยู่ที่นี่ครับ\"."],
@@ -6837,7 +6840,7 @@
       "Street reader (Claude Sonnet 5.6)",
       "Blind reader (Gemini 4 Neon)"
     ],
-    "date": "2026-12-25"
+    "date": "2026-12-26"
   },
   "live-near-here": {
     "textHash": "7e84478546ab2a4f38ccc348b6e80f7b6578deec87f6a7e64e368d44af2ba9f8",
@@ -8854,12 +8857,10 @@
     "date": "2026-12-25"
   },
   "say-that-again": {
-    "textHash": "2a788c3f164b5e86277d645f40e8b2d08cc79da337b89761fed8e6dad2d7852c",
+    "textHash": "87694e807c7bf8f3e4d07b33699a5389a85f21377f7a5c5437c5f5f5d3e90751",
     "verdict": "approve",
-    "risk": "medium",
-    "reasons": [
-      "Film subtitles have these words far more often in the order \"เดี๋ยว ให้ เขียน นะ\"."
-    ],
+    "risk": "low",
+    "reasons": [],
     "scores": {
       "meaning": 2,
       "naturalness": 2,
@@ -8876,7 +8877,7 @@
       "Street reader (Claude Sonnet 5.6)",
       "Blind reader (Gemini 4 Neon)"
     ],
-    "date": "2026-12-25"
+    "date": "2026-12-26"
   },
   "sea-is-beautiful": {
     "textHash": "bbad121fa7e4a11a882260e283d7c2c3794581677c63e504671420ce71503f63",
@@ -9626,12 +9627,10 @@
     "date": "2026-12-25"
   },
   "speak-a-little-thai": {
-    "textHash": "7205fe4cf00f4c605d1a696c7abe0ee44881af3736e81f7bff9ca7a9967bbf78",
+    "textHash": "c7f771b7874cc6d260c37072ba36ab03de8f7e6ffbbb6abcd937b9b800cc7653",
     "verdict": "approve",
-    "risk": "medium",
-    "reasons": [
-      "Film subtitles have these words far more often in the order \"เรียน ไป ที่ไหน มา\"."
-    ],
+    "risk": "low",
+    "reasons": [],
     "scores": {
       "meaning": 2,
       "naturalness": 2,
@@ -9648,7 +9647,7 @@
       "Street reader (Claude Sonnet 5.6)",
       "Blind reader (Gemini 4 Neon)"
     ],
-    "date": "2026-12-25"
+    "date": "2026-12-26"
   },
   "speak-english": {
     "textHash": "bff1e2070c67eac53bc770c7f8465834a82b22bf9cbbe61236bcc25d44f69eaf",

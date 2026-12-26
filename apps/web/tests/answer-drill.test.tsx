@@ -21,6 +21,7 @@ import {
 import { slot, useRidePage } from "./ball-ride-harness.tsx";
 import { FakeRideMotion } from "./fake-ride-motion.ts";
 import {
+  expectCoversNothing,
   boxOf,
   expectNoHorizontalOverflow,
   expectReadable,
@@ -34,6 +35,25 @@ useRidePage();
 
 afterEach(async () => {
   await setMotion("reduce");
+});
+
+test.each([
+  [320, 568],
+  [375, 553],
+  [375, 629],
+  [390, 664],
+])("at %i x %i the hint about silent mode covers nothing", async (width, height) => {
+  await page.viewport(width, height);
+  const { audio, motion } = mountAnswers();
+  await play().click();
+  await expect.element(play()).toHaveAttribute("aria-pressed", "true");
+  for (const position of [0.05, 0.1, 0.15]) {
+    audio.setClipTime({ position, length: 4 });
+    motion.advance(50);
+  }
+  const hint = page.getByText("Can't hear it? Check volume or silent mode");
+  await expect.element(hint).toBeVisible();
+  expectCoversNothing(hint.element());
 });
 
 test("the first answer waits silently, and nothing gives it away", async () => {

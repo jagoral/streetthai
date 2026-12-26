@@ -2327,11 +2327,6 @@
       "within": 51,
       "commonerOrder": null
     },
-    "ชอบที่นี่ไหม": {
-      "whole": 1,
-      "within": 11,
-      "commonerOrder": null
-    },
     "ชอบนะ": {
       "whole": 3,
       "within": 887,
@@ -6297,6 +6292,11 @@
       "within": 26306,
       "commonerOrder": null
     },
+    "อยู่ที่นี่นานหรือยัง": {
+      "whole": 0,
+      "within": 4,
+      "commonerOrder": null
+    },
     "อยู่ที่นี่เหมือนกัน": {
       "whole": 0,
       "within": 67,
@@ -6320,11 +6320,6 @@
     "อยู่บ้านพักผ่อน": {
       "whole": 0,
       "within": 9,
-      "commonerOrder": null
-    },
-    "อยู่มานานแค่ไหนแล้ว": {
-      "whole": 2,
-      "within": 14,
       "commonerOrder": null
     },
     "อยู่หน้าตลาด": {
@@ -9001,11 +8996,6 @@
       "whole": 0,
       "within": 7,
       "commonerOrder": null
-    },
-    "ไปเรียนที่ไหนมา": {
-      "whole": 1,
-      "within": 2,
-      "commonerOrder": "เรียน ไป ที่ไหน มา"
     },
     "ไปเลย": {
       "whole": 812,

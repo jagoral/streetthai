@@ -5,7 +5,7 @@
       "title": "First words",
       "about": {
         "access": "free",
-        "story": "You say hello to Bee, your new neighbour. Lek, at the food stall in your lane, talks fast, but you know what to say. You buy water and tell Bee that you are learning Thai.",
+        "story": "You say hello to Bee, your new neighbour. Lek, at the food stall in your lane, talks fast, but you know what to say. You buy water and tell Bee you speak a little Thai.",
         "cultureNotes": [],
         "scenes": [
           {
@@ -16,7 +16,7 @@
           {
             "id": "when-you-are-stuck",
             "title": "When it gets difficult",
-            "phrases": ["sorry", "no-worries", "dont-understand", "speak-slowly", "im-off-see-you"]
+            "phrases": ["sorry", "no-worries", "dont-understand", "speak-slowly", "say-that-again"]
           },
           {
             "id": "buy-something",
@@ -31,8 +31,14 @@
           },
           {
             "id": "yes-and-no",
-            "title": "Answer a question",
-            "phrases": ["thats-right", "it-isnt", "dont-know", "ok-can-do", "learning-thai"]
+            "title": "Answer, and say goodbye",
+            "phrases": [
+              "thats-right",
+              "it-isnt",
+              "ok-can-do",
+              "speak-a-little-thai",
+              "im-off-see-you"
+            ]
           }
         ],
         "bestKnown": "hello"
@@ -184,18 +190,17 @@
         },
         {
           "kind": "phrase",
-          "id": "im-off-see-you",
+          "id": "say-that-again",
           "situation": "First words, When it gets difficult",
-          "intent": "Announce that you are leaving, in the short line that everybody uses: go, first, and the softening ná. Nothing about meeting again.",
+          "intent": "Ask someone to repeat what they said, in three short words: ask to have, one more, time. It is soft because of the opening kɔ̌ɔ, so it needs no question at the end.",
           "sentence": "statement",
           "replies": 2,
           "notes": [
-            "The line means: I'm off!",
-            "Said to: A neighbour. Address: A family word by age (older or younger sibling, aunt or uncle), or no word for \"you\" at all.",
-            "They may reply: OK!",
-            "They may reply: See you!",
-            "A word-for-word translation goes wrong here.",
-            "From an earlier review: Keep the line, the Word Meanings and the replies. The tip, in exactly these words: Say it as you leave, or to leave a talk that gets too hard. After ná, women say ká, even when it isn't a question."
+            "The line means: Could you say that again?",
+            "Said to: Someone you have just met. Address: Their nickname once you know it. Before that, older sibling when unsure.",
+            "They may reply: I'll say it slowly.",
+            "They may reply: Sure.",
+            "From an earlier review: Keep the line and the Word Meanings. The first reply is word for word the reply 'I'll say it slowly.' of the phrase dont-understand, because the learner knows its words; the second is the old first reply, word for word. The tip, in exactly these words: Say this to hear all of it again. If they spoke too fast, say chûai pûut cháa cháa nɔ̀i, please speak a bit slower."
           ]
         },
         {
@@ -279,7 +284,7 @@
         {
           "kind": "phrase",
           "id": "thats-right",
-          "situation": "First words, Answer a question",
+          "situation": "First words, Answer, and say goodbye",
           "intent": "Confirm that someone has understood or guessed correctly. The everyday \"yes, exactly\".",
           "sentence": "statement",
           "replies": 0,
@@ -293,7 +298,7 @@
         {
           "kind": "phrase",
           "id": "it-isnt",
-          "situation": "First words, Answer a question",
+          "situation": "First words, Answer, and say goodbye",
           "intent": "Say that something is not right, such as a wrong order or a wrong place: not, yes. The partner of 'That's right!'.",
           "sentence": "statement",
           "replies": 2,
@@ -307,23 +312,8 @@
         },
         {
           "kind": "phrase",
-          "id": "dont-know",
-          "situation": "First words, Answer a question",
-          "intent": "Say you do not know, politely.",
-          "sentence": "statement",
-          "replies": 2,
-          "notes": [
-            "The line means: I don't know.",
-            "Said to: A neighbour. Address: A family word by age (older or younger sibling, aunt or uncle), or no word for \"you\" at all.",
-            "They may reply: That's OK.",
-            "They may reply: Let's ask someone.",
-            "From an earlier review: Keep the line, the Word Meanings and the replies. The tip, in exactly these words: Mʉ̌an-gan means also, but here it only makes the line sound softer."
-          ]
-        },
-        {
-          "kind": "phrase",
           "id": "ok-can-do",
-          "situation": "First words, Answer a question",
+          "situation": "First words, Answer, and say goodbye",
           "intent": "Agree to a plan or a request: yes, that works.",
           "sentence": "statement",
           "replies": 0,
@@ -337,21 +327,77 @@
         },
         {
           "kind": "phrase",
-          "id": "learning-thai",
-          "situation": "First words, Answer a question",
-          "intent": "Small talk with a vendor or neighbour. Say you are learning Thai.",
+          "id": "speak-a-little-thai",
+          "situation": "First words, Answer, and say goodbye",
+          "intent": "Say modestly that you can speak a little Thai.",
           "sentence": "statement",
           "replies": 2,
           "notes": [
-            "The line means: I'm learning Thai.",
-            "Said to: A neighbour. Address: A family word by age (older or younger sibling, aunt or uncle), or no word for \"you\" at all.",
+            "The line means: I can speak a little Thai.",
+            "Said to: Someone you have just met. Address: Their nickname once you know it. Before that, older sibling when unsure.",
             "They may reply: I'll speak slowly.",
-            "They may reply: You're really good!",
-            "From an earlier review: Keep the line, the Word Meanings and the replies. The tip, in exactly these words: Say it when people switch to English. “Your first conversation” is at the top of the next Topic, with or without help."
+            "They may reply: You speak really well!",
+            "A word-for-word translation goes wrong here.",
+            "From an earlier review: Keep the line and the Word Meanings. The first reply is word for word the reply 'I'll speak slowly.' of the phrase learning-thai, because the learner knows its words; the second is the old first reply, word for word. The tip, in exactly these words: Say it when someone asks if you speak Thai, or when they answer you in English."
           ]
+        },
+        {
+          "kind": "phrase",
+          "id": "im-off-see-you",
+          "situation": "First words, Answer, and say goodbye",
+          "intent": "Announce that you are leaving, in the short line that everybody uses: go, first, and the softening ná. Nothing about meeting again.",
+          "sentence": "statement",
+          "replies": 2,
+          "notes": [
+            "The line means: I'm off!",
+            "Said to: A neighbour. Address: A family word by age (older or younger sibling, aunt or uncle), or no word for \"you\" at all.",
+            "They may reply: OK!",
+            "They may reply: See you!",
+            "A word-for-word translation goes wrong here.",
+            "From an earlier review: Keep the line, the Word Meanings and the replies. The tip, in exactly these words: Say it as you leave, or to leave a talk that gets too hard. After ná, women say ká, even when it isn't a question."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "build-speak",
+          "situation": "A step of the Build-up for \"speak\"",
+          "intent": "Say \"speak\" on its own.",
+          "sentence": "statement"
+        },
+        {
+          "kind": "word",
+          "id": "build-speak-thai",
+          "situation": "A step of the Build-up for \"speak\"",
+          "intent": "Say \"speak Thai\" on its own.",
+          "sentence": "statement"
+        },
+        {
+          "kind": "word",
+          "id": "build-can-speak-thai",
+          "situation": "A step of the Build-up for \"speak\"",
+          "intent": "Say \"can speak Thai\" on its own.",
+          "sentence": "statement"
         }
       ],
-      "buildUps": []
+      "buildUps": [
+        {
+          "id": "build-up-speak",
+          "steps": [
+            {
+              "word": "build-speak"
+            },
+            {
+              "word": "build-speak-thai"
+            },
+            {
+              "word": "build-can-speak-thai"
+            },
+            {
+              "phrase": "speak-a-little-thai"
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "introducing-yourself",
@@ -444,9 +490,9 @@
           "notes": [
             "The line means: I live here.",
             "Said to: Someone you have just met. Address: Their nickname once you know it. Before that, older sibling when unsure.",
+            "They may reply: Where are you from?",
             "They may reply: I live here too.",
-            "They may reply: Do you like it here?",
-            "From an earlier review: Keep the line, the Word Meanings and the replies. The tip, in exactly these words: Here yùu means “live”, not “right now”. It is clearer with the city: yùu chiang-mài, I live in Chiang Mai."
+            "From an earlier review: Keep the line and the Word Meanings. The first reply is word for word the reply 'Where are you from?' of the phrase on-holiday; the second is the old first reply, word for word. The tip, in exactly these words: Here yùu means “live”, not “right now”. It is clearer with the city: yùu chiang-mài, I live in Chiang Mai."
           ]
         },
         {
@@ -1119,7 +1165,7 @@
           {
             "id": "more-ways-to-ask-again",
             "title": "When people talk fast",
-            "phrases": ["say-that-again", "sorry-what", "speak-a-little-thai", "thank-you-so-much"]
+            "phrases": ["sorry-what", "dont-know", "learning-thai", "thank-you-so-much"]
           },
           {
             "id": "just-how-you-like-it",
@@ -1135,11 +1181,11 @@
             "id": "friends-and-neighbours",
             "title": "Friends and neighbours",
             "phrases": [
+              "slept-well",
               "where-off-to",
               "out-for-walk",
               "take-care",
               "long-time-no-see",
-              "slept-well",
               "awesome"
             ]
           },
@@ -1159,21 +1205,6 @@
       "items": [
         {
           "kind": "phrase",
-          "id": "say-that-again",
-          "situation": "First days, When people talk fast",
-          "intent": "Ask someone to repeat what they said, in three short words: ask to have, one more, time. It is soft because of the opening kɔ̌ɔ, so it needs no question at the end.",
-          "sentence": "statement",
-          "replies": 2,
-          "notes": [
-            "The line means: Could you say that again?",
-            "Said to: Someone you have just met. Address: Their nickname once you know it. Before that, older sibling when unsure.",
-            "They may reply: Sure.",
-            "They may reply: I'll write it down.",
-            "From an earlier review: Keep the line, the Word Meanings and the replies. The tip, in exactly these words: Say this to hear all of it again. If they spoke too fast, say chûai pûut cháa cháa nɔ̀i, please speak a bit slower."
-          ]
-        },
-        {
-          "kind": "phrase",
           "id": "sorry-what",
           "situation": "First days, When people talk fast",
           "intent": "You did not hear what somebody said. The short question that Thai people ask all day in this moment: what, then the softening ná.",
@@ -1191,18 +1222,32 @@
         },
         {
           "kind": "phrase",
-          "id": "speak-a-little-thai",
+          "id": "dont-know",
           "situation": "First days, When people talk fast",
-          "intent": "Say modestly that you can speak a little Thai.",
+          "intent": "Say you do not know, politely.",
           "sentence": "statement",
           "replies": 2,
           "notes": [
-            "The line means: I can speak a little Thai.",
-            "Said to: Someone you have just met. Address: Their nickname once you know it. Before that, older sibling when unsure.",
-            "They may reply: You speak really well!",
-            "They may reply: Where did you learn?",
-            "A word-for-word translation goes wrong here.",
-            "From an earlier review: Keep the line, the Word Meanings and the replies. The tip, in exactly these words: Say it when someone asks if you speak Thai, or when they answer you in English."
+            "The line means: I don't know.",
+            "Said to: A neighbour. Address: A family word by age (older or younger sibling, aunt or uncle), or no word for \"you\" at all.",
+            "They may reply: That's OK.",
+            "They may reply: Let's ask someone.",
+            "From an earlier review: Keep the line, the Word Meanings and the replies. The tip, in exactly these words: Mʉ̌an-gan means also, but here it only makes the line sound softer."
+          ]
+        },
+        {
+          "kind": "phrase",
+          "id": "learning-thai",
+          "situation": "First days, When people talk fast",
+          "intent": "Small talk with a vendor or neighbour. Say you are learning Thai.",
+          "sentence": "statement",
+          "replies": 2,
+          "notes": [
+            "The line means: I'm learning Thai.",
+            "Said to: A neighbour. Address: A family word by age (older or younger sibling, aunt or uncle), or no word for \"you\" at all.",
+            "They may reply: I'll speak slowly.",
+            "They may reply: You're really good!",
+            "From an earlier review: Keep the line, the Word Meanings and the replies. The tip, in exactly these words: Say it when people switch to English, or when they speak too fast."
           ]
         },
         {
@@ -1343,6 +1388,23 @@
         },
         {
           "kind": "phrase",
+          "id": "slept-well",
+          "situation": "First days, Friends and neighbours",
+          "intent": "Ask a friend who just got off the night bus whether they slept well.",
+          "sentence": "question",
+          "replies": 2,
+          "notes": [
+            "The line means: Did you sleep well?",
+            "Said to: A Thai friend, such as Nat. Address: Their nickname.",
+            "They may reply: Yes, really well.",
+            "They may reply: Not really.",
+            "A word-for-word translation goes wrong here.",
+            "How locals use it: Asked to people you know well or stay with, not to a shopkeeper.",
+            "From an earlier review: Keep the line, the Word Meanings and the replies. The second reply says \"not so well\", not that the person hardly slept. The tip, in exactly these words: Ask people you know well. Mái is a neutral question word, not impatient like the English \"or not?\"."
+          ]
+        },
+        {
+          "kind": "phrase",
           "id": "where-off-to",
           "situation": "First days, Friends and neighbours",
           "intent": "The passing greeting to someone you know who is on the way somewhere.",
@@ -1401,23 +1463,6 @@
             "Said to: A Thai friend, such as Nat. Address: Their nickname.",
             "They may reply: It really has been a long time!",
             "They may reply: I've been up north."
-          ]
-        },
-        {
-          "kind": "phrase",
-          "id": "slept-well",
-          "situation": "First days, Friends and neighbours",
-          "intent": "Ask a friend who just got off the night bus whether they slept well.",
-          "sentence": "question",
-          "replies": 2,
-          "notes": [
-            "The line means: Did you sleep well?",
-            "Said to: A Thai friend, such as Nat. Address: Their nickname.",
-            "They may reply: Yes, really well.",
-            "They may reply: Not really.",
-            "A word-for-word translation goes wrong here.",
-            "How locals use it: Asked to people you know well or stay with, not to a shopkeeper.",
-            "From an earlier review: Keep the line, the Word Meanings and the replies. The second reply says \"not so well\", not that the person hardly slept. The tip, in exactly these words: Ask people you know well. Mái is a neutral question word, not impatient like the English \"or not?\"."
           ]
         },
         {
@@ -1527,27 +1572,6 @@
         },
         {
           "kind": "word",
-          "id": "build-speak",
-          "situation": "A step of the Build-up for \"speak\"",
-          "intent": "Say \"speak\" on its own.",
-          "sentence": "statement"
-        },
-        {
-          "kind": "word",
-          "id": "build-speak-thai",
-          "situation": "A step of the Build-up for \"speak\"",
-          "intent": "Say \"speak Thai\" on its own.",
-          "sentence": "statement"
-        },
-        {
-          "kind": "word",
-          "id": "build-can-speak-thai",
-          "situation": "A step of the Build-up for \"speak\"",
-          "intent": "Say \"can speak Thai\" on its own.",
-          "sentence": "statement"
-        },
-        {
-          "kind": "word",
           "id": "build-put-in",
           "situation": "A step of the Build-up for \"put-in\"",
           "intent": "Say \"put in\" on its own.",
@@ -1587,23 +1611,6 @@
             },
             {
               "phrase": "pay-by-scan"
-            }
-          ]
-        },
-        {
-          "id": "build-up-speak",
-          "steps": [
-            {
-              "word": "build-speak"
-            },
-            {
-              "word": "build-speak-thai"
-            },
-            {
-              "word": "build-can-speak-thai"
-            },
-            {
-              "phrase": "speak-a-little-thai"
             }
           ]
         },
@@ -2001,7 +2008,7 @@
             "They may reply: Two years already.",
             "They may reply: I've only just come.",
             "A word-for-word translation goes wrong here.",
-            "From an earlier review: The short everyday question between new friends, without a word for you unless the line needs it. It asks about the time up to now, not about how long somebody will stay. Say it with the verb for being or living in a place, because with come alone it sounds as if a verb is missing. The replies are short, natural answers with the time first."
+            "From an earlier review: The question that people really ask most, without a word for you: stay, here, long time, yet? (yùu thîi-nîi naan rʉ̌ʉ yang). The tip, in exactly these words: Word for word: “long yet?”. People also ask gìi wan lɛ́ɛo, how many days? Answer with your time: sɔ̌ɔng dʉan lɛ́ɛo, two months already. Keep both replies word for word."
           ]
         },
         {
@@ -2113,7 +2120,7 @@
             "They may reply: Two more weeks.",
             "They may reply: I don't know yet.",
             "A word-for-word translation goes wrong here.",
-            "From an earlier review: It looks ahead and must differ clearly from How long have you been here?. The tip shows the difference between the two questions in one sentence."
+            "From an earlier review: It looks ahead and must differ clearly from How long have you been here?. Keep the line, the Word Meanings and the replies. The tip, in exactly these words: Jà, will, asks about the time ahead. For the time until now, people ask yùu tîi-nîi naan rʉ̌ʉ yang, how long have you been here?"
           ]
         },
         {
