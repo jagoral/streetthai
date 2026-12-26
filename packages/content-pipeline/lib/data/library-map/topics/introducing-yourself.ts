@@ -42,12 +42,12 @@ export const introducingYourself: MapTopic = {
           meaning: "I'm from the UK.",
           intent:
             "Tell a new neighbour who lives in the same small lane which country you are from.",
-          hint: "Keep the line, the Word Meanings and the tip. The first reply is the first reply of the card 'Where are you from?', maa jàak and Chiang Mai, with the same Thai, because it fits after every country. The second is 'You live here, right?', word for word; the next card answers it.",
+          hint: "Keep the line, the Word Meanings, the tip and both replies, and only change their order. The first reply is now 'You live here, right?', which the next card answers. The second is the first reply of the card 'Where are you from?', so two cards in a row do not open with the same answer.",
           sentence: "statement",
           to: "neighbour",
           verbs: ["come"],
           warnings: [],
-          replies: ["I'm from Chiang Mai.", "You live here, right?"],
+          replies: ["You live here, right?", "I'm from Chiang Mai."],
           swapIn: "your country, from the Countries Word Set",
           variants: [
             { id: "from-australia", meaning: "I'm from Australia." },
