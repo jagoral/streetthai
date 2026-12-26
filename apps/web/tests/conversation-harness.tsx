@@ -1,8 +1,12 @@
 import type { FirstConversation, Voice } from "@streetthai/content";
 import type { SoundStart } from "../src/audio/sound-start.ts";
-import { places, type Place } from "../src/features/conversation/conversation-run.ts";
+import {
+  noChoices,
+  places,
+  type Choices,
+  type Place,
+} from "../src/features/conversation/conversation-places.ts";
 import { ConversationScreen } from "../src/features/conversation/conversation-screen.tsx";
-import { noChoices, type Choices } from "../src/features/conversation/conversation-steps.ts";
 import type { LandingMotion } from "../src/features/landing/landing-motion.ts";
 import { mountPaths } from "./ball-ride-harness.tsx";
 import { conversation as whole } from "./conversation-library.ts";

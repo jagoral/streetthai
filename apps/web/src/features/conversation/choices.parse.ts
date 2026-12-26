@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { noChoices, type Choices } from "./conversation-steps.ts";
+import { noChoices, type Choices } from "./conversation-places.ts";
 
 /** Reads the kept choices. What this version of the app does not know counts as nothing. */
 export function parseChoices(kept: string | null): Choices {
