@@ -222,8 +222,8 @@ test("the polite word changes the order, its Thai and its clip, silently", async
   await page.getByRole("button", { name: "kâ", exact: true }).click();
   expect(chosen).toEqual(["female"]);
   await expect
-    .element(page.getByRole("button", { name: /Show the vendor$/ }))
-    .toHaveTextContent(`${first.sentences.female.thai}Show the vendor`);
+    .poll(() => document.querySelector('[data-slot="stage-words"] [lang="th"]')?.textContent)
+    .toBe(first.sentences.female.thai);
   expect(audio.started).toEqual([]);
   await userEvent.keyboard(" ");
   expect(audio.started).toEqual([first.sentences.female.clip?.url]);
@@ -240,7 +240,7 @@ test("Slower slows the order and Space still plays it", async () => {
   await expect.element(play(first.name)).toHaveAttribute("aria-pressed", "true");
 });
 
-test("the Thai card shows the vendor the order in two rows, and Escape closes only that", async () => {
+test("Show the vendor shows the order in two rows, and Escape closes only that", async () => {
   const { audio, router } = mount(`/food/${first.slug}`);
   const opener = page.getByRole("button", { name: /Show the vendor$/ });
   await opener.click();
@@ -297,6 +297,7 @@ test.each([
     menu.unmount();
 
     const { router } = mount(`/food/${firstDish.slug}`, committed);
+    const extras = page.getByRole("group", { name: "Change your order" });
     for (const { slug, name } of committed) {
       await router.navigate({ to: `/food/${slug}`, replace: true });
       await expect.element(heading(name)).toBeVisible();
@@ -307,10 +308,17 @@ test.each([
       expect(stage.scrollHeight, `${slug}`).toBeLessThanOrEqual(stage.clientHeight);
       expect(rowsOfWords(), `${slug}`).toBe(2);
       for (const change of await library.getOrderChanges(slug)) {
-        await pressButton(page.getByRole("button", { name: change.name }));
+        await pressButton(extras.getByRole("button", { name: change.name }));
         await expect.element(page.getByText(change.meaning)).toBeVisible();
         expect(stage.scrollHeight, `${slug}, ${change.id}`).toBeLessThanOrEqual(stage.clientHeight);
       }
+      if (extras.elements().length === 0) continue;
+      await pressButton(page.getByRole("button", { name: "1 The order" }));
+      expect(rowsOfWords(), `${slug} with every extra`).toBe(2);
+      expect(stage.scrollHeight, `${slug} with every extra`).toBeLessThanOrEqual(
+        stage.clientHeight,
+      );
+      expect(stage.scrollWidth, `${slug} with every extra`).toBeLessThanOrEqual(stage.clientWidth);
     }
   },
 );

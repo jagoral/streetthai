@@ -4,13 +4,20 @@ import { expect, test } from "vitest";
 import { page, userEvent } from "vitest/browser";
 import { notEverything } from "../src/features/food/dish-words.ts";
 import { mountApp, useAppPage } from "./app-harness.tsx";
-import { changesOf, packDish } from "./dish-content.ts";
+import { changesOf, packDish, todaysCatalog } from "./dish-content.ts";
 import wideLines from "../../../src/content/fixtures/order-lines.json";
 import { frozenCatalog, frozenPack } from "./frozen-pack.ts";
 import { boxOf, expectNoHorizontalOverflow, expectReadable, settle } from "./screen-checks.ts";
 
 /** Two lines with long word meanings, as they were on 26 December 2026. */
 const wideChanges = orderChangesOf(wideLines, () => true);
+
+const today = {
+  ...frozenCatalog,
+  getDish: todaysCatalog.getDish,
+  listDishes: todaysCatalog.listDishes,
+  getOrderChanges: todaysCatalog.getOrderChanges,
+};
 
 useAppPage("dish-by-taste-test", [390, 844]);
 
@@ -153,27 +160,87 @@ test.each([
   expect(Math.max(...lines().map((line) => boxOf(line).bottom))).toBeLessThanOrEqual(end);
 });
 
-test.each([1024, 1100, 1180, 1280])(
-  "on a laptop %i px wide no word of what is said first breaks",
-  async (width) => {
-    await page.viewport(width, 800);
-    await mountApp("/food/pad-kra-pao");
-    await changeButton("Fried egg").click();
-    await changeButton("Less spicy").click();
-    const first = page.getByText("First:", { exact: true });
-    await expect.element(first).toBeVisible();
-    const words = first.element().nextElementSibling?.firstChild;
-    if (!(words instanceof Text)) throw new Error("nothing is said first");
-    const spaces = [...words.data.matchAll(/ |$/g)].map(({ index }) => index);
-    const rows = spaces.map((end, at) => {
-      const word = document.createRange();
-      word.setStart(words, at === 0 ? 0 : (spaces[at - 1] ?? 0) + 1);
-      word.setEnd(words, end);
-      return new Set([...word.getClientRects()].map(({ top }) => Math.round(top))).size;
-    });
-    expect(rows).toEqual(rows.map(() => 1));
-  },
-);
+test("on a laptop the lines of the order come with what was added, in the order they are said", async () => {
+  await page.viewport(1280, 800);
+  const { audio } = await mountApp("/food/pad-kra-pao");
+  const lines = page.getByRole("group", { name: "Lines of your order" });
+  await expect.element(changeButton("Fried egg")).toBeVisible();
+  await expect.element(lines).not.toBeInTheDocument();
+  await changeButton("Fried egg").click();
+  await changeButton("Less spicy").click();
+  const names = () =>
+    lines
+      .getByRole("button")
+      .elements()
+      .map((line) => line.textContent);
+  await expect.poll(names).toEqual(["1 The order", "2 Fried egg", "3 Less spicy"]);
+  expect(audio.started).toEqual([]);
+
+  const [egg, spice] = [orderOf("pad-kra-pao", "fried-egg"), orderOf("pad-kra-pao", "less-spicy")];
+  await page.getByRole("button", { name: "Play all" }).click();
+  const isOpen = (name: string) => lines.getByRole("button", { name, pressed: true });
+  await expect.element(isOpen("1 The order")).toBeVisible();
+  audio.finish();
+  await expect.element(isOpen("2 Fried egg")).toBeVisible();
+  audio.finish();
+  await expect.element(isOpen("3 Less spicy")).toBeVisible();
+  audio.finish();
+  await expect
+    .element(page.getByRole("button", { name: "Play all" }))
+    .toHaveAttribute("aria-pressed", "false");
+  expect(audio.started).toEqual([egg.order, egg.after, spice.after].map(({ clip }) => clip?.url));
+});
+
+test("on a laptop another dish starts without the extras of the last one", async () => {
+  await page.viewport(1280, 800);
+  const { address } = await mountApp("/food/khao-man-gai", { content: today });
+  await changeButton("No skin").click();
+  await expect.element(changeButton("No skin")).toHaveAttribute("aria-pressed", "true");
+  await page.getByRole("link", { name: "Khao kha moo", exact: true }).click();
+  await expect.poll(address).toBe("/food/khao-kha-moo");
+  await expect.element(changeButton("No skin")).toHaveAttribute("aria-pressed", "false");
+});
+
+test("on a laptop No chili takes the place of Less spicy, also as the line to learn", async () => {
+  await page.viewport(1280, 800);
+  await mountApp("/food/som-tam");
+  await changeButton("Less spicy").click();
+  await expect.element(orderLine("2 Less spicy")).toHaveAttribute("aria-pressed", "true");
+  await changeButton("No chili").click();
+  await expect.element(orderLine("2 No chili")).toHaveAttribute("aria-pressed", "true");
+  await expect.element(orderLine("Less spicy")).not.toBeInTheDocument();
+  await expect.element(page.getByText(orderOf("som-tam", "no-chili").change.meaning)).toBeVisible();
+});
+
+test("on a laptop an extra that is taken back while its line runs starts nothing", async () => {
+  await page.viewport(1280, 800);
+  const { audio } = await mountApp("/food/som-tam");
+  const { after } = orderOf("som-tam", "less-spicy");
+  await changeButton("Less spicy").click();
+  await page.getByRole("button", { name: /^Play:/ }).click();
+  await expect.poll(() => audio.started).toEqual([after.clip?.url]);
+  await changeButton("Less spicy").click();
+  await expect.element(page.getByRole("button", { name: "Play: Som tam" })).toBeVisible();
+  await expect
+    .element(page.getByRole("button", { name: "Play: Som tam" }))
+    .toHaveAttribute("aria-pressed", "false");
+  expect(audio.started).toHaveLength(1);
+});
+
+test("on a laptop a click on a word says only that word, also while the line runs", async () => {
+  await page.viewport(1280, 800);
+  const { audio } = await mountApp("/food/som-tam", { content: today });
+  await page.getByRole("button", { name: /^Play:/ }).click();
+  await expect.poll(() => audio.started).toHaveLength(1);
+  const word = document.querySelector<HTMLElement>('[data-slot="word-button"]');
+  if (word === null) throw new Error("no word can be clicked");
+  await userEvent.click(word);
+  await expect.poll(() => word.dataset["lit"]).toBe("true");
+  await expect
+    .element(page.getByRole("button", { name: /^Play:/ }))
+    .toHaveAttribute("aria-pressed", "false");
+  expect(audio.parts).toHaveLength(1);
+});
 
 test("taking one change back leaves the other in the order", async () => {
   await mountApp("/food/pad-kra-pao");
@@ -288,6 +355,10 @@ test.each([
 
 function added(): string {
   return document.querySelector('[data-slot="added"]')?.textContent.trim() ?? "no line for it";
+}
+
+function orderLine(name: string) {
+  return page.getByRole("group", { name: "Lines of your order" }).getByRole("button", { name });
 }
 
 function changeButton(name: string) {

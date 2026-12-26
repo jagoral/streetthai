@@ -141,7 +141,14 @@ export function DishDesktop({
           />
         </div>
         <div className="pb-4 tall:pb-6">
-          <AddToOrder changes={changes} chosen={said.chosen} onToggle={said.toggle} />
+          <AddToOrder
+            changes={changes}
+            chosen={said.chosen}
+            onToggle={(id) => {
+              endLine(running);
+              said.toggle(id);
+            }}
+          />
         </div>
         <SameKind
           dishes={dishes}
@@ -280,10 +287,9 @@ function Order({
   const playbackRate = useSlower(slower) ? slowerRate : 1;
   const { order, chosen } = said;
   const [picked, setPicked] = useState<Picked>({ id: undefined, chosen });
-  if (picked.chosen !== chosen && picked.chosen.length !== chosen.length) {
-    const added = chosen.find((change) => !picked.chosen.includes(change));
-    setPicked({ id: added?.id, chosen });
-  }
+  const added = chosen.find((change) => !picked.chosen.includes(change));
+  if (added !== undefined || picked.chosen.length !== chosen.length)
+    setPicked({ id: added?.id ?? picked.id, chosen });
   const whole = useSpokenLines({ audio, urls: said.urls, playbackRate });
   const change =
     whole.at === undefined ? chosen.find(({ id }) => id === picked.id) : chosen[whole.at - 1];

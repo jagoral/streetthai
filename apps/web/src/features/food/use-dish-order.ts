@@ -14,24 +14,39 @@ export interface DishOrder {
   readonly urls: readonly string[];
 }
 
-/** What a Learner says for a dish: the order, and every change after it. */
+/** What a Learner says for a dish: the order, and every change after it. Another dish starts without changes. */
 export function useDishOrder(dish: Dish, changes: readonly OrderChange[], voice: Voice): DishOrder {
-  const [ids, setIds] = useState<readonly OrderChangeId[]>([]);
+  const { slug } = dish;
+  const [last, setLast] = useState<Asked>({ slug, ids: [] });
+  const ids = idsFor(slug, last);
   const chosen = ids.flatMap((id) => changes.find((candidate) => candidate.id === id) ?? []);
   const order = dish.sentences[voice];
   const after = chosen.map(({ lines }) => lines[voice]);
   return {
     chosen,
     toggle: (id) =>
-      setIds((before) =>
-        before.includes(id)
-          ? before.filter((other) => other !== id)
-          : [...before.filter((other) => insteadOf.get(id) !== other), id],
-      ),
+      setLast((asked) => {
+        const before = idsFor(slug, asked);
+        return {
+          slug,
+          ids: before.includes(id)
+            ? before.filter((other) => other !== id)
+            : [...before.filter((other) => insteadOf.get(id) !== other), id],
+        };
+      }),
     order,
     after,
     urls: [order, ...after].flatMap(({ clip }) => clip?.url ?? []),
   };
+}
+
+interface Asked {
+  readonly slug: string;
+  readonly ids: readonly OrderChangeId[];
+}
+
+function idsFor(slug: string, asked: Asked): readonly OrderChangeId[] {
+  return asked.slug === slug ? asked.ids : [];
 }
 
 /** Changes that say two different things about the chili, so that one takes the place of the other. */
