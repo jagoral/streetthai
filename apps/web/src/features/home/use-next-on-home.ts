@@ -45,10 +45,13 @@ export interface NextOnHome {
   keep(): void;
   /** Remembers that the next phrase was heard here. */
   meet(): void;
-  /** Whether the next phrase was heard to its end in this visit. */
-  readonly isHeardOut: boolean;
-  /** Remembers that the next phrase was heard to its end. */
-  hearOut(): void;
+  /** The next phrase, once it was heard to its end in this visit. */
+  readonly heardOut: HeardPhrase | undefined;
+  /**
+   * Remembers that the next phrase was heard to its end, and which of its `answers` comes: the first one that
+   * is not the same as the answer before it.
+   */
+  hearOut(answers: readonly string[]): void;
   /** Goes on to the following phrase. The one it leaves is done, played or not. */
   goOn(): void;
   /** Goes back to the previous phrase. Nothing new is done, and the way on stays the same. */
@@ -60,8 +63,14 @@ export interface HomeVisit {
   readonly before: readonly NextPhrase[];
   readonly held: NextPhrase | undefined;
   readonly after: readonly NextPhrase[];
-  /** The ids of those that were heard to their end. */
-  readonly heard: readonly string[];
+  /** Those that were heard to their end, the last one last. */
+  readonly heard: readonly HeardPhrase[];
+}
+
+export interface HeardPhrase {
+  readonly id: string;
+  /** The meaning of the answer that came after it. */
+  readonly answer: string | undefined;
 }
 
 /**
@@ -112,10 +121,15 @@ export function useNextOnHome({
     if (next !== undefined && !isWaiting) places.meet(next.phrase);
   }
 
-  function hearOut() {
+  function hearOut(answers: readonly string[]) {
     const id = next?.phrase.id;
     if (id === undefined || isWaiting) return;
-    setVisit((last) => (last.heard.includes(id) ? last : { ...last, heard: [...last.heard, id] }));
+    setVisit((last) => {
+      if (last.heard.some((heard) => heard.id === id)) return last;
+      const lastAnswer = last.heard.at(-1)?.answer;
+      const answer = answers.find((each) => each !== lastAnswer) ?? answers[0];
+      return { ...last, heard: [...last.heard, { id, answer }] };
+    });
   }
 
   function goOn() {
@@ -148,7 +162,7 @@ export function useNextOnHome({
     following,
     previous,
     done: doneIds(known),
-    isHeardOut: next !== undefined && visit.heard.includes(next.phrase.id),
+    heardOut: visit.heard.find(({ id }) => id === next?.phrase.id),
     keep,
     meet,
     hearOut,
