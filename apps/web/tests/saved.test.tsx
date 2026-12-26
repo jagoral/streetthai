@@ -217,7 +217,7 @@ test("nothing saved shows the mark and how to save, without the line about brows
     .element(page.getByText("Tap the bookmark on a phrase to keep it here."))
     .toBeVisible();
   expect(page.getByText(notice).query()).toBeNull();
-  expect(page.getByText("Preview Audio").query()).toBeNull();
+  expect(page.getByText("AI voice").query()).toBeNull();
 });
 
 test("Saved says nothing about being empty until the saves are read", async () => {
@@ -463,13 +463,13 @@ test("with a Pass every saved phrase plays in place", async () => {
   });
   await page.getByRole("button", { name: "Play: A bit less spicy, please." }).click();
   await expect.poll(() => audio.started).toHaveLength(1);
-  await expect.element(page.getByText("Preview Audio")).toBeVisible();
+  await expect.element(page.getByText("AI voice")).toBeVisible();
 });
 
 test("Preview Audio is hidden when every saved phrase is locked", async () => {
   await mountApp("/saved", { saved: ["less-spicy"] });
   await expect.element(page.getByText("With the Thailand Pass")).toBeVisible();
-  expect(page.getByText("Preview Audio").query()).toBeNull();
+  expect(page.getByText("AI voice").query()).toBeNull();
 });
 
 test("the long meanings of a full Saved fit a 360 px phone, readable and large enough to tap, in both themes", async () => {

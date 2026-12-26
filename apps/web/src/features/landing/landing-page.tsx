@@ -488,7 +488,7 @@ function PhraseTitle({ phrase, as: Heading }: PhraseTitleProps) {
       </Heading>
       {isPreview && (
         <p data-glide="preview" className="w-fit text-ui-sm text-muted-foreground">
-          Preview Audio
+          AI voice
         </p>
       )}
     </div>

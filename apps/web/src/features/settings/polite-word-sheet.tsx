@@ -83,7 +83,7 @@ export function PoliteWordRow({ audio, chosen, onChoose, sample, motion }: Polit
           <div className="flex flex-col gap-0.5 px-6 pb-2.5">
             <p className="text-ui-lead">{sample.meaning}</p>
             {voices.some((voice) => sample.lines[voice].clip?.source === "preview") && (
-              <p className="text-ui-sm text-muted-foreground">Preview Audio</p>
+              <p className="text-ui-sm text-muted-foreground">AI voice</p>
             )}
           </div>
         )}
