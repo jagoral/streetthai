@@ -1,5 +1,7 @@
 import { readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
+import { isDeepStrictEqual } from "node:util";
+import { createContext, runInContext } from "node:vm";
 
 /**
  * Takes out of every built page what the router writes into it and the app never reads. TanStack Start adds
@@ -16,7 +18,8 @@ export function shortenPages(publicDir: string): void {
 /**
  * The page without two repeats in the data of the router. The code files stand there and as links in the head,
  * and the router reads its list only to draw the same links. Each object has a number, `$R[7]=`, which only an
- * object that stands in two places needs.
+ * object that stands in two places needs. The build stops unless the data of the shorter page makes the same
+ * objects for the router, except for those lists.
  */
 export function shorterPage(html: string, name: string): string {
   const linked = new Set([...html.matchAll(codeLink)].map(([, address]) => address));
@@ -37,13 +40,42 @@ export function shorterPage(html: string, name: string): string {
       uses.set(number, (uses.get(number) ?? 0) + 1);
     }
   }
-  return withoutLists.replace(routerData, (data) =>
+  const shorter = withoutLists.replace(routerData, (data) =>
     data.replace(numbered, (given, number: string) => (uses.get(number) === 1 ? "" : given)),
   );
+  for (const [script] of html.replace(routerData, "").matchAll(anyScript)) {
+    if (script.includes("$R")) throw new PageError(`${name} uses the numbers in another script`);
+  }
+  if (!isDeepStrictEqual(dataOf(shorter, name), dataOf(html, name))) {
+    throw new PageError(`${name} would give the router other data`);
+  }
+  return shorter;
 }
 
+/** Runs the data as a browser does, and gives what the router reads, with every list of code files empty. */
+function dataOf(html: string, name: string): RouterData {
+  const parts = [...html.matchAll(routerData)].map(([, part]) => part);
+  try {
+    return runInContext(`${parts.join(";")};${readRouterData}`, browser);
+  } catch (error) {
+    throw new PageError(`${name} has data that does not run: ${String(error)}`);
+  }
+}
+
+type RouterData = Readonly<Record<string, object>>;
+
+const browser = createContext({
+  document: { currentScript: { previousElementSibling: null, remove: () => undefined } },
+});
+runInContext("self = globalThis", browser);
+
+const readRouterData = `
+  for (const route of Object.values($_TSR.router.manifest.routes)) if (route.preloads) route.preloads = [];
+  $_TSR.router`;
+
 /** A page with much data has several of these, and one can use an object of another. */
-const routerData = /<script data-tsr-stream-part="">.*?<\/script>/gs;
+const routerData = /<script data-tsr-stream-part="">(.*?)<\/script>/gs;
+const anyScript = /<script\b.*?<\/script>/gs;
 const codeLink = /<link rel="modulepreload" href="([^"]+)"/g;
 const codeList = /(preloads:(?:\$R\[\d+\]=)?)\[([^\]]*)\]/g;
 const quoted = /"([^"]+)"/g;
