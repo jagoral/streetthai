@@ -21,6 +21,7 @@ export const orderChanges = {
   "no-sugar": "No sugar",
   "less-ice": "Less ice",
   "fried-egg": "Fried egg",
+  "sauce-on-the-side": "Sauce on the side",
 } as const;
 
 export type OrderChangeId = keyof typeof orderChanges;
@@ -49,6 +50,8 @@ const whitePepper = "Cooks often put white pepper on top, which can taste hot.";
 const coconutMilk =
   "For a lighter meal, leave some of the sauce: coconut milk is high in saturated fat.";
 
+const ownBowl = "The spicy sauce usually comes in its own bowl.";
+
 /**
  * The taste of every dish of Food by its slug. Two AI models checked each one, and the more careful word stands
  * where they disagreed. A new dish needs a line here, or a test of the library fails.
@@ -65,7 +68,8 @@ export const dishTastes: Readonly<Record<string, DishTaste>> = {
     words: ["not spicy", "rich"],
     hotBeside: "sauce",
     isFried: false,
-    changes: ["no-skin", "less-rice"],
+    changes: ["sauce-on-the-side", "no-skin"],
+    advice: [ownBowl],
   },
   "khao-pad": {
     heat: "not-spicy",
@@ -86,7 +90,8 @@ export const dishTastes: Readonly<Record<string, DishTaste>> = {
     words: ["not spicy", "filling"],
     hotBeside: "sauce",
     isFried: true,
-    changes: ["less-rice"],
+    changes: ["sauce-on-the-side", "less-rice"],
+    advice: [ownBowl],
   },
   "khao-kai-jiao": {
     heat: "not-spicy",
@@ -192,8 +197,8 @@ export const dishTastes: Readonly<Record<string, DishTaste>> = {
     words: ["not spicy", "grilled"],
     hotBeside: "sauce",
     isFried: false,
-    changes: [],
-    advice: ["For a lighter meal, leave the skin."],
+    changes: ["sauce-on-the-side"],
+    advice: [ownBowl, "For a lighter meal, leave the skin."],
   },
   "larb-moo": {
     heat: "spicy",
@@ -219,7 +224,7 @@ export const dishTastes: Readonly<Record<string, DishTaste>> = {
     words: ["not spicy", "fried until crisp"],
     hotBeside: "sauce",
     isFried: true,
-    changes: [],
+    changes: ["sauce-on-the-side"],
   },
   "pad-pak-boong": {
     heat: "a-little",
