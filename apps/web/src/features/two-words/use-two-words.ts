@@ -171,7 +171,7 @@ function watchFingers(
 function everyFrame(callback: (seconds: number) => void): () => void {
   let before: number | undefined;
   let request = requestAnimationFrame(function frame(now) {
-    callback(Math.min(0.05, (now - (before ?? now)) / 1000));
+    callback(Math.max(0, Math.min(0.05, (now - (before ?? now)) / 1000)));
     before = now;
     request = requestAnimationFrame(frame);
   });
