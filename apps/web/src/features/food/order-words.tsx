@@ -60,7 +60,8 @@ export function OrderWords({
           syllables={syllables}
           thai={thai}
           largest={largest}
-          largestInTwoRows={largest}
+          largestInTwoRows={isOneRow ? Math.min(largest, largestBroken) : largest}
+          breaksForMeanings={isOneRow}
           smallest={isOneRow ? smallestInOneRow : largest + 1}
           firstRow={isOneRow ? undefined : orderParts(sentence).firstRow}
           meanings={meanings}
@@ -77,6 +78,8 @@ const rowsHeight = 4.9;
 const meaningsHeight = 64;
 /** How much of the height of two rows a single one takes. */
 const oneRowShare = 0.62;
+/** The largest word, in frame px, of a change whose meanings need two rows. */
+const largestBroken = 22;
 /** Below this size of the words, in frame px, a change breaks into two rows after all. */
 const smallestInOneRow = 20;
 /** The narrowest place for a dish of six syllables in one row, in px. */

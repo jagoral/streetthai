@@ -1,4 +1,5 @@
-import type { OrderChange } from "@streetthai/content";
+import { createContentCatalog, type OrderChange } from "@streetthai/content";
+import { committedLibrary } from "@streetthai/content/committed";
 import { expect, test } from "vitest";
 import { page } from "vitest/browser";
 import { notEverything } from "../src/features/food/dish-words.ts";
@@ -124,6 +125,21 @@ test("without the Pass a dish says a line of a paid Topic, and its Phrase Card s
   await expect.poll(address).toBe("/plans?phrase=less-spicy");
 });
 
+test.each([
+  ["pad-see-ew", "More vegetables"],
+  ["khao-pad", "Less oil"],
+  ["mango-smoothie", "No sugar"],
+])("on a phone the meanings of %s, %s, stay on the screen", async (slug, name) => {
+  await page.viewport(360, 740);
+  await mountApp(`/food/${slug}`, {
+    content: createContentCatalog("internal", committedLibrary),
+  });
+  await changeButton(name).click();
+  await expect.element(page.getByText(/^First:/)).toBeVisible();
+  await expect.poll(() => endsOfMeanings().length).toBeGreaterThan(3);
+  await expect.poll(() => Math.max(...endsOfMeanings())).toBeLessThanOrEqual(360 - 16);
+});
+
 function changeButton(name: string) {
   return page.getByRole("group", { name: "Change your order" }).getByRole("button", { name });
 }
@@ -132,4 +148,10 @@ function orderOf(slug: string, id: OrderChange["id"]) {
   const change = changesOf(slug).find((candidate) => candidate.id === id);
   if (change === undefined) throw new Error(`${slug} has no ${id}`);
   return { change, order: packDish(slug).sentences.male, after: change.lines.male };
+}
+
+function endsOfMeanings(): readonly number[] {
+  return [...document.querySelectorAll('[data-slot="word-meaning"]')].map(
+    (word) => boxOf(word).right,
+  );
 }

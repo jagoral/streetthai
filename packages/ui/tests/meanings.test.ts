@@ -30,6 +30,17 @@ describe("a word under which a meaning stands", () => {
     expect(moved[3]).toBe(214);
   });
 
+  test("takes a second row for wide meanings only where the line may break for them", () => {
+    const meanings = { widths: wide.map((width) => width * 2), gap: 14, height: 32 };
+    const options = { ...stage, syllables: scan, smallest: 20, meanings };
+    expect(fitLine(options).rows).toHaveLength(1);
+    expect(fitLine({ ...options, breaksForMeanings: true }).rows).toHaveLength(2);
+    const fitting = { ...meanings, widths: short };
+    expect(fitLine({ ...options, meanings: fitting, breaksForMeanings: true }).rows).toHaveLength(
+      1,
+    );
+  });
+
   test("makes all words of the line smaller when the line would be too long", () => {
     const without = fitLine({ ...stage, syllables: scan });
     const meanings = { widths: wide, gap: 14, height: 32 };

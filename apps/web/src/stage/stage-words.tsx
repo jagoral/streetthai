@@ -36,6 +36,8 @@ export interface StageWordsProps {
   look?: LineLook;
   /** The meaning of each word, on one line under the strokes of its row. */
   meanings?: readonly string[] | undefined;
+  /** Whether a line takes two rows when its meanings are too wide for one. */
+  breaksForMeanings?: boolean;
   /** The words whose meaning stands out, by their place in the line, such as the number in a price. */
   marked?: ReadonlySet<number> | undefined;
   /** The ball that rides these strokes. Leave it out for a line that has no clip. */
@@ -61,6 +63,7 @@ export function StageWords({
   firstRow,
   look = "stage",
   meanings,
+  breaksForMeanings = false,
   marked,
   ride,
   centred = false,
@@ -97,6 +100,7 @@ export function StageWords({
       smallest: smallest * scale,
       firstRow,
       look,
+      breaksForMeanings,
       meanings: meanings && {
         widths: meaningWidths,
         gap: meaningGap,
