@@ -14,6 +14,7 @@ import {
   settle,
   expectBeside,
   swipeToNext,
+  pressButton,
 } from "./screen-checks.ts";
 import { frozenCatalog } from "./frozen-pack.ts";
 import { asTitle } from "../src/lib/as-title.ts";
@@ -273,9 +274,10 @@ describe("a Topic on a phone", () => {
       if (arrow instanceof HTMLElement) arrow.click();
       await expect.poll(app.address).toBe(`/phrases/${first.id}`);
       for (const { id } of free.slice(1)) {
-        await link("Next phrase").click();
+        await pressButton(link("Next phrase"));
         await expect.poll(app.address).toBe(`/phrases/${id}`);
       }
+      await expect.element(heading(last.title)).toBeVisible();
       if (by === "the browser") app.router.history.back();
       else await link("Back to First days").click();
       await expect.poll(app.address).toBe("/topics/first-days");

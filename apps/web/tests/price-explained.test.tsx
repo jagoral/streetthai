@@ -9,7 +9,13 @@ import { committedPrices, pricesOf } from "./committed-prices.ts";
 import { FakeAudioPlayer } from "./fake-audio-player.ts";
 import { FakeRideMotion } from "./fake-ride-motion.ts";
 import { toPhrases } from "./prices-exit.ts";
-import { boxOf, expectNoHorizontalOverflow, expectReadable, settle } from "./screen-checks.ts";
+import {
+  boxOf,
+  expectNoHorizontalOverflow,
+  expectReadable,
+  settle,
+  pressButton,
+} from "./screen-checks.ts";
 import { unmixed } from "./random-from.ts";
 
 useRidePage();
@@ -36,7 +42,7 @@ test.each([320, 360, 390])(
     for (const { amount } of committedPrices) {
       const { audio, unmount } = mount(amount);
       await hear(audio);
-      await page.getByRole("button", { name: `${amount} baht`, exact: true }).click();
+      await pressButton(page.getByRole("button", { name: `${amount} baht`, exact: true }));
       await expect.poll(sumText).toContain("=");
       await settle(page.getByRole("main").element());
       const tops = marked().map((meaning) => Math.round(boxOf(meaning).top));
@@ -52,7 +58,7 @@ test("on the smallest phone the sum of every price stands in sight without scrol
   for (const { amount } of committedPrices) {
     const { audio, unmount } = mount(amount);
     await hear(audio);
-    await page.getByRole("button", { name: `${amount} baht`, exact: true }).click();
+    await pressButton(page.getByRole("button", { name: `${amount} baht`, exact: true }));
     await expect.poll(sumText).toContain("=");
     await settle(page.getByRole("main").element());
     const { top, height } = boxOf(slot("price-sum"));
@@ -108,7 +114,7 @@ test("105 is told apart from 150, and 100 from 101", async () => {
   ] as const) {
     const { audio, unmount } = mount(amount);
     await hear(audio);
-    await page.getByRole("button", { name: `${amount} baht`, exact: true }).click();
+    await pressButton(page.getByRole("button", { name: `${amount} baht`, exact: true }));
     await expect.poll(sumText).toMatch(note);
     unmount();
   }
@@ -189,7 +195,7 @@ function silent({ female, male }: PriceItem["lines"]): PriceItem["lines"] {
 }
 
 async function hear(audio: FakeAudioPlayer): Promise<void> {
-  await page.getByRole("button", { name: /^Play the price/ }).click();
+  await pressButton(page.getByRole("button", { name: /^Play the price/ }));
   audio.finish();
   await expect.poll(() => document.querySelector('[data-result="live"]')).not.toBeNull();
 }

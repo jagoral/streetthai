@@ -1,4 +1,5 @@
 import { expect } from "vitest";
+import type { Locator } from "vitest/browser";
 
 /** The size of the page in a test, in px. */
 export type PageSize = readonly [width: number, height: number];
@@ -16,6 +17,19 @@ export function swipeToNext(): void {
     const at = { bubbles: true, isPrimary: true, pointerId: 1, clientX, clientY: 300 };
     track.dispatchEvent(new PointerEvent(type, at));
   }
+}
+
+/**
+ * Presses a button that a test only passes on its way, as in a round of answers. It has to be there and usable, but
+ * unlike a click it does not wait three frames to see that a pointer can reach it. A button that a test is about
+ * gets a real click.
+ */
+export async function pressButton(button: Locator): Promise<void> {
+  await expect.element(button).toBeVisible();
+  await expect.poll(() => button.query()?.matches(":disabled, [aria-disabled='true']")).toBe(false);
+  const element = button.element();
+  if (!(element instanceof HTMLElement)) throw new Error("this cannot be pressed");
+  element.click();
 }
 
 /** Waits until the phrase that a swipe brings stands beside the open one. */

@@ -26,7 +26,7 @@ import { FakeRideMotion } from "./fake-ride-motion.ts";
 import { courseUpTo, homeSource } from "./home-source.ts";
 import { frozenCatalog } from "./frozen-pack.ts";
 import { asTitle } from "../src/lib/as-title.ts";
-import { boxOf, expectReadable, saidAfterSound, settle } from "./screen-checks.ts";
+import { boxOf, expectReadable, saidAfterSound, settle, pressButton } from "./screen-checks.ts";
 
 const content = await loadHomeContent(frozenCatalog);
 
@@ -73,7 +73,7 @@ test("Next phrase opens and plays the next one, through every free Scene, and st
   expect(inOrder).toHaveLength(free.length);
   const next = page.getByRole("button", { name: "Next phrase" });
   for (const { id, meaning } of [...inOrder.slice(1), ...inOrder.slice(0, 1)]) {
-    await next.click();
+    await pressButton(next);
     await expect.element(phrase(meaning)).toBeVisible();
     await expect.poll(() => audio.started.at(-1)).toBe(phraseCard(id).lines.male.clip?.url);
     expect(places.read().recent.at(-1)).toBe(id);

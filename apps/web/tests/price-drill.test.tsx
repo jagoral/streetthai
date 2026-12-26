@@ -16,6 +16,7 @@ import {
   expectReadable,
   expectTargets,
   settle,
+  pressButton,
 } from "./screen-checks.ts";
 import { zoomText } from "./zoom-text.ts";
 import { unmixed } from "./random-from.ts";
@@ -347,16 +348,15 @@ async function finishRound(
     motion.advance();
     motion.advance(700);
     if (audio.started.length === started) {
-      await page.getByRole("button", { name: /^Play the price/ }).click();
+      await pressButton(page.getByRole("button", { name: /^Play the price/ }));
     }
     audio.finish();
     await expect.poll(() => new Set(tileStates())).toEqual(new Set(["live"]));
     const names = tiles().map((tile) => tile.getAttribute("aria-label"));
     const other = names.find((name) => name !== `${amount} baht`) ?? "";
-    await page
-      .getByRole("button", { name: index === missed ? other : `${amount} baht`, exact: true })
-      .click();
-    await page.getByRole("button", { name: "Next" }).click();
+    const picked = index === missed ? other : `${amount} baht`;
+    await pressButton(page.getByRole("button", { name: picked, exact: true }));
+    await pressButton(page.getByRole("button", { name: "Next" }));
   }
 }
 
