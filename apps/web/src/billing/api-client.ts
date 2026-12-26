@@ -4,7 +4,7 @@ import {
   type CheckoutConfig,
   type EntitlementSnapshot,
 } from "@streetthai/entitlements/client";
-import { z } from "zod";
+import * as z from "zod/mini";
 import type { LearnerSession, SessionStore } from "./session-store.ts";
 
 /**
@@ -160,8 +160,8 @@ const apiErrorSchema = z.object({
 });
 
 const learnerMeSchema = z.object({
-  learnerId: z.string().min(1),
-  email: z.string().min(1),
+  learnerId: z.string().check(z.minLength(1)),
+  email: z.string().check(z.minLength(1)),
 });
 
 async function requestJson(

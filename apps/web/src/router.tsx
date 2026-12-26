@@ -31,7 +31,7 @@ import { createMeaningsSetting } from "./features/phrases/meanings-setting.ts";
 import { createEnglishFirst } from "./features/words/english-first.ts";
 import { movingPictures } from "./features/words/moving/moving-pictures.ts";
 import { createSeenPictures } from "./features/words/moving/seen-pictures.ts";
-import { changeVersionCalmly, createSurroundings } from "./lib/change-version.ts";
+import { changeVersionCalmly, createAsking, createSurroundings } from "./lib/change-version.ts";
 import { createFocusReturn } from "./lib/focus-return.ts";
 import { createListScroll } from "./lib/list-scroll.ts";
 import { createScreenChange, landScreen } from "./lib/screen-change.ts";
@@ -99,12 +99,13 @@ export function getRouter() {
     seenPictures: createSeenPictures(() => window.localStorage),
   };
   const screenChange = typeof window === "undefined" ? undefined : createScreenChange(window);
+  const asking = createAsking();
   const router = createRouter({
     routeTree,
     context,
     scrollRestoration: true,
     ...(screenChange && { defaultViewTransition: screenChange }),
-    defaultErrorComponent: AppErrorView,
+    defaultErrorComponent: () => <AppErrorView asking={asking} />,
     defaultNotFoundComponent: PageNotFound,
   });
   if (screenChange) router.subscribe("onRendered", landScreen);
@@ -118,6 +119,7 @@ export function getRouter() {
         isSounding: () => context.audio.clipTime() !== undefined,
         onArrival: (tell) => router.subscribe("onResolved", tell),
         doesServerAnswer: connection.doesServerAnswer,
+        onAsking: asking.set,
       }),
     );
   }
