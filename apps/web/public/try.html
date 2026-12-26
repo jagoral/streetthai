@@ -114,38 +114,32 @@
     <main>
       <h1>Try three changes</h1>
       <p class="soft">
-        About four minutes, with the sound on. The buttons pretend that you have learned for some
-        days. To come back here, use the back button of your browser or open the link again.
+        About four minutes, with the sound on. To come back here, use the back button of your
+        browser or open the link again.
       </p>
 
       <section>
         <h2>1. Phrases from earlier days</h2>
-        <p class="soft">Home brings back up to three phrases that you met on an earlier day.</p>
+        <p class="soft">Home brings back up to three phrases that you learned before.</p>
         <ol>
+          <li>Press the first button. Say each phrase aloud in Thai, then press Play.</li>
           <li>
-            Press the first button. Say each phrase under “From earlier days” aloud in Thai, then
-            press Play.
-          </li>
-          <li>
-            Come back here and press the second button. The day before, you skipped three phrases.
-            They come again.
+            Come back and press the second button. Yesterday you skipped three phrases, so they come
+            again.
           </li>
         </ol>
         <button type="button" data-day="4">Day 4</button>
         <button type="button" class="second" data-day="7">Day 7: three phrases were skipped</button>
         <p class="ask">
-          <strong>One question:</strong> would you say these three phrases before you press
-          Continue, or would you skip them?
+          <strong>One question:</strong> would you say these phrases aloud, or would you skip them?
         </p>
       </section>
 
       <section>
         <h2>2. Your own country</h2>
-        <p class="soft">
-          In the first talk you chose a country. The lesson now teaches that country, not the UK.
-        </p>
+        <p class="soft">The lesson teaches the country that you chose, not the UK.</p>
         <ol>
-          <li>Choose a country and press the button. The phrase page opens.</li>
+          <li>Choose a country and press the button.</li>
           <li>Press Play and say it aloud.</li>
         </ol>
         <label for="country">Country</label>
@@ -155,9 +149,7 @@
           <option value="from-germany">Germany</option>
           <option value="from-the-netherlands">The Netherlands</option>
           <option value="from-spain">Spain</option>
-          <option value="another">
-            Another country (it has no recording, so the lesson keeps the UK)
-          </option>
+          <option value="another">Another country (no recording yet, so it stays the UK)</option>
         </select>
         <button type="button" data-country="">Open the phrase</button>
         <p class="ask"><strong>One question:</strong> does this feel like your own sentence?</p>
@@ -165,20 +157,16 @@
 
       <section>
         <h2>3. When they ask you something back</h2>
-        <p class="soft">On a phone. You order something, and the seller asks a question.</p>
+        <p class="soft">Under their question stands what you can say.</p>
         <ol>
-          <li>
-            Press the first button. The seller asks, and under the question stands what you can say.
-          </li>
-          <li>Press the small Play beside it and say it aloud.</li>
-          <li>Come back here for a question about yourself.</li>
+          <li>Press the first button. Play the line “You can say”, then say it aloud.</li>
+          <li>Come back and press the second button. Tap “Where are you from?”.</li>
         </ol>
         <button type="button" data-to="/phrases/have-this-one/replies">The seller asks</button>
         <button type="button" class="second" data-to="/phrases/my-name-sam">
           A question about yourself
         </button>
-        <p class="soft">On this second page tap “Where are you from?”.</p>
-        <p class="ask"><strong>One question:</strong> would you now dare to answer?</p>
+        <p class="ask"><strong>One question:</strong> would you now answer in Thai?</p>
       </section>
     </main>
     <script>
@@ -229,7 +217,15 @@
       };
       const put = (key, value) =>
         localStorage.setItem(key, typeof value === "string" ? value : JSON.stringify(value));
-      document.addEventListener("click", ({ target }) => {
+      const withoutOldCopy = (async () => {
+        try {
+          const workers = await navigator.serviceWorker.getRegistrations();
+          await Promise.all(workers.map((worker) => worker.unregister()));
+          const names = await caches.keys();
+          await Promise.all(names.map((name) => caches.delete(name)));
+        } catch {}
+      })();
+      document.addEventListener("click", async ({ target }) => {
         if (!(target instanceof HTMLButtonElement)) return;
         put("streetthai.started.v1", "1");
         const { opened, lines, offer } = weeks[target.dataset.day ?? "4"];
@@ -238,6 +234,7 @@
         put("streetthai.first-conversation.v1", {
           country: document.getElementById("country").value,
         });
+        await withoutOldCopy;
         if (target.dataset.day !== undefined) return location.assign("/");
         if (target.dataset.to !== undefined) return location.assign(target.dataset.to);
         location.assign("/phrases/from-uk");
