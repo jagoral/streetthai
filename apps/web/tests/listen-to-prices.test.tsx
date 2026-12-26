@@ -20,7 +20,8 @@ const packs = [
   ...frozenPacks.filter(({ id }) => id === "shopping" || id === "thin-slice"),
 ];
 const content = catalogOf(packs);
-const twoPrices = catalogOf(packs.map((pack) => ({ ...pack, prices: pack.prices.slice(0, 2) })));
+/** One price, which the exercise asks bare and in its sentence. */
+const onePrice = catalogOf(packs.map((pack) => ({ ...pack, prices: pack.prices.slice(0, 1) })));
 const withPass: AppSetup = {
   signedInAs: learner,
   serve: (server) => server.passUntil(daysAfter(30)),
@@ -141,7 +142,7 @@ test("Escape on a desktop leaves the same way", async () => {
 });
 
 test("skipping every price on a phone leaves the same way, and only the first one waits for a tap", async () => {
-  const app = await open("/prices?set=numbers", { content: twoPrices });
+  const app = await open("/prices?set=numbers", { content: onePrice });
   await expect.element(page.getByText("1 of 2")).toBeVisible();
   const play = page.getByRole("button", { name: /^Play the price/ });
   await play.click();
