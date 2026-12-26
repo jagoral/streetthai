@@ -50,7 +50,8 @@ test.each([
     ]);
     const app = await mountApp("/phrases/from-uk", { content, local });
     await expect.element(page.getByText(hint)).toBeVisible();
-    await expect.element(page.getByText("Not from the UK?")).toBeVisible();
+    await expect.element(page.getByText("To name another country")).toBeVisible();
+    expect(document.body.textContent).not.toContain("Not from the UK?");
     expect(document.body.textContent).not.toContain("Atlantis");
     expect(document.documentElement.scrollWidth).toBeLessThanOrEqual(width);
     await app.router.navigate({ to: "/phrases/$id", params: { id: "nice-to-meet-you" } });

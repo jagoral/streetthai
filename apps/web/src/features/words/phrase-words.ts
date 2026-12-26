@@ -18,16 +18,19 @@ export type PhraseBehind = Pick<PhraseSummary, "id" | "meaning">;
 
 /**
  * The Word Set that the page of the phrase `id` leads to, or nothing when this build does not have it. A
- * phrase with a Fuller Version has that row alone.
+ * phrase with a Fuller Version has that row alone. `hint` is what the page says under an example that the
+ * Learner has to replace: then the row does not ask again whether the example is theirs.
  */
 export function wordsOfPhrase(
   { wordSets, fullerVersion }: Pick<ContentCatalog, "wordSets" | "fullerVersion">,
   id: string,
+  hint?: string,
 ): PhraseWords | undefined {
   const way = ways.find(({ phrase }) => phrase === id);
   const set = wordSets.find((one) => one.id === way?.set);
   if (way === undefined || set === undefined || fullerVersion(id) !== undefined) return undefined;
-  const isOwn = way.phrase === conversationPhrases.exampleCountry && set.phrase.meaning !== theUk;
+  const isCountry = way.phrase === conversationPhrases.exampleCountry;
+  const isOwn = isCountry && (hint !== undefined || set.phrase.meaning !== theUk);
   return { label: isOwn ? "To name another country" : way.label, set };
 }
 
