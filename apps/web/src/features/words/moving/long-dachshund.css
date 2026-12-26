@@ -1,3 +1,7 @@
+.long-size {
+  transform: translate(21px, -5px) scale(0.72);
+}
+
 /* The front and the middle move by the same numbers: 32 units of body at rest, and 1/32 of scale for each more. */
 .long-middle {
   transform-origin: 14px -30px;
@@ -70,7 +74,7 @@
     }
 
     & .long-eye {
-      animation: long-blink 200ms linear 1480ms;
+      animation: moving-blink 200ms linear 1480ms;
     }
   }
 
@@ -100,7 +104,7 @@
     }
 
     & .long-eye {
-      animation: long-blink 200ms linear 1650ms;
+      animation: moving-blink 200ms linear 1650ms;
     }
   }
 
@@ -109,13 +113,20 @@
   }
 }
 
+/* As one still picture it has to be far too long at once. */
 @media (prefers-reduced-motion: reduce) {
-  [data-step="0"] .long-front {
-    transform: translateX(75px);
-  }
+  .moving-picture:not([data-step="2"]) {
+    & .long-size {
+      transform: translate(10px, -5px) scale(0.42);
+    }
 
-  [data-step="0"] .long-middle {
-    transform: scaleX(3.344);
+    & .long-front {
+      transform: translateX(236px);
+    }
+
+    & .long-middle {
+      transform: scaleX(8.375);
+    }
   }
 }
 
@@ -176,12 +187,6 @@
 @keyframes long-look {
   0% {
     transform: none;
-  }
-}
-
-@keyframes long-blink {
-  50% {
-    transform: scaleY(0.1);
   }
 }
 

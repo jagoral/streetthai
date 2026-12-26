@@ -1,11 +1,12 @@
 const coat = "#c17742";
 const shade = "#a15e31";
+const belly = "#b26a38";
 const paw = "#efc48c";
 
 /** Its front half walks away while the back stands still. Then its head comes round to its own tail. */
 export function LongDachshund() {
   return (
-    <g transform="translate(21 -5) scale(.72)">
+    <g className="long-size">
       <g className="long-back">
         <ellipse cx="14" cy="0" rx="22" ry="4" className="moving-shadow" />
         <g className="long-tail">
@@ -19,10 +20,10 @@ export function LongDachshund() {
         </g>
         <Leg x={18} isFar />
         <path d="M24 -47H14C-6 -47 -6 -13 14 -13H24Z" fill={coat} />
-        <path d="M24 -21H1C4 -16 8 -13 14 -13H24Z" fill={shade} />
+        <path d="M24 -19H2.500C5 -15 9 -13 14 -13H24Z" fill={belly} />
         <g className="long-middle">
-          <path d="M14 -47H46V-21H14Z" fill={coat} />
-          <path d="M14 -21.2H46V-13H14Z" fill={shade} />
+          <path d="M14 -47H46V-18.800H14Z" fill={coat} />
+          <path d="M14 -19H46V-13H14Z" fill={belly} />
         </g>
         <Leg x={9} />
         <g className="long-front">
@@ -30,8 +31,8 @@ export function LongDachshund() {
         </g>
       </g>
       <g className="long-return">
-        <path d="M-240 -47H42V-21H-240Z" fill={coat} />
-        <path d="M-240 -21.2H42V-13H-240Z" fill={shade} />
+        <path d="M-240 -47H42V-18.800H-240Z" fill={coat} />
+        <path d="M-240 -19H42V-13H-240Z" fill={belly} />
         <Front />
       </g>
     </g>
@@ -44,7 +45,7 @@ function Front() {
       <ellipse cx="50" cy="0" rx="24" ry="4" className="moving-shadow" />
       <Leg x={53} isFar className="long-step long-step-far" />
       <path d="M40 -47H46C66 -47 66 -13 46 -13H40Z" fill={coat} />
-      <path d="M40 -21.2H59C56 -16 52 -13 46 -13H40Z" fill={shade} />
+      <path d="M40 -19H57.500C55 -15 51 -13 46 -13H40Z" fill={belly} />
       <Leg x={41} className="long-step" />
       <g className="long-head">
         <path d="M38 -40C42 -58 50 -74 64 -78L80 -57C72 -52 66 -38 58 -24Z" fill={coat} />
@@ -87,8 +88,11 @@ function Leg({ x, isFar = false, className }: LegProps) {
   return (
     <g transform={`translate(${x} -19)`}>
       <g className={className}>
-        <path d="M-6 -2H6V12H9C13 12 13 19 9 19H-6Z" fill={isFar ? shade : coat} />
-        {!isFar && <path d="M-6 14H11.5C12.5 17 11 19 9 19H-6Z" fill={paw} />}
+        <path
+          d="M-8 -5C-8 -14 8 -14 7.500 -4L6 12H9C13 12 13 19 9 19H-4C-6 19 -6 17 -6 15Z"
+          fill={isFar ? shade : coat}
+        />
+        {!isFar && <path d="M-6 14H11.5C12.5 17 11 19 9 19H-4C-6 19 -6 17 -6 14Z" fill={paw} />}
       </g>
     </g>
   );

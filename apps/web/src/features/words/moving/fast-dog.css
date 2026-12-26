@@ -1,0 +1,237 @@
+/* At first it only looks in from the left, behind the tortoise. */
+.fast-run,
+.fast-shadow {
+  transform: translateX(-212px);
+
+  :is([data-step="1"], [data-step="2"]) & {
+    transform: none;
+  }
+}
+
+.fast-look {
+  :is([data-step="1"], [data-step="2"]) & {
+    transform: rotate(-9deg);
+  }
+}
+
+.fast-lines {
+  opacity: 0;
+  transform-origin: 14px -45px;
+}
+
+.fast-tongue {
+  opacity: 0;
+
+  [data-step="2"] & {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-step="1"] {
+    & .fast-run,
+    & .fast-shadow {
+      animation: fast-pass 520ms;
+    }
+
+    & .fast-lines {
+      animation: fast-lines 900ms linear;
+    }
+
+    & .fast-leg {
+      animation: fast-stride 70ms linear 6 alternate;
+    }
+
+    & .fast-lean {
+      animation: fast-stop 800ms var(--ease-settle);
+    }
+
+    & .fast-look {
+      animation: fast-look 420ms var(--ease-spring) 850ms backwards;
+    }
+
+    & .fast-tortoise .tortoise-eye {
+      animation: moving-blink 260ms linear 1000ms;
+    }
+  }
+
+  [data-step="2"] {
+    & .fast-run {
+      animation: fast-round 820ms linear;
+    }
+
+    & .fast-shadow {
+      animation: fast-shadow 1900ms;
+    }
+
+    & .fast-lines {
+      animation: fast-lines 900ms linear 340ms;
+    }
+
+    & .fast-leg {
+      animation: fast-stride 70ms linear 11 alternate;
+    }
+
+    & .fast-lean {
+      animation: fast-stop-late 1100ms var(--ease-settle);
+    }
+
+    & .fast-look {
+      animation: fast-look 420ms var(--ease-spring) 1900ms backwards;
+    }
+
+    & .fast-tongue {
+      animation: fast-pant 160ms ease-in-out 1000ms 6 alternate;
+    }
+
+    & .fast-tortoise .tortoise-eye {
+      animation: moving-blink 260ms linear 1300ms;
+    }
+  }
+
+  [data-step] .fast-leg-front {
+    animation-direction: alternate-reverse;
+  }
+}
+
+/* As one still picture it is in full run. */
+@media (prefers-reduced-motion: reduce) {
+  .moving-picture:not([data-step="2"]) {
+    & :is(.fast-run, .fast-shadow) {
+      transform: none;
+    }
+
+    & .fast-lines {
+      opacity: 1;
+    }
+
+    & .fast-lean {
+      transform: skewX(-10deg);
+    }
+
+    & .fast-leg {
+      transform: rotate(24deg);
+    }
+
+    & .fast-leg-front {
+      transform: rotate(-30deg);
+    }
+  }
+}
+
+@keyframes fast-pass {
+  0% {
+    transform: translateX(-212px);
+    animation-timing-function: cubic-bezier(0.5, 0, 0.8, 0.8);
+  }
+
+  72% {
+    transform: translateX(14px);
+    animation-timing-function: var(--ease-settle);
+  }
+}
+
+@keyframes fast-lines {
+  0% {
+    opacity: 1;
+    transform: scaleX(0);
+  }
+
+  40%,
+  65% {
+    opacity: 1;
+    transform: none;
+  }
+
+  100% {
+    opacity: 0;
+    transform: none;
+  }
+}
+
+/* It leaves on the right and is back from the left at once. The jump between the two is out of sight. */
+@keyframes fast-round {
+  0% {
+    transform: none;
+  }
+
+  22% {
+    transform: translateX(150px);
+  }
+
+  22.01%,
+  38% {
+    transform: translateX(-300px);
+  }
+
+  88% {
+    transform: translateX(14px);
+  }
+}
+
+/* It stays behind when the dog leaves, looks for it, and slides under it when it has long stopped. */
+@keyframes fast-shadow {
+  0%,
+  22% {
+    transform: none;
+    animation-timing-function: ease-in;
+  }
+
+  40% {
+    transform: translateX(150px);
+  }
+
+  40.01%,
+  58% {
+    transform: translateX(-300px);
+    animation-timing-function: ease-in-out;
+  }
+
+  90% {
+    transform: translateX(10px) scaleX(1.1);
+  }
+}
+
+@keyframes fast-stride {
+  from {
+    transform: rotate(-28deg);
+  }
+
+  to {
+    transform: rotate(28deg);
+  }
+}
+
+@keyframes fast-stop {
+  0%,
+  45% {
+    transform: skewX(-12deg);
+  }
+
+  68% {
+    transform: skewX(10deg);
+  }
+}
+
+@keyframes fast-stop-late {
+  0%,
+  64% {
+    transform: skewX(-12deg);
+  }
+
+  80% {
+    transform: skewX(10deg);
+  }
+}
+
+@keyframes fast-look {
+  0% {
+    transform: none;
+  }
+}
+
+@keyframes fast-pant {
+  to {
+    transform: translateY(3px);
+  }
+}

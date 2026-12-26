@@ -32,20 +32,40 @@ useAppPage("moving-words-test", [390, 844]);
 beforeEach(resetZoom);
 afterEach(() => setMotion("reduce"));
 
-test("a picture that is drawn belongs to a word of the set, and the page is empty before a tap", async () => {
+test("a set has a picture for each of its words or for none, and the page is empty before a tap", async () => {
   const { wordSets } = createContentCatalog("internal", committedLibrary);
-  const ids = wordSets.find(({ id }) => id === setId)?.words.map(({ id }) => id);
-  expect(ids).toEqual(expect.arrayContaining(Object.keys(sizeWeightAgeSpeed.drawings)));
-  expect(moving).toHaveLength(Object.keys(sizeWeightAgeSpeed.drawings).length);
+  const sets = await Promise.all(
+    wordSets.map(async ({ id, words }) => ({
+      words: words.map((each) => each.id),
+      drawn: Object.keys((await movingPictures.load(id))?.drawings ?? {}),
+    })),
+  );
+  const withPictures = sets.filter(({ drawn }) => drawn.length > 0);
+  expect(withPictures).toHaveLength(1);
+  for (const { words, drawn } of withPictures) {
+    expect(drawn.toSorted()).toEqual(words.toSorted());
+  }
   await open();
   expect(shown()).toHaveLength(0);
 });
 
-test("the app shows a set without pictures while one of its words has none", async () => {
-  expect(await movingPictures.load(setId)).toBeUndefined();
-  const app = await open({ movingPictures });
-  await word("big").click();
+test("a tap on every word, one right after the other, leaves only the last picture", async () => {
+  const app = await open();
+  for (const { meaning } of moving) await word(meaning).click();
+  await expect
+    .poll(() => rowOf(moving.at(-1)?.meaning ?? "").querySelector(picture))
+    .not.toBeNull();
+  expect(shown()).toHaveLength(1);
+  expect(step()).toBe("0");
   await say(app);
+  await expect.poll(step).toBe("1");
+  expect(shown()).toHaveLength(1);
+});
+
+test("a word without a picture shows none", async () => {
+  await open({ movingPictures: { load: () => Promise.resolve(undefined) } });
+  await word("big").click();
+  await expect.element(word("big")).toHaveAttribute("aria-current", "true");
   expect(shown()).toHaveLength(0);
 });
 
@@ -103,15 +123,13 @@ test("once both steps were seen, there is only the first, also on another day", 
   expect([...local.values()]).toContain("word-big word-fast");
 });
 
-test("only the word that played last has a picture, and a word without one shows none", async () => {
+test("only the word that played last has a picture", async () => {
   await open();
   await word("big").click();
   await expect.poll(() => shown().length).toBe(1);
   await word("fast").click();
   await expect.poll(() => rowOf("fast").querySelector(picture)).not.toBeNull();
   expect(shown()).toHaveLength(1);
-  await word("new").click();
-  await expect.poll(() => shown().length).toBe(0);
 });
 
 test("with reduced motion nothing moves on both steps", async () => {

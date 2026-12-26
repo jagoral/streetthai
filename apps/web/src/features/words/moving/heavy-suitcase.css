@@ -1,0 +1,234 @@
+.heavy-case {
+  transform: translateY(-90px);
+
+  :is([data-step="1"], [data-step="2"]) & {
+    transform: none;
+  }
+}
+
+.heavy-dent {
+  transform: scaleY(0.01);
+  transform-origin: 44px -19px;
+
+  :is([data-step="1"], [data-step="2"]) & {
+    transform: none;
+  }
+}
+
+.heavy-elephant {
+  [data-step="2"] & {
+    transform: translateX(-14px);
+  }
+}
+
+/* It turns on its back feet, which stay on the grass. */
+.heavy-pull {
+  transform-origin: 142px -19px;
+}
+
+.heavy-broken {
+  opacity: 0;
+  transform: translate(93px, -10px) rotate(-24deg);
+
+  [data-step="2"] & {
+    opacity: 1;
+  }
+}
+
+.heavy-flat {
+  :is([data-step="1"], [data-step="2"]) & {
+    opacity: 0;
+  }
+}
+
+.heavy-handle {
+  [data-step="2"] & {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-step="1"] {
+    & .heavy-case {
+      animation: heavy-fall 620ms;
+    }
+
+    & .heavy-dent {
+      animation: heavy-dent 620ms;
+    }
+
+    & .heavy-flat {
+      animation: heavy-flat 620ms step-end;
+    }
+
+    & .heavy-elephant {
+      animation: heavy-jump 560ms 330ms;
+    }
+
+    & .moving-eye {
+      animation: moving-blink 200ms linear 1250ms;
+    }
+  }
+
+  [data-step="2"] {
+    & .heavy-elephant {
+      animation: heavy-come 1900ms;
+    }
+
+    & .heavy-pull {
+      animation: heavy-pull 1900ms;
+    }
+
+    & .heavy-flat {
+      :is([data-step="1"], [data-step="2"]) & {
+        opacity: 0;
+      }
+    }
+
+    .heavy-handle {
+      animation: heavy-handle 1400ms step-end;
+    }
+
+    & .heavy-broken {
+      animation: heavy-broken 1400ms step-end;
+    }
+
+    & .moving-eye {
+      animation: moving-blink 200ms linear 2200ms;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .moving-picture :is(.heavy-case, .heavy-dent) {
+    transform: none;
+  }
+
+  .heavy-flat {
+    opacity: 0;
+  }
+}
+
+@keyframes heavy-fall {
+  0% {
+    transform: translateY(-90px);
+    animation-timing-function: cubic-bezier(0.55, 0, 0.9, 0.5);
+  }
+
+  54% {
+    transform: translateY(-13px);
+    animation-timing-function: var(--ease-settle);
+  }
+
+  72% {
+    transform: translateY(3px);
+  }
+}
+
+@keyframes heavy-flat {
+  0% {
+    opacity: 1;
+  }
+
+  54% {
+    opacity: 0;
+  }
+}
+
+@keyframes heavy-dent {
+  0%,
+  54% {
+    transform: scaleY(0.01);
+    animation-timing-function: var(--ease-settle);
+  }
+
+  72% {
+    transform: scaleY(1.23);
+  }
+}
+
+@keyframes heavy-jump {
+  0% {
+    transform: none;
+    animation-timing-function: cubic-bezier(0.2, 0.6, 0.4, 1);
+  }
+
+  45% {
+    transform: translateY(-16px) rotate(1deg);
+    animation-timing-function: cubic-bezier(0.6, 0, 0.8, 0.4);
+  }
+
+  88% {
+    transform: none;
+  }
+}
+
+@keyframes heavy-come {
+  0% {
+    transform: none;
+    animation-timing-function: ease-in-out;
+  }
+
+  24%,
+  73.6% {
+    transform: translateX(-37px);
+    animation-timing-function: var(--ease-settle);
+  }
+
+  90% {
+    transform: translateX(-10px);
+  }
+}
+
+@keyframes heavy-pull {
+  0%,
+  28% {
+    transform: none;
+    animation-timing-function: ease-in-out;
+  }
+
+  40% {
+    transform: rotate(5deg);
+  }
+
+  46% {
+    transform: rotate(2deg);
+  }
+
+  58% {
+    transform: rotate(7deg);
+  }
+
+  62% {
+    transform: rotate(5.5deg);
+  }
+
+  66% {
+    transform: rotate(7.5deg);
+  }
+
+  70% {
+    transform: rotate(6deg);
+  }
+
+  73.6% {
+    transform: rotate(8deg);
+    animation-timing-function: var(--ease-settle);
+  }
+
+  84% {
+    transform: rotate(-3deg);
+  }
+}
+
+@keyframes heavy-handle {
+  0% {
+    opacity: 1;
+  }
+}
+
+@keyframes heavy-broken {
+  0% {
+    opacity: 0;
+  }
+}

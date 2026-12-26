@@ -67,3 +67,17 @@
 .moving-eye {
   transform-origin: 43px 83px;
 }
+
+.duck-eye {
+  transform-origin: 17px -24px;
+}
+
+.moving-spark {
+  fill: #f4c23c;
+}
+
+@keyframes moving-blink {
+  50% {
+    transform: scaleY(0.1);
+  }
+}

@@ -8,16 +8,8 @@
   opacity: 0;
 }
 
-.light-air {
-  stroke: var(--picture-sh);
-}
-
 .light-cheek {
   transform-origin: 23px -15px;
-}
-
-.light-eye {
-  transform-origin: 17px -24px;
 }
 
 .light-sway {
@@ -80,7 +72,7 @@
       animation: light-cheek 1100ms linear;
     }
 
-    & .light-beak {
+    & .light-duck .duck-beak {
       animation: light-beak 1100ms step-end;
     }
 
@@ -126,8 +118,8 @@
       animation: light-fall 1500ms ease-in-out 200ms backwards;
     }
 
-    & .light-eye {
-      animation: light-blink 200ms linear 1850ms;
+    & .light-duck .duck-eye {
+      animation: moving-blink 200ms linear 1850ms;
     }
   }
 }
@@ -146,7 +138,7 @@
     transform: translate(56px, -66px) rotate(-8deg);
   }
 
-  .moving-picture:not([data-step="2"]) .light-beak {
+  .moving-picture:not([data-step="2"]) .light-duck .duck-beak {
     opacity: 0;
   }
 
@@ -310,11 +302,5 @@
 
   70% {
     transform: translate(42px, -47px) rotate(-18deg);
-  }
-}
-
-@keyframes light-blink {
-  50% {
-    transform: scaleY(0.1);
   }
 }

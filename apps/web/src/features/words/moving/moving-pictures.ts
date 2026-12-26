@@ -13,4 +13,10 @@ export interface MovingPictures {
 }
 
 /** A set shows its pictures only when all its words have one. */
-export const movingPictures: MovingPictures = { load: () => Promise.resolve(undefined) };
+export const movingPictures: MovingPictures = {
+  load: async (setId) => {
+    if (setId !== "size-weight-age-speed") return undefined;
+    const { sizeWeightAgeSpeed } = await import("./size-weight-age-speed.tsx");
+    return sizeWeightAgeSpeed;
+  },
+};
