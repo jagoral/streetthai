@@ -9,19 +9,17 @@ import {
   deskOfReplies,
   libraryFiles,
   libraryItems,
-  readLibrary,
   refreshedPacks,
   repliesWithoutMeanings,
   replyHash,
-  repoRoot,
   saidWords,
   storedMeanings,
   storeReplyMeanings,
-  workingCopy,
   type Library,
   type ReplyMeanings,
 } from "../index.ts";
 import { textPack } from "./builders.ts";
+import { committed } from "./committed-library.ts";
 import { day, libraryOf, reviewed, settled } from "./library-builders.ts";
 
 const stop = { soundSpelling: "jɔ̀ɔt", tone: "low", joinsNext: false } as const;
@@ -192,10 +190,9 @@ describe("the desk of the replies", () => {
   });
 });
 
-test("the committed Word Meanings of replies belong to a card, and fit its words", async () => {
-  const library = await readLibrary(workingCopy(repoRoot));
-  expect(storedMeanings(library, {})).toEqual(library.replyMeanings);
-  const replies = refreshedPacks(library).flatMap(({ phrases }) =>
+test("the committed Word Meanings of replies belong to a card, and fit its words", () => {
+  expect(storedMeanings(committed, {})).toEqual(committed.replyMeanings);
+  const replies = refreshedPacks(committed).flatMap(({ phrases }) =>
     phrases.flatMap(({ replyVariants }) => replyVariants.map(({ lines }) => lines.male)),
   );
   const askWords = replies.flatMap((line) =>

@@ -6,18 +6,15 @@ import {
   cardsOf,
   numberReadings,
   publishedIndex,
-  readLibrary,
   refreshedPacks,
-  repoRoot,
   saidWords,
   soundSpellingProblems,
   unlisted,
-  workingCopy,
   type Library,
 } from "../index.ts";
 import { topics } from "../library-map.ts";
+import { committed as library } from "./committed-library.ts";
 
-const library = await readLibrary(workingCopy(repoRoot));
 const pack = {
   phrases: library.published.flatMap(({ phrases }) => phrases),
   prices: library.published.flatMap(({ prices }) => prices),

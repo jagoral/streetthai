@@ -27,17 +27,15 @@ import {
   nativeDoubts,
   missingTexts,
   parseManifest,
-  readLibrary,
-  repoRoot,
   spotCheckOf,
   takeReviews,
   UnknownItemError,
-  workingCopy,
   type Library,
   type NamedLine,
 } from "../index.ts";
 import { proposals, topics as mapTopics, verdicts, wordSets } from "../library-map.ts";
 import { generated, generatedDish, textPack } from "./builders.ts";
+import { committed } from "./committed-library.ts";
 import {
   day,
   decided,
@@ -73,8 +71,8 @@ const wordsNeverTaughtFirst = {
   firstConversation: ["เช่นกัน"],
 };
 
-describe("the committed library", async () => {
-  const library = await readLibrary(workingCopy(repoRoot));
+describe("the committed library", () => {
+  const library = committed;
   const items = libraryItems(library);
 
   test("has a brief for every published item, and a text that passes for every stored one", () => {
@@ -637,7 +635,7 @@ function wordsOf(line: Pick<PhraseCard["lines"]["male"], "thai" | "syllables">):
   return saidWords(line).map(({ thai }) => thai);
 }
 
-test("a tip, a note or a story sends nobody to a Word Set, Topic or phrase that the app does not have", async () => {
+test("a tip, a note or a story sends nobody to a Word Set, Topic or phrase that the app does not have", () => {
   const { topics, wordSets: published } = createContentCatalog("user-testing", committedLibrary);
   const names = new Set([
     ...drills,
@@ -648,7 +646,7 @@ test("a tip, a note or a story sends nobody to a Word Set, Topic or phrase that 
       scenes.flatMap((scene) => scene.phrases.map((one) => one.meaning)),
     ),
   ]);
-  const cards = libraryItems(await readLibrary(workingCopy(repoRoot))).flatMap(({ card }) =>
+  const cards = libraryItems(committed).flatMap(({ card }) =>
     card !== undefined && "tip" in card ? [card.tip] : [],
   );
   const texts = [
