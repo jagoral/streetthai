@@ -24313,6 +24313,25 @@
       "problems": [],
       "better": null,
       "date": "2026-12-25"
+    },
+    {
+      "textHash": "fe2f5d37deb3dc953a8a804aa055992dce766a6c19122a67421c89f9559b6bb8",
+      "backTranslation": {
+        "line": "Bottle. (also the word for counting bottles)",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-26"
     }
   ],
   "word-count-glasses": [
@@ -24355,6 +24374,25 @@
       "problems": [],
       "better": null,
       "date": "2026-12-25"
+    },
+    {
+      "textHash": "e29e49fda1921829da0759d820739c2b42ff997bcbd3d562b723af1b254a97c3",
+      "backTranslation": {
+        "line": "Kilo, kilogram. (the short everyday word, as at a market; a weight, not a distance)",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-26"
     }
   ],
   "word-count-people": [

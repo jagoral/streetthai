@@ -1966,12 +1966,12 @@
             "id": "getting-to-know-you",
             "title": "Getting to know you",
             "phrases": [
+              "what-to-call-you",
               "came-alone",
               "came-with-partner",
               "not-married-yet",
               "younger-brother",
-              "im-thirty",
-              "what-to-call-you"
+              "im-thirty"
             ]
           },
           {
@@ -2109,6 +2109,21 @@
         },
         {
           "kind": "phrase",
+          "id": "what-to-call-you",
+          "situation": "About me, Getting to know you",
+          "intent": "Ask a new friend, who may be older, which name to use. Polite and short; the friend answers with a nickname and often with older sibling in front.",
+          "sentence": "question",
+          "replies": 2,
+          "notes": [
+            "The line means: What should I call you?",
+            "Said to: Someone you have just met. Address: Their nickname once you know it. Before that, older sibling when unsure.",
+            "They may reply: Just call me Bee.",
+            "They may reply: Pîi Bee is fine.",
+            "From an earlier review: No word for you, unless the line needs it. The tip, in exactly these words: Dii, good, at the end asks what would be best. If they put pîi, older brother or sister, first, keep it."
+          ]
+        },
+        {
+          "kind": "phrase",
           "id": "came-alone",
           "situation": "About me, Getting to know you",
           "intent": "Say you are travelling by yourself.",
@@ -2188,21 +2203,6 @@
             "How locals use it: Your answer to \"How old are you?\", a normal question here, because age decides what people call each other. If you ask it back, ask people of about your own age.",
             "What a Learner swaps in: your age",
             "From an earlier review: The reply about age says clearly who is older: older than me."
-          ]
-        },
-        {
-          "kind": "phrase",
-          "id": "what-to-call-you",
-          "situation": "About me, Getting to know you",
-          "intent": "Ask a new friend, who may be older, which name to use. Polite and short; the friend answers with a nickname and often with older sibling in front.",
-          "sentence": "question",
-          "replies": 2,
-          "notes": [
-            "The line means: What should I call you?",
-            "Said to: Someone you have just met. Address: Their nickname once you know it. Before that, older sibling when unsure.",
-            "They may reply: Just call me Bee.",
-            "They may reply: Pîi Bee is fine.",
-            "From an earlier review: No word for you, unless the line needs it. The tip, in exactly these words: Dii, good, at the end asks what would be best. If they put pîi, older brother or sister, first, keep it."
           ]
         },
         {
@@ -8027,23 +8027,29 @@
         "scenes": [
           {
             "id": "at-the-pharmacy",
-            "title": "At the pharmacy",
+            "title": "Where it hurts",
             "phrases": [
               "dont-feel-well",
               "headache",
               "stomach-hurts",
               "have-a-fever",
-              "it-hurts-here",
+              "it-hurts-here"
+            ]
+          },
+          {
+            "id": "medicine-for-a-friend",
+            "title": "For a friend",
+            "phrases": [
+              "my-friend-is-ill",
               "medicine-for-this",
-              "how-many-times-a-day"
+              "how-many-times-a-day",
+              "get-well-soon"
             ]
           },
           {
             "id": "when-it-goes-wrong",
             "title": "Trouble and bad news",
             "phrases": [
-              "my-friend-is-ill",
-              "get-well-soon",
               "fell-off-scooter",
               "call-the-police",
               "lost-my-phone",
@@ -8060,7 +8066,7 @@
         {
           "kind": "phrase",
           "id": "dont-feel-well",
-          "situation": "Health and help, At the pharmacy",
+          "situation": "Health and help, Where it hurts",
           "intent": "Say that you feel ill, before any details.",
           "sentence": "statement",
           "replies": 2,
@@ -8075,7 +8081,7 @@
         {
           "kind": "phrase",
           "id": "headache",
-          "situation": "Health and help, At the pharmacy",
+          "situation": "Health and help, Where it hurts",
           "intent": "Say your head aches.",
           "sentence": "statement",
           "replies": 2,
@@ -8092,7 +8098,7 @@
         {
           "kind": "phrase",
           "id": "stomach-hurts",
-          "situation": "Health and help, At the pharmacy",
+          "situation": "Health and help, Where it hurts",
           "intent": "Say your stomach aches.",
           "sentence": "statement",
           "replies": 2,
@@ -8107,7 +8113,7 @@
         {
           "kind": "phrase",
           "id": "have-a-fever",
-          "situation": "Health and help, At the pharmacy",
+          "situation": "Health and help, Where it hurts",
           "intent": "Say you have a temperature.",
           "sentence": "statement",
           "replies": 2,
@@ -8123,7 +8129,7 @@
         {
           "kind": "phrase",
           "id": "it-hurts-here",
-          "situation": "Health and help, At the pharmacy",
+          "situation": "Health and help, Where it hurts",
           "intent": "Point at the place that hurts. It works for any part of the body.",
           "sentence": "statement",
           "replies": 2,
@@ -8136,37 +8142,8 @@
         },
         {
           "kind": "phrase",
-          "id": "medicine-for-this",
-          "situation": "Health and help, At the pharmacy",
-          "intent": "Ask for medicine while you show or describe the problem.",
-          "sentence": "question",
-          "replies": 2,
-          "notes": [
-            "The line means: Do you have medicine for this?",
-            "Said to: A pharmacist or a nurse. Address: No word for \"you\" is needed. Keep every polite particle.",
-            "They may reply: Yes, take this one.",
-            "They may reply: You should see a doctor."
-          ]
-        },
-        {
-          "kind": "phrase",
-          "id": "how-many-times-a-day",
-          "situation": "Health and help, At the pharmacy",
-          "intent": "Ask how often to take the medicine.",
-          "sentence": "question",
-          "replies": 2,
-          "notes": [
-            "The line means: How many times a day?",
-            "Said to: A pharmacist or a nurse. Address: No word for \"you\" is needed. Keep every polite particle.",
-            "They may reply: Three times, after food.",
-            "They may reply: Once, before bed.",
-            "A word-for-word translation goes wrong here."
-          ]
-        },
-        {
-          "kind": "phrase",
           "id": "my-friend-is-ill",
-          "situation": "Health and help, Trouble and bad news",
+          "situation": "Health and help, For a friend",
           "intent": "Tell a pharmacist, a nurse or hotel staff that the person with you is not well, not you.",
           "sentence": "statement",
           "replies": 2,
@@ -8181,8 +8158,37 @@
         },
         {
           "kind": "phrase",
+          "id": "medicine-for-this",
+          "situation": "Health and help, For a friend",
+          "intent": "Ask for medicine while you show or describe the problem.",
+          "sentence": "question",
+          "replies": 2,
+          "notes": [
+            "The line means: Do you have medicine for this?",
+            "Said to: A pharmacist or a nurse. Address: No word for \"you\" is needed. Keep every polite particle.",
+            "They may reply: Yes, take this one.",
+            "They may reply: You should see a doctor."
+          ]
+        },
+        {
+          "kind": "phrase",
+          "id": "how-many-times-a-day",
+          "situation": "Health and help, For a friend",
+          "intent": "Ask how often to take the medicine.",
+          "sentence": "question",
+          "replies": 2,
+          "notes": [
+            "The line means: How many times a day?",
+            "Said to: A pharmacist or a nurse. Address: No word for \"you\" is needed. Keep every polite particle.",
+            "They may reply: Three times, after food.",
+            "They may reply: Once, before bed.",
+            "A word-for-word translation goes wrong here."
+          ]
+        },
+        {
+          "kind": "phrase",
           "id": "get-well-soon",
-          "situation": "Health and help, Trouble and bad news",
+          "situation": "Health and help, For a friend",
           "intent": "Wish a friend who has a cold that they feel better soon: recover, quickly. Only the wish, no advice and nothing about medicine.",
           "sentence": "statement",
           "replies": 2,
@@ -10462,7 +10468,7 @@
           "kind": "word",
           "id": "word-count-bottles",
           "situation": "The Word Set \"Counting people, plates, bottles\"",
-          "intent": "Say \"bottle\" on its own.",
+          "intent": "Say \"bottle (of a drink)\" on its own.",
           "sentence": "statement",
           "notes": [
             "Say the thing, the number, then the counting word: dtǔa sɔ̌ɔng bai, two tickets."
@@ -10512,7 +10518,7 @@
           "kind": "word",
           "id": "word-count-kilos",
           "situation": "The Word Set \"Counting people, plates, bottles\"",
-          "intent": "Say \"kilo\" on its own.",
+          "intent": "Say \"kilo (of fruit)\" on its own.",
           "sentence": "statement",
           "notes": [
             "Say the thing, the number, then the counting word: dtǔa sɔ̌ɔng bai, two tickets."

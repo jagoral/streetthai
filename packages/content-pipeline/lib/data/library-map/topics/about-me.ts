@@ -102,6 +102,18 @@ export const aboutMe: MapTopic = {
       title: "Getting to know you",
       phrases: [
         {
+          id: "what-to-call-you",
+          meaning: "What should I call you?",
+          intent:
+            "Ask a new friend, who may be older, which name to use. Polite and short; the friend answers with a nickname and often with older sibling in front.",
+          hint: "No word for you, unless the line needs it. The tip, in exactly these words: Dii, good, at the end asks what would be best. If they put pîi, older brother or sister, first, keep it.",
+          sentence: "question",
+          to: "new-friend",
+          verbs: [],
+          warnings: [],
+          replies: ["Just call me Bee.", "Pîi Bee is fine."],
+        },
+        {
           id: "came-alone",
           meaning: "I came alone.",
           intent: "Say you are travelling by yourself.",
@@ -163,18 +175,6 @@ export const aboutMe: MapTopic = {
           localUse:
             'Your answer to "How old are you?", a normal question here, because age decides what people call each other. If you ask it back, ask people of about your own age.',
           swapIn: "your age",
-        },
-        {
-          id: "what-to-call-you",
-          meaning: "What should I call you?",
-          intent:
-            "Ask a new friend, who may be older, which name to use. Polite and short; the friend answers with a nickname and often with older sibling in front.",
-          hint: "No word for you, unless the line needs it. The tip, in exactly these words: Dii, good, at the end asks what would be best. If they put pîi, older brother or sister, first, keep it.",
-          sentence: "question",
-          to: "new-friend",
-          verbs: [],
-          warnings: [],
-          replies: ["Just call me Bee.", "Pîi Bee is fine."],
         },
       ],
     },
