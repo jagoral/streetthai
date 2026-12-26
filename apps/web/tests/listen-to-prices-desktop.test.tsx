@@ -11,7 +11,7 @@ const content = catalogOf([
   ...wordSetPacks,
   ...frozenPacks.filter(({ id }) => id === "shopping" || id === "thin-slice"),
 ]);
-const answersName = "Listen to answers. Free. Pick what it means";
+const answersName = "Listen to answers. Opens after your first phrases";
 const freeName = "Listen to prices. Free. Pick the price you hear";
 const numbers = "/phrases/words/numbers";
 

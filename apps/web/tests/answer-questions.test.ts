@@ -11,6 +11,7 @@ import {
   shortestRun,
   type AskedPhrase,
 } from "../src/features/answer-drill/answer-questions.ts";
+import { believableAnswers } from "../src/features/answer-drill/believable-answers.ts";
 import { loadAnswerSource } from "../src/features/answer-drill/met-phrases.ts";
 import { randomFrom } from "./random-from.ts";
 
@@ -88,6 +89,24 @@ test("beside somebody who speaks of themselves stand others who do", () => {
     "I'm from Chiang Mai.",
     "My name's Bee.",
   ]);
+});
+
+test("a phrase with one short answer has two others that somebody could say there, all in the library", async () => {
+  const content = createContentCatalog("user-testing", committedLibrary);
+  const places = { opened: [], recent: [] };
+  const { starters } = await loadAnswerSource({ content, places, access: undefined });
+  const single = starters.filter((it) => answersOf(it).length > 0 && !hasTwoAnswers(it));
+  const answers = starters.flatMap(answersOf);
+  for (const one of single) {
+    const found = (believableAnswers[one.id] ?? []).flatMap(
+      (meaning) => answers.find((answer) => answer.meaning === meaning) ?? [],
+    );
+    for (const own of answersOf(one)) {
+      const [first, ...rest] = found.filter((other) => areClearlyDifferent(own, other));
+      const second = rest.find((other) => first !== undefined && areClearlyDifferent(first, other));
+      expect(second, `${one.id}: ${own.meaning}`).toBeDefined();
+    }
+  }
 });
 
 test("a run does not open for a Learner who met one phrase or none", () => {

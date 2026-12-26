@@ -6,6 +6,7 @@ import {
   type Voice,
 } from "@streetthai/content";
 import { shuffled, type Random } from "../../lib/shuffled.ts";
+import { believableAnswers } from "./believable-answers.ts";
 
 /** A Phrase Card as this exercise needs it. */
 export type AskedPhrase = Pick<
@@ -40,7 +41,7 @@ const longestAnswer = 5;
 export interface AnswerSource {
   /** The phrases the Learner met. Only these are asked about. */
   readonly met: readonly AskedPhrase[];
-  /** The first phrases of the library, whose answers are only choices while the Learner met few phrases. */
+  /** The first phrases of the library, whose answers are only choices. */
   readonly starters: readonly AskedPhrase[];
   /** What was asked before, by the id of the phrase, the oldest first. */
   readonly heard?: ReadonlyMap<string, HeardAnswer>;
@@ -74,8 +75,7 @@ export function answerQuestions(
     return last?.isMissed === true && last.isHeld !== true;
   };
   const isNew = ({ id }: Pick<AskedPhrase, "id">) => !heard.has(id);
-  const isEnough = met.filter(hasTwoAnswers).length >= runLength;
-  const others = isEnough ? [] : starters.filter(({ id }) => !metIds.has(id));
+  const others = starters.filter(({ id }) => !metIds.has(id));
   const pool = [...met, ...others].flatMap(answersOf);
   const askable = shuffled(met, random).filter(({ id }) => !namesNoTopic.has(id));
   const heardIds = [...heard.keys()];
@@ -178,7 +178,11 @@ function questionFor({
       : (open.find((one) => !isLast(one)) ??
         (mayRepeat && last?.isHeld !== true ? open[0] : undefined));
   if (answer === undefined) return undefined;
-  const fitness = (other: Answer) => likeness(other, answer) - (shown.has(other.meaning) ? 4 : 0);
+  const believable = believableAnswers[phrase.id] ?? [];
+  const fitness = (other: Answer) =>
+    (believable.includes(other.meaning) ? 8 : 0) +
+    likeness(other, answer) -
+    (shown.has(other.meaning) ? 4 : 0);
   const others = shuffled(
     pool.filter(({ phraseId }) => phraseId !== phrase.id),
     random,

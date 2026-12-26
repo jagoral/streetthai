@@ -19,16 +19,23 @@ export const nowPick = "Now pick what it means.";
 
 export const couldNotPlay = "Couldn't play this answer.";
 
-/** Its second line. "Free" goes once the app knows that the Learner has the Thailand Pass. */
-export function answersDetail(access: ListAccess | undefined): string {
+/**
+ * Its second line. "Free" goes once the app knows that the Learner has the Thailand Pass. While the Learner
+ * has opened fewer phrases than a run needs, it says when the exercise opens.
+ */
+export function answersDetail(access: ListAccess | undefined, opened: number): string {
+  if (opened < firstPhrases) return "Opens after your first phrases";
   const task = "Pick what it means";
   return access?.hasPaidAccess === true ? task : `Free. ${task}`;
 }
 
 /** What a screen reader says for the way to it. */
-export function answersLabel(access: ListAccess | undefined): string {
-  return `${answersTitle}. ${answersDetail(access)}`;
+export function answersLabel(access: ListAccess | undefined, opened: number): string {
+  return `${answersTitle}. ${answersDetail(access, opened)}`;
 }
+
+/** After the third phrase of the library the first run opens. */
+const firstPhrases = 3;
 
 /** What stands over the phrase that the Learner says first. */
 export function leadIn(said: string): string {

@@ -16,6 +16,7 @@ import { catalogOf } from "./word-set-library.ts";
 import { resetZoom, zoomText } from "./zoom-text.ts";
 
 const freeName = "Listen to answers. Free. Pick what it means";
+const laterName = "Listen to answers. Opens after your first phrases";
 const phone: PageSize = [390, 640];
 const desktop: PageSize = [1280, 700];
 const withPass: AppSetup = {
@@ -38,7 +39,7 @@ describe.each<[string, PageSize]>([
   });
 
   test("the row stands right under Listen to prices", async () => {
-    await mountApp("/phrases");
+    await mountApp("/phrases", { local: deviceThatMet(...askedIds) });
     await expect.element(row()).toBeVisible();
     const names = [...(row().element().closest("ul")?.querySelectorAll("a") ?? [])].map((one) =>
       one.getAttribute("aria-label"),
@@ -47,16 +48,23 @@ describe.each<[string, PageSize]>([
   });
 
   test("with a Pass the row does not speak of what is free", async () => {
-    await mountApp("/phrases", withPass);
+    await mountApp("/phrases", { ...withPass, local: deviceThatMet(...askedIds) });
     await expect
       .element(page.getByRole("link", { name: "Listen to answers. Pick what it means" }))
       .toBeVisible();
   });
 
+  test("before the third phrase the row says when the exercise opens", async () => {
+    await mountApp("/phrases", { local: deviceThatMet(...askedIds.slice(0, 2)) });
+    await expect.element(page.getByRole("link", { name: laterName })).toBeVisible();
+  });
+
   test("a build without answers does not show it", async () => {
     await mountApp("/phrases", { content: silent });
     await expect.element(page.getByRole("link", { name: /^Listen to prices/ })).toBeVisible();
-    await expect.element(row()).not.toBeInTheDocument();
+    await expect
+      .element(page.getByRole("link", { name: /^Listen to answers/ }))
+      .not.toBeInTheDocument();
   });
 
   test("the cross leads back to Phrases, and the row has the focus", async () => {
@@ -99,6 +107,38 @@ describe.each<[string, PageSize]>([
   });
 });
 
+test.each([
+  [320, 568, 1],
+  [390, 844, 1],
+  [360, 640, 2],
+  [844, 390, 1],
+  [1024, 600, 1],
+  [1440, 900, 1],
+])(
+  "at %i x %i and zoom %i the page of a new Learner fits in both themes",
+  async (width, height, zoom) => {
+    await page.viewport(width, height);
+    await zoomText(zoom);
+    await mountApp("/answers");
+    await expect.element(page.getByRole("link", { name: "Go to your next phrase" })).toBeVisible();
+    const main = page.getByRole("main").element();
+    await settle(main);
+    expectNoHorizontalOverflow(main);
+    expectTargets(main);
+    expectReadable(main);
+    document.documentElement.classList.add("dark");
+    expectReadable(main);
+  },
+);
+
+test("Enter on a desktop leads a new Learner to their next phrase", async () => {
+  await page.viewport(...desktop);
+  const app = await mountApp("/answers");
+  await expect.element(page.getByRole("link", { name: "Go to your next phrase" })).toBeVisible();
+  await userEvent.keyboard("{Enter}");
+  await expect.poll(app.address).toBe("/");
+});
+
 test("Escape on a desktop leads back to the row in the list", async () => {
   await page.viewport(...desktop);
   const app = await mountApp("/phrases", { local: deviceThatMet(...askedIds) });
@@ -118,7 +158,7 @@ test.each([
     await page.viewport(width, 640);
     await zoomText(zoom);
     await mountApp("/phrases");
-    await expect.element(row()).toBeInTheDocument();
+    await expect.element(page.getByRole("link", { name: laterName })).toBeInTheDocument();
     const main = page.getByRole("main").element();
     await settle(main);
     expectNoHorizontalOverflow(main);

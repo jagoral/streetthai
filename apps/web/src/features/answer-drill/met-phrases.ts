@@ -63,5 +63,5 @@ export async function loadAnswerSource({
   };
 }
 
-/** How many of the first Topics lend their answers as choices to a Learner who met few phrases. */
-const starterTopics = 2;
+/** How many of the first Topics lend their answers as choices. They are the free ones. */
+const starterTopics = 3;

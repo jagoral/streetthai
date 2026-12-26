@@ -101,7 +101,12 @@ export function TopicsTab({
             )}
             {hasAnswers && (
               <li>
-                <AnswersRow access={access} list="topics" focusReturn={focusReturn} />
+                <AnswersRow
+                  access={access}
+                  opened={places.opened.length}
+                  list="topics"
+                  focusReturn={focusReturn}
+                />
               </li>
             )}
           </ul>

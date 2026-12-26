@@ -1,5 +1,5 @@
 import type { Voice } from "@streetthai/content";
-import { Link, useNavigate } from "@tanstack/react-router";
+import { useNavigate } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import type { AudioPlayer } from "../../audio/audio-player.ts";
 import type { RideMotion } from "../../ride/ride-motion.ts";
@@ -27,9 +27,8 @@ import {
   wasJustMissed,
   type AnswerRun,
 } from "./answer-run.ts";
-import { actionClassName } from "../../components/action-class.ts";
-import { cn } from "../../lib/utils.ts";
-import { answersTitle, opensLater, toNextPhrase } from "./answers-words.ts";
+import { AnswersLater, AnswersLaterStage } from "./answers-later.tsx";
+import { answersTitle } from "./answers-words.ts";
 import type { MissedStore } from "./missed-store.ts";
 
 export interface AnswerDrillProps {
@@ -175,7 +174,12 @@ function Drill({
       />
     );
   }
-  if (questions.length === 0) return <Waiting exit={exit} onStage={onStage} opensLater />;
+  if (questions.length === 0)
+    return onStage ? (
+      <AnswersLaterStage exit={exit} onClose={() => leave("key")} />
+    ) : (
+      <AnswersLater exit={exit} />
+    );
   const hasMore = newRun(voice).questions.length > 0;
   const end = {
     run,
@@ -192,29 +196,13 @@ function Drill({
   );
 }
 
-interface WaitingProps extends Pick<AnswerDrillProps, "exit" | "onStage"> {
-  /** Whether the Learner has to open more phrases first. */
-  opensLater?: boolean;
-}
-
-/** Stands while the phrases load, and while the Learner met too few of them. */
-function Waiting({ exit, onStage = false, opensLater: isLater = false }: WaitingProps) {
+/** Stands while the phrases load. */
+function Waiting({ exit, onStage = false }: Pick<AnswerDrillProps, "exit" | "onStage">) {
   const words = (
-    <div
-      aria-busy={!isLater}
-      className={cn("flex flex-col gap-2 px-6 pt-4", onStage && "max-w-130")}
-    >
-      <h1 className={isLater ? "text-ui-xl font-medium" : "sr-only"}>{answersTitle}</h1>
-      {isLater && (
-        <>
-          <p className="text-ui-lead text-balance text-muted-foreground">{opensLater}</p>
-          <Link to="/" className={cn(actionClassName, "mt-6 bg-primary text-primary-foreground")}>
-            {toNextPhrase}
-          </Link>
-        </>
-      )}
-    </div>
+    <h1 aria-busy="true" className="sr-only">
+      {answersTitle}
+    </h1>
   );
-  if (onStage) return <main className="h-dvh bg-background pt-5 text-foreground">{words}</main>;
+  if (onStage) return <main className="h-dvh bg-background text-foreground">{words}</main>;
   return <PriceScreenFrame exit={exit}>{words}</PriceScreenFrame>;
 }

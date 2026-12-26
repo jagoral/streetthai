@@ -159,7 +159,7 @@ export function TopicsPane({
             <WayRow
               name="answers"
               link={{ to: "/answers" }}
-              label={answersLabel(access)}
+              label={answersLabel(access, places.opened.length)}
               lead={
                 <TopicPicture
                   topic={answersPicture}
@@ -168,7 +168,7 @@ export function TopicsPane({
                 />
               }
               title={answersTitle}
-              detail={answersDetail(access)}
+              detail={answersDetail(access, places.opened.length)}
               waiting={waiting}
             />
           )}
