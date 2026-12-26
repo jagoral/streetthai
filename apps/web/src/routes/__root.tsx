@@ -28,6 +28,7 @@ import type { DbConnection } from "../db/use-street-thai-db.ts";
 import { RailAccount } from "../features/account/rail-account.tsx";
 import { landingPhrases } from "../features/landing/landing-content.ts";
 import { landingPaths } from "../features/landing/landing-marks.tsx";
+import { useOwnCountry } from "../features/conversation/own-country.ts";
 import type { ConversationStore } from "../features/conversation/conversation-store.ts";
 import { useLearner } from "../features/learner/use-learner-voice.ts";
 import type { FirstSave } from "../features/saved/first-save.ts";
@@ -153,6 +154,7 @@ function RootDocument({ children }: RootDocumentProps) {
 function RootComponent() {
   const { registerServiceWorker, db, billingApi, clock, clickSounds, clickSoundsSetting, saved } =
     Route.useRouteContext();
+  useOwnCountry();
   useEffect(registerServiceWorker, [registerServiceWorker]);
   useEffect(() => offerLaunchImages(window), []);
   useEffect(() => void saved.load(), [saved]);
