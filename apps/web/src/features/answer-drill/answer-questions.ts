@@ -27,17 +27,20 @@ export interface AnswerQuestion {
   readonly choices: readonly string[];
 }
 
-/** One run asks this many answers, each with `choiceCount` choices. */
+/** One run asks at most this many answers, each with `choiceCount` choices. */
 export const runLength = 6;
+
+/** A run with fewer answers than this does not open. */
+export const shortestRun = 2;
 export const choiceCount = 3;
 
 /** The longest answer, in syllables without its polite particle. */
 const longestAnswer = 5;
 
 export interface AnswerSource {
-  /** The phrases the Learner met. */
+  /** The phrases the Learner met. Only these are asked about. */
   readonly met: readonly AskedPhrase[];
-  /** The first phrases of the library, for a Learner who met too few. */
+  /** The first phrases of the library, whose answers are only choices while the Learner met few phrases. */
   readonly starters: readonly AskedPhrase[];
   /** What was asked before, by the id of the phrase, the oldest first. */
   readonly heard?: ReadonlyMap<string, HeardAnswer>;
@@ -55,8 +58,8 @@ export interface HeardAnswer {
 /**
  * The questions of one run. It takes the missed answers of earlier runs first, but not those of the run right
  * before it. After them come phrases with two clearly different answers, because both of them fit the phrase
- * and only the ear can tell which one it was. `starters`, in the order of the library, fill a run that the
- * phrases the Learner met cannot fill. A run opens with a new phrase, so that it does not look like the last
+ * and only the ear can tell which one it was. It never asks about a phrase that the Learner did not meet, so
+ * it is shorter while they met few, and empty below `shortestRun`. A run opens with a new phrase, so that it does not look like the last
  * one. When none of them is
  * new any more, the new phrases with one answer take turns with the understood ones that have two, so that
  * a run never is only guessing. A phrase that comes back gets its other answer.
@@ -72,18 +75,15 @@ export function answerQuestions(
   };
   const isNew = ({ id }: Pick<AskedPhrase, "id">) => !heard.has(id);
   const isEnough = met.filter(hasTwoAnswers).length >= runLength;
-  const rest = starters.filter((it) => !metIds.has(it.id) && (!isEnough || isMissed(it)));
-  const pool = [...met, ...rest].flatMap(answersOf);
-  const groups = [shuffled(met, random), rest].map((phrases) =>
-    phrases.filter(({ id }) => !namesNoTopic.has(id)),
-  );
+  const others = isEnough ? [] : starters.filter(({ id }) => !metIds.has(id));
+  const pool = [...met, ...others].flatMap(answersOf);
+  const askable = shuffled(met, random).filter(({ id }) => !namesNoTopic.has(id));
   const heardIds = [...heard.keys()];
-  const waiting = groups
-    .flat()
+  const waiting = askable
     .filter((phrase) => !isMissed(phrase))
     .toSorted((one, other) => heardIds.indexOf(one.id) - heardIds.indexOf(other.id));
   const inOrder = [
-    ...groups.flat().filter(isMissed),
+    ...askable.filter(isMissed),
     ...waiting.filter((phrase) => isNew(phrase) && hasTwoAnswers(phrase)),
     ...inTurns(
       waiting.filter((phrase) => isNew(phrase) && !hasTwoAnswers(phrase)),
@@ -102,6 +102,7 @@ export function answerQuestions(
       if (question !== undefined) questions.push(question);
     }
   }
+  if (questions.length < shortestRun) return [];
   const inRun = shuffled(questions, random);
   const opening = inRun.find(isNew);
   return opening === undefined ? inRun : [opening, ...inRun.filter((one) => one !== opening)];

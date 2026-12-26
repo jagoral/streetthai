@@ -2,7 +2,7 @@ import { beforeEach, describe, expect, test } from "vitest";
 import { page, userEvent } from "vitest/browser";
 import { missedKey } from "../src/features/answer-drill/missed-store.ts";
 import { mountApp, useAppPage, type AppSetup } from "./app-harness.tsx";
-import { choice, choiceNames, heardMeaning, play } from "./answer-harness.tsx";
+import { askedIds, choice, choiceNames, heardMeaning, play } from "./answer-harness.tsx";
 import { daysAfter, learner } from "./billing-harness.ts";
 import { frozenPacks } from "./frozen-pack.ts";
 import {
@@ -60,7 +60,7 @@ describe.each<[string, PageSize]>([
   });
 
   test("the cross leads back to Phrases, and the row has the focus", async () => {
-    const app = await mountApp("/phrases");
+    const app = await mountApp("/phrases", { local: deviceThatMet(...askedIds) });
     await row().click();
     await expect.element(play()).toBeVisible();
     expect(app.address()).toBe("/answers");
@@ -69,9 +69,10 @@ describe.each<[string, PageSize]>([
     await expect.element(row()).toHaveFocus();
   });
 
-  test("a Learner who met nothing yet gets six answers from the first Topics", async () => {
+  test("a Learner who met nothing yet is led to their next phrase", async () => {
     await mountApp("/answers");
-    await expect.element(page.getByText("1 of 6")).toBeVisible();
+    await expect.element(page.getByRole("link", { name: "Go to your next phrase" })).toBeVisible();
+    await expect.element(play()).not.toBeInTheDocument();
   });
 
   test("it waits for the access when the Learner met a phrase of the Pass", async () => {
@@ -87,7 +88,7 @@ describe.each<[string, PageSize]>([
   });
 
   test("a missed answer is kept on the device", async () => {
-    const local = new Map<string, string>();
+    const local = deviceThatMet(...askedIds);
     const { audio } = await mountApp("/answers", { local });
     await play().click();
     const meaning = heardMeaning(audio);
@@ -100,7 +101,7 @@ describe.each<[string, PageSize]>([
 
 test("Escape on a desktop leads back to the row in the list", async () => {
   await page.viewport(...desktop);
-  const app = await mountApp("/phrases");
+  const app = await mountApp("/phrases", { local: deviceThatMet(...askedIds) });
   await row().click();
   await expect.element(play()).toBeVisible();
   await userEvent.keyboard("{Escape}");

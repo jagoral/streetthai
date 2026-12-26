@@ -1,4 +1,5 @@
-import type { VendorLine } from "@streetthai/content";
+import { createContentCatalog, type VendorLine } from "@streetthai/content";
+import { committedLibrary } from "@streetthai/content/committed";
 import { expect, test } from "vitest";
 import {
   answerQuestions,
@@ -7,8 +8,10 @@ import {
   choiceCount,
   hasTwoAnswers,
   runLength,
+  shortestRun,
   type AskedPhrase,
 } from "../src/features/answer-drill/answer-questions.ts";
+import { loadAnswerSource } from "../src/features/answer-drill/met-phrases.ts";
 import { randomFrom } from "./random-from.ts";
 
 test("a run has six answers with three different choices each, and the right one is among them", () => {
@@ -31,17 +34,39 @@ test("both answers to a phrase are choices when they differ clearly, so the ear 
   }
 });
 
-test("phrases that the Learner met come before the first phrases of the library", () => {
-  const met = library.slice(0, 2);
-  const questions = answerQuestions({ met, starters: library }, randomFrom(3));
-  expect(questions).toHaveLength(runLength);
-  expect(questions.map(({ id }) => id)).toEqual(expect.arrayContaining(met.map(({ id }) => id)));
+test("a Learner who met few phrases gets a shorter run, and every question is about one of them", () => {
+  for (const count of [2, 3, 5]) {
+    const met = library.slice(-count);
+    const questions = answerQuestions({ met, starters: library }, randomFrom(3));
+    expect(questions.map(({ id }) => id).toSorted()).toEqual(met.map(({ id }) => id).toSorted());
+    for (const { choices } of questions) expect(new Set(choices).size).toBe(choiceCount);
+  }
 });
 
-test("a Learner who met nothing starts with the first phrases of the library", () => {
-  const questions = answerQuestions({ met: [], starters: library }, randomFrom(4));
-  const first = library.slice(0, runLength).map(({ id }) => id);
-  expect(questions.map(({ id }) => id).toSorted()).toEqual(first.toSorted());
+test("a phrase with one answer that the Learner met is asked before any that they did not meet", () => {
+  const met = [0, 1, 2].map((index) =>
+    phrase(`single-${index}`, [[`Only${index}.`, `only${index}`]]),
+  );
+  const questions = answerQuestions({ met, starters: library }, randomFrom(3));
+  expect(questions.map(({ id }) => id).toSorted()).toEqual(met.map(({ id }) => id));
+});
+
+test("in the library a run opens after the first Scene, and asks only about what was opened", async () => {
+  const content = createContentCatalog("user-testing", committedLibrary);
+  const [firstScene] = content.topics[0]?.scenes ?? [];
+  const opened = firstScene?.phrases.map(({ id }) => id) ?? [];
+  const places = { opened, recent: opened };
+  const source = await loadAnswerSource({ content, places, access: undefined });
+  const questions = answerQuestions(source, randomFrom(5));
+  expect(questions.length).toBeGreaterThanOrEqual(shortestRun);
+  for (const { id } of questions) expect(opened).toContain(id);
+});
+
+test("a run does not open for a Learner who met one phrase or none", () => {
+  expect(answerQuestions({ met: [], starters: library }, randomFrom(4))).toEqual([]);
+  expect(answerQuestions({ met: library.slice(0, 1), starters: library }, randomFrom(4))).toEqual(
+    [],
+  );
 });
 
 test("the phrases that were asked before wait while there are others", () => {
@@ -113,13 +138,14 @@ test("a run opens with a phrase that was not asked before, while there is one", 
   }
 });
 
-test("a missed first phrase of the library comes back also when the Learner met enough by then", () => {
+test("a missed answer to a phrase that the Learner did not meet is not asked again", () => {
   const [missed] = library.slice(12);
   const id = missed?.id ?? "";
   const heard = new Map([[id, { meaning: "First12.", isMissed: true }]]);
   const met = library.slice(0, runLength);
   const questions = answerQuestions({ met, starters: library, heard }, randomFrom(3));
-  expect(questions.find((one) => one.id === id)?.meaning).toBe("First12.");
+  expect(questions).toHaveLength(runLength);
+  expect(questions.map((one) => one.id)).not.toContain(id);
 });
 
 test("a phrase waits when its other answer is asked already, while there are others", () => {

@@ -41,6 +41,11 @@ export function spokenResult(meaning: string, pick: string): string {
     : `Not quite. They answered: ${meaning} You picked: ${pick}`;
 }
 
+/** What stands there while the Learner met too few phrases for a run, and the way on. */
+export const opensLater =
+  "Here you hear answers to the phrases you have opened. Open a few more phrases first, then come back.";
+export const toNextPhrase = "Go to your next phrase";
+
 /** How a run went, in numbers of answers. */
 export interface RunCounts {
   readonly total: number;
@@ -56,10 +61,11 @@ export interface RunCounts {
  */
 export function endTitle({ total, missed, comeBack }: RunCounts): string {
   if (missed > 0) return `${asTitle(inWords(missed))} to hear again`;
-  if (comeBack === 0) return `You understood all ${inWords(total)}`;
-  if (comeBack === total) return `You got all ${inWords(total)} after another try`;
+  const all = total === 2 ? "both" : `all ${inWords(total)}`;
+  if (comeBack === 0) return `You understood ${all}`;
+  if (comeBack === total) return `You got ${all} after another try`;
   const which = asTitle(inWords(comeBack));
-  return `You got all ${inWords(total)}. ${which} of them needed another try.`;
+  return `You got ${all}. ${which} of them needed another try.`;
 }
 
 /** What happens to the answers that needed another try, or `undefined` when there are none or some are missed. */

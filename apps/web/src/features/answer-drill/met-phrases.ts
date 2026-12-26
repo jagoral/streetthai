@@ -36,7 +36,7 @@ export function waitsForAccess({ content, places, access }: AnswerSourceOptions)
   return metPhrases(places, content).some((phrase) => phraseGate(phrase, access) === "unknown");
 }
 
-/** Loads the phrases to ask about: the ones the Learner met and may open, and the first ones of the library. */
+/** Loads the phrases to ask about: the ones the Learner met and may open, and the first ones of the library for the choices. */
 export async function loadAnswerSource({
   content,
   places,
@@ -63,5 +63,5 @@ export async function loadAnswerSource({
   };
 }
 
-/** How many of the first Topics fill a run for a Learner who met too few phrases. */
+/** How many of the first Topics lend their answers as choices to a Learner who met few phrases. */
 const starterTopics = 2;

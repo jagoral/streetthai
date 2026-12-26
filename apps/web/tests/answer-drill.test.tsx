@@ -282,9 +282,12 @@ test("an exercise that was left goes on at the same answer, silently, and a fini
   await expect.element(page.getByText("1 of 2")).toBeVisible();
 });
 
-test("without an answer to ask the screen says so and can be closed", async () => {
-  mountAnswers({ source: { met: [], starters: [] } });
-  await expect.element(page.getByText("No answers to practise yet.")).toBeVisible();
+test("a Learner who met too few phrases reads what to do first, and can go there or close", async () => {
+  mountAnswers({ source: { met: cardsOf(["takeaway"]), starters: cardsOf(askedIds) } });
+  await expect.element(page.getByText(/^Here you hear answers to the phrases/)).toBeVisible();
+  await expect
+    .element(page.getByRole("link", { name: "Go to your next phrase" }))
+    .toHaveAttribute("href", "/");
   await expect
     .element(page.getByRole("link", { name: "Close" }))
     .toHaveAttribute("href", "/phrases");
