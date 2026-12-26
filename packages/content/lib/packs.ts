@@ -324,6 +324,13 @@ const committedPackEntries: readonly PackEntry[] = [
     },
   },
   {
+    id: "toiletries",
+    async load() {
+      const module = await import("../../../src/content/packs/toiletries.json");
+      return module.default;
+    },
+  },
+  {
     id: "size-weight-age-speed",
     async load() {
       const module = await import("../../../src/content/packs/size-weight-age-speed.json");
