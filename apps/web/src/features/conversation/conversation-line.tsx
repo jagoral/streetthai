@@ -4,6 +4,7 @@ import type { ReactNode } from "react";
 import { LineHyphen, toneText } from "../../components/tone-syllables.tsx";
 import { cn } from "../../lib/utils.ts";
 import type { FittedConversationLine, PlacedWord } from "./line-fit.ts";
+import { WrittenWord } from "./written-word.tsx";
 
 export interface ConversationLineProps {
   line: FittedConversationLine;
@@ -77,6 +78,7 @@ export function ConversationLine({
                       preserveAspectRatio="none"
                       className={cn(
                         "absolute top-0 overflow-visible",
+                        placed.own !== undefined && "invisible",
                         stroke.tone === undefined ? "text-stroke-locked" : toneText[stroke.tone],
                       )}
                       style={{ left: stroke.x - placed.x, width: stroke.width, height: size.high }}
@@ -156,13 +158,12 @@ function Letters({ placed }: LettersProps) {
     return (
       placed.own !== undefined && (
         <span
-          dir="auto"
           className={cn(
             "word-edge block text-foreground",
-            placed.letterRows > 1 ? "break-all" : "whitespace-nowrap",
+            placed.letterRows > 1 ? "break-all" : "text-center whitespace-nowrap",
           )}
         >
-          {placed.own}
+          <WrittenWord>{placed.own}</WrittenWord>
         </span>
       )
     );

@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
+import { usualScale } from "./own-name.ts";
 import { roughRuler, type TextRuler } from "./line-fit.ts";
 
 /**
@@ -24,13 +25,12 @@ function fontRuler(meaningSize: number): TextRuler | undefined {
   const canvas = document.createElement("canvas").getContext("2d");
   if (canvas === null) return undefined;
   const { fontFamily } = getComputedStyle(document.body);
-  const sound = getComputedStyle(document.documentElement).getPropertyValue("--st-font-sound");
   const widthIn = (font: string, text: string) => {
     canvas.font = font;
     return canvas.measureText(text).width;
   };
   return {
     meaning: (text) => widthIn(`500 ${meaningSize}px ${fontFamily}`, text),
-    own: (text) => widthIn(`600 100px ${sound || fontFamily}`, text) / 100,
+    own: (text) => (widthIn(`500 100px ${fontFamily}`, text) / 100) * usualScale,
   };
 }

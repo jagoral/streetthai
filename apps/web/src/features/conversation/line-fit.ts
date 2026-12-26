@@ -37,7 +37,7 @@ export interface PlacedWord {
 export interface PlacedStroke {
   /** The place of its word in the line. */
   readonly word: number;
-  /** A stroke of a gap has no tone. */
+  /** A stroke of a gap has no tone. Under a word that the Learner wrote it only keeps the way of the ball. */
   readonly tone: Tone | undefined;
   readonly x: number;
   readonly y: number;
