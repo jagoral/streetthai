@@ -703,6 +703,30 @@
       "date": "2026-12-25"
     }
   ],
+  "at-the-weekend": [
+    {
+      "textHash": "1e6722829b61168280ccac3b363940ddfa93bc705526e6f1855d3ae37fa8adb1",
+      "backTranslation": {
+        "line": "What do you like to do at the weekend? (polite, male speaker)",
+        "replies": [
+          "I stay at home and rest.",
+          "I go out with friends. (or \"go on trips with friends\")"
+        ]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-26"
+    }
+  ],
   "awesome": [
     {
       "textHash": "b63432593dc708a1545348e21efc3bf0ccef915cdf7625d785bbf55f717f2d89",
@@ -5069,6 +5093,30 @@
       "date": "2026-12-25"
     }
   ],
+  "everyone-is-kind": [
+    {
+      "textHash": "718daa49fb164cd1fd9e76b02ea5976a715133feb2f211f0acd4e4caebf21b3c",
+      "backTranslation": {
+        "line": "Everybody here is so kind! (polite, male speaker)",
+        "replies": [
+          "Thank you.",
+          "You're kind too. (addresses the listener as an older brother or sister)"
+        ]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-26"
+    }
+  ],
   "fell-off-scooter": [
     {
       "textHash": "4d7174bf9727c0dec889ea8a475701a7a42d423cccc083eee2b7520cf97dc421",
@@ -5149,6 +5197,27 @@
       "problems": [],
       "better": null,
       "date": "2026-12-24"
+    }
+  ],
+  "finish-work-when": [
+    {
+      "textHash": "c0ea4d6f5dd3d84ddc8d39248d31e82e68a902f43ca9c74d4df16fdd0501f005",
+      "backTranslation": {
+        "line": "What time do you finish work? (polite, male speaker)",
+        "replies": ["Six in the evening.", "It depends on the day."]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-26"
     }
   ],
   "first-time": [
@@ -6652,6 +6721,48 @@
       ],
       "better": null,
       "date": "2026-12-25"
+    }
+  ],
+  "have-any-children": [
+    {
+      "textHash": "07e08ee99dd2b5b08a263f26532af9fdac51a009db5bfccf47f5d5547bd2d2d8",
+      "backTranslation": {
+        "line": "Do you have children? (polite, male speaker)",
+        "replies": ["I have two.", "Not yet."]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-26"
+    }
+  ],
+  "have-any-pets": [
+    {
+      "textHash": "f72166eda5a382273c937b4445bbef0c9a13c8c9cc9b5dfa9e1858ab3249f24f",
+      "backTranslation": {
+        "line": "Do you have any pets? (literally \"do you keep animals?\"; it could also mean farm animals; polite, male speaker)",
+        "replies": ["I have a cat.", "I have two dogs."]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-26"
     }
   ],
   "have-it-in-black": [
@@ -9606,6 +9717,27 @@
       "date": "2026-12-24"
     }
   ],
+  "learn-to-cook": [
+    {
+      "textHash": "182da42b71578cbc1683ebe9ed66fdbe8804078ec32edd659f2c1ff9cd4a6bcb",
+      "backTranslation": {
+        "line": "I'd like to learn to cook Thai food. (polite, male speaker)",
+        "replies": ["I can teach you.", "Which dish?"]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-26"
+    }
+  ],
   "learning-thai": [
     {
       "textHash": "381e0c7d0582e925d6402f3e66db31b4249a0d9c8b86c6f5e77fe41ee60b09a8",
@@ -10681,6 +10813,48 @@
       "problems": [],
       "better": null,
       "date": "2026-12-24"
+    }
+  ],
+  "live-with-family": [
+    {
+      "textHash": "0a6f50411f0fc529fb6e490ee8a183410851eebf0c4577f7d8f89df28b07695c",
+      "backTranslation": {
+        "line": "Do you live with your family? (polite, male speaker)",
+        "replies": ["I live with my parents.", "No, I live alone."]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 1,
+        "consistency": 2
+      },
+      "problems": [
+        "Reply 2 starts with a bare \"not\" before \"live alone\". Said without a clear pause, it means the opposite, \"I don't live alone\", and even with a pause a bare \"not\" is a little blunt. Leave the word out, because \"I live alone\" already answers the question, or use the word that people use for \"no, that is not so\"."
+      ],
+      "better": null,
+      "date": "2026-12-26"
+    },
+    {
+      "textHash": "01cda8d972ea41d6ed1cb9175ae0d4502b55a249bf4431fa01d1dc2188d25b10",
+      "backTranslation": {
+        "line": "Do you live with your family? (polite, male speaker)",
+        "replies": ["I live with my parents.", "No, I live alone."]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-26"
     }
   ],
   "long-time-no-see": [
@@ -13594,6 +13768,46 @@
       "problems": [],
       "better": null,
       "date": "2026-12-25"
+    }
+  ],
+  "play-any-sports": [
+    {
+      "textHash": "a696f1a638822f75d8288b18873ba394cdbaac88e388c1b8096f51d8815ac756",
+      "backTranslation": {
+        "line": "Do you play any sports? (polite, male speaker)",
+        "replies": ["I play football.", "No, but I like watching."]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-26"
+    },
+    {
+      "textHash": "207c4b66722bc61eded8e99b0793bed9bc4145dc7970ac8fb31fc657c69181b8",
+      "backTranslation": {
+        "line": "Do you play any sports? (polite, male speaker)",
+        "replies": ["I play football.", "No, but I like watching."]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-26"
     }
   ],
   "please-stop": [
@@ -20591,6 +20805,27 @@
       "problems": [],
       "better": null,
       "date": "2026-12-25"
+    }
+  ],
+  "what-kind-of-music": [
+    {
+      "textHash": "76e853be462b47fbd0f95570062fb04950ea7aaad3232e487372ad7a9a9f63c9",
+      "backTranslation": {
+        "line": "What kind of music do you like listening to? (polite, male speaker)",
+        "replies": ["I like old songs.", "I listen to every kind."]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-26"
     }
   ],
   "what-time": [

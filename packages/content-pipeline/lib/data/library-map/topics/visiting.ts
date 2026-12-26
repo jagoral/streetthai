@@ -159,6 +159,60 @@ export const visiting: MapTopic = {
       ],
     },
     {
+      id: "after-dinner",
+      title: "After dinner",
+      phrases: [
+        {
+          id: "live-with-family",
+          meaning: "Do you live with your family?",
+          intent:
+            "Ask a new friend at the table whether they live with their family. In Thailand many adults do, so the question is normal and warm.",
+          hint: "Keep the line, the Word Meanings, the tip and the first reply exactly. Only the second reply changes: it must not begin with a bare not, because without a pause that says the opposite.",
+          sentence: "question",
+          to: "new-friend",
+          verbs: [],
+          warnings: [],
+          replies: ["Yes, with my parents.", "No, I live alone."],
+        },
+        {
+          id: "have-any-children",
+          meaning: "Do you have any children?",
+          intent: "Ask a new friend whether they have children, in the friendly everyday way.",
+          hint: "The everyday word for sons and daughters. The tip says in one sentence that this is a normal question in Thailand, and whom not to press.",
+          sentence: "question",
+          to: "new-friend",
+          verbs: ["have"],
+          warnings: ["register"],
+          replies: ["I have two.", "Not yet."],
+          localUse:
+            "People ask this early and mean it kindly. If somebody answers in one word, talk about something else.",
+        },
+        {
+          id: "have-any-pets",
+          meaning: "Do you have any pets?",
+          intent:
+            "Ask whether the person keeps an animal at home. If people more often ask for a dog or a cat, use that.",
+          hint: "Only what people really say aloud: a stiff word for pet is wrong.",
+          sentence: "question",
+          to: "new-friend",
+          verbs: ["have"],
+          warnings: ["word-for-word"],
+          replies: ["I have a cat.", "I have two dogs."],
+        },
+        {
+          id: "everyone-is-kind",
+          meaning: "Everyone here is so kind.",
+          intent:
+            "Praise the people of the house or the neighbourhood: people here, kind, every person.",
+          sentence: "statement",
+          to: "new-friend",
+          verbs: [],
+          warnings: [],
+          replies: ["Thank you!", "You are kind too."],
+        },
+      ],
+    },
+    {
       id: "time-to-go",
       title: "Say goodbye",
       phrases: [
