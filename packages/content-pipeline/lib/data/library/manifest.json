@@ -2913,6 +2913,13 @@
         "fullerVersions": {
           "see-that-one": "have-a-look",
           "bill-in-a-restaurant": "check-bill"
+        },
+        "goodToKnow": {
+          "no-bag": {
+            "title": "Plastic bags in Thailand",
+            "text": "In 2020 many big shops in Thailand stopped giving out free plastic bags, to cut waste on land and in the sea. 7-Eleven gives them for free today, but you can say no if you do not need one.",
+            "confirmedBy": "ai"
+          }
         }
       },
       "nativeReads": "sample",
