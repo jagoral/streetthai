@@ -1,5 +1,6 @@
-import { createContentCatalog } from "@streetthai/content";
+import { createContentCatalog, libraryFrom, parseStudioPack } from "@streetthai/content";
 import { committedLibrary } from "@streetthai/content/committed";
+import fixture from "../../../src/content/fixtures/first-conversation.json";
 import { afterEach, expect, test } from "vitest";
 import { noChoices, saidIds } from "../src/features/conversation/conversation-steps.ts";
 import { createMetDaysStore, metDaysKey } from "../src/features/old-lines/met-days.ts";
@@ -7,6 +8,19 @@ import { oldLines, type OldLinesQuestion } from "../src/features/old-lines/old-l
 import { createPlaceStore } from "../src/features/topics/places.ts";
 
 const content = createContentCatalog("user-testing", committedLibrary);
+/** The frozen Topics of the first conversation, with a country that is a word, as in the library. */
+const withCanada = createContentCatalog(
+  "internal",
+  libraryFrom(
+    fixture.map(parseStudioPack).map((pack) => {
+      const example = pack.phrases.find(({ id }) => id === "from-uk");
+      if (example === undefined) return pack;
+      const { status, lines } = example;
+      const canada = { id: "from-canada", status, lines, meaning: "I'm from Canada." };
+      return { ...pack, words: [...pack.words, canada] };
+    }),
+  ),
+);
 const free = content.phrases.filter(({ access }) => access === "free").map(({ id }) => id);
 const paid = content.phrases.filter(({ access }) => access !== "free").map(({ id }) => id);
 const [a = "", b = "", c = "", d = "", e = ""] = free;
@@ -127,7 +141,7 @@ test("a Learner who has met every free phrase gets all of them, and a paid one o
   expect(phone.due({ except: [a, c] })).toEqual(free.filter((id) => id !== a && id !== c));
 });
 
-test("a Learner who has only done the talk gets the own lines back, the country as a word", async () => {
+test("a Learner who has only done the talk gets the own lines back, the country as a word", () => {
   const phone = device();
   const said = saidIds({ name: "Kim", country: "from-canada", occupation: "on-holiday" });
   for (const id of said) phone.metDays.meet(id);
@@ -148,8 +162,16 @@ test("a Learner who has only done the talk gets the own lines back, the country 
     topicId: "introducing-yourself",
     lastMet: "yesterday",
   });
-  const topic = await content.loadTopic("introducing-yourself");
-  expect(topic?.words.find(({ id }) => id === "from-canada")?.meaning).toBe("I'm from Canada.");
+});
+
+test("a word that comes back is among the words of the Topic that it names", async () => {
+  const phone = device();
+  phone.metDays.meet("from-canada");
+  phone.sleepOver();
+  const [word] = phone.ask({ content: withCanada }).due;
+  if (word?.kind !== "word") throw new Error("the country does not come back");
+  const topic = await withCanada.loadTopic(word.topicId);
+  expect(topic?.words.find(({ id }) => id === word.id)?.meaning).toBe("I'm from Canada.");
 });
 
 test("a line that the Learner did not say in the talk is not one of the own lines", () => {
