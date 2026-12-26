@@ -12,6 +12,7 @@ import {
   lineRowInGridClassName,
   lineRowsClassName,
 } from "./line-row.tsx";
+import { warningOf } from "./phrase-warnings.ts";
 import type { PhraseVoices } from "./phrase-voices.tsx";
 import { useCardFit } from "./use-card-fit.ts";
 import { useLineChange } from "./use-line-change.ts";
@@ -79,6 +80,7 @@ export function CardBody({
   const line = large?.lines[voices.replyVoice] ?? own;
   const fit = useCardFit(body, line.syllables);
   const leave = useLineChange(body, reply);
+  const warning = warningOf(card);
   const isInSteps = steps !== undefined && large === undefined;
 
   useLayoutEffect(() => {
@@ -165,6 +167,11 @@ export function CardBody({
             {large === undefined && aside}
           </div>
           {large === undefined && also}
+          {large === undefined && warning !== undefined && (
+            <p className={cn("mt-1", lineRowClassName, "active:bg-transparent")}>
+              <LineRowParts label="When" sentence={warning} />
+            </p>
+          )}
           <div
             data-slot="card-strokes"
             className="flex flex-1 flex-col justify-center py-3.5 group-data-[heading=small]/card:py-2"
