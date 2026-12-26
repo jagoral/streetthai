@@ -106,8 +106,10 @@ export const shopping: MapTopic = {
         },
         {
           id: "no-bag",
-          meaning: "I don't need a bag.",
-          intent: "Paying at a convenience store. Say you do not need a bag.",
+          meaning: "I don't want a bag.",
+          intent:
+            "Paying at a 7-Eleven. Turn down the plastic bag, in the words people really use at the till.",
+          hint: "The owner asked for exactly this line: mâi ao tǔng, not want bag. Not mâi ráp tǔng. Keep both replies word for word. The tip, in exactly these words: Say it while your things are being scanned. Keep the polite word: mâi ao without it sounds blunt.",
           sentence: "statement",
           to: "shop",
           verbs: [],

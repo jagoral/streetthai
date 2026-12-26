@@ -156,9 +156,9 @@
     ]
   },
   "no-bag": {
-    "meaning": "I don't need a bag.",
-    "tip": "Say this as your items are scanned, or shorten it to mâi ráp once the cashier asks.",
-    "line": "ไม่=mâi:f=not รับ=ráp:h=take ถุง=tǔng:r=bag *",
+    "meaning": "I don't want a bag.",
+    "tip": "Say it while your things are being scanned. Keep the polite word: mâi ao without it sounds blunt.",
+    "line": "ไม่=mâi:f=not เอา=ao:m=take ถุง=tǔng:r=bag *",
     "replies": [
       {
         "meaning": "Sure, okay.",
