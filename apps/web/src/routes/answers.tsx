@@ -7,6 +7,7 @@ import { pricesBack } from "../features/price-drill/prices-search.ts";
 import { ByWidth } from "../stage/by-width.tsx";
 import { answersTitle } from "../features/answer-drill/answers-words.ts";
 import { pageTitle } from "../lib/page-title.ts";
+import { backToTry } from "../lib/try-page.ts";
 
 export const Route = createFileRoute("/answers")({
   head: () => pageTitle(answersTitle),
@@ -29,12 +30,18 @@ function AnswersPage() {
   return (
     <ByWidth
       phone={
-        <AnswerDrill {...shared} exit={{ link, onLeave: () => listScroll.returnTo("phrases") }} />
+        <AnswerDrill
+          {...shared}
+          exit={{ link, onLeave: () => backToTry() || listScroll.returnTo("phrases") }}
+        />
       }
       desktop={
         <AnswerDrill
           {...shared}
-          exit={{ link, onLeave: (by) => (stage.leftList = { name: "answers", by }) }}
+          exit={{
+            link,
+            onLeave: (by) => backToTry() || (stage.leftList = { name: "answers", by }),
+          }}
           onStage
         />
       }

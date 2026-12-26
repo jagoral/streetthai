@@ -27,33 +27,33 @@ button:focus-visible{outline:3px solid var(--soft);outline-offset:3px}
 <body>
 <main>
 <h1>Try two exercises</h1>
-<p class="soft">About five minutes, with the sound on. The buttons pretend that you have already learned a few phrases. To come back here, open this address again.</p>
+<p class="soft">About five minutes, with the sound on. The buttons pretend that you have already learned a few phrases. When you press Done or Skip, you come back to this page.</p>
 
 <section>
 <h2>1. Listen to answers</h2>
 <p class="soft">You say a phrase, a Thai person answers, and you pick what the answer means.</p>
 <ol>
 <li>Press the button below, then Play.</li>
-<li>Pick what the answer means. Use Slower when you need it.</li>
-<li>Go on to the end. There are up to six answers.</li>
+<li>Pick what the answer means. Slower says it again, slowly.</li>
+<li>After six answers press Done. You do not have to try the wrong ones again.</li>
 </ol>
 <p><strong>Listen for:</strong> can you understand the answer by ear, before you read it?</p>
-<button type="button" data-to="/answers">Open Listen to answers</button>
+<button type="button" data-to="/answers">Listen to answers</button>
 <p class="ask"><strong>One question:</strong> did you pick by ear, or did you guess?</p>
 </section>
 
 <section>
 <h2>2. Talk at the drinks stall</h2>
-<p class="soft">You buy an iced tea with four phrases, and the seller answers.</p>
+<p class="soft">You have just ordered an iced tea. You ask, pay and say thank you with four phrases, and the seller answers.</p>
 <ol>
-<li>Press the first button. Say each of your lines aloud, then press Play to compare.</li>
-<li>When the seller says the price, pick it. You see one plain line.</li>
-<li>Do it once more with the second button. Now the price shows its curves before you pick.</li>
+<li>Press the first button. Say each of your lines aloud. When you do not remember one, press Play.</li>
+<li>The seller says the price while one plain line shows. Pick the price, go on to the end, and press Done.</li>
+<li>Press the second button. It opens only the question about the price. Press Next, and hear another price, now with its curves. Pick it, then press Skip.</li>
 </ol>
 <p><strong>Listen for:</strong> the price. Do you hear it, or do you read it from the curves?</p>
-<button type="button" data-to="/stall">Open with a plain line</button>
-<button type="button" class="second" data-to="/stall?price=curves">Open with curves</button>
-<p class="ask"><strong>One question:</strong> plain line or curves?</p>
+<button type="button" data-to="/stall?round=2">The whole talk</button>
+<button type="button" class="second" data-to="/stall?price=curves&amp;from=price&amp;round=1">Only the price, with curves</button>
+<p class="ask"><strong>One question:</strong> what helped you more to hear the price, the plain line or the curves?</p>
 </section>
 </main>
 <script>
@@ -62,6 +62,7 @@ for (const button of document.querySelectorAll("button")) {
   button.addEventListener("click", () => {
     localStorage.setItem("streetthai.started.v1", "1");
     localStorage.setItem("streetthai.places.v2", JSON.stringify({ opened: phrases, recent: phrases }));
+    sessionStorage.setItem("streetthai.try", "1");
     location.assign(button.dataset.to);
   });
 }

@@ -11,7 +11,11 @@ import { pageTitle } from "../lib/page-title.ts";
 import { ByWidth } from "../stage/by-width.tsx";
 
 export const Route = createFileRoute("/stall")({
-  validateSearch: z.object({ price: z.literal("curves").optional().catch(undefined) }),
+  validateSearch: z.object({
+    price: z.literal("curves").optional().catch(undefined),
+    from: z.literal("price").optional().catch(undefined),
+    round: z.number().optional().catch(undefined),
+  }),
   loader: async ({ context: { content } }) => {
     const talk = await content.getStallTalk();
     if (talk === undefined)
@@ -34,21 +38,23 @@ interface StallProps {
 function Stall({ isWide }: StallProps) {
   const { talk } = Route.useLoaderData();
   const { audio, db } = Route.useRouteContext();
-  const { price } = Route.useSearch();
+  const { price, from, round } = Route.useSearch();
   const leave = useStallPage();
   const isHydrated = useHydrated();
+  const opensPrice = isHydrated && from === "price";
   const [firstRound] = useState(() =>
     isHydrated ? Math.floor(Math.random() * talk.prices.length) : 0,
   );
   return (
     <ConversationScreen
+      key={opensPrice ? "price" : "talk"}
       conversation={talk}
       voice={useLearnerVoice(db)}
       audio={audio}
       isWide={isWide}
       isSettled={isHydrated}
-      firstPlace={firstLine}
-      firstRound={firstRound}
+      firstPlace={opensPrice ? priceLine : firstLine}
+      firstRound={round ?? firstRound}
       showsPriceCurves={price === "curves"}
       onLeave={leave}
       onSkip={leave}
@@ -58,3 +64,4 @@ function Stall({ isWide }: StallProps) {
 }
 
 const firstLine: Place = { part: "stall", key: "own-to-go" };
+const priceLine: Place = { part: "stall", key: "own-ask-price" };
