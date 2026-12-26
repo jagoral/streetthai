@@ -52,9 +52,9 @@ export const factChecks: readonly FactCheck[] = [
   },
   {
     id: "im-a-teacher",
-    textHash: "f7a309ab15d162aeac74af4167f636793976506fb1f431ea899583903579dbe7",
+    textHash: "b79893100373deeec45ef33e164e850bd3c124adad9dc874b57f6367aaf1bbfb",
     facts: [{ claim: "The tip gives the words for the jobs doctor and nurse.", source: null }],
-    date: "2026-12-25",
+    date: "2026-12-26",
   },
   {
     id: "im-a-nurse",
