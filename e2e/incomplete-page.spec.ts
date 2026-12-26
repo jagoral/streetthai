@@ -78,6 +78,33 @@ test("styles that come late, as on a slow line, bring no reload and no sentence"
   await expect(alert(page)).toBeHidden();
 });
 
+test("a tap on Play before the app runs brings one line, which goes when Play works", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 360, height: 740 });
+  const app = Promise.withResolvers<void>();
+  await page.route(/\/assets\/[^/]+\.js$/, async (route) => {
+    await app.promise;
+    await route.fallback();
+  });
+  await page.goto("/phrases/hello", { waitUntil: "commit" });
+  const play = page.getByRole("button", { name: "Play your line" });
+  await expect(play).toBeVisible();
+  await expect(alert(page)).toHaveCount(0);
+  await play.click();
+  await play.click();
+  await expect(alert(page)).toHaveText("StreetThai is still loading. Please wait a moment.");
+  app.resolve();
+  await expect(page.locator("html")).toHaveAttribute("data-hydrated", "true");
+  await expect(alert(page)).toBeHidden();
+  const plays = page.evaluate(
+    () =>
+      new Promise((resolve) => addEventListener("play", resolve, { capture: true, once: true })),
+  );
+  await play.click();
+  await plays;
+});
+
 test.describe("with the app stored on the phone", () => {
   test.use({ serviceWorkers: "allow" });
 

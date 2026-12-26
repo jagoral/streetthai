@@ -3,8 +3,11 @@ const boxStyle =
 const buttonStyle =
   "display:block;margin-top:12px;padding:10px 20px;border:0;border-radius:24px;background:var(--primary,#000);color:var(--primary-foreground,#fff);font:inherit";
 
-/** Puts the sentence over the page. The words after "completely" say why, and what to do. */
-const tell = `function t(w){d.body.insertAdjacentHTML("beforeend",'<div role=alert style="${boxStyle}">StreetThai did not load completely'+w+'<button onclick=location.reload() style="${buttonStyle}">Reload</button></div>')}`;
+/** Puts a box over the page, in place of the one before. */
+const show = `function b(i,w){var o=d.getElementById("late");o&&o.remove();d.body.insertAdjacentHTML("beforeend",'<div role=alert id='+i+' style="${boxStyle}">'+w+"</div>")}`;
+
+/** The words after "completely" say why, and what to do. */
+const tell = `function t(w){b("incomplete","StreetThai did not load completely"+w+'<button onclick=location.reload() style="${buttonStyle}">Reload</button>')}`;
 
 /** Asks the server first: without an answer the page stays, because a reload would lose it. */
 const help = `function h(){if(e.dataset.hydrated=="true"||n++)return;fetch(location,{method:"HEAD",cache:"no-store"}).then(function(r){var v=performance.getEntriesByType("navigation")[0];r.ok&&v&&v.type!="reload"?location.reload():t(". Please reload the page.")},function(){t(", because there is no connection. Please reload the page when you are online again.")})}`;
@@ -13,11 +16,18 @@ const help = `function h(){if(e.dataset.hydrated=="true"||n++)return;fetch(locat
 const watch = `addEventListener("error",function(f){f=f.target;(f.type=="module"||f.rel=="stylesheet")&&h()},!0);addEventListener("DOMContentLoaded",function(){d.querySelectorAll("link[rel=stylesheet]").forEach(function(l){l.sheet||h()})})`;
 
 /**
+ * A tap on a button that cannot work yet brings one line. It stands at the top, or above the player when the
+ * button itself is at the top. A second tap moves the same line, so that a screen reader says it once.
+ */
+const wait = `addEventListener("click",function(f){f=f.target.closest("button:not([data-early])");if(!f||n||e.dataset.hydrated=="true")return;d.getElementById("late")||b("late","StreetThai is still loading. Please wait a moment.");d.getElementById("late").dataset.low=f.getBoundingClientRect().top<100})`;
+
+/**
  * Helps a page whose app never starts because one of its files is missing, as while a new version replaces
  * the old one. It loads the page again once. A page that was already loaded again says that it is incomplete,
  * with a button, and so does one without a connection. The browser itself knows whether a page is a reload, so
  * there is no circle, also where storage is blocked. Once the app runs, the app speaks about its own errors.
+ * While it waits for the app, a tap on a button brings a line.
  *
  * It stands in the HTML of every page and runs without the app, so each letter of it counts.
  */
-export const loadingScript = `(function(){var d=document,e=d.documentElement,n=0;${tell}${help}${watch}})()`;
+export const loadingScript = `(function(){var d=document,e=d.documentElement,n=0;${show}${tell}${help}${watch};${wait}})()`;
