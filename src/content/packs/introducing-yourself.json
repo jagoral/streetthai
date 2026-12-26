@@ -1797,7 +1797,7 @@
                   "joinsNext": false
                 }
               ],
-              "wordMeanings": ["but", "look", "tired", "okay?"],
+              "wordMeanings": ["but", "look", "tired", "softens"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/greetings/im-good-reply-2-male-d417e17c4507.mp3",
                 "source": "preview",
@@ -1838,7 +1838,7 @@
                   "joinsNext": false
                 }
               ],
-              "wordMeanings": ["but", "look", "tired", "okay?"],
+              "wordMeanings": ["but", "look", "tired", "softens"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/greetings/im-good-reply-2-female-1eff41686eba.mp3",
                 "source": "preview",
@@ -2073,7 +2073,7 @@
       "id": "yes-i-like-it",
       "status": "generated",
       "meaning": "Yes, I like it.",
-      "tip": "To this question, yes is just chɔ̂ɔp and no is mâi chɔ̂ɔp. Now open “Your first conversation” at the top of this Topic.",
+      "tip": "To this question, yes is just chɔ̂ɔp and no is mâi chɔ̂ɔp. Thai often says yes by repeating the main word of the question.",
       "lines": {
         "male": {
           "thai": "ชอบครับ",

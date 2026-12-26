@@ -15,6 +15,18 @@ const soundSpellingSample = [
     toneMarks.map((mark) => `${vowel}${mark}`.normalize("NFC")).join(" "),
   ),
 ].join(" ");
+const packs = import.meta.glob<string>("../../../src/content/packs/*.json", {
+  eager: true,
+  import: "default",
+  query: "?raw",
+});
+const librarySpellings = [
+  ...new Set(
+    Object.values(packs).flatMap((pack) =>
+      [...pack.matchAll(/"soundSpelling":\s*"([^"]+)"/g)].map(([, spelling]) => spelling),
+    ),
+  ),
+].join(" ");
 const mounted: HTMLElement[] = [];
 
 beforeAll(() => {
@@ -111,15 +123,38 @@ describe("font faces", () => {
     ]);
   });
 
-  test("every Sound Spelling letter and tone mark renders from self-hosted Noto Sans 600", async () => {
-    const element = mount("font-sound text-sound-lg");
-    element.id = "sound-spelling-sample";
-    element.textContent = soundSpellingSample;
-    await document.fonts.load(`600 36px "Noto Sans"`, soundSpellingSample);
+  test.each([
+    ["letter and tone mark that the rules allow", soundSpellingSample],
+    ["syllable of the library", librarySpellings],
+  ])(
+    "every Sound Spelling %s renders from self-hosted Noto Sans 600, without its large file",
+    async (_, sample) => {
+      expect(sample.length).toBeGreaterThan(100);
+      const element = mount("font-sound text-sound-lg");
+      element.id = "sound-spelling-sample";
+      element.textContent = sample;
+      await document.fonts.load(`600 36px "Noto Sans"`, sample);
 
-    const fonts = await renderedFonts(element.id);
+      await expect
+        .poll(() => renderedFonts(element.id))
+        .toEqual([{ familyName: "Noto Sans SemiBold", isCustomFont: true }]);
+      expect(rareLetterFiles("Noto Sans")).toEqual(["600 unloaded"]);
+    },
+  );
 
-    expect(fonts).toEqual([{ familyName: "Noto Sans SemiBold", isCustomFont: true }]);
+  test("English text loads no file of rare letters, and a name with one loads it", async () => {
+    const english = "How much is this? It’s 40 baht – “José” isn’t here…";
+    for (const weight of ["400", "500", "600"]) {
+      await document.fonts.load(`${weight} 16px "Schibsted Grotesk"`, english);
+    }
+    expect(rareLetterFiles("Schibsted Grotesk")).toEqual([
+      "400 unloaded",
+      "500 unloaded",
+      "600 unloaded",
+    ]);
+
+    await document.fonts.load(`500 16px "Schibsted Grotesk"`, "Łukasz");
+    expect(rareLetterFiles("Schibsted Grotesk")).toContain("500 loaded");
   });
 
   test.each([
@@ -151,11 +186,22 @@ describe("font faces", () => {
   });
 });
 
+/** The weight and the state of each file that holds the letters from Ā on, which few texts need. */
+function rareLetterFiles(family: string): string[] {
+  return [...document.fonts]
+    .filter(
+      (face) => face.family.replaceAll('"', "") === family && /^U\+0*100-/i.test(face.unicodeRange),
+    )
+    .map(({ weight, status }) => `${weight} ${status}`)
+    .toSorted();
+}
+
 interface RenderedFont {
   familyName: string;
   isCustomFont: boolean;
 }
 
+/** Empty until the browser has drawn the element, which can be a frame after its fonts have loaded. */
 async function renderedFonts(elementId: string): Promise<RenderedFont[]> {
   const session = cdp();
   await session.send("DOM.enable");

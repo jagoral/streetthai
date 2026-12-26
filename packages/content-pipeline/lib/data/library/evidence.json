@@ -61,7 +61,6 @@
     "ขนม": ["kà-nǒm"],
     "ขนมปัง": ["kà-nǒm-bpang"],
     "ขม": ["kǒm"],
-    "ขยับ": ["kà-yàp"],
     "ขวด": ["kùuat"],
     "ขวัญ": ["kwǎn"],
     "ขวา": ["kwǎa"],
@@ -150,6 +149,7 @@
     "จาน": ["jaan"],
     "จำ": ["jam"],
     "จิ้งจก": ["jîng-jòk"],
+    "จิ้ม": ["jîm"],
     "จีน": ["jiin"],
     "จืด": ["jʉ̀ʉt"],
     "จ่าย": ["jàai"],
@@ -206,6 +206,7 @@
     "ดี": ["dii"],
     "ดีกว่า": ["dii-gwàa"],
     "ดีใจ": ["dii-jai"],
+    "ดีไซเนอร์": [],
     "ดื่ม": ["dʉ̀ʉm"],
     "ดุ": ["dù"],
     "ดู": ["duu"],
@@ -355,6 +356,7 @@
     "น้อย": ["nɔ́ɔi"],
     "น้า": ["náa"],
     "น้ำ": ["náam", "náam-", "nám-"],
+    "น้ำจิ้ม": ["nám-jîm", "náam-jîm"],
     "น้ำตก": ["náam-dtòk", "nám-dtòk"],
     "น้ำตาล": ["nám-dtaan", "náam-dtaan"],
     "น้ำปลา": ["náam-bplaa"],
@@ -528,7 +530,6 @@
     "ยอด": ["yɔ̂ɔt"],
     "ยัง": ["yang"],
     "ยังไง": ["yang-ngai"],
-    "ยับ": ["yáp"],
     "ยา": ["yaa"],
     "ยาก": ["yâak"],
     "ยาน": ["yaan"],
@@ -851,6 +852,7 @@
     "เจ็บ": ["jèp"],
     "เจ้า": ["jâao", "jâo"],
     "เจ้าของ": ["jâo-kɔ̌ɔng", "jâao-kɔ̌ɔng"],
+    "เชฟ": ["chéep", "chéef"],
     "เชิญ": ["chəən"],
     "เชียง": ["chiiang"],
     "เชียงใหม่": ["chiiang-mài"],
@@ -1095,6 +1097,7 @@
     "ไข่เจียว": ["kài-jiao"],
     "ไข้": ["kâi"],
     "ไง": ["ngai"],
+    "ไซ": ["sai"],
     "ได้": ["dâai"],
     "ไทย": ["tai", "tai-yá-"],
     "ไป": ["bpai"],
@@ -3192,6 +3195,11 @@
     "ทำงานอะไร": {
       "whole": 21,
       "within": 692,
+      "commonerOrder": null
+    },
+    "ทำธุรกิจส่วนตัว": {
+      "whole": 0,
+      "within": 10,
       "commonerOrder": null
     },
     "ทำอะไร": {
@@ -6439,11 +6447,6 @@
       "within": 15492,
       "commonerOrder": null
     },
-    "อย่าขยับนะ": {
-      "whole": 106,
-      "within": 225,
-      "commonerOrder": null
-    },
     "อย่ามายุ่ง": {
       "whole": 48,
       "within": 1054,
@@ -7464,14 +7467,34 @@
       "within": 1786,
       "commonerOrder": null
     },
+    "เป็นดีไซเนอร์": {
+      "whole": 0,
+      "within": 129,
+      "commonerOrder": null
+    },
     "เป็นนิดหน่อย": {
       "whole": 0,
       "within": 18,
       "commonerOrder": null
     },
+    "เป็นพยาบาล": {
+      "whole": 3,
+      "within": 310,
+      "commonerOrder": null
+    },
     "เป็นมากี่วันแล้ว": {
       "whole": 0,
       "within": 1,
+      "commonerOrder": null
+    },
+    "เป็นวิศวกร": {
+      "whole": 0,
+      "within": 115,
+      "commonerOrder": null
+    },
+    "เป็นหมอ": {
+      "whole": 8,
+      "within": 2512,
       "commonerOrder": null
     },
     "เป็นอะไร": {
@@ -7484,9 +7507,19 @@
       "within": 386,
       "commonerOrder": null
     },
+    "เป็นเชฟ": {
+      "whole": 0,
+      "within": 315,
+      "commonerOrder": null
+    },
     "เป็นแบบนี้มียาไหม": {
       "whole": 0,
       "within": 0,
+      "commonerOrder": null
+    },
+    "เป็นโปรแกรมเมอร์": {
+      "whole": 0,
+      "within": 15,
       "commonerOrder": null
     },
     "เป็นไงบ้าง": {
@@ -8324,6 +8357,11 @@
       "within": 0,
       "commonerOrder": null
     },
+    "แยกน้ำจิ้ม": {
+      "whole": 0,
+      "within": 0,
+      "commonerOrder": null
+    },
     "แรงพอไหม": {
       "whole": 0,
       "within": 2,
@@ -8865,6 +8903,11 @@
       "commonerOrder": null
     },
     "ได้เดี๋ยวทำให้ตอนเที่ยงนะ": {
+      "whole": 0,
+      "within": 0,
+      "commonerOrder": null
+    },
+    "ได้เดี๋ยวโทรให้": {
       "whole": 0,
       "within": 0,
       "commonerOrder": null

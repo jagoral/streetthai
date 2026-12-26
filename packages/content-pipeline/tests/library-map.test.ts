@@ -68,7 +68,10 @@ test("every recordable item has its own id", () => {
   const ids = [
     ...phrases,
     ...buildUps.flatMap(({ steps }) => steps.filter((step) => "id" in step)),
-    ...phrases.flatMap(({ variants = [], orderChanges = [] }) => [...variants, ...orderChanges]),
+    ...phrases.flatMap(({ variants = [], moreLines }) => [
+      ...variants,
+      ...(moreLines?.lines ?? []),
+    ]),
     ...wordSets.flatMap(({ words }) => words),
     ...introWords,
     ...toneItems,

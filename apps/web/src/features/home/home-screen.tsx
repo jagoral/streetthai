@@ -29,7 +29,7 @@ export interface HomeScreenProps extends HomeSource {
   /** Whether the Learner has just skipped the first conversation. */
   hasSkipped?: boolean;
   /** Whether the Learner has come to the end of the first conversation. */
-  hasTalked?: boolean;
+  hasSaidLines?: boolean;
 }
 
 /**
@@ -43,7 +43,7 @@ export function HomeScreen({
   focusReturn,
   soundsMark,
   hasSkipped = false,
-  hasTalked = false,
+  hasSaidLines = false,
   ...source
 }: HomeScreenProps) {
   const { next, isFinished, finishedTopic, done } = useNextOnHome(source);
@@ -56,7 +56,11 @@ export function HomeScreen({
           <span className="sr-only">StreetThai</span>
         </h1>
       </header>
-      {hasSkipped ? <SkippedNote /> : <KnownNote next={next} done={done} hasTalked={hasTalked} />}
+      {hasSkipped ? (
+        <SkippedNote />
+      ) : (
+        <KnownNote next={next} done={done} hasSaidLines={hasSaidLines} />
+      )}
       {next !== undefined && (
         <SceneOnHome
           key={sceneName(next)}

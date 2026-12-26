@@ -2,6 +2,7 @@ import { createContentCatalog } from "@streetthai/content";
 import { committedLibrary } from "@streetthai/content/committed";
 import { expect, test } from "vitest";
 import { page, userEvent } from "vitest/browser";
+import { roundFrom } from "../src/features/stall/first-round.ts";
 import { ball, largeWords, openTalk, title, voice, type Opened } from "./conversation-harness.tsx";
 import { useRidePage } from "./ball-ride-harness.tsx";
 import { act, glide } from "./build-up-harness.tsx";
@@ -242,6 +243,18 @@ test("on the lowest phone the note and the bar with Back and Skip are both in si
   for (const name of ["Back", "Skip"]) {
     expect(boxOf(page.getByRole("button", { name }).element()).top).toBeGreaterThanOrEqual(0);
   }
+});
+
+test("a talk can begin with every price, and its first line gives none of them away", async () => {
+  const rounds = [0, 0.4, 0.99].map((random) => roundFrom(() => random, stall));
+  expect(rounds).toEqual([0, 1, 2]);
+  const pages: (string | undefined)[] = [];
+  for (const firstRound of rounds) {
+    await openTalk(start, stall, { firstRound });
+    pages.push([...document.querySelectorAll("main")].at(-1)?.innerHTML);
+  }
+  expect(pages[0]).toContain("I’ll take it to go, please.");
+  expect(new Set(pages).size).toBe(1);
 });
 
 test("the next talk has another price", async () => {

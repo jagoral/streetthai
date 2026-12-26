@@ -5192,7 +5192,16 @@
                   "joinsNext": false
                 }
               ],
-              "wordMeanings": ["eleven", "o'clock", "but", "stay", "until", "noon", "can", "okay?"],
+              "wordMeanings": [
+                "eleven",
+                "o'clock",
+                "but",
+                "stay",
+                "until",
+                "noon",
+                "can",
+                "softens"
+              ],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/hotel/checkout-time-reply-2-male-462920be6b47.mp3",
                 "source": "preview",
@@ -5258,7 +5267,16 @@
                   "joinsNext": false
                 }
               ],
-              "wordMeanings": ["eleven", "o'clock", "but", "stay", "until", "noon", "can", "okay?"],
+              "wordMeanings": [
+                "eleven",
+                "o'clock",
+                "but",
+                "stay",
+                "until",
+                "noon",
+                "can",
+                "softens"
+              ],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/hotel/checkout-time-reply-2-female-21c9592e7ce4.mp3",
                 "source": "preview",

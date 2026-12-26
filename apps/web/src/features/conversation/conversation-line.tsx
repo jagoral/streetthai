@@ -1,7 +1,7 @@
 import type { Syllable } from "@streetthai/content";
 import { lineJoinGap, soundWidth, toneStrokePath } from "@streetthai/ui";
 import type { ReactNode } from "react";
-import { toneText } from "../../components/tone-syllables.tsx";
+import { LineHyphen, toneText } from "../../components/tone-syllables.tsx";
 import { cn } from "../../lib/utils.ts";
 import type { FittedConversationLine, PlacedWord } from "./line-fit.ts";
 
@@ -177,19 +177,10 @@ function Letters({ placed }: LettersProps) {
           style={wide(syllable)}
         >
           {syllable.soundSpelling}
-          {syllable.joinsNext && <Join />}
+          {syllable.joinsNext && <LineHyphen />}
         </span>
       ))}
     </span>
-  );
-}
-
-function Join() {
-  return (
-    <span
-      className="absolute bottom-[0.23em] left-full h-[0.085em] w-[0.194em] -translate-x-1/2 rounded-full bg-muted-foreground"
-      style={{ marginLeft: `${lineJoinGap / 2}em` }}
-    />
   );
 }
 

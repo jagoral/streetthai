@@ -6,6 +6,7 @@ import type { Place } from "../features/conversation/conversation-places.ts";
 import { ConversationScreen } from "../features/conversation/conversation-screen.tsx";
 import { useLearnerVoice } from "../features/learner/use-learner-voice.ts";
 import { stallTitle } from "../features/conversation/conversation-title.ts";
+import { roundFrom } from "../features/stall/first-round.ts";
 import { useStallPage } from "../features/stall/use-stall-page.ts";
 import { pageTitle } from "../lib/page-title.ts";
 import { ByWidth } from "../stage/by-width.tsx";
@@ -41,10 +42,14 @@ function Stall({ isWide }: StallProps) {
   const { price, from, round } = Route.useSearch();
   const leave = useStallPage();
   const isHydrated = useHydrated();
+<<<<<<< HEAD
   const opensPrice = isHydrated && from === "price";
   const [firstRound] = useState(() =>
     isHydrated ? Math.floor(Math.random() * talk.prices.length) : 0,
   );
+=======
+  const [firstRound] = useState(() => roundFrom(random, talk));
+>>>>>>> feat/drinks-stall
   return (
     <ConversationScreen
       key={opensPrice ? "price" : "talk"}
@@ -64,4 +69,9 @@ function Stall({ isWide }: StallProps) {
 }
 
 const firstLine: Place = { part: "stall", key: "own-to-go" };
+<<<<<<< HEAD
 const priceLine: Place = { part: "stall", key: "own-ask-price" };
+=======
+
+const random = () => Math.random();
+>>>>>>> feat/drinks-stall

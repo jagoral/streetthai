@@ -42,16 +42,19 @@ test("the open place is there after the app was closed, until the conversation i
   expect(reopened()).toBeUndefined();
 });
 
-test("the end is remembered after the app was closed, and Skip or a line before it is no end", () => {
-  const local = storage();
-  const store = createConversationStore(() => local);
-  store.keepPlace({ part: "talk", key: "nice-too" });
-  store.forgetPlace();
-  expect(store.hasTalked()).toBe(false);
-  store.keepPlace({ part: "done" });
-  store.forgetPlace();
-  expect(createConversationStore(() => local).hasTalked()).toBe(true);
-});
+test.each(["lines", "done"] as const)(
+  "that the lines were said is remembered after the app was closed, from the page %s",
+  (part) => {
+    const local = storage();
+    const store = createConversationStore(() => local);
+    store.keepPlace({ part: "learn", key: "nice-too" });
+    store.forgetPlace();
+    expect(store.hasSaidLines(), "Skip on the last line").toBe(false);
+    store.keepPlace({ part });
+    store.forgetPlace();
+    expect(createConversationStore(() => local).hasSaidLines()).toBe(true);
+  },
+);
 
 test("the first line is no place to go on from, because Start opens it", () => {
   const store = createConversationStore(() => storage());
