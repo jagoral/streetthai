@@ -47,7 +47,7 @@ export interface TopicStageProps {
   topic: TopicSummary;
   /** All Topics. A finished one leads on into the next. */
   topics: readonly TopicSummary[];
-  /** The Word Sets of the Topic. They stand over its first Scene. */
+  /** The Word Sets of the Topic. They stand right of its Scenes, or under them. */
   sets: readonly WordSetSummary[];
   /** Whether the Topic leads to Listen to prices. */
   hasPrices?: boolean;
@@ -258,36 +258,25 @@ export function TopicStage({
       )}
       <div
         className={cn(
-          "grid shrink-0 grid-cols-2 gap-x-7 gap-y-5.5 pb-16",
+          "grid shrink-0 gap-x-20 gap-y-12 pb-16",
           hasPrices ? "pt-6" : "pt-7.5",
-          topic.scenes.length === 3 && "snug:grid-cols-3",
+          sets.length > 0 && "roomy:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]",
         )}
       >
-        {topic.scenes.map(({ id, title, phrases, buildUps }, index) => (
-          <SceneColumn
-            key={id}
-            title={title}
-            before={
-              <>
-                {index === 0 && sets.length > 0 && (
-                  <div className="pb-6 [&_[data-slot=set-row]]:-ml-3">
-                    <SceneColumn title={wordsTitle}>
-                      {sets.map((set) => (
-                        <SetRow
-                          key={set.id}
-                          set={set}
-                          isPaid={gate === "locked"}
-                          isLocked={gate === "locked"}
-                          list={phrasesOf(topic.id)}
-                          from="topic"
-                          focusReturn={focusReturn}
-                        />
-                      ))}
-                    </SceneColumn>
-                  </div>
-                )}
-                {buildUps.length > 0 && (
-                  <ul className="-mx-4 flex flex-col gap-2 pb-6">
+        <div
+          className={cn(
+            "grid grid-cols-2 content-start gap-x-12 gap-y-7.5",
+            topic.scenes.length === 3 && "snug:grid-cols-3",
+            topic.scenes.length === 3 && sets.length > 0 && "roomy:grid-cols-2",
+          )}
+        >
+          {topic.scenes.map(({ id, title, phrases, buildUps }) => (
+            <SceneColumn
+              key={id}
+              title={title}
+              first={
+                buildUps.length > 0 && (
+                  <ul className="-mx-4 flex flex-col gap-2 pt-1 pb-2">
                     {buildUps.map((buildUp) => (
                       <BuildUpRow
                         key={buildUp.id}
@@ -298,15 +287,33 @@ export function TopicStage({
                       />
                     ))}
                   </ul>
-                )}
-              </>
-            }
+                )
+              }
+            >
+              {phrases.map((phrase) => (
+                <li key={phrase.id}>{row(phrase)}</li>
+              ))}
+            </SceneColumn>
+          ))}
+        </div>
+        {sets.length > 0 && (
+          <SceneColumn
+            title={wordsTitle}
+            className="grid grid-cols-2 gap-x-12 roomy:grid-cols-1 [&>[data-slot=set-row]]:-ml-3"
           >
-            {phrases.map((phrase) => (
-              <li key={phrase.id}>{row(phrase)}</li>
+            {sets.map((set) => (
+              <SetRow
+                key={set.id}
+                set={set}
+                isPaid={gate === "locked"}
+                isLocked={gate === "locked"}
+                list={phrasesOf(topic.id)}
+                from="topic"
+                focusReturn={focusReturn}
+              />
             ))}
           </SceneColumn>
-        ))}
+        )}
       </div>
     </StageFrame>
   );
@@ -354,20 +361,22 @@ const stageStrokes: StrokeLook = { gap: 28, line: 14, ring: { width: 32, line: 6
 
 interface SceneColumnProps {
   title: string;
-  /** What stands over the title. */
-  before?: ReactNode;
+  /** What stands between the title and the list, so that all titles of a row start at the same height. */
+  first?: ReactNode;
+  /** How the list lays out its rows, when they do not stand under each other. */
+  className?: string;
   children: ReactNode;
 }
 
-function SceneColumn({ title, before, children }: SceneColumnProps) {
+function SceneColumn({ title, first, className = "flex flex-col", children }: SceneColumnProps) {
   const headingId = useId();
   return (
     <section aria-labelledby={headingId}>
-      {before}
       <h3 id={headingId} className="pb-1 text-ui-lead font-medium grand:text-ui-lead-lg">
         {title}
       </h3>
-      <ul className="flex flex-col">{children}</ul>
+      {first}
+      <ul className={className}>{children}</ul>
     </section>
   );
 }

@@ -12371,6 +12371,29 @@
     ],
     "date": "2026-12-25"
   },
+  "word-boiled": {
+    "textHash": "252526eaf94e52989cc975649eb8e8f85d41b8b6ea5f38ccbe7f5b752e26316f",
+    "verdict": "approve",
+    "risk": "low",
+    "reasons": [],
+    "scores": {
+      "meaning": 2,
+      "naturalness": 2,
+      "wordOrder": 2,
+      "register": 2,
+      "brevity": 2,
+      "replies": 2,
+      "consistency": 2
+    },
+    "reviewers": [
+      "Text and tone checks",
+      "Dictionary (Wiktionary) and film subtitles (OpenSubtitles)",
+      "Blind reviewer (Claude Opus)",
+      "Street reader (Claude Sonnet 5.6)",
+      "Blind reader (Gemini 4 Neon)"
+    ],
+    "date": "2026-12-26"
+  },
   "word-bored": {
     "textHash": "f073a9a08f379dc18915dfdc6f77563162b641c0148d81d48599ce3939d37dd1",
     "verdict": "approve",
@@ -12767,6 +12790,29 @@
       "Street reader (Claude Sonnet 5.6)"
     ],
     "date": "2026-12-25"
+  },
+  "word-chili": {
+    "textHash": "ce41395b461a8ef3d45c2d93ff4ebe11c6501b8abb21d858c9f3478d820cd3e5",
+    "verdict": "approve",
+    "risk": "low",
+    "reasons": [],
+    "scores": {
+      "meaning": 2,
+      "naturalness": 2,
+      "wordOrder": 2,
+      "register": 2,
+      "brevity": 2,
+      "replies": 2,
+      "consistency": 2
+    },
+    "reviewers": [
+      "Text and tone checks",
+      "Dictionary (Wiktionary) and film subtitles (OpenSubtitles)",
+      "Blind reviewer (Claude Opus)",
+      "Street reader (Claude Sonnet 5.6)",
+      "Blind reader (Gemini 4 Neon)"
+    ],
+    "date": "2026-12-26"
   },
   "word-chopsticks": {
     "textHash": "db26d87f000a5aa45374a6632e1999253377a87c72667dd74933c9fbf42525c5",
@@ -13259,6 +13305,29 @@
     ],
     "date": "2026-12-25"
   },
+  "word-day": {
+    "textHash": "913cc22b9c51de87f52fe52ff43af32d601c7dd2127c9371ea1e1557e1d1645c",
+    "verdict": "approve",
+    "risk": "low",
+    "reasons": [],
+    "scores": {
+      "meaning": 2,
+      "naturalness": 2,
+      "wordOrder": 2,
+      "register": 2,
+      "brevity": 2,
+      "replies": 2,
+      "consistency": 2
+    },
+    "reviewers": [
+      "Text and tone checks",
+      "Dictionary (Wiktionary) and film subtitles (OpenSubtitles)",
+      "Blind reviewer (Claude Opus)",
+      "Street reader (Claude Sonnet 5.6)",
+      "Blind reader (Gemini 4 Neon)"
+    ],
+    "date": "2026-12-26"
+  },
   "word-december": {
     "textHash": "c897c854a568e7002fb4cfa436f01424e5091ee0f882854417965caa1839fddb",
     "verdict": "approve",
@@ -13281,6 +13350,29 @@
       "Street reader (Claude Sonnet 5.6)"
     ],
     "date": "2026-12-25"
+  },
+  "word-deep-fried": {
+    "textHash": "f2990b7fb1462c0a67fa2d31f3950a1356a36729783276214783c2510f4ac215",
+    "verdict": "approve",
+    "risk": "low",
+    "reasons": [],
+    "scores": {
+      "meaning": 2,
+      "naturalness": 2,
+      "wordOrder": 2,
+      "register": 2,
+      "brevity": 2,
+      "replies": 2,
+      "consistency": 2
+    },
+    "reviewers": [
+      "Text and tone checks",
+      "Dictionary (Wiktionary) and film subtitles (OpenSubtitles)",
+      "Blind reviewer (Claude Opus)",
+      "Street reader (Claude Sonnet 5.6)",
+      "Blind reader (Gemini 4 Neon)"
+    ],
+    "date": "2026-12-26"
   },
   "word-designer": {
     "textHash": "548cde064a72ef13c0f259c532f71132b7f4f4597e0f946037c100cfadadb558",
@@ -13424,6 +13516,29 @@
     ],
     "date": "2026-12-25"
   },
+  "word-do-call": {
+    "textHash": "13b8cab1f58441eb5f46a6fdba7b697b5cf4afcc224f5097ad39df78c7996d35",
+    "verdict": "approve",
+    "risk": "low",
+    "reasons": [],
+    "scores": {
+      "meaning": 2,
+      "naturalness": 2,
+      "wordOrder": 2,
+      "register": 2,
+      "brevity": 2,
+      "replies": 2,
+      "consistency": 2
+    },
+    "reviewers": [
+      "Text and tone checks",
+      "Dictionary (Wiktionary) and film subtitles (OpenSubtitles)",
+      "Blind reviewer (Claude Opus)",
+      "Street reader (Claude Sonnet 5.6)",
+      "Blind reader (Gemini 4 Neon)"
+    ],
+    "date": "2026-12-26"
+  },
   "word-do-can": {
     "textHash": "af2df966a1444dee460dbbba0b03ef56cfcbf212de9ee49d00a0ab896d2c80d7",
     "verdict": "approve",
@@ -13540,6 +13655,29 @@
       "Street reader (Claude Sonnet 5.6)"
     ],
     "date": "2026-12-25"
+  },
+  "word-do-find": {
+    "textHash": "01d68c44a9248bf5f26bc468cf535100f719e25ff44939ceadeb05b232f31452",
+    "verdict": "approve",
+    "risk": "low",
+    "reasons": [],
+    "scores": {
+      "meaning": 2,
+      "naturalness": 2,
+      "wordOrder": 2,
+      "register": 2,
+      "brevity": 2,
+      "replies": 2,
+      "consistency": 2
+    },
+    "reviewers": [
+      "Text and tone checks",
+      "Dictionary (Wiktionary) and film subtitles (OpenSubtitles)",
+      "Blind reviewer (Claude Opus)",
+      "Street reader (Claude Sonnet 5.6)",
+      "Blind reader (Gemini 4 Neon)"
+    ],
+    "date": "2026-12-26"
   },
   "word-do-forget": {
     "textHash": "475e5cbc2987a4b674782371e579e887326d354fbfdba517961947baeb8faece",
@@ -13817,8 +13955,54 @@
     ],
     "date": "2026-12-26"
   },
+  "word-do-meet": {
+    "textHash": "9600bbea48aba6a003fc3b89bb9e4762f81d9ed2ac8f4a4346f3d93b63d7d71b",
+    "verdict": "approve",
+    "risk": "low",
+    "reasons": [],
+    "scores": {
+      "meaning": 2,
+      "naturalness": 2,
+      "wordOrder": 2,
+      "register": 2,
+      "brevity": 2,
+      "replies": 2,
+      "consistency": 2
+    },
+    "reviewers": [
+      "Text and tone checks",
+      "Dictionary (Wiktionary) and film subtitles (OpenSubtitles)",
+      "Blind reviewer (Claude Opus)",
+      "Street reader (Claude Sonnet 5.6)",
+      "Blind reader (Gemini 4 Neon)"
+    ],
+    "date": "2026-12-26"
+  },
   "word-do-open": {
     "textHash": "552d1c613811bf37979b0839d2408ea3f4500999a542e938661a588d2ed6be0a",
+    "verdict": "approve",
+    "risk": "low",
+    "reasons": [],
+    "scores": {
+      "meaning": 2,
+      "naturalness": 2,
+      "wordOrder": 2,
+      "register": 2,
+      "brevity": 2,
+      "replies": 2,
+      "consistency": 2
+    },
+    "reviewers": [
+      "Text and tone checks",
+      "Dictionary (Wiktionary) and film subtitles (OpenSubtitles)",
+      "Blind reviewer (Claude Opus)",
+      "Street reader (Claude Sonnet 5.6)",
+      "Blind reader (Gemini 4 Neon)"
+    ],
+    "date": "2026-12-26"
+  },
+  "word-do-play": {
+    "textHash": "72b5d9700e8401424edc587634fcae6552112e74f1548f93e67dec2b3679589e",
     "verdict": "approve",
     "risk": "low",
     "reasons": [],
@@ -13885,6 +14069,29 @@
       "Street reader (Claude Sonnet 5.6)"
     ],
     "date": "2026-12-25"
+  },
+  "word-do-send": {
+    "textHash": "f72b8f7938656f200232522b7d01ad51426cfe3b0bd5811e9c9bc2cfad24b23c",
+    "verdict": "approve",
+    "risk": "low",
+    "reasons": [],
+    "scores": {
+      "meaning": 2,
+      "naturalness": 2,
+      "wordOrder": 2,
+      "register": 2,
+      "brevity": 2,
+      "replies": 2,
+      "consistency": 2
+    },
+    "reviewers": [
+      "Text and tone checks",
+      "Dictionary (Wiktionary) and film subtitles (OpenSubtitles)",
+      "Blind reviewer (Claude Opus)",
+      "Street reader (Claude Sonnet 5.6)",
+      "Blind reader (Gemini 4 Neon)"
+    ],
+    "date": "2026-12-26"
   },
   "word-do-sit": {
     "textHash": "8060133a9e2241a944e866290fab7a299cef5f320593719c9903fb1e02f72f63",
@@ -13955,8 +14162,77 @@
     ],
     "date": "2026-12-26"
   },
+  "word-do-start": {
+    "textHash": "3bdbe67ed2f9165f80dc863070b7f2e2c491c2b49f143dc74f16fe6e63eb363a",
+    "verdict": "approve",
+    "risk": "low",
+    "reasons": [],
+    "scores": {
+      "meaning": 2,
+      "naturalness": 2,
+      "wordOrder": 2,
+      "register": 2,
+      "brevity": 2,
+      "replies": 2,
+      "consistency": 2
+    },
+    "reviewers": [
+      "Text and tone checks",
+      "Dictionary (Wiktionary) and film subtitles (OpenSubtitles)",
+      "Blind reviewer (Claude Opus)",
+      "Street reader (Claude Sonnet 5.6)",
+      "Blind reader (Gemini 4 Neon)"
+    ],
+    "date": "2026-12-26"
+  },
+  "word-do-stop": {
+    "textHash": "99f888d625562dca1c92d8786851c1184faf6a36b5a7857b00de158f1c0cac5e",
+    "verdict": "approve",
+    "risk": "low",
+    "reasons": [],
+    "scores": {
+      "meaning": 2,
+      "naturalness": 2,
+      "wordOrder": 2,
+      "register": 2,
+      "brevity": 2,
+      "replies": 2,
+      "consistency": 2
+    },
+    "reviewers": [
+      "Text and tone checks",
+      "Dictionary (Wiktionary) and film subtitles (OpenSubtitles)",
+      "Blind reviewer (Claude Opus)",
+      "Street reader (Claude Sonnet 5.6)",
+      "Blind reader (Gemini 4 Neon)"
+    ],
+    "date": "2026-12-26"
+  },
   "word-do-take": {
     "textHash": "453b38439584152ec9972d7d8e6532be4e2efb581d4376c9c9ca1df8bfcbf6cd",
+    "verdict": "approve",
+    "risk": "low",
+    "reasons": [],
+    "scores": {
+      "meaning": 2,
+      "naturalness": 2,
+      "wordOrder": 2,
+      "register": 2,
+      "brevity": 2,
+      "replies": 2,
+      "consistency": 2
+    },
+    "reviewers": [
+      "Text and tone checks",
+      "Dictionary (Wiktionary) and film subtitles (OpenSubtitles)",
+      "Blind reviewer (Claude Opus)",
+      "Street reader (Claude Sonnet 5.6)",
+      "Blind reader (Gemini 4 Neon)"
+    ],
+    "date": "2026-12-26"
+  },
+  "word-do-teach": {
+    "textHash": "2152bc26970250f9c4078908297761bfa1b637ee7ae053aa70140f6a4931877a",
     "verdict": "approve",
     "risk": "low",
     "reasons": [],
@@ -14023,6 +14299,29 @@
       "Street reader (Claude Sonnet 5.6)"
     ],
     "date": "2026-12-25"
+  },
+  "word-do-try": {
+    "textHash": "e85eff72cfefc17fbed61554d4983a63a8b758e4b1bbac01155e98ae7436810e",
+    "verdict": "approve",
+    "risk": "low",
+    "reasons": [],
+    "scores": {
+      "meaning": 2,
+      "naturalness": 2,
+      "wordOrder": 2,
+      "register": 2,
+      "brevity": 2,
+      "replies": 2,
+      "consistency": 2
+    },
+    "reviewers": [
+      "Text and tone checks",
+      "Dictionary (Wiktionary) and film subtitles (OpenSubtitles)",
+      "Blind reviewer (Claude Opus)",
+      "Street reader (Claude Sonnet 5.6)",
+      "Blind reader (Gemini 4 Neon)"
+    ],
+    "date": "2026-12-26"
   },
   "word-do-understand": {
     "textHash": "4ff204352b0e7159519d7f2e43b1d221f0628fc83519cc69ac3dfbc11dcd2dd6",
@@ -14141,6 +14440,29 @@
   },
   "word-do-want": {
     "textHash": "b59678122583641c3d65dc7fed0573da7db502bf35e72f5b6518f3882026dbbb",
+    "verdict": "approve",
+    "risk": "low",
+    "reasons": [],
+    "scores": {
+      "meaning": 2,
+      "naturalness": 2,
+      "wordOrder": 2,
+      "register": 2,
+      "brevity": 2,
+      "replies": 2,
+      "consistency": 2
+    },
+    "reviewers": [
+      "Text and tone checks",
+      "Dictionary (Wiktionary) and film subtitles (OpenSubtitles)",
+      "Blind reviewer (Claude Opus)",
+      "Street reader (Claude Sonnet 5.6)",
+      "Blind reader (Gemini 4 Neon)"
+    ],
+    "date": "2026-12-26"
+  },
+  "word-do-wash": {
+    "textHash": "c2a0488dd7605cc63d137b54ea1d5a1597fea5bc4772c3a6664ece6a4086f88c",
     "verdict": "approve",
     "risk": "low",
     "reasons": [],
@@ -14552,6 +14874,52 @@
       "Street reader (Claude Sonnet 5.6)"
     ],
     "date": "2026-12-25"
+  },
+  "word-evening": {
+    "textHash": "18b95e1cb1dce33f3d43c37976d39adad76976074ee8d76ea694689a6f241d70",
+    "verdict": "approve",
+    "risk": "low",
+    "reasons": [],
+    "scores": {
+      "meaning": 2,
+      "naturalness": 2,
+      "wordOrder": 2,
+      "register": 2,
+      "brevity": 2,
+      "replies": 2,
+      "consistency": 2
+    },
+    "reviewers": [
+      "Text and tone checks",
+      "Dictionary (Wiktionary) and film subtitles (OpenSubtitles)",
+      "Blind reviewer (Claude Opus)",
+      "Street reader (Claude Sonnet 5.6)",
+      "Blind reader (Gemini 4 Neon)"
+    ],
+    "date": "2026-12-26"
+  },
+  "word-every-day": {
+    "textHash": "01791145b0789c6c07950001e7ff2d56af66e78b809e0a6767cdb7236c8152d5",
+    "verdict": "approve",
+    "risk": "low",
+    "reasons": [],
+    "scores": {
+      "meaning": 2,
+      "naturalness": 2,
+      "wordOrder": 2,
+      "register": 2,
+      "brevity": 2,
+      "replies": 2,
+      "consistency": 2
+    },
+    "reviewers": [
+      "Text and tone checks",
+      "Dictionary (Wiktionary) and film subtitles (OpenSubtitles)",
+      "Blind reviewer (Claude Opus)",
+      "Street reader (Claude Sonnet 5.6)",
+      "Blind reader (Gemini 4 Neon)"
+    ],
+    "date": "2026-12-26"
   },
   "word-everyone": {
     "textHash": "78087b003433d28b458f1ce57de54b3b696362a3b0afe08ff0d9c87a0358b789",
@@ -15176,6 +15544,29 @@
     ],
     "date": "2026-12-25"
   },
+  "word-garlic": {
+    "textHash": "8bd59e0a9b2338bfec9c6878589d439fd4dfbaf5d6dd07631eaf7e295eb2322f",
+    "verdict": "approve",
+    "risk": "low",
+    "reasons": [],
+    "scores": {
+      "meaning": 2,
+      "naturalness": 2,
+      "wordOrder": 2,
+      "register": 2,
+      "brevity": 2,
+      "replies": 2,
+      "consistency": 2
+    },
+    "reviewers": [
+      "Text and tone checks",
+      "Dictionary (Wiktionary) and film subtitles (OpenSubtitles)",
+      "Blind reviewer (Claude Opus)",
+      "Street reader (Claude Sonnet 5.6)",
+      "Blind reader (Gemini 4 Neon)"
+    ],
+    "date": "2026-12-26"
+  },
   "word-gecko": {
     "textHash": "6c961976446424f295b96ec6d38787be63d6c60a4b5653bb840383e18d838750",
     "verdict": "approve",
@@ -15313,6 +15704,29 @@
       "Street reader (Claude Sonnet 5.6)"
     ],
     "date": "2026-12-25"
+  },
+  "word-grilled": {
+    "textHash": "311af97fc971e75f49d10242c8167ecec294a317b39999dc3d0d57c968763d9d",
+    "verdict": "approve",
+    "risk": "low",
+    "reasons": [],
+    "scores": {
+      "meaning": 2,
+      "naturalness": 2,
+      "wordOrder": 2,
+      "register": 2,
+      "brevity": 2,
+      "replies": 2,
+      "consistency": 2
+    },
+    "reviewers": [
+      "Text and tone checks",
+      "Dictionary (Wiktionary) and film subtitles (OpenSubtitles)",
+      "Blind reviewer (Claude Opus)",
+      "Street reader (Claude Sonnet 5.6)",
+      "Blind reader (Gemini 4 Neon)"
+    ],
+    "date": "2026-12-26"
   },
   "word-grilled-chicken": {
     "textHash": "497d01731266b0107959b69d2d97e7f70b25a6eb1896b1fac4920db96f880c7b",
@@ -15686,6 +16100,29 @@
     ],
     "date": "2026-12-25"
   },
+  "word-hour": {
+    "textHash": "b61c7a4c4f6d5a571b62df0c26868216e886396d8d988cab06ba0383a390c416",
+    "verdict": "approve",
+    "risk": "low",
+    "reasons": [],
+    "scores": {
+      "meaning": 2,
+      "naturalness": 2,
+      "wordOrder": 2,
+      "register": 2,
+      "brevity": 2,
+      "replies": 2,
+      "consistency": 2
+    },
+    "reviewers": [
+      "Text and tone checks",
+      "Dictionary (Wiktionary) and film subtitles (OpenSubtitles)",
+      "Blind reviewer (Claude Opus)",
+      "Street reader (Claude Sonnet 5.6)",
+      "Blind reader (Gemini 4 Neon)"
+    ],
+    "date": "2026-12-26"
+  },
   "word-how": {
     "textHash": "dd45017c36e00ba7a8cd13816efa153671ee76bd61c85592f5e51885513c6680",
     "verdict": "approve",
@@ -16014,6 +16451,236 @@
       "Street reader (Claude Sonnet 5.6)"
     ],
     "date": "2026-12-25"
+  },
+  "word-is-cheap": {
+    "textHash": "556ef0103bbba5bc42bc42616f71e235e7ce2f7a89399e213319f7c67f39859b",
+    "verdict": "approve",
+    "risk": "low",
+    "reasons": [],
+    "scores": {
+      "meaning": 2,
+      "naturalness": 2,
+      "wordOrder": 2,
+      "register": 2,
+      "brevity": 2,
+      "replies": 2,
+      "consistency": 2
+    },
+    "reviewers": [
+      "Text and tone checks",
+      "Dictionary (Wiktionary) and film subtitles (OpenSubtitles)",
+      "Blind reviewer (Claude Opus)",
+      "Street reader (Claude Sonnet 5.6)",
+      "Blind reader (Gemini 4 Neon)"
+    ],
+    "date": "2026-12-26"
+  },
+  "word-is-different": {
+    "textHash": "2553c3c1ebc22129e6c24ca77aaafc8ac821a412a9a04e875121d58dd69844cd",
+    "verdict": "approve",
+    "risk": "low",
+    "reasons": [],
+    "scores": {
+      "meaning": 2,
+      "naturalness": 2,
+      "wordOrder": 2,
+      "register": 2,
+      "brevity": 2,
+      "replies": 2,
+      "consistency": 2
+    },
+    "reviewers": [
+      "Text and tone checks",
+      "Dictionary (Wiktionary) and film subtitles (OpenSubtitles)",
+      "Blind reviewer (Claude Opus)",
+      "Street reader (Claude Sonnet 5.6)",
+      "Blind reader (Gemini 4 Neon)"
+    ],
+    "date": "2026-12-26"
+  },
+  "word-is-expensive": {
+    "textHash": "2fd925b9ecd4b6fa6ed18812a4f57ff67509c98155c81a5d9cc1dcb1dd8a0370",
+    "verdict": "approve",
+    "risk": "low",
+    "reasons": [],
+    "scores": {
+      "meaning": 2,
+      "naturalness": 2,
+      "wordOrder": 2,
+      "register": 2,
+      "brevity": 2,
+      "replies": 2,
+      "consistency": 2
+    },
+    "reviewers": [
+      "Text and tone checks",
+      "Dictionary (Wiktionary) and film subtitles (OpenSubtitles)",
+      "Blind reviewer (Claude Opus)",
+      "Street reader (Claude Sonnet 5.6)",
+      "Blind reader (Gemini 4 Neon)"
+    ],
+    "date": "2026-12-26"
+  },
+  "word-is-far": {
+    "textHash": "9d28ced1d9e11630d781c90d9d0f51b325f518575c3bf9cdf189058730aa6976",
+    "verdict": "approve",
+    "risk": "low",
+    "reasons": [],
+    "scores": {
+      "meaning": 2,
+      "naturalness": 2,
+      "wordOrder": 2,
+      "register": 2,
+      "brevity": 2,
+      "replies": 2,
+      "consistency": 2
+    },
+    "reviewers": [
+      "Text and tone checks",
+      "Dictionary (Wiktionary) and film subtitles (OpenSubtitles)",
+      "Blind reviewer (Claude Opus)",
+      "Street reader (Claude Sonnet 5.6)",
+      "Blind reader (Gemini 4 Neon)"
+    ],
+    "date": "2026-12-26"
+  },
+  "word-is-near": {
+    "textHash": "2371703fdc5ba818cfd4681ce90ff3ea8299ee11c0c5a5907f799f937be5c7f8",
+    "verdict": "approve",
+    "risk": "low",
+    "reasons": [],
+    "scores": {
+      "meaning": 2,
+      "naturalness": 2,
+      "wordOrder": 2,
+      "register": 2,
+      "brevity": 2,
+      "replies": 2,
+      "consistency": 2
+    },
+    "reviewers": [
+      "Text and tone checks",
+      "Dictionary (Wiktionary) and film subtitles (OpenSubtitles)",
+      "Blind reviewer (Claude Opus)",
+      "Street reader (Claude Sonnet 5.6)",
+      "Blind reader (Gemini 4 Neon)"
+    ],
+    "date": "2026-12-26"
+  },
+  "word-is-noisy": {
+    "textHash": "011b9e28312bc1e62987aad00f7c1f65c5758a896f74d3cfb579e6cdd0e8553c",
+    "verdict": "approve",
+    "risk": "low",
+    "reasons": [],
+    "scores": {
+      "meaning": 2,
+      "naturalness": 2,
+      "wordOrder": 2,
+      "register": 2,
+      "brevity": 2,
+      "replies": 2,
+      "consistency": 2
+    },
+    "reviewers": [
+      "Text and tone checks",
+      "Dictionary (Wiktionary) and film subtitles (OpenSubtitles)",
+      "Blind reviewer (Claude Opus)",
+      "Street reader (Claude Sonnet 5.6)",
+      "Blind reader (Gemini 4 Neon)"
+    ],
+    "date": "2026-12-26"
+  },
+  "word-is-quiet": {
+    "textHash": "59f542edca3587d46465672ab7b5a62764be27b81251c691f1148121d1625979",
+    "verdict": "approve",
+    "risk": "low",
+    "reasons": [],
+    "scores": {
+      "meaning": 2,
+      "naturalness": 2,
+      "wordOrder": 2,
+      "register": 2,
+      "brevity": 2,
+      "replies": 2,
+      "consistency": 2
+    },
+    "reviewers": [
+      "Text and tone checks",
+      "Dictionary (Wiktionary) and film subtitles (OpenSubtitles)",
+      "Blind reviewer (Claude Opus)",
+      "Street reader (Claude Sonnet 5.6)",
+      "Blind reader (Gemini 4 Neon)"
+    ],
+    "date": "2026-12-26"
+  },
+  "word-is-strong": {
+    "textHash": "c74fed9c9e037e596f5e304edc93563df1762edd8d070fda139c73a0940bcf19",
+    "verdict": "approve",
+    "risk": "low",
+    "reasons": [],
+    "scores": {
+      "meaning": 2,
+      "naturalness": 2,
+      "wordOrder": 2,
+      "register": 2,
+      "brevity": 2,
+      "replies": 2,
+      "consistency": 2
+    },
+    "reviewers": [
+      "Text and tone checks",
+      "Dictionary (Wiktionary) and film subtitles (OpenSubtitles)",
+      "Blind reviewer (Claude Opus)",
+      "Street reader (Claude Sonnet 5.6)",
+      "Blind reader (Gemini 4 Neon)"
+    ],
+    "date": "2026-12-26"
+  },
+  "word-is-the-same": {
+    "textHash": "cdd03a6af31c179e79dc32d12a3bd22eb992f8a9457633d86c3ec67590df7d87",
+    "verdict": "approve",
+    "risk": "low",
+    "reasons": [],
+    "scores": {
+      "meaning": 2,
+      "naturalness": 2,
+      "wordOrder": 2,
+      "register": 2,
+      "brevity": 2,
+      "replies": 2,
+      "consistency": 2
+    },
+    "reviewers": [
+      "Text and tone checks",
+      "Dictionary (Wiktionary) and film subtitles (OpenSubtitles)",
+      "Blind reviewer (Claude Opus)",
+      "Street reader (Claude Sonnet 5.6)",
+      "Blind reader (Gemini 4 Neon)"
+    ],
+    "date": "2026-12-26"
+  },
+  "word-is-weak": {
+    "textHash": "5f6b37871f1fbe54043fcdd6ea683e387157e5851158980388efe526befc0369",
+    "verdict": "approve",
+    "risk": "low",
+    "reasons": [],
+    "scores": {
+      "meaning": 2,
+      "naturalness": 2,
+      "wordOrder": 2,
+      "register": 2,
+      "brevity": 2,
+      "replies": 2,
+      "consistency": 2
+    },
+    "reviewers": [
+      "Text and tone checks",
+      "Dictionary (Wiktionary) and film subtitles (OpenSubtitles)",
+      "Blind reviewer (Claude Opus)",
+      "Street reader (Claude Sonnet 5.6)",
+      "Blind reader (Gemini 4 Neon)"
+    ],
+    "date": "2026-12-26"
   },
   "word-island": {
     "textHash": "7dc7f0c909ff25a72a6e81a128f69cd8dfe6c433c01104d069c7510021266058",
@@ -16360,6 +17027,29 @@
     ],
     "date": "2026-12-25"
   },
+  "word-lime": {
+    "textHash": "282f93acf68efe8710ba2e83f74ce2115878923523e96e526397b8de5e62c350",
+    "verdict": "approve",
+    "risk": "low",
+    "reasons": [],
+    "scores": {
+      "meaning": 2,
+      "naturalness": 2,
+      "wordOrder": 2,
+      "register": 2,
+      "brevity": 2,
+      "replies": 2,
+      "consistency": 2
+    },
+    "reviewers": [
+      "Text and tone checks",
+      "Dictionary (Wiktionary) and film subtitles (OpenSubtitles)",
+      "Blind reviewer (Claude Opus)",
+      "Street reader (Claude Sonnet 5.6)",
+      "Blind reader (Gemini 4 Neon)"
+    ],
+    "date": "2026-12-26"
+  },
   "word-lime-juice": {
     "textHash": "be36c4f718c5e68b47ffc227aa24233cfd313c9868f7824d7ef37920aa91a6a6",
     "verdict": "approve",
@@ -16636,6 +17326,29 @@
     ],
     "date": "2026-12-25"
   },
+  "word-minute": {
+    "textHash": "5230133a09e21532760e2481eed717ad70701baeffafe29c7abf7fb72e7df926",
+    "verdict": "approve",
+    "risk": "low",
+    "reasons": [],
+    "scores": {
+      "meaning": 2,
+      "naturalness": 2,
+      "wordOrder": 2,
+      "register": 2,
+      "brevity": 2,
+      "replies": 2,
+      "consistency": 2
+    },
+    "reviewers": [
+      "Text and tone checks",
+      "Dictionary (Wiktionary) and film subtitles (OpenSubtitles)",
+      "Blind reviewer (Claude Opus)",
+      "Street reader (Claude Sonnet 5.6)",
+      "Blind reader (Gemini 4 Neon)"
+    ],
+    "date": "2026-12-26"
+  },
   "word-monday": {
     "textHash": "e88e5e67fb9182c5d048cfc6beb45343b66fe313d55087f5677a38403b17ba45",
     "verdict": "approve",
@@ -16664,6 +17377,52 @@
     "verdict": "approve",
     "risk": "low",
     "reasons": [],
+    "scores": {
+      "meaning": 2,
+      "naturalness": 2,
+      "wordOrder": 2,
+      "register": 2,
+      "brevity": 2,
+      "replies": 2,
+      "consistency": 2
+    },
+    "reviewers": [
+      "Text and tone checks",
+      "Dictionary (Wiktionary) and film subtitles (OpenSubtitles)",
+      "Blind reviewer (Claude Opus)",
+      "Street reader (Claude Sonnet 5.6)",
+      "Blind reader (Gemini 4 Neon)"
+    ],
+    "date": "2026-12-26"
+  },
+  "word-month": {
+    "textHash": "4785de740c3dbca2018f9ef507b305fffa2a425e7d77d2dcf00be5e7986f6b53",
+    "verdict": "approve",
+    "risk": "low",
+    "reasons": [],
+    "scores": {
+      "meaning": 2,
+      "naturalness": 2,
+      "wordOrder": 2,
+      "register": 2,
+      "brevity": 2,
+      "replies": 2,
+      "consistency": 2
+    },
+    "reviewers": [
+      "Text and tone checks",
+      "Dictionary (Wiktionary) and film subtitles (OpenSubtitles)",
+      "Blind reviewer (Claude Opus)",
+      "Street reader (Claude Sonnet 5.6)",
+      "Blind reader (Gemini 4 Neon)"
+    ],
+    "date": "2026-12-26"
+  },
+  "word-morning": {
+    "textHash": "459fd66e60710833ba46f2537d04c313cf1f1cd717e63ab731f1be7fb3075a23",
+    "verdict": "approve",
+    "risk": "medium",
+    "reasons": ["Street reader (Claude Sonnet 5.6) would say \"ตอนเช้า\"."],
     "scores": {
       "meaning": 2,
       "naturalness": 2,
@@ -16845,6 +17604,29 @@
     ],
     "date": "2026-12-25"
   },
+  "word-mushroom": {
+    "textHash": "07d789734bb9a382e4ee6f0ddfabd6cb8678903d125c10d2c518c20264df8a4d",
+    "verdict": "approve",
+    "risk": "low",
+    "reasons": [],
+    "scores": {
+      "meaning": 2,
+      "naturalness": 2,
+      "wordOrder": 2,
+      "register": 2,
+      "brevity": 2,
+      "replies": 2,
+      "consistency": 2
+    },
+    "reviewers": [
+      "Text and tone checks",
+      "Dictionary (Wiktionary) and film subtitles (OpenSubtitles)",
+      "Blind reviewer (Claude Opus)",
+      "Street reader (Claude Sonnet 5.6)",
+      "Blind reader (Gemini 4 Neon)"
+    ],
+    "date": "2026-12-26"
+  },
   "word-neck": {
     "textHash": "53a5ea333a4436605009df3d02852159f508e183ec692760772a457d3c42a617",
     "verdict": "approve",
@@ -17009,6 +17791,29 @@
       "Street reader (Claude Sonnet 5.6)"
     ],
     "date": "2026-12-25"
+  },
+  "word-night": {
+    "textHash": "fd002e8aa2c4131aa698017a209ef2a587e5d082a38a49f259a90aeb7eade318",
+    "verdict": "approve",
+    "risk": "low",
+    "reasons": [],
+    "scores": {
+      "meaning": 2,
+      "naturalness": 2,
+      "wordOrder": 2,
+      "register": 2,
+      "brevity": 2,
+      "replies": 2,
+      "consistency": 2
+    },
+    "reviewers": [
+      "Text and tone checks",
+      "Dictionary (Wiktionary) and film subtitles (OpenSubtitles)",
+      "Blind reviewer (Claude Opus)",
+      "Street reader (Claude Sonnet 5.6)",
+      "Blind reader (Gemini 4 Neon)"
+    ],
+    "date": "2026-12-26"
   },
   "word-nine": {
     "textHash": "8dd6ad6da1773b40af2eeeb9f03bb5021f82950a5009add642f1500f2344bd61",
@@ -18996,6 +19801,29 @@
     ],
     "date": "2026-12-25"
   },
+  "word-soup": {
+    "textHash": "ef8365efe169fc393be5039d00d709cae230619570d9536cae091027b6a1cfbc",
+    "verdict": "approve",
+    "risk": "low",
+    "reasons": [],
+    "scores": {
+      "meaning": 2,
+      "naturalness": 2,
+      "wordOrder": 2,
+      "register": 2,
+      "brevity": 2,
+      "replies": 2,
+      "consistency": 2
+    },
+    "reviewers": [
+      "Text and tone checks",
+      "Dictionary (Wiktionary) and film subtitles (OpenSubtitles)",
+      "Blind reviewer (Claude Opus)",
+      "Street reader (Claude Sonnet 5.6)",
+      "Blind reader (Gemini 4 Neon)"
+    ],
+    "date": "2026-12-26"
+  },
   "word-sour": {
     "textHash": "9b3c44c2ad853402666c1db6b13c7b6e9ffb25b5237b4c0040eaf9e8fc6170ce",
     "verdict": "approve",
@@ -19087,6 +19915,29 @@
       "Street reader (Claude Sonnet 5.6)"
     ],
     "date": "2026-12-25"
+  },
+  "word-stir-fried": {
+    "textHash": "4b78e9c8af1c117bc2727bf8030603d11d71ca6a11df86ac1fc180eaca1e8d56",
+    "verdict": "approve",
+    "risk": "low",
+    "reasons": [],
+    "scores": {
+      "meaning": 2,
+      "naturalness": 2,
+      "wordOrder": 2,
+      "register": 2,
+      "brevity": 2,
+      "replies": 2,
+      "consistency": 2
+    },
+    "reviewers": [
+      "Text and tone checks",
+      "Dictionary (Wiktionary) and film subtitles (OpenSubtitles)",
+      "Blind reviewer (Claude Opus)",
+      "Street reader (Claude Sonnet 5.6)",
+      "Blind reader (Gemini 4 Neon)"
+    ],
+    "date": "2026-12-26"
   },
   "word-stomach": {
     "textHash": "79c77e747f948f74fff0df2449bb3603528fa25b6b077701018f4c30e7e48cb9",
@@ -19855,6 +20706,29 @@
     ],
     "date": "2026-12-25"
   },
+  "word-tofu": {
+    "textHash": "e2824c1c910873c3136b88751d93d944ca9b59dec1a6bf793889769ba755c3f7",
+    "verdict": "approve",
+    "risk": "low",
+    "reasons": [],
+    "scores": {
+      "meaning": 2,
+      "naturalness": 2,
+      "wordOrder": 2,
+      "register": 2,
+      "brevity": 2,
+      "replies": 2,
+      "consistency": 2
+    },
+    "reviewers": [
+      "Text and tone checks",
+      "Dictionary (Wiktionary) and film subtitles (OpenSubtitles)",
+      "Blind reviewer (Claude Opus)",
+      "Street reader (Claude Sonnet 5.6)",
+      "Blind reader (Gemini 4 Neon)"
+    ],
+    "date": "2026-12-26"
+  },
   "word-tom-yum": {
     "textHash": "b57c0c589e86c97ea848321d39d34b13a3e891e251f21750f47e0be63c74f5c6",
     "verdict": "approve",
@@ -20545,6 +21419,29 @@
     ],
     "date": "2026-12-25"
   },
+  "word-week": {
+    "textHash": "1a5f1cab2744567a282f2ca1bbb5672a0a661be1e9268d20490620d00634fc2e",
+    "verdict": "approve",
+    "risk": "low",
+    "reasons": [],
+    "scores": {
+      "meaning": 2,
+      "naturalness": 2,
+      "wordOrder": 2,
+      "register": 2,
+      "brevity": 2,
+      "replies": 2,
+      "consistency": 2
+    },
+    "reviewers": [
+      "Text and tone checks",
+      "Dictionary (Wiktionary) and film subtitles (OpenSubtitles)",
+      "Blind reviewer (Claude Opus)",
+      "Street reader (Claude Sonnet 5.6)",
+      "Blind reader (Gemini 4 Neon)"
+    ],
+    "date": "2026-12-26"
+  },
   "word-weekend": {
     "textHash": "b39116fb17a6b8acac8121ee1acaa05b1b88f192f01ae2015100e9b6b7714e7d",
     "verdict": "approve",
@@ -20889,6 +21786,29 @@
       "Street reader (Claude Sonnet 5.6)"
     ],
     "date": "2026-12-25"
+  },
+  "word-year": {
+    "textHash": "fbe82ced4871fdef9c8d1ec52e5e492eb8a8fe6d2094360f6233a9960932ba5a",
+    "verdict": "approve",
+    "risk": "low",
+    "reasons": [],
+    "scores": {
+      "meaning": 2,
+      "naturalness": 2,
+      "wordOrder": 2,
+      "register": 2,
+      "brevity": 2,
+      "replies": 2,
+      "consistency": 2
+    },
+    "reviewers": [
+      "Text and tone checks",
+      "Dictionary (Wiktionary) and film subtitles (OpenSubtitles)",
+      "Blind reviewer (Claude Opus)",
+      "Street reader (Claude Sonnet 5.6)",
+      "Blind reader (Gemini 4 Neon)"
+    ],
+    "date": "2026-12-26"
   },
   "word-yellow": {
     "textHash": "1825c6e541a64f7cf25fa7b2d12a483c0e4b7c9efeeb9bcc86b11aa7b80f66fa",

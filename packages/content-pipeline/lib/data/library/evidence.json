@@ -9,6 +9,7 @@
     "กรอบ": ["grɔ̀ɔp"],
     "กระ": ["grà"],
     "กระจก": ["grà-jòk"],
+    "กระเทียม": ["grà-tiiam"],
     "กระเป๋า": ["grà-bpǎo"],
     "กระแทก": ["grà-tɛ̂ɛk"],
     "กระโปรง": ["grà-bproong"],
@@ -16,6 +17,8 @@
     "กรุงเทพ": ["grung-têep"],
     "กลับ": ["glàp"],
     "กลัว": ["gluua"],
+    "กลาง": ["glaang"],
+    "กลางคืน": ["glaang-kʉʉn"],
     "กลิ่น": ["glìn"],
     "กลุ่ม": ["glùm"],
     "กล่อง": ["glɔ̀ng"],
@@ -190,6 +193,7 @@
     "ซีอิ๊ว": ["sii-íu"],
     "ซี่": ["sîi"],
     "ซื้อ": ["sʉ́ʉ"],
+    "ซุป": ["súp"],
     "ซ้อม": ["sɔ́ɔm"],
     "ซ้าย": ["sáai"],
     "ญี่ปุ่น": ["yîi-bpùn"],
@@ -600,6 +604,7 @@
     "ล้ม": ["lóm"],
     "ล้อ": ["lɔ́ɔ"],
     "ล้อเล่น": ["lɔ́ɔ-lên"],
+    "ล้าง": ["láang"],
     "ว": ["wɔɔ", "wɔɔ-wɛ̌ɛn"],
     "วอร์ม": [],
     "วัง": ["wang"],
@@ -788,6 +793,8 @@
     "อื่น": ["ʉ̀ʉn"],
     "อุ่น": ["ùn"],
     "อเมริกา": ["à-mee-rí-gaa"],
+    "อ่อน": ["ɔ̀ɔn", "ɔ̀n"],
+    "อ่อนแอ": ["ɔ̀ɔn-ɛɛ"],
     "อ่าน": ["àan"],
     "อ้าว": ["âao"],
     "อ๋อ": [],
@@ -822,6 +829,7 @@
     "เงาะ": ["ngɔ́"],
     "เงิน": ["ngən"],
     "เงินสด": ["ngən-sòt"],
+    "เงียบ": ["ngîiap"],
     "เจ": ["jee"],
     "เจอ": ["jəə"],
     "เจียว": ["jiao"],
@@ -858,8 +866,11 @@
     "เต็ม": ["dtem"],
     "เต็มที่": ["dtem-tîi"],
     "เต้น": ["dtên"],
+    "เต้า": ["dtâo"],
+    "เต้าหู้": ["dtâo-hûu"],
     "เทพ": ["têep", "têep-", "têep-pá-"],
     "เทศ": ["têet", "têet-sà-"],
+    "เทียม": ["tiiam"],
     "เที่ยง": ["tîiang"],
     "เที่ยงคืน": ["tîiang-kʉʉn"],
     "เที่ยว": ["tîao"],
@@ -904,6 +915,7 @@
     "เยอะ": ["yə́"],
     "เย็น": ["yen"],
     "เรา": ["rao"],
+    "เริ่ม": ["rə̂əm"],
     "เรียก": ["rîiak"],
     "เรียน": ["riian"],
     "เรือ": ["rʉʉa"],
@@ -944,6 +956,7 @@
     "เหรอ": ["rə̌ə"],
     "เหลือ": ["lʉ̌ʉa"],
     "เหลือง": ["lʉ̌ʉang"],
+    "เห็ด": ["hèt"],
     "เห็น": ["hěn"],
     "เอ": ["ee"],
     "เอง": ["eeng"],
@@ -957,6 +970,7 @@
     "แก้ว": ["gɛ̂ɛo"],
     "แขน": ["kɛ̌ɛn"],
     "แข็ง": ["kɛ̌ng"],
+    "แข็งแรง": ["kɛ̌ng-rɛɛng"],
     "แค": ["kɛɛ"],
     "แคนาดา": ["kɛɛ-naa-daa"],
     "แค่": ["kɛ̂ɛ"],
@@ -1008,6 +1022,7 @@
     "แล้ว": ["lɛ́ɛo"],
     "แล้วก็": ["lɛ́ɛo-gɔ̂ɔ"],
     "แล้วแต่": [],
+    "แอ": ["ɛɛ"],
     "แอร์": ["ɛɛ"],
     "โกรธ": ["gròot"],
     "โจ๊ก": ["jóok"],
@@ -1105,6 +1120,11 @@
       "within": 1,
       "commonerOrder": null
     },
+    "กระเทียม": {
+      "whole": 12,
+      "within": 361,
+      "commonerOrder": null
+    },
     "กระเป๋า": {
       "whole": 69,
       "within": 9200,
@@ -1143,6 +1163,11 @@
     "กลัว": {
       "whole": 80,
       "within": 33099,
+      "commonerOrder": null
+    },
+    "กลางคืน": {
+      "whole": 9,
+      "within": 2828,
       "commonerOrder": null
     },
     "กลิ่นแรงแต่อร่อย": {
@@ -2345,6 +2370,11 @@
       "within": 687,
       "commonerOrder": null
     },
+    "ชั่วโมง": {
+      "whole": 127,
+      "within": 10989,
+      "commonerOrder": null
+    },
     "ชา": {
       "whole": 73,
       "within": 168617,
@@ -2528,6 +2558,11 @@
     "ซื้อตั๋วที่ไหน": {
       "whole": 1,
       "within": 1,
+      "commonerOrder": null
+    },
+    "ซุป": {
+      "whole": 26,
+      "within": 4349,
       "commonerOrder": null
     },
     "ซ้อมอีกนิดเดียวก่อนนะ": {
@@ -2755,6 +2790,11 @@
       "within": 148,
       "commonerOrder": null
     },
+    "ตอนเย็น": {
+      "whole": 7,
+      "within": 538,
+      "commonerOrder": null
+    },
     "ตอนเย็นไม่ค่อยเร็ว": {
       "whole": 0,
       "within": 0,
@@ -2860,6 +2900,11 @@
       "within": 0,
       "commonerOrder": null
     },
+    "ต่างกัน": {
+      "whole": 4,
+      "within": 4388,
+      "commonerOrder": null
+    },
     "ต่างกันยังไง": {
       "whole": 9,
       "within": 165,
@@ -2868,6 +2913,11 @@
     "ต้นไม้": {
       "whole": 55,
       "within": 2979,
+      "commonerOrder": null
+    },
+    "ต้ม": {
+      "whole": 7,
+      "within": 3702,
       "commonerOrder": null
     },
     "ต้มข่าไก่หนึ่งถ้วย": {
@@ -2930,6 +2980,11 @@
       "within": 0,
       "commonerOrder": null
     },
+    "ถูก": {
+      "whole": 341,
+      "within": 127482,
+      "commonerOrder": null
+    },
     "ถูกแล้วเป๊ะเลย": {
       "whole": 0,
       "within": 0,
@@ -2983,6 +3038,11 @@
     "ถ้าเสียอีกโทรมานะ": {
       "whole": 0,
       "within": 0,
+      "commonerOrder": null
+    },
+    "ทอด": {
+      "whole": 15,
+      "within": 5831,
       "commonerOrder": null
     },
     "ทะเล": {
@@ -3135,6 +3195,11 @@
       "within": 46782,
       "commonerOrder": null
     },
+    "ทุกวัน": {
+      "whole": 66,
+      "within": 6881,
+      "commonerOrder": null
+    },
     "ทุเรียน": {
       "whole": 3,
       "within": 14,
@@ -3238,6 +3303,11 @@
     "นา": {
       "whole": 62,
       "within": 515301,
+      "commonerOrder": null
+    },
+    "นาที": {
+      "whole": 385,
+      "within": 19548,
       "commonerOrder": null
     },
     "นิดหน่อย": {
@@ -3555,6 +3625,11 @@
       "within": 14,
       "commonerOrder": null
     },
+    "ปี": {
+      "whole": 684,
+      "within": 74887,
+      "commonerOrder": null
+    },
     "ป่า": {
       "whole": 23,
       "within": 15781,
@@ -3583,6 +3658,11 @@
     "ผัก": {
       "whole": 13,
       "within": 2099,
+      "commonerOrder": null
+    },
+    "ผัด": {
+      "whole": 1,
+      "within": 445,
       "commonerOrder": null
     },
     "ผัดกะเพราหมูสับไม่ใส่พริกเพิ่มไข่ดาว": {
@@ -3718,6 +3798,11 @@
     "พระอาทิตย์": {
       "whole": 22,
       "within": 1378,
+      "commonerOrder": null
+    },
+    "พริก": {
+      "whole": 3,
+      "within": 889,
       "commonerOrder": null
     },
     "พรุ่งนี้": {
@@ -3943,6 +4028,11 @@
     "มด": {
       "whole": 18,
       "within": 127444,
+      "commonerOrder": null
+    },
+    "มะนาว": {
+      "whole": 7,
+      "within": 433,
       "commonerOrder": null
     },
     "มะพร้าว": {
@@ -4500,6 +4590,11 @@
       "within": 1625,
       "commonerOrder": null
     },
+    "ย่าง": {
+      "whole": 2,
+      "within": 311300,
+      "commonerOrder": null
+    },
     "รถ": {
       "whole": 74,
       "within": 142934,
@@ -4795,6 +4890,11 @@
       "within": 15,
       "commonerOrder": null
     },
+    "ลอง": {
+      "whole": 38,
+      "within": 36631,
+      "commonerOrder": null
+    },
     "ลองดูเลย": {
       "whole": 0,
       "within": 17,
@@ -4875,6 +4975,11 @@
       "within": 5959,
       "commonerOrder": null
     },
+    "ล้าง": {
+      "whole": 31,
+      "within": 7388,
+      "commonerOrder": null
+    },
     "วอร์มหรือยัง": {
       "whole": 0,
       "within": 0,
@@ -4883,6 +4988,11 @@
     "วัด": {
       "whole": 2,
       "within": 12789,
+      "commonerOrder": null
+    },
+    "วัน": {
+      "whole": 191,
+      "within": 136101,
       "commonerOrder": null
     },
     "วันจันทร์": {
@@ -5195,6 +5305,11 @@
       "within": 0,
       "commonerOrder": null
     },
+    "สอน": {
+      "whole": 13,
+      "within": 13282,
+      "commonerOrder": null
+    },
     "สอนที่เมืองไทยเหรอ": {
       "whole": 0,
       "within": 0,
@@ -5465,6 +5580,11 @@
       "within": 1,
       "commonerOrder": null
     },
+    "ส่ง": {
+      "whole": 35,
+      "within": 49907,
+      "commonerOrder": null
+    },
     "ส่งสลิปมาด้วยนะ": {
       "whole": 0,
       "within": 0,
@@ -5625,6 +5745,11 @@
       "within": 0,
       "commonerOrder": null
     },
+    "หยุด": {
+      "whole": 2993,
+      "within": 51629,
+      "commonerOrder": null
+    },
     "หยุดก่อน": {
       "whole": 594,
       "within": 1638,
@@ -5743,6 +5868,11 @@
     "หั่นให้หน่อย": {
       "whole": 0,
       "within": 0,
+      "commonerOrder": null
+    },
+    "หา": {
+      "whole": 4676,
+      "within": 305224,
       "commonerOrder": null
     },
     "หายเร็วๆนะ": {
@@ -6165,6 +6295,11 @@
       "within": 0,
       "commonerOrder": null
     },
+    "อาทิตย์": {
+      "whole": 56,
+      "within": 12727,
+      "commonerOrder": null
+    },
     "อาทิตย์นี้": {
       "whole": 8,
       "within": 1082,
@@ -6258,6 +6393,11 @@
     "อเมริกา": {
       "whole": 115,
       "within": 5762,
+      "commonerOrder": null
+    },
+    "อ่อนแอ": {
+      "whole": 38,
+      "within": 3325,
       "commonerOrder": null
     },
     "อ่าน": {
@@ -6495,6 +6635,16 @@
       "within": 0,
       "commonerOrder": null
     },
+    "เงียบ": {
+      "whole": 563,
+      "within": 11518,
+      "commonerOrder": null
+    },
+    "เจอ": {
+      "whole": 50,
+      "within": 79695,
+      "commonerOrder": null
+    },
     "เจอกัน": {
       "whole": 176,
       "within": 16190,
@@ -6598,6 +6748,11 @@
     "เช่าเป็นอาทิตย์ถูกกว่า": {
       "whole": 0,
       "within": 0,
+      "commonerOrder": null
+    },
+    "เช้า": {
+      "whole": 23,
+      "within": 17292,
       "commonerOrder": null
     },
     "เช้าหรือบ่าย": {
@@ -6725,6 +6880,11 @@
       "within": 0,
       "commonerOrder": null
     },
+    "เดือน": {
+      "whole": 115,
+      "within": 16167,
+      "commonerOrder": null
+    },
     "เดือนพฤษภาคม": {
       "whole": 2,
       "within": 73,
@@ -6768,6 +6928,11 @@
     "เต็มแล้วรอได้ไหม": {
       "whole": 0,
       "within": 0,
+      "commonerOrder": null
+    },
+    "เต้าหู้": {
+      "whole": 11,
+      "within": 529,
       "commonerOrder": null
     },
     "เที่ยง": {
@@ -7110,6 +7275,11 @@
       "within": 0,
       "commonerOrder": null
     },
+    "เริ่ม": {
+      "whole": 342,
+      "within": 49321,
+      "commonerOrder": null
+    },
     "เรียกช่างให้หน่อย": {
       "whole": 0,
       "within": 0,
@@ -7240,6 +7410,11 @@
       "within": 1,
       "commonerOrder": null
     },
+    "เล่น": {
+      "whole": 50,
+      "within": 51931,
+      "commonerOrder": null
+    },
     "เล่นกีฬาไหม": {
       "whole": 0,
       "within": 2,
@@ -7283,6 +7458,11 @@
     "เสาร์อาทิตย์ชอบทำอะไร": {
       "whole": 0,
       "within": 0,
+      "commonerOrder": null
+    },
+    "เสียงดัง": {
+      "whole": 25,
+      "within": 2246,
       "commonerOrder": null
     },
     "เสียงดังมาก": {
@@ -7368,6 +7548,11 @@
     "เหลือแค่ริมทางเดิน": {
       "whole": 0,
       "within": 0,
+      "commonerOrder": null
+    },
+    "เห็ด": {
+      "whole": 13,
+      "within": 668,
       "commonerOrder": null
     },
     "เอา": {
@@ -7545,6 +7730,11 @@
       "within": 4805,
       "commonerOrder": null
     },
+    "แข็งแรง": {
+      "whole": 25,
+      "within": 4122,
+      "commonerOrder": null
+    },
     "แคนาดา": {
       "whole": 26,
       "within": 411,
@@ -7668,6 +7858,11 @@
     "แป๊บเดียวเอง": {
       "whole": 10,
       "within": 81,
+      "commonerOrder": null
+    },
+    "แพง": {
+      "whole": 8,
+      "within": 6410,
       "commonerOrder": null
     },
     "แพงไปหน่อย": {
@@ -7838,6 +8033,11 @@
     "โต๊ะ": {
       "whole": 50,
       "within": 5305,
+      "commonerOrder": null
+    },
+    "โทร": {
+      "whole": 58,
+      "within": 52132,
       "commonerOrder": null
     },
     "โปรนี้ดีนะ": {

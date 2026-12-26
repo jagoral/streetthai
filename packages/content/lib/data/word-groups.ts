@@ -16,18 +16,36 @@ export const wordGroups: readonly WordGroup[] = [
     setIds: ["countries", "jobs", "i-you-we", "family", "people", "feelings"],
   },
   { title: "Questions and small words", setIds: ["question-words", "joining-words"] },
-  { title: "Time", setIds: ["when-and-how-often", "days", "times", "months"] },
+  {
+    title: "Time",
+    setIds: ["when-and-how-often", "days", "times", "minutes-hours-years", "months"],
+  },
   {
     title: "Doing things",
-    setIds: ["everyday-actions", "useful-verbs", "speaking-and-thinking", "free-time-activities"],
+    setIds: [
+      "everyday-actions",
+      "useful-verbs",
+      "more-everyday-verbs",
+      "speaking-and-thinking",
+      "free-time-activities",
+    ],
   },
   {
     title: "Food and drink",
-    setIds: ["foods", "thai-dishes", "fruits", "drinks", "coffee", "tastes", "on-the-table"],
+    setIds: [
+      "foods",
+      "thai-dishes",
+      "fried-grilled-boiled",
+      "fruits",
+      "drinks",
+      "coffee",
+      "tastes",
+      "on-the-table",
+    ],
   },
   {
     title: "Describing things",
-    setIds: ["good-bad-easy-difficult", "size-weight-age-speed", "colours"],
+    setIds: ["good-bad-easy-difficult", "opposites", "size-weight-age-speed", "colours"],
   },
   { title: "Finding your way", setIds: ["where-things-are", "places-in-town", "transport-words"] },
   {
