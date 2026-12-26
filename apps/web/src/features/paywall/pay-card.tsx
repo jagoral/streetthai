@@ -3,13 +3,12 @@ import { WarningIcon } from "../../components/warning-icon.tsx";
 import { paywallRefundLine } from "../../legal/refund.ts";
 import { cn } from "../../lib/utils.ts";
 import { stageWidth } from "../../stage/stage-frame.tsx";
-import { useStageWindow, type StageWindow } from "../../stage/stage-window.ts";
+import type { StageWindow } from "../../stage/stage-window.ts";
 import { ConsentBox } from "./consent-box.tsx";
 import { EU_ART_16M_CONSENT_LABEL, PASS_PRICE } from "./offer.ts";
 import {
   activatingLabel,
   activatingWords,
-  audioLine,
   checkingLabel,
   declinedWords,
   passName,
@@ -136,9 +135,8 @@ export function PayCard({ paywall, extends: isExtension = false }: PayCardProps)
   );
 }
 
-/** The quiet lines under an offer. In a small window they also hold `audio`. */
-export function SmallPrint({ audio = false }: SmallPrintProps) {
-  const isSmall = useStageWindow().width < 1200;
+/** The quiet lines under an offer. */
+export function SmallPrint() {
   return (
     <div className="flex shrink-0 flex-wrap gap-x-1.5 text-ui-xs leading-5 text-muted-foreground roomy:text-ui-sm grand:text-ui-note">
       <a
@@ -149,16 +147,11 @@ export function SmallPrint({ audio = false }: SmallPrintProps) {
       >
         {paywallRefundLine}
       </a>
-      {isSmall && audio && <p>{audioLine}</p>}
       <p>
         <StatementLine />
       </p>
     </div>
   );
-}
-
-export interface SmallPrintProps {
-  audio?: boolean;
 }
 
 interface CheckoutNoteProps {

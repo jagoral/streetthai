@@ -17,14 +17,7 @@ import type { OfferLead } from "./offer-lead.ts";
 import { passLines } from "./offer-words.ts";
 import type { OfferCounts } from "./offer.ts";
 import { PayCard, SmallPrint, offerColumns } from "./pay-card.tsx";
-import {
-  AfterThePass,
-  AlwaysFree,
-  audioLine,
-  endedWords,
-  offerIcons,
-  passName,
-} from "./paywall-words.tsx";
+import { AfterThePass, AlwaysFree, endedWords, offerIcons, passName } from "./paywall-words.tsx";
 import { StageGap, StageTitle, isCompact, rem } from "./stage-parts.tsx";
 import type { Paywall } from "./use-paywall.ts";
 
@@ -77,7 +70,6 @@ export function OfferStage({ paywall, counts, lead, onBack, save }: OfferStagePr
       <p>
         <AfterThePass />
       </p>
-      {isWide && <p>{audioLine}</p>}
     </div>
   );
 
@@ -169,7 +161,7 @@ export function OfferStage({ paywall, counts, lead, onBack, save }: OfferStagePr
                   : 26
         }
       />
-      <SmallPrint audio />
+      <SmallPrint />
     </StageFrame>
   );
 }

@@ -1,8 +1,12 @@
-import { formsOf, no, wordsOf } from "./matching.ts";
+import type { DishSummary, PhraseSummary, WordSetSummary } from "@streetthai/content";
+import { extraSetWords, extraWords } from "./extra-words.ts";
+import { asksAboutFood, formsOf, no, smallWords, wordsOf } from "./matching.ts";
+import { isOtherWord, otherWordsFor } from "./other-words.ts";
 
 /**
  * Whether the text names a food, a diet or something that is refused. It only decides how early the page says
- * how dishes are found. A food that is missing here still has that line, at the end.
+ * how dishes are found. A food that is missing here still has that line, at the end, because it is not
+ * plainly something else.
  */
 export function namesFood(text: string): boolean {
   const words = wordsOf(text);
@@ -11,6 +15,35 @@ export function namesFood(text: string): boolean {
     words.some((word) => refusals.has(word) || formsOf(word).some((form) => known.has(form))) ||
     foods.some((food) => typed.includes(` ${food} `))
   );
+}
+
+/** The texts of the app that can show that a word has nothing to do with food. */
+export interface TextsOfApp {
+  readonly sets: readonly Pick<WordSetSummary, "id" | "title" | "words">[];
+  readonly phrases: readonly Pick<PhraseSummary, "id" | "meaning">[];
+  readonly dishes: readonly Pick<DishSummary, "name" | "description">[];
+}
+
+/**
+ * Whether the text is plainly not about food, as "friend" and "thank you", so that how dishes are found would
+ * be nonsense. When in doubt it is not: every word that carries meaning has to be a whole word that the app
+ * says, and never beside a food or about a dish. So an unknown word, one that is still being typed, and a
+ * name in another language all count as a possible food.
+ */
+export function isPlainlyNoFood(text: string, where: TextsOfApp): boolean {
+  const typed = wordsOf(text);
+  if (namesFood(text) || asksAboutFood(text) || typed.some(isAboutEating)) return false;
+  if (typed.some(startsFood)) return false;
+  const meant = typed.filter((word) => !smallWords.has(word));
+  if (meant.length === 0) return typed.length > 1;
+  const texts = textsOf(where);
+  const ofDishes = textOfDishes(where);
+  return meant.every((word) => {
+    const forms = [...formsOf(word), ...(isOtherWord(word) ? otherWordsFor(word) : [])];
+    if (forms.some((form) => ofDishes.includes(` ${form} `))) return false;
+    const having = texts.filter((said) => forms.some((form) => said.includes(` ${form} `)));
+    return having.length > 0 && !having.some((said) => said.trim().split(" ").some(isAboutEating));
+  });
 }
 
 /** What people avoid, in English and as menus write it in Latin letters. None of them finds a dish. */
@@ -52,3 +85,57 @@ const known: ReadonlySet<string> = new Set([
 ]);
 
 const refusals: ReadonlySet<string> = new Set([no, "free"]);
+
+/** Words around food that name none. A text with one of them says nothing about its other words. */
+const aroundFood: ReadonlySet<string> = new Set(
+  [
+    "eat eating ate food meal breakfast lunch dinner supper snack hungry thirsty drink drinking restaurant",
+    "cook cooking cooked chef kitchen menu order dish plate bowl spoon fork knife chopstick glass cup bottle straw ice",
+    "taste tasty delicious yummy sweet sour salty spicy bitter bland spice hot fresh raw fried grilled boiled",
+    "steamed roast roasted diet ingredient contain contains inside with safe allergic allergy intolerant",
+    "water juice coffee tea beer wine alcohol whisky soda smoothie shake bread cake dessert soup salad curry",
+    "fruit orange apple lemon grape melon watermelon pineapple durian rambutan mangosteen lychee longan guava",
+    "strawberry sauce oil herb corn potato carrot cucumber stall takeaway portion piece",
+    "animal ant snake insect frog bird cow pig goat lamb stomach stomachache belly peel mai",
+  ].flatMap((line) => line.split(" ")),
+);
+
+/** "sea" can become "seafood". */
+function startsFood(word: string): boolean {
+  return word.length > 1 && foods.some((food) => food.startsWith(word));
+}
+
+function isAboutEating(word: string): boolean {
+  return formsOf(word).some((form) => aroundFood.has(form) || known.has(form));
+}
+
+const textsBefore = new WeakMap<TextsOfApp["phrases"], readonly string[]>();
+const dishesBefore = new WeakMap<TextsOfApp["dishes"], string>();
+
+/** The names and descriptions of all dishes in single words, with a space at both ends. */
+function textOfDishes({ dishes }: TextsOfApp): string {
+  const before = dishesBefore.get(dishes);
+  if (before !== undefined) return before;
+  const said = dishes.flatMap(({ name, description }) => wordsOf(`${name} ${description}`));
+  const text = ` ${said.join(" ")} `;
+  dishesBefore.set(dishes, text);
+  return text;
+}
+
+/**
+ * Every phrase with its extra words, and every word of a Word Set with the name of its set, in single words
+ * with a space at both ends. They are kept, because each letter that the Learner types asks for them.
+ */
+function textsOf({ sets, phrases }: TextsOfApp): readonly string[] {
+  const before = textsBefore.get(phrases);
+  if (before !== undefined) return before;
+  const texts = [
+    ...phrases.flatMap(({ id, meaning }) => [meaning, ...(extraWords[id] ?? [])]),
+    ...sets.flatMap(({ id, title, words }) => [
+      ...words.map(({ meaning }) => `${title} ${meaning}`),
+      ...(extraSetWords[id] ?? []),
+    ]),
+  ].map((said) => ` ${wordsOf(said).join(" ")} `);
+  textsBefore.set(phrases, texts);
+  return texts;
+}

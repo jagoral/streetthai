@@ -1389,18 +1389,18 @@
         {
           "id": "getting-to-know-you",
           "title": "Getting to know you",
-          "phrases": ["im-thirty", "came-with-partner", "not-married-yet", "younger-brother"]
+          "phrases": [
+            "im-thirty",
+            "what-to-call-you",
+            "came-with-partner",
+            "not-married-yet",
+            "younger-brother"
+          ]
         },
         {
           "id": "your-thai",
           "title": "Your Thai",
-          "phrases": [
-            "what-to-call-you",
-            "not-that-good-yet",
-            "difficult-but-fun",
-            "said-that-right",
-            "like-thailand"
-          ]
+          "phrases": ["not-that-good-yet", "difficult-but-fun", "said-that-right", "like-thailand"]
         },
         {
           "id": "what-you-eat",
@@ -1539,6 +1539,16 @@
         "replies": 2
       },
       {
+        "id": "what-to-call-you",
+        "status": "generated",
+        "meaning": "What should I call you?",
+        "tones": {
+          "male": "falling",
+          "female": "falling"
+        },
+        "replies": 2
+      },
+      {
         "id": "came-with-partner",
         "status": "generated",
         "meaning": "I came with my partner.",
@@ -1565,16 +1575,6 @@
         "tones": {
           "male": "mid",
           "female": "mid"
-        },
-        "replies": 2
-      },
-      {
-        "id": "what-to-call-you",
-        "status": "generated",
-        "meaning": "What should I call you?",
-        "tones": {
-          "male": "falling",
-          "female": "falling"
         },
         "replies": 2
       },
@@ -2056,7 +2056,7 @@
         },
         {
           "id": "who-is-paying",
-          "title": "Who is paying?",
+          "title": "Money and bills",
           "phrases": [
             "where-atm",
             "change-for-thousand",
@@ -2707,7 +2707,7 @@
       "scenes": [
         {
           "id": "yes-no-or-maybe",
-          "title": "Yes, no or maybe",
+          "title": "Give your opinion",
           "phrases": [
             "why",
             "because-its-fun",
@@ -3484,7 +3484,7 @@
         },
         {
           "id": "buy-by-the-kilo",
-          "title": "Buy by the kilo",
+          "title": "Buy fruit and a shake",
           "phrases": [
             "price-per-kilo",
             "pick-them-myself",
@@ -3713,7 +3713,7 @@
     "topic": {
       "title": "Colours and clothes",
       "access": "pass",
-      "story": "Two rows on, you and Nat both need a shirt for the temple. You cannot agree on a colour. The first one is too small, and the red one wins.",
+      "story": "At the market, you and Nat both need a shirt for the temple. You cannot agree on a colour. The first one is too small, and the red one wins.",
       "cultureNotes": [],
       "scenes": [
         {
@@ -5075,7 +5075,7 @@
     "topic": {
       "title": "At the shop, bank and hairdresser's",
       "access": "pass",
-      "story": "Your phone needs a Thai SIM card, a parcel has to go home, and your hair is too long. You do all three in one morning, on the same street.",
+      "story": "Your phone needs a Thai SIM card, you change money, a parcel has to go home, and your hair is too long. You do it all in one morning, on the same street.",
       "cultureNotes": [],
       "scenes": [
         {
@@ -5351,7 +5351,7 @@
         },
         {
           "id": "the-next-plan",
-          "title": "The next plan",
+          "title": "Before you say goodbye",
           "phrases": ["want-to-go-to-the-sea", "want-to-come-along", "add-on-line", "that-was-fun"]
         }
       ],
@@ -5904,7 +5904,7 @@
         },
         {
           "id": "time-to-go",
-          "title": "Time to go",
+          "title": "Say goodbye",
           "phrases": [
             "have-to-go-now",
             "thank-you-for-today",
@@ -6575,7 +6575,7 @@
         },
         {
           "id": "catch-your-breath",
-          "title": "Catch your breath",
+          "title": "Rest and say goodbye",
           "phrases": [
             "worn-out",
             "get-some-water",
@@ -6889,13 +6889,31 @@
     "isWhole": true,
     "wordSet": {
       "title": "Building numbers",
-      "note": "Prices often drop the last “ten” or “hundred”: rɔ́ɔi yîi is 120, pan sɔ̌ɔng is 1,200.",
+      "note": "Said short: rɔ́ɔi yîi 120, rɔ́ɔi hâa 150, pan sɔ̌ɔng 1,200. In full: nʉ̀ng rɔ́ɔi hâa bàat 105.",
       "endsOn": "how-much",
       "hasPreviewAudio": true,
       "specialLetters": ["ʉ", "ɔ"]
     },
     "phrases": [],
     "words": [
+      {
+        "id": "word-eleven",
+        "status": "generated",
+        "meaning": "eleven",
+        "isVoiced": true
+      },
+      {
+        "id": "word-twelve",
+        "status": "generated",
+        "meaning": "twelve",
+        "isVoiced": true
+      },
+      {
+        "id": "word-twenty-one",
+        "status": "generated",
+        "meaning": "twenty-one",
+        "isVoiced": true
+      },
       {
         "id": "word-thirty-five",
         "status": "generated",
@@ -6918,24 +6936,6 @@
         "id": "word-hundred-and-twenty",
         "status": "generated",
         "meaning": "a hundred and twenty",
-        "isVoiced": true
-      },
-      {
-        "id": "word-eleven",
-        "status": "generated",
-        "meaning": "eleven",
-        "isVoiced": true
-      },
-      {
-        "id": "word-twelve",
-        "status": "generated",
-        "meaning": "twelve",
-        "isVoiced": true
-      },
-      {
-        "id": "word-twenty-one",
-        "status": "generated",
-        "meaning": "twenty-one",
         "isVoiced": true
       },
       {
@@ -7631,7 +7631,7 @@
     "spotCheck": null,
     "isWhole": true,
     "wordSet": {
-      "title": "Days",
+      "title": "Days and weeks",
       "note": "The card gives the full name of Thursday. People often say just wan pá-rʉ́-hàt.",
       "endsOn": "cant-go-today",
       "saidWordId": "word-today",
@@ -8595,7 +8595,7 @@
     "spotCheck": null,
     "isWhole": true,
     "wordSet": {
-      "title": "Good, bad, easy, difficult",
+      "title": "What things are like",
       "note": "For something that is only a little bad, people say mâi-kɔ̂i dii, not very good.",
       "endsOn": "its-easy",
       "saidWordId": "word-easy",
@@ -9310,7 +9310,6 @@
     "isWhole": true,
     "wordSet": {
       "title": "Clothes",
-      "note": "Wear a swimsuit only on the beach or at a pool. Put on a shirt before you go to a shop.",
       "endsOn": "try-this-shirt",
       "saidWordId": "word-shirt",
       "hasPreviewAudio": true,

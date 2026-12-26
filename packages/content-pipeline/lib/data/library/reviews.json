@@ -11180,6 +11180,30 @@
       ],
       "better": "เกิดเดือนพฤษภาครับ",
       "date": "2026-12-25"
+    },
+    {
+      "textHash": "45de17a821d4541bba6e1510b40f43c0050007a06f8d5086f6d2550cc9d38747",
+      "backTranslation": {
+        "line": "My birthday is in May. (literally \"birthday, month of May\"; whose birthday is left out; polite, male speaker)",
+        "replies": [
+          "Same as me! / Mine too!",
+          "That's next month already! (it is coming soon; only makes sense if it is April now)"
+        ]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 1,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [
+        "A shorter respectful line is common: people often say just \"born\" in place of the full word for \"birthday\", and in speech they often drop the last syllable of the month. The line on the card is correct and clear, only a little full."
+      ],
+      "better": "เกิดเดือนพฤษภาครับ",
+      "date": "2026-12-26"
     }
   ],
   "my-friend-is-ill": [

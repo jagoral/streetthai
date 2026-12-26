@@ -137,6 +137,9 @@ test("a food finds its word, and no dish that has it in its description", async 
   await expect.element(howFound).not.toBeInTheDocument();
   await field().fill("numbers");
   await expect.poll(headings).toEqual(["Sets"]);
+  await expect.element(howFound).not.toBeInTheDocument();
+  await field().fill("num");
+  await expect.poll(headings).toEqual(["Sets"]);
   await expect.element(howFound).toBeVisible();
   const boxes = (heading: string) => ({
     line: boxOf(howFound.element()),

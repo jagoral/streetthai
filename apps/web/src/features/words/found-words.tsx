@@ -143,7 +143,7 @@ export function FoundWords({
     </FoundPart>
   );
 
-  const line = found.dishes.length === 0 && (
+  const line = found.saysHowDishesAreFound && (
     <p className="shrink-0 px-4 pt-4.5 text-ui-sm text-pretty text-muted-foreground">
       {howDishesAreFound}
     </p>
@@ -241,7 +241,11 @@ export function FoundStatus({ found, text }: FoundStatusProps) {
       {hasNothing ? (
         <>
           Nothing found for “{text.trim()}”. <span className="inline-block">Try another word.</span>{" "}
-          <span className="block pt-1.5 text-ui-sm text-muted-foreground">{howDishesAreFound}</span>
+          {found.saysHowDishesAreFound && (
+            <span className="block pt-1.5 text-ui-sm text-muted-foreground">
+              {howDishesAreFound}
+            </span>
+          )}
         </>
       ) : (
         found && countFound(found)
@@ -252,7 +256,8 @@ export function FoundStatus({ found, text }: FoundStatusProps) {
 
 /**
  * It stands wherever a search finds no dish, whatever else it finds: "pla" is fish and finds "plane". Without
- * it, a Learner who avoids a food could think that no dish has it.
+ * it, a Learner who avoids a food could think that no dish has it. Only a search that is plainly about
+ * something else, such as "friend", goes without it.
  */
 const howDishesAreFound = "Dishes are found by their name or kind, not by what is in them.";
 

@@ -7,6 +7,7 @@ import type {
 } from "@streetthai/content";
 import { findDishes } from "./dish-search.ts";
 import { extraSetWords, extraWords } from "./extra-words.ts";
+import { isPlainlyNoFood } from "./foods.ts";
 import { endsInNo, exact, matchText, matchWords, type Matching } from "./matching.ts";
 
 export interface FoundWord {
@@ -27,7 +28,11 @@ export interface Found {
   readonly setsFirst: boolean;
   readonly phrases: readonly FoundPhrase[];
   readonly dishes: readonly DishSummary[];
+  /** Whether the page says how dishes are found: without a dish here, unless the text is plainly no food. */
+  readonly saysHowDishesAreFound: boolean;
 }
+
+type FoundParts = Pick<Found, "words" | "sets" | "phrases" | "dishes">;
 
 /** Where the field "Find a word" looks. */
 export interface FindIn {
@@ -53,12 +58,14 @@ export function findWords(where: FindIn, text: string): Found | undefined {
   if (asTyped === undefined) return undefined;
   const wordByWord = matchWords(text);
   const dishes = findDishes(where.dishes, text);
-  const found = { ...look(where, asTyped), dishes };
+  const saysHowDishesAreFound = dishes.length === 0 && !isPlainlyNoFood(text, where);
+  const rest = { dishes, saysHowDishesAreFound };
+  const found = { ...look(where, asTyped), ...rest };
   const isExact = found.phrases.some(({ phrase }) => asTyped.rank(phrase.meaning) === exact);
   if (wordByWord === undefined) return found;
   const isRefused = endsInNo(text) && !isExact;
   return isRefused || isNothing({ ...found, dishes: [] })
-    ? { ...look(where, wordByWord), dishes }
+    ? { ...look(where, wordByWord), ...rest }
     : found;
 }
 
@@ -67,7 +74,7 @@ export function isNothing(found: Found): boolean {
 }
 
 /** "1 word, 4 sets, 2 phrases, 1 dish", and nothing for a part without a result. */
-export function countFound({ words, sets, phrases, dishes }: Omit<Found, "setsFirst">): string {
+export function countFound({ words, sets, phrases, dishes }: FoundParts): string {
   return [
     ...count(words, "word"),
     ...count(sets, "set"),
@@ -76,7 +83,10 @@ export function countFound({ words, sets, phrases, dishes }: Omit<Found, "setsFi
   ].join(", ");
 }
 
-function look({ sets, phrases, topics }: FindIn, matching: Matching): Omit<Found, "dishes"> {
+function look(
+  { sets, phrases, topics }: FindIn,
+  matching: Matching,
+): Omit<Found, "dishes" | "saysHowDishesAreFound"> {
   const { fits, isNamed, isAside, rank, hasPhrases } = matching;
   const order = (one: Ranked, other: Ranked) =>
     Number(rank(one.meaning) !== exact) - Number(rank(other.meaning) !== exact) ||
