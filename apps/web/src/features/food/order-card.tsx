@@ -11,36 +11,36 @@ import { WhoSaysWhich } from "./who-says-which.tsx";
 export interface OrderCardProps {
   readonly dish: Dish;
   readonly changes: readonly OrderChange[];
-  readonly change: OrderChange | undefined;
-  readonly onChoose: (id: OrderChange["id"] | undefined) => void;
+  readonly chosen: readonly OrderChange[];
+  readonly onToggle: (id: OrderChange["id"]) => void;
   readonly voice: Voice;
   readonly onVoiceChange: (voice: Voice) => void;
 }
 
 /**
- * What a guest is about to ask for, in plain words and with its English: the order, and under it the change that
- * is chosen, which a low phone brings into sight whole, with its button. The polite word and the changes stand here too, because they change what the vendor hears. Very large
+ * What a guest is about to ask for, in plain words and with its English: the order, and under it every
+ * change that is chosen, which a low phone brings into sight whole, with its button. The polite word and the changes stand here too, because they change what the vendor hears. Very large
  * text takes the room of the frame.
  */
 export function OrderCard({
   dish,
   changes,
-  change,
-  onChoose,
+  chosen,
+  onToggle,
   voice,
   onVoiceChange,
 }: OrderCardProps) {
   const heading = useId();
   const voiced = useVoiced();
   const card = useRef<HTMLElement>(null);
-  const chosen = change?.id;
+  const count = chosen.length;
   useEffect(() => {
-    if (chosen === undefined) return;
+    if (count === 0) return;
     card.current?.scrollIntoView({
       block: "nearest",
       behavior: prefersReducedMotion() ? "instant" : "smooth",
     });
-  }, [chosen]);
+  }, [count]);
   const order = dish.sentences[voice];
   const { firstRow = order.syllables.length } = orderParts(order);
   const amount = amountOf(order);
@@ -81,23 +81,18 @@ export function OrderCard({
             {amount !== undefined && `, ${amount}`}
           </p>
         </div>
-        {change !== undefined && (
-          <div>
+        {chosen.map(({ id, lines, meaning }) => (
+          <div key={id}>
             <p
               {...voiced}
               className="font-sound text-[1.375rem] leading-7.5 font-semibold compact:text-[1.25rem] compact:leading-7 short:text-[1.125rem] short:leading-6"
             >
-              {spelled(change.lines[voice].syllables)}
+              {spelled(lines[voice].syllables)}
             </p>
-            <p className="text-ui-md text-muted-foreground">{change.meaning}</p>
+            <p className="text-ui-md text-muted-foreground">{meaning}</p>
           </div>
-        )}
-        <OrderChanges
-          changes={changes}
-          chosen={change?.id}
-          onChoose={onChoose}
-          className="pt-0.5"
-        />
+        ))}
+        <OrderChanges changes={changes} chosen={chosen} onToggle={onToggle} className="pt-0.5" />
       </section>
     </div>
   );

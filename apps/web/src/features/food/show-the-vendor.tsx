@@ -12,9 +12,9 @@ export interface ShowTheVendorProps {
   name: string;
   description: string;
   sentence: DishSentence;
-  /** What the Learner asks for after the order, on rows of its own, and what it means. */
-  after?: DishSentence | undefined;
-  afterMeaning?: string | undefined;
+  /** What the Learner asks for after the order, each on rows of its own, and what they mean. */
+  after?: readonly DishSentence[];
+  afterMeanings?: readonly string[];
   /** The dish page's own playback, so a clip goes on when the screen opens or closes. */
   playback: ClipPlayback;
 }
@@ -28,8 +28,8 @@ export function ShowTheVendor({
   name,
   description,
   sentence,
-  after,
-  afterMeaning,
+  after = [],
+  afterMeanings = [],
   playback,
 }: ShowTheVendorProps) {
   return (
@@ -43,14 +43,14 @@ export function ShowTheVendor({
         title="Show the vendor"
         playback={playback}
         clipSource={sentence.clip?.source}
-        {...(after !== undefined && { playLabel: playBoth })}
+        {...(after.length > 0 && { playLabel: playWith(after.length) })}
       >
         <VendorWords
           name={name}
           description={description}
           sentence={sentence}
           after={after}
-          afterMeaning={afterMeaning}
+          afterMeanings={afterMeanings}
         />
       </ShowThaiSheet>
     </Sheet>
@@ -61,11 +61,11 @@ interface VendorWordsProps {
   name: string;
   description: string;
   sentence: DishSentence;
-  after: DishSentence | undefined;
-  afterMeaning: string | undefined;
+  after: readonly DishSentence[];
+  afterMeanings: readonly string[];
 }
 
-function VendorWords({ name, description, sentence, after, afterMeaning }: VendorWordsProps) {
+function VendorWords({ name, description, sentence, after, afterMeanings }: VendorWordsProps) {
   const page = useRef<HTMLDivElement>(null);
   const end = useRef<HTMLDivElement>(null);
   const [moreBelow, setMoreBelow] = useState(false);
@@ -91,14 +91,18 @@ function VendorWords({ name, description, sentence, after, afterMeaning }: Vendo
       >
         <p className="text-ui-sm text-muted-foreground">In Thai (for the vendor)</p>
         <ThaiToShow line={sentence} />
-        {after !== undefined && (
-          <div className="pt-5">
-            <ThaiToShow line={after} />
+        {after.map((line) => (
+          <div key={line.thai} className="pt-5">
+            <ThaiToShow line={line} />
           </div>
-        )}
+        ))}
         <p className="pt-7 text-ui-sm text-muted-foreground">Your order (for you)</p>
         <p className="pt-1 text-ui-md font-medium wrap-anywhere">{name}</p>
-        {afterMeaning !== undefined && <p className="text-ui-md font-medium">{afterMeaning}</p>}
+        {afterMeanings.map((meaning) => (
+          <p key={meaning} className="text-ui-md font-medium">
+            {meaning}
+          </p>
+        ))}
         <p className="text-ui-md text-pretty wrap-anywhere">{description}</p>
         <p className="pt-1 text-ui-md text-pretty">{notEverything}</p>
         <div ref={end} className="h-px" />
@@ -128,8 +132,10 @@ function VendorWords({ name, description, sentence, after, afterMeaning }: Vendo
   );
 }
 
-/** What Play says when it says the order and a change. */
-export const playBoth = "Play both out loud";
+/** What Play says when it says the order and the changes. */
+export function playWith(changes: number): string {
+  return changes > 1 ? "Play all out loud" : "Play both out loud";
+}
 
 /** Words that were scrolled past are not below. */
 const everythingAbove = "100000px 0px 0px 0px";

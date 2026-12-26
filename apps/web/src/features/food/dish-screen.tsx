@@ -43,7 +43,7 @@ export interface DishScreenProps {
  * The core dish page, a pushed screen, for somebody who is about to order and for somebody who learns. First the
  * dish with what it is and the warning, then the order in plain words with the polite word (kráp or kâ), which is
  * saved for the whole app, and the changes. One scroll below, all of it large as tone syllables, with Slower.
- * At the bottom always Show the vendor, the main button, with a quiet Play beside it, which says the order and the change, and whose ball rides the strokes of both.
+ * At the bottom always Show the vendor, the main button, with a quiet Play beside it, which says the order and every change, and whose ball rides the strokes of all.
  * Each polite word has its own stored sentence and clip; the page never splices a particle onto a
  * shared stem. The Thai script is only in Show the vendor.
  */
@@ -59,24 +59,31 @@ export function DishScreen({
   onBack,
 }: DishScreenProps) {
   const back = dishWayBack(search);
-  const { change, choose, order, after, urls } = useDishOrder(dish, changes, voice);
+  const { chosen, toggle, order, after, urls } = useDishOrder(dish, changes, voice);
   const playbackRate = useSlower(slower) ? slowerRate : 1;
   const alone = useClipPlayback({ audio, url: order.clip?.url, playbackRate });
-  const both = useSpokenLines({ audio, urls, playbackRate });
-  const playback = after === undefined ? alone : both;
+  const all = useSpokenLines({ audio, urls, playbackRate });
+  const playback = after.length === 0 ? alone : all;
   const orderRide = useBallRide({
-    playback: after === undefined ? alone : whileOn(both, 0),
+    playback: after.length === 0 ? alone : whileOn(all, 0),
     line: order,
     motion,
     carry: audio,
   });
-  const afterRide = useBallRide({
-    playback: whileOn(both, 1),
-    line: after ?? order,
+  const firstRide = useBallRide({
+    playback: whileOn(all, 1),
+    line: after[0] ?? order,
     motion,
     carry: audio,
   });
-  const ride = both.at === 1 ? afterRide : orderRide;
+  const secondRide = useBallRide({
+    playback: whileOn(all, 2),
+    line: after[1] ?? order,
+    motion,
+    carry: audio,
+  });
+  const afterRides = [firstRide, secondRide];
+  const ride = (all.at === undefined ? undefined : afterRides[all.at - 1]) ?? orderRide;
   const advice = adviceFor(dish.slug);
 
   return (
@@ -106,7 +113,7 @@ export function DishScreen({
                 description={dish.description}
                 sentence={order}
                 after={after}
-                afterMeaning={change?.meaning}
+                afterMeanings={chosen.map(({ meaning }) => meaning)}
                 playback={playback}
               />
               {order.clip && (
@@ -151,8 +158,8 @@ export function DishScreen({
         <OrderCard
           dish={dish}
           changes={changes}
-          change={change}
-          onChoose={choose}
+          chosen={chosen}
+          onToggle={toggle}
           voice={voice}
           onVoiceChange={onVoiceChange}
         />
@@ -172,16 +179,16 @@ export function DishScreen({
             largest={largestWord}
             ride={order.clip === undefined ? undefined : orderRide}
           />
-          {after !== undefined && (
-            <div className="pt-5">
+          {after.map((line, index) => (
+            <div key={line.thai} className="pt-5">
               <OrderWords
-                sentence={after}
+                sentence={line}
                 isOneRow
                 largest={largestWord}
-                ride={after.clip === undefined ? undefined : afterRide}
+                ride={line.clip === undefined ? undefined : afterRides[index]}
               />
             </div>
-          )}
+          ))}
           {order.clip?.source === "preview" && (
             <p className="text-ui-sm text-muted-foreground">AI voice</p>
           )}
