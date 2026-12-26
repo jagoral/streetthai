@@ -37,6 +37,8 @@ import type { MissedStore } from "../features/answer-drill/missed-store.ts";
 import type { PlaceStore } from "../features/topics/places.ts";
 import type { FocusReturn } from "../lib/focus-return.ts";
 import type { MeaningsSetting } from "../features/phrases/meanings-setting.ts";
+import type { MovingPictures } from "../features/words/moving/moving-pictures.ts";
+import type { SeenPictures } from "../features/words/moving/seen-pictures.ts";
 import type { EnglishFirst } from "../features/words/english-first.ts";
 import { offerLaunchImages } from "../lib/launch-image.ts";
 import type { ListScroll } from "../lib/list-scroll.ts";
@@ -68,6 +70,8 @@ export interface RouterContext {
   stage: StageMemory;
   soundsMark: SoundsMark;
   conversationStore: ConversationStore;
+  movingPictures: MovingPictures;
+  seenPictures: SeenPictures;
 }
 
 export const Route = createRootRouteWithContext<RouterContext>()({
