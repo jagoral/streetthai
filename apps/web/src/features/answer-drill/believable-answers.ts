@@ -18,6 +18,7 @@ export const believableAnswers: Readonly<Record<string, readonly string[]>> = {
   "on-holiday": ["What do you do?", "I'm so glad!", "I work online."],
   "nice-to-meet-you": ["Where are you from?", "Do you like it here?", "I'm Bee. And you?"],
   "im-good": ["I'm so glad!", "What do you do?", "Do you like Thailand?"],
+  "three-days": ["What do you do?", "Where are you from?", "You're really good!"],
   "what-do-you-do": ["I'm from Chiang Mai.", "Just out for a walk.", "I've been up north."],
   "im-a-teacher": ["Do you like it here?", "Where are you from?", "You're really good!"],
   studying: ["What do you do?", "I'm from Chiang Mai.", "You're really good!"],
