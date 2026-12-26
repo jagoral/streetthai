@@ -12,7 +12,7 @@ export interface Wish {
   /** Makes the street need the wish, and shows with it what the sentence is about. */
   prepare(street: ToyStreet): void;
   /** What the speaker does when it has come true. */
-  enjoy?(street: ToyStreet): void;
+  enjoy?(street: ToyStreet, by: ToyId): void;
 }
 
 export interface Answer {
@@ -45,12 +45,14 @@ const wishes: readonly StreetWish[] = [
     speaker: "cat",
     answers: [{ toy: "sun", quality: "small" }],
     prepare(street) {
+      street.calm("shirt");
       street.calm("sun");
       street.calm("cat");
       street.put("sun", "big");
       street.watch("cat");
     },
     recall(street) {
+      street.calm("shirt");
       street.calm("sun");
       street.calm("cat");
       street.watch("cat");
@@ -104,6 +106,8 @@ const wishes: readonly StreetWish[] = [
       { toy: "banana", quality: "big" },
       { toy: "mango", quality: "heavy" },
       { toy: "banana", quality: "heavy" },
+      { toy: "mango", quality: "long" },
+      { toy: "banana", quality: "long" },
     ],
     prepare(street) {
       street.calm("dog");
@@ -112,8 +116,9 @@ const wishes: readonly StreetWish[] = [
       street.walk("dog", 262);
       street.watch("mango", 235);
     },
-    enjoy(street) {
-      street.put("mango", "small");
+    enjoy(street, by) {
+      street.calm(by);
+      street.put(by, "small");
       street.put("dog", "heavy");
       street.watch("dog");
     },
@@ -144,6 +149,7 @@ const wishes: readonly StreetWish[] = [
     speaker: "cat",
     answers: [{ toy: "cat", quality: "heavy" }],
     prepare(street) {
+      street.calm("shirt");
       street.calm("cat");
       street.put("cat", "light");
       street.watch("cat");

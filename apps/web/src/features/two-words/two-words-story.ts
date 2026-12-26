@@ -35,6 +35,8 @@ export interface CaptionWord {
   readonly spoken: Spoken;
   /** The meaning shows only after the word has done something. */
   readonly isKnown: boolean;
+  /** Who said it a moment ago, when it is no longer true. */
+  readonly saidBy?: ToyId;
   /** When the voice says it, in the time of the street. */
   readonly saidAt: number;
 }
@@ -145,14 +147,15 @@ export function createTwoWordsStory({
     show({ toy: undefined, qualities: [], caption: [], hint: {}, hasChanged: true });
     then(2.1, askAgain);
   };
-  const fulfil = ({ line, thanks, speaker, enjoy }: Wish, after: number) => {
+  const fulfil = ({ line, thanks, speaker, enjoy }: Wish, by: ToyId, after: number) => {
     wish = undefined;
     wishIndex += 1;
     then(after, () => {
-      const seconds = speak(line, speaker, true);
-      then(seconds + 0.7, () => {
+      const spoken = spokenWord(others, line);
+      show({ caption: [{ spoken, isKnown: true, saidBy: speaker, saidAt: Number.NaN }] });
+      then(2.6, () => {
         const more = speak(thanks, speaker, true);
-        enjoy?.(street);
+        enjoy?.(street, by);
         then(more + 0.9, () => street.speak(undefined));
         then(more + 4.5, nextWish);
       });
@@ -164,14 +167,15 @@ export function createTwoWordsStory({
       return;
     }
     if (comesTrue(wish, toy, quality)) {
-      fulfil(wish, after + 1.9);
+      fulfil(wish, toy, after + 1.6);
       return;
     }
     const { speaker } = wish;
     misses += 1;
     then(after + 2.2, () => {
       street.refuse(speaker);
-      askAgain();
+      if (misses % 2 === 0) askAgain();
+      else then(patience, askAgain);
     });
   };
 
@@ -268,7 +272,7 @@ const changesBeforeWish = 3;
 const pauseBeforeWish = 4.5;
 
 /** How long somebody waits before they say it again, in seconds. */
-const patience = 8;
+const patience = 13;
 
 interface PathStep {
   readonly toy: ToyId;

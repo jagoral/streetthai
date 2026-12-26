@@ -1,5 +1,6 @@
 import { toneStrokePath, toneStrokePoint } from "@streetthai/ui";
 import { useEffect, useRef } from "react";
+import { saidWords } from "./two-words-copy.ts";
 import type { CaptionWord } from "./two-words-story.ts";
 
 export interface CaptionProps {
@@ -25,7 +26,7 @@ export function Caption({ words, now, onFrame }: CaptionProps) {
   return (
     <p className="two-caption" aria-live="polite">
       <span ref={strokes} className="two-caption-words">
-        {words.map(({ spoken, isKnown }) => (
+        {words.map(({ spoken, isKnown, saidBy }) => (
           <span
             key={spoken.id}
             className="two-caption-word"
@@ -48,7 +49,7 @@ export function Caption({ words, now, onFrame }: CaptionProps) {
               ))}
             </span>
             <span className="two-meaning" data-known={isKnown}>
-              {isKnown ? spoken.meaning : "\u00A0"}
+              {isKnown ? meaningOf(spoken.meaning, saidBy) : "\u00A0"}
             </span>
           </span>
         ))}
@@ -56,6 +57,10 @@ export function Caption({ words, now, onFrame }: CaptionProps) {
       </span>
     </p>
   );
+}
+
+function meaningOf(meaning: string, saidBy: CaptionWord["saidBy"]): string {
+  return saidBy === undefined ? meaning : saidWords(saidBy, meaning);
 }
 
 function moveBall(

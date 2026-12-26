@@ -1,3 +1,4 @@
+import type { ToyId } from "./two-words-library.ts";
 import type { TwoWordsView } from "./two-words-story.ts";
 
 export const twoWordsTitle = "Two words";
@@ -10,6 +11,12 @@ export const twoWordsCopy = {
   failed: "The street did not load.",
   again: "Try again",
 } as const;
+
+/** The meaning of a sentence that somebody said a moment ago. */
+export function saidWords(speaker: ToyId, meaning: string): string {
+  const name = speaker === "tuktuk" ? "ducks" : speaker;
+  return `The ${name} said: “${meaning}”`;
+}
 
 /** What the street shows, for somebody who does not see it. */
 export function sceneWords({ toy, qualities }: TwoWordsView): string {

@@ -74,7 +74,6 @@ test("all twelve wishes come one after another, and each comes true by its answe
     story.say(quality);
     wait(6.5);
     expect(heard.at(-1)).toBe(wish.thanks);
-    expect(heard.at(-2)).toBe(wish.line);
     wait(9);
   }
   expect(street.world.speaker).toBeUndefined();
@@ -85,7 +84,7 @@ test("a wrong answer changes the street, and the sentence comes again without it
   story.touch("tree");
   wait(2);
   story.say("big");
-  wait(5);
+  wait(18);
   expect(heard.at(-1)).toBe("so-hot-today");
   expect(story.view().caption.map(({ isKnown }) => isKnown)).toEqual([false]);
 });
