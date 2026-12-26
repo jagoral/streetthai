@@ -76,6 +76,7 @@ The mobile app changes what the web app owes it:
   ],
   ```
 
+- **A failed code file needs a full load on an iPhone:** when a file that several parts share fails once, WebKit 27.2 never asks for it again until the page loads anew, while Chromium 159 and Firefox do. A retry after a failed dynamic import must therefore reload the page or lead to another page, never only repeat the import.
 - **Undocumented PWA setup:** the plugin's own service worker step (`closeBundle`) runs before Nitro prerenders the HTML, so `apps/web` drops it and generates the worker in Nitro's `vite:compile:before` hook instead. Workbox needs `clientsClaim` and `skipWaiting`, or the worker activates without controlling the page, and `includeManifestIcons: false`.
 - **Double prerender declaration:** list each prerendered route in both Nitro `routeRules` (`prerender: true`) and `tanstackStart({ prerender, pages })`.
 - **Database stays client-only:** the spike's SSR bundle carried RxDB and Dexie (319 kB) into the server bundle and rendered the default `kráp` before the stored setting loaded. Database-backed routes use `ssr: false` and load `@streetthai/db` through a dynamic import in the client hook, so it leaves the server bundle; TOM-8 checks the server output no longer contains RxDB. Either framework would need this boundary, so it does not change C3.
