@@ -1,0 +1,104 @@
+import type { Page } from "@playwright/test";
+import { expect, test } from "./network-guard.ts";
+
+const anyScript = /\/assets\/index-[\w-]+\.js$/;
+const styles = /\/assets\/styles-[\w-]+\.css$/;
+
+test.use({ viewport: { width: 390, height: 844 }, serviceWorkers: "block" });
+
+test("a page whose script is missing loads again once, by itself, and works", async ({ page }) => {
+  const pages = await openWithout(page, anyScript, { pages: 1 });
+  await expect(page.locator("html")).toHaveAttribute("data-hydrated", "true");
+  expect(pages()).toBe(2);
+  await expect(alert(page)).toBeHidden();
+});
+
+test("a script that stays away brings one sentence and a button that loads the page again", async ({
+  page,
+}) => {
+  const pages = await openWithout(page, anyScript, { pages: 3 });
+  await expect(alert(page)).toContainText(
+    "StreetThai did not load completely. Please reload the page.",
+  );
+  expect(pages()).toBe(2);
+  await alert(page).getByRole("button", { name: "Reload" }).click();
+  await expect.poll(pages).toBe(3);
+  await expect(alert(page)).toBeVisible();
+  expect(pages()).toBe(3);
+  await alert(page).getByRole("button", { name: "Reload" }).click();
+  await expect(page.locator("html")).toHaveAttribute("data-hydrated", "true");
+});
+
+test("a browser that blocks the storage of the site loads the page again only once too", async ({
+  page,
+}) => {
+  await page.addInitScript(() => {
+    for (const name of ["localStorage", "sessionStorage"]) {
+      Object.defineProperty(window, name, {
+        get: () => {
+          throw new DOMException("blocked", "SecurityError");
+        },
+      });
+    }
+  });
+  const pages = await openWithout(page, anyScript, { pages: 99 });
+  await expect(alert(page)).toBeVisible();
+  expect(pages()).toBe(2);
+});
+
+test("without a connection the page stays, and says why it is incomplete", async ({ page }) => {
+  const pages = await openWithout(page, anyScript, { pages: 99, isOffline: true });
+  await expect(alert(page)).toContainText("because there is no connection");
+  await expect(page.getByRole("heading", { level: 1 }).first()).toBeAttached();
+  expect(pages()).toBe(1);
+});
+
+test("a page without its styles loads again once, and the sentence can be read without them", async ({
+  page,
+}) => {
+  const pages = await openWithout(page, styles, { pages: 99, isAppHeld: true });
+  await expect(alert(page)).toBeVisible();
+  expect(pages()).toBe(2);
+  const box = await alert(page).boundingBox();
+  expect(box?.width).toBeLessThanOrEqual(390 - 24);
+});
+
+interface Missing {
+  /** For how many loads of the page the file is missing. */
+  pages: number;
+  /** Whether the server cannot be reached once the page itself has come. */
+  isOffline?: boolean;
+  /** Whether the scripts of the app never come, so that only the HTML can help. */
+  isAppHeld?: boolean;
+}
+
+/** Opens Home without a file, and tells how many times the browser asked for the page. */
+async function openWithout(
+  page: Page,
+  file: RegExp,
+  { pages, isOffline = false, isAppHeld = false }: Missing,
+): Promise<() => number> {
+  let asked = 0;
+  page.on("request", (request) => {
+    if (request.isNavigationRequest()) asked += 1;
+  });
+  if (isOffline) {
+    await page.route("**/*", (route) =>
+      route.request().method() === "HEAD" ? route.abort("internetdisconnected") : route.fallback(),
+    );
+  }
+  if (isAppHeld) await page.route(anyScript, () => {});
+  await page.route(file, (route) =>
+    asked > pages
+      ? route.fallback()
+      : isOffline
+        ? route.abort("internetdisconnected")
+        : route.fulfill({ status: 404, contentType: "application/json", body: "{}" }),
+  );
+  await page.goto("/", { waitUntil: "commit" });
+  return () => asked;
+}
+
+function alert(page: Page) {
+  return page.getByRole("alert");
+}
