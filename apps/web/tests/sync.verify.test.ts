@@ -1,0 +1,233 @@
+import { createDb, type StreetThaiDb } from "@streetthai/db";
+import {
+  array,
+  assert,
+  asyncProperty,
+  constant,
+  constantFrom,
+  oneof,
+  record,
+  type Arbitrary,
+} from "fast-check";
+import { getRxStorageMemory } from "rxdb/plugins/storage-memory";
+import { expect, test } from "vitest";
+import { SavedDevice, finish, type Tab } from "./saved-device.ts";
+
+/**
+ * The promise of `specs/tla/SavedNotes.tla` on the real store and the real Memory Bank, with several phrases
+ * and their places in the list: once a tap was shown, the next start of the app shows it.
+ */
+const seed = 131;
+const numRuns = 400;
+
+const refusals = 300;
+
+interface WeightedEvent {
+  readonly weight: number;
+  readonly arbitrary: Arbitrary<Event>;
+}
+
+type Event =
+  | { readonly kind: "tap"; readonly tab: number; readonly id: string }
+  | { readonly kind: "step" | "crash"; readonly tab: number }
+  | { readonly kind: "storage" | "disk"; readonly isFull: boolean };
+
+const tabs = constantFrom(0, 1);
+const tap = {
+  weight: 3,
+  arbitrary: record({ kind: constant("tap"), tab: tabs, id: constantFrom("a", "b", "c") }),
+};
+const step = { weight: 6, arbitrary: record({ kind: constant("step"), tab: tabs }) };
+const crash = { weight: 1, arbitrary: record({ kind: constant("crash"), tab: tabs }) };
+const isFull = constantFrom(true, false);
+const fullStorage = { weight: 1, arbitrary: record({ kind: constant("storage"), isFull }) };
+const fullDisk = { weight: 1, arbitrary: record({ kind: constant("disk"), isFull }) };
+
+const withCrashes = events([tap, step, crash]);
+const withoutNotes = events([tap, step, fullStorage]).map(inOneTab);
+const withRefusals = events([tap, step, crash, fullStorage, fullDisk]);
+
+test("whatever was shown is there after any close or crash, in its place, with two tabs", async () => {
+  let crashes = 0;
+  await assert(
+    asyncProperty(withCrashes, async (all) => {
+      crashes += all.filter(({ kind }) => kind === "crash").length;
+      await withDevice(async (db, device) => {
+        const { open, shown } = await play(device, all);
+        for (const { tab } of open) tab.crash();
+
+        const { tab } = new Learner(device);
+        await finish(tab);
+
+        expect(tab.store.read().phrases).toEqual(shown.phrases);
+        expect(db.memoryBank.phrases()).toEqual(shown.phrases);
+        expect([...device.local]).toEqual([]);
+      });
+    }),
+    { seed, numRuns, examples: [[lateWriteOfAnotherTab]] },
+  );
+  expect(crashes).toBeGreaterThan(numRuns / 2);
+}, 60_000);
+
+test("a browser that refuses notes at any time changes nothing for somebody who stays", async () => {
+  await assert(
+    asyncProperty(withoutNotes, async (all) => {
+      await withDevice(async (db, device) => {
+        const { open, shown } = await play(device, all);
+        for (const { tab } of open) await finish(tab);
+
+        expect(db.memoryBank.phrases()).toEqual(shown.phrases);
+        expect([...device.local]).toEqual([]);
+      });
+    }),
+    { seed, numRuns: refusals },
+  );
+}, 60_000);
+
+test("a tap says that it is done only when the database holds it, whatever the device refuses", async () => {
+  let answers = 0;
+  await assert(
+    asyncProperty(withRefusals, async (all) => {
+      await withDevice(async (db, device) => {
+        const { open } = await play(device, all);
+        device.isDiskFull = false;
+        while ((await open[0].tab.step()) || (await open[1].tab.step()));
+
+        for (const { tab, answered, untrue } of open) {
+          answers += answered;
+          expect(untrue).toEqual([]);
+          tab.crash();
+        }
+        const { tab } = new Learner(device);
+        await finish(tab);
+        expect(tab.store.read().phrases).toEqual(db.memoryBank.phrases());
+        expect([...device.local]).toEqual([]);
+      });
+    }),
+    { seed, numRuns: refusals },
+  );
+  expect(answers).toBeGreaterThan(refusals);
+}, 60_000);
+
+function events(kinds: readonly WeightedEvent[]): Arbitrary<Event[]> {
+  return array(oneof(...kinds), { minLength: 4, maxLength: 40 });
+}
+
+function inOneTab(all: Event[]): Event[] {
+  return all.map((next) => ("tab" in next ? { ...next, tab: 0 } : next));
+}
+
+let runs = 0;
+
+async function withDevice(
+  check: (db: StreetThaiDb, device: SavedDevice) => Promise<void>,
+): Promise<void> {
+  runs += 1;
+  const db = await createDb({ storage: getRxStorageMemory(), name: `sync-${String(runs)}` });
+  try {
+    await check(db, new SavedDevice(db));
+  } finally {
+    await db.close();
+  }
+}
+
+/** Plays the events on a device with two tabs. */
+async function play(device: SavedDevice, all: readonly Event[]) {
+  const open: [Learner, Learner] = [new Learner(device), new Learner(device)];
+  const shown = new Shown();
+  for (const next of all) {
+    if ("isFull" in next) {
+      device[next.kind === "disk" ? "isDiskFull" : "isStorageFull"] = next.isFull;
+    } else {
+      const at = next.tab === 0 ? 0 : 1;
+      if (next.kind === "tap") {
+        device.now += 1000;
+        open[at].tap(next.id, new Date(device.now).toISOString(), shown);
+      } else if (next.kind === "step") {
+        await open[at].tab.step();
+      } else {
+        open[at].tab.crash();
+        open[at] = new Learner(device);
+      }
+    }
+  }
+  return { open, shown };
+}
+
+/** One tab is about to save a phrase while the other, which opened meanwhile, removes it. */
+const lateWriteOfAnotherTab: Event[] = [
+  { kind: "tap", tab: 0, id: "a" },
+  { kind: "crash", tab: 1 },
+  { kind: "step", tab: 0 },
+  { kind: "step", tab: 0 },
+  { kind: "tap", tab: 1, id: "a" },
+  ...Array.from({ length: 12 }, (): Event => ({ kind: "step", tab: 1 })),
+  { kind: "step", tab: 0 },
+];
+
+/** Presses Save in one tab, which saves, removes or undoes, as `use-saved.tsx` does. */
+class Learner {
+  readonly tab: Tab;
+  /** How many taps the app has called done. */
+  answered = 0;
+  /** The taps that the app called done although the database holds something else. */
+  readonly untrue: string[] = [];
+  readonly #device: SavedDevice;
+  readonly #removed = new Map<string, Phrase>();
+
+  constructor(device: SavedDevice) {
+    this.#device = device;
+    this.tab = device.open();
+    void this.tab.store.load();
+  }
+
+  tap(id: string, savedAt: string, shown: Shown): void {
+    const { store } = this.tab;
+    const row = store.read().phrases.find((phrase) => phrase.id === id);
+    const removed = this.#removed.get(id);
+    if (row !== undefined) {
+      this.#removed.set(id, row);
+      shown.remove(id);
+      this.#follow(store.remove([row]), id, false);
+    } else if (removed === undefined) {
+      shown.put({ id, savedAt });
+      this.#follow(store.save(id), id, true);
+    } else {
+      this.#removed.delete(id);
+      shown.put(removed);
+      this.#follow(store.restore([removed]), id, true);
+    }
+  }
+
+  #follow(done: Promise<boolean>, id: string, isWanted: boolean): void {
+    done.then(
+      (isDone) => {
+        if (!isDone) return;
+        this.answered += 1;
+        if (this.#device.holds(id) !== isWanted) this.untrue.push(id);
+      },
+      () => {},
+    );
+  }
+}
+
+/** What all taps so far add up to when each one is done at once. */
+class Shown {
+  phrases: readonly Phrase[] = [];
+
+  put(phrase: Phrase): void {
+    if (this.phrases.some(({ id }) => id === phrase.id)) return;
+    this.phrases = [...this.phrases, phrase].toSorted((one, other) =>
+      other.savedAt.localeCompare(one.savedAt),
+    );
+  }
+
+  remove(id: string): void {
+    this.phrases = this.phrases.filter((phrase) => phrase.id !== id);
+  }
+}
+
+interface Phrase {
+  readonly id: string;
+  readonly savedAt: string;
+}
