@@ -3,6 +3,7 @@ import { createFirstClip } from "../src/audio/first-clip.ts";
 import { createSystemClock } from "../src/billing/clock.ts";
 import { createDbConnection } from "../src/db/use-street-thai-db.ts";
 import { createSavedStore } from "../src/features/saved/saved-store.ts";
+import { mapStorage } from "./map-storage.ts";
 
 const askWithin = 1;
 const comeWithin = 2;
@@ -63,7 +64,12 @@ test.each(["Save", "polite word"])(
   "a write of the learner (%s) opens the database while the first clip still loads",
   async (write) => {
     const { load, db, loads } = visitWithDatabase();
-    const saved = createSavedStore({ connection: db, clock: createSystemClock() });
+    const saved = createSavedStore({
+      connection: db,
+      clock: createSystemClock(),
+      openStorage: () => mapStorage(),
+      inTurn: (work) => work(),
+    });
     void load("/own.mp3");
     void saved.load();
     db.learner.subscribe(() => {});

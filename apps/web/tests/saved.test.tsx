@@ -1,3 +1,4 @@
+import type { SavedPhrase } from "@streetthai/db";
 import { designTokens } from "@streetthai/ui";
 import { expect, test } from "vitest";
 import { page, userEvent } from "vitest/browser";
@@ -42,6 +43,23 @@ test("Save keeps the phrase on the device, and the first one says where, once pe
   await expect.poll(app.stored).toEqual(["pay-cash", "how-much"]);
   await expect.element(status).toHaveTextContent("");
   expect(local.get("streetthai.first-save.v1")).toBe("told");
+});
+
+test("a phrase saved while the database still loads is there after the app was closed and opened again", async () => {
+  const local = new Map<string, string>();
+  const app = await mountApp("/phrases/how-much", {
+    local,
+    device: (own) => ({ ...own, open: () => new Promise(() => {}) }),
+  });
+  await save.click();
+  await expect.element(save).toHaveAttribute("aria-pressed", "true");
+  await expect.element(status).toHaveTextContent("");
+  expect(await app.stored()).toEqual([]);
+  await app.close();
+
+  const next = await mountApp("/phrases/how-much", { local });
+  await expect.element(save).toHaveAttribute("aria-pressed", "true");
+  await expect.poll(next.stored).toEqual(["how-much"]);
 });
 
 test("the first Save asks the browser to keep the saves, and a no or an error changes nothing", async () => {
@@ -576,6 +594,8 @@ function refusing(own: DbConnection, disk: FullDisk): DbConnection {
         memoryBank: {
           ...memoryBank,
           save: (id: string) => unlessFull(disk, () => memoryBank.save(id, day0)),
+          restore: (phrases: readonly SavedPhrase[]) =>
+            unlessFull(disk, () => memoryBank.restore(phrases)),
           remove: (ids: readonly string[]) => unlessFull(disk, () => memoryBank.remove(ids)),
         },
       },

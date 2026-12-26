@@ -66,6 +66,7 @@ import {
 import { FakeAudioPlayer } from "./fake-audio-player.ts";
 import { FakeClickSounds, clickSoundsSetting } from "./fake-click-sounds.ts";
 import { frozenCatalog } from "./frozen-pack.ts";
+import { mapStorage } from "./map-storage.ts";
 import { loadFonts, type PageSize } from "./screen-checks.ts";
 
 let dbName = "";
@@ -130,6 +131,8 @@ export interface MountedApp {
   stored: () => Promise<readonly string[]>;
   /** The address without its origin. */
   address: () => string;
+  /** Closes the app and leaves the device as it is. */
+  close: () => Promise<void>;
 }
 
 /** Home, the Topics, the phrase pages, Saved and the Paywall with their real routes, on a device of their own. */
@@ -144,10 +147,7 @@ export async function mountApp(path: string, setup: AppSetup = {}): Promise<Moun
     local = new Map<string, string>(),
   } = setup;
   if (setup.isNew !== true) local.set(startedKey, "1");
-  const localStorage = {
-    getItem: (key: string) => local.get(key) ?? null,
-    setItem: (key: string, value: string) => void local.set(key, value),
-  };
+  const localStorage = mapStorage(local);
   const own = openTestConnection(dbName, () => localStorage);
   const { db } = await own.open();
   for (const id of saved) await db.memoryBank.save(id, day0);
@@ -184,7 +184,12 @@ export async function mountApp(path: string, setup: AppSetup = {}): Promise<Moun
       session: server.api.session,
       clock,
     }),
-    saved: createSavedStore({ connection, clock }),
+    saved: createSavedStore({
+      connection,
+      clock,
+      openStorage: () => localStorage,
+      inTurn: (work) => work(),
+    }),
     firstSave: createFirstSave(
       () => localStorage,
       () => (setup.persist === undefined ? undefined : { persist: setup.persist }),
@@ -211,11 +216,14 @@ export async function mountApp(path: string, setup: AppSetup = {}): Promise<Moun
   document.body.append(container);
   const root = createRoot(container);
   root.render(<RouterProvider router={router} />);
-  onTestFinished(async () => {
+  let closing: Promise<void> | undefined;
+  const close = () => {
+    closing ??= db.close();
     root.unmount();
     container.remove();
-    await db.close();
-  });
+    return closing;
+  };
+  onTestFinished(close);
   await expect.poll(() => container.querySelector("main")).not.toBeNull();
   return {
     router,
@@ -229,6 +237,7 @@ export async function mountApp(path: string, setup: AppSetup = {}): Promise<Moun
       return (db.memoryBank.phrases() ?? []).map(({ id }) => id);
     },
     address: () => router.state.location.href,
+    close,
   };
 }
 

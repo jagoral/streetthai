@@ -1,11 +1,17 @@
 import type { SavedPhrase } from "@streetthai/db";
 import type { Clock } from "../../billing/clock.ts";
 import type { DbConnection } from "../../db/use-street-thai-db.ts";
+import type { InTurn } from "../../lib/in-turn.ts";
+import { createSavedNotes, type NoteStorage, type SavedNote } from "./saved-notes.ts";
 import { createSavedVisit, type SavedVisit } from "./saved-visit.ts";
 
 export interface SavedStoreOptions {
   readonly connection: DbConnection;
   readonly clock: Clock;
+  /** Where a tap is noted until the database holds it. */
+  readonly openStorage: () => NoteStorage;
+  /** Lets one tab after another carry out the notes. */
+  readonly inTurn: InTurn;
 }
 
 /** The Memory Bank as the screens show it. */
@@ -19,19 +25,21 @@ export interface SavedView {
 }
 
 /**
- * The Memory Bank, shared by every screen. A tap shows at once and is written behind it. When the device
- * refuses, the screens go back to what is stored, and the promise rejects.
+ * The Memory Bank, shared by every screen. A tap shows at once, is noted on the device in the same moment, and
+ * is written to the database behind it. So it outlives a close or a crash, unless the browser keeps no notes.
+ * When the database refuses, the screens go back to what is stored, and the promise rejects. Otherwise it
+ * resolves with whether the database now holds what the tap asked for, which a later tap may have changed.
  */
 export interface SavedStore {
   /** Returns the same object until something changes. */
   read(): SavedView;
   subscribe(listener: () => void): () => void;
-  /** Opens the device's storage. Call it as often as needed. */
+  /** Opens the device's storage, and carries out the notes that an earlier visit left behind it. */
   load(): Promise<void>;
-  save(id: string): Promise<void>;
+  save(id: string): Promise<boolean>;
   /** Puts phrases that were just removed back in their old places. */
-  restore(phrases: readonly SavedPhrase[]): Promise<void>;
-  remove(phrases: readonly SavedPhrase[]): Promise<void>;
+  restore(phrases: readonly SavedPhrase[]): Promise<boolean>;
+  remove(phrases: readonly SavedPhrase[]): Promise<boolean>;
   /** What the open phrase remembers about Save until another one opens. */
   readonly visit: SavedVisit;
 }
@@ -40,11 +48,15 @@ export interface SavedStore {
 export const nothingLoaded: SavedView = { isLoaded: false, hasFailed: false, phrases: [] };
 
 /** Creates the store. It does nothing until the first call, so the server can create it too. */
-export function createSavedStore({ connection, clock }: SavedStoreOptions): SavedStore {
+export function createSavedStore(options: SavedStoreOptions): SavedStore {
+  const { connection, clock, inTurn } = options;
+  const notes = createSavedNotes(options.openStorage);
   const listeners = new Set<() => void>();
   let edits: readonly Edit[] = [];
   let stored: readonly SavedPhrase[] | undefined;
   let watching: Promise<MemoryBank> | undefined;
+  let returning: Promise<void> | undefined;
+  let latest = 0;
   let hasFailed = false;
   let view: SavedView = nothingLoaded;
 
@@ -58,6 +70,7 @@ export function createSavedStore({ connection, clock }: SavedStoreOptions): Save
     const { memoryBank } = (await connection.open({ canWait: true })).db;
     memoryBank.subscribe(() => {
       stored = memoryBank.phrases();
+      latest = Math.max(latest, Date.parse(stored?.[0]?.savedAt ?? "") || 0);
       show();
     });
     return memoryBank;
@@ -69,6 +82,7 @@ export function createSavedStore({ connection, clock }: SavedStoreOptions): Save
   }
 
   async function load(): Promise<void> {
+    returning ??= carryOutLeft();
     try {
       const memoryBank = await open();
       await memoryBank.preload();
@@ -79,20 +93,72 @@ export function createSavedStore({ connection, clock }: SavedStoreOptions): Save
     if (hasFailed !== view.hasFailed) show();
   }
 
-  async function write(
-    edit: Edit,
-    ask: (memoryBank: MemoryBank) => Promise<unknown>,
-  ): Promise<void> {
+  /** A device that refuses keeps the notes for the next start, and the screens go on showing them. */
+  async function carryOutLeft(): Promise<void> {
+    const left = notes.left();
+    if (left.length === 0) return;
+    const shown: Edit = (list) => withWishes(list, left);
+    edits = [shown, ...edits];
+    show();
+    let instead: readonly Edit[] = [];
+    try {
+      const memoryBank = await open();
+      await carryOut(memoryBank, notes.left);
+      await memoryBank.preload();
+    } catch {
+      instead = [(list) => withWishes(list, notes.left())];
+    }
+    edits = edits.flatMap((edit) => (edit === shown ? instead : edit));
+    show();
+  }
+
+  /** Answers how many notes there were. */
+  async function carryOut(
+    memoryBank: MemoryBank,
+    read: () => readonly SavedNote[],
+  ): Promise<number> {
+    let count = 0;
+    await inTurn(async () => {
+      const due = read();
+      await settle(memoryBank, due);
+      notes.drop(due);
+      count = due.length;
+    });
+    return count;
+  }
+
+  /** `savedAt` is `null` for phrases that go. */
+  async function write(phrases: readonly SavedWish[]): Promise<boolean> {
+    const tappedAt = tapTime();
+    const wishes = phrases.map((phrase) => ({ ...phrase, tappedAt, isAfterRemoval: false }));
+    const ids = phrases.map(({ id }) => id);
+    for (const wish of wishes) notes.keep(wish);
+    const edit: Edit = (list) => withWishes(list, wishes);
     edits = [...edits, edit];
     show();
     try {
       await connection.open();
-      await ask(await open());
+      const memoryBank = await open();
+      const count = await carryOut(memoryBank, () => notes.of(ids));
       await load();
+      const held = memoryBank.phrases();
+      if (held === undefined) return count > 0;
+      return phrases.every(
+        ({ id, savedAt }) => held.some((phrase) => phrase.id === id) === (savedAt !== null),
+      );
+    } catch (error) {
+      notes.takeBack(ids, tappedAt);
+      throw error;
     } finally {
       edits = edits.filter((other) => other !== edit);
       show();
     }
+  }
+
+  /** Later than every tap and save that this tab knows of, also after the device's clock went back. */
+  function tapTime(): string {
+    latest = Math.max(clock.now().getTime(), latest + 1);
+    return new Date(latest).toISOString();
   }
 
   return {
@@ -105,26 +171,9 @@ export function createSavedStore({ connection, clock }: SavedStoreOptions): Save
       };
     },
     load,
-    save(id) {
-      const now = clock.now();
-      const saved = { id, savedAt: now.toISOString() };
-      return write(
-        (list) => (list.some((phrase) => phrase.id === id) ? list : [saved, ...list]),
-        (memoryBank) => memoryBank.save(id, now),
-      );
-    },
-    restore: (phrases) =>
-      write(
-        (list) => withPhrases(list, phrases),
-        (memoryBank) => memoryBank.restore(phrases),
-      ),
-    remove(phrases) {
-      const ids = phrases.map(({ id }) => id);
-      return write(
-        (list) => list.filter(({ id }) => !ids.includes(id)),
-        (memoryBank) => memoryBank.remove(ids),
-      );
-    },
+    save: (id) => write([{ id, savedAt: tapTime() }]),
+    restore: write,
+    remove: (phrases) => write(phrases.map(({ id }) => ({ id, savedAt: null }))),
   };
 }
 
@@ -140,6 +189,38 @@ export function withPhrases(
     return at < 0 ? [...all, phrase] : all.toSpliced(at, 0, phrase);
   }, list);
 }
+
+/** The list once every wish is carried out. */
+function withWishes(
+  list: readonly SavedPhrase[],
+  wishes: readonly SavedNote[],
+): readonly SavedPhrase[] {
+  const gone = new Set(goneIn(wishes));
+  return withPhrases(
+    list.filter(({ id }) => !gone.has(id)),
+    savedIn(wishes),
+  );
+}
+
+/** Carries out the notes. Each phrase gets the time of its tap, so doing it twice changes nothing. */
+async function settle(memoryBank: MemoryBank, notes: readonly SavedNote[]): Promise<void> {
+  const gone = goneIn(notes);
+  const saved = savedIn(notes);
+  if (gone.length > 0) await memoryBank.remove(gone);
+  if (saved.length > 0) await memoryBank.restore(saved);
+}
+
+function goneIn(notes: readonly SavedNote[]): readonly string[] {
+  return notes
+    .filter(({ savedAt, isAfterRemoval }) => savedAt === null || isAfterRemoval)
+    .map(({ id }) => id);
+}
+
+function savedIn(notes: readonly SavedNote[]): readonly SavedPhrase[] {
+  return notes.flatMap(({ id, savedAt }) => (savedAt === null ? [] : { id, savedAt }));
+}
+
+type SavedWish = Pick<SavedNote, "id" | "savedAt">;
 
 type Edit = (list: readonly SavedPhrase[]) => readonly SavedPhrase[];
 

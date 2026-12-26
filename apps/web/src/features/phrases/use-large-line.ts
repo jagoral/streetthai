@@ -17,6 +17,8 @@ export interface LargeLineOptions {
   motion: RideMotion | undefined;
   /** Whether the card opens with the first reply large, as the address of its replies asks. */
   opensWithReply: boolean;
+  /** The phrase that Next phrase leads to, whose clips load last. */
+  next?: PhraseCard | undefined;
   /** Whether the screen itself plays the learner's own line, as a page of steps does. */
   playsRepliesOnly?: boolean;
 }
@@ -48,6 +50,7 @@ export function useLargeLine({
   slower,
   motion,
   opensWithReply,
+  next: following,
   playsRepliesOnly = false,
 }: LargeLineOptions): LargeLine {
   const isSlower = useSlower(slower);
@@ -75,7 +78,7 @@ export function useLargeLine({
     autoPlay: url !== undefined && chosen.url === url,
     playbackRate: isSlower ? slowerRate : 1,
   });
-  useRepliesAhead(audio, card, voices);
+  useRepliesAhead(audio, card, voices, following);
   const ride = useBallRide({ playback, line, motion, carry: audio });
 
   return {
