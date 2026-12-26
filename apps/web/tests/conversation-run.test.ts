@@ -30,13 +30,13 @@ const polish: Choices = { name: "Jo", country: "from-poland", occupation: "study
 describe("line by line", () => {
   test("the neighbour speaks once the ball has landed, and the Learner's line waits for Play", () => {
     const own = after(first(), "next");
-    expect(conversationButtons(own)).toEqual({ main: "play", side: "next" });
+    expect(conversationButtons(own)).toEqual({ main: "play", isReady: false });
     const question = after(own, "next", "next", "next");
     expect([keyOf(question), question.saying]).toEqual(["name", { what: "line", part: "waits" }]);
     expect(conversationButtons(question).main).toBe("stop");
     const sounds = after(question, "landed");
     expect(sounds.saying?.part).toBe("sounds");
-    expect(conversationButtons(said(sounds)).main).toBe("next");
+    expect(conversationButtons(said(sounds)).isReady).toBe(true);
   });
 
   test("the name of the recording gives way to the Learner's own, with a sound or without", () => {
@@ -174,14 +174,14 @@ describe("Talk with Bee", () => {
     expect([keyOf(talk), hidesWords(talk)]).toEqual(["own-hello", true]);
     expect(hidesWords(after(talk, "showed-words"))).toBe(false);
     expect(hidesWords(after(talk, "pressed"))).toBe(false);
-    expect(conversationButtons(talk)).toEqual({ main: "next", side: "play" });
+    expect(conversationButtons(talk)).toEqual({ main: "play", isReady: true });
   });
 
   test("Bee's English comes after the clip, and Next works while Bee speaks", () => {
     const bee = after(talk, "next");
     expect(isListening(bee)).toBe(true);
     expect(isListening(said(after(bee, "landed")))).toBe(false);
-    expect(conversationButtons(bee)).toEqual({ main: "stop", side: "next" });
+    expect(conversationButtons(bee)).toEqual({ main: "stop", isReady: false });
     expect(keyOf(after(bee, "next"))).toBe("own-name");
   });
 

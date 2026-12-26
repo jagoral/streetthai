@@ -39,7 +39,7 @@ test("Space plays and stops, and Enter does what the button Next does, with the 
   await key(" ");
   expect(audio.started).toHaveLength(1);
   await key(" ");
-  expect(buttons()).toEqual(["Next, Enter", "Play, Space"]);
+  expect(buttons()).toEqual(["Play, Space", "Next, Enter"]);
   await glide(motion, 310);
   const known = word("dâai");
   await key("Enter");
@@ -183,10 +183,10 @@ test("1 trades the sentence for the first reply, which plays, and 1 again brings
   await key("1");
   expect(title()).toBe("You can scan right here.");
   expect(audio.started).toHaveLength(1);
-  expect(buttons()).toEqual(["Next phrase, Enter", "Stop, Space"]);
+  expect(buttons()).toEqual(["Stop, Space", "Next phrase, Enter"]);
   expect(card(0)).toBe("You say: Can I pay by scanning a QR code?");
   await key(" ");
-  expect(buttons()).toEqual(["Next phrase, Enter", "Play, Space"]);
+  expect(buttons()).toEqual(["Play, Space", "Next phrase, Enter"]);
   await key("1");
   expect(title()).toBe("Can I pay by scanning a QR code?");
   expect(audio.started).toHaveLength(2);
@@ -256,7 +256,7 @@ test("the row of the open Build-up plays and stops it", async () => {
   await act(() => row?.click());
   expect(audio.started).toHaveLength(1);
   await act(() => row?.click());
-  expect(buttons()[1]).toBe("Play, Space");
+  expect(buttons()[0]).toBe("Play, Space");
 });
 
 test("a clip that cannot play says so, and Next takes the ink", async () => {
@@ -264,7 +264,7 @@ test("a clip that cannot play says so, and Next takes the ink", async () => {
   await key(" ");
   await act(() => audio.fail(new ClipPlaybackError("no clip")));
   expect(document.querySelector("[role=alert]")?.textContent).toContain("This clip didn't play.");
-  expect(buttons()).toEqual(["Next, Enter", "Play, Space"]);
+  expect(buttons()).toEqual(["Play, Space", "Next, Enter"]);
 });
 
 test("another polite word asks to be heard again", async () => {

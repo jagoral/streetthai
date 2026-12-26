@@ -32,7 +32,7 @@ export const dishKinds: readonly DishKind[] = [
     slugs: ["pad-thai", "pad-kra-pao", "pad-see-ew", "pad-pak-boong", "khao-pad", "kana-moo-krob"],
   },
   { said: ["omelette", "omelet"], slugs: ["khao-kai-jiao"] },
-  { said: ["porridge"], slugs: ["joke"] },
+  { said: ["porridge", "joke"], slugs: ["joke"] },
   { said: ["dessert"], slugs: ["mango-sticky-rice"] },
   { said: ["tea"], slugs: ["thai-iced-tea"] },
   { said: ["smoothie", "shake", "fruit smoothie", "fruit shake"], slugs: ["mango-smoothie"] },

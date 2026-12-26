@@ -1,9 +1,10 @@
 import { useEffect, useLayoutEffect, useRef, type RefObject } from "react";
-import { isAsking, type ConversationRun } from "./conversation-run.ts";
+import { conversationButtons, isAsking, type ConversationRun } from "./conversation-run.ts";
 
 export interface FocusOptions {
   root: RefObject<HTMLElement | null>;
   main: RefObject<HTMLButtonElement | null>;
+  next: RefObject<HTMLButtonElement | null>;
   run: ConversationRun;
   isSettled: boolean;
 }
@@ -15,18 +16,28 @@ export interface FocusPlaces {
 }
 
 /**
- * Gives the focus to the control that comes next: the main button after every step and every Play. Under a question of Bee it
- * waits on the small Play button while Bee speaks, so that nothing is read over the clip, and goes to
- * the title after that.
+ * Gives the focus to the control that comes next. On a new line that is Next when Bee speaks or nothing has to
+ * be heard, and Play when it is the Learner's turn. Play keeps it when it was pressed, so that the same key
+ * says the line again. Under a question of Bee it waits on the small Play button while Bee speaks, so that
+ * nothing is read over the clip, and goes to the title after that.
  */
-export function useConversationFocus({ root, main, run, isSettled }: FocusOptions): FocusPlaces {
+export function useConversationFocus({
+  root,
+  main,
+  next,
+  run,
+  isSettled,
+}: FocusOptions): FocusPlaces {
   const heading = useRef<HTMLHeadingElement>(null);
   const words = useRef<HTMLParagraphElement>(null);
   const last = useRef(run);
+  const goesOn = run.saying?.what === "line" || conversationButtons(run).isReady;
+  const comesNext = goesOn ? next : main;
+  const first = useRef(comesNext);
 
   useEffect(() => {
-    if (isSettled) (main.current ?? heading.current)?.focus({ preventScroll: true });
-  }, [isSettled, main]);
+    if (isSettled) (first.current.current ?? heading.current)?.focus({ preventScroll: true });
+  }, [isSettled]);
 
   useLayoutEffect(() => {
     const before = last.current;
@@ -48,8 +59,10 @@ export function useConversationFocus({ root, main, run, isSettled }: FocusOption
       if (isLost) focus(run.saying === undefined ? heading.current : small);
       else if (activeElement === small && before.saying !== undefined && run.saying === undefined)
         focus(heading.current);
-    } else if ((isLost || isAsked || isPassed) && !run.isWriting) focus(main.current);
-  }, [main, root, run]);
+    } else if (run.isWriting) return;
+    else if (isLost || isPassed) focus(comesNext.current);
+    else if (isAsked) focus(main.current);
+  }, [comesNext, main, root, run]);
 
   return { heading, words };
 }

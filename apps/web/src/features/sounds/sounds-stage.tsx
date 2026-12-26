@@ -7,6 +7,7 @@ import { browserMotion } from "../../ride/ride-motion.ts";
 import { KeyHint } from "../../stage/stage-controls.tsx";
 import { useStageKeys } from "../../stage/stage-keys.ts";
 import { useStageWindow } from "../../stage/stage-window.ts";
+import { nextAct } from "../steps/step-buttons.ts";
 import { StepStagePlayer } from "../steps/step-stage-player.tsx";
 import { StepVoice } from "../steps/step-voice.tsx";
 import { hiddenForStep } from "../steps/place-mark.tsx";
@@ -216,10 +217,9 @@ export function SoundsStage({
             buttons={sounds.buttons}
             names={sounds.names}
             isEnd={isLast}
-            home="main"
             ride={{ ballIsOut: isSaying && sounds.buttons.main === "stop", home }}
             onMain={sounds.pressMain}
-            onSide={sounds.pressSide}
+            onNext={sounds.pressNext}
             onPressStart={sounds.pressStarts}
             slower={slower}
             main={main}
@@ -228,7 +228,7 @@ export function SoundsStage({
         </div>
       </div>
       <StepVoice
-        text={`${spokenScreen(screen)} ${sounds.names.main}.`}
+        text={`${spokenScreen(screen)} ${nextAct(sounds.buttons, sounds.names)}.`}
         step={screen}
         isSilent={sounds.isQuiet}
         hasFailed={false}

@@ -13,7 +13,7 @@ const said: SoundsEvent = { type: "said", failed: false, words: 2 };
 test("Play says the words one after another, and then the screen counts as heard", () => {
   let run = after(openSounds(0), { type: "asked" });
   expect(run.saying).toEqual({ kind: "list", word: 0, part: "sounds" });
-  expect(soundsButtons(run)).toEqual({ main: "stop", side: "next" });
+  expect(soundsButtons(run)).toEqual({ main: "stop", isReady: false });
   run = after(run, said);
   expect(run.saying).toEqual({ kind: "list", word: 1, part: "pause" });
   run = after(run, { type: "neared", words: 2 });
@@ -22,7 +22,7 @@ test("Play says the words one after another, and then the screen counts as heard
   expect(run.saying?.part).toBe("sounds");
   run = after(run, said);
   expect([run.saying, run.heard.has(0)]).toEqual([undefined, true]);
-  expect(soundsButtons(run)).toEqual({ main: "next", side: "play" });
+  expect(soundsButtons(run)).toEqual({ main: "play", isReady: true });
 });
 
 test("a word that cannot play goes on to the next, and says so to the end", () => {
@@ -38,7 +38,7 @@ test("a word to repeat stays the word of the list until the next one comes near"
   expect(run.saying).toEqual({ kind: "list", word: 0, part: "repeat", repeatTime: 1800 });
   expect(soundsButtons(run), "Stop says that the list goes on").toEqual({
     main: "stop",
-    side: "next",
+    isReady: false,
   });
   expect(after(run, { type: "stopped" }).heard.has(3)).toBe(true);
   run = after(run, { type: "neared", words: 2 });
@@ -46,8 +46,8 @@ test("a word to repeat stays the word of the list until the next one comes near"
   run = after(run, { type: "started" }, { ...said, repeatTime: 1800 });
   expect(run.saying, "the last word is repeated too").toMatchObject({ word: 1, part: "repeat" });
   expect(soundsButtons(run), "and nobody has to wait for Next").toEqual({
-    main: "next",
-    side: "stop",
+    main: "stop",
+    isReady: true,
   });
   expect(after(run, { type: "neared", words: 2 }).saying).toBeUndefined();
 });
@@ -66,7 +66,7 @@ test("a list in which no word could play does not count as heard", () => {
   const failed: SoundsEvent = { ...said, failed: true };
   const run = after(openSounds(0), { type: "asked" }, failed, { type: "started" }, failed);
   expect([run.saying, run.hasFailed, run.heard.has(0)]).toEqual([undefined, true, false]);
-  expect(soundsButtons(run)).toEqual({ main: "play", side: "next" });
+  expect(soundsButtons(run)).toEqual({ main: "play", isReady: false });
 });
 
 test("a tap on one word stops the list and does not count as hearing it", () => {
@@ -74,25 +74,28 @@ test("a tap on one word stops the list and does not count as hearing it", () => 
   expect(run.saying).toEqual({ kind: "one", word: 1, part: "sounds" });
   const over = after(run, said);
   expect([over.saying, over.heard.has(1)]).toEqual([undefined, false]);
-  expect(soundsButtons(over)).toEqual({ main: "play", side: "next" });
+  expect(soundsButtons(over)).toEqual({ main: "play", isReady: false });
   expect(after(run, { type: "stopped" }).heard.has(1)).toBe(false);
 });
 
 test("on a heard screen a single word leaves Next as it is", () => {
   const heard = after(openSounds(0), { type: "asked" }, { type: "stopped" });
   expect(soundsButtons(after(heard, { type: "tapped", word: 0 }))).toEqual({
-    main: "next",
-    side: "stop",
+    main: "stop",
+    isReady: true,
   });
 });
 
 test("Next brings a screen that plays once it stands still, and the white arrow one that waits", () => {
   const next = after(openSounds(0), { type: "went", to: 1, way: "next", plays: true });
   expect([next.waits, next.isStill]).toEqual([true, false]);
-  expect(soundsButtons(next), "Next stays Next on the way").toEqual({ main: "next", side: "play" });
+  expect(soundsButtons(next), "Next stays Next on the way").toEqual({
+    main: "play",
+    isReady: true,
+  });
   expect(after(next, { type: "still" })).toMatchObject({ waits: true, isStill: true });
   const skipped = after(openSounds(0), { type: "went", to: 1, way: "next", plays: false });
-  expect(soundsButtons(skipped)).toEqual({ main: "play", side: "next" });
+  expect(soundsButtons(skipped)).toEqual({ main: "play", isReady: false });
   expect(after(openSounds(0), { type: "went", to: 1, way: "at-once", plays: false }).isStill).toBe(
     true,
   );
