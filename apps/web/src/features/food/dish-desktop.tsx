@@ -1,36 +1,30 @@
 import { voices, type Dish, type Voice } from "@streetthai/content";
 import { Link, linkOptions, useNavigate } from "@tanstack/react-router";
-import { useEffect, useLayoutEffect, useState } from "react";
+import { useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties } from "react";
 import type { AudioPlayer } from "../../audio/audio-player.ts";
 import { useSlower, type SlowerStore } from "../../audio/slower-store.ts";
-import { useClipPlayback } from "../../audio/use-clip-playback.ts";
+import { useClipPlayback, type ClipPlayback } from "../../audio/use-clip-playback.ts";
 import { Chevron } from "../../components/chevron.tsx";
 import { useVoiced } from "../../components/device-marks.tsx";
 import { PlayButton } from "../../components/play-button.tsx";
+import { SelectionPill } from "../../components/selection-pill.tsx";
 import { slowerRate } from "../../components/slower-toggle.tsx";
 import { useShownInHistory } from "../../lib/shown-in-history.ts";
-import { cn } from "../../lib/utils.ts";
 import type { RideMotion } from "../../ride/ride-motion.ts";
 import { useBallRide } from "../../ride/use-ball-ride.ts";
-import { ListPane, ListRow, ListStage, useRowSteps } from "../../stage/list-stage.tsx";
+import { isPlainClick, takesFocus, useRowSteps } from "../../stage/list-stage.tsx";
 import { KeyHint, StageChoice, StagePlayer, StageSlower } from "../../stage/stage-controls.tsx";
-import {
-  StageFrame,
-  StageHeading,
-  headingTop,
-  largestWords,
-  stageWidth,
-} from "../../stage/stage-frame.tsx";
 import { useStageKeys } from "../../stage/stage-keys.ts";
 import type { StageMemory } from "../../stage/stage-memory.ts";
 import { useStageWindow, type StageWindow } from "../../stage/stage-window.ts";
-import { StageWords } from "../../stage/stage-words.tsx";
 import { ThaiWindow, thaiRowSize } from "../../stage/thai-window.tsx";
-import { StageClipError, type StagePlayback } from "../phrases/phrase-stage.tsx";
+import { StageClipError } from "../phrases/phrase-stage.tsx";
+import { dishGroups, inMenuOrder, kindTitles } from "./dish-groups.ts";
+import { DishPlate } from "./dish-plate.tsx";
 import { dishWayBack, type DishSearch } from "./dish-way-back.ts";
-import { DishPicture } from "./dish-picture.tsx";
 import { notEverything } from "./dish-words.ts";
 import { orderParts } from "./order-parts.ts";
+import { OrderWords } from "./order-words.tsx";
 
 export interface DishDesktopProps {
   dishes: readonly Dish[];
@@ -45,73 +39,67 @@ export interface DishDesktopProps {
   search?: DishSearch;
 }
 
-/** What the scroll and the open row of the dishes are remembered under. */
+/** What the scroll and the open dish of the menu are remembered under. */
 export const dishListName = "Food";
 
 /**
- * An open dish on a desktop: the dishes, and the order on the stage. A click on a dish opens it and
- * plays it, Up and Down open the next one silently, and Escape goes back to the menu, or to the search that
- * found the dish.
+ * An open dish on a desktop: left the dish on its tablecloth over the other dishes of its kind, right the
+ * order. A click on another dish opens it and plays it, the arrow keys go through the whole menu silently, and
+ * Escape goes back to the menu, or to the search that found the dish.
  */
-export function DishDesktop({ dishes, dish, memory, search = {}, ...stage }: DishDesktopProps) {
+export function DishDesktop({ dishes, dish, memory, search = {}, ...order }: DishDesktopProps) {
   const back = dishWayBack(search);
   const navigate = useNavigate();
-  const [playback, setPlayback] = useState<StagePlayback | undefined>(undefined);
-  const { slug } = dish;
+  const { slug, kind } = dish;
+  const menu = useMemo(() => inMenuOrder(dishes), [dishes]);
+  const place = menu.findIndex((candidate) => candidate.slug === slug);
+  const side = useSide(place);
   useEffect(() => void memory.lastOpen.set(dishListName, slug), [memory, slug]);
   const step = useRowSteps(
-    dishes,
-    dishes.findIndex((candidate) => candidate.slug === slug),
+    menu,
+    place,
     (next) => void navigate({ ...linkTo(next, search), replace: true, resetScroll: false }),
   );
   useStageKeys({
     ArrowDown: () => step(1),
+    ArrowRight: () => step(1),
     ArrowUp: () => step(-1),
+    ArrowLeft: () => step(-1),
     Escape: () => void navigate(back.link),
   });
 
   return (
-    <ListStage
-      list={
-        <ListPane
-          title={dishListName}
-          back={
-            <Link
-              {...back.link}
-              aria-label={`Back to ${back.name}`}
-              aria-keyshortcuts="Escape"
-              className="flex size-11 items-center justify-center rounded-full transition-colors duration-120 hover:bg-muted"
-            >
-              <Chevron direction="back" className="size-5.5" />
-            </Link>
-          }
-          hint={<KeyHint>Esc</KeyHint>}
-          openId={slug}
-          memory={memory}
-        >
-          {dishes.map((candidate) => {
-            const open = candidate.slug === slug;
-            return (
-              <ListRow
-                key={candidate.slug}
-                link={linkTo(candidate, search)}
-                title={candidate.name}
-                open={open}
-                playsThai
-                playing={open && playback?.playing === true}
-                onOpen={(event) => {
-                  if (!open) return memory.playNext(candidate.slug);
-                  event.preventDefault();
-                  playback?.toggle();
-                }}
-              />
-            );
-          })}
-        </ListPane>
-      }
-    >
-      <DishStage key={slug} dish={dish} memory={memory} onPlayback={setPlayback} {...stage} />
-    </ListStage>
+    <main className="flex h-dvh bg-background text-foreground">
+      <div
+        data-kind={kind}
+        data-cloth={slug}
+        className="tablecloth flex w-[46%] shrink-0 flex-col px-10 pt-4 pb-5 snug:px-14 tall:pt-6 tall:pb-7.5 grand:px-22"
+      >
+        <div className="-ml-3 flex min-h-11 shrink-0 items-center gap-2">
+          <Link
+            {...back.link}
+            aria-label={`Back to ${back.name}`}
+            aria-keyshortcuts="Escape"
+            className="flex h-11 items-center gap-2 rounded-full pr-4 pl-3 text-ui-xl transition-colors duration-120 hover:bg-[#ffffff59] grand:text-ui-xl-wide"
+          >
+            <Chevron direction="back" className="size-5.5" />
+            {back.name}
+          </Link>
+          <span className="on-cloth">
+            <KeyHint>Esc</KeyHint>
+          </span>
+        </div>
+        <div className="grid min-h-0 flex-1 place-items-center py-3" style={sideStyle(side)}>
+          <DishPlate
+            key={slug}
+            dish={dish}
+            className={side === 0 ? "dish-plate" : "dish-plate next-plate"}
+          />
+        </div>
+        <SameKind dishes={dishes} dish={dish} search={search} memory={memory} />
+      </div>
+      <Order key={slug} dish={dish} memory={memory} {...order} />
+    </main>
   );
 }
 
@@ -119,26 +107,96 @@ function linkTo({ slug }: Dish, search: DishSearch) {
   return linkOptions({ to: "/food/$slug", params: { slug }, search });
 }
 
-interface DishStageProps extends Omit<DishDesktopProps, "dishes" | "search"> {
-  /** Hears whether the order plays, and how to play or stop it. */
-  onPlayback: (playback: StagePlayback) => void;
+/** From which side the dish at `place` comes: 1 from the right, -1 from the left, 0 when it opened first. */
+function useSide(place: number): number {
+  const [last, setLast] = useState({ place, side: 0 });
+  if (last.place === place) return last.side;
+  const side = Math.sign(place - last.place);
+  setLast({ place, side });
+  return side;
 }
 
-/** The order as large as the window allows, the same order in Thai for the vendor, and Play. */
-function DishStage({
-  dish,
-  audio,
-  slower,
-  voice,
-  onVoiceChange,
-  memory,
-  onPlayback,
-  motion,
-}: DishStageProps) {
+interface SideStyle extends CSSProperties {
+  "--side": number;
+}
+
+function sideStyle(side: number): SideStyle {
+  return { "--side": side };
+}
+
+interface SameKindProps {
+  readonly dishes: readonly Dish[];
+  readonly dish: Dish;
+  readonly search: DishSearch;
+  readonly memory: StageMemory;
+}
+
+/** The dishes of the same kind, one stop for Tab. The name of a dish stands over it under the pointer and the focus. */
+function SameKind({ dishes, dish, search, memory }: SameKindProps) {
+  const list = useRef<HTMLUListElement>(null);
+  const { slug, kind } = dish;
+  const group = dishGroups(dishes).find((candidate) => candidate.kind === kind);
+  useLayoutEffect(() => {
+    if (!takesFocus(document.activeElement, list.current)) return;
+    list.current?.querySelector<HTMLElement>("[data-open]")?.focus({ preventScroll: true });
+  }, [slug]);
+  if (group === undefined) return null;
+  const row = [group.star, ...group.others];
+  return (
+    <ul
+      ref={list}
+      aria-label={kindTitles[kind]}
+      className="relative grid shrink-0 auto-cols-fr grid-flow-col self-center"
+    >
+      <SelectionPill
+        current={row.findIndex((candidate) => candidate.slug === slug)}
+        count={row.length}
+        className="rounded-[1.375rem] bg-[#ffffff8c]"
+      />
+      {row.map((candidate) => {
+        const isOpen = candidate.slug === slug;
+        return (
+          <li key={candidate.slug} className="relative">
+            <Link
+              {...linkTo(candidate, search)}
+              replace
+              resetScroll={false}
+              activeProps={{}}
+              aria-label={candidate.name}
+              aria-current={isOpen ? "true" : undefined}
+              aria-keyshortcuts="ArrowLeft ArrowRight"
+              tabIndex={isOpen ? 0 : -1}
+              data-open={isOpen ? "" : undefined}
+              data-stage-keys={isOpen ? "" : undefined}
+              data-practice=""
+              onClick={(event) => {
+                if (isPlainClick(event) && !isOpen) memory.playNext(candidate.slug);
+              }}
+              className="small-dish"
+            >
+              <DishPlate
+                dish={candidate}
+                className="w-11 snug:w-12.5 roomy:w-15 grand:w-21"
+                isSmall
+              />
+            </Link>
+            <span aria-hidden="true" className="small-dish-name">
+              {candidate.name}
+            </span>
+          </li>
+        );
+      })}
+    </ul>
+  );
+}
+
+type OrderProps = Omit<DishDesktopProps, "dishes" | "search">;
+
+/** What the learner says, as large as the window allows, the same in Thai for the vendor, and Play. */
+function Order({ dish, audio, slower, voice, onVoiceChange, memory, motion }: OrderProps) {
   const window = useStageWindow();
   const isSlower = useSlower(slower);
   const sentence = dish.sentences[voice];
-  const { firstRow, thaiRows } = orderParts(sentence);
   const url = sentence.clip?.url;
   const [startUrl, setStartUrl] = useState(() => (memory.takePlay(dish.slug) ? url : undefined));
   const playback = useClipPlayback({
@@ -147,196 +205,137 @@ function DishStage({
     autoPlay: url !== undefined && url === startUrl,
     playbackRate: isSlower ? slowerRate : 1,
   });
-  const ride = useBallRide({ playback, line: sentence, motion });
-  const { playing, toggle } = { playing: playback.status === "playing", toggle: playback.toggle };
-  useLayoutEffect(() => onPlayback({ playing, toggle }), [onPlayback, playing, toggle]);
-  useStageKeys({ " ": url === undefined ? undefined : toggle });
-
-  const fromButton = useShownInHistory("vendor");
-  const fromCard = useShownInHistory("vendor-card");
-  const isWide = window.width >= 1200;
-  const isGrand = window.width >= 1800;
+  const ride = useBallRide({ playback, line: sentence, motion, carry: audio });
+  useStageKeys({ " ": url === undefined ? undefined : playback.toggle });
   const note = sentence.clip?.source === "preview" ? "Preview Audio" : undefined;
-  const vendor = {
-    label: vendorLabel,
-    thai: sentence.thai,
-    rows: thaiRows,
-    nameLabel: "Your order (for you)",
-    name: dish.name,
-    detail: dish.description,
-    remark: notEverything,
-    playback: sentence.clip && playback,
-    note,
-  };
 
   return (
-    <StageFrame
-      controls={
-        <>
-          <ThaiWindow
-            {...vendor}
-            {...fromButton}
-            trigger={
-              <button
-                type="button"
-                className="h-11 shrink-0 rounded-full bg-card px-4.5 text-ui-md font-medium text-card-foreground transition-[scale,background-color] duration-120 ease-settle hover:bg-muted active:scale-96 motion-reduce:active:scale-100"
-              >
-                Show the vendor
-              </button>
-            }
-          />
-          <div className="flex w-61.5 shrink-0 items-center justify-end gap-2.5 grand:w-64">
-            <span
-              aria-hidden="true"
-              className="text-ui-sm whitespace-nowrap text-muted-foreground grand:text-ui-md"
-            >
-              {politeLabel}
-            </span>
-            <StageChoice
-              label={politeLabel}
-              options={voices.map((value) => ({ value, text: dish.sentences[value].particle }))}
-              chosen={voice}
-              onChoose={(next) => {
-                setStartUrl(undefined);
-                onVoiceChange(next);
-              }}
-              sound
-            />
-          </div>
-        </>
-      }
-      foot={
-        <div className="flex h-21 items-center gap-4 grand:h-25">
-          <div className="flex flex-1 basis-0">
-            <StagePlayer
-              play={
-                url !== undefined && (
-                  <PlayButton
-                    playback={playback}
-                    label={`Play: ${dish.name}`}
-                    ride={ride}
-                    size="stage"
-                  />
-                )
-              }
-            >
-              <StageSlower slower={isSlower} onSlowerChange={slower.set} />
-              {!isWide && (
-                <div className="max-w-69">
-                  <StageClipError playback={playback} />
-                </div>
-              )}
-            </StagePlayer>
-          </div>
-          {isWide && (
-            <div className="flex-1 basis-0">
-              <div className="px-5.5">
-                <StageClipError playback={playback} />
-              </div>
-            </div>
-          )}
-        </div>
-      }
+    <div
+      data-ride-scroller=""
+      className="flex min-w-0 flex-1 flex-col overflow-y-auto px-10 pt-5 pb-4 snug:px-14 tall:pt-8 tall:pb-6 grand:px-20 grand:pt-12"
     >
-      <div
-        style={{ height: `${(headingTop(window) - (isGrand ? grandLift : 0)) / 16}rem` }}
-        className="shrink-0"
-      />
-      <div className="flex shrink-0 items-center gap-5">
-        {window.height >= 780 && (
-          <DishPicture slug={dish.slug} className="mb-4.5 size-[96px] grand:size-[128px]" />
-        )}
-        <div className="min-w-0 flex-1">
-          <StageHeading
-            label="You say"
-            note={note}
-            title={dish.name}
-            detail={dish.description}
-            remark={[dish.note, notEverything].filter((line) => line !== undefined).join("\n")}
-          />
-        </div>
-      </div>
-      <div className="flex flex-1 shrink-0 flex-col pb-5.25 grand:pb-13.5">
-        <StageWords
-          syllables={sentence.syllables}
-          thai={sentence.thai}
-          {...largestWords(window)}
-          smallest={window.height <= 800 ? 40 : isGrand ? 76 : 52}
-          firstRow={firstRow}
+      <h1 className="text-[2.75rem] leading-12 font-medium tracking-[-0.03em] text-balance wrap-anywhere tall:text-[3.75rem] tall:leading-16 grand:text-[5.5rem] grand:leading-23">
+        {dish.name}
+      </h1>
+      <p className="pt-1 text-ui-lead-lg text-pretty tall:pt-2 tall:text-[1.3125rem] tall:leading-7.25 grand:text-[1.6875rem] grand:leading-9">
+        {dish.description}
+      </p>
+      {dish.note !== undefined && (
+        <p className="pt-2 text-ui-md text-pretty grand:text-[1.1875rem] grand:leading-6.75">
+          {dish.note}
+        </p>
+      )}
+      <div className="flex flex-1 shrink-0 flex-col justify-center py-3 tall:py-6">
+        <p className="flex gap-4 pb-1 text-ui-sm text-muted-foreground tall:pb-2 grand:text-ui-md">
+          <span>You say</span>
+          {note !== undefined && <span>{note}</span>}
+        </p>
+        <OrderWords
+          sentence={sentence}
+          largest={largestWord(window)}
           ride={url === undefined ? undefined : ride}
         />
       </div>
-      <ThaiWindow
-        {...vendor}
-        {...fromCard}
-        trigger={<VendorCard thai={sentence.thai} window={window} />}
-      />
-    </StageFrame>
+      <ForTheVendor dish={dish} voice={voice} playback={playback} note={note} />
+      <div className="flex shrink-0 flex-wrap items-center gap-4 pt-2.5 tall:pt-4.5">
+        <StagePlayer
+          play={
+            url !== undefined && (
+              <PlayButton
+                playback={playback}
+                label={`Play: ${dish.name}`}
+                ride={ride}
+                size="stage"
+              />
+            )
+          }
+        >
+          <StageSlower slower={isSlower} onSlowerChange={slower.set} />
+        </StagePlayer>
+        <div className="-mr-2 ml-auto flex items-center gap-2.5">
+          <span aria-hidden="true" className="text-ui-sm text-muted-foreground grand:text-ui-md">
+            {politeLabel}
+          </span>
+          <StageChoice
+            label={politeLabel}
+            options={voices.map((value) => ({ value, text: dish.sentences[value].particle }))}
+            chosen={voice}
+            onChoose={(next) => {
+              setStartUrl(undefined);
+              onVoiceChange(next);
+            }}
+            sound
+          />
+        </div>
+      </div>
+      <StageClipError playback={playback} />
+      <p className="shrink-0 pt-2.5 text-ui-md text-pretty tall:pt-4 grand:text-[1.1875rem] grand:leading-6.75">
+        {notEverything}
+      </p>
+    </div>
   );
 }
 
-const vendorLabel = "In Thai (for the vendor)";
 const politeLabel = "Polite word";
-const grandLift = 34;
 
-interface VendorCardProps {
-  thai: string;
-  window: StageWindow;
+function largestWord({ width, height }: StageWindow): number {
+  if (width >= 1800 && height >= 900) return 88;
+  return Math.min(66, Math.round(height * 0.069));
 }
 
-/** The order as the vendor reads it. The whole card opens Show the vendor. A low window has a low card. */
-function VendorCard({ thai, window, ...trigger }: VendorCardProps) {
+/** The size of the Thai beside "Show the vendor", in frame px, in one row where the window allows it. */
+function vendorSize(thai: string, { width, height }: StageWindow): number {
+  const [order, side] = [(width - railWidth) * 0.54, width >= 1800 ? 80 : width >= 1200 ? 56 : 40];
+  const largest = height < 800 ? 24 : width >= 1800 ? 48 : 32;
+  return Math.max(20, Math.min(largest, thaiRowSize(thai, order - 2 * side - 220)));
+}
+
+const railWidth = 96;
+
+interface ForTheVendorProps {
+  readonly dish: Dish;
+  readonly voice: Voice;
+  readonly playback: ClipPlayback;
+  readonly note: string | undefined;
+}
+
+/** The order as the vendor reads it. The whole card fills the window with it. */
+function ForTheVendor({ dish, voice, playback, note }: ForTheVendorProps) {
   const voiced = useVoiced();
-  const isLow = window.height < 700;
-  const largest = window.width >= 1800 ? 84 : 56;
-  const size = isLow
-    ? 34
-    : Math.max(28, Math.min(largest, thaiRowSize(thai, stageWidth(window) - 56)));
-  const label = (
-    <span className="text-ui-sm whitespace-nowrap text-muted-foreground grand:text-ui-md grand:leading-5">
-      {vendorLabel}
-    </span>
-  );
-  const chevron = <Chevron direction="forward" className="size-5 text-muted-foreground" />;
-  const words = (
-    <span
-      {...voiced}
-      lang="th"
-      className="min-w-0 font-thai leading-[1.7] wrap-anywhere"
-      style={{ fontSize: `${size / 16}rem` }}
-    >
-      {thai}
-    </span>
-  );
+  const shown = useShownInHistory("vendor");
+  const window = useStageWindow();
+  const sentence = dish.sentences[voice];
   return (
-    <button
-      type="button"
-      {...trigger}
-      className={cn(
-        "flex shrink-0 rounded-[1.625rem] bg-card pr-5 pl-7 text-left text-card-foreground transition-colors duration-120 ease-settle hover:bg-muted/70",
-        isLow
-          ? "min-h-19.5 items-center justify-between gap-6 py-2.5"
-          : "flex-col gap-1.5 pt-4.5 pb-3.5",
-      )}
-      style={{ minHeight: isLow ? undefined : `${(Math.round(size * 1.7) + 62) / 16}rem` }}
-    >
-      {isLow ? (
-        <>
-          {words}
-          <span className="flex items-center gap-2">
-            {label}
-            {chevron}
+    <ThaiWindow
+      {...shown}
+      label="In Thai (for the vendor)"
+      thai={sentence.thai}
+      rows={orderParts(sentence).thaiRows}
+      nameLabel="Your order (for you)"
+      name={dish.name}
+      detail={dish.description}
+      remark={notEverything}
+      playback={sentence.clip && playback}
+      note={note}
+      trigger={
+        <button
+          type="button"
+          className="flex shrink-0 items-center justify-between gap-4 rounded-[1.625rem] bg-card py-2 pr-5 pl-6.5 text-left text-card-foreground transition-[scale,background-color] duration-120 ease-settle hover:bg-muted/70 active:scale-98 motion-reduce:active:scale-100 tall:py-3.5"
+        >
+          <span
+            {...voiced}
+            lang="th"
+            className="min-w-0 font-thai leading-[1.7] wrap-anywhere"
+            style={{ fontSize: `${vendorSize(sentence.thai, window) / 16}rem` }}
+          >
+            {sentence.thai}
           </span>
-        </>
-      ) : (
-        <>
-          <span className="flex w-full items-center justify-between">
-            {label}
-            {chevron}
+          <span className="flex shrink-0 items-center gap-2 text-ui-md font-medium">
+            Show the vendor
+            <Chevron direction="forward" className="size-5 text-muted-foreground" />
           </span>
-          {words}
-        </>
-      )}
-    </button>
+        </button>
+      }
+    />
   );
 }

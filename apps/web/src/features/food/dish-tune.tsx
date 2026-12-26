@@ -7,10 +7,6 @@ import { toneStroke } from "../../stage/tone-stroke.ts";
 export interface DishTuneProps {
   syllables: readonly Syllable[];
   size: TuneSize;
-  /** How many times larger the tune is while the pointer is on its dish. */
-  growth: number;
-  /** Whether the ball rides: the strokes ahead wait in grey and take their colour as it passes. */
-  riding: boolean;
 }
 
 /** The width of one syllable, the height of the mark and its line, in frame px. */
@@ -21,32 +17,30 @@ export interface TuneSize {
 }
 
 /**
- * The tone strokes of a dish as a small mark that performs under the pointer: it grows, and a ball rides
- * it once from the first syllable to the end of the last, where it waits. With reduced motion the ball is
- * at the end at once.
+ * The tone strokes of a dish as a small mark that performs when it appears: a ball rides it once from the
+ * first syllable to the end of the last, where it waits, and gives each stroke its colour. With reduced
+ * motion the ball is at the end at once.
  */
-export function DishTune({ syllables, size, growth, riding }: DishTuneProps) {
+export function DishTune({ syllables, size }: DishTuneProps) {
   const tune = useRef<SVGSVGElement>(null);
   const { step, height, line } = size;
   const width = step * syllables.length - line / 2;
-  const scale = riding ? growth : 1;
-  const stroke = riding ? (line * (1 + growth)) / 2 / growth : line;
 
   useLayoutEffect(() => {
-    if (!riding || tune.current === null || prefersReducedMotion()) return;
+    if (tune.current === null || prefersReducedMotion()) return;
     const rides = startRide(tune.current, syllables, size);
     return () => {
       for (const ride of rides) ride.cancel();
     };
-  }, [riding, size, syllables]);
+  }, [size, syllables]);
 
   return (
     <svg
       ref={tune}
       aria-hidden="true"
       viewBox={`0 0 ${width} ${height}`}
-      className="shrink-0 origin-left overflow-visible transition-[scale,stroke-width] duration-200 ease-settle"
-      style={{ width: `${width / 16}rem`, height: `${height / 16}rem`, scale, strokeWidth: stroke }}
+      className="shrink-0 overflow-visible motion-safe:animate-in motion-safe:duration-150 motion-safe:fade-in"
+      style={{ width: `${width / 16}rem`, height: `${height / 16}rem`, strokeWidth: line }}
       fill="none"
       strokeLinecap="round"
     >
@@ -54,28 +48,24 @@ export function DishTune({ syllables, size, growth, riding }: DishTuneProps) {
         const path = strokePath(syllables, size, index);
         return (
           <g key={index} data-slot="dish-stroke">
-            {riding && (
-              <path d={path} className="stroke-muted-foreground opacity-25 dark:opacity-36" />
-            )}
+            <path d={path} className="stroke-muted-foreground opacity-25 dark:opacity-36" />
             <path
               d={path}
               data-ridden=""
               pathLength={1}
-              strokeDasharray={riding ? "1 2" : undefined}
+              strokeDasharray="1 2"
               className={toneStroke[tone]}
             />
           </g>
         );
       })}
-      {riding && (
-        <circle
-          data-slot="dish-ball"
-          r={stroke * 1.25}
-          strokeWidth={2.5 / growth}
-          className="fill-foreground stroke-tab-pill"
-          style={{ transform: moveTo(pointOn(syllables, size, syllables.length)) }}
-        />
-      )}
+      <circle
+        data-slot="dish-ball"
+        r={line * 1.2}
+        strokeWidth={2}
+        className="fill-foreground stroke-background"
+        style={{ transform: moveTo(pointOn(syllables, size, syllables.length)) }}
+      />
     </svg>
   );
 }

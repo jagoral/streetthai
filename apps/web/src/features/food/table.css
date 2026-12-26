@@ -1,0 +1,483 @@
+/** The laid table of Food: white plates in both themes, and a checked tablecloth for each kind of dish. */
+.on-table {
+  --dish-rim: #ffffff;
+  --dish-plate: #e4eaf3;
+  --dish-bowl: #aebdd6;
+  --dish-spoon: #a9bad3;
+  --dish-white: #ffffff;
+  --dish-rice: #a9bad3;
+  --dish-rice2: #dfe6f0;
+  --dish-gap: #c9d5e6;
+}
+
+.tablecloth {
+  --check: 3rem;
+  --thread: rgb(255 255 255 / 0.13);
+
+  color: #112d4e;
+  background-color: var(--cloth);
+  background-image:
+    linear-gradient(90deg, var(--thread) 50%, transparent 50%),
+    linear-gradient(var(--thread) 50%, transparent 50%);
+  background-size: var(--check) var(--check);
+
+  &[data-kind="rice"] {
+    --cloth: #68a4d9;
+  }
+
+  &[data-kind="noodles"] {
+    --cloth: #7fbf9d;
+  }
+
+  &[data-kind="curries-soups"] {
+    --cloth: #f2c14e;
+  }
+
+  &[data-kind="grilled-salads"],
+  &[data-kind="drinks"] {
+    --cloth: #f29bab;
+  }
+
+  &[data-kind="vegetables-sides"] {
+    --cloth: #f0966f;
+  }
+
+  &[data-kind="sweets"] {
+    --cloth: #5dbdb8;
+  }
+}
+
+.dark .tablecloth {
+  --thread: rgb(255 255 255 / 0.1);
+
+  background-color: color-mix(in oklab, var(--cloth) 90%, black);
+}
+
+.stall-sign {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  container-type: size;
+}
+
+.menu-plates {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.625rem 0.875rem;
+  align-items: start;
+}
+
+.menu-star,
+.menu-sign {
+  grid-column: 1 / -1;
+}
+
+.menu-cloth {
+  display: grid;
+  place-items: center;
+  border-radius: 2rem;
+}
+
+.menu-star .menu-cloth {
+  padding: 7% 0;
+}
+
+.menu-plate {
+  width: 100%;
+  filter: drop-shadow(0 0.1875rem 0.3125rem rgb(17 45 78 / 0.2));
+  transition: transform 260ms var(--ease-settle);
+}
+
+.menu-star .menu-plate {
+  width: 78%;
+  filter: drop-shadow(0 0.625rem 0.75rem rgb(20 30 50 / 0.22));
+}
+
+.menu-sign .menu-plate {
+  aspect-ratio: auto;
+  height: 8rem;
+  filter: none;
+}
+
+.dark .menu-plate {
+  filter: none;
+}
+
+.menu-words {
+  display: block;
+  padding-top: 0.75rem;
+}
+
+.menu-name {
+  font-size: 1.25rem;
+  font-weight: 500;
+  line-height: 1.625rem;
+  letter-spacing: -0.01em;
+  overflow-wrap: anywhere;
+}
+
+.menu-description {
+  display: block;
+  padding-top: 0.125rem;
+  color: var(--muted-foreground);
+  overflow-wrap: anywhere;
+  text-wrap: pretty;
+}
+
+.menu-star .menu-name {
+  font-size: 1.875rem;
+  line-height: 2.25rem;
+  letter-spacing: -0.025em;
+}
+
+.menu-star .menu-description {
+  font-size: 1.0625rem;
+  line-height: 1.5rem;
+}
+
+@container (width < 16rem) {
+  .menu-plates {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (width >= 64rem) {
+  .menu-plates {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 2.25rem 1.5rem;
+  }
+
+  .menu-plates-wide {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+
+  .menu-star {
+    grid-column: span 2;
+    grid-row: span 2;
+  }
+
+  .menu-mirrored .menu-plates {
+    grid-auto-flow: dense;
+  }
+
+  .menu-mirrored .menu-star {
+    grid-row: 1 / span 2;
+    grid-column: -3 / -1;
+  }
+
+  .menu-sign {
+    grid-column: span 2;
+  }
+
+  .menu-sign .menu-cloth {
+    width: 93%;
+  }
+
+  .menu-sign .menu-plate {
+    height: auto;
+    aspect-ratio: 2.27;
+  }
+
+  .menu-star .menu-cloth {
+    padding: 0;
+    aspect-ratio: 1 / 0.92;
+    border-radius: 2.25rem;
+  }
+
+  .menu-plate {
+    width: 86%;
+  }
+
+  .menu-star .menu-plate {
+    width: 78%;
+  }
+
+  .menu-star .menu-name {
+    font-size: 2.375rem;
+    line-height: 2.75rem;
+  }
+
+  .menu-star .menu-description {
+    font-size: 1.125rem;
+    line-height: 1.625rem;
+  }
+
+  .menu-star .menu-words {
+    padding-top: 1.125rem;
+  }
+
+  .menu-last {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    grid-template-rows: auto 1fr;
+    gap: 0 1.5rem;
+  }
+
+  .menu-small {
+    grid-column: span 2;
+    padding-bottom: 1rem;
+
+    &[data-kind="vegetables-sides"] {
+      grid-row: span 2;
+      grid-column: span 3;
+    }
+
+    &[data-kind="vegetables-sides"] .menu-plates {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    &:is([data-kind="sweets"], [data-kind="drinks"]) .menu-plates {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    &[data-kind="sweets"] a {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.25rem;
+      align-items: center;
+    }
+
+    &[data-kind="sweets"] .menu-words {
+      padding-top: 0;
+    }
+
+    &[data-kind="sweets"] .menu-name {
+      font-size: 1.5rem;
+      line-height: 1.875rem;
+    }
+
+    &[data-kind="sweets"] .menu-description {
+      font-size: 1rem;
+      line-height: 1.375rem;
+    }
+  }
+}
+
+@media (width >= 112.5rem) {
+  .menu-plates {
+    gap: 3.25rem 2rem;
+  }
+
+  .menu-name {
+    font-size: 1.625rem;
+    line-height: 2rem;
+  }
+
+  .menu-description {
+    font-size: 1.1875rem;
+    line-height: 1.625rem;
+  }
+
+  .menu-star .menu-name {
+    font-size: 3.25rem;
+    line-height: 3.625rem;
+  }
+
+  .menu-star .menu-description {
+    font-size: 1.4375rem;
+    line-height: 1.9375rem;
+  }
+
+  .menu-last {
+    gap: 0 2rem;
+  }
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  [data-dish]:hover .menu-plate:not(.stall-sign) {
+    transform: rotate(-8deg) scale(1.05);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-dish]:active .menu-plate:not(.stall-sign) {
+    transform: scale(0.97);
+  }
+}
+
+/** A dish that opens: its plate flies to its place on the page, and the cloth unfolds under it. */
+html:active-view-transition-type(dish) {
+  &::view-transition-old(root) {
+    animation: screen-out 120ms linear both;
+  }
+
+  &::view-transition-new(root) {
+    animation: table-in 240ms linear both;
+  }
+
+  &::view-transition-group(dish-cloth),
+  &::view-transition-group(dish-plate) {
+    animation-duration: 380ms;
+    animation-timing-function: var(--ease-settle);
+  }
+
+  &::view-transition-image-pair(dish-cloth) {
+    overflow: clip;
+    animation: cloth-corners 380ms var(--ease-settle) both;
+  }
+
+  &:active-view-transition-type(dish-out)::view-transition-image-pair(dish-cloth) {
+    animation-direction: reverse;
+  }
+
+  &::view-transition-group(dish-plate) {
+    z-index: 2;
+  }
+
+  &::view-transition-old(dish-cloth),
+  &::view-transition-new(dish-cloth) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    animation-duration: 160ms;
+  }
+
+  &::view-transition-old(dish-plate),
+  &::view-transition-new(dish-plate) {
+    width: 100%;
+    height: 100%;
+    animation-duration: 160ms;
+  }
+
+  &::view-transition-new(dish-cloth):only-child {
+    animation: cloth-out 380ms var(--ease-settle) both;
+  }
+
+  &::view-transition-old(dish-cloth):only-child {
+    animation: cloth-in 220ms var(--ease-settle) both;
+  }
+}
+
+@keyframes cloth-corners {
+  from {
+    border-radius: 2.25rem;
+  }
+
+  to {
+    border-radius: 0;
+  }
+}
+
+@keyframes table-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes cloth-out {
+  from {
+    clip-path: circle(12% at 50% 50%);
+    opacity: 0;
+  }
+
+  to {
+    clip-path: circle(100% at 50% 50%);
+  }
+}
+
+@keyframes cloth-in {
+  from {
+    clip-path: circle(100% at 50% 50%);
+  }
+
+  to {
+    clip-path: circle(12% at 50% 50%);
+    opacity: 0;
+  }
+}
+
+/** The next dish slides in from its side of the row. */
+.next-plate {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: next-plate 260ms var(--ease-settle);
+  }
+}
+
+@keyframes next-plate {
+  from {
+    transform: translateX(calc(var(--side) * 22%)) rotate(calc(var(--side) * 14deg));
+    opacity: 0;
+  }
+}
+
+.dish-plate {
+  width: min(100%, 62dvh);
+  filter: drop-shadow(0 0.625rem 0.75rem rgb(20 30 50 / 0.22));
+
+  &.stall-sign {
+    filter: none;
+  }
+}
+
+.dish-plate-phone {
+  width: min(52vw, 26dvh);
+  filter: drop-shadow(0 0.5rem 0.625rem rgb(20 30 50 / 0.22));
+
+  &.stall-sign {
+    filter: none;
+  }
+}
+
+.on-cloth > kbd {
+  color: #112d4e;
+  background-color: #ffffff73;
+}
+
+.small-dish {
+  display: block;
+  padding: 0.375rem;
+  outline-color: #112d4e;
+  outline-offset: -2px;
+  border-radius: 1.375rem;
+  transition: scale 120ms var(--ease-settle);
+
+  &:active {
+    @media (prefers-reduced-motion: no-preference) {
+      scale: 0.96;
+    }
+  }
+
+  [data-pointer] & {
+    outline: none;
+  }
+}
+
+.small-dish-name {
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  padding: 0.25rem 0.75rem;
+  margin-bottom: 0.25rem;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  line-height: 1.375rem;
+  color: #112d4e;
+  white-space: nowrap;
+  pointer-events: none;
+  background-color: #ffffff;
+  border-radius: 9999px;
+  box-shadow: 0 0.125rem 0.375rem rgb(20 30 50 / 0.18);
+  opacity: 0;
+  translate: -50% 0;
+  transition: opacity 120ms var(--ease-settle);
+
+  @media (hover: hover) {
+    :hover + & {
+      opacity: 1;
+    }
+  }
+
+  html:not([data-pointer]) :focus-visible + & {
+    opacity: 1;
+  }
+}
+
+@media (height < 43.75rem) and (width < 64rem) {
+  .dish-plate-phone {
+    width: 15dvh;
+  }
+}
+
+:root:active-view-transition-type(dish) {
+  --screen-ground: var(--background);
+}

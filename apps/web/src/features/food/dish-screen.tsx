@@ -6,14 +6,14 @@ import { iconButtonClassName } from "../../components/action-class.ts";
 import { Chevron } from "../../components/chevron.tsx";
 import { ClipError, PlayButton } from "../../components/play-button.tsx";
 import { ScreenFrame } from "../../components/screen-frame.tsx";
-import { ToneSyllables } from "../../components/tone-syllables.tsx";
 import type { RideMotion } from "../../ride/ride-motion.ts";
 import { useBallRide } from "../../ride/use-ball-ride.ts";
 import { isPlainClick } from "../../stage/list-stage.tsx";
 import { StageChoice } from "../../stage/stage-controls.tsx";
 import { dishWayBack, type DishSearch } from "./dish-way-back.ts";
-import { DishPicture } from "./dish-picture.tsx";
+import { DishPlate } from "./dish-plate.tsx";
 import { notEverything } from "./dish-words.ts";
+import { OrderWords } from "./order-words.tsx";
 import { ShowTheVendor } from "./show-the-vendor.tsx";
 
 export interface DishScreenProps {
@@ -52,7 +52,7 @@ export function DishScreen({
   return (
     <ScreenFrame
       slot="dish-page"
-      headerClassName="px-3 compact:relative compact:z-1"
+      headerClassName="relative z-1 px-3 text-[#112d4e]"
       header={
         <Link
           {...back.link}
@@ -92,23 +92,25 @@ export function DishScreen({
       }
     >
       <div className="flex flex-1 flex-col px-6 short:px-4">
-        <div className="flex flex-wrap items-center gap-x-4 gap-y-3 pt-4 compact:-mt-13 compact:gap-x-3 compact:gap-y-1 compact:pt-0">
-          <DishPicture slug={dish.slug} className="size-[112px] compact:order-1 compact:size-14" />
-          <div className="flex min-w-[min(100%,10rem)] flex-1 flex-col gap-1 compact:contents">
-            <h1
-              tabIndex={-1}
-              className="text-ui-xl font-medium wrap-anywhere outline-none compact:ml-9 compact:flex compact:min-h-13 compact:min-w-0 compact:flex-1 compact:items-center"
-            >
-              {dish.name}
-            </h1>
-            <p
-              data-slot="dish-description"
-              className="text-ui-lead text-pretty wrap-anywhere compact:order-2 compact:basis-full compact:text-ui-md"
-            >
-              {dish.description}
-            </p>
-          </div>
+        <div
+          data-kind={dish.kind}
+          data-cloth={dish.slug}
+          className="tablecloth -mx-6 -mt-13 grid shrink-0 place-items-center rounded-b-4xl pt-3.5 pb-4 short:-mx-4"
+        >
+          <DishPlate dish={dish} className="dish-plate-phone" />
         </div>
+        <h1
+          tabIndex={-1}
+          className="pt-4 text-[2rem] leading-9.5 font-medium tracking-[-0.025em] text-balance wrap-anywhere outline-none compact:pt-2.5 compact:text-ui-xl"
+        >
+          {dish.name}
+        </h1>
+        <p
+          data-slot="dish-description"
+          className="pt-0.5 text-ui-lead text-pretty wrap-anywhere compact:text-ui-md"
+        >
+          {dish.description}
+        </p>
         {dish.note !== undefined && (
           <p className="pt-3 text-ui-md text-pretty compact:pt-1 short:order-1 short:pb-3">
             {dish.note}
@@ -116,9 +118,9 @@ export function DishScreen({
         )}
         <p className="pt-3 text-ui-md text-pretty compact:pt-1">{notEverything}</p>
         <div className="flex flex-1 flex-col justify-center py-6 compact:py-3 short:pt-1">
-          <ToneSyllables
-            syllables={sentence.syllables}
-            tune={`food/${dish.slug}`}
+          <OrderWords
+            sentence={sentence}
+            largest={42}
             ride={sentence.clip === undefined ? undefined : ride}
           />
           {sentence.clip?.source === "preview" && (
