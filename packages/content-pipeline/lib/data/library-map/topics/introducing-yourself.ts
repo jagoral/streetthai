@@ -23,7 +23,7 @@ export const introducingYourself: MapTopic = {
   scenes: [
     {
       id: "where-you-are-from",
-      title: "Where you are from",
+      title: "Meeting somebody new",
       phrases: [
         {
           id: "where-from",
@@ -118,7 +118,7 @@ export const introducingYourself: MapTopic = {
     },
     {
       id: "how-are-you",
-      title: "How are you?",
+      title: "Small talk",
       phrases: [
         {
           id: "hows-it-going",
@@ -211,17 +211,6 @@ export const introducingYourself: MapTopic = {
           replies: ["Come and eat!", "What would you like?"],
         },
         {
-          id: "table-for-two",
-          meaning: "There are two of us.",
-          intent: "Tell the staff how many people need a table.",
-          hint: "Keep the line, the Word Meanings and the tip. The first reply repeats the number to check it, short: sɔ̌ɔng kon and ná. The second is the old first reply, word for word.",
-          sentence: "statement",
-          to: "vendor",
-          verbs: [],
-          warnings: ["word-for-word"],
-          replies: ["Two people, right?", "Sit anywhere you like."],
-        },
-        {
           id: "so-hot-today",
           meaning: "It's so hot today!",
           intent: "The safest small talk in Thailand: today's heat.",
@@ -233,15 +222,15 @@ export const introducingYourself: MapTopic = {
           replies: ["It really is!", "I think it'll rain later."],
         },
         {
-          id: "where-toilet",
-          meaning: "Where is the restroom?",
-          intent: "In a restaurant or shopping mall. Ask where the toilet is.",
-          hint: "Keep the line, the Word Meanings and the replies. The tip, in exactly these words: Use yùu nǎi right after the word for any place to ask where it is.",
-          sentence: "question",
-          to: "stranger",
-          verbs: ["be-at"],
-          warnings: [],
-          replies: ["It's on the second floor.", "Go straight, then turn right."],
+          id: "table-for-two",
+          meaning: "There are two of us.",
+          intent: "Tell the staff how many people need a table.",
+          hint: "Keep the line, the Word Meanings and the tip. The first reply repeats the number to check it, short: sɔ̌ɔng kon and ná. The second is the old first reply, word for word.",
+          sentence: "statement",
+          to: "vendor",
+          verbs: [],
+          warnings: ["word-for-word"],
+          replies: ["Two people, right?", "Sit anywhere you like."],
         },
         {
           id: "delicious",
@@ -254,6 +243,17 @@ export const introducingYourself: MapTopic = {
           warnings: [],
           replies: ["Come back again next time!", "Would you like another plate?"],
           localUse: "The polite version, for any cook.",
+        },
+        {
+          id: "where-toilet",
+          meaning: "Where is the restroom?",
+          intent: "In a restaurant or shopping mall. Ask where the toilet is.",
+          hint: "Keep the line, the Word Meanings and the replies. The tip, in exactly these words: Use yùu nǎi right after the word for any place to ask where it is.",
+          sentence: "question",
+          to: "stranger",
+          verbs: ["be-at"],
+          warnings: [],
+          replies: ["It's on the second floor.", "Go straight, then turn right."],
         },
       ],
     },

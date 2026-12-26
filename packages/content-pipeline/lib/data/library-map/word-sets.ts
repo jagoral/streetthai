@@ -8,6 +8,7 @@ export const wordSets: readonly MapWordSet[] = [
     note: "52 is “five ten two”. In 20, two becomes yîi. One at the end becomes èt, as in 11, 21 and 31.",
     words: [
       { id: "word-zero", meaning: "zero" },
+      { id: "word-half", meaning: "half" },
       { id: "word-one", meaning: "one" },
       { id: "word-two", meaning: "two" },
       { id: "word-three", meaning: "three" },
@@ -22,14 +23,13 @@ export const wordSets: readonly MapWordSet[] = [
       { id: "word-hundred", meaning: "hundred" },
       { id: "word-thousand", meaning: "thousand" },
       { id: "word-ten-thousand", meaning: "ten thousand" },
-      { id: "word-half", meaning: "half" },
     ],
   },
   {
     id: "building-numbers",
     title: "Bigger numbers",
     endsOnPhraseId: "how-much",
-    note: "Said short: rɔ́ɔi yîi 120, rɔ́ɔi hâa 150, pan sɔ̌ɔng 1,200. In full: nʉ̀ng rɔ́ɔi hâa bàat 105.",
+    note: "Short: rɔ́ɔi yîi 120, rɔ́ɔi hâa 150, pan sɔ̌ɔng 1,200. In full: nʉ̀ng rɔ́ɔi hâa bàat, 105 baht.",
     buildsOn: "numbers",
     words: [
       { id: "word-eleven", meaning: "eleven" },
@@ -275,7 +275,6 @@ export const wordSets: readonly MapWordSet[] = [
       { id: "word-do-can", meaning: "can" },
       { id: "word-do-make", meaning: "do, make" },
       { id: "word-do-look", meaning: "look, watch" },
-      { id: "word-do-speak", meaning: "speak" },
       { id: "word-do-live", meaning: "be at, live" },
       { id: "word-do-love", meaning: "love" },
       { id: "word-do-give", meaning: "give" },
@@ -310,6 +309,7 @@ export const wordSets: readonly MapWordSet[] = [
     endsOnPhraseId: "ive-forgotten",
     words: [
       { id: "word-do-know", meaning: "know (a fact)" },
+      { id: "word-do-speak", meaning: "speak" },
       { id: "word-do-think", meaning: "think" },
       { id: "word-do-understand", meaning: "understand" },
       { id: "word-do-remember", meaning: "remember" },
@@ -738,7 +738,7 @@ export const wordSets: readonly MapWordSet[] = [
   },
   {
     id: "minutes-hours-years",
-    title: "Minutes, hours, years",
+    title: "Minute, day, morning, night",
     endsOnPhraseId: "here-a-week",
     buildsOn: "numbers",
     words: [
@@ -798,12 +798,12 @@ export const wordSets: readonly MapWordSet[] = [
       { id: "word-stir-fried", meaning: "stir-fried" },
       { id: "word-grilled", meaning: "grilled" },
       { id: "word-boiled", meaning: "boiled" },
-      { id: "word-soup", meaning: "soup (Western style)" },
       { id: "word-garlic", meaning: "garlic" },
       { id: "word-chili", meaning: "chili" },
       { id: "word-lime", meaning: "lime" },
       { id: "word-tofu", meaning: "tofu" },
       { id: "word-mushroom", meaning: "mushroom" },
+      { id: "word-soup", meaning: "soup (Western style)" },
     ],
   },
 ];

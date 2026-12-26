@@ -51,7 +51,7 @@ export function countSetsAndFree(
 /** The row at the end of a set. It names the word that the phrase says, when there is one. */
 export function closingTitle({ words, saidWordId }: WordSetSummary): string {
   const said = words.find(({ id }) => id === saidWordId);
-  return `Use ${said === undefined ? "a word" : `“${said.meaning}”`} in a phrase`;
+  return said === undefined ? "A phrase for these words" : `Use “${said.meaning}” in a phrase`;
 }
 
 /** What a screen reader says for a word: its English, then each syllable with its tone. */
