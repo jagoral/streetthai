@@ -260,7 +260,7 @@ export function createTwoWordsStory({
 }
 
 /** Somebody who taps faster than this is not heard twice, in seconds. */
-const longestPause = 0.9;
+const longestPause = 1.6;
 
 /** How long the learner plays alone before somebody wants something. */
 const changesBeforeWish = 3;
