@@ -1,4 +1,9 @@
-import type { DishSummary, PhraseSummary, WordSetSummary } from "@streetthai/content";
+import {
+  wordGroups,
+  type DishSummary,
+  type PhraseSummary,
+  type WordSetSummary,
+} from "@streetthai/content";
 import { extraSetWords, extraWords } from "./extra-words.ts";
 import { asksAboutFood, formsOf, no, smallWords, wordsOf } from "./matching.ts";
 import { isOtherWord, otherWordsFor } from "./other-words.ts";
@@ -105,6 +110,11 @@ function startsFood(word: string): boolean {
   return word.length > 1 && foods.some((food) => food.startsWith(word));
 }
 
+/** The title of these sets says that every word is about food, and so does "Animals". A longer title does not. */
+const foodSets: ReadonlySet<string> = new Set(
+  wordGroups.filter(({ title }) => title === "Food and drink").flatMap(({ setIds }) => setIds),
+);
+
 function isAboutEating(word: string): boolean {
   return formsOf(word).some((form) => aroundFood.has(form) || known.has(form));
 }
@@ -132,7 +142,9 @@ function textsOf({ sets, phrases }: TextsOfApp): readonly string[] {
   const texts = [
     ...phrases.flatMap(({ id, meaning }) => [meaning, ...(extraWords[id] ?? [])]),
     ...sets.flatMap(({ id, title, words }) => [
-      ...words.map(({ meaning }) => `${title} ${meaning}`),
+      ...(foodSets.has(id) || wordsOf(title).every(isAboutEating)
+        ? words.map(({ meaning }) => `${title} ${meaning}`)
+        : [...wordsOf(title), ...words.map(({ meaning }) => meaning)]),
       ...(extraSetWords[id] ?? []),
     ]),
   ].map((said) => ` ${wordsOf(said).join(" ")} `);
