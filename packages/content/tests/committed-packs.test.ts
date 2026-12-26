@@ -70,6 +70,8 @@ test("exactly these everyday phrases are free, and the Thailand Pass opens other
       "slept-well",
       "hows-it-going",
       "im-good",
+      "do-you-like-thailand",
+      "yes-i-like-it",
       "table-for-two",
       "so-hot-today",
       "sorry",

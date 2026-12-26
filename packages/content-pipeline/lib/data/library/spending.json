@@ -191,6 +191,10 @@
     "characters": 2683,
     "credits": 1300
   },
+  "greetings 2026-12-26T00:47:23.130Z": {
+    "characters": 423,
+    "credits": 204
+  },
   "health 2026-12-25T08:39:02.207Z": {
     "characters": 1489,
     "credits": 720
@@ -479,6 +483,10 @@
     "characters": 625,
     "credits": 317
   },
+  "thin-slice 2026-12-25T19:55:06.950Z": {
+    "characters": 63,
+    "credits": 29
+  },
   "times 2026-12-25T09:46:41.640Z": {
     "characters": 496,
     "credits": 250
@@ -551,8 +559,8 @@
     "characters": 63,
     "credits": 30
   },
-  "thin-slice 2026-12-25T19:55:06.950Z": {
-    "characters": 63,
-    "credits": 29
+  "introducing-yourself 2026-12-26T00:47:37.634Z": {
+    "characters": 495,
+    "credits": 237
   }
 }

@@ -142,7 +142,7 @@
           "female": "falling"
         },
         "replies": 0,
-        "cue": "Nat spills a little coffee and says sorry."
+        "cue": "Bee spills a little coffee and says sorry."
       },
       {
         "id": "dont-understand",
@@ -233,7 +233,7 @@
           "female": "falling"
         },
         "replies": 0,
-        "cue": "Nat asks, \"You're learning Thai, right?\""
+        "cue": "Bee asks, “chʉ̂ʉ sɛɛm châi mái?”, your name's Sam, right?"
       },
       {
         "id": "it-isnt",
@@ -264,7 +264,7 @@
           "female": "falling"
         },
         "replies": 0,
-        "cue": "Nat asks, \"Shall we have lunch at one?\""
+        "cue": "Bee asks, \"Shall we have lunch at one?\""
       },
       {
         "id": "learning-thai",
@@ -301,7 +301,7 @@
         {
           "id": "how-are-you",
           "title": "How are you?",
-          "phrases": ["hows-it-going", "im-good"]
+          "phrases": ["hows-it-going", "im-good", "do-you-like-thailand", "yes-i-like-it"]
         },
         {
           "id": "out-with-bee",
@@ -337,12 +337,8 @@
             "joinsNext": false
           },
           {
-            "tone": "mid",
+            "tone": "low",
             "joinsNext": false
-          },
-          {
-            "tone": "falling",
-            "joinsNext": true
           },
           {
             "tone": "rising",
@@ -359,12 +355,8 @@
             "joinsNext": false
           },
           {
-            "tone": "mid",
+            "tone": "low",
             "joinsNext": false
-          },
-          {
-            "tone": "falling",
-            "joinsNext": true
           },
           {
             "tone": "rising",
@@ -446,6 +438,26 @@
         "tones": {
           "male": "low",
           "female": "low"
+        },
+        "replies": 2
+      },
+      {
+        "id": "do-you-like-thailand",
+        "status": "generated",
+        "meaning": "Do you like Thailand?",
+        "tones": {
+          "male": "falling",
+          "female": "falling"
+        },
+        "replies": 2
+      },
+      {
+        "id": "yes-i-like-it",
+        "status": "generated",
+        "meaning": "Yes, I like it.",
+        "tones": {
+          "male": "falling",
+          "female": "falling"
         },
         "replies": 2
       },
@@ -890,7 +902,7 @@
           "female": "low"
         },
         "replies": 0,
-        "cue": "Lek gives you a spoon to taste the new soup."
+        "cue": "Lek, who runs the food stall, gives you a spoon to taste the new soup."
       },
       {
         "id": "pay-by-scan",
@@ -1001,7 +1013,7 @@
           "female": "low"
         },
         "replies": 0,
-        "cue": "Nat tells you about a new job."
+        "cue": "Your friend Nat has just got a new job."
       },
       {
         "id": "take-care",
