@@ -2,6 +2,7 @@ import {
   conversationCountries,
   conversationTopic,
   currentPhraseId,
+  moreConversationCountries,
   type ContentCatalog,
   type PhraseAccess,
 } from "@streetthai/content";
@@ -92,7 +93,7 @@ function linesOf({ phrases, topics }: OldLinesQuestion["content"]): Map<string, 
   const countries = topics
     .filter(({ id }) => id === conversationTopic)
     .flatMap(({ id: topicId, access }) =>
-      conversationCountries.map((id): [string, KnownLine] => [
+      [...conversationCountries, ...moreConversationCountries].map((id): [string, KnownLine] => [
         id,
         { line: { kind: "word", id, topicId }, access },
       ]),

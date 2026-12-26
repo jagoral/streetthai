@@ -1,4 +1,10 @@
-import { createContentCatalog, libraryFrom, parseStudioPack } from "@streetthai/content";
+import {
+  conversationTopic,
+  createContentCatalog,
+  libraryFrom,
+  moreConversationCountries,
+  parseStudioPack,
+} from "@streetthai/content";
 import { committedLibrary } from "@streetthai/content/committed";
 import fixture from "../../../src/content/fixtures/first-conversation.json";
 import { afterEach, expect, test } from "vitest";
@@ -143,7 +149,12 @@ test("a Learner who has met every free phrase gets all of them, and a paid one o
 
 test("a Learner who has only done the talk gets the own lines back, the country as a word", () => {
   const phone = device();
-  const said = saidIds({ name: "Kim", country: "from-canada", occupation: "on-holiday" });
+  const said = saidIds({
+    ...noChoices,
+    name: "Kim",
+    country: "from-canada",
+    occupation: "on-holiday",
+  });
   for (const id of said) phone.metDays.meet(id);
   expect(phone.due()).toEqual([]);
   phone.sleepOver();
@@ -164,6 +175,28 @@ test("a Learner who has only done the talk gets the own lines back, the country 
   });
 });
 
+test.each(moreConversationCountries)(
+  '"%s" from "Another country" comes back as its own recorded line',
+  async (country) => {
+    const phone = device();
+    for (const id of saidIds({ ...noChoices, country })) phone.metDays.meet(id);
+    phone.sleepOver();
+    const [word] = phone.ask().due.filter(({ kind }) => kind === "word");
+    expect(word).toMatchObject({ id: country, topicId: conversationTopic });
+    const topic = await content.loadTopic(conversationTopic);
+    const card = topic?.words.find(({ id }) => id === country);
+    expect([card?.lines.male.clip, card?.lines.female.clip]).not.toContain(undefined);
+  },
+);
+
+test("a country that the Learner wrote does not come back, and no other country does in its place", () => {
+  const phone = device();
+  const said = saidIds({ ...noChoices, country: "another", ownCountry: "Brazil" });
+  for (const id of said) phone.metDays.meet(id);
+  phone.sleepOver();
+  expect(phone.due()).toEqual(["hello", "my-name-sam", "whats-your-name", "nice-to-meet-you"]);
+});
+
 test("a word that comes back is among the words of the Topic that it names", async () => {
   const phone = device();
   phone.metDays.meet("from-canada");
@@ -181,7 +214,9 @@ test("a line that the Learner did not say in the talk is not one of the own line
     "whats-your-name",
     "nice-to-meet-you",
   ]);
-  expect(saidIds({ name: "", country: "another", occupation: "none" })).toEqual(saidIds(noChoices));
+  expect(saidIds({ ...noChoices, country: "another", occupation: "none" })).toEqual(
+    saidIds(noChoices),
+  );
 });
 
 test("a phrase met before the device kept days comes back, on a day that nobody knows", () => {
