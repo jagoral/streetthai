@@ -488,8 +488,7 @@ function Lines({ changes, chosen, onChoose }: LinesProps) {
           onClick={() => onChoose(id)}
           className="relative h-11 rounded-full px-2.5 text-ui-md font-medium whitespace-nowrap text-muted-foreground transition-colors duration-120 hover:text-foreground aria-pressed:text-foreground snug:px-4"
         >
-          <span className="pr-1.5 font-normal text-muted-foreground">{index + 1}</span>
-          {name}
+          <span className="pr-1.5 font-normal text-muted-foreground">{index + 1}</span> {name}
         </button>
       ))}
     </div>
