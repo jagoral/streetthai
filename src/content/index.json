@@ -6897,6 +6897,24 @@
     "phrases": [],
     "words": [
       {
+        "id": "word-eleven",
+        "status": "generated",
+        "meaning": "eleven",
+        "isVoiced": true
+      },
+      {
+        "id": "word-twelve",
+        "status": "generated",
+        "meaning": "twelve",
+        "isVoiced": true
+      },
+      {
+        "id": "word-twenty-one",
+        "status": "generated",
+        "meaning": "twenty-one",
+        "isVoiced": true
+      },
+      {
         "id": "word-thirty-five",
         "status": "generated",
         "meaning": "thirty-five",
@@ -6918,24 +6936,6 @@
         "id": "word-hundred-and-twenty",
         "status": "generated",
         "meaning": "a hundred and twenty",
-        "isVoiced": true
-      },
-      {
-        "id": "word-eleven",
-        "status": "generated",
-        "meaning": "eleven",
-        "isVoiced": true
-      },
-      {
-        "id": "word-twelve",
-        "status": "generated",
-        "meaning": "twelve",
-        "isVoiced": true
-      },
-      {
-        "id": "word-twenty-one",
-        "status": "generated",
-        "meaning": "twenty-one",
         "isVoiced": true
       },
       {

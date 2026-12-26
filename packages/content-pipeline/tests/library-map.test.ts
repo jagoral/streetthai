@@ -317,6 +317,22 @@ test("each Word Set stands in the Topic it was given", () => {
   `);
 });
 
+test("the set Building numbers goes up, from eleven to twelve thousand", () => {
+  const { words = [] } = wordSets.find(({ id }) => id === "building-numbers") ?? {};
+  expect(words.map(({ meaning }) => meaning)).toEqual([
+    "eleven",
+    "twelve",
+    "twenty-one",
+    "thirty-five",
+    "forty-five",
+    "sixty",
+    "a hundred and twenty",
+    "a hundred and fifty",
+    "one thousand two hundred",
+    "twelve thousand",
+  ]);
+});
+
 test("the words of a tone group have different tones and one bare spelling", () => {
   const groups = Map.groupBy(toneItems, ({ group }) => group);
   const wrong = [...groups.values()].filter((items) => {
