@@ -202,7 +202,7 @@ export function PhraseSwipe({
           onClick={() => {
             wentBack.current = true;
           }}
-          className="sr-only rounded-full bg-card text-ui-sm focus:not-sr-only focus:mx-6 focus:flex focus:min-h-11 focus:items-center focus:px-4"
+          className="sr-only scroll-mb-56 rounded-full bg-card text-ui-sm focus:not-sr-only focus:mx-6 focus:flex focus:min-h-11 focus:items-center focus:px-4"
         >
           Previous phrase: {asTitle(previous.meaning)}
         </Link>
