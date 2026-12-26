@@ -28,7 +28,7 @@ export function StallRow({ name, met }: StallRowProps) {
     >
       <span className="min-w-0 flex-1 wrap-anywhere">
         <span className="block text-ui-lead font-medium">{stallTitle}</span>
-        <span className="block text-ui-sm text-muted-foreground">{stallDetail}</span>
+        <span className="block text-ui-sm text-balance text-muted-foreground">{stallDetail}</span>
       </span>
       <Chevron direction="forward" className="size-4.5 shrink-0 text-muted-foreground" />
     </Link>

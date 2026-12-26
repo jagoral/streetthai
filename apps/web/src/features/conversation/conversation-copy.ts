@@ -106,8 +106,11 @@ export function asCopy(text: string): string {
 }
 
 /** Who has the turn, in words. */
-export function turnLabel(place: Place, speaker: Speaker): string {
-  if (speaker === "you") return "Your turn";
+export function turnLabel(
+  { place, pickedPrice }: Pick<ConversationRun, "place" | "pickedPrice">,
+  speaker: Speaker,
+): string {
+  if (speaker === "you" || isAskingPrice({ place, pickedPrice })) return "Your turn";
   if (place.part === "stall") return `The ${seller} says`;
   return `${knowsName(place) ? other.name : other.stranger} says`;
 }
@@ -151,7 +154,7 @@ export function meaningOfStep({ key, card }: ConversationStep, choices: Choices)
 export function titleOfStep(run: ConversationRun, step: ConversationStep): string {
   if (isListening(run))
     return `Listen to ${run.place.part === "stall" ? `the ${seller}` : other.name}.`;
-  if (isAskingPrice(run)) return "How much is it?";
+  if (isAskingPrice(run)) return "What is the price?";
   return run.isOpen ? meaningOfStep(step, run.choices) : asCopy(step.card.meaning);
 }
 
@@ -311,7 +314,7 @@ export function plainNote({ now, text, sound, after = "", letter }: Note): strin
 export function statusOf(run: ConversationRun, step: ConversationStep, voice: Voice): string {
   if (run.isWriting) return "";
   const note = noteOf(run, step, voice);
-  const label = turnLabel(run.place, step.speaker);
+  const label = turnLabel(run, step.speaker);
   return [
     `${label}: ${titleOfStep(run, step)}`,
     ...(hidesLetters(run) ? [] : [`${spokenLine(run, step)}.`]),
@@ -381,7 +384,7 @@ function sellerNote(
   if (key === "price" && pickedPrice !== undefined)
     return pickedPrice === baht
       ? { now: "Right.", text: "" }
-      : { now: "Not quite.", text: "Play it once more, or go on." };
+      : { now: "Not quite.", text: `You picked ${pickedPrice} baht.` };
   const reason = highPoliteReason(line);
   if (key !== "wait" || !isHeard || reason === undefined) return undefined;
   return { text: whyHighPoliteWord(voice, reason) };
@@ -405,6 +408,7 @@ const female = politeWords.female.syllable.soundSpelling;
 const politeHelp = `Women usually say ${female}, and men say ${male}.`;
 
 const tasks: Partial<Record<StepKey, string>> = {
+  "own-to-go": "Say it aloud, or press Play first.",
   "own-ask-price": "Your tea is ready. Ask the price aloud.",
   "own-hello": "Say hello. Then press Play to check yourself.",
   "ask-name": "Ask for Bee’s name.",

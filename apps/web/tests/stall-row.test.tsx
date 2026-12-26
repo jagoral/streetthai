@@ -54,6 +54,6 @@ function open(path: string, ids: readonly string[]) {
 
 function row() {
   return page.getByRole("link", {
-    name: "Talk at the drinks stall. Say 4 phrases you know. No recording",
+    name: "Talk at the drinks stall. Say “How much is this?” and 3 more phrases you know. No recording",
   });
 }

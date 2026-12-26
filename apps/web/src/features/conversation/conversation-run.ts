@@ -74,6 +74,8 @@ export type ConversationEvent =
   /** The clip has waited after the first word of the longest line. */
   | { readonly type: "paused" }
   | { readonly type: "picked-price"; readonly baht: number }
+  /** The seller names another price, after a wrong pick. */
+  | { readonly type: "tried-another-price" }
   | { readonly type: "showed-first-word" }
   | { readonly type: "showed-words" }
   | { readonly type: "hid-words" }
@@ -165,6 +167,10 @@ export function conversationRun(run: ConversationRun, event: ConversationEvent):
       return isAskingPrice(run) && hasHeardPrice(run)
         ? stayed({ ...run, saying: undefined, isHeard: true, pickedPrice: event.baht })
         : run;
+    case "tried-another-price":
+      return run.pickedPrice === undefined
+        ? run
+        : started({ ...run, pickedPrice: undefined, isHeard: false, round: run.round + 1 }, false);
     case "showed-first-word":
       return stayed({ ...run, showsFirstWord: true });
     case "showed-words":

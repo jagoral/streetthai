@@ -26,7 +26,7 @@ test("the first line says where the Learner is, and hides its words until they a
   await expect.element(page.getByText("You have just ordered an iced tea.")).toBeVisible();
   expect(title()).toBe("I’ll take it to go, please.");
   expect(largeWords()).toEqual([]);
-  expect(voice()).toContain("Say it aloud, then press Play.");
+  expect(voice()).toContain("Say it aloud, or press Play first.");
   expect(voice()).not.toContain("glàp");
   await page.getByRole("button", { name: "Show the first word" }).click();
   await expect.poll(largeWords).toEqual(["ao"]);
@@ -148,7 +148,9 @@ test("the Learner picks the price by ear, and only then reads it", async () => {
   await twenty.click({ force: true });
   expect(title()).toBe("Listen to the seller.");
   await hearAll({ audio, motion });
-  expect(title()).toBe("How much is it?");
+  expect(title()).toBe("What is the price?");
+  expect(voice()).toContain("Your turn: What is the price?");
+  expect(document.querySelector('[data-slot="trail"]')?.innerHTML).not.toMatch(/baht/);
   expect(largeWords()).toEqual([]);
   expect(voice()).toContain("Choose the price you hear.");
   expect(voice()).not.toMatch(/baht|yîi/);
@@ -166,7 +168,17 @@ test("a wrong price is corrected, and the talk goes on", async () => {
   await hearAll({ audio, motion });
   await page.getByRole("button", { name: "50 baht" }).click();
   await expect.poll(title).toBe("Twenty baht.");
-  await expect.element(page.getByText("Not quite.").first()).toBeVisible();
+  await expect.element(page.getByText("Not quite. You picked 50 baht.").first()).toBeVisible();
+  await page.getByRole("button", { name: "Try another price" }).click();
+  await glide(motion, 400);
+  expect(title()).toBe("Listen to the seller.");
+  expect(audio.started.at(-1)).toBe(stall?.prices[1]?.card.lines.female.clip?.url);
+  await hearAll({ audio, motion });
+  await page.getByRole("button", { name: "50 baht" }).click();
+  await expect.poll(title).toBe("Fifty baht.");
+  await expect
+    .element(page.getByRole("button", { name: "Try another price" }))
+    .not.toBeInTheDocument();
   await next();
   await expect.poll(title).toBe("Can I scan to pay?");
 });
@@ -179,6 +191,26 @@ test("on a desktop the numbers pick a price", async () => {
   await hearAll({ audio, motion });
   await userEvent.keyboard("1");
   await expect.poll(title).toBe("Twenty baht.");
+});
+
+test("on a desktop Space plays the line also while Next has the focus", async () => {
+  await page.viewport(1280, 720);
+  const { audio, motion } = await open(true);
+  await expect.element(page.getByRole("button", { name: /^Next/ })).toHaveFocus();
+  await userEvent.keyboard(" ");
+  await glide(motion, 400);
+  expect(title()).toBe("I’ll take it to go, please.");
+  expect(audio.started).toEqual([stall?.lines.toGo.lines.male.clip?.url]);
+});
+
+test("on the lowest phone the top of the page stays when the seller has spoken", async () => {
+  await page.viewport(320, 568);
+  const { audio, motion } = await open();
+  await next();
+  await glide(motion, 1500);
+  await hearAll({ audio, motion });
+  await expect.element(page.getByText("After ná, women say ká.").first()).toBeVisible();
+  expect(window.scrollY).toBe(0);
 });
 
 test("the next talk has another price", async () => {

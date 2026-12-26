@@ -92,6 +92,7 @@ const besidesLine = 382;
 function noteHeight(step: ConversationStep | undefined, isLow: boolean): number {
   if (step?.key === "hello") return 84;
   if (step?.key === "own-ask-price" && !isLow) return 78;
+  if (step?.key === "wait") return 62;
   return step?.key === "nice" ? 62 : 40;
 }
 

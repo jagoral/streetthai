@@ -384,7 +384,7 @@ export function ConversationScreen({
                   isListening(run) && "invisible",
                 )}
               >
-                {turnLabel(place, step.speaker)}
+                {turnLabel(run, step.speaker)}
               </Text>
               <div
                 className={cn(
@@ -474,6 +474,14 @@ export function ConversationScreen({
                 {!isWide && !run.isOpen && letterHelp}
                 {!isHelpOver && note}
                 {!isHelpOver && showWords}
+                {run.pickedPrice !== undefined && run.pickedPrice !== step.baht && (
+                  <TextButton
+                    name={`${placeName}-another`}
+                    onClick={() => send({ type: "tried-another-price" })}
+                  >
+                    Try another price
+                  </TextButton>
+                )}
                 {step.key === "own-name" &&
                   run.isOpen &&
                   !run.isWriting &&
@@ -649,12 +657,13 @@ interface TrailProps extends Pick<ReturnType<typeof useConversation>, "run" | "a
   isSettled: boolean;
 }
 
+/** The strokes of the lines. The one of the price is always flat, because its tone would give the price away. */
 function Trail({ run, all, at, size, isSettled }: TrailProps) {
   const steps = useMemo(
     () =>
-      all.map(({ words, card }, index) => ({
-        name: `Line ${index + 1}, ${card.meaning}`,
-        tone: words[0]?.syllables[0]?.tone ?? "mid",
+      all.map(({ words, card, baht }, index) => ({
+        name: `Line ${index + 1}, ${baht === undefined ? card.meaning : "The price"}`,
+        tone: baht === undefined ? (words[0]?.syllables[0]?.tone ?? "mid") : "mid",
       })),
     [all],
   );
