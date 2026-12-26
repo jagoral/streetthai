@@ -1,9 +1,10 @@
 import type { WordSetSummary } from "@streetthai/content";
-import { Link, useNavigate } from "@tanstack/react-router";
+import { Link, linkOptions, useNavigate } from "@tanstack/react-router";
 import { Fragment, useEffect, useLayoutEffect, useRef, useState, type KeyboardEvent } from "react";
 import type { ListAccess } from "../../billing/last-access.ts";
 import { Chevron } from "../../components/chevron.tsx";
 import { DeviceMarks, hiddenForAccess } from "../../components/device-marks.tsx";
+import { asTitle } from "../../lib/as-title.ts";
 import { cn } from "../../lib/utils.ts";
 import { ListPane, ListRow, isPlainClick, useRowSteps } from "../../stage/list-stage.tsx";
 import { KeyHint } from "../../stage/stage-controls.tsx";
@@ -12,6 +13,7 @@ import type { StageMemory } from "../../stage/stage-memory.ts";
 import { phrasesOf } from "../topics/topic-words.ts";
 import { findWords, isNothing } from "./find-words.ts";
 import { FoundStatus, FoundWords, type FoundWordsSource } from "./found-words.tsx";
+import type { PhraseBehind } from "./phrase-words.ts";
 import { SetPicture } from "./set-picture.tsx";
 import { countSetWords, wordsList, wordsTitle } from "./set-words.ts";
 import { WordField } from "./word-field.tsx";
@@ -25,6 +27,8 @@ export interface WordsPaneProps {
   memory: StageMemory;
   /** What a word that was found needs to play. Without it there is no field to find one. */
   source?: FoundWordsSource | undefined;
+  /** The phrase that the open set was opened on. Back leads there. */
+  phraseBehind?: PhraseBehind | undefined;
   /** The Topic that the open set was opened in. Back leads there, and to Phrases without one. */
   topicBehind?: { readonly id: string; readonly title: string } | undefined;
   /**
@@ -47,6 +51,7 @@ export function WordsPane({
   access,
   memory,
   source,
+  phraseBehind,
   topicBehind,
   onReopen,
   waiting = false,
@@ -75,12 +80,10 @@ export function WordsPane({
         resetScroll: false,
       }),
   );
-  const back =
-    topicBehind === undefined
-      ? ({ to: "/phrases", resetScroll: false } as const)
-      : ({ to: "/topics/$id", params: { id: topicBehind.id }, resetScroll: false } as const);
+  const back = wayBack(phraseBehind, topicBehind);
   const goBack = (by: "key" | "click") => {
-    if (topicBehind === undefined) memory.leftList = { name: "words", by };
+    if (phraseBehind !== undefined) memory.returnsTo = { id: phraseBehind.id, step: undefined };
+    else if (topicBehind === undefined) memory.leftList = { name: "words", by };
     else memory.backTo = phrasesOf(topicBehind.id);
   };
   useEffect(() => {
@@ -97,7 +100,7 @@ export function WordsPane({
             ? undefined
             : () => {
                 goBack("key");
-                void navigate(back);
+                void navigate(back.link);
               },
         },
     (key) => key === "Escape" || scroller.current?.contains(document.activeElement) === true,
@@ -157,9 +160,9 @@ export function WordsPane({
       smallTitle
       back={
         <Link
-          {...back}
+          {...back.link}
           activeOptions={{ exact: true }}
-          aria-label={`Back to ${topicBehind?.title ?? "Phrases"}`}
+          aria-label={`Back to ${back.name}`}
           aria-keyshortcuts={isOffer ? undefined : "Escape"}
           aria-disabled={waiting}
           onClick={(event) => {
@@ -237,4 +240,21 @@ export function WordsPane({
       </div>
     </ListPane>
   );
+}
+
+/** Where Escape and the arrow lead. */
+function wayBack(phrase: PhraseBehind | undefined, topic: WordsPaneProps["topicBehind"]) {
+  if (phrase !== undefined) {
+    return {
+      name: asTitle(phrase.meaning),
+      link: linkOptions({ to: "/phrases/$id", params: { id: phrase.id }, resetScroll: false }),
+    };
+  }
+  if (topic !== undefined) {
+    return {
+      name: topic.title,
+      link: linkOptions({ to: "/topics/$id", params: { id: topic.id }, resetScroll: false }),
+    };
+  }
+  return { name: "Phrases", link: linkOptions({ to: "/phrases", resetScroll: false }) };
 }
