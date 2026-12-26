@@ -201,7 +201,7 @@ A tap on a reply makes it the large line, on the same screen. The learner's own 
 └──────────────────────────────────────────────────────────┘
 ```
 
-- **Every line has one place.** The learner's own line is always at the top, as the title or as a row. The replies are always at the bottom, in the same order, and the row of the large one is filled. The rows stay in sight while a clip plays, and they never move when another line becomes large.
+- **Every line has one place.** The learner's own line is always at the top, as the title or as a row. The replies are always at the bottom, in the same order, and the row of the large one is filled. The rows stay in sight while a clip plays, and they never move when another line becomes large. On a page taller than the screen, as with large text, a reply opens at its title, and its filled row may stand below the screen.
 - **The row of the learner's own line says `Back to`** with an arrow and has no play sign, because it leads back. A tap plays the line too, and a screen reader says both.
 - **A tap on a row** makes its line large and plays it with the ball. A second tap stops it, and the next one plays it again. Play repeats the large line, and Slower is the same setting for every line.
 - **A reply comes from below and the learner's line from above**, while the old line leaves the same way. With reduced motion the new line fades in.

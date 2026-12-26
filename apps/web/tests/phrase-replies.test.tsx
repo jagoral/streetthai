@@ -293,6 +293,17 @@ test("with large text a tap brings the strokes of the line and its row into sigh
   expect(boxOf(strokes).top).toBeLessThan(boxOf(slot("screen-footer")).top);
 });
 
+test("with a page at 150% a reply opens with its title and the start of its strokes in sight", async () => {
+  await page.viewport(390, 844);
+  await zoomText(1.5);
+  await mount();
+  await rows.second.click();
+  const head = slot("card-head");
+  await expect.poll(() => window.scrollY).toBeGreaterThan(0);
+  expect(boxOf(head).top).toBeGreaterThanOrEqual(0);
+  expect(boxOf(slot("tone-word")).bottom).toBeLessThan(boxOf(slot("screen-footer")).top);
+});
+
 interface MountOptions {
   motion?: FakeRideMotion;
   opensWithReply?: boolean;
