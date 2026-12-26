@@ -152,7 +152,7 @@ export const greetings: MapTopic = {
           id: "speak-slowly",
           meaning: "Please speak a bit slower.",
           intent: "A local is speaking too fast for you. Ask them to speak slowly.",
-          hint: "The line opens with chûai, help, because without it the line sounds like an instruction to a stranger or an older person: chûai, pûut, cháa, cháa, nɔ̀i. Keep the other Word Meanings. The first reply is kɔ̌ɔ-tôot alone, because they notice that they spoke too fast. The second is the old first reply, word for word. The tip, in exactly these words: Chûai, help, and nɔ̀i, a little, make the request polite, so you need no word for please.",
+          hint: "The line opens with chûai, could you, because without it the line sounds like an instruction to a stranger or an older person: chûai, pûut, cháa, cháa, nɔ̀i. Keep the other Word Meanings. The first reply is kɔ̌ɔ-tôot alone, because they notice that they spoke too fast. The second is the old first reply, word for word. The tip, in exactly these words: Chûai means help. In front of a request it means could you, and makes the request polite.",
           sentence: "statement",
           to: "stranger",
           verbs: ["speak"],
