@@ -63,6 +63,9 @@ const largestPage: Readonly<Record<PhraseAccess, number>> = {
   pass: 34_500,
 };
 
+/** With less room than this, in bytes, the next small change can be too much. */
+const littleRoom = 500;
+
 /** The largest page of a Topic, in bytes. A free one has room for 40 phrases. */
 const largestTopicPage: Readonly<Record<PhraseAccess, number>> = {
   free: 205_000,
@@ -331,6 +334,15 @@ test("the app a Learner installs stays under its ceiling", () => {
   expect(size.compressed).toBeLessThanOrEqual(allowed(ceiling.compressed));
 });
 
+test("Home loads no window for signing in, and none of the code of dialogs, before it can be used", () => {
+  const html = builtFile("/").toString("utf8");
+  const scripts = new Set([...html.matchAll(scriptInPage)].flatMap(([, url]) => url ?? []));
+  const code = [...scripts].map((url) => builtFile(url).toString("utf8")).join("");
+  expect(["Check your inbox", "data-base-ui-inert"].filter((text) => code.includes(text))).toEqual(
+    [],
+  );
+});
+
 function isCode(text: string): boolean {
   try {
     return new Script(text) instanceof Script;
@@ -351,14 +363,20 @@ interface PageSize {
 
 /**
  * Shows the room under the ceiling as a note on the CI run, which `gh run view` prints too. Two PRs that
- * both fit alone can be too large together, so compare it with the note of the last run on main.
+ * both fit alone can be too large together, so compare it with the note of the last run on main. With little
+ * room it is a warning.
  */
 function noteLargest(title: string, sizes: readonly PageSize[], limit: number): void {
   const [largest] = sizes.toSorted((one, other) => other.bytes - one.bytes);
   if (largest === undefined) return;
   const { route, bytes } = largest;
+  const room = limit - bytes;
+  const [level, advice] =
+    room < littleRoom
+      ? ["warning", " Merge the PRs that touch it one after the other, each on the newest main."]
+      : ["notice", ""];
   console.log(
-    `::notice title=${title}::${route} has ${bytes} bytes of ${limit}, room for ${limit - bytes} more.`,
+    `::${level} title=${title}::${route} has ${bytes} bytes of ${limit}, room for ${room} more.${advice}`,
   );
 }
 
