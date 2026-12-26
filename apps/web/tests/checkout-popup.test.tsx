@@ -21,7 +21,8 @@ usePaywallPage("streetthai-checkout-popup-test");
 const status = checkout.getByRole("status");
 const close = checkout.getByRole("button", { name: "Close" });
 const words = () => checkout.element().textContent;
-const warning = () => alert.element().textContent;
+/** While there is no alert, `element()` would write an error with the whole page at each look. */
+const warning = () => alert.query()?.textContent ?? "";
 const vat: CheckoutTotals = {
   total: "$19.99",
   tax: { kind: "known", name: "VAT", amount: "$3.74", beforeTax: "$16.25" },
