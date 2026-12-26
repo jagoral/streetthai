@@ -1,5 +1,5 @@
-import type { PhraseLine, Voice } from "@streetthai/content";
-import { useEffect, useId, useRef, useState } from "react";
+import { sentenceStarts, type PhraseLine, type Voice } from "@streetthai/content";
+import { useEffect, useId, useMemo, useRef, useState } from "react";
 import { useClipPlayback } from "../../audio/use-clip-playback.ts";
 import type { AudioPlayer } from "../../audio/audio-player.ts";
 import { CloseIcon } from "../../components/close-icon.tsx";
@@ -104,6 +104,7 @@ export function AnswerQuestionStage({
   useSlowerEnd(slow, playback.status);
   const ride = useBallRide({ playback, line, motion });
   const meanings = useWordMeanings(line);
+  const sentences = useMemo(() => sentenceStarts(line), [line]);
   const area = useRef<HTMLElement>(null);
   const result = useRef<HTMLParagraphElement>(null);
   const answered = useRef<HTMLDivElement>(null);
@@ -232,6 +233,7 @@ export function AnswerQuestionStage({
                 largest={byWindow(window, [64, 72, 84, 96])}
                 largestInTwoRows={46}
                 smallest={28}
+                sentences={sentences}
                 meanings={meanings}
                 ride={ride}
                 centred

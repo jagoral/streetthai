@@ -155,10 +155,18 @@ export function TopicPane({
     >
       {topic.scenes.map((scene, index) => (
         <Fragment key={scene.id}>
+          <h2
+            className={cn(
+              "shrink-0 px-3.5 pb-1 text-ui-sm text-muted-foreground grand:text-ui-md",
+              index > 0 && "pt-4",
+            )}
+          >
+            {scene.title}
+          </h2>
           {scene.buildUps.map((buildUp) => {
             const key = buildUpKey(buildUp);
             return (
-              <div key={key} className={cn("flex shrink-0 flex-col pb-1", index > 0 && "pt-3")}>
+              <div key={key} className="flex shrink-0 flex-col pb-1">
                 <ListRow
                   link={buildUpLink(buildUp, locked)}
                   title={buildUpName(buildUp)}
@@ -174,14 +182,6 @@ export function TopicPane({
               </div>
             );
           })}
-          <h2
-            className={cn(
-              "shrink-0 px-3.5 pb-1 text-ui-sm text-muted-foreground grand:text-ui-md",
-              (index > 0 || scene.buildUps.length > 0) && "pt-4",
-            )}
-          >
-            {scene.title}
-          </h2>
           {scene.phrases.map(({ id, meaning }) => (
             <ListRow
               key={id}

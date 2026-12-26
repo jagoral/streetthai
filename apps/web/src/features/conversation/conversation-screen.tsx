@@ -23,7 +23,9 @@ import {
   type LetterHelp,
   type Note,
   failedText,
+  gapHint,
   gapWord,
+  ownWord,
   hiddenLine,
   hintsOf,
   noteId,
@@ -38,15 +40,17 @@ import { conversationLayout } from "./conversation-layout.ts";
 import {
   hidesWords,
   isAsking,
+  isFromMemory,
   isListening,
   isSamePlace,
   isSlowed,
   type ConversationRun,
   type Place,
 } from "./conversation-run.ts";
-import { noChoices, talkParts, type Choices } from "./conversation-steps.ts";
+import { stopsAtGap, noChoices, talkParts, type Choices } from "./conversation-steps.ts";
 import { fitConversationLine } from "./line-fit.ts";
-import { NameButtons, NameField } from "./name-field.tsx";
+import { OwnWordButtons, OwnWordField } from "./own-word-field.tsx";
+import { writtenCountry } from "./written-country.ts";
 import { footerClassName, OwnLines } from "./own-lines.tsx";
 import { SmallLine } from "./small-line.tsx";
 import { SmallPlayer } from "./small-player.tsx";
@@ -159,7 +163,12 @@ export function ConversationScreen({
     () =>
       step === undefined
         ? own.map((one, row) =>
-            fitConversationLine(one, { choices, isOpen: row !== saidRow }, look.ownLine, ruler),
+            fitConversationLine(
+              one,
+              { choices, isOpen: row !== saidRow || stopsAtGap(one.key, choices) },
+              look.ownLine,
+              ruler,
+            ),
           )
         : [],
     [choices, look.ownLine, own, ruler, saidRow, step],
@@ -198,6 +207,14 @@ export function ConversationScreen({
   }, [firstPlace, send, visit]);
 
   const asks = isAsking(run);
+  const ownWordOf = {
+    written: step === undefined ? "" : ownWord(step.key, choices),
+    onDone(text: string) {
+      const known = step?.key === "own-country" ? writtenCountry(conversation, text) : undefined;
+      send({ type: "wrote", text, country: known?.id });
+    },
+    onCancel: () => send({ type: "cancelled" }),
+  };
   useStageKeys(
     !isWide || step === undefined || run.isWriting
       ? {}
@@ -227,7 +244,12 @@ export function ConversationScreen({
   const noteNow = step && noteOf(run, step, voice);
   const note = <NoteText run={run} note={noteNow} name={placeName} isWide={isWide} />;
   const letterHelp = noteNow?.letter && (
-    <LetterHelpText help={noteNow.letter} name={`${placeName}-letter`} isWide={isWide} />
+    <LetterHelpText
+      help={noteNow.letter}
+      name={`${placeName}-letter`}
+      isWide={isWide}
+      isOwn={step?.speaker === "you"}
+    />
   );
   const showWords = hidesWords(run) && (
     <TextButton name={`${placeName}-show`} onClick={() => send({ type: "showed-words" })}>
@@ -383,11 +405,7 @@ export function ConversationScreen({
               {isHelpOver && note}
               {isHelpOver && showWords}
               {run.isWriting ? (
-                <NameField
-                  name={choices.name}
-                  onDone={(name) => send({ type: "wrote", name })}
-                  onCancel={() => send({ type: "cancelled" })}
-                />
+                <OwnWordField of={step.key === "own-name" ? "name" : "country"} {...ownWordOf} />
               ) : (
                 <>
                   <p ref={words} tabIndex={-1} className="sr-only">
@@ -426,7 +444,7 @@ export function ConversationScreen({
                 {!isWide && !run.isOpen && letterHelp}
                 {!isHelpOver && note}
                 {!isHelpOver && showWords}
-                {step.key === "own-name" &&
+                {step.words.some(({ isGap }) => isGap) &&
                   run.isOpen &&
                   !run.isWriting &&
                   place.part === "learn" && (
@@ -435,7 +453,7 @@ export function ConversationScreen({
                       onClick={() => send({ type: "writes" })}
                       slot="write-name"
                     >
-                      {choices.name === "" ? "Write your name" : "Change your name"}
+                      {ownWordOf.written === "" ? "Write" : "Change"} {gapHint(step.key)}
                     </TextButton>
                   )}
                 {!isWide && run.isOpen && letterHelp}
@@ -444,20 +462,20 @@ export function ConversationScreen({
             <span className="min-h-3 flex-1" />
             {asks ? (
               <Answers
+                key={run.showsMoreCountries ? "more-countries" : step.key}
                 asksCountry={step.key === "ask-country"}
+                ownCountry={choices.ownCountry}
+                chosen={step.key === "ask-country" ? choices.country : undefined}
+                showsMore={run.showsMoreCountries}
                 conversation={conversation}
                 isWide={isWide}
                 motion={motion}
                 onCountry={(country) => send({ type: "chose-country", country })}
+                onMore={() => send({ type: "showed-countries" })}
                 onOccupation={(occupation) => send({ type: "chose-occupation", occupation })}
               />
             ) : run.isWriting ? (
-              <NameButtons
-                name={choices.name}
-                isWide={isWide}
-                onDone={(name) => send({ type: "wrote", name })}
-                onCancel={() => send({ type: "cancelled" })}
-              />
+              <OwnWordButtons isWide={isWide} {...ownWordOf} />
             ) : (
               <div
                 data-slot="conversation-player"
@@ -561,7 +579,8 @@ function goalOf({ run, step, fitted, own, ownFits }: GoalOptions): BallGoal | un
     };
   }
   const isSaid = saying?.what === "line";
-  const gap = run.isOpen ? fitted.strokes.findIndex(({ tone }) => tone === undefined) : -1;
+  const isAtGap = run.isOpen && !isSaid && (run.isHeard || isFromMemory(run));
+  const gap = isAtGap ? fitted.strokes.findIndex(({ tone }) => tone === undefined) : -1;
   const isOver = run.isHeard && gap === -1 && !isSaid;
   return {
     line: "key" in place ? `${place.part}-${place.key}` : place.part,
@@ -658,23 +677,27 @@ interface LetterHelpTextProps {
   help: LetterHelp;
   name: string;
   isWide: boolean;
+  /** Whether it belongs to a line of the Learner, which stands at the right edge of a phone. */
+  isOwn: boolean;
 }
 
 /**
- * A new letter, large and alone, beside how to say it. It stays while the Learner says the line. A desktop
- * shows it left of the line, where `conversation-layout.ts` keeps `letterHelpWidth` free.
+ * A new letter, large and alone, beside how to say it. It stays while the Learner says the line. A phone shows
+ * it under the line, on the side of the one who speaks. A desktop shows it left of the line, where
+ * `conversation-layout.ts` keeps `letterHelpWidth` free.
  */
-function LetterHelpText({ help, name, isWide }: LetterHelpTextProps) {
+function LetterHelpText({ help, name, isWide, isOwn }: LetterHelpTextProps) {
   return (
     <p
       data-slot="letter-help"
       data-glide={name}
       data-enters="last"
       className={cn(
-        "z-2 flex items-center text-left text-muted-foreground",
+        "z-2 flex items-center text-muted-foreground",
         isWide
-          ? "absolute top-0 right-full mr-12 w-88 gap-5 text-ui-lead-lg"
+          ? "absolute top-0 right-full mr-12 w-88 gap-5 text-left text-ui-lead-lg"
           : "relative gap-3.5 pt-5 text-ui-md",
+        !isWide && isOwn && "flex-row-reverse",
       )}
     >
       <span

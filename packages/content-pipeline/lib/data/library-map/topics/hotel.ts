@@ -282,7 +282,7 @@ export const hotel: MapTopic = {
           meaning: "Please call a taxi for me.",
           intent:
             "Ask the front desk to get a taxi: call, taxi, for me, a little. The same pattern as calling a technician.",
-          hint: "The tip, in exactly these words: To be more polite, start with chûai, help. In a small town, say rót, car, instead of tɛ́k-sîi.",
+          hint: "The tip, in exactly these words: To be more polite, start with chûai, could you. In a small town, say rót, car, instead of tɛ́k-sîi.",
           sentence: "statement",
           to: "staff",
           verbs: [],

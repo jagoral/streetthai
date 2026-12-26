@@ -1,18 +1,41 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
-@import "@fontsource/schibsted-grotesk/latin-400.css";
-@import "@fontsource/schibsted-grotesk/latin-ext-400.css";
-@import "@fontsource/schibsted-grotesk/latin-500.css";
-@import "@fontsource/schibsted-grotesk/latin-ext-500.css";
-@import "@fontsource/schibsted-grotesk/latin-600.css";
-@import "@fontsource/schibsted-grotesk/latin-ext-600.css";
+@import "@fontsource/schibsted-grotesk/400.css";
+@import "@fontsource/schibsted-grotesk/500.css";
+@import "@fontsource/schibsted-grotesk/600.css";
 @import "@fontsource/noto-sans/latin-600.css";
-@import "@fontsource/noto-sans/latin-ext-600.css";
 @import "@fontsource/noto-sans-thai-looped/thai-400.css";
 @import "./features/topics/pictures/colours.css";
 @import "./features/food/pictures/colours.css";
 @import "./features/food/table.css";
+
+/**
+ * Letters that a name can have and no Sound Spelling. The ranges of these faces share no letter, so a page
+ * without a rare one never loads this large file.
+ */
+@font-face {
+  font-family: "Noto Sans";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 600;
+  src: url("@fontsource/noto-sans/files/noto-sans-latin-ext-600-normal.woff2") format("woff2");
+  unicode-range:
+    U+0100-011A, U+011C-01CD, U+01CF, U+01D1, U+01D3, U+01D5-0253, U+0255-0258, U+025A, U+025C-0288,
+    U+028A-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329,
+    U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F,
+    U+A720-A7FF;
+}
+
+/** The Sound Spelling letters of that large file, alone. */
+@font-face {
+  font-family: "Noto Sans";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 600;
+  src: url("./fonts/noto-sans-caron-letters-600-normal.woff2") format("woff2");
+  unicode-range: U+011B, U+01CE, U+01D0, U+01D2, U+01D4;
+}
 
 @font-face {
   font-family: "Noto Sans";
@@ -802,6 +825,23 @@ html[data-hydrated="false"]:has([data-early][data-pressed]) body::after {
   animation: scroll-fade-in 200ms 8s linear forwards;
 }
 
+/** The line of `watch-loading.ts` after a tap that came too early. It is empty for its first second. */
+#late {
+  @apply pointer-events-none fixed inset-x-0 top-[calc(8px+env(safe-area-inset-top,0px))] z-30 mx-auto w-fit max-w-[min(20rem,calc(100%-24px))] rounded-2xl bg-card px-4 py-2.5 text-center text-ui-sm text-balance text-card-foreground shadow-lg;
+
+  &[data-low="true"] {
+    @apply top-auto bottom-[150px];
+  }
+
+  &:empty {
+    opacity: 0;
+  }
+
+  html[data-hydrated="true"] & {
+    display: none;
+  }
+}
+
 /**
  * What a page repeats many times has one short class here, because the phone stores every page. A page with
  * 40 phrases holds about 200 of these syllables. The layer lets any utility on the element win.
@@ -1106,6 +1146,11 @@ html[data-hydrated="false"]:has([data-early][data-pressed]) body::after {
 
   .toggle-base {
     @apply inline-flex items-center justify-center whitespace-nowrap outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0;
+  }
+
+  /** A button with words above the large line of a stage. It is narrower where the window is. */
+  .stage-button {
+    @apply h-11 shrink-0 rounded-full bg-card px-3.5 text-ui-md font-medium text-card-foreground transition-[scale,background-color] duration-120 ease-settle hover:bg-muted active:scale-96 aria-pressed:bg-secondary aria-pressed:hover:bg-secondary motion-reduce:active:scale-100 snug:px-4.5;
   }
 
   .key-hint {

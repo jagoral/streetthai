@@ -29,6 +29,17 @@ export function StartedMark() {
   return <ScriptOnce>{startedMark}</ScriptOnce>;
 }
 
+/** What `WordlessMark` runs before the first paint. */
+export const wordlessScript = `try{var l=localStorage;if(!l.getItem(${JSON.stringify(startedKey)})&&!l.getItem(${JSON.stringify(politeWordKey)}))location.replace("/")}catch(e){}`;
+
+/**
+ * For a page that speaks as the Learner: leads somebody new to the landing page before anything is painted,
+ * because that asks for the polite word. A direct link would have them speak as a man without asking.
+ */
+export function WordlessMark() {
+  return <ScriptOnce>{wordlessScript}</ScriptOnce>;
+}
+
 /** What was pressed before the app ran. It also takes the mark of the press away. */
 export function takeEarlyPress(): EarlyPress | undefined {
   const pressed = document.querySelector<HTMLElement>("[data-early][data-pressed]");

@@ -1,3 +1,4 @@
+import { repeatMark } from "./data/thai-spelling.ts";
 import type { Syllable } from "./schema.ts";
 import { SyllableSplitError, thaiSyllables } from "./thai-syllables.ts";
 
@@ -21,6 +22,18 @@ export function thaiWords({ thai, syllables }: WrittenLine): readonly (readonly 
     else words.at(-1)?.push(piece);
   }
   return words;
+}
+
+/**
+ * The words that open a new sentence or clause inside a line, by their place in it. Thai writes a space
+ * only there and after its repeat mark, which does not count.
+ */
+export function sentenceStarts(line: WrittenLine): readonly number[] {
+  const words = thaiWords(line).map((pieces) => pieces.join(""));
+  return words.flatMap((_word, index) => {
+    const before = words[index - 1];
+    return before?.endsWith(" ") === true && !before.endsWith(`${repeatMark} `) ? [index] : [];
+  });
 }
 
 interface PieceStart {

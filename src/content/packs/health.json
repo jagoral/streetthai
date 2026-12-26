@@ -1751,7 +1751,7 @@
                   "joinsNext": false
                 }
               ],
-              "wordMeanings": ["should", "go", "see", "doctor", "okay?"],
+              "wordMeanings": ["should", "go", "see", "doctor", "softens"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/health/medicine-for-this-reply-2-male-5fd176fe2ea7.mp3",
                 "source": "preview",
@@ -1797,7 +1797,7 @@
                   "joinsNext": false
                 }
               ],
-              "wordMeanings": ["should", "go", "see", "doctor", "okay?"],
+              "wordMeanings": ["should", "go", "see", "doctor", "softens"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/health/medicine-for-this-reply-2-female-11ede43f8434.mp3",
                 "source": "preview",
@@ -2601,7 +2601,7 @@
               "joinsNext": false
             }
           ],
-          "wordMeanings": ["help", "call", "police", "please"],
+          "wordMeanings": ["please", "call", "police", "please"],
           "clip": {
             "url": "https://audio.streetthai.app/preview/health/call-the-police-male-35bae8e43819.mp3",
             "source": "preview",
@@ -2647,7 +2647,7 @@
               "joinsNext": false
             }
           ],
-          "wordMeanings": ["help", "call", "police", "please"],
+          "wordMeanings": ["please", "call", "police", "please"],
           "clip": {
             "url": "https://audio.streetthai.app/preview/health/call-the-police-female-98eb59ac735c.mp3",
             "source": "preview",

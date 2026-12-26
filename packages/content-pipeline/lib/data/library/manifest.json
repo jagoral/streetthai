@@ -193,7 +193,7 @@
             "Said to: A stranger. Address: Older sibling when you need to get their attention.",
             "They may reply: Sorry!",
             "They may reply: I'll speak slower.",
-            "From an earlier review: The line opens with chûai, help, because without it the line sounds like an instruction to a stranger or an older person: chûai, pûut, cháa, cháa, nɔ̀i. Keep the other Word Meanings. The first reply is kɔ̌ɔ-tôot alone, because they notice that they spoke too fast. The second is the old first reply, word for word. The tip, in exactly these words: Chûai, help, and nɔ̀i, a little, make the request polite, so you need no word for please."
+            "From an earlier review: The line opens with chûai, could you, because without it the line sounds like an instruction to a stranger or an older person: chûai, pûut, cháa, cháa, nɔ̀i. Keep the other Word Meanings. The first reply is kɔ̌ɔ-tôot alone, because they notice that they spoke too fast. The second is the old first reply, word for word. The tip, in exactly these words: Chûai means help. In front of a request it means could you, and makes the request polite."
           ]
         },
         {
@@ -223,7 +223,7 @@
             "Said to: A market seller. Address: Older sibling, or aunt or uncle for someone your parents' age.",
             "They may reply: Twenty baht.",
             "They may reply: Which one?",
-            "From an earlier review: Keep the line, the Word Meanings and the replies. The tip, in exactly these words: Yîi-sìp is twenty, and baht is the money. You will find the numbers in Phrases, under Words, and can practise with “Listen to prices”."
+            "From an earlier review: Keep the line, the Word Meanings and the replies. The tip, in exactly these words: Yîi-sìp is twenty, and baht is the money. The answer is nearly always a number, so learn the numbers early."
           ]
         },
         {
@@ -452,7 +452,19 @@
             ]
           }
         ],
-        "bestKnown": "where-from"
+        "bestKnown": "where-from",
+        "goodToKnow": {
+          "live-here": {
+            "title": "The Thai name of Bangkok",
+            "text": "In Thai, Bangkok has another name: grung-têep. That is what most Thai people say when they talk about the city. In English letters you will also see it as Krung Thep.",
+            "confirmedBy": "ai"
+          },
+          "eaten-already": {
+            "title": "Older than hello",
+            "text": "As a greeting, sà-wàt-dii, hello, is less than a hundred years old: a scholar introduced it in the 1930s. Before that, people asked questions such as “Have you eaten yet?”, and many still do.",
+            "confirmedBy": "ai"
+          }
+        }
       },
       "nativeReads": "sample",
       "isTestOnly": false,
@@ -597,7 +609,7 @@
             "They may reply: Thank you!",
             "They may reply: I'm so glad!",
             "A word-for-word translation goes wrong here.",
-            "From an earlier review: Keep the line and the Word Meanings. The first reply is a simple thank you, kɔ̀ɔp-kun, as people say it when a visitor likes their country, with the same Thai as the card 'Thank you.'. The second is the present second reply, word for word. The tip, in exactly these words: To this question, yes is just chɔ̂ɔp and no is mâi chɔ̂ɔp. Now open “Your first conversation” at the top of this Topic."
+            "From an earlier review: Keep the line and the Word Meanings. The first reply is a simple thank you, kɔ̀ɔp-kun, as people say it when a visitor likes their country, with the same Thai as the card 'Thank you.'. The second is the present second reply, word for word. The tip, in exactly these words: To this question, yes is just chɔ̂ɔp and no is mâi chɔ̂ɔp. Thai often says yes by repeating the main word of the question."
           ]
         },
         {
@@ -1102,6 +1114,83 @@
         },
         {
           "kind": "word",
+          "id": "im-a-nurse",
+          "situation": "The phrase \"I'm a teacher.\" with another word in it",
+          "intent": "Say \"I'm a nurse.\" on its own.",
+          "sentence": "statement",
+          "notes": [
+            "It is a whole sentence, said to: Someone you have just met. End the line with *.",
+            "Everything but that one word is the same as in the phrase."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "im-a-doctor",
+          "situation": "The phrase \"I'm a teacher.\" with another word in it",
+          "intent": "Say \"I'm a doctor.\" on its own.",
+          "sentence": "statement",
+          "notes": [
+            "It is a whole sentence, said to: Someone you have just met. End the line with *.",
+            "Everything but that one word is the same as in the phrase."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "im-a-programmer",
+          "situation": "The phrase \"I'm a teacher.\" with another word in it",
+          "intent": "Say \"I'm a programmer.\" on its own.",
+          "sentence": "statement",
+          "notes": [
+            "It is a whole sentence, said to: Someone you have just met. End the line with *.",
+            "Everything but that one word is the same as in the phrase."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "im-an-engineer",
+          "situation": "The phrase \"I'm a teacher.\" with another word in it",
+          "intent": "Say \"I'm an engineer.\" on its own.",
+          "sentence": "statement",
+          "notes": [
+            "It is a whole sentence, said to: Someone you have just met. End the line with *.",
+            "Everything but that one word is the same as in the phrase."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "im-a-designer",
+          "situation": "The phrase \"I'm a teacher.\" with another word in it",
+          "intent": "Say \"I'm a designer.\" on its own.",
+          "sentence": "statement",
+          "notes": [
+            "It is a whole sentence, said to: Someone you have just met. End the line with *.",
+            "Everything but that one word is the same as in the phrase."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "im-a-chef",
+          "situation": "The phrase \"I'm a teacher.\" with another word in it",
+          "intent": "Say \"I'm a chef.\" on its own.",
+          "sentence": "statement",
+          "notes": [
+            "It is a whole sentence, said to: Someone you have just met. End the line with *.",
+            "Everything but that one word is the same as in the phrase."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "my-own-business",
+          "situation": "In answer to \"What do you do?\", from a new friend or a neighbour",
+          "intent": "Answer the question about your job when you have a business of your own: do, business, private. The everyday line, not 'be, owner', which sounds like a form.",
+          "sentence": "statement",
+          "notes": [
+            "It is a whole sentence, said to: Someone you have just met. End the line with *.",
+            "The line means: I run my own business."
+          ]
+        },
+        {
+          "kind": "word",
           "id": "build-eat",
           "situation": "A step of the Build-up for \"eat\"",
           "intent": "Say \"eat\" on its own.",
@@ -1208,6 +1297,18 @@
         "bestKnown": "not-spicy",
         "fullerVersions": {
           "thank-you-so-much": "thank-you"
+        },
+        "goodToKnow": {
+          "no-chili": {
+            "title": "Where chili comes from",
+            "text": "Chili first came from the Americas. It reached Thailand a few hundred years ago, when Ayutthaya was the capital.",
+            "confirmedBy": "ai"
+          },
+          "pay-by-scan": {
+            "title": "Payments by phone",
+            "text": "Thailand has about 70 million people. In mid-2025 PromptPay, the system behind these QR codes, handled more than 74 million payments and transfers a day.",
+            "confirmedBy": "ai"
+          }
         }
       },
       "nativeReads": "sample",
@@ -1547,9 +1648,10 @@
           "notes": [
             "The line means: Please call an ambulance!",
             "Said to: A stranger. Address: Older sibling when you need to get their attention.",
+            "They may reply: OK, I'll call for you.",
             "They may reply: They're on their way.",
-            "They may reply: Don't move.",
-            "How locals use it: The ambulance number is 1669."
+            "How locals use it: The ambulance number is 1669.",
+            "From an earlier review: Keep the line, the Word Meanings and both replies. No medical advice. Please stands for the first and the last word on purpose, because this call is urgent. The tip, in exactly these words: Chûai and dûai both make this a polite request. The ambulance number is 1669, so show it on your phone as you say this."
           ]
         },
         {
@@ -2826,6 +2928,18 @@
           "notes": [
             "It is a whole sentence, said to: A food vendor, such as Lek. End the line with *.",
             "The line means: No pepper, please.",
+            "It is a wish about taste. It says nothing about an allergy."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "sauce-on-the-side",
+          "situation": "At a food stall, right after ordering a dish that is cooked to order",
+          "intent": "Ask for the dipping sauce in its own little bowl or bag, with chicken rice or fried chicken: separate, dipping sauce. Two words and the polite word. Not the word for the gravy poured over rice, and not the word for bottled sauce.",
+          "sentence": "statement",
+          "notes": [
+            "It is a whole sentence, said to: A food vendor, such as Lek. End the line with *.",
+            "The line means: Sauce on the side, please.",
             "It is a wish about taste. It says nothing about an allergy."
           ]
         },
@@ -5868,7 +5982,7 @@
             "Said to: Temple, museum, cafe, massage, hotel or station staff. Address: Usually no word for \"you\". Older sibling when you need one.",
             "They may reply: Where are you going?",
             "They may reply: It will be here in five minutes.",
-            "From an earlier review: The tip, in exactly these words: To be more polite, start with chûai, help. In a small town, say rót, car, instead of tɛ́k-sîi."
+            "From an earlier review: The tip, in exactly these words: To be more polite, start with chûai, could you. In a small town, say rót, car, instead of tɛ́k-sîi."
           ]
         }
       ],
@@ -6450,7 +6564,7 @@
             "Said to: The condo office, a technician or your landlord. Address: Older sibling, also in messages.",
             "They may reply: Which room are you in?",
             "They may reply: The technician will come and take a look tomorrow.",
-            "From an earlier review: The tip, in exactly these words: Châng is a skilled worker, here a repairer. To be more polite, put chûai, help, in front."
+            "From an earlier review: The tip, in exactly these words: Châng is a skilled worker, here a repairer. To be more polite, put chûai, could you, in front."
           ]
         },
         {
@@ -6725,7 +6839,7 @@
             "Said to: Shop or rental staff. Address: Usually no word for \"you\". Older sibling when you need one.",
             "They may reply: Sure, one moment.",
             "They may reply: It's ready.",
-            "From an earlier review: The line is dtâng-kâa hâi nɔ̀i. The tip, in exactly these words: Unlock your phone first and point at the screen. To be more polite, start with chûai, help."
+            "From an earlier review: The line is dtâng-kâa hâi nɔ̀i. The tip, in exactly these words: Unlock your phone first and point at the screen. To be more polite, start with chûai, could you."
           ]
         },
         {

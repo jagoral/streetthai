@@ -130,7 +130,7 @@ function phraseTopic(topic: MapTopic, replacedIn: ReplacedIn): Topic {
     items: [
       ...scenes.flatMap(({ items }) => items),
       ...topic.scenes.flatMap(({ phrases }) => phrases.flatMap(variantItems)),
-      ...topic.scenes.flatMap(({ phrases }) => phrases.flatMap(orderChangeItems)),
+      ...topic.scenes.flatMap(({ phrases }) => phrases.flatMap(moreLineItems)),
       ...own.flatMap(({ verb, steps }) =>
         steps.flatMap((step) =>
           "id" in step ? [wordItem(step, `A step of the Build-up for "${verb}"`, [])] : [],
@@ -200,12 +200,14 @@ function variantItems({ meaning, variants = [], to }: MapPhrase): readonly Manif
   );
 }
 
-function orderChangeItems({ orderChanges = [], to }: MapPhrase): readonly ManifestItem[] {
-  return orderChanges.map(({ intent, ...change }) => ({
-    ...wordItem(change, "At a food stall, right after ordering a dish that is cooked to order", [
+function moreLineItems({ moreLines, to }: MapPhrase): readonly ManifestItem[] {
+  if (moreLines === undefined) return [];
+  const { situation, onlyTaste, lines } = moreLines;
+  return lines.map(({ intent, ...line }) => ({
+    ...wordItem(line, situation, [
       `It is a whole sentence, said to: ${people[to].who}. End the line with *.`,
-      `The line means: ${change.meaning}`,
-      "It is a wish about taste. It says nothing about an allergy.",
+      `The line means: ${line.meaning}`,
+      ...(onlyTaste ? ["It is a wish about taste. It says nothing about an allergy."] : []),
     ]),
     intent,
   }));

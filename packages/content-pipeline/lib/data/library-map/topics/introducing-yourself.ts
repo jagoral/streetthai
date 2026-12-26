@@ -90,6 +90,21 @@ export const introducingYourself: MapTopic = {
           verbs: ["be-at"],
           warnings: [],
           replies: ["Where are you from?", "I live here too."],
+          goodToKnow: {
+            title: "The Thai name of Bangkok",
+            text: "In Thai, Bangkok has another name: grung-têep. That is what most Thai people say when they talk about the city. In English letters you will also see it as Krung Thep.",
+            sources: [
+              {
+                url: "https://www.spokesman.com/stories/2022/feb/17/its-still-bangkok-thailand-quells-talk-of-name-cha/",
+                read: "2026-12-26",
+              },
+            ],
+            confirmed: {
+              aiReaders: ["gemini-4-neon", "claude-sonnet-5-6"],
+              date: "2026-12-26",
+              textHash: "7bc92549c186964cd23fece90a153e65191663b3aa7cb051f0f79213161f1825",
+            },
+          },
         },
         {
           id: "on-holiday",
@@ -162,7 +177,7 @@ export const introducingYourself: MapTopic = {
           meaning: "Yes, I like it.",
           intent:
             'Answer yes to "Do you like Thailand?" the way Thai does it: say the verb again, and nothing else. There is no word for yes in the line.',
-          hint: "Keep the line and the Word Meanings. The first reply is a simple thank you, kɔ̀ɔp-kun, as people say it when a visitor likes their country, with the same Thai as the card 'Thank you.'. The second is the present second reply, word for word. The tip, in exactly these words: To this question, yes is just chɔ̂ɔp and no is mâi chɔ̂ɔp. Now open “Your first conversation” at the top of this Topic.",
+          hint: "Keep the line and the Word Meanings. The first reply is a simple thank you, kɔ̀ɔp-kun, as people say it when a visitor likes their country, with the same Thai as the card 'Thank you.'. The second is the present second reply, word for word. The tip, in exactly these words: To this question, yes is just chɔ̂ɔp and no is mâi chɔ̂ɔp. Thai often says yes by repeating the main word of the question.",
           sentence: "statement",
           to: "new-friend",
           verbs: ["like"],
@@ -199,6 +214,21 @@ export const introducingYourself: MapTopic = {
           verbs: ["eat"],
           warnings: [],
           replies: ["What did you have?", "Good! Where are you off to?"],
+          goodToKnow: {
+            title: "Older than hello",
+            text: "As a greeting, sà-wàt-dii, hello, is less than a hundred years old: a scholar introduced it in the 1930s. Before that, people asked questions such as “Have you eaten yet?”, and many still do.",
+            sources: [
+              {
+                url: "https://www.nationthailand.com/life/art-culture/40051517",
+                read: "2026-12-26",
+              },
+            ],
+            confirmed: {
+              aiReaders: ["gemini-4-neon", "claude-sonnet-5-6"],
+              date: "2026-12-26",
+              textHash: "1d60163d8042ae9938f13bcfeacdbe66b11455b7b3cdfdd520d92e62fc31d0c0",
+            },
+          },
         },
         {
           id: "not-yet-hungry",
@@ -296,6 +326,25 @@ export const introducingYourself: MapTopic = {
           warnings: ["word-for-word"],
           replies: ["What do you teach?", "Do you teach in Thailand?"],
           swapIn: "your job",
+          variants: [
+            { id: "im-a-nurse", meaning: "I'm a nurse." },
+            { id: "im-a-doctor", meaning: "I'm a doctor." },
+            { id: "im-a-programmer", meaning: "I'm a programmer." },
+            { id: "im-an-engineer", meaning: "I'm an engineer." },
+            { id: "im-a-designer", meaning: "I'm a designer." },
+            { id: "im-a-chef", meaning: "I'm a chef." },
+          ],
+          moreLines: {
+            situation: 'In answer to "What do you do?", from a new friend or a neighbour',
+            lines: [
+              {
+                id: "my-own-business",
+                meaning: "I run my own business.",
+                intent:
+                  "Answer the question about your job when you have a business of your own: do, business, private. The everyday line, not 'be, owner', which sounds like a form.",
+              },
+            ],
+          },
         },
         {
           id: "work-at-a-company",

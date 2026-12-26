@@ -2,14 +2,19 @@ import { useEffect, useRef } from "react";
 import { cn } from "../../lib/utils.ts";
 import { noteId } from "./conversation-copy.ts";
 
-export interface NameFieldProps {
-  name: string;
-  onDone: (name: string) => void;
+export interface OwnWordProps {
+  /** What the Learner wrote before, or empty text. */
+  written: string;
+  onDone: (text: string) => void;
   onCancel: () => void;
 }
 
-/** The Learner may write their name. It stays on the device, and an empty one is as good as any. */
-export function NameField({ name, onDone, onCancel }: NameFieldProps) {
+export interface OwnWordFieldProps extends OwnWordProps {
+  of: "name" | "country";
+}
+
+/** The Learner may write their name or country. It stays on the device, and an empty one is as good as any. */
+export function OwnWordField({ of, written, onDone, onCancel }: OwnWordFieldProps) {
   const input = useRef<HTMLInputElement>(null);
   useEffect(() => {
     input.current?.focus();
@@ -26,17 +31,17 @@ export function NameField({ name, onDone, onCancel }: NameFieldProps) {
     >
       <label className="block">
         <span className="block pb-2 text-ui-note text-muted-foreground">
-          Your first name or nickname
+          {of === "name" ? "Your first name or nickname" : "Your country, in English"}
         </span>
         <input
           ref={input}
           aria-describedby={noteId}
           dir="auto"
-          autoComplete="given-name"
+          autoComplete={of === "name" ? "given-name" : "country-name"}
           autoCapitalize="words"
           enterKeyHint="done"
           maxLength={100}
-          defaultValue={name}
+          defaultValue={written}
           onKeyDown={(event) => {
             if (event.key !== "Escape") return;
             event.preventDefault();
@@ -49,12 +54,12 @@ export function NameField({ name, onDone, onCancel }: NameFieldProps) {
   );
 }
 
-export interface NameButtonsProps extends NameFieldProps {
+export interface OwnWordButtonsProps extends OwnWordProps {
   isWide: boolean;
 }
 
-/** They stand in the place of the player while the name is written. */
-export function NameButtons({ name, isWide, onDone, onCancel }: NameButtonsProps) {
+/** They stand in the place of the player while the word is written. */
+export function OwnWordButtons({ written, isWide, onDone, onCancel }: OwnWordButtonsProps) {
   return (
     <div
       className={cn(
@@ -64,10 +69,10 @@ export function NameButtons({ name, isWide, onDone, onCancel }: NameButtonsProps
     >
       <button
         type="button"
-        onClick={() => (name === "" ? onCancel() : onDone(""))}
+        onClick={() => (written === "" ? onCancel() : onDone(""))}
         className={cn(pillClassName, "bg-secondary text-foreground")}
       >
-        {name === "" ? "Cancel" : "Remove"}
+        {written === "" ? "Cancel" : "Remove"}
       </button>
       <button
         type="submit"
@@ -80,6 +85,6 @@ export function NameButtons({ name, isWide, onDone, onCancel }: NameButtonsProps
   );
 }
 
-const formId = "conversation-name";
+const formId = "conversation-own-word";
 const pillClassName =
   "min-h-15 min-w-fit flex-1 touch-control rounded-4xl px-3 py-2 text-ui-lead-lg font-medium transition-[scale] duration-120 ease-settle active:scale-96 motion-reduce:active:scale-100";

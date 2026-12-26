@@ -2479,7 +2479,7 @@
               "joinsNext": false
             }
           ],
-          "wordMeanings": ["help", "do", "room", "a little"],
+          "wordMeanings": ["could you", "do", "room", "please"],
           "clip": {
             "url": "https://audio.streetthai.app/preview/hotel/clean-the-room-male-6bd3f95d7c9f.mp3",
             "source": "preview",
@@ -2520,7 +2520,7 @@
               "joinsNext": false
             }
           ],
-          "wordMeanings": ["help", "do", "room", "a little"],
+          "wordMeanings": ["could you", "do", "room", "please"],
           "clip": {
             "url": "https://audio.streetthai.app/preview/hotel/clean-the-room-female-58c28a4a86cd.mp3",
             "source": "preview",
@@ -5192,7 +5192,16 @@
                   "joinsNext": false
                 }
               ],
-              "wordMeanings": ["eleven", "o'clock", "but", "stay", "until", "noon", "can", "okay?"],
+              "wordMeanings": [
+                "eleven",
+                "o'clock",
+                "but",
+                "stay",
+                "until",
+                "noon",
+                "can",
+                "softens"
+              ],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/hotel/checkout-time-reply-2-male-462920be6b47.mp3",
                 "source": "preview",
@@ -5258,7 +5267,16 @@
                   "joinsNext": false
                 }
               ],
-              "wordMeanings": ["eleven", "o'clock", "but", "stay", "until", "noon", "can", "okay?"],
+              "wordMeanings": [
+                "eleven",
+                "o'clock",
+                "but",
+                "stay",
+                "until",
+                "noon",
+                "can",
+                "softens"
+              ],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/hotel/checkout-time-reply-2-female-21c9592e7ce4.mp3",
                 "source": "preview",
@@ -6165,7 +6183,7 @@
       "id": "call-a-taxi",
       "status": "generated",
       "meaning": "Please call a taxi for me.",
-      "tip": "To be more polite, start with chûai, help. In a small town, say rót, car, instead of tɛ́k-sîi.",
+      "tip": "To be more polite, start with chûai, could you. In a small town, say rót, car, instead of tɛ́k-sîi.",
       "lines": {
         "male": {
           "thai": "เรียกแท็กซี่ให้หน่อยครับ",

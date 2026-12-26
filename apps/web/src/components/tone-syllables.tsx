@@ -6,6 +6,7 @@ import {
   type PhraseSize,
   type PhraseSizeName,
   type Tone,
+  lineJoinGap,
 } from "@streetthai/ui";
 import { Fragment, useLayoutEffect, useRef, useState, type CSSProperties } from "react";
 import { cn } from "../lib/utils.ts";
@@ -20,6 +21,14 @@ export const toneText = {
   high: "text-tone-high",
   rising: "text-tone-rising",
 } as const satisfies Record<Tone, string>;
+
+/**
+ * The hyphen after a syllable of a large line whose syllables are placed one by one, `lineJoinGap` apart. It takes
+ * no space of its own, and it stands as high as in every other line.
+ */
+export function LineHyphen() {
+  return <span aria-hidden="true" className="tone-hyphen" style={lineHyphenStyle} />;
+}
 
 /** The syllables of a line, word by word. */
 export function wordsOfLine(syllables: readonly Syllable[]): Syllable[][] {
@@ -75,8 +84,11 @@ export interface MeaningsUnder {
 }
 
 export interface FittedPhrase {
-  readonly size: PhraseSize;
+  /** Leave it out for a line that keeps the size of its list. */
+  readonly size?: PhraseSize;
   readonly width: number | undefined;
+  /** The words that start a row, where the width alone would break the rows somewhere else. */
+  readonly starts?: readonly number[] | undefined;
 }
 
 /**
@@ -102,7 +114,7 @@ export function ToneSyllables({
   const [measured, setMeasured] = useState<PhraseSizeName | undefined>(undefined);
   const sizeName = measured ?? fittingSize(estimatedWidths(phrase), typicalRowWidth, largest);
   const size = fitted?.size ?? phraseSizes[sizeName];
-  const isFitted = fitted !== undefined;
+  const isFitted = fitted?.size !== undefined;
 
   useLayoutEffect(() => {
     const element = container.current;
@@ -138,9 +150,10 @@ export function ToneSyllables({
         const row = meanings?.rows.find(({ to }) => wordIndex < to);
         return (
           <Fragment key={wordIndex}>
-            {row !== undefined && row.from === wordIndex && wordIndex > 0 && (
-              <span className="basis-full" />
-            )}
+            {wordIndex > 0 &&
+              (row?.from === wordIndex || fitted?.starts?.includes(wordIndex) === true) && (
+                <span className="basis-full" />
+              )}
             <span
               data-slot="tone-word"
               className={row && "relative"}
@@ -444,3 +457,8 @@ function estimatedWidths(phrase: readonly (readonly Syllable[])[]): readonly (re
     ),
   );
 }
+
+const lineHyphenStyle: CSSProperties & Record<"--line-join-gap", string> = {
+  "--line-join-gap": `${lineJoinGap}em`,
+  marginRight: `-${lineJoinGap}em`,
+};

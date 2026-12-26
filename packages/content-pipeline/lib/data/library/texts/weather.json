@@ -104,7 +104,7 @@
   "not-going-if-it-rains": {
     "meaning": "If it rains, I'm not going.",
     "tip": "Name your own plan after bpai, go: tâa fǒn dtòk, mâi bpai tá-lee ná, if it rains, I'm not going to the sea.",
-    "line": "ถ้า=tâa:f=if ฝน=fǒn:r=rain ตก=dtòk:l=fall _ ไม่=mâi:f=not ไป=bpai:m=go นะ=ná:h=okay? *",
+    "line": "ถ้า=tâa:f=if ฝน=fǒn:r=rain ตก=dtòk:l=fall _ ไม่=mâi:f=not ไป=bpai:m=go นะ=ná:h=softens *",
     "replies": [
       {
         "meaning": "OK, let's go another day.",
