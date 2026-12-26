@@ -29,8 +29,8 @@ export const wordSets: readonly MapWordSet[] = [
     id: "building-numbers",
     title: "Building numbers",
     endsOnPhraseId: "how-much",
+    note: "Said short: rɔ́ɔi yîi 120, rɔ́ɔi hâa 150, pan sɔ̌ɔng 1,200. In full: nʉ̀ng rɔ́ɔi hâa bàat 105.",
     buildsOn: "numbers",
-    note: "Prices often drop the last “ten” or “hundred”: rɔ́ɔi yîi is 120, pan sɔ̌ɔng is 1,200.",
     words: [
       { id: "word-thirty-five", meaning: "thirty-five" },
       { id: "word-forty-five", meaning: "forty-five" },
