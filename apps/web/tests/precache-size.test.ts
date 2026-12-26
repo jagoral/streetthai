@@ -2,6 +2,7 @@ import { createContentCatalog, type PhraseAccess, type VendorLine } from "@stree
 import { committedLibrary } from "@streetthai/content/committed";
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { basename, join } from "node:path";
+import { Script } from "node:vm";
 import { gzipSync } from "node:zlib";
 import { expect, test } from "vitest";
 import { legalTitles } from "../src/legal/legal-document.ts";
@@ -100,7 +101,7 @@ const idInPage = /(?:phrases\/|phrase=|\bid:")([a-z0-9-]+)/g;
 const phraseInTopicPage = /<li data-slot="phrase-row".*?<\/li>|<li><a data-practice="".*?<\/li>/gs;
 
 /** The cards that the page hands to the app. */
-const cardsInTopicPage = /cards:\$R\[.*?(?=<\/script>)/gs;
+const cardsInTopicPage = /cards:(?:\$R\[\d+\]=)?\[.*?(?=<\/script>)/gs;
 
 const { phrases, topics, wordSets, hasSoundIntro, fullerVersion, getPhrase } = createContentCatalog(
   "internal",
@@ -213,6 +214,23 @@ test("no phrase page is larger than its ceiling, however many phrases there are"
   expect(tooLarge).toEqual([]);
 });
 
+test("the data of the router in every phrase page and every stored page runs, and names no code file again", () => {
+  const stored = precachedUrls().filter((url) => !/\.\w+$/.test(url));
+  const names = [...new Set([...stored, ...pages.map(({ route }) => route)])];
+  expect(names.length).toBeGreaterThan(phrases.length + topics.length);
+  const problems = names.flatMap((name) => {
+    const html = builtFile(name).toString("utf8");
+    const parts = [...html.matchAll(/<script data-tsr-stream-part="">(.*?)<\/script>/gs)];
+    const data = parts.map(([, part]) => part).join(";");
+    return [
+      ...(data.includes("preloads:[]") ? [] : [`${name}: no empty list of code files`]),
+      ...(/preloads:[^,}]*\/assets\//.test(data) ? [`${name}: names its code files twice`] : []),
+      ...(isCode(data) ? [] : [`${name}: the data does not run`]),
+    ];
+  });
+  expect(problems).toEqual([]);
+});
+
 test("no page asks for more code than its ceiling before it can be used", () => {
   const tooLarge = Object.entries(mostCodeBeforeUse).flatMap(([route, most]) => {
     const html = builtFile(route).toString("utf8");
@@ -312,6 +330,14 @@ test("the app a Learner installs stays under its ceiling", () => {
   expect(size.raw).toBeLessThanOrEqual(allowed(ceiling.raw));
   expect(size.compressed).toBeLessThanOrEqual(allowed(ceiling.compressed));
 });
+
+function isCode(text: string): boolean {
+  try {
+    return new Script(text) instanceof Script;
+  } catch {
+    return false;
+  }
+}
 
 /** The drawing with this id in a picture file or a page. */
 function drawingOf(text: string, id: string): string | undefined {
