@@ -23,7 +23,8 @@ test("a tap without a signal keeps the open page and its place, and works once t
   await context.setOffline(false);
   await topic.click();
   await expect(page).toHaveURL(/\/topics\//);
-  await expect(page.locator('a[href*="/phrases/"]').first()).toBeAttached();
+  await expect(page.getByRole("heading", { level: 1, name: "Phrases" })).toBeHidden();
+  await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
   await page.goBack();
   await expect(page).toHaveURL("/phrases");
 });
