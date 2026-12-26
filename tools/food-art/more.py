@@ -39,7 +39,7 @@ def friedrice(p,lo):
     n=34 if not lo else 17
     rim=[(98+62*math.cos(k*6.283/n)*R.uniform(.9,.98),94+52*math.sin(k*6.283/n)*R.uniform(.9,.98)) for k in range(n)]+spread(7,98,93,57,47,6.400 if not lo else 10.500,180 if not lo else 60)
     o+=''.join(grains(rim[k::4],p[c],4 if not lo else 7,k+3,2.500 if not lo else 4) for k,c in enumerate(('fr2','fr','fr3','fr3')))
-    def torn(x,y,a,k,i):return T(x,y,a,P(wob(-4,2,8,5.500,i,9,.24),p['egg3'])+P(wob(5,1,8.500,5,i+4,9,.24),p['egg3'])+P(wob(-4,0,8,5,i,9,.24),p['egg'])+P(wob(5,-1.500,8,4.500,i+4,9,.24),p['scr'])+P(wob(1,-.5,3.200,2,i+2,7,.2),p['white']),k)
+    def torn(x,y,a,k,i):return T(x,y,a,P(wob(-4,2,8,5.500,i,9,.24),p['egg3'])+P(wob(5,1,8.500,5,i+4,9,.24),p['egg3'])+P(wob(-4,0,8,5,i,9,.24),p['egg'])+P(wob(5,-1.500,8,4.500,i+4,9,.24),p['scr'])+S('M-9 -1Q-5 -4 -1 -1.500M3 -3.500Q7 -5 10 -2',p['egg4'],1.700)+P(wob(-1,3,4.200,2.200,i+2,9,.3),p['egg4']),k)
     eg=G('Egg',*(torn(x,y,a,k,i) for i,(x,y,a,k) in enumerate([(66,76,-20,1),(128,82,24,1.05),(86,122,10,1),(104,88,-30,.8),(140,112,-12,.8)] if not lo else [(74,72,-16,1.6),(112,104,18,1.5)])))
     mt=G('Meat',*(slab(x,y,a,p,27,12,k,i,('psp','bits','fat','psh'),1) for i,(x,y,a,k) in enumerate([(92,62,-16,1),(120,66,22,.92),(60,98,34,.95),(84,102,-24,1),(120,104,12,1.05),(104,126,-14,.95)] if not lo else [(114,70,-14,1.5),(74,106,24,1.45),(126,112,-24,1.4)])))
     top=''.join(grain(x,y,a,c) for x,y,a,c in(((110,76,30,'fr3'),(84,75,-40,'fr'),(126,115,10,'fr3'),(138,114,70,'fr'),(58,112,-20,'fr3'),(70,113,50,'fr'),(114,108,0,'fr3'),(102,107,60,'fr'),(76,79,20,'fr3'),(118,87,-30,'fr3')) if not lo else ((104,85,30,'fr3'),(122,84,-30,'fr'),(68,120,20,'fr3'),(86,120,-40,'fr'))))
@@ -53,11 +53,11 @@ def khamoo(p,lo):
         return T(x,y,a,T(1,4.500,0,j(p['kha2']))+j(p['kha'])+T(0,6.500,0,S(e,p['khaf'],6.500))+S(e,p['kskin'],8)+T(0,-1.500,0,S(f'M{top[1]}L{top[2]}',p['gloss'],2.600))+S('M-20 6L-4 4M6 5L22 3',p['kha3'],2.400 if not lo else 3.200),k)
     mt=G('Meat',P(wob(118,96,50,46,3,14,.09),p['ksau']),*(cut(x,y,a,k,i) for i,(x,y,a,k) in enumerate([(116,54,-12,.95),(136,72,12,.92),(104,84,-20,.98),(128,98,6,.98),(108,116,-10,.95)] if not lo else [(114,60,-16,1.1),(130,88,12,1.08),(110,114,-10,1.14)])))
     def leaf(x,y,a,k,i):
-        "one wilted leaf that grows out of its pale stalk, stalk to the left"
-        st=S('M-26 3Q-14 -2 2 0',p['kale'],8 if not lo else 11)+S('M-26 1.500Q-14 -3 2 -1',p['kale3'],4.600 if not lo else 6.500)
-        bl='M-6 -1C-2 -13 12 -16 24 -9C31 -5 31 5 23 9C11 15 -2 11 -6 1Z'
-        return T(x,y,a,T(1,3,0,P(bl,p['kale2']))+P(bl,p['kale'])+st+S('M0 -.5Q10 -3 22 -1M8 -2L13 -8M9 -1L15 5' if not lo else 'M0 -.5Q10 -3 21 -1',p['kale3'],2 if not lo else 3.200),k)
-    gr=G('Greens',*(leaf(x,y,a,k,i) for i,(x,y,a,k) in enumerate([(56,66,112,.98),(42,92,84,1),(62,96,100,1),(48,118,72,.98)] if not lo else [(58,76,104,1.25),(46,108,78,1.25)])))
+        "one cooked leaf lying limp and folded, its stalk soft and bent with it"
+        bl=wob(4,1,23,11.500,i*3+1,13,.2,.1);fold=wob(9,-4,14,5,i*3+2,11,.22,.1)
+        st='M-24 6Q-14 7 -4 2Q4 -2 14 -1'
+        return T(x,y,a,T(1.500,3,0,P(bl,p['kale2']))+P(bl,p['kale'])+P(fold,p['mg'])+S(st,p['kale2'],7 if not lo else 10)+S(st,p['kale3'],4.400 if not lo else 6.500)+('' if lo else S('M4 5Q10 4 18 7M2 -4Q8 -7 14 -6',p['mg2'],1.700)),k)
+    gr=G('Greens',*(leaf(x,y,a,k,i) for i,(x,y,a,k) in enumerate([(68,72,-42,.86),(62,87,12,.86),(70,101,-18,.86),(62,115,22,.86),(72,128,-8,.84)] if not lo else [(70,78,-28,1.1),(66,102,14,1.1),(72,124,-10,1.05)])))
     return plate(p)+loose(p,lo,106,108,66,58,'gap',('rice','rice','rice'),3)+mt+gr+food.dip(p,lo,146,150,'#d9702f','#ffc48f',[('#b3170f',-7,4),('#b3170f',7,8),('#fbf0cf',6,-4),('#b3170f',0,-3),('#fbf0cf',-2,12),('#b3170f',11,1),('#fbf0cf',-11,-3)])
 def mooping(p,lo):
     "five sticks of sweet grilled pork, as many as the order asks for: thin strips folded onto the stick, glossy, charred at the edges"
