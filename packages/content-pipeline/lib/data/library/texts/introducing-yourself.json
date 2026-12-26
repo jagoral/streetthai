@@ -223,14 +223,14 @@
     "line": "อยู่=yùu:l=live ที่นี่=tîi:f-nîi:f=here *",
     "replies": [
       {
+        "meaning": "Where are you from?",
+        "question": true,
+        "line": "มา=maa:m จาก=jàak:l ไหน=nǎi:r *"
+      },
+      {
         "meaning": "I live here too.",
         "question": false,
         "line": "อยู่=yùu:l ที่นี่=tîi:f-nîi:f เหมือนกัน=mʉ̌an:r-gan:m *"
-      },
-      {
-        "meaning": "Do you like it here?",
-        "question": true,
-        "line": "ชอบ=chɔ̂ɔp:f ที่นี่=tîi:f-nîi:f ไหม=mái:h *"
       }
     ]
   },

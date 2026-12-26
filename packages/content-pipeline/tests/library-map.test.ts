@@ -5,6 +5,7 @@ import {
   conversationReplies,
   parseStudioPack,
   soundIntroScreens,
+  setsOfPairs,
   wordGroups,
 } from "@streetthai/content";
 import frozenLibrary from "../../../src/content/fixtures/frozen-library.json";
@@ -24,14 +25,15 @@ import {
 
 /**
  * Agreed with the owner on 25 December 2026 (TOM-131). The first six Scenes are a day each. Since
- * TOM-178 the four lines for an emergency stand in one Scene.
+ * TOM-178 the four lines for an emergency stand in one Scene. After the talks of 26 December the Learner has
+ * "Could you say that again?" on the second day and "I can speak a little Thai." on the fourth.
  */
 const firstWeek = {
   greetings: [
     ["hello", "my-name-sam", "whats-your-name", "and-you", "thank-you"],
-    ["sorry", "no-worries", "dont-understand", "speak-slowly", "im-off-see-you"],
+    ["sorry", "no-worries", "dont-understand", "speak-slowly", "say-that-again"],
     ["how-much", "have-this-one", "no-thank-you", "bottle-of-water", "check-bill"],
-    ["thats-right", "it-isnt", "dont-know", "ok-can-do", "learning-thai"],
+    ["thats-right", "it-isnt", "ok-can-do", "speak-a-little-thai", "im-off-see-you"],
   ],
   "introducing-yourself": [
     ["where-from", "from-uk", "live-here", "on-holiday", "nice-to-meet-you"],
@@ -48,10 +50,10 @@ const firstWeek = {
     ["what-do-you-do", "work-online", "im-a-teacher", "work-at-a-company", "studying", "retired"],
   ],
   "first-days": [
-    ["say-that-again", "sorry-what", "speak-a-little-thai", "thank-you-so-much"],
+    ["sorry-what", "dont-know", "learning-thai", "thank-you-so-much"],
     ["not-spicy", "no-chili", "less-sweet", "really-really-delicious"],
     ["takeaway", "pay-by-scan", "pay-cash", "stop-here"],
-    ["where-off-to", "out-for-walk", "long-time-no-see", "slept-well", "awesome", "take-care"],
+    ["slept-well", "where-off-to", "out-for-walk", "take-care", "long-time-no-see", "awesome"],
     ["im-lost", "help-me", "to-hospital", "call-an-ambulance"],
   ],
 } as const;
@@ -279,6 +281,11 @@ test("each Word Set has its place in one group of the list, and no group names a
   const taken = new Set([...topics, ...wordSets].map(({ title }) => title));
   expect(titles.filter((title) => taken.has(title))).toEqual([]);
   expect(new Set(titles).size).toBe(titles.length);
+});
+
+test("a set of pairs is in the library and has no word without its partner", () => {
+  const sets = setsOfPairs.map((id) => wordSets.find((set) => set.id === id));
+  expect(sets.map((set) => (set?.words.length ?? 1) % 2)).toEqual(setsOfPairs.map(() => 0));
 });
 
 test("each Word Set stands in the Topic it was given", () => {

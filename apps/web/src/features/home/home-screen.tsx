@@ -211,6 +211,11 @@ function SceneOnHome({
           rides={seen !== undefined && seen.scene === name && seen.index < index}
         />
       </div>
+      {done.size === 0 && !isRepeat && (
+        <p className="shrink-0 pb-3 text-ui-sm text-pretty text-muted-foreground short:hidden sideways:hidden">
+          Each line is one phrase. Its shape shows how your voice moves in the first sound.
+        </p>
+      )}
       <div className="contents sideways:flex sideways:shrink-0 sideways:items-stretch sideways:gap-3 sideways:[&>*]:mb-0 sideways:[&>*]:flex-1">
         {!isRepeat && (
           <SoundsRow

@@ -16,6 +16,7 @@ import {
   SoundOffIcon,
   TryAgainButton,
 } from "../price-drill/price-question-screen.tsx";
+import { SilentHint } from "../price-drill/silent-hint.tsx";
 import { SoundLine, soundLineSize } from "../price-drill/sound-line.tsx";
 import { useFirstHearing } from "../price-drill/use-first-hearing.ts";
 import { AnswerChoices, PickNow } from "./answer-choices.tsx";
@@ -93,6 +94,7 @@ export function AnswerQuestionScreen({
   const taskId = useId();
   const isFailed = playback.status === "failed";
   const isSilent = isFailed && !isAnswered;
+  const mayBeSilent = position === 1 && !playsByItself && !isHeard && sound.isSounding;
   const playLabel = `Play the answer, ${voice} voice`;
   const slower = { slower: slow.isSlower, onSlowerChange: slow.onSlowerChange };
 
@@ -200,7 +202,7 @@ export function AnswerQuestionScreen({
           <div
             ref={foot}
             key="asked"
-            className="scroll-fade-bottom grid min-h-23 grid-cols-[1fr_auto_1fr] items-center gap-5 @max-[10rem]:min-h-19 @max-[10rem]:[&_button]:size-15 @max-[10rem]:[&_svg]:size-7"
+            className="scroll-fade-bottom relative grid min-h-23 grid-cols-[1fr_auto_1fr] items-center gap-5 @max-[10rem]:min-h-19 @max-[10rem]:[&_button]:size-15 @max-[10rem]:[&_svg]:size-7"
           >
             <div className="col-start-2">
               <PlayButton
@@ -213,6 +215,7 @@ export function AnswerQuestionScreen({
             <div className="@max-[13rem]:hidden">
               <SlowerToggle {...slower} />
             </div>
+            {mayBeSilent && <SilentHint place="under Play" />}
           </div>
         )
       }
@@ -290,11 +293,7 @@ export function AnswerQuestionScreen({
                 isWaiting={playback.status === "playing" && !sound.isSounding}
                 sound={sound}
               />
-              {position === 1 && !playsByItself && !isHeard && sound.isSounding && (
-                <p className="absolute inset-x-0 top-15.5 text-ui-sm text-muted-foreground">
-                  Can't hear it? Check volume or silent mode
-                </p>
-              )}
+              {mayBeSilent && <SilentHint place="under the line" />}
             </div>
           )}
         </div>

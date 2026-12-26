@@ -43,6 +43,7 @@ describe.each<[string, PageSize]>([
   test("the row stands right under Listen to prices", async () => {
     await mountApp("/phrases", { local: deviceThatMet(...enoughIds) });
     await expect.element(row()).toBeVisible();
+    expect(row().element().querySelector(".chevron")).not.toBeNull();
     const names = [...(row().element().closest("ul")?.querySelectorAll("a") ?? [])].map((one) =>
       one.getAttribute("aria-label"),
     );
@@ -56,9 +57,11 @@ describe.each<[string, PageSize]>([
       .toBeVisible();
   });
 
-  test("before the eighth phrase the row says when the exercise opens", async () => {
+  test("before the eighth phrase the row says when the exercise opens, and has no arrow", async () => {
     await mountApp("/phrases", { local: deviceThatMet(...askedIds.slice(0, 5)) });
-    await expect.element(page.getByRole("link", { name: `${laterName}. Five done` })).toBeVisible();
+    const later = page.getByRole("link", { name: `${laterName}. Five done` });
+    await expect.element(later).toBeVisible();
+    expect(later.element().querySelector(".chevron")).toBeNull();
   });
 
   test("phrases that were only opened do not open the exercise", async () => {

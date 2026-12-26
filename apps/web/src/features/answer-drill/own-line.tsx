@@ -22,7 +22,8 @@ export interface OwnLineProps {
 
 /**
  * The line of the Learner in Sound Spelling, quiet under its meaning once the answer was picked. A tap plays it,
- * so that the Learner hears what the answer belongs to.
+ * so that the Learner hears what the answer belongs to. It goes to the end without a transition: the length of its
+ * entrance would hold back the new place too, and the page would scroll before it has left.
  */
 export function OwnLine({
   line,
@@ -38,7 +39,7 @@ export function OwnLine({
     <div
       data-slot="own-line"
       className={cn(
-        "shrink-0 motion-safe:animate-in motion-safe:duration-260 motion-safe:ease-settle motion-safe:fade-in-0",
+        "shrink-0 transition-none motion-safe:animate-in motion-safe:duration-260 motion-safe:ease-settle motion-safe:fade-in-0",
         isLast && "order-last -mt-4 pb-1",
         onStage && "[@media(height>=45rem)]:pb-2",
       )}

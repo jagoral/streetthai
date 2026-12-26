@@ -28,6 +28,7 @@ import { numberSum } from "./number-sum.ts";
 import { PriceSum } from "./price-sum.tsx";
 import type { PricesExit } from "./prices-search.ts";
 import type { PriceQuestion } from "./price-questions.ts";
+import { SilentHint } from "./silent-hint.tsx";
 import { SoundLine, soundLineSize } from "./sound-line.tsx";
 import { useFirstHearing } from "./use-first-hearing.ts";
 
@@ -92,6 +93,7 @@ export function PriceQuestionScreen({
   const isAnswered = pick !== undefined;
   const isRight = pick === amount;
   const isSilent = status === "failed" && !isAnswered;
+  const mayBeSilent = position === 1 && !playsByItself && !isHeard && sound.isSounding;
   const playLabel = `Play the price, ${voice} voice`;
 
   useEffect(() => {
@@ -158,7 +160,7 @@ export function PriceQuestionScreen({
         ) : (
           <div
             key="asked"
-            className="flex min-h-23 items-center justify-center @max-[10rem]:min-h-19 @max-[10rem]:[&_button]:size-15 @max-[10rem]:[&_svg]:size-7"
+            className="relative flex min-h-23 items-center justify-center @max-[10rem]:min-h-19 @max-[10rem]:[&_button]:size-15 @max-[10rem]:[&_svg]:size-7"
           >
             <PlayButton
               playback={{ ...playback, toggle: play }}
@@ -166,6 +168,7 @@ export function PriceQuestionScreen({
               size="full"
               ride={{ home: ride.home, ballIsOut: sound.ballIsOut }}
             />
+            {mayBeSilent && <SilentHint place="under Play" />}
           </div>
         )
       }
@@ -220,11 +223,7 @@ export function PriceQuestionScreen({
           ) : (
             <div className="relative">
               <SoundLine isWaiting={status === "playing" && !sound.isSounding} sound={sound} />
-              {position === 1 && !playsByItself && !isHeard && sound.isSounding && (
-                <p className="absolute inset-x-0 top-15.5 text-ui-sm text-muted-foreground">
-                  Can't hear it? Check volume or silent mode
-                </p>
-              )}
+              {mayBeSilent && <SilentHint place="under the line" />}
             </div>
           )}
         </div>
