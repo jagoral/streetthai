@@ -6,6 +6,7 @@ import { placesKey } from "../src/features/topics/places.ts";
 import { mountApp, useAppPage, type AppSetup } from "./app-harness.tsx";
 import { daysAfter, learner } from "./billing-harness.ts";
 import { frozenCatalog } from "./frozen-pack.ts";
+import { learnedToday } from "./home-source.ts";
 import {
   boxOf,
   expectNoHorizontalOverflow,
@@ -388,14 +389,18 @@ describe("on a desktop", () => {
   });
 });
 
-/** Opens the app on a device where the phrases `opened` were opened, in this order. */
+/** Opens the app on a device where the phrases `opened` were opened today, in this order. */
 function open(
   path: string,
   opened: readonly string[],
   setup: AppSetup = {},
   kept: readonly (readonly [string, string])[] = [],
 ) {
-  const local = new Map([[placesKey, JSON.stringify({ opened, recent: opened })], ...kept]);
+  const local = new Map([
+    [placesKey, JSON.stringify({ opened, recent: opened })],
+    learnedToday(opened),
+    ...kept,
+  ]);
   return mountApp(path, { content: topicCatalog, local, ...setup });
 }
 

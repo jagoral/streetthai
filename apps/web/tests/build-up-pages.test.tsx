@@ -7,7 +7,7 @@ import { daysAfter, learner } from "./billing-harness.ts";
 import { slot } from "./ball-ride-harness.tsx";
 import { buildUpCatalog, meantReplyCatalog } from "./build-up-library.ts";
 import { frozenCatalog } from "./frozen-pack.ts";
-import { courseUpTo } from "./home-source.ts";
+import { courseUpTo, learnedToday } from "./home-source.ts";
 import { boxOf, expectOnTop } from "./screen-checks.ts";
 
 const content = buildUpCatalog;
@@ -18,7 +18,10 @@ const firstDays = content.topics.find(({ id }) => id === "first-days");
 const ids = firstDays?.scenes.flatMap(({ phrases }) => phrases.map(({ id }) => id)) ?? [];
 
 function opened(...phrases: readonly string[]): Map<string, string> {
-  return new Map([[placesKey, JSON.stringify({ opened: phrases, recent: phrases })]]);
+  return new Map([
+    [placesKey, JSON.stringify({ opened: phrases, recent: phrases })],
+    learnedToday(phrases),
+  ]);
 }
 
 test("a Topic has a row for each Build-up above its Scene, and Back returns to the row", async () => {

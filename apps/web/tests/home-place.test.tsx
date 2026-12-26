@@ -8,7 +8,7 @@ import { daysAfter, learner } from "./billing-harness.ts";
 import { metDaysKey } from "../src/features/old-lines/met-days.ts";
 import { placesKey, type Places } from "../src/features/topics/places.ts";
 import { frozenCatalog } from "./frozen-pack.ts";
-import { courseUpTo, topicUpTo } from "./home-source.ts";
+import { courseUpTo, learnedToday, topicUpTo } from "./home-source.ts";
 import { framesPassed, soundBegins } from "./screen-checks.ts";
 import { topicOf } from "./topic-library.ts";
 
@@ -381,12 +381,6 @@ test("Back on Home from the phrase that Start opened, Start has the focus", asyn
   router.history.back();
   await expect.element(page.getByRole("link", { name: "Start: Not spicy, please" })).toHaveFocus();
 });
-
-/** The days of phrases that were all met today, so that none of them comes back yet. */
-function learnedToday(ids: readonly string[]): [string, string] {
-  const last = "2026-01-26";
-  return [metDaysKey, JSON.stringify({ last, lines: ids.map((id) => [id, { days: 1, last }]) })];
-}
 
 /** Whether the first phrase has its colour in the line of its Scene, over the open phrase. */
 function firstStrokeIsOn() {
