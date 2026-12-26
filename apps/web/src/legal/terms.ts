@@ -23,7 +23,7 @@ export const termsOfService: LegalDocument = {
       title: "2. Using StreetThai without an account",
       blocks: [
         p(
-          "You can use the free parts of StreetThai without an account. What you save stays on your phone, so clearing your browser data or losing your phone removes it.",
+          "You can use the free parts of StreetThai without an account. What you save stays on your device, so clearing your browser data or losing your device removes it. Safari can also remove it after seven days without a visit.",
         ),
       ],
     },
