@@ -9,6 +9,7 @@ export const specialDays: MapTopic = {
   bestKnown: "happy-birthday",
   story:
     "It is Lek's birthday, and Nat has a cake. You give Lek a small present and take a photo together. Then everybody talks about the next holiday, Songkran in April.",
+  canSay: "You can give your good wishes, talk about birthdays and give a present, in Thai.",
   cultureNotes: [],
   scenes: [
     {

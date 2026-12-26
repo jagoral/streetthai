@@ -9,6 +9,7 @@ export const freeTime: MapTopic = {
   bestKnown: "like-it-a-lot",
   story:
     "Bee sits down with you while Nat orders. Bee asks what you like, whether you know Chiang Mai, and whether you are tired. You ask back, and make plans for the north.",
+  canSay: "You can talk about what you like, where you have been and how you feel, in Thai.",
   cultureNotes: [],
   scenes: [
     {

@@ -9,6 +9,7 @@ export const hotel: MapTopic = {
   bestKnown: "have-a-room",
   story:
     "You arrive in a small town after dark. You look at a room first, then ask for a quieter one. In the morning you leave your bag at the desk.",
+  canSay: "You can ask for a room, change it and check out, in Thai.",
   cultureNotes: [],
   scenes: [
     {

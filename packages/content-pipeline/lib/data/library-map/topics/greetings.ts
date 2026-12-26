@@ -10,6 +10,7 @@ export const greetings: MapTopic = {
   bestKnown: "hello",
   story:
     "You say hello to Bee, your new neighbour. Lek, at the food stall in your lane, talks fast, but you know what to say. You buy water and tell Bee you speak a little Thai.",
+  canSay: "You can say hello, buy something and ask people to speak slower, in Thai.",
   cultureNotes: [
     {
       title: "Sounding polite",

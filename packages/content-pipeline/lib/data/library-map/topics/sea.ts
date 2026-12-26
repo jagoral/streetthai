@@ -9,6 +9,7 @@ export const sea: MapTopic = {
   bestKnown: "lets-go-swimming",
   story:
     "You and Nat take the first bus to the sea. You swim, sit on a mat in the shade and have lunch by the water. Then you take a small boat to an island.",
+  canSay: "You can invite a friend to swim, order lunch by the sea and ask about a boat, in Thai.",
   cultureNotes: [],
   scenes: [
     {

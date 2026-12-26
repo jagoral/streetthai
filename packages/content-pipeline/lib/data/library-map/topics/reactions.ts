@@ -9,6 +9,7 @@ export const reactions: MapTopic = {
   bestKnown: "so-cute",
   story:
     "Nat is awake and comes over. First the photos: a puppy, a beach, a bad haircut, a cake Nat baked. Then lost sunglasses, a driving test, a new baby. Over coffee, you make a plan.",
+  canSay: "You can react to good and bad news and say yes to a plan, in Thai.",
   cultureNotes: [],
   scenes: [
     {
