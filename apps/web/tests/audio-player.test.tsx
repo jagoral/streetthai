@@ -7,6 +7,7 @@ import {
   createHtmlAudioPlayer,
   type AudioPlayer,
 } from "../src/audio/audio-player.ts";
+import { networkClips, type KeptClips } from "../src/audio/kept-clips.ts";
 import { silenced, withQuietPart } from "../src/audio/quiet-part.ts";
 import { FakeAudioPlayer } from "./fake-audio-player.ts";
 
@@ -155,6 +156,51 @@ test.concurrent("a clip that cannot load rejects, and the next clip still plays"
 
   await tap(() => player.play(clipUrl));
   expect(elements[0]?.ended).toBe(true);
+});
+
+test.concurrent("a clip that the network does not bring plays from the device", async () => {
+  const kept = await (await fetch(clipUrl)).blob();
+  const { player, elements } = recordingPlayer({
+    ...networkClips,
+    find: async (url) => (url === "/kept.mp3" ? kept : undefined),
+  });
+  await tap(() => player.play("/kept.mp3"));
+  expect(elements[0]?.src).toMatch(/^blob:/);
+  expect(elements[0]?.ended).toBe(true);
+  await expect(tap(() => player.play("/not-kept.mp3"))).rejects.toThrow(ClipPlaybackError);
+});
+
+test.concurrent("a damaged clip from the device is forgotten, and the network brings it", async () => {
+  const forgotten: string[] = [];
+  const { player, elements } = recordingPlayer({
+    load: async () => new Blob(["not a sound"], { type: "audio/mpeg" }),
+    find: async () => undefined,
+    forget: async (url) => void forgotten.push(url),
+  });
+  await player.load(clipUrl);
+  await tap(() => player.play(clipUrl));
+  expect(forgotten).toEqual([clipUrl]);
+  expect(elements[0]?.src).toContain(clipUrl);
+  expect(elements[0]?.ended).toBe(true);
+});
+
+test.concurrent("stop while the device is asked ends the clip in silence", async () => {
+  const asked = Promise.withResolvers<void>();
+  const answer = Promise.withResolvers<undefined>();
+  const { player } = recordingPlayer({
+    ...networkClips,
+    find: () => {
+      asked.resolve();
+      return answer.promise;
+    },
+  });
+  await tap(async () => {
+    const playing = player.play("/missing.mp3");
+    await asked.promise;
+    player.stop();
+    answer.resolve(undefined);
+    await expect(playing).resolves.toBeUndefined();
+  });
 });
 
 test.concurrent("a clip replaced by another resolves, and only the new clip reports its failure", async () => {
@@ -511,13 +557,14 @@ interface RecordingPlayer {
   elements: HTMLAudioElement[];
 }
 
-function recordingPlayer(): RecordingPlayer {
+function recordingPlayer(clips?: KeptClips): RecordingPlayer {
   const elements: HTMLAudioElement[] = [];
-  const player = createHtmlAudioPlayer(() => {
+  const createElement = () => {
     const element = new Audio();
     elements.push(element);
     return element;
-  });
+  };
+  const player = createHtmlAudioPlayer(createElement, undefined, clips);
   return { player, elements };
 }
 
@@ -580,6 +627,39 @@ test.concurrent("a clip with a silent part that cannot load fails", async () => 
   const { player } = recordingPlayer();
   const url = withQuietPart("/no-such-clip.mp3", { from: 0.1, to: 0.2 });
   await expect(tap(() => player.play(url))).rejects.toThrow(ClipPlaybackError);
+});
+
+test.concurrent("a clip with a silent part that breaks while it plays is made again, and never sounds whole", async () => {
+  const { player, elements } = recordingPlayer();
+  const url = withQuietPart(clipUrl, { from: 0.1, to: 0.2 });
+  const sources: string[] = [];
+  await player.load(url);
+  await tap(async () => {
+    const playing = player.play(url);
+    const [audio] = elements;
+    audio?.addEventListener("loadstart", () => sources.push(audio.src));
+    await nextEvent(audio, "playing");
+    audio?.dispatchEvent(new Event("error"));
+    await playing;
+  });
+  expect(sources.length).toBeGreaterThan(1);
+  expect(sources.filter((source) => !source.startsWith("blob:"))).toEqual([]);
+  expect(elements[0]?.ended).toBe(true);
+});
+
+test.concurrent("a damaged clip from the device gets its silent part from the network", async () => {
+  const forgotten: string[] = [];
+  const { player, elements } = recordingPlayer({
+    ...networkClips,
+    load: async (url) =>
+      forgotten.length === 0 ? new Blob(["not a sound"]) : networkClips.load(url),
+    forget: async (url) => void forgotten.push(url),
+  });
+  const url = withQuietPart(clipUrl, { from: 0.1, to: 0.2 });
+  await tap(() => player.play(url));
+  expect(forgotten).toEqual([url]);
+  expect(elements[0]?.src).toMatch(/^blob:/u);
+  expect(elements[0]?.ended).toBe(true);
 });
 
 function loudest(sound: AudioBuffer, from: number, to: number): number {
