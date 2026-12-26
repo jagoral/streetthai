@@ -16,6 +16,10 @@ export interface Surroundings {
   readonly onArrival: (tell: () => void) => void;
   /** Whether the server answers, so that a full load does not end on the browser's own error page. */
   readonly doesServerAnswer: () => Promise<boolean>;
+  /** `false`, once the Learner has waited long enough for that answer. */
+  readonly patience: () => Promise<false>;
+  /** Told while the server is asked, and until the full load after a yes, so that no error shows meanwhile. */
+  readonly onAsking: (isAsking: boolean) => void;
   readonly isSounding: () => boolean;
   /** The open window, such as the checkout, which a full load would close. */
   readonly openWindow: () => Element | null;
@@ -56,10 +60,12 @@ export function changeVersionCalmly(history: RouterHistory, surroundings: Surrou
   async function changeWithServer(): Promise<void> {
     if (isChanging) return;
     isChanging = true;
+    surroundings.onAsking(true);
     const { location } = history;
-    const answers = await surroundings.doesServerAnswer();
+    const answers = await Promise.race([surroundings.doesServerAnswer(), surroundings.patience()]);
     isChanging = answers && history.location === location;
     if (isChanging) change();
+    else surroundings.onAsking(false);
   }
 
   history.subscribe(({ location, action }) => {
@@ -87,12 +93,36 @@ export function changeVersionCalmly(history: RouterHistory, surroundings: Surrou
   });
 }
 
+/** Whether the app is asking the server for the new version just now. */
+export interface Asking {
+  readonly isOn: () => boolean;
+  readonly set: (isOn: boolean) => void;
+  readonly subscribe: (listener: () => void) => () => void;
+}
+
+export function createAsking(): Asking {
+  const listeners = new Set<() => void>();
+  let isAsking = false;
+  return {
+    isOn: () => isAsking,
+    set: (isOn) => {
+      isAsking = isOn;
+      for (const listener of listeners) listener();
+    },
+    subscribe: (listener) => {
+      listeners.add(listener);
+      return () => listeners.delete(listener);
+    },
+  };
+}
+
 /** Listens to the browser. The first version that takes over an open page is the one the page came with. */
 export function createSurroundings(
-  app: Pick<Surroundings, "isSounding" | "onArrival" | "doesServerAnswer">,
+  app: Pick<Surroundings, "isSounding" | "onArrival" | "doesServerAnswer" | "onAsking">,
 ): Surroundings {
   return {
     ...app,
+    patience: () => new Promise((resolve) => setTimeout(() => resolve(false), longestWait)),
     isReload: () => {
       const [visit] = performance.getEntriesByType("navigation");
       return visit instanceof PerformanceNavigationTiming && visit.type === "reload";
@@ -115,3 +145,6 @@ export function createSurroundings(
     reload: () => window.location.reload(),
   };
 }
+
+/** How long an empty page may stand while the server is asked, in ms. */
+const longestWait = 5000;

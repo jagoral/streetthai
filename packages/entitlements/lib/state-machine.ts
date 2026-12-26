@@ -1,4 +1,4 @@
-import { z } from "zod";
+import * as z from "zod/mini";
 
 export const MS_PER_DAY = 86_400_000;
 export const THAILAND_PASS_DAYS = 90;
@@ -29,9 +29,9 @@ export const paddleEnvironmentSchema = z.enum(paddleEnvironments);
  * Public Paddle price IDs for the three Gate 3 offerings.
  */
 export const paddlePriceIdsSchema = z.object({
-  pass90d: z.string().min(1),
-  monthly: z.string().min(1),
-  annual: z.string().min(1),
+  pass90d: z.string().check(z.minLength(1)),
+  monthly: z.string().check(z.minLength(1)),
+  annual: z.string().check(z.minLength(1)),
 });
 
 export type PaddlePriceIds = z.infer<typeof paddlePriceIdsSchema>;
@@ -41,7 +41,7 @@ export type PaddlePriceIds = z.infer<typeof paddlePriceIdsSchema>;
  */
 export const checkoutConfigSchema = z.object({
   environment: paddleEnvironmentSchema,
-  clientToken: z.string().min(1),
+  clientToken: z.string().check(z.minLength(1)),
   prices: paddlePriceIdsSchema,
 });
 
@@ -52,11 +52,11 @@ export type CheckoutConfig = z.infer<typeof checkoutConfigSchema>;
  */
 export const entitlementSnapshotSchema = z.object({
   status: entitlementStatusSchema,
-  expiresAt: z.iso.datetime().nullable(),
-  passEndedAt: z.iso.datetime().nullable(),
+  expiresAt: z.nullable(z.iso.datetime()),
+  passEndedAt: z.nullable(z.iso.datetime()),
   checkedAt: z.iso.datetime(),
   subscriptionActive: z.boolean(),
-  offlineAllowanceDays: z.number().int().positive(),
+  offlineAllowanceDays: z.int().check(z.positive()),
 });
 
 export type EntitlementSnapshot = z.infer<typeof entitlementSnapshotSchema>;
@@ -66,8 +66,8 @@ export type EntitlementSnapshot = z.infer<typeof entitlementSnapshotSchema>;
  */
 export const offlineEntitlementCacheSchema = z.object({
   status: entitlementStatusSchema,
-  expiresAt: z.iso.datetime().nullable(),
-  passEndedAt: z.iso.datetime().nullable(),
+  expiresAt: z.nullable(z.iso.datetime()),
+  passEndedAt: z.nullable(z.iso.datetime()),
   checkedAt: z.iso.datetime(),
   highWaterAt: z.iso.datetime(),
 });

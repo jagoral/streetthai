@@ -44,6 +44,28 @@ test("Save keeps the phrase on the device, and the first one says where, once pe
   expect(local.get("streetthai.first-save.v1")).toBe("told");
 });
 
+test("the first Save asks the browser to keep the saves, and a no or an error changes nothing", async () => {
+  let asked = 0;
+  const persist = () => {
+    asked += 1;
+    return Promise.reject(new TypeError("not here"));
+  };
+  const app = await mountApp("/phrases/how-much", { persist });
+  app.clock.hold();
+  await expect.element(save).toHaveAttribute("aria-pressed", "false");
+  expect(asked).toBe(0);
+  await save.click();
+  await expect.poll(() => asked).toBe(1);
+  await expect.element(save).toHaveAttribute("aria-pressed", "true");
+  await expect.element(status).toHaveTextContent("Saved on this device");
+  await expect.poll(app.stored).toEqual(["how-much"]);
+  await save.click();
+  await expect.poll(app.stored).toEqual([]);
+  await save.click();
+  await expect.poll(app.stored).toEqual(["how-much"]);
+  expect(asked).toBe(1);
+});
+
 test("a second tap takes the phrase away and says so, and a third one brings it back", async () => {
   const app = await mountApp("/phrases/how-much");
   app.clock.hold();
@@ -523,7 +545,8 @@ test("with reduced motion the ink fades at once, without a ball, and a saved phr
 
 const save = page.getByRole("button", { name: "Save phrase", exact: true });
 const status = page.getByRole("status");
-const notice = "Saved on this device only. Clearing your browser data removes them.";
+const notice =
+  "Saved on this device only. Clearing your browser data removes them, and Safari can remove them after seven days without a visit.";
 
 function heading(name: string) {
   return page.getByRole("heading", { name, exact: true });
