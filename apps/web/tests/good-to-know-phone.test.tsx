@@ -32,18 +32,18 @@ test("a tap opens the note, and Close puts the focus back on the row, all in sil
   expect(app.audio.started).toEqual([]);
 });
 
-test("the name 7-Eleven stays on one line at every width", async () => {
+test.each(["7-Eleven", "grung-têep"])("%s stays on one line at every width", async (word) => {
   await mountApp("/phrases/how-much", { content });
   await row.click();
   const words = sheet.getByText(/small sign/);
   await expect.element(words).toBeVisible();
   const text = words.element().firstChild;
   if (text === null) throw new Error("the note has no text");
-  const at = text.textContent?.indexOf("7-") ?? -1;
+  const at = text.textContent?.indexOf(word.slice(0, word.indexOf("-") + 1)) ?? -1;
   expect(at).toBeGreaterThanOrEqual(0);
   const name = document.createRange();
   name.setStart(text, at);
-  name.setEnd(text, at + "7-Eleven".length + 1);
+  name.setEnd(text, at + word.length + 1);
   for (let width = 320; width <= 430; width += 10) {
     await page.viewport(width, 844);
     expect(name.getClientRects()).toHaveLength(1);
