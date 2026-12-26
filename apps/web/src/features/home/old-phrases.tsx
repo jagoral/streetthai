@@ -45,7 +45,7 @@ export interface OldPhrasesProps extends OldPhrasesSource {
  * Up to three phrases from an earlier day on Home. The Learner says each one in Thai from its meaning, and then
  * plays it to hear whether it was right. Its Sound Spelling shows only then. A phrase that was heard here counts
  * as met today, but the Learner's place in the Topics stays. Once all were heard, they are gone for the day.
- * Where fewer than three fit, One more brings the next one in the place of those that were heard.
+ * Where fewer than three fit, a count says so, and One more brings the next one in the place of those that were heard.
  */
 export function OldPhrases(props: OldPhrasesProps) {
   const isReady = useHydrated() && !props.isWaiting;
@@ -156,6 +156,11 @@ function ChosenPhrases({
             ? "Say it aloud in Thai, then press Play."
             : "Say each one aloud in Thai, then press Play."}
         </p>
+        {!hasMore && today.length > shown && (
+          <p className="absolute top-0 right-0 text-ui-sm text-muted-foreground tabular-nums">
+            {`${passed.size + shown} of ${today.length}`}
+          </p>
+        )}
         {hasMore && (
           <button
             type="button"

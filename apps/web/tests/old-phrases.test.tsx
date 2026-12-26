@@ -130,6 +130,7 @@ test("where one fits, One more brings the next in its place, until all three wer
   const more = page.getByRole("button", { name: "One more" });
   await expect.poll(rows).toHaveLength(1);
   await expect.element(more).not.toBeInTheDocument();
+  await expect.element(page.getByText("1 of 3")).toBeVisible();
   for (const id of [first, second]) {
     await hear(audio, id);
     expect(sounds()).toHaveLength(1);
@@ -139,6 +140,7 @@ test("where one fits, One more brings the next in its place, until all three wer
     expect(document.activeElement).toBe(rows()[0]);
     expect(document.documentElement.scrollHeight).toBeLessThanOrEqual(640);
   }
+  await expect.element(page.getByText("3 of 3")).toBeVisible();
   await hear(audio, third);
   expect(rows()).toHaveLength(1);
   await expect.element(more).not.toBeInTheDocument();
