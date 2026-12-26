@@ -4,7 +4,7 @@ import type { AudioPlayer } from "../../audio/audio-player.ts";
 import type { Random } from "../../lib/shuffled.ts";
 import type { RideMotion } from "../../ride/ride-motion.ts";
 import type { StageMemory } from "../../stage/stage-memory.ts";
-import { pricesForRun, type DrillPrice } from "./bare-numbers.ts";
+import { isFirstSentence, pricesForRun, type DrillPrice } from "./bare-numbers.ts";
 import type { PricesExit } from "./prices-search.ts";
 import { pricesTitle } from "./prices-words.ts";
 import { PriceQuestionScreen, PriceScreenFrame } from "./price-question-screen.tsx";
@@ -84,6 +84,7 @@ export function PriceDrillScreen({
           void navigate(exit.link);
         }}
         playsByItself={playsNext}
+        isFirstSentence={isFirstSentence(questions, index)}
         motion={motion}
       />
     );

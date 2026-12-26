@@ -24,6 +24,7 @@ import { useSlowerEnd, useSlowReplay } from "../answer-drill/use-slow-replay.ts"
 import { AmountTiles } from "./amount-tiles.tsx";
 import { bendLine } from "./bend-line.ts";
 import { ExitLink } from "./exit-link.tsx";
+import { nowInSentence } from "./bare-numbers.ts";
 import { numberSum } from "./number-sum.ts";
 import { PriceSum } from "./price-sum.tsx";
 import type { PricesExit } from "./prices-search.ts";
@@ -47,6 +48,8 @@ export interface PriceQuestionScreenProps {
   onSkip: () => void;
   /** Plays the clip a moment after the question opens. */
   playsByItself: boolean;
+  /** Whether the numbers before it stood alone, so that one line says what is new. */
+  isFirstSentence?: boolean;
   motion?: RideMotion | undefined;
 }
 
@@ -69,6 +72,7 @@ export function PriceQuestionScreen({
   onNext,
   onSkip,
   playsByItself,
+  isFirstSentence = false,
   motion = browserMotion,
 }: PriceQuestionScreenProps) {
   const [crowding, setCrowding] = useState(0);
@@ -205,8 +209,11 @@ export function PriceQuestionScreen({
             asks
           )}
         </h1>
-        <p className="min-h-5 pt-1.5 text-ui-sm text-muted-foreground">
-          {line.clip?.source === "preview" && !isSilent && "AI voice"}
+        <p className="flex min-h-5 flex-wrap gap-x-2 pt-1.5 text-ui-sm text-muted-foreground">
+          {line.clip?.source === "preview" && !isSilent && <span>AI voice</span>}{" "}
+          {isFirstSentence && !isAnswered && !isSilent && (
+            <span className="text-foreground @max-[330px]:tracking-tight">{nowInSentence}</span>
+          )}
         </p>
         <div
           ref={said}
