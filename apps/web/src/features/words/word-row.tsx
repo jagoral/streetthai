@@ -2,6 +2,7 @@ import type { Voice } from "@streetthai/content";
 import { memo, useId } from "react";
 import type { AudioPlayer } from "../../audio/audio-player.ts";
 import { useClipPlayback } from "../../audio/use-clip-playback.ts";
+import { useVoiced } from "../../components/device-marks.tsx";
 import { ClipError } from "../../components/play-button.tsx";
 import { ToneSyllables } from "../../components/tone-syllables.tsx";
 import { cn } from "../../lib/utils.ts";
@@ -64,6 +65,7 @@ export const WordRow = memo(function WordRow({
   from,
 }: WordRowProps) {
   const errorId = useId();
+  const voiced = useVoiced();
   const line = lines[voice];
   const playback = useClipPlayback({
     audio,
@@ -90,6 +92,7 @@ export const WordRow = memo(function WordRow({
       {isPlayable && (
         <button
           type="button"
+          {...voiced}
           data-practice=""
           aria-label={[
             rowLabel(meaning, line.syllables),
