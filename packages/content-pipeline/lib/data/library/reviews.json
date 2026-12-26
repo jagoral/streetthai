@@ -16138,6 +16138,27 @@
       "date": "2026-12-24"
     }
   ],
+  "sauce-on-the-side": [
+    {
+      "textHash": "cf1ca6593ba397c019587575b838c143fac32f2f64be4b5443ce9d8b458c5921",
+      "backTranslation": {
+        "line": "Dipping sauce on the side, please. (literally \"separate the dipping sauce\"; an order for food; polite, male speaker)",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-26"
+    }
+  ],
   "say-that-again": [
     {
       "textHash": "a8da1b76a80ac58e19b1027443d5dea7c4d38798ab8cdd1bc9b42bc858477888",

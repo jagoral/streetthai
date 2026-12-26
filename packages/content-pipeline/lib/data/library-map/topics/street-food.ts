@@ -135,6 +135,12 @@ export const streetFood: MapTopic = {
                 intent:
                   "Ask the cook to leave out the white pepper that is shaken over rice porridge: not, put in, pepper. The same pattern as 'No coriander, please.'",
               },
+              {
+                id: "sauce-on-the-side",
+                meaning: "Sauce on the side, please.",
+                intent:
+                  "Ask for the dipping sauce in its own little bowl or bag, with chicken rice or fried chicken: separate, dipping sauce. Two words and the polite word. Not the word for the gravy poured over rice, and not the word for bottled sauce.",
+              },
             ],
           },
         },
