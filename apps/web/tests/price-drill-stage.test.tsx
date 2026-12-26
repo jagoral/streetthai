@@ -7,13 +7,13 @@ import { createStageMemory, type StageMemory } from "../src/stage/stage-memory.t
 import { centreOf, expectNear, mountPaths, slot, useRidePage } from "./ball-ride-harness.tsx";
 import { FakeAudioPlayer } from "./fake-audio-player.ts";
 import { FakeRideMotion } from "./fake-ride-motion.ts";
-import { packPrices } from "./price-content.ts";
+import { packPricesAsAsked } from "./price-content.ts";
 import { toPhrases } from "./prices-exit.ts";
 import type { MountedRoutes } from "./router-harness.tsx";
 import { boxOf, expectReadable, expectTargets, pressAtOnce, settle } from "./screen-checks.ts";
 import { unmixed } from "./random-from.ts";
 
-const prices = packPrices();
+const prices = packPricesAsAsked();
 
 useRidePage([1280, 800]);
 
@@ -24,7 +24,7 @@ test("the first price waits silently, and gives nothing about the answer away", 
   expect(audio.started).toEqual([]);
   const main = page.getByRole("main").element();
   expect(main.querySelector('[lang="th"], [data-tone]')).toBeNull();
-  expect(tileNames()).toEqual(["20 baht", "40 baht", "14 baht", "50 baht"]);
+  expect(tileNames()).toEqual(["20 baht", "40 baht", "50 baht", "60 baht"]);
 
   await userEvent.keyboard(" ");
   expect(audio.started).toEqual([clipOf(0, "male")]);
@@ -66,7 +66,7 @@ test("a number key picks, Enter goes on, and the next price plays by itself", as
 
   await userEvent.keyboard("1");
   await expect.element(heading("Right. It was 20 baht.")).toHaveFocus();
-  expect(tileNames()).toEqual(["20 baht, correct answer", "40 baht", "14 baht", "50 baht"]);
+  expect(tileNames()).toEqual(["20 baht, correct answer", "40 baht", "50 baht", "60 baht"]);
   expect(page.getByRole("main").element().querySelector('p[lang="th"]')?.textContent).toBe(
     priceAt(0).lines.male?.thai,
   );
@@ -81,11 +81,11 @@ test("a number key picks, Enter goes on, and the next price plays by itself", as
 
 test("a wrong pick names both prices, and the ring waits at the start of the line", async () => {
   mountDrill();
-  await page.getByRole("button", { name: "14 baht" }).click();
+  await page.getByRole("button", { name: "50 baht" }).click();
   await expect
-    .element(heading("Not quite. You picked 14 baht. It was 20 baht."))
+    .element(heading("Not quite. You picked 50 baht. It was 20 baht."))
     .toBeInTheDocument();
-  expect(tileNames().at(2)).toBe("14 baht, your answer");
+  expect(tileNames().at(2)).toBe("50 baht, your answer");
   await expect.poll(() => document.querySelector('[data-slot="ring"]')).not.toBeNull();
   expect(document.querySelector('[data-slot="resting-ball"]')).toBeNull();
 });
