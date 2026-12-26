@@ -189,10 +189,7 @@ export function PhraseStage({
           )}
           <ThaiWindow
             trigger={
-              <button
-                type="button"
-                className="h-11 shrink-0 rounded-full bg-card px-3.5 text-ui-md font-medium text-card-foreground snug:px-4.5 transition-[scale,background-color] duration-120 ease-settle hover:bg-muted active:scale-96 motion-reduce:active:scale-100"
-              >
+              <button type="button" className="stage-button">
                 Show to a local
               </button>
             }
