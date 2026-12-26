@@ -11,6 +11,7 @@ import type { RowCard } from "../phrases/phrase-row.tsx";
 import { listSearch, originSearch, type SetOrigin } from "../saved/list-search.ts";
 import { SoundsLink, soundsTitle } from "../sounds/sounds-link.tsx";
 import { GLIDE_MS } from "./glide-scroll.ts";
+import { leadsInCircle } from "./phrase-words.ts";
 import { closingTitle, hasLanes, letterParts, noteParts, wordsOf } from "./set-words.ts";
 import { FADE_MS, type PlayAllHere } from "./use-play-all.ts";
 import type { SetWords } from "./use-set-words.ts";
@@ -199,9 +200,10 @@ export interface ClosingRowProps extends SetProps {
   className: string;
 }
 
-/** The phrase that uses a word of the set. */
+/** The phrase that uses a word of the set. It is not there for a Learner who came from that phrase. */
 export function ClosingRow({ set, from, focusReturn, className }: ClosingRowProps) {
   const opener = useOpener(focusReturn, openerIn(wordsOf(set.id), "phrase"));
+  if (leadsInCircle(set, from)) return null;
   return (
     <Link
       to="/phrases/$id"
