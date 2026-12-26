@@ -112,6 +112,14 @@ export function fitCardLine(
 }
 
 /**
+ * The width in px that makes the rows of a line even, or `undefined` for a line in one row. It is for a list,
+ * where every line keeps its size: `words` are as wide as they stand there, so it never brings a row more.
+ */
+export function evenRowsWidth(line: LineAtSize, full: number): number | undefined {
+  return evenWidth(line, rowsOf(line, full), full);
+}
+
+/**
  * The least width of a word of `letters` px, so that its meaning keeps its space to the next one, or `undefined`
  * without a meaning. The words have a space of their own between them.
  */
@@ -139,7 +147,7 @@ const sizesTogether = Array.from({ length: 48 - 34 + 1 }, (_, step) => 48 - step
 const rounding = 0.5;
 
 /** The words of a line at one size, in px. */
-interface LineAtSize {
+export interface LineAtSize {
   readonly words: readonly number[];
   readonly gap: number;
 }
