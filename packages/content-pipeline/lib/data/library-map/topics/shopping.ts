@@ -117,8 +117,9 @@ export const shopping: MapTopic = {
           replies: ["Sure, okay.", "Would you like a receipt?"],
           goodToKnow: {
             title: "Plastic bags in Thailand",
-            text: "In 2020 many big shops in Thailand stopped giving out free plastic bags, to cut waste on land and in the sea. 7-Eleven gives them for free today, but you can say no if you do not need one.",
+            text: "7-Eleven and many other shops in Thailand stopped giving out plastic bags in 2020, to cut waste. Now a bag at 7-Eleven is free again, but you can say no if you do not need one.",
             sources: [
+              { url: "https://techsauce.co/news/7-eleven-no-plastic", read: "2026-12-26" },
               {
                 url: "https://news.cgtn.com/news/2020-01-20/Thailand-kicks-off-2020-with-plastic-bag-ban-NpePLfzpok/index.html",
                 read: "2026-12-26",
@@ -132,7 +133,7 @@ export const shopping: MapTopic = {
             confirmed: {
               aiReaders: ["gemini-4-neon", "claude-sonnet-5-6"],
               date: "2026-12-26",
-              textHash: "fd6c13f978f72f50830d6473c70d6b0e4fb286063fbc1ecdd6b593f4e7d69c4f",
+              textHash: "c80c7dde5c236d2ca9fb008a9c06db3b5a330a9c3f2658a4d7965977390bfa1d",
             },
           },
         },

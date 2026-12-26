@@ -5,7 +5,7 @@ import { note, notedCatalog as content } from "./good-to-know-library.ts";
 import { boxOf, expectNoOverlap, expectReadable, loadFonts, settle } from "./screen-checks.ts";
 
 const line = page.getByRole("button", { name: `Good to know: ${note.title}`, exact: true });
-const box = page.getByRole("dialog", { name: "Good to know" });
+const box = page.getByRole("dialog", { name: note.title });
 
 useAppPage("good-to-know-desktop-test", [1280, 800]);
 
@@ -26,11 +26,24 @@ test("the keyboard opens it, and it goes with the learner's line", async () => {
   line.element().focus();
   await userEvent.keyboard("{Enter}");
   await expect.element(box).toBeVisible();
-  await page
-    .getByRole("button", { name: "They may say: Which one?" })
-    .click({ position: { x: 300, y: 100 } });
+  await userEvent.keyboard("{Escape}");
+  await page.getByRole("button", { name: "They may say: Which one?" }).click();
   await expect.element(box).not.toBeInTheDocument();
   await expect.element(line).not.toBeInTheDocument();
+});
+
+test("Close and a click beside it close the note, and nothing else happens", async () => {
+  const app = await mountApp("/phrases/how-much", { content });
+  await line.click();
+  await box.getByRole("button", { name: "Close" }).click();
+  await expect.element(box).not.toBeInTheDocument();
+  await expect.element(line).toHaveFocus();
+  await line.click();
+  await expect.element(box).toBeVisible();
+  await heading("How much is this?").click();
+  await expect.element(box).not.toBeInTheDocument();
+  expect(app.address()).toBe("/phrases/how-much");
+  expect(app.audio.started).toEqual([]);
 });
 
 test("another phrase opens with its note closed", async () => {
@@ -55,6 +68,7 @@ test("with the browser's font at 200% the open note stays on the screen", async 
   await line.click();
   await expect.element(box).toBeVisible();
   await settle(box.element());
+  console.log(JSON.stringify(boxOf(box.element())), window.scrollY);
   expectInside(1280, 800);
   await expect.element(box.getByText(/small sign/)).toBeVisible();
 });
@@ -75,6 +89,13 @@ describe.each([
     await settle(box.element());
     expectInside(width, height);
     expectNoOverlap([heading("How much is this?").element(), line.element(), box.element()]);
+    for (const reply of page.getByRole("button", { name: /^They may say/ }).elements()) {
+      const [covered, cover] = [boxOf(reply), boxOf(box.element())];
+      expect(cover.left).toBeLessThanOrEqual(covered.left + 1);
+      expect(cover.top).toBeLessThanOrEqual(covered.top + 1);
+      expect(cover.right).toBeGreaterThanOrEqual(covered.right - 1);
+      expect(cover.bottom).toBeGreaterThanOrEqual(covered.bottom - 1);
+    }
     expectReadable(box.element());
     document.documentElement.classList.add("dark");
     expectReadable(box.element());

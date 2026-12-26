@@ -116,6 +116,7 @@ export function PhraseStage({
   useHeard(playback, reply === undefined ? onMeet : undefined);
   const stage = useRef<HTMLDivElement>(null);
   const foot = useRef<HTMLDivElement>(null);
+  const replies = useRef<HTMLDivElement>(null);
   const wordSwitch = useRef<HTMLButtonElement>(null);
   const trade = useTrade(stage);
   const words = useWordSwitch(memory, useGlide(stage, '[data-slot="stage-syllable"]'));
@@ -169,7 +170,13 @@ export function PhraseStage({
     fuller && <AlsoSay fuller={fuller} simple={card.id} {...place} />,
     helpful && <WordsLine words={helpful} phrase={card.id} {...place} />,
     card.goodToKnow && (
-      <GoodToKnowLine key={card.id} note={card.goodToKnow} anchor={foot} isLow={isLow} />
+      <GoodToKnowLine
+        key={card.id}
+        note={card.goodToKnow}
+        over={replies}
+        above={foot}
+        isLow={isLow}
+      />
     ),
   ].find((row) => row !== undefined);
 
@@ -313,7 +320,10 @@ export function PhraseStage({
             <span className="min-w-0">{card.cue}</span>
           </p>
         )}
-        <div className="flex shrink-0 flex-col gap-2.5 snug:flex-row snug:gap-4 empty:hidden">
+        <div
+          ref={replies}
+          className="flex shrink-0 flex-col gap-2.5 snug:flex-row snug:gap-4 empty:hidden"
+        >
           {cards.map((line, index) => (
             <LineCard
               key={index}

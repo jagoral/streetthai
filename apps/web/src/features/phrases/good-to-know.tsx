@@ -1,5 +1,7 @@
 import type { GoodToKnow, PhraseCard } from "@streetthai/content";
-import type { RefObject } from "react";
+import { useState, type RefObject } from "react";
+import { iconButtonClassName } from "../../components/action-class.ts";
+import { CloseIcon } from "../../components/close-icon.tsx";
 import { Chevron } from "../../components/chevron.tsx";
 import {
   BottomSheet,
@@ -10,6 +12,7 @@ import {
 } from "../../components/ui/bottom-sheet.tsx";
 import {
   Popover,
+  PopoverClose,
   PopoverContent,
   PopoverTitle,
   PopoverTrigger,
@@ -34,7 +37,7 @@ export function GoodToKnowRow({ note: { title, text } }: GoodToKnowRowProps) {
       <BottomSheetTrigger
         aria-label={`${label}: ${title}`}
         data-slot="good-to-know"
-        className={lineRowInGridClassName}
+        className={cn(lineRowInGridClassName, "mt-2")}
       >
         <LineRowParts
           label={label}
@@ -53,35 +56,57 @@ export function GoodToKnowRow({ note: { title, text } }: GoodToKnowRowProps) {
 }
 
 export interface GoodToKnowLineProps extends GoodToKnowRowProps {
-  /** What the note opens over, so that the sentence stays in sight. */
-  anchor: RefObject<HTMLElement | null>;
+  /** The replies, which the open note covers, so that the sentence stays in sight. */
+  over: RefObject<HTMLElement | null>;
+  /** What it opens above when the replies are not in sight as a whole, as with very large text. */
+  above: RefObject<HTMLElement | null>;
   /** Whether it is lower, so that it keeps clear of the title in a low window. */
   isLow: boolean;
 }
 
 /** The same on a desktop, in the place and the look of "You can also say". A phrase never has both. */
-export function GoodToKnowLine({ note: { title, text }, anchor, isLow }: GoodToKnowLineProps) {
+export function GoodToKnowLine({ note: { title, text }, over, above, isLow }: GoodToKnowLineProps) {
+  const [isOver, setIsOver] = useState(true);
   return (
-    <Popover>
+    <Popover
+      onOpenChange={(isOpen) => {
+        if (isOpen) setIsOver(isInSight(over.current, above.current));
+      }}
+    >
       <PopoverTrigger
         aria-label={`${label}: ${title}`}
         data-slot={alsoSaySlot}
         className={cn(alsoSayClassName(isLow), "text-left")}
       >
-        <AlsoSayParts label={label} sentence={title} gate="open" />
+        <AlsoSayParts label={label} sentence={title} gate="open" leads="down" />
       </PopoverTrigger>
       <PopoverContent
-        anchor={anchor}
-        className="flex max-h-(--available-height) w-142 max-w-(--available-width) flex-col gap-1.5 overflow-y-auto"
+        anchor={isOver ? over : above}
+        {...(isOver ? { sideOffset: ({ anchor }) => -anchor.height } : {})}
+        className={cn(
+          "flex max-h-(--available-height) flex-col overflow-y-auto pt-2 pr-3",
+          isOver ? "min-h-(--anchor-height) w-(--anchor-width)" : "w-142 max-w-(--available-width)",
+        )}
       >
-        <PopoverTitle className="text-ui-sm text-muted-foreground">{label}</PopoverTitle>
-        <p className="text-ui-lead text-pretty">{inWholeNames(text)}</p>
+        <div className="flex items-center justify-between gap-3">
+          <PopoverTitle className="text-ui-lead font-medium">{title}</PopoverTitle>
+          <PopoverClose aria-label="Close" className={cn(iconButtonClassName, "hover:bg-muted")}>
+            <CloseIcon className="size-5" />
+          </PopoverClose>
+        </div>
+        <p className="max-w-160 pr-3 text-ui-lead text-pretty">{inWholeNames(text)}</p>
       </PopoverContent>
     </Popover>
   );
 }
 
 const label = "Good to know";
+
+/** Whether the replies are there and end above the player. */
+function isInSight(replies: HTMLElement | null, player: HTMLElement | null): boolean {
+  if (replies === null || player === null || replies.childElementCount === 0) return false;
+  return replies.getBoundingClientRect().bottom <= player.getBoundingClientRect().top;
+}
 
 /** Keeps a name such as 7-Eleven on one line, with a word joiner after its hyphen. */
 function inWholeNames(text: string): string {

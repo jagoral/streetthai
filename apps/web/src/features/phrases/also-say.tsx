@@ -62,10 +62,12 @@ export interface AlsoSayPartsProps {
   label: string;
   sentence: string;
   gate: PhraseGate;
+  /** Where it leads: to another page, or to a box further down on this one. */
+  leads?: "forward" | "down";
 }
 
 /** What stands in a row under the title on a desktop: a label, a sentence and an arrow or a lock. */
-export function AlsoSayParts({ label, sentence, gate }: AlsoSayPartsProps) {
+export function AlsoSayParts({ label, sentence, gate, leads = "forward" }: AlsoSayPartsProps) {
   const words = sentence.split(" ");
   const last = words.pop();
   return (
@@ -81,7 +83,7 @@ export function AlsoSayParts({ label, sentence, gate }: AlsoSayPartsProps) {
             <LockIcon className={cn(signClassName, "ml-3")} />
           ) : (
             <Chevron
-              direction="forward"
+              direction={leads}
               className={cn(signClassName, "ml-2.5", gate === "unknown" && "invisible")}
             />
           )}
