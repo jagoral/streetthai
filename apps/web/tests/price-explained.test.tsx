@@ -9,7 +9,13 @@ import { committedPrices, pricesOf } from "./committed-prices.ts";
 import { FakeAudioPlayer } from "./fake-audio-player.ts";
 import { FakeRideMotion } from "./fake-ride-motion.ts";
 import { toPhrases } from "./prices-exit.ts";
-import { boxOf, expectNoHorizontalOverflow, expectReadable, settle } from "./screen-checks.ts";
+import {
+  boxOf,
+  expectNoHorizontalOverflow,
+  expectReadable,
+  expectUnderWords,
+  settle,
+} from "./screen-checks.ts";
 import { unmixed } from "./random-from.ts";
 
 useRidePage();
@@ -27,6 +33,7 @@ test("after the pick each word shows its meaning, the number stands out, and a l
   await settle(main);
   expect(document.documentElement.scrollHeight).toBeLessThanOrEqual(844);
   expectReadable(main, '[data-slot="word-meaning"], [data-slot="price-sum"] *');
+  expectUnderWords(slot("answer-words"), [...main.querySelectorAll('[data-slot="word-meaning"]')]);
 });
 
 test.each([320, 360, 390])(
