@@ -12,7 +12,7 @@ export interface OnwardKeyProps {
   isEnd: boolean;
   /** Takes the way itself. Without it the link opens the address. */
   onGo?: (() => void) | undefined;
-  /** Hears a tap that opens the address. */
+  /** Hears a tap that opens the address of the link. */
   onDone?: (() => void) | undefined;
 }
 

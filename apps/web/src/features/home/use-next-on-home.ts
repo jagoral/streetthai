@@ -6,7 +6,7 @@ import {
   openedBefore,
   type NextPhrase,
 } from "../topics/next-phrase.ts";
-import { openedIds } from "../topics/opened-phrases.ts";
+import { doneIds } from "../topics/opened-phrases.ts";
 import { usePlaces, type PlaceStore } from "../topics/places.ts";
 
 export interface HomeSource {
@@ -27,15 +27,17 @@ export interface NextOnHome {
   readonly isFinished: boolean;
   /** What Next phrase leads to, so that its card can load ahead. After a way back it was there before. */
   readonly following: NextPhrase | undefined;
-  /** What stood here before it in this visit, or else the phrase directly before it, if it was opened. */
+  /** What stood here before it in this visit, or else the phrase directly before it, if it is done. */
   readonly previous: NextPhrase | undefined;
-  /** The ids of all phrases that were opened. One that only stands here is not among them. */
-  readonly opened: ReadonlySet<string>;
-  /** Remembers that the next phrase was opened here, and keeps it on the screen. */
-  open(): void;
-  /** Goes on to the following phrase and opens it. The one it leaves counts as opened too, played or not. */
+  /** The ids of all phrases that are done. One that only stands here is not among them. */
+  readonly done: ReadonlySet<string>;
+  /** Keeps the next phrase on the screen, whatever changes. */
+  keep(): void;
+  /** Remembers that the next phrase was heard here. */
+  meet(): void;
+  /** Goes on to the following phrase. The one it leaves is done, played or not. */
   goOn(): void;
-  /** Goes back to the previous phrase. Nothing new counts as opened, and the way on stays the same. */
+  /** Goes back to the previous phrase. Nothing new is done, and the way on stays the same. */
   goBack(): void;
 }
 
@@ -83,16 +85,18 @@ export function useNextOnHome({
     };
   }, []);
 
-  function open() {
+  function keep() {
     if (next === undefined || isWaiting) return;
     setVisit({ before, held: next, after });
-    places.open(next.phrase);
+  }
+
+  function meet() {
+    if (next !== undefined && !isWaiting) places.meet(next.phrase);
   }
 
   function goOn() {
     if (next === undefined || following === undefined || isWaiting) return;
-    places.open(next.phrase);
-    places.open(following.phrase);
+    places.meet(next.phrase);
     setVisit({ before: [...before, next], held: following, after: after.slice(1) });
   }
 
@@ -102,5 +106,5 @@ export function useNextOnHome({
     setVisit({ before: before.slice(0, -1), held: back, after: [next, ...after] });
   }
 
-  return { next, isFinished, following, previous, opened: openedIds(known), open, goOn, goBack };
+  return { next, isFinished, following, previous, done: doneIds(known), keep, meet, goOn, goBack };
 }

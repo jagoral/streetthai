@@ -40,7 +40,7 @@ export function HomeScreen({
   hasSkipped = false,
   ...source
 }: HomeScreenProps) {
-  const { next, isFinished, opened } = useNextOnHome(source);
+  const { next, isFinished, done } = useNextOnHome(source);
   return (
     <main className="mx-auto flex min-h-dvh max-w-120 flex-col sideways:max-w-180 bg-background pt-[env(safe-area-inset-top,0px)] pr-[max(24px,env(safe-area-inset-right,0px))] pb-(--tab-clear) pl-[max(24px,env(safe-area-inset-left,0px))] text-foreground">
       <DeviceMarks />
@@ -56,7 +56,7 @@ export function HomeScreen({
           key={sceneName(next)}
           next={next}
           isFinished={isFinished}
-          opened={opened}
+          done={done}
           voice={voice}
           memory={memory}
           focusReturn={focusReturn}
@@ -73,7 +73,7 @@ export function HomeScreen({
 interface SceneOnHomeProps extends Pick<HomeSource, "isWaiting" | "hasPaidAccess"> {
   next: NextPhrase;
   isFinished: boolean;
-  opened: ReadonlySet<string>;
+  done: ReadonlySet<string>;
   topics: readonly TopicSummary[];
   voice: Voice;
   memory: StageMemory;
@@ -84,7 +84,7 @@ interface SceneOnHomeProps extends Pick<HomeSource, "isWaiting" | "hasPaidAccess
 function SceneOnHome({
   next,
   isFinished,
-  opened,
+  done,
   topics,
   hasPaidAccess,
   voice,
@@ -100,8 +100,8 @@ function SceneOnHome({
     memory.home = { scene: name, index };
   }, [index, memory, name]);
   const meaning = asTitle(phrase.meaning);
-  const openedHere = scene.phrases.filter(({ id }) => opened.has(id)).length;
-  const count = openedHere > index && !isRepeat ? ` ${openedHere} opened.` : "";
+  const doneHere = scene.phrases.filter(({ id }) => done.has(id)).length;
+  const count = doneHere > index && !isRepeat ? ` ${doneHere} so far.` : "";
   const lead = isRepeat ? "Repeat from" : "Next";
   const act = isRepeat ? "Repeat" : "Start";
   const opener = useOpener(focusReturn, openerIn("home", "start"));
@@ -194,7 +194,7 @@ function SceneOnHome({
           scene={scene}
           voice={voice}
           next={index}
-          opened={opened}
+          done={done}
           isRepeat={isRepeat}
           rides={seen !== undefined && seen.scene === name && seen.index < index}
         />

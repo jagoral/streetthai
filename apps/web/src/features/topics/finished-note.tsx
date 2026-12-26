@@ -18,7 +18,7 @@ export interface FinishedNoteProps {
 }
 
 /**
- * What Home and a Topic say once the Learner has opened every phrase they may open: that these are finished,
+ * What Home and a Topic say once every phrase that the Learner may open is done: that these are finished,
  * that they can be repeated, and what the locked Topics need. It never leads to a price.
  */
 export function FinishedNote({

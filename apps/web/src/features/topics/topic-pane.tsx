@@ -21,7 +21,7 @@ import { OpenedTitle } from "../phrases/opened-title.tsx";
 import { phraseLink } from "../phrases/phrase-link.ts";
 import { originSearch, type SetBehind, type SimpleBehind } from "../saved/list-search.ts";
 import { wordsOf, wordsTitle } from "../words/set-words.ts";
-import { openedIds } from "./opened-phrases.ts";
+import { doneIds } from "./opened-phrases.ts";
 import type { Places } from "./places.ts";
 import { buildUpKey, buildUpLink, buildUpName, phrasesOf, topicsList } from "./topic-words.ts";
 
@@ -30,7 +30,7 @@ export interface TopicPaneProps {
   /** The id of the open phrase, or the `buildUpKey` of the open Build-up. */
   openId: string | undefined;
   access: ListAccess | undefined;
-  /** Where the Learner is. A phrase that was opened has a tick. */
+  /** Where the Learner is. A phrase that is done has a tick. */
   places: Places;
   memory: StageMemory;
   /** Hears which row is open, so that the way back to the Topic leads there. */
@@ -39,6 +39,8 @@ export interface TopicPaneProps {
   playing?: boolean;
   /** Plays or stops what is open, as a click on its own row does. */
   onReplay?: (() => void) | undefined;
+  /** Hears that Enter goes on from the open phrase. */
+  onGoOn?: (() => void) | undefined;
   /** The Word Set whose last row opened the phrase. Back leads there, until another phrase opens. */
   set?: (SetBehind & { readonly title: string }) | undefined;
   /** Whether "Find a word" led to the phrase. Back leads there, until another phrase opens. */
@@ -64,13 +66,14 @@ export function TopicPane({
   focusReturn,
   playing = false,
   onReplay,
+  onGoOn,
   set,
   wasFound = false,
   simple,
 }: TopicPaneProps) {
   const navigate = useNavigate();
   const locked = phraseGate(topic, access) === "locked";
-  const opened = openedIds(places);
+  const opened = doneIds(places);
   const rows = topic.scenes.flatMap(({ buildUps, phrases }) => [
     ...buildUps.map((buildUp) => ({
       key: buildUpKey(buildUp),
@@ -114,7 +117,12 @@ export function TopicPane({
     {
       ArrowDown: () => step(1),
       ArrowUp: () => step(-1),
-      Enter: isPhrase ? () => step(1) : undefined,
+      Enter: isPhrase
+        ? () => {
+            onGoOn?.();
+            step(1);
+          }
+        : undefined,
       Escape: () => {
         goBack();
         void navigate(back);
@@ -184,7 +192,7 @@ export function TopicPane({
                   ? undefined
                   : {
                       title: <OpenedTitle meaning={meaning} isOpened />,
-                      words: id === openId ? undefined : "opened before",
+                      words: id === openId ? undefined : "done before",
                     }
               }
               open={id === openId}

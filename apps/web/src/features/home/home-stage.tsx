@@ -3,6 +3,7 @@ import { useHydrated } from "@tanstack/react-router";
 import { useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import type { AudioPlayer } from "../../audio/audio-player.ts";
 import { useSlower, type SlowerStore } from "../../audio/slower-store.ts";
+import { useHeard } from "../../audio/use-heard.ts";
 import { useClipPlayback } from "../../audio/use-clip-playback.ts";
 import type { Clock } from "../../billing/clock.ts";
 import { Chevron } from "../../components/chevron.tsx";
@@ -48,10 +49,10 @@ export interface HomeStageProps extends HomeSource, HomeContent {
 
 /**
  * Home on a desktop: the next phrase of the Learner's Scene as large as the window allows, ready to play.
- * It counts as opened once it plays, or once the Learner goes on from it. Next phrase opens the one after it
+ * It is done once it was heard, or once the Learner goes on from it. Next phrase opens the one after it
  * and plays it, on into the next Scene and Topic. Previous phrase goes back through the phrases of this visit and
  * plays them, and the way on then leads through the same ones. The line over the phrase says how many of the
- * Scene were opened, as Phrases does. One that only stands here is not opened yet. The polite word is the learner's
+ * Scene are done, as Phrases does. One that only stands here is not done yet. The polite word is the learner's
  * saved one. Play and Slower stand on the left, and Next phrase keeps its place on the right margin, also while a sound error shows.
  */
 export function HomeStage({
@@ -69,7 +70,7 @@ export function HomeStage({
   hasSkipped = false,
   motion,
 }: HomeStageProps) {
-  const { next, isFinished, following, previous, opened, open, goOn, goBack } = useNextOnHome({
+  const { next, isFinished, following, previous, done, keep, meet, goOn, goBack } = useNextOnHome({
     content,
     places,
     hasPaidAccess,
@@ -97,11 +98,12 @@ export function HomeStage({
     playbackRate: isSlower ? slowerRate : 1,
   });
   const ride = useBallRide({ playback, line, motion });
+  useHeard(playback, meet);
   const openAndPlay = useCardPlayback({
     playback: {
       ...playback,
       toggle() {
-        open();
+        keep();
         playback.toggle();
       },
     },
@@ -115,7 +117,7 @@ export function HomeStage({
       },
     },
   });
-  const openedHere = next?.scene.phrases.filter(({ id }) => opened.has(id)).length ?? 0;
+  const doneHere = next?.scene.phrases.filter(({ id }) => done.has(id)).length ?? 0;
   const player = isWaiting ? { ...openAndPlay, toggle() {} } : openAndPlay;
   const isSilent = card !== undefined && url === undefined;
   useStageKeys({
@@ -203,11 +205,11 @@ export function HomeStage({
               <p className="flex flex-wrap items-center gap-x-3.5 text-ui-sm grand:text-ui-md">
                 <span className="text-muted-foreground">{next.topic.title}</span>
                 <span>{next.scene.title}</span>
-                <SceneMark scene={next.scene} voice={voice} next={next.index} opened={opened} />
+                <SceneMark scene={next.scene} voice={voice} next={next.index} done={done} />
                 <span className="sr-only">{`${next.index + 1} of ${next.scene.phrases.length}`}</span>
-                {openedHere > 0 && !isFinished && (
+                {doneHere > 0 && !isFinished && (
                   <span className="text-muted-foreground">
-                    {`${openedHere} of ${next.scene.phrases.length} opened`}
+                    {`${doneHere} of ${next.scene.phrases.length} so far`}
                   </span>
                 )}
                 {line.clip?.source === "preview" && (

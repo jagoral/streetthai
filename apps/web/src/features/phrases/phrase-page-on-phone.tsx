@@ -7,6 +7,7 @@ import { listSearch } from "../saved/list-search.ts";
 import { openRowBeside } from "../saved/saved-rows.ts";
 import { useSetBehind, useSimpleBehind } from "../saved/use-list-name.ts";
 import { useSavedHere } from "../saved/use-saved.tsx";
+import { doneIds } from "../topics/opened-phrases.ts";
 import { usePlaces } from "../topics/places.ts";
 import { phrasesOf } from "../topics/topic-words.ts";
 import { wordsOf } from "../words/set-words.ts";
@@ -25,7 +26,7 @@ import { usePhraseCards } from "./use-phrase-cards.ts";
  * phrase opens in this one page, so the player stays while the Learner goes on. When the list opened
  * the page, Back leads to the row of the phrase that is open now.
  */
-export function PhrasePageOnPhone() {
+export function PhrasePageOnPhone({ onMeet }: Pick<PhraseCardScreenProps, "onMeet">) {
   const { card } = phrase.useLoaderData();
   const {
     access: store,
@@ -37,7 +38,8 @@ export function PhrasePageOnPhone() {
     listScroll,
     places,
   } = phrase.useRouteContext();
-  const { built = [] } = usePlaces(places);
+  const here = usePlaces(places);
+  const { built = [] } = here;
   const access = useAccess(store);
   const voices = usePhraseVoices();
   const saved = useSavedHere();
@@ -86,6 +88,7 @@ export function PhrasePageOnPhone() {
   return (
     <PhraseCardScreen
       scenePlace={isInTopic ? scenePlaceOf(topic, card) : undefined}
+      isDone={doneIds(here).has(card.id)}
       sceneText={isInTopic ? sceneNews(topic, card)?.text : undefined}
       foot={isInTopic ? (other) => <SceneLine topic={topic} card={other} /> : undefined}
       aside={isInTopic ? stepByStep : undefined}
@@ -124,6 +127,7 @@ export function PhrasePageOnPhone() {
           if (!hasMoved.current) listScroll.returnTo(listName);
         })
       }
+      onMeet={onMeet}
       onDone={() => {
         if (toRow !== undefined) {
           toRow();
