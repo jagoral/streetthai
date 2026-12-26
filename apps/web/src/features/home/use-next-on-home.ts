@@ -45,6 +45,10 @@ export interface NextOnHome {
   keep(): void;
   /** Remembers that the next phrase was heard here. */
   meet(): void;
+  /** Whether the next phrase was heard to its end in this visit. */
+  readonly isHeardOut: boolean;
+  /** Remembers that the next phrase was heard to its end. */
+  hearOut(): void;
   /** Goes on to the following phrase. The one it leaves is done, played or not. */
   goOn(): void;
   /** Goes back to the previous phrase. Nothing new is done, and the way on stays the same. */
@@ -56,6 +60,8 @@ export interface HomeVisit {
   readonly before: readonly NextPhrase[];
   readonly held: NextPhrase | undefined;
   readonly after: readonly NextPhrase[];
+  /** The ids of those that were heard to their end. */
+  readonly heard: readonly string[];
 }
 
 /**
@@ -67,7 +73,7 @@ export function useNextOnHome({
   places,
   hasPaidAccess: access,
   isWaiting,
-  from = { before: [], held: undefined, after: [] },
+  from = { before: [], held: undefined, after: [], heard: [] },
 }: NextOnHomeOptions): NextOnHome {
   const hasPaidAccess = access === true;
   const [visit, setVisit] = useState(from);
@@ -86,7 +92,7 @@ export function useNextOnHome({
     before.at(-1) ?? (next && openedBefore(content.topics, known, hasPaidAccess, next));
 
   const hold = useEffectEvent(() => {
-    if (!isWaiting) setVisit({ before, held: next, after });
+    if (!isWaiting) setVisit(({ heard }) => ({ before, held: next, after, heard }));
   });
   useEffect(() => {
     const onTouch = () => hold();
@@ -99,35 +105,53 @@ export function useNextOnHome({
 
   function keep() {
     if (next === undefined || isWaiting) return;
-    setVisit({ before, held: next, after });
+    setVisit(({ heard }) => ({ before, held: next, after, heard }));
   }
 
   function meet() {
     if (next !== undefined && !isWaiting) places.meet(next.phrase);
   }
 
+  function hearOut() {
+    const id = next?.phrase.id;
+    if (id === undefined || isWaiting) return;
+    setVisit((last) => (last.heard.includes(id) ? last : { ...last, heard: [...last.heard, id] }));
+  }
+
   function goOn() {
     if (next === undefined || following === undefined || isWaiting) return;
     places.meet(next.phrase);
-    setVisit({ before: [...before, next], held: following, after: after.slice(1) });
+    setVisit(({ heard }) => ({
+      before: [...before, next],
+      held: following,
+      after: after.slice(1),
+      heard,
+    }));
   }
 
   function goBack() {
     if (next === undefined || previous === undefined || isWaiting) return;
     const back = { ...previous, isRepeat: previous.isRepeat || isFinished };
-    setVisit({ before: before.slice(0, -1), held: back, after: [next, ...after] });
+    setVisit(({ heard }) => ({
+      before: before.slice(0, -1),
+      held: back,
+      after: [next, ...after],
+      heard,
+    }));
   }
 
   return {
     next,
     isFinished,
     finishedTopic,
-    visit: { before, held: next, after },
+    visit: { before, held: next, after, heard: visit.heard },
     following,
     previous,
     done: doneIds(known),
+    isHeardOut: next !== undefined && visit.heard.includes(next.phrase.id),
     keep,
     meet,
+    hearOut,
     goOn,
     goBack,
   };

@@ -155,7 +155,7 @@ export const privacyPolicy: LegalDocument = {
       title: "5. AI, voices and your recordings",
       blocks: [
         p(
-          "Some practice audio is made ahead of time by a machine voice and is badged Preview Audio in the app. No data about you is sent to make it. When you record yourself, the recording and the pitch comparison stay on your phone and are never uploaded. If we add AI help that uses what you type, we add the provider to the table above before it goes live.",
+          'Some practice audio is made ahead of time by an AI voice and is marked "AI voice" in the app. No data about you is sent to make it. When you record yourself, the recording and the pitch comparison stay on your phone and are never uploaded. If we add AI help that uses what you type, we add the provider to the table above before it goes live.',
         ),
       ],
     },

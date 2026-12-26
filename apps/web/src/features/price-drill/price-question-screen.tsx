@@ -198,7 +198,7 @@ export function PriceQuestionScreen({
           )}
         </h1>
         <p className="min-h-5 pt-1.5 text-ui-sm text-muted-foreground">
-          {line.clip?.source === "preview" && !isSilent && "Preview Audio"}
+          {line.clip?.source === "preview" && !isSilent && "AI voice"}
         </p>
         <div
           ref={said}

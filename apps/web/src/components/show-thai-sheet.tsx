@@ -77,9 +77,7 @@ export function ShowThaiSheet({
                 </svg>
                 {playing ? "Stop" : "Play it out loud"}
               </span>
-              {clipSource === "preview" && (
-                <span className="text-ui-sm opacity-80">Preview Audio</span>
-              )}
+              {clipSource === "preview" && <span className="text-ui-sm opacity-80">AI voice</span>}
             </button>
           )}
         </div>

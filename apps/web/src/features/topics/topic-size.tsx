@@ -24,7 +24,7 @@ export function TopicSize({ topic, gate, progress }: TopicSizeProps): ReactNode 
   return (
     <>
       <span>{gate === "open" ? doneWords(topic, progress) : countWords(topic)}</span>
-      {gate === "open" && topic.hasPreviewAudio && <span>Preview Audio</span>}
+      {gate === "open" && topic.hasPreviewAudio && <span>AI voice</span>}
       {gate === "open" && progress.isFinished && (
         <span className="flex items-center gap-1 text-foreground">
           <Tick className="size-4 shrink-0" />

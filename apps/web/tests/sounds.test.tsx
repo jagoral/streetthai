@@ -386,9 +386,9 @@ test("Preview Audio stands there when any word of the screen has such a clip", a
         }),
       ),
   });
-  expect(document.body.textContent).toContain("Preview Audio");
+  expect(document.body.textContent).toContain("AI voice");
   await press("Next, without playing");
-  expect(document.body.textContent).not.toContain("Preview Audio");
+  expect(document.body.textContent).not.toContain("AI voice");
 });
 
 test("the words after a tap on a single word are not announced again", async () => {

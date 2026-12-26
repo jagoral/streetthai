@@ -190,7 +190,7 @@ export function WordSetScreen({
                 <span>{countSetWords(set)}</span>
               )}
               {set.hasPreviewAudio && (state === "ready" || state === "loading") && (
-                <span>Preview Audio</span>
+                <span>AI voice</span>
               )}
             </p>
             {(state === "ready" || state === "loading") && <LettersLink set={set} />}

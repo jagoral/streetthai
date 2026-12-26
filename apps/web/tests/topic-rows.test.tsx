@@ -69,7 +69,7 @@ test("each row shows its meaning and list-size strokes, with no Thai, search or 
     ...shortList.flatMap(({ meaning }) => [`Play: ${meaning}`, `Open: ${meaning}`]),
     `Start: ${asTitle(first.meaning)}`,
   ]);
-  await expect.element(page.getByText("Preview Audio")).toBeVisible();
+  await expect.element(page.getByText("AI voice")).toBeVisible();
 });
 
 test("a screen reader can ask a row for its sounds and tones", async () => {
@@ -220,7 +220,7 @@ test("a row without a clip has no Play, and the whole row opens its card", async
   if (silent === undefined) throw new Error("the seed has no phrases");
   await mountList([silent, { ...cardWithClip("male", "studio"), id: "studio" }]);
 
-  await expect.element(page.getByText("Preview Audio")).not.toBeInTheDocument();
+  await expect.element(page.getByText("AI voice")).not.toBeInTheDocument();
   const row = document.querySelector('[data-slot="phrase-row"]');
   expect(row?.querySelector("button")).toBeNull();
   const { left, top } = boxOf(row?.querySelector("p") ?? document.body);

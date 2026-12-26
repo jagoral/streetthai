@@ -61,7 +61,7 @@ export function PassOnPhrase({
       <StageGap size={headingTop(window)} />
       <StageHeading
         label="You say"
-        note={line.clip?.source === "preview" ? "Preview Audio" : undefined}
+        note={line.clip?.source === "preview" ? "AI voice" : undefined}
         title={phrase.meaning}
       />
       <div data-awake={isAwake} className={isAwake ? "flex flex-1 flex-col" : asleepClassName}>

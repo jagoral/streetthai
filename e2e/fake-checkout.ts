@@ -184,7 +184,7 @@ export function passPayload(email: string) {
   return {
     items: [{ priceId: "pri_pass_90d", quantity: 1 }],
     customer: { email },
-    customData: { learnerId, legalTextDate: "23 Dec 2026" },
+    customData: { learnerId, legalTextDate: "26 Dec 2026" },
   };
 }
 
