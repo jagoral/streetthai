@@ -12527,13 +12527,13 @@
           "kind": "dish",
           "id": "som-tam",
           "name": "Som tam",
-          "description": "Sweet, sour and spicy green papaya salad with dried shrimp"
+          "description": "Sweet, sour and spicy green papaya salad with dried shrimp and peanuts"
         },
         {
           "kind": "dish",
           "id": "pad-thai",
           "name": "Pad Thai",
-          "description": "Stir-fried rice noodles with fresh shrimp"
+          "description": "Stir-fried rice noodles with fresh shrimp, egg and peanuts"
         },
         {
           "kind": "dish",
@@ -12557,7 +12557,7 @@
           "kind": "dish",
           "id": "massaman-curry",
           "name": "Massaman curry",
-          "description": "Mild, rich coconut curry with chicken"
+          "description": "Mild, rich coconut curry with chicken and peanuts"
         },
         {
           "kind": "dish",
@@ -12575,7 +12575,7 @@
           "kind": "dish",
           "id": "khao-pad",
           "name": "Khao pad",
-          "description": "Fried rice with pork"
+          "description": "Fried rice with pork and egg"
         },
         {
           "kind": "dish",
@@ -12611,7 +12611,7 @@
           "kind": "dish",
           "id": "pad-see-ew",
           "name": "Pad see ew",
-          "description": "Wide noodles stir-fried with dark soy sauce and pork"
+          "description": "Wide noodles stir-fried with dark soy sauce, pork and egg"
         },
         {
           "kind": "dish",
@@ -12683,7 +12683,7 @@
           "kind": "dish",
           "id": "tom-yum-noodles",
           "name": "Tom yum noodles",
-          "description": "Hot and sour noodle soup with pork"
+          "description": "Hot and sour noodle soup with pork and peanuts"
         },
         {
           "kind": "dish",
