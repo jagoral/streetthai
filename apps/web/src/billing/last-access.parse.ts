@@ -1,4 +1,4 @@
-import { z } from "zod";
+import * as z from "zod/mini";
 
 /** What the device keeps of the last answer about the Learner's access. */
 export interface KeptAccess {
@@ -19,7 +19,7 @@ export function parseKeptAccess(kept: string | null): KeptAccess | undefined {
 }
 
 const keptAccessSchema = z.object({
-  learnerId: z.string().nullable(),
-  paidUntil: z.iso.datetime().nullable(),
-  endedAt: z.iso.datetime().nullable(),
+  learnerId: z.nullable(z.string()),
+  paidUntil: z.nullable(z.iso.datetime()),
+  endedAt: z.nullable(z.iso.datetime()),
 });
