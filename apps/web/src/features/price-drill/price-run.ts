@@ -45,6 +45,12 @@ export function missedPrices({ questions, picks }: PriceRound): readonly MissedP
   });
 }
 
+/** The run as far as it was answered, for the result of a Learner who stops before its end. */
+export function answeredRun(run: PriceRun): PriceRun {
+  const { length } = run.picks;
+  return { ...run, questions: run.questions.slice(0, length), index: length };
+}
+
 /** Asks only the missed prices again, in the other voice, in another order and beside other amounts. */
 export function retryRun(run: PriceRun, prices: readonly PriceItem[], random: Random): PriceRun {
   const missed = missedPrices(run).map(({ question }) => question);
@@ -54,6 +60,14 @@ export function retryRun(run: PriceRun, prices: readonly PriceItem[], random: Ra
     index: 0,
     picks: [],
   };
+}
+
+/**
+ * Whether closing shows a result first: some prices of the round were answered, and some were not. After the
+ * last answer the round ends by itself.
+ */
+export function canStop({ questions, picks }: PriceRound): boolean {
+  return picks.length > 0 && picks.length < questions.length;
 }
 
 /** Keeps an unfinished run for this visit. A finished one is forgotten, so the next starts at 1. */
