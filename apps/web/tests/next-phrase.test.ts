@@ -309,6 +309,8 @@ test("after a Build-up comes a phrase that was not opened, first in its Scene an
   expect(after()).toBe("ripe");
   expect(after("ripe"), "not the sentence that was just built").toBe("cut");
   expect(after("elsewhere")).toBe("ripe");
+  const left = { opened: ["ripe", "cut"], unheard: ["cut"], recent: ["ripe", "cut"] };
+  expect(phraseAfterBuildUp(stalls, { id: "sweet" }, left)?.id, "it was only opened").toBe("cut");
   expect(after("ripe", "sweet", "cut")).toBe("cash");
   expect(after("cash", "ripe", "cut")).toBe("card");
   expect(after("ripe", "sweet", "cut", "cash", "card")).toBe("hello");
@@ -402,6 +404,18 @@ test("Start of a later Topic takes Home there, also while its first phrase is st
   start(store, "soup");
   store.open(phraseOf("soup"));
   expect(homeNow(store)).toBe("city/meal/soup 0");
+});
+
+test("Start of a Topic takes Home there also when its first phrase was opened before, and not heard", () => {
+  const store = placeStore(new Map());
+  store.open(phraseOf("soup"));
+  open(store, "hi");
+  open(store, "bye");
+  start(store, "soup");
+  store.open(phraseOf("soup"));
+  expect(homeNow(store)).toBe("city/meal/soup 0");
+  open(store, "soup");
+  expect(homeNow(store)).toBe("city/meal/rice 1");
 });
 
 test("a second tab with an older view takes nothing away from the first", () => {

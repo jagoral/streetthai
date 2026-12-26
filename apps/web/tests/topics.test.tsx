@@ -12,6 +12,7 @@ import {
   expectTargets,
   framesPassed,
   settle,
+  soundBegins,
   expectBeside,
   swipeToNext,
 } from "./screen-checks.ts";
@@ -102,13 +103,16 @@ describe("a Topic on a phone", () => {
 
   test("Start becomes Continue, which opens the first phrase that is new, and once all are known the button leads on to the next Topic", async () => {
     const app = await open("/topics/greetings");
-    for (const [opened, next] of [
-      ["how-much", "Continue: I'll take it to go, please"],
-      ["takeaway", "Continue: It was really delicious"],
-      ["delicious", "Next: The Topic first-days"],
-    ] as const) {
+    for (const [index, [opened, next]] of (
+      [
+        ["how-much", "Continue: I'll take it to go, please"],
+        ["takeaway", "Continue: It was really delicious"],
+        ["delicious", "Next: The Topic first-days"],
+      ] as const
+    ).entries()) {
       await app.router.navigate({ to: "/phrases/$id", params: { id: opened } });
       await button("Play your line").click();
+      await soundBegins(app.audio, index + 1);
       await link("Back to The Topic greetings").click();
       await expect.element(link(next)).toBeVisible();
     }
@@ -487,7 +491,7 @@ describe("on a desktop", () => {
       if (way === "Escape") await userEvent.keyboard("{Escape}");
       else if (way === "the arrow") await link("Back to The Topic greetings").click();
       else app.router.history.back();
-      await expect.element(link("It was really delicious. Done before.")).toHaveFocus();
+      await expect.element(link("It was really delicious")).toHaveFocus();
       expect(app.address()).toBe("/topics/greetings");
     },
   );
@@ -585,11 +589,11 @@ describe("on a desktop", () => {
         [placesKey, JSON.stringify({ opened: ["delicious"], recent: ["delicious"] })],
       ]),
     });
-    await page.getByRole("link", { name: /^Not done yet: / }).click();
+    await page.getByRole("link", { name: /^Still new: / }).click();
     await expect.poll(app.address).toBe("/phrases/how-much");
     await expect.element(link("Back to The Topic greetings")).toBeVisible();
     await userEvent.keyboard("{Escape}");
-    await expect.element(link("How much is this? Done before.")).toHaveFocus();
+    await expect.element(link("How much is this?")).toHaveFocus();
   });
 
   test.each(["the list", "the menu"])(
@@ -598,10 +602,11 @@ describe("on a desktop", () => {
       const app = await open("/topics/greetings");
       await link("How much is this?").click();
       await expect.element(link("Back to The Topic greetings")).toBeVisible();
+      await soundBegins(app.audio);
       await app.router.navigate(
         way === "the menu" ? { to: "/food" } : { to: "/topics/$id", params: { id: "first-days" } },
       );
-      if (way === "the list") await link("The Topic greetings, 3 phrases, 1 done").click();
+      if (way === "the list") await link("The Topic greetings, 3 phrases, 1 so far").click();
       else await app.router.navigate({ to: "/phrases" });
       await expect.element(link("How much is this? Done before.")).toBeVisible();
       await framesPassed();

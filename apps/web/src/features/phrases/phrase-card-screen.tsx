@@ -140,7 +140,7 @@ export function PhraseCardScreen({
     audio,
     url: large === undefined ? undefined : card.lines[voices.voice].clip?.url,
   });
-  useHeard(large === undefined ? playback.status : ownPlayback.status, onMeet);
+  useHeard(large === undefined ? playback : ownPlayback, onMeet);
   const back = wayBack({ list, topic, set, simple });
   const isEnd = nextId === undefined;
   const onward = (

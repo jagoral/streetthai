@@ -37,15 +37,15 @@ export function isBegun({ done, isFinished }: TopicProgress): boolean {
   return done > 0 && !isFinished;
 }
 
-/** "16 phrases", and "11 of 16 phrases done" once the Learner has begun the Topic. */
+/** "16 phrases", and "11 of 16 phrases so far" once the Learner has begun the Topic. */
 export function doneWords(topic: TopicSummary, progress: TopicProgress): string {
   return isBegun(progress)
-    ? `${progress.done} of ${phrasesIn(topic)} phrases done`
+    ? `${progress.done} of ${phrasesIn(topic)} phrases so far`
     : countWords(topic);
 }
 
-/** What a screen reader says for the row of an open Topic, such as "16 phrases, 11 done". */
+/** What a screen reader says for the row of an open Topic, such as "16 phrases, 11 so far". */
 export function rowWords(topic: TopicSummary, { done, isFinished }: TopicProgress): string {
   if (done === 0) return countWords(topic);
-  return `${countWords(topic)}, ${isFinished ? "finished" : `${done} done`}`;
+  return `${countWords(topic)}, ${isFinished ? "finished" : `${done} so far`}`;
 }

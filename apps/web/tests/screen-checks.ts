@@ -1,4 +1,5 @@
 import { expect } from "vitest";
+import type { FakeAudioPlayer } from "./fake-audio-player.ts";
 
 /** The size of the page in a test, in px. */
 export type PageSize = readonly [width: number, height: number];
@@ -24,6 +25,13 @@ export async function expectBeside(side: "before" | "after", meaning: string): P
   await expect
     .poll(() => document.querySelector(`[data-slot="phrase-swipe"] > .${pane} h1`)?.textContent)
     .toBe(meaning);
+}
+
+/** Lets the clip that plays begin to sound, so that it counts as heard once it is over. */
+export async function soundBegins(audio: FakeAudioPlayer, clips = 1): Promise<void> {
+  await expect.poll(() => audio.started).toHaveLength(clips);
+  audio.setClipTime({ position: 0.5, length: 1 });
+  await framesPassed();
 }
 
 /** Long enough for a scroll event that is already due to reach its listeners. */

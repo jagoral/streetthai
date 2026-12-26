@@ -108,7 +108,7 @@ export function PhraseStage({
     playbackRate: isSlower ? slowerRate : 1,
   });
   const ride = useBallRide({ playback, line: large.line, motion });
-  useHeard(reply === undefined ? playback.status : "idle", onMeet);
+  useHeard(playback, reply === undefined ? onMeet : undefined);
   const stage = useRef<HTMLDivElement>(null);
   const foot = useRef<HTMLDivElement>(null);
   const wordSwitch = useRef<HTMLButtonElement>(null);

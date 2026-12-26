@@ -6,7 +6,8 @@ import { parsePlaces } from "./places.parse.ts";
 /** Where the Learner is in the Topics: the phrases that stood large. */
 export interface Places {
   /**
-   * The ids of these phrases, each once, in the order they were opened for the first time. All of them are
+   * The ids of these phrases, each once, in the order they were opened for the first time, or, while
+   * they are unheard, for the last time. All of them are
    * done, except those in `unheard`.
    */
   readonly opened: readonly string[];
@@ -131,16 +132,20 @@ export function placesAfter(places: Places, phrase: OpenedPhrase): Places {
   return { ...after, unheard: unheard.length === 0 ? undefined : unheard };
 }
 
-/** The places once `phrase` stood large, or the same object when that changes nothing. A new one is unheard. */
+/**
+ * The places once `phrase` stood large, or the same object when that changes nothing. A new one is unheard, and
+ * takes its turn again each time it is opened, so that Start leads Home to its Topic also the second time.
+ */
 function placesOpened(places: Places, { id }: OpenedPhrase): Places {
-  const { opened, recent } = places;
+  const { opened, recent, unheard = [] } = places;
   const isThis = (kept: string) => currentPhraseId(kept) === id;
   if (recent.at(-1) === id) return places;
-  const isNew = !opened.some(isThis);
+  const others = (ids: readonly string[]) => ids.filter((kept) => !isThis(kept));
+  const isNew = !opened.some(isThis) || unheard.some(isThis);
   return {
     ...places,
-    ...(isNew && { opened: [...opened, id], unheard: [...(places.unheard ?? []), id] }),
-    recent: [...recent.filter((kept) => !isThis(kept)), id],
+    ...(isNew && { opened: [...others(opened), id], unheard: [...others(unheard), id] }),
+    recent: [...others(recent), id],
   };
 }
 

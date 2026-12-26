@@ -237,7 +237,7 @@ test("a sentence that was built has its tick in the Topic, and Home counts it an
   await expect.element(page.getByText(/^The sentence is complete/)).toBeVisible();
   await app.router.navigate({ to: "/topics/$id", params: { id: "first-days" } });
   await expect.element(ticked).toBeVisible();
-  expect(await homeText()).toBe(home.replace(" 2 of 5.", " 2 of 5. 2 done."));
+  expect(await homeText()).toBe(home.replace(" 2 of 5.", " 2 of 5. 2 so far."));
 });
 
 test("after the last step Next says which new phrase comes, and opens it", async () => {

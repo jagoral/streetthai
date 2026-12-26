@@ -101,7 +101,7 @@ function SceneOnHome({
   }, [index, memory, name]);
   const meaning = asTitle(phrase.meaning);
   const doneHere = scene.phrases.filter(({ id }) => done.has(id)).length;
-  const count = doneHere > index && !isRepeat ? ` ${doneHere} done.` : "";
+  const count = doneHere > index && !isRepeat ? ` ${doneHere} so far.` : "";
   const lead = isRepeat ? "Repeat from" : "Next";
   const act = isRepeat ? "Repeat" : "Start";
   const opener = useOpener(focusReturn, openerIn("home", "start"));

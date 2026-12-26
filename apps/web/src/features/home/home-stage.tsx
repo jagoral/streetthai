@@ -49,10 +49,10 @@ export interface HomeStageProps extends HomeSource, HomeContent {
 
 /**
  * Home on a desktop: the next phrase of the Learner's Scene as large as the window allows, ready to play.
- * It counts as opened once it plays, or once the Learner goes on from it. Next phrase opens the one after it
+ * It is done once it was heard, or once the Learner goes on from it. Next phrase opens the one after it
  * and plays it, on into the next Scene and Topic. Previous phrase goes back through the phrases of this visit and
  * plays them, and the way on then leads through the same ones. The line over the phrase says how many of the
- * Scene were opened, as Phrases does. One that only stands here is not opened yet. The polite word is the learner's
+ * Scene are done, as Phrases does. One that only stands here is not done yet. The polite word is the learner's
  * saved one. Play and Slower stand on the left, and Next phrase keeps its place on the right margin, also while a sound error shows.
  */
 export function HomeStage({
@@ -98,7 +98,7 @@ export function HomeStage({
     playbackRate: isSlower ? slowerRate : 1,
   });
   const ride = useBallRide({ playback, line, motion });
-  useHeard(playback.status, meet);
+  useHeard(playback, meet);
   const openAndPlay = useCardPlayback({
     playback: {
       ...playback,
@@ -209,7 +209,7 @@ export function HomeStage({
                 <span className="sr-only">{`${next.index + 1} of ${next.scene.phrases.length}`}</span>
                 {doneHere > 0 && !isFinished && (
                   <span className="text-muted-foreground">
-                    {`${doneHere} of ${next.scene.phrases.length} done`}
+                    {`${doneHere} of ${next.scene.phrases.length} so far`}
                   </span>
                 )}
                 {line.clip?.source === "preview" && (

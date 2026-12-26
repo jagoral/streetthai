@@ -14,7 +14,7 @@ export interface TopicRowLineProps {
 
 /**
  * The second line of a Topic in a list: the strokes of its best-known line and, once the Learner has begun
- * the Topic, how many of its phrases were opened, or that it is finished. The strokes give a little room for
+ * the Topic, how many of its phrases are done, or that it is finished. The strokes give a little room for
  * that. The name of the row says it too.
  */
 export function TopicRowLine({ topic, voice, progress, tune }: TopicRowLineProps) {
@@ -40,7 +40,7 @@ export function TopicRowLine({ topic, voice, progress, tune }: TopicRowLineProps
             Finished
           </>
         ) : (
-          `${progress.done} of ${phrasesIn(topic)} done`
+          `${progress.done} of ${phrasesIn(topic)} so far`
         )}
       </span>
     </span>

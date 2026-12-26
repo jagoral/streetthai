@@ -9,13 +9,13 @@ import type { Places } from "./places.ts";
 export interface TopicAct {
   readonly phrase: PhraseSummary;
   readonly text: string;
-  /** The phrase that comes next, once a phrase of the Topic was opened and it is not finished. */
+  /** The phrase that comes next, once a phrase of the Topic is done and the Topic is not finished. */
   readonly next?: string;
   /** Its name for a screen reader, which says which phrase it opens. */
   readonly name: string;
-  /** The phrases of the Topic that are still new, while one of them stands before an opened one. Else none. */
+  /** The phrases of the Topic that are still new, while one of them stands before one that is done. Else none. */
   readonly notOpened: readonly PhraseSummary[];
-  /** Whether the Learner has opened every phrase of this Topic. */
+  /** Whether every phrase of this Topic is done. */
   readonly isFinished: boolean;
   /** Whether nothing new is left in any Topic that the Learner may open. Never while that is not known. */
   readonly isAllFinished: boolean;
@@ -38,7 +38,7 @@ export interface TopicActSource {
 }
 
 /**
- * Start opens the first new phrase of the Topic, and is called Continue once the first one of all was opened,
+ * Start opens the first new phrase of the Topic, and is called Continue once the first one of all is done,
  * so it never sounds like going on after a phrase from further on. Once the Topic is finished, the button goes
  * on where Home does, into another Topic, and when nothing new is left anywhere it repeats this one.
  */

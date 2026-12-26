@@ -4,7 +4,7 @@ import {
   type SceneSummary,
   type TopicSummary,
 } from "@streetthai/content";
-import { doneIds } from "./opened-phrases.ts";
+import { doneIds, metIds } from "./opened-phrases.ts";
 import { placesAfter, type Places } from "./places.ts";
 
 /** The phrase that comes next for the Learner, and the Scene it stands in. */
@@ -82,7 +82,7 @@ export function phraseAfterBuildUp(
   const walks = [scene?.phrases ?? [], topic.scenes.flatMap(({ phrases }) => phrases)];
   for (const walk of walks) {
     const steps = walk.map((phrase) => ({ phrase }));
-    const further = steps.slice(latestIn(steps, places.opened) + 1);
+    const further = steps.slice(latestIn(steps, [...metIds(places)]) + 1);
     const next = newPhraseIn(further, known) ?? newPhraseIn(steps, known);
     if (next !== undefined) return next.phrase;
   }

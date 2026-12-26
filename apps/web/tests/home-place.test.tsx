@@ -8,7 +8,7 @@ import { daysAfter, learner } from "./billing-harness.ts";
 import { placesKey, type Places } from "../src/features/topics/places.ts";
 import { frozenCatalog } from "./frozen-pack.ts";
 import { courseUpTo, topicUpTo } from "./home-source.ts";
-import { framesPassed } from "./screen-checks.ts";
+import { framesPassed, soundBegins } from "./screen-checks.ts";
 import { topicOf } from "./topic-library.ts";
 
 useAppPage("streetthai-home-place-test");
@@ -41,7 +41,7 @@ test("a phrase that was only opened stays the next one on Home, until it was hea
   await expect.element(start).toBeVisible();
   await start.click();
   await page.getByRole("button", { name: "Play your line" }).click();
-  await expect.poll(() => audio.started).toHaveLength(1);
+  await soundBegins(audio);
   await router.navigate({ to: "/" });
   await expect.element(page.getByRole("link", { name: "Start: No chili, please" })).toBeVisible();
   expect(JSON.parse(local.get(placesKey) ?? "")).toEqual({
@@ -60,10 +60,13 @@ test("Next phrase is done with the phrase it leaves, and the one it opens is sti
   await expect.element(page.getByRole("link", { name: "Start: No chili, please" })).toBeVisible();
 });
 
-test("a clip that could not load does not count as heard", async () => {
+test("a clip that never sounded does not count as heard", async () => {
   const { audio, router } = await mountApp("/phrases/not-spicy");
   await page.getByRole("button", { name: "Play your line" }).click();
   await expect.poll(() => audio.started).toHaveLength(1);
+  await page.getByRole("button", { name: "Play your line" }).click();
+  await page.getByRole("button", { name: "Play your line" }).click();
+  await expect.poll(() => audio.started).toHaveLength(2);
   audio.fail(new ClipPlaybackError("offline"));
   await expect.element(page.getByRole("alert")).toBeVisible();
   await router.navigate({ to: "/" });
@@ -73,7 +76,7 @@ test("a clip that could not load does not count as heard", async () => {
 test("on a desktop Enter goes on and is done with the phrase, and Down only looks", async () => {
   await page.viewport(1280, 800);
   const { address, router } = await mountApp("/phrases/not-spicy");
-  const count = page.getByText(/^\d of 5 done$/);
+  const count = page.getByText(/^\d of 5 so far$/);
   await expect.element(page.getByRole("link", { name: /^Not spicy, please/ })).toBeVisible();
   await userEvent.keyboard("{ArrowDown}");
   await expect.poll(address).toBe("/phrases/no-chili");
@@ -89,7 +92,7 @@ test("on a desktop Enter goes on and is done with the phrase, and Down only look
   await userEvent.keyboard("{Enter}");
   await expect.poll(address).toBe("/phrases/no-chili");
   await router.navigate({ to: "/" });
-  await expect.element(count).toHaveTextContent("1 of 5 done");
+  await expect.element(count).toHaveTextContent("1 of 5 so far");
 });
 
 test.each([
