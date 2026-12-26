@@ -1,0 +1,48 @@
+import { dishTastes } from "@streetthai/content";
+import { expect, test } from "vitest";
+import {
+  afterPress,
+  chosenSays,
+  chosenTitle,
+  suits,
+  tasteChoices,
+} from "../src/features/food/taste-choice.ts";
+
+const suiting = (...chosen: Parameters<typeof suits>[1]) =>
+  Object.keys(dishTastes).filter((slug) => suits(slug, chosen));
+
+test("a press chooses, a second one takes the choice back, and the order of the row stays", () => {
+  expect(afterPress([], "not-fried")).toEqual(["not-fried"]);
+  expect(afterPress(["not-fried"], "not-spicy")).toEqual(["not-spicy", "not-fried"]);
+  expect(afterPress(["not-spicy", "not-fried"], "not-spicy")).toEqual(["not-fried"]);
+});
+
+test("spicy and not spicy take each other's place, and the other choice stays", () => {
+  expect(afterPress(["not-spicy", "not-fried"], "spicy")).toEqual(["spicy", "not-fried"]);
+  expect(afterPress(["spicy", "not-fried"], "not-spicy")).toEqual(["not-spicy", "not-fried"]);
+});
+
+test("the choices lead to the checked dishes, and two of them to those that have both", () => {
+  expect(suiting()).toHaveLength(31);
+  expect(suiting("not-spicy")).toHaveLength(14);
+  expect(suiting("spicy")).toHaveLength(9);
+  expect(suiting("not-fried")).toHaveLength(16);
+  const both = suiting("not-spicy", "not-fried");
+  expect(both).toHaveLength(7);
+  expect(both).not.toContain("joke");
+});
+
+test("a dish without a known taste stands under no choice", () => {
+  expect(suits("a-new-dish", [])).toBe(true);
+  for (const { id } of tasteChoices) expect(suits("a-new-dish", [id])).toBe(false);
+});
+
+test("the heading names the choices and how many dishes suit", () => {
+  expect(chosenTitle(["not-spicy"], 14)).toBe("Not spicy: 14 dishes");
+  expect(chosenTitle(["not-spicy", "not-fried"], 1)).toBe("Not spicy and not fried: 1 dish");
+});
+
+test("each choice also says what it does not promise", () => {
+  expect(chosenSays(["not-spicy"])).toContain("A sauce beside the dish can be spicy.");
+  expect(chosenSays(["not-fried"])).toContain("some come with a fried topping");
+});

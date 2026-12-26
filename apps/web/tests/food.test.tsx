@@ -101,6 +101,63 @@ test("with the keyboard a kind leads to its dishes, also where every dish is a s
   await expect.element(page.getByRole("link", { name: "Mango sticky rice" })).toHaveFocus();
 });
 
+test("a choice by taste shows only the dishes that suit, with their taste and the warning over them", async () => {
+  mountFood(packDishes(), "/food");
+  await tasteButton("Not spicy").click();
+  await tasteButton("Not fried").click();
+  const title = page.getByRole("heading", { level: 2 });
+  await expect.element(title).toHaveTextContent("Not spicy and not fried: 7 dishes");
+  expect(page.getByRole("main").getByRole("link").elements()).toHaveLength(7);
+  await expect
+    .element(page.getByRole("link", { name: "Khao kha moo" }))
+    .toHaveAccessibleDescription(/^not spicy · rich · slightly sweet Stewed pork leg/i);
+  await expect.element(page.getByText(notEverything)).toBeVisible();
+  expect(page.getByRole("navigation", { name: "Kinds of food" }).elements()).toEqual([]);
+  await tasteButton("Spicy").click();
+  await expect.element(tasteButton("Not spicy")).toHaveAttribute("aria-pressed", "false");
+  await expect.element(title).toHaveTextContent("Spicy and not fried: 6 dishes");
+});
+
+test("the choice is still there after a look at a dish, and Show all dishes takes it back", async () => {
+  const { router } = mountFood(packDishes(), "/food");
+  await tasteButton("Spicy").click();
+  await page.getByRole("link", { name: "Som tam" }).click();
+  await expect.element(page.getByRole("heading", { level: 1, name: "Som tam" })).toBeVisible();
+  router.history.back();
+  await expect.element(tasteButton("Spicy")).toHaveAttribute("aria-pressed", "true");
+  await expect
+    .element(page.getByRole("heading", { level: 2 }))
+    .toHaveTextContent("Spicy: 9 dishes");
+  await page.getByRole("button", { name: "Show all dishes" }).click();
+  await expect.element(tasteButton("Spicy")).toHaveFocus();
+  await expect.element(tasteButton("Spicy")).toHaveAttribute("aria-pressed", "false");
+  expect(page.getByRole("main").getByRole("link").elements()).toHaveLength(packDishes().length);
+});
+
+test("a spicy dish says so in the whole menu, also to a screen reader", async () => {
+  mountFood(packDishes(), "/food");
+  await expect
+    .element(page.getByRole("link", { name: "Som tam" }))
+    .toHaveAccessibleDescription(/^Usually spicy\./);
+  await expect
+    .element(page.getByRole("link", { name: "Khao man gai" }))
+    .toHaveAccessibleDescription(/^Poached chicken/);
+});
+
+test.each([320, 375])("the choices and the chosen dishes fit a phone of %i px", async (width) => {
+  await page.viewport(width, 667);
+  mountFood(packDishes(), "/food");
+  await tasteButton("Not spicy").click();
+  await expect.element(page.getByRole("heading", { level: 2 })).toBeVisible();
+  expectNoHorizontalOverflow(page.getByRole("main").element());
+  expectReadable(page.getByRole("main").element());
+  const middles = ["Not spicy", "Spicy", "Not fried"].map((name) => {
+    const { top, bottom } = boxOf(tasteButton(name).element());
+    return Math.round((top + bottom) / 2);
+  });
+  expect(middles).toEqual(middles.map(() => middles[0]));
+});
+
 test("/food says so when no dishes are loaded", async () => {
   mountFood([], "/food");
 
@@ -391,6 +448,10 @@ function mountFood(
     ],
   });
   return { ...routes, audio };
+}
+
+function tasteButton(name: string) {
+  return page.getByRole("button", { name, exact: true });
 }
 
 function mountDish(dish: Dish, motion?: FakeRideMotion): MountedDish {
