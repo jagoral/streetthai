@@ -57,21 +57,26 @@ export function fitCardLine(syllables: readonly Syllable[], room: CardRoom): Car
     return undefined;
   };
   const found = largest(inWidth);
+  if (found === undefined) return fitted(smallest, "small", false);
+  if (!leavesLastAlone(at(found.size.word), room.width)) return found;
   const together = largest(
-    inWidth.filter(
-      (letters) => letters >= leastTogether && !leavesLastAlone(at(letters), room.width),
-    ),
+    sizesTogether.filter((letters) => {
+      const line = at(letters);
+      return Math.max(...line.words) <= room.width && !leavesLastAlone(line, room.width);
+    }),
   );
-  const best = together !== undefined && together.title === found?.title ? together : found;
-  return best ?? fitted(smallest, "small", false);
+  return together?.title === found.title ? together : found;
 }
 
 const smallest = 23;
 const letterSizes = [48, 40, 34, 30, 26, smallest] as const;
 /** Three rows come only when two would need smaller words than this, in px. */
 const leastInTwoRows = 30;
-/** The words get no smaller than this, in px, only to bring the last word to the others. */
-const leastTogether = 34;
+/**
+ * The sizes that bring the last word to the others, in px. They go down in steps of one, so that the words
+ * stay as large as the row allows.
+ */
+const sizesTogether = Array.from({ length: 48 - 34 + 1 }, (_, step) => 48 - step);
 
 /** A browser may round each letter to whole pixels, so a letter gets at most this much wider, in px. */
 const rounding = 0.5;

@@ -38,6 +38,11 @@ test.each(["sà-wàt-dii kráp", "mâi-bpen-rai kráp", "yùu tîi-nîi kráp", 
   },
 );
 
+test("a line in one row for its last word is as large as the row allows", () => {
+  const { size } = fitCardLine(lineOf("sà-wàt-dii kráp"), tall);
+  expect(size.word).toBeGreaterThanOrEqual(46);
+});
+
 test("the last word stays alone when only words under 34 px would bring it to the others", () => {
   const line = lineOf("pǒm mii nɔ́ɔng-chaai kráp");
   const { rows, size } = fitCardLine(line, tall);
