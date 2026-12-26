@@ -34,7 +34,8 @@ test("a question has what the Learner can say under its Thai, and a tap plays it
   await row.click();
   const card = await content.getPhrase("my-name-sam");
   await expect.poll(() => app.audio.started.at(-1)).toBe(card?.lines.male.clip?.url);
-  const above = document.querySelector('[data-slot="answer-row"]')?.previousElementSibling;
+  const above = document.querySelector('[data-slot="answer-row"]')?.parentElement
+    ?.previousElementSibling;
   expect(above?.getAttribute("data-slot")).toBe("card-strokes");
   const sound = card?.lines.male.syllables.map(({ soundSpelling }) => soundSpelling).join(" ");
   await expect.poll(shownInRow).toBe(`You can say ${sound}`);
