@@ -28,13 +28,13 @@ test.each([
   },
 );
 
-test("the page and the row say how many phrases are missing", () => {
-  const tasks = [0, 3, 7, 8].map((met) => opensLater(met).split(". ")[1]);
-  expect(tasks).toEqual([
-    "Listen to eight phrases first, then come back.",
-    "Listen to five more phrases first, then come back.",
-    "Listen to one more phrase first, then come back.",
-    "Listen to a few more phrases first, then come back.",
+test("the page and the row say when it opens and how many phrases are done", () => {
+  const what = "You say something, a Thai person answers, and you pick what the answer means.";
+  expect([0, 3, 7, 8].map(opensLater)).toEqual([
+    `${what} It opens after eight phrases.`,
+    `${what} It opens after eight phrases. You have listened to three so far.`,
+    `${what} It opens after eight phrases. You have listened to seven so far.`,
+    `${what} Listen to a few more phrases first.`,
   ]);
   expect([0, 2, 8].map((met) => answersDetail(undefined, met))).toEqual([
     "Opens after eight phrases",

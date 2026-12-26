@@ -7,6 +7,7 @@
     "title": "Special days",
     "access": "pass",
     "story": "It is Lek's birthday, and Nat has a cake. You give Lek a small present and take a photo together. Then everybody talks about the next holiday, Songkran in April.",
+    "canSay": "You can give your good wishes, talk about birthdays and give a present, in Thai.",
     "cultureNotes": [],
     "scenes": [
       {
@@ -14,18 +15,18 @@
         "title": "A party",
         "phrases": [
           "happy-birthday",
-          "when-is-your-birthday",
-          "my-birthday-in-may",
           "this-is-a-present",
           "hope-you-like-it",
           "my-treat",
-          "photo-together"
+          "photo-together",
+          "when-is-your-birthday",
+          "my-birthday-in-may"
         ]
       },
       {
         "id": "good-wishes",
         "title": "Holidays and wishes",
-        "phrases": ["happy-new-year", "happy-songkran", "dont-splash-me", "good-luck"]
+        "phrases": ["happy-new-year", "good-luck", "happy-songkran", "dont-splash-me"]
       }
     ],
     "bestKnown": "happy-birthday"
@@ -280,558 +281,6 @@
                   "starts": [0.12, 0.38, 0.72, 0.94],
                   "ends": [0.38, 0.7, 0.94, 1.22],
                   "length": 1.44
-                }
-              }
-            }
-          }
-        }
-      ]
-    },
-    {
-      "id": "when-is-your-birthday",
-      "status": "generated",
-      "meaning": "When is your birthday?",
-      "tip": "To answer, say wan-gə̀ət dʉan, birthday month, and then the name of the month.",
-      "lines": {
-        "male": {
-          "thai": "วันเกิดเมื่อไหร่ครับ",
-          "particle": "kráp",
-          "syllables": [
-            {
-              "soundSpelling": "wan",
-              "tone": "mid",
-              "joinsNext": true
-            },
-            {
-              "soundSpelling": "gə̀ət",
-              "tone": "low",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "mʉ̂a",
-              "tone": "falling",
-              "joinsNext": true
-            },
-            {
-              "soundSpelling": "rài",
-              "tone": "low",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "kráp",
-              "tone": "high",
-              "joinsNext": false
-            }
-          ],
-          "wordMeanings": ["birthday", "when"],
-          "clip": {
-            "url": "https://audio.streetthai.app/preview/special-days/when-is-your-birthday-male-936e895d1147.mp3",
-            "source": "preview",
-            "timing": {
-              "starts": [0.3, 0.48, 0.98, 1.16, 1.46],
-              "ends": [0.48, 0.98, 1.16, 1.44, 1.72],
-              "length": 1.88
-            }
-          }
-        },
-        "female": {
-          "thai": "วันเกิดเมื่อไหร่คะ",
-          "particle": "ká",
-          "syllables": [
-            {
-              "soundSpelling": "wan",
-              "tone": "mid",
-              "joinsNext": true
-            },
-            {
-              "soundSpelling": "gə̀ət",
-              "tone": "low",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "mʉ̂a",
-              "tone": "falling",
-              "joinsNext": true
-            },
-            {
-              "soundSpelling": "rài",
-              "tone": "low",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "ká",
-              "tone": "high",
-              "joinsNext": false
-            }
-          ],
-          "wordMeanings": ["birthday", "when"],
-          "clip": {
-            "url": "https://audio.streetthai.app/preview/special-days/when-is-your-birthday-female-f1c2b7c5423c.mp3",
-            "source": "preview",
-            "timing": {
-              "starts": [0.22, 0.4, 0.86, 1.04, 1.38],
-              "ends": [0.4, 0.86, 1.04, 1.38, 1.62],
-              "length": 1.85
-            }
-          }
-        }
-      },
-      "replyVariants": [
-        {
-          "meaning": "It's in May.",
-          "lines": {
-            "male": {
-              "thai": "เดือนพฤษภาคมครับ",
-              "particle": "kráp",
-              "syllables": [
-                {
-                  "soundSpelling": "dʉan",
-                  "tone": "mid",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "prʉ́t",
-                  "tone": "high",
-                  "joinsNext": true
-                },
-                {
-                  "soundSpelling": "sà",
-                  "tone": "low",
-                  "joinsNext": true
-                },
-                {
-                  "soundSpelling": "paa",
-                  "tone": "mid",
-                  "joinsNext": true
-                },
-                {
-                  "soundSpelling": "kom",
-                  "tone": "mid",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "kráp",
-                  "tone": "high",
-                  "joinsNext": false
-                }
-              ],
-              "wordMeanings": ["month", "May"],
-              "clip": {
-                "url": "https://audio.streetthai.app/preview/special-days/when-is-your-birthday-reply-1-male-2b4bb106a514.mp3",
-                "source": "preview",
-                "timing": {
-                  "starts": [0.22, 0.56, 0.68, 0.9, 1.12, 1.58],
-                  "ends": [0.56, 0.68, 0.9, 1.12, 1.56, 1.88],
-                  "length": 2.01
-                }
-              }
-            },
-            "female": {
-              "thai": "เดือนพฤษภาคมค่ะ",
-              "particle": "kâ",
-              "syllables": [
-                {
-                  "soundSpelling": "dʉan",
-                  "tone": "mid",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "prʉ́t",
-                  "tone": "high",
-                  "joinsNext": true
-                },
-                {
-                  "soundSpelling": "sà",
-                  "tone": "low",
-                  "joinsNext": true
-                },
-                {
-                  "soundSpelling": "paa",
-                  "tone": "mid",
-                  "joinsNext": true
-                },
-                {
-                  "soundSpelling": "kom",
-                  "tone": "mid",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "kâ",
-                  "tone": "falling",
-                  "joinsNext": false
-                }
-              ],
-              "wordMeanings": ["month", "May"],
-              "clip": {
-                "url": "https://audio.streetthai.app/preview/special-days/when-is-your-birthday-reply-1-female-826614db395f.mp3",
-                "source": "preview",
-                "timing": {
-                  "starts": [0.18, 0.52, 0.64, 0.86, 1.08, 1.56],
-                  "ends": [0.52, 0.64, 0.86, 1.08, 1.54, 1.8],
-                  "length": 1.99
-                }
-              }
-            }
-          }
-        },
-        {
-          "meaning": "It's tomorrow!",
-          "lines": {
-            "male": {
-              "thai": "พรุ่งนี้เลยครับ",
-              "particle": "kráp",
-              "syllables": [
-                {
-                  "soundSpelling": "prûng",
-                  "tone": "falling",
-                  "joinsNext": true
-                },
-                {
-                  "soundSpelling": "níi",
-                  "tone": "high",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "ləəi",
-                  "tone": "mid",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "kráp",
-                  "tone": "high",
-                  "joinsNext": false
-                }
-              ],
-              "wordMeanings": ["tomorrow", "really"],
-              "clip": {
-                "url": "https://audio.streetthai.app/preview/special-days/when-is-your-birthday-reply-2-male-6b2ebb7003e6.mp3",
-                "source": "preview",
-                "timing": {
-                  "starts": [0.12, 0.48, 0.76, 1.06],
-                  "ends": [0.48, 0.76, 1.06, 1.46],
-                  "length": 1.72
-                }
-              }
-            },
-            "female": {
-              "thai": "พรุ่งนี้เลยค่ะ",
-              "particle": "kâ",
-              "syllables": [
-                {
-                  "soundSpelling": "prûng",
-                  "tone": "falling",
-                  "joinsNext": true
-                },
-                {
-                  "soundSpelling": "níi",
-                  "tone": "high",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "ləəi",
-                  "tone": "mid",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "kâ",
-                  "tone": "falling",
-                  "joinsNext": false
-                }
-              ],
-              "wordMeanings": ["tomorrow", "really"],
-              "clip": {
-                "url": "https://audio.streetthai.app/preview/special-days/when-is-your-birthday-reply-2-female-e2e5c2c55412.mp3",
-                "source": "preview",
-                "timing": {
-                  "starts": [0.14, 0.52, 0.76, 1.04],
-                  "ends": [0.5, 0.76, 1.04, 1.34],
-                  "length": 1.65
-                }
-              }
-            }
-          }
-        }
-      ]
-    },
-    {
-      "id": "my-birthday-in-may",
-      "status": "generated",
-      "meaning": "My birthday is in May.",
-      "tip": "Put your own month in place of May, and keep dʉan, month, in front of it.",
-      "lines": {
-        "male": {
-          "thai": "วันเกิดเดือนพฤษภาคมครับ",
-          "particle": "kráp",
-          "syllables": [
-            {
-              "soundSpelling": "wan",
-              "tone": "mid",
-              "joinsNext": true
-            },
-            {
-              "soundSpelling": "gə̀ət",
-              "tone": "low",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "dʉan",
-              "tone": "mid",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "prʉ́t",
-              "tone": "high",
-              "joinsNext": true
-            },
-            {
-              "soundSpelling": "sà",
-              "tone": "low",
-              "joinsNext": true
-            },
-            {
-              "soundSpelling": "paa",
-              "tone": "mid",
-              "joinsNext": true
-            },
-            {
-              "soundSpelling": "kom",
-              "tone": "mid",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "kráp",
-              "tone": "high",
-              "joinsNext": false
-            }
-          ],
-          "wordMeanings": ["birthday", "month", "May"],
-          "clip": {
-            "url": "https://audio.streetthai.app/preview/special-days/my-birthday-in-may-male-801df5961846.mp3",
-            "source": "preview",
-            "timing": {
-              "starts": [0.28, 0.48, 1, 1.32, 1.44, 1.64, 1.84, 2.26],
-              "ends": [0.48, 1, 1.32, 1.44, 1.64, 1.84, 2.26, 2.52],
-              "length": 2.66
-            }
-          }
-        },
-        "female": {
-          "thai": "วันเกิดเดือนพฤษภาคมค่ะ",
-          "particle": "kâ",
-          "syllables": [
-            {
-              "soundSpelling": "wan",
-              "tone": "mid",
-              "joinsNext": true
-            },
-            {
-              "soundSpelling": "gə̀ət",
-              "tone": "low",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "dʉan",
-              "tone": "mid",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "prʉ́t",
-              "tone": "high",
-              "joinsNext": true
-            },
-            {
-              "soundSpelling": "sà",
-              "tone": "low",
-              "joinsNext": true
-            },
-            {
-              "soundSpelling": "paa",
-              "tone": "mid",
-              "joinsNext": true
-            },
-            {
-              "soundSpelling": "kom",
-              "tone": "mid",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "kâ",
-              "tone": "falling",
-              "joinsNext": false
-            }
-          ],
-          "wordMeanings": ["birthday", "month", "May"],
-          "clip": {
-            "url": "https://audio.streetthai.app/preview/special-days/my-birthday-in-may-female-ce29e37dad08.mp3",
-            "source": "preview",
-            "timing": {
-              "starts": [0.16, 0.36, 0.86, 1.18, 1.36, 1.58, 1.94, 2.28],
-              "ends": [0.36, 0.86, 1.18, 1.36, 1.58, 1.78, 2.26, 2.56],
-              "length": 2.72
-            }
-          }
-        }
-      },
-      "replyVariants": [
-        {
-          "meaning": "Mine too!",
-          "lines": {
-            "male": {
-              "thai": "เหมือนกันเลยครับ",
-              "particle": "kráp",
-              "syllables": [
-                {
-                  "soundSpelling": "mʉ̌an",
-                  "tone": "rising",
-                  "joinsNext": true
-                },
-                {
-                  "soundSpelling": "gan",
-                  "tone": "mid",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "ləəi",
-                  "tone": "mid",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "kráp",
-                  "tone": "high",
-                  "joinsNext": false
-                }
-              ],
-              "wordMeanings": ["also", "really"],
-              "clip": {
-                "url": "https://audio.streetthai.app/preview/special-days/my-birthday-in-may-reply-1-male-0105ccfa30e6.mp3",
-                "source": "preview",
-                "timing": {
-                  "starts": [0.2, 0.62, 0.76, 1.02],
-                  "ends": [0.62, 0.76, 1.02, 1.34],
-                  "length": 1.52
-                }
-              }
-            },
-            "female": {
-              "thai": "เหมือนกันเลยค่ะ",
-              "particle": "kâ",
-              "syllables": [
-                {
-                  "soundSpelling": "mʉ̌an",
-                  "tone": "rising",
-                  "joinsNext": true
-                },
-                {
-                  "soundSpelling": "gan",
-                  "tone": "mid",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "ləəi",
-                  "tone": "mid",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "kâ",
-                  "tone": "falling",
-                  "joinsNext": false
-                }
-              ],
-              "wordMeanings": ["also", "really"],
-              "clip": {
-                "url": "https://audio.streetthai.app/preview/special-days/my-birthday-in-may-reply-1-female-da475e70ef71.mp3",
-                "source": "preview",
-                "timing": {
-                  "starts": [0.1, 0.54, 0.7, 1.06],
-                  "ends": [0.54, 0.7, 1.06, 1.34],
-                  "length": 1.57
-                }
-              }
-            }
-          }
-        },
-        {
-          "meaning": "That's next month!",
-          "lines": {
-            "male": {
-              "thai": "เดือนหน้าแล้วนะครับ",
-              "particle": "kráp",
-              "syllables": [
-                {
-                  "soundSpelling": "dʉan",
-                  "tone": "mid",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "nâa",
-                  "tone": "falling",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "lɛ́ɛo",
-                  "tone": "high",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "ná",
-                  "tone": "high",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "kráp",
-                  "tone": "high",
-                  "joinsNext": false
-                }
-              ],
-              "wordMeanings": ["month", "next", "already", "okay?"],
-              "clip": {
-                "url": "https://audio.streetthai.app/preview/special-days/my-birthday-in-may-reply-2-male-98a29789d4db.mp3",
-                "source": "preview",
-                "timing": {
-                  "starts": [0.24, 0.62, 0.94, 1.22, 1.38],
-                  "ends": [0.62, 0.94, 1.22, 1.36, 1.68],
-                  "length": 1.85
-                }
-              }
-            },
-            "female": {
-              "thai": "เดือนหน้าแล้วนะคะ",
-              "particle": "ká",
-              "syllables": [
-                {
-                  "soundSpelling": "dʉan",
-                  "tone": "mid",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "nâa",
-                  "tone": "falling",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "lɛ́ɛo",
-                  "tone": "high",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "ná",
-                  "tone": "high",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "ká",
-                  "tone": "high",
-                  "joinsNext": false
-                }
-              ],
-              "wordMeanings": ["month", "next", "already", "okay?"],
-              "clip": {
-                "url": "https://audio.streetthai.app/preview/special-days/my-birthday-in-may-reply-2-female-7b64ded10c37.mp3",
-                "source": "preview",
-                "timing": {
-                  "starts": [0.18, 0.52, 0.82, 1.12, 1.28],
-                  "ends": [0.52, 0.82, 1.12, 1.28, 1.6],
-                  "length": 1.85
                 }
               }
             }
@@ -1904,6 +1353,558 @@
       ]
     },
     {
+      "id": "when-is-your-birthday",
+      "status": "generated",
+      "meaning": "When is your birthday?",
+      "tip": "To answer, say wan-gə̀ət dʉan, birthday month, and then the name of the month.",
+      "lines": {
+        "male": {
+          "thai": "วันเกิดเมื่อไหร่ครับ",
+          "particle": "kráp",
+          "syllables": [
+            {
+              "soundSpelling": "wan",
+              "tone": "mid",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "gə̀ət",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "mʉ̂a",
+              "tone": "falling",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "rài",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kráp",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["birthday", "when"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/special-days/when-is-your-birthday-male-936e895d1147.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.3, 0.48, 0.98, 1.16, 1.46],
+              "ends": [0.48, 0.98, 1.16, 1.44, 1.72],
+              "length": 1.88
+            }
+          }
+        },
+        "female": {
+          "thai": "วันเกิดเมื่อไหร่คะ",
+          "particle": "ká",
+          "syllables": [
+            {
+              "soundSpelling": "wan",
+              "tone": "mid",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "gə̀ət",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "mʉ̂a",
+              "tone": "falling",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "rài",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "ká",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["birthday", "when"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/special-days/when-is-your-birthday-female-f1c2b7c5423c.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.22, 0.4, 0.86, 1.04, 1.38],
+              "ends": [0.4, 0.86, 1.04, 1.38, 1.62],
+              "length": 1.85
+            }
+          }
+        }
+      },
+      "replyVariants": [
+        {
+          "meaning": "It's in May.",
+          "lines": {
+            "male": {
+              "thai": "เดือนพฤษภาคมครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "dʉan",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "prʉ́t",
+                  "tone": "high",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "sà",
+                  "tone": "low",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "paa",
+                  "tone": "mid",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "kom",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["month", "May"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/special-days/when-is-your-birthday-reply-1-male-2b4bb106a514.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.22, 0.56, 0.68, 0.9, 1.12, 1.58],
+                  "ends": [0.56, 0.68, 0.9, 1.12, 1.56, 1.88],
+                  "length": 2.01
+                }
+              }
+            },
+            "female": {
+              "thai": "เดือนพฤษภาคมค่ะ",
+              "particle": "kâ",
+              "syllables": [
+                {
+                  "soundSpelling": "dʉan",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "prʉ́t",
+                  "tone": "high",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "sà",
+                  "tone": "low",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "paa",
+                  "tone": "mid",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "kom",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kâ",
+                  "tone": "falling",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["month", "May"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/special-days/when-is-your-birthday-reply-1-female-826614db395f.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.18, 0.52, 0.64, 0.86, 1.08, 1.56],
+                  "ends": [0.52, 0.64, 0.86, 1.08, 1.54, 1.8],
+                  "length": 1.99
+                }
+              }
+            }
+          }
+        },
+        {
+          "meaning": "It's tomorrow!",
+          "lines": {
+            "male": {
+              "thai": "พรุ่งนี้เลยครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "prûng",
+                  "tone": "falling",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "níi",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ləəi",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["tomorrow", "really"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/special-days/when-is-your-birthday-reply-2-male-6b2ebb7003e6.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.12, 0.48, 0.76, 1.06],
+                  "ends": [0.48, 0.76, 1.06, 1.46],
+                  "length": 1.72
+                }
+              }
+            },
+            "female": {
+              "thai": "พรุ่งนี้เลยค่ะ",
+              "particle": "kâ",
+              "syllables": [
+                {
+                  "soundSpelling": "prûng",
+                  "tone": "falling",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "níi",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ləəi",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kâ",
+                  "tone": "falling",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["tomorrow", "really"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/special-days/when-is-your-birthday-reply-2-female-e2e5c2c55412.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.14, 0.52, 0.76, 1.04],
+                  "ends": [0.5, 0.76, 1.04, 1.34],
+                  "length": 1.65
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "my-birthday-in-may",
+      "status": "generated",
+      "meaning": "My birthday is in May.",
+      "tip": "Put your own month in place of May, and keep dʉan, month, in front of it.",
+      "lines": {
+        "male": {
+          "thai": "วันเกิดเดือนพฤษภาคมครับ",
+          "particle": "kráp",
+          "syllables": [
+            {
+              "soundSpelling": "wan",
+              "tone": "mid",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "gə̀ət",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "dʉan",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "prʉ́t",
+              "tone": "high",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "sà",
+              "tone": "low",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "paa",
+              "tone": "mid",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "kom",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kráp",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["birthday", "month", "May"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/special-days/my-birthday-in-may-male-801df5961846.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.28, 0.48, 1, 1.32, 1.44, 1.64, 1.84, 2.26],
+              "ends": [0.48, 1, 1.32, 1.44, 1.64, 1.84, 2.26, 2.52],
+              "length": 2.66
+            }
+          }
+        },
+        "female": {
+          "thai": "วันเกิดเดือนพฤษภาคมค่ะ",
+          "particle": "kâ",
+          "syllables": [
+            {
+              "soundSpelling": "wan",
+              "tone": "mid",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "gə̀ət",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "dʉan",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "prʉ́t",
+              "tone": "high",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "sà",
+              "tone": "low",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "paa",
+              "tone": "mid",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "kom",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kâ",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["birthday", "month", "May"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/special-days/my-birthday-in-may-female-ce29e37dad08.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.16, 0.36, 0.86, 1.18, 1.36, 1.58, 1.94, 2.28],
+              "ends": [0.36, 0.86, 1.18, 1.36, 1.58, 1.78, 2.26, 2.56],
+              "length": 2.72
+            }
+          }
+        }
+      },
+      "replyVariants": [
+        {
+          "meaning": "Mine too!",
+          "lines": {
+            "male": {
+              "thai": "เหมือนกันเลยครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "mʉ̌an",
+                  "tone": "rising",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "gan",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ləəi",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["also", "really"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/special-days/my-birthday-in-may-reply-1-male-0105ccfa30e6.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.2, 0.62, 0.76, 1.02],
+                  "ends": [0.62, 0.76, 1.02, 1.34],
+                  "length": 1.52
+                }
+              }
+            },
+            "female": {
+              "thai": "เหมือนกันเลยค่ะ",
+              "particle": "kâ",
+              "syllables": [
+                {
+                  "soundSpelling": "mʉ̌an",
+                  "tone": "rising",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "gan",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ləəi",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kâ",
+                  "tone": "falling",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["also", "really"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/special-days/my-birthday-in-may-reply-1-female-da475e70ef71.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.1, 0.54, 0.7, 1.06],
+                  "ends": [0.54, 0.7, 1.06, 1.34],
+                  "length": 1.57
+                }
+              }
+            }
+          }
+        },
+        {
+          "meaning": "That's next month!",
+          "lines": {
+            "male": {
+              "thai": "เดือนหน้าแล้วนะครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "dʉan",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "nâa",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "lɛ́ɛo",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ná",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["month", "next", "already", "okay?"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/special-days/my-birthday-in-may-reply-2-male-98a29789d4db.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.24, 0.62, 0.94, 1.22, 1.38],
+                  "ends": [0.62, 0.94, 1.22, 1.36, 1.68],
+                  "length": 1.85
+                }
+              }
+            },
+            "female": {
+              "thai": "เดือนหน้าแล้วนะคะ",
+              "particle": "ká",
+              "syllables": [
+                {
+                  "soundSpelling": "dʉan",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "nâa",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "lɛ́ɛo",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ná",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ká",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["month", "next", "already", "okay?"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/special-days/my-birthday-in-may-reply-2-female-7b64ded10c37.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.18, 0.52, 0.82, 1.12, 1.28],
+                  "ends": [0.52, 0.82, 1.12, 1.28, 1.6],
+                  "length": 1.85
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
       "id": "happy-new-year",
       "status": "generated",
       "meaning": "Happy New Year!",
@@ -2202,6 +2203,242 @@
                   "starts": [0.08, 0.26, 0.66, 0.9, 1.14],
                   "ends": [0.26, 0.66, 0.9, 1.12, 1.38],
                   "length": 1.59
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "good-luck",
+      "status": "generated",
+      "meaning": "Good luck!",
+      "tip": "Say it before an exam or a new job. People also say chôok dii when they say goodbye.",
+      "lines": {
+        "male": {
+          "thai": "โชคดีนะครับ",
+          "particle": "kráp",
+          "syllables": [
+            {
+              "soundSpelling": "chôok",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "dii",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "ná",
+              "tone": "high",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kráp",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["luck", "good", "softens"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/special-days/good-luck-male-a3bf2ea8f80e.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.22, 0.64, 0.84, 1],
+              "ends": [0.64, 0.84, 1, 1.3],
+              "length": 1.49
+            }
+          }
+        },
+        "female": {
+          "thai": "โชคดีนะคะ",
+          "particle": "ká",
+          "syllables": [
+            {
+              "soundSpelling": "chôok",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "dii",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "ná",
+              "tone": "high",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "ká",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["luck", "good", "softens"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/special-days/good-luck-female-f2bd92878307.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.18, 0.62, 0.84, 1.02],
+              "ends": [0.6, 0.84, 1.02, 1.38],
+              "length": 1.65
+            }
+          }
+        }
+      },
+      "replyVariants": [
+        {
+          "meaning": "Thank you!",
+          "lines": {
+            "male": {
+              "thai": "ขอบคุณครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "kɔ̀ɔp",
+                  "tone": "low",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "kun",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["thank you"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/greetings/thank-you-male-be670d876822.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.22, 0.6, 0.88],
+                  "ends": [0.58, 0.88, 1.3],
+                  "length": 1.65
+                }
+              }
+            },
+            "female": {
+              "thai": "ขอบคุณค่ะ",
+              "particle": "kâ",
+              "syllables": [
+                {
+                  "soundSpelling": "kɔ̀ɔp",
+                  "tone": "low",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "kun",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kâ",
+                  "tone": "falling",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["thank you"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/greetings/thank-you-female-48b868ba198f.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.16, 0.52, 0.9],
+                  "ends": [0.52, 0.88, 1.36],
+                  "length": 1.59
+                }
+              }
+            }
+          }
+        },
+        {
+          "meaning": "I'm a bit nervous.",
+          "lines": {
+            "male": {
+              "thai": "ตื่นเต้นนิดหน่อยครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "dtʉ̀ʉn",
+                  "tone": "low",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "dtên",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "nít",
+                  "tone": "high",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "nɔ̀i",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["nervous", "a little"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/special-days/good-luck-reply-2-male-52d667a75f78.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.12, 0.36, 0.78, 1, 1.34],
+                  "ends": [0.36, 0.78, 1, 1.34, 1.68],
+                  "length": 1.91
+                }
+              }
+            },
+            "female": {
+              "thai": "ตื่นเต้นนิดหน่อยค่ะ",
+              "particle": "kâ",
+              "syllables": [
+                {
+                  "soundSpelling": "dtʉ̀ʉn",
+                  "tone": "low",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "dtên",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "nít",
+                  "tone": "high",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "nɔ̀i",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kâ",
+                  "tone": "falling",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["nervous", "a little"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/special-days/good-luck-reply-2-female-693477a6af14.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.1, 0.4, 0.8, 1.02, 1.42],
+                  "ends": [0.38, 0.78, 1.02, 1.42, 1.7],
+                  "length": 1.93
                 }
               }
             }
@@ -2744,242 +2981,6 @@
                   "starts": [0.16, 0.46, 0.8, 1.1],
                   "ends": [0.42, 0.8, 1.1, 1.48],
                   "length": 1.75
-                }
-              }
-            }
-          }
-        }
-      ]
-    },
-    {
-      "id": "good-luck",
-      "status": "generated",
-      "meaning": "Good luck!",
-      "tip": "Say it before an exam or a new job. People also say chôok dii when they say goodbye.",
-      "lines": {
-        "male": {
-          "thai": "โชคดีนะครับ",
-          "particle": "kráp",
-          "syllables": [
-            {
-              "soundSpelling": "chôok",
-              "tone": "falling",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "dii",
-              "tone": "mid",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "ná",
-              "tone": "high",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "kráp",
-              "tone": "high",
-              "joinsNext": false
-            }
-          ],
-          "wordMeanings": ["luck", "good", "softens"],
-          "clip": {
-            "url": "https://audio.streetthai.app/preview/special-days/good-luck-male-a3bf2ea8f80e.mp3",
-            "source": "preview",
-            "timing": {
-              "starts": [0.22, 0.64, 0.84, 1],
-              "ends": [0.64, 0.84, 1, 1.3],
-              "length": 1.49
-            }
-          }
-        },
-        "female": {
-          "thai": "โชคดีนะคะ",
-          "particle": "ká",
-          "syllables": [
-            {
-              "soundSpelling": "chôok",
-              "tone": "falling",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "dii",
-              "tone": "mid",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "ná",
-              "tone": "high",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "ká",
-              "tone": "high",
-              "joinsNext": false
-            }
-          ],
-          "wordMeanings": ["luck", "good", "softens"],
-          "clip": {
-            "url": "https://audio.streetthai.app/preview/special-days/good-luck-female-f2bd92878307.mp3",
-            "source": "preview",
-            "timing": {
-              "starts": [0.18, 0.62, 0.84, 1.02],
-              "ends": [0.6, 0.84, 1.02, 1.38],
-              "length": 1.65
-            }
-          }
-        }
-      },
-      "replyVariants": [
-        {
-          "meaning": "Thank you!",
-          "lines": {
-            "male": {
-              "thai": "ขอบคุณครับ",
-              "particle": "kráp",
-              "syllables": [
-                {
-                  "soundSpelling": "kɔ̀ɔp",
-                  "tone": "low",
-                  "joinsNext": true
-                },
-                {
-                  "soundSpelling": "kun",
-                  "tone": "mid",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "kráp",
-                  "tone": "high",
-                  "joinsNext": false
-                }
-              ],
-              "wordMeanings": ["thank you"],
-              "clip": {
-                "url": "https://audio.streetthai.app/preview/greetings/thank-you-male-be670d876822.mp3",
-                "source": "preview",
-                "timing": {
-                  "starts": [0.22, 0.6, 0.88],
-                  "ends": [0.58, 0.88, 1.3],
-                  "length": 1.65
-                }
-              }
-            },
-            "female": {
-              "thai": "ขอบคุณค่ะ",
-              "particle": "kâ",
-              "syllables": [
-                {
-                  "soundSpelling": "kɔ̀ɔp",
-                  "tone": "low",
-                  "joinsNext": true
-                },
-                {
-                  "soundSpelling": "kun",
-                  "tone": "mid",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "kâ",
-                  "tone": "falling",
-                  "joinsNext": false
-                }
-              ],
-              "wordMeanings": ["thank you"],
-              "clip": {
-                "url": "https://audio.streetthai.app/preview/greetings/thank-you-female-48b868ba198f.mp3",
-                "source": "preview",
-                "timing": {
-                  "starts": [0.16, 0.52, 0.9],
-                  "ends": [0.52, 0.88, 1.36],
-                  "length": 1.59
-                }
-              }
-            }
-          }
-        },
-        {
-          "meaning": "I'm a bit nervous.",
-          "lines": {
-            "male": {
-              "thai": "ตื่นเต้นนิดหน่อยครับ",
-              "particle": "kráp",
-              "syllables": [
-                {
-                  "soundSpelling": "dtʉ̀ʉn",
-                  "tone": "low",
-                  "joinsNext": true
-                },
-                {
-                  "soundSpelling": "dtên",
-                  "tone": "falling",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "nít",
-                  "tone": "high",
-                  "joinsNext": true
-                },
-                {
-                  "soundSpelling": "nɔ̀i",
-                  "tone": "low",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "kráp",
-                  "tone": "high",
-                  "joinsNext": false
-                }
-              ],
-              "wordMeanings": ["nervous", "a little"],
-              "clip": {
-                "url": "https://audio.streetthai.app/preview/special-days/good-luck-reply-2-male-52d667a75f78.mp3",
-                "source": "preview",
-                "timing": {
-                  "starts": [0.12, 0.36, 0.78, 1, 1.34],
-                  "ends": [0.36, 0.78, 1, 1.34, 1.68],
-                  "length": 1.91
-                }
-              }
-            },
-            "female": {
-              "thai": "ตื่นเต้นนิดหน่อยค่ะ",
-              "particle": "kâ",
-              "syllables": [
-                {
-                  "soundSpelling": "dtʉ̀ʉn",
-                  "tone": "low",
-                  "joinsNext": true
-                },
-                {
-                  "soundSpelling": "dtên",
-                  "tone": "falling",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "nít",
-                  "tone": "high",
-                  "joinsNext": true
-                },
-                {
-                  "soundSpelling": "nɔ̀i",
-                  "tone": "low",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "kâ",
-                  "tone": "falling",
-                  "joinsNext": false
-                }
-              ],
-              "wordMeanings": ["nervous", "a little"],
-              "clip": {
-                "url": "https://audio.streetthai.app/preview/special-days/good-luck-reply-2-female-693477a6af14.mp3",
-                "source": "preview",
-                "timing": {
-                  "starts": [0.1, 0.4, 0.8, 1.02, 1.42],
-                  "ends": [0.38, 0.78, 1.02, 1.42, 1.7],
-                  "length": 1.93
                 }
               }
             }

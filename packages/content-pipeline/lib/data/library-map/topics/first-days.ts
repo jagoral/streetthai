@@ -9,6 +9,7 @@ export const firstDays: MapTopic = {
   bestKnown: "not-spicy",
   story:
     "People talk fast, so you ask them again. You order at Lek's, just how you like it, and take a taxi home. Then Bee leaves for the day, and your friend Nat arrives.",
+  canSay: "You can order food the way you like it, pay and ask for help, in Thai.",
   cultureNotes: [],
   scenes: [
     {

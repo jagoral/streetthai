@@ -8,7 +8,8 @@ export const reactions: MapTopic = {
   promise: "React out loud, not just with a smile.",
   bestKnown: "so-cute",
   story:
-    "Nat is awake and comes over. First the photos: a puppy, a beach, a bad haircut, a cake Nat baked. Then lost sunglasses, a driving test, a new baby. Over coffee, you make a plan.",
+    "Nat shows you photos: a puppy, a beach, a bad haircut, a cake Nat baked. Then lost sunglasses, a driving test, a new baby. You knock over a coffee, and Nat has a plan.",
+  canSay: "You can react to good and bad news and say yes to a plan, in Thai.",
   cultureNotes: [],
   scenes: [
     {
@@ -121,6 +122,18 @@ export const reactions: MapTopic = {
       title: "Over coffee",
       phrases: [
         {
+          id: "didnt-mean-to",
+          meaning: "I didn't mean to.",
+          intent:
+            "Say after an apology that it was an accident, such as stepping on a foot or knocking over a glass: not, did, on purpose (mâi dâai dtâng-jai). Without the word for sorry: the Learner says that first, as its own polite line.",
+          hint: "Keep the two replies and the Word Meanings of the words that stay. The tip, in exactly these words: First say kɔ̌ɔ-tôot, sorry, with the polite word. Then say this, for a small accident such as a spilled drink.",
+          sentence: "statement",
+          to: "friend",
+          verbs: [],
+          warnings: [],
+          replies: ["Never mind.", "It's a small thing."],
+        },
+        {
           id: "really",
           meaning: "Really?",
           intent: 'Surprised "Really?" that invites the other person to go on.',
@@ -155,18 +168,6 @@ export const reactions: MapTopic = {
           warnings: ["word-for-word", "register"],
           replies: ["Let's get noodles, then.", "Are you sure?"],
           localUse: "Said flatly, it can sound as if you do not care, so say it with a smile.",
-        },
-        {
-          id: "didnt-mean-to",
-          meaning: "I didn't mean to.",
-          intent:
-            "Say after an apology that it was an accident, such as stepping on a foot or knocking over a glass: not, did, on purpose (mâi dâai dtâng-jai). Without the word for sorry: the Learner says that first, as its own polite line.",
-          hint: "Keep the two replies and the Word Meanings of the words that stay. The tip, in exactly these words: First say kɔ̌ɔ-tôot, sorry, with the polite word. Then say this, for a small accident such as a spilled drink.",
-          sentence: "statement",
-          to: "friend",
-          verbs: [],
-          warnings: [],
-          replies: ["Never mind.", "It's a small thing."],
         },
       ],
     },

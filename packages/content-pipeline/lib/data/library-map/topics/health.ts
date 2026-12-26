@@ -9,11 +9,13 @@ export const health: MapTopic = {
   bestKnown: "dont-feel-well",
   story:
     "Too much sun, too much chili. A pharmacy is still open, and you say where it hurts. You also learn what to say after an accident, or when a friend has bad news.",
+  canSay:
+    "You can say where it hurts, ask for medicine and ask somebody to call the police, in Thai.",
   cultureNotes: [],
   scenes: [
     {
       id: "at-the-pharmacy",
-      title: "At the pharmacy",
+      title: "Where it hurts",
       phrases: [
         {
           id: "dont-feel-well",
@@ -70,6 +72,25 @@ export const health: MapTopic = {
           warnings: [],
           replies: ["Does it hurt a lot?", "Did you fall?"],
         },
+      ],
+    },
+    {
+      id: "medicine-for-a-friend",
+      title: "For a friend",
+      phrases: [
+        {
+          id: "my-friend-is-ill",
+          meaning: "My friend is ill.",
+          intent:
+            "Tell a pharmacist, a nurse or hotel staff that the person with you is not well, not you.",
+          hint: 'Built like "I don\'t feel well.", with the word for friend in front. The tip says only how to swap the person. Claim nothing about any illness and give no advice.',
+          sentence: "statement",
+          to: "pharmacist",
+          verbs: [],
+          warnings: [],
+          replies: ["What's wrong?", "Since when?"],
+          swapIn: "Another person, such as my child or my partner.",
+        },
         {
           id: "medicine-for-this",
           meaning: "Do you have medicine for this?",
@@ -90,25 +111,6 @@ export const health: MapTopic = {
           warnings: ["word-for-word"],
           replies: ["Three times, after food.", "Once, before bed."],
         },
-      ],
-    },
-    {
-      id: "when-it-goes-wrong",
-      title: "Trouble and bad news",
-      phrases: [
-        {
-          id: "my-friend-is-ill",
-          meaning: "My friend is ill.",
-          intent:
-            "Tell a pharmacist, a nurse or hotel staff that the person with you is not well, not you.",
-          hint: 'Built like "I don\'t feel well.", with the word for friend in front. The tip says only how to swap the person. Claim nothing about any illness and give no advice.',
-          sentence: "statement",
-          to: "pharmacist",
-          verbs: [],
-          warnings: [],
-          replies: ["What's wrong?", "Since when?"],
-          swapIn: "Another person, such as my child or my partner.",
-        },
         {
           id: "get-well-soon",
           meaning: "Get well soon!",
@@ -121,6 +123,12 @@ export const health: MapTopic = {
           warnings: [],
           replies: ["Thank you.", "I feel better already."],
         },
+      ],
+    },
+    {
+      id: "when-it-goes-wrong",
+      title: "Trouble and bad news",
+      phrases: [
         {
           id: "fell-off-scooter",
           meaning: "I fell off my scooter.",

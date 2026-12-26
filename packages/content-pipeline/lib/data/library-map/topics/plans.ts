@@ -9,6 +9,7 @@ export const plans: MapTopic = {
   bestKnown: "lets-go-eat",
   story:
     "Nat texts: dinner tonight? You agree on a place and still arrive late. Nat's friends are there too. After two plates and one beer you are all planning a trip to the sea.",
+  canSay: "You can invite friends, agree on a time and a place, and book a table, in Thai.",
   cultureNotes: [],
   scenes: [
     {
@@ -38,17 +39,6 @@ export const plans: MapTopic = {
             "Fine with friends. To someone you have just met it can sound like asking for a date.",
         },
         {
-          id: "lets-go-eat",
-          meaning: "Let's go eat!",
-          intent: "Suggest going out for food together.",
-          hint: "In the line, kâao means meal. The tip does not repeat what kâao means: it says that the line works for one friend or a whole group.",
-          sentence: "statement",
-          to: "friend",
-          verbs: ["eat", "go"],
-          warnings: [],
-          replies: ["Let's go!", "Where shall we eat?"],
-        },
-        {
           id: "cant-go-today",
           meaning: "I can't go today.",
           intent: "Turn down an invitation without a long excuse.",
@@ -58,6 +48,17 @@ export const plans: MapTopic = {
           verbs: ["go", "can"],
           warnings: ["word-for-word"],
           replies: ["What a pity!", "That's OK, next time."],
+        },
+        {
+          id: "lets-go-eat",
+          meaning: "Let's go eat!",
+          intent: "Suggest going out for food together.",
+          hint: "In the line, kâao means meal. The tip does not repeat what kâao means: it says that the line works for one friend or a whole group.",
+          sentence: "statement",
+          to: "friend",
+          verbs: ["eat", "go"],
+          warnings: [],
+          replies: ["Let's go!", "Where shall we eat?"],
         },
         {
           id: "where-shall-we-meet",
@@ -101,6 +102,16 @@ export const plans: MapTopic = {
       title: "A table for tonight",
       phrases: [
         {
+          id: "any-free-table",
+          meaning: "Do you have a free table?",
+          intent: "At the door of a restaurant, or on the phone, ask whether there is a table.",
+          sentence: "question",
+          to: "staff",
+          verbs: ["have"],
+          warnings: [],
+          replies: ["How many of you?", "We are full. Can you wait?"],
+        },
+        {
           id: "book-a-table",
           meaning: "I'd like to book a table.",
           intent: "Book a table at a restaurant, on the phone or at the door.",
@@ -133,16 +144,6 @@ export const plans: MapTopic = {
           warnings: [],
           replies: ["Inside or outside?", "OK, see you tonight."],
           swapIn: "Another number.",
-        },
-        {
-          id: "any-free-table",
-          meaning: "Do you have a free table?",
-          intent: "At the door of a restaurant, or on the phone, ask whether there is a table.",
-          sentence: "question",
-          to: "staff",
-          verbs: ["have"],
-          warnings: [],
-          replies: ["How many of you?", "We are full. Can you wait?"],
         },
       ],
     },

@@ -5,9 +5,9 @@
  */
 export const believableAnswers: Readonly<Record<string, readonly string[]>> = {
   "my-name-sam": ["Do you like it here?", "What do you do?"],
-  "thank-you": ["OK!", "Twenty baht."],
-  "dont-understand": ["I'll write it down.", "Sorry!"],
-  "speak-slowly": ["I'll write it down.", "Where did you learn?"],
+  "thank-you": ["It's nothing.", "OK!"],
+  "dont-understand": ["Let's ask someone else.", "Sorry!"],
+  "speak-slowly": ["OK!", "Sure, no problem."],
   "im-off-see-you": ["Where are you going?", "Have you eaten yet?"],
   "how-much": ["Just a moment, please.", "Wait a moment, please."],
   "have-this-one": ["Just a moment, please.", "Sure."],
@@ -17,6 +17,7 @@ export const believableAnswers: Readonly<Record<string, readonly string[]>> = {
   "dont-know": ["Just have a look!", "Where do you want to go?"],
   "learning-thai": ["Where did you learn?", "What do you do?"],
   "where-from": ["I live here too.", "I've been up north."],
+  "live-here": ["What do you do?", "You speak really well!"],
   "from-uk": ["What do you do?", "Where did you learn?"],
   "nice-to-meet-you": ["Where are you from?", "Do you like it here?"],
   "hows-it-going": ["Not so well.", "You look tired, though."],

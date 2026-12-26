@@ -8,6 +8,7 @@
       "title": "First words",
       "access": "free",
       "story": "You say hello to Bee, your new neighbour. Lek, at the food stall in your lane, talks fast, but you know what to say. You buy water and tell Bee you speak a little Thai.",
+      "canSay": "You can say hello, buy something and ask people to speak slower, in Thai.",
       "cultureNotes": [],
       "scenes": [
         {
@@ -339,16 +340,17 @@
       "title": "Getting to know people",
       "access": "free",
       "story": "You and Bee tell each other where you are from and how you are. In “Your first conversation” you say it all in one talk. Later you eat together and talk about work.",
+      "canSay": "You can say where you are from and what you do, and ask the same, in Thai.",
       "cultureNotes": [],
       "scenes": [
         {
           "id": "where-you-are-from",
-          "title": "Where you are from",
+          "title": "Meeting somebody new",
           "phrases": ["where-from", "from-uk", "live-here", "on-holiday", "nice-to-meet-you"]
         },
         {
           "id": "how-are-you",
-          "title": "How are you?",
+          "title": "Small talk",
           "phrases": ["hows-it-going", "im-good", "do-you-like-thailand", "yes-i-like-it"]
         },
         {
@@ -358,10 +360,10 @@
             "eaten-yet",
             "eaten-already",
             "not-yet-hungry",
-            "table-for-two",
             "so-hot-today",
-            "where-toilet",
-            "delicious"
+            "table-for-two",
+            "delicious",
+            "where-toilet"
           ]
         },
         {
@@ -540,16 +542,6 @@
         "replies": 2
       },
       {
-        "id": "table-for-two",
-        "status": "generated",
-        "meaning": "There are two of us.",
-        "tones": {
-          "male": "rising",
-          "female": "rising"
-        },
-        "replies": 2
-      },
-      {
         "id": "so-hot-today",
         "status": "generated",
         "meaning": "It's so hot today!",
@@ -560,12 +552,12 @@
         "replies": 2
       },
       {
-        "id": "where-toilet",
+        "id": "table-for-two",
         "status": "generated",
-        "meaning": "Where is the restroom?",
+        "meaning": "There are two of us.",
         "tones": {
-          "male": "falling",
-          "female": "falling"
+          "male": "rising",
+          "female": "rising"
         },
         "replies": 2
       },
@@ -576,6 +568,16 @@
         "tones": {
           "male": "low",
           "female": "low"
+        },
+        "replies": 2
+      },
+      {
+        "id": "where-toilet",
+        "status": "generated",
+        "meaning": "Where is the restroom?",
+        "tones": {
+          "male": "falling",
+          "female": "falling"
         },
         "replies": 2
       },
@@ -648,9 +650,39 @@
         "isVoiced": true
       },
       {
+        "id": "from-austria",
+        "status": "generated",
+        "meaning": "I'm from Austria.",
+        "isVoiced": true
+      },
+      {
+        "id": "from-belgium",
+        "status": "generated",
+        "meaning": "I'm from Belgium.",
+        "isVoiced": true
+      },
+      {
         "id": "from-canada",
         "status": "generated",
         "meaning": "I'm from Canada.",
+        "isVoiced": true
+      },
+      {
+        "id": "from-china",
+        "status": "generated",
+        "meaning": "I'm from China.",
+        "isVoiced": true
+      },
+      {
+        "id": "from-denmark",
+        "status": "generated",
+        "meaning": "I'm from Denmark.",
+        "isVoiced": true
+      },
+      {
+        "id": "from-finland",
+        "status": "generated",
+        "meaning": "I'm from Finland.",
         "isVoiced": true
       },
       {
@@ -672,15 +704,99 @@
         "isVoiced": true
       },
       {
+        "id": "from-ireland",
+        "status": "generated",
+        "meaning": "I'm from Ireland.",
+        "isVoiced": true
+      },
+      {
+        "id": "from-israel",
+        "status": "generated",
+        "meaning": "I'm from Israel.",
+        "isVoiced": true
+      },
+      {
+        "id": "from-italy",
+        "status": "generated",
+        "meaning": "I'm from Italy.",
+        "isVoiced": true
+      },
+      {
         "id": "from-japan",
         "status": "generated",
         "meaning": "I'm from Japan.",
         "isVoiced": true
       },
       {
+        "id": "from-malaysia",
+        "status": "generated",
+        "meaning": "I'm from Malaysia.",
+        "isVoiced": true
+      },
+      {
+        "id": "from-the-netherlands",
+        "status": "generated",
+        "meaning": "I'm from the Netherlands.",
+        "isVoiced": true
+      },
+      {
+        "id": "from-new-zealand",
+        "status": "generated",
+        "meaning": "I'm from New Zealand.",
+        "isVoiced": true
+      },
+      {
+        "id": "from-norway",
+        "status": "generated",
+        "meaning": "I'm from Norway.",
+        "isVoiced": true
+      },
+      {
+        "id": "from-the-philippines",
+        "status": "generated",
+        "meaning": "I'm from the Philippines.",
+        "isVoiced": true
+      },
+      {
         "id": "from-poland",
         "status": "generated",
         "meaning": "I'm from Poland.",
+        "isVoiced": true
+      },
+      {
+        "id": "from-russia",
+        "status": "generated",
+        "meaning": "I'm from Russia.",
+        "isVoiced": true
+      },
+      {
+        "id": "from-singapore",
+        "status": "generated",
+        "meaning": "I'm from Singapore.",
+        "isVoiced": true
+      },
+      {
+        "id": "from-south-korea",
+        "status": "generated",
+        "meaning": "I'm from Korea.",
+        "isVoiced": true
+      },
+      {
+        "id": "from-spain",
+        "status": "generated",
+        "meaning": "I'm from Spain.",
+        "isVoiced": true
+      },
+      {
+        "id": "from-sweden",
+        "status": "generated",
+        "meaning": "I'm from Sweden.",
+        "isVoiced": true
+      },
+      {
+        "id": "from-switzerland",
+        "status": "generated",
+        "meaning": "I'm from Switzerland.",
         "isVoiced": true
       },
       {
@@ -770,6 +886,7 @@
       "title": "First days",
       "access": "free",
       "story": "People talk fast, so you ask them again. You order at Lek's, just how you like it, and take a taxi home. Then Bee leaves for the day, and your friend Nat arrives.",
+      "canSay": "You can order food the way you like it, pay and ask for help, in Thai.",
       "cultureNotes": [],
       "scenes": [
         {
@@ -1173,7 +1290,8 @@
     "topic": {
       "title": "Everyday reactions",
       "access": "pass",
-      "story": "Nat is awake and comes over. First the photos: a puppy, a beach, a bad haircut, a cake Nat baked. Then lost sunglasses, a driving test, a new baby. Over coffee, you make a plan.",
+      "story": "Nat shows you photos: a puppy, a beach, a bad haircut, a cake Nat baked. Then lost sunglasses, a driving test, a new baby. You knock over a coffee, and Nat has a plan.",
+      "canSay": "You can react to good and bad news and say yes to a plan, in Thai.",
       "cultureNotes": [],
       "scenes": [
         {
@@ -1189,7 +1307,7 @@
         {
           "id": "over-coffee",
           "title": "Over coffee",
-          "phrases": ["really", "me-too", "up-to-you", "didnt-mean-to"]
+          "phrases": ["didnt-mean-to", "really", "me-too", "up-to-you"]
         },
         {
           "id": "nats-plan",
@@ -1336,6 +1454,16 @@
         "cue": "Nat's sister has a new baby."
       },
       {
+        "id": "didnt-mean-to",
+        "status": "generated",
+        "meaning": "I didn't mean to.",
+        "tones": {
+          "male": "falling",
+          "female": "falling"
+        },
+        "replies": 2
+      },
+      {
         "id": "really",
         "status": "generated",
         "meaning": "Really?",
@@ -1364,16 +1492,6 @@
         "tones": {
           "male": "high",
           "female": "high"
-        },
-        "replies": 2
-      },
-      {
-        "id": "didnt-mean-to",
-        "status": "generated",
-        "meaning": "I didn't mean to.",
-        "tones": {
-          "male": "falling",
-          "female": "falling"
         },
         "replies": 2
       },
@@ -1468,7 +1586,8 @@
     "topic": {
       "title": "About me",
       "access": "pass",
-      "story": "Two of Nat's friends join you. They want to know how long you are staying, how old you are and who you came with. They praise your Thai and ask what you eat.",
+      "story": "Two of Nat's friends join you. They ask how long you are staying and what to call you. You say who you came with and what you do not eat. They praise your Thai.",
+      "canSay": "You can talk about your stay and yourself, and say what you don't eat, in Thai.",
       "cultureNotes": [],
       "scenes": [
         {
@@ -1488,12 +1607,12 @@
           "id": "getting-to-know-you",
           "title": "Getting to know you",
           "phrases": [
+            "what-to-call-you",
             "came-alone",
             "came-with-partner",
             "not-married-yet",
             "younger-brother",
-            "im-thirty",
-            "what-to-call-you"
+            "im-thirty"
           ]
         },
         {
@@ -1628,6 +1747,16 @@
         "replies": 2
       },
       {
+        "id": "what-to-call-you",
+        "status": "generated",
+        "meaning": "What should I call you?",
+        "tones": {
+          "male": "falling",
+          "female": "falling"
+        },
+        "replies": 2
+      },
+      {
         "id": "came-alone",
         "status": "generated",
         "meaning": "I came alone.",
@@ -1674,16 +1803,6 @@
         "tones": {
           "male": "mid",
           "female": "mid"
-        },
-        "replies": 2
-      },
-      {
-        "id": "what-to-call-you",
-        "status": "generated",
-        "meaning": "What should I call you?",
-        "tones": {
-          "male": "falling",
-          "female": "falling"
         },
         "replies": 2
       },
@@ -1792,6 +1911,7 @@
       "title": "Street food and drinks",
       "access": "pass",
       "story": "Nat's friends leave, and you two go to Lek's for lunch. It is full, but there is space for two. You call Lek over, order your way, and find out how spicy \"a little\" is.",
+      "canSay": "You can order a meal and a cold drink, and say when the order is wrong, in Thai.",
       "cultureNotes": [],
       "scenes": [
         {
@@ -2144,6 +2264,7 @@
       "title": "Paying and shopping",
       "access": "pass",
       "story": "You and Nat cross the road to the market. You look and you bargain. Then you go to the 7-Eleven, and to a cafe, where the bill comes. Who is paying?",
+      "canSay": "You can ask to see something, ask for a lower price and ask for the bill, in Thai.",
       "cultureNotes": [],
       "scenes": [
         {
@@ -2491,6 +2612,7 @@
       "title": "Getting around",
       "access": "pass",
       "story": "Nat rides ahead to the old town, and you follow. You ask the way and take a taxi. To get around on your own, you rent a scooter for three days.",
+      "canSay": "You can ask the way, guide a taxi driver and rent a scooter, in Thai.",
       "cultureNotes": [],
       "scenes": [
         {
@@ -2812,6 +2934,7 @@
       "title": "What do you think?",
       "access": "pass",
       "story": "You and Nat talk about a film you have both seen. Nat asks what you think, and why. Then a Thai word comes up that you had forgotten.",
+      "canSay": "You can say what you think and why, and ask what a word means, in Thai.",
       "cultureNotes": [],
       "scenes": [
         {
@@ -2852,8 +2975,8 @@
         },
         {
           "id": "between-friends",
-          "title": "Between friends",
-          "phrases": ["can-you-do-it", "i-cant", "just-joking", "let-me-think"]
+          "title": "When Nat asks for help",
+          "phrases": ["can-you-do-it", "let-me-think", "i-cant", "just-joking"]
         }
       ],
       "bestKnown": "maybe",
@@ -3081,6 +3204,16 @@
         "replies": 2
       },
       {
+        "id": "let-me-think",
+        "status": "generated",
+        "meaning": "Let me think for a moment.",
+        "tones": {
+          "male": "rising",
+          "female": "rising"
+        },
+        "replies": 2
+      },
+      {
         "id": "i-cant",
         "status": "generated",
         "meaning": "I can't.",
@@ -3099,16 +3232,6 @@
           "female": "high"
         },
         "replies": 2
-      },
-      {
-        "id": "let-me-think",
-        "status": "generated",
-        "meaning": "Let me think for a moment.",
-        "tones": {
-          "male": "rising",
-          "female": "rising"
-        },
-        "replies": 2
       }
     ],
     "words": [],
@@ -3125,26 +3248,23 @@
       "title": "The weather",
       "access": "pass",
       "story": "You ask Nat about the weather. It is hot and very sunny, then the sky turns dark. You wait together for the rain to stop, and then it is nice and cool.",
+      "canSay": "You can talk about sun, wind and rain, and ask about the weather today, in Thai.",
       "cultureNotes": [],
       "scenes": [
         {
           "id": "whats-the-weather-like",
           "title": "What's the weather like?",
-          "phrases": [
-            "weather-today",
-            "very-sunny",
-            "very-windy",
-            "hotter-than-yesterday",
-            "like-rainy-season",
-            "not-going-if-it-rains"
-          ]
+          "phrases": ["weather-today", "very-sunny", "very-windy", "hotter-than-yesterday"]
+        },
+        {
+          "id": "before-the-rain",
+          "title": "Before the rain",
+          "phrases": ["rain-today", "going-to-rain", "not-going-if-it-rains", "like-rainy-season"]
         },
         {
           "id": "the-rain",
-          "title": "The rain",
+          "title": "In the rain",
           "phrases": [
-            "rain-today",
-            "going-to-rain",
             "its-raining",
             "have-an-umbrella",
             "wait-until-rain-stops",
@@ -3228,26 +3348,6 @@
         "replies": 2
       },
       {
-        "id": "like-rainy-season",
-        "status": "generated",
-        "meaning": "I like the rainy season.",
-        "tones": {
-          "male": "falling",
-          "female": "falling"
-        },
-        "replies": 2
-      },
-      {
-        "id": "not-going-if-it-rains",
-        "status": "generated",
-        "meaning": "If it rains, I'm not going.",
-        "tones": {
-          "male": "falling",
-          "female": "falling"
-        },
-        "replies": 2
-      },
-      {
         "id": "rain-today",
         "status": "generated",
         "meaning": "Is it going to rain today?",
@@ -3264,6 +3364,26 @@
         "tones": {
           "male": "rising",
           "female": "rising"
+        },
+        "replies": 2
+      },
+      {
+        "id": "not-going-if-it-rains",
+        "status": "generated",
+        "meaning": "If it rains, I'm not going.",
+        "tones": {
+          "male": "falling",
+          "female": "falling"
+        },
+        "replies": 2
+      },
+      {
+        "id": "like-rainy-season",
+        "status": "generated",
+        "meaning": "I like the rainy season.",
+        "tones": {
+          "male": "falling",
+          "female": "falling"
         },
         "replies": 2
       },
@@ -3331,7 +3451,8 @@
     "topic": {
       "title": "Free time",
       "access": "pass",
-      "story": "Bee sits down with you while Nat orders. Bee asks what you like, whether you know Chiang Mai, and whether you are tired. You ask back, and make plans for the north.",
+      "story": "Bee sits down with you while Nat orders. Bee asks what you like, whether you know Chiang Mai, and whether you are tired. You ask back about music, sport and work.",
+      "canSay": "You can talk about what you like, where you have been and how you feel, in Thai.",
       "cultureNotes": [],
       "scenes": [
         {
@@ -3340,6 +3461,7 @@
           "phrases": [
             "what-do-you-like-doing",
             "like-cooking",
+            "learn-to-cook",
             "like-music",
             "dont-like-running",
             "do-you-like-films",
@@ -3360,13 +3482,7 @@
         {
           "id": "ask-bee-back",
           "title": "Ask Bee back",
-          "phrases": [
-            "at-the-weekend",
-            "what-kind-of-music",
-            "play-any-sports",
-            "finish-work-when",
-            "learn-to-cook"
-          ]
+          "phrases": ["at-the-weekend", "what-kind-of-music", "play-any-sports", "finish-work-when"]
         },
         {
           "id": "how-do-you-feel",
@@ -3432,6 +3548,16 @@
         "tones": {
           "male": "falling",
           "female": "falling"
+        },
+        "replies": 2
+      },
+      {
+        "id": "learn-to-cook",
+        "status": "generated",
+        "meaning": "I want to learn to cook Thai food.",
+        "tones": {
+          "male": "low",
+          "female": "low"
         },
         "replies": 2
       },
@@ -3566,16 +3692,6 @@
         "replies": 2
       },
       {
-        "id": "learn-to-cook",
-        "status": "generated",
-        "meaning": "I want to learn to cook Thai food.",
-        "tones": {
-          "male": "low",
-          "female": "low"
-        },
-        "replies": 2
-      },
-      {
         "id": "im-happy",
         "status": "generated",
         "meaning": "I'm so glad!",
@@ -3650,6 +3766,7 @@
       "title": "Fruit",
       "access": "pass",
       "story": "The fruit seller waves you over. You taste, you ask, and you finally meet a durian. You pick your own mangoes and leave with a kilo and a cold shake.",
+      "canSay": "You can ask to taste fruit, buy it by the kilo and have it peeled, in Thai.",
       "cultureNotes": [],
       "scenes": [
         {
@@ -3895,6 +4012,7 @@
       "title": "Colours and clothes",
       "access": "pass",
       "story": "At the market, you and Nat both need a shirt for the temple. You cannot agree on a colour. The first one is too small, and the red one wins.",
+      "canSay": "You can choose a colour, try clothes on and ask for a bigger one, in Thai.",
       "cultureNotes": [],
       "scenes": [
         {
@@ -4107,6 +4225,7 @@
       "title": "Buses, trains and boats",
       "access": "pass",
       "story": "You go to the old town by bus, without Nat. You find the stop, give your seat to an older woman and get off at the right place. Then you plan a longer trip.",
+      "canSay": "You can ask for the right bus, buy a ticket and say where you get off, in Thai.",
       "cultureNotes": [],
       "scenes": [
         {
@@ -4383,19 +4502,20 @@
       "title": "At a hotel",
       "access": "pass",
       "story": "You arrive in a small town after dark. You look at a room first, then ask for a quieter one. In the morning you leave your bag at the desk.",
+      "canSay": "You can ask for a room, change it and check out, in Thai.",
       "cultureNotes": [],
       "scenes": [
         {
           "id": "is-there-a-room",
           "title": "Is there a room?",
           "phrases": [
-            "have-a-booking",
             "have-a-room",
             "see-the-room",
             "two-nights",
             "how-much-a-night",
             "a-cheaper-one",
-            "breakfast-included"
+            "breakfast-included",
+            "have-a-booking"
           ]
         },
         {
@@ -4458,16 +4578,6 @@
     },
     "phrases": [
       {
-        "id": "have-a-booking",
-        "status": "generated",
-        "meaning": "I have a booking.",
-        "tones": {
-          "male": "mid",
-          "female": "mid"
-        },
-        "replies": 2
-      },
-      {
         "id": "have-a-room",
         "status": "generated",
         "meaning": "Do you have a room?",
@@ -4521,6 +4631,16 @@
         "id": "breakfast-included",
         "status": "generated",
         "meaning": "Is breakfast included?",
+        "tones": {
+          "male": "mid",
+          "female": "mid"
+        },
+        "replies": 2
+      },
+      {
+        "id": "have-a-booking",
+        "status": "generated",
+        "meaning": "I have a booking.",
         "tones": {
           "male": "mid",
           "female": "mid"
@@ -4631,7 +4751,8 @@
     "topic": {
       "title": "Out and about",
       "access": "pass",
-      "story": "You and Nat see the temple and its small museum. Then you find a cafe, charge your phone, and end the afternoon with a massage and a cup of ginger tea.",
+      "story": "You and Nat see the temple and its small museum. Then you find a cafe, charge your phone, and end the afternoon with a massage.",
+      "canSay": "You can buy tickets, ask before you take a photo and book a massage, in Thai.",
       "cultureNotes": [],
       "scenes": [
         {
@@ -4931,6 +5052,7 @@
       "title": "Home and deliveries",
       "access": "pass",
       "story": "Back at the condo you rent for a month, a rider is at the wrong door and the air conditioner is warm. You drop off your washing and ask to stay another month.",
+      "canSay": "You can talk to a delivery rider, say what is broken and ask about the rent, in Thai.",
       "cultureNotes": [],
       "scenes": [
         {
@@ -5273,6 +5395,7 @@
       "title": "At the shop, bank and hairdresser's",
       "access": "pass",
       "story": "Your phone needs a Thai SIM card, you change money, a parcel has to go home, and your hair is too long. You do it all in one morning, on the same street.",
+      "canSay": "You can buy a SIM card, change money, send a parcel and get a haircut, in Thai.",
       "cultureNotes": [],
       "scenes": [
         {
@@ -5513,6 +5636,7 @@
       "title": "Plans with friends",
       "access": "pass",
       "story": "Nat texts: dinner tonight? You agree on a place and still arrive late. Nat's friends are there too. After two plates and one beer you are all planning a trip to the sea.",
+      "canSay": "You can invite friends, agree on a time and a place, and book a table, in Thai.",
       "cultureNotes": [],
       "scenes": [
         {
@@ -5521,8 +5645,8 @@
           "phrases": [
             "what-are-you-doing",
             "free-tonight",
-            "lets-go-eat",
             "cant-go-today",
+            "lets-go-eat",
             "where-shall-we-meet",
             "what-time",
             "see-you-at-seven"
@@ -5531,7 +5655,7 @@
         {
           "id": "a-table-for-tonight",
           "title": "A table for tonight",
-          "phrases": ["book-a-table", "for-tonight", "for-four-people", "any-free-table"]
+          "phrases": ["any-free-table", "book-a-table", "for-tonight", "for-four-people"]
         },
         {
           "id": "way-to-dinner",
@@ -5623,9 +5747,9 @@
         "replies": 2
       },
       {
-        "id": "lets-go-eat",
+        "id": "cant-go-today",
         "status": "generated",
-        "meaning": "Let's go eat!",
+        "meaning": "I can't go today.",
         "tones": {
           "male": "mid",
           "female": "mid"
@@ -5633,9 +5757,9 @@
         "replies": 2
       },
       {
-        "id": "cant-go-today",
+        "id": "lets-go-eat",
         "status": "generated",
-        "meaning": "I can't go today.",
+        "meaning": "Let's go eat!",
         "tones": {
           "male": "mid",
           "female": "mid"
@@ -5673,6 +5797,16 @@
         "replies": 2
       },
       {
+        "id": "any-free-table",
+        "status": "generated",
+        "meaning": "Do you have a free table?",
+        "tones": {
+          "male": "mid",
+          "female": "mid"
+        },
+        "replies": 2
+      },
+      {
         "id": "book-a-table",
         "status": "generated",
         "meaning": "I'd like to book a table.",
@@ -5699,16 +5833,6 @@
         "tones": {
           "male": "low",
           "female": "low"
-        },
-        "replies": 2
-      },
-      {
-        "id": "any-free-table",
-        "status": "generated",
-        "meaning": "Do you have a free table?",
-        "tones": {
-          "male": "mid",
-          "female": "mid"
         },
         "replies": 2
       },
@@ -5871,18 +5995,25 @@
     "topic": {
       "title": "A day by the sea",
       "access": "pass",
-      "story": "You and Nat take the first bus to the sea. You swim, sit on a mat in the shade and have lunch by the water. Then you take a small boat to an island.",
+      "story": "You and Nat go to the sea. You swim, sit on a mat in the shade and have lunch by the water. Then you take a small boat to an island.",
+      "canSay": "You can invite a friend to swim, order lunch by the sea and ask about a boat, in Thai.",
       "cultureNotes": [],
       "scenes": [
         {
           "id": "on-the-beach",
           "title": "On the beach",
-          "phrases": ["sea-is-beautiful", "can-you-swim", "lets-go-swimming", "water-is-cold"]
+          "phrases": [
+            "sea-is-beautiful",
+            "can-you-swim",
+            "lets-go-swimming",
+            "water-is-cold",
+            "shower-here"
+          ]
         },
         {
           "id": "mat-in-the-shade",
           "title": "A mat in the shade",
-          "phrases": ["sit-in-the-shade", "one-mat", "one-coconut", "some-ice", "shower-here"]
+          "phrases": ["sit-in-the-shade", "one-mat", "one-coconut", "some-ice"]
         },
         {
           "id": "lunch-by-the-sea",
@@ -5904,8 +6035,8 @@
             "how-much-boat",
             "how-many-islands",
             "where-get-on-boat",
-            "when-boat-back",
-            "are-we-going-now"
+            "are-we-going-now",
+            "when-boat-back"
           ]
         }
       ],
@@ -6000,6 +6131,16 @@
         "replies": 2
       },
       {
+        "id": "shower-here",
+        "status": "generated",
+        "meaning": "Is there a shower here?",
+        "tones": {
+          "male": "mid",
+          "female": "mid"
+        },
+        "replies": 2
+      },
+      {
         "id": "sit-in-the-shade",
         "status": "generated",
         "meaning": "Can we sit in the shade?",
@@ -6036,16 +6177,6 @@
         "tones": {
           "male": "rising",
           "female": "rising"
-        },
-        "replies": 2
-      },
-      {
-        "id": "shower-here",
-        "status": "generated",
-        "meaning": "Is there a shower here?",
-        "tones": {
-          "male": "mid",
-          "female": "mid"
         },
         "replies": 2
       },
@@ -6150,9 +6281,9 @@
         "replies": 2
       },
       {
-        "id": "when-boat-back",
+        "id": "are-we-going-now",
         "status": "generated",
-        "meaning": "What time does the boat come back?",
+        "meaning": "Is the boat leaving now?",
         "tones": {
           "male": "mid",
           "female": "mid"
@@ -6160,9 +6291,9 @@
         "replies": 2
       },
       {
-        "id": "are-we-going-now",
+        "id": "when-boat-back",
         "status": "generated",
-        "meaning": "Is the boat leaving now?",
+        "meaning": "What time does the boat come back?",
         "tones": {
           "male": "mid",
           "female": "mid"
@@ -6184,6 +6315,7 @@
       "title": "Visiting a friend",
       "access": "pass",
       "story": "Nat invites you home for dinner, and you bring Bee. You take off your shoes and give Nat some fruit. Nat has cooked too much food, and you leave late and very full.",
+      "canSay": "You can bring a gift, praise the food and thank your host, in Thai.",
       "cultureNotes": [],
       "scenes": [
         {
@@ -6475,6 +6607,7 @@
       "title": "Special days",
       "access": "pass",
       "story": "It is Lek's birthday, and Nat has a cake. You give Lek a small present and take a photo together. Then everybody talks about the next holiday, Songkran in April.",
+      "canSay": "You can give your good wishes, talk about birthdays and give a present, in Thai.",
       "cultureNotes": [],
       "scenes": [
         {
@@ -6482,18 +6615,18 @@
           "title": "A party",
           "phrases": [
             "happy-birthday",
-            "when-is-your-birthday",
-            "my-birthday-in-may",
             "this-is-a-present",
             "hope-you-like-it",
             "my-treat",
-            "photo-together"
+            "photo-together",
+            "when-is-your-birthday",
+            "my-birthday-in-may"
           ]
         },
         {
           "id": "good-wishes",
           "title": "Holidays and wishes",
-          "phrases": ["happy-new-year", "happy-songkran", "dont-splash-me", "good-luck"]
+          "phrases": ["happy-new-year", "good-luck", "happy-songkran", "dont-splash-me"]
         }
       ],
       "bestKnown": "happy-birthday",
@@ -6557,26 +6690,6 @@
         "replies": 2
       },
       {
-        "id": "when-is-your-birthday",
-        "status": "generated",
-        "meaning": "When is your birthday?",
-        "tones": {
-          "male": "mid",
-          "female": "mid"
-        },
-        "replies": 2
-      },
-      {
-        "id": "my-birthday-in-may",
-        "status": "generated",
-        "meaning": "My birthday is in May.",
-        "tones": {
-          "male": "mid",
-          "female": "mid"
-        },
-        "replies": 2
-      },
-      {
         "id": "this-is-a-present",
         "status": "generated",
         "meaning": "This is a present.",
@@ -6617,12 +6730,42 @@
         "replies": 2
       },
       {
+        "id": "when-is-your-birthday",
+        "status": "generated",
+        "meaning": "When is your birthday?",
+        "tones": {
+          "male": "mid",
+          "female": "mid"
+        },
+        "replies": 2
+      },
+      {
+        "id": "my-birthday-in-may",
+        "status": "generated",
+        "meaning": "My birthday is in May.",
+        "tones": {
+          "male": "mid",
+          "female": "mid"
+        },
+        "replies": 2
+      },
+      {
         "id": "happy-new-year",
         "status": "generated",
         "meaning": "Happy New Year!",
         "tones": {
           "male": "low",
           "female": "low"
+        },
+        "replies": 2
+      },
+      {
+        "id": "good-luck",
+        "status": "generated",
+        "meaning": "Good luck!",
+        "tones": {
+          "male": "falling",
+          "female": "falling"
         },
         "replies": 2
       },
@@ -6645,16 +6788,6 @@
           "female": "low"
         },
         "replies": 2
-      },
-      {
-        "id": "good-luck",
-        "status": "generated",
-        "meaning": "Good luck!",
-        "tones": {
-          "male": "falling",
-          "female": "falling"
-        },
-        "replies": 2
       }
     ],
     "words": [],
@@ -6671,27 +6804,34 @@
       "title": "Health and help",
       "access": "pass",
       "story": "Too much sun, too much chili. A pharmacy is still open, and you say where it hurts. You also learn what to say after an accident, or when a friend has bad news.",
+      "canSay": "You can say where it hurts, ask for medicine and ask somebody to call the police, in Thai.",
       "cultureNotes": [],
       "scenes": [
         {
           "id": "at-the-pharmacy",
-          "title": "At the pharmacy",
+          "title": "Where it hurts",
           "phrases": [
             "dont-feel-well",
             "headache",
             "stomach-hurts",
             "have-a-fever",
-            "it-hurts-here",
+            "it-hurts-here"
+          ]
+        },
+        {
+          "id": "medicine-for-a-friend",
+          "title": "For a friend",
+          "phrases": [
+            "my-friend-is-ill",
             "medicine-for-this",
-            "how-many-times-a-day"
+            "how-many-times-a-day",
+            "get-well-soon"
           ]
         },
         {
           "id": "when-it-goes-wrong",
           "title": "Trouble and bad news",
           "phrases": [
-            "my-friend-is-ill",
-            "get-well-soon",
             "fell-off-scooter",
             "call-the-police",
             "lost-my-phone",
@@ -6793,6 +6933,16 @@
         "replies": 2
       },
       {
+        "id": "my-friend-is-ill",
+        "status": "generated",
+        "meaning": "My friend is ill.",
+        "tones": {
+          "male": "falling",
+          "female": "falling"
+        },
+        "replies": 2
+      },
+      {
         "id": "medicine-for-this",
         "status": "generated",
         "meaning": "Do you have medicine for this?",
@@ -6809,16 +6959,6 @@
         "tones": {
           "male": "mid",
           "female": "mid"
-        },
-        "replies": 2
-      },
-      {
-        "id": "my-friend-is-ill",
-        "status": "generated",
-        "meaning": "My friend is ill.",
-        "tones": {
-          "male": "falling",
-          "female": "falling"
         },
         "replies": 2
       },
@@ -6898,6 +7038,7 @@
       "title": "Muay Thai",
       "access": "pass",
       "story": "You are well again, and Lek calls out as you walk to your first class. The trainer lends you gloves, shows you a kick, holds the pads, and does not believe you are tired.",
+      "canSay": "You can ask about a class, ask for a lighter round and ask for a rest, in Thai.",
       "cultureNotes": [],
       "scenes": [
         {
@@ -7125,6 +7266,12 @@
         "isVoiced": true
       },
       {
+        "id": "word-half",
+        "status": "generated",
+        "meaning": "half",
+        "isVoiced": true
+      },
+      {
         "id": "word-one",
         "status": "generated",
         "meaning": "one",
@@ -7207,12 +7354,6 @@
         "status": "generated",
         "meaning": "ten thousand",
         "isVoiced": true
-      },
-      {
-        "id": "word-half",
-        "status": "generated",
-        "meaning": "half",
-        "isVoiced": true
       }
     ],
     "prices": [],
@@ -7226,7 +7367,7 @@
     "isWhole": true,
     "wordSet": {
       "title": "Bigger numbers",
-      "note": "Said short: rɔ́ɔi yîi 120, rɔ́ɔi hâa 150, pan sɔ̌ɔng 1,200. In full: nʉ̀ng rɔ́ɔi hâa bàat 105.",
+      "note": "Short: rɔ́ɔi yîi 120, rɔ́ɔi hâa 150, pan sɔ̌ɔng 1,200. In full: nʉ̀ng rɔ́ɔi hâa bàat, 105 baht.",
       "endsOn": "how-much",
       "hasPreviewAudio": true,
       "specialLetters": ["ʉ", "ɔ"]
@@ -7337,6 +7478,18 @@
         "isVoiced": true
       },
       {
+        "id": "word-ireland",
+        "status": "generated",
+        "meaning": "Ireland",
+        "isVoiced": true
+      },
+      {
+        "id": "word-new-zealand",
+        "status": "generated",
+        "meaning": "New Zealand",
+        "isVoiced": true
+      },
+      {
         "id": "word-germany",
         "status": "generated",
         "meaning": "Germany",
@@ -7349,9 +7502,81 @@
         "isVoiced": true
       },
       {
+        "id": "word-spain",
+        "status": "generated",
+        "meaning": "Spain",
+        "isVoiced": true
+      },
+      {
+        "id": "word-italy",
+        "status": "generated",
+        "meaning": "Italy",
+        "isVoiced": true
+      },
+      {
+        "id": "word-the-netherlands",
+        "status": "generated",
+        "meaning": "the Netherlands",
+        "isVoiced": true
+      },
+      {
+        "id": "word-belgium",
+        "status": "generated",
+        "meaning": "Belgium",
+        "isVoiced": true
+      },
+      {
+        "id": "word-switzerland",
+        "status": "generated",
+        "meaning": "Switzerland",
+        "isVoiced": true
+      },
+      {
+        "id": "word-austria",
+        "status": "generated",
+        "meaning": "Austria",
+        "isVoiced": true
+      },
+      {
         "id": "word-poland",
         "status": "generated",
         "meaning": "Poland",
+        "isVoiced": true
+      },
+      {
+        "id": "word-sweden",
+        "status": "generated",
+        "meaning": "Sweden",
+        "isVoiced": true
+      },
+      {
+        "id": "word-norway",
+        "status": "generated",
+        "meaning": "Norway",
+        "isVoiced": true
+      },
+      {
+        "id": "word-denmark",
+        "status": "generated",
+        "meaning": "Denmark",
+        "isVoiced": true
+      },
+      {
+        "id": "word-finland",
+        "status": "generated",
+        "meaning": "Finland",
+        "isVoiced": true
+      },
+      {
+        "id": "word-russia",
+        "status": "generated",
+        "meaning": "Russia",
+        "isVoiced": true
+      },
+      {
+        "id": "word-israel",
+        "status": "generated",
+        "meaning": "Israel",
         "isVoiced": true
       },
       {
@@ -7361,9 +7586,39 @@
         "isVoiced": true
       },
       {
+        "id": "word-china",
+        "status": "generated",
+        "meaning": "China",
+        "isVoiced": true
+      },
+      {
         "id": "word-japan",
         "status": "generated",
         "meaning": "Japan",
+        "isVoiced": true
+      },
+      {
+        "id": "word-south-korea",
+        "status": "generated",
+        "meaning": "Korea",
+        "isVoiced": true
+      },
+      {
+        "id": "word-malaysia",
+        "status": "generated",
+        "meaning": "Malaysia",
+        "isVoiced": true
+      },
+      {
+        "id": "word-singapore",
+        "status": "generated",
+        "meaning": "Singapore",
+        "isVoiced": true
+      },
+      {
+        "id": "word-the-philippines",
+        "status": "generated",
+        "meaning": "the Philippines",
         "isVoiced": true
       },
       {
@@ -8253,12 +8508,6 @@
         "isVoiced": true
       },
       {
-        "id": "word-do-speak",
-        "status": "generated",
-        "meaning": "speak",
-        "isVoiced": true
-      },
-      {
         "id": "word-do-live",
         "status": "generated",
         "meaning": "be at, live",
@@ -8409,6 +8658,12 @@
         "id": "word-do-know",
         "status": "generated",
         "meaning": "know (a fact)",
+        "isVoiced": true
+      },
+      {
+        "id": "word-do-speak",
+        "status": "generated",
+        "meaning": "speak",
         "isVoiced": true
       },
       {
@@ -10038,7 +10293,7 @@
     "spotCheck": null,
     "isWhole": true,
     "wordSet": {
-      "title": "Minutes, hours, years",
+      "title": "Minute, day, morning, night",
       "endsOn": "here-a-week",
       "saidWordId": "word-week",
       "hasPreviewAudio": true,
@@ -10297,12 +10552,6 @@
         "isVoiced": true
       },
       {
-        "id": "word-soup",
-        "status": "generated",
-        "meaning": "soup (Western style)",
-        "isVoiced": true
-      },
-      {
         "id": "word-garlic",
         "status": "generated",
         "meaning": "garlic",
@@ -10330,6 +10579,12 @@
         "id": "word-mushroom",
         "status": "generated",
         "meaning": "mushroom",
+        "isVoiced": true
+      },
+      {
+        "id": "word-soup",
+        "status": "generated",
+        "meaning": "soup (Western style)",
         "isVoiced": true
       }
     ],

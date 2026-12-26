@@ -61,15 +61,10 @@ export function spokenResult(meaning: string, pick: string): string {
 
 /** What stands there while the Learner met too few phrases for a run. */
 export function opensLater(met: number): string {
-  const left = firstPhrases - met;
-  const more =
-    left < 1
-      ? "a few more phrases"
-      : left === 1
-        ? "one more phrase"
-        : `${inWords(left)} more phrases`;
-  const phrases = met === 0 ? `${inWords(firstPhrases)} phrases` : more;
-  return `Here you hear what stands under “They may say”, and pick what it means. Listen to ${phrases} first, then come back.`;
+  const what = "You say something, a Thai person answers, and you pick what the answer means.";
+  if (!opensLaterThan(met)) return `${what} Listen to a few more phrases first.`;
+  const so = met === 0 ? "" : ` You have listened to ${inWords(met)} so far.`;
+  return `${what} It opens after ${inWords(firstPhrases)} phrases.${so}`;
 }
 
 /** The way on from there. */

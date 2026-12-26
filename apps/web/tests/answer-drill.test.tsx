@@ -360,9 +360,7 @@ test("an exercise that was left goes on at the same answer, silently, and a fini
 
 test("a Learner who met too few phrases reads what to do first, and can go there or close", async () => {
   mountAnswers({ source: { met: cardsOf(["takeaway"]), starters: cardsOf(askedIds) } });
-  await expect
-    .element(page.getByText(/^Here you hear what stands under “They may say”/))
-    .toBeVisible();
+  await expect.element(page.getByText(/^You say something, a Thai person answers/)).toBeVisible();
   await expect
     .element(page.getByRole("link", { name: "Go to your next phrase" }))
     .toHaveAttribute("href", "/");

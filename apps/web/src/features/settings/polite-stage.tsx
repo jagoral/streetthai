@@ -19,7 +19,7 @@ import { headingTop, stageWidth } from "../../stage/stage-frame.tsx";
 import { useStageKeys } from "../../stage/stage-keys.ts";
 import { useStageWindow, type StageWindow } from "../../stage/stage-window.ts";
 import { WordRow } from "../../stage/stage-words.tsx";
-import { useLearnerVoiceChoice } from "../learner/use-learner-voice.ts";
+import { useLearner, useLearnerVoiceChoice } from "../learner/use-learner-voice.ts";
 import { SettingsDesktop, type SettingsListProps } from "./settings-desktop.tsx";
 import { SettingsTitle, settingsLabelClassName } from "./settings-stage.tsx";
 
@@ -32,11 +32,13 @@ export interface PoliteStageProps extends SettingsListProps {
 
 /**
  * The polite word on a desktop: the same phrase as a man and as a woman says it, one of them chosen for
- * the whole app. A click on a card picks it and plays it, and Play and Space play the chosen one.
+ * the whole app. A click on a card picks it and plays it, and Play and Space play the chosen one. Until a
+ * choice both cards have an empty ring, and Play says the line for men, as the rest of the app does.
  */
 export function PoliteStage({ audio, sample, motion, ...list }: PoliteStageProps) {
   const window = useStageWindow();
   const { voice, choose } = useLearnerVoiceChoice(list.connection);
+  const { voice: chosen } = useLearner(list.connection);
   const [startUrl, setStartUrl] = useState<string | undefined>(undefined);
   const lines = sample?.lines ?? wordAlone;
   const line: SpokenLine = lines[voice];
@@ -100,7 +102,8 @@ export function PoliteStage({ audio, sample, motion, ...list }: PoliteStageProps
             voice={option}
             line={lines[option]}
             word={word}
-            checked={option === voice}
+            checked={option === chosen}
+            isOpen={chosen === undefined}
             ride={option === voice && url !== undefined ? ride : undefined}
             onPick={() => pick(option)}
             onReplay={playback.toggle}
@@ -132,13 +135,24 @@ interface PoliteCardProps {
   /** The word size in px, the same on both cards. */
   word: number;
   checked: boolean;
-  /** The ball, on the chosen card. */
+  /** Whether nothing is chosen yet. */
+  isOpen: boolean;
+  /** The ball, on the card that Play plays. */
   ride: BallRide | undefined;
   onPick: () => void;
   onReplay: () => void;
 }
 
-function PoliteCard({ voice, line, word, checked, ride, onPick, onReplay }: PoliteCardProps) {
+function PoliteCard({
+  voice,
+  line,
+  word,
+  checked,
+  isOpen,
+  ride,
+  onPick,
+  onReplay,
+}: PoliteCardProps) {
   const thaiId = useId();
   const size = lineSize(word);
   return (
@@ -176,13 +190,14 @@ function PoliteCard({ voice, line, word, checked, ride, onPick, onReplay }: Poli
         <span
           aria-hidden="true"
           className={cn(
-            "flex size-6.5 items-center justify-center rounded-full bg-primary text-primary-foreground",
-            !checked && "invisible",
+            "flex size-6.5 items-center justify-center rounded-full",
+            checked && "bg-primary text-primary-foreground",
+            isOpen && "shadow-[inset_0_0_0_2px_var(--input)]",
           )}
         >
           <svg
             viewBox="0 0 24 24"
-            className="size-4"
+            className={cn("size-4", !checked && "invisible")}
             fill="none"
             stroke="currentColor"
             strokeWidth={2}

@@ -9,6 +9,7 @@ export const muayThai: MapTopic = {
   bestKnown: "one-more-round",
   story:
     "You are well again, and Lek calls out as you walk to your first class. The trainer lends you gloves, shows you a kick, holds the pads, and does not believe you are tired.",
+  canSay: "You can ask about a class, ask for a lighter round and ask for a rest, in Thai.",
   cultureNotes: [],
   scenes: [
     {

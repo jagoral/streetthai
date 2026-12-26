@@ -84,7 +84,9 @@ describe("Home on a phone, once every phrase was opened", () => {
 
   test("shows the first paid phrase to a Learner who has just got the Pass", async () => {
     await open("/", everyFree, withPass);
-    await expect.element(heading("The Scene stall")).toBeVisible();
+    await expect.element(page.getByText("The Topic shopping", { exact: true })).toBeVisible();
+    await expect.element(heading("You have finished “The Topic first-days”")).toBeVisible();
+    await expect.element(link("Start: Do you take cards?")).toBeVisible();
     expect(heading(allFree).elements()).toEqual([]);
   });
 });
@@ -189,6 +191,68 @@ test("after a Pass ended Home is finished with the free phrases only", async () 
   });
   await expect.element(heading(allFree)).toBeVisible();
   await expect.element(link("the Topics with a lock")).toBeVisible();
+});
+
+describe("Home between two Topics", () => {
+  const canSay = "You can ask for the price, take food with you and say that it was good, in Thai.";
+  const content: ContentCatalog = {
+    ...topicCatalog,
+    topics: topicCatalog.topics.map((topic) =>
+      topic.id === "greetings" ? { ...topic, canSay } : topic,
+    ),
+  };
+
+  test("says what is finished and what the Learner can say now, and has one way on", async () => {
+    await open("/", greetings, { content });
+    await expect.element(heading(topicDone)).toBeVisible();
+    await expect.element(page.getByText(canSay)).toBeVisible();
+    await expect.element(page.getByText("New Topic", { exact: true })).toBeVisible();
+    await expect.element(page.getByText("The Topic first-days", { exact: true })).toBeVisible();
+    await expect.element(page.getByText(/^Each line is one phrase/)).toBeVisible();
+    const links = page.getByRole("main").getByRole("link").elements();
+    expect(links.map((one) => one.getAttribute("href"))).toEqual(["/phrases/pay-cash"]);
+  });
+
+  test("says only what is finished while the Topic has no sentence", async () => {
+    await open("/", greetings);
+    await expect.element(heading(topicDone)).toBeVisible();
+    expect(page.getByRole("main").element().textContent).not.toContain("You can");
+  });
+
+  test.each([
+    [390, 844],
+    [360, 640],
+    [320, 568],
+    [800, 360],
+    [1024, 768],
+    [1280, 660],
+    [1280, 800],
+  ])("at %i x %i it fits without scrolling", async (width, height) => {
+    await page.viewport(width, height);
+    await open("/", greetings, { content });
+    await expect.element(heading(topicDone)).toBeVisible();
+    const main = page.getByRole("main").element();
+    await settle(main);
+    expect(document.documentElement.scrollHeight).toBeLessThanOrEqual(height);
+    expect(main.scrollHeight).toBeLessThanOrEqual(main.clientHeight);
+    expectNoHorizontalOverflow(main);
+    expectReadable(main, '[data-slot="tone-syllable-text"], h2, p:not(.sr-only)');
+  });
+
+  test("on a desktop it stays while the first phrase plays, and goes with Next phrase", async () => {
+    await page.viewport(1280, 800);
+    await open("/", everyFree, withPass);
+    const note = heading("You have finished “The Topic first-days”");
+    await expect.element(note).toBeVisible();
+    await expect.element(page.getByText("New Topic: The Topic shopping")).toBeVisible();
+    await page.getByRole("button", { name: /^Play: / }).click();
+    await expect
+      .element(page.getByRole("button", { name: /^Play: /, pressed: true }))
+      .toBeVisible();
+    await expect.element(note).toBeVisible();
+    await page.getByRole("button", { name: "Next phrase" }).click();
+    await expect.element(note).not.toBeInTheDocument();
+  });
 });
 
 describe("a finished Topic on a phone", () => {

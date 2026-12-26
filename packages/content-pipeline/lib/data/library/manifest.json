@@ -6,6 +6,7 @@
       "about": {
         "access": "free",
         "story": "You say hello to Bee, your new neighbour. Lek, at the food stall in your lane, talks fast, but you know what to say. You buy water and tell Bee you speak a little Thai.",
+        "canSay": "You can say hello, buy something and ask people to speak slower, in Thai.",
         "cultureNotes": [],
         "scenes": [
           {
@@ -405,16 +406,17 @@
       "about": {
         "access": "free",
         "story": "You and Bee tell each other where you are from and how you are. In “Your first conversation” you say it all in one talk. Later you eat together and talk about work.",
+        "canSay": "You can say where you are from and what you do, and ask the same, in Thai.",
         "cultureNotes": [],
         "scenes": [
           {
             "id": "where-you-are-from",
-            "title": "Where you are from",
+            "title": "Meeting somebody new",
             "phrases": ["where-from", "from-uk", "live-here", "on-holiday", "nice-to-meet-you"]
           },
           {
             "id": "how-are-you",
-            "title": "How are you?",
+            "title": "Small talk",
             "phrases": ["hows-it-going", "im-good", "do-you-like-thailand", "yes-i-like-it"]
           },
           {
@@ -424,10 +426,10 @@
               "eaten-yet",
               "eaten-already",
               "not-yet-hungry",
-              "table-for-two",
               "so-hot-today",
-              "where-toilet",
-              "delicious"
+              "table-for-two",
+              "delicious",
+              "where-toilet"
             ]
           },
           {
@@ -451,7 +453,7 @@
         {
           "kind": "phrase",
           "id": "where-from",
-          "situation": "Getting to know people, Where you are from",
+          "situation": "Getting to know people, Meeting somebody new",
           "intent": "Ask which country or province someone comes from.",
           "sentence": "question",
           "replies": 2,
@@ -467,7 +469,7 @@
         {
           "kind": "phrase",
           "id": "from-uk",
-          "situation": "Getting to know people, Where you are from",
+          "situation": "Getting to know people, Meeting somebody new",
           "intent": "Tell a new neighbour who lives in the same small lane which country you are from.",
           "sentence": "statement",
           "replies": 2,
@@ -483,7 +485,7 @@
         {
           "kind": "phrase",
           "id": "live-here",
-          "situation": "Getting to know people, Where you are from",
+          "situation": "Getting to know people, Meeting somebody new",
           "intent": "Say that you live in this place and are not a tourist. The opposite of being here on holiday.",
           "sentence": "statement",
           "replies": 2,
@@ -498,7 +500,7 @@
         {
           "kind": "phrase",
           "id": "on-holiday",
-          "situation": "Getting to know people, Where you are from",
+          "situation": "Getting to know people, Meeting somebody new",
           "intent": "Say why you came to Thailand: to travel.",
           "sentence": "statement",
           "replies": 2,
@@ -514,7 +516,7 @@
         {
           "kind": "phrase",
           "id": "nice-to-meet-you",
-          "situation": "Getting to know people, Where you are from",
+          "situation": "Getting to know people, Meeting somebody new",
           "intent": "Say you are pleased to meet someone, once names are known.",
           "sentence": "statement",
           "replies": 2,
@@ -531,7 +533,7 @@
         {
           "kind": "phrase",
           "id": "hows-it-going",
-          "situation": "Getting to know people, How are you?",
+          "situation": "Getting to know people, Small talk",
           "intent": "A casual \"How have you been?\" to a friend, not the textbook \"How are you?\".",
           "sentence": "question",
           "replies": 2,
@@ -548,7 +550,7 @@
         {
           "kind": "phrase",
           "id": "im-good",
-          "situation": "Getting to know people, How are you?",
+          "situation": "Getting to know people, Small talk",
           "intent": "The short, relaxed answer to \"How's it going?\".",
           "sentence": "statement",
           "replies": 2,
@@ -563,7 +565,7 @@
         {
           "kind": "phrase",
           "id": "do-you-like-thailand",
-          "situation": "Getting to know people, How are you?",
+          "situation": "Getting to know people, Small talk",
           "intent": "Ask the simple question that everybody asks a visitor: like, Thailand, or not. The learner hears it often and can ask it about another place.",
           "sentence": "question",
           "replies": 2,
@@ -578,7 +580,7 @@
         {
           "kind": "phrase",
           "id": "yes-i-like-it",
-          "situation": "Getting to know people, How are you?",
+          "situation": "Getting to know people, Small talk",
           "intent": "Answer yes to \"Do you like Thailand?\" the way Thai does it: say the verb again, and nothing else. There is no word for yes in the line.",
           "sentence": "statement",
           "replies": 2,
@@ -640,6 +642,21 @@
         },
         {
           "kind": "phrase",
+          "id": "so-hot-today",
+          "situation": "Getting to know people, Out with Bee",
+          "intent": "The safest small talk in Thailand: today's heat.",
+          "sentence": "statement",
+          "replies": 2,
+          "notes": [
+            "The line means: It's so hot today!",
+            "Said to: A neighbour. Address: A family word by age (older or younger sibling, aunt or uncle), or no word for \"you\" at all.",
+            "They may reply: It really is!",
+            "They may reply: I think it'll rain later.",
+            "From an earlier review: The tip does not say to stretch jang: its vowel is short. It says to put your feeling into it."
+          ]
+        },
+        {
+          "kind": "phrase",
           "id": "table-for-two",
           "situation": "Getting to know people, Out with Bee",
           "intent": "Tell the staff how many people need a table.",
@@ -656,17 +673,18 @@
         },
         {
           "kind": "phrase",
-          "id": "so-hot-today",
+          "id": "delicious",
           "situation": "Getting to know people, Out with Bee",
-          "intent": "The safest small talk in Thailand: today's heat.",
+          "intent": "Finished eating at a street food stall. Tell the cook the food was very good.",
           "sentence": "statement",
           "replies": 2,
           "notes": [
-            "The line means: It's so hot today!",
-            "Said to: A neighbour. Address: A family word by age (older or younger sibling, aunt or uncle), or no word for \"you\" at all.",
-            "They may reply: It really is!",
-            "They may reply: I think it'll rain later.",
-            "From an earlier review: The tip does not say to stretch jang: its vowel is short. It says to put your feeling into it."
+            "The line means: It was really delicious.",
+            "Said to: A food vendor, such as Lek. Address: Older sibling, or aunt or uncle for someone your parents' age.",
+            "They may reply: Come back again next time!",
+            "They may reply: Would you like another plate?",
+            "How locals use it: The polite version, for any cook.",
+            "From an earlier review: The tip is in simple English: a smile when you finish eating, and mâak a little longer to show that you mean it."
           ]
         },
         {
@@ -682,22 +700,6 @@
             "They may reply: It's on the second floor.",
             "They may reply: Go straight, then turn right.",
             "From an earlier review: Keep the line, the Word Meanings and the replies. The tip, in exactly these words: Use yùu nǎi right after the word for any place to ask where it is."
-          ]
-        },
-        {
-          "kind": "phrase",
-          "id": "delicious",
-          "situation": "Getting to know people, Out with Bee",
-          "intent": "Finished eating at a street food stall. Tell the cook the food was very good.",
-          "sentence": "statement",
-          "replies": 2,
-          "notes": [
-            "The line means: It was really delicious.",
-            "Said to: A food vendor, such as Lek. Address: Older sibling, or aunt or uncle for someone your parents' age.",
-            "They may reply: Come back again next time!",
-            "They may reply: Would you like another plate?",
-            "How locals use it: The polite version, for any cook.",
-            "From an earlier review: The tip is in simple English: a smile when you finish eating, and mâak a little longer to show that you mean it."
           ]
         },
         {
@@ -1160,6 +1162,7 @@
       "about": {
         "access": "free",
         "story": "People talk fast, so you ask them again. You order at Lek's, just how you like it, and take a taxi home. Then Bee leaves for the day, and your friend Nat arrives.",
+        "canSay": "You can order food the way you like it, pay and ask for help, in Thai.",
         "cultureNotes": [],
         "scenes": [
           {
@@ -1635,7 +1638,8 @@
       "title": "Everyday reactions",
       "about": {
         "access": "pass",
-        "story": "Nat is awake and comes over. First the photos: a puppy, a beach, a bad haircut, a cake Nat baked. Then lost sunglasses, a driving test, a new baby. Over coffee, you make a plan.",
+        "story": "Nat shows you photos: a puppy, a beach, a bad haircut, a cake Nat baked. Then lost sunglasses, a driving test, a new baby. You knock over a coffee, and Nat has a plan.",
+        "canSay": "You can react to good and bad news and say yes to a plan, in Thai.",
         "cultureNotes": [],
         "scenes": [
           {
@@ -1651,7 +1655,7 @@
           {
             "id": "over-coffee",
             "title": "Over coffee",
-            "phrases": ["really", "me-too", "up-to-you", "didnt-mean-to"]
+            "phrases": ["didnt-mean-to", "really", "me-too", "up-to-you"]
           },
           {
             "id": "nats-plan",
@@ -1782,6 +1786,21 @@
         },
         {
           "kind": "phrase",
+          "id": "didnt-mean-to",
+          "situation": "Everyday reactions, Over coffee",
+          "intent": "Say after an apology that it was an accident, such as stepping on a foot or knocking over a glass: not, did, on purpose (mâi dâai dtâng-jai). Without the word for sorry: the Learner says that first, as its own polite line.",
+          "sentence": "statement",
+          "replies": 2,
+          "notes": [
+            "The line means: I didn't mean to.",
+            "Said to: A Thai friend, such as Nat. Address: Their nickname.",
+            "They may reply: Never mind.",
+            "They may reply: It's a small thing.",
+            "From an earlier review: Keep the two replies and the Word Meanings of the words that stay. The tip, in exactly these words: First say kɔ̌ɔ-tôot, sorry, with the polite word. Then say this, for a small accident such as a spilled drink."
+          ]
+        },
+        {
+          "kind": "phrase",
           "id": "really",
           "situation": "Everyday reactions, Over coffee",
           "intent": "Surprised \"Really?\" that invites the other person to go on.",
@@ -1823,21 +1842,6 @@
             "The wrong register can offend or mislead here.",
             "How locals use it: Said flatly, it can sound as if you do not care, so say it with a smile.",
             "From an earlier review: Keep the line, the Word Meanings and the replies. The tip: say it with a smile, so that it sounds friendly and not as if you do not care. Keep it for friends, not for a boss or an elder."
-          ]
-        },
-        {
-          "kind": "phrase",
-          "id": "didnt-mean-to",
-          "situation": "Everyday reactions, Over coffee",
-          "intent": "Say after an apology that it was an accident, such as stepping on a foot or knocking over a glass: not, did, on purpose (mâi dâai dtâng-jai). Without the word for sorry: the Learner says that first, as its own polite line.",
-          "sentence": "statement",
-          "replies": 2,
-          "notes": [
-            "The line means: I didn't mean to.",
-            "Said to: A Thai friend, such as Nat. Address: Their nickname.",
-            "They may reply: Never mind.",
-            "They may reply: It's a small thing.",
-            "From an earlier review: Keep the two replies and the Word Meanings of the words that stay. The tip, in exactly these words: First say kɔ̌ɔ-tôot, sorry, with the polite word. Then say this, for a small accident such as a spilled drink."
           ]
         },
         {
@@ -1946,7 +1950,8 @@
       "title": "About me",
       "about": {
         "access": "pass",
-        "story": "Two of Nat's friends join you. They want to know how long you are staying, how old you are and who you came with. They praise your Thai and ask what you eat.",
+        "story": "Two of Nat's friends join you. They ask how long you are staying and what to call you. You say who you came with and what you do not eat. They praise your Thai.",
+        "canSay": "You can talk about your stay and yourself, and say what you don't eat, in Thai.",
         "cultureNotes": [],
         "scenes": [
           {
@@ -1966,12 +1971,12 @@
             "id": "getting-to-know-you",
             "title": "Getting to know you",
             "phrases": [
+              "what-to-call-you",
               "came-alone",
               "came-with-partner",
               "not-married-yet",
               "younger-brother",
-              "im-thirty",
-              "what-to-call-you"
+              "im-thirty"
             ]
           },
           {
@@ -2109,6 +2114,21 @@
         },
         {
           "kind": "phrase",
+          "id": "what-to-call-you",
+          "situation": "About me, Getting to know you",
+          "intent": "Ask a new friend, who may be older, which name to use. Polite and short; the friend answers with a nickname and often with older sibling in front.",
+          "sentence": "question",
+          "replies": 2,
+          "notes": [
+            "The line means: What should I call you?",
+            "Said to: Someone you have just met. Address: Their nickname once you know it. Before that, older sibling when unsure.",
+            "They may reply: Just call me Bee.",
+            "They may reply: Pîi Bee is fine.",
+            "From an earlier review: No word for you, unless the line needs it. The tip, in exactly these words: Dii, good, at the end asks what would be best. If they put pîi, older brother or sister, first, keep it."
+          ]
+        },
+        {
+          "kind": "phrase",
           "id": "came-alone",
           "situation": "About me, Getting to know you",
           "intent": "Say you are travelling by yourself.",
@@ -2188,21 +2208,6 @@
             "How locals use it: Your answer to \"How old are you?\", a normal question here, because age decides what people call each other. If you ask it back, ask people of about your own age.",
             "What a Learner swaps in: your age",
             "From an earlier review: The reply about age says clearly who is older: older than me."
-          ]
-        },
-        {
-          "kind": "phrase",
-          "id": "what-to-call-you",
-          "situation": "About me, Getting to know you",
-          "intent": "Ask a new friend, who may be older, which name to use. Polite and short; the friend answers with a nickname and often with older sibling in front.",
-          "sentence": "question",
-          "replies": 2,
-          "notes": [
-            "The line means: What should I call you?",
-            "Said to: Someone you have just met. Address: Their nickname once you know it. Before that, older sibling when unsure.",
-            "They may reply: Just call me Bee.",
-            "They may reply: Pîi Bee is fine.",
-            "From an earlier review: No word for you, unless the line needs it. The tip, in exactly these words: Dii, good, at the end asks what would be best. If they put pîi, older brother or sister, first, keep it."
           ]
         },
         {
@@ -2353,6 +2358,7 @@
       "about": {
         "access": "pass",
         "story": "Nat's friends leave, and you two go to Lek's for lunch. It is full, but there is space for two. You call Lek over, order your way, and find out how spicy \"a little\" is.",
+        "canSay": "You can order a meal and a cold drink, and say when the order is wrong, in Thai.",
         "cultureNotes": [],
         "scenes": [
           {
@@ -2794,6 +2800,7 @@
       "about": {
         "access": "pass",
         "story": "You and Nat cross the road to the market. You look and you bargain. Then you go to the 7-Eleven, and to a cafe, where the bill comes. Who is paying?",
+        "canSay": "You can ask to see something, ask for a lower price and ask for the bill, in Thai.",
         "cultureNotes": [],
         "scenes": [
           {
@@ -3211,6 +3218,7 @@
       "about": {
         "access": "pass",
         "story": "Nat rides ahead to the old town, and you follow. You ask the way and take a taxi. To get around on your own, you rent a scooter for three days.",
+        "canSay": "You can ask the way, guide a taxi driver and rent a scooter, in Thai.",
         "cultureNotes": [],
         "scenes": [
           {
@@ -3593,6 +3601,7 @@
       "about": {
         "access": "pass",
         "story": "You and Nat talk about a film you have both seen. Nat asks what you think, and why. Then a Thai word comes up that you had forgotten.",
+        "canSay": "You can say what you think and why, and ask what a word means, in Thai.",
         "cultureNotes": [],
         "scenes": [
           {
@@ -3633,8 +3642,8 @@
           },
           {
             "id": "between-friends",
-            "title": "Between friends",
-            "phrases": ["can-you-do-it", "i-cant", "just-joking", "let-me-think"]
+            "title": "When Nat asks for help",
+            "phrases": ["can-you-do-it", "let-me-think", "i-cant", "just-joking"]
           }
         ],
         "bestKnown": "maybe"
@@ -3923,7 +3932,7 @@
         {
           "kind": "phrase",
           "id": "can-you-do-it",
-          "situation": "What do you think?, Between friends",
+          "situation": "What do you think?, When Nat asks for help",
           "intent": "Ask a friend whether they are able to do something you point at, such as open a jar or fix a bike: do, can, or not.",
           "sentence": "question",
           "replies": 2,
@@ -3938,8 +3947,23 @@
         },
         {
           "kind": "phrase",
+          "id": "let-me-think",
+          "situation": "What do you think?, When Nat asks for help",
+          "intent": "Win time when a friend asks something: ask to, think, a moment.",
+          "sentence": "statement",
+          "replies": 2,
+          "notes": [
+            "The line means: Let me think for a moment.",
+            "Said to: A Thai friend, such as Nat. Address: Their nickname.",
+            "They may reply: Take your time.",
+            "They may reply: OK.",
+            "From an earlier review: The tip, in exactly these words: Say it when you need a moment to find a Thai word."
+          ]
+        },
+        {
+          "kind": "phrase",
           "id": "i-cant",
-          "situation": "What do you think?, Between friends",
+          "situation": "What do you think?, When Nat asks for help",
           "intent": "Say that you are not able to do something: do, not, can.",
           "sentence": "statement",
           "replies": 2,
@@ -3954,7 +3978,7 @@
         {
           "kind": "phrase",
           "id": "just-joking",
-          "situation": "What do you think?, Between friends",
+          "situation": "What do you think?, When Nat asks for help",
           "intent": "Say it with a laugh when a friend takes your joke seriously. As short as people really say it.",
           "sentence": "statement",
           "replies": 2,
@@ -3966,21 +3990,6 @@
             "A word-for-word translation goes wrong here.",
             "From an earlier review: The tip, in exactly these words: Smile as you say it. Use it with friends, not with an older person you have just met."
           ]
-        },
-        {
-          "kind": "phrase",
-          "id": "let-me-think",
-          "situation": "What do you think?, Between friends",
-          "intent": "Win time when a friend asks something: ask to, think, a moment.",
-          "sentence": "statement",
-          "replies": 2,
-          "notes": [
-            "The line means: Let me think for a moment.",
-            "Said to: A Thai friend, such as Nat. Address: Their nickname.",
-            "They may reply: Take your time.",
-            "They may reply: OK.",
-            "From an earlier review: The tip, in exactly these words: Say it when you need a moment to find a Thai word."
-          ]
         }
       ],
       "buildUps": []
@@ -3991,26 +4000,23 @@
       "about": {
         "access": "pass",
         "story": "You ask Nat about the weather. It is hot and very sunny, then the sky turns dark. You wait together for the rain to stop, and then it is nice and cool.",
+        "canSay": "You can talk about sun, wind and rain, and ask about the weather today, in Thai.",
         "cultureNotes": [],
         "scenes": [
           {
             "id": "whats-the-weather-like",
             "title": "What's the weather like?",
-            "phrases": [
-              "weather-today",
-              "very-sunny",
-              "very-windy",
-              "hotter-than-yesterday",
-              "like-rainy-season",
-              "not-going-if-it-rains"
-            ]
+            "phrases": ["weather-today", "very-sunny", "very-windy", "hotter-than-yesterday"]
+          },
+          {
+            "id": "before-the-rain",
+            "title": "Before the rain",
+            "phrases": ["rain-today", "going-to-rain", "not-going-if-it-rains", "like-rainy-season"]
           },
           {
             "id": "the-rain",
-            "title": "The rain",
+            "title": "In the rain",
             "phrases": [
-              "rain-today",
-              "going-to-rain",
               "its-raining",
               "have-an-umbrella",
               "wait-until-rain-stops",
@@ -4085,23 +4091,36 @@
         },
         {
           "kind": "phrase",
-          "id": "like-rainy-season",
-          "situation": "The weather, What's the weather like?",
-          "intent": "Say which season you like: like, season, rain. The everyday word for season, not the formal one. The word for I may stay out.",
+          "id": "rain-today",
+          "situation": "The weather, Before the rain",
+          "intent": "Ask a friend about today's rain: today, rain, will, fall, or not.",
+          "sentence": "question",
+          "replies": 2,
+          "notes": [
+            "The line means: Is it going to rain today?",
+            "Said to: A Thai friend, such as Nat. Address: Their nickname.",
+            "They may reply: I don't think so.",
+            "They may reply: Maybe this evening."
+          ]
+        },
+        {
+          "kind": "phrase",
+          "id": "going-to-rain",
+          "situation": "The weather, Before the rain",
+          "intent": "Look at the dark sky and warn a friend: rain, will, fall, in the way people say it.",
           "sentence": "statement",
           "replies": 2,
           "notes": [
-            "The line means: I like the rainy season.",
+            "The line means: It's going to rain.",
             "Said to: A Thai friend, such as Nat. Address: Their nickname.",
-            "They may reply: Me too. It's not hot.",
-            "They may reply: I like the cool season more.",
-            "From an earlier review: Keep the line and the Word Meanings. Keep the replies. The tip, in exactly these words: Thai often leaves out the word for I. The hot season is nâa rɔ́ɔn, and the cool season is nâa nǎao."
+            "They may reply: Let's go inside.",
+            "They may reply: It won't be long."
           ]
         },
         {
           "kind": "phrase",
           "id": "not-going-if-it-rains",
-          "situation": "The weather, What's the weather like?",
+          "situation": "The weather, Before the rain",
           "intent": "Tell a friend that a plan for tomorrow depends on the weather.",
           "sentence": "statement",
           "replies": 2,
@@ -4117,36 +4136,23 @@
         },
         {
           "kind": "phrase",
-          "id": "rain-today",
-          "situation": "The weather, The rain",
-          "intent": "Ask a friend about today's rain: today, rain, will, fall, or not.",
-          "sentence": "question",
-          "replies": 2,
-          "notes": [
-            "The line means: Is it going to rain today?",
-            "Said to: A Thai friend, such as Nat. Address: Their nickname.",
-            "They may reply: I don't think so.",
-            "They may reply: Maybe this evening."
-          ]
-        },
-        {
-          "kind": "phrase",
-          "id": "going-to-rain",
-          "situation": "The weather, The rain",
-          "intent": "Look at the dark sky and warn a friend: rain, will, fall, in the way people say it.",
+          "id": "like-rainy-season",
+          "situation": "The weather, Before the rain",
+          "intent": "Say which season you like: like, season, rain. The everyday word for season, not the formal one. The word for I may stay out.",
           "sentence": "statement",
           "replies": 2,
           "notes": [
-            "The line means: It's going to rain.",
+            "The line means: I like the rainy season.",
             "Said to: A Thai friend, such as Nat. Address: Their nickname.",
-            "They may reply: Let's go inside.",
-            "They may reply: It won't be long."
+            "They may reply: Me too. It's not hot.",
+            "They may reply: I like the cool season more.",
+            "From an earlier review: Keep the line and the Word Meanings. Keep the replies. The tip, in exactly these words: Thai often leaves out the word for I. The hot season is nâa rɔ́ɔn, and the cool season is nâa nǎao."
           ]
         },
         {
           "kind": "phrase",
           "id": "its-raining",
-          "situation": "The weather, The rain",
+          "situation": "The weather, In the rain",
           "intent": "Say that it is raining: rain, fall.",
           "sentence": "statement",
           "replies": 2,
@@ -4160,7 +4166,7 @@
         {
           "kind": "phrase",
           "id": "have-an-umbrella",
-          "situation": "The weather, The rain",
+          "situation": "The weather, In the rain",
           "intent": "Ask a friend or a shop for an umbrella: have, umbrella, or not.",
           "sentence": "question",
           "replies": 2,
@@ -4175,7 +4181,7 @@
         {
           "kind": "phrase",
           "id": "wait-until-rain-stops",
-          "situation": "The weather, The rain",
+          "situation": "The weather, In the rain",
           "intent": "Suggest to a friend that you both wait: wait, rain, stop, first. The short everyday line.",
           "sentence": "statement",
           "replies": 2,
@@ -4190,7 +4196,7 @@
         {
           "kind": "phrase",
           "id": "rain-has-stopped",
-          "situation": "The weather, The rain",
+          "situation": "The weather, In the rain",
           "intent": "Say that the rain is over: rain, stop, already.",
           "sentence": "statement",
           "replies": 2,
@@ -4204,7 +4210,7 @@
         {
           "kind": "phrase",
           "id": "nice-and-cool",
-          "situation": "The weather, The rain",
+          "situation": "The weather, In the rain",
           "intent": "Say that the weather is pleasantly cool: air, cool, comfortable. No word for today.",
           "sentence": "statement",
           "replies": 2,
@@ -4224,7 +4230,8 @@
       "title": "Free time",
       "about": {
         "access": "pass",
-        "story": "Bee sits down with you while Nat orders. Bee asks what you like, whether you know Chiang Mai, and whether you are tired. You ask back, and make plans for the north.",
+        "story": "Bee sits down with you while Nat orders. Bee asks what you like, whether you know Chiang Mai, and whether you are tired. You ask back about music, sport and work.",
+        "canSay": "You can talk about what you like, where you have been and how you feel, in Thai.",
         "cultureNotes": [],
         "scenes": [
           {
@@ -4233,6 +4240,7 @@
             "phrases": [
               "what-do-you-like-doing",
               "like-cooking",
+              "learn-to-cook",
               "like-music",
               "dont-like-running",
               "do-you-like-films",
@@ -4257,8 +4265,7 @@
               "at-the-weekend",
               "what-kind-of-music",
               "play-any-sports",
-              "finish-work-when",
-              "learn-to-cook"
+              "finish-work-when"
             ]
           },
           {
@@ -4308,6 +4315,21 @@
             "They may reply: Me too!",
             "What a Learner swaps in: any activity from the Word Set Free-time activities",
             "From an earlier review: In the first reply, can means to know how to do something, which is another word than being allowed to. The tip, in exactly these words: Put any activity after chɔ̂ɔp, like."
+          ]
+        },
+        {
+          "kind": "phrase",
+          "id": "learn-to-cook",
+          "situation": "Free time, What do you like?",
+          "intent": "Say what you want to learn: want, learn, make, Thai food.",
+          "sentence": "statement",
+          "replies": 2,
+          "notes": [
+            "The line means: I want to learn to cook Thai food.",
+            "Said to: Someone you have just met. Address: Their nickname once you know it. Before that, older sibling when unsure.",
+            "They may reply: I can teach you!",
+            "They may reply: Which dish?",
+            "From an earlier review: Put another thing to learn in place of cooking: the tip says so in one sentence."
           ]
         },
         {
@@ -4505,21 +4527,6 @@
         },
         {
           "kind": "phrase",
-          "id": "learn-to-cook",
-          "situation": "Free time, Ask Bee back",
-          "intent": "Say what you want to learn: want, learn, make, Thai food.",
-          "sentence": "statement",
-          "replies": 2,
-          "notes": [
-            "The line means: I want to learn to cook Thai food.",
-            "Said to: Someone you have just met. Address: Their nickname once you know it. Before that, older sibling when unsure.",
-            "They may reply: I can teach you!",
-            "They may reply: Which dish?",
-            "From an earlier review: Put another thing to learn in place of cooking: the tip says so in one sentence."
-          ]
-        },
-        {
-          "kind": "phrase",
           "id": "im-happy",
           "situation": "Free time, How do you feel?",
           "intent": "Say that you are glad about something that has just happened: glad, very.",
@@ -4619,6 +4626,7 @@
       "about": {
         "access": "pass",
         "story": "The fruit seller waves you over. You taste, you ask, and you finally meet a durian. You pick your own mangoes and leave with a kilo and a cold shake.",
+        "canSay": "You can ask to taste fruit, buy it by the kilo and have it peeled, in Thai.",
         "cultureNotes": [],
         "scenes": [
           {
@@ -4870,6 +4878,7 @@
       "about": {
         "access": "pass",
         "story": "At the market, you and Nat both need a shirt for the temple. You cannot agree on a colour. The first one is too small, and the red one wins.",
+        "canSay": "You can choose a colour, try clothes on and ask for a bigger one, in Thai.",
         "cultureNotes": [],
         "scenes": [
           {
@@ -5083,6 +5092,7 @@
       "about": {
         "access": "pass",
         "story": "You go to the old town by bus, without Nat. You find the stop, give your seat to an older woman and get off at the right place. Then you plan a longer trip.",
+        "canSay": "You can ask for the right bus, buy a ticket and say where you get off, in Thai.",
         "cultureNotes": [],
         "scenes": [
           {
@@ -5406,19 +5416,20 @@
       "about": {
         "access": "pass",
         "story": "You arrive in a small town after dark. You look at a room first, then ask for a quieter one. In the morning you leave your bag at the desk.",
+        "canSay": "You can ask for a room, change it and check out, in Thai.",
         "cultureNotes": [],
         "scenes": [
           {
             "id": "is-there-a-room",
             "title": "Is there a room?",
             "phrases": [
-              "have-a-booking",
               "have-a-room",
               "see-the-room",
               "two-nights",
               "how-much-a-night",
               "a-cheaper-one",
-              "breakfast-included"
+              "breakfast-included",
+              "have-a-booking"
             ]
           },
           {
@@ -5443,20 +5454,6 @@
       "nativeReads": "sample",
       "isTestOnly": false,
       "items": [
-        {
-          "kind": "phrase",
-          "id": "have-a-booking",
-          "situation": "At a hotel, Is there a room?",
-          "intent": "Say at a hotel, guesthouse or bus counter that you have already booked.",
-          "sentence": "statement",
-          "replies": 2,
-          "notes": [
-            "The line means: I have a booking.",
-            "Said to: Temple, museum, cafe, massage, hotel or station staff. Address: Usually no word for \"you\". Older sibling when you need one.",
-            "They may reply: What name is it under?",
-            "They may reply: Can I see your passport?"
-          ]
-        },
         {
           "kind": "phrase",
           "id": "have-a-room",
@@ -5544,6 +5541,20 @@
             "Said to: Temple, museum, cafe, massage, hotel or station staff. Address: Usually no word for \"you\". Older sibling when you need one.",
             "They may reply: Yes, from seven o'clock.",
             "They may reply: No, breakfast is extra."
+          ]
+        },
+        {
+          "kind": "phrase",
+          "id": "have-a-booking",
+          "situation": "At a hotel, Is there a room?",
+          "intent": "Say at a hotel, guesthouse or bus counter that you have already booked.",
+          "sentence": "statement",
+          "replies": 2,
+          "notes": [
+            "The line means: I have a booking.",
+            "Said to: Temple, museum, cafe, massage, hotel or station staff. Address: Usually no word for \"you\". Older sibling when you need one.",
+            "They may reply: What name is it under?",
+            "They may reply: Can I see your passport?"
           ]
         },
         {
@@ -5690,7 +5701,8 @@
       "title": "Out and about",
       "about": {
         "access": "pass",
-        "story": "You and Nat see the temple and its small museum. Then you find a cafe, charge your phone, and end the afternoon with a massage and a cup of ginger tea.",
+        "story": "You and Nat see the temple and its small museum. Then you find a cafe, charge your phone, and end the afternoon with a massage.",
+        "canSay": "You can buy tickets, ask before you take a photo and book a massage, in Thai.",
         "cultureNotes": [],
         "scenes": [
           {
@@ -6034,6 +6046,7 @@
       "about": {
         "access": "pass",
         "story": "Back at the condo you rent for a month, a rider is at the wrong door and the air conditioner is warm. You drop off your washing and ask to stay another month.",
+        "canSay": "You can talk to a delivery rider, say what is broken and ask about the rent, in Thai.",
         "cultureNotes": [],
         "scenes": [
           {
@@ -6407,6 +6420,7 @@
       "about": {
         "access": "pass",
         "story": "Your phone needs a Thai SIM card, you change money, a parcel has to go home, and your hair is too long. You do it all in one morning, on the same street.",
+        "canSay": "You can buy a SIM card, change money, send a parcel and get a haircut, in Thai.",
         "cultureNotes": [],
         "scenes": [
           {
@@ -6690,6 +6704,7 @@
       "about": {
         "access": "pass",
         "story": "Nat texts: dinner tonight? You agree on a place and still arrive late. Nat's friends are there too. After two plates and one beer you are all planning a trip to the sea.",
+        "canSay": "You can invite friends, agree on a time and a place, and book a table, in Thai.",
         "cultureNotes": [],
         "scenes": [
           {
@@ -6698,8 +6713,8 @@
             "phrases": [
               "what-are-you-doing",
               "free-tonight",
-              "lets-go-eat",
               "cant-go-today",
+              "lets-go-eat",
               "where-shall-we-meet",
               "what-time",
               "see-you-at-seven"
@@ -6708,7 +6723,7 @@
           {
             "id": "a-table-for-tonight",
             "title": "A table for tonight",
-            "phrases": ["book-a-table", "for-tonight", "for-four-people", "any-free-table"]
+            "phrases": ["any-free-table", "book-a-table", "for-tonight", "for-four-people"]
           },
           {
             "id": "way-to-dinner",
@@ -6766,21 +6781,6 @@
         },
         {
           "kind": "phrase",
-          "id": "lets-go-eat",
-          "situation": "Plans with friends, Nat texts",
-          "intent": "Suggest going out for food together.",
-          "sentence": "statement",
-          "replies": 2,
-          "notes": [
-            "The line means: Let's go eat!",
-            "Said to: A Thai friend, such as Nat. Address: Their nickname.",
-            "They may reply: Let's go!",
-            "They may reply: Where shall we eat?",
-            "From an earlier review: In the line, kâao means meal. The tip does not repeat what kâao means: it says that the line works for one friend or a whole group."
-          ]
-        },
-        {
-          "kind": "phrase",
           "id": "cant-go-today",
           "situation": "Plans with friends, Nat texts",
           "intent": "Turn down an invitation without a long excuse.",
@@ -6793,6 +6793,21 @@
             "They may reply: That's OK, next time.",
             "A word-for-word translation goes wrong here.",
             "From an earlier review: The tip has no grammar. It gives prûng-níi dâai mái (is tomorrow OK?) to offer another day."
+          ]
+        },
+        {
+          "kind": "phrase",
+          "id": "lets-go-eat",
+          "situation": "Plans with friends, Nat texts",
+          "intent": "Suggest going out for food together.",
+          "sentence": "statement",
+          "replies": 2,
+          "notes": [
+            "The line means: Let's go eat!",
+            "Said to: A Thai friend, such as Nat. Address: Their nickname.",
+            "They may reply: Let's go!",
+            "They may reply: Where shall we eat?",
+            "From an earlier review: In the line, kâao means meal. The tip does not repeat what kâao means: it says that the line works for one friend or a whole group."
           ]
         },
         {
@@ -6845,6 +6860,20 @@
         },
         {
           "kind": "phrase",
+          "id": "any-free-table",
+          "situation": "Plans with friends, A table for tonight",
+          "intent": "At the door of a restaurant, or on the phone, ask whether there is a table.",
+          "sentence": "question",
+          "replies": 2,
+          "notes": [
+            "The line means: Do you have a free table?",
+            "Said to: Temple, museum, cafe, massage, hotel or station staff. Address: Usually no word for \"you\". Older sibling when you need one.",
+            "They may reply: How many of you?",
+            "They may reply: We are full. Can you wait?"
+          ]
+        },
+        {
+          "kind": "phrase",
           "id": "book-a-table",
           "situation": "Plans with friends, A table for tonight",
           "intent": "Book a table at a restaurant, on the phone or at the door.",
@@ -6887,20 +6916,6 @@
             "They may reply: OK, see you tonight.",
             "What a Learner swaps in: Another number.",
             "From an earlier review: A short answer: the number and the counting word for people."
-          ]
-        },
-        {
-          "kind": "phrase",
-          "id": "any-free-table",
-          "situation": "Plans with friends, A table for tonight",
-          "intent": "At the door of a restaurant, or on the phone, ask whether there is a table.",
-          "sentence": "question",
-          "replies": 2,
-          "notes": [
-            "The line means: Do you have a free table?",
-            "Said to: Temple, museum, cafe, massage, hotel or station staff. Address: Usually no word for \"you\". Older sibling when you need one.",
-            "They may reply: How many of you?",
-            "They may reply: We are full. Can you wait?"
           ]
         },
         {
@@ -7102,18 +7117,25 @@
       "title": "A day by the sea",
       "about": {
         "access": "pass",
-        "story": "You and Nat take the first bus to the sea. You swim, sit on a mat in the shade and have lunch by the water. Then you take a small boat to an island.",
+        "story": "You and Nat go to the sea. You swim, sit on a mat in the shade and have lunch by the water. Then you take a small boat to an island.",
+        "canSay": "You can invite a friend to swim, order lunch by the sea and ask about a boat, in Thai.",
         "cultureNotes": [],
         "scenes": [
           {
             "id": "on-the-beach",
             "title": "On the beach",
-            "phrases": ["sea-is-beautiful", "can-you-swim", "lets-go-swimming", "water-is-cold"]
+            "phrases": [
+              "sea-is-beautiful",
+              "can-you-swim",
+              "lets-go-swimming",
+              "water-is-cold",
+              "shower-here"
+            ]
           },
           {
             "id": "mat-in-the-shade",
             "title": "A mat in the shade",
-            "phrases": ["sit-in-the-shade", "one-mat", "one-coconut", "some-ice", "shower-here"]
+            "phrases": ["sit-in-the-shade", "one-mat", "one-coconut", "some-ice"]
           },
           {
             "id": "lunch-by-the-sea",
@@ -7135,8 +7157,8 @@
               "how-much-boat",
               "how-many-islands",
               "where-get-on-boat",
-              "when-boat-back",
-              "are-we-going-now"
+              "are-we-going-now",
+              "when-boat-back"
             ]
           }
         ],
@@ -7205,6 +7227,21 @@
         },
         {
           "kind": "phrase",
+          "id": "shower-here",
+          "situation": "A day by the sea, On the beach",
+          "intent": "Ask a seller on the beach where people wash off the salt: have, a place to shower, or not. No word for here: it is clear, and the line would have the same sound twice.",
+          "sentence": "question",
+          "replies": 2,
+          "notes": [
+            "The line means: Is there a shower here?",
+            "Said to: A market seller. Address: Older sibling, or aunt or uncle for someone your parents' age.",
+            "They may reply: Yes, it's behind the shop.",
+            "They may reply: Yes, twenty baht.",
+            "From an earlier review: Keep the line and the replies. The tip, in exactly these words: There is often a small charge, so ask tâo-rài, how much. For the restroom, say hɔ̂ng-náam."
+          ]
+        },
+        {
+          "kind": "phrase",
           "id": "sit-in-the-shade",
           "situation": "A day by the sea, A mat in the shade",
           "intent": "Ask the seller who rents out the mats and chairs whether you two can sit where there is no sun: sit, in the shade, can, or not.",
@@ -7261,21 +7298,6 @@
             "Said to: A food vendor, such as Lek. Address: Older sibling, or aunt or uncle for someone your parents' age.",
             "They may reply: One glass or a bucket?",
             "They may reply: Sure, one moment."
-          ]
-        },
-        {
-          "kind": "phrase",
-          "id": "shower-here",
-          "situation": "A day by the sea, A mat in the shade",
-          "intent": "Ask a seller on the beach where people wash off the salt: have, a place to shower, or not. No word for here: it is clear, and the line would have the same sound twice.",
-          "sentence": "question",
-          "replies": 2,
-          "notes": [
-            "The line means: Is there a shower here?",
-            "Said to: A market seller. Address: Older sibling, or aunt or uncle for someone your parents' age.",
-            "They may reply: Yes, it's behind the shop.",
-            "They may reply: Yes, twenty baht.",
-            "From an earlier review: Keep the line and the replies. The tip, in exactly these words: There is often a small charge, so ask tâo-rài, how much. For the restroom, say hɔ̂ng-náam."
           ]
         },
         {
@@ -7426,21 +7448,6 @@
         },
         {
           "kind": "phrase",
-          "id": "when-boat-back",
-          "situation": "A day by the sea, The boat",
-          "intent": "Ask when the boat returns: boat, come back, what time. Name the boat, or it can be heard as 'when do you go home?'.",
-          "sentence": "question",
-          "replies": 2,
-          "notes": [
-            "The line means: What time does the boat come back?",
-            "Said to: Temple, museum, cafe, massage, hotel or station staff. Address: Usually no word for \"you\". Older sibling when you need one.",
-            "They may reply: At four in the afternoon.",
-            "They may reply: After lunch.",
-            "From an earlier review: Keep the line, the Word Meanings and the first reply. The second reply uses everyday words for lunch: after, eat, rice, noon. The tip, in exactly these words: Ask this before you pay, so that you know how long you can stay."
-          ]
-        },
-        {
-          "kind": "phrase",
           "id": "are-we-going-now",
           "situation": "A day by the sea, The boat",
           "intent": "Ask the crew whether the boat is about to leave: boat, will, leave (set off), or not yet. Name the boat: without it the line can be heard as 'has it gone yet?'.",
@@ -7453,6 +7460,21 @@
             "They may reply: In five minutes.",
             "From an earlier review: The tip, in exactly these words: Ask once, with a smile. Listen for a number and naa-tii, minutes. The replies must fit: the first says that the boat leaves now, not that it has gone."
           ]
+        },
+        {
+          "kind": "phrase",
+          "id": "when-boat-back",
+          "situation": "A day by the sea, The boat",
+          "intent": "Ask when the boat returns: boat, come back, what time. Name the boat, or it can be heard as 'when do you go home?'.",
+          "sentence": "question",
+          "replies": 2,
+          "notes": [
+            "The line means: What time does the boat come back?",
+            "Said to: Temple, museum, cafe, massage, hotel or station staff. Address: Usually no word for \"you\". Older sibling when you need one.",
+            "They may reply: At four in the afternoon.",
+            "They may reply: After lunch.",
+            "From an earlier review: Keep the line, the Word Meanings and the first reply. The second reply uses everyday words for lunch: after, eat, rice, noon. The tip, in exactly these words: Ask this before you pay, so that you know how long you can stay."
+          ]
         }
       ],
       "buildUps": []
@@ -7463,6 +7485,7 @@
       "about": {
         "access": "pass",
         "story": "Nat invites you home for dinner, and you bring Bee. You take off your shoes and give Nat some fruit. Nat has cooked too much food, and you leave late and very full.",
+        "canSay": "You can bring a gift, praise the food and thank your host, in Thai.",
         "cultureNotes": [],
         "scenes": [
           {
@@ -7821,6 +7844,7 @@
       "about": {
         "access": "pass",
         "story": "It is Lek's birthday, and Nat has a cake. You give Lek a small present and take a photo together. Then everybody talks about the next holiday, Songkran in April.",
+        "canSay": "You can give your good wishes, talk about birthdays and give a present, in Thai.",
         "cultureNotes": [],
         "scenes": [
           {
@@ -7828,18 +7852,18 @@
             "title": "A party",
             "phrases": [
               "happy-birthday",
-              "when-is-your-birthday",
-              "my-birthday-in-may",
               "this-is-a-present",
               "hope-you-like-it",
               "my-treat",
-              "photo-together"
+              "photo-together",
+              "when-is-your-birthday",
+              "my-birthday-in-may"
             ]
           },
           {
             "id": "good-wishes",
             "title": "Holidays and wishes",
-            "phrases": ["happy-new-year", "happy-songkran", "dont-splash-me", "good-luck"]
+            "phrases": ["happy-new-year", "good-luck", "happy-songkran", "dont-splash-me"]
           }
         ],
         "bestKnown": "happy-birthday"
@@ -7859,37 +7883,6 @@
             "Said to: A Thai friend, such as Nat. Address: Their nickname.",
             "They may reply: Thank you so much!",
             "They may reply: You remembered!"
-          ]
-        },
-        {
-          "kind": "phrase",
-          "id": "when-is-your-birthday",
-          "situation": "Special days, A party",
-          "intent": "Ask a friend for the date of their birthday: birthday, when. The short everyday question.",
-          "sentence": "question",
-          "replies": 2,
-          "notes": [
-            "The line means: When is your birthday?",
-            "Said to: A Thai friend, such as Nat. Address: Their nickname.",
-            "They may reply: It's in May.",
-            "They may reply: It's tomorrow!",
-            "From an earlier review: Keep the line, the Word Meanings and the replies. The tip, in exactly these words: To answer, say wan-gə̀ət dʉan, birthday month, and then the name of the month."
-          ]
-        },
-        {
-          "kind": "phrase",
-          "id": "my-birthday-in-may",
-          "situation": "Special days, A party",
-          "intent": "Say in which month your birthday is: birthday, month, May.",
-          "sentence": "statement",
-          "replies": 2,
-          "notes": [
-            "The line means: My birthday is in May.",
-            "Said to: A Thai friend, such as Nat. Address: Their nickname.",
-            "They may reply: Mine too!",
-            "They may reply: That's next month!",
-            "What a Learner swaps in: any word from the Word Set Months",
-            "From an earlier review: The tip, in exactly these words: Put your own month in place of May, and keep dʉan, month, in front of it."
           ]
         },
         {
@@ -7954,6 +7947,37 @@
         },
         {
           "kind": "phrase",
+          "id": "when-is-your-birthday",
+          "situation": "Special days, A party",
+          "intent": "Ask a friend for the date of their birthday: birthday, when. The short everyday question.",
+          "sentence": "question",
+          "replies": 2,
+          "notes": [
+            "The line means: When is your birthday?",
+            "Said to: A Thai friend, such as Nat. Address: Their nickname.",
+            "They may reply: It's in May.",
+            "They may reply: It's tomorrow!",
+            "From an earlier review: Keep the line, the Word Meanings and the replies. The tip, in exactly these words: To answer, say wan-gə̀ət dʉan, birthday month, and then the name of the month."
+          ]
+        },
+        {
+          "kind": "phrase",
+          "id": "my-birthday-in-may",
+          "situation": "Special days, A party",
+          "intent": "Say in which month your birthday is: birthday, month, May.",
+          "sentence": "statement",
+          "replies": 2,
+          "notes": [
+            "The line means: My birthday is in May.",
+            "Said to: A Thai friend, such as Nat. Address: Their nickname.",
+            "They may reply: Mine too!",
+            "They may reply: That's next month!",
+            "What a Learner swaps in: any word from the Word Set Months",
+            "From an earlier review: The tip, in exactly these words: Put your own month in place of May, and keep dʉan, month, in front of it."
+          ]
+        },
+        {
+          "kind": "phrase",
           "id": "happy-new-year",
           "situation": "Special days, Holidays and wishes",
           "intent": "Greet somebody at New Year: the usual greeting, year, new.",
@@ -7965,6 +7989,21 @@
             "They may reply: Happy New Year to you too!",
             "They may reply: Are you going anywhere?",
             "From an earlier review: Keep the line, the Word Meanings and the second reply. The first reply returns the wish with chên-gan, as in 'nice to meet you too'. The tip, in exactly these words: Sà-wàt-dii is hello, but here it is a good wish. People say it on the first of January and again at Songkran."
+          ]
+        },
+        {
+          "kind": "phrase",
+          "id": "good-luck",
+          "situation": "Special days, Holidays and wishes",
+          "intent": "Wish somebody luck before an exam or a new job: luck, good.",
+          "sentence": "statement",
+          "replies": 2,
+          "notes": [
+            "The line means: Good luck!",
+            "Said to: A Thai friend, such as Nat. Address: Their nickname.",
+            "They may reply: Thank you!",
+            "They may reply: I'm a bit nervous.",
+            "From an earlier review: Keep the line, the Word Meanings and the replies. The tip, in exactly these words: Say it before an exam or a new job. People also say chôok dii when they say goodbye."
           ]
         },
         {
@@ -7996,21 +8035,6 @@
             "They may reply: Just a little!",
             "From an earlier review: The tip, in exactly these words: Say it with a smile, and hold up your phone or bag to show why."
           ]
-        },
-        {
-          "kind": "phrase",
-          "id": "good-luck",
-          "situation": "Special days, Holidays and wishes",
-          "intent": "Wish somebody luck before an exam or a new job: luck, good.",
-          "sentence": "statement",
-          "replies": 2,
-          "notes": [
-            "The line means: Good luck!",
-            "Said to: A Thai friend, such as Nat. Address: Their nickname.",
-            "They may reply: Thank you!",
-            "They may reply: I'm a bit nervous.",
-            "From an earlier review: Keep the line, the Word Meanings and the replies. The tip, in exactly these words: Say it before an exam or a new job. People also say chôok dii when they say goodbye."
-          ]
         }
       ],
       "buildUps": []
@@ -8021,27 +8045,34 @@
       "about": {
         "access": "pass",
         "story": "Too much sun, too much chili. A pharmacy is still open, and you say where it hurts. You also learn what to say after an accident, or when a friend has bad news.",
+        "canSay": "You can say where it hurts, ask for medicine and ask somebody to call the police, in Thai.",
         "cultureNotes": [],
         "scenes": [
           {
             "id": "at-the-pharmacy",
-            "title": "At the pharmacy",
+            "title": "Where it hurts",
             "phrases": [
               "dont-feel-well",
               "headache",
               "stomach-hurts",
               "have-a-fever",
-              "it-hurts-here",
+              "it-hurts-here"
+            ]
+          },
+          {
+            "id": "medicine-for-a-friend",
+            "title": "For a friend",
+            "phrases": [
+              "my-friend-is-ill",
               "medicine-for-this",
-              "how-many-times-a-day"
+              "how-many-times-a-day",
+              "get-well-soon"
             ]
           },
           {
             "id": "when-it-goes-wrong",
             "title": "Trouble and bad news",
             "phrases": [
-              "my-friend-is-ill",
-              "get-well-soon",
               "fell-off-scooter",
               "call-the-police",
               "lost-my-phone",
@@ -8058,7 +8089,7 @@
         {
           "kind": "phrase",
           "id": "dont-feel-well",
-          "situation": "Health and help, At the pharmacy",
+          "situation": "Health and help, Where it hurts",
           "intent": "Say that you feel ill, before any details.",
           "sentence": "statement",
           "replies": 2,
@@ -8073,7 +8104,7 @@
         {
           "kind": "phrase",
           "id": "headache",
-          "situation": "Health and help, At the pharmacy",
+          "situation": "Health and help, Where it hurts",
           "intent": "Say your head aches.",
           "sentence": "statement",
           "replies": 2,
@@ -8090,7 +8121,7 @@
         {
           "kind": "phrase",
           "id": "stomach-hurts",
-          "situation": "Health and help, At the pharmacy",
+          "situation": "Health and help, Where it hurts",
           "intent": "Say your stomach aches.",
           "sentence": "statement",
           "replies": 2,
@@ -8105,7 +8136,7 @@
         {
           "kind": "phrase",
           "id": "have-a-fever",
-          "situation": "Health and help, At the pharmacy",
+          "situation": "Health and help, Where it hurts",
           "intent": "Say you have a temperature.",
           "sentence": "statement",
           "replies": 2,
@@ -8121,7 +8152,7 @@
         {
           "kind": "phrase",
           "id": "it-hurts-here",
-          "situation": "Health and help, At the pharmacy",
+          "situation": "Health and help, Where it hurts",
           "intent": "Point at the place that hurts. It works for any part of the body.",
           "sentence": "statement",
           "replies": 2,
@@ -8134,37 +8165,8 @@
         },
         {
           "kind": "phrase",
-          "id": "medicine-for-this",
-          "situation": "Health and help, At the pharmacy",
-          "intent": "Ask for medicine while you show or describe the problem.",
-          "sentence": "question",
-          "replies": 2,
-          "notes": [
-            "The line means: Do you have medicine for this?",
-            "Said to: A pharmacist or a nurse. Address: No word for \"you\" is needed. Keep every polite particle.",
-            "They may reply: Yes, take this one.",
-            "They may reply: You should see a doctor."
-          ]
-        },
-        {
-          "kind": "phrase",
-          "id": "how-many-times-a-day",
-          "situation": "Health and help, At the pharmacy",
-          "intent": "Ask how often to take the medicine.",
-          "sentence": "question",
-          "replies": 2,
-          "notes": [
-            "The line means: How many times a day?",
-            "Said to: A pharmacist or a nurse. Address: No word for \"you\" is needed. Keep every polite particle.",
-            "They may reply: Three times, after food.",
-            "They may reply: Once, before bed.",
-            "A word-for-word translation goes wrong here."
-          ]
-        },
-        {
-          "kind": "phrase",
           "id": "my-friend-is-ill",
-          "situation": "Health and help, Trouble and bad news",
+          "situation": "Health and help, For a friend",
           "intent": "Tell a pharmacist, a nurse or hotel staff that the person with you is not well, not you.",
           "sentence": "statement",
           "replies": 2,
@@ -8179,8 +8181,37 @@
         },
         {
           "kind": "phrase",
+          "id": "medicine-for-this",
+          "situation": "Health and help, For a friend",
+          "intent": "Ask for medicine while you show or describe the problem.",
+          "sentence": "question",
+          "replies": 2,
+          "notes": [
+            "The line means: Do you have medicine for this?",
+            "Said to: A pharmacist or a nurse. Address: No word for \"you\" is needed. Keep every polite particle.",
+            "They may reply: Yes, take this one.",
+            "They may reply: You should see a doctor."
+          ]
+        },
+        {
+          "kind": "phrase",
+          "id": "how-many-times-a-day",
+          "situation": "Health and help, For a friend",
+          "intent": "Ask how often to take the medicine.",
+          "sentence": "question",
+          "replies": 2,
+          "notes": [
+            "The line means: How many times a day?",
+            "Said to: A pharmacist or a nurse. Address: No word for \"you\" is needed. Keep every polite particle.",
+            "They may reply: Three times, after food.",
+            "They may reply: Once, before bed.",
+            "A word-for-word translation goes wrong here."
+          ]
+        },
+        {
+          "kind": "phrase",
           "id": "get-well-soon",
-          "situation": "Health and help, Trouble and bad news",
+          "situation": "Health and help, For a friend",
           "intent": "Wish a friend who has a cold that they feel better soon: recover, quickly. Only the wish, no advice and nothing about medicine.",
           "sentence": "statement",
           "replies": 2,
@@ -8281,6 +8312,7 @@
       "about": {
         "access": "pass",
         "story": "You are well again, and Lek calls out as you walk to your first class. The trainer lends you gloves, shows you a kick, holds the pads, and does not believe you are tired.",
+        "canSay": "You can ask about a class, ask for a lighter round and ask for a rest, in Thai.",
         "cultureNotes": [],
         "scenes": [
           {
@@ -8552,6 +8584,16 @@
         },
         {
           "kind": "word",
+          "id": "word-half",
+          "situation": "The Word Set \"Numbers\"",
+          "intent": "Say \"half\" on its own.",
+          "sentence": "statement",
+          "notes": [
+            "52 is “five ten two”. In 20, two becomes yîi. One at the end becomes èt, as in 11, 21 and 31."
+          ]
+        },
+        {
+          "kind": "word",
           "id": "word-one",
           "situation": "The Word Set \"Numbers\"",
           "intent": "Say \"one\" on its own.",
@@ -8689,16 +8731,6 @@
           "notes": [
             "52 is “five ten two”. In 20, two becomes yîi. One at the end becomes èt, as in 11, 21 and 31."
           ]
-        },
-        {
-          "kind": "word",
-          "id": "word-half",
-          "situation": "The Word Set \"Numbers\"",
-          "intent": "Say \"half\" on its own.",
-          "sentence": "statement",
-          "notes": [
-            "52 is “five ten two”. In 20, two becomes yîi. One at the end becomes èt, as in 11, 21 and 31."
-          ]
         }
       ],
       "buildUps": [],
@@ -8720,7 +8752,7 @@
           "intent": "Say \"eleven\" on its own.",
           "sentence": "statement",
           "notes": [
-            "Said short: rɔ́ɔi yîi 120, rɔ́ɔi hâa 150, pan sɔ̌ɔng 1,200. In full: nʉ̀ng rɔ́ɔi hâa bàat 105."
+            "Short: rɔ́ɔi yîi 120, rɔ́ɔi hâa 150, pan sɔ̌ɔng 1,200. In full: nʉ̀ng rɔ́ɔi hâa bàat, 105 baht."
           ]
         },
         {
@@ -8730,7 +8762,7 @@
           "intent": "Say \"twelve\" on its own.",
           "sentence": "statement",
           "notes": [
-            "Said short: rɔ́ɔi yîi 120, rɔ́ɔi hâa 150, pan sɔ̌ɔng 1,200. In full: nʉ̀ng rɔ́ɔi hâa bàat 105."
+            "Short: rɔ́ɔi yîi 120, rɔ́ɔi hâa 150, pan sɔ̌ɔng 1,200. In full: nʉ̀ng rɔ́ɔi hâa bàat, 105 baht."
           ]
         },
         {
@@ -8740,7 +8772,7 @@
           "intent": "Say \"twenty-one\" on its own.",
           "sentence": "statement",
           "notes": [
-            "Said short: rɔ́ɔi yîi 120, rɔ́ɔi hâa 150, pan sɔ̌ɔng 1,200. In full: nʉ̀ng rɔ́ɔi hâa bàat 105."
+            "Short: rɔ́ɔi yîi 120, rɔ́ɔi hâa 150, pan sɔ̌ɔng 1,200. In full: nʉ̀ng rɔ́ɔi hâa bàat, 105 baht."
           ]
         },
         {
@@ -8750,7 +8782,7 @@
           "intent": "Say \"thirty-five\" on its own.",
           "sentence": "statement",
           "notes": [
-            "Said short: rɔ́ɔi yîi 120, rɔ́ɔi hâa 150, pan sɔ̌ɔng 1,200. In full: nʉ̀ng rɔ́ɔi hâa bàat 105."
+            "Short: rɔ́ɔi yîi 120, rɔ́ɔi hâa 150, pan sɔ̌ɔng 1,200. In full: nʉ̀ng rɔ́ɔi hâa bàat, 105 baht."
           ]
         },
         {
@@ -8760,7 +8792,7 @@
           "intent": "Say \"forty-five\" on its own.",
           "sentence": "statement",
           "notes": [
-            "Said short: rɔ́ɔi yîi 120, rɔ́ɔi hâa 150, pan sɔ̌ɔng 1,200. In full: nʉ̀ng rɔ́ɔi hâa bàat 105."
+            "Short: rɔ́ɔi yîi 120, rɔ́ɔi hâa 150, pan sɔ̌ɔng 1,200. In full: nʉ̀ng rɔ́ɔi hâa bàat, 105 baht."
           ]
         },
         {
@@ -8770,7 +8802,7 @@
           "intent": "Say \"sixty\" on its own.",
           "sentence": "statement",
           "notes": [
-            "Said short: rɔ́ɔi yîi 120, rɔ́ɔi hâa 150, pan sɔ̌ɔng 1,200. In full: nʉ̀ng rɔ́ɔi hâa bàat 105."
+            "Short: rɔ́ɔi yîi 120, rɔ́ɔi hâa 150, pan sɔ̌ɔng 1,200. In full: nʉ̀ng rɔ́ɔi hâa bàat, 105 baht."
           ]
         },
         {
@@ -8780,7 +8812,7 @@
           "intent": "Say \"a hundred and twenty\" on its own.",
           "sentence": "statement",
           "notes": [
-            "Said short: rɔ́ɔi yîi 120, rɔ́ɔi hâa 150, pan sɔ̌ɔng 1,200. In full: nʉ̀ng rɔ́ɔi hâa bàat 105."
+            "Short: rɔ́ɔi yîi 120, rɔ́ɔi hâa 150, pan sɔ̌ɔng 1,200. In full: nʉ̀ng rɔ́ɔi hâa bàat, 105 baht."
           ]
         },
         {
@@ -8790,7 +8822,7 @@
           "intent": "Say \"a hundred and fifty\" on its own.",
           "sentence": "statement",
           "notes": [
-            "Said short: rɔ́ɔi yîi 120, rɔ́ɔi hâa 150, pan sɔ̌ɔng 1,200. In full: nʉ̀ng rɔ́ɔi hâa bàat 105."
+            "Short: rɔ́ɔi yîi 120, rɔ́ɔi hâa 150, pan sɔ̌ɔng 1,200. In full: nʉ̀ng rɔ́ɔi hâa bàat, 105 baht."
           ]
         },
         {
@@ -8800,7 +8832,7 @@
           "intent": "Say \"one thousand two hundred\" on its own.",
           "sentence": "statement",
           "notes": [
-            "Said short: rɔ́ɔi yîi 120, rɔ́ɔi hâa 150, pan sɔ̌ɔng 1,200. In full: nʉ̀ng rɔ́ɔi hâa bàat 105."
+            "Short: rɔ́ɔi yîi 120, rɔ́ɔi hâa 150, pan sɔ̌ɔng 1,200. In full: nʉ̀ng rɔ́ɔi hâa bàat, 105 baht."
           ]
         },
         {
@@ -8810,13 +8842,13 @@
           "intent": "Say \"twelve thousand\" on its own.",
           "sentence": "statement",
           "notes": [
-            "Said short: rɔ́ɔi yîi 120, rɔ́ɔi hâa 150, pan sɔ̌ɔng 1,200. In full: nʉ̀ng rɔ́ɔi hâa bàat 105."
+            "Short: rɔ́ɔi yîi 120, rɔ́ɔi hâa 150, pan sɔ̌ɔng 1,200. In full: nʉ̀ng rɔ́ɔi hâa bàat, 105 baht."
           ]
         }
       ],
       "buildUps": [],
       "wordSet": {
-        "note": "Said short: rɔ́ɔi yîi 120, rɔ́ɔi hâa 150, pan sɔ̌ɔng 1,200. In full: nʉ̀ng rɔ́ɔi hâa bàat 105.",
+        "note": "Short: rɔ́ɔi yîi 120, rɔ́ɔi hâa 150, pan sɔ̌ɔng 1,200. In full: nʉ̀ng rɔ́ɔi hâa bàat, 105 baht.",
         "endsOn": "how-much"
       }
     },
@@ -10148,16 +10180,6 @@
         },
         {
           "kind": "word",
-          "id": "word-do-speak",
-          "situation": "The Word Set \"Useful verbs: have, want, can\"",
-          "intent": "Say \"speak\" on its own.",
-          "sentence": "statement",
-          "notes": [
-            "Can goes after the verb: pûut dâai, can speak. Want to goes before it: yàak bpai, want to go."
-          ]
-        },
-        {
-          "kind": "word",
           "id": "word-do-live",
           "situation": "The Word Set \"Useful verbs: have, want, can\"",
           "intent": "Say \"be at, live\" on its own.",
@@ -10349,6 +10371,13 @@
         },
         {
           "kind": "word",
+          "id": "word-do-speak",
+          "situation": "The Word Set \"Verbs for speaking and thinking\"",
+          "intent": "Say \"speak\" on its own.",
+          "sentence": "statement"
+        },
+        {
+          "kind": "word",
           "id": "word-do-think",
           "situation": "The Word Set \"Verbs for speaking and thinking\"",
           "intent": "Say \"think\" on its own.",
@@ -10463,7 +10492,7 @@
           "kind": "word",
           "id": "word-count-bottles",
           "situation": "The Word Set \"Counting people, plates, bottles\"",
-          "intent": "Say \"bottle\" on its own.",
+          "intent": "Say \"bottle (of a drink)\" on its own.",
           "sentence": "statement",
           "notes": [
             "Say the thing, the number, then the counting word: dtǔa sɔ̌ɔng bai, two tickets."
@@ -10513,7 +10542,7 @@
           "kind": "word",
           "id": "word-count-kilos",
           "situation": "The Word Set \"Counting people, plates, bottles\"",
-          "intent": "Say \"kilo\" on its own.",
+          "intent": "Say \"kilo (of fruit)\" on its own.",
           "sentence": "statement",
           "notes": [
             "Say the thing, the number, then the counting word: dtǔa sɔ̌ɔng bai, two tickets."
@@ -12699,77 +12728,77 @@
     },
     {
       "id": "minutes-hours-years",
-      "title": "Minutes, hours, years",
+      "title": "Minute, day, morning, night",
       "nativeReads": "sample",
       "isTestOnly": false,
       "items": [
         {
           "kind": "word",
           "id": "word-minute",
-          "situation": "The Word Set \"Minutes, hours, years\"",
+          "situation": "The Word Set \"Minute, day, morning, night\"",
           "intent": "Say \"minute\" on its own.",
           "sentence": "statement"
         },
         {
           "kind": "word",
           "id": "word-hour",
-          "situation": "The Word Set \"Minutes, hours, years\"",
+          "situation": "The Word Set \"Minute, day, morning, night\"",
           "intent": "Say \"hour (how long)\" on its own.",
           "sentence": "statement"
         },
         {
           "kind": "word",
           "id": "word-day",
-          "situation": "The Word Set \"Minutes, hours, years\"",
+          "situation": "The Word Set \"Minute, day, morning, night\"",
           "intent": "Say \"day\" on its own.",
           "sentence": "statement"
         },
         {
           "kind": "word",
           "id": "word-week",
-          "situation": "The Word Set \"Minutes, hours, years\"",
+          "situation": "The Word Set \"Minute, day, morning, night\"",
           "intent": "Say \"week\" on its own.",
           "sentence": "statement"
         },
         {
           "kind": "word",
           "id": "word-month",
-          "situation": "The Word Set \"Minutes, hours, years\"",
+          "situation": "The Word Set \"Minute, day, morning, night\"",
           "intent": "Say \"month\" on its own.",
           "sentence": "statement"
         },
         {
           "kind": "word",
           "id": "word-year",
-          "situation": "The Word Set \"Minutes, hours, years\"",
+          "situation": "The Word Set \"Minute, day, morning, night\"",
           "intent": "Say \"year\" on its own.",
           "sentence": "statement"
         },
         {
           "kind": "word",
           "id": "word-morning",
-          "situation": "The Word Set \"Minutes, hours, years\"",
+          "situation": "The Word Set \"Minute, day, morning, night\"",
           "intent": "Say \"morning\" on its own.",
           "sentence": "statement"
         },
         {
           "kind": "word",
           "id": "word-evening",
-          "situation": "The Word Set \"Minutes, hours, years\"",
+          "situation": "The Word Set \"Minute, day, morning, night\"",
           "intent": "Say \"early evening\" on its own.",
           "sentence": "statement"
         },
         {
           "kind": "word",
           "id": "word-night",
-          "situation": "The Word Set \"Minutes, hours, years\"",
+          "situation": "The Word Set \"Minute, day, morning, night\"",
           "intent": "Say \"night (when it is dark)\" on its own.",
           "sentence": "statement"
         },
         {
           "kind": "word",
           "id": "word-every-day",
-          "situation": "The Word Set \"Minutes, hours, years\"",
+          "situation": "The Word Set \"Minute, day, morning, night\"",
           "intent": "Say \"every day\" on its own.",
           "sentence": "statement"
         }
@@ -13010,13 +13039,6 @@
         },
         {
           "kind": "word",
-          "id": "word-soup",
-          "situation": "The Word Set \"Cooking and ingredients\"",
-          "intent": "Say \"soup (Western style)\" on its own.",
-          "sentence": "statement"
-        },
-        {
-          "kind": "word",
           "id": "word-garlic",
           "situation": "The Word Set \"Cooking and ingredients\"",
           "intent": "Say \"garlic\" on its own.",
@@ -13048,6 +13070,13 @@
           "id": "word-mushroom",
           "situation": "The Word Set \"Cooking and ingredients\"",
           "intent": "Say \"mushroom\" on its own.",
+          "sentence": "statement"
+        },
+        {
+          "kind": "word",
+          "id": "word-soup",
+          "situation": "The Word Set \"Cooking and ingredients\"",
+          "intent": "Say \"soup (Western style)\" on its own.",
           "sentence": "statement"
         }
       ],
