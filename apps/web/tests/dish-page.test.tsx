@@ -184,6 +184,16 @@ test.each([
   },
 );
 
+test("on a common phone the polite word and Slower stand above the buttons", async () => {
+  await mountApp("/food/pad-thai", { content });
+  const slower = page.getByRole("button", { name: "Slower" });
+  await expect.element(slower).toBeVisible();
+  await settle(page.getByRole("main").element());
+  const footer = document.querySelector('[data-slot="screen-footer"]');
+  if (footer === null) throw new Error("the page has no buttons");
+  expect(boxOf(slower.element()).bottom).toBeLessThanOrEqual(boxOf(footer).top);
+});
+
 test.each([
   [320, 568, "pad-kra-pao"],
   [320, 568, "boat-noodles"],
