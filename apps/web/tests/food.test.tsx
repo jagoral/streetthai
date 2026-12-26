@@ -89,6 +89,18 @@ test.each(["light", "dark"] as const)(
   },
 );
 
+test("with the keyboard a kind leads to its dishes, also where every dish is a stop for Tab", async () => {
+  const dishes = ["khao-man-gai", "khao-soi", "mango-sticky-rice", "thai-iced-tea"].map(packDish);
+  mountFood(dishes, "/food");
+  const sweets = page.getByRole("button", { name: "Sweets" });
+  await expect.element(sweets).toBeVisible();
+  sweets.element().focus();
+  await userEvent.keyboard("{Enter}");
+  await expect.element(page.getByRole("heading", { level: 2, name: "Sweets" })).toHaveFocus();
+  await userEvent.tab();
+  await expect.element(page.getByRole("link", { name: "Mango sticky rice" })).toHaveFocus();
+});
+
 test("/food says so when no dishes are loaded", async () => {
   mountFood([], "/food");
 
