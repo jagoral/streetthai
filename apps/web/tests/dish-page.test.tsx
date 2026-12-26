@@ -238,6 +238,14 @@ test.each([
   await expect.element(page.getByRole("dialog").getByText(words)).toBeVisible();
 });
 
+test("the polite word stands in the middle of its frame in the lesson and for the vendor", async () => {
+  await mountApp("/food/pad-kra-pao", { content: today });
+  await expect.poll(offCentre).toEqual([0]);
+  await page.getByRole("button", { name: "Show the vendor" }).click();
+  await expect.element(page.getByRole("dialog")).toBeVisible();
+  await expect.poll(offCentre).toEqual([0]);
+});
+
 test("on a common phone the lesson begins above the buttons, and its way in goes once it is there", async () => {
   await mountApp("/food/pad-thai", { content });
   const slower = page.getByRole("button", { name: "Slower" });
@@ -396,4 +404,17 @@ function slotOf(name: string): Element {
   const element = document.querySelector(`main [data-slot="${name}"]`);
   if (element === null) throw new Error(`the page has no ${name}`);
   return element;
+}
+
+/** How far each switch for the polite word stands from the middle of its frame, in px. */
+function offCentre(): readonly number[] {
+  return page
+    .getByRole("group", { name: "Who says which polite word" })
+    .elements()
+    .map((frame) => {
+      const word = frame.querySelector("button");
+      if (word === null) throw new Error("the frame has no word");
+      const [outside, inside] = [boxOf(frame), boxOf(word)];
+      return Math.round(inside.top - outside.top - (outside.bottom - inside.bottom));
+    });
 }
