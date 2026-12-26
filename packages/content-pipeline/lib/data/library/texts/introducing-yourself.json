@@ -26,7 +26,7 @@
   },
   "eaten-already": {
     "meaning": "I've eaten already.",
-    "tip": "Take the question, put lɛ́ɛo, already, in place of rʉ̌ʉ yang, and you have this answer.",
+    "tip": "In the question, change rʉ̌ʉ yang to lɛ́ɛo, already, and you have this answer. If asked what you had, name a dish: pàt tai.",
     "line": "กิน=gin:m=eat ข้าว=kâao:f=meal แล้ว=lɛ́ɛo:h=already *",
     "replies": [
       {
@@ -35,9 +35,9 @@
         "line": "กิน=gin:m อะไร=à:l-rai:m มา=maa:m *"
       },
       {
-        "meaning": "Good! Where are you off to?",
-        "question": true,
-        "line": "ดี=dii:m แล้ว=lɛ́ɛo:h _ ไป=bpai:m ไหน=nǎi:r *"
+        "meaning": "Good to hear!",
+        "question": false,
+        "line": "ดี=dii:m แล้ว=lɛ́ɛo:h *"
       }
     ]
   },
@@ -209,14 +209,14 @@
     "line": "เป็น=bpen:m=be ครู=kruu:m=teacher *",
     "replies": [
       {
-        "meaning": "What do you teach?",
-        "question": true,
-        "line": "สอน=sɔ̌ɔn:r อะไร=à:l-rai:m *"
-      },
-      {
         "meaning": "Do you teach in Thailand?",
         "question": true,
         "line": "สอน=sɔ̌ɔn:r ที่=tîi:f เมือง=mʉang:m ไทย=tai:m เหรอ=rə̌ə:r *"
+      },
+      {
+        "meaning": "Great!",
+        "question": false,
+        "line": "ดี=dii:m จัง=jang:m *"
       }
     ]
   },
@@ -235,9 +235,9 @@
         "line": "ดี=dii:m แล้ว=lɛ́ɛo:h *"
       },
       {
-        "meaning": "You look tired, though.",
-        "question": false,
-        "line": "แต่=dtɛ̀ɛ:l ดู=duu:m เหนื่อย=nʉ̀ai:l นะ=ná:h *"
+        "meaning": "Have you eaten yet?",
+        "question": true,
+        "line": "กิน=gin:m ข้าว=kâao:f หรือ=rʉ̌ʉ:r ยัง=yang:m *"
       }
     ]
   },
@@ -290,9 +290,9 @@
         "line": "มา=maa:m จาก=jàak:l ไหน=nǎi:r *"
       },
       {
-        "meaning": "Where have you been so far?",
+        "meaning": "Do you like Thailand?",
         "question": true,
-        "line": "ไป=bpai:m ไหน=nǎi:r มา=maa:m บ้าง=bâang:f แล้ว=lɛ́ɛo:h *"
+        "line": "ชอบ=chɔ̂ɔp:f เมือง=mʉang:m ไทย=tai:m ไหม=mái:h *"
       }
     ]
   },
@@ -310,23 +310,6 @@
         "meaning": "You don't look old enough to be retired!",
         "question": false,
         "line": "ดู=duu:m ยัง=yang:m ไม่=mâi:f ถึง=tʉ̌ng:r วัย=wai:m เกษียณ=gà:l-sǐan:r เลย=ləəi:m *"
-      }
-    ]
-  },
-  "sorry-what": {
-    "meaning": "Sorry, what was that?",
-    "tip": "Say this when you missed a word. Keep the polite word at the end, because without it the line can sound annoyed.",
-    "line": "อะไร=à:l-rai:m=what นะ=ná:h=again? *",
-    "replies": [
-      {
-        "meaning": "It's one hundred baht.",
-        "question": false,
-        "line": "ร้อย=rɔ́ɔi:h บาท=bàat:l *"
-      },
-      {
-        "meaning": "Where are you going?",
-        "question": true,
-        "line": "ไป=bpai:m ไหน=nǎi:r *"
       }
     ]
   },
@@ -443,9 +426,9 @@
         "line": "บริษัท=bɔɔ:m-rí:h-sàt:l อยู่=yùu:l แถวไหน=tɛ̌ɛo:r-nǎi:r *"
       },
       {
-        "meaning": "What does the company do?",
+        "meaning": "What kind of work?",
         "question": true,
-        "line": "บริษัท=bɔɔ:m-rí:h-sàt:l ทำ=tam:m เกี่ยวกับ=gìao:l-gàp:l อะไร=à:l-rai:m *"
+        "line": "งาน=ngaan:m แบบ=bɛ̀ɛp:l ไหน=nǎi:r *"
       }
     ]
   },

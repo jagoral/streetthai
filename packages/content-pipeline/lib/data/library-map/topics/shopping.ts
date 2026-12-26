@@ -230,7 +230,7 @@ export const shopping: MapTopic = {
           fullerVersionOf: "check-bill",
           intent:
             "Ask a waiter for the bill in a restaurant with table service. The short line chék bin with an opening kɔ̌ɔ and a closing nɔ̀i.",
-          hint: "The tip, in exactly these words: Use it in a restaurant where a waiter comes to your table. At a stall, chék bin is enough.",
+          hint: "Keep the line, the Word Meanings and the replies. The tip, in exactly these words: Chék bin is fine everywhere, also in a restaurant. This version is only a little softer.",
           sentence: "statement",
           to: "staff",
           verbs: ["ask-for"],

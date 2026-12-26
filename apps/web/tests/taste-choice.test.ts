@@ -4,6 +4,7 @@ import {
   afterPress,
   chosenSays,
   chosenTitle,
+  suiting as inOrder,
   suits,
   tasteChoices,
 } from "../src/features/food/taste-choice.ts";
@@ -30,6 +31,24 @@ test("the choices lead to the checked dishes, and two of them to those that have
   const both = suiting("not-spicy", "not-fried");
   expect(both).toHaveLength(7);
   expect(both).not.toContain("joke");
+});
+
+test("after Not fried the light dishes stand first and the rich ones last", () => {
+  const all = Object.keys(dishTastes).map((slug) => ({ slug }));
+  const order = (...chosen: Parameters<typeof suits>[1]) =>
+    inOrder(all, chosen).map(({ slug }) => slug);
+  expect(order("not-fried").slice(0, 2)).toEqual(["joke", "som-tam"]);
+  expect(dishTastes[order("not-fried").at(-1) ?? ""]?.words).toContain("rich");
+  expect(order("not-spicy", "not-fried")).toEqual([
+    "moo-ping",
+    "sticky-rice",
+    "gai-yang",
+    "sai-krok-isan",
+    "mango-sticky-rice",
+    "khao-man-gai",
+    "khao-kha-moo",
+  ]);
+  expect(order("spicy", "not-fried")[0]).toBe("som-tam");
 });
 
 test("a dish without a known taste stands under no choice", () => {

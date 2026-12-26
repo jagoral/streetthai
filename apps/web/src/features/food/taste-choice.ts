@@ -12,6 +12,8 @@ interface ChoiceWords {
   readonly promise: string;
   readonly exception?: string;
   readonly has: (taste: DishTaste) => boolean;
+  /** How far a dish that has it is from the best one: 0 stands first. */
+  readonly distance: (taste: DishTaste) => number;
 }
 
 /** The choices in the order they stand in. */
@@ -23,6 +25,7 @@ export const tasteChoices: readonly ChoiceWords[] = [
     promise: "usually without a chili taste",
     exception: "a sauce can be spicy",
     has: ({ heat }) => heat === "not-spicy",
+    distance: ({ hotBeside }) => (hotBeside === undefined ? 0 : 1),
   },
   {
     id: "spicy",
@@ -30,6 +33,7 @@ export const tasteChoices: readonly ChoiceWords[] = [
     says: "Usually spicy.",
     promise: "usually spicy",
     has: ({ heat }) => heat === "spicy",
+    distance: ({ words }) => (words[0] === "very spicy" ? 0 : 1),
   },
   {
     id: "not-fried",
@@ -38,6 +42,7 @@ export const tasteChoices: readonly ChoiceWords[] = [
     promise: "the main part is not fried",
     exception: "a topping can be fried",
     has: ({ isFried }) => isFried === false,
+    distance: ({ words }) => (words.includes("light") ? 0 : words.includes("rich") ? 2 : 1),
   },
 ];
 
@@ -64,18 +69,19 @@ interface NamedDish {
   readonly slug: string;
 }
 
-/** The dishes that suit, in their order, but what fits best comes first: nothing hot beside a mild dish, and the hottest for "Spicy". */
+/** The dishes that suit, in their order, but what fits the choices best comes first. */
 export function suiting<T extends NamedDish>(
   dishes: readonly T[],
   chosen: readonly TasteChoice[],
 ): readonly T[] {
-  const found = dishes.filter(({ slug }) => suits(slug, chosen));
-  const isFirst = ({ slug }: T) => {
+  const distance = ({ slug }: T) => {
     const taste = dishTastes[slug];
-    if (chosen.includes("not-spicy")) return taste?.hotBeside === undefined;
-    return chosen.includes("spicy") && taste?.words[0] === "very spicy";
+    if (taste === undefined) return 0;
+    return chosenOf(chosen).reduce((sum, choice) => sum + choice.distance(taste), 0);
   };
-  return found.toSorted((one, other) => Number(isFirst(other)) - Number(isFirst(one)));
+  return dishes
+    .filter(({ slug }) => suits(slug, chosen))
+    .toSorted((one, other) => distance(one) - distance(other));
 }
 
 /** The heading over the chosen dishes, such as "Not spicy and not fried: 7 dishes". */

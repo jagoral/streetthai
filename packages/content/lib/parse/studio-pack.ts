@@ -1,4 +1,4 @@
-import type { z } from "zod";
+import type * as z from "zod/mini";
 import { studioPackSchema, type StudioPack } from "../schema.ts";
 
 export class StudioPackError extends Error {
