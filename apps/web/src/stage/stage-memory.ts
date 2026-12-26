@@ -1,4 +1,5 @@
 import type { Voice, WordCard } from "@streetthai/content";
+import type { HomeVisit } from "../features/home/use-next-on-home.ts";
 
 /** What a screen leaves for the next one. In memory only, so a reload starts clean. */
 export interface StageMemory {
@@ -28,6 +29,8 @@ export interface StageMemory {
   wordByWord: boolean;
   /** What Home showed last, so that the ball rides on from there. */
   home: SceneSeen | undefined;
+  /** Home on a desktop as the Learner left it for the page of its phrase, until another phrase opens. */
+  homeVisit: HomeVisit | undefined;
 }
 
 export interface LeftList {
@@ -71,5 +74,6 @@ export function createStageMemory(): StageMemory {
     foundSets: new Map(),
     wordByWord: false,
     home: undefined,
+    homeVisit: undefined,
   };
 }

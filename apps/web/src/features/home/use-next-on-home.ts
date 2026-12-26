@@ -19,6 +19,11 @@ export interface HomeSource {
   readonly isWaiting: boolean;
 }
 
+export interface NextOnHomeOptions extends HomeSource {
+  /** The visit to go on with, when the Learner comes back from the page of its phrase. */
+  readonly from?: HomeVisit | undefined;
+}
+
 export interface NextOnHome {
   readonly next: NextPhrase | undefined;
   /**
@@ -28,6 +33,8 @@ export interface NextOnHome {
   readonly isFinished: boolean;
   /** The Topic that the Learner has just finished, while `next` is where they begin another one. */
   readonly finishedTopic: TopicSummary | undefined;
+  /** Home as it stands now, for a way back to it. */
+  readonly visit: HomeVisit;
   /** What Next phrase leads to, so that its card can load ahead. After a way back it was there before. */
   readonly following: NextPhrase | undefined;
   /** What stood here before it in this visit, or else the phrase directly before it, if it is done. */
@@ -45,7 +52,7 @@ export interface NextOnHome {
 }
 
 /** The phrases that stood on Home since it opened: the one that is held, and those on both sides of it. */
-interface Visit {
+export interface HomeVisit {
   readonly before: readonly NextPhrase[];
   readonly held: NextPhrase | undefined;
   readonly after: readonly NextPhrase[];
@@ -60,9 +67,10 @@ export function useNextOnHome({
   places,
   hasPaidAccess: access,
   isWaiting,
-}: HomeSource): NextOnHome {
+  from = { before: [], held: undefined, after: [] },
+}: NextOnHomeOptions): NextOnHome {
   const hasPaidAccess = access === true;
-  const [visit, setVisit] = useState<Visit>({ before: [], held: undefined, after: [] });
+  const [visit, setVisit] = useState(from);
   const known = usePlaces(places);
   const isOpenNow = ({ topic }: NextPhrase) => hasPaidAccess || topic.access === "free";
   const { held } = visit;
@@ -114,6 +122,7 @@ export function useNextOnHome({
     next,
     isFinished,
     finishedTopic,
+    visit: { before, held: next, after },
     following,
     previous,
     done: doneIds(known),
