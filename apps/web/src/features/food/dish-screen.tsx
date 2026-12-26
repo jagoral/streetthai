@@ -78,7 +78,7 @@ export function DishScreen({
           <Chevron direction="back" className="size-5.5" />
         </Link>
       }
-      footerClassName="bg-background pt-3.5 pb-[max(34px,env(safe-area-inset-bottom,0px))] compact:pt-2.5 compact:pb-[max(16px,env(safe-area-inset-bottom,0px))]"
+      footerClassName="bg-background pt-3.5 pb-[max(34px,env(safe-area-inset-bottom,0px))] compact:pt-2.5 compact:pb-[max(16px,env(safe-area-inset-bottom,0px))] short:pt-1.5 short:pb-[max(10px,env(safe-area-inset-bottom,0px))]"
       footer={
         <div className="@container mx-auto max-w-[390px]">
           <div className="flex flex-col gap-3 px-3 @min-[320px]:px-6">
