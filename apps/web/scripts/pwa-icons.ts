@@ -1,6 +1,7 @@
 import { designTokens } from "@streetthai/ui";
 import { deflateSync } from "node:zlib";
 import { logoPaths } from "../src/lib/logo-paths.ts";
+import { sharePicture } from "../src/shared-links.ts";
 
 export interface PwaIcon {
   file: string;
@@ -34,18 +35,47 @@ export function renderPwaIcon(icon: PwaIcon): Buffer {
   const { size } = icon;
   const rounded = icon.tile === "rounded";
   const layers = icon.drawing === "pixel" ? pixelLayers : pathLayers(size, icon.drawing);
+  return paintPng({ width: size, height: size, layers, rounded });
+}
+
+/**
+ * Renders the picture that a chat shows for a shared link: the tile of the app icon, made wide. The letter stands in the
+ * middle square, because many chats cut the picture to it.
+ */
+export function renderSharePicture(): Buffer {
+  const { width, height } = sharePicture;
+  return paintPng({
+    width,
+    height,
+    layers: [
+      { color: red, spans: spansInShare(wideWave) },
+      { color: white, spans: spansInShare(logoPaths.letter) },
+      { color: red, spans: spansInShare(logoPaths.ball) },
+    ],
+    rounded: false,
+  });
+}
+
+interface Painting {
+  width: number;
+  height: number;
+  layers: readonly Layer[];
+  rounded: boolean;
+}
+
+function paintPng({ width, height, layers, rounded }: Painting): Buffer {
   const channels = rounded ? 4 : 3;
-  const rowLength = 1 + size * channels;
-  const raw = Buffer.alloc(rowLength * size);
-  for (let row = 0; row < size; row += 1) {
-    const tileCoverage = rowCoverage(size, row, (y) =>
-      rounded ? roundedTileSpans(y, size) : [[0, size]],
+  const rowLength = 1 + width * channels;
+  const raw = Buffer.alloc(rowLength * height);
+  for (let row = 0; row < height; row += 1) {
+    const tileCoverage = rowCoverage(width, row, (y) =>
+      rounded ? roundedTileSpans(y, width) : [[0, width]],
     );
     const painted = layers.map(({ color, spans }) => ({
       color,
-      coverage: rowCoverage(size, row, spans),
+      coverage: rowCoverage(width, row, spans),
     }));
-    for (let column = 0; column < size; column += 1) {
+    for (let column = 0; column < width; column += 1) {
       const offset = row * rowLength + 1 + column * channels;
       for (let at = 0; at < navy.length; at += 1) {
         let channel = navy[at] ?? 0;
@@ -59,7 +89,7 @@ export function renderPwaIcon(icon: PwaIcon): Buffer {
   }
   return Buffer.concat([
     pngSignature,
-    chunk("IHDR", header(size, rounded ? rgbaColorType : rgbColorType)),
+    chunk("IHDR", header(width, height, rounded ? rgbaColorType : rgbColorType)),
     chunk("IDAT", deflateSync(raw, { level: 9 })),
     chunk("IEND", Buffer.alloc(0)),
   ]);
@@ -93,6 +123,11 @@ const placements = {
   full: { letter: { scale: 1, drop: 0 }, wave: { scale: 1, drop: 0 } },
   "safe-circle": { letter: { scale: 76 / 88, drop: 0 }, wave: { scale: 1, drop: -3 } },
 } as const satisfies Record<"full" | "safe-circle", Record<"letter" | "wave", Placement>>;
+/** The wave of the logo, drawn on to both sides. */
+const wideWave =
+  "M-70 86 C-40 76 5 74 52 79 C72 84 86 90 101 85 C130 76 160 78 190 84 L190 140 L-70 140 Z";
+const shareScale = 5.2;
+const letterInShare = [600, 290] as const satisfies Point;
 const tileRadiusShare = 0.12;
 const subRows = 16;
 const maxSegment = 0.3;
@@ -164,6 +199,17 @@ function placed(path: string, size: number, { scale, drop }: Placement): readonl
     ((centerX + (x - centerX) * scale) * size) / canvas,
     ((centerY + (y - centerY) * scale + drop) * size) / canvas,
   ]);
+}
+
+function spansInShare(path: string): Layer["spans"] {
+  return polygonSpans(flattenPath(path).map(inSharePicture));
+}
+
+function inSharePicture([x, y]: Point): Point {
+  return [
+    letterInShare[0] + (x - letterCenter[0]) * shareScale,
+    letterInShare[1] + (y - letterCenter[1]) * shareScale,
+  ];
 }
 
 function polygonSpans(points: readonly Point[]): Layer["spans"] {
@@ -304,10 +350,10 @@ function accumulate(coverage: Float64Array, start: number, end: number): void {
   }
 }
 
-function header(size: number, colorType: number): Buffer {
+function header(width: number, height: number, colorType: number): Buffer {
   const data = Buffer.alloc(13);
-  data.writeUInt32BE(size, 0);
-  data.writeUInt32BE(size, 4);
+  data.writeUInt32BE(width, 0);
+  data.writeUInt32BE(height, 4);
   data.writeUInt8(8, 8);
   data.writeUInt8(colorType, 9);
   return data;

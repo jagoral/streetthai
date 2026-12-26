@@ -46,6 +46,14 @@ test("the times come from the log of a run, without the times of single tests", 
   });
 });
 
+test("from the logs of several runs each file gets the middle one of its times", () => {
+  const logs = [9100, 5000, 5400].map(
+    (ms) =>
+      `12:00Z  ^[[32m✓^[[39m  browser (chromium)  tests/a.test.tsx (3 tests)^[[33m ${ms}^[[2mms`,
+  );
+  expect(readTimes(logs.join("\n"))).toEqual({ "tests/a.test.tsx": 5.4 });
+});
+
 function namesOf(files: readonly WeighedFile[]): readonly string[] {
   return files.map(({ name }) => name).toSorted();
 }
