@@ -445,7 +445,7 @@ function Order({
           )}
         </ol>
         {chosen.length === 0 && nameDiffers !== undefined && (
-          <p className="text-ui-sm tall:pt-1 grand:text-ui-md">{nameDiffers}</p>
+          <p className="text-ui-sm tall:pt-1 tall:text-ui-md">{nameDiffers}</p>
         )}
         <p
           data-slot="about-sounds"
@@ -455,7 +455,7 @@ function Order({
             whatTheLinesAre
           ) : (
             <>
-              <span className="pr-0.5 font-sound leading-none font-semibold text-foreground">
+              <span className="pr-0.5 font-sound text-ui-lead leading-none font-semibold text-foreground">
                 {vowel}
               </span>{" "}
               {vowelHelp[vowel]}

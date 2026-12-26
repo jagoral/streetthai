@@ -203,20 +203,18 @@ test("on a laptop a click on another line shows it silently, and ends the one th
 test("on a laptop the open line says how to say its one new vowel", async () => {
   await page.viewport(1280, 800);
   await mountApp("/food/pad-kra-pao", { content: today });
-  await expect.element(page.getByText(vowelHelp["ʉ"])).toBeVisible();
+  await expect.poll(aboutSounds).toContain(vowelHelp["ʉ"]);
   await changeButton("Fried egg").click();
-  await expect.element(page.getByText(vowelHelp["ə"])).toBeVisible();
-  await expect.element(page.getByText(vowelHelp["ʉ"])).not.toBeInTheDocument();
+  await expect.poll(aboutSounds).toContain(vowelHelp["ə"]);
+  expect(aboutSounds()).not.toContain(vowelHelp["ʉ"]);
   await changeButton("Less spicy").click();
-  await expect.element(page.getByText(vowelHelp["ɔ"])).toBeVisible();
+  await expect.poll(aboutSounds).toContain(vowelHelp["ɔ"]);
 });
 
 test("on a laptop a line with two new vowels stays without help", async () => {
   await page.viewport(1280, 800);
   await mountApp("/food/massaman-curry", { content: today });
-  await expect.element(page.getByText(whatTheLinesAre)).toBeVisible();
-  for (const help of [vowelHelp["ʉ"], vowelHelp["ɛ"]])
-    await expect.element(page.getByText(help)).not.toBeInTheDocument();
+  await expect.poll(aboutSounds).toBe(`${whatTheLinesAre} How to read the sounds`);
 });
 
 test("on a laptop each dish keeps its own extras while the page is open", async () => {
@@ -386,6 +384,11 @@ test.each([
 
 function added(): string {
   return document.querySelector('[data-slot="added"]')?.textContent.trim() ?? "no line for it";
+}
+
+/** What stands under the words about their sounds. */
+function aboutSounds(): string | undefined {
+  return document.querySelector('[data-slot="about-sounds"]')?.textContent;
 }
 
 /** The line that stands large. */
