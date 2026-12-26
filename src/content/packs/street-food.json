@@ -30,7 +30,7 @@
       {
         "id": "coffee-and-cold-drinks",
         "title": "Coffee and cold drinks",
-        "phrases": ["iced-coffee", "no-sugar", "less-ice", "same-again"]
+        "phrases": ["iced-coffee", "no-sugar", "less-ice", "one-more-please", "same-again"]
       },
       {
         "id": "at-the-table",
@@ -4077,6 +4077,252 @@
                   "starts": [0.08, 0.48, 1.16, 1.38, 1.78, 2.18],
                   "ends": [0.46, 1.16, 1.38, 1.74, 2.18, 2.48],
                   "length": 2.66
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "one-more-please",
+      "status": "generated",
+      "meaning": "One more, please.",
+      "tip": "Hold up your glass as you say it. For one more plate, say kɔ̌ɔ ìik jaan.",
+      "lines": {
+        "male": {
+          "thai": "ขออีกแก้วครับ",
+          "particle": "kráp",
+          "syllables": [
+            {
+              "soundSpelling": "kɔ̌ɔ",
+              "tone": "rising",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "ìik",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "gɛ̂ɛo",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kráp",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["may I have", "one more", "glass"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/street-food/one-more-please-male-d89bd1c3e3ff.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.18, 0.44, 0.76, 1.14],
+              "ends": [0.44, 0.76, 1.14, 1.44],
+              "length": 1.7
+            }
+          }
+        },
+        "female": {
+          "thai": "ขออีกแก้วค่ะ",
+          "particle": "kâ",
+          "syllables": [
+            {
+              "soundSpelling": "kɔ̌ɔ",
+              "tone": "rising",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "ìik",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "gɛ̂ɛo",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kâ",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["may I have", "one more", "glass"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/street-food/one-more-please-female-68e3015f00ed.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.16, 0.44, 0.7, 1.16],
+              "ends": [0.4, 0.7, 1.16, 1.42],
+              "length": 1.67
+            }
+          }
+        }
+      },
+      "replyVariants": [
+        {
+          "meaning": "The same again?",
+          "lines": {
+            "male": {
+              "thai": "เหมือนเดิมไหมครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "mʉ̌an",
+                  "tone": "rising",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "dəəm",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "mái",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["same", "as before", "or not?"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/street-food/one-more-please-reply-1-male-a63acfc1c69d.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.22, 0.54, 0.84, 1.04],
+                  "ends": [0.54, 0.84, 1.04, 1.36],
+                  "length": 1.65
+                }
+              }
+            },
+            "female": {
+              "thai": "เหมือนเดิมไหมคะ",
+              "particle": "ká",
+              "syllables": [
+                {
+                  "soundSpelling": "mʉ̌an",
+                  "tone": "rising",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "dəəm",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "mái",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ká",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["same", "as before", "or not?"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/street-food/one-more-please-reply-1-female-64ffa51f9f71.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.14, 0.46, 0.76, 0.98],
+                  "ends": [0.46, 0.76, 0.96, 1.22],
+                  "length": 1.49
+                }
+              }
+            }
+          }
+        },
+        {
+          "meaning": "Sure, one moment.",
+          "lines": {
+            "male": {
+              "thai": "ได้ รอเดี๋ยวนะครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "dâai",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "rɔɔ",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "dǐao",
+                  "tone": "rising",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ná",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["can", "wait", "a moment", "okay?"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/street-food/one-more-please-reply-2-male-b75d538db81f.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.24, 1.44, 1.6, 1.9, 2.02],
+                  "ends": [0.74, 1.6, 1.9, 2.02, 2.28],
+                  "length": 2.38
+                }
+              }
+            },
+            "female": {
+              "thai": "ได้ รอเดี๋ยวนะคะ",
+              "particle": "ká",
+              "syllables": [
+                {
+                  "soundSpelling": "dâai",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "rɔɔ",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "dǐao",
+                  "tone": "rising",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ná",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ká",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["can", "wait", "a moment", "okay?"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/street-food/one-more-please-reply-2-female-3f402565e199.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.18, 1.44, 1.62, 1.92, 2.06],
+                  "ends": [0.74, 1.62, 1.92, 2.06, 2.3],
+                  "length": 2.51
                 }
               }
             }
