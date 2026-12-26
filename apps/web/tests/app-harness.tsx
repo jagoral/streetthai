@@ -22,7 +22,13 @@ import { createConversationStore } from "../src/features/conversation/conversati
 import { createSoundsMark } from "../src/features/sounds/sounds-mark.ts";
 import { createMissedStore } from "../src/features/answer-drill/missed-store.ts";
 import { createPlaceStore } from "../src/features/topics/places.ts";
+import { createMeaningsSetting } from "../src/features/phrases/meanings-setting.ts";
 import { createEnglishFirst } from "../src/features/words/english-first.ts";
+import {
+  movingPictures,
+  type MovingPictures,
+} from "../src/features/words/moving/moving-pictures.ts";
+import { createSeenPictures } from "../src/features/words/moving/seen-pictures.ts";
 import { createFocusReturn } from "../src/lib/focus-return.ts";
 import { createListScroll } from "../src/lib/list-scroll.ts";
 import { Route as rootRoute, type RouterContext } from "../src/routes/__root.tsx";
@@ -104,6 +110,8 @@ export interface AppSetup {
   local?: Map<string, string>;
   /** The addresses that were open before the first one, for a page that was loaded again. */
   before?: readonly string[];
+  /** The moving pictures of the Word Sets, unless they are those of the app. */
+  movingPictures?: MovingPictures;
   /** The library, unless it is the frozen one. */
   content?: ContentCatalog;
 }
@@ -161,6 +169,7 @@ export async function mountApp(path: string, setup: AppSetup = {}): Promise<Moun
     clickSounds,
     clickSoundsSetting: clickSoundsSetting(),
     englishFirst: createEnglishFirst(() => window.localStorage),
+    meaningsSetting: createMeaningsSetting(() => window.localStorage),
     slower: createSlowerStore(),
     clock,
     billingApi: server.api,
@@ -181,6 +190,8 @@ export async function mountApp(path: string, setup: AppSetup = {}): Promise<Moun
     stage: createStageMemory(),
     soundsMark: createSoundsMark(() => localStorage),
     conversationStore: createConversationStore(() => localStorage),
+    movingPictures: setup.movingPictures ?? movingPictures,
+    seenPictures: createSeenPictures(() => localStorage),
   };
   const router = createRouter({
     routeTree,

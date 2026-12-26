@@ -101,7 +101,7 @@ function SavedRows({
           <h1 tabIndex={-1} className="text-ui-xl font-medium outline-none">
             {savedTitle}
           </h1>
-          {isPreview && <p className="text-ui-sm text-muted-foreground">Preview Audio</p>}
+          {isPreview && <p className="text-ui-sm text-muted-foreground">AI voice</p>}
         </div>
         {rows.length > 0 && <p className="text-ui-sm text-muted-foreground">{savedNotice}</p>}
       </div>

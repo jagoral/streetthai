@@ -17,9 +17,9 @@ export const drillLength = 15;
 
 /**
  * The questions of one price drill run in the chosen vendor voice, skipping any price without a vendor clip
- * in that voice, capped at `drillLength`. The run goes from short amounts to long ones, and inside each
- * length the order is another one every time. So are the wrong amounts and the places of all of them, so that
- * only the ear can tell the price and not the memory of the last run.
+ * in that voice, capped at `drillLength`. The run goes from amounts that are easy to hear to hard ones
+ * (`stepOf`), and inside each step the order is another one every time. So are the wrong amounts and the
+ * places of all of them, so that only the ear can tell the price and not the memory of the last run.
  */
 export function priceQuestions(
   prices: readonly PriceItem[],
@@ -96,14 +96,34 @@ function spoken({ id, amount, lines }: PriceItem, voice: Voice): SpokenPrice | u
   return line?.clip && { id, amount, voice, line, clipUrl: line.clip.url };
 }
 
-/** At most `drillLength` of the prices, the short amounts first, and inside each length in a new order. */
+/**
+ * At most `drillLength` of the prices, step by step, and inside each step in a new order. When there are more,
+ * the ones that Numbers has taught are never among those left out, so that a run opens with one of them.
+ */
 function inSteps<Price extends Pick<PriceItem, "amount">>(
   prices: readonly Price[],
   random: Random,
 ): Price[] {
   return shuffled(prices, random)
+    .toSorted((one, other) => Number(isTaught(other.amount)) - Number(isTaught(one.amount)))
     .slice(0, drillLength)
-    .toSorted((one, other) => lengthOf(one.amount) - lengthOf(other.amount));
+    .toSorted((one, other) => stepOf(one.amount) - stepOf(other.amount));
+}
+
+/**
+ * How much an amount asks of somebody who has only heard the single words of the Word Set Numbers: first those
+ * with a word of their own there, then tens, then teens, then the other amounts of two digits, and longer
+ * ones by their length. 11, 21 and 31 are not among the easy ones, because their "one" sounds different.
+ */
+function stepOf(amount: number): number {
+  if (isTaught(amount)) return 0;
+  if (amount >= 100) return lengthOf(amount) + 1;
+  if (amount % 10 === 0) return 1;
+  return amount > 11 && amount < 20 ? 2 : 3;
+}
+
+function isTaught(amount: number): boolean {
+  return amount <= 10 || amount === 20;
 }
 
 function withOptions(
@@ -143,7 +163,10 @@ function optionsFor({ amounts, amount, listed, random }: OptionsFor): number[] {
   );
   const twin = others.filter((other) => isTurnedAround(amount, other));
   const near = filledUp(filledUp([amount], twin, 2), expected, 4);
-  return shuffled(filledUp(filledUp(near, alike, amount < 100 ? 4 : 3), others, 4), random);
+  const calm = isTaught(amount)
+    ? alike.filter((other) => !alike.some((one) => isTurnedAround(other, one) && one > other))
+    : alike;
+  return shuffled(filledUp(filledUp(near, calm, amount < 100 ? 4 : 3), others, 4), random);
 }
 
 /** Whether two amounts say the same two words in the other order, as "ten, four" and "four, ten" do. */

@@ -106,13 +106,36 @@ export const shopping: MapTopic = {
         },
         {
           id: "no-bag",
-          meaning: "I don't need a bag.",
-          intent: "Paying at a convenience store. Say you do not need a bag.",
+          meaning: "I don't want a bag.",
+          intent:
+            "Paying at a 7-Eleven. Turn down the plastic bag, in the words people really use at the till.",
+          hint: "The owner asked for exactly this line: mâi ao tǔng, not want bag. Not mâi ráp tǔng. Keep both replies word for word. The tip, in exactly these words: Say it while your things are being scanned. Keep the polite word: mâi ao without it sounds blunt.",
           sentence: "statement",
           to: "shop",
           verbs: [],
           warnings: [],
           replies: ["Sure, okay.", "Would you like a receipt?"],
+          goodToKnow: {
+            title: "Plastic bags in Thailand",
+            text: "7-Eleven and many other shops in Thailand stopped giving out plastic bags in 2020, to cut waste. Now a bag at 7-Eleven is free again, but you can say no if you do not need one.",
+            sources: [
+              { url: "https://techsauce.co/news/7-eleven-no-plastic", read: "2026-12-26" },
+              {
+                url: "https://news.cgtn.com/news/2020-01-20/Thailand-kicks-off-2020-with-plastic-bag-ban-NpePLfzpok/index.html",
+                read: "2026-12-26",
+              },
+              {
+                url: "https://insideretail.asia/2020/01/02/major-thai-retailers-stop-giving-out-plastic-bags/",
+                read: "2026-12-26",
+              },
+              { url: "https://www.sanook.com/news/9916526/", read: "2026-12-26" },
+            ],
+            confirmed: {
+              aiReaders: ["gemini-4-neon", "claude-sonnet-5-6"],
+              date: "2026-12-26",
+              textHash: "c80c7dde5c236d2ca9fb008a9c06db3b5a330a9c3f2658a4d7965977390bfa1d",
+            },
+          },
         },
         {
           id: "paid-already",

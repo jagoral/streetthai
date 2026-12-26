@@ -21,6 +21,7 @@ import type {
   BuildUp,
   CultureNote,
   Dish,
+  GoodToKnow,
   PhraseAccess,
   PhraseCard,
   PriceItem,
@@ -138,6 +139,8 @@ export interface BestKnownLine {
 export interface TopicPhrase extends PhraseCard {
   readonly topicId: string;
   readonly access: PhraseAccess;
+  /** The note beside the phrase, when it has one that this build may show. */
+  readonly goodToKnow?: GoodToKnow;
 }
 
 /** Everything in the pack of one Topic. */
@@ -268,9 +271,18 @@ export function createContentCatalog(
       phrases: summary.scenes.flatMap((scene) =>
         scene.phrases.flatMap((phrase) => {
           const card = cards.get(phrase.id);
-          return card === undefined
-            ? []
-            : [{ ...card, topicId: summary.id, access: summary.access }];
+          if (card === undefined) return [];
+          const note = pack.topic?.goodToKnow?.[phrase.id];
+          const isShown =
+            note !== undefined && (mode === "internal" || note.confirmedBy === "native");
+          return [
+            {
+              ...card,
+              topicId: summary.id,
+              access: summary.access,
+              ...(isShown ? { goodToKnow: note } : {}),
+            },
+          ];
         }),
       ),
       words: pack.words.filter(shows),

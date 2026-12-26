@@ -22,7 +22,7 @@ export function WordSwitch({ isOn, onSwitch, ref }: WordSwitchProps) {
       onMouseDown={keepFocus}
       className="h-11 shrink-0 rounded-full bg-card px-4.5 text-ui-md font-medium text-card-foreground transition-[scale,background-color] duration-120 ease-settle hover:bg-muted active:scale-96 aria-pressed:bg-secondary aria-pressed:hover:bg-secondary motion-reduce:active:scale-100"
     >
-      Word by word
+      Word meanings
     </Toggle>
   );
 }

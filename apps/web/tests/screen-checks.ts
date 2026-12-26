@@ -146,13 +146,23 @@ export function expectReadable(container: Element, largeText = ":not(*)"): void 
   expect(texts.length).toBeGreaterThan(1);
   for (const text of texts) {
     const surface = surfacesUnder(text);
-    const back = luminance(paint(surface));
-    const front = luminance(paint([...surface, getComputedStyle(text).color]));
-    const contrast = (Math.max(back, front) + 0.05) / (Math.min(back, front) + 0.05);
+    const contrast = contrastOn(surface, getComputedStyle(text).color);
     expect(contrast, `${text.textContent}`).toBeGreaterThanOrEqual(
       text.matches(largeText) ? 3 : 4.5,
     );
   }
+}
+
+/** How much the ring of the focus stands out from the page around the control, or 0 when there is none. */
+export function ringContrast(control: Element): number {
+  const { boxShadow, outlineStyle, outlineColor } = getComputedStyle(control);
+  const around = surfacesUnder(control.parentElement);
+  if (outlineStyle !== "none") return contrastOn(around, outlineColor);
+  const rings = [
+    ...boxShadow.matchAll(/((?:rgb|color|oklab|oklch)a?\([^)]*\)) 0px 0px 0px (\d+)px/g),
+  ];
+  const ring = rings.find(([, , width]) => Number(width) > 0)?.[1];
+  return ring === undefined ? 0 : contrastOn(around, ring);
 }
 
 /**
@@ -186,6 +196,12 @@ export function rgb(hex: string): string {
 const starting = "[data-starting-style]";
 const transparent = "rgba(0, 0, 0, 0)";
 const painted = new Map<string, readonly number[]>();
+
+function contrastOn(surface: readonly string[], colour: string): number {
+  const back = luminance(paint(surface));
+  const front = luminance(paint([...surface, colour]));
+  return (Math.max(back, front) + 0.05) / (Math.min(back, front) + 0.05);
+}
 
 function surfacesUnder(element: Element | null): string[] {
   if (element === null) return [];

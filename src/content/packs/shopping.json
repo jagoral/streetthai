@@ -45,6 +45,13 @@
     "fullerVersions": {
       "see-that-one": "have-a-look",
       "bill-in-a-restaurant": "check-bill"
+    },
+    "goodToKnow": {
+      "no-bag": {
+        "title": "Plastic bags in Thailand",
+        "text": "7-Eleven and many other shops in Thailand stopped giving out plastic bags in 2020, to cut waste. Now a bag at 7-Eleven is free again, but you can say no if you do not need one.",
+        "confirmedBy": "ai"
+      }
     }
   },
   "phrases": [
@@ -355,7 +362,7 @@
               "joinsNext": false
             }
           ],
-          "wordMeanings": ["ask to", "look", "a little"],
+          "wordMeanings": ["ask to", "look", "please"],
           "clip": {
             "url": "https://audio.streetthai.app/preview/shopping/have-a-look-male-abddaed20d52.mp3",
             "source": "preview",
@@ -391,7 +398,7 @@
               "joinsNext": false
             }
           ],
-          "wordMeanings": ["ask to", "look", "a little"],
+          "wordMeanings": ["ask to", "look", "please"],
           "clip": {
             "url": "https://audio.streetthai.app/preview/shopping/have-a-look-female-47fc31473bcb.mp3",
             "source": "preview",
@@ -1843,11 +1850,11 @@
     {
       "id": "no-bag",
       "status": "generated",
-      "meaning": "I don't need a bag.",
-      "tip": "Say this as your items are scanned, or shorten it to mâi ráp once the cashier asks.",
+      "meaning": "I don't want a bag.",
+      "tip": "Say it while your things are being scanned. Keep the polite word: mâi ao without it sounds blunt.",
       "lines": {
         "male": {
-          "thai": "ไม่รับถุงครับ",
+          "thai": "ไม่เอาถุงครับ",
           "particle": "kráp",
           "syllables": [
             {
@@ -1856,8 +1863,8 @@
               "joinsNext": false
             },
             {
-              "soundSpelling": "ráp",
-              "tone": "high",
+              "soundSpelling": "ao",
+              "tone": "mid",
               "joinsNext": false
             },
             {
@@ -1873,17 +1880,17 @@
           ],
           "wordMeanings": ["not", "take", "bag"],
           "clip": {
-            "url": "https://audio.streetthai.app/preview/thin-slice/no-bag-male-a94eec863b54.mp3",
+            "url": "https://audio.streetthai.app/preview/shopping/no-bag-male-e9937804e164.mp3",
             "source": "preview",
             "timing": {
-              "starts": [0.3, 0.6, 0.96, 1.3],
-              "ends": [0.6, 0.96, 1.3, 1.66],
-              "length": 1.88
+              "starts": [0.28, 0.5, 0.9, 1.34],
+              "ends": [0.5, 0.88, 1.34, 1.74],
+              "length": 2.01
             }
           }
         },
         "female": {
-          "thai": "ไม่รับถุงค่ะ",
+          "thai": "ไม่เอาถุงค่ะ",
           "particle": "kâ",
           "syllables": [
             {
@@ -1892,8 +1899,8 @@
               "joinsNext": false
             },
             {
-              "soundSpelling": "ráp",
-              "tone": "high",
+              "soundSpelling": "ao",
+              "tone": "mid",
               "joinsNext": false
             },
             {
@@ -1909,12 +1916,12 @@
           ],
           "wordMeanings": ["not", "take", "bag"],
           "clip": {
-            "url": "https://audio.streetthai.app/preview/thin-slice/no-bag-female-3503abbfe001.mp3",
+            "url": "https://audio.streetthai.app/preview/shopping/no-bag-female-6b474530451b.mp3",
             "source": "preview",
             "timing": {
-              "starts": [0.2, 0.5, 0.82, 1.24],
-              "ends": [0.5, 0.82, 1.22, 1.54],
-              "length": 1.78
+              "starts": [0.24, 0.46, 0.86, 1.32],
+              "ends": [0.46, 0.84, 1.32, 1.66],
+              "length": 1.91
             }
           }
         }
@@ -3327,7 +3334,7 @@
               "joinsNext": false
             }
           ],
-          "wordMeanings": ["write", "for me", "a little"],
+          "wordMeanings": ["write", "for me", "please"],
           "clip": {
             "url": "https://audio.streetthai.app/preview/shopping/write-it-down-male-ee70c211dc7e.mp3",
             "source": "preview",
@@ -3363,7 +3370,7 @@
               "joinsNext": false
             }
           ],
-          "wordMeanings": ["write", "for me", "a little"],
+          "wordMeanings": ["write", "for me", "please"],
           "clip": {
             "url": "https://audio.streetthai.app/preview/shopping/write-it-down-female-35880a086850.mp3",
             "source": "preview",
@@ -3754,7 +3761,7 @@
               "joinsNext": false
             }
           ],
-          "wordMeanings": ["ask to", "check", "bill", "a little"],
+          "wordMeanings": ["ask to", "check", "bill", "please"],
           "clip": {
             "url": "https://audio.streetthai.app/preview/shopping/bill-in-a-restaurant-male-5814e9d3db3d.mp3",
             "source": "preview",
@@ -3795,7 +3802,7 @@
               "joinsNext": false
             }
           ],
-          "wordMeanings": ["ask to", "check", "bill", "a little"],
+          "wordMeanings": ["ask to", "check", "bill", "please"],
           "clip": {
             "url": "https://audio.streetthai.app/preview/shopping/bill-in-a-restaurant-female-593c04977853.mp3",
             "source": "preview",

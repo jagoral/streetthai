@@ -1,23 +1,29 @@
-import type { PhraseCard, Voice } from "@streetthai/content";
-import { useLayoutEffect, useRef, type ReactNode } from "react";
+import type { Voice } from "@streetthai/content";
+import { useLayoutEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { TextRuler } from "../../components/text-ruler.tsx";
+import { Chevron } from "../../components/chevron.tsx";
 import { ToneSyllables } from "../../components/tone-syllables.tsx";
 import { asTitle } from "../../lib/as-title.ts";
 import { cn } from "../../lib/utils.ts";
 import { SavedMark } from "../saved/save-button.tsx";
 import type { BallRide } from "../../ride/use-ball-ride.ts";
 import { PlayGlyph } from "../steps/step-player.tsx";
+import { GoodToKnowRow, type NotedPhrase } from "./good-to-know.tsx";
 import {
   LineRowParts,
   lineRowClassName,
   lineRowInGridClassName,
   lineRowsClassName,
 } from "./line-row.tsx";
+import { leastWidth } from "./card-fit.ts";
+import { useWordMeanings } from "./word-meanings.ts";
+import { warningOf } from "./phrase-warnings.ts";
 import type { PhraseVoices } from "./phrase-voices.tsx";
 import { useCardFit } from "./use-card-fit.ts";
 import { useLineChange } from "./use-line-change.ts";
 
 export interface CardBodyProps {
-  card: PhraseCard;
+  card: NotedPhrase;
   voices: Pick<PhraseVoices, "voice" | "replyVoice">;
   /** The place of the large Reply Variant, or `undefined` for the learner's own line. */
   reply?: number | undefined;
@@ -43,6 +49,8 @@ export interface CardBodyProps {
    * its size while a reply is large, but nobody sees it then.
    */
   steps?: StepsInCard | undefined;
+  /** Whether the meaning of each word stands under the large line. */
+  showsMeanings?: boolean;
 }
 
 export interface StepsInCard {
@@ -54,9 +62,9 @@ export interface StepsInCard {
 
 /**
  * The large line of a Phrase Card and the way to the others. The learner's own line has its place at the top,
- * as the title or, while a reply is large, as a row. What they may say back stands at the bottom, always in
+ * as the title or, while a reply is large, as a row that leads back to it. What they may say back stands at the bottom, always in
  * the same order. A tap on a row makes its line large and plays it, and the row stays where it is. In a
- * reaction, which has no replies, its Cue stands there.
+ * reaction, which has no replies, its Cue stands there. A few phrases have a note under the replies.
  */
 export function CardBody({
   card,
@@ -70,6 +78,7 @@ export function CardBody({
   aside,
   foot,
   steps,
+  showsMeanings = false,
 }: CardBodyProps) {
   const body = useRef<HTMLDivElement>(null);
   const isBeingTapped = useRef(false);
@@ -77,8 +86,15 @@ export function CardBody({
   const large = reply === undefined ? undefined : card.replyVariants[reply];
   const own = card.lines[voices.voice];
   const line = large?.lines[voices.replyVoice] ?? own;
-  const fit = useCardFit(body, line.syllables);
+  const texts = useWordMeanings(showsMeanings ? line : undefined);
+  const [widths, setWidths] = useState<readonly number[]>([]);
+  const under = useMemo(
+    () => texts && { widths, gap: meaningGap, height: meaningHeight },
+    [texts, widths],
+  );
+  const fit = useCardFit(body, line.syllables, under);
   const leave = useLineChange(body, reply);
+  const warning = warningOf(card);
   const isInSteps = steps !== undefined && large === undefined;
 
   useLayoutEffect(() => {
@@ -113,19 +129,21 @@ export function CardBody({
           type="button"
           data-slot="own-row"
           data-practice=""
-          aria-label={spoken(
-            "You say",
-            card.meaning,
-            [isSaved && "Saved.", own.clip && "Play"].filter(Boolean).join(" "),
-          )}
+          aria-label={[
+            `Back to ${asSentence(card.meaning)}`,
+            isSaved && "Saved.",
+            own.clip && "Plays it.",
+          ]
+            .filter(Boolean)
+            .join(" ")}
           onClick={({ timeStamp }) => choose(undefined, timeStamp)}
           className={cn(lineRowClassName, "mt-1")}
         >
           <LineRowParts
-            label="You say"
+            lead={<Chevron direction="back" className="size-4.5 text-foreground" />}
+            label="Back to"
             sentence={asTitle(card.meaning)}
-            mark={isSaved ? <SavedMark /> : undefined}
-            sign={own.clip && <PlayGlyph sounds={false} className="size-5" />}
+            sign={isSaved ? <SavedMark /> : undefined}
           />
         </button>
       )}
@@ -154,7 +172,7 @@ export function CardBody({
               <span className="text-ui-md font-medium text-foreground">
                 {large === undefined ? "You say" : "They may say"}
               </span>{" "}
-              {line.clip?.source === "preview" && <span>Preview Audio</span>}
+              {line.clip?.source === "preview" && <span>AI voice</span>}
             </p>
             <h1
               tabIndex={-1}
@@ -165,12 +183,30 @@ export function CardBody({
             {large === undefined && aside}
           </div>
           {large === undefined && also}
+          {large === undefined && warning !== undefined && (
+            <p className={cn("mt-1", lineRowClassName, "active:bg-transparent")}>
+              <LineRowParts label="When" sentence={warning} />
+            </p>
+          )}
           <div
             data-slot="card-strokes"
             className="flex flex-1 flex-col justify-center py-3.5 group-data-[heading=small]/card:py-2"
           >
+            {texts !== undefined && (
+              <TextRuler texts={texts} className={meaningType} onWidths={setWidths} />
+            )}
             <ToneSyllables
               key={reply ?? "own"}
+              meanings={
+                texts &&
+                under &&
+                fit.meant && {
+                  texts,
+                  widths: texts.map((_text, index) => leastWidth(under, index, fit.size.word)),
+                  rows: fit.meant,
+                  className: meaningType,
+                }
+              }
               syllables={line.syllables}
               fitted={fit}
               ride={line.clip === undefined ? undefined : ride}
@@ -200,7 +236,7 @@ export function CardBody({
           data-slot="card-foot"
           data-arrives={steps?.last}
           className={cn(
-            "pt-5 text-center empty:hidden short:pt-1 short:pb-3",
+            "pt-5 text-center group-data-[heading=small]/card:pt-1 empty:hidden short:pt-1 short:pb-3",
             steps !== undefined && "brief:pt-1 brief:pb-3",
             steps !== undefined &&
               !steps.isLast &&
@@ -226,7 +262,7 @@ export function CardBody({
 }
 
 interface ReplyRowsProps {
-  card: PhraseCard;
+  card: NotedPhrase;
   /** Says the replies. */
   voice: Voice;
   /** The place of the large one, if any. */
@@ -238,7 +274,10 @@ interface ReplyRowsProps {
   isAfterFoot: boolean;
 }
 
-/** What they may say back, one row for each Reply Variant. The row of the large one is filled. */
+/**
+ * What they may say back, one row for each Reply Variant, and the note of the phrase. The row of the large
+ * one is filled. A page of steps has no note.
+ */
 function ReplyRows({
   card,
   voice,
@@ -248,12 +287,11 @@ function ReplyRows({
   steps,
   isAfterFoot,
 }: ReplyRowsProps) {
-  if (card.replyVariants.length === 0) return null;
+  const note = steps === undefined ? card.goodToKnow : undefined;
+  if (card.replyVariants.length === 0 && note === undefined) return null;
   const isAway = steps !== undefined && !steps.isLast;
   return (
     <div
-      role="group"
-      aria-label="What they may say back"
       data-slot="card-replies"
       data-arrives={steps?.last}
       inert={isAway}
@@ -264,38 +302,50 @@ function ReplyRows({
         isAway && "pointer-events-none invisible absolute inset-x-6 bottom-0",
       )}
     >
-      {card.replyVariants.map(({ meaning, lines }, index) => {
-        const isLarge = index === reply;
-        const label = index === 0 ? "They may say" : "or";
-        const act = isLarge && isPlaying ? "Stop" : "Play";
-        const hasClip = lines[voice].clip !== undefined;
-        return (
-          <button
-            key={index}
-            type="button"
-            data-practice=""
-            aria-label={spoken(label, meaning, hasClip && act)}
-            aria-current={isLarge ? "true" : undefined}
-            onClick={({ timeStamp }) => onChoose(index, timeStamp)}
-            className={cn(lineRowInGridClassName, isLarge && "bg-tab-pill")}
-          >
-            <LineRowParts
-              label={label}
-              sentence={asTitle(meaning)}
-              isLarge={isLarge}
-              sign={hasClip && !isLarge && <PlayGlyph sounds={false} className="size-5" />}
-            />
-          </button>
-        );
-      })}
+      {card.replyVariants.length > 0 && (
+        <div
+          role="group"
+          aria-label="What they may say back"
+          className="col-span-full grid grid-cols-subgrid gap-y-1"
+        >
+          {card.replyVariants.map(({ meaning, lines }, index) => {
+            const isLarge = index === reply;
+            const label = index === 0 ? "They may say" : "or";
+            const act = isLarge && isPlaying ? "Stop" : "Play";
+            const hasClip = lines[voice].clip !== undefined;
+            return (
+              <button
+                key={index}
+                type="button"
+                data-practice=""
+                aria-label={spoken(label, meaning, hasClip && act)}
+                aria-current={isLarge ? "true" : undefined}
+                onClick={({ timeStamp }) => onChoose(index, timeStamp)}
+                className={cn(lineRowInGridClassName, isLarge && "bg-tab-pill")}
+              >
+                <LineRowParts
+                  label={label}
+                  sentence={asTitle(meaning)}
+                  isLarge={isLarge}
+                  sign={hasClip && !isLarge && <PlayGlyph sounds={false} className="size-5" />}
+                />
+              </button>
+            );
+          })}
+        </div>
+      )}
+      {note !== undefined && <GoodToKnowRow note={note} />}
     </div>
   );
 }
 
 /** What a screen reader says for a row: who says it, what it means, and what a tap does. */
 function spoken(who: string, meaning: string, act: string | false | undefined): string {
-  const sentence = /[.!?]$/.test(meaning) ? meaning : `${meaning}.`;
-  return `${who}: ${sentence}${act ? ` ${act}` : ""}`;
+  return `${who}: ${asSentence(meaning)}${act ? ` ${act}` : ""}`;
+}
+
+function asSentence(meaning: string): string {
+  return /[.!?]$/.test(meaning) ? meaning : `${meaning}.`;
 }
 
 /** Scrolls a card that is taller than the screen, so that the strokes and the filled row are in sight. */
@@ -314,6 +364,11 @@ function showLine(body: HTMLElement): void {
 
 /** Rows that stand under the foot of the card on a short screen. */
 const afterFootClassName = "short:order-1";
+
+const meaningType = "text-[0.9375rem] leading-5 short:text-ui-sm";
+/** In px. */
+const meaningGap = 14;
+const meaningHeight = 20;
 
 /** In px, so that the fade over the player leaves the row alone. */
 const rowSpace = 44;

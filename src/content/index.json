@@ -2418,7 +2418,7 @@
       {
         "id": "no-bag",
         "status": "generated",
-        "meaning": "I don't need a bag.",
+        "meaning": "I don't want a bag.",
         "tones": {
           "male": "falling",
           "female": "falling"
@@ -7530,6 +7530,7 @@
     "isWhole": true,
     "wordSet": {
       "title": "Countries",
+      "note": "Say maa jàak, come from, first: maa jàak sà-bpeen, I'm from Spain. End with kráp or kâ.",
       "endsOn": "from-uk",
       "saidWordId": "word-the-uk",
       "hasPreviewAudio": true,
@@ -9178,6 +9179,85 @@
         "id": "word-downstairs",
         "status": "generated",
         "meaning": "downstairs",
+        "isVoiced": true
+      }
+    ],
+    "prices": [],
+    "dishes": [],
+    "buildUps": []
+  },
+  {
+    "id": "toiletries",
+    "automatedChecksPassed": true,
+    "spotCheck": null,
+    "isWhole": true,
+    "wordSet": {
+      "title": "Toiletries and small things",
+      "endsOn": "have-sunscreen",
+      "saidWordId": "word-sunscreen",
+      "hasPreviewAudio": true,
+      "specialLetters": ["ɛ"]
+    },
+    "phrases": [],
+    "words": [
+      {
+        "id": "word-soap",
+        "status": "generated",
+        "meaning": "soap",
+        "isVoiced": true
+      },
+      {
+        "id": "word-shampoo",
+        "status": "generated",
+        "meaning": "shampoo",
+        "isVoiced": true
+      },
+      {
+        "id": "word-toothpaste",
+        "status": "generated",
+        "meaning": "toothpaste",
+        "isVoiced": true
+      },
+      {
+        "id": "word-toothbrush",
+        "status": "generated",
+        "meaning": "toothbrush",
+        "isVoiced": true
+      },
+      {
+        "id": "word-tissues",
+        "status": "generated",
+        "meaning": "tissues",
+        "isVoiced": true
+      },
+      {
+        "id": "word-sunscreen",
+        "status": "generated",
+        "meaning": "sunscreen",
+        "isVoiced": true
+      },
+      {
+        "id": "word-umbrella",
+        "status": "generated",
+        "meaning": "umbrella",
+        "isVoiced": true
+      },
+      {
+        "id": "word-battery",
+        "status": "generated",
+        "meaning": "battery (such as AA)",
+        "isVoiced": true
+      },
+      {
+        "id": "word-charger",
+        "status": "generated",
+        "meaning": "charger",
+        "isVoiced": true
+      },
+      {
+        "id": "word-sim-card",
+        "status": "generated",
+        "meaning": "SIM card",
         "isVoiced": true
       }
     ],

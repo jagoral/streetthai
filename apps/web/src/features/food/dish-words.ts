@@ -5,3 +5,6 @@
  */
 export const notEverything =
   "If you have a food allergy, or a food makes you ill, don't use this app to decide what is safe to eat. Sauces, pastes and stock can have shrimp, fish or peanuts that are not named.";
+
+/** What the strokes under an order are, in the words of Home. */
+export const whatTheLinesAre = "Each line shows how your voice moves.";

@@ -125,7 +125,7 @@ test("the talk has eight lines and ends on the four of the Learner, which play",
     "Listen to the seller.",
   ]);
   expect(title()).toBe("Your tea is paid for.");
-  await expect.element(page.getByText("Preview Audio")).toBeVisible();
+  await expect.element(page.getByText("AI voice")).toBeVisible();
   const rows = page.getByRole("button", { name: /^Play\. / });
   expect(rows.all()).toHaveLength(4);
   await page.getByRole("button", { name: /^Play\. How much is this/ }).click();

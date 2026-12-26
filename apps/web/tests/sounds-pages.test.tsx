@@ -136,12 +136,12 @@ test("Help has it as the first row", async () => {
   );
 });
 
-test("the sheet More has it after Word by word, and its button takes the focus back", async () => {
+test("the sheet More has it after Word meanings, and its button takes the focus back", async () => {
   await mountApp("/phrases/how-much", { content });
   const more = page.getByRole("button", { name: "More", exact: true });
   click(await seen(more));
   const row = await seen(way);
-  const words = page.getByRole("button", { name: "Word by word" }).element();
+  const words = page.getByRole("button", { name: "Hear each word" }).element();
   expect(words.compareDocumentPosition(row) & Node.DOCUMENT_POSITION_FOLLOWING).not.toBe(0);
   click(row);
   await opened("Tone changes meaning");

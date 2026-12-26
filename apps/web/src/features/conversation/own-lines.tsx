@@ -67,7 +67,7 @@ export function OwnLines({
       </p>
       {showsPlay && steps.some(({ line }) => line.clip?.source === "preview") && (
         <p data-enters="" className="relative z-2 pt-1 text-ui-sm text-muted-foreground">
-          Preview Audio
+          AI voice
         </p>
       )}
     </div>

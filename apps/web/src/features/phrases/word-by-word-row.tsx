@@ -51,7 +51,7 @@ export function WordByWordRow({ line, label, audio, memory, className, icon }: W
         className={cn("w-full", className)}
       >
         {icon}
-        <span className="min-w-0 flex-1">Word by word</span>
+        <span className="min-w-0 flex-1">Hear each word</span>
         <svg
           aria-hidden="true"
           viewBox="0 0 24 24"
@@ -90,7 +90,7 @@ export function WordByWordRow({ line, label, audio, memory, className, icon }: W
             words={words}
             clip={line.clip}
             audio={audio}
-            name={label === undefined ? "Word by word" : `${label.who}: ${label.meaning}`}
+            name={label === undefined ? "Hear each word" : `${label.who}: ${label.meaning}`}
           />
         </div>
       </div>

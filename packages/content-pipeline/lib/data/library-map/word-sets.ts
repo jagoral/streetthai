@@ -48,6 +48,7 @@ export const wordSets: readonly MapWordSet[] = [
     id: "countries",
     title: "Countries",
     endsOnPhraseId: "from-uk",
+    note: "Say maa jàak, come from, first: maa jàak sà-bpeen, I'm from Spain. End with kráp or kâ.",
     words: [
       { id: "word-the-uk", meaning: "the UK" },
       { id: "word-the-us", meaning: "the US" },

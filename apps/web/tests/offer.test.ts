@@ -59,7 +59,7 @@ test("every kind of content that the Thailand Pass opens is counted and named un
 
 test("the offer says all of it, and names only what is there", () => {
   expect(passLines(all).map(({ text }) => text)).toEqual([
-    "328 more phrases, in a male and a female voice. Both are machine voices for now.",
+    "328 more phrases, in a male and a female voice. Both are AI voices for now.",
     "620 replies you may hear back",
     "20 more sets of words, and 5 more sentences to build",
   ]);

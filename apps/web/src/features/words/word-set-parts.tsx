@@ -1,5 +1,5 @@
 import type { Voice, WordSetSummary } from "@streetthai/content";
-import { Link } from "@tanstack/react-router";
+import { getRouteApi, Link } from "@tanstack/react-router";
 import { useCallback, useState, type CSSProperties, type RefObject } from "react";
 import type { AudioPlayer } from "../../audio/audio-player.ts";
 import { Chevron } from "../../components/chevron.tsx";
@@ -11,7 +11,16 @@ import type { RowCard } from "../phrases/phrase-row.tsx";
 import { listSearch, originSearch, type SetOrigin } from "../saved/list-search.ts";
 import { SoundsLink, soundsTitle } from "../sounds/sounds-link.tsx";
 import { GLIDE_MS } from "./glide-scroll.ts";
-import { closingTitle, hasLanes, letterParts, noteParts, wordsOf } from "./set-words.ts";
+import { useSetPictures } from "./moving/use-set-pictures.ts";
+import { leadsInCircle } from "./phrase-words.ts";
+import {
+  closingTitle,
+  hasLanes,
+  keepWordWhole,
+  letterParts,
+  noteParts,
+  wordsOf,
+} from "./set-words.ts";
 import { FADE_MS, type PlayAllHere } from "./use-play-all.ts";
 import type { SetWords } from "./use-set-words.ts";
 import { WordRow } from "./word-row.tsx";
@@ -97,7 +106,7 @@ export function SetNote({ set }: SetProps) {
     <p className="text-[14px] leading-5.5 text-pretty text-muted-foreground lg:text-[0.875rem] grand:text-ui-md">
       {noteParts(note).map(({ text, tone }, index) =>
         tone === undefined ? (
-          text
+          keepWordWhole(text)
         ) : (
           <span key={index} className={cn("font-sound font-semibold", toneText[tone])}>
             {text}
@@ -147,6 +156,8 @@ export function WordRows({
   style,
   ...row
 }: WordRowsProps) {
+  const { movingPictures, seenPictures } = root.useRouteContext();
+  const pictures = useSetPictures(movingPictures, set.id);
   const [last, setLast] = useState<string | undefined>(undefined);
   const { state, tapRow, onBroken } = playAll;
   const { at, turn, failed } = state;
@@ -161,33 +172,44 @@ export function WordRows({
   );
   const lanes = hasLanes(cards);
   return (
-    <ul
-      aria-label={set.title}
-      data-ride-still={at === undefined ? undefined : ""}
-      data-slides={at?.slides === true ? "" : undefined}
-      data-still={isStill ? "" : undefined}
-      className={cn("word-rows", className)}
-      style={{ ...fillTimes, ...style }}
-    >
-      {cards.map((card, index) => (
-        <WordRow
-          key={card.id}
-          card={card}
-          index={index}
-          isLast={at === undefined ? card.id === last : index === at.index}
-          onTap={tap}
-          step={index === at?.index ? at.step : undefined}
-          turn={index === at?.index ? turn : 0}
-          isPassedOver={failed.includes(card.id)}
-          onHeard={onHeard}
-          onBroken={onBroken}
-          lanes={lanes}
-          {...row}
-        />
-      ))}
-    </ul>
+    <>
+      {pictures !== undefined && (
+        <style href={`moving-${set.id}`} precedence="moving">
+          {pictures.styles}
+        </style>
+      )}
+      <ul
+        aria-label={set.title}
+        data-ride-still={at === undefined ? undefined : ""}
+        data-slides={at?.slides === true ? "" : undefined}
+        data-still={isStill ? "" : undefined}
+        className={cn("word-rows", className)}
+        style={{ ...fillTimes, ...style }}
+      >
+        {cards.map((card, index) => (
+          <WordRow
+            key={card.id}
+            card={card}
+            index={index}
+            isLast={at === undefined ? card.id === last : index === at.index}
+            onTap={tap}
+            step={index === at?.index ? at.step : undefined}
+            turn={index === at?.index ? turn : 0}
+            isPassedOver={failed.includes(card.id)}
+            onHeard={onHeard}
+            onBroken={onBroken}
+            lanes={lanes}
+            drawing={pictures?.drawings[card.id]}
+            seenPictures={seenPictures}
+            {...row}
+          />
+        ))}
+      </ul>
+    </>
   );
 }
+
+const root = getRouteApi("__root__");
 
 const fillTimes: FillTimes = { "--fill-slide": `${GLIDE_MS}ms`, "--fill-fade": `${FADE_MS}ms` };
 
@@ -199,9 +221,10 @@ export interface ClosingRowProps extends SetProps {
   className: string;
 }
 
-/** The phrase that uses a word of the set. */
+/** The phrase that uses a word of the set. It is not there for a Learner who came from that phrase. */
 export function ClosingRow({ set, from, focusReturn, className }: ClosingRowProps) {
   const opener = useOpener(focusReturn, openerIn(wordsOf(set.id), "phrase"));
+  if (leadsInCircle(set, from)) return null;
   return (
     <Link
       to="/phrases/$id"

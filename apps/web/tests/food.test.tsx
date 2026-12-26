@@ -6,8 +6,10 @@ import { beforeAll, describe, expect, test } from "vitest";
 import { page, userEvent } from "vitest/browser";
 import { ClipPlaybackError } from "../src/audio/audio-player.ts";
 import { DishScreen } from "../src/features/food/dish-screen.tsx";
+import { createSlowerStore } from "../src/audio/slower-store.ts";
 import { notEverything } from "../src/features/food/dish-words.ts";
-import { FoodList } from "../src/features/food/food-list.tsx";
+import { FoodMenu } from "../src/features/food/food-menu.tsx";
+import { createStageMemory } from "../src/stage/stage-memory.ts";
 import { ThaiToShow } from "../src/components/thai-to-show.tsx";
 import {
   expectAtRest,
@@ -36,7 +38,6 @@ import {
 } from "./screen-checks.ts";
 import { zoomText } from "./zoom-text.ts";
 
-const thaiScript = /[฀-๿]/;
 const outOfScope = /allerg|safe|save|vegetarian|jee/i;
 const sentences = packDishes().flatMap((dish) => Object.values(dish.sentences));
 
@@ -54,16 +55,14 @@ test("/food lists every loaded dish and each row opens /food/$slug", async () =>
   const { router } = mountFood(dishes, "/food");
 
   await expect.element(page.getByRole("heading", { level: 1, name: "Food" })).toBeVisible();
-  const rows = page.getByRole("list").getByRole("link");
+  const rows = page.getByRole("main").getByRole("link");
   await expect.element(rows.first()).toBeVisible();
   expect(rows.elements().map((row) => row.getAttribute("href"))).toEqual(
     dishes.map(({ slug }) => `/food/${slug}`),
   );
 
-  const khaoSoi = page.getByRole("link", { name: "Khao soi" });
-  const strokes = khaoSoi.element().querySelectorAll('[data-slot="tone-stroke"]');
-  expect(strokes).toHaveLength(packDish("khao-soi").sentences.male.syllables.length - 3);
-  await khaoSoi.click();
+  expect(document.body.textContent).toContain(notEverything);
+  await page.getByRole("link", { name: "Khao soi" }).click();
 
   await expect.element(page.getByRole("heading", { level: 1, name: "Khao soi" })).toBeVisible();
   expect(router.state.location.pathname).toBe("/food/khao-soi");
@@ -80,11 +79,27 @@ test.each(["light", "dark"] as const)(
     mountFood([packDish("massaman-curry"), worstCaseDish()], "/food");
     const main = page.getByRole("main");
     await expect.element(main).toBeVisible();
-    expectNoHorizontalOverflow(main.element());
+    const kinds = page.getByRole("navigation", { name: "Kinds of food" }).element();
+    for (const part of main.element().querySelectorAll("header, section")) {
+      expectNoHorizontalOverflow(part);
+    }
+    expect(boxOf(kinds).right, "the kinds scroll sideways").toBeLessThanOrEqual(360);
     expectTargets(main.element());
     expectReadable(main.element());
   },
 );
+
+test("with the keyboard a kind leads to its dishes, also where every dish is a stop for Tab", async () => {
+  const dishes = ["khao-man-gai", "khao-soi", "mango-sticky-rice", "thai-iced-tea"].map(packDish);
+  mountFood(dishes, "/food");
+  const sweets = page.getByRole("button", { name: "Sweets" });
+  await expect.element(sweets).toBeVisible();
+  sweets.element().focus();
+  await userEvent.keyboard("{Enter}");
+  await expect.element(page.getByRole("heading", { level: 2, name: "Sweets" })).toHaveFocus();
+  await userEvent.tab();
+  await expect.element(page.getByRole("link", { name: "Mango sticky rice" })).toHaveFocus();
+});
 
 test("/food says so when no dishes are loaded", async () => {
   mountFood([], "/food");
@@ -98,21 +113,23 @@ test("the dish page shows the name, the polite word, the strokes, Show the vendo
   mountDish(dish);
 
   await expect.element(page.getByRole("heading", { level: 1, name: dish.name })).toBeVisible();
-  await expect.element(page.getByText("Preview Audio")).toBeVisible();
+  await expect.element(page.getByText("AI voice")).toBeVisible();
   const main = page.getByRole("main").element();
   expectStrokes(dish.sentences.male);
   expect(controlNames(main)).toEqual([
     "Back to Food",
     "kráp",
     "kâ",
+    "Slower",
     "Show the vendor",
     "Play your order",
   ]);
-  expect(main.textContent).not.toMatch(thaiScript);
+  const inThai = [...main.querySelectorAll('[lang="th"]')];
+  expect(inThai.map(({ className }) => className)).toEqual(["sr-only"]);
 
   await openVendor();
   const vendor = page.getByRole("dialog").element();
-  expect(controlNames(vendor)).toEqual(["Close", "Play it out loudPreview Audio"]);
+  expect(controlNames(vendor)).toEqual(["Close", "Play it out loudAI voice"]);
   for (const screen of [main, vendor]) {
     const besideTheWarning = screen.textContent.split(notEverything);
     expect(besideTheWarning, "the warning stands there once, word for word").toHaveLength(2);
@@ -329,7 +346,7 @@ test.each(["light", "dark"] as const)(
 
     await openVendor();
     expect(inkButtons(page.getByRole("dialog").element(), primary)).toEqual([
-      "Play it out loudPreview Audio",
+      "Play it out loudAI voice",
     ]);
   },
 );
@@ -344,10 +361,15 @@ function mountFood(
   motion?: FakeRideMotion,
 ): MountedDish {
   const audio = new FakeAudioPlayer();
+  const memory = createStageMemory();
+  const slower = createSlowerStore();
   const routes = mountPaths({
     initialPath,
     routes: [
-      { path: "/food", component: () => <FoodList dishes={dishes} /> },
+      {
+        path: "/food",
+        component: () => <FoodMenu dishes={dishes} memory={memory} />,
+      },
       {
         path: "/food/$slug",
         component: function DishRoute() {
@@ -358,6 +380,7 @@ function mountFood(
             <DishScreen
               dish={dish}
               audio={audio}
+              slower={slower}
               voice={voice}
               onVoiceChange={setVoice}
               motion={motion}

@@ -62,6 +62,25 @@ export const greetings: MapTopic = {
           replies: ["My name's Bee.", "I'm Bee. And you?"],
           localUse:
             "People give a nickname. Asking an older person works better after you have said your own name.",
+          goodToKnow: {
+            title: "Thai names and nicknames",
+            text: "Thai people have a formal name for official use, and nearly all of them also have a nickname, such as Bee or Lek. When somebody tells you a nickname, you can call them by it. You can give your own first name.",
+            sources: [
+              {
+                url: "https://so04.tci-thaijo.org/index.php/abc/article/download/53592/44435",
+                read: "2026-12-26",
+              },
+              {
+                url: "https://www.tbsnews.net/worldbiz/asia/beyond-id-card-inside-thailands-unique-culture-nicknames-1314456",
+                read: "2026-12-26",
+              },
+            ],
+            confirmed: {
+              aiReaders: ["gemini-4-neon", "claude-sonnet-5-6"],
+              date: "2026-12-26",
+              textHash: "84613390bf01d727170e4bba66a8b144174248ac05de060a0980dd12b2c0bff1",
+            },
+          },
         },
         {
           id: "and-you",

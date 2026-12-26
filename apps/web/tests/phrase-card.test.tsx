@@ -108,6 +108,20 @@ test("the card fills the screen with the meaning and boxless tone syllables, and
   expect(designTokens.light.tone.mid).toBe(designTokens.light.color.foreground);
 });
 
+test("the call for help says under its title that it is only for real danger", async () => {
+  const [card] = seedPhrases();
+  if (card === undefined) throw new Error("the seed has no phrase cards");
+  await page.viewport(360, 640);
+  mountCard({ ...card, id: "help-me" }, new FakeAudioPlayer());
+  const warning = page.getByText("Only for real danger");
+  await expect.element(warning).toBeVisible();
+  const title = page.getByRole("heading", { level: 1 }).element();
+  const strokes = page.getByRole("main").element().querySelector('[data-slot="tone-syllables"]');
+  if (strokes === null) throw new Error("the card has no phrase");
+  expect(boxOf(warning.element()).top).toBeGreaterThanOrEqual(boxOf(title).bottom);
+  expect(boxOf(warning.element()).bottom).toBeLessThanOrEqual(boxOf(strokes).top);
+});
+
 test("at 200% text the card grows past the screen instead of clipping", async () => {
   await page.viewport(390, 844);
   mountCard(worstCaseCard(), new FakeAudioPlayer());
@@ -135,7 +149,7 @@ test("the player plays the learner's line, and a preview clip is labelled on the
   const audio = new FakeAudioPlayer();
   mountCard(cardWithClip("male"), audio);
   const play = page.getByRole("button", { name: "Play your line" });
-  await expect.element(page.getByRole("main").getByText("Preview Audio")).toBeVisible();
+  await expect.element(page.getByRole("main").getByText("AI voice")).toBeVisible();
 
   await play.click();
 
@@ -249,7 +263,7 @@ test("without a clip for the chosen voice there is no player, and a studio clip 
 
   await expect.element(page.getByRole("button", { name: "Play your line" })).toBeVisible();
   await expect.element(page.getByRole("button", { name: "Slower" })).toBeVisible();
-  await expect.element(page.getByText("Preview Audio")).not.toBeInTheDocument();
+  await expect.element(page.getByText("AI voice")).not.toBeInTheDocument();
 });
 
 test("More holds Show to a local, the voice and the Tip, and nothing for a missing feature", async () => {
@@ -383,9 +397,9 @@ test("Show to a local fills the screen with the Thai of the chosen voice and pla
   expect(thai.textContent).toBe(card.lines.male.thai);
   expect(Number.parseFloat(getComputedStyle(thai).fontSize)).toBeGreaterThanOrEqual(48);
 
-  await full.getByRole("button", { name: "Play it out loud Preview Audio" }).click();
+  await full.getByRole("button", { name: "Play it out loud AI voice" }).click();
   expect(audio.started).toEqual([fixtureClipUrl]);
-  await expect.element(full.getByRole("button", { name: "Stop Preview Audio" })).toBeVisible();
+  await expect.element(full.getByRole("button", { name: "Stop AI voice" })).toBeVisible();
 });
 
 test("a finger pulls the More sheet down, and letting go closes it", async () => {

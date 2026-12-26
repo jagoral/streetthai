@@ -18,8 +18,8 @@ export class LibraryError extends Error {
 
 /**
  * Refuses to build a library that breaks a rule. In every build each id is used once, a Build-up says only
- * lines that the library has, a fuller version belongs to one simple phrase of the library, and exactly the
- * `freeTopics` are free. A live build also shows phrases in both free Topics, sells more than it gives away,
+ * lines that the library has, a fuller version belongs to one simple phrase of the library, a note belongs to
+ * a phrase of its Topic without a fuller version, and exactly the `freeTopics` are free. A live build also shows phrases in both free Topics, sells more than it gives away,
  * and leaves out no pack that is not on the `waiting` list, so a Topic somebody paid for never disappears
  * unnoticed.
  */
@@ -37,6 +37,7 @@ export function checkLibrary(
     ...packs.flatMap(accessProblems),
     ...lostSteps(packs),
     ...fullerVersionProblems(packs),
+    ...noteProblems(packs),
     ...(mode === "live" ? liveProblems(packs, waiting) : []),
   ];
   if (problems.length > 0) throw new LibraryError(problems);
@@ -96,6 +97,19 @@ function fullerVersionProblems(packs: readonly StudioPack[]): readonly string[] 
       (simple) => `The phrase ${simple} has more than one fuller version.`,
     ),
   ];
+}
+
+/** A phrase has one more row at most, so one with a fuller version has no note. */
+function noteProblems(packs: readonly StudioPack[]): readonly string[] {
+  const simple = new Set(packs.flatMap(({ topic }) => Object.values(topic?.fullerVersions ?? {})));
+  return packs.flatMap(({ id: topicId, topic, phrases }) =>
+    Object.keys(topic?.goodToKnow ?? {}).flatMap((id) => [
+      ...(phrases.some((phrase) => phrase.id === id)
+        ? []
+        : [`The Topic ${topicId} has a note for ${id}, which is no phrase of it.`]),
+      ...(simple.has(id) ? [`The phrase ${id} has a note and a fuller version.`] : []),
+    ]),
+  );
 }
 
 function accessProblems({ id, topic }: StudioPack): readonly string[] {
