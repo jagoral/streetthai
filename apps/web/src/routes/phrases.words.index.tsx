@@ -27,7 +27,7 @@ function WordsPage() {
 function WordsOnDesktop() {
   const { access, content, lastAccess, stage } = Route.useRouteContext();
   const known = useListAccess(useAccess(access), lastAccess);
-  const [first] = wordSections(content.wordSets, content.topics, known).flatMap(({ sets }) => sets);
+  const [first] = wordSections(content.wordSets, known).flatMap(({ sets }) => sets);
   const last = stage.lastOpen.get(wordsList);
   const set = content.wordSets.find(({ id }) => id === last) ?? first;
   return set && <WordSetOnDesktop key={set.id} set={set} first={noWords} />;
@@ -42,7 +42,6 @@ function WordsOnPhone() {
     <WordsScreen
       sets={content.wordSets}
       access={useListAccess(useAccess(access), lastAccess)}
-      topics={content.topics}
       memory={stage}
       source={useFoundWordsSource()}
       focusReturn={focusReturn}

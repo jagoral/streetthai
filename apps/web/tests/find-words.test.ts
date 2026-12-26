@@ -128,19 +128,22 @@ test("another English word for the same thing finds it too, after what has the w
   expect(look("im", ["I'm lost."])).toHaveLength(1);
 });
 
-test("from 20 sets the names of the Topics stand over them, the free ones first, for everybody", () => {
+test("from 20 sets the names of the groups stand over them, the same for everybody, and none is lost", () => {
   const { wordSets: many } = manySetsCatalog;
   expect(many).toHaveLength(20);
   const [free, paid] = [undefined, { hasPaidAccess: true, passEndedAt: null }].map((access) =>
-    wordSections(many, topics, access),
+    wordSections(many, access),
   );
   expect(free).toEqual(paid);
-  const titleOf = (setId: string) =>
-    topics.find(({ id }) => id === sets.find((set) => set.id === setId)?.topicId)?.title;
-  expect(free?.[0]?.heading).toBe(titleOf("numbers"));
-  expect(free?.map(({ heading }) => heading)).toContain(titleOf("fruits"));
+  expect(free?.map((section) => [section.heading, section.sets.length])).toEqual([
+    ["Numbers and counting", 1],
+    ["Time", 1],
+    ["Food and drink", 1],
+    ["Describing things", 1],
+    ["More words", 16],
+  ]);
   expect(free?.flatMap((section) => section.sets)).toHaveLength(20);
-  expect(wordSections(many.slice(1), topics, undefined).map(({ heading }) => heading)).toEqual([
+  expect(wordSections(many.slice(1), undefined).map(({ heading }) => heading)).toEqual([
     "Free",
     "With the Thailand Pass",
   ]);

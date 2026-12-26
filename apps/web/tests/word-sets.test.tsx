@@ -35,9 +35,9 @@ describe("the list of sets", () => {
     expect(headings(2)).toEqual(["Free", "With the Thailand Pass"]);
     expect(rowNames()).toEqual([
       "Numbers, 14 words",
+      "Clock times, 9 words, locked",
       "Fruit, 11 words, locked",
       "Colours, 10 words, locked",
-      "Clock times, 9 words, locked",
     ]);
     await link("Fruit, 11 words, locked").click();
     await expect.element(heading("Fruit")).toBeVisible();

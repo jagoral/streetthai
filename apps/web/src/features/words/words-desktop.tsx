@@ -7,7 +7,6 @@ import { WordsPane } from "./words-pane.tsx";
 
 export interface WordsDesktopProps extends WordSetStageProps {
   sets: readonly WordSetSummary[];
-  topics: readonly Pick<TopicSummary, "id" | "title">[];
   source: FoundWordsSource;
   /** The Topic of the open set, where Back leads when the set was opened there. */
   topic: Pick<TopicSummary, "id" | "title"> | undefined;
@@ -18,7 +17,6 @@ export interface WordsDesktopProps extends WordSetStageProps {
 /** Word Sets on a desktop: the list of them, and the open one on the stage. */
 export function WordsDesktop({
   sets,
-  topics,
   source,
   topic,
   listAccess,
@@ -30,7 +28,6 @@ export function WordsDesktop({
       list={
         <WordsPane
           sets={sets}
-          topics={topics}
           source={source}
           openId={stage.set.id}
           access={listAccess}

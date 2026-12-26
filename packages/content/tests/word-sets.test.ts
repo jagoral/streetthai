@@ -90,15 +90,20 @@ describe("the Word Sets of a build", () => {
     expect(catalogOf(checked, "live").wordSets).toHaveLength(1);
   });
 
-  test("the sets follow the order of the Topics", () => {
+  test("the sets follow the order of the groups, whatever the order of the Topics", () => {
     const early = topicPack({ id: "first-days", phraseId: "hello", sceneId: "hello-scene" });
-    const greetings = fruitSet({
-      id: "greetings",
+    const colours = fruitSet({
+      id: "colours",
       endsOn: "hello",
       words: [word("word-hello", "hello", banana)],
     });
-    const { wordSets } = catalogOf([early, topicPack(), fruitSet(), greetings]);
-    expect(wordSets.map(({ id }) => id)).toEqual(["greetings", "fruits"]);
+    const fresh = fruitSet({
+      id: "in-no-group",
+      endsOn: "hello",
+      words: [word("word-bye", "bye", banana)],
+    });
+    const { wordSets } = catalogOf([early, fresh, topicPack(), colours, fruitSet()]);
+    expect(wordSets.map(({ id }) => id)).toEqual(["fruits", "colours", "in-no-group"]);
   });
 
   test("a loaded set has the lines of the words it shows", async () => {

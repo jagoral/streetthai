@@ -1,4 +1,4 @@
-import type { TopicSummary, WordSetSummary } from "@streetthai/content";
+import type { WordSetSummary } from "@streetthai/content";
 import { Link, useHydrated } from "@tanstack/react-router";
 import { useState } from "react";
 import type { ListAccess } from "../../billing/last-access.ts";
@@ -19,9 +19,8 @@ import { WordField } from "./word-field.tsx";
 import { isPaidSet, manySets, wordSections } from "./word-sections.ts";
 
 export interface WordsScreenProps {
-  /** The Word Sets in the order of their Topics. */
+  /** The Word Sets in the order of their groups. */
   sets: readonly WordSetSummary[];
-  topics: readonly Pick<TopicSummary, "id" | "title">[];
   /** The last access this device knew, or `undefined` when it knows nothing: then no set has a lock. */
   access: ListAccess | undefined;
   /** Keeps what the Learner looks for, for the way back from a set. */
@@ -34,11 +33,10 @@ export interface WordsScreenProps {
 
 /**
  * Every Word Set on a phone. Sets that need the Thailand Pass have a lock, and open too. When there are many,
- * they stand under their Topics, and a field finds a word in all of them, and in the phrases.
+ * they stand in groups, and a field finds a word in all of them, and in the phrases.
  */
 export function WordsScreen({
   sets,
-  topics,
   access,
   memory,
   source,
@@ -98,7 +96,7 @@ export function WordsScreen({
           </div>
         )}
         {found === undefined || isNothing(found) ? (
-          wordSections(sets, topics, access).map(({ key, heading, sets: items }) => (
+          wordSections(sets, access).map(({ key, heading, sets: items }) => (
             <ListSection key={key} heading={heading} hasGaps={false}>
               {items.map(row)}
             </ListSection>
