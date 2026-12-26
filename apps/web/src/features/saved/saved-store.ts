@@ -67,7 +67,7 @@ export function createSavedStore(options: SavedStoreOptions): SavedStore {
   }
 
   async function watch(): Promise<MemoryBank> {
-    const { memoryBank } = (await connection.open()).db;
+    const { memoryBank } = (await connection.open({ canWait: true })).db;
     memoryBank.subscribe(() => {
       stored = memoryBank.phrases();
       latest = Math.max(latest, Date.parse(stored?.[0]?.savedAt ?? "") || 0);
@@ -137,6 +137,7 @@ export function createSavedStore(options: SavedStoreOptions): SavedStore {
     edits = [...edits, edit];
     show();
     try {
+      await connection.open();
       const memoryBank = await open();
       const count = await carryOut(memoryBank, () => notes.of(ids));
       await load();

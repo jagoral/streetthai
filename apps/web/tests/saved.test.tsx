@@ -267,7 +267,7 @@ test("Saved says nothing about being empty until the saves are read", async () =
     device: (own) => ({
       ...own,
       current: () => undefined,
-      open: () => opening.promise.then(own.open),
+      open: () => opening.promise.then(() => own.open()),
     }),
   }).catch(() => undefined);
   expect(page.getByText("Nothing saved yet.").query()).toBeNull();
@@ -364,7 +364,7 @@ test("after a locked phrase was removed the focus goes to the arrow", async () =
 test("a first save that is still being written when the Learner leaves tells where saves live next time", async () => {
   const writing = Promise.withResolvers<void>();
   const app = await mountApp("/phrases/how-much", {
-    device: (own) => ({ ...own, open: () => writing.promise.then(own.open) }),
+    device: (own) => ({ ...own, open: () => writing.promise.then(() => own.open()) }),
   });
   app.clock.hold();
   await save.click();

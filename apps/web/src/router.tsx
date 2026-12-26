@@ -2,6 +2,7 @@ import { createContentCatalog } from "@streetthai/content";
 import { committedLibrary } from "@streetthai/content/committed";
 import { createRouter } from "@tanstack/react-router";
 import { createClientOnlyFn } from "@tanstack/react-start";
+import { createFirstClip } from "./audio/first-clip.ts";
 import { createHtmlAudioPlayer } from "./audio/audio-player.ts";
 import { createClickSoundsSetting } from "./audio/click-sounds-setting.ts";
 import { createWebClickSounds } from "./audio/click-sounds.ts";
@@ -48,8 +49,14 @@ import type { RouterContext } from "./routes/__root.tsx";
 export function getRouter() {
   const session = createBrowserSessionStore();
   const clock = createSystemClock();
+  const connection = createConnection();
+  const firstClip = createFirstClip({ sleep: clock.sleep, askWithin: 150, comeWithin: 2_000 });
+  const lineIsFree = async () => {
+    if (!connection.isAppStored()) await firstClip.isThere();
+  };
   const db = createDbConnection({
     loadStorage: loadDexieStorage,
+    whenToLoad: lineIsFree,
     openStorage: () => window.localStorage,
     sleep: clock.sleep,
   });
@@ -63,7 +70,7 @@ export function getRouter() {
   const metDays = createMetDaysStore(() => window.localStorage, clock);
   const context: RouterContext = {
     db,
-    registerServiceWorker,
+    registerServiceWorker: () => void lineIsFree().then(registerServiceWorker),
     content: createContentCatalog(BUILD_MODE, committedLibrary),
     ...putThaiFirst(
       createHtmlAudioPlayer(undefined, parts),
@@ -104,11 +111,12 @@ export function getRouter() {
     movingPictures,
     seenPictures: createSeenPictures(() => window.localStorage),
   };
+  const { audio } = context;
   const screenChange = typeof window === "undefined" ? undefined : createScreenChange(window);
   const asking = createAsking();
   const router = createRouter({
     routeTree,
-    context,
+    context: { ...context, audio: { ...audio, load: firstClip.watch(audio.load) } },
     scrollRestoration: true,
     ...(screenChange && { defaultViewTransition: screenChange }),
     defaultErrorComponent: () => <AppErrorView asking={asking} />,
@@ -117,7 +125,6 @@ export function getRouter() {
   if (screenChange) router.subscribe("onRendered", landScreen);
   if (typeof window !== "undefined") {
     focusNewTitles(router);
-    const connection = createConnection();
     stayWithoutSignal(router, connection);
     changeVersionCalmly(
       router.history,
