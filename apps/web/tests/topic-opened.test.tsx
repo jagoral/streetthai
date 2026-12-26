@@ -75,6 +75,7 @@ describe("on a phone", () => {
     [390, 844, 1],
     [320, 568, 1],
     [360, 740, 2],
+    [320, 568, 2],
     [1024, 768, 1],
   ])("the marks fit the real library at %i x %i and zoom %i", async (width, height, zoom) => {
     await page.viewport(width, height);
