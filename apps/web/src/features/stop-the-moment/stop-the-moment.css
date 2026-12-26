@@ -1,0 +1,90 @@
+.stop-moment {
+  max-width: 560px;
+  min-height: 100dvh;
+  margin: 0 auto;
+  padding: 72px 24px 40px;
+  background: #ffffff;
+  color: #112d4e;
+  font-size: 18px;
+  line-height: 26px;
+}
+
+.stop-moment h1 {
+  margin: 0 0 8px;
+  font-size: 32px;
+  line-height: 38px;
+  font-weight: 700;
+}
+
+.stop-moment button {
+  min-height: 52px;
+  padding: 0 20px;
+  border: 0;
+  border-radius: 26px;
+  background: #e8eef6;
+  color: inherit;
+  font: inherit;
+  font-weight: 600;
+}
+
+.stop-moment button[aria-pressed="true"] {
+  background: #112d4e;
+  color: #ffffff;
+}
+
+.stop-moment button:disabled {
+  opacity: 0.4;
+}
+
+.stop-voices,
+.stop-speeds {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 24px 0 0;
+  padding: 0;
+  border: 0;
+}
+
+.stop-moment .stop-words {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  margin: 44px 0 4px;
+  font-size: 38px;
+  line-height: 48px;
+  font-weight: 600;
+  color: #66788f;
+}
+
+.stop-words [data-now="true"] {
+  color: #112d4e;
+}
+
+.stop-moment input {
+  width: 100%;
+  height: 64px;
+  margin: 20px 0 0;
+  touch-action: none;
+  accent-color: #e8273c;
+}
+
+.stop-moment input::-webkit-slider-runnable-track {
+  height: 10px;
+  border-radius: 5px;
+  background: #c5d0de;
+}
+
+.stop-moment input::-webkit-slider-thumb {
+  width: 44px;
+  height: 44px;
+  margin-top: -17px;
+  border-radius: 50%;
+  background: #e8273c;
+  appearance: none;
+}
+
+.stop-moment input {
+  appearance: none;
+  background: none;
+}
