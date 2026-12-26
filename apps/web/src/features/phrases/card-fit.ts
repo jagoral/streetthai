@@ -24,7 +24,8 @@ export interface CardFit {
 /**
  * Sets the large line as large as the screen has room for. The words get smaller in steps, then the title
  * does. Two rows come before three as long as the words stay at 30 px, and no word is broken while a size
- * fits it.
+ * fits it. When the last word would have a row to itself, the words get smaller too, down to 34 px, as long as
+ * that brings it to the others and leaves the title as it is.
  */
 export function fitCardLine(syllables: readonly Syllable[], room: CardRoom): CardFit {
   const words = wordsOfLine(syllables);
@@ -45,20 +46,32 @@ export function fitCardLine(syllables: readonly Syllable[], room: CardRoom): Car
       fits,
     };
   };
-  for (const title of ["large", "small"] as const) {
-    const found = inWidth.find((letters) => {
-      const rows = rowsAt(letters);
-      return rows <= mostRows && rows * phraseSizeAt(letters).rowHeight <= room.heights[title];
-    });
-    if (found !== undefined) return fitted(found, title, true);
-  }
-  return fitted(smallest, "small", false);
+  const largest = (sizes: readonly number[]): CardFit | undefined => {
+    for (const title of ["large", "small"] as const) {
+      const found = sizes.find((letters) => {
+        const rows = rowsAt(letters);
+        return rows <= mostRows && rows * phraseSizeAt(letters).rowHeight <= room.heights[title];
+      });
+      if (found !== undefined) return fitted(found, title, true);
+    }
+    return undefined;
+  };
+  const found = largest(inWidth);
+  const together = largest(
+    inWidth.filter(
+      (letters) => letters >= leastTogether && !leavesLastAlone(at(letters), room.width),
+    ),
+  );
+  const best = together !== undefined && together.title === found?.title ? together : found;
+  return best ?? fitted(smallest, "small", false);
 }
 
 const smallest = 23;
 const letterSizes = [48, 40, 34, 30, 26, smallest] as const;
 /** Three rows come only when two would need smaller words than this, in px. */
 const leastInTwoRows = 30;
+/** The words get no smaller than this, in px, only to bring the last word to the others. */
+const leastTogether = 34;
 
 /** A browser may round each letter to whole pixels, so a letter gets at most this much wider, in px. */
 const rounding = 0.5;
@@ -88,6 +101,13 @@ function rowsOf({ words, gap }: LineAtSize, width: number): number {
     used = isNew ? word : next;
   }
   return rows;
+}
+
+/** Whether the last word, which is mostly the polite word, has a row to itself. */
+function leavesLastAlone(line: LineAtSize, full: number): boolean {
+  const rows = rowsOf(line, full);
+  const others = { ...line, words: line.words.slice(0, -1) };
+  return rows > 1 && rowsOf(others, evenWidth(line, rows, full) ?? full) < rows;
 }
 
 /** The least width in px that still gives as many rows. */
