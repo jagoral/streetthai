@@ -52,6 +52,12 @@ class TimeVoice extends AudioWorkletProcessor {
     out.copyWithin(0, hop);
     out.fill(0, hop);
     const target = place * sampleRate;
+    if (Math.abs(target - this.at) > 0.5 * sampleRate) {
+      this.at = target;
+      this.last = Math.round(target) - hop;
+      this.loudness = 0;
+      return;
+    }
     const step = Math.max(-2 * hop, Math.min(2 * hop, (target - this.at) * 0.5));
     this.at += step;
     const speed = Math.abs(step) / hop;
