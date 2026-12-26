@@ -93,6 +93,11 @@ export function noteParts(note: string): readonly NotePart[] {
   });
 }
 
+/** A word joiner after the hyphen between two syllables, so that no line ends inside a Thai word. */
+export function keepWordWhole(text: string): string {
+  return text === "-" ? "-\u2060" : text;
+}
+
 export interface NotePart {
   readonly text: string;
   readonly tone?: Tone;
