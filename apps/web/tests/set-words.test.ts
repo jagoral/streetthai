@@ -7,6 +7,7 @@ import {
   countSetsAndFree,
   hasLanes,
   letterParts,
+  keepWordWhole,
   noteParts,
   rowLabel,
 } from "../src/features/words/set-words.ts";
@@ -22,7 +23,18 @@ test("the last row names the word that the phrase says, or no word", () => {
     "Use “red” in a phrase",
   ]);
   const { saidWordId: _saidWordId, ...set } = setOf("fruits");
-  expect(closingTitle(set)).toBe("Use a word in a phrase");
+  expect(closingTitle(set)).toBe("A phrase for these words");
+});
+
+test("the last row names the word without the note in brackets after it", () => {
+  const set = setOf("fruits");
+  const [word] = set.words;
+  if (word === undefined) throw new Error("Fruit has no words");
+  const titleOf = (meaning: string) =>
+    closingTitle({ ...set, words: [{ ...word, meaning }], saidWordId: word.id });
+  expect(titleOf("bottle (of a drink)")).toBe("Use “bottle” in a phrase");
+  expect(titleOf("old (things, not people)")).toBe("Use “old” in a phrase");
+  expect(titleOf("seven in the evening")).toBe("Use “seven in the evening” in a phrase");
 });
 
 test("a count of one word has no s", () => {
@@ -67,6 +79,11 @@ test.each([
     parts.flatMap(({ text, tone }) => (tone === undefined ? [] : [`${text} ${tone}`])).join("|"),
   ).toBe(expected);
   expect(parts.map(({ text }) => text).join("")).toBe(note);
+});
+
+test("no line of a note ends inside a Thai word", () => {
+  const shown = noteParts("Say mee-sǎa, April.").map(({ text }) => keepWordWhole(text));
+  expect(shown.join("")).toBe("Say mee-\u2060sǎa, April.");
 });
 
 test("every Thai syllable in the notes of the library has a tone", async () => {

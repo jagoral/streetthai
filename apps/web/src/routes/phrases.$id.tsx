@@ -1,3 +1,4 @@
+import { wordsOfPhrase } from "../features/words/phrase-words.ts";
 import { phraseGate, type TopicPhrase } from "@streetthai/content";
 import { Navigate, createFileRoute, notFound, redirect } from "@tanstack/react-router";
 import { useEffect } from "react";
@@ -69,8 +70,11 @@ function PhrasePages() {
  * phrase is no place.
  */
 function useRememberPlace(card: TopicPhrase, isInTopic: boolean): (() => void) | undefined {
-  const { access, places } = Route.useRouteContext();
+  const { access, places, stage } = Route.useRouteContext();
   const counts = phraseGate(card, useAccess(access)) === "open" && isInTopic;
+  useEffect(() => {
+    if (stage.homeVisit?.held?.phrase.id !== card.id) stage.homeVisit = undefined;
+  }, [card, stage]);
   useEffect(() => {
     if (counts) places.open(card);
   }, [card, counts, places]);
@@ -114,6 +118,7 @@ function PhraseOnDesktop({ onMeet }: PhrasePageProps) {
   const set = useSetBehind(content.wordSets);
   const simple = useSimpleBehind(content, card.id);
   const fuller = content.fullerVersion(card.id);
+  const standsAlone = saved.list !== undefined || set !== undefined || simple !== undefined;
   const opensReplies = useAtReplies();
   if (phraseGate(card, access) === "locked") {
     const search = { phrase: card.id, ...listSearch(saved.list), ...simpleSearch(simple) };
@@ -136,6 +141,7 @@ function PhraseOnDesktop({ onMeet }: PhrasePageProps) {
       saved={saved}
       set={set}
       simple={simple}
+      words={standsAlone ? undefined : wordsOfPhrase(content, card.id)}
       fuller={
         fuller && {
           id: fuller.id,

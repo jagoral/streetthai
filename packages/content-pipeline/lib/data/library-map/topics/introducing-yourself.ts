@@ -9,7 +9,8 @@ export const introducingYourself: MapTopic = {
   promise: "Say where you are from, how you are and what you do.",
   bestKnown: "where-from",
   story:
-    "You and Bee tell each other where you are from and how you are. Then “Your first conversation” shows what you can say already. Later you eat together and talk about work.",
+    "You and Bee tell each other where you are from and how you are. In “Your first conversation” you say it all in one talk. Later you eat together and talk about work.",
+  canSay: "You can say where you are from and what you do, and ask the same, in Thai.",
   cultureNotes: [
     {
       title: "What to call people",
@@ -23,7 +24,7 @@ export const introducingYourself: MapTopic = {
   scenes: [
     {
       id: "where-you-are-from",
-      title: "Where you are from",
+      title: "Meeting somebody new",
       phrases: [
         {
           id: "where-from",
@@ -83,12 +84,12 @@ export const introducingYourself: MapTopic = {
           meaning: "I live here.",
           intent:
             "Say that you live in this place and are not a tourist. The opposite of being here on holiday.",
-          hint: "Keep the line, the Word Meanings and the replies. The tip, in exactly these words: Here yùu means “live”, not “right now”. It is clearer with the city: yùu chiang-mài, I live in Chiang Mai.",
+          hint: "Keep the line and the Word Meanings. The first reply is word for word the reply 'Where are you from?' of the phrase on-holiday; the second is the old first reply, word for word. The tip, in exactly these words: Here yùu means “live”, not “right now”. It is clearer with the city: yùu chiang-mài, I live in Chiang Mai.",
           sentence: "statement",
           to: "new-friend",
           verbs: ["be-at"],
           warnings: [],
-          replies: ["I live here too.", "Do you like it here?"],
+          replies: ["Where are you from?", "I live here too."],
         },
         {
           id: "on-holiday",
@@ -118,7 +119,7 @@ export const introducingYourself: MapTopic = {
     },
     {
       id: "how-are-you",
-      title: "How are you?",
+      title: "Small talk",
       phrases: [
         {
           id: "hows-it-going",
@@ -211,17 +212,6 @@ export const introducingYourself: MapTopic = {
           replies: ["Come and eat!", "What would you like?"],
         },
         {
-          id: "table-for-two",
-          meaning: "There are two of us.",
-          intent: "Tell the staff how many people need a table.",
-          hint: "Keep the line, the Word Meanings and the tip. The first reply repeats the number to check it, short: sɔ̌ɔng kon and ná. The second is the old first reply, word for word.",
-          sentence: "statement",
-          to: "vendor",
-          verbs: [],
-          warnings: ["word-for-word"],
-          replies: ["Two people, right?", "Sit anywhere you like."],
-        },
-        {
           id: "so-hot-today",
           meaning: "It's so hot today!",
           intent: "The safest small talk in Thailand: today's heat.",
@@ -233,15 +223,15 @@ export const introducingYourself: MapTopic = {
           replies: ["It really is!", "I think it'll rain later."],
         },
         {
-          id: "where-toilet",
-          meaning: "Where is the restroom?",
-          intent: "In a restaurant or shopping mall. Ask where the toilet is.",
-          hint: "Keep the line, the Word Meanings and the replies. The tip, in exactly these words: Use yùu nǎi right after the word for any place to ask where it is.",
-          sentence: "question",
-          to: "stranger",
-          verbs: ["be-at"],
-          warnings: [],
-          replies: ["It's on the second floor.", "Go straight, then turn right."],
+          id: "table-for-two",
+          meaning: "There are two of us.",
+          intent: "Tell the staff how many people need a table.",
+          hint: "Keep the line, the Word Meanings and the tip. The first reply repeats the number to check it, short: sɔ̌ɔng kon and ná. The second is the old first reply, word for word.",
+          sentence: "statement",
+          to: "vendor",
+          verbs: [],
+          warnings: ["word-for-word"],
+          replies: ["Two people, right?", "Sit anywhere you like."],
         },
         {
           id: "delicious",
@@ -254,6 +244,17 @@ export const introducingYourself: MapTopic = {
           warnings: [],
           replies: ["Come back again next time!", "Would you like another plate?"],
           localUse: "The polite version, for any cook.",
+        },
+        {
+          id: "where-toilet",
+          meaning: "Where is the restroom?",
+          intent: "In a restaurant or shopping mall. Ask where the toilet is.",
+          hint: "Keep the line, the Word Meanings and the replies. The tip, in exactly these words: Use yùu nǎi right after the word for any place to ask where it is.",
+          sentence: "question",
+          to: "stranger",
+          verbs: ["be-at"],
+          warnings: [],
+          replies: ["It's on the second floor.", "Go straight, then turn right."],
         },
       ],
     },

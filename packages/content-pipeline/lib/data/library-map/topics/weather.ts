@@ -9,6 +9,7 @@ export const weather: MapTopic = {
   bestKnown: "its-raining",
   story:
     "You ask Nat about the weather. It is hot and very sunny, then the sky turns dark. You wait together for the rain to stop, and then it is nice and cool.",
+  canSay: "You can talk about sun, wind and rain, and ask about the weather today, in Thai.",
   cultureNotes: [],
   scenes: [
     {
@@ -60,35 +61,11 @@ export const weather: MapTopic = {
           warnings: [],
           replies: ["Yes, much hotter.", "I think it's the same."],
         },
-        {
-          id: "like-rainy-season",
-          meaning: "I like the rainy season.",
-          intent:
-            "Say which season you like: like, season, rain. The everyday word for season, not the formal one. The word for I may stay out.",
-          hint: "Keep the line and the Word Meanings. Keep the replies. The tip, in exactly these words: Thai often leaves out the word for I. The hot season is nâa rɔ́ɔn, and the cool season is nâa nǎao.",
-          sentence: "statement",
-          to: "friend",
-          verbs: [],
-          warnings: [],
-          replies: ["Me too. It's not hot.", "I like the cool season more."],
-        },
-        {
-          id: "not-going-if-it-rains",
-          meaning: "If it rains, I'm not going.",
-          intent: "Tell a friend that a plan for tomorrow depends on the weather.",
-          hint: "Teaches if. As short as people say it; leave out every word that only links the two halves when Thai people do. The tip shows a plan that people really make, such as going to the sea. No advice about the weather or safety.",
-          sentence: "statement",
-          to: "friend",
-          verbs: ["go"],
-          warnings: ["word-for-word"],
-          replies: ["OK, let's go another day.", "Take an umbrella, then!"],
-          swapIn: "your own plan",
-        },
       ],
     },
     {
-      id: "the-rain",
-      title: "The rain",
+      id: "before-the-rain",
+      title: "Before the rain",
       phrases: [
         {
           id: "rain-today",
@@ -112,16 +89,6 @@ export const weather: MapTopic = {
           replies: ["Let's go inside.", "It won't be long."],
         },
         {
-          id: "its-raining",
-          meaning: "It's raining.",
-          intent: "Say that it is raining: rain, fall.",
-          sentence: "statement",
-          to: "friend",
-          verbs: [],
-          warnings: [],
-          replies: ["Shall we wait a bit?", "Do you have an umbrella?"],
-        },
-        {
           id: "have-an-umbrella",
           meaning: "Do you have an umbrella?",
           intent: "Ask a friend or a shop for an umbrella: have, umbrella, or not.",
@@ -131,6 +98,34 @@ export const weather: MapTopic = {
           verbs: ["have"],
           warnings: [],
           replies: ["Yes, I do.", "No, but it will stop soon."],
+        },
+        {
+          id: "not-going-if-it-rains",
+          meaning: "If it rains, I'm not going.",
+          intent: "Tell a friend that a plan for tomorrow depends on the weather.",
+          hint: "Teaches if. As short as people say it; leave out every word that only links the two halves when Thai people do. The tip shows a plan that people really make, such as going to the sea. No advice about the weather or safety.",
+          sentence: "statement",
+          to: "friend",
+          verbs: ["go"],
+          warnings: ["word-for-word"],
+          replies: ["OK, let's go another day.", "Take an umbrella, then!"],
+          swapIn: "your own plan",
+        },
+      ],
+    },
+    {
+      id: "the-rain",
+      title: "In the rain",
+      phrases: [
+        {
+          id: "its-raining",
+          meaning: "It's raining.",
+          intent: "Say that it is raining: rain, fall.",
+          sentence: "statement",
+          to: "friend",
+          verbs: [],
+          warnings: [],
+          replies: ["Shall we wait a bit?", "Do you have an umbrella?"],
         },
         {
           id: "wait-until-rain-stops",
@@ -165,6 +160,18 @@ export const weather: MapTopic = {
           verbs: [],
           warnings: [],
           replies: ["Yes, it feels good.", "It's not hot at all."],
+        },
+        {
+          id: "like-rainy-season",
+          meaning: "I like the rainy season.",
+          intent:
+            "Say which season you like: like, season, rain. The everyday word for season, not the formal one. The word for I may stay out.",
+          hint: "Keep the line and the Word Meanings. Keep the replies. The tip, in exactly these words: Thai often leaves out the word for I. The hot season is nâa rɔ́ɔn, and the cool season is nâa nǎao.",
+          sentence: "statement",
+          to: "friend",
+          verbs: [],
+          warnings: [],
+          replies: ["Me too. It's not hot.", "I like the cool season more."],
         },
       ],
     },

@@ -54,3 +54,10 @@ export const wordGroups: readonly WordGroup[] = [
   },
   { title: "Your body", setIds: ["head-and-face", "arms-legs-back"] },
 ];
+
+/** The Word Sets where each two words belong together, such as near and far. No list parts them. */
+export const setsOfPairs: readonly string[] = [
+  "good-bad-easy-difficult",
+  "opposites",
+  "size-weight-age-speed",
+];

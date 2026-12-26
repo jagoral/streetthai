@@ -11,7 +11,15 @@ import type { RowCard } from "../phrases/phrase-row.tsx";
 import { listSearch, originSearch, type SetOrigin } from "../saved/list-search.ts";
 import { SoundsLink, soundsTitle } from "../sounds/sounds-link.tsx";
 import { GLIDE_MS } from "./glide-scroll.ts";
-import { closingTitle, hasLanes, letterParts, noteParts, wordsOf } from "./set-words.ts";
+import { leadsInCircle } from "./phrase-words.ts";
+import {
+  closingTitle,
+  hasLanes,
+  keepWordWhole,
+  letterParts,
+  noteParts,
+  wordsOf,
+} from "./set-words.ts";
 import { FADE_MS, type PlayAllHere } from "./use-play-all.ts";
 import type { SetWords } from "./use-set-words.ts";
 import { WordRow } from "./word-row.tsx";
@@ -31,10 +39,13 @@ export function LettersLink({ set }: SetProps) {
           ? soundsTitle
           : `How to read ${letters.map(({ before, letter }) => before + letter).join("")}, how to read the sounds`
       }
-      className="-mt-1.5 -ml-3 flex min-h-11 items-center gap-1 rounded-full py-1 pr-2 pl-3 text-[15px] leading-5 font-medium touch-control lg:text-[0.9375rem] active:bg-muted grand:text-ui-lead"
+      className="-mt-1.5 -ml-3 flex min-h-11 items-center gap-1 rounded-full py-3 pr-2 pl-3 text-[15px] leading-5 font-medium touch-control lg:text-[0.9375rem] active:bg-muted grand:text-ui-lead"
     >
       {letters.length === 0 ? (
-        <span>{soundsTitle}</span>
+        <>
+          <span>{soundsTitle}</span>
+          <Chevron direction="forward" className="size-4 shrink-0 text-muted-foreground" />
+        </>
       ) : (
         <span>
           How to read{" "}
@@ -45,10 +56,13 @@ export function LettersLink({ set }: SetProps) {
                 <span className="font-sound font-semibold">{letter}</span>
               </span>
             ))}
+            <Chevron
+              direction="forward"
+              className="ml-1 inline size-4 align-[-0.1875rem] text-muted-foreground"
+            />
           </span>
         </span>
       )}
-      <Chevron direction="forward" className="size-4 shrink-0 text-muted-foreground" />
     </SoundsLink>
   );
 }
@@ -91,7 +105,7 @@ export function SetNote({ set }: SetProps) {
     <p className="text-[14px] leading-5.5 text-pretty text-muted-foreground lg:text-[0.875rem] grand:text-ui-md">
       {noteParts(note).map(({ text, tone }, index) =>
         tone === undefined ? (
-          text
+          keepWordWhole(text)
         ) : (
           <span key={index} className={cn("font-sound font-semibold", toneText[tone])}>
             {text}
@@ -193,9 +207,10 @@ export interface ClosingRowProps extends SetProps {
   className: string;
 }
 
-/** The phrase that uses a word of the set. */
+/** The phrase that uses a word of the set. It is not there for a Learner who came from that phrase. */
 export function ClosingRow({ set, from, focusReturn, className }: ClosingRowProps) {
   const opener = useOpener(focusReturn, openerIn(wordsOf(set.id), "phrase"));
+  if (leadsInCircle(set, from)) return null;
   return (
     <Link
       to="/phrases/$id"

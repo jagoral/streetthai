@@ -53,6 +53,8 @@ export interface TopicSummary {
   readonly title: string;
   readonly access: PhraseAccess;
   readonly story: string;
+  /** What the Learner can say once the Topic is finished. Missing until somebody has checked it. */
+  readonly canSay?: string | undefined;
   /** Only notes that a native speaker confirmed. */
   readonly cultureNotes: readonly CultureNote[];
   readonly scenes: readonly SceneSummary[];

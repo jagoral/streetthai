@@ -7,8 +7,8 @@ export const phraseListNames = ["saved", "words"] as const;
  */
 export type PhraseListName = (typeof phraseListNames)[number];
 
-/** Where a Word Set was opened, when Back does not lead to the list of them: in its Topic. */
-export const setOrigins = ["topic"] as const;
+/** Where a Word Set was opened, when Back does not lead to the list of them: in its Topic, or on a phrase. */
+export const setOrigins = ["topic", "phrase"] as const;
 
 export type SetOrigin = (typeof setOrigins)[number];
 

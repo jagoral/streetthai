@@ -7,6 +7,7 @@
     "title": "Plans with friends",
     "access": "pass",
     "story": "Nat texts: dinner tonight? You agree on a place and still arrive late. Nat's friends are there too. After two plates and one beer you are all planning a trip to the sea.",
+    "canSay": "You can invite friends, agree on a time and a place, and book a table, in Thai.",
     "cultureNotes": [],
     "scenes": [
       {
@@ -16,10 +17,10 @@
           "what-are-you-doing",
           "free-tonight",
           "lets-go-eat",
-          "cant-go-today",
           "where-shall-we-meet",
           "what-time",
-          "see-you-at-seven"
+          "see-you-at-seven",
+          "cant-go-today"
         ]
       },
       {
@@ -28,22 +29,22 @@
         "phrases": ["any-free-table", "book-a-table", "for-tonight", "for-four-people"]
       },
       {
+        "id": "way-to-dinner",
+        "title": "On the way to dinner",
+        "phrases": ["on-my-way", "where-are-you-now", "in-front-of-7-eleven", "sorry-im-late"]
+      },
+      {
         "id": "at-dinner",
         "title": "At dinner",
         "phrases": [
-          "on-my-way",
-          "where-are-you-now",
-          "in-front-of-7-eleven",
-          "sorry-im-late",
           "cheers",
+          "what-did-you-do-yesterday",
           "so-full",
-          "what-did-you-do-yesterday"
+          "want-to-go-to-the-sea",
+          "want-to-come-along",
+          "add-on-line",
+          "that-was-fun"
         ]
-      },
-      {
-        "id": "the-next-plan",
-        "title": "Before you say goodbye",
-        "phrases": ["want-to-go-to-the-sea", "want-to-come-along", "add-on-line", "that-was-fun"]
       }
     ],
     "bestKnown": "lets-go-eat"
@@ -840,302 +841,6 @@
                   "starts": [0.1, 0.4, 0.58, 0.88, 1.1],
                   "ends": [0.4, 0.56, 0.88, 1.1, 1.38],
                   "length": 1.65
-                }
-              }
-            }
-          }
-        }
-      ]
-    },
-    {
-      "id": "cant-go-today",
-      "status": "generated",
-      "meaning": "I can't go today.",
-      "tip": "To offer another day, ask prûng-níi dâai mái (is tomorrow OK?) right after it.",
-      "lines": {
-        "male": {
-          "thai": "วันนี้ไปไม่ได้ครับ",
-          "particle": "kráp",
-          "syllables": [
-            {
-              "soundSpelling": "wan",
-              "tone": "mid",
-              "joinsNext": true
-            },
-            {
-              "soundSpelling": "níi",
-              "tone": "high",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "bpai",
-              "tone": "mid",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "mâi",
-              "tone": "falling",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "dâai",
-              "tone": "falling",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "kráp",
-              "tone": "high",
-              "joinsNext": false
-            }
-          ],
-          "wordMeanings": ["today", "go", "not", "can"],
-          "clip": {
-            "url": "https://audio.streetthai.app/preview/plans/cant-go-today-male-f9e07e183acb.mp3",
-            "source": "preview",
-            "timing": {
-              "starts": [0.28, 0.52, 1.3, 1.54, 1.7, 2.06],
-              "ends": [0.5, 0.96, 1.54, 1.7, 2.06, 2.34],
-              "length": 2.43
-            }
-          }
-        },
-        "female": {
-          "thai": "วันนี้ไปไม่ได้ค่ะ",
-          "particle": "kâ",
-          "syllables": [
-            {
-              "soundSpelling": "wan",
-              "tone": "mid",
-              "joinsNext": true
-            },
-            {
-              "soundSpelling": "níi",
-              "tone": "high",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "bpai",
-              "tone": "mid",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "mâi",
-              "tone": "falling",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "dâai",
-              "tone": "falling",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "kâ",
-              "tone": "falling",
-              "joinsNext": false
-            }
-          ],
-          "wordMeanings": ["today", "go", "not", "can"],
-          "clip": {
-            "url": "https://audio.streetthai.app/preview/plans/cant-go-today-female-728ddb670b26.mp3",
-            "source": "preview",
-            "timing": {
-              "starts": [0.22, 0.46, 1.12, 1.36, 1.54, 1.94],
-              "ends": [0.44, 0.84, 1.36, 1.54, 1.94, 2.22],
-              "length": 2.4
-            }
-          }
-        }
-      },
-      "replyVariants": [
-        {
-          "meaning": "What a pity!",
-          "lines": {
-            "male": {
-              "thai": "เสียดายจังครับ",
-              "particle": "kráp",
-              "syllables": [
-                {
-                  "soundSpelling": "sǐa",
-                  "tone": "rising",
-                  "joinsNext": true
-                },
-                {
-                  "soundSpelling": "daai",
-                  "tone": "mid",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "jang",
-                  "tone": "mid",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "kráp",
-                  "tone": "high",
-                  "joinsNext": false
-                }
-              ],
-              "wordMeanings": ["a pity", "so"],
-              "clip": {
-                "url": "https://audio.streetthai.app/preview/plans/cant-go-today-reply-2-male-4051774440f1.mp3",
-                "source": "preview",
-                "timing": {
-                  "starts": [0.18, 0.52, 0.84, 1.08],
-                  "ends": [0.52, 0.84, 1.08, 1.4],
-                  "length": 1.72
-                }
-              }
-            },
-            "female": {
-              "thai": "เสียดายจังค่ะ",
-              "particle": "kâ",
-              "syllables": [
-                {
-                  "soundSpelling": "sǐa",
-                  "tone": "rising",
-                  "joinsNext": true
-                },
-                {
-                  "soundSpelling": "daai",
-                  "tone": "mid",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "jang",
-                  "tone": "mid",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "kâ",
-                  "tone": "falling",
-                  "joinsNext": false
-                }
-              ],
-              "wordMeanings": ["a pity", "so"],
-              "clip": {
-                "url": "https://audio.streetthai.app/preview/plans/cant-go-today-reply-2-female-2164753c6345.mp3",
-                "source": "preview",
-                "timing": {
-                  "starts": [0.18, 0.52, 0.88, 1.16],
-                  "ends": [0.52, 0.88, 1.16, 1.52],
-                  "length": 1.83
-                }
-              }
-            }
-          }
-        },
-        {
-          "meaning": "That's OK, next time.",
-          "lines": {
-            "male": {
-              "thai": "ไม่เป็นไร ไว้คราวหน้านะครับ",
-              "particle": "kráp",
-              "syllables": [
-                {
-                  "soundSpelling": "mâi",
-                  "tone": "falling",
-                  "joinsNext": true
-                },
-                {
-                  "soundSpelling": "bpen",
-                  "tone": "mid",
-                  "joinsNext": true
-                },
-                {
-                  "soundSpelling": "rai",
-                  "tone": "mid",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "wái",
-                  "tone": "high",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "kraao",
-                  "tone": "mid",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "nâa",
-                  "tone": "falling",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "ná",
-                  "tone": "high",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "kráp",
-                  "tone": "high",
-                  "joinsNext": false
-                }
-              ],
-              "wordMeanings": ["never mind", "save for", "time", "next", "okay?"],
-              "clip": {
-                "url": "https://audio.streetthai.app/preview/plans/cant-go-today-reply-1-male-4140af959232.mp3",
-                "source": "preview",
-                "timing": {
-                  "starts": [0.26, 0.4, 0.58, 1.66, 1.88, 2.16, 2.38, 2.52],
-                  "ends": [0.4, 0.58, 0.96, 1.88, 2.16, 2.38, 2.52, 2.74],
-                  "length": 2.82
-                }
-              }
-            },
-            "female": {
-              "thai": "ไม่เป็นไร ไว้คราวหน้านะคะ",
-              "particle": "ká",
-              "syllables": [
-                {
-                  "soundSpelling": "mâi",
-                  "tone": "falling",
-                  "joinsNext": true
-                },
-                {
-                  "soundSpelling": "bpen",
-                  "tone": "mid",
-                  "joinsNext": true
-                },
-                {
-                  "soundSpelling": "rai",
-                  "tone": "mid",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "wái",
-                  "tone": "high",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "kraao",
-                  "tone": "mid",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "nâa",
-                  "tone": "falling",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "ná",
-                  "tone": "high",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "ká",
-                  "tone": "high",
-                  "joinsNext": false
-                }
-              ],
-              "wordMeanings": ["never mind", "save for", "time", "next", "okay?"],
-              "clip": {
-                "url": "https://audio.streetthai.app/preview/plans/cant-go-today-reply-1-female-8f73fecd045e.mp3",
-                "source": "preview",
-                "timing": {
-                  "starts": [0.18, 0.34, 0.54, 1.52, 1.74, 2.02, 2.24, 2.38],
-                  "ends": [0.32, 0.54, 0.9, 1.74, 2.02, 2.22, 2.38, 2.6],
-                  "length": 2.77
                 }
               }
             }
@@ -1954,6 +1659,302 @@
                   "starts": [0.12, 0.34, 0.56, 0.86, 1.1, 1.32, 1.48],
                   "ends": [0.34, 0.54, 0.84, 1.08, 1.32, 1.48, 1.74],
                   "length": 2.06
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "cant-go-today",
+      "status": "generated",
+      "meaning": "I can't go today.",
+      "tip": "To offer another day, ask prûng-níi dâai mái (is tomorrow OK?) right after it.",
+      "lines": {
+        "male": {
+          "thai": "วันนี้ไปไม่ได้ครับ",
+          "particle": "kráp",
+          "syllables": [
+            {
+              "soundSpelling": "wan",
+              "tone": "mid",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "níi",
+              "tone": "high",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "bpai",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "mâi",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "dâai",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kráp",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["today", "go", "not", "can"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/plans/cant-go-today-male-f9e07e183acb.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.28, 0.52, 1.3, 1.54, 1.7, 2.06],
+              "ends": [0.5, 0.96, 1.54, 1.7, 2.06, 2.34],
+              "length": 2.43
+            }
+          }
+        },
+        "female": {
+          "thai": "วันนี้ไปไม่ได้ค่ะ",
+          "particle": "kâ",
+          "syllables": [
+            {
+              "soundSpelling": "wan",
+              "tone": "mid",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "níi",
+              "tone": "high",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "bpai",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "mâi",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "dâai",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kâ",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["today", "go", "not", "can"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/plans/cant-go-today-female-728ddb670b26.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.22, 0.46, 1.12, 1.36, 1.54, 1.94],
+              "ends": [0.44, 0.84, 1.36, 1.54, 1.94, 2.22],
+              "length": 2.4
+            }
+          }
+        }
+      },
+      "replyVariants": [
+        {
+          "meaning": "What a pity!",
+          "lines": {
+            "male": {
+              "thai": "เสียดายจังครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "sǐa",
+                  "tone": "rising",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "daai",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "jang",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["a pity", "so"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/plans/cant-go-today-reply-2-male-4051774440f1.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.18, 0.52, 0.84, 1.08],
+                  "ends": [0.52, 0.84, 1.08, 1.4],
+                  "length": 1.72
+                }
+              }
+            },
+            "female": {
+              "thai": "เสียดายจังค่ะ",
+              "particle": "kâ",
+              "syllables": [
+                {
+                  "soundSpelling": "sǐa",
+                  "tone": "rising",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "daai",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "jang",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kâ",
+                  "tone": "falling",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["a pity", "so"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/plans/cant-go-today-reply-2-female-2164753c6345.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.18, 0.52, 0.88, 1.16],
+                  "ends": [0.52, 0.88, 1.16, 1.52],
+                  "length": 1.83
+                }
+              }
+            }
+          }
+        },
+        {
+          "meaning": "That's OK, next time.",
+          "lines": {
+            "male": {
+              "thai": "ไม่เป็นไร ไว้คราวหน้านะครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "mâi",
+                  "tone": "falling",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "bpen",
+                  "tone": "mid",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "rai",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "wái",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kraao",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "nâa",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ná",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["never mind", "save for", "time", "next", "okay?"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/plans/cant-go-today-reply-1-male-4140af959232.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.26, 0.4, 0.58, 1.66, 1.88, 2.16, 2.38, 2.52],
+                  "ends": [0.4, 0.58, 0.96, 1.88, 2.16, 2.38, 2.52, 2.74],
+                  "length": 2.82
+                }
+              }
+            },
+            "female": {
+              "thai": "ไม่เป็นไร ไว้คราวหน้านะคะ",
+              "particle": "ká",
+              "syllables": [
+                {
+                  "soundSpelling": "mâi",
+                  "tone": "falling",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "bpen",
+                  "tone": "mid",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "rai",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "wái",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kraao",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "nâa",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ná",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ká",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["never mind", "save for", "time", "next", "okay?"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/plans/cant-go-today-reply-1-female-8f73fecd045e.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.18, 0.34, 0.54, 1.52, 1.74, 2.02, 2.24, 2.38],
+                  "ends": [0.32, 0.54, 0.9, 1.74, 2.02, 2.22, 2.38, 2.6],
+                  "length": 2.77
                 }
               }
             }
@@ -4192,238 +4193,6 @@
       "replyVariants": []
     },
     {
-      "id": "so-full",
-      "status": "generated",
-      "meaning": "I'm so full!",
-      "tip": "It also works as a friendly no when someone offers you more food.",
-      "lines": {
-        "male": {
-          "thai": "อิ่มมากเลยครับ",
-          "particle": "kráp",
-          "syllables": [
-            {
-              "soundSpelling": "ìm",
-              "tone": "low",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "mâak",
-              "tone": "falling",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "ləəi",
-              "tone": "mid",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "kráp",
-              "tone": "high",
-              "joinsNext": false
-            }
-          ],
-          "wordMeanings": ["full", "very", "really"],
-          "clip": {
-            "url": "https://audio.streetthai.app/preview/street-food/so-full-male-0dc471eada05.mp3",
-            "source": "preview",
-            "timing": {
-              "starts": [0.2, 0.64, 1.02, 1.24],
-              "ends": [0.6, 1, 1.24, 1.64],
-              "length": 1.88
-            }
-          }
-        },
-        "female": {
-          "thai": "อิ่มมากเลยค่ะ",
-          "particle": "kâ",
-          "syllables": [
-            {
-              "soundSpelling": "ìm",
-              "tone": "low",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "mâak",
-              "tone": "falling",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "ləəi",
-              "tone": "mid",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "kâ",
-              "tone": "falling",
-              "joinsNext": false
-            }
-          ],
-          "wordMeanings": ["full", "very", "really"],
-          "clip": {
-            "url": "https://audio.streetthai.app/preview/street-food/so-full-female-ba30c756e6d6.mp3",
-            "source": "preview",
-            "timing": {
-              "starts": [0.12, 0.52, 0.9, 1.16],
-              "ends": [0.48, 0.9, 1.16, 1.46],
-              "length": 1.72
-            }
-          }
-        }
-      },
-      "replyVariants": [
-        {
-          "meaning": "Have a little more!",
-          "lines": {
-            "male": {
-              "thai": "กินอีกนิดนึงสิ",
-              "syllables": [
-                {
-                  "soundSpelling": "gin",
-                  "tone": "mid",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "ìik",
-                  "tone": "low",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "nít",
-                  "tone": "high",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "nʉng",
-                  "tone": "mid",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "sì",
-                  "tone": "low",
-                  "joinsNext": false
-                }
-              ],
-              "wordMeanings": ["eat", "some more", "bit", "one", "go on"],
-              "clip": {
-                "url": "https://audio.streetthai.app/preview/street-food/so-full-reply-1-male-66813582e558.mp3",
-                "source": "preview",
-                "timing": {
-                  "starts": [0.2, 0.42, 0.64, 0.88, 1.14],
-                  "ends": [0.42, 0.64, 0.86, 1.14, 1.4],
-                  "length": 1.78
-                }
-              }
-            },
-            "female": {
-              "thai": "กินอีกนิดนึงสิ",
-              "syllables": [
-                {
-                  "soundSpelling": "gin",
-                  "tone": "mid",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "ìik",
-                  "tone": "low",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "nít",
-                  "tone": "high",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "nʉng",
-                  "tone": "mid",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "sì",
-                  "tone": "low",
-                  "joinsNext": false
-                }
-              ],
-              "wordMeanings": ["eat", "some more", "bit", "one", "go on"],
-              "clip": {
-                "url": "https://audio.streetthai.app/preview/street-food/so-full-reply-1-female-cfcdd63ea576.mp3",
-                "source": "preview",
-                "timing": {
-                  "starts": [0.1, 0.36, 0.6, 0.84, 1.12],
-                  "ends": [0.34, 0.6, 0.84, 1.12, 1.4],
-                  "length": 1.78
-                }
-              }
-            }
-          }
-        },
-        {
-          "meaning": "Was it good?",
-          "lines": {
-            "male": {
-              "thai": "อร่อยไหม",
-              "syllables": [
-                {
-                  "soundSpelling": "à",
-                  "tone": "low",
-                  "joinsNext": true
-                },
-                {
-                  "soundSpelling": "rɔ̀i",
-                  "tone": "low",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "mái",
-                  "tone": "high",
-                  "joinsNext": false
-                }
-              ],
-              "wordMeanings": ["delicious", "or not?"],
-              "clip": {
-                "url": "https://audio.streetthai.app/preview/street-food/so-full-reply-2-male-0a9147ccccc6.mp3",
-                "source": "preview",
-                "timing": {
-                  "starts": [0.2, 0.3, 0.64],
-                  "ends": [0.3, 0.64, 1],
-                  "length": 1.36
-                }
-              }
-            },
-            "female": {
-              "thai": "อร่อยไหม",
-              "syllables": [
-                {
-                  "soundSpelling": "à",
-                  "tone": "low",
-                  "joinsNext": true
-                },
-                {
-                  "soundSpelling": "rɔ̀i",
-                  "tone": "low",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "mái",
-                  "tone": "high",
-                  "joinsNext": false
-                }
-              ],
-              "wordMeanings": ["delicious", "or not?"],
-              "clip": {
-                "url": "https://audio.streetthai.app/preview/street-food/so-full-reply-2-female-4e12b41a9849.mp3",
-                "source": "preview",
-                "timing": {
-                  "starts": [0.14, 0.22, 0.6],
-                  "ends": [0.22, 0.6, 0.78],
-                  "length": 1.38
-                }
-              }
-            }
-          }
-        }
-      ]
-    },
-    {
       "id": "what-did-you-do-yesterday",
       "status": "generated",
       "meaning": "What did you do yesterday?",
@@ -4672,6 +4441,238 @@
                   "starts": [0.08, 0.32, 0.44, 0.78, 1.08],
                   "ends": [0.3, 0.44, 0.62, 1.06, 1.44],
                   "length": 1.62
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "so-full",
+      "status": "generated",
+      "meaning": "I'm so full!",
+      "tip": "It also works as a friendly no when someone offers you more food.",
+      "lines": {
+        "male": {
+          "thai": "อิ่มมากเลยครับ",
+          "particle": "kráp",
+          "syllables": [
+            {
+              "soundSpelling": "ìm",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "mâak",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "ləəi",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kráp",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["full", "very", "really"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/street-food/so-full-male-0dc471eada05.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.2, 0.64, 1.02, 1.24],
+              "ends": [0.6, 1, 1.24, 1.64],
+              "length": 1.88
+            }
+          }
+        },
+        "female": {
+          "thai": "อิ่มมากเลยค่ะ",
+          "particle": "kâ",
+          "syllables": [
+            {
+              "soundSpelling": "ìm",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "mâak",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "ləəi",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kâ",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["full", "very", "really"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/street-food/so-full-female-ba30c756e6d6.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.12, 0.52, 0.9, 1.16],
+              "ends": [0.48, 0.9, 1.16, 1.46],
+              "length": 1.72
+            }
+          }
+        }
+      },
+      "replyVariants": [
+        {
+          "meaning": "Have a little more!",
+          "lines": {
+            "male": {
+              "thai": "กินอีกนิดนึงสิ",
+              "syllables": [
+                {
+                  "soundSpelling": "gin",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ìik",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "nít",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "nʉng",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "sì",
+                  "tone": "low",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["eat", "some more", "bit", "one", "go on"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/street-food/so-full-reply-1-male-66813582e558.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.2, 0.42, 0.64, 0.88, 1.14],
+                  "ends": [0.42, 0.64, 0.86, 1.14, 1.4],
+                  "length": 1.78
+                }
+              }
+            },
+            "female": {
+              "thai": "กินอีกนิดนึงสิ",
+              "syllables": [
+                {
+                  "soundSpelling": "gin",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ìik",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "nít",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "nʉng",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "sì",
+                  "tone": "low",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["eat", "some more", "bit", "one", "go on"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/street-food/so-full-reply-1-female-cfcdd63ea576.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.1, 0.36, 0.6, 0.84, 1.12],
+                  "ends": [0.34, 0.6, 0.84, 1.12, 1.4],
+                  "length": 1.78
+                }
+              }
+            }
+          }
+        },
+        {
+          "meaning": "Was it good?",
+          "lines": {
+            "male": {
+              "thai": "อร่อยไหม",
+              "syllables": [
+                {
+                  "soundSpelling": "à",
+                  "tone": "low",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "rɔ̀i",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "mái",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["delicious", "or not?"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/street-food/so-full-reply-2-male-0a9147ccccc6.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.2, 0.3, 0.64],
+                  "ends": [0.3, 0.64, 1],
+                  "length": 1.36
+                }
+              }
+            },
+            "female": {
+              "thai": "อร่อยไหม",
+              "syllables": [
+                {
+                  "soundSpelling": "à",
+                  "tone": "low",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "rɔ̀i",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "mái",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["delicious", "or not?"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/street-food/so-full-reply-2-female-4e12b41a9849.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.14, 0.22, 0.6],
+                  "ends": [0.22, 0.6, 0.78],
+                  "length": 1.38
                 }
               }
             }

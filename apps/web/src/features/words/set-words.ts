@@ -1,4 +1,9 @@
-import type { SpecialLetter, Syllable, WordSetSummary } from "@streetthai/content";
+import {
+  setsOfPairs,
+  type SpecialLetter,
+  type Syllable,
+  type WordSetSummary,
+} from "@streetthai/content";
 import { lineWidth, phraseSizes, spokenWords, type Tone } from "@streetthai/ui";
 import type { ListAccess } from "../../billing/last-access.ts";
 import { spokenTones } from "../../lib/spoken-tones.ts";
@@ -21,6 +26,12 @@ export function countSetWords({ words }: Pick<WordSetSummary, "words">): string 
   return `${words.length} ${words.length === 1 ? "word" : "words"}`;
 }
 
+/** How many words stand in the first of two columns. Where the words are pairs, no pair is parted. */
+export function rowsInTwoColumns({ id, words }: Pick<WordSetSummary, "id" | "words">): number {
+  const half = Math.ceil(words.length / 2);
+  return setsOfPairs.includes(id) ? half + (half % 2) : half;
+}
+
 /** "1 set" or "6 sets", and with a name "6 word sets". */
 export function countSets(sets: readonly unknown[], name = "set"): string {
   return `${sets.length} ${name}${sets.length === 1 ? "" : "s"}`;
@@ -37,10 +48,14 @@ export function countSetsAndFree(
   return isMixed && access?.hasPaidAccess !== true ? `${count}, ${free} free` : count;
 }
 
-/** The row at the end of a set. It names the word that the phrase says, when there is one. */
+/**
+ * The row at the end of a set. It names the word that the phrase says, when there is one. The note in brackets
+ * after a word, as in "bottle (of a drink)", is only for the list.
+ */
 export function closingTitle({ words, saidWordId }: WordSetSummary): string {
   const said = words.find(({ id }) => id === saidWordId);
-  return `Use ${said === undefined ? "a word" : `“${said.meaning}”`} in a phrase`;
+  if (said === undefined) return "A phrase for these words";
+  return `Use “${said.meaning.replace(/ \([^()]*\)$/, "")}” in a phrase`;
 }
 
 /** What a screen reader says for a word: its English, then each syllable with its tone. */
@@ -78,6 +93,11 @@ export function noteParts(note: string): readonly NotePart[] {
   });
 }
 
+/** A word joiner after the hyphen between two syllables, so that no line ends inside a Thai word. */
+export function keepWordWhole(text: string): string {
+  return text === "-" ? "-\u2060" : text;
+}
+
 export interface NotePart {
   readonly text: string;
   readonly tone?: Tone;
@@ -97,7 +117,7 @@ const narrowLanes = { plain: 196, swatch: 160 };
 
 /** The Thai syllables without a tone mark that a note says as a word of their own. */
 const midSyllables: ReadonlySet<string> = new Set(
-  "bai bpai bpen chaam dii dtua gin glai kruu lung pan wan yen".split(" "),
+  "bai bpai bpen chaam dii dtua gin glai kruu lung maa pan wan yen".split(" "),
 );
 
 const toneMarks: readonly (readonly [mark: string, tone: Tone])[] = [

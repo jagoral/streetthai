@@ -8,7 +8,8 @@ export const shopping: MapTopic = {
   promise: "Bargain, pay and leave politely.",
   bestKnown: "lower-the-price",
   story:
-    "You and Nat cross the road to the market. You look and you bargain. Then the 7-Eleven, and iced drinks at a cafe. Who is paying?",
+    "You and Nat cross the road to the market. You look and you bargain. Then you go to the 7-Eleven, and to a cafe, where the bill comes. Who is paying?",
+  canSay: "You can ask to see something, ask for a lower price and ask for the bill, in Thai.",
   cultureNotes: [],
   scenes: [
     {
@@ -105,8 +106,10 @@ export const shopping: MapTopic = {
         },
         {
           id: "no-bag",
-          meaning: "I don't need a bag.",
-          intent: "Paying at a convenience store. Say you do not need a bag.",
+          meaning: "I don't want a bag.",
+          intent:
+            "Paying at a 7-Eleven. Turn down the plastic bag, in the words people really use at the till.",
+          hint: "The owner asked for exactly this line: mâi ao tǔng, not want bag. Not mâi ráp tǔng. Keep both replies word for word. The tip, in exactly these words: Say it while your things are being scanned. Keep the polite word: mâi ao without it sounds blunt.",
           sentence: "statement",
           to: "shop",
           verbs: [],
