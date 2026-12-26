@@ -38,7 +38,7 @@ test.each(sizes)("on %s the English comes before each Thai word", async (_name, 
   const release = clock.hold();
   stopIsRead();
   await expect.poll(said).toBe("mango");
-  expect(marked()).toEqual(["mango, high tone, falling tone"]);
+  expect(marked()).toEqual(["mango, má high tone, mûang falling tone"]);
   expect(audio.started).toEqual([]);
   expect(audio.silent).toBe(clipOf("word-mango"));
 
@@ -103,7 +103,7 @@ test("Play all over the first word, which sounds after a tap, keeps its silent c
   expect(audio.started).toHaveLength(2);
   const release = clock.hold();
   await button("Play all").click();
-  await expect.poll(marked).toEqual(["mango, high tone, falling tone"]);
+  await expect.poll(marked).toEqual(["mango, má high tone, mûang falling tone"]);
   expect(audio.silent).toBe(clipOf("word-mango"));
   release();
   await expect.poll(() => audio.started.length).toBe(3);

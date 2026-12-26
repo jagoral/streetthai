@@ -1,4 +1,4 @@
-import type { Page } from "@playwright/test";
+import type { Locator, Page } from "@playwright/test";
 import { expect, test } from "./network-guard.ts";
 
 /** Without a worker the phone stores nothing, as in the first seconds of a first visit. */
@@ -21,9 +21,8 @@ test("a tap without a signal keeps the open page and its place, and works once t
   expect(await page.evaluate(() => window.scrollY)).toBe(place);
 
   await context.setOffline(false);
-  await topic.click();
+  await openTopic(page, topic);
   await expect(page).toHaveURL(/\/topics\//);
-  await expect(page.locator('a[href*="/phrases/"]').first()).toBeAttached();
   await page.goBack();
   await expect(page).toHaveURL("/phrases");
 });
@@ -33,7 +32,7 @@ test("the arrow of a phrase keeps the Topic open without a signal, and the way b
   context,
 }) => {
   await open(page, "/phrases");
-  await page.locator('a[href="/topics/greetings"]').click();
+  await openTopic(page, page.locator('a[href="/topics/greetings"]'));
   await expect(page).toHaveURL("/topics/greetings");
   const phrase = page.locator('a[href^="/phrases/"]:visible').first();
   await expect(phrase).toBeVisible();
@@ -152,6 +151,17 @@ test("a sound that plays goes on when a tap without a signal opens nothing", asy
 async function open(page: Page, path: string): Promise<void> {
   await page.goto(path);
   await expect(page.locator("html")).toHaveAttribute("data-hydrated", "true");
+}
+
+/**
+ * Taps a Topic in the list and waits for its own title. The address changes a moment before the list goes, and
+ * the list has links to phrases and words too.
+ */
+async function openTopic(page: Page, topic: Locator): Promise<void> {
+  const [title = ""] = (await topic.getAttribute("aria-label"))?.split(", ") ?? [];
+  expect(title).not.toBe("");
+  await topic.click();
+  await expect(page.getByRole("heading", { level: 1, name: title, exact: true })).toBeVisible();
 }
 
 /** Taps, and waits until the app has asked the server in vain. */

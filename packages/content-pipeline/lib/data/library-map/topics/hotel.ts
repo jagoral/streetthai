@@ -8,7 +8,7 @@ export const hotel: MapTopic = {
   promise: "Ask for a room, say what is wrong with it, and leave.",
   bestKnown: "have-a-room",
   story:
-    "You arrive in a small town after dark, without a booking. You look at a room first, then ask for a quieter one. In the morning you leave your bag at the desk.",
+    "You arrive in a small town after dark. You look at a room first, then ask for a quieter one. In the morning you leave your bag at the desk.",
   cultureNotes: [],
   scenes: [
     {
@@ -82,6 +82,16 @@ export const hotel: MapTopic = {
           verbs: [],
           warnings: [],
           replies: ["Yes, from seven o'clock.", "No, breakfast is extra."],
+        },
+        {
+          id: "have-a-booking",
+          meaning: "I have a booking.",
+          intent: "Say at a hotel, guesthouse or bus counter that you have already booked.",
+          sentence: "statement",
+          to: "staff",
+          verbs: ["have"],
+          warnings: [],
+          replies: ["What name is it under?", "Can I see your passport?"],
         },
       ],
     },
