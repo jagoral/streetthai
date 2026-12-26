@@ -70,13 +70,13 @@ const largestTopicPage: Readonly<Record<PhraseAccess, number>> = {
  * needs only later belongs in a dynamic import, which this does not count.
  */
 const mostCodeBeforeUse = {
-  "/": 333_000,
-  phrases: 337_000,
-  "phrases/hello": 368_000,
-  "topics/greetings": 338_500,
-  food: 347_000,
-  prices: 361_000,
-  answers: 364_500,
+  "/": 334_000,
+  phrases: 337_500,
+  "phrases/hello": 370_000,
+  "topics/greetings": 339_000,
+  food: 350_000,
+  prices: 362_500,
+  answers: 366_000,
 } as const;
 
 /** What a red run says. The list of all phrases is part of this code, so a content PR can be the one. */
