@@ -57,7 +57,7 @@ test("More explains the large line, also a reply, says whose it is, and has no r
   await userEvent.keyboard("{Escape}");
   await page.getByRole("button", { name: /^or: / }).click();
   await more.click();
-  await expect.element(page.getByRole("button", { name: "Show to Local" })).toBeVisible();
+  await expect.element(page.getByRole("button", { name: "Show to a local" })).toBeVisible();
   await expect.element(row).not.toBeInTheDocument();
 
   await userEvent.keyboard("{Escape}");
@@ -72,12 +72,12 @@ test("a phrase without Word Meanings has no row, no switch, and W does nothing",
   await page.viewport(390, 844);
   await mountApp("/phrases/how-much");
   await more.click();
-  await expect.element(page.getByRole("button", { name: "Show to Local" })).toBeVisible();
+  await expect.element(page.getByRole("button", { name: "Show to a local" })).toBeVisible();
   await expect.element(row).not.toBeInTheDocument();
 
   await userEvent.keyboard("{Escape}");
   await page.viewport(1280, 800);
-  await expect.element(page.getByRole("button", { name: "Show to Local" })).toBeVisible();
+  await expect.element(page.getByRole("button", { name: "Show to a local" })).toBeVisible();
   await expect.element(row).not.toBeInTheDocument();
   await userEvent.keyboard("w");
   expect(document.querySelector('[data-slot="word-meaning"]')).toBeNull();
@@ -158,7 +158,7 @@ test.each([1024, 1280, 1920])(
   async (width) => {
     await page.viewport(width, 800);
     await mountApp(scan, { content: meantReplyCatalog });
-    const show = page.getByRole("button", { name: "Show to Local" });
+    const show = page.getByRole("button", { name: "Show to a local" });
     const save = page.getByRole("button", { name: "Save phrase" });
     await expect.element(row).toBeVisible();
     const places = [row, show, save].map((one) => one.element());
@@ -204,7 +204,7 @@ function meanings(): readonly (string | null)[] {
 }
 
 function leftOfShow(): number {
-  return boxOf(page.getByRole("button", { name: "Show to Local" }).element()).left;
+  return boxOf(page.getByRole("button", { name: "Show to a local" }).element()).left;
 }
 
 function firstWord(): Element {

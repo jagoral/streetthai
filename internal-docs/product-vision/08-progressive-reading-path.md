@@ -12,7 +12,7 @@
 ---
 
 ## Stage 1 — Speak First `[MVP Default]`
-- **Card Display:** Large Sound Spelling tone syllables, each in its tone colour with its tone stroke underneath. The Thai script is one tap away in **Show to Local** (the More sheet and its full-screen view), not on the default Phrase Card ([ch.07 §1C](./07-ux-wireframes-and-core-flows.md#c-phrase-card-one-phrase-in-focus-everything-else-one-tap-away)).
+- **Card Display:** Large Sound Spelling tone syllables, each in its tone colour with its tone stroke underneath. The Thai script is one tap away in **Show to a local** (the More sheet and its full-screen view), not on the default Phrase Card ([ch.07 §1C](./07-ux-wireframes-and-core-flows.md#c-phrase-card-one-phrase-in-focus-everything-else-one-tap-away)).
 - **Goal:** Speaking and listening come first, so nothing on the default card competes with the tone syllables. Learners still meet high-frequency shapes (`ครับ`, `ไม่`, `เอา`, `บาท`) at full size every time they show a phrase to a vendor.
 
 ---

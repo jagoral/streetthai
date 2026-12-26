@@ -146,18 +146,26 @@ test("Skip to content stands over the way back when it has the focus", async () 
   }
 });
 
-test.each([1024, 1280, 1920])("the processor table stays inside a %ipx window", async (width) => {
-  await page.viewport(width, 800);
-  mountPaths({
-    initialPath: "/privacy",
-    routes: [{ path: "/privacy", component: Privacy }],
-  });
-  const table = page.getByRole("region", { name: /^Who processes your data/ });
-  await expect.element(table).toBeVisible();
-  expectNoHorizontalOverflow(page.getByRole("heading", { level: 1 }).element());
-  expect(boxOf(table.element()).right).toBeLessThanOrEqual(width);
-  expect(document.documentElement.scrollWidth).toBeLessThanOrEqual(width);
-});
+test.each([1024, 1280, 1920])(
+  "the processor table stays inside a %ipx window, its links whole",
+  async (width) => {
+    await page.viewport(width, 800);
+    mountPaths({
+      initialPath: "/privacy",
+      routes: [{ path: "/privacy", component: Privacy }],
+    });
+    const table = page.getByRole("region", { name: /^Who processes your data/ });
+    await expect.element(table).toBeVisible();
+    expectNoHorizontalOverflow(page.getByRole("heading", { level: 1 }).element());
+    expect(boxOf(table.element()).right).toBeLessThanOrEqual(width);
+    expect(document.documentElement.scrollWidth).toBeLessThanOrEqual(width);
+    const broken = table
+      .getByRole("link")
+      .elements()
+      .filter((link) => link.getClientRects().length > 1);
+    expect(broken.map((link) => link.textContent)).toEqual([]);
+  },
+);
 
 function Terms() {
   return (

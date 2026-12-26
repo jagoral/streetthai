@@ -5,3 +5,6 @@ export const savedNotice = "Saved on this device only. Clearing your browser dat
 
 export const nothingSavedTitle = "Nothing saved yet.";
 export const nothingSavedHelp = "Tap the bookmark on a phrase to keep it here.";
+
+/** The same on a desktop, where Save is a button above the phrase. */
+export const nothingSavedHelpOnStage = "Press Save above a phrase to keep it here.";

@@ -255,13 +255,13 @@ test("a reaction says when to say it where the replies stand, and 1 and 2 rest",
   expect(audio.started).toEqual([]);
 });
 
-test("keys do nothing with Cmd held or while Show to Local is open", async () => {
+test("keys do nothing with Cmd held or while Show to a local is open", async () => {
   const { audio } = mount("how-much");
   await expect.element(heading(howMuch.meaning)).toBeVisible();
   await userEvent.keyboard("{Meta>}1{/Meta}{Control>}1{/Control}{Alt>}1{/Alt}");
   await expect.element(heading(howMuch.meaning)).toBeVisible();
 
-  await page.getByRole("button", { name: "Show to Local" }).click();
+  await page.getByRole("button", { name: "Show to a local" }).click();
   const local = page.getByRole("dialog", { name: howMuch.meaning });
   await expect.element(local.getByText(howMuch.lines.male.thai)).toBeVisible();
   await userEvent.keyboard("1{ArrowDown}");
@@ -270,7 +270,7 @@ test("keys do nothing with Cmd held or while Show to Local is open", async () =>
   expect(audio.started).toEqual([howMuch.lines.male.clip?.url]);
   await userEvent.keyboard("{Escape}");
   await expect.element(local).not.toBeInTheDocument();
-  await expect.element(page.getByRole("button", { name: "Show to Local" })).toHaveFocus();
+  await expect.element(page.getByRole("button", { name: "Show to a local" })).toHaveFocus();
 });
 
 test("a clip that fails is said where the tip stands, and the focus stays", async () => {
