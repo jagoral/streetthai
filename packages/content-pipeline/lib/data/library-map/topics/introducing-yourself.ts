@@ -10,6 +10,7 @@ export const introducingYourself: MapTopic = {
   bestKnown: "where-from",
   story:
     "You and Bee tell each other where you are from and how you are. In “Your first conversation” you say it all in one talk. Later you eat together and talk about work.",
+  canSay: "You can say where you are from and what you do, and ask the same, in Thai.",
   cultureNotes: [
     {
       title: "What to call people",

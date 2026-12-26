@@ -9,6 +9,7 @@ export const coloursClothes: MapTopic = {
   bestKnown: "have-a-bigger-one",
   story:
     "At the market, you and Nat both need a shirt for the temple. You cannot agree on a colour. The first one is too small, and the red one wins.",
+  canSay: "You can choose a colour, try clothes on and ask for a bigger one, in Thai.",
   cultureNotes: [],
   scenes: [
     {

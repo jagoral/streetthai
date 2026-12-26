@@ -9,6 +9,7 @@ export const aboutMe: MapTopic = {
   bestKnown: "im-thirty",
   story:
     "Two of Nat's friends join you. They ask how long you are staying and what to call you. You say who you came with and what you do not eat. They praise your Thai.",
+  canSay: "You can talk about your stay and yourself, and say what you don't eat, in Thai.",
   cultureNotes: [],
   scenes: [
     {

@@ -9,6 +9,7 @@ export const plans: MapTopic = {
   bestKnown: "lets-go-eat",
   story:
     "Nat texts: dinner tonight? You agree on a place and still arrive late. Nat's friends are there too. After two plates and one beer you are all planning a trip to the sea.",
+  canSay: "You can invite friends, agree on a time and a place, and book a table, in Thai.",
   cultureNotes: [],
   scenes: [
     {

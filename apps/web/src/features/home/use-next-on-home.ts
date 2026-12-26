@@ -1,6 +1,7 @@
-import type { ContentCatalog } from "@streetthai/content";
+import type { ContentCatalog, TopicSummary } from "@streetthai/content";
 import { useEffect, useEffectEvent, useState } from "react";
 import {
+  finishedBefore,
   followingOnHome,
   nextOnHome,
   openedBefore,
@@ -25,6 +26,8 @@ export interface NextOnHome {
    * back does not end it.
    */
   readonly isFinished: boolean;
+  /** The Topic that the Learner has just finished, while `next` is where they begin another one. */
+  readonly finishedTopic: TopicSummary | undefined;
   /** What Next phrase leads to, so that its card can load ahead. After a way back it was there before. */
   readonly following: NextPhrase | undefined;
   /** What stood here before it in this visit, or else the phrase directly before it, if it is done. */
@@ -68,6 +71,7 @@ export function useNextOnHome({
   const current = nextOnHome(content.topics, known, hasPaidAccess);
   const next = isHeld ? held : current;
   const isFinished = next?.isRepeat === true && current?.isRepeat === true;
+  const finishedTopic = next && finishedBefore(content.topics, known, next);
   const following =
     after[0] ?? (next && followingOnHome(content.topics, known, hasPaidAccess, next));
   const previous =
@@ -106,5 +110,16 @@ export function useNextOnHome({
     setVisit({ before: before.slice(0, -1), held: back, after: [next, ...after] });
   }
 
-  return { next, isFinished, following, previous, done: doneIds(known), keep, meet, goOn, goBack };
+  return {
+    next,
+    isFinished,
+    finishedTopic,
+    following,
+    previous,
+    done: doneIds(known),
+    keep,
+    meet,
+    goOn,
+    goBack,
+  };
 }

@@ -39,6 +39,7 @@ import type { HomeContent } from "./home-content.ts";
 import { howManyDone } from "./how-many-done.ts";
 import { KnownNote } from "./known-note.tsx";
 import { SceneMark } from "./scene-mark.tsx";
+import { TopicFinishedNote } from "./topic-finished-note.tsx";
 import { useNextOnHome, type HomeSource } from "./use-next-on-home.ts";
 
 export interface HomeStageProps extends HomeSource, HomeContent {
@@ -82,12 +83,13 @@ export function HomeStage({
   hasTalked = false,
   motion,
 }: HomeStageProps) {
-  const { next, isFinished, following, previous, done, keep, meet, goOn, goBack } = useNextOnHome({
-    content,
-    places,
-    hasPaidAccess,
-    isWaiting,
-  });
+  const { next, isFinished, finishedTopic, following, previous, done, keep, meet, goOn, goBack } =
+    useNextOnHome({
+      content,
+      places,
+      hasPaidAccess,
+      isWaiting,
+    });
   const phrase = next?.phrase;
   const [startId, setStartId] = useState<string | undefined>(undefined);
   /** The phrase that Next or Previous brought. */
@@ -199,9 +201,24 @@ export function HomeStage({
             hasPaidAccess={hasPaidAccess}
             wayToTopics={{ from: "home", focusReturn }}
             title="h2"
-            titleClassName="text-ui-xl font-normal grand:text-ui-xl-wide grand:font-normal"
-            textClassName="pt-1 text-ui-lead"
+            {...noteLook}
           />
+        </div>
+      )}
+      {finishedTopic !== undefined && (
+        <div
+          data-settled={settled}
+          className={cn(
+            "mt-5 flex w-fit max-w-full shrink-0 items-center gap-4 rounded-[1.25rem] bg-card py-4 pr-7 pl-4 text-card-foreground",
+            hiddenForPlace,
+          )}
+        >
+          <TopicPicture
+            topic={finishedTopic.id}
+            drawing="small"
+            className="size-[56px] rounded-[16px]"
+          />
+          <TopicFinishedNote topic={finishedTopic} {...noteLook} className="min-w-0 shrink" />
         </div>
       )}
       {next !== undefined && (
@@ -211,6 +228,7 @@ export function HomeStage({
             className={cn(
               "mb-5 flex shrink-0 items-center gap-4",
               isFinished ? "mt-[4vh]" : "mt-[7.5vh]",
+              finishedTopic !== undefined && "mt-[4.5vh]",
               hiddenForPlace,
             )}
           >
@@ -221,8 +239,14 @@ export function HomeStage({
             />
             <div className="flex min-w-0 flex-1 flex-col gap-1">
               <p className="flex flex-wrap items-center gap-x-3.5 text-ui-sm grand:text-ui-md">
-                <span className="text-muted-foreground">{next.topic.title}</span>
-                <span>{next.scene.title}</span>
+                {finishedTopic === undefined ? (
+                  <>
+                    <span className="text-muted-foreground">{next.topic.title}</span>
+                    <span>{next.scene.title}</span>
+                  </>
+                ) : (
+                  <span className="text-ui-lead font-medium">New Topic: {next.topic.title}</span>
+                )}
                 <SceneMark scene={next.scene} voice={voice} next={next.index} done={done} />
                 <span className="sr-only">{`${next.index + 1} of ${next.scene.phrases.length}`}</span>
                 {!isFinished && (
@@ -251,7 +275,10 @@ export function HomeStage({
                 key={card.id}
                 syllables={line.syllables}
                 thai={card.lines[voice].thai}
-                largest={Math.min(170, Math.floor(window.height * 0.17))}
+                largest={Math.min(
+                  170,
+                  Math.floor(window.height * (finishedTopic === undefined ? 0.17 : 0.14)),
+                )}
                 largestInTwoRows={window.height > 800 ? 60 : 46}
                 look="home"
                 meanings={words.isOn ? meanings : undefined}
@@ -320,6 +347,10 @@ export function HomeStage({
   );
 }
 
+const noteLook = {
+  titleClassName: "text-ui-xl font-normal grand:text-ui-xl-wide grand:font-normal",
+  textClassName: "pt-1 text-ui-lead",
+};
 const wayClassName =
   "flex h-13 shrink-0 items-center gap-2 rounded-full text-ui-md font-medium transition-[scale,background-color] duration-120 ease-settle hover:bg-muted active:scale-96 motion-reduce:active:scale-100";
 const soundsClassName =

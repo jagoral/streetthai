@@ -9,6 +9,7 @@ export const weather: MapTopic = {
   bestKnown: "its-raining",
   story:
     "You ask Nat about the weather. It is hot and very sunny, then the sky turns dark. You wait together for the rain to stop, and then it is nice and cool.",
+  canSay: "You can talk about sun, wind and rain, and ask about the weather today, in Thai.",
   cultureNotes: [],
   scenes: [
     {

@@ -9,6 +9,7 @@ export const streetFood: MapTopic = {
   bestKnown: "less-spicy",
   story:
     "Nat's friends leave, and you two go to Lek's for lunch. It is full, but there is space for two. You call Lek over, order your way, and find out how spicy \"a little\" is.",
+  canSay: "You can order a meal and a cold drink, and say when the order is wrong, in Thai.",
   cultureNotes: [],
   scenes: [
     {

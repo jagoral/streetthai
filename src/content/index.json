@@ -8,6 +8,7 @@
       "title": "First words",
       "access": "free",
       "story": "You say hello to Bee, your new neighbour. Lek, at the food stall in your lane, talks fast, but you know what to say. You buy water and tell Bee you speak a little Thai.",
+      "canSay": "You can say hello, buy something and ask people to speak slower, in Thai.",
       "cultureNotes": [],
       "scenes": [
         {
@@ -339,6 +340,7 @@
       "title": "Getting to know people",
       "access": "free",
       "story": "You and Bee tell each other where you are from and how you are. In “Your first conversation” you say it all in one talk. Later you eat together and talk about work.",
+      "canSay": "You can say where you are from and what you do, and ask the same, in Thai.",
       "cultureNotes": [],
       "scenes": [
         {
@@ -770,6 +772,7 @@
       "title": "First days",
       "access": "free",
       "story": "People talk fast, so you ask them again. You order at Lek's, just how you like it, and take a taxi home. Then Bee leaves for the day, and your friend Nat arrives.",
+      "canSay": "You can order food the way you like it, pay and ask for help, in Thai.",
       "cultureNotes": [],
       "scenes": [
         {
@@ -1174,6 +1177,7 @@
       "title": "Everyday reactions",
       "access": "pass",
       "story": "Nat shows you photos: a puppy, a beach, a bad haircut, a cake Nat baked. Then lost sunglasses, a driving test, a new baby. You knock over a coffee, and Nat has a plan.",
+      "canSay": "You can react to good and bad news and say yes to a plan, in Thai.",
       "cultureNotes": [],
       "scenes": [
         {
@@ -1469,6 +1473,7 @@
       "title": "About me",
       "access": "pass",
       "story": "Two of Nat's friends join you. They ask how long you are staying and what to call you. You say who you came with and what you do not eat. They praise your Thai.",
+      "canSay": "You can talk about your stay and yourself, and say what you don't eat, in Thai.",
       "cultureNotes": [],
       "scenes": [
         {
@@ -1792,6 +1797,7 @@
       "title": "Street food and drinks",
       "access": "pass",
       "story": "Nat's friends leave, and you two go to Lek's for lunch. It is full, but there is space for two. You call Lek over, order your way, and find out how spicy \"a little\" is.",
+      "canSay": "You can order a meal and a cold drink, and say when the order is wrong, in Thai.",
       "cultureNotes": [],
       "scenes": [
         {
@@ -2144,6 +2150,7 @@
       "title": "Paying and shopping",
       "access": "pass",
       "story": "You and Nat cross the road to the market. You look and you bargain. Then you go to the 7-Eleven, and to a cafe, where the bill comes. Who is paying?",
+      "canSay": "You can ask to see something, ask for a lower price and ask for the bill, in Thai.",
       "cultureNotes": [],
       "scenes": [
         {
@@ -2491,6 +2498,7 @@
       "title": "Getting around",
       "access": "pass",
       "story": "Nat rides ahead to the old town, and you follow. You ask the way and take a taxi. To get around on your own, you rent a scooter for three days.",
+      "canSay": "You can ask the way, guide a taxi driver and rent a scooter, in Thai.",
       "cultureNotes": [],
       "scenes": [
         {
@@ -2812,6 +2820,7 @@
       "title": "What do you think?",
       "access": "pass",
       "story": "You and Nat talk about a film you have both seen. Nat asks what you think, and why. Then a Thai word comes up that you had forgotten.",
+      "canSay": "You can say what you think and why, and ask what a word means, in Thai.",
       "cultureNotes": [],
       "scenes": [
         {
@@ -3125,6 +3134,7 @@
       "title": "The weather",
       "access": "pass",
       "story": "You ask Nat about the weather. It is hot and very sunny, then the sky turns dark. You wait together for the rain to stop, and then it is nice and cool.",
+      "canSay": "You can talk about sun, wind and rain, and ask about the weather today, in Thai.",
       "cultureNotes": [],
       "scenes": [
         {
@@ -3328,6 +3338,7 @@
       "title": "Free time",
       "access": "pass",
       "story": "Bee sits down with you while Nat orders. Bee asks what you like, whether you know Chiang Mai, and whether you are tired. You ask back about music, sport and work.",
+      "canSay": "You can talk about what you like, where you have been and how you feel, in Thai.",
       "cultureNotes": [],
       "scenes": [
         {
@@ -3641,6 +3652,7 @@
       "title": "Fruit",
       "access": "pass",
       "story": "The fruit seller waves you over. You taste, you ask, and you finally meet a durian. You pick your own mangoes and leave with a kilo and a cold shake.",
+      "canSay": "You can ask to taste fruit, buy it by the kilo and have it peeled, in Thai.",
       "cultureNotes": [],
       "scenes": [
         {
@@ -3886,6 +3898,7 @@
       "title": "Colours and clothes",
       "access": "pass",
       "story": "At the market, you and Nat both need a shirt for the temple. You cannot agree on a colour. The first one is too small, and the red one wins.",
+      "canSay": "You can choose a colour, try clothes on and ask for a bigger one, in Thai.",
       "cultureNotes": [],
       "scenes": [
         {
@@ -4098,6 +4111,7 @@
       "title": "Buses, trains and boats",
       "access": "pass",
       "story": "You go to the old town by bus, without Nat. You find the stop, give your seat to an older woman and get off at the right place. Then you plan a longer trip.",
+      "canSay": "You can ask for the right bus, buy a ticket and say where you get off, in Thai.",
       "cultureNotes": [],
       "scenes": [
         {
@@ -4374,6 +4388,7 @@
       "title": "At a hotel",
       "access": "pass",
       "story": "You arrive in a small town after dark. You look at a room first, then ask for a quieter one. In the morning you leave your bag at the desk.",
+      "canSay": "You can ask for a room, change it and check out, in Thai.",
       "cultureNotes": [],
       "scenes": [
         {
@@ -4623,6 +4638,7 @@
       "title": "Out and about",
       "access": "pass",
       "story": "You and Nat see the temple and its small museum. Then you find a cafe, charge your phone, and end the afternoon with a massage.",
+      "canSay": "You can buy tickets, ask before you take a photo and book a massage, in Thai.",
       "cultureNotes": [],
       "scenes": [
         {
@@ -4922,6 +4938,7 @@
       "title": "Home and deliveries",
       "access": "pass",
       "story": "Back at the condo you rent for a month, a rider is at the wrong door and the air conditioner is warm. You drop off your washing and ask to stay another month.",
+      "canSay": "You can talk to a delivery rider, say what is broken and ask about the rent, in Thai.",
       "cultureNotes": [],
       "scenes": [
         {
@@ -5264,6 +5281,7 @@
       "title": "At the shop, bank and hairdresser's",
       "access": "pass",
       "story": "Your phone needs a Thai SIM card, you change money, a parcel has to go home, and your hair is too long. You do it all in one morning, on the same street.",
+      "canSay": "You can buy a SIM card, change money, send a parcel and get a haircut, in Thai.",
       "cultureNotes": [],
       "scenes": [
         {
@@ -5504,6 +5522,7 @@
       "title": "Plans with friends",
       "access": "pass",
       "story": "Nat texts: dinner tonight? You agree on a place and still arrive late. Nat's friends are there too. After two plates and one beer you are all planning a trip to the sea.",
+      "canSay": "You can invite friends, agree on a time and a place, and book a table, in Thai.",
       "cultureNotes": [],
       "scenes": [
         {
@@ -5863,6 +5882,7 @@
       "title": "A day by the sea",
       "access": "pass",
       "story": "You and Nat go to the sea. You swim, sit on a mat in the shade and have lunch by the water. Then you take a small boat to an island.",
+      "canSay": "You can invite a friend to swim, order lunch by the sea and ask about a boat, in Thai.",
       "cultureNotes": [],
       "scenes": [
         {
@@ -6181,6 +6201,7 @@
       "title": "Visiting a friend",
       "access": "pass",
       "story": "Nat invites you home for dinner, and you bring Bee. You take off your shoes and give Nat some fruit. Nat has cooked too much food, and you leave late and very full.",
+      "canSay": "You can bring a gift, praise the food and thank your host, in Thai.",
       "cultureNotes": [],
       "scenes": [
         {
@@ -6472,6 +6493,7 @@
       "title": "Special days",
       "access": "pass",
       "story": "It is Lek's birthday, and Nat has a cake. You give Lek a small present and take a photo together. Then everybody talks about the next holiday, Songkran in April.",
+      "canSay": "You can give your good wishes, talk about birthdays and give a present, in Thai.",
       "cultureNotes": [],
       "scenes": [
         {
@@ -6668,6 +6690,7 @@
       "title": "Health and help",
       "access": "pass",
       "story": "Too much sun, too much chili. A pharmacy is still open, and you say where it hurts. You also learn what to say after an accident, or when a friend has bad news.",
+      "canSay": "You can say where it hurts, ask for medicine and ask somebody to call the police, in Thai.",
       "cultureNotes": [],
       "scenes": [
         {
@@ -6901,6 +6924,7 @@
       "title": "Muay Thai",
       "access": "pass",
       "story": "You are well again, and Lek calls out as you walk to your first class. The trainer lends you gloves, shows you a kick, holds the pads, and does not believe you are tired.",
+      "canSay": "You can ask about a class, ask for a lighter round and ask for a rest, in Thai.",
       "cultureNotes": [],
       "scenes": [
         {

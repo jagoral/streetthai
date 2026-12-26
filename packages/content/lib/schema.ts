@@ -215,6 +215,8 @@ export const packTopicSchema = z.strictObject({
   title: english,
   access: z.enum(phraseAccesses),
   story: english,
+  /** One sentence for the Learner who has finished the Topic, such as "You can order food in Thai." */
+  canSay: english.optional(),
   cultureNotes: z.array(cultureNoteSchema),
   scenes: z.array(sceneSchema).min(1),
   /** The id of the phrase that stands for the Topic in a list. */
