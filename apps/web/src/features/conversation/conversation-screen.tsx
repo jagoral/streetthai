@@ -44,7 +44,7 @@ import {
   type ConversationRun,
   type Place,
 } from "./conversation-run.ts";
-import { noChoices, type Choices } from "./conversation-steps.ts";
+import { noChoices, talkParts, type Choices } from "./conversation-steps.ts";
 import { fitConversationLine } from "./line-fit.ts";
 import { NameButtons, NameField } from "./name-field.tsx";
 import { footerClassName, OwnLines } from "./own-lines.tsx";
@@ -288,7 +288,7 @@ export function ConversationScreen({
         </header>
         {step === undefined || fitted === undefined ? (
           <OwnLines
-            isAfterTalk={place.part === "done"}
+            page={"key" in place ? talkParts[place.part].end : place.part}
             steps={own}
             fits={ownFits}
             run={run}

@@ -20,6 +20,7 @@ import {
   conversationButtons,
   conversationRun,
   isAsking,
+  isFirstPlace,
   isSlowed,
   keyBefore,
   keyOf,
@@ -30,6 +31,7 @@ import {
   type Saying,
 } from "./conversation-run.ts";
 import {
+  endPages,
   keysOf,
   knownChoices,
   ownKeys,
@@ -118,7 +120,7 @@ export function useConversation({
     () => ownKeys(choices).map((one) => stepOf(conversation, one, { voice, choices })),
     [choices, conversation, voice],
   );
-  const part = place.part === "talk" ? "talk" : "learn";
+  const part = "key" in place ? place.part : endPages[place.part].after;
   const all = useMemo(
     () => keysOf(part, choices).map((one) => stepOf(conversation, one, { voice, choices })),
     [choices, conversation, part, voice],
@@ -224,8 +226,7 @@ export function useConversation({
     },
     goOn,
     send(event) {
-      const isFirst =
-        (place.part === "learn" && key === "hello") || (place.part === "lines" && leavesFromLines);
+      const isFirst = isFirstPlace(place) || (place.part === "lines" && leavesFromLines);
       const leavesLine = event.type === "back" && !run.isWriting;
       if (leavesLine && onStepBack()) return;
       if (leavesLine && isFirst) {
