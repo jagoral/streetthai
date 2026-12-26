@@ -82,7 +82,7 @@ describe("line by line", () => {
     );
     const sounds = after(wrote, "pressed", "landed");
     expect([sounds.isOpen, status(sounds)]).toEqual([true, status(wrote)]);
-    expect(plain(said(sounds))).toContain("Now say it with your own country.");
+    expect(plain(said(sounds))).toBe("Now say it with your own country.");
     expect(after(wrote, "next").place).toEqual({ part: "learn", key: "ask-work" });
     expect(status(after(answered, "cancelled"))).toContain("I’m from … maa jàak your country kráp");
   });

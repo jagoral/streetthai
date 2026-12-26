@@ -251,7 +251,7 @@ export function noteOf(
       return isNow
         ? {
             now: "Now say it with your own country.",
-            text: "You can use its English name for now.",
+            text: run.choices.ownCountry === "" ? "You can use its English name for now." : "",
           }
         : { text: `Listen first. ${stopsBefore}` };
     case "own-work":
