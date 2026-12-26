@@ -34,6 +34,7 @@ import type { FirstSave } from "../features/saved/first-save.ts";
 import type { SavedStore } from "../features/saved/saved-store.ts";
 import type { SoundsMark } from "../features/sounds/sounds-mark.ts";
 import type { MissedStore } from "../features/answer-drill/missed-store.ts";
+import type { MetDaysStore } from "../features/old-lines/met-days.ts";
 import type { PlaceStore } from "../features/topics/places.ts";
 import type { FocusReturn } from "../lib/focus-return.ts";
 import type { MeaningsSetting } from "../features/phrases/meanings-setting.ts";
@@ -64,6 +65,7 @@ export interface RouterContext {
   saved: SavedStore;
   firstSave: FirstSave;
   places: PlaceStore;
+  metDays: MetDaysStore;
   missedAnswers: MissedStore;
   focusReturn: FocusReturn;
   listScroll: ListScroll;

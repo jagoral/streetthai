@@ -2,6 +2,7 @@ import { expect, test } from "vitest";
 import {
   conversationTopic,
   conversationTopicTitle,
+  moreConversationCountries,
   createContentCatalog,
   dishKinds,
   indexOf,
@@ -124,6 +125,14 @@ test("the index is made from the packs, so run content:topics after a change to 
 test("the first conversation is said to be in a Topic by its real title", () => {
   const topic = catalog.topics.find(({ id }) => id === conversationTopic);
   expect(topic?.title).toBe(conversationTopicTitle);
+});
+
+test('each country behind "Another country" has its own recorded line in both voices', async () => {
+  const topic = await catalog.loadTopic(conversationTopic);
+  const recorded = topic?.words.filter(({ lines }) => voices.every((voice) => lines[voice].clip));
+  expect(recorded?.map(({ id }) => id)).toEqual(
+    expect.arrayContaining([...moreConversationCountries]),
+  );
 });
 
 test("exactly these everyday phrases are free, and the Thailand Pass opens others", () => {

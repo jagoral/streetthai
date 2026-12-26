@@ -80,14 +80,14 @@ export const factChecks: readonly FactCheck[] = [
   },
   {
     id: "call-an-ambulance",
-    textHash: "0ec067b781ddbb8b87f0bebfa9789df1a5b604b54e1d6c1de746a7ec7f1a5810",
+    textHash: "0d38a923eb35c574c5b124990bd5216591c37961ed707dcb2415b9f4cee2322a",
     facts: [
       {
         claim: "The ambulance number in Thailand is 1669.",
         source: "https://www.gov.uk/foreign-travel-advice/thailand/getting-help",
       },
     ],
-    date: "2026-12-25",
+    date: "2026-12-26",
   },
   {
     id: "rent-a-scooter",
@@ -107,7 +107,7 @@ export const factChecks: readonly FactCheck[] = [
   },
   {
     id: "call-the-police",
-    textHash: "a6d9c60ac04f2e20e28d3bef0ec78ae103833023aecf1d697366038e14b6ef1e",
+    textHash: "ef98bfbd61b3241cde8caa5c60eacfe185a180fc33647e1ea5708dc27114cba5",
     facts: [
       {
         claim: "The police answer on 191 and the tourist police on 1155.",
@@ -120,7 +120,7 @@ export const factChecks: readonly FactCheck[] = [
           "https://thailand.go.th/public/issue-focus-detail/explore-thailand-worry-free-with-the-new-tourist-police-app",
       },
     ],
-    date: "2026-12-25",
+    date: "2026-12-26",
   },
   {
     id: "have-a-helmet",

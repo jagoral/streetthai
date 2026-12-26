@@ -2220,6 +2220,36 @@
     ],
     "words": [
       {
+        "id": "less-oil",
+        "status": "generated",
+        "meaning": "A bit less oil, please.",
+        "isVoiced": true
+      },
+      {
+        "id": "less-rice",
+        "status": "generated",
+        "meaning": "A bit less rice, please.",
+        "isVoiced": true
+      },
+      {
+        "id": "more-vegetables",
+        "status": "generated",
+        "meaning": "Lots of vegetables, please.",
+        "isVoiced": true
+      },
+      {
+        "id": "no-skin",
+        "status": "generated",
+        "meaning": "No skin, please.",
+        "isVoiced": true
+      },
+      {
+        "id": "no-pepper",
+        "status": "generated",
+        "meaning": "No pepper, please.",
+        "isVoiced": true
+      },
+      {
         "id": "build-want",
         "status": "generated",
         "meaning": "want to",

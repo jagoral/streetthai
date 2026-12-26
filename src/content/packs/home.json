@@ -3131,7 +3131,7 @@
       "id": "aircon-technician",
       "status": "generated",
       "meaning": "Please call a technician for me.",
-      "tip": "Châng is a skilled worker, here a repairer. To be more polite, put chûai, help, in front.",
+      "tip": "Châng is a skilled worker, here a repairer. To be more polite, put chûai, could you, in front.",
       "lines": {
         "male": {
           "thai": "เรียกช่างให้หน่อยครับ",
@@ -5206,7 +5206,7 @@
               "joinsNext": false
             }
           ],
-          "wordMeanings": ["transfer", "already", "okay?"],
+          "wordMeanings": ["transfer", "already", "softens"],
           "clip": {
             "url": "https://audio.streetthai.app/preview/home/rent-transferred-male-9ea621597d0a.mp3",
             "source": "preview",
@@ -5242,7 +5242,7 @@
               "joinsNext": false
             }
           ],
-          "wordMeanings": ["transfer", "already", "okay?"],
+          "wordMeanings": ["transfer", "already", "softens"],
           "clip": {
             "url": "https://audio.streetthai.app/preview/home/rent-transferred-female-4dd4e66edc62.mp3",
             "source": "preview",

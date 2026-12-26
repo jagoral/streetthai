@@ -1,6 +1,7 @@
 import { expect, test } from "vitest";
 import {
   createContentCatalog,
+  sentenceStarts,
   SyllableSplitError,
   thaiSyllables,
   thaiWords,
@@ -77,6 +78,15 @@ test.each([
     expect(words.map((pieces) => pieces.join("·")).join("|")).toBe(expected);
   },
 );
+
+test.each([
+  ["a sentence after a space", "สวัสดี ชื่ออะไรครับ", "sà-wàt-dii chʉ̂ʉ à-rai kráp", [1]],
+  ["two of them", "ได้เลย ตรงโน้น ใต้ต้นไม้ครับ", "dâai ləəi dtrong-nóon dtâai dtôn-máai kráp", [2, 3]],
+  ["none after mai yamok", "สู้ๆ นะครับ", "sûu sûu ná kráp", []],
+  ["none in a line of one sentence", "ไม่เผ็ดครับ", "mâi pèt kráp", []],
+])("finds the words that open a new sentence: %s", (_rule, thai, spelled, expected) => {
+  expect(sentenceStarts({ thai, syllables: wordsOf(spelled) })).toEqual(expected);
+});
 
 test("every committed line divides into its words in one way and stays the same text", () => {
   const committed = [

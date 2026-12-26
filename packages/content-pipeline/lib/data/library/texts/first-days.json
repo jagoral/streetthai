@@ -18,7 +18,7 @@
   "call-an-ambulance": {
     "meaning": "Please call an ambulance!",
     "tip": "The ambulance number is 1669, so show it on your phone as you say this.",
-    "line": "ช่วย=chûai:f=help เรียก=rîak:f=call รถพยาบาล=rót:h-pá:h-yaa:m-baan:m=ambulance ด้วย=dûai:f=please *",
+    "line": "ช่วย=chûai:f=please เรียก=rîak:f=call รถพยาบาล=rót:h-pá:h-yaa:m-baan:m=ambulance ด้วย=dûai:f=please *",
     "replies": [
       {
         "meaning": "They're on their way.",
@@ -188,7 +188,7 @@
   "take-care": {
     "meaning": "Have a safe trip!",
     "tip": "Say this to someone leaving on a journey. After ná, women say ká, even when it is not a question.",
-    "line": "เดินทาง=dəən:m-taang:m=travel ปลอดภัย=bplɔ̀ɔt:l-pai:m=safely นะ=ná:h=okay? *",
+    "line": "เดินทาง=dəən:m-taang:m=travel ปลอดภัย=bplɔ̀ɔt:l-pai:m=safely นะ=ná:h=softens *",
     "replies": [
       {
         "meaning": "See you when I'm back!",

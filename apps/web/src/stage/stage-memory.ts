@@ -1,4 +1,5 @@
 import type { Voice, WordCard } from "@streetthai/content";
+import type { TasteChoice } from "../features/food/taste-choice.ts";
 import type { HomeVisit } from "../features/home/use-next-on-home.ts";
 
 /** What a screen leaves for the next one. In memory only, so a reload starts clean. */
@@ -31,6 +32,8 @@ export interface StageMemory {
   home: SceneSeen | undefined;
   /** Home on a desktop as the Learner left it for the page of its phrase, until another phrase opens. */
   homeVisit: HomeVisit | undefined;
+  /** What the dishes of Food are chosen by, so that they are the same after a look at one of them. */
+  foodChoice: readonly TasteChoice[];
 }
 
 export interface LeftList {
@@ -75,5 +78,6 @@ export function createStageMemory(): StageMemory {
     wordByWord: false,
     home: undefined,
     homeVisit: undefined,
+    foodChoice: [],
   };
 }

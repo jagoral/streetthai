@@ -1,12 +1,13 @@
-import type {
-  ConversationCard,
-  FirstConversation,
-  StallLineId,
-  StallPrice,
-  StallTalk,
-  Syllable,
-  Voice,
-  WordLine,
+import {
+  conversationPhrases,
+  type ConversationCard,
+  type FirstConversation,
+  type StallLineId,
+  type StallPrice,
+  type StallTalk,
+  type Syllable,
+  type Voice,
+  type WordLine,
 } from "@streetthai/content";
 import { meantWords } from "../phrases/word-meanings.ts";
 
@@ -16,6 +17,8 @@ export interface Choices {
   readonly name: string;
   /** The id of a country, or `another` for one without a line. */
   readonly country: string | undefined;
+  /** What the Learner wrote for a country without a line. It stays on the device, as the name does. */
+  readonly ownCountry: string;
   /** The id of an occupation, or `none`, which takes the question back. */
   readonly occupation: string | undefined;
 }
@@ -79,7 +82,12 @@ export interface ConversationStep {
   readonly baht?: number;
 }
 
-export const noChoices: Choices = { name: "", country: undefined, occupation: undefined };
+export const noChoices: Choices = {
+  name: "",
+  country: undefined,
+  ownCountry: "",
+  occupation: undefined,
+};
 
 /** The keys of the lines in the order they are said. A question that was taken back is not among them. */
 export function keysOf(
@@ -100,7 +108,15 @@ export function speakerOf(key: StepKey): Speaker {
 /** The word of the line that the Learner replaces by their own, or `undefined` when there is none. */
 export function gapAt(key: StepKey, { country }: Pick<Choices, "country">): number | undefined {
   if (key === "own-name") return 1;
-  return key === "own-country" && country === "another" ? 2 : undefined;
+  return stopsAtGap(key, { country }) ? 2 : undefined;
+}
+
+/**
+ * Whether the recording stops before the gap. It would say an example there, and another country sounds like
+ * the answer of the Learner.
+ */
+export function stopsAtGap(key: StepKey, { country }: Pick<Choices, "country">): boolean {
+  return key === "own-country" && country === "another";
 }
 
 /** The line behind a key. The neighbour has the other voice than the Learner. */
@@ -139,11 +155,15 @@ export function priceOf({ prices }: Pick<StallTalk, "prices">, round: number): S
 /** What was kept, without the countries and occupations that this conversation does not have. */
 export function knownChoices(talk: TalkLines, choices: Choices): Choices {
   if (!("countries" in talk)) return choices;
-  const { countries, occupations } = talk;
-  const { name, country, occupation } = choices;
+  const { countries, moreCountries, occupations } = talk;
+  const { name, country, ownCountry, occupation } = choices;
   return {
     name,
-    country: country === undefined || knows(countries, country) ? country : "another",
+    ownCountry,
+    country:
+      country === undefined || knows([...countries, ...moreCountries], country)
+        ? country
+        : "another",
     occupation: occupation === undefined || knows(occupations, occupation) ? occupation : "none",
   };
 }
@@ -154,6 +174,17 @@ export function ownKeys(
   part: Part = "talk",
 ): readonly StepKey[] {
   return keysOf(part, choices).filter((key) => speakerOf(key) === "you");
+}
+
+/**
+ * The ids of the phrases and words that the Learner has said once the talk is over. A country without a line is
+ * not among them, because the page showed another one in its place.
+ */
+export function saidIds({ country, occupation }: Choices): readonly string[] {
+  const { hello, myName, askName, niceToMeetYou } = conversationPhrases;
+  const ownCountry = country === undefined || country === "another" ? [] : [country];
+  const work = occupation === undefined || occupation === "none" ? [] : [occupation];
+  return [hello, myName, askName, ...ownCountry, ...work, niceToMeetYou];
 }
 
 /** Sound Spelling as it is written and read out, such as `sà-wàt-dii`. */
@@ -248,7 +279,7 @@ function cardOf(
 }
 
 function beeCardOf(
-  { lines, countries, occupations }: FirstConversation,
+  { lines, countries, moreCountries, occupations }: FirstConversation,
   key: BeeKey,
   { country, occupation }: Choices,
 ): ConversationCard {
@@ -265,7 +296,9 @@ function beeCardOf(
     case "ask-country":
       return lines.askCountry;
     case "own-country":
-      return countries.find(({ id }) => id === country) ?? lines.exampleCountry;
+      return (
+        [...countries, ...moreCountries].find(({ id }) => id === country) ?? lines.exampleCountry
+      );
     case "ask-work":
       return lines.askWork;
     case "own-work":

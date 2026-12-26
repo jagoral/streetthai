@@ -8,7 +8,7 @@ import { goOnLabel } from "../src/features/conversation/conversation-copy.ts";
 import { places, type Place } from "../src/features/conversation/conversation-run.ts";
 import { noChoices } from "../src/features/conversation/conversation-steps.ts";
 
-const choices = { name: "Jo", country: "from-poland", occupation: undefined };
+const choices = { ...noChoices, name: "Jo", country: "another", ownCountry: "Brazil" };
 
 test("the choices are there after a reload", () => {
   const local = storage();
