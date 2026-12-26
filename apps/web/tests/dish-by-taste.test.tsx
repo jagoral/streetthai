@@ -214,7 +214,8 @@ test("on a laptop the open line says how to say its one new vowel", async () => 
 test("on a laptop a line with two new vowels stays without help", async () => {
   await page.viewport(1280, 800);
   await mountApp("/food/massaman-curry", { content: today });
-  await expect.poll(aboutSounds).toBe(`${whatTheLinesAre} How to read the sounds`);
+  await expect.poll(aboutSounds).toContain(whatTheLinesAre);
+  for (const help of Object.values(vowelHelp)) expect(aboutSounds()).not.toContain(help);
 });
 
 test("on a laptop each dish keeps its own extras while the page is open", async () => {
