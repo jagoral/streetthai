@@ -34,8 +34,8 @@
       crash of the app. A phone that loses power may lose either.
     - The browser gives a lock back when its tab is gone.
     - A write that the device refuses is told to the Learner ("Couldn't save")
-      and takes the note of that tap away; notes of an earlier visit stay. That,
-      the place in the list, malformed notes and several phrases at once hold on
+      and takes the note of that tap back, so that the note which it replaced, of
+      an earlier visit or another tab, stands again. That, the place in the list, malformed notes and several phrases at once hold on
       the TypeScript code only, in apps/web/tests/sync.verify.test.ts and
       saved-notes.test.ts.
     - A note that the browser refuses to keep ("mem") lasts until its tab closes, so

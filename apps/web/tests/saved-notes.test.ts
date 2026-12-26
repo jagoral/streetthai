@@ -141,6 +141,65 @@ test("a save in one tab is not called done once another tab removed the phrase",
   });
 });
 
+test("a removal that the device refused leaves the phrase that an earlier visit saved", async () => {
+  await withDevice("refused-after-visit", async (device) => {
+    const first = device.open();
+    void first.store.save("how-much");
+    first.crash();
+    device.isDiskFull = true;
+    device.now += 1000;
+
+    const next = device.open();
+    void next.store.load();
+    const answer = next.store.remove(next.store.read().phrases).catch(() => "refused");
+    await finish(next);
+    expect(await answer).toBe("refused");
+    expect(ids(next)).toEqual(["how-much"]);
+    next.crash();
+
+    device.isDiskFull = false;
+    expect(await afterRestart(device)).toEqual(["how-much"]);
+  });
+});
+
+test("a save that one tab could not store is still stored by the other tab that asked for it", async () => {
+  await withDevice("refused-elsewhere", async (device) => {
+    const [one, other] = [device.open(), device.open()];
+    const saving = one.store.save("how-much");
+    device.now += 1000;
+    const refused = other.store.save("how-much").catch(() => "refused");
+    device.isDiskFull = true;
+    await finish(other);
+    expect(await refused).toBe("refused");
+
+    device.isDiskFull = false;
+    await finish(one);
+    expect(await saving).toBe(true);
+    expect(ids(one)).toEqual(["how-much"]);
+  });
+});
+
+test("a tab that stopped in the middle of its turn does not hide the saved phrases from another", async () => {
+  await withDevice("suspended", async (device) => {
+    const early = device.open();
+    const saving = early.store.save("pay-cash");
+    await finish(early);
+    await saving;
+    device.now += 1000;
+    const suspended = device.open();
+    void suspended.store.save("how-much");
+    await suspended.step();
+    await suspended.step();
+
+    const next = device.open();
+    void next.store.load();
+    await finish(next);
+
+    expect(next.store.read().isLoaded).toBe(true);
+    expect(ids(next)).toEqual(["how-much", "pay-cash"]);
+  });
+});
+
 async function withDevice(
   name: string,
   check: (device: SavedDevice) => Promise<void>,

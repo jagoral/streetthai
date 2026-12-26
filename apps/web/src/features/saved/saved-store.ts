@@ -34,7 +34,7 @@ export interface SavedStore {
   /** Returns the same object until something changes. */
   read(): SavedView;
   subscribe(listener: () => void): () => void;
-  /** Opens the device's storage, and first carries out the notes that an earlier visit left. */
+  /** Opens the device's storage, and carries out the notes that an earlier visit left behind it. */
   load(): Promise<void>;
   save(id: string): Promise<boolean>;
   /** Puts phrases that were just removed back in their old places. */
@@ -83,7 +83,6 @@ export function createSavedStore(options: SavedStoreOptions): SavedStore {
 
   async function load(): Promise<void> {
     returning ??= carryOutLeft();
-    await returning;
     try {
       const memoryBank = await open();
       await memoryBank.preload();
@@ -113,12 +112,19 @@ export function createSavedStore(options: SavedStoreOptions): SavedStore {
     show();
   }
 
-  function carryOut(memoryBank: MemoryBank, read: () => readonly SavedNote[]): Promise<void> {
-    return inTurn(async () => {
+  /** Answers how many notes there were. */
+  async function carryOut(
+    memoryBank: MemoryBank,
+    read: () => readonly SavedNote[],
+  ): Promise<number> {
+    let count = 0;
+    await inTurn(async () => {
       const due = read();
       await settle(memoryBank, due);
       notes.drop(due);
+      count = due.length;
     });
+    return count;
   }
 
   /** `savedAt` is `null` for phrases that go. */
@@ -132,15 +138,15 @@ export function createSavedStore(options: SavedStoreOptions): SavedStore {
     show();
     try {
       const memoryBank = await open();
-      await carryOut(memoryBank, () => notes.of(ids));
+      const count = await carryOut(memoryBank, () => notes.of(ids));
       await load();
       const held = memoryBank.phrases();
+      if (held === undefined) return count > 0;
       return phrases.every(
-        ({ id, savedAt }) =>
-          held === undefined || held.some((phrase) => phrase.id === id) === (savedAt !== null),
+        ({ id, savedAt }) => held.some((phrase) => phrase.id === id) === (savedAt !== null),
       );
     } catch (error) {
-      notes.drop(wishes);
+      notes.takeBack(ids, tappedAt);
       throw error;
     } finally {
       edits = edits.filter((other) => other !== edit);

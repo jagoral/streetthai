@@ -45,7 +45,7 @@ const fullDisk = { weight: 1, arbitrary: record({ kind: constant("disk"), isFull
 
 const withCrashes = events([tap, step, crash]);
 const withoutNotes = events([tap, step, fullStorage]).map(inOneTab);
-const withRefusals = events([tap, step, fullStorage, fullDisk]);
+const withRefusals = events([tap, step, crash, fullStorage, fullDisk]);
 
 test("whatever was shown is there after any close or crash, in its place, with two tabs", async () => {
   let crashes = 0;
@@ -96,8 +96,11 @@ test("a tap says that it is done only when the database holds it, whatever the d
         for (const { tab, answered, untrue } of open) {
           answers += answered;
           expect(untrue).toEqual([]);
-          expect(tab.store.read().phrases).toEqual(db.memoryBank.phrases());
+          tab.crash();
         }
+        const { tab } = new Learner(device);
+        await finish(tab);
+        expect(tab.store.read().phrases).toEqual(db.memoryBank.phrases());
         expect([...device.local]).toEqual([]);
       });
     }),

@@ -21,12 +21,19 @@ export interface SavedNotes {
   of(ids: readonly string[]): readonly SavedNote[];
   /** Every note, the oldest save first. One that is not readable is left out. */
   left(): readonly SavedNote[];
-  /** Deletes these notes, and leaves those of later taps. */
+  /** Deletes these notes, which are carried out, and leaves those of later taps. */
   drop(notes: readonly SavedNote[]): void;
+  /**
+   * Takes back the notes of a tap that the database refused, unless a later tap has replaced them. The note of
+   * an earlier visit or of another tab that they replaced comes back, because nobody was told that it failed.
+   */
+  takeBack(ids: readonly string[], tappedAt: string): void;
 }
 
 export function createSavedNotes(openStorage: () => NoteStorage): SavedNotes {
   const refused = new Map<string, SavedNote>();
+  const ownTaps = new Set<string>();
+  const replaced = new Map<string, SavedNote>();
 
   function stored(id: string): SavedNote | undefined {
     try {
@@ -60,21 +67,32 @@ export function createSavedNotes(openStorage: () => NoteStorage): SavedNotes {
       : { ...note, savedAt, isAfterRemoval };
   }
 
+  function put(note: SavedNote): void {
+    const { id, ...wish } = note;
+    try {
+      openStorage().setItem(prefix + id, JSON.stringify(wish));
+      refused.delete(id);
+    } catch {
+      refused.set(id, note);
+      remove(id);
+    }
+  }
+
+  function forget(id: string, tappedAt: string): void {
+    if ((refused.get(id)?.tappedAt ?? later) <= tappedAt) refused.delete(id);
+    if ((stored(id)?.tappedAt ?? later) <= tappedAt) remove(id);
+  }
+
   function of(ids: readonly string[]): readonly SavedNote[] {
     return ids.flatMap((id) => read(id) ?? []);
   }
 
   return {
     keep(note) {
-      const next = after(note);
-      const { id, ...wish } = next;
-      try {
-        openStorage().setItem(prefix + id, JSON.stringify(wish));
-        refused.delete(id);
-      } catch {
-        refused.set(id, next);
-        remove(id);
-      }
+      const before = read(note.id);
+      if (before !== undefined && !ownTaps.has(before.tappedAt)) replaced.set(note.id, before);
+      ownTaps.add(note.tappedAt);
+      put(after(note));
     },
     of,
     left: () =>
@@ -83,8 +101,17 @@ export function createSavedNotes(openStorage: () => NoteStorage): SavedNotes {
       ),
     drop(notes) {
       for (const { id, tappedAt } of notes) {
-        if ((refused.get(id)?.tappedAt ?? later) <= tappedAt) refused.delete(id);
-        if ((stored(id)?.tappedAt ?? later) <= tappedAt) remove(id);
+        forget(id, tappedAt);
+        replaced.delete(id);
+      }
+    },
+    takeBack(ids, tappedAt) {
+      for (const id of ids) {
+        if (read(id)?.tappedAt !== tappedAt) continue;
+        forget(id, tappedAt);
+        const before = replaced.get(id);
+        if (before !== undefined) put(before);
+        replaced.delete(id);
       }
     },
   };
