@@ -4,7 +4,7 @@ import {
   type Voice,
   type WordSetSummary,
 } from "@streetthai/content";
-import { Link } from "@tanstack/react-router";
+import { Link, linkOptions } from "@tanstack/react-router";
 import { useLayoutEffect, useRef, type RefObject } from "react";
 import type { AudioPlayer } from "../../audio/audio-player.ts";
 import type { Clock } from "../../billing/clock.ts";
@@ -13,6 +13,7 @@ import { iconButtonClassName } from "../../components/action-class.ts";
 import { Chevron } from "../../components/chevron.tsx";
 import { LockIcon } from "../../components/lock-icon.tsx";
 import { ScreenFrame } from "../../components/screen-frame.tsx";
+import { asTitle } from "../../lib/as-title.ts";
 import { openerIn, useOpener, type FocusReturn } from "../../lib/focus-return.ts";
 import { cn } from "../../lib/utils.ts";
 import type { RideMotion } from "../../ride/ride-motion.ts";
@@ -24,6 +25,7 @@ import { seePass } from "../topics/topic-words.ts";
 import { EnglishFirstSwitch } from "./english-first-switch.tsx";
 import type { EnglishFirst } from "./english-first.ts";
 import { PlayAllButton } from "./play-all-button.tsx";
+import type { PhraseBehind } from "./phrase-words.ts";
 import { countSetWords, wordsOf, wordsTitle } from "./set-words.ts";
 import { closingRowOf, rowsOf, usePlayAll, type PlayAllHere } from "./use-play-all.ts";
 import type { SetWords } from "./use-set-words.ts";
@@ -37,6 +39,8 @@ export interface WordSetScreenProps {
   from: SetOrigin | undefined;
   /** The Topic of the set, where Back leads when the set was opened there. */
   topic: Pick<TopicSummary, "id" | "title"> | undefined;
+  /** The phrase that the set was opened on, where Back then leads. */
+  phrase?: PhraseBehind | undefined;
   /** Whether the set leads to Listen to prices. */
   hasPrices?: boolean;
   /** The Learner's access, or `undefined` while the app does not know it. */
@@ -61,6 +65,7 @@ export function WordSetScreen({
   words,
   from,
   topic,
+  phrase,
   hasPrices = false,
   access,
   audio,
@@ -73,7 +78,7 @@ export function WordSetScreen({
 }: WordSetScreenProps) {
   const gate = phraseGate(set, access);
   const state = gate === "open" ? words.state : gate;
-  const topicBehind = from === "topic" ? topic : undefined;
+  const back = wayBack(phrase, from === "topic" ? topic : undefined);
   const passButton = useOpener(focusReturn, openerIn(wordsOf(set.id), "pass"));
   const hint = useRef<HTMLParagraphElement>(null);
   const page = useRef<HTMLDivElement>(null);
@@ -98,14 +103,12 @@ export function WordSetScreen({
       headerClassName="px-3"
       header={
         <Link
-          {...(topicBehind === undefined
-            ? ({ to: "/phrases/words" } as const)
-            : ({ to: "/topics/$id", params: { id: topicBehind.id } } as const))}
+          {...back.link}
           resetScroll={false}
           onClick={(event) => {
             if (isPlainClick(event)) onBack?.();
           }}
-          aria-label={`Back to ${topicBehind?.title ?? wordsTitle}`}
+          aria-label={`Back to ${back.name}`}
           className={iconButtonClassName}
         >
           <Chevron direction="back" className="size-5.5" />
@@ -289,7 +292,8 @@ const actClassName =
 
 /**
  * With large text Play all scrolls with the page and a small Stop at the bottom has the focus meanwhile. It
- * gives the focus to the row that opens the phrase at the end, and to the row that played after Stop.
+ * gives the focus to the row that opens the phrase at the end, and to the row that played after Stop, or at
+ * the end of a set without a row for its phrase.
  */
 function useStopFocus(
   stop: RefObject<HTMLButtonElement | null>,
@@ -312,9 +316,25 @@ function useStopFocus(
     }
     const played = place.current;
     if (played === undefined || document.activeElement !== stop.current) return;
-    const next = hasEnded
-      ? closingRowOf(page.current)
-      : rowsOf(page.current)[played]?.querySelector("button");
+    const word = rowsOf(page.current)[played]?.querySelector("button");
+    const next = hasEnded ? (closingRowOf(page.current) ?? word) : word;
     next?.focus({ preventScroll: true });
   }, [hasEnded, isOn, page, stop]);
+}
+
+/** Where the arrow leads: to the phrase or the Topic that the set was opened in, or to the list of sets. */
+function wayBack(phrase: PhraseBehind | undefined, topic: WordSetScreenProps["topic"]) {
+  if (phrase !== undefined) {
+    return {
+      name: asTitle(phrase.meaning),
+      link: linkOptions({ to: "/phrases/$id", params: { id: phrase.id } }),
+    };
+  }
+  if (topic !== undefined) {
+    return {
+      name: topic.title,
+      link: linkOptions({ to: "/topics/$id", params: { id: topic.id } }),
+    };
+  }
+  return { name: wordsTitle, link: linkOptions({ to: "/phrases/words" }) };
 }

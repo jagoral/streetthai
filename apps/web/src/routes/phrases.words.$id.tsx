@@ -4,12 +4,14 @@ import { useLayoutEffect, useMemo } from "react";
 import { useAccess } from "../billing/access-store.ts";
 import { useTopicAccess } from "../billing/last-access.ts";
 import { useLearnerVoice } from "../features/learner/use-learner-voice.ts";
+import { useReturnToRow } from "../features/phrases/also-say.tsx";
 import type { RowCard } from "../features/phrases/phrase-row.tsx";
 import { pricesSet } from "../features/price-drill/prices-words.ts";
 import { readSetSearch } from "../features/saved/list-search.parse.ts";
 import { useSetOrigin } from "../features/saved/use-list-name.ts";
 import { unpackCard } from "../features/topics/packed-cards.ts";
 import { phrasesOf } from "../features/topics/topic-words.ts";
+import { phraseBehind } from "../features/words/phrase-words.ts";
 import { wordsList, wordsOf } from "../features/words/set-words.ts";
 import { loadFirstWords, useSetWords } from "../features/words/use-set-words.ts";
 import { WordSetOnDesktop } from "../features/words/word-set-on-desktop.tsx";
@@ -66,9 +68,12 @@ function WordSetOnPhone({ set }: OpenSetProps) {
     focusReturn,
     lastAccess,
     listScroll,
+    stage,
   } = Route.useRouteContext();
   const access = useAccess(store);
   const from = useSetOrigin();
+  const phrase = phraseBehind(content, set.id, from);
+  useReturnToRow(phrase, stage);
   const first = useFirstWords();
   useLayoutEffect(() => listScroll.follow(wordsOf(set.id)), [listScroll, set.id]);
   return (
@@ -76,6 +81,7 @@ function WordSetOnPhone({ set }: OpenSetProps) {
       set={set}
       from={from}
       topic={content.topics.find(({ id }) => id === set.topicId)}
+      phrase={phrase}
       hasPrices={set.id === pricesSet && content.priceCount > 0}
       words={useSetWords({
         content,
@@ -90,7 +96,11 @@ function WordSetOnPhone({ set }: OpenSetProps) {
       englishFirst={englishFirst}
       voice={useLearnerVoice(db)}
       focusReturn={focusReturn}
-      onBack={() => listScroll.returnTo(from === "topic" ? phrasesOf(set.topicId) : wordsList)}
+      onBack={() => {
+        if (phrase === undefined) {
+          listScroll.returnTo(from === "topic" ? phrasesOf(set.topicId) : wordsList);
+        } else stage.returnsTo = { id: phrase.id, step: undefined };
+      }}
     />
   );
 }

@@ -1,6 +1,6 @@
 import { politeWords, type SpokenLine, type Voice } from "@streetthai/content";
 import { useHydrated } from "@tanstack/react-router";
-import { useLayoutEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import type { AudioPlayer } from "../../audio/audio-player.ts";
 import { useSlower, type SlowerStore } from "../../audio/slower-store.ts";
 import { useHeard } from "../../audio/use-heard.ts";
@@ -38,6 +38,7 @@ import { TopicPicture } from "../topics/topic-picture.tsx";
 import type { HomeContent } from "./home-content.ts";
 import { howManyDone } from "./how-many-done.ts";
 import { KnownNote } from "./known-note.tsx";
+import { PageLink } from "./page-link.tsx";
 import { SceneMark } from "./scene-mark.tsx";
 import { TopicFinishedNote } from "./topic-finished-note.tsx";
 import { useNextOnHome, type HomeSource } from "./use-next-on-home.ts";
@@ -49,8 +50,8 @@ export interface HomeStageProps extends HomeSource, HomeContent {
   voice: Voice;
   onVoiceChange: (voice: Voice) => void;
   focusReturn: FocusReturn;
-  /** Keeps whether Word by word is on. */
-  memory: Pick<StageMemory, "wordByWord">;
+  /** Keeps whether Word by word is on, and the phrase that the Learner leaves for its page. */
+  memory: Pick<StageMemory, "wordByWord" | "homeVisit">;
   /** Whether the Learner has just skipped the first conversation. */
   hasSkipped?: boolean;
   /** Whether the Learner has come to the end of the first conversation. */
@@ -64,7 +65,8 @@ export interface HomeStageProps extends HomeSource, HomeContent {
  * and plays it, on into the next Scene and Topic. Previous phrase goes back through the phrases of this visit and
  * plays them, and the way on then leads through the same ones. The line over the phrase says how many of the
  * Scene are done, as Phrases does. One that only stands here is not done yet. The polite word is the learner's
- * saved one. Play, Slower and Word by word stand on the left, and Next phrase keeps its place on the right margin, also while a sound error shows.
+ * saved one. The link beside the title leads to the page of the phrase, with its Tip and replies, and Home
+ * stands at the same phrase when the Learner comes back. Play, Slower and Word by word stand on the left, and Next phrase keeps its place on the right margin, also while a sound error shows.
  */
 export function HomeStage({
   content,
@@ -83,13 +85,23 @@ export function HomeStage({
   hasTalked = false,
   motion,
 }: HomeStageProps) {
-  const { next, isFinished, finishedTopic, following, previous, done, keep, meet, goOn, goBack } =
-    useNextOnHome({
-      content,
-      places,
-      hasPaidAccess,
-      isWaiting,
-    });
+  const [from] = useState(memory.homeVisit);
+  useEffect(() => {
+    memory.homeVisit = undefined;
+  }, [memory]);
+  const {
+    next,
+    visit,
+    isFinished,
+    finishedTopic,
+    following,
+    previous,
+    done,
+    keep,
+    meet,
+    goOn,
+    goBack,
+  } = useNextOnHome({ content, places, hasPaidAccess, isWaiting, from });
   const phrase = next?.phrase;
   const [startId, setStartId] = useState<string | undefined>(undefined);
   /** The phrase that Next or Previous brought. */
@@ -258,7 +270,20 @@ export function HomeStage({
                   <span className="ml-auto text-muted-foreground">Preview Audio</span>
                 )}
               </p>
-              <h2 className="text-ui-title grand:text-ui-title-wide">{next.phrase.meaning}</h2>
+              <div className="flex flex-wrap items-center gap-x-5 gap-y-1">
+                <h2 className="min-w-0 text-ui-title grand:text-ui-title-wide">
+                  {next.phrase.meaning}
+                </h2>
+                {card !== undefined && (
+                  <PageLink
+                    card={card}
+                    focusReturn={focusReturn}
+                    onLeave={() => {
+                      memory.homeVisit = visit;
+                    }}
+                  />
+                )}
+              </div>
             </div>
           </div>
           <div
@@ -266,7 +291,7 @@ export function HomeStage({
             ref={stage}
             className={cn(
               "flex w-full max-w-375 shrink-0 grow flex-col",
-              words.isOn && hasMeanings && "pb-5",
+              words.isOn && hasMeanings ? "pb-5" : "pb-3",
               hiddenForPlace,
             )}
           >

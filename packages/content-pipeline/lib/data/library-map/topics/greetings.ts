@@ -30,7 +30,7 @@ export const greetings: MapTopic = {
           id: "hello",
           meaning: "Hello!",
           intent: "The everyday polite hello, said to anyone at any time of day.",
-          hint: "Keep the line and the Word Meanings. Keep the tip in exactly these words: It works at any time of day. To be polite, men end a line with kráp and women with kâ, or ká in a question. The first reply is only the same hello. The second is the hello and then chʉ̂ʉ à-rai, the question that the card 'What's your name?' teaches.",
+          hint: "Keep the line and the Word Meanings. Keep the tip in exactly these words: It works at any time of day. Men end a line with kráp, women with kâ. In a question, and after ná, kâ becomes ká. The first reply is only the same hello. The second is the hello and then chʉ̂ʉ à-rai, the question that the card 'What's your name?' teaches.",
           sentence: "statement",
           to: "neighbour",
           verbs: [],
@@ -98,12 +98,12 @@ export const greetings: MapTopic = {
           id: "sorry",
           meaning: "Sorry!",
           intent: 'Say sorry for a small bump or spill, or say "excuse me" to get past.',
-          hint: "The second reply means It's OK, it was nothing, and says both parts: mâi-bpen-rai first, then nít-diao eeng.",
+          hint: "Keep the line, the tip, the Word Meanings and the Thai of both replies. Only the English of the first reply is new, the same as on the card no-worries. The second reply means It's OK, it was nothing, and says both parts: mâi-bpen-rai first, then nít-diao eeng.",
           sentence: "statement",
           to: "neighbour",
           verbs: [],
           warnings: [],
-          replies: ["It's all right.", "No harm done."],
+          replies: ["No worries!", "No harm done."],
           localUse: 'Also the everyday "excuse me", to get past someone or before a question.',
         },
         {
@@ -142,7 +142,7 @@ export const greetings: MapTopic = {
         },
         {
           id: "say-that-again",
-          meaning: "Could you say that again?",
+          meaning: "Please say that again.",
           intent:
             "Ask someone to repeat what they said, in three short words: ask to have, one more, time. It is soft because of the opening kɔ̌ɔ, so it needs no question at the end.",
           hint: "Keep the line and the Word Meanings. The first reply is word for word the reply 'I'll say it slowly.' of the phrase dont-understand, because the learner knows its words; the second is the old first reply, word for word. The tip, in exactly these words: Say this to hear all of it again. If they spoke too fast, say chûai pûut cháa cháa nɔ̀i, please speak a bit slower.",
@@ -276,7 +276,7 @@ export const greetings: MapTopic = {
           meaning: "I'm off!",
           intent:
             "Announce that you are leaving, in the short line that everybody uses: go, first, and the softening ná. Nothing about meeting again.",
-          hint: "Keep the line, the Word Meanings and the replies. The tip, in exactly these words: Say it as you leave, or to leave a talk that gets too hard. After ná, women say ká, even when it isn't a question.",
+          hint: "Keep the line, the Word Meanings and the replies. The tip, in exactly these words: After ná, women say ká, even when it isn't a question. Say it as you leave, or to leave a talk that gets too hard.",
           sentence: "statement",
           to: "neighbour",
           verbs: ["go"],

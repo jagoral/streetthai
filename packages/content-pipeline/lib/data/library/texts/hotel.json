@@ -33,6 +33,23 @@
       }
     ]
   },
+  "another-pillow": {
+    "meaning": "Do you have another pillow?",
+    "tip": "For something else, swap mɔ̌ɔn (pillow) for pâa-hòm (blanket) or pâa-chét-dtua (towel).",
+    "line": "มี=mii:m=have หมอน=mɔ̌ɔn:r=pillow อีก=ìik:l=one_more ไหม=mái:h=or_not? *",
+    "replies": [
+      {
+        "meaning": "Yes. How many would you like?",
+        "question": true,
+        "line": "มี=mii:m _ เอา=ao:m กี่=gìi:l ใบ=bai:m *"
+      },
+      {
+        "meaning": "I'll bring it up.",
+        "question": false,
+        "line": "เดี๋ยว=dǐao:r เอา=ao:m ขึ้น=kʉ̂n:f ไป=bpai:m ให้=hâi:f นะ=ná:h *"
+      }
+    ]
+  },
   "breakfast-included": {
     "meaning": "Is breakfast included?",
     "tip": "If they say yes, ask gìi-moong, what time, to learn when breakfast starts.",
@@ -64,6 +81,23 @@
         "meaning": "It will be here in five minutes.",
         "question": false,
         "line": "อีก=ìik:l ห้า=hâa:f นาที=naa:m-tii:m ถึง=tʉ̌ng:r *"
+      }
+    ]
+  },
+  "cant-sleep": {
+    "meaning": "I can't sleep.",
+    "tip": "In the morning, the same words say that you couldn't sleep. To give a reason, add rɔ́ɔn (hot) or sǐang dang (it's noisy).",
+    "line": "นอน=nɔɔn:m=sleep ไม่=mâi:f=not หลับ=làp:l=asleep *",
+    "replies": [
+      {
+        "meaning": "What's the matter?",
+        "question": true,
+        "line": "เป็น=bpen:m อะไร=à:l-rai:m เหรอ=rə̌ə:r *"
+      },
+      {
+        "meaning": "Is it too hot?",
+        "question": true,
+        "line": "ร้อน=rɔ́ɔn:h ไป=bpai:m ไหม=mái:h *"
       }
     ]
   },
@@ -135,6 +169,23 @@
       }
     ]
   },
+  "gecko-in-my-room": {
+    "meaning": "There's a gecko in my room!",
+    "tip": "Jîng-jòk is the small gecko on the wall. It lives in most houses in Thailand. The big, loud one is dtúk-gɛɛ.",
+    "line": "มี=mii:m=have จิ้งจก=jîng:f-jòk:l=gecko ใน=nai:m=in ห้อง=hɔ̂ng:f=room *",
+    "replies": [
+      {
+        "meaning": "Don't worry, it eats mosquitoes.",
+        "question": false,
+        "line": "ไม่=mâi:f ต้อง=dtɔ̂ng:f ห่วง=hùang:l _ มัน=man:m กิน=gin:m ยุง=yung:m *"
+      },
+      {
+        "meaning": "Shall I come and take a look?",
+        "question": true,
+        "line": "ให้=hâi:f ขึ้น=kʉ̂n:f ไป=bpai:m ดู=duu:m ไหม=mái:h *"
+      }
+    ]
+  },
   "have-a-room": {
     "meaning": "Do you have a room?",
     "tip": "The staff may say hɔ̂ng wâang, a free room, in the answer.",
@@ -203,6 +254,40 @@
       }
     ]
   },
+  "nice-and-quiet-here": {
+    "meaning": "It's nice and quiet here.",
+    "tip": "Say it with a smile, for example when you arrive in the evening. Dii (good) shows that you like the quiet.",
+    "line": "ที่นี่=tîi:f-nîi:f=here เงียบ=ngîap:f=quiet ดี=dii:m=good *",
+    "replies": [
+      {
+        "meaning": "Yes, there aren't many guests today.",
+        "question": false,
+        "line": "ใช่=châi:f _ วันนี้=wan:m-níi:h แขก=kɛ̀ɛk:l น้อย=nɔ́ɔi:h *"
+      },
+      {
+        "meaning": "I hope you sleep well.",
+        "question": false,
+        "line": "ขอ=kɔ̌ɔ:r ให้=hâi:f หลับ=làp:l สบาย=sà:l-baai:m นะ=ná:h *"
+      }
+    ]
+  },
+  "open-the-window": {
+    "meaning": "Please open the window.",
+    "tip": "For the opposite, swap bpə̀ət (open) for bpìt (close): bpìt nâa-dtàang nɔ̀i, please close the window.",
+    "line": "เปิด=bpə̀ət:l=open หน้าต่าง=nâa:f-dtàang:l=window หน่อย=nɔ̀i:l=a_little *",
+    "replies": [
+      {
+        "meaning": "Sure, one moment.",
+        "question": false,
+        "line": "ได้=dâai:f เลย=ləəi:m _ รอ=rɔɔ:m แป๊บ=bpɛ́p:h นะ=ná:h *"
+      },
+      {
+        "meaning": "This window doesn't open.",
+        "question": false,
+        "line": "หน้าต่าง=nâa:f-dtàang:l นี้=níi:h เปิด=bpə̀ət:l ไม่=mâi:f ได้=dâai:f *"
+      }
+    ]
+  },
   "see-the-room": {
     "meaning": "Can I see the room?",
     "tip": "It is normal to ask this before you pay.",
@@ -217,6 +302,23 @@
         "meaning": "One moment, I'll get the key.",
         "question": false,
         "line": "รอ=rɔɔ:m แป๊บนึง=bpɛ́p:h-nʉng:m _ ไป=bpai:m เอา=ao:m กุญแจ=gun:m-jɛɛ:m ก่อน=gɔ̀ɔn:l นะ=ná:h *"
+      }
+    ]
+  },
+  "turn-on-the-fan": {
+    "meaning": "Can you turn on the fan, please?",
+    "tip": "Bpə̀ət means both open and turn on. Swap pát-lom (fan) for fai (light) or ɛɛ (air conditioner).",
+    "line": "เปิด=bpə̀ət:l=turn_on พัดลม=pát:h-lom:m=fan หน่อย=nɔ̀i:l=a_little *",
+    "replies": [
+      {
+        "meaning": "Sure, the switch is by the door.",
+        "question": false,
+        "line": "ได้=dâai:f เลย=ləəi:m _ สวิตช์=sà:l-wít:h อยู่=yùu:l ข้าง=kâang:f ประตู=bprà:l-dtuu:m *"
+      },
+      {
+        "meaning": "Is the air conditioning not cold?",
+        "question": true,
+        "line": "แอร์=ɛɛ:m ไม่=mâi:f เย็น=yen:m เหรอ=rə̌ə:r *"
       }
     ]
   },

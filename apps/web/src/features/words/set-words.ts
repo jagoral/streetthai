@@ -48,10 +48,14 @@ export function countSetsAndFree(
   return isMixed && access?.hasPaidAccess !== true ? `${count}, ${free} free` : count;
 }
 
-/** The row at the end of a set. It names the word that the phrase says, when there is one. */
+/**
+ * The row at the end of a set. It names the word that the phrase says, when there is one. The note in brackets
+ * after a word, as in "bottle (of a drink)", is only for the list.
+ */
 export function closingTitle({ words, saidWordId }: WordSetSummary): string {
   const said = words.find(({ id }) => id === saidWordId);
-  return said === undefined ? "A phrase for these words" : `Use “${said.meaning}” in a phrase`;
+  if (said === undefined) return "A phrase for these words";
+  return `Use “${said.meaning.replace(/ \([^()]*\)$/, "")}” in a phrase`;
 }
 
 /** What a screen reader says for a word: its English, then each syllable with its tone. */
@@ -89,6 +93,11 @@ export function noteParts(note: string): readonly NotePart[] {
   });
 }
 
+/** A word joiner after the hyphen between two syllables, so that no line ends inside a Thai word. */
+export function keepWordWhole(text: string): string {
+  return text === "-" ? "-\u2060" : text;
+}
+
 export interface NotePart {
   readonly text: string;
   readonly tone?: Tone;
@@ -108,7 +117,7 @@ const narrowLanes = { plain: 196, swatch: 160 };
 
 /** The Thai syllables without a tone mark that a note says as a word of their own. */
 const midSyllables: ReadonlySet<string> = new Set(
-  "bai bpai bpen chaam dii dtua gin glai kruu lung pan wan yen".split(" "),
+  "bai bpai bpen chaam dii dtua gin glai kruu lung maa pan wan yen".split(" "),
 );
 
 const toneMarks: readonly (readonly [mark: string, tone: Tone])[] = [
