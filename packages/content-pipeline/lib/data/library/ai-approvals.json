@@ -9262,6 +9262,29 @@
     ],
     "date": "2026-12-25"
   },
+  "sauce-on-the-side": {
+    "textHash": "cf1ca6593ba397c019587575b838c143fac32f2f64be4b5443ce9d8b458c5921",
+    "verdict": "approve",
+    "risk": "low",
+    "reasons": [],
+    "scores": {
+      "meaning": 2,
+      "naturalness": 2,
+      "wordOrder": 2,
+      "register": 2,
+      "brevity": 2,
+      "replies": 2,
+      "consistency": 2
+    },
+    "reviewers": [
+      "Text and tone checks",
+      "Dictionary (Wiktionary) and film subtitles (OpenSubtitles)",
+      "Blind reviewer (Claude Opus)",
+      "Street reader (Claude Sonnet 5.6)",
+      "Blind reader (Gemini 4 Neon)"
+    ],
+    "date": "2026-12-26"
+  },
   "say-that-again": {
     "textHash": "da204458249c9a2ef3466ba93565cdbdd4a6ce009e288213707095c7664861d3",
     "verdict": "approve",

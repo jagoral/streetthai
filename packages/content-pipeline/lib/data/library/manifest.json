@@ -2933,6 +2933,18 @@
         },
         {
           "kind": "word",
+          "id": "sauce-on-the-side",
+          "situation": "At a food stall, right after ordering a dish that is cooked to order",
+          "intent": "Ask for the dipping sauce in its own little bowl or bag, with chicken rice or fried chicken: separate, dipping sauce. Two words and the polite word. Not the word for the gravy poured over rice, and not the word for bottled sauce.",
+          "sentence": "statement",
+          "notes": [
+            "It is a whole sentence, said to: A food vendor, such as Lek. End the line with *.",
+            "The line means: Sauce on the side, please.",
+            "It is a wish about taste. It says nothing about an allergy."
+          ]
+        },
+        {
+          "kind": "word",
           "id": "build-want",
           "situation": "A step of the Build-up for \"want\"",
           "intent": "Say \"want to\" on its own.",
