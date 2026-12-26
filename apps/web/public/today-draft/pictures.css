@@ -1,0 +1,86 @@
+/* Written by tools/topic-art/export.py. */
+:root {
+  --picture-rim: #a3b5d0;
+  --picture-sh: #a3b5d0;
+  --picture-ri: #6a2632;
+  --picture-ri2: #a8434f;
+  --picture-ri3: #4e1a26;
+  --picture-b: #a3b5d0;
+  --picture-b2: #8197b8;
+  --picture-b3: #f1f5fa;
+  --picture-w: #ffffff;
+  --picture-w2: #c3cfe0;
+  --picture-k: #1d3350;
+  --picture-k2: #35506f;
+  --picture-blue: #e0e9f5;
+  --picture-blue2: #c9d7ea;
+  --picture-leaf: #e3eddf;
+  --picture-leaf2: #cbdcc4;
+  --picture-rose: #f8e3e2;
+  --picture-rose2: #edcbc8;
+  --picture-lilac: #e9e5f5;
+  --picture-lilac2: #d5cdea;
+}
+
+.dark {
+  --picture-rim: #c2c2cc;
+  --picture-sh: #1f2126;
+  --picture-ri: #8f3848;
+  --picture-ri2: #c05864;
+  --picture-ri3: #6e2837;
+  --picture-b: #8a8a96;
+  --picture-b2: #686874;
+  --picture-b3: #a0a0ac;
+  --picture-w: #f1f1f5;
+  --picture-w2: #c3c3cd;
+  --picture-k: #74747f;
+  --picture-k2: #9a9aa6;
+  --picture-blue: #2e3138;
+  --picture-blue2: #3f434c;
+  --picture-leaf: #2f342e;
+  --picture-leaf2: #40473e;
+  --picture-rose: #372f34;
+  --picture-rose2: #493f46;
+  --picture-lilac: #322f39;
+  --picture-lilac2: #45404e;
+}
+/* Written by tools/food-art/app.py. */
+:root {
+  --dish-rim: #a3b5d0;
+  --dish-plate: #dfe7f2;
+  --dish-bowl: #8197b8;
+  --dish-spoon: #a9bad3;
+  --dish-white: #ffffff;
+  --dish-rice: #a9bad3;
+  --dish-rice2: #e6ebf3;
+  --dish-herb: #9dae5e;
+  --dish-sprout: #fffef2;
+  --dish-sprout2: #c3c78e;
+  --dish-gap: #c9d5e6;
+  --dish-glass: #8fa3c0;
+  --dish-bag: #667282;
+  --dish-film: #c0c5cc;
+  --dish-cup: #8fa3c0;
+  --dish-cup-clear: #8fa3c061;
+  --dish-film-clear: #c0c5cccc;
+}
+
+.dark {
+  --dish-rim: #6a6a73;
+  --dish-plate: #2f2f34;
+  --dish-bowl: #4d4d55;
+  --dish-spoon: #dcdce4;
+  --dish-white: #f6f6f9;
+  --dish-rice: #cfcfd9;
+  --dish-rice2: #f3f3f6;
+  --dish-herb: #aebd74;
+  --dish-sprout: #f7f6e6;
+  --dish-sprout2: #d9dcb4;
+  --dish-gap: #bdbdc9;
+  --dish-glass: #b9b9c6;
+  --dish-bag: #959ca6;
+  --dish-film: #a9b0ba;
+  --dish-cup: #8c8c96;
+  --dish-cup-clear: #8c8c966b;
+  --dish-film-clear: #a9b0ba73;
+}
