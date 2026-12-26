@@ -117,7 +117,7 @@
 @media (prefers-reduced-motion: reduce) {
   .moving-picture:not([data-step="2"]) {
     & .long-size {
-      transform: translate(12px, -5px) scale(0.42);
+      transform: translate(30px, -5px) scale(0.37);
     }
 
     & .long-front {
