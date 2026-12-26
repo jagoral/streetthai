@@ -16,7 +16,7 @@ import { browserMotion, type RideMotion } from "../../ride/ride-motion.ts";
 import { isPlainClick } from "../../stage/list-stage.tsx";
 import { CardBody } from "../phrases/card-body.tsx";
 import { useLargeLine } from "../phrases/use-large-line.ts";
-import { PhraseMoreSheet } from "../phrases/phrase-more-sheet.tsx";
+import { PhraseMore } from "../phrases/phrase-more.tsx";
 import type { StageMemory } from "../../stage/stage-memory.ts";
 import type { PhraseVoices } from "../phrases/phrase-voices.tsx";
 import { saidLine } from "../phrases/stage-cards.tsx";
@@ -195,7 +195,7 @@ export function BuildUpScreen({
             >
               <SaveMessage save={save} className="mr-0.5 min-w-0 text-right text-ui-sm" />
               <SaveButton save={save} isAway={isReply} />
-              <PhraseMoreSheet
+              <PhraseMore
                 card={card}
                 audio={audio}
                 memory={memory}

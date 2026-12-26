@@ -29,7 +29,7 @@ import { CardBody } from "./card-body.tsx";
 import { noMeanings, type MeaningsSetting } from "./meanings-setting.ts";
 import type { NotedPhrase } from "./good-to-know.tsx";
 import { OnwardKey } from "./onward-key.tsx";
-import { PhraseMoreSheet } from "./phrase-more-sheet.tsx";
+import { PhraseMore } from "./phrase-more.tsx";
 import { PhrasePlayer } from "./phrase-player.tsx";
 import { PhraseSwipe, type PhraseNeighbours, type PhraseSwipeHand } from "./phrase-swipe.tsx";
 import type { PhraseVoices } from "./phrase-voices.tsx";
@@ -210,7 +210,7 @@ export function PhraseCardScreen({
                 />
               </>
             )}
-            <PhraseMoreSheet
+            <PhraseMore
               card={card}
               audio={audio}
               memory={memory}

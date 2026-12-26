@@ -334,14 +334,16 @@ test("the app a Learner installs stays under its ceiling", () => {
   expect(size.compressed).toBeLessThanOrEqual(allowed(ceiling.compressed));
 });
 
-test("Home loads no window for signing in, and none of the code of dialogs, before it can be used", () => {
-  const html = builtFile("/").toString("utf8");
-  const scripts = new Set([...html.matchAll(scriptInPage)].flatMap(([, url]) => url ?? []));
-  const code = [...scripts].map((url) => builtFile(url).toString("utf8")).join("");
-  expect(["Check your inbox", "data-base-ui-inert"].filter((text) => code.includes(text))).toEqual(
-    [],
-  );
-});
+test.each(["/", "phrases/hello", "phrases/take-care", "prices", "answers"])(
+  "%s loads no window, and none of the code of dialogs, before it can be used",
+  (route) => {
+    const html = builtFile(route).toString("utf8");
+    const scripts = new Set([...html.matchAll(scriptInPage)].flatMap(([, url]) => url ?? []));
+    const code = [...scripts].map((url) => builtFile(url).toString("utf8")).join("");
+    const ofWindows = ["Check your inbox", "data-base-ui-inert"];
+    expect(ofWindows.filter((text) => code.includes(text))).toEqual([]);
+  },
+);
 
 function isCode(text: string): boolean {
   try {

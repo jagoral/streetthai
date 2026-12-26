@@ -9,13 +9,8 @@ import { useClipPlayback, type ClipPlayback } from "../../audio/use-clip-playbac
 import { ClipError, PlayButton } from "../../components/play-button.tsx";
 import { SaidAfterSound } from "../../components/said-after-sound.tsx";
 import { slowerRate } from "../../components/slower-toggle.tsx";
-import {
-  Popover,
-  PopoverContent,
-  PopoverTitle,
-  PopoverTrigger,
-} from "../../components/ui/popover.tsx";
 import { WarningIcon } from "../../components/warning-icon.tsx";
+import { laterCode, WindowLater } from "../../components/window-later.tsx";
 import { useGlide } from "../../lib/glide.ts";
 import type { RideMotion } from "../../ride/ride-motion.ts";
 import { useBallRide } from "../../ride/use-ball-ride.ts";
@@ -26,7 +21,7 @@ import type { StageMemory } from "../../stage/stage-memory.ts";
 import { useStageWindow } from "../../stage/stage-window.ts";
 import { StageWords } from "../../stage/stage-words.tsx";
 import { useSentenceFit } from "../../stage/use-sentence-fit.ts";
-import { ThaiWindow } from "../../stage/thai-window.tsx";
+import { ThaiWindowLater } from "../../stage/thai-window-later.tsx";
 import { saveSlot, StageSaveWithMessage } from "../saved/save-button.tsx";
 import type { PhraseSave } from "../saved/use-saved.tsx";
 import type { PhraseWords } from "../words/phrase-words.ts";
@@ -189,7 +184,7 @@ export function PhraseStage({
           {hasMeanings && (
             <WordSwitch ref={wordSwitch} isOn={words.isOn} onSwitch={words.onSwitch} />
           )}
-          <ThaiWindow
+          <ThaiWindowLater
             trigger={
               <button type="button" className="stage-button">
                 Show to a local
@@ -239,28 +234,31 @@ export function PhraseStage({
             >
               <StageSlower slower={isSlower} onSlowerChange={slower.set} />
               {!isWide && (
-                <Popover open={isTipOpen} onOpenChange={setIsTipOpen}>
-                  <PopoverTrigger
-                    ref={sounds?.ref}
-                    className="h-11 shrink-0 rounded-full bg-card px-4.5 text-ui-md font-medium text-card-foreground transition-colors duration-120 hover:bg-muted data-popup-open:bg-secondary"
-                  >
-                    Tip
-                  </PopoverTrigger>
-                  <PopoverContent
-                    data-stage-keys=""
-                    anchor={foot}
-                    className="flex min-h-32.5 w-142 flex-col gap-1.5"
-                  >
-                    <PopoverTitle className="text-ui-sm text-muted-foreground">Tip</PopoverTitle>
-                    <p className="text-ui-lead">{card.tip}</p>
-                    {sounds !== undefined && (
-                      <OpensSounds onClick={sounds.onClick} className={soundsClassName}>
-                        {soundsTitle}
-                        <Chevron direction="forward" className="size-4" />
-                      </OpensSounds>
-                    )}
-                  </PopoverContent>
-                </Popover>
+                <WindowLater
+                  code={tipBox}
+                  open={isTipOpen}
+                  onOpenChange={setIsTipOpen}
+                  trigger={
+                    <button
+                      ref={sounds?.ref}
+                      type="button"
+                      className="h-11 shrink-0 rounded-full bg-card px-4.5 text-ui-md font-medium text-card-foreground transition-colors duration-120 hover:bg-muted data-popup-open:bg-secondary"
+                    >
+                      Tip
+                    </button>
+                  }
+                >
+                  {(TipBox, shown) => (
+                    <TipBox {...shown} anchor={foot} tip={card.tip}>
+                      {sounds !== undefined && (
+                        <OpensSounds onClick={sounds.onClick} className={soundsClassName}>
+                          {soundsTitle}
+                          <Chevron direction="forward" className="size-4" />
+                        </OpensSounds>
+                      )}
+                    </TipBox>
+                  )}
+                </WindowLater>
               )}
               {!isWide && <ClipError playback={playback} className="max-w-60 text-left" />}
             </StagePlayer>
@@ -354,6 +352,8 @@ export function StageClipError({ playback }: StageClipErrorProps) {
 export interface StageClipErrorProps {
   playback: Pick<ClipPlayback, "status">;
 }
+
+const tipBox = laterCode(async () => (await import("./tip-box.tsx")).TipBox);
 
 const soundsClassName =
   "mt-1.5 inline-flex min-h-6 w-fit items-center gap-1 rounded-full text-ui-note font-medium whitespace-nowrap text-foreground underline-offset-4 hover:underline grand:text-ui-lead";

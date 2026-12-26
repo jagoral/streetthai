@@ -13,7 +13,7 @@ import { SaidAfterSound } from "../../components/said-after-sound.tsx";
 import { useStageKeys } from "../../stage/stage-keys.ts";
 import { useStageWindow } from "../../stage/stage-window.ts";
 import { StageWords } from "../../stage/stage-words.tsx";
-import { ThaiWindow } from "../../stage/thai-window.tsx";
+import { ThaiWindowLater } from "../../stage/thai-window-later.tsx";
 import { StageClipError, type StagePlayback } from "../phrases/phrase-stage.tsx";
 import {
   LineCard,
@@ -202,7 +202,7 @@ export function BuildUpStage({
         controls={
           <>
             <div {...arrives} className="flex gap-2">
-              <ThaiWindow
+              <ThaiWindowLater
                 trigger={
                   <button type="button" className="stage-button px-4.5">
                     Show to a local

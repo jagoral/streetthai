@@ -1,22 +1,7 @@
 import type { GoodToKnow, PhraseCard } from "@streetthai/content";
 import { useState, type RefObject } from "react";
-import { iconButtonClassName } from "../../components/action-class.ts";
-import { CloseIcon } from "../../components/close-icon.tsx";
 import { Chevron } from "../../components/chevron.tsx";
-import {
-  BottomSheet,
-  BottomSheetContent,
-  BottomSheetDescription,
-  BottomSheetHeader,
-  BottomSheetTrigger,
-} from "../../components/ui/bottom-sheet.tsx";
-import {
-  Popover,
-  PopoverClose,
-  PopoverContent,
-  PopoverTitle,
-  PopoverTrigger,
-} from "../../components/ui/popover.tsx";
+import { laterCode, WindowLater } from "../../components/window-later.tsx";
 import { cn } from "../../lib/utils.ts";
 import { AlsoSayParts, alsoSayClassName, alsoSaySlot } from "./also-say.tsx";
 import { LineRowParts, lineRowInGridClassName } from "./line-row.tsx";
@@ -32,27 +17,30 @@ export interface GoodToKnowRowProps {
 }
 
 /** The row under the replies on a phone. A tap opens the note in a sheet, and nothing opens by itself. */
-export function GoodToKnowRow({ note: { title, text }, className }: GoodToKnowRowProps) {
+export function GoodToKnowRow({ note, className }: GoodToKnowRowProps) {
+  const [open, setOpen] = useState(false);
   return (
-    <BottomSheet>
-      <BottomSheetTrigger
-        aria-label={`${label}: ${title}`}
-        data-slot="good-to-know"
-        className={cn(lineRowInGridClassName, "mt-2", className)}
-      >
-        <LineRowParts
-          label={label}
-          sentence={title}
-          sign={<Chevron direction="forward" className="size-5" />}
-        />
-      </BottomSheetTrigger>
-      <BottomSheetContent>
-        <BottomSheetHeader title={title} />
-        <BottomSheetDescription className="px-4 text-ui-lead text-pretty text-foreground @min-[320px]:px-6">
-          {inWholeNames(text)}
-        </BottomSheetDescription>
-      </BottomSheetContent>
-    </BottomSheet>
+    <WindowLater
+      code={sheet}
+      open={open}
+      onOpenChange={setOpen}
+      trigger={
+        <button
+          type="button"
+          aria-label={`${label}: ${note.title}`}
+          data-slot="good-to-know"
+          className={cn(lineRowInGridClassName, "mt-2", className)}
+        >
+          <LineRowParts
+            label={label}
+            sentence={note.title}
+            sign={<Chevron direction="forward" className="size-5" />}
+          />
+        </button>
+      }
+    >
+      {(Sheet, window) => <Sheet note={note} {...window} />}
+    </WindowLater>
   );
 }
 
@@ -66,40 +54,37 @@ export interface GoodToKnowLineProps extends Pick<GoodToKnowRowProps, "note"> {
 }
 
 /** The same on a desktop, in the place and the look of "You can also say". A phrase never has both. */
-export function GoodToKnowLine({ note: { title, text }, over, above, isLow }: GoodToKnowLineProps) {
+export function GoodToKnowLine({ note, over, above, isLow }: GoodToKnowLineProps) {
+  const [open, setOpen] = useState(false);
   const [isOver, setIsOver] = useState(true);
   return (
-    <Popover
+    <WindowLater
+      code={box}
+      open={open}
       onOpenChange={(isOpen) => {
         if (isOpen) setIsOver(isInSight(over.current, above.current));
+        setOpen(isOpen);
       }}
+      trigger={
+        <button
+          type="button"
+          aria-label={`${label}: ${note.title}`}
+          data-slot={alsoSaySlot}
+          className={cn(alsoSayClassName(isLow), "text-left", isLow && "mt-1")}
+        >
+          <AlsoSayParts label={label} sentence={note.title} gate="open" opens="box" />
+        </button>
+      }
     >
-      <PopoverTrigger
-        aria-label={`${label}: ${title}`}
-        data-slot={alsoSaySlot}
-        className={cn(alsoSayClassName(isLow), "text-left", isLow && "mt-1")}
-      >
-        <AlsoSayParts label={label} sentence={title} gate="open" opens="box" />
-      </PopoverTrigger>
-      <PopoverContent
-        anchor={isOver ? over : above}
-        {...(isOver ? { sideOffset: ({ anchor }) => -anchor.height } : {})}
-        className={cn(
-          "flex max-h-(--available-height) flex-col overflow-y-auto pt-2 pr-3",
-          isOver ? "min-h-(--anchor-height) w-(--anchor-width)" : "w-142 max-w-(--available-width)",
-        )}
-      >
-        <div className="flex items-center justify-between gap-3">
-          <PopoverTitle className="text-ui-lead-lg font-medium">{title}</PopoverTitle>
-          <PopoverClose aria-label="Close" className={cn(iconButtonClassName, "hover:bg-muted")}>
-            <CloseIcon className="size-5" />
-          </PopoverClose>
-        </div>
-        <p className="max-w-160 pr-3 text-ui-lead-lg leading-7 text-pretty">{inWholeNames(text)}</p>
-      </PopoverContent>
-    </Popover>
+      {(Box, window) => (
+        <Box note={note} isOver={isOver} anchor={isOver ? over : above} {...window} />
+      )}
+    </WindowLater>
   );
 }
+
+const sheet = laterCode(async () => (await import("./good-to-know-sheet.tsx")).GoodToKnowSheet);
+const box = laterCode(async () => (await import("./good-to-know-box.tsx")).GoodToKnowBox);
 
 const label = "Good to know";
 
@@ -107,11 +92,4 @@ const label = "Good to know";
 function isInSight(replies: HTMLElement | null, player: HTMLElement | null): boolean {
   if (replies === null || player === null || replies.childElementCount === 0) return false;
   return replies.getBoundingClientRect().bottom <= player.getBoundingClientRect().top;
-}
-
-/** Keeps a word with a hyphen, such as 7-Eleven or grung-têep, and a number and its word such as 74 million, on one line. */
-function inWholeNames(text: string): string {
-  return text
-    .replace(/(?<=[\d\p{L}]-)(?=\p{L})/gu, "\u2060")
-    .replace(/(?<=\d) (?=\p{Ll})/gu, "\u00A0");
 }

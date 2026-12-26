@@ -1,8 +1,5 @@
-import type { PhraseCard, VendorLine, Voice } from "@streetthai/content";
-import { useCallback, useRef, useState, type ReactNode } from "react";
-import type { AudioPlayer } from "../../audio/audio-player.ts";
-import type { ClipPlayback } from "../../audio/use-clip-playback.ts";
-import { iconButtonClassName } from "../../components/action-class.ts";
+import type { Voice } from "@streetthai/content";
+import { useState, type MouseEventHandler, type ReactNode, type RefObject } from "react";
 import { Chevron } from "../../components/chevron.tsx";
 import { ShowThaiSheet, showThaiGutter } from "../../components/show-thai-sheet.tsx";
 import { ThaiToShow } from "../../components/thai-to-show.tsx";
@@ -14,44 +11,25 @@ import {
 } from "../../components/ui/bottom-sheet.tsx";
 import { Sheet } from "../../components/ui/sheet.tsx";
 import { SwitchTrack } from "../../components/switch-track.tsx";
+import type { LaterWindow } from "../../components/window-later.tsx";
 import { useDeviceSwitch } from "../../lib/use-device-switch.ts";
 import { asTitle } from "../../lib/as-title.ts";
-import { openerIn } from "../../lib/focus-return.ts";
 import { cn } from "../../lib/utils.ts";
-import type { StageMemory } from "../../stage/stage-memory.ts";
-import { OpensSounds, soundsTitle, useSoundsOpener } from "../sounds/sounds-link.tsx";
+import { OpensSounds, soundsTitle } from "../sounds/sounds-link.tsx";
 import type { MeaningsSetting } from "./meanings-setting.ts";
 import { meantWords } from "./word-meanings.ts";
-import { WordByWordRow, type LineLabel } from "./word-by-word-row.tsx";
+import type { PhraseMoreProps, VoiceSetting } from "./phrase-more.tsx";
+import { WordByWordRow } from "./word-by-word-row.tsx";
 
-export interface PhraseMoreSheetProps {
-  card: PhraseCard;
-  audio: AudioPlayer;
-  /** Keeps whether Hear each word is open. Without it the sheet has no such row. */
-  memory?: StageMemory | undefined;
-  /** Whether the meaning of each word stands under the large line. Without it the sheet has no such switch. */
-  meanings?: MeaningsSetting | undefined;
-  /** The playback of the learner's own line, which Show to a local plays. */
-  playback: ClipPlayback;
-  voice: Voice;
-  onVoiceChange: (voice: Voice) => void;
-  /** The voice of the Reply Variants, for a card that has them. */
-  reply?: VoiceSetting;
-  /** The large line, which Word meanings and Hear each word explain, for a card with more lines than the learner's own. */
-  explained?: ExplainedLine;
-}
-
-export interface ExplainedLine extends LineLabel {
-  line: VendorLine;
-}
-
-export interface VoiceSetting {
-  voice: Voice;
-  onVoiceChange: (voice: Voice) => void;
+export interface PhraseMoreSheetProps extends PhraseMoreProps, LaterWindow {
+  /** The More button, which gets the focus back. */
+  button: RefObject<HTMLButtonElement | null>;
+  /** Notes that the sound intro opens from here. Without it the sheet has no such row. */
+  onOpenSounds: MouseEventHandler | undefined;
 }
 
 /**
- * The More button of a Phrase Card and its sheet: the switch for the meanings, each word to
+ * What the More button of a Phrase Card opens: the switch for the meanings, each word to
  * hear, Show to a local, which opens the Thai full screen, the
  * voice of the learner's line, on a card with replies also the voice of the other person, and the Tip. A tap on
  * a voice switches it in place. A clip that plays goes on while the sheet is open. Closing either sheet
@@ -67,35 +45,21 @@ export function PhraseMoreSheet({
   onVoiceChange,
   reply,
   explained,
+  trigger,
+  open,
+  onOpenChange,
+  button,
+  onOpenSounds,
 }: PhraseMoreSheetProps) {
-  const [open, setOpen] = useState<"more" | "local" | undefined>(undefined);
-  const button = useRef<HTMLButtonElement>(null);
+  const [isLocal, setIsLocal] = useState(false);
   const line = card.lines[voice];
   const large = explained?.line ?? line;
-  const sounds = useSoundsOpener(openerIn("more", card.id));
-  const soundsRef = sounds?.ref;
-  const buttonRef = useCallback(
-    (element: HTMLButtonElement | null) => {
-      button.current = element;
-      soundsRef?.(element);
-    },
-    [soundsRef],
-  );
 
   return (
     <>
-      <BottomSheet
-        open={open === "more"}
-        onOpenChange={(next) => setOpen(next ? "more" : undefined)}
-      >
-        <BottomSheetTrigger ref={buttonRef} aria-label="More" className={iconButtonClassName}>
-          <svg aria-hidden="true" viewBox="0 0 24 24" className="size-5.5" fill="currentColor">
-            <circle cx="5.5" cy="12" r="2" />
-            <circle cx="12" cy="12" r="2" />
-            <circle cx="18.5" cy="12" r="2" />
-          </svg>
-        </BottomSheetTrigger>
-        <BottomSheetContent finalFocus={() => (open === "local" ? false : button.current)}>
+      <BottomSheet open={open} onOpenChange={onOpenChange}>
+        <BottomSheetTrigger render={trigger} />
+        <BottomSheetContent finalFocus={() => (isLocal ? false : button.current)}>
           <BottomSheetHeader title="More" />
           {meanings !== undefined && meantWords(large).length > 0 && (
             <MeaningsSwitch setting={meanings} />
@@ -114,8 +78,8 @@ export function PhraseMoreSheet({
               }
             />
           )}
-          {sounds !== undefined && (
-            <OpensSounds onClick={sounds.onClick} className={cn(rowClassName, pressClassName)}>
+          {onOpenSounds !== undefined && (
+            <OpensSounds onClick={onOpenSounds} className={cn(rowClassName, pressClassName)}>
               <RowIcon>
                 <path d="M3.5 15c2.5-7 5.5-7 8.5-1.5s5.5 5 8.5-3.5" />
               </RowIcon>
@@ -125,7 +89,10 @@ export function PhraseMoreSheet({
           )}
           <button
             type="button"
-            onClick={() => setOpen("local")}
+            onClick={() => {
+              onOpenChange(false);
+              setIsLocal(true);
+            }}
             className={cn(rowClassName, pressClassName)}
           >
             <RowIcon>
@@ -152,7 +119,7 @@ export function PhraseMoreSheet({
           </div>
         </BottomSheetContent>
       </BottomSheet>
-      <Sheet open={open === "local"} onOpenChange={(next) => setOpen(next ? "local" : undefined)}>
+      <Sheet open={isLocal} onOpenChange={setIsLocal}>
         <ShowThaiSheet
           title={asTitle(card.meaning)}
           playback={playback}
