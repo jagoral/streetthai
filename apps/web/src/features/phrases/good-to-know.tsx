@@ -45,7 +45,7 @@ export function GoodToKnowRow({ note: { title, text } }: GoodToKnowRowProps) {
       <BottomSheetContent>
         <BottomSheetHeader title={title} />
         <BottomSheetDescription className="px-4 text-ui-lead text-pretty text-foreground @min-[320px]:px-6">
-          {text}
+          {inWholeNames(text)}
         </BottomSheetDescription>
       </BottomSheetContent>
     </BottomSheet>
@@ -75,10 +75,15 @@ export function GoodToKnowLine({ note: { title, text }, anchor, isLow }: GoodToK
         className="flex max-h-(--available-height) w-142 max-w-(--available-width) flex-col gap-1.5 overflow-y-auto"
       >
         <PopoverTitle className="text-ui-sm text-muted-foreground">{label}</PopoverTitle>
-        <p className="text-ui-lead text-pretty">{text}</p>
+        <p className="text-ui-lead text-pretty">{inWholeNames(text)}</p>
       </PopoverContent>
     </Popover>
   );
 }
 
 const label = "Good to know";
+
+/** Keeps a name such as 7-Eleven on one line, with a word joiner after its hyphen. */
+function inWholeNames(text: string): string {
+  return text.replace(/(?<=\d-)(?=\p{L})/gu, "\u2060");
+}

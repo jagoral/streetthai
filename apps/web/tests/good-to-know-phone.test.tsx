@@ -24,12 +24,30 @@ test("a tap opens the note, and Close puts the focus back on the row, all in sil
   await expect.element(row).toBeVisible();
   await expect.element(sheet).not.toBeInTheDocument();
   await row.click();
-  await expect.element(sheet.getByText(note.text)).toBeVisible();
+  await expect.element(sheet.getByText(/small sign/)).toBeVisible();
   await sheet.getByRole("button", { name: "Close" }).click();
   await expect.element(sheet).not.toBeInTheDocument();
   await expect.element(row).toHaveFocus();
   expect(app.address()).toBe("/phrases/how-much");
   expect(app.audio.started).toEqual([]);
+});
+
+test("the name 7-Eleven stays on one line at every width", async () => {
+  await mountApp("/phrases/how-much", { content });
+  await row.click();
+  const words = sheet.getByText(/small sign/);
+  await expect.element(words).toBeVisible();
+  const text = words.element().firstChild;
+  if (text === null) throw new Error("the note has no text");
+  const at = text.textContent?.indexOf("7-") ?? -1;
+  expect(at).toBeGreaterThanOrEqual(0);
+  const name = document.createRange();
+  name.setStart(text, at);
+  name.setEnd(text, at + "7-Eleven".length + 1);
+  for (let width = 320; width <= 430; width += 10) {
+    await page.viewport(width, 844);
+    expect(name.getClientRects()).toHaveLength(1);
+  }
 });
 
 test("the keyboard opens and closes it", async () => {

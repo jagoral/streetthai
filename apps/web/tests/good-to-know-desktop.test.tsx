@@ -12,7 +12,7 @@ useAppPage("good-to-know-desktop-test", [1280, 800]);
 test("a click opens the note in silence, and Escape closes only the note", async () => {
   const app = await mountApp("/phrases/how-much", { content });
   await line.click();
-  await expect.element(box.getByText(note.text)).toBeVisible();
+  await expect.element(box.getByText(/small sign/)).toBeVisible();
   await userEvent.keyboard("{Escape}");
   await expect.element(box).not.toBeInTheDocument();
   await expect.element(line).toHaveFocus();
@@ -56,7 +56,7 @@ test("with the browser's font at 200% the open note stays on the screen", async 
   await expect.element(box).toBeVisible();
   await settle(box.element());
   expectInside(1280, 800);
-  await expect.element(box.getByText(note.text)).toBeVisible();
+  await expect.element(box.getByText(/small sign/)).toBeVisible();
 });
 
 describe.each([

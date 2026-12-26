@@ -3,7 +3,7 @@ import { topicOf } from "./topic-library.ts";
 
 export const note: GoodToKnow = {
   title: "Prices in the market",
-  text: "Many stalls show the price on a small sign. Where there is no sign, people simply ask, and the seller often shows the number on a calculator or a phone. You can point at the thing you want.",
+  text: "Many stalls show the price on a small sign. Where there is no sign, people simply ask, and the seller often shows the number on a calculator or a phone. At 7-Eleven each price is on the shelf.",
   confirmedBy: "ai",
 };
 
