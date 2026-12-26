@@ -2764,6 +2764,66 @@
         },
         {
           "kind": "word",
+          "id": "less-oil",
+          "situation": "At a food stall, right after ordering a dish that is cooked to order",
+          "intent": "Ask for a stir-fry or fried rice with less oil: oil, not much, a little. The same pattern as 'A bit less spicy, please.', with no verb and no opening request word.",
+          "sentence": "statement",
+          "notes": [
+            "It is a whole sentence, said to: A food vendor, such as Lek. End the line with *.",
+            "The line means: A bit less oil, please.",
+            "It is a wish about taste. It says nothing about an allergy."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "less-rice",
+          "situation": "At a food stall, right after ordering a dish that is cooked to order",
+          "intent": "Ask for less rice with chicken rice or stewed pork leg: rice, not much, a little. The same pattern as 'A bit less spicy, please.', with no verb and no opening request word.",
+          "sentence": "statement",
+          "notes": [
+            "It is a whole sentence, said to: A food vendor, such as Lek. End the line with *.",
+            "The line means: A bit less rice, please.",
+            "It is a wish about taste. It says nothing about an allergy."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "more-vegetables",
+          "situation": "At a food stall, right after ordering a dish that is cooked to order",
+          "intent": "Ask for plenty of vegetables in noodle soup or stir-fried noodles: may I have, vegetables, a lot, said twice. Not the word for adding, which can mean a paid extra.",
+          "sentence": "statement",
+          "notes": [
+            "It is a whole sentence, said to: A food vendor, such as Lek. End the line with *.",
+            "The line means: Lots of vegetables, please.",
+            "It is a wish about taste. It says nothing about an allergy."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "no-skin",
+          "situation": "At a food stall, right after ordering a dish that is cooked to order",
+          "intent": "Say that you do not want the skin, with chicken rice or stewed pork leg: not, want, skin. Not 'do not put in', because the skin is a part of the meat.",
+          "sentence": "statement",
+          "notes": [
+            "It is a whole sentence, said to: A food vendor, such as Lek. End the line with *.",
+            "The line means: No skin, please.",
+            "It is a wish about taste. It says nothing about an allergy."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "no-pepper",
+          "situation": "At a food stall, right after ordering a dish that is cooked to order",
+          "intent": "Ask the cook to leave out the white pepper that is shaken over rice porridge: not, put in, pepper. The same pattern as 'No coriander, please.'",
+          "sentence": "statement",
+          "notes": [
+            "It is a whole sentence, said to: A food vendor, such as Lek. End the line with *.",
+            "The line means: No pepper, please.",
+            "It is a wish about taste. It says nothing about an allergy."
+          ]
+        },
+        {
+          "kind": "word",
           "id": "build-want",
           "situation": "A step of the Build-up for \"want\"",
           "intent": "Say \"want to\" on its own.",

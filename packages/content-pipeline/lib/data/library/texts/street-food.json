@@ -160,6 +160,14 @@
       }
     ]
   },
+  "less-oil": {
+    "meaning": "A bit less oil, please.",
+    "line": "น้ำมัน=nám:h-man:m=oil น้อย=nɔ́ɔi:h=not_much หน่อย=nɔ̀i:l=a_little *"
+  },
+  "less-rice": {
+    "meaning": "A bit less rice, please.",
+    "line": "ข้าว=kâao:f=rice น้อย=nɔ́ɔi:h=not_much หน่อย=nɔ̀i:l=a_little *"
+  },
   "less-spicy": {
     "meaning": "A bit less spicy, please.",
     "tip": "For no chili at all, say mâi sài prík.",
@@ -194,6 +202,10 @@
       }
     ]
   },
+  "more-vegetables": {
+    "meaning": "Lots of vegetables, please.",
+    "line": "ขอ=kɔ̌ɔ:r=may_I_have ผัก=pàk:l=vegetables เยอะ=yə́:h=a_lot ๆ=yə́:h=a_lot _ *"
+  },
   "no-coriander": {
     "meaning": "No coriander, please.",
     "tip": "Say it when you order, because coriander usually goes on top at the very end.",
@@ -210,6 +222,14 @@
         "line": "ใส่=sài:l ไป=bpai:m แล้ว=lɛ́ɛo:h *"
       }
     ]
+  },
+  "no-pepper": {
+    "meaning": "No pepper, please.",
+    "line": "ไม่=mâi:f=not ใส่=sài:l=put_in พริกไทย=prík:h-tai:m=pepper *"
+  },
+  "no-skin": {
+    "meaning": "No skin, please.",
+    "line": "ไม่=mâi:f=not เอา=ao:m=take หนัง=nǎng:r=skin *"
   },
   "no-sugar": {
     "meaning": "No sugar, please.",
