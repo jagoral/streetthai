@@ -1,7 +1,10 @@
 import { readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
-/** Takes out of every built page what the router writes into it and the app never reads. */
+/**
+ * Takes out of every built page what the router writes into it and the app never reads. TanStack Start adds
+ * `plans` after this step, which no phone stores.
+ */
 export function shortenPages(publicDir: string): void {
   const files = readdirSync(publicDir, { recursive: true, encoding: "utf8" });
   for (const file of files.filter((name) => name.endsWith(".html"))) {

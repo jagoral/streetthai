@@ -207,12 +207,12 @@ test("no phrase page is larger than its ceiling, however many phrases there are"
   expect(tooLarge).toEqual([]);
 });
 
-test("the data of the router in every page is code that runs, and names no code file again", () => {
-  const files = readdirSync(publicDir, { recursive: true, encoding: "utf8" });
-  const names = files.filter((name) => name.endsWith(".html"));
-  expect(names.length).toBeGreaterThan(phrases.length);
+test("the data of the router in every phrase page and every stored page runs, and names no code file again", () => {
+  const stored = precachedUrls().filter((url) => !/\.\w+$/.test(url));
+  const names = [...new Set([...stored, ...pages.map(({ route }) => route)])];
+  expect(names.length).toBeGreaterThan(phrases.length + topics.length);
   const problems = names.flatMap((name) => {
-    const html = readFileSync(join(publicDir, name), "utf8");
+    const html = builtFile(name).toString("utf8");
     const parts = [...html.matchAll(/<script data-tsr-stream-part="">(.*?)<\/script>/gs)];
     const data = parts.map(([, part]) => part).join(";");
     return [
