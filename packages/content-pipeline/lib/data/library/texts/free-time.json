@@ -33,6 +33,23 @@
       }
     ]
   },
+  "at-the-weekend": {
+    "meaning": "What do you do at the weekend?",
+    "tip": "Chɔ̂ɔp, like, makes it a question about what people usually do, so it does not sound like an invitation.",
+    "line": "เสาร์=sǎo:r=Saturday อาทิตย์=aa:m-tít:h=Sunday ชอบ=chɔ̂ɔp:f=like ทำ=tam:m=do อะไร=à:l-rai:m=what *",
+    "replies": [
+      {
+        "meaning": "I stay at home and rest.",
+        "question": false,
+        "line": "อยู่=yùu:l บ้าน=bâan:f พักผ่อน=pák:h-pɔ̀n:l *"
+      },
+      {
+        "meaning": "I go out with friends.",
+        "question": false,
+        "line": "ไป=bpai:m เที่ยว=tîao:f กับ=gàp:l เพื่อน=pʉ̂an:f *"
+      }
+    ]
+  },
   "do-you-like-films": {
     "meaning": "Do you like watching films?",
     "tip": "People will often ask you chɔ̂ɔp aa-hǎan tai mái, do you like Thai food? Answer both with chɔ̂ɔp mâak, I like it a lot.",
@@ -81,6 +98,23 @@
         "meaning": "Not yet.",
         "question": false,
         "line": "ยัง=yang:m ไม่=mâi:f เคย=kəəi:m *"
+      }
+    ]
+  },
+  "finish-work-when": {
+    "meaning": "What time do you finish work?",
+    "tip": "To ask what time somebody starts work, say kâo ngaan gìi-moong.",
+    "line": "เลิก=lə̂ək:f=finish งาน=ngaan:m=work กี่โมง=gìi:l-moong:m=what_time *",
+    "replies": [
+      {
+        "meaning": "At six in the evening.",
+        "question": false,
+        "line": "หก=hòk:l โมง=moong:m เย็น=yen:m *"
+      },
+      {
+        "meaning": "It depends on the day.",
+        "question": false,
+        "line": "แล้วแต่=lɛ́ɛo:h-dtɛ̀ɛ:l วัน=wan:m *"
       }
     ]
   },
@@ -169,6 +203,23 @@
       }
     ]
   },
+  "learn-to-cook": {
+    "meaning": "I want to learn to cook Thai food.",
+    "tip": "Put another thing to learn after rian, learn: yàak rian muai tai, I want to learn Muay Thai.",
+    "line": "อยาก=yàak:l=want_to เรียน=rian:m=learn ทำ=tam:m=make อาหาร=aa:m-hǎan:r=food ไทย=tai:m=Thai *",
+    "replies": [
+      {
+        "meaning": "I can teach you!",
+        "question": false,
+        "line": "สอน=sɔ̌ɔn:r ให้=hâi:f ได้=dâai:f นะ=ná:h *"
+      },
+      {
+        "meaning": "Which dish?",
+        "question": true,
+        "line": "เมนู=mee:m-nuu:m ไหน=nǎi:r *"
+      }
+    ]
+  },
   "like-cooking": {
     "meaning": "I like cooking.",
     "tip": "Put any activity after chɔ̂ɔp, like.",
@@ -237,6 +288,23 @@
       }
     ]
   },
+  "play-any-sports": {
+    "meaning": "Do you play any sports?",
+    "tip": "To ask about one sport, put its name after lên, play: lên fút-bɔn mái, do you play football?",
+    "line": "เล่น=lên:f=play กีฬา=gii:m-laa:m=sport ไหม=mái:h=or_not? *",
+    "replies": [
+      {
+        "meaning": "I play football.",
+        "question": false,
+        "line": "เล่น=lên:f ฟุตบอล=fút:h-bɔn:m *"
+      },
+      {
+        "meaning": "No, but I like watching.",
+        "question": false,
+        "line": "ไม่=mâi:f เล่น=lên:f _ แต่=dtɛ̀ɛ:l ชอบ=chɔ̂ɔp:f ดู=duu:m *"
+      }
+    ]
+  },
   "tired-so-going-home": {
     "meaning": "I'm tired, so I'm going home now.",
     "tip": "Thai needs no word for “so” here. Say the reason first, and then that you are going.",
@@ -268,6 +336,23 @@
         "meaning": "I like going out.",
         "question": false,
         "line": "ชอบ=chɔ̂ɔp:f ไป=bpai:m เที่ยว=tîao:f *"
+      }
+    ]
+  },
+  "what-kind-of-music": {
+    "meaning": "What kind of music do you like?",
+    "tip": "Ask it back when somebody asks you about music. For films, ask chɔ̂ɔp duu nǎng bɛ̀ɛp nǎi, what kind of films do you like?",
+    "line": "ชอบ=chɔ̂ɔp:f=like ฟัง=fang:m=listen เพลง=pleeng:m=song แบบ=bɛ̀ɛp:l=kind ไหน=nǎi:r=which *",
+    "replies": [
+      {
+        "meaning": "I like old songs.",
+        "question": false,
+        "line": "ชอบ=chɔ̂ɔp:f เพลง=pleeng:m เก่า=gào:l *"
+      },
+      {
+        "meaning": "I listen to everything.",
+        "question": false,
+        "line": "ฟัง=fang:m ทุก=túk:h แบบ=bɛ̀ɛp:l เลย=ləəi:m *"
       }
     ]
   },
