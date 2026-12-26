@@ -1,14 +1,15 @@
-import type { ContentCatalog, PhraseCard } from "@streetthai/content";
+import type { ContentCatalog, TopicPhrase } from "@streetthai/content";
 import { afterEach, expect, test } from "vitest";
 import { page, userEvent } from "vitest/browser";
 import { ClipPlaybackError } from "../src/audio/audio-player.ts";
 import { startedKey } from "../src/db/learner-voice-store.ts";
 import { placesKey } from "../src/features/topics/places.ts";
 import { mountApp, useAppPage, type MountedApp } from "./app-harness.tsx";
+import { phraseCard } from "./ball-ride-harness.tsx";
 import { frozenCatalog, frozenPack } from "./frozen-pack.ts";
 import { boxOf, expectNoOverlap, expectReadable, settle } from "./screen-checks.ts";
 
-const meaning = "It's not spicy.";
+const { meaning } = replyOf("not-spicy");
 const sentence = page.getByText(/^Each line shows how your voice moves\./);
 const answer = page.getByRole("button", { name: /^They may say: / });
 const way = page.getByRole("link", { name: "How to read the sounds" });
@@ -28,7 +29,7 @@ test("one answer comes once the phrase was heard to its end, silent, and nothing
   const before = places();
   await hear(audio);
   await expect.element(answer).toHaveAccessibleName(`They may say: ${meaning} Play`);
-  await expect.element(answer).toHaveTextContent(meaning);
+  await expect.element(answer.getByText(meaning, { exact: true })).toBeVisible();
   await expect.element(sentence).not.toBeInTheDocument();
   await expect.element(way).toBeVisible();
   await settle(page.getByRole("main").element());
@@ -127,7 +128,9 @@ test("an answer that cannot load says so beside Play", async () => {
   await answer.click();
   await expect.poll(() => audio.started).toHaveLength(2);
   audio.fail(new ClipPlaybackError("clip"));
-  await expect.element(page.getByRole("alert")).toHaveTextContent("This clip didn't play.");
+  await expect
+    .element(page.getByRole("alert"))
+    .toHaveTextContent("This clip didn't play. Check your connection and try again.");
   await answer.click();
   await expect.element(page.getByRole("alert")).not.toBeInTheDocument();
 });
@@ -177,7 +180,7 @@ test("the answer can be read in the dark", async () => {
 
 interface HomeOf {
   local?: Map<string, string>;
-  change?: (card: PhraseCard) => PhraseCard;
+  change?: (card: TopicPhrase) => TopicPhrase;
 }
 
 function openHome({
@@ -188,12 +191,7 @@ function openHome({
     ...frozenCatalog,
     hasSoundIntro: true,
     peekPhrase(id) {
-      const card = frozenCatalog.peekPhrase(id);
-      return card && change(card);
-    },
-    async loadPhrase(id) {
-      const card = await frozenCatalog.loadPhrase(id);
-      return card && change(card);
+      return change(phraseCard(id));
     },
   };
   return mountApp("/", { local, content });
@@ -218,12 +216,12 @@ function places() {
 }
 
 function replyOf(id: string) {
-  const reply = frozenPack.phrases.find((card) => card.id === id)?.replyVariants[0];
+  const reply = phraseCard(id).replyVariants[0];
   if (reply === undefined) throw new Error(`${id} has no answer`);
   return reply;
 }
 
-function widthOf(reply: PhraseCard["replyVariants"][number]): number {
+function widthOf(reply: TopicPhrase["replyVariants"][number]): number {
   return reply.meaning.length + reply.lines.male.syllables.length * 5;
 }
 
