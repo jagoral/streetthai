@@ -229,14 +229,19 @@ test("on a desktop Space plays the line also while Next has the focus", async ()
   expect(audio.started).toEqual([stall?.lines.toGo.lines.male.clip?.url]);
 });
 
-test("on the lowest phone the top of the page stays when the seller has spoken", async () => {
+test("on the lowest phone the note and the bar with Back and Skip are both in sight when the seller has spoken", async () => {
   await page.viewport(320, 568);
   const { audio, motion } = await open();
   await next();
   await glide(motion, 1500);
   await hearAll({ audio, motion });
   await expect.element(page.getByText("After ná, women say ká.").first()).toBeVisible();
-  expect(window.scrollY).toBe(0);
+  const player = document.querySelector('[data-slot="conversation-player"]');
+  await expect.poll(noteBottom).toBeLessThanOrEqual(player?.getBoundingClientRect().top ?? 0);
+  expect(window.scrollY).toBeGreaterThan(0);
+  for (const name of ["Back", "Skip"]) {
+    expect(boxOf(page.getByRole("button", { name }).element()).top).toBeGreaterThanOrEqual(0);
+  }
 });
 
 test("the next talk has another price", async () => {
