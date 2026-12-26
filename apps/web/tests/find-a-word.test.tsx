@@ -202,7 +202,7 @@ test("words that did not load lead to their set, and Try again brings their Thai
   await expect.element(page.getByRole("link", { name: "mango, Fruit" })).toBeVisible();
   isOffline = false;
   await page.getByRole("button", { name: "Try again" }).click();
-  await expect.element(page.getByRole("button", { name: /^mango, high/ })).toBeVisible();
+  await expect.element(page.getByRole("button", { name: /^mango, má high tone, / })).toBeVisible();
   await expect.element(page.getByRole("heading", { level: 2, name: "Words" })).toHaveFocus();
 });
 

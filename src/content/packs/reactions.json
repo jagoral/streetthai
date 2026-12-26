@@ -6,33 +6,23 @@
   "topic": {
     "title": "Everyday reactions",
     "access": "pass",
-    "story": "Nat is awake and comes over for coffee. First the photos: a puppy, a beach, a bad haircut. Then the news: lost sunglasses, a driving test, a new baby.",
+    "story": "Nat is awake and comes over. First the photos: a puppy, a beach, a bad haircut. Then the news: lost sunglasses, a driving test, a new baby. Over coffee, you spill some.",
     "cultureNotes": [],
     "scenes": [
       {
         "id": "nats-photos",
         "title": "Nat's photos",
-        "phrases": [
-          "so-cute",
-          "so-beautiful",
-          "so-funny",
-          "so-good-at-this",
-          "really",
-          "me-too",
-          "up-to-you"
-        ]
+        "phrases": ["so-cute", "so-beautiful", "so-funny", "so-good-at-this"]
       },
       {
         "id": "nats-news",
         "title": "Nat's news",
-        "phrases": [
-          "oh-no",
-          "what-a-pity",
-          "sorry-for-your-loss",
-          "didnt-mean-to",
-          "you-can-do-it",
-          "congratulations"
-        ]
+        "phrases": ["oh-no", "what-a-pity", "you-can-do-it", "congratulations"]
+      },
+      {
+        "id": "over-coffee",
+        "title": "Over coffee",
+        "phrases": ["really", "me-too", "up-to-you", "didnt-mean-to"]
       }
     ],
     "bestKnown": "so-cute"
@@ -344,6 +334,344 @@
         }
       },
       "cue": "You find out that Nat took all these photos.",
+      "replyVariants": []
+    },
+    {
+      "id": "oh-no",
+      "status": "generated",
+      "meaning": "Oh no!",
+      "tip": "Use it for small bad luck, not for truly sad news such as a death.",
+      "lines": {
+        "male": {
+          "thai": "อ้าว แย่เลยครับ",
+          "particle": "kráp",
+          "syllables": [
+            {
+              "soundSpelling": "âao",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "yɛ̂ɛ",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "ləəi",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kráp",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["oh", "bad", "really"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/reactions/oh-no-male-3a4a44e702da.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.2, 1.4, 1.74, 1.98],
+              "ends": [0.62, 1.74, 1.98, 2.3],
+              "length": 2.4
+            }
+          }
+        },
+        "female": {
+          "thai": "อ้าว แย่เลยค่ะ",
+          "particle": "kâ",
+          "syllables": [
+            {
+              "soundSpelling": "âao",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "yɛ̂ɛ",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "ləəi",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kâ",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["oh", "bad", "really"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/reactions/oh-no-female-0f80acc1d484.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.14, 1.3, 1.64, 1.92],
+              "ends": [0.66, 1.64, 1.92, 2.26],
+              "length": 2.43
+            }
+          }
+        }
+      },
+      "cue": "Nat's sunglasses fell into the sea.",
+      "replyVariants": []
+    },
+    {
+      "id": "what-a-pity",
+      "status": "generated",
+      "meaning": "What a pity!",
+      "tip": "Use it when something is lost or missed, not when someone is ill or hurt.",
+      "lines": {
+        "male": {
+          "thai": "เสียดายจังครับ",
+          "particle": "kráp",
+          "syllables": [
+            {
+              "soundSpelling": "sǐa",
+              "tone": "rising",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "daai",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "jang",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kráp",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["a pity", "so"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/reactions/what-a-pity-male-56f4095e05d7.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.18, 0.52, 0.82, 1.08],
+              "ends": [0.52, 0.82, 1.08, 1.4],
+              "length": 1.7
+            }
+          }
+        },
+        "female": {
+          "thai": "เสียดายจังค่ะ",
+          "particle": "kâ",
+          "syllables": [
+            {
+              "soundSpelling": "sǐa",
+              "tone": "rising",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "daai",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "jang",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kâ",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["a pity", "so"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/reactions/what-a-pity-female-c7497283db0e.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.18, 0.52, 0.88, 1.16],
+              "ends": [0.52, 0.88, 1.14, 1.52],
+              "length": 1.83
+            }
+          }
+        }
+      },
+      "cue": "Your favourite noodle shop has closed for good.",
+      "replyVariants": []
+    },
+    {
+      "id": "you-can-do-it",
+      "status": "generated",
+      "meaning": "You can do it!",
+      "tip": "The words say \"fight, fight\", and they fit before a test, a match or a hard day at work.",
+      "lines": {
+        "male": {
+          "thai": "สู้ๆ นะครับ",
+          "particle": "kráp",
+          "syllables": [
+            {
+              "soundSpelling": "sûu",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "sûu",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "ná",
+              "tone": "high",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kráp",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["fight", "fight", "softens"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/reactions/you-can-do-it-male-54e93f2d9367.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.26, 0.64, 1.64, 1.86],
+              "ends": [0.64, 1.08, 1.8, 2.18],
+              "length": 2.3
+            }
+          }
+        },
+        "female": {
+          "thai": "สู้ๆ นะคะ",
+          "particle": "ká",
+          "syllables": [
+            {
+              "soundSpelling": "sûu",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "sûu",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "ná",
+              "tone": "high",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "ká",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["fight", "fight", "softens"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/reactions/you-can-do-it-female-ea9861f55ecb.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.24, 0.54, 0.86, 1.04],
+              "ends": [0.54, 0.82, 1.02, 1.44],
+              "length": 1.72
+            }
+          }
+        }
+      },
+      "cue": "Nat has a driving test this week.",
+      "replyVariants": []
+    },
+    {
+      "id": "congratulations",
+      "status": "generated",
+      "meaning": "Congratulations!",
+      "tip": "It fits any good news, such as a new baby, a new job or a wedding.",
+      "lines": {
+        "male": {
+          "thai": "ยินดีด้วยนะครับ",
+          "particle": "kráp",
+          "syllables": [
+            {
+              "soundSpelling": "yin",
+              "tone": "mid",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "dii",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "dûai",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "ná",
+              "tone": "high",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kráp",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["happy", "with you", "softens"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/reactions/congratulations-male-e18bba374d4e.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.3, 0.58, 0.84, 1.08, 1.24],
+              "ends": [0.58, 0.82, 1.08, 1.22, 1.52],
+              "length": 1.72
+            }
+          }
+        },
+        "female": {
+          "thai": "ยินดีด้วยนะคะ",
+          "particle": "ká",
+          "syllables": [
+            {
+              "soundSpelling": "yin",
+              "tone": "mid",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "dii",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "dûai",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "ná",
+              "tone": "high",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "ká",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["happy", "with you", "softens"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/reactions/congratulations-female-4d40078f715b.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.18, 0.5, 0.78, 1.02, 1.18],
+              "ends": [0.48, 0.78, 1.02, 1.18, 1.48],
+              "length": 1.75
+            }
+          }
+        }
+      },
+      "cue": "Nat's sister has a new baby.",
       "replyVariants": []
     },
     {
@@ -747,262 +1075,6 @@
       ]
     },
     {
-      "id": "oh-no",
-      "status": "generated",
-      "meaning": "Oh no!",
-      "tip": "Use it for small bad luck, not for truly sad news such as a death.",
-      "lines": {
-        "male": {
-          "thai": "อ้าว แย่เลยครับ",
-          "particle": "kráp",
-          "syllables": [
-            {
-              "soundSpelling": "âao",
-              "tone": "falling",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "yɛ̂ɛ",
-              "tone": "falling",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "ləəi",
-              "tone": "mid",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "kráp",
-              "tone": "high",
-              "joinsNext": false
-            }
-          ],
-          "wordMeanings": ["oh", "bad", "really"],
-          "clip": {
-            "url": "https://audio.streetthai.app/preview/reactions/oh-no-male-3a4a44e702da.mp3",
-            "source": "preview",
-            "timing": {
-              "starts": [0.2, 1.4, 1.74, 1.98],
-              "ends": [0.62, 1.74, 1.98, 2.3],
-              "length": 2.4
-            }
-          }
-        },
-        "female": {
-          "thai": "อ้าว แย่เลยค่ะ",
-          "particle": "kâ",
-          "syllables": [
-            {
-              "soundSpelling": "âao",
-              "tone": "falling",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "yɛ̂ɛ",
-              "tone": "falling",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "ləəi",
-              "tone": "mid",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "kâ",
-              "tone": "falling",
-              "joinsNext": false
-            }
-          ],
-          "wordMeanings": ["oh", "bad", "really"],
-          "clip": {
-            "url": "https://audio.streetthai.app/preview/reactions/oh-no-female-0f80acc1d484.mp3",
-            "source": "preview",
-            "timing": {
-              "starts": [0.14, 1.3, 1.64, 1.92],
-              "ends": [0.66, 1.64, 1.92, 2.26],
-              "length": 2.43
-            }
-          }
-        }
-      },
-      "cue": "Nat's sunglasses fell into the sea.",
-      "replyVariants": []
-    },
-    {
-      "id": "what-a-pity",
-      "status": "generated",
-      "meaning": "What a pity!",
-      "tip": "Use it when something is lost or missed, not when someone is ill or hurt.",
-      "lines": {
-        "male": {
-          "thai": "เสียดายจังครับ",
-          "particle": "kráp",
-          "syllables": [
-            {
-              "soundSpelling": "sǐa",
-              "tone": "rising",
-              "joinsNext": true
-            },
-            {
-              "soundSpelling": "daai",
-              "tone": "mid",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "jang",
-              "tone": "mid",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "kráp",
-              "tone": "high",
-              "joinsNext": false
-            }
-          ],
-          "wordMeanings": ["a pity", "so"],
-          "clip": {
-            "url": "https://audio.streetthai.app/preview/reactions/what-a-pity-male-56f4095e05d7.mp3",
-            "source": "preview",
-            "timing": {
-              "starts": [0.18, 0.52, 0.82, 1.08],
-              "ends": [0.52, 0.82, 1.08, 1.4],
-              "length": 1.7
-            }
-          }
-        },
-        "female": {
-          "thai": "เสียดายจังค่ะ",
-          "particle": "kâ",
-          "syllables": [
-            {
-              "soundSpelling": "sǐa",
-              "tone": "rising",
-              "joinsNext": true
-            },
-            {
-              "soundSpelling": "daai",
-              "tone": "mid",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "jang",
-              "tone": "mid",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "kâ",
-              "tone": "falling",
-              "joinsNext": false
-            }
-          ],
-          "wordMeanings": ["a pity", "so"],
-          "clip": {
-            "url": "https://audio.streetthai.app/preview/reactions/what-a-pity-female-c7497283db0e.mp3",
-            "source": "preview",
-            "timing": {
-              "starts": [0.18, 0.52, 0.88, 1.16],
-              "ends": [0.52, 0.88, 1.14, 1.52],
-              "length": 1.83
-            }
-          }
-        }
-      },
-      "cue": "Your favourite noodle shop has closed for good.",
-      "replyVariants": []
-    },
-    {
-      "id": "sorry-for-your-loss",
-      "status": "generated",
-      "meaning": "I'm so sorry for your loss.",
-      "tip": "Say it quietly, and do not smile. At a funeral, put your palms together (a wai) as you say it.",
-      "lines": {
-        "male": {
-          "thai": "เสียใจด้วยนะครับ",
-          "particle": "kráp",
-          "syllables": [
-            {
-              "soundSpelling": "sǐa",
-              "tone": "rising",
-              "joinsNext": true
-            },
-            {
-              "soundSpelling": "jai",
-              "tone": "mid",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "dûai",
-              "tone": "falling",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "ná",
-              "tone": "high",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "kráp",
-              "tone": "high",
-              "joinsNext": false
-            }
-          ],
-          "wordMeanings": ["feel sad", "with you", "softens"],
-          "clip": {
-            "url": "https://audio.streetthai.app/preview/reactions/sorry-for-your-loss-male-1ff3ce423a46.mp3",
-            "source": "preview",
-            "timing": {
-              "starts": [0.24, 0.6, 0.92, 1.14, 1.3],
-              "ends": [0.6, 0.9, 1.14, 1.3, 1.6],
-              "length": 1.78
-            }
-          }
-        },
-        "female": {
-          "thai": "เสียใจด้วยนะคะ",
-          "particle": "ká",
-          "syllables": [
-            {
-              "soundSpelling": "sǐa",
-              "tone": "rising",
-              "joinsNext": true
-            },
-            {
-              "soundSpelling": "jai",
-              "tone": "mid",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "dûai",
-              "tone": "falling",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "ná",
-              "tone": "high",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "ká",
-              "tone": "high",
-              "joinsNext": false
-            }
-          ],
-          "wordMeanings": ["feel sad", "with you", "softens"],
-          "clip": {
-            "url": "https://audio.streetthai.app/preview/reactions/sorry-for-your-loss-female-d5131db03c55.mp3",
-            "source": "preview",
-            "timing": {
-              "starts": [0.22, 0.54, 0.86, 1.08, 1.24],
-              "ends": [0.54, 0.84, 1.08, 1.24, 1.56],
-              "length": 1.85
-            }
-          }
-        }
-      },
-      "cue": "A friend tells you that their grandmother has died.",
-      "replyVariants": []
-    },
-    {
       "id": "didnt-mean-to",
       "status": "generated",
       "meaning": "I didn't mean to.",
@@ -1237,180 +1309,6 @@
           }
         }
       ]
-    },
-    {
-      "id": "you-can-do-it",
-      "status": "generated",
-      "meaning": "You can do it!",
-      "tip": "The words say \"fight, fight\", and they fit before a test, a match or a hard day at work.",
-      "lines": {
-        "male": {
-          "thai": "สู้ๆ นะครับ",
-          "particle": "kráp",
-          "syllables": [
-            {
-              "soundSpelling": "sûu",
-              "tone": "falling",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "sûu",
-              "tone": "falling",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "ná",
-              "tone": "high",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "kráp",
-              "tone": "high",
-              "joinsNext": false
-            }
-          ],
-          "wordMeanings": ["fight", "fight", "softens"],
-          "clip": {
-            "url": "https://audio.streetthai.app/preview/reactions/you-can-do-it-male-54e93f2d9367.mp3",
-            "source": "preview",
-            "timing": {
-              "starts": [0.26, 0.64, 1.64, 1.86],
-              "ends": [0.64, 1.08, 1.8, 2.18],
-              "length": 2.3
-            }
-          }
-        },
-        "female": {
-          "thai": "สู้ๆ นะคะ",
-          "particle": "ká",
-          "syllables": [
-            {
-              "soundSpelling": "sûu",
-              "tone": "falling",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "sûu",
-              "tone": "falling",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "ná",
-              "tone": "high",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "ká",
-              "tone": "high",
-              "joinsNext": false
-            }
-          ],
-          "wordMeanings": ["fight", "fight", "softens"],
-          "clip": {
-            "url": "https://audio.streetthai.app/preview/reactions/you-can-do-it-female-ea9861f55ecb.mp3",
-            "source": "preview",
-            "timing": {
-              "starts": [0.24, 0.54, 0.86, 1.04],
-              "ends": [0.54, 0.82, 1.02, 1.44],
-              "length": 1.72
-            }
-          }
-        }
-      },
-      "cue": "Nat has a driving test this week.",
-      "replyVariants": []
-    },
-    {
-      "id": "congratulations",
-      "status": "generated",
-      "meaning": "Congratulations!",
-      "tip": "It fits any good news, such as a new baby, a new job or a wedding.",
-      "lines": {
-        "male": {
-          "thai": "ยินดีด้วยนะครับ",
-          "particle": "kráp",
-          "syllables": [
-            {
-              "soundSpelling": "yin",
-              "tone": "mid",
-              "joinsNext": true
-            },
-            {
-              "soundSpelling": "dii",
-              "tone": "mid",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "dûai",
-              "tone": "falling",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "ná",
-              "tone": "high",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "kráp",
-              "tone": "high",
-              "joinsNext": false
-            }
-          ],
-          "wordMeanings": ["happy", "with you", "softens"],
-          "clip": {
-            "url": "https://audio.streetthai.app/preview/reactions/congratulations-male-e18bba374d4e.mp3",
-            "source": "preview",
-            "timing": {
-              "starts": [0.3, 0.58, 0.84, 1.08, 1.24],
-              "ends": [0.58, 0.82, 1.08, 1.22, 1.52],
-              "length": 1.72
-            }
-          }
-        },
-        "female": {
-          "thai": "ยินดีด้วยนะคะ",
-          "particle": "ká",
-          "syllables": [
-            {
-              "soundSpelling": "yin",
-              "tone": "mid",
-              "joinsNext": true
-            },
-            {
-              "soundSpelling": "dii",
-              "tone": "mid",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "dûai",
-              "tone": "falling",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "ná",
-              "tone": "high",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "ká",
-              "tone": "high",
-              "joinsNext": false
-            }
-          ],
-          "wordMeanings": ["happy", "with you", "softens"],
-          "clip": {
-            "url": "https://audio.streetthai.app/preview/reactions/congratulations-female-4d40078f715b.mp3",
-            "source": "preview",
-            "timing": {
-              "starts": [0.18, 0.5, 0.78, 1.02, 1.18],
-              "ends": [0.48, 0.78, 1.02, 1.18, 1.48],
-              "length": 1.75
-            }
-          }
-        }
-      },
-      "cue": "Nat's sister has a new baby.",
-      "replyVariants": []
     }
   ],
   "prices": [],

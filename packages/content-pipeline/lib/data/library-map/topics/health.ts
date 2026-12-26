@@ -8,7 +8,7 @@ export const health: MapTopic = {
   promise: "Say what is wrong and get help.",
   bestKnown: "dont-feel-well",
   story:
-    "Too much sun, too much chili. A pharmacy is still open, and you say where it hurts. When it goes wrong is not part of the day: learn it before you need it.",
+    "Too much sun, too much chili. A pharmacy is still open, and you say where it hurts. You also learn what to say after an accident, or when your phone is gone.",
   cultureNotes: [],
   scenes: [
     {
@@ -94,7 +94,7 @@ export const health: MapTopic = {
     },
     {
       id: "when-it-goes-wrong",
-      title: "When it goes wrong",
+      title: "Trouble and accidents",
       phrases: [
         {
           id: "lost-my-phone",

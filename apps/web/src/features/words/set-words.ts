@@ -1,6 +1,7 @@
 import type { SpecialLetter, Syllable, WordSetSummary } from "@streetthai/content";
 import { lineWidth, phraseSizes, spokenWords, type Tone } from "@streetthai/ui";
 import type { ListAccess } from "../../billing/last-access.ts";
+import { spokenTones } from "../../lib/spoken-tones.ts";
 import type { RowCard } from "../phrases/phrase-row.tsx";
 import { swatches } from "./swatches.ts";
 
@@ -37,9 +38,9 @@ export function closingTitle({ words, saidWordId }: WordSetSummary): string {
   return `Use ${said === undefined ? "a word" : `“${said.meaning}”`} in a phrase`;
 }
 
-/** What a screen reader says for a word: its English and its tones, because the clip says the Thai. */
+/** What a screen reader says for a word: its English, then each syllable with its tone. */
 export function rowLabel(meaning: string, syllables: readonly Syllable[]): string {
-  return [meaning, ...syllables.map(({ tone }) => `${tone} tone`)].join(", ");
+  return `${meaning}, ${spokenTones(syllables)}`;
 }
 
 /** The letters with commas between them, and "and" before the last one. */
