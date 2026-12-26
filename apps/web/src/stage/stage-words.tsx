@@ -23,6 +23,7 @@ import {
 import { spokenTones } from "../lib/spoken-tones.ts";
 import { cn } from "../lib/utils.ts";
 import type { BallRide } from "../ride/use-ball-ride.ts";
+import { keepFocus } from "./stage-keys.ts";
 import { useStageWindow } from "./stage-window.ts";
 
 export type LineFit = (options: FitLineOptions) => FittedLine;
@@ -56,6 +57,10 @@ export interface StageWordsProps {
   centred?: boolean;
   /** Rests the ball at the end of the line instead of the ring at its start. */
   restsAtEnd?: boolean;
+  /** Makes each word a button of its own, and hears which word was clicked, from 0. */
+  onWord?: ((word: number) => void) | undefined;
+  /** The word that sounds alone. */
+  litWord?: number | undefined;
 }
 
 /**
@@ -79,6 +84,8 @@ export function StageWords({
   ride,
   centred = false,
   restsAtEnd = false,
+  onWord,
+  litWord,
 }: StageWordsProps) {
   const { scale } = useStageWindow();
   const voiced = useVoiced();
@@ -178,6 +185,9 @@ export function StageWords({
               isFirst={from === 0 && !ballRests}
               restsAtEnd={ballRests && to === syllables.length}
               openings={openings.slice(from, to)}
+              firstWord={spokenWords(syllables.slice(0, from)).length}
+              onWord={onWord}
+              litWord={litWord}
               meanings={
                 meanings && {
                   ...meaningsOf(syllables, { from, to }, meanings, meaningWidths, marked),
@@ -206,6 +216,10 @@ export interface WordRowProps {
   /** For each syllable, its part in the opening. A syllable without one stands there at once. */
   openings?: readonly (OpeningPart | undefined)[];
   meanings?: RowMeanings | undefined;
+  /** Which word of the line stands first in this row. */
+  firstWord?: number;
+  onWord?: ((word: number) => void) | undefined;
+  litWord?: number | undefined;
 }
 
 export interface RowMeanings {
@@ -227,6 +241,9 @@ export function WordRow({
   restsAtEnd = false,
   openings,
   meanings,
+  firstWord = 0,
+  onWord,
+  litWord,
 }: WordRowProps) {
   const starts = wordStarts(syllables);
   const words = spokenWords(syllables);
@@ -234,7 +251,7 @@ export function WordRow({
   return (
     <div
       data-slot="stage-row"
-      className="flex items-start font-sound font-semibold whitespace-nowrap"
+      className="isolate flex items-start font-sound font-semibold whitespace-nowrap"
       style={{
         ...toneLineStyle(size, gaps),
         paddingBottom: meanings && meaningHeight * meanings.scale,
@@ -262,6 +279,16 @@ export function WordRow({
             isRest={restsAtEnd && index === syllables.length - 1}
             opening={openings?.[index]}
           />
+          {onWord !== undefined && starts.includes(index) && (
+            <WordButton
+              isLit={litWord === firstWord + starts.indexOf(index)}
+              onClick={() => onWord(firstWord + starts.indexOf(index))}
+              width={lineWidth(words[starts.indexOf(index)] ?? []) * size.word}
+              height={
+                size.rowHeight + (meanings === undefined ? 0 : meaningHeight * meanings.scale)
+              }
+            />
+          )}
           {meanings !== undefined && starts.includes(index) && (
             <span
               data-slot="word-meaning"
@@ -282,6 +309,37 @@ export function WordRow({
         </span>
       ))}
     </div>
+  );
+}
+
+interface WordButtonProps {
+  readonly isLit: boolean;
+  readonly onClick: () => void;
+  /** The size of the word with its meaning, in px. */
+  readonly width: number;
+  readonly height: number;
+}
+
+/** Lies over a word and says it. Its tint stands behind the letters, which keep their colours. */
+function WordButton({ isLit, onClick, width, height }: WordButtonProps) {
+  const style = { width: width + 12, height: height + 8 };
+  return (
+    <>
+      <button
+        type="button"
+        tabIndex={-1}
+        data-slot="word-button"
+        data-lit={isLit}
+        onMouseDown={keepFocus}
+        onClick={onClick}
+        className="peer/word absolute -top-1 -left-1.5 z-10 cursor-pointer"
+        style={style}
+      />
+      <span
+        className="absolute -top-1 -left-1.5 -z-10 rounded-xl transition-colors duration-120 peer-hover/word:bg-foreground/6 peer-data-[lit=true]/word:bg-secondary"
+        style={style}
+      />
+    </>
   );
 }
 

@@ -1,6 +1,6 @@
-import type { Dish, OrderChange, OrderChangeId, Voice } from "@streetthai/content";
+import type { Dish, OrderChange, Voice } from "@streetthai/content";
 import { Link } from "@tanstack/react-router";
-import { Fragment, useRef } from "react";
+import { useRef } from "react";
 import type { AudioPlayer } from "../../audio/audio-player.ts";
 import { useSlower, type SlowerStore } from "../../audio/slower-store.ts";
 import { iconButtonClassName } from "../../components/action-class.ts";
@@ -11,6 +11,7 @@ import { cn } from "../../lib/utils.ts";
 import type { RideMotion } from "../../ride/ride-motion.ts";
 import { isPlainClick } from "../../stage/list-stage.tsx";
 import { politeOptions, StageChoice } from "../../stage/stage-controls.tsx";
+import { Added, AddToOrder } from "./add-to-order.tsx";
 import { dishWayBack, type DishSearch } from "./dish-way-back.ts";
 import { notEverything } from "./dish-words.ts";
 import { goToLesson, LearnSection, useIsInLesson } from "./learn-section.tsx";
@@ -92,20 +93,10 @@ export function DishScreen({
               >
                 {dish.name}
               </h1>
-              <p
-                aria-live="polite"
-                data-slot="added"
+              <Added
+                chosen={chosen}
                 className="min-h-5 text-ui-md leading-5 font-medium compact:text-ui-sm compact:leading-5 compact:tracking-[-0.01em]"
-              >
-                {chosen.map(({ id, name }, index) => (
-                  <Fragment key={id}>
-                    <span className="added-word inline-block">
-                      {name.charAt(0).toLowerCase() + name.slice(1)}
-                      {index < chosen.length - 1 && ","}
-                    </span>{" "}
-                  </Fragment>
-                ))}
-              </p>
+              />
             </div>
             <div className="polite-on-cloth @container ml-auto w-28 shrink-0 self-start rounded-full">
               <StageChoice
@@ -173,51 +164,6 @@ export function DishScreen({
         />
       </div>
     </ScreenFrame>
-  );
-}
-
-interface AddToOrderProps {
-  readonly changes: readonly OrderChange[];
-  readonly chosen: readonly OrderChange[];
-  readonly onToggle: (id: OrderChangeId) => void;
-}
-
-/** What somebody can ask for. A press adds it to the plate, and a second press takes the same thing back. */
-function AddToOrder({ changes, chosen, onToggle }: AddToOrderProps) {
-  if (changes.length === 0) return null;
-  return (
-    <div
-      role="group"
-      aria-label="Change your order"
-      className="flex w-full flex-wrap justify-center gap-2 px-3 pt-3 compact:pt-2 short:pt-1.5"
-    >
-      {changes.map((change) => {
-        const isOn = chosen.includes(change);
-        return (
-          <button
-            key={change.id}
-            type="button"
-            aria-pressed={isOn}
-            onClick={() => onToggle(change.id)}
-            className="flex min-h-12 items-center gap-2 rounded-full bg-[#fff] px-4.5 text-ui-lead font-medium text-[#112d4e] shadow-[0_2px_6px_rgb(20_30_50/0.18)] outline-[#112d4e] transition-[scale,background-color,color] duration-120 ease-settle active:scale-97 aria-pressed:bg-[#112d4e] aria-pressed:text-[#fff] compact:gap-1.5 compact:px-3.5 compact:text-ui-md motion-reduce:active:scale-100 forced-colors:border forced-colors:aria-pressed:bg-[Highlight] forced-colors:aria-pressed:text-[HighlightText]"
-          >
-            <svg
-              aria-hidden="true"
-              viewBox="0 0 24 24"
-              className="size-5 shrink-0"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth={2.5}
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            >
-              <path d={isOn ? "M5 12.5l4.5 4.5L19 7.5" : "M12 5v14M5 12h14"} />
-            </svg>
-            {change.name}
-          </button>
-        );
-      })}
-    </div>
   );
 }
 

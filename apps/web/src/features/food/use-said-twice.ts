@@ -8,6 +8,8 @@ export interface SaidTwice {
   /** Plays the line, leaves time to say it, and plays it again. A press on it while it runs ends it. */
   readonly playback: ClipPlayback;
   readonly isYourTurn: boolean;
+  /** Starts another line inside the tap that brings it, which the next render gives as `clip`. */
+  readonly startWith: (url: string) => void;
 }
 
 /** Ends the line of the lesson that runs, also in the silence, where the player does not know of it. */
@@ -18,11 +20,21 @@ interface SaidTwiceOptions {
   readonly audio: AudioPlayer;
   readonly clip: Clip | undefined;
   readonly playbackRate: number;
+  /** Plays the line once as soon as it is there, as after a click that opened its dish. */
+  readonly playsAtOnce?: boolean;
 }
 
 /** A line that is heard, said by the Learner in the time to repeat, and heard again. */
-export function useSaidTwice({ running, audio, clip, playbackRate }: SaidTwiceOptions): SaidTwice {
-  const [part, setPart] = useState<"idle" | "first" | "your-turn" | "again">("idle");
+export function useSaidTwice({
+  running,
+  audio,
+  clip,
+  playbackRate,
+  playsAtOnce = false,
+}: SaidTwiceOptions): SaidTwice {
+  const [part, setPart] = useState<"idle" | "first" | "your-turn" | "again">(
+    playsAtOnce ? "again" : "idle",
+  );
   const playback = useClipPlayback({
     audio,
     url: clip?.url,
@@ -41,6 +53,17 @@ export function useSaidTwice({ running, audio, clip, playbackRate }: SaidTwiceOp
     return () => clearTimeout(timer);
   }, [part, silence]);
 
+  useEffect(() => {
+    if (!playsAtOnce) return undefined;
+    running.current = () => {
+      setPart("idle");
+      stop();
+    };
+    return () => {
+      running.current = undefined;
+    };
+  }, [playsAtOnce, running, stop]);
+
   const end = () => {
     setPart("idle");
     stop();
@@ -48,6 +71,12 @@ export function useSaidTwice({ running, audio, clip, playbackRate }: SaidTwiceOp
 
   return {
     isYourTurn: part === "your-turn",
+    startWith: (url) => {
+      running.current?.();
+      running.current = end;
+      prepare(url);
+      setPart("first");
+    },
     playback: {
       ...playback,
       status: status === "failed" ? "failed" : part === "idle" ? "idle" : "playing",

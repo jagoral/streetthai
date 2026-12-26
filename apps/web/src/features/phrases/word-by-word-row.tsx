@@ -1,16 +1,7 @@
 import type { Clip, PhraseLine, VendorLine } from "@streetthai/content";
 import { wordByWordGap, wordByWordLengths, wordByWordSize } from "@streetthai/ui";
-import {
-  useEffect,
-  useId,
-  useLayoutEffect,
-  useMemo,
-  useRef,
-  useState,
-  type ReactNode,
-} from "react";
+import { useId, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import type { AudioPlayer } from "../../audio/audio-player.ts";
-import type { ClipPart } from "../../audio/part-player.ts";
 import { TextRuler } from "../../components/text-ruler.tsx";
 import {
   RidingBall,
@@ -22,6 +13,7 @@ import { cn } from "../../lib/utils.ts";
 import type { BallRide } from "../../ride/use-ball-ride.ts";
 import type { StageMemory } from "../../stage/stage-memory.ts";
 import type { StageLine } from "./stage-cards.tsx";
+import { useLitWord } from "./use-lit-word.ts";
 import { meantWords, type MeantWord } from "./word-meanings.ts";
 import { wordPart } from "./word-part.ts";
 
@@ -132,7 +124,7 @@ export function Words({ words, clip, audio, name, ride, newRowAt, className }: W
   const [meanings, setMeanings] = useState<readonly number[]>([]);
   const isLesson = ride !== undefined;
   const texts = useMemo(() => words.map(({ meaning }) => meaning), [words]);
-  const [lit, setLit] = useState<Lit>();
+  const { lit, light } = useLitWord();
   const rows = useMemo(() => inRows(words, newRowAt), [words, newRowAt]);
   const largest = Math.min(
     ...rows.map((row) => {
@@ -148,12 +140,6 @@ export function Words({ words, clip, audio, name, ride, newRowAt, className }: W
   );
   const size = { ...wordByWordLengths(largest), ...(ride !== undefined && ballOf(largest)) };
   const gaps: ToneGaps = { word: wordByWordGap / size.word, join: joinGap };
-
-  useEffect(() => {
-    if (lit === undefined) return undefined;
-    const timer = setTimeout(() => setLit(undefined), lit.milliseconds);
-    return () => clearTimeout(timer);
-  }, [lit]);
 
   useLayoutEffect(() => {
     const element = space.current;
@@ -216,9 +202,9 @@ export function Words({ words, clip, audio, name, ride, newRowAt, className }: W
                       ) : (
                         <button
                           type="button"
-                          data-lit={lit?.from === word.from}
+                          data-lit={lit === word.from}
                           onClick={() => {
-                            setLit({ from: word.from, milliseconds: litFor(part) });
+                            light(word.from, part);
                             audio.playPart(clip.url, part);
                           }}
                           className={cn(
@@ -258,16 +244,5 @@ function ballOf(word: number) {
   return { ball: Math.round(word * 0.6), ballEdge: 3 };
 }
 
-/** The word that sounds alone, which stands on a tint for as long as it does. */
-interface Lit {
-  readonly from: number;
-  readonly milliseconds: number;
-}
-
-function litFor({ from, to }: ClipPart): number {
-  return Math.max(shortestLight, (to - from) * 1000);
-}
-
-const shortestLight = 600;
 /** The least width of a word that a finger can tap, in px. */
 const fingerWidth = 44;

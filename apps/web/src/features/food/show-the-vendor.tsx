@@ -40,15 +40,10 @@ export function ShowTheVendor({
   onOpen,
 }: ShowTheVendorProps) {
   const shown = useShownInHistory("vendor");
-  const wasOpen = useRef(false);
+  useStopOnClose(shown.open, playback);
   const { height } = useStageWindow();
   const isOneOfMany = chosen.length > 1 && height < tallPhone;
   const amount = amountOf(order);
-
-  useEffect(() => {
-    if (wasOpen.current && !shown.open) playback.stop();
-    wasOpen.current = shown.open;
-  });
 
   return (
     <Sheet {...shown}>
@@ -158,6 +153,15 @@ function VendorWords({ children, note }: VendorWordsProps) {
       )}
     </div>
   );
+}
+
+/** Stops what the vendor hears when their screen closes, because the page has no Stop for it. */
+export function useStopOnClose(isOpen: boolean, { stop }: Pick<ClipPlayback, "stop">): void {
+  const wasOpen = useRef(false);
+  useEffect(() => {
+    if (wasOpen.current && !isOpen) stop();
+    wasOpen.current = isOpen;
+  }, [isOpen, stop]);
 }
 
 /** What Play says when it says the order and the changes. */
