@@ -32,7 +32,7 @@ import { dishGroups, inMenuOrder, kindTitles } from "./dish-groups.ts";
 import { dishListName } from "./dish-list-name.ts";
 import { DishPlate } from "./dish-plate.tsx";
 import { dishWayBack, type DishSearch } from "./dish-way-back.ts";
-import { notEverything, whatTheLinesAre } from "./dish-words.ts";
+import { notEverything, whatTheLinesAre, whyTheNameDiffers } from "./dish-words.ts";
 import { LivingPlate } from "./living-plate.tsx";
 import { amountOf } from "./order-amount.ts";
 import { orderParts } from "./order-parts.ts";
@@ -343,6 +343,7 @@ function Order({
         ? "Listen, say it, listen again"
         : "The whole order";
   const advice = adviceFor(dish.slug);
+  const nameDiffers = whyTheNameDiffers[dish.slug];
   return (
     <div
       data-ride-scroller=""
@@ -393,7 +394,7 @@ function Order({
             id === change?.id ? (
               <li
                 key={id ?? "order"}
-                className="flex flex-1 flex-col [@media(height>44rem)]:not-last:pb-2.5"
+                className="flex flex-1 flex-col [@media(height>44rem)]:snug:not-last:pb-2.5"
               >
                 <div className="flex flex-wrap items-baseline gap-x-3 pt-0.5 text-ui-md [@media(44rem<height<=50rem)]:pb-2 tall:pb-3 grand:text-ui-lead-lg">
                   <LineNumber place={index} of={lines.length} />
@@ -440,6 +441,9 @@ function Order({
             ),
           )}
         </ol>
+        {change === undefined && nameDiffers !== undefined && (
+          <p className="text-ui-sm tall:pt-1 grand:text-ui-md">{nameDiffers}</p>
+        )}
         <p className="pt-0.5 text-ui-sm tall:pt-1 text-muted-foreground grand:text-ui-md">
           {whatTheLinesAre}{" "}
           <SoundsLink

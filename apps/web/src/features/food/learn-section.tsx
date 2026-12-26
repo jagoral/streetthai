@@ -9,7 +9,7 @@ import { slowerRate } from "../../components/slower-toggle.tsx";
 import type { RideMotion } from "../../ride/ride-motion.ts";
 import { useBallRide } from "../../ride/use-ball-ride.ts";
 import { StageSlower } from "../../stage/stage-controls.tsx";
-import { whatTheLinesAre } from "./dish-words.ts";
+import { whatTheLinesAre, whyTheNameDiffers } from "./dish-words.ts";
 import { amountOf } from "./order-amount.ts";
 import { OrderWords } from "./order-words.tsx";
 import { orderParts } from "./order-parts.ts";
@@ -48,6 +48,7 @@ export function LearnSection({
 }: LearnSectionProps) {
   const isSlower = useSlower(slower);
   const order = dish.sentences[voice];
+  const nameDiffers = whyTheNameDiffers[dish.slug];
   const amount = amountOf(order);
   const shared = { audio, running, motion, playbackRate: isSlower ? slowerRate : 1 };
   return (
@@ -79,6 +80,7 @@ export function LearnSection({
         says={amount === undefined ? dish.name : `${dish.name}, ${amount}`}
         newRowAt={orderParts(order).firstRow}
       />
+      {nameDiffers !== undefined && <p className="pb-4 text-ui-md text-pretty">{nameDiffers}</p>}
       {changes.map(({ id, meaning, lines }) => (
         <LessonLine key={id} {...shared} line={lines[voice]} says={meaning} />
       ))}

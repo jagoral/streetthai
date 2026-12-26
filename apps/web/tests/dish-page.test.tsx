@@ -1,7 +1,7 @@
 import { afterEach, expect, test } from "vitest";
 import { page, userEvent } from "vitest/browser";
 import { inMenuOrder } from "../src/features/food/dish-groups.ts";
-import { notEverything } from "../src/features/food/dish-words.ts";
+import { notEverything, whyTheNameDiffers } from "../src/features/food/dish-words.ts";
 import { mountApp, useAppPage } from "./app-harness.tsx";
 import { todaysCatalog, worstCaseDish } from "./dish-content.ts";
 import { frozenCatalog } from "./frozen-pack.ts";
@@ -236,6 +236,16 @@ test.each([
   for (const extra of extras.elements()) await userEvent.click(extra);
   await page.getByRole("button", { name: "Show the vendor" }).click();
   await expect.element(page.getByRole("dialog").getByText(words)).toBeVisible();
+});
+
+test.each([
+  [390, 844],
+  [1280, 800],
+])("at %i x %i the lesson of Pad kra pao says where Pad went", async (width, height) => {
+  await page.viewport(width, height);
+  await mountApp("/food/pad-kra-pao", { content: today });
+  const lesson = page.getByRole("region", { name: "Learn to say it" });
+  await expect.element(lesson.getByText(whyTheNameDiffers["pad-kra-pao"] ?? "")).toBeVisible();
 });
 
 test("the polite word stands in the middle of its frame in the lesson and for the vendor", async () => {

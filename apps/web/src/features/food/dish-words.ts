@@ -8,3 +8,8 @@ export const notEverything =
 
 /** What the strokes under an order are, in the words of Home. */
 export const whatTheLinesAre = "Each line shows how your voice moves.";
+
+/** Why an order does not start like the name of its dish, for the dishes where Learners ask. */
+export const whyTheNameDiffers: Readonly<Record<string, string>> = {
+  "pad-kra-pao": "“Pad” means stir-fried. With this dish, people often leave it out.",
+};
