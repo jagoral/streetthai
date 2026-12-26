@@ -32,6 +32,7 @@ import { SoundsLink, soundsTitle } from "../sounds/sounds-link.tsx";
 import { FinishedNote } from "../topics/finished-note.tsx";
 import { TopicPicture } from "../topics/topic-picture.tsx";
 import type { HomeContent } from "./home-content.ts";
+import { howManyDone } from "./how-many-done.ts";
 import { KnownNote } from "./known-note.tsx";
 import { SceneMark } from "./scene-mark.tsx";
 import { useNextOnHome, type HomeSource } from "./use-next-on-home.ts";
@@ -211,9 +212,9 @@ export function HomeStage({
                 <span>{next.scene.title}</span>
                 <SceneMark scene={next.scene} voice={voice} next={next.index} done={done} />
                 <span className="sr-only">{`${next.index + 1} of ${next.scene.phrases.length}`}</span>
-                {doneHere > 0 && !isFinished && (
+                {!isFinished && (
                   <span className="text-muted-foreground">
-                    {`${doneHere} of ${next.scene.phrases.length} phrases so far`}
+                    {howManyDone(doneHere, next.scene.phrases.length)}
                   </span>
                 )}
                 {line.clip?.source === "preview" && (

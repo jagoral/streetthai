@@ -12,7 +12,8 @@ export interface KnownNoteProps {
 
 /**
  * Says after the first conversation why Home begins with lines that the Learner has just said. It stands until
- * the first phrase is done, and goes with that phrase, so that nothing moves while its sound plays.
+ * the first phrase is done, and goes with that phrase, so that nothing moves while its sound plays. A phone held
+ * sideways has no room for it over the button.
  */
 export function KnownNote({ next, done, hasTalked }: KnownNoteProps) {
   const [shownFor, setShownFor] = useState<string | undefined>(undefined);
@@ -21,8 +22,8 @@ export function KnownNote({ next, done, hasTalked }: KnownNoteProps) {
   if (isDue && shownFor !== id) setShownFor(id);
   if (id === undefined || shownFor !== id) return undefined;
   return (
-    <p className="shrink-0 pt-2 text-ui-sm text-pretty text-muted-foreground lg:text-ui-md">
-      You know the first lines from your conversation with Bee. Now practise them one by one.
+    <p className="shrink-0 pt-2 text-ui-sm text-pretty text-muted-foreground sideways:hidden lg:text-ui-md">
+      You have already said the first lines to Bee. Now practise them one by one.
     </p>
   );
 }

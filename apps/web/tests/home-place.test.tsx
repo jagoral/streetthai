@@ -113,7 +113,7 @@ test("a clip that never sounded does not count as heard", async () => {
 test("on a desktop Enter goes on and is done with the phrase, and Down only looks", async () => {
   await page.viewport(1280, 800);
   const { address, router } = await mountApp("/phrases/not-spicy");
-  const count = page.getByText(/^\d of 5 phrases so far$/);
+  const count = page.getByText(/^\d of 5 phrases done$/);
   await expect.element(page.getByRole("link", { name: /^Not spicy, please/ })).toBeVisible();
   await userEvent.keyboard("{ArrowDown}");
   await expect.poll(address).toBe("/phrases/no-chili");
@@ -129,7 +129,7 @@ test("on a desktop Enter goes on and is done with the phrase, and Down only look
   await userEvent.keyboard("{Enter}");
   await expect.poll(address).toBe("/phrases/no-chili");
   await router.navigate({ to: "/" });
-  await expect.element(count).toHaveTextContent("1 of 5 phrases so far");
+  await expect.element(count).toHaveTextContent("1 of 5 phrases done");
 });
 
 test.each([

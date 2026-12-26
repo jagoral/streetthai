@@ -15,6 +15,7 @@ import { SoundsRow } from "../sounds/sounds-row.tsx";
 import { FinishedNote } from "../topics/finished-note.tsx";
 import type { NextPhrase } from "../topics/next-phrase.ts";
 import { TopicPicture } from "../topics/topic-picture.tsx";
+import { howManyDone } from "./how-many-done.ts";
 import { KnownNote } from "./known-note.tsx";
 import { ScenePath } from "./scene-path.tsx";
 import { useNextOnHome, type HomeSource } from "./use-next-on-home.ts";
@@ -184,13 +185,18 @@ function SceneOnHome({
       )}
       <p
         className={cn(
-          "shrink-0 pt-3 text-ui-sm sideways:pt-1 tall:pt-5",
+          "flex shrink-0 flex-wrap justify-between gap-x-4 pt-3 text-ui-sm sideways:pt-1 tall:pt-5",
           isRepeat && "short:pt-2 sideways:pt-3",
         )}
       >
         <span aria-hidden="true">
           <span className="text-muted-foreground">{lead}</span> {meaning}
         </span>
+        {!isRepeat && (
+          <span aria-hidden="true" className="whitespace-nowrap text-muted-foreground">
+            {howManyDone(doneHere, scene.phrases.length)}
+          </span>
+        )}
         <span className="sr-only">
           {`${lead}: ${phrase.meaning} ${index + 1} of ${scene.phrases.length}.${count}`}
         </span>
@@ -205,30 +211,32 @@ function SceneOnHome({
           rides={seen !== undefined && seen.scene === name && seen.index < index}
         />
       </div>
-      {!isRepeat && (
-        <SoundsRow
-          mark={soundsMark}
-          start={start}
-          onHide={() => {
-            leavesFrom();
-            setRowHidden(true);
-          }}
-        />
-      )}
-      <p role="status" className="sr-only">
-        {isRowHidden && "You can find it in Help."}
-      </p>
-      <Link
-        to="/phrases/$id"
-        params={{ id: phrase.id }}
-        viewTransition={carryChange}
-        ref={startRef}
-        onClick={opener.onClick}
-        aria-label={`${act}: ${meaning}`}
-        className="screen-act flex min-h-16 shrink-0 items-center sideways:min-h-12 justify-center rounded-full bg-primary px-5 text-ui-lead font-medium text-primary-foreground transition-[scale] duration-120 ease-settle touch-control active:scale-96 motion-reduce:active:scale-100"
-      >
-        {act}
-      </Link>
+      <div className="contents sideways:flex sideways:shrink-0 sideways:items-stretch sideways:gap-3 sideways:[&>*]:mb-0 sideways:[&>*]:flex-1">
+        {!isRepeat && (
+          <SoundsRow
+            mark={soundsMark}
+            start={start}
+            onHide={() => {
+              leavesFrom();
+              setRowHidden(true);
+            }}
+          />
+        )}
+        <p role="status" className="sr-only">
+          {isRowHidden && "You can find it in Help."}
+        </p>
+        <Link
+          to="/phrases/$id"
+          params={{ id: phrase.id }}
+          viewTransition={carryChange}
+          ref={startRef}
+          onClick={opener.onClick}
+          aria-label={`${act}: ${meaning}`}
+          className="screen-act flex min-h-16 shrink-0 items-center sideways:min-h-12 justify-center rounded-full bg-primary px-5 text-ui-lead font-medium text-primary-foreground transition-[scale] duration-120 ease-settle touch-control active:scale-96 motion-reduce:active:scale-100"
+        >
+          {act}
+        </Link>
+      </div>
     </section>
   );
 }

@@ -203,7 +203,7 @@ describe("the ways in", () => {
     expect(local.has(talkedKey)).toBe(true);
   });
 
-  const known = page.getByText(/^You know the first lines from your conversation with Bee\./);
+  const known = page.getByText(/^You have already said the first lines to Bee\./);
 
   test("Home says after the talk that its first lines are known, until the first one is done", async () => {
     const local = new Map([[talkedKey, "done"]]);
@@ -213,6 +213,8 @@ describe("the ways in", () => {
     await expect.element(known).not.toBeInTheDocument();
     await router.navigate({ to: "/" });
     await expect.element(known, { message: "nothing is done yet" }).toBeVisible();
+    await page.viewport(800, 360);
+    await expect.element(known, { message: "Start needs the room" }).not.toBeVisible();
     await page.viewport(1280, 800);
     await expect.element(known).toBeVisible();
     await page.getByRole("button", { name: "Next phrase" }).click();
