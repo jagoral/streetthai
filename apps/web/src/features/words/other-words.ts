@@ -10,6 +10,11 @@ export function otherWordsFor(wanted: string): readonly string[] {
   return sameMeaning.flatMap(([others, own]) => (others.some(isMeant) ? own : []));
 }
 
+/** Whether the word itself stands there, and not only its beginning. */
+export function isOtherWord(word: string): boolean {
+  return sameMeaning.some(([others]) => others.includes(word));
+}
+
 /** What people look for, and then what the app says, both in small letters without signs. */
 const sameMeaning: readonly (readonly [others: readonly string[], own: readonly string[]])[] = [
   [["toilet", "bathroom", "washroom", "loo", "wc"], ["restroom"]],
