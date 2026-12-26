@@ -92,7 +92,7 @@ export const plans: MapTopic = {
           verbs: [],
           warnings: ["word-for-word"],
           replies: ["OK, see you there.", "I may be a little late."],
-          swapIn: "any time from the Clock times Word Set",
+          swapIn: "any time from the Word Set Telling the time",
         },
       ],
     },

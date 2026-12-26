@@ -4,7 +4,7 @@ import { recordScenes, scenesSeen } from "./scenes-seen.ts";
 
 test.use({ viewport: { width: 390, height: 844 }, serviceWorkers: "block" });
 
-test("Start and Play on Home lead to a clip, and Home goes on after the last opened phrase, also after a reload, and never shows the first Scene first", async ({
+test("Start and Play on Home lead to a clip, and Home goes on after the last phrase that was heard, also after a reload, and never shows the first Scene first", async ({
   page,
 }) => {
   const { scenes, titleOf } = firstTopic();
@@ -18,18 +18,18 @@ test("Start and Play on Home lead to a clip, and Home goes on after the last ope
   await expect(
     page.getByRole("heading", { level: 1, name: titleOf(first.phrases[0]) }),
   ).toBeVisible();
-  const clip = page.evaluate(
+  const heard = page.evaluate(
     () =>
       new Promise<void>((resolve) => {
         const play = HTMLMediaElement.prototype.play;
         HTMLMediaElement.prototype.play = function playAndTell(this: HTMLMediaElement) {
-          resolve();
+          this.addEventListener("ended", () => resolve(), { once: true });
           return play.call(this);
         };
       }),
   );
   await page.getByRole("button", { name: "Play your line" }).click();
-  await clip;
+  await heard;
   await expect(page.getByRole("alert")).toHaveCount(0);
   await page.goBack();
   await expect(

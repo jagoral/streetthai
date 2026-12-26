@@ -2,20 +2,20 @@ import type { PhraseGate, PhraseSummary, TopicSummary } from "@streetthai/conten
 import type { ListAccess } from "../../billing/last-access.ts";
 import { asTitle } from "../../lib/as-title.ts";
 import { nextOnHome, startOfTopic } from "./next-phrase.ts";
-import { openedIds, progressIn } from "./opened-phrases.ts";
+import { doneIds, progressIn } from "./opened-phrases.ts";
 import type { Places } from "./places.ts";
 
 /** The one filled button of an open Topic. */
 export interface TopicAct {
   readonly phrase: PhraseSummary;
   readonly text: string;
-  /** The phrase that comes next, once a phrase of the Topic was opened and it is not finished. */
+  /** The phrase that comes next, once a phrase of the Topic is done and the Topic is not finished. */
   readonly next?: string;
   /** Its name for a screen reader, which says which phrase it opens. */
   readonly name: string;
-  /** The phrases of the Topic that are still new, while one of them stands before an opened one. Else none. */
+  /** The phrases of the Topic that are still new, while one of them stands before one that is done. Else none. */
   readonly notOpened: readonly PhraseSummary[];
-  /** Whether the Learner has opened every phrase of this Topic. */
+  /** Whether every phrase of this Topic is done. */
   readonly isFinished: boolean;
   /** Whether nothing new is left in any Topic that the Learner may open. Never while that is not known. */
   readonly isAllFinished: boolean;
@@ -38,7 +38,7 @@ export interface TopicActSource {
 }
 
 /**
- * Start opens the first new phrase of the Topic, and is called Continue once the first one of all was opened,
+ * Start opens the first new phrase of the Topic, and is called Continue once the first one of all is done,
  * so it never sounds like going on after a phrase from further on. Once the Topic is finished, the button goes
  * on where Home does, into another Topic, and when nothing new is left anywhere it repeats this one.
  */
@@ -56,7 +56,7 @@ export function topicAct({
     const isFirst = phrase.id === topic.scenes[0]?.phrases[0]?.id;
     return {
       ...act(phrase, isFirst ? "Start" : "Continue"),
-      ...(progressIn(topic, places).opened > 0 && { next: asTitle(phrase.meaning) }),
+      ...(progressIn(topic, places).done > 0 && { next: asTitle(phrase.meaning) }),
       notOpened: notOpenedIn(topic, places),
       isFinished,
       isAllFinished: false,
@@ -83,7 +83,7 @@ export function topicAct({
 }
 
 function notOpenedIn({ scenes }: TopicSummary, places: Places): readonly PhraseSummary[] {
-  const known = openedIds(places);
+  const known = doneIds(places);
   const phrases = scenes.flatMap((scene) => scene.phrases);
   const isNew = ({ id }: PhraseSummary) => !known.has(id);
   const hasGap = phrases.findIndex(isNew) < phrases.findLastIndex((phrase) => !isNew(phrase));

@@ -313,8 +313,13 @@ function openingAnimations(): Animation[] {
     );
 }
 
+/**
+ * Waits one more frame, because `finished` comes before the browser reports the start of an animation that a
+ * late frame has jumped over.
+ */
 async function openingEnds(): Promise<void> {
   await Promise.all(openingAnimations().map(({ finished }) => finished));
+  await new Promise((resolve) => requestAnimationFrame(resolve));
 }
 
 const openingNames = ["words-rise", "line-draw"];

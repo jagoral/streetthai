@@ -50,9 +50,9 @@ function idsIn(topics: ContentCatalog["topics"]): string[] {
   );
 }
 
-/** Opens a phrase as its own screen does. */
+/** Opens a phrase in its own screen and hears it. */
 function openPhrase({ content, places }: Pick<HomeSource, "content" | "places">, id: string) {
   const phrase = content.phrases.find((candidate) => candidate.id === id);
   if (phrase === undefined) throw new Error(`the library has no ${id}`);
-  places.open(phrase);
+  places.meet(phrase);
 }

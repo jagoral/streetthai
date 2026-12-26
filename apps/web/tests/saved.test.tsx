@@ -194,8 +194,7 @@ test("a new visit to a Topic or Saved forgets how far an earlier one was scrolle
     expect(window.scrollY).toBe(0);
     row.element().dispatchEvent(new MouseEvent("click", { bubbles: true, cancelable: true }));
     await page.getByRole("link", { name: back }).click();
-    const opened = list === "/saved" ? "" : " Opened before.";
-    await expect.element(page.getByRole("link", { name: `Open: ${first}${opened}` })).toBeVisible();
+    await expect.element(page.getByRole("link", { name: `Open: ${first}` })).toBeVisible();
     expect(window.scrollY).toBe(0);
   };
   await visit("/topics/first-days", "Not spicy, please.", "Back to First days");
@@ -288,7 +287,7 @@ test("leaving a removed phrase ends the visit: opened again from its Topic, a ne
   await expect.poll(app.stored).toEqual(["pay-cash"]);
   await page.getByRole("link", { name: "Back to First days" }).click();
   await page.getByRole("button", { name: "Play: How much is this?" }).last().click();
-  await page.getByRole("link", { name: "Open: How much is this? Opened before." }).click();
+  await page.getByRole("link", { name: "Open: How much is this?" }).click();
   await save.click();
   await expect.poll(app.stored).toEqual(["how-much", "pay-cash"]);
 });

@@ -4,6 +4,7 @@ import { page, userEvent } from "vitest/browser";
 import { ClipPlaybackError } from "../src/audio/audio-player.ts";
 import { mountApp, useAppPage, type AppSetup, type MountedApp } from "./app-harness.tsx";
 import { daysAfter, learner } from "./billing-harness.ts";
+import { buildUpCatalog } from "./build-up-library.ts";
 import { boxOf, expectNoOverlap, expectReadable, settle } from "./screen-checks.ts";
 import { catalogOf, clipOf, wordSetCatalog, wordSetPacks } from "./word-set-library.ts";
 
@@ -58,12 +59,12 @@ test.each(["Escape", "the arrow"])("%s leads back to Phrases and to its row", as
   await expect.element(link("Words. 4 sets, 1 free")).toHaveFocus();
 });
 
-test("a Topic has its sets over its first Scene, and Back leads to the Topic, also from the phrase", async () => {
+test("a Topic has its sets after its Scenes, and Back leads to the Topic, also from the phrase", async () => {
   const { id, title } = topicOf("numbers");
   const app = await open(`/topics/${id}`);
   const numbers = link("Numbers, 14 words");
   await expect.element(numbers).toBeVisible();
-  expect(headings(3)[0]).toBe("Words");
+  expect(headings(3).at(-1)).toBe("Words");
   await numbers.click();
   await closingRow().click();
   await expect.element(link("Back to Numbers")).toBeVisible();
@@ -73,6 +74,36 @@ test("a Topic has its sets over its first Scene, and Back leads to the Topic, al
   await expect.poll(app.address).toBe(`/topics/${id}`);
   await expect.element(numbers).toHaveFocus();
 });
+
+test.each([1280, 1440])(
+  "at %i px no title of a Topic stands higher than its first Scene, and no two boxes touch",
+  async (width) => {
+    await page.viewport(width, 900);
+    const [first, second] = buildUpCatalog.topics.flatMap(({ scenes }) => scenes);
+    const topic = buildUpCatalog.topics.find(({ id }) => id === "first-days");
+    if (topic === undefined || first === undefined || second === undefined) {
+      throw new Error("the fixture has too few Scenes");
+    }
+    const content: ContentCatalog = {
+      ...buildUpCatalog,
+      topics: [{ ...topic, scenes: [first, second] }],
+      wordSets: wordSetCatalog.wordSets.map((set) => ({ ...set, topicId: topic.id })),
+    };
+    await open("/topics/first-days", { content });
+    await expect.element(link("Numbers, 14 words")).toBeVisible();
+    expect(headings(3)).toEqual([first.title, second.title, "Words"]);
+    const tops = page
+      .getByRole("heading", { level: 3 })
+      .elements()
+      .map((title) => boxOf(title).top);
+    expect(tops[1], "both Scenes start at one height").toBe(tops[0]);
+    expect(Math.min(...tops)).toBe(tops[0]);
+    const boxes = [...document.querySelectorAll('[data-slot="build-up-row"] a')].map(boxOf);
+    const [left, right] = [boxes[0], boxes.at(-1)];
+    if (left === undefined || right === undefined) throw new Error("the page has no boxes");
+    expect(right.left - left.right).toBeGreaterThanOrEqual(12);
+  },
+);
 
 test("an app without sets shows no way in", async () => {
   const content = catalogOf(wordSetPacks.filter(({ wordSet }) => wordSet === undefined));

@@ -4,6 +4,7 @@ import {
   type PaidAccess,
   type PhraseSummary,
 } from "@streetthai/content";
+import { metIds } from "../topics/opened-phrases.ts";
 import type { Places } from "../topics/places.ts";
 import { choiceCount, type AnswerSource, type AskedPhrase } from "./answer-questions.ts";
 
@@ -12,10 +13,10 @@ import { choiceCount, type AnswerSource, type AskedPhrase } from "./answer-quest
  * only this function knows how a place is kept.
  */
 export function metPhrases(
-  { opened }: Places,
-  { phrases, currentId }: Pick<ContentCatalog, "phrases" | "currentId">,
+  places: Places,
+  { phrases }: Pick<ContentCatalog, "phrases">,
 ): readonly PhraseSummary[] {
-  const ids = new Set(opened.map((id) => currentId(id)));
+  const ids = metIds(places);
   return phrases.filter(({ id }) => ids.has(id));
 }
 

@@ -15,7 +15,7 @@ export interface BuildUpRowProps {
 }
 
 /**
- * The way into a Build-up, above the Scene that it ends in. In a locked Topic it leads to the Thailand Pass,
+ * The way into a Build-up, above the Scene that it ends in, and on a desktop under the title of that Scene. In a locked Topic it leads to the Thailand Pass,
  * and while the access is not known it is text.
  */
 export function BuildUpRow({ buildUp, gate, opener: name, focusReturn }: BuildUpRowProps) {
@@ -55,7 +55,7 @@ function RowWords({ buildUp }: RowWordsProps) {
   const { phrase, tones } = buildUp;
   return (
     <span className="flex min-w-0 flex-1 flex-col gap-0.5">
-      <span className="text-ui-lead font-medium">{buildUpName(buildUp)}</span>{" "}
+      <span className="text-ui-lead font-medium lg:text-balance">{buildUpName(buildUp)}</span>{" "}
       <span className="text-ui-sm text-balance text-muted-foreground">
         In {tones.male.length} steps: “{asTitle(phrase.meaning)}”
       </span>
