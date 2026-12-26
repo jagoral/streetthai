@@ -661,6 +661,7 @@
     "สวนสาธารณะ": ["sǔuan-sǎa-taa-rá-ná"],
     "สวย": ["sǔai"],
     "สวัสดี": ["sà-wàt-dii"],
+    "สวิตช์": ["sà-wít", "sa-wít"],
     "สวิตเซอร์แลนด์": ["sà-wít-səə-lɛɛn"],
     "สวีเดน": ["sà-wii-den"],
     "สอง": ["sɔ̌ɔng"],
@@ -988,6 +989,7 @@
     "แกง": ["gɛɛng"],
     "แกน": ["gɛɛn"],
     "แก้ว": ["gɛ̂ɛo"],
+    "แขก": ["kɛ̀ɛk"],
     "แขน": ["kɛ̌ɛn"],
     "แข็ง": ["kɛ̌ng"],
     "แข็งแรง": ["kɛ̌ng-rɛɛng"],
@@ -1755,6 +1757,11 @@
     "ขอใบเสร็จ": {
       "whole": 0,
       "within": 23,
+      "commonerOrder": null
+    },
+    "ขอให้หลับสบายนะ": {
+      "whole": 0,
+      "within": 0,
       "commonerOrder": null
     },
     "ขอไปกินน้ำนะ": {
@@ -3252,6 +3259,11 @@
       "within": 0,
       "commonerOrder": "ท่าเรือ ที่ นั้น"
     },
+    "ที่นี่เงียบดี": {
+      "whole": 2,
+      "within": 7,
+      "commonerOrder": null
+    },
     "ที่ไหน": {
       "whole": 1434,
       "within": 36327,
@@ -3320,6 +3332,11 @@
     "นอน": {
       "whole": 59,
       "within": 66263,
+      "commonerOrder": null
+    },
+    "นอนไม่หลับ": {
+      "whole": 23,
+      "within": 1447,
       "commonerOrder": null
     },
     "นอร์เวย์": {
@@ -3650,6 +3667,16 @@
     "ประตู": {
       "whole": 83,
       "within": 17220,
+      "commonerOrder": null
+    },
+    "ประตูปิดไม่ได้": {
+      "whole": 0,
+      "within": 1,
+      "commonerOrder": null
+    },
+    "ประตูไหน": {
+      "whole": 1,
+      "within": 24,
       "commonerOrder": null
     },
     "ประมาณสิบนาที": {
@@ -4432,6 +4459,11 @@
       "within": 2,
       "commonerOrder": null
     },
+    "มีจิ้งจกในห้อง": {
+      "whole": 0,
+      "within": 0,
+      "commonerOrder": null
+    },
     "มีด": {
       "whole": 131,
       "within": 6997,
@@ -4532,6 +4564,11 @@
       "within": 0,
       "commonerOrder": null
     },
+    "มีหมอนอีกไหม": {
+      "whole": 0,
+      "within": 0,
+      "commonerOrder": null
+    },
     "มีหมาสองตัว": {
       "whole": 0,
       "within": 1,
@@ -4568,6 +4605,11 @@
       "commonerOrder": null
     },
     "มีเศษไหม": {
+      "whole": 0,
+      "within": 0,
+      "commonerOrder": null
+    },
+    "มีเอากี่ใบ": {
       "whole": 0,
       "within": 0,
       "commonerOrder": null
@@ -5035,6 +5077,11 @@
     "ร้อนมาก": {
       "whole": 14,
       "within": 451,
+      "commonerOrder": null
+    },
+    "ร้อนไปไหม": {
+      "whole": 1,
+      "within": 3,
       "commonerOrder": null
     },
     "ร้อย": {
@@ -5940,6 +5987,11 @@
     "หน้าต่าง": {
       "whole": 30,
       "within": 2900,
+      "commonerOrder": null
+    },
+    "หน้าต่างนี้เปิดไม่ได้": {
+      "whole": 0,
+      "within": 0,
       "commonerOrder": null
     },
     "หน้าเด็กจัง": {
@@ -7157,6 +7209,11 @@
       "within": 0,
       "commonerOrder": null
     },
+    "เดี๋ยวไปดูให้นะ": {
+      "whole": 1,
+      "within": 1,
+      "commonerOrder": null
+    },
     "เดี๋ยวไปรับนะ": {
       "whole": 0,
       "within": 0,
@@ -7370,6 +7427,16 @@
     "เปิดตลอดเลย": {
       "whole": 0,
       "within": 1,
+      "commonerOrder": null
+    },
+    "เปิดพัดลมหน่อย": {
+      "whole": 0,
+      "within": 0,
+      "commonerOrder": null
+    },
+    "เปิดหน้าต่างหน่อย": {
+      "whole": 5,
+      "within": 13,
       "commonerOrder": null
     },
     "เป็นคนกรุงเทพแล้วพี่ล่ะ": {
@@ -8337,6 +8404,11 @@
       "within": 0,
       "commonerOrder": null
     },
+    "แอร์ไม่เย็นเหรอ": {
+      "whole": 0,
+      "within": 0,
+      "commonerOrder": null
+    },
     "โกรธ": {
       "whole": 77,
       "within": 11665,
@@ -8527,6 +8599,11 @@
       "within": 0,
       "commonerOrder": "ร้อน ใช่ มาก ด้วย"
     },
+    "ใช่วันนี้แขกน้อย": {
+      "whole": 0,
+      "within": 0,
+      "commonerOrder": null
+    },
     "ใช่สบายมาก": {
       "whole": 2,
       "within": 4,
@@ -8640,6 +8717,11 @@
     "ให้": {
       "whole": 61,
       "within": 599473,
+      "commonerOrder": null
+    },
+    "ให้ขึ้นไปดูไหม": {
+      "whole": 0,
+      "within": 0,
       "commonerOrder": null
     },
     "ให้ช่วยถือไหม": {
@@ -8800,6 +8882,11 @@
     "ได้เลยรอแป๊บนะ": {
       "whole": 2,
       "within": 2,
+      "commonerOrder": null
+    },
+    "ได้เลยสวิตช์อยู่ข้างประตู": {
+      "whole": 0,
+      "within": 0,
       "commonerOrder": null
     },
     "ได้เลยสแกนอันนี้นะ": {
@@ -9118,6 +9205,11 @@
       "commonerOrder": null
     },
     "ไม่ต้องห่วงชินทางนี้แล้ว": {
+      "whole": 0,
+      "within": 0,
+      "commonerOrder": null
+    },
+    "ไม่ต้องห่วงมันกินยุง": {
       "whole": 0,
       "within": 0,
       "commonerOrder": null

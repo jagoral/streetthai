@@ -25,6 +25,17 @@ test("the last row names the word that the phrase says, or no word", () => {
   expect(closingTitle(set)).toBe("A phrase for these words");
 });
 
+test("the last row names the word without the note in brackets after it", () => {
+  const set = setOf("fruits");
+  const [word] = set.words;
+  if (word === undefined) throw new Error("Fruit has no words");
+  const titleOf = (meaning: string) =>
+    closingTitle({ ...set, words: [{ ...word, meaning }], saidWordId: word.id });
+  expect(titleOf("bottle (of a drink)")).toBe("Use “bottle” in a phrase");
+  expect(titleOf("old (things, not people)")).toBe("Use “old” in a phrase");
+  expect(titleOf("seven in the evening")).toBe("Use “seven in the evening” in a phrase");
+});
+
 test("a count of one word has no s", () => {
   const { words } = setOf("fruits");
   expect(countSetWords({ words })).toBe("11 words");

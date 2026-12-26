@@ -413,4 +413,16 @@ export const factChecks: readonly FactCheck[] = [
     ],
     date: "2026-12-26",
   },
+  {
+    id: "another-pillow",
+    textHash: "41eb75f4e470f2f099d3a0668d12d83ba98d9c0c850231d4486dc40d84e6bfd3",
+    facts: [
+      {
+        claim:
+          "The line asks for a pillow. The Thai word for pillow begins with the letters of the word for doctor, and the line says nothing about health.",
+        source: null,
+      },
+    ],
+    date: "2026-12-26",
+  },
 ];
