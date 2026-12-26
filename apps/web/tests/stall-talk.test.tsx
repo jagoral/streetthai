@@ -34,6 +34,18 @@ test("the first line says where the Learner is, and hides its words until they a
   await expect.element(page.getByRole("button", { name: "Show the words" })).toBeVisible();
 });
 
+test("the note goes along with the sound, and the first line explains the polite word", async () => {
+  const { audio, motion } = await open();
+  await page.getByRole("button", { name: "Play", exact: true }).click();
+  await expect.element(page.getByText("Listen and compare.").first()).toBeVisible();
+  await glide(motion, 400);
+  expect(audio.started).toEqual([stall?.lines.toGo.lines.male.clip?.url]);
+  await hearAll({ audio, motion });
+  await expect
+    .element(page.getByText(/^Say it once more, or go on\. Women usually say kâ/).first())
+    .toBeVisible();
+});
+
 test("the seller is heard before the English shows, and then stands small over the next line", async () => {
   const { audio, motion } = await open();
   await next();
@@ -47,6 +59,7 @@ test("the seller is heard before the English shows, and then stands small over t
   await glide(motion, 1500);
   await expect.element(page.getByRole("button", { name: /Seller: Wait a moment/ })).toBeVisible();
   expect(title()).toBe("How much is this?");
+  await expect.element(page.getByText("Your tea is ready. Your turn").first()).toBeVisible();
   expect(ball().isSeen).toBe(true);
 });
 

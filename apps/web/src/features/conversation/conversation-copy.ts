@@ -105,7 +105,10 @@ export function asCopy(text: string): string {
 
 /** Who has the turn, in words. */
 export function turnLabel(place: Place, speaker: Speaker): string {
-  if (speaker === "you") return "Your turn";
+  if (speaker === "you")
+    return "key" in place && place.key === "own-ask-price"
+      ? "Your tea is ready. Your turn"
+      : "Your turn";
   if (place.part === "stall") return `The ${seller} says`;
   return `${knowsName(place) ? other.name : other.stranger} says`;
 }
@@ -330,7 +333,7 @@ function knowsName(place: Place): boolean {
 }
 
 function talkNote(
-  { isHeard, choices }: ConversationRun,
+  { isHeard, choices, place }: ConversationRun,
   { key, speaker, card }: ConversationStep,
   isPlaying: boolean,
 ): Note | undefined {
@@ -338,7 +341,9 @@ function talkNote(
   if (isPlaying && key === "own-name") return { text: "Sam is an example." };
   if (isPlaying && gapAt(key, choices) !== undefined)
     return { text: `${countryName(card.meaning)} is an example.` };
-  if (isHeard) return { text: "Say it once more, or go on." };
+  if (isPlaying && place.part === "stall") return { text: "Listen and compare." };
+  if (isHeard)
+    return { text: `Say it once more, or go on.${key === "own-to-go" ? ` ${politeHelp}` : ""}` };
   if (key === "own-name")
     return { text: "Say your name, lips spread for", sound: newVowel.letter, after: "." };
   return { text: tasks[key] ?? "Say it aloud, then press Play." };
@@ -356,6 +361,8 @@ const other = { stranger: "Your neighbour", name: "Bee" } as const;
 const seller = "seller";
 const male = politeWords.male.syllable.soundSpelling;
 const female = politeWords.female.syllable.soundSpelling;
+
+const politeHelp = `Women usually say ${female}, and men say ${male}.`;
 
 const tasks: Partial<Record<StepKey, string>> = {
   "own-hello": "Say hello. Then press Play to check yourself.",
