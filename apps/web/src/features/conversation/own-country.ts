@@ -96,7 +96,7 @@ export function contentWithCountry(
 
 /**
  * Shows the Learner's own country, once this device has taken over the page and again after they chose another.
- * The page itself comes with the example, because no server knows the choice. Then `countryMark` goes too.
+ * The page itself comes with the example, because no server knows the choice.
  */
 export function useOwnCountry(): void {
   const router = useRouter();
@@ -104,10 +104,7 @@ export function useOwnCountry(): void {
   const path = useRouterState({ select: ({ location }) => location.pathname });
   useEffect(() => {
     const next = contentWithCountry(content, conversationStore.read().country);
-    if (next === content) {
-      delete document.documentElement.dataset["country"];
-      return;
-    }
+    if (next === content) return;
     const { context } = router.options;
     router.update({ ...router.options, context: { ...context, content: next } });
     void router.invalidate();
@@ -125,11 +122,25 @@ interface OpenedTopic {
   readonly own: LoadedTopic;
 }
 
+/** Shows what `countryMark` hid, once the open card says the country of the Learner, or when its page goes. */
+export function useCountryMark(card: Pick<TopicPhrase, "id" | "meaning">): void {
+  const { content, conversationStore } = useRouteContext({ from: "__root__" });
+  useEffect(() => {
+    const { phrases } = contentWithCountry(content, conversationStore.read().country);
+    if (phrases.some(({ id, meaning }) => id === card.id && meaning === card.meaning)) dropMark();
+  }, [card, content, conversationStore]);
+  useEffect(() => dropMark, []);
+}
+
 /**
  * Marks the page of the example before it is painted when the Learner named another country. What will change stays
- * hidden, in its place, until `useOwnCountry` has put it right: on a slow line the UK would stand there for long.
+ * hidden, in its place, until `useCountryMark` finds it right: on a slow line the UK would stand there for long.
  */
 export const countryMark = `try{if(/"country":"from-(?!uk")/.test(localStorage.getItem(${JSON.stringify(conversationKey)})))document.documentElement.dataset.country=""}catch(e){}`;
+
+function dropMark(): void {
+  delete document.documentElement.dataset["country"];
+}
 
 /** The library behind each one with a country, so that another choice starts from it. */
 const owns = new WeakMap<ContentCatalog, OwnLibrary>();
