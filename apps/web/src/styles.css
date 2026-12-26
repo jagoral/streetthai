@@ -33,7 +33,7 @@
 @custom-variant not-landing (html:not([data-landing]) &);
 /* A phone that is not tall, where the head of a page must leave the room to the words. */
 @custom-variant compact {
-  @media (height < 43.75rem) and (width < 64rem) {
+  @media (height < 43.75rem) and (width < 1024px) {
     @slot;
   }
 }
