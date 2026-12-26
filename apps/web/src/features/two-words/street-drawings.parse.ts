@@ -19,5 +19,8 @@ const drawingsSchema = z.object({
   palm: text,
   cloud: text,
   pole: text,
+  mango: text,
+  banana: text,
+  tee: text,
   heads: z.object({ cat: text, elephant: text, dog: text }),
 });

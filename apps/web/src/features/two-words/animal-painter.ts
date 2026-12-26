@@ -1,7 +1,35 @@
 import { clamp, ease, mix } from "./motion-tools.ts";
 import { paint, type StreetDrawings } from "./street-drawings.ts";
-import type { StreetWorld } from "./street-world.ts";
 import type { Animal } from "./two-words-library.ts";
+
+/** How an animal stands at one moment. */
+export interface AnimalPose {
+  readonly animal: Animal;
+  readonly time: number;
+  /** From the back legs to the front legs. */
+  readonly length: number;
+  /** How high above the street it is, in units of the street. */
+  readonly height: number;
+  /** How fast it grows, which stretches it for a moment. */
+  readonly growing: number;
+  /** 1 while it is heavy and pressed down. */
+  readonly pressed: number;
+  readonly stride: number;
+  /** 1 while its legs run. */
+  readonly striding: number;
+  readonly flick: number;
+  readonly ears: number;
+  readonly eyes: Eyes;
+  readonly hasSunglasses: boolean;
+}
+
+export interface Eyes {
+  readonly open: number;
+  readonly wide: number;
+  /** Where it looks, from -1 to 1. */
+  readonly x: number;
+  readonly y: number;
+}
 
 /** Where the top of the head is, in units of the animal. */
 export interface HeadTop {
@@ -16,38 +44,35 @@ export interface HeadTop {
 export function paintAnimal(
   context: CanvasRenderingContext2D,
   { heads }: Pick<StreetDrawings, "heads">,
-  world: StreetWorld,
+  pose: AnimalPose,
 ): HeadTop {
-  const look = looks[world.animal];
-  const length = world.length.value;
-  const air = clamp(world.height.value / 40);
-  const squash = clamp(world.size.speed * 0.035, -0.16, 0.2) - world.wide.value * 0.2;
-  const breath = Math.sin(world.time * 2.1) * 0.6;
-  const body = bodyOf(world, look);
+  const look = looks[pose.animal];
+  const length = pose.length;
+  const air = clamp(pose.height / 40);
+  const squash = clamp(pose.growing * 0.035, -0.16, 0.2) - pose.pressed * 0.2;
+  const breath = Math.sin(pose.time * 2.1) * 0.6;
+  const body = bodyOf(pose, look);
   context.save();
   context.scale(1 - squash * 0.75, 1 + squash);
-  paintTail(context, world, look);
-  paintLeg(context, world, look, { x: 13, isFar: true, phase: 1.4, isFront: false, air });
-  paintLeg(context, world, look, { x: length - 1, isFar: true, phase: 3.6, isFront: true, air });
+  paintTail(context, pose, look);
+  paintLeg(context, pose, look, { x: 13, isFar: true, phase: 1.4, isFront: false, air });
+  paintLeg(context, pose, look, { x: length - 1, isFar: true, phase: 3.6, isFront: true, air });
   paintBody(context, look, body, breath);
-  paintLeg(context, world, look, { x: 4, isFar: false, phase: 0, isFront: false, air });
-  paintLeg(context, world, look, { x: length - 12, isFar: false, phase: 2.2, isFront: true, air });
-  if (world.shirt === "large") paintLargeShirt(context, world, body);
-  if (world.shirt === "small") paintSmallShirt(context, world, body);
+  paintLeg(context, pose, look, { x: 4, isFar: false, phase: 0, isFront: false, air });
+  paintLeg(context, pose, look, { x: length - 12, isFar: false, phase: 2.2, isFront: true, air });
 
-  const sunk = world.shirt === "large" ? 13 * (1 - world.shirtOn.value) : 0;
   const x = length + 7;
-  const y = -body.top - 7 + waveAt(world, length) - breath + sunk;
+  const y = -body.top - 7 + waveAt(pose, length) - breath;
   context.save();
   context.translate(x, y);
-  const nod = clamp(world.ears.value * 0.12, -0.2, 0.2);
-  context.rotate(Math.sin(world.time * 1.3) * 0.02 + world.eyes.x * 0.05 + nod);
+  const nod = clamp(pose.ears * 0.12, -0.2, 0.2);
+  context.rotate(Math.sin(pose.time * 1.3) * 0.02 + pose.eyes.x * 0.05 + nod);
   context.scale(look.head, look.head);
-  paint(context, heads[world.animal]);
-  paintEyes(context, world, look);
-  if (look.mouth !== undefined) paintMouth(context, world.eyes.wide, look.mouth);
+  paint(context, heads[pose.animal]);
+  if (pose.hasSunglasses) paintSunglasses(context, look);
+  else paintEyes(context, pose, look);
+  if (look.mouth !== undefined) paintMouth(context, pose.eyes.wide, look.mouth);
   context.restore();
-  if (world.shirt === "large") paintCollar(context, world, x, y);
   context.restore();
   return { x: x * (1 - squash * 0.75), y: (y - look.crown) * (1 + squash) };
 }
@@ -136,20 +161,20 @@ interface Point {
   readonly y: number;
 }
 
-function bodyOf(world: StreetWorld, look: Look): Body {
-  const length = world.length.value;
+function bodyOf(pose: AnimalPose, look: Look): Body {
+  const length = pose.length;
   const [back, front, half] = [-3, length + 9, look.body / 2];
   const count = length > 110 ? Math.ceil(length / 26) : 6;
   const spine = Array.from({ length: count + 1 }, (_, index) => {
     const x = mix(back + half * 0.8, front - half * 0.8, index / count);
-    return { x, y: waveAt(world, x) };
+    return { x, y: waveAt(pose, x) };
   });
   return { top: look.belly + look.body, belly: look.belly, back, front, spine };
 }
 
 /** A long body moves like a wave while it runs. */
-function waveAt({ length, striding, time }: StreetWorld, x: number): number {
-  if (length.value <= 110) return 0;
+function waveAt({ length, striding, time }: AnimalPose, x: number): number {
+  if (length <= 110) return 0;
   return (
     Math.sin(x * 0.012 - time * 7) * 3.2 * striding + Math.sin(x * 0.009 + 1) * 1.6 * (1 - striding)
   );
@@ -209,9 +234,9 @@ function paintStripes(
   }
 }
 
-function paintTail(context: CanvasRenderingContext2D, world: StreetWorld, look: Look): void {
-  const flick = ease(world.flick > 0.5 ? (1 - world.flick) * 2 : world.flick * 2);
-  const sway = Math.sin(world.time * 2.6) * 5;
+function paintTail(context: CanvasRenderingContext2D, pose: AnimalPose, look: Look): void {
+  const flick = ease(pose.flick > 0.5 ? (1 - pose.flick) * 2 : pose.flick * 2);
+  const sway = Math.sin(pose.time * 2.6) * 5;
   const root = -(look.belly + look.body - 9);
   context.beginPath();
   context.moveTo(1, root);
@@ -243,14 +268,14 @@ interface Leg {
 
 function paintLeg(
   context: CanvasRenderingContext2D,
-  world: StreetWorld,
+  pose: AnimalPose,
   look: Look,
   { x, isFar, phase, isFront, air }: Leg,
 ): void {
-  const isStill = !isFront && world.length.value > 110;
-  const stride = isStill ? 0 : world.striding;
-  const step = world.stride + phase;
-  const dangle = air * (Math.sin(world.time * 2.4 + phase) * 0.24 + (isFront ? -0.12 : 0.16));
+  const isStill = !isFront && pose.length > 110;
+  const stride = isStill ? 0 : pose.striding;
+  const step = pose.stride + phase;
+  const dangle = air * (Math.sin(pose.time * 2.4 + phase) * 0.24 + (isFront ? -0.12 : 0.16));
   const height = look.belly + 14;
   const lift = stride * Math.max(0, Math.cos(step)) * 6;
   const corners = [2, 2, look.leg * 0.42, look.leg * 0.42];
@@ -270,7 +295,7 @@ function paintLeg(
   context.restore();
 }
 
-function paintEyes(context: CanvasRenderingContext2D, { eyes }: StreetWorld, look: Look): void {
+function paintEyes(context: CanvasRenderingContext2D, { eyes }: AnimalPose, look: Look): void {
   const open = clamp(eyes.open);
   const radius = look.eye * (1 + eyes.wide * 0.22);
   for (const x of [-look.eyeX, look.eyeX]) {
@@ -336,101 +361,28 @@ function paintMouth(context: CanvasRenderingContext2D, wide: number, y: number):
   context.stroke();
 }
 
-const cloth = "#e2583e";
-const clothShade = "#b83f2c";
-
-/** A shirt for somebody much smaller: it covers the shoulders and nothing else. */
-function paintSmallShirt(context: CanvasRenderingContext2D, world: StreetWorld, body: Body): void {
-  const drop = -150 * world.shirtOn.value;
-  const [from, to] = [body.front - 41, body.front - 3];
-  const top = -body.top - 2.5 + drop;
-  context.fillStyle = cloth;
-  context.beginPath();
-  context.moveTo(from, top + 1);
-  context.quadraticCurveTo((from + to) / 2, top - 3, to, top + 2);
-  context.lineTo(to + 6, top + 20);
-  context.quadraticCurveTo((from + to) / 2, top + 25, from - 2, top + 19);
-  context.closePath();
-  context.fill();
-  context.fillStyle = clothShade;
-  context.beginPath();
-  context.roundRect(to - 17, top + 12, 14, 19, 4);
-  context.fill();
-  for (const [x, y] of [
-    [from + 8, top + 8],
-    [from + 20, top + 15],
-    [to - 6, top + 7],
-  ] as const)
-    flower(context, x, y, 1);
-}
-
-/** A shirt for somebody much larger: a tent with an animal in it. */
-function paintLargeShirt(context: CanvasRenderingContext2D, world: StreetWorld, body: Body): void {
-  const drop = -190 * world.shirtOn.value;
-  const sway = Math.sin(world.time * 1.7) * 1.6;
-  const top = -body.top - 5 + drop;
-  const [from, to] = [body.back - 15, body.front + 15];
-  context.fillStyle = cloth;
-  context.beginPath();
-  context.moveTo(from + 16, top + 6);
-  context.quadraticCurveTo((from + to) / 2, top - 3, to - 12, top + 2);
-  context.quadraticCurveTo(to + 6, top + 26, to + 9 + sway, -7 + drop);
-  const folds = 6;
-  for (let index = 0; index < folds; index++) {
-    const share = (index + 0.5) / folds;
-    const next = (index + 1) / folds;
-    context.quadraticCurveTo(
-      mix(to + 9 + sway, from - 7 + sway, share),
-      (index % 2 === 0 ? -1 : -11) + drop,
-      mix(to + 9 + sway, from - 7 + sway, next),
-      -7 + drop,
-    );
-  }
-  context.quadraticCurveTo(from - 2, top + 22, from + 16, top + 6);
-  context.fill();
-  context.strokeStyle = clothShade;
-  context.lineWidth = 2.4;
-  context.lineCap = "round";
-  for (const share of [0.22, 0.5, 0.76]) {
-    const x = mix(from, to, share);
+function paintSunglasses(context: CanvasRenderingContext2D, look: Look): void {
+  const [wide, high] = [look.eye * 1.45, look.eye * 1.15];
+  context.fillStyle = "#1b2433";
+  for (const x of [-look.eyeX, look.eyeX]) {
     context.beginPath();
-    context.moveTo(x + (share - 0.5) * -8, top + 24);
-    context.quadraticCurveTo(x, top + 44, x + sway * 0.6 + (share - 0.5) * 8, -12 + drop);
+    context.roundRect(x - wide, look.eyeY - high * 0.8, wide * 2, high * 2, [3, 3, wide, wide]);
+    context.fill();
+  }
+  context.strokeStyle = "#1b2433";
+  context.lineWidth = 2.6;
+  context.beginPath();
+  context.moveTo(-look.eyeX * 2.1, look.eyeY - high * 0.5);
+  context.lineTo(look.eyeX * 2.1, look.eyeY - high * 0.5);
+  context.stroke();
+  context.strokeStyle = "#ffffff";
+  context.lineWidth = 1.5;
+  for (const x of [-look.eyeX, look.eyeX]) {
+    context.beginPath();
+    context.moveTo(x - wide * 0.5, look.eyeY + high * 0.3);
+    context.lineTo(x - wide * 0.05, look.eyeY - high * 0.35);
     context.stroke();
   }
-  for (const [share, y] of [
-    [0.12, 34],
-    [0.34, 18],
-    [0.38, 50],
-    [0.62, 34],
-    [0.86, 52],
-  ] as const)
-    flower(context, mix(from, to, share), top + y, 1.6);
-}
-
-function paintCollar(
-  context: CanvasRenderingContext2D,
-  world: StreetWorld,
-  x: number,
-  y: number,
-): void {
-  const drop = -190 * world.shirtOn.value;
-  context.fillStyle = clothShade;
-  context.beginPath();
-  context.ellipse(x, y + 23 + drop, 27, 9, 0, 0, Math.PI);
-  context.lineTo(x - 27, y + 19 + drop);
-  context.quadraticCurveTo(x, y + 29 + drop, x + 27, y + 19 + drop);
-  context.closePath();
-  context.fill();
-}
-
-function flower(context: CanvasRenderingContext2D, x: number, y: number, size: number): void {
-  for (let index = 0; index < 5; index++) {
-    const angle = index * ((Math.PI * 2) / 5) - Math.PI / 2;
-    const [petalX, petalY] = [x + Math.cos(angle) * 2.3 * size, y + Math.sin(angle) * 2.3 * size];
-    dot(context, petalX, petalY, 1.8 * size, 1.8 * size, "#ffffff");
-  }
-  dot(context, x, y, 1.3 * size, 1.3 * size, "#ffd83d");
 }
 
 function dot(

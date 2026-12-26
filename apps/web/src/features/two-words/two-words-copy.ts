@@ -4,15 +4,19 @@ export const twoWordsTitle = "Two words";
 
 export const twoWordsCopy = {
   close: "Close",
-  animals: "Animals",
-  words: "Words that describe",
-  loading: "Loading the street",
+  words: "Words that change it",
+  reset: "Start again",
+  first: "Touch the cat",
   failed: "The street did not load.",
   again: "Try again",
 } as const;
 
 /** What the street shows, for somebody who does not see it. */
-export function sceneWords({ animal, quality }: TwoWordsView): string {
-  if (animal === undefined) return "A street in Thailand. A cat sleeps with a duck on its head.";
-  return `A street in Thailand with this animal: ${animal}${quality === undefined ? "" : `, ${quality}`}.`;
+export function sceneWords({ toy, qualities }: TwoWordsView): string {
+  if (toy === undefined)
+    return "A street in Thailand on a sunny day, with a cat, a tuk-tuk, a chair, a tree and a shirt.";
+  const name = toy === "tuktuk" ? "tuk-tuk" : toy;
+  return qualities.length === 0
+    ? `A street in Thailand. You have touched this: ${name}.`
+    : `A street in Thailand. The ${name} is now ${qualities.join(", ")}.`;
 }

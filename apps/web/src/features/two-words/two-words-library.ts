@@ -1,8 +1,8 @@
 import type { ContentCatalog, Syllable, Voice, WordCard } from "@streetthai/content";
 
-/** A recorded word or line in one voice, with the time of each syllable. */
+/** A recorded word in one voice, with the time of each syllable. */
 export interface Spoken {
-  readonly id: SpokenId;
+  readonly id: WordId;
   readonly meaning: string;
   readonly url: string;
   readonly syllables: readonly SpokenSyllable[];
@@ -16,90 +16,123 @@ export interface SpokenSyllable {
   readonly to: number;
 }
 
-/** Every word and line of the street in one voice. */
-export type SpokenLibrary = Readonly<Record<SpokenId, Spoken>>;
+/** Every word of the street in one voice. */
+export type SpokenLibrary = ReadonlyMap<WordId, Spoken>;
 
-export type Animal = keyof typeof animalWords;
+/** The things in the street that can be touched. */
+export type ToyId = keyof typeof toyWords;
 
+/** The words that change a thing. */
 export type Quality = keyof typeof qualityWords;
 
-export type StallLine = keyof typeof stallLines;
+export type WordId = ToyId | Quality;
 
-export type SpokenId = Animal | Quality | StallLine;
+export type Animal = "cat" | "dog" | "elephant";
 
-export const animals = ["cat", "elephant", "dog"] as const satisfies readonly Animal[];
+/** Two words with opposite meanings. The second undoes the first. */
+export const opposites = [
+  ["big", "small"],
+  ["long", "short"],
+  ["light", "heavy"],
+  ["fast", "slow"],
+] as const satisfies readonly (readonly [Quality, Quality])[];
 
-/** Finds the words and lines in the library, in both voices. `undefined` while one is missing or has no clip. */
+/** Finds the words in the library, in both voices. `undefined` while one is missing or has no clip. */
 export async function loadSpokenLibraries(
-  content: Pick<ContentCatalog, "getPhrase" | "loadWordSet">,
+  content: Pick<ContentCatalog, "loadWordSet">,
 ): Promise<Readonly<Record<Voice, SpokenLibrary>> | undefined> {
-  const [animalSet, qualitySet, tooSmall, bigger, cute] = await Promise.all([
-    content.loadWordSet("animals"),
-    content.loadWordSet("size-weight-age-speed"),
-    content.getPhrase(stallLines.tooSmall),
-    content.getPhrase(stallLines.bigger),
-    content.getPhrase(stallLines.cute),
-  ]);
-  const libraryOf = (voice: Voice): SpokenLibrary | undefined => {
-    const say = (id: SpokenId, card: Card | undefined, meaning = card?.meaning) =>
-      spokenOf(id, card, voice, meaning);
-    const cat = say("cat", word(animalSet, animalWords.cat));
-    const elephant = say("elephant", word(animalSet, animalWords.elephant));
-    const dog = say("dog", word(animalSet, animalWords.dog));
-    const big = say("big", word(qualitySet, qualityWords.big));
-    const small = say("small", word(qualitySet, qualityWords.small));
-    const long = say("long", word(qualitySet, qualityWords.long));
-    const light = say("light", word(qualitySet, qualityWords.light), "light, not heavy");
-    const heavy = say("heavy", word(qualitySet, qualityWords.heavy));
-    const fast = say("fast", word(qualitySet, qualityWords.fast));
-    const slow = say("slow", word(qualitySet, qualityWords.slow));
-    const small2 = say("tooSmall", tooSmall);
-    const bigger2 = say("bigger", bigger);
-    const cute2 = say("cute", cute);
-    if (!cat || !elephant || !dog || !big || !small || !long || !light || !heavy) return undefined;
-    if (!fast || !slow || !small2 || !bigger2 || !cute2) return undefined;
-    const words = { cat, elephant, dog, big, small, long, light, heavy, fast, slow };
-    return { ...words, tooSmall: small2, bigger: bigger2, cute: cute2 };
-  };
-  const [male, female] = [libraryOf("male"), libraryOf("female")];
+  const sets = [...new Set(Object.values(sources).map(({ set }) => set))];
+  const cards = (await Promise.all(sets.map((set) => content.loadWordSet(set)))).flatMap(
+    (words) => words ?? [],
+  );
+  const [male, female] = [libraryOf(cards, "male"), libraryOf(cards, "female")];
   return male === undefined || female === undefined ? undefined : { male, female };
 }
 
-const animalWords = { cat: "word-cat", elephant: "word-elephant", dog: "word-dog" } as const;
-
-const qualityWords = {
-  big: "word-big",
-  small: "word-small",
-  long: "word-long-length",
-  light: "word-light-weight",
-  heavy: "word-heavy",
-  fast: "word-fast",
-  slow: "word-slow",
-} as const;
-
-const stallLines = { tooSmall: "too-tight", bigger: "have-a-bigger-one", cute: "so-cute" } as const;
-
-type Card = Pick<WordCard, "meaning" | "lines">;
-
-function word(set: readonly WordCard[] | undefined, id: string): WordCard | undefined {
-  return set?.find((card) => card.id === id);
+/** The word of a thing or a quality. Every library has all of them. */
+export function spokenWord(library: SpokenLibrary, id: WordId): Spoken {
+  const spoken = library.get(id);
+  if (spoken === undefined) throw new MissingWordError(id);
+  return spoken;
 }
 
-function spokenOf(
-  id: SpokenId,
-  card: Card | undefined,
-  voice: Voice,
-  meaning: string | undefined,
-): Spoken | undefined {
-  const line = card?.lines[voice];
-  const { url, timing } = line?.clip ?? {};
-  if (meaning === undefined || line === undefined || !url || timing === undefined) return undefined;
+export class MissingWordError extends Error {
+  constructor(id: WordId) {
+    super(`The library of the street has no word "${id}".`);
+    this.name = "MissingWordError";
+  }
+}
+
+interface WordSource {
+  readonly set: string;
+  readonly id: string;
+  /** In place of the meaning in the library, where that one is long. */
+  readonly meaning?: string;
+}
+
+const toyWords = {
+  cat: { set: "animals", id: "word-cat" },
+  dog: { set: "animals", id: "word-dog" },
+  elephant: { set: "animals", id: "word-elephant" },
+  sun: { set: "weather-and-nature", id: "word-sun" },
+  tree: { set: "weather-and-nature", id: "word-tree" },
+  shirt: { set: "clothes", id: "word-shirt" },
+  chair: { set: "in-your-room", id: "word-chair" },
+  tuktuk: { set: "transport-words", id: "word-tuk-tuk" },
+  mango: { set: "fruits", id: "word-mango" },
+  banana: { set: "fruits", id: "word-banana" },
+} as const satisfies Readonly<Record<string, WordSource>>;
+
+const describing = "size-weight-age-speed";
+
+const qualityWords = {
+  big: { set: describing, id: "word-big" },
+  small: { set: describing, id: "word-small" },
+  long: { set: describing, id: "word-long-length" },
+  short: { set: describing, id: "word-short-length", meaning: "short" },
+  light: { set: describing, id: "word-light-weight", meaning: "not heavy" },
+  heavy: { set: describing, id: "word-heavy" },
+  fast: { set: describing, id: "word-fast" },
+  slow: { set: describing, id: "word-slow" },
+} as const satisfies Readonly<Record<string, WordSource>>;
+
+const sources: Readonly<Record<WordId, WordSource>> = { ...toyWords, ...qualityWords };
+
+const wordIds = [
+  "cat",
+  "dog",
+  "elephant",
+  "sun",
+  "tree",
+  "shirt",
+  "chair",
+  "tuktuk",
+  "mango",
+  "banana",
+  ...opposites.flat(),
+] as const satisfies readonly WordId[];
+
+function libraryOf(cards: readonly WordCard[], voice: Voice): SpokenLibrary | undefined {
+  const words = wordIds.flatMap((id) => {
+    const card = cards.find((one) => one.id === sources[id].id);
+    const spoken = card === undefined ? undefined : spokenOf(id, card, voice);
+    return spoken === undefined ? [] : [spoken];
+  });
+  return words.length === wordIds.length
+    ? new Map(words.map((spoken) => [spoken.id, spoken]))
+    : undefined;
+}
+
+function spokenOf(id: WordId, card: WordCard, voice: Voice): Spoken | undefined {
+  const line = card.lines[voice];
+  const { url, timing } = line.clip ?? {};
+  if (!url || timing === undefined) return undefined;
   const syllables = line.syllables.flatMap(({ soundSpelling, tone, joinsNext }, index) => {
     const [from, to] = [timing.starts[index], timing.ends[index]];
     if (from === undefined || to === undefined) return [];
     return [{ spelling: soundSpelling, tone, joinsNext, from, to }];
   });
   return syllables.length === line.syllables.length && syllables.length > 0
-    ? { id, meaning, url, syllables }
+    ? { id, meaning: sources[id].meaning ?? card.meaning, url, syllables }
     : undefined;
 }

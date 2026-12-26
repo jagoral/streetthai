@@ -4,7 +4,7 @@
   overflow: hidden;
   background: #74c4ee;
   color: #112d4e;
-  touch-action: manipulation;
+  touch-action: none;
   user-select: none;
   -webkit-user-select: none;
   -webkit-tap-highlight-color: transparent;
@@ -38,12 +38,10 @@
   outline-offset: 3px;
 }
 
-.two-close {
-  z-index: 1;
-  color: inherit;
+.two-round {
   position: absolute;
+  z-index: 1;
   top: calc(env(safe-area-inset-top) + 16px);
-  left: 16px;
   display: grid;
   place-items: center;
   width: 44px;
@@ -51,14 +49,25 @@
   border: 0;
   border-radius: 50%;
   background: #ffffff;
+  color: inherit;
 }
 
-.two-close svg {
-  width: 22px;
-  height: 22px;
+.two-close {
+  left: 16px;
+}
+
+.two-reset {
+  right: 16px;
+}
+
+.two-round svg {
+  width: 24px;
+  height: 24px;
+  fill: none;
   stroke: currentColor;
-  stroke-width: 2.6;
+  stroke-width: 2.4;
   stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
 .two-caption {
@@ -174,67 +183,55 @@
 
 .two-tray {
   position: absolute;
-  bottom: calc(env(safe-area-inset-bottom) + 18px);
+  bottom: calc(env(safe-area-inset-bottom) + 20px);
   left: 50%;
-  width: min(100% - 24px, 680px);
+  width: min(100% - 24px, 480px);
   transform: translateX(-50%);
-  display: grid;
-  gap: 16px;
-  justify-items: center;
 }
 
-.two-row {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 8px;
+.two-tray fieldset {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px 8px;
   margin: 0;
   padding: 0;
   border: 0;
   min-width: 0;
+  opacity: 0;
+  transform: translateY(24px);
+  transition:
+    opacity 0.3s,
+    transform 0.45s cubic-bezier(0.3, 1.4, 0.5, 1);
 }
 
-.two-face,
+.two-tray[data-open="true"] fieldset {
+  opacity: 1;
+  transform: none;
+}
+
 .two-word {
   position: relative;
+  height: 54px;
+  padding: 0;
   border: 0;
+  border-radius: 18px;
   background: #ffffff;
   box-shadow: 0 4px 0 #8996ab;
-  transition:
-    transform 0.14s,
-    box-shadow 0.14s,
-    background-color 0.2s;
-  animation: two-land 0.42s cubic-bezier(0.3, 1.5, 0.5, 1) both;
-}
-
-.two-face {
-  display: grid;
-  place-items: center;
-  width: 72px;
-  height: 64px;
-  border-radius: 22px;
-}
-
-.two-word {
-  min-width: 82px;
-  height: 52px;
-  padding: 0 16px;
-  border-radius: 18px;
   font-size: 26px;
-  line-height: 50px;
+  line-height: 52px;
   font-weight: 600;
   letter-spacing: -0.01em;
+  transition:
+    transform 0.14s,
+    box-shadow 0.14s;
 }
 
-.two-face:active,
 .two-word:active,
-.two-face[aria-pressed="true"],
 .two-word[aria-pressed="true"] {
   transform: translateY(4px);
   box-shadow: 0 0 0 #8996ab;
 }
 
-.two-face[aria-pressed="true"],
 .two-words .two-word[aria-pressed="true"] {
   background: #112d4e;
   color: #ffffff;
@@ -263,6 +260,10 @@
 }
 
 .two-failed {
+  position: absolute;
+  top: 40%;
+  left: 50%;
+  transform: translateX(-50%);
   padding: 18px 22px;
   border-radius: 24px;
   background: #ffffff;
@@ -285,22 +286,22 @@
 }
 
 @media (max-height: 520px) {
-  .two-words[data-state] .two-tray {
-    display: flex;
-    justify-content: center;
-    width: calc(100% - 24px);
+  .two-tray {
+    width: min(100% - 24px, 760px);
   }
 
-  .two-row {
-    flex-wrap: nowrap;
+  .two-tray fieldset {
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+  }
+
+  .two-caption-words {
+    padding-block: 6px 4px;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .two-hint,
-  .two-caption-word,
-  .two-face,
-  .two-word {
+  .two-caption-word {
     animation: none;
   }
 }

@@ -1,8 +1,10 @@
 import type { Voice } from "@streetthai/content";
 import { useCallback, useRef } from "react";
+import { CloseIcon } from "../../components/close-icon.tsx";
 import { Caption } from "./two-words-caption.tsx";
 import { sceneWords, twoWordsCopy, twoWordsTitle } from "./two-words-copy.ts";
-import type { Animal, SpokenLibrary } from "./two-words-library.ts";
+import { spokenWord, type SpokenLibrary } from "./two-words-library.ts";
+import { qualityOrder } from "./two-words-story.ts";
 import { useTwoWords } from "./use-two-words.ts";
 
 export interface TwoWordsScreenProps {
@@ -12,89 +14,67 @@ export interface TwoWordsScreenProps {
   readonly onClose: () => void;
 }
 
-/** A street where two Thai words together make a thing happen. */
+/** A street where you touch a thing, say what it is like in Thai, and it becomes like that. */
 export function TwoWordsScreen({ libraries, voice, random, onClose }: TwoWordsScreenProps) {
   const canvas = useRef<HTMLCanvasElement>(null);
   const tray = useRef<HTMLDivElement>(null);
   const library = libraries[voice];
-  const { state, view, story, street, onFrame, retry } = useTwoWords({
-    canvas,
-    tray,
-    library,
-    random,
-  });
+  const parts = useTwoWords({ canvas, tray, library, random });
+  const { state, view, story, street, onFrame, retry } = parts;
   const now = useCallback(() => street.world.time, [street]);
+  const isChosen = view.toy !== undefined;
 
   return (
     <main className="two-words" data-state={state}>
       <h1 className="sr-only">{twoWordsTitle}</h1>
       <canvas ref={canvas} role="img" aria-label={sceneWords(view)} />
-      <button type="button" className="two-close" aria-label={twoWordsCopy.close} onClick={onClose}>
-        <svg viewBox="0 0 22 22" aria-hidden="true">
-          <path d="M5 5L17 17M17 5L5 17" />
-        </svg>
+      <button type="button" className="two-round two-close" onClick={onClose}>
+        <span className="sr-only">{twoWordsCopy.close}</span>
+        <CloseIcon className="two-icon" />
       </button>
+      {view.hasChanged && (
+        <button type="button" className="two-round two-reset" onClick={story.reset}>
+          <span className="sr-only">{twoWordsCopy.reset}</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M5 12a7 7 0 1 0 2.4-5.3M5 4.500v4h4" />
+          </svg>
+        </button>
+      )}
       <Caption words={view.caption} now={now} onFrame={onFrame} />
-      <div ref={tray} className="two-tray">
-        {state === "failed" && (
-          <div className="two-failed" role="alert">
-            <p>{twoWordsCopy.failed}</p>
-            <button type="button" onClick={retry}>
-              {twoWordsCopy.again}
-            </button>
-          </div>
+      {state === "failed" && (
+        <div className="two-failed" role="alert">
+          <p>{twoWordsCopy.failed}</p>
+          <button type="button" onClick={retry}>
+            {twoWordsCopy.again}
+          </button>
+        </div>
+      )}
+      <div ref={tray} className="two-tray" data-open={isChosen}>
+        {state === "ready" && !isChosen && (
+          <button type="button" className="sr-only" onClick={() => story.touch("cat")}>
+            {twoWordsCopy.first}
+          </button>
         )}
-        {state !== "failed" && (
-          <>
-            <fieldset className="two-row two-animals" disabled={state === "loading"}>
-              <legend className="sr-only">{twoWordsCopy.animals}</legend>
-              {view.animals.map((animal) => (
-                <button
-                  key={animal}
-                  type="button"
-                  className="two-face"
-                  aria-pressed={view.animal === animal}
-                  aria-label={animal}
-                  onClick={() => story.pickAnimal(animal)}
-                >
-                  <Face animal={animal} />
-                  {view.hint === animal && <Hint />}
-                </button>
-              ))}
-            </fieldset>
-            {view.qualities.length > 0 && (
-              <fieldset className="two-row two-qualities">
-                <legend className="sr-only">{twoWordsCopy.words}</legend>
-                {view.qualities.map((quality) => (
-                  <button
-                    key={quality}
-                    type="button"
-                    className="two-word"
-                    data-tone={library[quality].syllables[0]?.tone}
-                    aria-pressed={view.quality === quality}
-                    onClick={() => story.pickQuality(quality)}
-                  >
-                    {library[quality].syllables.map(({ spelling }) => spelling).join("")}
-                    {view.hint === quality && <Hint />}
-                  </button>
-                ))}
-              </fieldset>
-            )}
-          </>
-        )}
+        <fieldset disabled={!isChosen}>
+          <legend className="sr-only">{twoWordsCopy.words}</legend>
+          {qualityOrder.map((quality) => {
+            const { syllables } = spokenWord(library, quality);
+            return (
+              <button
+                key={quality}
+                type="button"
+                className="two-word"
+                data-tone={syllables[0]?.tone}
+                aria-pressed={view.qualities.includes(quality)}
+                onClick={() => story.say(quality)}
+              >
+                {syllables.map(({ spelling }) => spelling).join("")}
+                {view.hint?.quality === quality && <span className="two-hint" aria-hidden="true" />}
+              </button>
+            );
+          })}
+        </fieldset>
       </div>
     </main>
   );
-}
-
-function Hint() {
-  return <span className="two-hint" aria-hidden="true" />;
-}
-
-interface FaceProps {
-  readonly animal: Animal;
-}
-
-function Face({ animal }: FaceProps) {
-  return <img src={`/two-words/${animal}.svg`} alt="" width="52" height="52" draggable={false} />;
 }

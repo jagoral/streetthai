@@ -1,4 +1,4 @@
-import type { Noise } from "./street-world.ts";
+import type { Noise } from "./toy-street.ts";
 import type { Spoken } from "./two-words-library.ts";
 
 /** Says the recorded words, and makes every other sound of the street in the browser. */
@@ -100,19 +100,9 @@ const noises: Readonly<Record<Noise, MakeNoise>> = {
   },
   fall: (room, at) =>
     tone(room, at, { from: 1100, to: 260, seconds: 0.75, volume: 0.1, type: "triangle" }),
-  pop(room, at) {
-    tone(room, at, { from: 300, to: 900, seconds: 0.09, volume: 0.28 });
-    hiss(room, at, { volume: 0.12, seconds: 0.12, below: 1400 });
-  },
   boop: (room, at) => tone(room, at, { from: 520, to: 690, seconds: 0.12, volume: 0.24 }),
   wonder: (room, at) =>
     tone(room, at, { from: 330, to: 440, seconds: 0.16, volume: 0.1, type: "triangle" }),
-  purr(room, at) {
-    for (let index = 0; index < 34; index++) {
-      const volume = 0.16 * Math.sin((Math.PI * index) / 34);
-      hiss(room, at + index * 0.041, { volume, seconds: 0.028, below: 190 });
-    }
-  },
   quack(room, at, strength) {
     for (const delay of strength < 1 ? [0] : [0, 0.17])
       tone(room, at + delay, {
@@ -130,9 +120,23 @@ const noises: Readonly<Record<Noise, MakeNoise>> = {
   },
   yawn: (room, at) =>
     tone(room, at, { from: 330, to: 150, seconds: 0.9, volume: 0.09, type: "triangle" }),
-  cloth(room, at, strength) {
-    hiss(room, at + 0.12, { volume: 0.22 * strength, seconds: 0.35, below: 2600 });
-    tone(room, at + 0.3, { from: 170, to: 90, seconds: 0.16, volume: 0.3 * strength });
+  squeeze(room, at) {
+    tone(room, at, { from: 620, to: 210, seconds: 0.26, volume: 0.13, type: "triangle" });
+    tone(room, at + 0.24, { from: 240, to: 330, seconds: 0.1, volume: 0.16 });
+  },
+  chime(room, at, strength) {
+    const low = 330 * (1 + strength * 0.5);
+    for (const [index, step] of [1, 1.25, 1.5].entries())
+      tone(room, at + index * 0.05, {
+        from: low * step,
+        to: low * step,
+        seconds: 1.1,
+        volume: 0.07,
+      });
+  },
+  sweep(room, at) {
+    hiss(room, at, { volume: 0.2, seconds: 0.4, below: 2600 });
+    tone(room, at, { from: 300, to: 760, seconds: 0.32, volume: 0.09, type: "triangle" });
   },
 };
 

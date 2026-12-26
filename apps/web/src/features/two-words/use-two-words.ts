@@ -1,9 +1,9 @@
 import { useCallback, useEffect, useState, useSyncExternalStore, type RefObject } from "react";
 import { mix } from "./motion-tools.ts";
 import { loadDrawings } from "./street-drawings.ts";
-import { createStreetPainter } from "./street-painter.ts";
 import { createStreetSound, type StreetSound } from "./street-sound.ts";
-import { createStreet, type Street } from "./street-world.ts";
+import { createToyPainter, type CanvasView, type ToyPainter } from "./toy-painter.ts";
+import { createToyStreet, type ToyStreet } from "./toy-street.ts";
 import type { SpokenLibrary } from "./two-words-library.ts";
 import { createTwoWordsStory, type TwoWordsStory, type TwoWordsView } from "./two-words-story.ts";
 
@@ -19,7 +19,7 @@ export interface TwoWords {
   readonly state: "loading" | "ready" | "failed";
   readonly view: TwoWordsView;
   readonly story: TwoWordsStory;
-  readonly street: Street;
+  readonly street: ToyStreet;
   /** Calls back after each frame, for what moves with the voice. */
   readonly onFrame: (listener: () => void) => () => void;
   readonly retry: () => void;
@@ -27,7 +27,7 @@ export interface TwoWords {
 
 export function useTwoWords({ canvas, tray, library, random }: TwoWordsOptions): TwoWords {
   const [parts] = useState(() => createParts(library, random));
-  const [loaded, setLoaded] = useState<TwoWords["state"]>("loading");
+  const [state, setState] = useState<TwoWords["state"]>("loading");
   const [attempt, setAttempt] = useState(0);
   const { story, street, sound, frames } = parts;
   const view = useSyncExternalStore(story.subscribe, story.view, story.view);
@@ -36,48 +36,35 @@ export function useTwoWords({ canvas, tray, library, random }: TwoWordsOptions):
     const element = canvas.current;
     const context = element?.getContext("2d");
     if (!element || !context) return undefined;
-    let frame = 0;
+    const stops: (() => void)[] = [];
     let isOver = false;
     const start = async () => {
       const [drawings] = await Promise.all([
         loadDrawings(drawingsUrl),
-        sound.load(Object.values(library)),
+        sound.load([...library.values()]),
       ]);
       if (isOver) return;
-      const painter = createStreetPainter(context, drawings, street.world);
-      const poke = ({ clientX, clientY }: PointerEvent) => {
-        const what = painter.at(clientX, clientY);
-        sound.unlock();
-        if (what !== undefined) street.poke(what);
-      };
-      element.addEventListener("pointerdown", poke);
-      let before: number | undefined;
-      let ground: number | undefined;
-      const paint = (now: number) => {
-        let left = Math.min(0.05, (now - (before ?? now)) / 1000);
-        before = now;
-        while (left > 0) {
-          const step = Math.min(left, 1 / 120);
-          street.step(step);
-          left -= step;
-        }
-        const seen = fit(element, tray.current);
-        ground = ground === undefined ? seen.ground : mix(ground, seen.ground, 0.1);
-        painter.paint({ ...seen, ground });
-        for (const listener of frames) listener();
-        frame = requestAnimationFrame(paint);
-      };
-      frame = requestAnimationFrame(paint);
-      setLoaded("ready");
+      const painter = createToyPainter(context, drawings, street.world);
+      stops.push(watchFingers(element, painter, parts));
+      stops.push(
+        everyFrame((seconds) => {
+          const seen = fit(element, tray.current);
+          const steps = Math.max(1, Math.ceil(seconds * 120));
+          for (let index = 0; index < steps; index++) street.step(seconds / steps, seen);
+          painter.paint(seen, story.view().hint?.toy);
+          for (const listener of frames) listener();
+        }),
+      );
+      setState("ready");
     };
     start().catch(() => {
-      if (!isOver) setLoaded("failed");
+      if (!isOver) setState("failed");
     });
     return () => {
       isOver = true;
-      cancelAnimationFrame(frame);
+      for (const stop of stops) stop();
     };
-  }, [attempt, canvas, tray, library, frames, sound, street]);
+  }, [attempt, canvas, tray, library, parts, frames, sound, street, story]);
 
   useEffect(() => () => sound.end(), [sound]);
 
@@ -89,16 +76,19 @@ export function useTwoWords({ canvas, tray, library, random }: TwoWordsOptions):
     [frames],
   );
   const retry = useCallback(() => {
-    setLoaded("loading");
+    setState("loading");
     setAttempt((count) => count + 1);
   }, []);
-  return { state: loaded, view, story, street, onFrame, retry };
+  return { state, view, story, street, onFrame, retry };
 }
 
 const drawingsUrl = "/two-words/street.json";
 
+/** How far a finger moves before it pulls the street instead of touching a thing, in px. */
+const pullsAfter = 8;
+
 interface Parts {
-  readonly street: Street;
+  readonly street: ToyStreet;
   readonly story: TwoWordsStory;
   readonly sound: StreetSound;
   readonly frames: Set<() => void>;
@@ -108,7 +98,7 @@ function createParts(library: SpokenLibrary, random: () => number): Parts {
   const sound = createStreetSound();
   const isCalm =
     typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const street = createStreet({
+  const street = createToyStreet({
     random,
     isCalm,
     makeNoise: (noise, strength) => sound.make(noise, strength),
@@ -121,7 +111,76 @@ function createParts(library: SpokenLibrary, random: () => number): Parts {
   };
 }
 
-function fit(canvas: HTMLCanvasElement, tray: HTMLElement | null) {
+/** A touch says the name of a thing, and a pull to the side walks along the street. */
+function watchFingers(
+  canvas: HTMLCanvasElement,
+  painter: ToyPainter,
+  { street, story, sound }: Parts,
+): () => void {
+  const watching = new AbortController();
+  const { signal } = watching;
+  let from: number | undefined;
+  let last = 0;
+  let isPulling = false;
+  canvas.addEventListener(
+    "pointerdown",
+    ({ clientX, pointerId }) => {
+      from = clientX;
+      last = clientX;
+      isPulling = false;
+      canvas.setPointerCapture(pointerId);
+    },
+    { signal },
+  );
+  canvas.addEventListener(
+    "pointermove",
+    ({ clientX }) => {
+      if (from === undefined) return;
+      if (Math.abs(clientX - from) > pullsAfter) isPulling = true;
+      if (isPulling) street.drag((clientX - last) / painter.scale());
+      last = clientX;
+    },
+    { signal },
+  );
+  canvas.addEventListener(
+    "pointerup",
+    ({ clientX, clientY }) => {
+      from = undefined;
+      street.release();
+      if (isPulling) return;
+      const what = painter.at(clientX, clientY);
+      if (what === "duck") {
+        sound.unlock();
+        street.pokeDuck();
+      } else if (what !== undefined) story.touch(what);
+    },
+    { signal },
+  );
+  canvas.addEventListener(
+    "pointercancel",
+    () => {
+      from = undefined;
+      street.release();
+    },
+    { signal },
+  );
+  return () => watching.abort();
+}
+
+/** Calls back on each frame with the seconds since the one before, never more than a twentieth. */
+function everyFrame(callback: (seconds: number) => void): () => void {
+  let before: number | undefined;
+  let request = requestAnimationFrame(function frame(now) {
+    callback(Math.min(0.05, (now - (before ?? now)) / 1000));
+    before = now;
+    request = requestAnimationFrame(frame);
+  });
+  return () => cancelAnimationFrame(request);
+}
+
+const grounds = new WeakMap<HTMLCanvasElement, number>();
+
+function fit(canvas: HTMLCanvasElement, tray: HTMLElement | null): CanvasView {
   const { clientWidth: width, clientHeight: height } = canvas;
   const pixelRatio = Math.min(window.devicePixelRatio || 1, 2.5);
   const [wide, high] = [Math.round(width * pixelRatio), Math.round(height * pixelRatio)];
@@ -129,6 +188,9 @@ function fit(canvas: HTMLCanvasElement, tray: HTMLElement | null) {
     canvas.width = wide;
     canvas.height = high;
   }
-  const top = tray?.getBoundingClientRect().top ?? height * 0.75;
-  return { width, height, pixelRatio, ground: Math.min(height - 214, top) - 34 };
+  const top = tray?.offsetTop ?? height * 0.8;
+  const wanted = top - Math.min(78, height * 0.09);
+  const ground = mix(grounds.get(canvas) ?? wanted, wanted, 0.12);
+  grounds.set(canvas, ground);
+  return { width, height, pixelRatio, ground };
 }

@@ -31,6 +31,7 @@ export async function loadDrawings(url: string): Promise<StreetDrawings> {
     if (!response.ok) throw new StreetDrawingsError();
     const texts = parseDrawings(await response.json());
     const { lots, heads, tuk, scooter, cart, duck, stool, palm, cloud, pole } = texts;
+    const { mango, banana, tee } = texts;
     return {
       lots: lots.map(drawingOf),
       things: {
@@ -42,6 +43,9 @@ export async function loadDrawings(url: string): Promise<StreetDrawings> {
         palm: drawingOf(palm),
         cloud: drawingOf(cloud),
         pole: drawingOf(pole),
+        mango: drawingOf(mango),
+        banana: drawingOf(banana),
+        tee: drawingOf(tee),
       },
       heads: {
         cat: drawingOf(heads.cat),
