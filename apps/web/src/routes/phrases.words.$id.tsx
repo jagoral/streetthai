@@ -34,7 +34,8 @@ export const Route = createFileRoute("/phrases/words/$id")({
 function WordSetPage() {
   const { id } = Route.useParams();
   const { content, numbersFirst } = Route.useRouteContext();
-  const set = content.wordSets.find((one) => one.id === id);
+  const found = content.wordSets.find((one) => one.id === id);
+  const set = useMemo(() => openSet(found), [found]);
   useEffect(() => {
     if (id === pricesSet) numbersFirst.set(false);
   }, [id, numbersFirst]);
