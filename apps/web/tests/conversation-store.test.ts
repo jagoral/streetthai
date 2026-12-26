@@ -145,19 +145,19 @@ test("nothing is written while there is no place to keep", () => {
   expect(written).toEqual([]);
 });
 
-test("the button back names the line, also after an answer took a line away", () => {
+test("the button back names the conversation, and in the talk from memory the line too", () => {
   expect([
     label({ part: "learn", key: "ask-name" }),
     label({ part: "talk", key: "own-name" }),
     label({ part: "lines" }),
-    label({ part: "learn", key: "nice" }, "none"),
     label({ part: "learn", key: "own-work" }, "none"),
+    label({ part: "talk", key: "own-work" }, "none"),
   ]).toEqual([
-    "Go on from line 3",
+    "Go on with your first conversation",
     "Go on with Bee, line 3",
     "Go on to your lines",
-    "Go on from line 8",
-    "Go on",
+    "Go on with your first conversation",
+    "Go on with Bee",
   ]);
 });
 
