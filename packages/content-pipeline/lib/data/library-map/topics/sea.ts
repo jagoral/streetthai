@@ -8,7 +8,7 @@ export const sea: MapTopic = {
   promise: "Go swimming, have lunch by the sea and take a boat.",
   bestKnown: "lets-go-swimming",
   story:
-    "You and Nat take the first bus to the sea. You swim, sit on a mat in the shade and have lunch by the water. Then you take a small boat to an island.",
+    "You and Nat go to the sea. You swim, sit on a mat in the shade and have lunch by the water. Then you take a small boat to an island.",
   canSay: "You can invite a friend to swim, order lunch by the sea and ask about a boat, in Thai.",
   cultureNotes: [],
   scenes: [
@@ -59,6 +59,18 @@ export const sea: MapTopic = {
           verbs: [],
           warnings: [],
           replies: ["Yes, it's very cold!", "I think it's nice."],
+        },
+        {
+          id: "shower-here",
+          meaning: "Is there a shower here?",
+          intent:
+            "Ask a seller on the beach where people wash off the salt: have, a place to shower, or not. No word for here: it is clear, and the line would have the same sound twice.",
+          hint: "Keep the line and the replies. The tip, in exactly these words: There is often a small charge, so ask tâo-rài, how much. For the restroom, say hɔ̂ng-náam.",
+          sentence: "question",
+          to: "seller",
+          verbs: ["have"],
+          warnings: [],
+          replies: ["Yes, it's behind the shop.", "Yes, twenty baht."],
         },
       ],
     },
@@ -112,18 +124,6 @@ export const sea: MapTopic = {
           verbs: ["ask-for"],
           warnings: [],
           replies: ["One glass or a bucket?", "Sure, one moment."],
-        },
-        {
-          id: "shower-here",
-          meaning: "Is there a shower here?",
-          intent:
-            "Ask a seller on the beach where people wash off the salt: have, a place to shower, or not. No word for here: it is clear, and the line would have the same sound twice.",
-          hint: "Keep the line and the replies. The tip, in exactly these words: There is often a small charge, so ask tâo-rài, how much. For the restroom, say hɔ̂ng-náam.",
-          sentence: "question",
-          to: "seller",
-          verbs: ["have"],
-          warnings: [],
-          replies: ["Yes, it's behind the shop.", "Yes, twenty baht."],
         },
       ],
     },
@@ -251,18 +251,6 @@ export const sea: MapTopic = {
           replies: ["From that pier.", "Right here on the beach."],
         },
         {
-          id: "when-boat-back",
-          meaning: "What time does the boat come back?",
-          intent:
-            "Ask when the boat returns: boat, come back, what time. Name the boat, or it can be heard as 'when do you go home?'.",
-          hint: "Keep the line, the Word Meanings and the first reply. The second reply uses everyday words for lunch: after, eat, rice, noon. The tip, in exactly these words: Ask this before you pay, so that you know how long you can stay.",
-          sentence: "question",
-          to: "staff",
-          verbs: ["come"],
-          warnings: [],
-          replies: ["At four in the afternoon.", "After lunch."],
-        },
-        {
           id: "are-we-going-now",
           meaning: "Is the boat leaving now?",
           intent:
@@ -273,6 +261,18 @@ export const sea: MapTopic = {
           verbs: ["go"],
           warnings: [],
           replies: ["Yes, please get on.", "In five minutes."],
+        },
+        {
+          id: "when-boat-back",
+          meaning: "What time does the boat come back?",
+          intent:
+            "Ask when the boat returns: boat, come back, what time. Name the boat, or it can be heard as 'when do you go home?'.",
+          hint: "Keep the line, the Word Meanings and the first reply. The second reply uses everyday words for lunch: after, eat, rice, noon. The tip, in exactly these words: Ask this before you pay, so that you know how long you can stay.",
+          sentence: "question",
+          to: "staff",
+          verbs: ["come"],
+          warnings: [],
+          replies: ["At four in the afternoon.", "After lunch."],
         },
       ],
     },

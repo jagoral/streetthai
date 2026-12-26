@@ -342,53 +342,6 @@
       }
     },
     {
-      "id": "word-do-speak",
-      "status": "generated",
-      "meaning": "speak",
-      "lines": {
-        "male": {
-          "thai": "พูด",
-          "syllables": [
-            {
-              "soundSpelling": "pûut",
-              "tone": "falling",
-              "joinsNext": false
-            }
-          ],
-          "wordMeanings": ["speak"],
-          "clip": {
-            "url": "https://audio.streetthai.app/preview/about-me/build-speak-male-11d19a268558.mp3",
-            "source": "preview",
-            "timing": {
-              "starts": [0.24],
-              "ends": [0.98],
-              "length": 1.33
-            }
-          }
-        },
-        "female": {
-          "thai": "พูด",
-          "syllables": [
-            {
-              "soundSpelling": "pûut",
-              "tone": "falling",
-              "joinsNext": false
-            }
-          ],
-          "wordMeanings": ["speak"],
-          "clip": {
-            "url": "https://audio.streetthai.app/preview/about-me/build-speak-female-de0828c9d04f.mp3",
-            "source": "preview",
-            "timing": {
-              "starts": [0.14],
-              "ends": [0.98],
-              "length": 1.2
-            }
-          }
-        }
-      }
-    },
-    {
       "id": "word-do-live",
       "status": "generated",
       "meaning": "be at, live",

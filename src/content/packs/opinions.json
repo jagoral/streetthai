@@ -48,8 +48,8 @@
       },
       {
         "id": "between-friends",
-        "title": "Between friends",
-        "phrases": ["can-you-do-it", "i-cant", "just-joking", "let-me-think"]
+        "title": "When Nat asks for help",
+        "phrases": ["can-you-do-it", "let-me-think", "i-cant", "just-joking"]
       }
     ],
     "bestKnown": "maybe"
@@ -4560,6 +4560,252 @@
       ]
     },
     {
+      "id": "let-me-think",
+      "status": "generated",
+      "meaning": "Let me think for a moment.",
+      "tip": "Say it when you need a moment to find a Thai word.",
+      "lines": {
+        "male": {
+          "thai": "ขอคิดแป๊บนึงครับ",
+          "particle": "kráp",
+          "syllables": [
+            {
+              "soundSpelling": "kɔ̌ɔ",
+              "tone": "rising",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kít",
+              "tone": "high",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "bpɛ́p",
+              "tone": "high",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "nʉng",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kráp",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["ask to", "think", "a moment"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/opinions/let-me-think-male-e3eb38f0d884.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.18, 0.5, 0.82, 1.1, 1.32],
+              "ends": [0.5, 0.82, 1.08, 1.32, 1.56],
+              "length": 1.72
+            }
+          }
+        },
+        "female": {
+          "thai": "ขอคิดแป๊บนึงค่ะ",
+          "particle": "kâ",
+          "syllables": [
+            {
+              "soundSpelling": "kɔ̌ɔ",
+              "tone": "rising",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kít",
+              "tone": "high",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "bpɛ́p",
+              "tone": "high",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "nʉng",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kâ",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["ask to", "think", "a moment"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/opinions/let-me-think-female-c134acaaa35b.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.14, 0.46, 0.72, 1, 1.3],
+              "ends": [0.44, 0.72, 0.98, 1.3, 1.54],
+              "length": 1.8
+            }
+          }
+        }
+      },
+      "replyVariants": [
+        {
+          "meaning": "Take your time.",
+          "lines": {
+            "male": {
+              "thai": "ไม่ต้องรีบนะครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "mâi",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "dtɔ̂ng",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "rîip",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ná",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["not", "have to", "hurry", "okay?"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/opinions/let-me-think-reply-1-male-47a2258f22f7.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.24, 0.48, 0.8, 1.14, 1.32],
+                  "ends": [0.48, 0.78, 1.14, 1.32, 1.7],
+                  "length": 1.96
+                }
+              }
+            },
+            "female": {
+              "thai": "ไม่ต้องรีบนะคะ",
+              "particle": "ká",
+              "syllables": [
+                {
+                  "soundSpelling": "mâi",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "dtɔ̂ng",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "rîip",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ná",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ká",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["not", "have to", "hurry", "okay?"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/opinions/let-me-think-reply-1-female-6061f92bdf88.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.16, 0.4, 0.68, 1.02, 1.2],
+                  "ends": [0.38, 0.66, 1, 1.18, 1.52],
+                  "length": 1.8
+                }
+              }
+            }
+          }
+        },
+        {
+          "meaning": "OK.",
+          "lines": {
+            "male": {
+              "thai": "โอเคครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "oo",
+                  "tone": "mid",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "kee",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["OK"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/getting-around/turn-right-ahead-reply-2-male-ab79fe65fdde.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.1, 0.26, 0.86],
+                  "ends": [0.26, 0.52, 1.28],
+                  "length": 1.65
+                }
+              }
+            },
+            "female": {
+              "thai": "โอเคค่ะ",
+              "particle": "kâ",
+              "syllables": [
+                {
+                  "soundSpelling": "oo",
+                  "tone": "mid",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "kee",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kâ",
+                  "tone": "falling",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["OK"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/getting-around/turn-right-ahead-reply-2-female-04b6f44481cd.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.1, 0.26, 0.8],
+                  "ends": [0.26, 0.48, 1.08],
+                  "length": 1.49
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
       "id": "i-cant",
       "status": "generated",
       "meaning": "I can't.",
@@ -5014,252 +5260,6 @@
                   "starts": [0.1, 0.16, 0.72, 1.18],
                   "ends": [0.16, 0.7, 1.18, 1.5],
                   "length": 1.8
-                }
-              }
-            }
-          }
-        }
-      ]
-    },
-    {
-      "id": "let-me-think",
-      "status": "generated",
-      "meaning": "Let me think for a moment.",
-      "tip": "Say it when you need a moment to find a Thai word.",
-      "lines": {
-        "male": {
-          "thai": "ขอคิดแป๊บนึงครับ",
-          "particle": "kráp",
-          "syllables": [
-            {
-              "soundSpelling": "kɔ̌ɔ",
-              "tone": "rising",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "kít",
-              "tone": "high",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "bpɛ́p",
-              "tone": "high",
-              "joinsNext": true
-            },
-            {
-              "soundSpelling": "nʉng",
-              "tone": "mid",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "kráp",
-              "tone": "high",
-              "joinsNext": false
-            }
-          ],
-          "wordMeanings": ["ask to", "think", "a moment"],
-          "clip": {
-            "url": "https://audio.streetthai.app/preview/opinions/let-me-think-male-e3eb38f0d884.mp3",
-            "source": "preview",
-            "timing": {
-              "starts": [0.18, 0.5, 0.82, 1.1, 1.32],
-              "ends": [0.5, 0.82, 1.08, 1.32, 1.56],
-              "length": 1.72
-            }
-          }
-        },
-        "female": {
-          "thai": "ขอคิดแป๊บนึงค่ะ",
-          "particle": "kâ",
-          "syllables": [
-            {
-              "soundSpelling": "kɔ̌ɔ",
-              "tone": "rising",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "kít",
-              "tone": "high",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "bpɛ́p",
-              "tone": "high",
-              "joinsNext": true
-            },
-            {
-              "soundSpelling": "nʉng",
-              "tone": "mid",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "kâ",
-              "tone": "falling",
-              "joinsNext": false
-            }
-          ],
-          "wordMeanings": ["ask to", "think", "a moment"],
-          "clip": {
-            "url": "https://audio.streetthai.app/preview/opinions/let-me-think-female-c134acaaa35b.mp3",
-            "source": "preview",
-            "timing": {
-              "starts": [0.14, 0.46, 0.72, 1, 1.3],
-              "ends": [0.44, 0.72, 0.98, 1.3, 1.54],
-              "length": 1.8
-            }
-          }
-        }
-      },
-      "replyVariants": [
-        {
-          "meaning": "Take your time.",
-          "lines": {
-            "male": {
-              "thai": "ไม่ต้องรีบนะครับ",
-              "particle": "kráp",
-              "syllables": [
-                {
-                  "soundSpelling": "mâi",
-                  "tone": "falling",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "dtɔ̂ng",
-                  "tone": "falling",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "rîip",
-                  "tone": "falling",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "ná",
-                  "tone": "high",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "kráp",
-                  "tone": "high",
-                  "joinsNext": false
-                }
-              ],
-              "wordMeanings": ["not", "have to", "hurry", "okay?"],
-              "clip": {
-                "url": "https://audio.streetthai.app/preview/opinions/let-me-think-reply-1-male-47a2258f22f7.mp3",
-                "source": "preview",
-                "timing": {
-                  "starts": [0.24, 0.48, 0.8, 1.14, 1.32],
-                  "ends": [0.48, 0.78, 1.14, 1.32, 1.7],
-                  "length": 1.96
-                }
-              }
-            },
-            "female": {
-              "thai": "ไม่ต้องรีบนะคะ",
-              "particle": "ká",
-              "syllables": [
-                {
-                  "soundSpelling": "mâi",
-                  "tone": "falling",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "dtɔ̂ng",
-                  "tone": "falling",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "rîip",
-                  "tone": "falling",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "ná",
-                  "tone": "high",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "ká",
-                  "tone": "high",
-                  "joinsNext": false
-                }
-              ],
-              "wordMeanings": ["not", "have to", "hurry", "okay?"],
-              "clip": {
-                "url": "https://audio.streetthai.app/preview/opinions/let-me-think-reply-1-female-6061f92bdf88.mp3",
-                "source": "preview",
-                "timing": {
-                  "starts": [0.16, 0.4, 0.68, 1.02, 1.2],
-                  "ends": [0.38, 0.66, 1, 1.18, 1.52],
-                  "length": 1.8
-                }
-              }
-            }
-          }
-        },
-        {
-          "meaning": "OK.",
-          "lines": {
-            "male": {
-              "thai": "โอเคครับ",
-              "particle": "kráp",
-              "syllables": [
-                {
-                  "soundSpelling": "oo",
-                  "tone": "mid",
-                  "joinsNext": true
-                },
-                {
-                  "soundSpelling": "kee",
-                  "tone": "mid",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "kráp",
-                  "tone": "high",
-                  "joinsNext": false
-                }
-              ],
-              "wordMeanings": ["OK"],
-              "clip": {
-                "url": "https://audio.streetthai.app/preview/getting-around/turn-right-ahead-reply-2-male-ab79fe65fdde.mp3",
-                "source": "preview",
-                "timing": {
-                  "starts": [0.1, 0.26, 0.86],
-                  "ends": [0.26, 0.52, 1.28],
-                  "length": 1.65
-                }
-              }
-            },
-            "female": {
-              "thai": "โอเคค่ะ",
-              "particle": "kâ",
-              "syllables": [
-                {
-                  "soundSpelling": "oo",
-                  "tone": "mid",
-                  "joinsNext": true
-                },
-                {
-                  "soundSpelling": "kee",
-                  "tone": "mid",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "kâ",
-                  "tone": "falling",
-                  "joinsNext": false
-                }
-              ],
-              "wordMeanings": ["OK"],
-              "clip": {
-                "url": "https://audio.streetthai.app/preview/getting-around/turn-right-ahead-reply-2-female-04b6f44481cd.mp3",
-                "source": "preview",
-                "timing": {
-                  "starts": [0.1, 0.26, 0.8],
-                  "ends": [0.26, 0.48, 1.08],
-                  "length": 1.49
                 }
               }
             }

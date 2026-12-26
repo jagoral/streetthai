@@ -345,12 +345,12 @@
       "scenes": [
         {
           "id": "where-you-are-from",
-          "title": "Where you are from",
+          "title": "Meeting somebody new",
           "phrases": ["where-from", "from-uk", "live-here", "on-holiday", "nice-to-meet-you"]
         },
         {
           "id": "how-are-you",
-          "title": "How are you?",
+          "title": "Small talk",
           "phrases": ["hows-it-going", "im-good", "do-you-like-thailand", "yes-i-like-it"]
         },
         {
@@ -360,10 +360,10 @@
             "eaten-yet",
             "eaten-already",
             "not-yet-hungry",
-            "table-for-two",
             "so-hot-today",
-            "where-toilet",
-            "delicious"
+            "table-for-two",
+            "delicious",
+            "where-toilet"
           ]
         },
         {
@@ -542,16 +542,6 @@
         "replies": 2
       },
       {
-        "id": "table-for-two",
-        "status": "generated",
-        "meaning": "There are two of us.",
-        "tones": {
-          "male": "rising",
-          "female": "rising"
-        },
-        "replies": 2
-      },
-      {
         "id": "so-hot-today",
         "status": "generated",
         "meaning": "It's so hot today!",
@@ -562,12 +552,12 @@
         "replies": 2
       },
       {
-        "id": "where-toilet",
+        "id": "table-for-two",
         "status": "generated",
-        "meaning": "Where is the restroom?",
+        "meaning": "There are two of us.",
         "tones": {
-          "male": "falling",
-          "female": "falling"
+          "male": "rising",
+          "female": "rising"
         },
         "replies": 2
       },
@@ -578,6 +568,16 @@
         "tones": {
           "male": "low",
           "female": "low"
+        },
+        "replies": 2
+      },
+      {
+        "id": "where-toilet",
+        "status": "generated",
+        "meaning": "Where is the restroom?",
+        "tones": {
+          "male": "falling",
+          "female": "falling"
         },
         "replies": 2
       },
@@ -1176,7 +1176,7 @@
     "topic": {
       "title": "Everyday reactions",
       "access": "pass",
-      "story": "Nat is awake and comes over. First the photos: a puppy, a beach, a bad haircut, a cake Nat baked. Then lost sunglasses, a driving test, a new baby. Over coffee, you make a plan.",
+      "story": "Nat shows you photos: a puppy, a beach, a bad haircut, a cake Nat baked. Then lost sunglasses, a driving test, a new baby. You knock over a coffee, and Nat has a plan.",
       "canSay": "You can react to good and bad news and say yes to a plan, in Thai.",
       "cultureNotes": [],
       "scenes": [
@@ -1193,7 +1193,7 @@
         {
           "id": "over-coffee",
           "title": "Over coffee",
-          "phrases": ["really", "me-too", "up-to-you", "didnt-mean-to"]
+          "phrases": ["didnt-mean-to", "really", "me-too", "up-to-you"]
         },
         {
           "id": "nats-plan",
@@ -1340,6 +1340,16 @@
         "cue": "Nat's sister has a new baby."
       },
       {
+        "id": "didnt-mean-to",
+        "status": "generated",
+        "meaning": "I didn't mean to.",
+        "tones": {
+          "male": "falling",
+          "female": "falling"
+        },
+        "replies": 2
+      },
+      {
         "id": "really",
         "status": "generated",
         "meaning": "Really?",
@@ -1368,16 +1378,6 @@
         "tones": {
           "male": "high",
           "female": "high"
-        },
-        "replies": 2
-      },
-      {
-        "id": "didnt-mean-to",
-        "status": "generated",
-        "meaning": "I didn't mean to.",
-        "tones": {
-          "male": "falling",
-          "female": "falling"
         },
         "replies": 2
       },
@@ -1472,7 +1472,7 @@
     "topic": {
       "title": "About me",
       "access": "pass",
-      "story": "Two of Nat's friends join you. They want to know how long you are staying, how old you are and who you came with. They praise your Thai and ask what you eat.",
+      "story": "Two of Nat's friends join you. They ask how long you are staying and what to call you. You say who you came with and what you do not eat. They praise your Thai.",
       "canSay": "You can talk about your stay and yourself, and say what you don't eat, in Thai.",
       "cultureNotes": [],
       "scenes": [
@@ -1482,10 +1482,10 @@
           "phrases": [
             "how-long-here",
             "here-a-week",
+            "how-long-staying",
             "staying-another-month",
             "where-do-you-live",
             "live-near-here",
-            "came-alone",
             "came-for-the-food"
           ]
         },
@@ -1493,12 +1493,12 @@
           "id": "getting-to-know-you",
           "title": "Getting to know you",
           "phrases": [
-            "how-long-staying",
-            "im-thirty",
-            "what-to-call-you",
+            "came-alone",
             "came-with-partner",
             "not-married-yet",
-            "younger-brother"
+            "younger-brother",
+            "im-thirty",
+            "what-to-call-you"
           ]
         },
         {
@@ -1583,6 +1583,16 @@
         "replies": 2
       },
       {
+        "id": "how-long-staying",
+        "status": "generated",
+        "meaning": "How long are you staying?",
+        "tones": {
+          "male": "low",
+          "female": "low"
+        },
+        "replies": 2
+      },
+      {
         "id": "staying-another-month",
         "status": "generated",
         "meaning": "I'm staying another month.",
@@ -1613,16 +1623,6 @@
         "replies": 2
       },
       {
-        "id": "came-alone",
-        "status": "generated",
-        "meaning": "I came alone.",
-        "tones": {
-          "male": "mid",
-          "female": "mid"
-        },
-        "replies": 2
-      },
-      {
         "id": "came-for-the-food",
         "status": "generated",
         "meaning": "I came because I like Thai food.",
@@ -1633,32 +1633,12 @@
         "replies": 2
       },
       {
-        "id": "how-long-staying",
+        "id": "came-alone",
         "status": "generated",
-        "meaning": "How long are you staying?",
-        "tones": {
-          "male": "low",
-          "female": "low"
-        },
-        "replies": 2
-      },
-      {
-        "id": "im-thirty",
-        "status": "generated",
-        "meaning": "I'm thirty.",
+        "meaning": "I came alone.",
         "tones": {
           "male": "mid",
           "female": "mid"
-        },
-        "replies": 2
-      },
-      {
-        "id": "what-to-call-you",
-        "status": "generated",
-        "meaning": "What should I call you?",
-        "tones": {
-          "male": "falling",
-          "female": "falling"
         },
         "replies": 2
       },
@@ -1689,6 +1669,26 @@
         "tones": {
           "male": "mid",
           "female": "mid"
+        },
+        "replies": 2
+      },
+      {
+        "id": "im-thirty",
+        "status": "generated",
+        "meaning": "I'm thirty.",
+        "tones": {
+          "male": "mid",
+          "female": "mid"
+        },
+        "replies": 2
+      },
+      {
+        "id": "what-to-call-you",
+        "status": "generated",
+        "meaning": "What should I call you?",
+        "tones": {
+          "male": "falling",
+          "female": "falling"
         },
         "replies": 2
       },
@@ -2861,8 +2861,8 @@
         },
         {
           "id": "between-friends",
-          "title": "Between friends",
-          "phrases": ["can-you-do-it", "i-cant", "just-joking", "let-me-think"]
+          "title": "When Nat asks for help",
+          "phrases": ["can-you-do-it", "let-me-think", "i-cant", "just-joking"]
         }
       ],
       "bestKnown": "maybe",
@@ -3090,6 +3090,16 @@
         "replies": 2
       },
       {
+        "id": "let-me-think",
+        "status": "generated",
+        "meaning": "Let me think for a moment.",
+        "tones": {
+          "male": "rising",
+          "female": "rising"
+        },
+        "replies": 2
+      },
+      {
         "id": "i-cant",
         "status": "generated",
         "meaning": "I can't.",
@@ -3106,16 +3116,6 @@
         "tones": {
           "male": "high",
           "female": "high"
-        },
-        "replies": 2
-      },
-      {
-        "id": "let-me-think",
-        "status": "generated",
-        "meaning": "Let me think for a moment.",
-        "tones": {
-          "male": "rising",
-          "female": "rising"
         },
         "replies": 2
       }
@@ -3140,21 +3140,17 @@
         {
           "id": "whats-the-weather-like",
           "title": "What's the weather like?",
-          "phrases": [
-            "weather-today",
-            "very-sunny",
-            "very-windy",
-            "hotter-than-yesterday",
-            "like-rainy-season",
-            "not-going-if-it-rains"
-          ]
+          "phrases": ["weather-today", "very-sunny", "very-windy", "hotter-than-yesterday"]
+        },
+        {
+          "id": "before-the-rain",
+          "title": "Before the rain",
+          "phrases": ["rain-today", "going-to-rain", "not-going-if-it-rains", "like-rainy-season"]
         },
         {
           "id": "the-rain",
-          "title": "The rain",
+          "title": "In the rain",
           "phrases": [
-            "rain-today",
-            "going-to-rain",
             "its-raining",
             "have-an-umbrella",
             "wait-until-rain-stops",
@@ -3238,26 +3234,6 @@
         "replies": 2
       },
       {
-        "id": "like-rainy-season",
-        "status": "generated",
-        "meaning": "I like the rainy season.",
-        "tones": {
-          "male": "falling",
-          "female": "falling"
-        },
-        "replies": 2
-      },
-      {
-        "id": "not-going-if-it-rains",
-        "status": "generated",
-        "meaning": "If it rains, I'm not going.",
-        "tones": {
-          "male": "falling",
-          "female": "falling"
-        },
-        "replies": 2
-      },
-      {
         "id": "rain-today",
         "status": "generated",
         "meaning": "Is it going to rain today?",
@@ -3274,6 +3250,26 @@
         "tones": {
           "male": "rising",
           "female": "rising"
+        },
+        "replies": 2
+      },
+      {
+        "id": "not-going-if-it-rains",
+        "status": "generated",
+        "meaning": "If it rains, I'm not going.",
+        "tones": {
+          "male": "falling",
+          "female": "falling"
+        },
+        "replies": 2
+      },
+      {
+        "id": "like-rainy-season",
+        "status": "generated",
+        "meaning": "I like the rainy season.",
+        "tones": {
+          "male": "falling",
+          "female": "falling"
         },
         "replies": 2
       },
@@ -3341,7 +3337,7 @@
     "topic": {
       "title": "Free time",
       "access": "pass",
-      "story": "Bee sits down with you while Nat orders. Bee asks what you like, whether you know Chiang Mai, and whether you are tired. You ask back, and make plans for the north.",
+      "story": "Bee sits down with you while Nat orders. Bee asks what you like, whether you know Chiang Mai, and whether you are tired. You ask back about music, sport and work.",
       "canSay": "You can talk about what you like, where you have been and how you feel, in Thai.",
       "cultureNotes": [],
       "scenes": [
@@ -3351,6 +3347,7 @@
           "phrases": [
             "what-do-you-like-doing",
             "like-cooking",
+            "learn-to-cook",
             "like-music",
             "dont-like-running",
             "do-you-like-films",
@@ -3371,13 +3368,7 @@
         {
           "id": "ask-bee-back",
           "title": "Ask Bee back",
-          "phrases": [
-            "at-the-weekend",
-            "what-kind-of-music",
-            "play-any-sports",
-            "finish-work-when",
-            "learn-to-cook"
-          ]
+          "phrases": ["at-the-weekend", "what-kind-of-music", "play-any-sports", "finish-work-when"]
         },
         {
           "id": "how-do-you-feel",
@@ -3443,6 +3434,16 @@
         "tones": {
           "male": "falling",
           "female": "falling"
+        },
+        "replies": 2
+      },
+      {
+        "id": "learn-to-cook",
+        "status": "generated",
+        "meaning": "I want to learn to cook Thai food.",
+        "tones": {
+          "male": "low",
+          "female": "low"
         },
         "replies": 2
       },
@@ -3573,16 +3574,6 @@
         "tones": {
           "male": "falling",
           "female": "falling"
-        },
-        "replies": 2
-      },
-      {
-        "id": "learn-to-cook",
-        "status": "generated",
-        "meaning": "I want to learn to cook Thai food.",
-        "tones": {
-          "male": "low",
-          "female": "low"
         },
         "replies": 2
       },
@@ -4404,13 +4395,13 @@
           "id": "is-there-a-room",
           "title": "Is there a room?",
           "phrases": [
-            "have-a-booking",
             "have-a-room",
             "see-the-room",
             "two-nights",
             "how-much-a-night",
             "a-cheaper-one",
-            "breakfast-included"
+            "breakfast-included",
+            "have-a-booking"
           ]
         },
         {
@@ -4473,16 +4464,6 @@
     },
     "phrases": [
       {
-        "id": "have-a-booking",
-        "status": "generated",
-        "meaning": "I have a booking.",
-        "tones": {
-          "male": "mid",
-          "female": "mid"
-        },
-        "replies": 2
-      },
-      {
         "id": "have-a-room",
         "status": "generated",
         "meaning": "Do you have a room?",
@@ -4536,6 +4517,16 @@
         "id": "breakfast-included",
         "status": "generated",
         "meaning": "Is breakfast included?",
+        "tones": {
+          "male": "mid",
+          "female": "mid"
+        },
+        "replies": 2
+      },
+      {
+        "id": "have-a-booking",
+        "status": "generated",
+        "meaning": "I have a booking.",
         "tones": {
           "male": "mid",
           "female": "mid"
@@ -4646,7 +4637,7 @@
     "topic": {
       "title": "Out and about",
       "access": "pass",
-      "story": "You and Nat see the temple and its small museum. Then you find a cafe, charge your phone, and end the afternoon with a massage and a cup of ginger tea.",
+      "story": "You and Nat see the temple and its small museum. Then you find a cafe, charge your phone, and end the afternoon with a massage.",
       "canSay": "You can buy tickets, ask before you take a photo and book a massage, in Thai.",
       "cultureNotes": [],
       "scenes": [
@@ -5540,8 +5531,8 @@
           "phrases": [
             "what-are-you-doing",
             "free-tonight",
-            "lets-go-eat",
             "cant-go-today",
+            "lets-go-eat",
             "where-shall-we-meet",
             "what-time",
             "see-you-at-seven"
@@ -5550,7 +5541,7 @@
         {
           "id": "a-table-for-tonight",
           "title": "A table for tonight",
-          "phrases": ["book-a-table", "for-tonight", "for-four-people", "any-free-table"]
+          "phrases": ["any-free-table", "book-a-table", "for-tonight", "for-four-people"]
         },
         {
           "id": "way-to-dinner",
@@ -5642,9 +5633,9 @@
         "replies": 2
       },
       {
-        "id": "lets-go-eat",
+        "id": "cant-go-today",
         "status": "generated",
-        "meaning": "Let's go eat!",
+        "meaning": "I can't go today.",
         "tones": {
           "male": "mid",
           "female": "mid"
@@ -5652,9 +5643,9 @@
         "replies": 2
       },
       {
-        "id": "cant-go-today",
+        "id": "lets-go-eat",
         "status": "generated",
-        "meaning": "I can't go today.",
+        "meaning": "Let's go eat!",
         "tones": {
           "male": "mid",
           "female": "mid"
@@ -5692,6 +5683,16 @@
         "replies": 2
       },
       {
+        "id": "any-free-table",
+        "status": "generated",
+        "meaning": "Do you have a free table?",
+        "tones": {
+          "male": "mid",
+          "female": "mid"
+        },
+        "replies": 2
+      },
+      {
         "id": "book-a-table",
         "status": "generated",
         "meaning": "I'd like to book a table.",
@@ -5718,16 +5719,6 @@
         "tones": {
           "male": "low",
           "female": "low"
-        },
-        "replies": 2
-      },
-      {
-        "id": "any-free-table",
-        "status": "generated",
-        "meaning": "Do you have a free table?",
-        "tones": {
-          "male": "mid",
-          "female": "mid"
         },
         "replies": 2
       },
@@ -5890,19 +5881,25 @@
     "topic": {
       "title": "A day by the sea",
       "access": "pass",
-      "story": "You and Nat take the first bus to the sea. You swim, sit on a mat in the shade and have lunch by the water. Then you take a small boat to an island.",
+      "story": "You and Nat go to the sea. You swim, sit on a mat in the shade and have lunch by the water. Then you take a small boat to an island.",
       "canSay": "You can invite a friend to swim, order lunch by the sea and ask about a boat, in Thai.",
       "cultureNotes": [],
       "scenes": [
         {
           "id": "on-the-beach",
           "title": "On the beach",
-          "phrases": ["sea-is-beautiful", "can-you-swim", "lets-go-swimming", "water-is-cold"]
+          "phrases": [
+            "sea-is-beautiful",
+            "can-you-swim",
+            "lets-go-swimming",
+            "water-is-cold",
+            "shower-here"
+          ]
         },
         {
           "id": "mat-in-the-shade",
           "title": "A mat in the shade",
-          "phrases": ["sit-in-the-shade", "one-mat", "one-coconut", "some-ice", "shower-here"]
+          "phrases": ["sit-in-the-shade", "one-mat", "one-coconut", "some-ice"]
         },
         {
           "id": "lunch-by-the-sea",
@@ -5924,8 +5921,8 @@
             "how-much-boat",
             "how-many-islands",
             "where-get-on-boat",
-            "when-boat-back",
-            "are-we-going-now"
+            "are-we-going-now",
+            "when-boat-back"
           ]
         }
       ],
@@ -6020,6 +6017,16 @@
         "replies": 2
       },
       {
+        "id": "shower-here",
+        "status": "generated",
+        "meaning": "Is there a shower here?",
+        "tones": {
+          "male": "mid",
+          "female": "mid"
+        },
+        "replies": 2
+      },
+      {
         "id": "sit-in-the-shade",
         "status": "generated",
         "meaning": "Can we sit in the shade?",
@@ -6056,16 +6063,6 @@
         "tones": {
           "male": "rising",
           "female": "rising"
-        },
-        "replies": 2
-      },
-      {
-        "id": "shower-here",
-        "status": "generated",
-        "meaning": "Is there a shower here?",
-        "tones": {
-          "male": "mid",
-          "female": "mid"
         },
         "replies": 2
       },
@@ -6170,9 +6167,9 @@
         "replies": 2
       },
       {
-        "id": "when-boat-back",
+        "id": "are-we-going-now",
         "status": "generated",
-        "meaning": "What time does the boat come back?",
+        "meaning": "Is the boat leaving now?",
         "tones": {
           "male": "mid",
           "female": "mid"
@@ -6180,9 +6177,9 @@
         "replies": 2
       },
       {
-        "id": "are-we-going-now",
+        "id": "when-boat-back",
         "status": "generated",
-        "meaning": "Is the boat leaving now?",
+        "meaning": "What time does the boat come back?",
         "tones": {
           "male": "mid",
           "female": "mid"
@@ -6504,18 +6501,18 @@
           "title": "A party",
           "phrases": [
             "happy-birthday",
-            "when-is-your-birthday",
-            "my-birthday-in-may",
             "this-is-a-present",
             "hope-you-like-it",
             "my-treat",
-            "photo-together"
+            "photo-together",
+            "when-is-your-birthday",
+            "my-birthday-in-may"
           ]
         },
         {
           "id": "good-wishes",
           "title": "Holidays and wishes",
-          "phrases": ["happy-new-year", "happy-songkran", "dont-splash-me", "good-luck"]
+          "phrases": ["happy-new-year", "good-luck", "happy-songkran", "dont-splash-me"]
         }
       ],
       "bestKnown": "happy-birthday",
@@ -6579,26 +6576,6 @@
         "replies": 2
       },
       {
-        "id": "when-is-your-birthday",
-        "status": "generated",
-        "meaning": "When is your birthday?",
-        "tones": {
-          "male": "mid",
-          "female": "mid"
-        },
-        "replies": 2
-      },
-      {
-        "id": "my-birthday-in-may",
-        "status": "generated",
-        "meaning": "My birthday is in May.",
-        "tones": {
-          "male": "mid",
-          "female": "mid"
-        },
-        "replies": 2
-      },
-      {
         "id": "this-is-a-present",
         "status": "generated",
         "meaning": "This is a present.",
@@ -6639,12 +6616,42 @@
         "replies": 2
       },
       {
+        "id": "when-is-your-birthday",
+        "status": "generated",
+        "meaning": "When is your birthday?",
+        "tones": {
+          "male": "mid",
+          "female": "mid"
+        },
+        "replies": 2
+      },
+      {
+        "id": "my-birthday-in-may",
+        "status": "generated",
+        "meaning": "My birthday is in May.",
+        "tones": {
+          "male": "mid",
+          "female": "mid"
+        },
+        "replies": 2
+      },
+      {
         "id": "happy-new-year",
         "status": "generated",
         "meaning": "Happy New Year!",
         "tones": {
           "male": "low",
           "female": "low"
+        },
+        "replies": 2
+      },
+      {
+        "id": "good-luck",
+        "status": "generated",
+        "meaning": "Good luck!",
+        "tones": {
+          "male": "falling",
+          "female": "falling"
         },
         "replies": 2
       },
@@ -6665,16 +6672,6 @@
         "tones": {
           "male": "low",
           "female": "low"
-        },
-        "replies": 2
-      },
-      {
-        "id": "good-luck",
-        "status": "generated",
-        "meaning": "Good luck!",
-        "tones": {
-          "male": "falling",
-          "female": "falling"
         },
         "replies": 2
       }
@@ -6713,12 +6710,12 @@
           "id": "when-it-goes-wrong",
           "title": "Trouble and bad news",
           "phrases": [
-            "lost-my-phone",
-            "leave-me-alone",
-            "fell-off-scooter",
-            "call-the-police",
             "my-friend-is-ill",
             "get-well-soon",
+            "fell-off-scooter",
+            "call-the-police",
+            "lost-my-phone",
+            "leave-me-alone",
             "sorry-for-your-loss"
           ]
         }
@@ -6836,22 +6833,22 @@
         "replies": 2
       },
       {
-        "id": "lost-my-phone",
+        "id": "my-friend-is-ill",
         "status": "generated",
-        "meaning": "I've lost my phone.",
+        "meaning": "My friend is ill.",
         "tones": {
-          "male": "mid",
-          "female": "mid"
+          "male": "falling",
+          "female": "falling"
         },
         "replies": 2
       },
       {
-        "id": "leave-me-alone",
+        "id": "get-well-soon",
         "status": "generated",
-        "meaning": "Please leave me alone!",
+        "meaning": "Get well soon!",
         "tones": {
-          "male": "low",
-          "female": "low"
+          "male": "rising",
+          "female": "rising"
         },
         "replies": 2
       },
@@ -6876,22 +6873,22 @@
         "replies": 2
       },
       {
-        "id": "my-friend-is-ill",
+        "id": "lost-my-phone",
         "status": "generated",
-        "meaning": "My friend is ill.",
+        "meaning": "I've lost my phone.",
         "tones": {
-          "male": "falling",
-          "female": "falling"
+          "male": "mid",
+          "female": "mid"
         },
         "replies": 2
       },
       {
-        "id": "get-well-soon",
+        "id": "leave-me-alone",
         "status": "generated",
-        "meaning": "Get well soon!",
+        "meaning": "Please leave me alone!",
         "tones": {
-          "male": "rising",
-          "female": "rising"
+          "male": "low",
+          "female": "low"
         },
         "replies": 2
       },
@@ -7149,6 +7146,12 @@
         "isVoiced": true
       },
       {
+        "id": "word-half",
+        "status": "generated",
+        "meaning": "half",
+        "isVoiced": true
+      },
+      {
         "id": "word-one",
         "status": "generated",
         "meaning": "one",
@@ -7231,12 +7234,6 @@
         "status": "generated",
         "meaning": "ten thousand",
         "isVoiced": true
-      },
-      {
-        "id": "word-half",
-        "status": "generated",
-        "meaning": "half",
-        "isVoiced": true
       }
     ],
     "prices": [],
@@ -7250,7 +7247,7 @@
     "isWhole": true,
     "wordSet": {
       "title": "Bigger numbers",
-      "note": "Said short: rɔ́ɔi yîi 120, rɔ́ɔi hâa 150, pan sɔ̌ɔng 1,200. In full: nʉ̀ng rɔ́ɔi hâa bàat 105.",
+      "note": "Short: rɔ́ɔi yîi 120, rɔ́ɔi hâa 150, pan sɔ̌ɔng 1,200. In full: nʉ̀ng rɔ́ɔi hâa bàat, 105 baht.",
       "endsOn": "how-much",
       "hasPreviewAudio": true,
       "specialLetters": ["ʉ", "ɔ"]
@@ -8277,12 +8274,6 @@
         "isVoiced": true
       },
       {
-        "id": "word-do-speak",
-        "status": "generated",
-        "meaning": "speak",
-        "isVoiced": true
-      },
-      {
         "id": "word-do-live",
         "status": "generated",
         "meaning": "be at, live",
@@ -8433,6 +8424,12 @@
         "id": "word-do-know",
         "status": "generated",
         "meaning": "know (a fact)",
+        "isVoiced": true
+      },
+      {
+        "id": "word-do-speak",
+        "status": "generated",
+        "meaning": "speak",
         "isVoiced": true
       },
       {
@@ -10062,7 +10059,7 @@
     "spotCheck": null,
     "isWhole": true,
     "wordSet": {
-      "title": "Minutes, hours, years",
+      "title": "Minute, day, morning, night",
       "endsOn": "here-a-week",
       "saidWordId": "word-week",
       "hasPreviewAudio": true,
@@ -10321,12 +10318,6 @@
         "isVoiced": true
       },
       {
-        "id": "word-soup",
-        "status": "generated",
-        "meaning": "soup (Western style)",
-        "isVoiced": true
-      },
-      {
         "id": "word-garlic",
         "status": "generated",
         "meaning": "garlic",
@@ -10354,6 +10345,12 @@
         "id": "word-mushroom",
         "status": "generated",
         "meaning": "mushroom",
+        "isVoiced": true
+      },
+      {
+        "id": "word-soup",
+        "status": "generated",
+        "meaning": "soup (Western style)",
         "isVoiced": true
       }
     ],

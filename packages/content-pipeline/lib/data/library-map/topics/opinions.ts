@@ -240,7 +240,7 @@ export const opinions: MapTopic = {
     },
     {
       id: "between-friends",
-      title: "Between friends",
+      title: "When Nat asks for help",
       phrases: [
         {
           id: "can-you-do-it",
@@ -254,6 +254,17 @@ export const opinions: MapTopic = {
           warnings: [],
           replies: ["Yes, I can.", "No, I can't."],
           swapIn: "another verb in the first place, such as read or write",
+        },
+        {
+          id: "let-me-think",
+          meaning: "Let me think for a moment.",
+          intent: "Win time when a friend asks something: ask to, think, a moment.",
+          hint: "The tip, in exactly these words: Say it when you need a moment to find a Thai word.",
+          sentence: "statement",
+          to: "friend",
+          verbs: ["ask-for"],
+          warnings: [],
+          replies: ["Take your time.", "OK."],
         },
         {
           id: "i-cant",
@@ -277,17 +288,6 @@ export const opinions: MapTopic = {
           verbs: [],
           warnings: ["word-for-word"],
           replies: ["I almost believed you!", "So funny!"],
-        },
-        {
-          id: "let-me-think",
-          meaning: "Let me think for a moment.",
-          intent: "Win time when a friend asks something: ask to, think, a moment.",
-          hint: "The tip, in exactly these words: Say it when you need a moment to find a Thai word.",
-          sentence: "statement",
-          to: "friend",
-          verbs: ["ask-for"],
-          warnings: [],
-          replies: ["Take your time.", "OK."],
         },
       ],
     },

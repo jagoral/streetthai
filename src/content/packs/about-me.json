@@ -6,7 +6,7 @@
   "topic": {
     "title": "About me",
     "access": "pass",
-    "story": "Two of Nat's friends join you. They want to know how long you are staying, how old you are and who you came with. They praise your Thai and ask what you eat.",
+    "story": "Two of Nat's friends join you. They ask how long you are staying and what to call you. You say who you came with and what you do not eat. They praise your Thai.",
     "canSay": "You can talk about your stay and yourself, and say what you don't eat, in Thai.",
     "cultureNotes": [],
     "scenes": [
@@ -16,10 +16,10 @@
         "phrases": [
           "how-long-here",
           "here-a-week",
+          "how-long-staying",
           "staying-another-month",
           "where-do-you-live",
           "live-near-here",
-          "came-alone",
           "came-for-the-food"
         ]
       },
@@ -27,12 +27,12 @@
         "id": "getting-to-know-you",
         "title": "Getting to know you",
         "phrases": [
-          "how-long-staying",
-          "im-thirty",
-          "what-to-call-you",
+          "came-alone",
           "came-with-partner",
           "not-married-yet",
-          "younger-brother"
+          "younger-brother",
+          "im-thirty",
+          "what-to-call-you"
         ]
       },
       {
@@ -53,10 +53,10 @@
       "id": "how-long-here",
       "status": "generated",
       "meaning": "How long have you been here?",
-      "tip": "When people ask you this, say your own time and lɛ́ɛo, already: sɔ̌ɔng dʉan lɛ́ɛo, two months already.",
+      "tip": "Word for word: “long yet?”. People also ask gìi wan lɛ́ɛo, how many days? Answer with your time: sɔ̌ɔng dʉan lɛ́ɛo, two months already.",
       "lines": {
         "male": {
-          "thai": "อยู่มานานแค่ไหนแล้วครับ",
+          "thai": "อยู่ที่นี่นานหรือยังครับ",
           "particle": "kráp",
           "syllables": [
             {
@@ -65,8 +65,13 @@
               "joinsNext": false
             },
             {
-              "soundSpelling": "maa",
-              "tone": "mid",
+              "soundSpelling": "tîi",
+              "tone": "falling",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "nîi",
+              "tone": "falling",
               "joinsNext": false
             },
             {
@@ -75,18 +80,13 @@
               "joinsNext": false
             },
             {
-              "soundSpelling": "kɛ̂ɛ",
-              "tone": "falling",
-              "joinsNext": true
-            },
-            {
-              "soundSpelling": "nǎi",
+              "soundSpelling": "rʉ̌ʉ",
               "tone": "rising",
               "joinsNext": false
             },
             {
-              "soundSpelling": "lɛ́ɛo",
-              "tone": "high",
+              "soundSpelling": "yang",
+              "tone": "mid",
               "joinsNext": false
             },
             {
@@ -95,19 +95,19 @@
               "joinsNext": false
             }
           ],
-          "wordMeanings": ["stay", "until now", "long time", "how much", "already"],
+          "wordMeanings": ["stay", "here", "long time", "or", "not yet"],
           "clip": {
-            "url": "https://audio.streetthai.app/preview/about-me/how-long-here-male-472dfdcc9c40.mp3",
+            "url": "https://audio.streetthai.app/preview/about-me/how-long-here-male-7fd18a26a445.mp3",
             "source": "preview",
             "timing": {
-              "starts": [0.26, 0.54, 0.68, 1, 1.32, 1.54, 1.76],
-              "ends": [0.54, 0.68, 1, 1.32, 1.54, 1.76, 2.02],
-              "length": 2.22
+              "starts": [0.2, 0.44, 0.62, 1.1, 1.36, 1.52, 1.74],
+              "ends": [0.44, 0.62, 1.06, 1.36, 1.52, 1.74, 2],
+              "length": 2.14
             }
           }
         },
         "female": {
-          "thai": "อยู่มานานแค่ไหนแล้วคะ",
+          "thai": "อยู่ที่นี่นานหรือยังคะ",
           "particle": "ká",
           "syllables": [
             {
@@ -116,8 +116,13 @@
               "joinsNext": false
             },
             {
-              "soundSpelling": "maa",
-              "tone": "mid",
+              "soundSpelling": "tîi",
+              "tone": "falling",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "nîi",
+              "tone": "falling",
               "joinsNext": false
             },
             {
@@ -126,18 +131,13 @@
               "joinsNext": false
             },
             {
-              "soundSpelling": "kɛ̂ɛ",
-              "tone": "falling",
-              "joinsNext": true
-            },
-            {
-              "soundSpelling": "nǎi",
+              "soundSpelling": "rʉ̌ʉ",
               "tone": "rising",
               "joinsNext": false
             },
             {
-              "soundSpelling": "lɛ́ɛo",
-              "tone": "high",
+              "soundSpelling": "yang",
+              "tone": "mid",
               "joinsNext": false
             },
             {
@@ -146,14 +146,14 @@
               "joinsNext": false
             }
           ],
-          "wordMeanings": ["stay", "until now", "long time", "how much", "already"],
+          "wordMeanings": ["stay", "here", "long time", "or", "not yet"],
           "clip": {
-            "url": "https://audio.streetthai.app/preview/about-me/how-long-here-female-9ea5c9206daf.mp3",
+            "url": "https://audio.streetthai.app/preview/about-me/how-long-here-female-35e52e376b68.mp3",
             "source": "preview",
             "timing": {
-              "starts": [0.2, 0.48, 0.6, 0.9, 1.18, 1.4, 1.62],
-              "ends": [0.46, 0.6, 0.9, 1.18, 1.4, 1.62, 1.86],
-              "length": 2.09
+              "starts": [0.2, 0.48, 0.68, 1.16, 1.46, 1.64, 1.9],
+              "ends": [0.48, 0.68, 1.16, 1.46, 1.64, 1.9, 2.14],
+              "length": 2.35
             }
           }
         }
@@ -594,6 +594,282 @@
                   "starts": [0.14, 0.48, 0.9, 1.3, 1.56, 1.72],
                   "ends": [0.48, 0.88, 1.3, 1.56, 1.72, 2],
                   "length": 2.25
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "how-long-staying",
+      "status": "generated",
+      "meaning": "How long are you staying?",
+      "tip": "Jà, will, asks about the time ahead. For the time until now, people ask yùu tîi-nîi naan rʉ̌ʉ yang, how long have you been here?",
+      "lines": {
+        "male": {
+          "thai": "จะอยู่นานแค่ไหนครับ",
+          "particle": "kráp",
+          "syllables": [
+            {
+              "soundSpelling": "jà",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "yùu",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "naan",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kɛ̂ɛ",
+              "tone": "falling",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "nǎi",
+              "tone": "rising",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kráp",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["will", "stay", "long time", "how much"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/about-me/how-long-staying-male-7b56511f66dd.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.12, 0.3, 0.58, 0.92, 1.18, 1.5],
+              "ends": [0.3, 0.58, 0.92, 1.18, 1.5, 1.76],
+              "length": 1.96
+            }
+          }
+        },
+        "female": {
+          "thai": "จะอยู่นานแค่ไหนคะ",
+          "particle": "ká",
+          "syllables": [
+            {
+              "soundSpelling": "jà",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "yùu",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "naan",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kɛ̂ɛ",
+              "tone": "falling",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "nǎi",
+              "tone": "rising",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "ká",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["will", "stay", "long time", "how much"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/about-me/how-long-staying-female-e5259a8f96d5.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.14, 0.34, 0.66, 0.98, 1.26, 1.6],
+              "ends": [0.32, 0.64, 0.98, 1.26, 1.6, 1.82],
+              "length": 2.01
+            }
+          }
+        }
+      },
+      "replyVariants": [
+        {
+          "meaning": "Two more weeks.",
+          "lines": {
+            "male": {
+              "thai": "อีกสองอาทิตย์ครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "ìik",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "sɔ̌ɔng",
+                  "tone": "rising",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "aa",
+                  "tone": "mid",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "tít",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["another", "two", "week"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/about-me/how-long-staying-reply-1-male-5636d82de798.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.1, 0.4, 0.7, 0.84, 1.18],
+                  "ends": [0.36, 0.7, 0.84, 1.18, 1.48],
+                  "length": 1.7
+                }
+              }
+            },
+            "female": {
+              "thai": "อีกสองอาทิตย์ค่ะ",
+              "particle": "kâ",
+              "syllables": [
+                {
+                  "soundSpelling": "ìik",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "sɔ̌ɔng",
+                  "tone": "rising",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "aa",
+                  "tone": "mid",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "tít",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kâ",
+                  "tone": "falling",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["another", "two", "week"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/about-me/how-long-staying-reply-1-female-2a37d6083003.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.1, 0.38, 0.7, 0.86, 1.2],
+                  "ends": [0.36, 0.7, 0.84, 1.2, 1.46],
+                  "length": 1.72
+                }
+              }
+            }
+          }
+        },
+        {
+          "meaning": "I don't know yet.",
+          "lines": {
+            "male": {
+              "thai": "ยังไม่รู้เลยครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "yang",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "mâi",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "rúu",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ləəi",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["still", "not", "know", "at all"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/about-me/how-long-staying-reply-2-male-e851c166a3a4.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.3, 0.54, 0.72, 1.08, 1.3],
+                  "ends": [0.54, 0.72, 1.08, 1.3, 1.6],
+                  "length": 1.8
+                }
+              }
+            },
+            "female": {
+              "thai": "ยังไม่รู้เลยค่ะ",
+              "particle": "kâ",
+              "syllables": [
+                {
+                  "soundSpelling": "yang",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "mâi",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "rúu",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ləəi",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kâ",
+                  "tone": "falling",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["still", "not", "know", "at all"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/about-me/how-long-staying-reply-2-female-1e14cfd12737.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.22, 0.42, 0.72, 0.98, 1.22],
+                  "ends": [0.42, 0.72, 0.96, 1.22, 1.52],
+                  "length": 1.78
                 }
               }
             }
@@ -1340,262 +1616,6 @@
       ]
     },
     {
-      "id": "came-alone",
-      "status": "generated",
-      "meaning": "I came alone.",
-      "tip": "If a stranger asks at night, you can say pʉ̂an rɔɔ yùu instead: a friend is waiting.",
-      "lines": {
-        "male": {
-          "thai": "มาคนเดียวครับ",
-          "particle": "kráp",
-          "syllables": [
-            {
-              "soundSpelling": "maa",
-              "tone": "mid",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "kon",
-              "tone": "mid",
-              "joinsNext": true
-            },
-            {
-              "soundSpelling": "diao",
-              "tone": "mid",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "kráp",
-              "tone": "high",
-              "joinsNext": false
-            }
-          ],
-          "wordMeanings": ["come", "alone"],
-          "clip": {
-            "url": "https://audio.streetthai.app/preview/about-me/came-alone-male-b0bddee1562f.mp3",
-            "source": "preview",
-            "timing": {
-              "starts": [0.28, 0.52, 0.72, 1.1],
-              "ends": [0.52, 0.72, 1.08, 1.4],
-              "length": 1.57
-            }
-          }
-        },
-        "female": {
-          "thai": "มาคนเดียวค่ะ",
-          "particle": "kâ",
-          "syllables": [
-            {
-              "soundSpelling": "maa",
-              "tone": "mid",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "kon",
-              "tone": "mid",
-              "joinsNext": true
-            },
-            {
-              "soundSpelling": "diao",
-              "tone": "mid",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "kâ",
-              "tone": "falling",
-              "joinsNext": false
-            }
-          ],
-          "wordMeanings": ["come", "alone"],
-          "clip": {
-            "url": "https://audio.streetthai.app/preview/about-me/came-alone-female-0199dda3d1df.mp3",
-            "source": "preview",
-            "timing": {
-              "starts": [0.24, 0.52, 0.76, 1.2],
-              "ends": [0.5, 0.74, 1.2, 1.48],
-              "length": 1.67
-            }
-          }
-        }
-      },
-      "replyVariants": [
-        {
-          "meaning": "You're brave!",
-          "lines": {
-            "male": {
-              "thai": "กล้าจังครับ",
-              "particle": "kráp",
-              "syllables": [
-                {
-                  "soundSpelling": "glâa",
-                  "tone": "falling",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "jang",
-                  "tone": "mid",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "kráp",
-                  "tone": "high",
-                  "joinsNext": false
-                }
-              ],
-              "wordMeanings": ["brave", "so"],
-              "clip": {
-                "url": "https://audio.streetthai.app/preview/about-me/came-alone-reply-1-male-b214bdcc411e.mp3",
-                "source": "preview",
-                "timing": {
-                  "starts": [0.1, 0.52, 0.78],
-                  "ends": [0.52, 0.78, 1.12],
-                  "length": 1.46
-                }
-              }
-            },
-            "female": {
-              "thai": "กล้าจังค่ะ",
-              "particle": "kâ",
-              "syllables": [
-                {
-                  "soundSpelling": "glâa",
-                  "tone": "falling",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "jang",
-                  "tone": "mid",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "kâ",
-                  "tone": "falling",
-                  "joinsNext": false
-                }
-              ],
-              "wordMeanings": ["brave", "so"],
-              "clip": {
-                "url": "https://audio.streetthai.app/preview/about-me/came-alone-reply-1-female-a0cd375b0f30.mp3",
-                "source": "preview",
-                "timing": {
-                  "starts": [0.1, 0.56, 0.88],
-                  "ends": [0.54, 0.86, 1.18],
-                  "length": 1.46
-                }
-              }
-            }
-          }
-        },
-        {
-          "meaning": "Is it fun on your own?",
-          "lines": {
-            "male": {
-              "thai": "เที่ยวคนเดียวสนุกไหมครับ",
-              "particle": "kráp",
-              "syllables": [
-                {
-                  "soundSpelling": "tîao",
-                  "tone": "falling",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "kon",
-                  "tone": "mid",
-                  "joinsNext": true
-                },
-                {
-                  "soundSpelling": "diao",
-                  "tone": "mid",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "sà",
-                  "tone": "low",
-                  "joinsNext": true
-                },
-                {
-                  "soundSpelling": "nùk",
-                  "tone": "low",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "mái",
-                  "tone": "high",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "kráp",
-                  "tone": "high",
-                  "joinsNext": false
-                }
-              ],
-              "wordMeanings": ["sightsee", "alone", "fun", "or not?"],
-              "clip": {
-                "url": "https://audio.streetthai.app/preview/about-me/came-alone-reply-2-male-460b36d84b22.mp3",
-                "source": "preview",
-                "timing": {
-                  "starts": [0.08, 0.48, 0.7, 1.5, 1.6, 1.78, 1.96],
-                  "ends": [0.48, 0.68, 1.5, 1.56, 1.78, 1.96, 2.2],
-                  "length": 2.43
-                }
-              }
-            },
-            "female": {
-              "thai": "เที่ยวคนเดียวสนุกไหมคะ",
-              "particle": "ká",
-              "syllables": [
-                {
-                  "soundSpelling": "tîao",
-                  "tone": "falling",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "kon",
-                  "tone": "mid",
-                  "joinsNext": true
-                },
-                {
-                  "soundSpelling": "diao",
-                  "tone": "mid",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "sà",
-                  "tone": "low",
-                  "joinsNext": true
-                },
-                {
-                  "soundSpelling": "nùk",
-                  "tone": "low",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "mái",
-                  "tone": "high",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "ká",
-                  "tone": "high",
-                  "joinsNext": false
-                }
-              ],
-              "wordMeanings": ["sightsee", "alone", "fun", "or not?"],
-              "clip": {
-                "url": "https://audio.streetthai.app/preview/about-me/came-alone-reply-2-female-96fa38e4b3eb.mp3",
-                "source": "preview",
-                "timing": {
-                  "starts": [0.1, 0.54, 0.76, 1.6, 1.7, 1.92, 2.12],
-                  "ends": [0.54, 0.76, 1.6, 1.66, 1.92, 2.12, 2.32],
-                  "length": 2.53
-                }
-              }
-            }
-          }
-        }
-      ]
-    },
-    {
       "id": "came-for-the-food",
       "status": "generated",
       "meaning": "I came because I like Thai food.",
@@ -1932,38 +1952,28 @@
       ]
     },
     {
-      "id": "how-long-staying",
+      "id": "came-alone",
       "status": "generated",
-      "meaning": "How long are you staying?",
-      "tip": "Jà, will, asks about the time ahead. For the time until now, ask yùu maa naan kɛ̂ɛ-nǎi lɛ́ɛo, how long have you been here?",
+      "meaning": "I came alone.",
+      "tip": "If a stranger asks at night, you can say pʉ̂an rɔɔ yùu instead: a friend is waiting.",
       "lines": {
         "male": {
-          "thai": "จะอยู่นานแค่ไหนครับ",
+          "thai": "มาคนเดียวครับ",
           "particle": "kráp",
           "syllables": [
             {
-              "soundSpelling": "jà",
-              "tone": "low",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "yùu",
-              "tone": "low",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "naan",
+              "soundSpelling": "maa",
               "tone": "mid",
               "joinsNext": false
             },
             {
-              "soundSpelling": "kɛ̂ɛ",
-              "tone": "falling",
+              "soundSpelling": "kon",
+              "tone": "mid",
               "joinsNext": true
             },
             {
-              "soundSpelling": "nǎi",
-              "tone": "rising",
+              "soundSpelling": "diao",
+              "tone": "mid",
               "joinsNext": false
             },
             {
@@ -1972,310 +1982,34 @@
               "joinsNext": false
             }
           ],
-          "wordMeanings": ["will", "stay", "long time", "how much"],
+          "wordMeanings": ["come", "alone"],
           "clip": {
-            "url": "https://audio.streetthai.app/preview/about-me/how-long-staying-male-7b56511f66dd.mp3",
+            "url": "https://audio.streetthai.app/preview/about-me/came-alone-male-b0bddee1562f.mp3",
             "source": "preview",
             "timing": {
-              "starts": [0.12, 0.3, 0.58, 0.92, 1.18, 1.5],
-              "ends": [0.3, 0.58, 0.92, 1.18, 1.5, 1.76],
-              "length": 1.96
+              "starts": [0.28, 0.52, 0.72, 1.1],
+              "ends": [0.52, 0.72, 1.08, 1.4],
+              "length": 1.57
             }
           }
         },
         "female": {
-          "thai": "จะอยู่นานแค่ไหนคะ",
-          "particle": "ká",
-          "syllables": [
-            {
-              "soundSpelling": "jà",
-              "tone": "low",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "yùu",
-              "tone": "low",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "naan",
-              "tone": "mid",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "kɛ̂ɛ",
-              "tone": "falling",
-              "joinsNext": true
-            },
-            {
-              "soundSpelling": "nǎi",
-              "tone": "rising",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "ká",
-              "tone": "high",
-              "joinsNext": false
-            }
-          ],
-          "wordMeanings": ["will", "stay", "long time", "how much"],
-          "clip": {
-            "url": "https://audio.streetthai.app/preview/about-me/how-long-staying-female-e5259a8f96d5.mp3",
-            "source": "preview",
-            "timing": {
-              "starts": [0.14, 0.34, 0.66, 0.98, 1.26, 1.6],
-              "ends": [0.32, 0.64, 0.98, 1.26, 1.6, 1.82],
-              "length": 2.01
-            }
-          }
-        }
-      },
-      "replyVariants": [
-        {
-          "meaning": "Two more weeks.",
-          "lines": {
-            "male": {
-              "thai": "อีกสองอาทิตย์ครับ",
-              "particle": "kráp",
-              "syllables": [
-                {
-                  "soundSpelling": "ìik",
-                  "tone": "low",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "sɔ̌ɔng",
-                  "tone": "rising",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "aa",
-                  "tone": "mid",
-                  "joinsNext": true
-                },
-                {
-                  "soundSpelling": "tít",
-                  "tone": "high",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "kráp",
-                  "tone": "high",
-                  "joinsNext": false
-                }
-              ],
-              "wordMeanings": ["another", "two", "week"],
-              "clip": {
-                "url": "https://audio.streetthai.app/preview/about-me/how-long-staying-reply-1-male-5636d82de798.mp3",
-                "source": "preview",
-                "timing": {
-                  "starts": [0.1, 0.4, 0.7, 0.84, 1.18],
-                  "ends": [0.36, 0.7, 0.84, 1.18, 1.48],
-                  "length": 1.7
-                }
-              }
-            },
-            "female": {
-              "thai": "อีกสองอาทิตย์ค่ะ",
-              "particle": "kâ",
-              "syllables": [
-                {
-                  "soundSpelling": "ìik",
-                  "tone": "low",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "sɔ̌ɔng",
-                  "tone": "rising",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "aa",
-                  "tone": "mid",
-                  "joinsNext": true
-                },
-                {
-                  "soundSpelling": "tít",
-                  "tone": "high",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "kâ",
-                  "tone": "falling",
-                  "joinsNext": false
-                }
-              ],
-              "wordMeanings": ["another", "two", "week"],
-              "clip": {
-                "url": "https://audio.streetthai.app/preview/about-me/how-long-staying-reply-1-female-2a37d6083003.mp3",
-                "source": "preview",
-                "timing": {
-                  "starts": [0.1, 0.38, 0.7, 0.86, 1.2],
-                  "ends": [0.36, 0.7, 0.84, 1.2, 1.46],
-                  "length": 1.72
-                }
-              }
-            }
-          }
-        },
-        {
-          "meaning": "I don't know yet.",
-          "lines": {
-            "male": {
-              "thai": "ยังไม่รู้เลยครับ",
-              "particle": "kráp",
-              "syllables": [
-                {
-                  "soundSpelling": "yang",
-                  "tone": "mid",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "mâi",
-                  "tone": "falling",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "rúu",
-                  "tone": "high",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "ləəi",
-                  "tone": "mid",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "kráp",
-                  "tone": "high",
-                  "joinsNext": false
-                }
-              ],
-              "wordMeanings": ["still", "not", "know", "at all"],
-              "clip": {
-                "url": "https://audio.streetthai.app/preview/about-me/how-long-staying-reply-2-male-e851c166a3a4.mp3",
-                "source": "preview",
-                "timing": {
-                  "starts": [0.3, 0.54, 0.72, 1.08, 1.3],
-                  "ends": [0.54, 0.72, 1.08, 1.3, 1.6],
-                  "length": 1.8
-                }
-              }
-            },
-            "female": {
-              "thai": "ยังไม่รู้เลยค่ะ",
-              "particle": "kâ",
-              "syllables": [
-                {
-                  "soundSpelling": "yang",
-                  "tone": "mid",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "mâi",
-                  "tone": "falling",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "rúu",
-                  "tone": "high",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "ləəi",
-                  "tone": "mid",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "kâ",
-                  "tone": "falling",
-                  "joinsNext": false
-                }
-              ],
-              "wordMeanings": ["still", "not", "know", "at all"],
-              "clip": {
-                "url": "https://audio.streetthai.app/preview/about-me/how-long-staying-reply-2-female-1e14cfd12737.mp3",
-                "source": "preview",
-                "timing": {
-                  "starts": [0.22, 0.42, 0.72, 0.98, 1.22],
-                  "ends": [0.42, 0.72, 0.96, 1.22, 1.52],
-                  "length": 1.78
-                }
-              }
-            }
-          }
-        }
-      ]
-    },
-    {
-      "id": "im-thirty",
-      "status": "generated",
-      "meaning": "I'm thirty.",
-      "tip": "Put your own age after aa-yú, with no word for \"am\".",
-      "lines": {
-        "male": {
-          "thai": "อายุสามสิบครับ",
-          "particle": "kráp",
-          "syllables": [
-            {
-              "soundSpelling": "aa",
-              "tone": "mid",
-              "joinsNext": true
-            },
-            {
-              "soundSpelling": "yú",
-              "tone": "high",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "sǎam",
-              "tone": "rising",
-              "joinsNext": true
-            },
-            {
-              "soundSpelling": "sìp",
-              "tone": "low",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "kráp",
-              "tone": "high",
-              "joinsNext": false
-            }
-          ],
-          "wordMeanings": ["age", "thirty"],
-          "clip": {
-            "url": "https://audio.streetthai.app/preview/about-me/im-thirty-male-bbe018168670.mp3",
-            "source": "preview",
-            "timing": {
-              "starts": [0.16, 0.32, 0.64, 1, 1.28],
-              "ends": [0.26, 0.6, 1, 1.28, 1.56],
-              "length": 1.83
-            }
-          }
-        },
-        "female": {
-          "thai": "อายุสามสิบค่ะ",
+          "thai": "มาคนเดียวค่ะ",
           "particle": "kâ",
           "syllables": [
             {
-              "soundSpelling": "aa",
+              "soundSpelling": "maa",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kon",
               "tone": "mid",
               "joinsNext": true
             },
             {
-              "soundSpelling": "yú",
-              "tone": "high",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "sǎam",
-              "tone": "rising",
-              "joinsNext": true
-            },
-            {
-              "soundSpelling": "sìp",
-              "tone": "low",
+              "soundSpelling": "diao",
+              "tone": "mid",
               "joinsNext": false
             },
             {
@@ -2284,34 +2018,29 @@
               "joinsNext": false
             }
           ],
-          "wordMeanings": ["age", "thirty"],
+          "wordMeanings": ["come", "alone"],
           "clip": {
-            "url": "https://audio.streetthai.app/preview/about-me/im-thirty-female-4cfc03965a8c.mp3",
+            "url": "https://audio.streetthai.app/preview/about-me/came-alone-female-0199dda3d1df.mp3",
             "source": "preview",
             "timing": {
-              "starts": [0.1, 0.28, 0.62, 1, 1.3],
-              "ends": [0.2, 0.6, 0.98, 1.3, 1.6],
-              "length": 1.75
+              "starts": [0.24, 0.52, 0.76, 1.2],
+              "ends": [0.5, 0.74, 1.2, 1.48],
+              "length": 1.67
             }
           }
         }
       },
       "replyVariants": [
         {
-          "meaning": "You look younger!",
+          "meaning": "You're brave!",
           "lines": {
             "male": {
-              "thai": "หน้าเด็กจังครับ",
+              "thai": "กล้าจังครับ",
               "particle": "kráp",
               "syllables": [
                 {
-                  "soundSpelling": "nâa",
+                  "soundSpelling": "glâa",
                   "tone": "falling",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "dèk",
-                  "tone": "low",
                   "joinsNext": false
                 },
                 {
@@ -2325,29 +2054,24 @@
                   "joinsNext": false
                 }
               ],
-              "wordMeanings": ["face", "kid", "so"],
+              "wordMeanings": ["brave", "so"],
               "clip": {
-                "url": "https://audio.streetthai.app/preview/about-me/im-thirty-reply-2-male-21f03419db96.mp3",
+                "url": "https://audio.streetthai.app/preview/about-me/came-alone-reply-1-male-b214bdcc411e.mp3",
                 "source": "preview",
                 "timing": {
-                  "starts": [0.24, 0.62, 0.96, 1.22],
-                  "ends": [0.58, 0.96, 1.22, 1.6],
-                  "length": 1.85
+                  "starts": [0.1, 0.52, 0.78],
+                  "ends": [0.52, 0.78, 1.12],
+                  "length": 1.46
                 }
               }
             },
             "female": {
-              "thai": "หน้าเด็กจังค่ะ",
+              "thai": "กล้าจังค่ะ",
               "particle": "kâ",
               "syllables": [
                 {
-                  "soundSpelling": "nâa",
+                  "soundSpelling": "glâa",
                   "tone": "falling",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "dèk",
-                  "tone": "low",
                   "joinsNext": false
                 },
                 {
@@ -2361,59 +2085,54 @@
                   "joinsNext": false
                 }
               ],
-              "wordMeanings": ["face", "kid", "so"],
+              "wordMeanings": ["brave", "so"],
               "clip": {
-                "url": "https://audio.streetthai.app/preview/about-me/im-thirty-reply-2-female-2f6c6c948b13.mp3",
+                "url": "https://audio.streetthai.app/preview/about-me/came-alone-reply-1-female-a0cd375b0f30.mp3",
                 "source": "preview",
                 "timing": {
-                  "starts": [0.18, 0.5, 0.88, 1.2],
-                  "ends": [0.5, 0.86, 1.18, 1.5],
-                  "length": 1.78
+                  "starts": [0.1, 0.56, 0.88],
+                  "ends": [0.54, 0.86, 1.18],
+                  "length": 1.46
                 }
               }
             }
           }
         },
         {
-          "meaning": "So you're older than me.",
+          "meaning": "Is it fun on your own?",
           "lines": {
             "male": {
-              "thai": "งั้นก็อายุมากกว่าเราครับ",
+              "thai": "เที่ยวคนเดียวสนุกไหมครับ",
               "particle": "kráp",
               "syllables": [
                 {
-                  "soundSpelling": "ngán",
-                  "tone": "high",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "gɔ̂ɔ",
+                  "soundSpelling": "tîao",
                   "tone": "falling",
                   "joinsNext": false
                 },
                 {
-                  "soundSpelling": "aa",
+                  "soundSpelling": "kon",
                   "tone": "mid",
                   "joinsNext": true
                 },
                 {
-                  "soundSpelling": "yú",
-                  "tone": "high",
+                  "soundSpelling": "diao",
+                  "tone": "mid",
                   "joinsNext": false
                 },
                 {
-                  "soundSpelling": "mâak",
-                  "tone": "falling",
-                  "joinsNext": false
+                  "soundSpelling": "sà",
+                  "tone": "low",
+                  "joinsNext": true
                 },
                 {
-                  "soundSpelling": "gwàa",
+                  "soundSpelling": "nùk",
                   "tone": "low",
                   "joinsNext": false
                 },
                 {
-                  "soundSpelling": "rao",
-                  "tone": "mid",
+                  "soundSpelling": "mái",
+                  "tone": "high",
                   "joinsNext": false
                 },
                 {
@@ -2422,356 +2141,65 @@
                   "joinsNext": false
                 }
               ],
-              "wordMeanings": ["in that case", "then", "age", "much", "more than", "me"],
+              "wordMeanings": ["sightsee", "alone", "fun", "or not?"],
               "clip": {
-                "url": "https://audio.streetthai.app/preview/about-me/im-thirty-reply-1-male-d8435889e83c.mp3",
+                "url": "https://audio.streetthai.app/preview/about-me/came-alone-reply-2-male-460b36d84b22.mp3",
                 "source": "preview",
                 "timing": {
-                  "starts": [0.28, 0.88, 1.6, 1.7, 2.04, 2.3, 2.46, 2.72],
-                  "ends": [0.88, 1.6, 1.7, 2.04, 2.3, 2.44, 2.72, 2.98],
-                  "length": 3.19
+                  "starts": [0.08, 0.48, 0.7, 1.5, 1.6, 1.78, 1.96],
+                  "ends": [0.48, 0.68, 1.5, 1.56, 1.78, 1.96, 2.2],
+                  "length": 2.43
                 }
               }
             },
             "female": {
-              "thai": "งั้นก็อายุมากกว่าเราค่ะ",
-              "particle": "kâ",
+              "thai": "เที่ยวคนเดียวสนุกไหมคะ",
+              "particle": "ká",
               "syllables": [
                 {
-                  "soundSpelling": "ngán",
-                  "tone": "high",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "gɔ̂ɔ",
+                  "soundSpelling": "tîao",
                   "tone": "falling",
                   "joinsNext": false
                 },
                 {
-                  "soundSpelling": "aa",
+                  "soundSpelling": "kon",
                   "tone": "mid",
                   "joinsNext": true
                 },
                 {
-                  "soundSpelling": "yú",
-                  "tone": "high",
+                  "soundSpelling": "diao",
+                  "tone": "mid",
                   "joinsNext": false
                 },
                 {
-                  "soundSpelling": "mâak",
-                  "tone": "falling",
-                  "joinsNext": false
+                  "soundSpelling": "sà",
+                  "tone": "low",
+                  "joinsNext": true
                 },
                 {
-                  "soundSpelling": "gwàa",
+                  "soundSpelling": "nùk",
                   "tone": "low",
                   "joinsNext": false
                 },
                 {
-                  "soundSpelling": "rao",
-                  "tone": "mid",
+                  "soundSpelling": "mái",
+                  "tone": "high",
                   "joinsNext": false
                 },
                 {
-                  "soundSpelling": "kâ",
-                  "tone": "falling",
-                  "joinsNext": false
-                }
-              ],
-              "wordMeanings": ["in that case", "then", "age", "much", "more than", "me"],
-              "clip": {
-                "url": "https://audio.streetthai.app/preview/about-me/im-thirty-reply-1-female-f31905eaa986.mp3",
-                "source": "preview",
-                "timing": {
-                  "starts": [0.24, 0.62, 1.38, 1.46, 1.8, 2.06, 2.2, 2.56],
-                  "ends": [0.62, 1.36, 1.46, 1.78, 2.06, 2.2, 2.56, 2.8],
-                  "length": 2.98
-                }
-              }
-            }
-          }
-        }
-      ]
-    },
-    {
-      "id": "what-to-call-you",
-      "status": "generated",
-      "meaning": "What should I call you?",
-      "tip": "Dii, good, at the end asks what would be best. If they put pîi, older brother or sister, first, keep it.",
-      "lines": {
-        "male": {
-          "thai": "ให้เรียกว่าอะไรดีครับ",
-          "particle": "kráp",
-          "syllables": [
-            {
-              "soundSpelling": "hâi",
-              "tone": "falling",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "rîak",
-              "tone": "falling",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "wâa",
-              "tone": "falling",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "à",
-              "tone": "low",
-              "joinsNext": true
-            },
-            {
-              "soundSpelling": "rai",
-              "tone": "mid",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "dii",
-              "tone": "mid",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "kráp",
-              "tone": "high",
-              "joinsNext": false
-            }
-          ],
-          "wordMeanings": ["let me", "call", "as", "what", "good"],
-          "clip": {
-            "url": "https://audio.streetthai.app/preview/about-me/what-to-call-you-male-687f01fec92f.mp3",
-            "source": "preview",
-            "timing": {
-              "starts": [0.3, 0.48, 1.04, 1.28, 1.38, 1.62, 1.84],
-              "ends": [0.48, 1, 1.28, 1.38, 1.62, 1.84, 2.22],
-              "length": 2.43
-            }
-          }
-        },
-        "female": {
-          "thai": "ให้เรียกว่าอะไรดีคะ",
-          "particle": "ká",
-          "syllables": [
-            {
-              "soundSpelling": "hâi",
-              "tone": "falling",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "rîak",
-              "tone": "falling",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "wâa",
-              "tone": "falling",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "à",
-              "tone": "low",
-              "joinsNext": true
-            },
-            {
-              "soundSpelling": "rai",
-              "tone": "mid",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "dii",
-              "tone": "mid",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "ká",
-              "tone": "high",
-              "joinsNext": false
-            }
-          ],
-          "wordMeanings": ["let me", "call", "as", "what", "good"],
-          "clip": {
-            "url": "https://audio.streetthai.app/preview/about-me/what-to-call-you-female-f77ab5489f32.mp3",
-            "source": "preview",
-            "timing": {
-              "starts": [0.2, 0.44, 0.96, 1.2, 1.28, 1.54, 1.76],
-              "ends": [0.44, 0.92, 1.2, 1.28, 1.54, 1.76, 2.02],
-              "length": 2.22
-            }
-          }
-        }
-      },
-      "replyVariants": [
-        {
-          "meaning": "Just call me Bee.",
-          "lines": {
-            "male": {
-              "thai": "เรียกบีก็พอครับ",
-              "particle": "kráp",
-              "syllables": [
-                {
-                  "soundSpelling": "rîak",
-                  "tone": "falling",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "bii",
-                  "tone": "mid",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "gɔ̂ɔ",
-                  "tone": "falling",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "pɔɔ",
-                  "tone": "mid",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "kráp",
+                  "soundSpelling": "ká",
                   "tone": "high",
                   "joinsNext": false
                 }
               ],
-              "wordMeanings": ["call", "Bee", "then", "enough"],
+              "wordMeanings": ["sightsee", "alone", "fun", "or not?"],
               "clip": {
-                "url": "https://audio.streetthai.app/preview/about-me/what-to-call-you-reply-1-male-2ff4488e52e4.mp3",
+                "url": "https://audio.streetthai.app/preview/about-me/came-alone-reply-2-female-96fa38e4b3eb.mp3",
                 "source": "preview",
                 "timing": {
-                  "starts": [0.16, 0.64, 0.96, 1.18, 1.48],
-                  "ends": [0.62, 0.96, 1.18, 1.48, 1.8],
-                  "length": 2.01
-                }
-              }
-            },
-            "female": {
-              "thai": "เรียกบีก็พอค่ะ",
-              "particle": "kâ",
-              "syllables": [
-                {
-                  "soundSpelling": "rîak",
-                  "tone": "falling",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "bii",
-                  "tone": "mid",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "gɔ̂ɔ",
-                  "tone": "falling",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "pɔɔ",
-                  "tone": "mid",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "kâ",
-                  "tone": "falling",
-                  "joinsNext": false
-                }
-              ],
-              "wordMeanings": ["call", "Bee", "then", "enough"],
-              "clip": {
-                "url": "https://audio.streetthai.app/preview/about-me/what-to-call-you-reply-1-female-3808a9cb5aea.mp3",
-                "source": "preview",
-                "timing": {
-                  "starts": [0.14, 0.6, 0.96, 1.16, 1.52],
-                  "ends": [0.6, 0.94, 1.16, 1.52, 1.8],
-                  "length": 1.99
-                }
-              }
-            }
-          }
-        },
-        {
-          "meaning": "Pîi Bee is fine.",
-          "lines": {
-            "male": {
-              "thai": "พี่บีก็ได้ครับ",
-              "particle": "kráp",
-              "syllables": [
-                {
-                  "soundSpelling": "pîi",
-                  "tone": "falling",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "bii",
-                  "tone": "mid",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "gɔ̂ɔ",
-                  "tone": "falling",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "dâai",
-                  "tone": "falling",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "kráp",
-                  "tone": "high",
-                  "joinsNext": false
-                }
-              ],
-              "wordMeanings": ["older sibling", "Bee", "then", "can"],
-              "clip": {
-                "url": "https://audio.streetthai.app/preview/about-me/what-to-call-you-reply-2-male-2ce16713e3a0.mp3",
-                "source": "preview",
-                "timing": {
-                  "starts": [0.18, 0.48, 0.92, 1.08, 1.5],
-                  "ends": [0.46, 0.92, 1.08, 1.5, 1.82],
-                  "length": 2.09
-                }
-              }
-            },
-            "female": {
-              "thai": "พี่บีก็ได้ค่ะ",
-              "particle": "kâ",
-              "syllables": [
-                {
-                  "soundSpelling": "pîi",
-                  "tone": "falling",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "bii",
-                  "tone": "mid",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "gɔ̂ɔ",
-                  "tone": "falling",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "dâai",
-                  "tone": "falling",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "kâ",
-                  "tone": "falling",
-                  "joinsNext": false
-                }
-              ],
-              "wordMeanings": ["older sibling", "Bee", "then", "can"],
-              "clip": {
-                "url": "https://audio.streetthai.app/preview/about-me/what-to-call-you-reply-2-female-24d24e8dadb2.mp3",
-                "source": "preview",
-                "timing": {
-                  "starts": [0.14, 0.44, 0.8, 0.94, 1.36],
-                  "ends": [0.42, 0.78, 0.92, 1.36, 1.62],
-                  "length": 1.88
+                  "starts": [0.1, 0.54, 0.76, 1.6, 1.7, 1.92, 2.12],
+                  "ends": [0.54, 0.76, 1.6, 1.66, 1.92, 2.12, 2.32],
+                  "length": 2.53
                 }
               }
             }
@@ -3580,6 +3008,578 @@
                   "starts": [0.2, 0.6, 0.82, 1.12, 1.52, 1.7, 1.92],
                   "ends": [0.6, 0.82, 1.12, 1.5, 1.7, 1.92, 2.16],
                   "length": 2.38
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "im-thirty",
+      "status": "generated",
+      "meaning": "I'm thirty.",
+      "tip": "Put your own age after aa-yú, with no word for \"am\".",
+      "lines": {
+        "male": {
+          "thai": "อายุสามสิบครับ",
+          "particle": "kráp",
+          "syllables": [
+            {
+              "soundSpelling": "aa",
+              "tone": "mid",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "yú",
+              "tone": "high",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "sǎam",
+              "tone": "rising",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "sìp",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kráp",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["age", "thirty"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/about-me/im-thirty-male-bbe018168670.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.16, 0.32, 0.64, 1, 1.28],
+              "ends": [0.26, 0.6, 1, 1.28, 1.56],
+              "length": 1.83
+            }
+          }
+        },
+        "female": {
+          "thai": "อายุสามสิบค่ะ",
+          "particle": "kâ",
+          "syllables": [
+            {
+              "soundSpelling": "aa",
+              "tone": "mid",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "yú",
+              "tone": "high",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "sǎam",
+              "tone": "rising",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "sìp",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kâ",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["age", "thirty"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/about-me/im-thirty-female-4cfc03965a8c.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.1, 0.28, 0.62, 1, 1.3],
+              "ends": [0.2, 0.6, 0.98, 1.3, 1.6],
+              "length": 1.75
+            }
+          }
+        }
+      },
+      "replyVariants": [
+        {
+          "meaning": "You look younger!",
+          "lines": {
+            "male": {
+              "thai": "หน้าเด็กจังครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "nâa",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "dèk",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "jang",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["face", "kid", "so"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/about-me/im-thirty-reply-2-male-21f03419db96.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.24, 0.62, 0.96, 1.22],
+                  "ends": [0.58, 0.96, 1.22, 1.6],
+                  "length": 1.85
+                }
+              }
+            },
+            "female": {
+              "thai": "หน้าเด็กจังค่ะ",
+              "particle": "kâ",
+              "syllables": [
+                {
+                  "soundSpelling": "nâa",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "dèk",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "jang",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kâ",
+                  "tone": "falling",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["face", "kid", "so"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/about-me/im-thirty-reply-2-female-2f6c6c948b13.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.18, 0.5, 0.88, 1.2],
+                  "ends": [0.5, 0.86, 1.18, 1.5],
+                  "length": 1.78
+                }
+              }
+            }
+          }
+        },
+        {
+          "meaning": "So you're older than me.",
+          "lines": {
+            "male": {
+              "thai": "งั้นก็อายุมากกว่าเราครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "ngán",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "gɔ̂ɔ",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "aa",
+                  "tone": "mid",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "yú",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "mâak",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "gwàa",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "rao",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["in that case", "then", "age", "much", "more than", "me"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/about-me/im-thirty-reply-1-male-d8435889e83c.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.28, 0.88, 1.6, 1.7, 2.04, 2.3, 2.46, 2.72],
+                  "ends": [0.88, 1.6, 1.7, 2.04, 2.3, 2.44, 2.72, 2.98],
+                  "length": 3.19
+                }
+              }
+            },
+            "female": {
+              "thai": "งั้นก็อายุมากกว่าเราค่ะ",
+              "particle": "kâ",
+              "syllables": [
+                {
+                  "soundSpelling": "ngán",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "gɔ̂ɔ",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "aa",
+                  "tone": "mid",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "yú",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "mâak",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "gwàa",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "rao",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kâ",
+                  "tone": "falling",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["in that case", "then", "age", "much", "more than", "me"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/about-me/im-thirty-reply-1-female-f31905eaa986.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.24, 0.62, 1.38, 1.46, 1.8, 2.06, 2.2, 2.56],
+                  "ends": [0.62, 1.36, 1.46, 1.78, 2.06, 2.2, 2.56, 2.8],
+                  "length": 2.98
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "what-to-call-you",
+      "status": "generated",
+      "meaning": "What should I call you?",
+      "tip": "Dii, good, at the end asks what would be best. If they put pîi, older brother or sister, first, keep it.",
+      "lines": {
+        "male": {
+          "thai": "ให้เรียกว่าอะไรดีครับ",
+          "particle": "kráp",
+          "syllables": [
+            {
+              "soundSpelling": "hâi",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "rîak",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "wâa",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "à",
+              "tone": "low",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "rai",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "dii",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kráp",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["let me", "call", "as", "what", "good"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/about-me/what-to-call-you-male-687f01fec92f.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.3, 0.48, 1.04, 1.28, 1.38, 1.62, 1.84],
+              "ends": [0.48, 1, 1.28, 1.38, 1.62, 1.84, 2.22],
+              "length": 2.43
+            }
+          }
+        },
+        "female": {
+          "thai": "ให้เรียกว่าอะไรดีคะ",
+          "particle": "ká",
+          "syllables": [
+            {
+              "soundSpelling": "hâi",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "rîak",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "wâa",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "à",
+              "tone": "low",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "rai",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "dii",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "ká",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["let me", "call", "as", "what", "good"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/about-me/what-to-call-you-female-f77ab5489f32.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.2, 0.44, 0.96, 1.2, 1.28, 1.54, 1.76],
+              "ends": [0.44, 0.92, 1.2, 1.28, 1.54, 1.76, 2.02],
+              "length": 2.22
+            }
+          }
+        }
+      },
+      "replyVariants": [
+        {
+          "meaning": "Just call me Bee.",
+          "lines": {
+            "male": {
+              "thai": "เรียกบีก็พอครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "rîak",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "bii",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "gɔ̂ɔ",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "pɔɔ",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["call", "Bee", "then", "enough"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/about-me/what-to-call-you-reply-1-male-2ff4488e52e4.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.16, 0.64, 0.96, 1.18, 1.48],
+                  "ends": [0.62, 0.96, 1.18, 1.48, 1.8],
+                  "length": 2.01
+                }
+              }
+            },
+            "female": {
+              "thai": "เรียกบีก็พอค่ะ",
+              "particle": "kâ",
+              "syllables": [
+                {
+                  "soundSpelling": "rîak",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "bii",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "gɔ̂ɔ",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "pɔɔ",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kâ",
+                  "tone": "falling",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["call", "Bee", "then", "enough"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/about-me/what-to-call-you-reply-1-female-3808a9cb5aea.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.14, 0.6, 0.96, 1.16, 1.52],
+                  "ends": [0.6, 0.94, 1.16, 1.52, 1.8],
+                  "length": 1.99
+                }
+              }
+            }
+          }
+        },
+        {
+          "meaning": "Pîi Bee is fine.",
+          "lines": {
+            "male": {
+              "thai": "พี่บีก็ได้ครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "pîi",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "bii",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "gɔ̂ɔ",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "dâai",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["older sibling", "Bee", "then", "can"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/about-me/what-to-call-you-reply-2-male-2ce16713e3a0.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.18, 0.48, 0.92, 1.08, 1.5],
+                  "ends": [0.46, 0.92, 1.08, 1.5, 1.82],
+                  "length": 2.09
+                }
+              }
+            },
+            "female": {
+              "thai": "พี่บีก็ได้ค่ะ",
+              "particle": "kâ",
+              "syllables": [
+                {
+                  "soundSpelling": "pîi",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "bii",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "gɔ̂ɔ",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "dâai",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kâ",
+                  "tone": "falling",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["older sibling", "Bee", "then", "can"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/about-me/what-to-call-you-reply-2-female-24d24e8dadb2.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.14, 0.44, 0.8, 0.94, 1.36],
+                  "ends": [0.42, 0.78, 0.92, 1.36, 1.62],
+                  "length": 1.88
                 }
               }
             }

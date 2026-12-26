@@ -8,7 +8,7 @@ export const outAndAbout: MapTopic = {
   promise: "Visit a temple and settle in at a cafe.",
   bestKnown: "take-photo",
   story:
-    "You and Nat see the temple and its small museum. Then you find a cafe, charge your phone, and end the afternoon with a massage and a cup of ginger tea.",
+    "You and Nat see the temple and its small museum. Then you find a cafe, charge your phone, and end the afternoon with a massage.",
   canSay: "You can buy tickets, ask before you take a photo and book a massage, in Thai.",
   cultureNotes: [
     {
