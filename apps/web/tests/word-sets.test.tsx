@@ -2,6 +2,7 @@ import type { ContentCatalog, TopicSummary } from "@streetthai/content";
 import { beforeEach, describe, expect, test } from "vitest";
 import { page, userEvent } from "vitest/browser";
 import { ClipPlaybackError } from "../src/audio/audio-player.ts";
+import { soundsMarkKey } from "../src/features/sounds/sounds-mark.ts";
 import { mountApp, useAppPage, type AppSetup } from "./app-harness.tsx";
 import { daysAfter, learner } from "./billing-harness.ts";
 import {
@@ -199,13 +200,24 @@ describe("one set", () => {
     }
   });
 
-  test("the way to the sounds names the letters of the set, and stays one name for a screen reader", async () => {
-    const app = await open("/phrases/words/fruits", withPass);
+  test("the way to the sounds names the letters of the set, opens at them, and leads back", async () => {
+    const local = new Map<string, string>();
+    const app = await open("/phrases/words/fruits", { ...withPass, local });
     const sounds = page.getByRole("link", {
       name: "How to read ɛ and ɔ, how to read the sounds",
     });
     await sounds.click();
-    await expect.poll(app.address).toBe("/sounds");
+    await expect.element(heading("Four new vowel letters")).toBeVisible();
+    expect(app.address()).toBe("/sounds#4");
+    const done = page.getByRole("button", { name: "Done" });
+    await expect
+      .poll(async () => {
+        if (done.query() !== null) await done.click();
+        return app.address();
+      })
+      .toBe("/phrases/words/fruits");
+    await expect.element(sounds).toHaveFocus();
+    expect(local.has(soundsMarkKey), "Home still offers the screens before it").toBe(false);
   });
 
   test("a colour has a rounded square with an edge beside its name, never a circle", async () => {
