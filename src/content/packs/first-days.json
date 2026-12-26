@@ -48,6 +48,11 @@
       "thank-you-so-much": "thank-you"
     },
     "goodToKnow": {
+      "no-chili": {
+        "title": "Where chili comes from",
+        "text": "Chili first came from the Americas. It reached Thailand a few hundred years ago, when Ayutthaya was the capital.",
+        "confirmedBy": "ai"
+      },
       "pay-by-scan": {
         "title": "Payments by phone",
         "text": "Thailand has about 70 million people. In mid-2025 PromptPay, the system behind these QR codes, handled more than 74 million payments and transfers a day.",
