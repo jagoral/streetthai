@@ -1,3 +1,5 @@
+import { createContentCatalog } from "@streetthai/content";
+import { committedLibrary } from "@streetthai/content/committed";
 import { expect, test } from "vitest";
 import {
   closingTitle,
@@ -52,17 +54,34 @@ test("a screen reader hears the English of a word and each syllable with its ton
   );
 });
 
-test("only the Sound Spelling in a note has a tone", () => {
-  const note = "Every name starts with sǐi, “colour”.";
-  expect(noteParts(note, wordsOfPack("colours")).filter(({ tone }) => tone !== undefined)).toEqual([
-    { text: "sǐi", tone: "rising" },
-  ]);
+test.each([
+  ["a mark on the letters", "Every name starts with sǐi, “colour”.", "sǐi rising"],
+  ["no word of the set", "Say mâi in front: mâi yài, not big.", "mâi falling|mâi falling|yài low"],
+  ["no mark", "To be: bpen kruu, a teacher. Say pîi.", "bpen mid|kruu mid|pîi falling"],
+  ["no mark beside a hyphen", "mee-sǎa for April", "mee mid|sǎa rising"],
+  ["no Thai", "Two well-known shops, a man and a 7-Eleven.", ""],
+])("the Sound Spelling in a note has its tone: %s", (_rule, note, expected) => {
+  const parts = noteParts(note);
   expect(
-    noteParts(note, wordsOfPack("colours"))
-      .map(({ text }) => text)
-      .join(""),
-  ).toBe(note);
-  expect(noteParts(note, []).filter(({ tone }) => tone !== undefined)).toEqual([]);
+    parts.flatMap(({ text, tone }) => (tone === undefined ? [] : [`${text} ${tone}`])).join("|"),
+  ).toBe(expected);
+  expect(parts.map(({ text }) => text).join("")).toBe(note);
+});
+
+test("every Thai syllable in the notes of the library has a tone", async () => {
+  const { wordSets, loadWordSet } = createContentCatalog("internal", committedLibrary);
+  const packs = await Promise.all(wordSets.map(({ id }) => loadWordSet(id)));
+  const midInWords = new Set(
+    packs
+      .flatMap((words) => words ?? [])
+      .flatMap(({ lines }) => lines.male.syllables)
+      .flatMap(({ soundSpelling, tone }) => (tone === "mid" ? [soundSpelling] : [])),
+  );
+  const english = new Set(["a", "an", "in", "man", "not", "to"]);
+  const plain = wordSets
+    .flatMap(({ note = "" }) => noteParts(note))
+    .flatMap(({ text, tone }) => (tone === undefined && midInWords.has(text) ? [text] : []));
+  expect(plain.filter((text) => !english.has(text))).toEqual([]);
 });
 
 test("a set stands in lanes unless one Thai word is wider than its lane", () => {
