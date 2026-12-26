@@ -244,7 +244,12 @@ export function ConversationScreen({
   const noteNow = step && noteOf(run, step, voice);
   const note = <NoteText run={run} note={noteNow} name={placeName} isWide={isWide} />;
   const letterHelp = noteNow?.letter && (
-    <LetterHelpText help={noteNow.letter} name={`${placeName}-letter`} isWide={isWide} />
+    <LetterHelpText
+      help={noteNow.letter}
+      name={`${placeName}-letter`}
+      isWide={isWide}
+      isOwn={step?.speaker === "you"}
+    />
   );
   const showWords = hidesWords(run) && (
     <TextButton name={`${placeName}-show`} onClick={() => send({ type: "showed-words" })}>
@@ -672,23 +677,27 @@ interface LetterHelpTextProps {
   help: LetterHelp;
   name: string;
   isWide: boolean;
+  /** Whether it belongs to a line of the Learner, which stands at the right edge of a phone. */
+  isOwn: boolean;
 }
 
 /**
- * A new letter, large and alone, beside how to say it. It stays while the Learner says the line. A desktop
- * shows it left of the line, where `conversation-layout.ts` keeps `letterHelpWidth` free.
+ * A new letter, large and alone, beside how to say it. It stays while the Learner says the line. A phone shows
+ * it under the line, on the side of the one who speaks. A desktop shows it left of the line, where
+ * `conversation-layout.ts` keeps `letterHelpWidth` free.
  */
-function LetterHelpText({ help, name, isWide }: LetterHelpTextProps) {
+function LetterHelpText({ help, name, isWide, isOwn }: LetterHelpTextProps) {
   return (
     <p
       data-slot="letter-help"
       data-glide={name}
       data-enters="last"
       className={cn(
-        "z-2 flex items-center text-left text-muted-foreground",
+        "z-2 flex items-center text-muted-foreground",
         isWide
-          ? "absolute top-0 right-full mr-12 w-88 gap-5 text-ui-lead-lg"
+          ? "absolute top-0 right-full mr-12 w-88 gap-5 text-left text-ui-lead-lg"
           : "relative gap-3.5 pt-5 text-ui-md",
+        !isWide && isOwn && "flex-row-reverse",
       )}
     >
       <span
