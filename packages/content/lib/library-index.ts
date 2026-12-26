@@ -77,7 +77,9 @@ const indexedPackSchema = z.strictObject({
   words: z.array(z.strictObject({ id, status, meaning: z.string().min(1), isVoiced: z.boolean() })),
   prices: z.array(z.strictObject({ id, status })),
   /** The English of a dish, so that a search finds it without its pack. */
-  dishes: z.array(dishSchema.pick({ slug: true, status: true, name: true, description: true })),
+  dishes: z.array(
+    dishSchema.pick({ slug: true, status: true, name: true, kind: true, description: true }),
+  ),
   /** Whether both voices have a clip of every line that the first conversation needs. */
   holdsFirstConversation: z.literal(true).optional(),
   /** Only those whose every step is published with a clip in both voices. */
@@ -136,10 +138,11 @@ export function indexOf(packs: readonly StudioPack[]): LibraryIndex {
         isVoiced: isVoiced(word),
       })),
       prices: prices.map((price) => ({ id: price.id, status: price.status })),
-      dishes: dishes.map(({ slug, status: review, name, description }) => ({
+      dishes: dishes.map(({ slug, status: review, name, kind, description }) => ({
         slug,
         status: review,
         name,
+        kind,
         description,
       })),
       ...(pack.id === conversationTopic && isWholeConversation
