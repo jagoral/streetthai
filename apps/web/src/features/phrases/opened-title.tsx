@@ -3,11 +3,11 @@ import { Tick } from "../steps/step-player.tsx";
 
 export interface OpenedTitleProps {
   meaning: string;
-  /** Whether the Learner has opened the phrase. */
+  /** Whether the phrase is done. */
   isOpened: boolean;
 }
 
-/** What a phrase means, with a tick behind its last word once the Learner has opened it. */
+/** What a phrase means, with a tick behind its last word once it is done. */
 export function OpenedTitle({ meaning, isOpened }: OpenedTitleProps) {
   const title = asTitle(meaning);
   if (!isOpened) return title;
@@ -23,8 +23,8 @@ export function OpenedTitle({ meaning, isOpened }: OpenedTitleProps) {
   );
 }
 
-/** What a screen reader says for a phrase: its meaning, and whether the Learner has opened it. */
+/** What a screen reader says for a phrase: its meaning, and whether it is done. */
 export function openedName(meaning: string, isOpened: boolean): string {
   if (!isOpened) return meaning;
-  return `${/[.!?]$/.test(meaning) ? meaning : `${meaning}.`} Opened before.`;
+  return `${/[.!?]$/.test(meaning) ? meaning : `${meaning}.`} Done before.`;
 }

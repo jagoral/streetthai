@@ -42,7 +42,7 @@ function PhrasePages() {
   const { content, db, stage, saved, firstSave, clock, listScroll } = Route.useRouteContext();
   const list = useListName();
   const { list: otherList, set, simple } = Route.useSearch();
-  useRememberPlace(card, (otherList ?? set ?? simple) === undefined);
+  const onMeet = useRememberPlace(card, (otherList ?? set ?? simple) === undefined);
   return (
     <PhraseVoicesProvider learner={useLearnerVoiceChoice(db)} memory={stage}>
       <SavedProvider
@@ -54,22 +54,34 @@ function PhrasePages() {
         phraseId={card.id}
         onFirstSave={() => listScroll.forget("phrases")}
       >
-        <ByWidth phone={<PhraseOnPhone />} desktop={<PhraseOnDesktop />} />
+        <ByWidth
+          phone={<PhraseOnPhone onMeet={onMeet} />}
+          desktop={<PhraseOnDesktop onMeet={onMeet} />}
+        />
       </SavedProvider>
     </PhraseVoicesProvider>
   );
 }
 
-/** An open phrase is the Learner's new place in its Topic, unless they came from another list or it is locked. */
-function useRememberPlace(card: TopicPhrase, isInTopic: boolean): void {
+/**
+ * An open phrase is the Learner's new place in its Topic, unless they came from another list or it is locked.
+ * Call the returned function once they have met it, because only then it is done. There is none where the
+ * phrase is no place.
+ */
+function useRememberPlace(card: TopicPhrase, isInTopic: boolean): (() => void) | undefined {
   const { access, places } = Route.useRouteContext();
   const counts = phraseGate(card, useAccess(access)) === "open" && isInTopic;
   useEffect(() => {
     if (counts) places.open(card);
   }, [card, counts, places]);
+  return counts ? () => places.meet(card) : undefined;
 }
 
-function PhraseOnPhone() {
+interface PhrasePageProps {
+  onMeet: (() => void) | undefined;
+}
+
+function PhraseOnPhone({ onMeet }: PhrasePageProps) {
   const { card } = Route.useLoaderData();
   const { access, content } = Route.useRouteContext();
   const { list } = useSavedHere();
@@ -80,10 +92,10 @@ function PhraseOnPhone() {
     const search = { phrase: card.id, ...listSearch(list), ...simpleSearch(simple) };
     return <Navigate to="/plans" search={search} replace />;
   }
-  return <PhrasePageOnPhone />;
+  return <PhrasePageOnPhone onMeet={onMeet} />;
 }
 
-function PhraseOnDesktop() {
+function PhraseOnDesktop({ onMeet }: PhrasePageProps) {
   const { card } = Route.useLoaderData();
   const {
     access: store,
@@ -118,6 +130,7 @@ function PhraseOnDesktop() {
       slower={slower}
       voices={voices}
       memory={stage}
+      onMeet={onMeet}
       focusReturn={focusReturn}
       startWithReply={opensReplies ? 0 : undefined}
       saved={saved}
