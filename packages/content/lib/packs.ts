@@ -436,6 +436,13 @@ const committedPackEntries: readonly PackEntry[] = [
     },
   },
   {
+    id: "more-everyday-verbs",
+    async load() {
+      const module = await import("../../../src/content/packs/more-everyday-verbs.json");
+      return module.default;
+    },
+  },
+  {
     id: "opposites",
     async load() {
       const module = await import("../../../src/content/packs/opposites.json");

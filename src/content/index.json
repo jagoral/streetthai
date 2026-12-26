@@ -9993,6 +9993,73 @@
     "buildUps": []
   },
   {
+    "id": "more-everyday-verbs",
+    "automatedChecksPassed": true,
+    "spotCheck": null,
+    "isWhole": false,
+    "wordSet": {
+      "title": "Meet, send, play, stop",
+      "endsOn": "where-shall-we-meet",
+      "saidWordId": "word-do-meet",
+      "hasPreviewAudio": true,
+      "specialLetters": ["ɔ", "ə"]
+    },
+    "phrases": [],
+    "words": [
+      {
+        "id": "word-do-meet",
+        "status": "generated",
+        "meaning": "meet",
+        "isVoiced": true
+      },
+      {
+        "id": "word-do-send",
+        "status": "generated",
+        "meaning": "send",
+        "isVoiced": true
+      },
+      {
+        "id": "word-do-try",
+        "status": "generated",
+        "meaning": "try (to see how it is)",
+        "isVoiced": true
+      },
+      {
+        "id": "word-do-teach",
+        "status": "generated",
+        "meaning": "teach",
+        "isVoiced": true
+      },
+      {
+        "id": "word-do-start",
+        "status": "generated",
+        "meaning": "start",
+        "isVoiced": true
+      },
+      {
+        "id": "word-do-stop",
+        "status": "generated",
+        "meaning": "stop (doing something)",
+        "isVoiced": true
+      },
+      {
+        "id": "word-do-play",
+        "status": "generated",
+        "meaning": "play",
+        "isVoiced": true
+      },
+      {
+        "id": "word-do-wash",
+        "status": "generated",
+        "meaning": "wash (hands, dishes)",
+        "isVoiced": true
+      }
+    ],
+    "prices": [],
+    "dishes": [],
+    "buildUps": []
+  },
+  {
     "id": "opposites",
     "automatedChecksPassed": true,
     "spotCheck": null,
