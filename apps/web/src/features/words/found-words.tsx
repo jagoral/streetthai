@@ -18,7 +18,7 @@ import type { RideMotion } from "../../ride/ride-motion.ts";
 import { isPlainClick } from "../../stage/list-stage.tsx";
 import type { StageMemory } from "../../stage/stage-memory.ts";
 import { DishPicture } from "../food/dish-picture.tsx";
-import { notEverythingInDishes } from "../food/dish-words.ts";
+import { notEverything } from "../food/dish-words.ts";
 import { phraseLink } from "../phrases/phrase-link.ts";
 import { countFound, isNothing, type Found, type FoundPhrase } from "./find-words.ts";
 import { namesFood } from "./foods.ts";
@@ -119,7 +119,7 @@ export function FoundWords({
     </FoundPart>
   );
   const dishes = found.dishes.length > 0 && (
-    <FoundPart heading="How to order" before={notEverythingInDishes}>
+    <FoundPart heading="How to order" before={notEverything}>
       <ul className="@container">
         {found.dishes.map(({ slug, name, description }) => (
           <SilentRow
