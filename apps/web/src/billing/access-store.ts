@@ -60,7 +60,7 @@ export function createAccessStore({
 
   async function open() {
     try {
-      ({ db } = await connection.open());
+      ({ db } = await connection.open({ canWait: true }));
       db.entitlement.subscribeChanges(notify);
     } catch {
       storageFailed = true;

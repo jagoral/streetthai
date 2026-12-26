@@ -12,6 +12,7 @@ export default defineConfig({
   retries: 0,
   forbidOnly: true,
   globalTimeout: 60_000,
+  workers: 3,
   use: {
     baseURL,
     timezoneId: "UTC",
@@ -21,20 +22,14 @@ export default defineConfig({
     launchOptions: { args: ["--disable-audio-output"] },
   },
   projects: [
-    { name: "chromium", testIgnore: devOnlySpecs, use: { ...devices["Desktop Chrome"] } },
     {
-      // PLATFORM: vite@8 compiles the client on the first visit, which can take longer than a check waits.
-      name: "dev-server",
-      testMatch: "dev-server.setup.ts",
-      use: { ...devices["Desktop Chrome"], baseURL: devBaseURL },
-    },
-    {
-      // React reports hydration attribute mismatches only in development builds.
+      // React reports hydration attribute mismatches only in development builds. It stands first, because its server
+      // still compiles while the other flows run.
       name: "chromium-dev",
-      dependencies: ["dev-server"],
       testMatch: devOnlySpecs,
       use: { ...devices["Desktop Chrome"], baseURL: devBaseURL },
     },
+    { name: "chromium", testIgnore: devOnlySpecs, use: { ...devices["Desktop Chrome"] } },
   ],
   webServer: [
     {
@@ -45,7 +40,8 @@ export default defineConfig({
     },
     {
       command: `bun run --cwd apps/web dev --port ${devPort} --strictPort`,
-      url: devBaseURL,
+      // The server answers this at once. Its first page waits until Vite has compiled it, and no other flow has to.
+      url: `${devBaseURL}/@vite/client`,
       reuseExistingServer: false,
     },
   ],

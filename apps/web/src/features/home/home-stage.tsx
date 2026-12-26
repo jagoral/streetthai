@@ -3,7 +3,8 @@ import { useHydrated } from "@tanstack/react-router";
 import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import type { AudioPlayer } from "../../audio/audio-player.ts";
 import { useSlower, type SlowerStore } from "../../audio/slower-store.ts";
-import { useHeard } from "../../audio/use-heard.ts";
+import { useRepliesAhead } from "../../audio/use-clips-ahead.ts";
+import { useHasFailed, useHeard } from "../../audio/use-heard.ts";
 import { useClipPlayback } from "../../audio/use-clip-playback.ts";
 import type { Clock } from "../../billing/clock.ts";
 import { Chevron } from "../../components/chevron.tsx";
@@ -34,6 +35,7 @@ import { usePhraseCards } from "../phrases/use-phrase-cards.ts";
 import type { FocusReturn } from "../../lib/focus-return.ts";
 import { SkippedNote } from "../conversation/skipped-note.tsx";
 import { FinishedNote } from "../topics/finished-note.tsx";
+import { PhraseWarning } from "../phrases/phrase-warning.tsx";
 import { TopicPicture } from "../topics/topic-picture.tsx";
 import type { HomeContent } from "./home-content.ts";
 import { HomeRow } from "./home-row.tsx";
@@ -150,6 +152,13 @@ export function HomeStage({
   });
   const ride = useBallRide({ playback, line, motion });
   useHeard(playback, meet);
+  const hasFailed = useHasFailed(playback, url);
+  useRepliesAhead(
+    audio,
+    card,
+    { voice, replyVoice },
+    following && cards.cardOf(following.phrase.id),
+  );
   const openAndPlay = useCardPlayback({
     playback: {
       ...playback,
@@ -182,7 +191,7 @@ export function HomeStage({
 
   function openNext() {
     if (isWaiting) return;
-    goOn();
+    goOn(hasFailed);
     setHeardHere(undefined);
     setStartId(following?.phrase.id);
     setArrivedId(following?.phrase.id);
@@ -311,6 +320,7 @@ export function HomeStage({
                   />
                 )}
               </div>
+              <PhraseWarning phrase={next.phrase} />
             </div>
           </div>
           <div

@@ -21,6 +21,7 @@ import type { StageMemory } from "../../stage/stage-memory.ts";
 import { DishPicture } from "../food/dish-picture.tsx";
 import { notEverything } from "../food/dish-words.ts";
 import { phraseLink } from "../phrases/phrase-link.ts";
+import { warningOf } from "../phrases/phrase-warnings.ts";
 import { countFound, isNothing, type Found, type FoundPhrase } from "./find-words.ts";
 import { namesFood } from "./foods.ts";
 import { hasLanes, wordsList } from "./set-words.ts";
@@ -367,12 +368,13 @@ interface PhraseFoundProps extends FoundPhrase {
 /** A phrase that was found. It opens large, and Back leads here again. */
 function PhraseFound({ phrase, topic, gate, focusReturn, onOpen }: PhraseFoundProps) {
   const isLocked = gate === "locked";
+  const warning = warningOf(phrase);
   return (
     <SilentRow
       way={phraseLink(phrase.id, isLocked, wordsList)}
       name={`phrase/${phrase.id}`}
       title={asTitle(phrase.meaning)}
-      from={topic.title}
+      from={warning === undefined ? topic.title : `${topic.title}. ${warning}`}
       isLocked={isLocked}
       focusReturn={focusReturn}
       hasArrow={gate === "open"}

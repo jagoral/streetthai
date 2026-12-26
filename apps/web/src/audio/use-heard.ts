@@ -1,4 +1,4 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { ClipPlayback } from "./use-clip-playback.ts";
 
 /**
@@ -28,4 +28,17 @@ export function useHeard(
   useEffect(() => {
     latest.current = onHeard;
   }, [onHeard]);
+}
+
+/**
+ * Whether the clip at `url` failed when the Learner wanted to hear it. It stays so while another clip plays, and
+ * goes with another `url`. Whoever goes on then has not met the phrase, unless they heard it at another try.
+ */
+export function useHasFailed(
+  { status }: Pick<ClipPlayback, "status">,
+  url: string | undefined,
+): boolean {
+  const [failed, setFailed] = useState<string | undefined>(undefined);
+  if (status === "failed" && failed !== url) setFailed(url);
+  return url !== undefined && failed === url;
 }
