@@ -211,7 +211,7 @@ export function noteOf(
           };
     case "ask-name": {
       if (voice === "female") {
-        const text = whyHighPoliteWord(voice);
+        const text = whyHighPoliteWord(voice, "question");
         return isNow ? { now: "Now say it.", text } : { text: `Listen first. ${text}` };
       }
       return isNow
@@ -223,7 +223,7 @@ export function noteOf(
         text: "Thai often leaves out “I” and “my”. This line says: name, Bee, polite word.",
       };
     case "ask-country":
-      return voice === "male" ? { text: whyHighPoliteWord(voice) } : undefined;
+      return voice === "male" ? { text: whyHighPoliteWord(voice, "question") } : undefined;
     case "own-country":
       if (run.isOpen)
         return {

@@ -221,14 +221,14 @@ test("the status says who, the English, the Sound Spelling and what to do", () =
     after(at({ part: "learn", key: "own-name" }), "next", "next", "next", "next", "landed"),
   );
   expect(status(asks)).toBe(
-    "Bee says: Where are you from? maa jàak nǎi ká. In a question, and after ná, women say ká. Choose your country.",
+    "Bee says: Where are you from? maa jàak nǎi ká. In a question, women say ká. Choose your country.",
   );
 });
 
 test("whoever says kâ reads why the first question ends in ká before, while and after it sounds", () => {
   const asks = at({ part: "learn", key: "ask-name" });
   const sounds = after(asks, "pressed", "landed");
-  const why = "In a question, and after ná, kâ becomes ká.";
+  const why = "In a question, kâ becomes ká.";
   const notes = [asks, sounds, said(sounds)].map((run) => plain(run, "female"));
   expect(notes).toEqual([`Listen first. ${why}`, `Listen first. ${why}`, `Now say it. ${why}`]);
 });

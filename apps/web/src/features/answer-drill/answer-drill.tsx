@@ -16,10 +16,10 @@ import { answerQuestions, type AnswerSource } from "./answer-questions.ts";
 import {
   heardBefore,
   inVoice,
-  isFirstHighPoliteWord,
   keepAsked,
   keepRun,
   keptRun,
+  newHighPoliteReason,
   nextAnswer,
   openAnswer,
   pickMeaning,
@@ -143,13 +143,14 @@ function Drill({
   }
 
   if (question !== undefined) {
+    const reason = newHighPoliteReason(run);
     const shared = {
       question,
       own: question.own[ownVoice],
       total: round.ids.length,
       audio,
       exit,
-      note: isFirstHighPoliteWord(run) ? whyHighPoliteWord(ownVoice) : undefined,
+      note: reason && whyHighPoliteWord(ownVoice, reason),
       pick: round.pick,
       onPick: pick,
       onNext: () => goOn(nextAnswer(run)),
