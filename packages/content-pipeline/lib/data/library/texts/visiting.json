@@ -70,7 +70,7 @@
   "get-home-safely": {
     "meaning": "Get home safely!",
     "tip": "Dii dii together means safely here. Say it to friends at the end of an evening.",
-    "line": "กลับ=glàp:l=go_back บ้าน=bâan:f=home ดี=dii:m=good ๆ=dii:m=good _ นะ=ná:h=okay? *",
+    "line": "กลับ=glàp:l=go_back บ้าน=bâan:f=home ดี=dii:m=good ๆ=dii:m=good _ นะ=ná:h=softens *",
     "replies": [
       {
         "meaning": "Thank you. You too!",

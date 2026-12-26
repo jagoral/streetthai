@@ -3,6 +3,7 @@ import {
   conversationOccupations,
   conversationPhrases,
   conversationReplies,
+  moreConversationCountries,
 } from "./data/first-conversation.ts";
 import { lineWords } from "./line-words.ts";
 import { voices, type PhraseCard, type Voice, type WordCard, type WordLine } from "./schema.ts";
@@ -19,6 +20,8 @@ export interface FirstConversation {
   readonly lines: Readonly<Record<ConversationLineId, ConversationCard>>;
   /** The countries that the Learner may choose. The example country is always one of them. */
   readonly countries: readonly ConversationCard[];
+  /** The countries behind "Another country". Empty while none of them has its clips. */
+  readonly moreCountries: readonly ConversationCard[];
   /** What the Learner may say about their work. There is at least one. */
   readonly occupations: readonly ConversationCard[];
 }
@@ -85,6 +88,7 @@ export function firstConversationFrom(source: ConversationSource): FirstConversa
       niceToMeetYouToo,
     },
     countries: conversationCountries.flatMap((id) => said(id) ?? []),
+    moreCountries: moreConversationCountries.flatMap((id) => said(id) ?? []),
     occupations,
   };
 }

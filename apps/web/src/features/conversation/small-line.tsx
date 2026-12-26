@@ -4,9 +4,9 @@ import type { ClipPlayback } from "../../audio/use-clip-playback.ts";
 import type { RideMotion } from "../../ride/ride-motion.ts";
 import { cn } from "../../lib/utils.ts";
 import { PlayGlyph } from "../steps/step-player.tsx";
-import { gapWord, labelBefore, sceneOf } from "./conversation-copy.ts";
+import { gapWord, labelBefore, ownWord, sceneOf } from "./conversation-copy.ts";
 import type { ConversationRun } from "./conversation-run.ts";
-import { gapAt, spelled, type ConversationStep } from "./conversation-steps.ts";
+import { gapAt, spelled, stopsAtGap, type ConversationStep } from "./conversation-steps.ts";
 
 export interface SmallLineProps {
   run: ConversationRun;
@@ -88,9 +88,9 @@ export function SmallLine({
         )}
       >
         {before.words.map(({ syllables }, index) => {
-          const isOwn = index === gap && !isPlaying;
-          const { name } = run.choices;
-          const isEmpty = isOwn && (before.key !== "own-name" || name === "");
+          const isOwn = index === gap && (!isPlaying || stopsAtGap(before.key, run.choices));
+          const written = ownWord(before.key, run.choices);
+          const isEmpty = isOwn && written === "";
           return (
             <span
               key={index}
@@ -105,7 +105,7 @@ export function SmallLine({
               )}
             >
               {isOwn ? (
-                <span dir="auto">{isEmpty ? "…" : name}</span>
+                <span dir="auto">{isEmpty ? "…" : written}</span>
               ) : (
                 syllables.map(({ tone }, at) => (
                   <span key={at} data-tone={tone}>

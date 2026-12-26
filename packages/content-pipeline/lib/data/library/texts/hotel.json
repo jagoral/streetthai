@@ -69,7 +69,7 @@
   },
   "call-a-taxi": {
     "meaning": "Please call a taxi for me.",
-    "tip": "To be more polite, start with chûai, help. In a small town, say rót, car, instead of tɛ́k-sîi.",
+    "tip": "To be more polite, start with chûai, could you. In a small town, say rót, car, instead of tɛ́k-sîi.",
     "line": "เรียก=rîak:f=call แท็กซี่=tɛ́k:h-sîi:f=taxi ให้=hâi:f=for_me หน่อย=nɔ̀i:l=please *",
     "replies": [
       {
@@ -155,7 +155,7 @@
   "clean-the-room": {
     "meaning": "Please clean the room.",
     "tip": "At a hotel, tam hɔ̂ng means to clean the room and make the bed. Say your room number as well.",
-    "line": "ช่วย=chûai:f=help ทำ=tam:m=do ห้อง=hɔ̂ng:f=room หน่อย=nɔ̀i:l=a_little *",
+    "line": "ช่วย=chûai:f=could_you ทำ=tam:m=do ห้อง=hɔ̂ng:f=room หน่อย=nɔ̀i:l=please *",
     "replies": [
       {
         "meaning": "Is now OK?",

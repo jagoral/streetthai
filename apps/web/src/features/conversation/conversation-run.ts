@@ -4,6 +4,7 @@ import {
   gapAt,
   keysOf,
   speakerOf,
+  stopsAtGap,
   talkParts,
   type Choices,
   type EndPage,
@@ -31,6 +32,8 @@ export interface ConversationRun {
   /** Counts the talks at the stall, where each one has the next price. */
   readonly round: number;
   readonly isWriting: boolean;
+  /** Whether the second list of countries is open. */
+  readonly showsMoreCountries: boolean;
   readonly saying: Saying | undefined;
   /** Counts the times that something was asked for, so that a line can be said again while it sounds. */
   readonly turn: number;
@@ -69,6 +72,8 @@ export type ConversationEvent =
   | { readonly type: "landed" }
   | { readonly type: "said"; readonly failed: boolean }
   | { readonly type: "stopped" }
+  /** "Another country" opens the second list of countries. */
+  | { readonly type: "showed-countries" }
   | { readonly type: "chose-country"; readonly country: string }
   | { readonly type: "chose-occupation"; readonly occupation: string }
   /** The clip has waited after the first word of the longest line. */
@@ -80,7 +85,8 @@ export type ConversationEvent =
   | { readonly type: "showed-words" }
   | { readonly type: "hid-words" }
   | { readonly type: "writes" | "cancelled" }
-  | { readonly type: "wrote"; readonly name: string }
+  /** The Learner wrote their name, or their country. `country` is the one with a line that they wrote. */
+  | { readonly type: "wrote"; readonly text: string; readonly country?: string | undefined }
   | { readonly type: "talks" }
   /** The browser went to another line, as with the Back button of a phone. */
   | { readonly type: "returned"; readonly place: Place; readonly isShown: boolean };
@@ -103,6 +109,7 @@ export function openConversation(
     pickedPrice: undefined,
     isWriting: false,
     round,
+    showsMoreCountries: false,
     saying: undefined,
     turn: 0,
     hasFailed: false,
@@ -123,7 +130,7 @@ export function conversationRun(run: ConversationRun, event: ConversationEvent):
       return went(run, nextPlace(run), "next");
     }
     case "back": {
-      if (run.isWriting) return stayed({ ...run, isWriting: false });
+      if (hasInnerPage(run)) return stayed({ ...run, isWriting: false, showsMoreCountries: false });
       if (choices.occupation === "none" && run.place.part === "learn" && keyOf(run) === "nice")
         return went(run, { part: "learn", key: "ask-work" }, "back");
       return went(run, placeBefore(run), "back");
@@ -159,6 +166,8 @@ export function conversationRun(run: ConversationRun, event: ConversationEvent):
       return stayed({ ...run, saying: undefined });
     case "paused":
       return { ...run, hasPaused: true };
+    case "showed-countries":
+      return keyOf(run) === "ask-country" ? stayed({ ...run, showsMoreCountries: true }) : run;
     case "chose-country":
       return chose(run, "ask-country", { ...choices, country: event.country });
     case "chose-occupation":
@@ -182,7 +191,7 @@ export function conversationRun(run: ConversationRun, event: ConversationEvent):
     case "cancelled":
       return stayed({ ...run, isWriting: false });
     case "wrote":
-      return stayed({ ...run, isWriting: false, choices: { ...choices, name: event.name.trim() } });
+      return wrote(run, event.text.trim(), event.country);
     case "talks":
       return "key" in run.place
         ? run
@@ -225,6 +234,14 @@ export function isAskingPrice({
 /** Whether the price may be picked: it was heard once, or its recording did not load. */
 export function hasHeardPrice({ isHeard, hasFailed }: ConversationRun): boolean {
   return isHeard || hasFailed;
+}
+
+/** Whether something stands over the open line that Back closes, without leaving the line. */
+export function hasInnerPage({
+  isWriting,
+  showsMoreCountries,
+}: Pick<ConversationRun, "isWriting" | "showsMoreCountries">): boolean {
+  return isWriting || showsMoreCountries;
 }
 
 /** Whether the Learner says their lines from memory. */
@@ -321,7 +338,7 @@ function started(run: ConversationRun, isSlow: boolean): ConversationRun {
   return stayed({
     ...run,
     isHeard: isAskingPrice(run) && hasHeardPrice(run),
-    isOpen: false,
+    isOpen: keepsGap(run),
     hasFailed: false,
     turn: run.turn + 1,
     saying: { what: "line", part: "waits", ...(isSlow && { isSlow }) },
@@ -348,7 +365,24 @@ function chose(run: ConversationRun, key: StepKey, choices: Choices): Conversati
   const next = { ...run, choices };
   if (choices.occupation === "none" && key === "ask-work")
     return went(next, { part: "learn", key: "nice" }, "next");
-  return went(next, nextPlace(next), "next");
+  const answered = went(next, nextPlace(next), "next");
+  return keepsGap(answered) ? { ...answered, isWriting: true } : answered;
+}
+
+function wrote(run: ConversationRun, text: string, country: string | undefined): ConversationRun {
+  const { choices } = run;
+  const written = { ...run, isWriting: false };
+  if (keyOf(run) !== "own-country")
+    return stayed({ ...written, choices: { ...choices, name: text } });
+  if (country === undefined)
+    return stayed({ ...written, choices: { ...choices, ownCountry: text } });
+  return stayed({ ...written, isOpen: false, isHeard: false, choices: { ...choices, country } });
+}
+
+/** Whether the gap stays open also while the line is said. */
+function keepsGap(run: ConversationRun): boolean {
+  const key = keyOf(run);
+  return key !== undefined && stopsAtGap(key, run.choices);
 }
 
 function nextPlace({ place, choices }: ConversationRun): Place | undefined {
@@ -385,6 +419,7 @@ function went(run: ConversationRun, to: Place | undefined, way: "next" | "back")
     showsFirstWord: false,
     pickedPrice: undefined,
     isWriting: false,
+    showsMoreCountries: false,
     hasFailed: false,
     turn: run.turn + 1,
     saying: undefined,
@@ -402,7 +437,7 @@ function arrived(run: ConversationRun): ConversationRun {
   const hasGap = gapAt(key, run.choices) !== undefined;
   return {
     ...run,
-    isOpen: hasGap && (isFromMemory(run) || run.change.way === "back"),
+    isOpen: hasGap && (isFromMemory(run) || run.change.way === "back" || keepsGap(run)),
     ...(speaks && { saying: { what: "line", part: "waits" } }),
   };
 }

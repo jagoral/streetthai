@@ -2601,7 +2601,7 @@
               "joinsNext": false
             }
           ],
-          "wordMeanings": ["help", "call", "police", "please"],
+          "wordMeanings": ["please", "call", "police", "please"],
           "clip": {
             "url": "https://audio.streetthai.app/preview/health/call-the-police-male-35bae8e43819.mp3",
             "source": "preview",
@@ -2647,7 +2647,7 @@
               "joinsNext": false
             }
           ],
-          "wordMeanings": ["help", "call", "police", "please"],
+          "wordMeanings": ["please", "call", "police", "please"],
           "clip": {
             "url": "https://audio.streetthai.app/preview/health/call-the-police-female-98eb59ac735c.mp3",
             "source": "preview",
