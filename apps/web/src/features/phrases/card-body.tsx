@@ -96,7 +96,8 @@ export function CardBody({
     () => texts && { widths, gap: meaningGap, height: meaningHeight },
     [texts, widths],
   );
-  const fit = useCardFit(body, line, under);
+  const hasAnswer = large !== undefined && answer !== undefined;
+  const fit = useCardFit(body, line, under, hasAnswer ? answerSlack : 0);
   const leave = useLineChange(body, reply);
   const warning = warningOf(card);
   const isInSteps = steps !== undefined && large === undefined;
@@ -170,7 +171,7 @@ export function CardBody({
             className={cn(
               "relative flex flex-col gap-1 pt-3",
               large !== undefined && "group-data-[heading=small]/card:pt-1",
-              large !== undefined && answer !== undefined && "[@media(max-height:659px)]:-mt-2",
+              hasAnswer && "[@media(max-height:659px)]:-mt-2",
             )}
           >
             <p className="flex flex-wrap items-baseline gap-x-3.5 text-ui-sm text-muted-foreground">
@@ -195,7 +196,10 @@ export function CardBody({
           )}
           <div
             data-slot="card-strokes"
-            className="flex flex-1 flex-col justify-center py-3.5 group-data-[heading=small]/card:py-2"
+            className={cn(
+              "flex flex-col py-3.5 group-data-[heading=small]/card:py-2",
+              hasAnswer ? "flex-auto justify-end" : "flex-1 justify-center",
+            )}
           >
             {texts !== undefined && (
               <TextRuler texts={texts} className={meaningType} onWidths={setWidths} />
@@ -218,7 +222,11 @@ export function CardBody({
               tune={large === undefined ? `phrases/${card.id}` : undefined}
             />
           </div>
-          {large !== undefined && answer}
+          {hasAnswer && (
+            <div data-slot="card-answer" className="flex flex-auto flex-col">
+              {answer}
+            </div>
+          )}
         </>
       )}
       <ReplyRows
@@ -382,6 +390,9 @@ const meaningType = "text-[0.9375rem] leading-5 short:text-ui-sm";
 /** In px. */
 const meaningGap = 14;
 const meaningHeight = 20;
+
+/** In px. On a low screen the page scrolls so much rather than bring the answer close to the replies. */
+const answerSlack = 24;
 
 /** In px, so that the fade over the player leaves the row alone. */
 const rowSpace = 44;
