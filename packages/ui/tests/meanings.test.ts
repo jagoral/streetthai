@@ -1,7 +1,9 @@
 import { describe, expect, test } from "vitest";
 import {
   fitLine,
+  fitLineBySentence,
   stageWindows,
+  toneStrokePoint,
   widthWithMeanings,
   wordAdvances,
   wordByWordGap,
@@ -66,7 +68,7 @@ describe("a line of two sentences in two rows", () => {
 
   test("starts its second row with the second sentence, at the same size", () => {
     const even = fitLine(options);
-    const bySentence = fitLine({ ...options, sentences: [2] });
+    const bySentence = fitLineBySentence(options, [2]);
     expect(even.rows.map(({ from }) => from)).toEqual([0, 3]);
     expect(bySentence.rows.map(({ from }) => from)).toEqual([0, 2]);
     expect(bySentence.rows[0]?.size.word).toBe(even.rows[0]?.size.word);
@@ -75,7 +77,7 @@ describe("a line of two sentences in two rows", () => {
   test("lets the words get up to a tenth smaller for it", () => {
     const large = { ...options, room: 400 };
     const even = fitLine({ ...large, width: 460 }).rows[0]?.size.word ?? 0;
-    const { rows } = fitLine({ ...large, width: 460, sentences: [2] });
+    const { rows } = fitLineBySentence({ ...large, width: 460 }, [2]);
     expect(rows.map(({ from }) => from)).toEqual([0, 2]);
     expect(rows[0]?.size.word).toBeLessThan(even);
     expect(rows[0]?.size.word).toBeGreaterThanOrEqual(even * 0.9);
@@ -83,9 +85,25 @@ describe("a line of two sentences in two rows", () => {
 
   test("keeps its break when the words would get much smaller, or in one row", () => {
     const narrow = { ...options, width: 300, room: 400 };
-    expect(fitLine({ ...narrow, sentences: [2] })).toEqual(fitLine(narrow));
+    expect(fitLineBySentence(narrow, [2])).toEqual(fitLine(narrow));
     const oneRow = { ...options, syllables: line("maa gin kráp") };
-    expect(fitLine({ ...oneRow, sentences: [1] })).toEqual(fitLine(oneRow));
+    expect(fitLineBySentence(oneRow, [1])).toEqual(fitLine(oneRow));
+  });
+});
+
+describe("the ring on the first of two rows", () => {
+  test("stays clear of the tail of the first letter, also when no tone of the row is higher", () => {
+    const syllables = line("pʉ̂an gin náam lɛ́ɛo pai dəən lên gan mǎi ná kráp").map((one) => ({
+      ...one,
+      tone: "mid" as const,
+    }));
+    const { rows } = fitLine({ ...stage, room: stage.low, syllables });
+    const [first] = rows;
+    expect(rows).toHaveLength(2);
+    const { word = 0, strokesTop = 0, high = 0, ring = 0, wordsTop = 0 } = first?.size ?? {};
+    const letters = wordsTop + word * (0.218 + 0.82);
+    const top = strokesTop + toneStrokePoint("mid", 0).y * high - ring / 2;
+    expect(top - letters).toBeGreaterThanOrEqual(word * 0.24 + 2.9);
   });
 });
 

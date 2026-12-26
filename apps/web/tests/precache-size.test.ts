@@ -4,6 +4,10 @@ import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { basename, join } from "node:path";
 import { gzipSync } from "node:zlib";
 import { expect, test } from "vitest";
+import { legalTitles } from "../src/legal/legal-document.ts";
+import { privacyPolicy } from "../src/legal/privacy.ts";
+import { refundPolicy } from "../src/legal/refund.ts";
+import { termsOfService } from "../src/legal/terms.ts";
 
 const publicDir = join(import.meta.dirname, "../.output/public");
 const pictureDir = join(import.meta.dirname, "../src/features/topics/pictures");
@@ -226,6 +230,15 @@ test("Home loads the small edition of Zod, because the other one is 17 kB larger
   const scripts = new Set([...html.matchAll(scriptInPage)].flatMap(([, url]) => url ?? []));
   const large = [...scripts].filter((url) => builtFile(url).includes(textOfLargeZod));
   expect(large).toEqual([]);
+});
+
+test("Home has the titles of the legal pages, and not their texts, before it can be used", () => {
+  const html = builtFile("/").toString("utf8");
+  const scripts = new Set([...html.matchAll(scriptInPage)].flatMap(([, url]) => url ?? []));
+  const code = [...scripts].map((url) => builtFile(url).toString("utf8")).join("");
+  const texts = [privacyPolicy, termsOfService, refundPolicy].map(({ sections }) => sections[0]);
+  expect(code).toContain(legalTitles.privacy);
+  expect(texts.filter((text) => text === undefined || code.includes(text.title))).toEqual([]);
 });
 
 test("each plate of the first kind of dish has its drawing in the page of Food", () => {
