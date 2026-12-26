@@ -1265,6 +1265,11 @@
       "within": 1,
       "commonerOrder": null
     },
+    "กินปลาไหม": {
+      "whole": 3,
+      "within": 7,
+      "commonerOrder": null
+    },
     "กินมังสวิรัติ": {
       "whole": 0,
       "within": 11,
@@ -8423,11 +8428,6 @@
     "ไม่มี": {
       "whole": 1938,
       "within": 164359,
-      "commonerOrder": null
-    },
-    "ไม่มีปัญหา": {
-      "whole": 711,
-      "within": 3447,
       "commonerOrder": null
     },
     "ไม่มีอะไร": {
