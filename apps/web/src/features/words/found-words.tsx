@@ -1,6 +1,7 @@
 import {
   phraseGate,
   type ContentCatalog,
+  type PhraseGate,
   type Voice,
   type WordSetSummary,
 } from "@streetthai/content";
@@ -110,7 +111,7 @@ export function FoundWords({
             key={phrase.id}
             phrase={phrase}
             topic={topic}
-            isLocked={phraseGate(phrase, access) === "locked"}
+            gate={phraseGate(phrase, access)}
             focusReturn={focusReturn}
             {...(playsPhrases && { onOpen: () => memory.playNext(phrase.id) })}
           />
@@ -120,7 +121,10 @@ export function FoundWords({
   );
   const [firstDish] = content.dishes;
   const dishes = (found.dishes.length > 0 || found.leadsToFood) && (
-    <FoundPart heading="How to order" before={found.dishes.length > 0 ? notEverything : undefined}>
+    <FoundPart
+      heading={found.dishes.length > 0 ? "How to order" : "Dishes"}
+      before={found.dishes.length > 0 ? notEverything : undefined}
+    >
       <ul className="@container">
         {found.leadsToFood && firstDish !== undefined && (
           <SilentRow
@@ -164,7 +168,8 @@ export function FoundWords({
         lineFirst ? "pb-3 text-ui-md" : "text-ui-sm text-muted-foreground",
       )}
     >
-      {lineFirst ? whatIsInDishes : howDishesAreFound}
+      <span>{lineFirst ? whatIsInDishes : howDishesAreFound}</span>
+      {lineFirst && found.dishes.length === 0 && <Warning />}
     </p>
   );
 
@@ -267,7 +272,8 @@ export function FoundStatus({ found, text }: FoundStatusProps) {
                 namesFood(text) ? "text-ui-md" : "text-ui-sm text-muted-foreground",
               )}
             >
-              {namesFood(text) ? whatIsInDishes : howDishesAreFound}
+              <span>{namesFood(text) ? whatIsInDishes : howDishesAreFound}</span>
+              {namesFood(text) && <Warning />}
             </span>
           )}
         </>
@@ -275,6 +281,16 @@ export function FoundStatus({ found, text }: FoundStatusProps) {
         found && countFound(found)
       )}
     </p>
+  );
+}
+
+/** What stands over dishes, for somebody who typed a food and sees none: they may look for what is safe. */
+function Warning() {
+  return (
+    <>
+      {" "}
+      <span className="block pt-2">{notEverything}</span>
+    </>
   );
 }
 
@@ -341,14 +357,16 @@ function FoundPart({ heading, ref, before, note, children }: FoundPartProps) {
 }
 
 interface PhraseFoundProps extends FoundPhrase {
-  isLocked: boolean;
+  /** While it is not known whether the phrase is open, its row has no arrow and no lock. */
+  gate: PhraseGate;
   focusReturn: FocusReturn;
   /** Hears a plain click that opens the phrase. */
   onOpen?: () => void;
 }
 
 /** A phrase that was found. It opens large, and Back leads here again. */
-function PhraseFound({ phrase, topic, isLocked, focusReturn, onOpen }: PhraseFoundProps) {
+function PhraseFound({ phrase, topic, gate, focusReturn, onOpen }: PhraseFoundProps) {
+  const isLocked = gate === "locked";
   return (
     <SilentRow
       way={phraseLink(phrase.id, isLocked, wordsList)}
@@ -357,7 +375,7 @@ function PhraseFound({ phrase, topic, isLocked, focusReturn, onOpen }: PhraseFou
       from={topic.title}
       isLocked={isLocked}
       focusReturn={focusReturn}
-      hasArrow={!isLocked}
+      hasArrow={gate === "open"}
       {...(!isLocked && onOpen !== undefined && { onOpen })}
     />
   );
