@@ -49,7 +49,7 @@ export interface BuildUpScreenProps {
   save: PhraseSave;
   motion?: RideMotion | undefined;
   soundStarts?: SoundStart;
-  /** Keeps whether Word by word is open. */
+  /** Keeps whether Hear each word is open. */
   memory?: StageMemory | undefined;
   /** The step to open, and whether it was heard before. */
   opensAt?: OpenStep;
@@ -241,6 +241,7 @@ export function BuildUpScreen({
           <CardBody
             card={card}
             voices={voices}
+            showsMeanings
             reply={isReply ? reply : undefined}
             isSaved={save.isSaved}
             isPlaying={large.playback.status === "playing"}

@@ -100,7 +100,7 @@ export function AnswerWords({ line, largest, ride, ring = true, marked }: Answer
         {line.thai}
       </p>
       <ul
-        aria-label="Word by word"
+        aria-label="Word meanings"
         className="flex flex-wrap items-start gap-y-4 font-sound font-semibold"
         style={toneLineStyle(size, gaps)}
       >
