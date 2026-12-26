@@ -22,7 +22,7 @@ export function LongDachshund() {
         <path d="M24 -47H14C-6 -47 -6 -13 14 -13H24Z" fill={coat} />
         <path d="M24 -19H2.500C5 -15 9 -13 14 -13H24Z" fill={belly} />
         <g className="long-middle">
-          <path d="M14 -47H46V-18.800H14Z" fill={coat} />
+          <path d="M14 -47H46V-16H14Z" fill={coat} />
           <path d="M14 -19H46V-13H14Z" fill={belly} />
         </g>
         <Leg x={9} />
@@ -31,7 +31,7 @@ export function LongDachshund() {
         </g>
       </g>
       <g className="long-return">
-        <path d="M-240 -47H42V-18.800H-240Z" fill={coat} />
+        <path d="M-240 -47H42V-16H-240Z" fill={coat} />
         <path d="M-240 -19H42V-13H-240Z" fill={belly} />
         <Front />
       </g>
