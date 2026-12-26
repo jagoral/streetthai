@@ -2,6 +2,7 @@ import { THAILAND_PASS_DAYS } from "@streetthai/entitlements/client";
 import type { ReactNode } from "react";
 import { Chevron } from "../../components/chevron.tsx";
 import { LockIcon } from "../../components/lock-icon.tsx";
+import { SaidOnArrival } from "../../components/said-after-sound.tsx";
 import { cn } from "../../lib/utils.ts";
 import { StageFrame, headingTop, largestWords, stageWidth } from "../../stage/stage-frame.tsx";
 import { KeyHint } from "../../stage/stage-controls.tsx";
@@ -120,6 +121,7 @@ export function OfferStage({ paywall, counts, lead, onBack, save }: OfferStagePr
         </div>
       )}
       <StageTitle>{passName}</StageTitle>
+      <SaidOnArrival text={lead === undefined ? passName : `${passName}. ${lead.title}`} />
       {lead === undefined && (
         <>
           <StageGap size={compact ? 14 : 22} />

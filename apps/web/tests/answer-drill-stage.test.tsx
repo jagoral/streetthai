@@ -17,7 +17,7 @@ import {
   play,
 } from "./answer-harness.tsx";
 import { useRidePage } from "./ball-ride-harness.tsx";
-import { boxOf, expectReadable, expectTargets, settle } from "./screen-checks.ts";
+import { boxOf, expectReadable, expectTargets, pressAtOnce, settle } from "./screen-checks.ts";
 
 useRidePage([1280, 800]);
 
@@ -75,7 +75,7 @@ test("a wrong pick is marked, and the title, choices and Play keep their places"
   expect(choiceStates().toSorted()).toEqual(["out", "picked", "right"]);
 });
 
-test("Slower comes after the pick, plays the answer slowly at once, and is off again at the next one", async () => {
+test("Slower comes after the pick, plays the answer slowly at once, and goes off when it ends", async () => {
   const mounted = mountAnswers({ onStage: true });
   const { audio } = mounted;
   const slower = page.getByRole("button", { name: "Slower" });
@@ -94,13 +94,17 @@ test("Slower comes after the pick, plays the answer slowly at once, and is off a
   expect(audio.speed).toBe(0.75);
   expect(audio.started.slice(heard)).toEqual([clip, clip]);
   audio.finish();
+  await expect.element(slower).toHaveAttribute("aria-pressed", "false");
+  await play().click();
+  expect(audio.speed).toBe(1);
+  audio.finish();
   await next().click();
   await answer(mounted, true);
   expect(audio.speed).toBe(1);
   await expect.element(slower).toHaveAttribute("aria-pressed", "false");
 });
 
-test("after Slower another voice waits for Play, and Slower stays on for it", async () => {
+test("after Slower another voice waits for Play and speaks at its real speed", async () => {
   const mounted = mountAnswers({ onStage: true });
   const { audio } = mounted;
   await answer(mounted);
@@ -113,7 +117,7 @@ test("after Slower another voice waits for Play, and Slower stays on for it", as
   expect(audio.started).toHaveLength(started);
   await other.click();
   expect(audio.started).toHaveLength(started + 1);
-  expect(audio.speed).toBe(0.75);
+  expect(audio.speed).toBe(1);
 });
 
 test("the other voice says the same answer", async () => {
@@ -197,7 +201,7 @@ test("skipping every answer leaves, and the next visit starts a new run", async 
   await expect.element(page.getByText("1 of 2")).toBeVisible();
 });
 
-test("Go again keeps the voice that the Learner chose", async () => {
+test("More answers keeps the voice that the Learner chose", async () => {
   const mounted = mountAnswers({ onStage: true });
   await answer(mounted);
   await next().click();
@@ -207,7 +211,7 @@ test("Go again keeps the voice that the Learner chose", async () => {
     await answer(mounted);
     await next().click();
   }
-  await page.getByRole("button", { name: "Go again" }).click();
+  await page.getByRole("button", { name: "More answers" }).click();
   await expect
     .element(page.getByRole("button", { name: "Play the answer, male voice" }))
     .toBeVisible();
@@ -225,7 +229,32 @@ test("the end names the missed answers and asks them again", async () => {
     .toBeVisible();
   await answer(mounted);
   await next().click();
-  await expect.element(heading("You understood all six")).toHaveFocus();
+  await expect.element(heading("You got all six. One of them needed another try.")).toHaveFocus();
+});
+
+test("Enter tries again and then leaves, but not right after the last Next", async () => {
+  const mounted = mountAnswers({
+    onStage: true,
+    source: { met: cardsOf(["takeaway"]), starters: cardsOf(["check-bill"]) },
+  });
+  const { motion } = mounted;
+  await answer(mounted, true);
+  await next().click();
+  await expect.element(page.getByText("2 of 2")).toBeVisible();
+  await answer(mounted);
+  await userEvent.keyboard("{Enter}{Enter}");
+  await expect.element(heading("One to hear again")).toHaveFocus();
+  motion.advance();
+  motion.advance(500);
+  pressAtOnce("Enter");
+  await expect.element(page.getByText("1 of 1")).toBeVisible();
+  await answer(mounted);
+  await userEvent.keyboard("{Enter}");
+  await expect.element(heading("You got all two. One of them needed another try.")).toHaveFocus();
+  motion.advance();
+  motion.advance(500);
+  pressAtOnce("Enter");
+  await expect.element(page.getByText("Phrases", { exact: true })).toBeVisible();
 });
 
 test.each([

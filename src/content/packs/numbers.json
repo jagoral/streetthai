@@ -142,12 +142,12 @@
           ],
           "wordMeanings": ["two"],
           "clip": {
-            "url": "https://audio.streetthai.app/preview/numbers/word-two-female-bec401927839.mp3",
+            "url": "https://audio.streetthai.app/preview/numbers/word-two-female-30194be4757c.mp3",
             "source": "preview",
             "timing": {
-              "starts": [0.26],
-              "ends": [0.66],
-              "length": 0.81
+              "starts": [0.18],
+              "ends": [0.58],
+              "length": 0.73
             }
           }
         }

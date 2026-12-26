@@ -3,7 +3,8 @@ import { useCallback } from "react";
 import type { TopicSummary } from "@streetthai/content";
 import { useAtReplies } from "../phrases/use-at-replies.ts";
 import { useOpenStep, type OpenStep } from "../steps/use-open-step.ts";
-import { startOfScene } from "../topics/next-phrase.ts";
+import { phraseAfterBuildUp } from "../topics/next-phrase.ts";
+import { usePlaces } from "../topics/places.ts";
 
 export interface BuildUpPage {
   /** `undefined` when the content no longer has it. */
@@ -14,10 +15,12 @@ export interface BuildUpPage {
   readonly opensAt: OpenStep | undefined;
   /** Whether the address is the one of the replies. */
   readonly opensWithReply: boolean;
-  /** Keeps the open step in the address, without a new entry in the history. */
+  /** The English of the phrase that Next opens after the last step, or `undefined` when none is new. */
+  readonly following: string | undefined;
+  /** Keeps the open step in the address, without a new entry in the history. With the last one its phrase counts as opened. */
   readonly keepStep: (step: number) => void;
-  /** Opens the Scene that the Build-up belongs to, at the Learner's place in it. */
-  readonly openScene: () => void;
+  /** Opens the phrase that follows, or the Topic when none does. */
+  readonly goOn: () => void;
 }
 
 /**
@@ -37,10 +40,13 @@ export function useBuildUpPage(): BuildUpPage {
   });
   const opensWithReply = useAtReplies();
   const topic = content.topics.find(({ id }) => id === summary.topicId);
-  const scene = topic?.scenes.find(({ buildUps }) => buildUps.some(({ id }) => id === summary.id));
+  const here = usePlaces(places);
+  const next = topic && phraseAfterBuildUp(topic, summary.phrase, here);
 
+  const { phrase } = summary;
   const keepStep = useCallback(
     (step: number) => {
+      if (step === steps.length - 1) places.build(phrase);
       const hash = step === 0 ? "" : `${step + 1}`;
       if (!keep(hash)) return;
       void navigate({
@@ -52,7 +58,7 @@ export function useBuildUpPage(): BuildUpPage {
         hashScrollIntoView: false,
       });
     },
-    [keep, navigate, summary.id],
+    [keep, navigate, phrase, places, steps.length, summary.id],
   );
 
   return {
@@ -60,11 +66,18 @@ export function useBuildUpPage(): BuildUpPage {
     key,
     opensAt,
     opensWithReply,
+    following: next?.meaning,
     keepStep,
-    openScene() {
-      const phrase = topic && scene && startOfScene(scene, places.read());
-      if (phrase === undefined) return;
-      void navigate({ to: "/phrases/$id", params: { id: phrase.id } });
+    goOn() {
+      if (next === undefined) {
+        void navigate({
+          to: "/topics/$id",
+          params: { id: summary.topicId },
+          resetScroll: false,
+        });
+        return;
+      }
+      void navigate({ to: "/phrases/$id", params: { id: next.id } });
     },
   };
 }

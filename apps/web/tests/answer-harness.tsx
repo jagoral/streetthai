@@ -59,6 +59,7 @@ export function mountAnswers({
         component: () => (
           <AnswerDrill
             source={source}
+            ownVoice="male"
             random={random}
             audio={audio}
             exit={toPhrases}

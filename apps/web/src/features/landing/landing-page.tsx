@@ -44,6 +44,8 @@ export interface LandingPageProps {
   /** Saves the polite word. `voice` follows, a moment later when the device is still reading. */
   onChoose: (voice: Voice) => void;
   onStart: () => void;
+  /** The way back into a conversation that was left before its end. */
+  resume?: Resume | undefined;
   /** Takes the focus back to Start. */
   startRef?: Ref<HTMLButtonElement>;
   /** Whether the app has taken the page over. The other states of the page in the HTML stand still. */
@@ -53,6 +55,15 @@ export interface LandingPageProps {
   motion?: LandingMotion;
   rideMotion?: RideMotion;
   soundStarts?: SoundStart;
+}
+
+export interface Resume {
+  /** What the button says, such as "Go on from line 3". */
+  readonly label: string;
+  /** What the quiet button under it says, which opens the first line or goes on with a practice. */
+  readonly startAgain: string;
+  readonly onResume: () => void;
+  readonly onStartAgain: () => void;
 }
 
 /** `data-early` of a control that can be pressed before the app runs. */
@@ -69,6 +80,7 @@ export function LandingPage({
   clock,
   onChoose,
   onStart,
+  resume,
   startRef,
   isLive = true,
   takeEarly,
@@ -94,9 +106,9 @@ export function LandingPage({
     if (!isLive || hasTakenEarly.current) return;
     hasTakenEarly.current = true;
     const early = takeEarly?.();
-    if (early === "start") onStart();
+    if (early === "start") (resume?.onResume ?? onStart)();
     else if (early !== undefined) choose(early);
-  }, [choose, isLive, onStart, takeEarly]);
+  }, [choose, isLive, onStart, resume, takeEarly]);
 
   useStageKeys(
     isLive
@@ -122,6 +134,7 @@ export function LandingPage({
           phrase={phrase}
           hasSounds={!hasConversation}
           onStart={onStart}
+          resume={resume}
           startRef={startRef}
         />
       ) : (
@@ -296,10 +309,11 @@ interface ChosenProps {
   /** Whether the way to the Sound Spelling intro is here. While Start opens the conversation, only Home has it. */
   hasSounds: boolean;
   onStart: () => void;
+  resume: Resume | undefined;
   startRef: Ref<HTMLButtonElement> | undefined;
 }
 
-function Chosen({ landing, voice, phrase, hasSounds, onStart, startRef }: ChosenProps) {
+function Chosen({ landing, voice, phrase, hasSounds, onStart, resume, startRef }: ChosenProps) {
   const { isPlaying, playback, ride, start } = landing;
   const line = phrase.lines[voice];
   return (
@@ -346,7 +360,13 @@ function Chosen({ landing, voice, phrase, hasSounds, onStart, startRef }: Chosen
       </section>
       <span className="min-h-4 flex-159 lg:h-9.5 lg:min-h-0 lg:flex-none" />
       <PoliteSwitch landing={landing} voice={voice} />
-      <LandingStart state={start} hasSounds={hasSounds} onStart={onStart} startRef={startRef} />
+      <LandingStart
+        state={start}
+        hasSounds={hasSounds}
+        onStart={onStart}
+        resume={resume}
+        startRef={startRef}
+      />
       <span className="hidden flex-1 lg:block" />
     </>
   );
@@ -392,11 +412,12 @@ interface LandingStartProps {
   state: Landing["start"];
   hasSounds: boolean;
   onStart: () => void;
+  resume: Resume | undefined;
   startRef: Ref<HTMLButtonElement> | undefined;
 }
 
 /** What leads on from the landing page. Everything here takes a press only once `state` is `open`. */
-function LandingStart({ state, hasSounds, onStart, startRef }: LandingStartProps) {
+function LandingStart({ state, hasSounds, onStart, resume, startRef }: LandingStartProps) {
   return (
     <div
       data-enters=""
@@ -417,14 +438,24 @@ function LandingStart({ state, hasSounds, onStart, startRef }: LandingStartProps
           ref={startRef}
           type="button"
           data-early="start"
-          onClick={onStart}
-          className="flex min-h-16 w-full items-center justify-center rounded-full bg-primary px-5 text-[1.125rem] leading-[1.625rem] font-medium text-primary-foreground transition-[scale] duration-120 ease-settle active:scale-97 data-pressed:scale-97 motion-reduce:scale-100! lg:min-h-17 lg:w-45"
+          onClick={resume?.onResume ?? onStart}
+          className="flex min-h-16 w-full items-center justify-center rounded-full bg-primary px-5 text-[1.125rem] leading-[1.625rem] font-medium text-primary-foreground transition-[scale] duration-120 ease-settle active:scale-97 data-pressed:scale-97 motion-reduce:scale-100! lg:min-h-17 lg:w-auto lg:min-w-45 lg:px-8"
         >
-          Start
+          {resume?.label ?? "Start"}
         </button>
-        <p className="pt-3.5 text-center text-ui-sm text-muted-foreground lg:pt-0 lg:text-ui-md">
-          No account is needed.
-        </p>
+        {resume === undefined ? (
+          <p className="pt-3.5 text-center text-ui-sm text-muted-foreground lg:pt-0 lg:text-ui-md">
+            No account is needed.
+          </p>
+        ) : (
+          <button
+            type="button"
+            onClick={resume.onStartAgain}
+            className="touch-control -mt-1 -mb-1.5 flex min-h-11 items-center justify-center text-ui-md underline-offset-4 hover:underline max-lg:active:opacity-60 lg:my-0"
+          >
+            {resume.startAgain}
+          </button>
+        )}
         {hasSounds && (
           <SoundsLink
             name="landing-sounds-wide"

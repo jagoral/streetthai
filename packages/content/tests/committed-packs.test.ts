@@ -1,5 +1,12 @@
 import { expect, test } from "vitest";
-import { createContentCatalog, indexOf, parseStudioPack, voices } from "../index.ts";
+import {
+  conversationTopic,
+  conversationTopicTitle,
+  createContentCatalog,
+  indexOf,
+  parseStudioPack,
+  voices,
+} from "../index.ts";
 import { committedLibrary } from "../committed.ts";
 import { cardsOf } from "./builders.ts";
 
@@ -41,6 +48,11 @@ test("the index is made from the packs, so run content:topics after a change to 
   const { index, entries } = committedLibrary;
   const packs = await Promise.all(entries.map(async ({ load }) => parseStudioPack(await load())));
   expect(index).toEqual(indexOf(packs));
+});
+
+test("the first conversation is said to be in a Topic by its real title", () => {
+  const topic = catalog.topics.find(({ id }) => id === conversationTopic);
+  expect(topic?.title).toBe(conversationTopicTitle);
 });
 
 test("exactly these everyday phrases are free, and the Thailand Pass opens others", () => {
@@ -102,6 +114,14 @@ test("exactly these everyday phrases are free, and the Thailand Pass opens other
       "help-me",
       "to-hospital",
       "call-an-ambulance",
+      "no-worries",
+      "have-this-one",
+      "no-thank-you",
+      "thats-right",
+      "it-isnt",
+      "dont-know",
+      "ok-can-do",
+      "speak-a-little-thai",
     ]),
   );
   expect(pass.length).toBeGreaterThan(0);
@@ -109,7 +129,7 @@ test("exactly these everyday phrases are free, and the Thailand Pass opens other
 
 test("a live build loads nothing until a native spot-check passes", async () => {
   const live = createContentCatalog("live", committedLibrary);
-  expect([live.topics, live.phrases, live.dishCount, live.priceCount]).toEqual([[], [], 0, 0]);
+  expect([live.topics, live.phrases, live.dishes, live.priceCount]).toEqual([[], [], [], 0]);
   expect(await live.listPrices()).toEqual([]);
 });
 

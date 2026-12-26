@@ -7,6 +7,7 @@ import { soundStarts as appSoundStarts, type SoundStart } from "../../audio/soun
 import { iconButtonClassName } from "../../components/action-class.ts";
 import { Chevron } from "../../components/chevron.tsx";
 import { ClipError } from "../../components/play-button.tsx";
+import { SaidAfterSound } from "../../components/said-after-sound.tsx";
 import { ScreenFrame } from "../../components/screen-frame.tsx";
 import { TextRuler } from "../../components/text-ruler.tsx";
 import { asTitle } from "../../lib/as-title.ts";
@@ -18,8 +19,10 @@ import { useLargeLine } from "../phrases/use-large-line.ts";
 import { PhraseMoreSheet } from "../phrases/phrase-more-sheet.tsx";
 import type { StageMemory } from "../../stage/stage-memory.ts";
 import type { PhraseVoices } from "../phrases/phrase-voices.tsx";
+import { saidLine } from "../phrases/stage-cards.tsx";
 import { SaveButton, SaveMessage } from "../saved/save-button.tsx";
 import type { PhraseSave } from "../saved/use-saved.tsx";
+import { SentenceEnds } from "./sentence-ends.tsx";
 import { StepPlayer } from "../steps/step-player.tsx";
 import { buttonNames } from "./build-up-run.ts";
 import { fromTheStart, type OpenStep } from "../steps/use-open-step.ts";
@@ -35,6 +38,8 @@ import { useStepLayouts } from "./use-step-layouts.ts";
 export interface BuildUpScreenProps {
   buildUp: LoadedBuildUp;
   topic: Pick<TopicSummary, "id" | "title">;
+  /** The English of the phrase that Next on the last step opens, or `undefined` when it is Done. */
+  following: string | undefined;
   audio: AudioPlayer;
   slower: SlowerStore;
   voices: PhraseVoices;
@@ -49,7 +54,7 @@ export interface BuildUpScreenProps {
   opensWithReply?: boolean;
   /** Hears every step that is shown. */
   onStep?: (step: number) => void;
-  /** Hears Next on the last step, which opens the Scene. */
+  /** Hears Next on the last step. */
   onDone: () => void;
   /** Whether the app knows which step the address asks for. The page from the server does not. */
   isSettled?: boolean;
@@ -60,11 +65,12 @@ export interface BuildUpScreenProps {
  * A Build-up on a phone: one verb becomes a whole sentence, a word or two at a time. Next brings the new
  * word and plays the step. The white arrow and a swipe go on in silence. The strokes at the top lead back.
  * The last step is the Phrase Card of the sentence, with Save, More and the replies. A tap on a reply makes it
- * large in the place of the sentence, and the way on still leads to the Scene.
+ * large in the place of the sentence, and the way on stays the same.
  */
 export function BuildUpScreen({
   buildUp: loaded,
   topic,
+  following,
   audio,
   slower,
   voices,
@@ -124,7 +130,9 @@ export function BuildUpScreen({
   const buttons = isReply
     ? ({ main: large.playback.status === "playing" ? "stop" : "play", side: "next" } as const)
     : buildUp.buttons;
-  const names = buttonNames(buttons, isLast);
+  const isEnd = isLast && following === undefined;
+  const onward = isLast ? "Next phrase" : "Next";
+  const names = buttonNames(buttons, !isLast ? "step" : isEnd ? "topic" : "phrase");
   const choose = (next: number | undefined, at: number) => {
     if (next === undefined) {
       large.close();
@@ -159,7 +167,7 @@ export function BuildUpScreen({
             <TrailBar
               steps={trail}
               step={step}
-              isHeard={run.heard.has(step)}
+              isHeard={isLast || run.heard.has(step)}
               onStep={(back) => {
                 large.close();
                 buildUp.backTo(back);
@@ -167,7 +175,7 @@ export function BuildUpScreen({
               isSettled={isSettled}
               isAway={isLast && save.message !== undefined}
               className={cn(
-                "absolute left-1/2 -translate-x-1/2 transition-opacity duration-120 ease-settle",
+                "absolute left-1/2 -translate-x-1/2 max-[359px]:left-[calc(50%-10px)] transition-opacity duration-120 ease-settle",
                 isLast && save.message !== undefined && "pointer-events-none opacity-0",
               )}
             />
@@ -207,12 +215,14 @@ export function BuildUpScreen({
             <StepPlayer
               buttons={buttons}
               names={names}
+              isEnd={isEnd}
               home={isReply ? "main" : run.player}
               ride={isReply ? large.ride : ride}
               onMain={isReply ? large.playback.toggle : buildUp.pressMain}
               onSide={isReply ? onDone : buildUp.pressSide}
               slower={slower}
-              onwardCaption="Next"
+              onward={onward}
+              onwardCaption={isEnd ? "Done" : onward}
             />
           </>
         }
@@ -229,6 +239,7 @@ export function BuildUpScreen({
             isPlaying={large.playback.status === "playing"}
             ride={large.ride}
             onChoose={choose}
+            foot={playback.status !== "failed" && <SentenceEnds following={following} />}
             steps={{
               last,
               isLast,
@@ -256,7 +267,10 @@ export function BuildUpScreen({
                             )}
                             {lines[voice].clip?.source === "preview" && <span>Preview Audio</span>}
                           </p>
-                          <Title tabIndex={-1} className="text-ui-xl text-balance outline-none">
+                          <Title
+                            tabIndex={-1}
+                            className="text-ui-xl text-balance outline-none short:text-ui-lg"
+                          >
                             {stepTitle(meaning)}
                           </Title>
                         </div>
@@ -298,6 +312,11 @@ export function BuildUpScreen({
             onWidths={meanings.onWidths}
           />
         </div>
+        <SaidAfterSound
+          text={said && saidLine({ who: "They may say", meaning: said.meaning })}
+          hasSound={large.line.clip !== undefined}
+          isSounding={large.playback.status === "playing"}
+        />
         <StepVoice
           text={`${spokenStep(words, step)} ${names.main}.`}
           step={step}

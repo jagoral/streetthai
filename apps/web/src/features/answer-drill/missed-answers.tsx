@@ -7,13 +7,13 @@ import { cn } from "../../lib/utils.ts";
 import type { RideMotion } from "../../ride/ride-motion.ts";
 import { useBallRide } from "../../ride/use-ball-ride.ts";
 import { useOneOfMany } from "../price-drill/use-one-of-many.ts";
-import { lineOf, type MissedAnswer } from "./answer-run.ts";
+import { lineOf, stateOf, type AnswerRun, type AskedAnswer } from "./answer-run.ts";
 import { AnswerWords } from "./answer-words.tsx";
 
 export interface MissedAnswersProps {
   /** The id of the title that names the list. */
   labelledBy: string;
-  missed: readonly MissedAnswer[];
+  answers: readonly AskedAnswer[];
   audio: AudioPlayer;
   /** Stands each answer on a card, two in a row, as on a desktop. */
   onStage?: boolean;
@@ -23,27 +23,27 @@ export interface MissedAnswersProps {
 /** The answers to hear again. Each one plays, and shows what every word of it means. */
 export function MissedAnswers({
   labelledBy,
-  missed,
+  answers,
   audio,
   onStage = false,
   motion,
 }: MissedAnswersProps) {
   const { last, playbackOf, toggle } = useOneOfMany(audio);
-  const activeId = last ?? missed[0]?.question.id;
+  const activeId = last ?? answers[0]?.id;
   return (
     <ul
       aria-labelledby={labelledBy}
       className={cn(onStage ? "grid grid-cols-2 gap-4" : "-mx-3 flex flex-col gap-2")}
     >
-      {missed.map((answer) => {
-        const { id } = answer.question;
+      {answers.map((question) => {
+        const { id } = question;
         return (
           <MissedRow
             key={id}
-            answer={answer}
+            question={question}
             playback={playbackOf(id)}
             isActive={id === activeId}
-            onToggle={() => toggle(id, lineOf(answer.question).clip?.url)}
+            onToggle={() => toggle(id, lineOf(question).clip?.url)}
             onStage={onStage}
             motion={motion}
           />
@@ -54,24 +54,19 @@ export function MissedAnswers({
 }
 
 export interface RunBarsProps {
-  total: number;
-  missed: readonly MissedAnswer[];
+  run: AnswerRun;
   className: string;
 }
 
-/** The run as one bar for each answer, paler for a missed one. */
-export function RunBars({ total, missed, className }: RunBarsProps) {
-  const paler = new Set(missed.map(({ index }) => index));
+/** The run as one bar for each answer, paler for one that needed another try, and palest for a missed one. */
+export function RunBars({ run, className }: RunBarsProps) {
   return (
     <div aria-hidden="true" data-slot="run-bars" className={cn("flex shrink-0", className)}>
-      {Array.from({ length: total }, (_, index) => (
+      {run.questions.map((question) => (
         <span
-          key={index}
-          data-understood={!paler.has(index)}
-          className={cn(
-            "h-full flex-1 rounded-full",
-            paler.has(index) ? "bg-stroke-locked" : "bg-foreground",
-          )}
+          key={question.id}
+          data-answer={stateOf(run, question)}
+          className="h-full flex-1 rounded-full bg-foreground data-[answer=later]:bg-foreground/60 data-[answer=missed]:bg-stroke-locked"
         />
       ))}
     </div>
@@ -91,7 +86,7 @@ export function keepOnDoubleTap(event: MouseEvent): void {
 }
 
 interface MissedRowProps {
-  answer: MissedAnswer;
+  question: AskedAnswer;
   playback: ClipPlayback;
   /** Whether the ring waits on this row. */
   isActive: boolean;
@@ -100,14 +95,7 @@ interface MissedRowProps {
   motion: RideMotion | undefined;
 }
 
-function MissedRow({
-  answer: { question },
-  playback,
-  isActive,
-  onToggle,
-  onStage,
-  motion,
-}: MissedRowProps) {
+function MissedRow({ question, playback, isActive, onToggle, onStage, motion }: MissedRowProps) {
   const soundId = useId();
   const line = lineOf(question);
   const ride = useBallRide({ playback, line, motion });

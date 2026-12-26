@@ -27,7 +27,9 @@ import { createFocusReturn } from "../src/lib/focus-return.ts";
 import { createListScroll } from "../src/lib/list-scroll.ts";
 import { Route as rootRoute, type RouterContext } from "../src/routes/__root.tsx";
 import { Route as tabsRoute } from "../src/routes/_tabs.tsx";
+import { Route as foodRoute } from "../src/routes/_tabs/food.tsx";
 import { Route as homeRoute } from "../src/routes/_tabs/index.tsx";
+import { Route as dishRoute } from "../src/routes/food.$slug.tsx";
 import { Route as helloRoute } from "../src/routes/hello.tsx";
 import { Route as phrasesRoute } from "../src/routes/_tabs/phrases.tsx";
 import { Route as buildUpRepliesRoute } from "../src/routes/phrases.build.$id.replies.tsx";
@@ -43,6 +45,7 @@ import { Route as savedRoute } from "../src/routes/saved.tsx";
 import { Route as helpRoute } from "../src/routes/settings.help.tsx";
 import { Route as soundsRoute } from "../src/routes/sounds.tsx";
 import { Route as topicRoute } from "../src/routes/topics.$id.tsx";
+import { focusNewTitles } from "../src/lib/title-focus.ts";
 import { createStageMemory } from "../src/stage/stage-memory.ts";
 import globalCss from "../src/styles.css?inline";
 import {
@@ -184,6 +187,7 @@ export async function mountApp(path: string, setup: AppSetup = {}): Promise<Moun
     history: createMemoryHistory({ initialEntries: [...before, path] }),
     scrollRestoration: true,
   });
+  focusNewTitles(router);
   const container = document.createElement("div");
   document.body.append(container);
   const root = createRoot(container);
@@ -216,6 +220,8 @@ function joinRoutes() {
   Object.assign(rootRoute.options, { shellComponent: undefined });
   place(tabsRoute, rootRoute, { id: "/_tabs" });
   place(homeRoute, tabsRoute, { id: "/", path: "/" });
+  place(foodRoute, tabsRoute, { id: "/food", path: "/food" });
+  place(dishRoute, rootRoute, { id: "/food/$slug", path: "/food/$slug" });
   place(phrasesRoute, tabsRoute, { id: "/phrases", path: "/phrases" });
   place(phraseRoute, rootRoute, { id: "/phrases/$id", path: "/phrases/$id" });
   place(repliesRoute, phraseRoute, { id: "/replies", path: "/replies" });
@@ -232,7 +238,8 @@ function joinRoutes() {
   place(helloRoute, rootRoute, { id: "/hello", path: "/hello" });
   place(topicRoute, rootRoute, { id: "/topics/$id", path: "/topics/$id" });
   return rootRoute.addChildren([
-    tabsRoute.addChildren([homeRoute, phrasesRoute]),
+    tabsRoute.addChildren([homeRoute, phrasesRoute, foodRoute]),
+    dishRoute,
     phraseRoute.addChildren([repliesRoute]),
     buildUpRoute.addChildren([buildUpRepliesRoute]),
     wordsRoute,

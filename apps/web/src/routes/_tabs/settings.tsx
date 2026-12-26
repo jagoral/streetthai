@@ -1,10 +1,12 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { loadSampleCard } from "../../features/phrases/phrase-cards.ts";
 import { SettingsHome } from "../../features/settings/settings-home.tsx";
+import { pageTitle } from "../../lib/page-title.ts";
 
 export const Route = createFileRoute("/_tabs/settings")({
   ssr: false,
   loader: ({ context }) => loadSampleCard(context.content, "not-spicy"),
+  head: () => pageTitle("Settings"),
   component: SettingsPage,
 });
 

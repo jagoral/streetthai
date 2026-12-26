@@ -1,4 +1,4 @@
-import type { RefObject } from "react";
+import type { ReactNode, RefObject } from "react";
 import { useSlower } from "../../audio/slower-store.ts";
 import { Chevron } from "../../components/chevron.tsx";
 import { cn } from "../../lib/utils.ts";
@@ -15,6 +15,8 @@ import {
 export interface StepStagePlayerProps extends StepControls {
   /** The large button, for a screen that has to put the focus somewhere. */
   main: RefObject<HTMLButtonElement | null>;
+  /** What may stand right of Next. The player then takes the whole row, with Slower at its end. */
+  beside?: ReactNode;
 }
 
 /**
@@ -32,6 +34,7 @@ export function StepStagePlayer({
   onPressStart,
   slower,
   main,
+  beside,
 }: StepStagePlayerProps) {
   const isSlower = useSlower(slower);
   const isNext = buttons.main === "next";
@@ -39,7 +42,13 @@ export function StepStagePlayer({
   const isHome = home === "main";
   const isAway = ride.ballIsOut;
   return (
-    <section aria-label="Player" className="flex shrink-0 items-center gap-4">
+    <section
+      aria-label="Player"
+      className={cn(
+        "flex items-center gap-4",
+        beside === undefined ? "shrink-0" : "min-w-0 flex-1",
+      )}
+    >
       <button
         ref={(button) => {
           main.current = button;
@@ -114,7 +123,10 @@ export function StepStagePlayer({
         </span>
       </button>
       <KeyHint>{goesOn ? "Enter" : "Space"}</KeyHint>
-      <StageSlower slower={isSlower} onSlowerChange={slower.set} />
+      {beside}
+      <div className={cn("shrink-0", beside !== undefined && "ml-auto")}>
+        <StageSlower slower={isSlower} onSlowerChange={slower.set} />
+      </div>
     </section>
   );
 }

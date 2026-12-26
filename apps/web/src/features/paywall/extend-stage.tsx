@@ -1,4 +1,5 @@
 import { THAILAND_PASS_DAYS } from "@streetthai/entitlements/client";
+import { SaidOnArrival } from "../../components/said-after-sound.tsx";
 import { StageFrame, headingTop } from "../../stage/stage-frame.tsx";
 import { useStageWindow } from "../../stage/stage-window.ts";
 import { DayLine, dayLineLayout } from "./day-line.tsx";
@@ -65,6 +66,7 @@ export function ExtendStage({ paywall, activeUntil }: ExtendStageProps) {
     <StageFrame className="pb-3">
       <StageGap size={headingTop(window)} />
       <StageTitle>Extend your Pass</StageTitle>
+      <SaidOnArrival text="Extend your Pass" />
       <p className="mt-1 shrink-0 text-ui-lead text-muted-foreground">{ends.join(" ")}</p>
       <StageGap size={forWindow(window, [14, window.height < 700 ? 16 : 28, 40, 52])} />
       {isWide ? (

@@ -135,6 +135,7 @@ export function checkDish(brief: DishBrief, text: string): Check<Dish> {
       status: "generated",
       name: brief.name,
       description: brief.description,
+      ...(brief.note === undefined ? {} : { note: brief.note }),
       sentences: bothVoices("statement", line),
     },
     ({ sentences }) =>

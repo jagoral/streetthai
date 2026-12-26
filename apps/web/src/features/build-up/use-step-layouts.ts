@@ -21,7 +21,7 @@ export interface MeaningRuler {
 
 /**
  * Lays out every step for the phone it stands on. All steps are measured at once, each with its own title
- * and the replies of the last one, so a finger can move the words to a step that is not open yet.
+ * and what stands under the last one, so a finger can move the words to a step that is not open yet.
  */
 export function useStepLayouts(
   screen: RefObject<HTMLElement | null>,
@@ -122,7 +122,7 @@ const space = 24;
 const optical = 0.075;
 
 const measuredParts =
-  'main, [data-slot="step-area"], [data-title], [data-slot="card-replies"], [data-slot="screen-footer"]';
+  'main, [data-slot="step-area"], [data-title], [data-slot="card-replies"], [data-slot="card-foot"], [data-slot="screen-footer"]';
 
 function measureStage(screen: HTMLElement): Stage | undefined {
   const area = screen.querySelector<HTMLElement>('[data-slot="step-area"]');
@@ -130,10 +130,11 @@ function measureStage(screen: HTMLElement): Stage | undefined {
   const titles = [...screen.querySelectorAll<HTMLElement>("[data-title]")];
   const open = titles.findIndex((title) => title.ariaHidden !== "true");
   const heights = titles.map(({ offsetHeight }) => offsetHeight);
-  const replies = screen.querySelector<HTMLElement>('[data-slot="card-replies"]');
+  const underLast = [
+    ...screen.querySelectorAll<HTMLElement>('[data-slot="card-replies"], [data-slot="card-foot"]'),
+  ].reduce((sum, { offsetHeight }) => sum + offsetHeight, 0);
   const last = titles.length - 1;
-  const besides = (step: number) =>
-    (heights[step] ?? 0) + (step === last ? (replies?.offsetHeight ?? 0) : 0);
+  const besides = (step: number) => (heights[step] ?? 0) + (step === last ? underLast : 0);
   const [whole, part] = [screen.getBoundingClientRect(), area.getBoundingClientRect()];
   const around = whole.height - part.height - besides(open);
   const ruler = screen.querySelector<HTMLElement>('[data-slot="text-ruler"] > *');

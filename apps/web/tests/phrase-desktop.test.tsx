@@ -1,3 +1,4 @@
+import { noPlaces } from "../src/features/topics/places.ts";
 import { designTokens } from "@streetthai/ui";
 import { useParams } from "@tanstack/react-router";
 import { useState, type PropsWithChildren } from "react";
@@ -11,6 +12,7 @@ import { PhraseVoicesProvider, usePhraseVoices } from "../src/features/phrases/p
 import { PhrasesDesktop } from "../src/features/phrases/phrases-desktop.tsx";
 import { asTitle } from "../src/lib/as-title.ts";
 import { watchPointerFocus } from "../src/lib/pointer-focus.ts";
+import { createFocusReturn } from "../src/lib/focus-return.ts";
 import { createStageMemory, type StageMemory } from "../src/stage/stage-memory.ts";
 import { mountPaths, phraseCard, useRidePage } from "./ball-ride-harness.tsx";
 import { FakeAudioPlayer } from "./fake-audio-player.ts";
@@ -18,7 +20,7 @@ import { FakeRideMotion } from "./fake-ride-motion.ts";
 import { frozenCatalog } from "./frozen-pack.ts";
 import type { MountedRoutes } from "./router-harness.tsx";
 import { free, paid } from "./topic-page.tsx";
-import { expectReadable, rgb, settle } from "./screen-checks.ts";
+import { expectReadable, rgb, saidAfterSound, settle } from "./screen-checks.ts";
 
 const howMuch = phraseCard("how-much");
 
@@ -64,6 +66,54 @@ test("a click opens a phrase, plays it, adds a step to Back and keeps the focus 
   expect(audio.started).toHaveLength(1);
 });
 
+test("Enter on the open row goes on as Down does, in silence, and stays on the last phrase", async () => {
+  const { audio, router } = mount("how-much");
+  await expect.element(row("How much is this?, open")).toBeVisible();
+  const names = rowsOfTopic().map(({ title }) => title);
+  focusRow("How much is this?");
+  for (const name of names.slice(names.indexOf("How much is this?") + 1)) {
+    await userEvent.keyboard("{Enter}");
+    await expect.element(row(`${name}, open`)).toHaveFocus();
+    await expect.element(row(`${name}, open`)).toBeInViewport();
+  }
+  await userEvent.keyboard("{Enter}");
+  await expect.element(row(`${names.at(-1)}, open`)).toHaveFocus();
+  expect(audio.started).toEqual([]);
+  expect(router.history.length).toBe(1);
+});
+
+test("Enter held down goes on once, also onto the last phrase", async () => {
+  const last = rowsOfTopic().slice(-3);
+  const [from, second, end] = last;
+  if (!from || !second || !end) throw new Error("the Topic is too short");
+  const { audio } = mount(from.id);
+  await expect.element(row(`${from.title}, open`)).toBeVisible();
+  focusRow(from.title);
+  await userEvent.keyboard("{Enter>6/}");
+  await expect.element(row(`${second.title}, open`)).toHaveFocus();
+  await userEvent.keyboard("{Enter>6/}");
+  await expect.element(row(`${end.title}, open`)).toHaveFocus();
+  expect(audio.started).toEqual([]);
+});
+
+test("Enter opens another row and keeps its use on a button, and a click without a mouse still plays", async () => {
+  const { audio } = mount("how-much");
+  await expect.element(row("How much is this?, open")).toBeVisible();
+  const openRow = row("How much is this?, open").element();
+  openRow.dispatchEvent(new MouseEvent("click", { bubbles: true, cancelable: true }));
+  await expect.poll(() => audio.started).toHaveLength(1);
+  const slower = page.getByRole("button", { name: "Slower" });
+  const button = slower.element();
+  if (button instanceof HTMLElement) button.focus();
+  await userEvent.keyboard("{Enter}");
+  await expect.element(slower).toHaveAttribute("aria-pressed", "true");
+  await expect.element(heading(howMuch.meaning)).toBeVisible();
+  const [first] = rowsOfTopic();
+  focusRow(first?.title ?? "");
+  await userEvent.keyboard("{Enter}");
+  await expect.element(row(`${first?.title}, open`)).toHaveFocus();
+});
+
 test("Down and Up open the next row silently and replace the address", async () => {
   const { audio, router } = mount("how-much");
   await expect.element(heading(howMuch.meaning)).toBeVisible();
@@ -97,6 +147,22 @@ test("1 puts what they may say in the large place and plays it, and 1 again trad
   await userEvent.keyboard("1");
   await expect.element(heading(howMuch.meaning)).toBeVisible();
   expect(audio.started.at(-1)).toBe(howMuch.lines.male.clip?.url);
+});
+
+test("a screen reader hears who says the large line, after its Thai and not over it", async () => {
+  const { audio } = mount("how-much");
+  const [reply] = howMuch.replyVariants;
+  await expect.element(heading(howMuch.meaning)).toBeVisible();
+  for (const [who, meaning] of [
+    ["They may say", reply?.meaning ?? ""],
+    ["You say", howMuch.meaning],
+  ] as const) {
+    await userEvent.keyboard("1");
+    await expect.element(heading(meaning)).toBeVisible();
+    expect(saidAfterSound()).toBe("");
+    audio.finish();
+    await expect.poll(saidAfterSound).toBe(`${who}: ${asTitle(meaning)}`);
+  }
 });
 
 test("a click and Down keep the focus on the open row", async () => {
@@ -270,12 +336,14 @@ function mount(
     return (
       <PhrasesDesktop
         topic={topic}
+        places={noPlaces}
         card={{ ...card, ...change }}
         access={access}
         audio={audio}
         slower={slower}
         voices={usePhraseVoices()}
         memory={memory}
+        focusReturn={createFocusReturn()}
         motion={motion}
       />
     );
@@ -311,8 +379,26 @@ function WithVoices({ memory, children }: WithVoicesProps) {
   );
 }
 
+interface TopicRow {
+  readonly id: string;
+  readonly title: string;
+}
+
+/** The phrases of the Topic of "How much is this?", as its list shows them. */
+function rowsOfTopic(): readonly TopicRow[] {
+  return frozenCatalog.phrases
+    .filter(({ topicId }) => topicId === howMuch.topicId)
+    .map(({ id, meaning }) => ({ id, title: asTitle(meaning) }));
+}
+
+function focusRow(title: string): void {
+  rows()
+    .find(({ textContent }) => textContent === title)
+    ?.focus();
+}
+
 function rows(): readonly HTMLElement[] {
-  return [...document.querySelectorAll<HTMLElement>("main a[data-stage-keys]")];
+  return [...document.querySelectorAll<HTMLElement>("main a.stage-list-row")];
 }
 
 function row(name: string) {

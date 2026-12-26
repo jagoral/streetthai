@@ -62,7 +62,9 @@ export function LegalPage({ document }: LegalPageProps) {
         className="mx-auto flex w-full max-w-144 flex-col gap-10 px-6 pt-3 lg:mx-0 lg:outline-none lg:max-w-180 lg:gap-0 lg:px-0 lg:pb-8 lg:pt-[calc(4rem+var(--stage-top))] grand:max-w-205"
       >
         <div className="flex flex-col gap-2 lg:gap-2.5">
-          <h1 className="text-ui-xl lg:text-ui-title lg:leading-11.5">{document.title}</h1>
+          <h1 tabIndex={-1} className="text-ui-xl outline-none lg:text-ui-title lg:leading-11.5">
+            {document.title}
+          </h1>
           <p className="text-ui-sm text-muted-foreground">
             Last updated {document.lastUpdated} · Effective {document.effective}
           </p>

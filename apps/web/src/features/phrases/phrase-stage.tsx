@@ -7,6 +7,7 @@ import type { AudioPlayer } from "../../audio/audio-player.ts";
 import { useSlower, type SlowerStore } from "../../audio/slower-store.ts";
 import { useClipPlayback, type ClipPlayback } from "../../audio/use-clip-playback.ts";
 import { ClipError, PlayButton } from "../../components/play-button.tsx";
+import { SaidAfterSound } from "../../components/said-after-sound.tsx";
 import { slowerRate } from "../../components/slower-toggle.tsx";
 import {
   Popover,
@@ -30,7 +31,14 @@ import { SaveMessage, StageSave } from "../saved/save-button.tsx";
 import type { PhraseSave } from "../saved/use-saved.tsx";
 import { AlsoSay, alsoSaySlot, type FullerLink } from "./also-say.tsx";
 import type { PhraseVoices } from "./phrase-voices.tsx";
-import { LineCard, cardWordSize, previewNote, stageLines, useTrade } from "./stage-cards.tsx";
+import {
+  LineCard,
+  cardWordSize,
+  previewNote,
+  saidLine,
+  stageLines,
+  useTrade,
+} from "./stage-cards.tsx";
 import { VoiceSwitch } from "./voice-switch.tsx";
 import { meantWords, useWordMeanings } from "./word-meanings.ts";
 
@@ -202,6 +210,11 @@ export function PhraseStage({
       }
       foot={
         <div ref={foot} className="flex h-21 items-center gap-4 grand:h-25">
+          <SaidAfterSound
+            text={saidLine(large)}
+            hasSound={url !== undefined}
+            isSounding={playing}
+          />
           <div className="flex flex-1 basis-0">
             <StagePlayer
               play={

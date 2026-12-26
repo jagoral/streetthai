@@ -3,7 +3,7 @@ import type { Alignment, ClipAttempt, RecordingAdapters, Speech } from "./adapte
 import type { LinePlace, VoicedLine } from "./map-lines.ts";
 import type { EarlierReport } from "./parse/item-report.ts";
 import { LoudnessReportError } from "./parse/loudness.ts";
-import { otherWordOpenings, wordOpening } from "./data/thai-rules.ts";
+import { otherWordOpenings, spokenSpellings, wordOpening } from "./data/thai-rules.ts";
 import { saysTheSame } from "./transcript.ts";
 
 /** Clips are mastered to this integrated loudness, in LUFS. */
@@ -62,7 +62,7 @@ async function makeClip(
   if (!isRetake && hasGoodTake(attempts, thai)) return { url, source: "preview" };
   for (let tries = 0; tries < maxAttempts; tries += 1) {
     const seed = (attempts.at(-1)?.seed ?? (isRetake ? maxAttempts : 0)) + 1;
-    const speech = await adapters.speak(isWord ? inSentence(thai) : thai, voice, seed);
+    const speech = await adapters.speak(isWord ? inSentence(spokenWord(thai)) : thai, voice, seed);
     const judge = isWord ? judgeWord : listenTo;
     const { mp3, ...take } = await judge(thai, speech.mp3, adapters);
     attempts.push({ seed, thai, credits: speech.credits, ...take });
@@ -79,6 +79,11 @@ function inSentence(word: string): string {
   return `${otherWordOpenings.get(word) ?? wordOpening} ... ${word}`;
 }
 
+/** A single word as the voice must read it. */
+function spokenWord(word: string): string {
+  return spokenSpellings.get(word) ?? word;
+}
+
 /** Listens to the whole sentence, because nobody can tell one short word alone, and keeps the word. */
 async function judgeWord(
   word: string,
@@ -87,7 +92,8 @@ async function judgeWord(
 ): Promise<JudgedTake> {
   const sentence = await listenTo(inSentence(word), spoken, adapters);
   if (sentence.problems.length > 0) return sentence;
-  const start = startOf(word, await adapters.align(inSentence(word), sentence.mp3));
+  const read = spokenWord(word);
+  const start = startOf(read, await adapters.align(inSentence(read), sentence.mp3));
   if (start === undefined) {
     return { ...sentence, problems: ["The word does not stand apart in the sentence."] };
   }

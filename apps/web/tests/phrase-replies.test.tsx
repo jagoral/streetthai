@@ -36,6 +36,7 @@ import {
   expectNoOverlap,
   expectReadable,
   expectTargets,
+  saidAfterSound,
   settle,
 } from "./screen-checks.ts";
 import { zoomText } from "./zoom-text.ts";
@@ -91,6 +92,21 @@ test("a tap makes a line large and plays it, the rows stay in place, and your li
   await expect.element(rows.own).not.toBeInTheDocument();
   expect(audio.started.at(-1)).toBe(card.lines.male.clip?.url);
   expect(places()).toEqual(before);
+});
+
+test("a screen reader hears which reply is large, after its Thai and not over it", async () => {
+  const { audio } = await mount();
+  expect(saidAfterSound()).toBe("");
+  for (const [row, reply] of [
+    [rows.first, firstReply],
+    [rows.second, secondReply],
+  ] as const) {
+    await row.click();
+    await expect.element(title).toHaveTextContent(asTitle(reply.meaning));
+    expect(saidAfterSound()).toBe("");
+    audio.finish();
+    await expect.poll(saidAfterSound).toBe(`They may say: ${asTitle(reply.meaning)}`);
+  }
 });
 
 test("the row of the large line stops it and plays it again, and a quick second tap changes nothing", async () => {

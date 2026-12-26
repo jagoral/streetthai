@@ -1,3 +1,4 @@
+import { noPlaces } from "../src/features/topics/places.ts";
 import type { Voice } from "@streetthai/content";
 import { useParams } from "@tanstack/react-router";
 import { useState, type ReactNode } from "react";
@@ -27,6 +28,7 @@ import { toPhrases } from "./prices-exit.ts";
 import { packPrices } from "./price-content.ts";
 import { topicCatalog } from "./topic-library.ts";
 import { topicOfCards } from "./topic-page.tsx";
+import { unmixed } from "./random-from.ts";
 
 const cleanups: (() => void)[] = [];
 
@@ -261,6 +263,7 @@ const screens: readonly Screen[] = [
         prices={prices}
         audio={audio}
         memory={memory}
+        random={unmixed}
         exit={toPhrases}
         motion={motion}
       />
@@ -319,13 +322,13 @@ test.each(screens)(
   },
 );
 
-test("a run of prices by keys thumps on each answer and sounds on each Next, the last one and Go again too", async () => {
+test("a run of prices by keys thumps on each answer and sounds on each Next, the last one and Try again too", async () => {
   const { sounds } = watch();
   const drill = screens.find(({ name }) => name === "Prices");
   if (drill === undefined) throw new Error("no Prices");
   mountOne(drill);
   await expect.element(page.getByRole("button", { name: /baht$/ }).first()).toBeVisible();
-  const done = page.getByRole("button", { name: "Go again" });
+  const done = page.getByRole("button", { name: /^(Go|Try \d+) again/ });
   let answers = 0;
   while (done.query() === null) {
     await userEvent.keyboard("1");
@@ -369,9 +372,11 @@ function Phrases({ id, ...stage }: Omit<ScreenParts, "voice" | "onVoiceChange">)
   return (
     <PhrasesDesktop
       topic={topicOfCards(cards)}
+      places={noPlaces}
       card={cards.find((card) => card.id === id) ?? phraseCard("how-much")}
       access={{ hasPaidAccess: false, passEndedAt: null }}
       voices={usePhraseVoices()}
+      focusReturn={createFocusReturn()}
       {...stage}
     />
   );

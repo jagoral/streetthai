@@ -261,6 +261,13 @@ describe("dishSchema", () => {
       expect(dishSchema.safeParse(dish({ description })).success).toBe(false);
     },
   );
+
+  test("may have a note, which is one sentence", () => {
+    expect(dishSchema.safeParse(dish({ note: "The egg is extra." })).success).toBe(true);
+    for (const note of ["", "no capital letter.", "No full stop", `${"G".repeat(120)}.`]) {
+      expect(dishSchema.safeParse(dish({ note })).success).toBe(false);
+    }
+  });
 });
 
 test.each([

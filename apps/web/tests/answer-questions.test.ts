@@ -8,8 +8,8 @@ import {
   hasTwoAnswers,
   runLength,
   type AskedPhrase,
-  type Random,
 } from "../src/features/answer-drill/answer-questions.ts";
+import { randomFrom } from "./random-from.ts";
 
 test("a run has six answers with three different choices each, and the right one is among them", () => {
   for (let seed = 1; seed <= 30; seed += 1) {
@@ -88,6 +88,31 @@ test("a missed answer opens the next run and is the same one", () => {
   expect(meanings).toEqual(expect.arrayContaining(["Second9?", "Second10?"]));
 });
 
+test("an answer that was missed a moment ago waits, and is never asked with the same meaning", () => {
+  const first = answerQuestions({ met: library, starters: [] }, randomFrom(1));
+  const heard = new Map(
+    first.map(({ id, meaning }) => [id, { meaning, isMissed: true, isHeld: true }]),
+  );
+  const second = answerQuestions({ met: library, starters: [], heard }, randomFrom(2));
+  expect(second.filter(({ id }) => heard.has(id))).toEqual([]);
+  const few = library.filter(({ id }) => heard.has(id));
+  for (let seed = 1; seed <= 20; seed += 1) {
+    const again = answerQuestions({ met: few, starters: [], heard }, randomFrom(seed));
+    expect(again.filter(({ id, meaning }) => heard.get(id)?.meaning === meaning)).toEqual([]);
+  }
+});
+
+test("a run opens with a phrase that was not asked before, while there is one", () => {
+  const heard = new Map(
+    library.slice(1).map(({ id }) => [id, { meaning: "Another", isMissed: false }]),
+  );
+  const [fresh] = library;
+  for (let seed = 1; seed <= 20; seed += 1) {
+    const [opening] = answerQuestions({ met: library, starters: [], heard }, randomFrom(seed));
+    expect(opening?.id).toBe(fresh?.id);
+  }
+});
+
 test("a missed first phrase of the library comes back also when the Learner met enough by then", () => {
   const [missed] = library.slice(12);
   const id = missed?.id ?? "";
@@ -132,6 +157,7 @@ test("an answer is left out when it is long, has no clip in one voice, or repeat
       id: "bus",
       topicId: "taxi",
       meaning: "Where is the bus?",
+      lines: said,
       replyVariants: [
         { meaning: "Turn left.", lines: { male: line, female: line } },
         { meaning: "Turn right.", lines: { male: line, female: spoken("a b c d e f") } },
@@ -208,6 +234,12 @@ test("without enough phrases the run is shorter, and without any it is empty", (
   expect(answerQuestions({ met: [], starters: [] }, randomFrom(1))).toEqual([]);
 });
 
+const ownLine = { thai: "", particle: "kráp", syllables: [] } as const;
+const said: AskedPhrase["lines"] = {
+  male: { ...ownLine, syllables: [] },
+  female: { ...ownLine, syllables: [], particle: "kâ" },
+};
+
 const library: readonly AskedPhrase[] = Array.from({ length: 16 }, (_, index) =>
   phrase(`phrase-${index}`, twoAnswers(index)),
 );
@@ -224,6 +256,7 @@ function phrase(id: string, answers: readonly (readonly [string, string])[]): As
     id,
     topicId: "taxi",
     meaning: `Said ${id}.`,
+    lines: said,
     replyVariants: answers.map(([meaning, sound]) => {
       const line = spoken(sound);
       return { meaning, lines: { male: line, female: line } };
@@ -243,13 +276,5 @@ function spoken(
       joinsNext: false,
     })),
     clip: { url: "/clip.mp3", source: "preview" },
-  };
-}
-
-function randomFrom(seed: number): Random {
-  let state = seed;
-  return () => {
-    state = (state * 48271) % 2147483647;
-    return state / 2147483647;
   };
 }

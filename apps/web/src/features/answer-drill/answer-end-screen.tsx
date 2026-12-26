@@ -10,8 +10,9 @@ import {
   quietLook,
 } from "../price-drill/price-question-screen.tsx";
 import type { PricesExit } from "../price-drill/prices-search.ts";
-import { lineOf, missedAnswers, type AnswerRun } from "./answer-run.ts";
-import { endTitle } from "./answers-words.ts";
+import { answersToHear, countsOf, lineOf, missedAnswers, type AnswerRun } from "./answer-run.ts";
+import { comeBackNote, endTitle, moreAnswers } from "./answers-words.ts";
+import { usePeek } from "./use-peek.ts";
 import { keepOnDoubleTap, MissedAnswers, RunBars, unlessDoubleTap } from "./missed-answers.tsx";
 
 export interface AnswerEndProps {
@@ -20,8 +21,8 @@ export interface AnswerEndProps {
   exit: PricesExit;
   /** Asks the missed answers again. */
   onRetry: () => void;
-  /** Starts a new run. */
-  onAgain: () => void;
+  /** Starts a run with other answers. Without one it is not offered. */
+  onAgain: (() => void) | undefined;
   motion?: RideMotion | undefined;
 }
 
@@ -32,8 +33,13 @@ export interface AnswerEndProps {
 export function AnswerEndScreen({ run, audio, exit, onRetry, onAgain, motion }: AnswerEndProps) {
   const titleId = useId();
   const title = useRef<HTMLHeadingElement>(null);
+  const list = useRef<HTMLDivElement>(null);
+  const shift = usePeek(list);
   const missed = missedAnswers(run);
   const isUnderstood = missed.length === 0;
+  const answers = answersToHear(run);
+  const counts = countsOf(run);
+  const note = comeBackNote(counts);
 
   useEffect(() => {
     title.current?.focus({ preventScroll: true });
@@ -52,7 +58,9 @@ export function AnswerEndScreen({ run, audio, exit, onRetry, onAgain, motion }: 
             <ExitLink exit={exit} onClick={keepOnDoubleTap} className={pillLook}>
               Done
             </ExitLink>
-            <QuietButton onClick={unlessDoubleTap(onAgain)}>Go again</QuietButton>
+            {onAgain !== undefined && (
+              <QuietButton onClick={unlessDoubleTap(onAgain)}>{moreAnswers}</QuietButton>
+            )}
           </>
         ) : (
           <>
@@ -64,18 +72,21 @@ export function AnswerEndScreen({ run, audio, exit, onRetry, onAgain, motion }: 
         )
       }
     >
-      <div className="flex flex-1 flex-col px-6 pt-17">
+      <div
+        className="flex flex-1 flex-col px-6"
+        style={{ paddingTop: `calc(4.25rem - ${shift}px)` }}
+      >
         <h1 ref={title} id={titleId} tabIndex={-1} className="text-ui-xl font-medium outline-none">
-          {endTitle(missed.length, run.questions.length)}
+          {endTitle(counts)}
         </h1>
-        <p className="min-h-5 pt-1 text-ui-sm text-muted-foreground">
-          {missed.some(({ question }) => lineOf(question).clip?.source === "preview") &&
-            "Preview Audio"}
-        </p>
-        <RunBars total={run.questions.length} missed={missed} className="mt-6 h-2 gap-2" />
-        {!isUnderstood && (
-          <div className="flex flex-1 flex-col justify-center py-6">
-            <MissedAnswers labelledBy={titleId} missed={missed} audio={audio} motion={motion} />
+        {note !== undefined && <p className="pt-1 text-ui-md text-muted-foreground">{note}</p>}
+        <RunBars run={run} className="mt-6 h-2 gap-2" />
+        {answers.length > 0 && (
+          <div ref={list} className="flex flex-1 flex-col justify-center py-6">
+            {answers.some((answer) => lineOf(answer).clip?.source === "preview") && (
+              <p className="pb-2 text-ui-sm text-muted-foreground">Preview Audio</p>
+            )}
+            <MissedAnswers labelledBy={titleId} answers={answers} audio={audio} motion={motion} />
           </div>
         )}
       </div>

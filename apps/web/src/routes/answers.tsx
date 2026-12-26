@@ -2,19 +2,30 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useAccess } from "../billing/access-store.ts";
 import { AnswerDrill } from "../features/answer-drill/answer-drill.tsx";
 import { useAnswerSource } from "../features/answer-drill/use-answer-source.ts";
+import { useLearnerVoice } from "../features/learner/use-learner-voice.ts";
 import { pricesBack } from "../features/price-drill/prices-search.ts";
-import { useTitleFocusAfter } from "../lib/title-focus.ts";
 import { ByWidth } from "../stage/by-width.tsx";
+import { answersTitle } from "../features/answer-drill/answers-words.ts";
+import { pageTitle } from "../lib/page-title.ts";
 
-export const Route = createFileRoute("/answers")({ component: AnswersPage });
+export const Route = createFileRoute("/answers")({
+  head: () => pageTitle(answersTitle),
+  component: AnswersPage,
+});
 
 function AnswersPage() {
-  const { access, audio, content, listScroll, missedAnswers, places, stage } =
+  const { access, audio, content, db, listScroll, missedAnswers, places, stage } =
     Route.useRouteContext();
   const source = useAnswerSource({ content, places, access: useAccess(access) });
-  useTitleFocusAfter();
   const link = pricesBack({});
-  const shared = { source, random, audio, memory: stage, missed: missedAnswers };
+  const shared = {
+    source,
+    ownVoice: useLearnerVoice(db),
+    random,
+    audio,
+    memory: stage,
+    missed: missedAnswers,
+  };
   return (
     <ByWidth
       phone={

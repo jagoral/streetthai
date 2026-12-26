@@ -12,6 +12,7 @@ export {
   conversationPhrases,
   conversationReplies,
   conversationTopic,
+  conversationTopicTitle,
 } from "./lib/data/first-conversation.ts";
 export {
   type ConversationCard,
@@ -25,6 +26,7 @@ export {
   type BestKnownLine,
   type BuildUpSummary,
   type ContentCatalog,
+  type DishSummary,
   type LoadedBuildUp,
   type LoadedTopic,
   type PhraseSummary,
@@ -55,6 +57,7 @@ export {
   clipSources,
   clipTimingSchema,
   dishDescriptionSchema,
+  dishNoteSchema,
   dishSchema,
   dishSentenceSchema,
   mostReplies,

@@ -30,6 +30,7 @@ import { homeSource } from "./home-source.ts";
 import { toPhrases } from "./prices-exit.ts";
 import { packPrices } from "./price-content.ts";
 import { topicCatalog } from "./topic-library.ts";
+import { unmixed } from "./random-from.ts";
 
 const howMuch = phraseCard("how-much");
 const takeaway = phraseCard("takeaway");
@@ -253,6 +254,7 @@ function Prices({ audio, motion }: ScreenProps) {
       prices={packPrices()}
       audio={audio}
       memory={memory}
+      random={unmixed}
       exit={toPhrases}
       motion={motion}
     />

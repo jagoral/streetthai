@@ -13,13 +13,39 @@ const everyPhrase = [...everyFree, "pay-by-card", "split-bill"];
 const free: ListAccess = { hasPaidAccess: false, passEndedAt: null };
 const paid: ListAccess = { hasPaidAccess: true, passEndedAt: null };
 
-test("Start opens the next new phrase of a Topic that is not finished", () => {
-  expect(actOf("greetings", ["how-much"], free)).toEqual({
+test("Start opens the first phrase of a new Topic", () => {
+  expect(actOf("greetings", [], free)).not.toHaveProperty("next");
+  expect(actOf("greetings", ["pay-cash"], free)).toMatchObject({
     text: "Start",
-    name: "Start: I'll take it to go, please",
+    name: "Start: How much is this?",
+    opens: "how-much",
+  });
+});
+
+test("Continue opens the next new phrase of a Topic that was begun", () => {
+  expect(actOf("greetings", ["how-much"], free)).toEqual({
+    text: "Continue",
+    next: "I'll take it to go, please",
+    name: "Continue: I'll take it to go, please",
     opens: "takeaway",
+    notOpened: [],
     isFinished: false,
     isAllFinished: false,
+  });
+});
+
+test("a Topic lists what is still new for as long as a new phrase stands before an opened one", () => {
+  expect(actOf("greetings", ["takeaway"], free)).toMatchObject({
+    opens: "delicious",
+    notOpened: [{ id: "how-much" }, { id: "delicious" }],
+  });
+  expect(actOf("greetings", ["takeaway", "delicious"], free)).toMatchObject({
+    opens: "how-much",
+    notOpened: [{ id: "how-much" }],
+  });
+  expect(actOf("greetings", ["takeaway", "how-much"], free)).toMatchObject({
+    opens: "delicious",
+    notOpened: [],
   });
 });
 
@@ -28,6 +54,7 @@ test("a finished Topic leads on to where Home goes on, by the name of that Topic
     text: "Next: The Topic first-days",
     name: "Next: The Topic first-days",
     opens: "pay-cash",
+    notOpened: [],
     isFinished: true,
     isAllFinished: false,
   });
@@ -42,6 +69,7 @@ test("a finished Topic repeats when nothing new is left that the Learner may ope
     text: "Repeat this Topic",
     name: "Repeat this Topic: How much is this?",
     opens: "how-much",
+    notOpened: [],
     isFinished: true,
   };
   expect(actOf("greetings", everyFree, free)).toEqual({ ...repeat, isAllFinished: true });

@@ -10,7 +10,8 @@ import { FakeRideMotion } from "./fake-ride-motion.ts";
 import { packPrices } from "./price-content.ts";
 import { toPhrases } from "./prices-exit.ts";
 import type { MountedRoutes } from "./router-harness.tsx";
-import { boxOf, expectReadable, expectTargets, settle } from "./screen-checks.ts";
+import { boxOf, expectReadable, expectTargets, pressAtOnce, settle } from "./screen-checks.ts";
+import { unmixed } from "./random-from.ts";
 
 const prices = packPrices();
 
@@ -23,7 +24,7 @@ test("the first price waits silently, and gives nothing about the answer away", 
   expect(audio.started).toEqual([]);
   const main = page.getByRole("main").element();
   expect(main.querySelector('[lang="th"], [data-tone]')).toBeNull();
-  expect(tileNames()).toEqual(["14 baht", "15 baht", "16 baht", "20 baht"]);
+  expect(tileNames()).toEqual(["20 baht", "40 baht", "14 baht", "50 baht"]);
 
   await userEvent.keyboard(" ");
   expect(audio.started).toEqual([clipOf(0, "male")]);
@@ -51,7 +52,7 @@ test("with reduced motion the ball stands on the first dash, and the strokes sta
   expect(centreOf(slot("hop-ball")).x).toBe(x);
   audio.finish();
   await expect.element(play()).toHaveAttribute("aria-pressed", "false");
-  await userEvent.keyboard("4");
+  await userEvent.keyboard("1");
   await expect.poll(() => document.querySelector('[data-slot="resting-ball"]')).not.toBeNull();
   expect(slot("resting-ball").style.transform).toBe("");
 });
@@ -63,15 +64,15 @@ test("a number key picks, Enter goes on, and the next price plays by itself", as
   await userEvent.keyboard("{Enter}");
   await expect.element(page.getByText("1 of 15")).toBeVisible();
 
-  await userEvent.keyboard("4");
+  await userEvent.keyboard("1");
   await expect.element(heading("Right. It was 20 baht.")).toHaveFocus();
-  expect(tileNames()).toEqual(["14 baht", "15 baht", "16 baht", "20 baht, correct answer"]);
+  expect(tileNames()).toEqual(["20 baht, correct answer", "40 baht", "14 baht", "50 baht"]);
   expect(page.getByRole("main").element().querySelector('p[lang="th"]')?.textContent).toBe(
     priceAt(0).lines.male?.thai,
   );
   expect(audio.started).toEqual([]);
-  await userEvent.keyboard("1");
-  expect(tileNames().at(0)).toBe("14 baht");
+  await userEvent.keyboard("2");
+  expect(tileNames().at(1)).toBe("40 baht");
 
   await userEvent.keyboard("{Enter}");
   await expect.element(page.getByText("2 of 15")).toBeVisible();
@@ -84,7 +85,7 @@ test("a wrong pick names both prices, and the ring waits at the start of the lin
   await expect
     .element(heading("Not quite. You picked 14 baht. It was 20 baht."))
     .toBeInTheDocument();
-  expect(tileNames().at(0)).toBe("14 baht, your answer");
+  expect(tileNames().at(2)).toBe("14 baht, your answer");
   await expect.poll(() => document.querySelector('[data-slot="ring"]')).not.toBeNull();
   expect(document.querySelector('[data-slot="resting-ball"]')).toBeNull();
 });
@@ -94,7 +95,7 @@ test("title, tiles and Play keep their places after the pick", async () => {
   await expect.element(asks()).toBeVisible();
   await settle(page.getByRole("main").element());
   const before = places();
-  await userEvent.keyboard("4");
+  await userEvent.keyboard("1");
   await expect.element(page.getByRole("button", { name: "Next" })).toBeVisible();
   await settle(page.getByRole("main").element());
   expect(places()).toEqual(before);
@@ -104,7 +105,7 @@ test("after a right pick the dashes bend and the ball rides to the end of the la
   const { motion } = mountDrill();
   await expect.element(asks()).toBeVisible();
   const dashes = centreOf(slot("hop-line"));
-  await userEvent.keyboard("4");
+  await userEvent.keyboard("1");
   await expect.poll(() => document.querySelector('[data-slot="resting-ball"]')).not.toBeNull();
   motion.advance();
   const start = centreOf(slot("resting-ball"));
@@ -124,7 +125,7 @@ test("a pick during the clip lets it play to its end, on the strokes", async () 
   await expect.element(asks()).toBeVisible();
   await userEvent.keyboard(" ");
   await soundTo({ audio, motion }, 2);
-  await userEvent.keyboard("4");
+  await userEvent.keyboard("1");
   await expect.poll(() => document.querySelector("[data-ride]")).not.toBeNull();
   await soundTo({ audio, motion }, 2.4);
   await expect.poll(() => slot("tone-syllables").dataset["ride"]).toBe("riding");
@@ -138,7 +139,7 @@ test("another voice says the same price at once before the pick, and waits after
   const { audio } = mountDrill();
   await page.getByRole("button", { name: "Female" }).click();
   await expect.poll(() => audio.started).toEqual([clipOf(0, "female")]);
-  await userEvent.keyboard("4");
+  await userEvent.keyboard("1");
   await expect.element(heading("Right. It was 20 baht.")).toBeInTheDocument();
   await page.getByRole("button", { name: "Male", exact: true }).click();
   await expect
@@ -166,7 +167,7 @@ test("Escape closes, and Prices opens again at the same answered price, silently
   const { audio, routes } = mountDrill();
   await expect.element(asks()).toBeVisible();
   await answer(0);
-  await userEvent.keyboard("4");
+  await userEvent.keyboard("1");
   await expect.element(page.getByRole("button", { name: "Next" })).toBeVisible();
   const started = audio.started.length;
   await userEvent.keyboard("{Escape}");
@@ -178,7 +179,7 @@ test("Escape closes, and Prices opens again at the same answered price, silently
   expect(audio.started).toHaveLength(started);
 });
 
-test("the results count the prices, a card plays and stops its price, and Go again starts at 1", async () => {
+test("the results count the prices, a card plays and stops its price, and Try again asks only the missed ones", async () => {
   const { audio } = mountDrill();
   await expect.element(asks()).toBeVisible();
   await finishRun(new Set([4, 9]));
@@ -194,10 +195,34 @@ test("the results count the prices, a card plays and stops its price, and Go aga
   await settle(main);
   expect(main.scrollHeight).toBeLessThanOrEqual(main.clientHeight);
 
+  await expect.element(page.getByRole("button", { name: "Go again" })).not.toBeInTheDocument();
+  await page.getByRole("button", { name: "Try 2 again" }).click();
+  await expect.element(page.getByText("1 of 2")).toBeVisible();
+  await expect.poll(() => audio.started.at(-1)).toBe(clipOf(9, "female"));
+  for (const index of [9, 4]) {
+    const name = `${priceAt(index).amount} baht`;
+    await page.getByRole("button", { name, exact: true }).click();
+    await userEvent.keyboard("{Enter}");
+  }
+  await expect.element(heading("2 of 2 heard right")).toHaveFocus();
+
   const started = audio.started.length;
   await page.getByRole("button", { name: "Go again" }).click();
   await expect.element(page.getByText("1 of 15")).toBeVisible();
   expect(audio.started).toHaveLength(started);
+});
+
+test("Enter tries the missed price again, but not in the first moment of the end", async () => {
+  const { motion } = mountDrill();
+  await expect.element(asks()).toBeVisible();
+  await finishRun(new Set([4]));
+  await expect.element(heading("14 of 15 heard right")).toHaveFocus();
+  await userEvent.keyboard("{Enter}");
+  await expect.element(heading("14 of 15 heard right")).toBeVisible();
+  motion.advance();
+  motion.advance(500);
+  pressAtOnce("Enter");
+  await expect.element(page.getByText("1 of 1")).toBeVisible();
 });
 
 test("a double click on the last Next stays on the results", async () => {
@@ -277,6 +302,7 @@ function mountDrill({
             prices={items}
             audio={audio}
             memory={memory}
+            random={unmixed}
             exit={toPhrases}
             motion={motion}
           />

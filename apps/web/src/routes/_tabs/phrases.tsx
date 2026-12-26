@@ -17,6 +17,7 @@ import { topicsList } from "../../features/topics/topic-words.ts";
 import { TopicsDesktop } from "../../features/topics/topics-desktop.tsx";
 import { TopicsTab } from "../../features/topics/topics-tab.tsx";
 import { ByWidth } from "../../stage/by-width.tsx";
+import { pageTitle } from "../../lib/page-title.ts";
 
 export const Route = createFileRoute("/_tabs/phrases")({
   loader: ({ context: { content } }) =>
@@ -24,6 +25,7 @@ export const Route = createFileRoute("/_tabs/phrases")({
       content,
       content.topics.slice(0, 1).map(({ bestKnown }) => bestKnown.id),
     ),
+  head: () => pageTitle("Phrases"),
   component: PhrasesPage,
 });
 
@@ -36,7 +38,7 @@ function PhrasesPage() {
 }
 
 function PhrasesOnPhone() {
-  const { access, content, db, focusReturn, lastAccess, listScroll, saved } =
+  const { access, content, db, focusReturn, lastAccess, listScroll, places, saved } =
     Route.useRouteContext();
   useLayoutEffect(() => listScroll.follow("phrases"), [listScroll]);
   return (
@@ -44,6 +46,7 @@ function PhrasesOnPhone() {
       topics={content.topics}
       voice={useLearnerVoice(db)}
       access={useListAccess(useAccess(access), lastAccess)}
+      places={usePlaces(places)}
       focusReturn={focusReturn}
       savedCount={useSavedRows(saved, content.phrases)?.length}
       sets={content.wordSets}
@@ -103,6 +106,7 @@ function PhrasesOnDesktop() {
         cards.find(({ id }) => id === best) ??
         (best === undefined ? undefined : loaded.cardOf(best))
       }
+      cardOf={loaded.cardOf}
       cards={loaded}
       places={here}
       audio={audio}

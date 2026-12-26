@@ -16,6 +16,7 @@
           "have-a-room",
           "two-nights",
           "how-much-a-night",
+          "a-cheaper-one",
           "see-the-room",
           "breakfast-included"
         ]
@@ -28,7 +29,13 @@
       {
         "id": "leaving",
         "title": "Leaving",
-        "phrases": ["checkout-time", "checking-out", "leave-bag-here", "call-a-taxi"]
+        "phrases": [
+          "checkout-time",
+          "leaving-tomorrow",
+          "checking-out",
+          "leave-bag-here",
+          "call-a-taxi"
+        ]
       }
     ],
     "bestKnown": "have-a-room"
@@ -855,6 +862,332 @@
                   "starts": [0.12, 0.48, 1.22, 1.52, 1.9],
                   "ends": [0.42, 1.22, 1.52, 1.9, 2.12],
                   "length": 2.3
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "a-cheaper-one",
+      "status": "generated",
+      "meaning": "Do you have a cheaper one?",
+      "tip": "Say it after you hear the price. The same line works at a market or in a shop.",
+      "lines": {
+        "male": {
+          "thai": "มีถูกกว่านี้ไหมครับ",
+          "particle": "kráp",
+          "syllables": [
+            {
+              "soundSpelling": "mii",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "tùuk",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "gwàa",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "níi",
+              "tone": "high",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "mái",
+              "tone": "high",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kráp",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["have", "cheap", "more than", "this", "or not?"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/hotel/a-cheaper-one-male-3ba71f8896d5.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.22, 0.58, 0.96, 1.16, 1.38, 1.6],
+              "ends": [0.56, 0.96, 1.16, 1.38, 1.58, 1.98],
+              "length": 2.17
+            }
+          }
+        },
+        "female": {
+          "thai": "มีถูกกว่านี้ไหมคะ",
+          "particle": "ká",
+          "syllables": [
+            {
+              "soundSpelling": "mii",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "tùuk",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "gwàa",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "níi",
+              "tone": "high",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "mái",
+              "tone": "high",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "ká",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["have", "cheap", "more than", "this", "or not?"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/hotel/a-cheaper-one-female-d00ed376dfba.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.2, 0.52, 0.82, 1, 1.2, 1.42],
+              "ends": [0.48, 0.82, 1, 1.2, 1.42, 1.66],
+              "length": 1.88
+            }
+          }
+        }
+      },
+      "replyVariants": [
+        {
+          "meaning": "Yes, but only with a fan.",
+          "lines": {
+            "male": {
+              "thai": "มี แต่เป็นห้องพัดลมครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "mii",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "dtɛ̀ɛ",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "bpen",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "hɔ̂ng",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "pát",
+                  "tone": "high",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "lom",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["have", "but", "be", "room", "fan"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/hotel/a-cheaper-one-reply-1-male-14819d2553d6.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.28, 1.22, 1.4, 1.72, 1.94, 2.2, 2.52],
+                  "ends": [0.78, 1.4, 1.72, 1.94, 2.18, 2.52, 2.8],
+                  "length": 2.9
+                }
+              }
+            },
+            "female": {
+              "thai": "มี แต่เป็นห้องพัดลมค่ะ",
+              "particle": "kâ",
+              "syllables": [
+                {
+                  "soundSpelling": "mii",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "dtɛ̀ɛ",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "bpen",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "hɔ̂ng",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "pát",
+                  "tone": "high",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "lom",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kâ",
+                  "tone": "falling",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["have", "but", "be", "room", "fan"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/hotel/a-cheaper-one-reply-1-female-aedca5128f27.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.26, 1.16, 1.32, 1.58, 1.8, 2.06, 2.38],
+                  "ends": [0.78, 1.32, 1.58, 1.8, 2.04, 2.38, 2.62],
+                  "length": 2.8
+                }
+              }
+            }
+          }
+        },
+        {
+          "meaning": "Sorry, this is the cheapest.",
+          "lines": {
+            "male": {
+              "thai": "ขอโทษด้วย นี่ถูกสุดแล้วครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "kɔ̌ɔ",
+                  "tone": "rising",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "tôot",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "dûai",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "nîi",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "tùuk",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "sùt",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "lɛ́ɛo",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["sorry", "softens", "this", "cheap", "the most", "already"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/hotel/a-cheaper-one-reply-2-male-638a9784c91b.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.2, 0.34, 0.76, 1.86, 2.04, 2.26, 2.4, 2.56],
+                  "ends": [0.34, 0.76, 1.18, 2.04, 2.26, 2.4, 2.56, 2.8],
+                  "length": 2.9
+                }
+              }
+            },
+            "female": {
+              "thai": "ขอโทษด้วย นี่ถูกสุดแล้วค่ะ",
+              "particle": "kâ",
+              "syllables": [
+                {
+                  "soundSpelling": "kɔ̌ɔ",
+                  "tone": "rising",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "tôot",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "dûai",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "nîi",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "tùuk",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "sùt",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "lɛ́ɛo",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kâ",
+                  "tone": "falling",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["sorry", "softens", "this", "cheap", "the most", "already"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/hotel/a-cheaper-one-reply-2-female-781eaf7bf1ad.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.14, 0.32, 0.76, 1.88, 2.06, 2.32, 2.46, 2.68],
+                  "ends": [0.32, 0.76, 1.2, 2.06, 2.32, 2.46, 2.68, 2.92],
+                  "length": 3.06
                 }
               }
             }
@@ -2887,6 +3220,262 @@
                   "starts": [0.22, 0.4, 0.74, 1.8, 1.98, 2.18, 2.36, 2.72, 3, 3.14],
                   "ends": [0.4, 0.74, 1.28, 1.98, 2.18, 2.36, 2.72, 3, 3.14, 3.32],
                   "length": 3.5
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "leaving-tomorrow",
+      "status": "generated",
+      "meaning": "I'm leaving tomorrow.",
+      "tip": "For another day, change only the first word: wan-níi, today, or má-rʉʉn, the day after tomorrow.",
+      "lines": {
+        "male": {
+          "thai": "พรุ่งนี้จะไปแล้วครับ",
+          "particle": "kráp",
+          "syllables": [
+            {
+              "soundSpelling": "prûng",
+              "tone": "falling",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "níi",
+              "tone": "high",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "jà",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "bpai",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "lɛ́ɛo",
+              "tone": "high",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kráp",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["tomorrow", "will", "go", "already"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/hotel/leaving-tomorrow-male-d06e44ed8391.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.24, 0.58, 1.36, 1.56, 1.8, 2.02],
+              "ends": [0.58, 1.36, 1.56, 1.8, 2.02, 2.34],
+              "length": 2.51
+            }
+          }
+        },
+        "female": {
+          "thai": "พรุ่งนี้จะไปแล้วค่ะ",
+          "particle": "kâ",
+          "syllables": [
+            {
+              "soundSpelling": "prûng",
+              "tone": "falling",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "níi",
+              "tone": "high",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "jà",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "bpai",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "lɛ́ɛo",
+              "tone": "high",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kâ",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["tomorrow", "will", "go", "already"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/hotel/leaving-tomorrow-female-bb51ee118756.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.12, 0.5, 1.24, 1.44, 1.7, 1.96],
+              "ends": [0.48, 1.24, 1.44, 1.7, 1.96, 2.24],
+              "length": 2.46
+            }
+          }
+        }
+      },
+      "replyVariants": [
+        {
+          "meaning": "What time are you leaving?",
+          "lines": {
+            "male": {
+              "thai": "ออกกี่โมงครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "ɔ̀ɔk",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "gìi",
+                  "tone": "low",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "moong",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["leave", "what time"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/out-and-about/what-time-leave-male-2fbf12e8054d.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.14, 0.44, 0.6, 0.94],
+                  "ends": [0.44, 0.58, 0.92, 1.18],
+                  "length": 1.44
+                }
+              }
+            },
+            "female": {
+              "thai": "ออกกี่โมงคะ",
+              "particle": "ká",
+              "syllables": [
+                {
+                  "soundSpelling": "ɔ̀ɔk",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "gìi",
+                  "tone": "low",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "moong",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ká",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["leave", "what time"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/out-and-about/what-time-leave-female-a694b1ec2865.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.12, 0.44, 0.6, 0.98],
+                  "ends": [0.44, 0.6, 0.96, 1.24],
+                  "length": 1.49
+                }
+              }
+            }
+          }
+        },
+        {
+          "meaning": "Where are you going next?",
+          "lines": {
+            "male": {
+              "thai": "ไปไหนต่อครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "bpai",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "nǎi",
+                  "tone": "rising",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "dtɔ̀ɔ",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["go", "where", "next"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/hotel/leaving-tomorrow-reply-2-male-2cf42bc8af88.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.2, 0.38, 0.7, 0.96],
+                  "ends": [0.36, 0.7, 0.96, 1.26],
+                  "length": 1.44
+                }
+              }
+            },
+            "female": {
+              "thai": "ไปไหนต่อคะ",
+              "particle": "ká",
+              "syllables": [
+                {
+                  "soundSpelling": "bpai",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "nǎi",
+                  "tone": "rising",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "dtɔ̀ɔ",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ká",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["go", "where", "next"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/hotel/leaving-tomorrow-reply-2-female-eed4d167f582.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.08, 0.26, 0.6, 0.9],
+                  "ends": [0.26, 0.6, 0.9, 1.16],
+                  "length": 1.44
                 }
               }
             }

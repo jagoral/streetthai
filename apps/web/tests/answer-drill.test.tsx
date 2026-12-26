@@ -100,10 +100,43 @@ test("a wrong pick says what they answered and what was picked", async () => {
   expect(choiceNames()).toContain(`${picked} Your pick, not right`);
   await expect.element(page.getByText("You picked", { exact: true })).toBeVisible();
   await expect.element(page.getByText("They answered", { exact: true })).toBeVisible();
-  expect([...mounted.missed.read()]).toEqual([["where-toilet", meaning]]);
+  expect(mounted.missed.read()).toEqual([["where-toilet", meaning]]);
 });
 
-test("Slower comes after the pick, plays the answer slowly at once, and is off again at the next one", async () => {
+test("after the pick the own line of the Learner shows in Thai sounds, and plays in their voice", async () => {
+  const mounted = mountAnswers();
+  const { audio } = mounted;
+  const own = page.getByRole("button", { name: /^Play your line: / });
+  await page.viewport(390, 844);
+  await expect.element(play()).toBeVisible();
+  await expect.element(own).not.toBeInTheDocument();
+  await answer(mounted);
+  await expect.element(own).toBeVisible();
+  const said = page.getByRole("heading", { level: 1 }).element().textContent;
+  const card = cardsOf(askedIds).find(({ meaning }) => meaning === said);
+  const sounds = card?.lines.male.syllables.map(({ soundSpelling }) => soundSpelling).join("");
+  expect(own.element().textContent?.replaceAll("-", "")).toBe(sounds);
+  await own.click();
+  await expect.element(own).toHaveAttribute("aria-pressed", "true");
+  expect(audio.started.at(-1)).toBe(card?.lines.male.clip?.url);
+  audio.finish();
+  await expect.element(own).toHaveAttribute("aria-pressed", "false");
+});
+
+test.each([
+  [320, 568],
+  [390, 664],
+])("on a low %i x %i screen the own line stands under the choices", async (width, height) => {
+  await page.viewport(width, height);
+  await answer(mountAnswers());
+  const own = page.getByRole("button", { name: /^Play your line: / });
+  await expect.poll(() => own.element().textContent).toMatch(/^You (ask|say)/);
+  await expect
+    .poll(() => choices().every((one) => boxOf(one).bottom <= boxOf(own.element()).top))
+    .toBe(true);
+});
+
+test("Slower comes after the pick, plays the answer slowly at once, and goes off when it ends", async () => {
   const mounted = mountAnswers();
   const { audio } = mounted;
   const slower = page.getByRole("button", { name: "Slower" });
@@ -121,6 +154,10 @@ test("Slower comes after the pick, plays the answer slowly at once, and is off a
   await slower.click();
   expect(audio.speed).toBe(0.75);
   expect(audio.started.slice(heard)).toEqual([clip, clip]);
+  audio.finish();
+  await expect.element(slower).toHaveAttribute("aria-pressed", "false");
+  await play().click();
+  expect(audio.speed).toBe(1);
   audio.finish();
   await next().click();
   await answer(mounted, true);
@@ -140,14 +177,14 @@ test("a clip that cannot load offers Try again and Skip, and a skipped answer le
   await expect.element(page.getByText("1 of 5")).toBeVisible();
 });
 
-test("the end lists the missed answers, plays them, and asks only them again in the other voice", async () => {
+test("the end lists the missed answers, plays them, and asks only them again in another order and voice", async () => {
   const mounted = mountAnswers();
   const { audio, missed } = mounted;
   const meanings = await finishRound(mounted, 6, new Set([1, 4]));
   await expect.element(heading("Two to hear again")).toHaveFocus();
-  expect(missed.read().size).toBe(2);
+  expect(missed.read().length).toBe(2);
   expect(document.querySelectorAll('[data-slot="missed-answer"]')).toHaveLength(2);
-  expect(understood()).toEqual([true, false, true, true, false, true]);
+  expect(answerStates()).toEqual(statesWith("missed"));
   const row = page.getByRole("button", { name: new RegExp(`^Play: ${escaped(meanings[1])}`) });
   await row.click();
   await expect.element(row).toHaveAttribute("aria-pressed", "true");
@@ -156,21 +193,43 @@ test("the end lists the missed answers, plays them, and asks only them again in 
 
   await page.getByRole("button", { name: "Try 2 again" }).click();
   await expect.element(page.getByText("1 of 2")).toBeVisible();
+  expect(await answer(mounted)).toBe(meanings[4]);
+  await next().click();
   expect(await answer(mounted)).toBe(meanings[1]);
   expect(audio.started.at(-1)).not.toBe(missedClip);
   await next().click();
-  await answer(mounted);
-  await next().click();
-  await expect.element(heading("You understood all six")).toHaveFocus();
-  expect(missed.read().size).toBe(2);
+  await expect.element(heading("You got all six. Two of them needed another try.")).toHaveFocus();
+  await expect.element(page.getByText("You will hear these two again later.")).toBeVisible();
+  expect(answerStates()).toEqual(statesWith("later"));
+  expect(missed.read().length).toBe(2);
   await expect
     .element(page.getByRole("link", { name: "Done" }))
     .toHaveAttribute("href", "/phrases");
 
+  expect(document.querySelectorAll('[data-slot="missed-answer"]')).toHaveLength(2);
+});
+
+test("More answers after a bad run asks other answers, and the missed ones stay on the list", async () => {
+  const mounted = mountAnswers({ source: { met: cardsOf(askedIds), starters: [] } });
+  const { audio, missed } = mounted;
+  const all = [0, 1, 2, 3, 4, 5];
+  const first = await finishRound(mounted, 6, new Set(all));
+  await page.getByRole("button", { name: "Try 6 again" }).click();
+  await finishRound(mounted, 6);
+  await expect.element(heading("You got all six after another try")).toHaveFocus();
   const started = audio.started.length;
-  await page.getByRole("button", { name: "Go again" }).click();
+  await page.getByRole("button", { name: "More answers" }).click();
   await expect.element(page.getByText("1 of 6")).toBeVisible();
   expect(audio.started).toHaveLength(started);
+  const second = await finishRound(mounted, 6);
+  expect(second.filter((meaning) => first.includes(meaning))).toEqual([]);
+  await expect.element(heading("You understood all six")).toHaveFocus();
+  expect(
+    missed
+      .read()
+      .map(([, meaning]) => meaning)
+      .toSorted(),
+  ).toEqual(first.toSorted());
 });
 
 test("a double tap on the last Next stays at the end", async () => {
@@ -361,9 +420,13 @@ function places(): number[][] {
   });
 }
 
-function understood(): boolean[] {
-  return [...document.querySelectorAll("[data-understood]")].map(
-    (bar) => bar.getAttribute("data-understood") === "true",
+function statesWith(state: "missed" | "later") {
+  return ["understood", state, "understood", "understood", state, "understood"];
+}
+
+function answerStates() {
+  return [...document.querySelectorAll("[data-answer]")].map((bar) =>
+    bar.getAttribute("data-answer"),
   );
 }
 

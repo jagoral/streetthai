@@ -8,6 +8,8 @@ export interface SettledReading {
 const longLetters =
   "its letters write a long vowel, and the dictionary gives the short one of fast speech";
 
+const shortWater = "น้ำ is short in a compound, as the dictionary itself says for น้ำแข็ง and น้ำเปล่า";
+
 /**
  * Differences somebody looked at. Each stays a doubt for the native speaker, and none counts for a
  * live build.
@@ -24,8 +26,10 @@ export const settledReadings: readonly SettledReading[] = [
   {
     word: "น้ำปลา",
     soundSpelling: "nám-bplaa",
-    reason: "น้ำ is short in a compound, as the dictionary itself says for น้ำแข็ง and น้ำเปล่า",
+    reason: shortWater,
   },
+  { word: "น้ำมะพร้าว", soundSpelling: "nám-má-práao", reason: shortWater },
+  { word: "น้ำอัดลม", soundSpelling: "nám-àt-lom", reason: shortWater },
   {
     word: "นักออกแบบ",
     soundSpelling: "nák-ɔ̀ɔk-bɛ̀ɛp",

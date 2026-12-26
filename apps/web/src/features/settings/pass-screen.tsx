@@ -57,7 +57,9 @@ function Pass({ connection, clock, focusReturn }: PassScreenProps) {
         </Link>
       }
     >
-      <h1 className="pt-4 text-muted-foreground">Thailand Pass</h1>
+      <h1 tabIndex={-1} className="pt-4 text-muted-foreground outline-none">
+        Thailand Pass
+      </h1>
       <p className="flex flex-wrap items-baseline gap-x-3 pt-2">
         <span className="text-ui-number">{daysLeft}</span>{" "}
         <span className="text-muted-foreground">{daysLeft === 1 ? "day" : "days"} left</span>

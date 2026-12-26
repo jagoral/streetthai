@@ -54,6 +54,7 @@ export function TopicsDesktop({
           openId={openId}
           voice={stage.voice}
           access={listAccess}
+          places={stage.places}
           memory={memory}
           savedCount={savedCount}
           sets={sets}

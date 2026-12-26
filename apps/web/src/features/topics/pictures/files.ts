@@ -1,5 +1,6 @@
 /** Written by tools/topic-art/export.py: the file of each Topic, Word Set and way in to Phrases that has a picture. */
 import aboutMe from "./about-me.svg?url&no-inline";
+import animals from "./animals.svg?url&no-inline";
 import answersByEar from "./answers-by-ear.svg?url&no-inline";
 import armsLegsBack from "./arms-legs-back.svg?url&no-inline";
 import buildingNumbers from "./building-numbers.svg?url&no-inline";
@@ -10,6 +11,7 @@ import coloursClothes from "./colours-clothes.svg?url&no-inline";
 import countingWords from "./counting-words.svg?url&no-inline";
 import countries from "./countries.svg?url&no-inline";
 import days from "./days.svg?url&no-inline";
+import drinks from "./drinks.svg?url&no-inline";
 import errands from "./errands.svg?url&no-inline";
 import everydayActions from "./everyday-actions.svg?url&no-inline";
 import family from "./family.svg?url&no-inline";
@@ -27,6 +29,7 @@ import headAndFace from "./head-and-face.svg?url&no-inline";
 import health from "./health.svg?url&no-inline";
 import home from "./home.svg?url&no-inline";
 import hotel from "./hotel.svg?url&no-inline";
+import iYouWe from "./i-you-we.svg?url&no-inline";
 import inYourRoom from "./in-your-room.svg?url&no-inline";
 import introducingYourself from "./introducing-yourself.svg?url&no-inline";
 import jobs from "./jobs.svg?url&no-inline";
@@ -65,6 +68,7 @@ import words from "./words.svg?url&no-inline";
 
 export const pictureFiles: Readonly<Record<string, string>> = {
   "about-me": aboutMe,
+  animals,
   "answers-by-ear": answersByEar,
   "arms-legs-back": armsLegsBack,
   "building-numbers": buildingNumbers,
@@ -75,6 +79,7 @@ export const pictureFiles: Readonly<Record<string, string>> = {
   "counting-words": countingWords,
   countries,
   days,
+  drinks,
   errands,
   "everyday-actions": everydayActions,
   family,
@@ -92,6 +97,7 @@ export const pictureFiles: Readonly<Record<string, string>> = {
   health,
   home,
   hotel,
+  "i-you-we": iYouWe,
   "in-your-room": inYourRoom,
   "introducing-yourself": introducingYourself,
   jobs,

@@ -8,7 +8,7 @@ export const shopping: MapTopic = {
   promise: "Bargain, pay and leave politely.",
   bestKnown: "lower-the-price",
   story:
-    "You and Nat cross the road to the market. You look, you bargain, you say no once. Then the 7-Eleven, and iced drinks at a cafe. Who is paying?",
+    "You and Nat cross the road to the market. You look and you bargain. Then the 7-Eleven, and iced drinks at a cafe. Who is paying?",
   cultureNotes: [],
   scenes: [
     {
@@ -85,20 +85,6 @@ export const shopping: MapTopic = {
           warnings: ["word-for-word"],
           replies: ["Same colour?", "Would you like a bag?"],
         },
-        {
-          id: "no-thank-you",
-          meaning: "No, thank you.",
-          intent:
-            'The warm everyday refusal, built on "never mind", for an offer, a tout or more food. Not a bare "don\'t want", which is blunt.',
-          hint: "The first reply is a plain friendly OK. It does not repeat the learner's own mâi-bpen-rai. The tip has no hard English: use it with street sellers, for more food, or when you leave a shop, because mâi ao, don't want, alone sounds rude.",
-          sentence: "statement",
-          to: "seller",
-          verbs: [],
-          warnings: ["word-for-word"],
-          replies: ["No problem.", "Just have a look!"],
-          localUse:
-            'The Thai is built on "never mind", so it sounds kind and still clear. It works for touts, for more food and for leaving a shop.',
-        },
       ],
     },
     {
@@ -136,6 +122,17 @@ export const shopping: MapTopic = {
           verbs: ["pay"],
           warnings: [],
           replies: ["Can I see the payment slip?", "Right, thank you."],
+        },
+        {
+          id: "receipt-please",
+          meaning: "Can I have a receipt, please?",
+          intent: "After paying, ask for the paper that shows what you paid.",
+          hint: "The short everyday way to ask for something.",
+          sentence: "statement",
+          to: "shop",
+          verbs: ["ask-for"],
+          warnings: [],
+          replies: ["Here you are.", "One moment, please."],
         },
         {
           id: "heat-it-up",

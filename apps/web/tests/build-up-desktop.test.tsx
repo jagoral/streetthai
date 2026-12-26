@@ -1,3 +1,4 @@
+import { noPlaces } from "../src/features/topics/places.ts";
 import type { Voice } from "@streetthai/content";
 import { useState } from "react";
 import { expect, test } from "vitest";
@@ -6,6 +7,7 @@ import { ClipPlaybackError } from "../src/audio/audio-player.ts";
 import { createSlowerStore } from "../src/audio/slower-store.ts";
 import { BuildUpDesktop } from "../src/features/build-up/build-up-desktop.tsx";
 import type { OpenStep } from "../src/features/steps/use-open-step.ts";
+import { createFocusReturn } from "../src/lib/focus-return.ts";
 import { createStageMemory, type StageMemory } from "../src/stage/stage-memory.ts";
 import { mountPaths, useRidePage } from "./ball-ride-harness.tsx";
 import {
@@ -26,6 +28,7 @@ import { buildUpCatalog } from "./build-up-library.ts";
 import { FakeAudioPlayer } from "./fake-audio-player.ts";
 import { FakeRideMotion } from "./fake-ride-motion.ts";
 import { pageReady } from "./page-changed.ts";
+import { saidAfterSound } from "./screen-checks.ts";
 import { free } from "./topic-page.tsx";
 
 useRidePage([1280, 800]);
@@ -180,10 +183,10 @@ test("1 trades the sentence for the first reply, which plays, and 1 again brings
   await key("1");
   expect(title()).toBe("You can scan right here.");
   expect(audio.started).toHaveLength(1);
-  expect(buttons()).toEqual(["Next, to the Scene, Enter", "Stop, Space"]);
+  expect(buttons()).toEqual(["Next phrase, Enter", "Stop, Space"]);
   expect(card(0)).toBe("You say: Can I pay by scanning a QR code?");
   await key(" ");
-  expect(buttons()).toEqual(["Next, to the Scene, Enter", "Play, Space"]);
+  expect(buttons()).toEqual(["Next phrase, Enter", "Play, Space"]);
   await key("1");
   expect(title()).toBe("Can I pay by scanning a QR code?");
   expect(audio.started).toHaveLength(2);
@@ -193,6 +196,16 @@ test("1 trades the sentence for the first reply, which plays, and 1 again brings
   expect(title()).toBe("I only take cash.");
   await key("Enter");
   expect(done).toEqual(["done"]);
+});
+
+test("a screen reader hears which reply is large, after its Thai", async () => {
+  const { audio } = await open("can", { step: 3, isHeard: true });
+  await key("2");
+  expect(title()).toBe("I only take cash.");
+  expect(saidAfterSound()).toBe("");
+  await act(() => audio.finish());
+  await expect.poll(saidAfterSound).toBe("They may say: I only take cash");
+  expect(spoken(), "no second voice").toBe("");
 });
 
 test("a reply chosen while the sentence is still arriving is not talked over", async () => {
@@ -308,8 +321,11 @@ async function open(
               <BuildUpDesktop
                 buildUp={buildUp}
                 topic={topic}
+                following="Where are you off to?"
+                places={noPlaces}
                 access={free}
                 memory={memory}
+                focusReturn={createFocusReturn()}
                 audio={audio}
                 slower={slower}
                 voices={{

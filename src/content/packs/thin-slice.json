@@ -1526,6 +1526,7 @@
       "status": "generated",
       "name": "Pad kra pao",
       "description": "Minced pork stir-fried with chili and holy basil, over rice",
+      "note": "A fried egg is usually not included, so ask for one and pay a little more.",
       "sentences": {
         "male": {
           "thai": "กะเพราหมูสับราดข้าวหนึ่งจานครับ",
@@ -1751,7 +1752,7 @@
       "slug": "som-tam",
       "status": "generated",
       "name": "Som tam",
-      "description": "Sweet, sour and spicy green papaya salad",
+      "description": "Sweet, sour and spicy green papaya salad with dried shrimp",
       "sentences": {
         "male": {
           "thai": "ส้มตำไทยหนึ่งจานครับ",
@@ -3359,7 +3360,7 @@
       "slug": "boat-noodles",
       "status": "generated",
       "name": "Boat noodles",
-      "description": "Noodle soup with pork in a dark, spiced broth, usually thickened with blood",
+      "description": "Noodle soup with pork in a dark, spiced broth, usually with pork balls and thickened with blood",
       "sentences": {
         "male": {
           "thai": "ก๋วยเตี๋ยวเรือหมูหนึ่งชามครับ",
@@ -3565,7 +3566,7 @@
       "slug": "khao-kai-jiao",
       "status": "generated",
       "name": "Khao kai jiao",
-      "description": "Thai omelette on rice",
+      "description": "Crispy Thai omelette of beaten egg, on rice",
       "sentences": {
         "male": {
           "thai": "ข้าวไข่เจียวหนึ่งจานครับ",
@@ -3663,7 +3664,7 @@
       "slug": "pad-pak-boong",
       "status": "generated",
       "name": "Pad pak boong",
-      "description": "Morning glory stir-fried with garlic and chili in a savoury sauce",
+      "description": "Morning glory, a leafy green vegetable, stir-fried with garlic and chili in a savoury sauce",
       "sentences": {
         "male": {
           "thai": "ผัดผักบุ้งหนึ่งจานครับ",
@@ -4477,7 +4478,7 @@
       "slug": "thai-iced-tea",
       "status": "generated",
       "name": "Thai iced tea",
-      "description": "Iced milk tea, sweet and orange",
+      "description": "Iced milk tea, sweet and orange in colour",
       "sentences": {
         "male": {
           "thai": "ชาเย็นหนึ่งแก้วครับ",
@@ -4556,6 +4557,104 @@
               "starts": [0.26, 0.54, 0.88, 1.18, 1.62],
               "ends": [0.52, 0.88, 1.18, 1.62, 1.88],
               "length": 2.06
+            }
+          }
+        }
+      }
+    },
+    {
+      "slug": "mango-smoothie",
+      "status": "generated",
+      "name": "Mango smoothie",
+      "description": "Cold, sweet drink of ripe mango blended with ice",
+      "sentences": {
+        "male": {
+          "thai": "มะม่วงปั่นหนึ่งแก้วครับ",
+          "particle": "kráp",
+          "syllables": [
+            {
+              "soundSpelling": "má",
+              "tone": "high",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "mûang",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "bpàn",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "nʉ̀ng",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "gɛ̂ɛo",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kráp",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/thin-slice/mango-smoothie-male-81c13ed14247.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.18, 0.34, 0.78, 1.08, 1.4, 1.78],
+              "ends": [0.34, 0.78, 1.08, 1.4, 1.78, 2.04],
+              "length": 2.17
+            }
+          }
+        },
+        "female": {
+          "thai": "มะม่วงปั่นหนึ่งแก้วค่ะ",
+          "particle": "kâ",
+          "syllables": [
+            {
+              "soundSpelling": "má",
+              "tone": "high",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "mûang",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "bpàn",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "nʉ̀ng",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "gɛ̂ɛo",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kâ",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/thin-slice/mango-smoothie-female-9596ed82b198.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.18, 0.38, 0.82, 1.08, 1.38, 1.84],
+              "ends": [0.36, 0.8, 1.08, 1.38, 1.84, 2.08],
+              "length": 2.27
             }
           }
         }

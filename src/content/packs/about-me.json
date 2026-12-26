@@ -12,23 +12,29 @@
       {
         "id": "your-stay",
         "title": "Your stay in Thailand",
-        "phrases": ["here-a-week", "staying-another-month", "live-near-here", "came-alone"]
+        "phrases": [
+          "here-a-week",
+          "staying-another-month",
+          "live-near-here",
+          "came-alone",
+          "came-for-the-food"
+        ]
       },
       {
         "id": "getting-to-know-you",
         "title": "Getting to know you",
-        "phrases": [
-          "im-thirty",
-          "came-with-partner",
-          "what-to-call-you",
-          "not-married-yet",
-          "younger-brother"
-        ]
+        "phrases": ["im-thirty", "came-with-partner", "not-married-yet", "younger-brother"]
       },
       {
         "id": "your-thai",
         "title": "Your Thai",
-        "phrases": ["speak-a-little-thai", "not-that-good-yet", "said-that-right", "like-thailand"]
+        "phrases": [
+          "what-to-call-you",
+          "not-that-good-yet",
+          "difficult-but-fun",
+          "said-that-right",
+          "like-thailand"
+        ]
       },
       {
         "id": "what-you-eat",
@@ -36,7 +42,7 @@
         "phrases": ["dont-eat-meat", "dont-eat-pork", "dont-eat-beef", "vegetarian", "eat-jee"]
       }
     ],
-    "bestKnown": "speak-a-little-thai"
+    "bestKnown": "im-thirty"
   },
   "phrases": [
     {
@@ -1094,6 +1100,342 @@
       ]
     },
     {
+      "id": "came-for-the-food",
+      "status": "generated",
+      "meaning": "I came because I like Thai food.",
+      "tip": "Put your own reason after prɔ́, because: maa prɔ́ chɔ̂ɔp tá-lee, I came because I like the sea.",
+      "lines": {
+        "male": {
+          "thai": "มาเพราะชอบอาหารไทยครับ",
+          "particle": "kráp",
+          "syllables": [
+            {
+              "soundSpelling": "maa",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "prɔ́",
+              "tone": "high",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "chɔ̂ɔp",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "aa",
+              "tone": "mid",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "hǎan",
+              "tone": "rising",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "tai",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kráp",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["come", "because", "like", "food", "Thai"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/about-me/came-for-the-food-male-bc0258bb84a5.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.3, 0.5, 0.88, 1.22, 1.34, 1.62, 2.06],
+              "ends": [0.5, 0.86, 1.2, 1.32, 1.62, 2.06, 2.36],
+              "length": 2.53
+            }
+          }
+        },
+        "female": {
+          "thai": "มาเพราะชอบอาหารไทยค่ะ",
+          "particle": "kâ",
+          "syllables": [
+            {
+              "soundSpelling": "maa",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "prɔ́",
+              "tone": "high",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "chɔ̂ɔp",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "aa",
+              "tone": "mid",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "hǎan",
+              "tone": "rising",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "tai",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kâ",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["come", "because", "like", "food", "Thai"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/about-me/came-for-the-food-female-07cf51a7f4f1.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.22, 0.44, 0.8, 1.1, 1.22, 1.46, 1.9],
+              "ends": [0.44, 0.78, 1.1, 1.2, 1.46, 1.9, 2.22],
+              "length": 2.35
+            }
+          }
+        }
+      },
+      "replyVariants": [
+        {
+          "meaning": "What do you like most?",
+          "lines": {
+            "male": {
+              "thai": "ชอบอะไรที่สุดครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "chɔ̂ɔp",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "à",
+                  "tone": "low",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "rai",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "tîi",
+                  "tone": "falling",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "sùt",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["like", "what", "the most"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/about-me/like-thailand-reply-1-male-ab31922872e5.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.22, 0.56, 0.64, 0.86, 1.06, 1.28],
+                  "ends": [0.56, 0.64, 0.86, 1.06, 1.28, 1.56],
+                  "length": 1.72
+                }
+              }
+            },
+            "female": {
+              "thai": "ชอบอะไรที่สุดคะ",
+              "particle": "ká",
+              "syllables": [
+                {
+                  "soundSpelling": "chɔ̂ɔp",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "à",
+                  "tone": "low",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "rai",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "tîi",
+                  "tone": "falling",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "sùt",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ká",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["like", "what", "the most"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/about-me/like-thailand-reply-1-female-fa28a584583f.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.2, 0.56, 0.64, 0.9, 1.1, 1.36],
+                  "ends": [0.56, 0.64, 0.9, 1.1, 1.36, 1.64],
+                  "length": 1.8
+                }
+              }
+            }
+          }
+        },
+        {
+          "meaning": "Is there Thai food in your country?",
+          "lines": {
+            "male": {
+              "thai": "ประเทศพี่มีอาหารไทยไหมครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "bprà",
+                  "tone": "low",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "têet",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "pîi",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "mii",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "aa",
+                  "tone": "mid",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "hǎan",
+                  "tone": "rising",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "tai",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "mái",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["country", "you", "have", "food", "Thai", "or not?"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/about-me/came-for-the-food-reply-2-male-47568dec2502.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.12, 0.26, 0.62, 1.18, 1.32, 1.44, 1.68, 1.96, 2.12],
+                  "ends": [0.26, 0.62, 1.18, 1.32, 1.44, 1.68, 1.96, 2.12, 2.4],
+                  "length": 2.51
+                }
+              }
+            },
+            "female": {
+              "thai": "ประเทศพี่มีอาหารไทยไหมคะ",
+              "particle": "ká",
+              "syllables": [
+                {
+                  "soundSpelling": "bprà",
+                  "tone": "low",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "têet",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "pîi",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "mii",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "aa",
+                  "tone": "mid",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "hǎan",
+                  "tone": "rising",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "tai",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "mái",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ká",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["country", "you", "have", "food", "Thai", "or not?"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/about-me/came-for-the-food-reply-2-female-fd1e1e76ccf2.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.08, 0.24, 0.6, 0.92, 1.1, 1.24, 1.48, 1.74, 1.94],
+                  "ends": [0.22, 0.58, 0.92, 1.1, 1.24, 1.48, 1.74, 1.94, 2.16],
+                  "length": 2.32
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
       "id": "im-thirty",
       "status": "generated",
       "meaning": "I'm thirty.",
@@ -1183,6 +1525,83 @@
         }
       },
       "replyVariants": [
+        {
+          "meaning": "You look younger!",
+          "lines": {
+            "male": {
+              "thai": "หน้าเด็กจังครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "nâa",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "dèk",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "jang",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["face", "kid", "so"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/about-me/im-thirty-reply-2-male-21f03419db96.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.24, 0.62, 0.96, 1.22],
+                  "ends": [0.58, 0.96, 1.22, 1.6],
+                  "length": 1.85
+                }
+              }
+            },
+            "female": {
+              "thai": "หน้าเด็กจังค่ะ",
+              "particle": "kâ",
+              "syllables": [
+                {
+                  "soundSpelling": "nâa",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "dèk",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "jang",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kâ",
+                  "tone": "falling",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["face", "kid", "so"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/about-me/im-thirty-reply-2-female-2f6c6c948b13.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.18, 0.5, 0.88, 1.2],
+                  "ends": [0.5, 0.86, 1.18, 1.5],
+                  "length": 1.78
+                }
+              }
+            }
+          }
+        },
         {
           "meaning": "So you're older than me.",
           "lines": {
@@ -1295,83 +1714,6 @@
                   "starts": [0.24, 0.62, 1.38, 1.46, 1.8, 2.06, 2.2, 2.56],
                   "ends": [0.62, 1.36, 1.46, 1.78, 2.06, 2.2, 2.56, 2.8],
                   "length": 2.98
-                }
-              }
-            }
-          }
-        },
-        {
-          "meaning": "You look younger!",
-          "lines": {
-            "male": {
-              "thai": "หน้าเด็กจังครับ",
-              "particle": "kráp",
-              "syllables": [
-                {
-                  "soundSpelling": "nâa",
-                  "tone": "falling",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "dèk",
-                  "tone": "low",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "jang",
-                  "tone": "mid",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "kráp",
-                  "tone": "high",
-                  "joinsNext": false
-                }
-              ],
-              "wordMeanings": ["face", "kid", "so"],
-              "clip": {
-                "url": "https://audio.streetthai.app/preview/about-me/im-thirty-reply-2-male-21f03419db96.mp3",
-                "source": "preview",
-                "timing": {
-                  "starts": [0.24, 0.62, 0.96, 1.22],
-                  "ends": [0.58, 0.96, 1.22, 1.6],
-                  "length": 1.85
-                }
-              }
-            },
-            "female": {
-              "thai": "หน้าเด็กจังค่ะ",
-              "particle": "kâ",
-              "syllables": [
-                {
-                  "soundSpelling": "nâa",
-                  "tone": "falling",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "dèk",
-                  "tone": "low",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "jang",
-                  "tone": "mid",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "kâ",
-                  "tone": "falling",
-                  "joinsNext": false
-                }
-              ],
-              "wordMeanings": ["face", "kid", "so"],
-              "clip": {
-                "url": "https://audio.streetthai.app/preview/about-me/im-thirty-reply-2-female-2f6c6c948b13.mp3",
-                "source": "preview",
-                "timing": {
-                  "starts": [0.18, 0.5, 0.88, 1.2],
-                  "ends": [0.5, 0.86, 1.18, 1.5],
-                  "length": 1.78
                 }
               }
             }
@@ -1638,292 +1980,6 @@
                   "starts": [0.06, 0.34, 0.7, 0.88, 1.06, 1.34],
                   "ends": [0.32, 0.7, 0.88, 1.06, 1.34, 1.58],
                   "length": 1.83
-                }
-              }
-            }
-          }
-        }
-      ]
-    },
-    {
-      "id": "what-to-call-you",
-      "status": "generated",
-      "meaning": "What should I call you?",
-      "tip": "Dii, good, at the end asks what would be best. If they put pîi, older brother or sister, first, keep it.",
-      "lines": {
-        "male": {
-          "thai": "ให้เรียกว่าอะไรดีครับ",
-          "particle": "kráp",
-          "syllables": [
-            {
-              "soundSpelling": "hâi",
-              "tone": "falling",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "rîak",
-              "tone": "falling",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "wâa",
-              "tone": "falling",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "à",
-              "tone": "low",
-              "joinsNext": true
-            },
-            {
-              "soundSpelling": "rai",
-              "tone": "mid",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "dii",
-              "tone": "mid",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "kráp",
-              "tone": "high",
-              "joinsNext": false
-            }
-          ],
-          "wordMeanings": ["let me", "call", "as", "what", "good"],
-          "clip": {
-            "url": "https://audio.streetthai.app/preview/about-me/what-to-call-you-male-687f01fec92f.mp3",
-            "source": "preview",
-            "timing": {
-              "starts": [0.3, 0.48, 1.04, 1.28, 1.38, 1.62, 1.84],
-              "ends": [0.48, 1, 1.28, 1.38, 1.62, 1.84, 2.22],
-              "length": 2.43
-            }
-          }
-        },
-        "female": {
-          "thai": "ให้เรียกว่าอะไรดีคะ",
-          "particle": "ká",
-          "syllables": [
-            {
-              "soundSpelling": "hâi",
-              "tone": "falling",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "rîak",
-              "tone": "falling",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "wâa",
-              "tone": "falling",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "à",
-              "tone": "low",
-              "joinsNext": true
-            },
-            {
-              "soundSpelling": "rai",
-              "tone": "mid",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "dii",
-              "tone": "mid",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "ká",
-              "tone": "high",
-              "joinsNext": false
-            }
-          ],
-          "wordMeanings": ["let me", "call", "as", "what", "good"],
-          "clip": {
-            "url": "https://audio.streetthai.app/preview/about-me/what-to-call-you-female-f77ab5489f32.mp3",
-            "source": "preview",
-            "timing": {
-              "starts": [0.2, 0.44, 0.96, 1.2, 1.28, 1.54, 1.76],
-              "ends": [0.44, 0.92, 1.2, 1.28, 1.54, 1.76, 2.02],
-              "length": 2.22
-            }
-          }
-        }
-      },
-      "replyVariants": [
-        {
-          "meaning": "Just call me Bee.",
-          "lines": {
-            "male": {
-              "thai": "เรียกบีก็พอครับ",
-              "particle": "kráp",
-              "syllables": [
-                {
-                  "soundSpelling": "rîak",
-                  "tone": "falling",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "bii",
-                  "tone": "mid",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "gɔ̂ɔ",
-                  "tone": "falling",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "pɔɔ",
-                  "tone": "mid",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "kráp",
-                  "tone": "high",
-                  "joinsNext": false
-                }
-              ],
-              "wordMeanings": ["call", "Bee", "then", "enough"],
-              "clip": {
-                "url": "https://audio.streetthai.app/preview/about-me/what-to-call-you-reply-1-male-2ff4488e52e4.mp3",
-                "source": "preview",
-                "timing": {
-                  "starts": [0.16, 0.64, 0.96, 1.18, 1.48],
-                  "ends": [0.62, 0.96, 1.18, 1.48, 1.8],
-                  "length": 2.01
-                }
-              }
-            },
-            "female": {
-              "thai": "เรียกบีก็พอค่ะ",
-              "particle": "kâ",
-              "syllables": [
-                {
-                  "soundSpelling": "rîak",
-                  "tone": "falling",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "bii",
-                  "tone": "mid",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "gɔ̂ɔ",
-                  "tone": "falling",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "pɔɔ",
-                  "tone": "mid",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "kâ",
-                  "tone": "falling",
-                  "joinsNext": false
-                }
-              ],
-              "wordMeanings": ["call", "Bee", "then", "enough"],
-              "clip": {
-                "url": "https://audio.streetthai.app/preview/about-me/what-to-call-you-reply-1-female-3808a9cb5aea.mp3",
-                "source": "preview",
-                "timing": {
-                  "starts": [0.14, 0.6, 0.96, 1.16, 1.52],
-                  "ends": [0.6, 0.94, 1.16, 1.52, 1.8],
-                  "length": 1.99
-                }
-              }
-            }
-          }
-        },
-        {
-          "meaning": "Pîi Bee is fine.",
-          "lines": {
-            "male": {
-              "thai": "พี่บีก็ได้ครับ",
-              "particle": "kráp",
-              "syllables": [
-                {
-                  "soundSpelling": "pîi",
-                  "tone": "falling",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "bii",
-                  "tone": "mid",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "gɔ̂ɔ",
-                  "tone": "falling",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "dâai",
-                  "tone": "falling",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "kráp",
-                  "tone": "high",
-                  "joinsNext": false
-                }
-              ],
-              "wordMeanings": ["older sibling", "Bee", "then", "can"],
-              "clip": {
-                "url": "https://audio.streetthai.app/preview/about-me/what-to-call-you-reply-2-male-2ce16713e3a0.mp3",
-                "source": "preview",
-                "timing": {
-                  "starts": [0.18, 0.48, 0.92, 1.08, 1.5],
-                  "ends": [0.46, 0.92, 1.08, 1.5, 1.82],
-                  "length": 2.09
-                }
-              }
-            },
-            "female": {
-              "thai": "พี่บีก็ได้ค่ะ",
-              "particle": "kâ",
-              "syllables": [
-                {
-                  "soundSpelling": "pîi",
-                  "tone": "falling",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "bii",
-                  "tone": "mid",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "gɔ̂ɔ",
-                  "tone": "falling",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "dâai",
-                  "tone": "falling",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "kâ",
-                  "tone": "falling",
-                  "joinsNext": false
-                }
-              ],
-              "wordMeanings": ["older sibling", "Bee", "then", "can"],
-              "clip": {
-                "url": "https://audio.streetthai.app/preview/about-me/what-to-call-you-reply-2-female-24d24e8dadb2.mp3",
-                "source": "preview",
-                "timing": {
-                  "starts": [0.14, 0.44, 0.8, 0.94, 1.36],
-                  "ends": [0.42, 0.78, 0.92, 1.36, 1.62],
-                  "length": 1.88
                 }
               }
             }
@@ -2474,38 +2530,43 @@
       ]
     },
     {
-      "id": "speak-a-little-thai",
+      "id": "what-to-call-you",
       "status": "generated",
-      "meaning": "I can speak a little Thai.",
-      "tip": "If the answer comes too fast, say pûut cháa cháa nɔ̀i to ask them to slow down.",
+      "meaning": "What should I call you?",
+      "tip": "Dii, good, at the end asks what would be best. If they put pîi, older brother or sister, first, keep it.",
       "lines": {
         "male": {
-          "thai": "พูดไทยได้นิดหน่อยครับ",
+          "thai": "ให้เรียกว่าอะไรดีครับ",
           "particle": "kráp",
           "syllables": [
             {
-              "soundSpelling": "pûut",
+              "soundSpelling": "hâi",
               "tone": "falling",
               "joinsNext": false
             },
             {
-              "soundSpelling": "tai",
+              "soundSpelling": "rîak",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "wâa",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "à",
+              "tone": "low",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "rai",
               "tone": "mid",
               "joinsNext": false
             },
             {
-              "soundSpelling": "dâai",
-              "tone": "falling",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "nít",
-              "tone": "high",
-              "joinsNext": true
-            },
-            {
-              "soundSpelling": "nɔ̀i",
-              "tone": "low",
+              "soundSpelling": "dii",
+              "tone": "mid",
               "joinsNext": false
             },
             {
@@ -2514,89 +2575,94 @@
               "joinsNext": false
             }
           ],
-          "wordMeanings": ["speak", "Thai", "can", "a little"],
+          "wordMeanings": ["let me", "call", "as", "what", "good"],
           "clip": {
-            "url": "https://audio.streetthai.app/preview/about-me/speak-a-little-thai-male-75e5691da001.mp3",
+            "url": "https://audio.streetthai.app/preview/about-me/what-to-call-you-male-687f01fec92f.mp3",
             "source": "preview",
             "timing": {
-              "starts": [0.2, 0.56, 0.98, 1.54, 1.82, 2.18],
-              "ends": [0.56, 0.98, 1.54, 1.82, 2.18, 2.5],
-              "length": 2.74
+              "starts": [0.3, 0.48, 1.04, 1.28, 1.38, 1.62, 1.84],
+              "ends": [0.48, 1, 1.28, 1.38, 1.62, 1.84, 2.22],
+              "length": 2.43
             }
           }
         },
         "female": {
-          "thai": "พูดไทยได้นิดหน่อยค่ะ",
-          "particle": "kâ",
+          "thai": "ให้เรียกว่าอะไรดีคะ",
+          "particle": "ká",
           "syllables": [
             {
-              "soundSpelling": "pûut",
+              "soundSpelling": "hâi",
               "tone": "falling",
               "joinsNext": false
             },
             {
-              "soundSpelling": "tai",
+              "soundSpelling": "rîak",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "wâa",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "à",
+              "tone": "low",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "rai",
               "tone": "mid",
               "joinsNext": false
             },
             {
-              "soundSpelling": "dâai",
-              "tone": "falling",
+              "soundSpelling": "dii",
+              "tone": "mid",
               "joinsNext": false
             },
             {
-              "soundSpelling": "nít",
+              "soundSpelling": "ká",
               "tone": "high",
-              "joinsNext": true
-            },
-            {
-              "soundSpelling": "nɔ̀i",
-              "tone": "low",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "kâ",
-              "tone": "falling",
               "joinsNext": false
             }
           ],
-          "wordMeanings": ["speak", "Thai", "can", "a little"],
+          "wordMeanings": ["let me", "call", "as", "what", "good"],
           "clip": {
-            "url": "https://audio.streetthai.app/preview/about-me/speak-a-little-thai-female-13251fa93fd1.mp3",
+            "url": "https://audio.streetthai.app/preview/about-me/what-to-call-you-female-f77ab5489f32.mp3",
             "source": "preview",
             "timing": {
-              "starts": [0.14, 0.5, 0.96, 1.26, 1.54, 1.94],
-              "ends": [0.5, 0.96, 1.26, 1.52, 1.94, 2.2],
-              "length": 2.43
+              "starts": [0.2, 0.44, 0.96, 1.2, 1.28, 1.54, 1.76],
+              "ends": [0.44, 0.92, 1.2, 1.28, 1.54, 1.76, 2.02],
+              "length": 2.22
             }
           }
         }
       },
       "replyVariants": [
         {
-          "meaning": "You speak really well!",
+          "meaning": "Just call me Bee.",
           "lines": {
             "male": {
-              "thai": "พูดเก่งมากเลยครับ",
+              "thai": "เรียกบีก็พอครับ",
               "particle": "kráp",
               "syllables": [
                 {
-                  "soundSpelling": "pûut",
+                  "soundSpelling": "rîak",
                   "tone": "falling",
                   "joinsNext": false
                 },
                 {
-                  "soundSpelling": "gèng",
-                  "tone": "low",
+                  "soundSpelling": "bii",
+                  "tone": "mid",
                   "joinsNext": false
                 },
                 {
-                  "soundSpelling": "mâak",
+                  "soundSpelling": "gɔ̂ɔ",
                   "tone": "falling",
                   "joinsNext": false
                 },
                 {
-                  "soundSpelling": "ləəi",
+                  "soundSpelling": "pɔɔ",
                   "tone": "mid",
                   "joinsNext": false
                 },
@@ -2606,38 +2672,38 @@
                   "joinsNext": false
                 }
               ],
-              "wordMeanings": ["speak", "skilled", "very", "really"],
+              "wordMeanings": ["call", "Bee", "then", "enough"],
               "clip": {
-                "url": "https://audio.streetthai.app/preview/about-me/speak-a-little-thai-reply-1-male-6f9637f7167f.mp3",
+                "url": "https://audio.streetthai.app/preview/about-me/what-to-call-you-reply-1-male-2ff4488e52e4.mp3",
                 "source": "preview",
                 "timing": {
-                  "starts": [0.16, 0.5, 1.12, 1.46, 1.68],
-                  "ends": [0.5, 1.08, 1.46, 1.68, 2],
-                  "length": 2.19
+                  "starts": [0.16, 0.64, 0.96, 1.18, 1.48],
+                  "ends": [0.62, 0.96, 1.18, 1.48, 1.8],
+                  "length": 2.01
                 }
               }
             },
             "female": {
-              "thai": "พูดเก่งมากเลยค่ะ",
+              "thai": "เรียกบีก็พอค่ะ",
               "particle": "kâ",
               "syllables": [
                 {
-                  "soundSpelling": "pûut",
+                  "soundSpelling": "rîak",
                   "tone": "falling",
                   "joinsNext": false
                 },
                 {
-                  "soundSpelling": "gèng",
-                  "tone": "low",
+                  "soundSpelling": "bii",
+                  "tone": "mid",
                   "joinsNext": false
                 },
                 {
-                  "soundSpelling": "mâak",
+                  "soundSpelling": "gɔ̂ɔ",
                   "tone": "falling",
                   "joinsNext": false
                 },
                 {
-                  "soundSpelling": "ləəi",
+                  "soundSpelling": "pɔɔ",
                   "tone": "mid",
                   "joinsNext": false
                 },
@@ -2647,49 +2713,44 @@
                   "joinsNext": false
                 }
               ],
-              "wordMeanings": ["speak", "skilled", "very", "really"],
+              "wordMeanings": ["call", "Bee", "then", "enough"],
               "clip": {
-                "url": "https://audio.streetthai.app/preview/about-me/speak-a-little-thai-reply-1-female-1ca896d987fd.mp3",
+                "url": "https://audio.streetthai.app/preview/about-me/what-to-call-you-reply-1-female-3808a9cb5aea.mp3",
                 "source": "preview",
                 "timing": {
-                  "starts": [0.14, 0.46, 1, 1.32, 1.58],
-                  "ends": [0.46, 1, 1.32, 1.58, 1.9],
-                  "length": 2.09
+                  "starts": [0.14, 0.6, 0.96, 1.16, 1.52],
+                  "ends": [0.6, 0.94, 1.16, 1.52, 1.8],
+                  "length": 1.99
                 }
               }
             }
           }
         },
         {
-          "meaning": "Where did you learn?",
+          "meaning": "Pîi Bee is fine.",
           "lines": {
             "male": {
-              "thai": "ไปเรียนที่ไหนมาครับ",
+              "thai": "พี่บีก็ได้ครับ",
               "particle": "kráp",
               "syllables": [
                 {
-                  "soundSpelling": "bpai",
-                  "tone": "mid",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "rian",
-                  "tone": "mid",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "tîi",
+                  "soundSpelling": "pîi",
                   "tone": "falling",
-                  "joinsNext": true
-                },
-                {
-                  "soundSpelling": "nǎi",
-                  "tone": "rising",
                   "joinsNext": false
                 },
                 {
-                  "soundSpelling": "maa",
+                  "soundSpelling": "bii",
                   "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "gɔ̂ɔ",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "dâai",
+                  "tone": "falling",
                   "joinsNext": false
                 },
                 {
@@ -2698,60 +2759,55 @@
                   "joinsNext": false
                 }
               ],
-              "wordMeanings": ["go", "learn", "where", "before now"],
+              "wordMeanings": ["older sibling", "Bee", "then", "can"],
               "clip": {
-                "url": "https://audio.streetthai.app/preview/about-me/speak-a-little-thai-reply-2-male-a9251f0442ee.mp3",
+                "url": "https://audio.streetthai.app/preview/about-me/what-to-call-you-reply-2-male-2ce16713e3a0.mp3",
                 "source": "preview",
                 "timing": {
-                  "starts": [0.08, 0.24, 0.66, 0.78, 1.12, 1.3],
-                  "ends": [0.24, 0.66, 0.78, 1.12, 1.3, 1.62],
-                  "length": 1.8
+                  "starts": [0.18, 0.48, 0.92, 1.08, 1.5],
+                  "ends": [0.46, 0.92, 1.08, 1.5, 1.82],
+                  "length": 2.09
                 }
               }
             },
             "female": {
-              "thai": "ไปเรียนที่ไหนมาคะ",
-              "particle": "ká",
+              "thai": "พี่บีก็ได้ค่ะ",
+              "particle": "kâ",
               "syllables": [
                 {
-                  "soundSpelling": "bpai",
-                  "tone": "mid",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "rian",
-                  "tone": "mid",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "tîi",
+                  "soundSpelling": "pîi",
                   "tone": "falling",
-                  "joinsNext": true
-                },
-                {
-                  "soundSpelling": "nǎi",
-                  "tone": "rising",
                   "joinsNext": false
                 },
                 {
-                  "soundSpelling": "maa",
+                  "soundSpelling": "bii",
                   "tone": "mid",
                   "joinsNext": false
                 },
                 {
-                  "soundSpelling": "ká",
-                  "tone": "high",
+                  "soundSpelling": "gɔ̂ɔ",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "dâai",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kâ",
+                  "tone": "falling",
                   "joinsNext": false
                 }
               ],
-              "wordMeanings": ["go", "learn", "where", "before now"],
+              "wordMeanings": ["older sibling", "Bee", "then", "can"],
               "clip": {
-                "url": "https://audio.streetthai.app/preview/about-me/speak-a-little-thai-reply-2-female-4b28b3b30749.mp3",
+                "url": "https://audio.streetthai.app/preview/about-me/what-to-call-you-reply-2-female-24d24e8dadb2.mp3",
                 "source": "preview",
                 "timing": {
-                  "starts": [0.08, 0.26, 0.66, 0.8, 1.12, 1.3],
-                  "ends": [0.24, 0.66, 0.78, 1.1, 1.3, 1.56],
-                  "length": 1.78
+                  "starts": [0.14, 0.44, 0.8, 0.94, 1.36],
+                  "ends": [0.42, 0.78, 0.92, 1.36, 1.62],
+                  "length": 1.88
                 }
               }
             }
@@ -3018,6 +3074,282 @@
                   "starts": [0.24, 0.54, 0.76, 1.06, 1.48, 1.64],
                   "ends": [0.48, 0.76, 1.06, 1.42, 1.64, 1.9],
                   "length": 2.17
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "difficult-but-fun",
+      "status": "generated",
+      "meaning": "It's difficult, but it's fun.",
+      "tip": "Other words fit around dtɛ̀ɛ, but, in the same way: pɛɛng dtɛ̀ɛ à-rɔ̀i, expensive but delicious.",
+      "lines": {
+        "male": {
+          "thai": "ยากแต่สนุกครับ",
+          "particle": "kráp",
+          "syllables": [
+            {
+              "soundSpelling": "yâak",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "dtɛ̀ɛ",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "sà",
+              "tone": "low",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "nùk",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kráp",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["difficult", "but", "fun"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/about-me/difficult-but-fun-male-e788175e6bde.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.26, 0.98, 1.2, 1.28, 1.64],
+              "ends": [0.98, 1.2, 1.28, 1.64, 1.92],
+              "length": 2.06
+            }
+          }
+        },
+        "female": {
+          "thai": "ยากแต่สนุกค่ะ",
+          "particle": "kâ",
+          "syllables": [
+            {
+              "soundSpelling": "yâak",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "dtɛ̀ɛ",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "sà",
+              "tone": "low",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "nùk",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kâ",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["difficult", "but", "fun"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/about-me/difficult-but-fun-female-f9188cf92cfd.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.22, 0.76, 1, 1.12, 1.46],
+              "ends": [0.76, 0.98, 1.06, 1.44, 1.76],
+              "length": 1.99
+            }
+          }
+        }
+      },
+      "replyVariants": [
+        {
+          "meaning": "You can already say a lot!",
+          "lines": {
+            "male": {
+              "thai": "พูดได้เยอะแล้วครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "pûut",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "dâai",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "yə́",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "lɛ́ɛo",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["speak", "can", "a lot", "already"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/about-me/difficult-but-fun-reply-1-male-f70d032545b0.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.2, 0.58, 0.88, 1.24, 1.48],
+                  "ends": [0.58, 0.84, 1.18, 1.48, 1.84],
+                  "length": 2.14
+                }
+              }
+            },
+            "female": {
+              "thai": "พูดได้เยอะแล้วค่ะ",
+              "particle": "kâ",
+              "syllables": [
+                {
+                  "soundSpelling": "pûut",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "dâai",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "yə́",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "lɛ́ɛo",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kâ",
+                  "tone": "falling",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["speak", "can", "a lot", "already"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/about-me/difficult-but-fun-reply-1-female-4a9abf7a9111.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.16, 0.52, 0.78, 1.1, 1.36],
+                  "ends": [0.52, 0.78, 1.1, 1.36, 1.66],
+                  "length": 1.96
+                }
+              }
+            }
+          }
+        },
+        {
+          "meaning": "What is the most difficult part?",
+          "lines": {
+            "male": {
+              "thai": "ตรงไหนยากที่สุดครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "dtrong",
+                  "tone": "mid",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "nǎi",
+                  "tone": "rising",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "yâak",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "tîi",
+                  "tone": "falling",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "sùt",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["where", "difficult", "the most"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/about-me/difficult-but-fun-reply-2-male-05d84ff46f0a.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.16, 0.42, 0.88, 1.16, 1.34, 1.58],
+                  "ends": [0.42, 0.88, 1.16, 1.34, 1.58, 1.84],
+                  "length": 1.99
+                }
+              }
+            },
+            "female": {
+              "thai": "ตรงไหนยากที่สุดคะ",
+              "particle": "ká",
+              "syllables": [
+                {
+                  "soundSpelling": "dtrong",
+                  "tone": "mid",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "nǎi",
+                  "tone": "rising",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "yâak",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "tîi",
+                  "tone": "falling",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "sùt",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ká",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["where", "difficult", "the most"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/about-me/difficult-but-fun-reply-2-female-7232d4e26f3a.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.12, 0.38, 0.88, 1.16, 1.34, 1.6],
+                  "ends": [0.38, 0.86, 1.14, 1.34, 1.6, 1.84],
+                  "length": 2.09
                 }
               }
             }
@@ -4950,196 +5282,6 @@
   ],
   "prices": [],
   "dishes": [],
-  "words": [
-    {
-      "id": "build-speak",
-      "status": "generated",
-      "meaning": "speak",
-      "lines": {
-        "male": {
-          "thai": "พูด",
-          "syllables": [
-            {
-              "soundSpelling": "pûut",
-              "tone": "falling",
-              "joinsNext": false
-            }
-          ],
-          "wordMeanings": ["speak"],
-          "clip": {
-            "url": "https://audio.streetthai.app/preview/about-me/build-speak-male-11d19a268558.mp3",
-            "source": "preview",
-            "timing": {
-              "starts": [0.24],
-              "ends": [0.98],
-              "length": 1.33
-            }
-          }
-        },
-        "female": {
-          "thai": "พูด",
-          "syllables": [
-            {
-              "soundSpelling": "pûut",
-              "tone": "falling",
-              "joinsNext": false
-            }
-          ],
-          "wordMeanings": ["speak"],
-          "clip": {
-            "url": "https://audio.streetthai.app/preview/about-me/build-speak-female-de0828c9d04f.mp3",
-            "source": "preview",
-            "timing": {
-              "starts": [0.14],
-              "ends": [0.98],
-              "length": 1.2
-            }
-          }
-        }
-      }
-    },
-    {
-      "id": "build-speak-thai",
-      "status": "generated",
-      "meaning": "speak Thai",
-      "lines": {
-        "male": {
-          "thai": "พูดไทย",
-          "syllables": [
-            {
-              "soundSpelling": "pûut",
-              "tone": "falling",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "tai",
-              "tone": "mid",
-              "joinsNext": false
-            }
-          ],
-          "wordMeanings": ["speak", "Thai"],
-          "clip": {
-            "url": "https://audio.streetthai.app/preview/about-me/build-speak-thai-male-37f329c875a4.mp3",
-            "source": "preview",
-            "timing": {
-              "starts": [0.16, 0.56],
-              "ends": [0.56, 1.06],
-              "length": 1.33
-            }
-          }
-        },
-        "female": {
-          "thai": "พูดไทย",
-          "syllables": [
-            {
-              "soundSpelling": "pûut",
-              "tone": "falling",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "tai",
-              "tone": "mid",
-              "joinsNext": false
-            }
-          ],
-          "wordMeanings": ["speak", "Thai"],
-          "clip": {
-            "url": "https://audio.streetthai.app/preview/about-me/build-speak-thai-female-853e7c40fc43.mp3",
-            "source": "preview",
-            "timing": {
-              "starts": [0.14, 0.62],
-              "ends": [0.62, 1.16],
-              "length": 1.46
-            }
-          }
-        }
-      }
-    },
-    {
-      "id": "build-can-speak-thai",
-      "status": "generated",
-      "meaning": "can speak Thai",
-      "lines": {
-        "male": {
-          "thai": "พูดไทยได้",
-          "syllables": [
-            {
-              "soundSpelling": "pûut",
-              "tone": "falling",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "tai",
-              "tone": "mid",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "dâai",
-              "tone": "falling",
-              "joinsNext": false
-            }
-          ],
-          "wordMeanings": ["speak", "Thai", "can"],
-          "clip": {
-            "url": "https://audio.streetthai.app/preview/about-me/build-can-speak-thai-male-08da8e4d8df9.mp3",
-            "source": "preview",
-            "timing": {
-              "starts": [0.14, 0.54, 0.98],
-              "ends": [0.54, 0.98, 1.48],
-              "length": 1.83
-            }
-          }
-        },
-        "female": {
-          "thai": "พูดไทยได้",
-          "syllables": [
-            {
-              "soundSpelling": "pûut",
-              "tone": "falling",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "tai",
-              "tone": "mid",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "dâai",
-              "tone": "falling",
-              "joinsNext": false
-            }
-          ],
-          "wordMeanings": ["speak", "Thai", "can"],
-          "clip": {
-            "url": "https://audio.streetthai.app/preview/about-me/build-can-speak-thai-female-341ad56b5edd.mp3",
-            "source": "preview",
-            "timing": {
-              "starts": [0.14, 0.56, 1],
-              "ends": [0.56, 1, 1.58],
-              "length": 1.85
-            }
-          }
-        }
-      }
-    }
-  ],
-  "buildUps": [
-    {
-      "id": "build-up-speak",
-      "steps": [
-        {
-          "word": "build-speak"
-        },
-        {
-          "word": "build-speak-thai"
-        },
-        {
-          "word": "build-can-speak-thai"
-        },
-        {
-          "phrase": "speak-a-little-thai"
-        }
-      ]
-    }
-  ]
+  "words": [],
+  "buildUps": []
 }

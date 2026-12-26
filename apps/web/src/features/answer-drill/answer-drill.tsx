@@ -10,7 +10,8 @@ import { AnswerEndScreen } from "./answer-end-screen.tsx";
 import { AnswerEndStage } from "./answer-end-stage.tsx";
 import { AnswerQuestionScreen } from "./answer-question-screen.tsx";
 import { AnswerQuestionStage } from "./answer-question-stage.tsx";
-import { answerQuestions, type AnswerSource, type Random } from "./answer-questions.ts";
+import type { Random } from "../../lib/shuffled.ts";
+import { answerQuestions, type AnswerSource } from "./answer-questions.ts";
 import {
   heardBefore,
   inVoice,
@@ -23,6 +24,7 @@ import {
   retryMissed,
   skipAnswer,
   startRun,
+  wasJustMissed,
   type AnswerRun,
 } from "./answer-run.ts";
 import { answersTitle } from "./answers-words.ts";
@@ -31,6 +33,8 @@ import type { MissedStore } from "./missed-store.ts";
 export interface AnswerDrillProps {
   /** The phrases to ask about, or `undefined` while they load. */
   source: Pick<AnswerSource, "met" | "starters"> | undefined;
+  /** The voice of the Learner, which says their own line. */
+  ownVoice: Voice;
   random: Random;
   audio: AudioPlayer;
   exit: PricesExit;
@@ -59,6 +63,7 @@ interface LoadedDrillProps extends AnswerDrillProps {
 
 function Drill({
   source,
+  ownVoice,
   random,
   audio,
   exit,
@@ -91,7 +96,9 @@ function Drill({
     return onStage ? inVoice(asked, stageVoice) : asked;
   }
 
+  /** Keeps it at once, because the end asks which answers were just missed. */
   function goOn(next: AnswerRun) {
+    keepRun(memory, next);
     setPlaysNext(true);
     setRun(next);
   }
@@ -105,7 +112,10 @@ function Drill({
     if (question === undefined) return;
     if (!run.lastPicks.has(question.id)) {
       keepAsked(memory, question);
-      missed.record(question.id, question.meaning, meaning === question.meaning);
+      const isRight = meaning === question.meaning;
+      if (!isRight || !wasJustMissed(memory, question)) {
+        missed.record(question.id, question.meaning, isRight);
+      }
     }
     setRun(pickMeaning(run, meaning));
   }
@@ -132,6 +142,7 @@ function Drill({
   if (question !== undefined) {
     const shared = {
       question,
+      own: question.own[ownVoice],
       total: round.ids.length,
       audio,
       exit,
@@ -163,7 +174,15 @@ function Drill({
     );
   }
   if (questions.length === 0) return <Waiting exit={exit} onStage={onStage} text={nothingToAsk} />;
-  const end = { run, audio, exit, onRetry: retry, onAgain: startAgain, motion };
+  const hasMore = newRun(voice).questions.length > 0;
+  const end = {
+    run,
+    audio,
+    exit,
+    onRetry: retry,
+    onAgain: hasMore ? startAgain : undefined,
+    motion,
+  };
   return onStage ? (
     <AnswerEndStage {...end} onClose={() => leave("key")} />
   ) : (

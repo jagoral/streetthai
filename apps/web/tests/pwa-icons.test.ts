@@ -3,7 +3,7 @@ import { readdirSync, readFileSync } from "node:fs";
 import { inflateSync } from "node:zlib";
 import { designTokens } from "@streetthai/ui";
 import { expect, test } from "vitest";
-import { pwaIcons, renderPwaIcon } from "../scripts/pwa-icons.ts";
+import { pwaIcons, renderPwaIcon, type PwaIcon } from "../scripts/pwa-icons.ts";
 
 const publicDir = new URL("../public/", import.meta.url);
 const maskableSafeRadiusShare = 0.4;
@@ -32,7 +32,7 @@ test("public ships favicon, Android, maskable and the 180px apple-touch-icon PNG
 
 test.each(pwaIcons)("the committed $file matches the deterministic render of its size", (icon) => {
   const committed = decode(readFileSync(new URL(icon.file, publicDir)));
-  const rendered = decode(renderPwaIcon(icon));
+  const rendered = drawn(icon);
   assert.ok(
     committed.pixels.equals(rendered.pixels),
     `${icon.file} is stale; run bun run pwa:icons`,
@@ -42,7 +42,7 @@ test.each(pwaIcons)("the committed $file matches the deterministic render of its
 test.each(pwaIcons.filter((icon) => icon.tile === "rounded" && icon.drawing !== "pixel"))(
   "$file is a rounded navy tile with transparent corners",
   (icon) => {
-    const image = decode(renderPwaIcon(icon));
+    const image = drawn(icon);
     const edge = Math.round(icon.size * 0.06);
 
     expect(image.channels).toBe(4);
@@ -55,7 +55,7 @@ test.each(pwaIcons.filter((icon) => icon.tile === "rounded" && icon.drawing !== 
 test.each(pwaIcons.filter((icon) => icon.tile === "full-bleed"))(
   "$file is an opaque full-bleed navy square",
   (icon) => {
-    const image = decode(renderPwaIcon(icon));
+    const image = drawn(icon);
 
     expect(image.channels).toBe(3);
     expect(image.pixel(0, 0)).toEqual(navy);
@@ -65,7 +65,7 @@ test.each(pwaIcons.filter((icon) => icon.tile === "full-bleed"))(
 test.each(pwaIcons.filter((icon) => icon.drawing === "full"))(
   "$file draws the red ball in the white letter's ring, both feet in the red wave",
   (icon) => {
-    const image = decode(renderPwaIcon(icon));
+    const image = drawn(icon);
     const at = (x: number, y: number) =>
       image.pixel((x * icon.size) / 120, (y * icon.size) / 120).slice(0, 3);
 
@@ -85,7 +85,7 @@ test.each(pwaIcons.filter((icon) => icon.drawing === "full"))(
 test("the 16px favicon keeps a whole-pixel ring, ball and stems", () => {
   const icon = pwaIcons.find((candidate) => candidate.drawing === "pixel");
   assert.ok(icon);
-  const image = decode(renderPwaIcon(icon));
+  const image = drawn(icon);
   const rows = Array.from({ length: icon.size }, (_, y) =>
     Array.from({ length: icon.size }, (__, x) => inkName(image.pixel(x, y).slice(0, 3))).join(""),
   );
@@ -114,7 +114,7 @@ test("the 16px favicon keeps a whole-pixel ring, ball and stems", () => {
 test("the maskable icon keeps the letter and ball inside the 80% safe circle", () => {
   const icon = pwaIcons.find((candidate) => candidate.drawing === "safe-circle");
   assert.ok(icon);
-  const image = decode(renderPwaIcon(icon));
+  const image = drawn(icon);
   const center = icon.size / 2;
   let farthest = 0;
   for (let y = 0; y < icon.size; y += 1) {
@@ -133,6 +133,15 @@ interface DecodedPng {
   channels: number;
   pixels: Buffer;
   pixel: (x: number, y: number) => number[];
+}
+
+const drawings = new Map<PwaIcon, DecodedPng>();
+
+/** Draws an icon once for all tests, because the drawing is the same each time. */
+function drawn(icon: PwaIcon): DecodedPng {
+  const image = drawings.get(icon) ?? decode(renderPwaIcon(icon));
+  drawings.set(icon, image);
+  return image;
 }
 
 function decode(png: Buffer): DecodedPng {

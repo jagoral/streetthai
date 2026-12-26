@@ -168,6 +168,8 @@ export interface ListRowProps {
   /** Where the row goes. */
   link: LinkProps;
   title: string;
+  /** How the title looks once it carries a mark, and the words that a screen reader says for the mark. */
+  marked?: MarkedTitle | undefined;
   /** A quiet second line. */
   detail?: string | undefined;
   /** The picture before the title of a Topic. */
@@ -179,7 +181,10 @@ export interface ListRowProps {
   open: boolean;
   /** Whether Tab stops at the row, which is the open one unless said otherwise. */
   tabStop?: boolean;
-  /** Whether Enter, Space and the arrows on the row belong to the stage. Without it Enter opens the row. */
+  /**
+   * Whether Enter on the open row belongs to the stage, as Space and the arrows do. Without it, and on any
+   * other row, Enter opens the row.
+   */
   takesStageKeys?: boolean;
   /** Ends a title that does not fit in an ellipsis, as for an email address. */
   oneLine?: boolean;
@@ -194,8 +199,15 @@ export interface ListRowProps {
   onOpen?: (event: MouseEvent<HTMLAnchorElement>) => void;
 }
 
+export interface MarkedTitle {
+  readonly title: ReactNode;
+  /** Left out when the row says it elsewhere. */
+  readonly words: string | undefined;
+}
+
 export interface RowCount {
-  readonly number: number;
+  /** Left out when the row says it elsewhere. */
+  readonly number: number | undefined;
   readonly words: string;
 }
 
@@ -206,6 +218,7 @@ export const listStageRowClassName = "stage-list-row";
 export function ListRow({
   link,
   title,
+  marked,
   detail,
   picture,
   tune,
@@ -227,13 +240,13 @@ export function ListRow({
       {...link}
       resetScroll={false}
       activeProps={{}}
-      aria-label={[title, count?.words, detail, ...state]
+      aria-label={[title, marked?.words, count?.words, detail, ...state]
         .filter((part) => part !== undefined)
         .join(", ")}
       aria-current={open ? "true" : undefined}
       aria-keyshortcuts={takesStageKeys ? "ArrowUp ArrowDown" : undefined}
       tabIndex={tabStop ? 0 : -1}
-      data-stage-keys={takesStageKeys ? "" : undefined}
+      data-stage-keys={takesStageKeys && open ? "" : undefined}
       data-open={open ? "" : undefined}
       data-practice={playsThai ? "" : undefined}
       onClick={(event) => {
@@ -245,12 +258,18 @@ export function ListRow({
           "bg-tab-pill hover:bg-tab-pill dark:hover:bg-tab-pill forced-colors:outline-1 forced-colors:focus-visible:outline-2",
         open && !isTopic && "font-medium",
         (quiet || (locked && !open)) && "text-muted-foreground",
-        isTopic && "gap-1.5 py-1.75 text-ui-note leading-5.5 grand:text-ui-lead",
+        isTopic && "topic-list-row",
       )}
     >
       {picture}
-      <span className="stage-list-row-words">
-        {oneLine ? <span className="truncate">{title}</span> : title}
+      <span className="row-words">
+        {oneLine ? (
+          <span className="truncate">{title}</span>
+        ) : marked === undefined ? (
+          title
+        ) : (
+          <span>{marked.title}</span>
+        )}
         {tune}
         {detail !== undefined && (
           <span className="text-ui-sm text-muted-foreground grand:text-ui-md grand:leading-5">
@@ -258,8 +277,8 @@ export function ListRow({
           </span>
         )}
       </span>
-      {count !== undefined && <RowNumber>{count.number}</RowNumber>}
-      <span className={cn("stage-list-row-end", isTopic && "justify-center")}>
+      {count?.number !== undefined && <RowNumber>{count.number}</RowNumber>}
+      <span className={cn("row-end", isTopic && "justify-center")}>
         {locked ? (
           <LockIcon className="size-4 text-muted-foreground" />
         ) : (
@@ -284,11 +303,7 @@ export interface RowNumberProps {
 
 /** The count at the end of a row. The counts of a list end on one line. */
 export function RowNumber({ children }: RowNumberProps) {
-  return (
-    <span className="min-w-6 shrink-0 text-right text-ui-sm font-normal text-muted-foreground tabular-nums grand:text-ui-md">
-      {children}
-    </span>
-  );
+  return <span className="stage-list-row-number">{children}</span>;
 }
 
 /** Whether a click opens a link here, and not in a new tab or window. */
@@ -310,6 +325,16 @@ export function useRowSteps<Row>(
     [open, openIndex, rows],
   );
 }
+
+/**
+ * Give it to `useStageKeys` as `takes` in a list where Enter goes on from the row of the open phrase, as Down
+ * does. Any other row, link or button keeps its Enter, and so does a click that a screen reader sends.
+ */
+export function takesEnterOnOpenRow(key: string): boolean {
+  return key !== "Enter" || document.activeElement?.matches(openRow) === true;
+}
+
+const openRow = `.${listStageRowClassName}[data-open]`;
 
 /**
  * Whether a list may take the focus from `active`. A page that has just loaded keeps its focus where it

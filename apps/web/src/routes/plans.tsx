@@ -14,7 +14,10 @@ import { listSearch, simpleSearch, type ListSearch } from "../features/saved/lis
 import { useListName, useSimpleBehind } from "../features/saved/use-list-name.ts";
 import { useReturnToRow } from "../features/phrases/also-say.tsx";
 import { SavedProvider, useSavedHere } from "../features/saved/use-saved.tsx";
+import { usePlaces } from "../features/topics/places.ts";
 import { topicsList } from "../features/topics/topic-words.ts";
+import { passName } from "../features/paywall/pass-name.ts";
+import { pageTitle } from "../lib/page-title.ts";
 
 export interface PaywallSearch extends ListSearch {
   /** The id of the locked phrase that led here. */
@@ -54,6 +57,7 @@ export const Route = createFileRoute("/plans")({
     }
     return { phrase: undefined };
   },
+  head: () => pageTitle(passName),
   component: PaywallPage,
 });
 
@@ -78,7 +82,7 @@ function PaywallPage() {
 function Paywall() {
   const { phrase } = Route.useLoaderData();
   const { topic: wantedTopic, set: setId } = Route.useSearch();
-  const { content, db, billingApi, paddle, clock, access, stage, clickSoundsSetting } =
+  const { content, db, billingApi, paddle, clock, access, places, stage, clickSoundsSetting } =
     Route.useRouteContext();
   const { history } = useRouter();
   const navigate = useNavigate();
@@ -121,6 +125,7 @@ function Paywall() {
       phrase={phrase}
       topics={content.topics}
       sets={content.wordSets}
+      places={usePlaces(places)}
       hasPrices={content.priceCount > 0}
       hasAnswers={hasAnswers(content.phrases)}
       set={set}

@@ -17,6 +17,7 @@ import {
   ManifestError,
   maxFailedReviews,
   missingFromNativeList,
+  nativeDoubts,
   missingTexts,
   parseManifest,
   readLibrary,
@@ -50,6 +51,17 @@ const folders: string[] = [];
 afterEach(async () => {
   for (const folder of folders.splice(0)) await rm(folder, { recursive: true });
 });
+
+/**
+ * Words a first reply of the first week may use before a card teaches them. The answer that the next
+ * card teaches counts as met, because question and answer stand side by side.
+ */
+const wordsNeverTaughtFirst = {
+  prices: ["ยี่สิบ", "บาท"],
+  names: ["บี", "เชียงใหม่"],
+  sameInEnglish: ["โอเค", "อ้าว"],
+  firstConversation: ["เช่นกัน"],
+};
 
 describe("the committed library", async () => {
   const library = await readLibrary(workingCopy(repoRoot));
@@ -176,6 +188,42 @@ describe("the committed library", async () => {
     expect(missingFromNativeList(library)).toEqual([]);
   });
 
+  test("the native speaker reads every line that a reader still doubts", () => {
+    const { required } = library.nativeList;
+    const onTheList = nativeDoubts.filter(({ id }) => required[id]?.includes("a reader's doubt"));
+    expect(onTheList).toEqual(nativeDoubts);
+  });
+
+  test("the first reply of each phrase of the first week has only words the learner has met", () => {
+    const [firstWords, people] = mapTopics;
+    const days = [...(firstWords?.scenes ?? []), ...(people?.scenes.slice(0, 2) ?? [])];
+    const cards = days.flatMap(({ phrases }) =>
+      phrases.flatMap(({ id }) => {
+        const card = items.find((item) => item.id === id)?.card;
+        return card !== undefined && "replyVariants" in card ? [card] : [];
+      }),
+    );
+    const unknown = cards.flatMap(({ lines, replyVariants, meaning }, index) => {
+      const met = new Set([
+        ...Object.values(wordsNeverTaughtFirst).flat(),
+        ...cards
+          .slice(0, index)
+          .flatMap((card) =>
+            [card, ...card.replyVariants].flatMap((said) => wordsOf(said.lines.male)),
+          ),
+        ...wordsOf(lines.male),
+        ...(cards[index + 1] === undefined
+          ? []
+          : wordsOf(cards[index + 1]?.lines.male ?? lines.male)),
+      ]);
+      const [first] = replyVariants;
+      const words = first === undefined ? [] : wordsOf(first.lines.male);
+      return words.filter((word) => !met.has(word)).map((word) => `${meaning} ${word}`);
+    });
+    expect(cards).toHaveLength(29);
+    expect(unknown).toEqual([]);
+  });
+
   test("splits and says one Thai word in one way on every card of the map", () => {
     const replaced = new Set(
       verdicts.filter(({ verdict }) => verdict === "replace").map(({ id }) => id),
@@ -192,7 +240,9 @@ describe("the committed library", async () => {
       (pair) => pair.split(" ").at(0),
     );
     said.delete("ๆ");
-    expect([...said.values()].filter((ways) => ways.length > 1)).toEqual([]);
+    const heOrMountain = ["เขา kǎo", "เขา káo"];
+    const severalWays = [...said.values()].filter((ways) => ways.length > 1);
+    expect(severalWays.map((ways) => ways.toSorted())).toEqual([heOrMountain.toSorted()]);
     const neighbours = lines.flatMap((line) =>
       line.flatMap((_, from) => [2, 3].map((length) => line.slice(from, from + length))),
     );
@@ -571,4 +621,8 @@ function saidWords(line: NamedLine["line"]): readonly SaidWord[] {
     const sound = line.syllables.slice(from, next).map(({ soundSpelling }) => soundSpelling);
     return { thai: pieces.join("").trim(), sound: sound.join("-") };
   });
+}
+
+function wordsOf(line: Pick<PhraseCard["lines"]["male"], "thai" | "syllables">): readonly string[] {
+  return saidWords(line).map(({ thai }) => thai);
 }

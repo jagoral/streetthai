@@ -1,4 +1,5 @@
-import { useEffect, useId, useRef, type MouseEvent } from "react";
+import { numberWords, type PriceItem } from "@streetthai/content";
+import { useEffect, useId, useMemo, useRef, type MouseEvent } from "react";
 import type { AudioPlayer } from "../../audio/audio-player.ts";
 import type { ClipPlayback } from "../../audio/use-clip-playback.ts";
 import { ClipError } from "../../components/play-button.tsx";
@@ -7,8 +8,12 @@ import { ScreenFrame } from "../../components/screen-frame.tsx";
 import { ToneSyllables } from "../../components/tone-syllables.tsx";
 import type { RideMotion } from "../../ride/ride-motion.ts";
 import { useBallRide } from "../../ride/use-ball-ride.ts";
+import { AnswerWords } from "../answer-drill/answer-words.tsx";
+import { PlayGlyph } from "../steps/step-player.tsx";
 import { ExitLink } from "./exit-link.tsx";
 import type { PricesExit } from "./prices-search.ts";
+import { numberSum, type NumberSum } from "./number-sum.ts";
+import { PriceSum } from "./price-sum.tsx";
 import { formatBaht } from "./price-format.ts";
 import { PillButton, pillLook, QuietButton, quietLook } from "./price-question-screen.tsx";
 import type { MissedPrice } from "./price-run.ts";
@@ -18,6 +23,7 @@ import { useOneOfMany } from "./use-one-of-many.ts";
 
 export interface PriceResultsScreenProps {
   turns: PriceTurns;
+  prices: readonly PriceItem[];
   audio: AudioPlayer;
   exit: PricesExit;
   /** Asks the missed prices again. */
@@ -33,6 +39,7 @@ export interface PriceResultsScreenProps {
  */
 export function PriceResultsScreen({
   turns,
+  prices,
   audio,
   exit,
   onRetry,
@@ -107,6 +114,7 @@ export function PriceResultsScreen({
                 <MissedRow
                   key={price.question.id}
                   price={price}
+                  sum={numberSum(price.question.line, price.question.amount, prices)}
                   playback={playbackOf(price.question.id)}
                   isActive={price.question.id === activeId}
                   onToggle={() => toggle(price.question.id, price.question.clipUrl)}
@@ -124,6 +132,7 @@ export function PriceResultsScreen({
 
 interface MissedRowProps {
   price: MissedPrice;
+  sum: NumberSum | undefined;
   playback: ClipPlayback;
   /** Whether the ring waits on this row. */
   isActive: boolean;
@@ -133,15 +142,20 @@ interface MissedRowProps {
 
 function MissedRow({
   price: { question, picked },
+  sum,
   playback,
   isActive,
   onToggle,
   motion,
 }: MissedRowProps) {
   const soundId = useId();
+  const numbers = useMemo(
+    () => new Set(numberWords(question.line).map(({ from }) => from)),
+    [question.line],
+  );
   const ride = useBallRide({ playback, line: question.line, motion });
   return (
-    <li data-slot="missed-price" className="relative px-3 py-1.5">
+    <li data-slot="missed-price" className="relative px-3 py-2.5">
       <PlaySurface
         playback={playback}
         meaning={`It was ${question.amount} baht. You picked ${picked} baht.`}
@@ -151,14 +165,30 @@ function MissedRow({
       <div className="pointer-events-none relative">
         <p aria-hidden="true" className="flex flex-wrap items-baseline justify-between gap-x-3">
           <span className="text-ui-lead">{formatBaht(question.amount)}</span>
-          <span className="text-ui-sm text-muted-foreground">You picked {formatBaht(picked)}</span>
+          <span className="flex items-center gap-2.5 text-ui-sm text-muted-foreground">
+            You picked {formatBaht(picked)}
+            <PlayGlyph sounds={playback.status === "playing"} className="size-5 text-foreground" />
+          </span>
         </p>
         <div id={soundId} aria-hidden="true">
-          <ToneSyllables
-            syllables={question.line.syllables}
-            size="list"
-            ride={isActive ? ride : undefined}
-          />
+          {sum === undefined ? (
+            <ToneSyllables
+              syllables={question.line.syllables}
+              size="list"
+              ride={isActive ? ride : undefined}
+            />
+          ) : (
+            <>
+              <AnswerWords
+                line={question.line}
+                largest={23}
+                ride={ride}
+                ring={isActive}
+                marked={numbers}
+              />
+              {!sum.isPlain && <PriceSum sum={sum} className="pt-2" />}
+            </>
+          )}
         </div>
         <ClipError playback={playback} className="text-left" />
       </div>

@@ -20,10 +20,12 @@ export interface PhrasesDesktopProps {
   card: TopicPhrase;
   topic: TopicSummary;
   access: ListAccess | undefined;
+  places: TopicPaneProps["places"];
   audio: AudioPlayer;
   slower: SlowerStore;
   voices: PhraseVoices;
   memory: StageMemory;
+  focusReturn: TopicPaneProps["focusReturn"];
   startWithReply?: number | undefined;
   motion?: RideMotion | undefined;
   /** What Save shows and does, and the list beside the phrase. Without it there is no Save. */
@@ -44,7 +46,9 @@ export function PhrasesDesktop({
   card,
   topic,
   access,
+  places,
   memory,
+  focusReturn,
   saved,
   set,
   simple,
@@ -69,6 +73,8 @@ export function PhrasesDesktop({
         ) : (
           <TopicPane
             topic={topic}
+            places={places}
+            focusReturn={focusReturn}
             set={set}
             simple={simple}
             wasFound={saved?.list === "words"}
@@ -110,7 +116,7 @@ export function WaitingStage({ title }: WaitingStageProps) {
 
 interface OpenPhraseProps extends Omit<
   PhrasesDesktopProps,
-  "topic" | "access" | "saved" | "set" | "simple"
+  "places" | "topic" | "access" | "focusReturn" | "saved" | "set" | "simple"
 > {
   onPlayback: (playback: StagePlayback) => void;
   save: PhraseSave | undefined;

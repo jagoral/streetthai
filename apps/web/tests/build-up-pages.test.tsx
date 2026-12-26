@@ -12,6 +12,13 @@ const content = buildUpCatalog;
 
 useAppPage("build-up-pages-test", [390, 844]);
 
+const firstDays = content.topics.find(({ id }) => id === "first-days");
+const ids = firstDays?.scenes.flatMap(({ phrases }) => phrases.map(({ id }) => id)) ?? [];
+
+function opened(...phrases: readonly string[]): Map<string, string> {
+  return new Map([[placesKey, JSON.stringify({ opened: phrases, recent: phrases })]]);
+}
+
 test("a Topic has a row for each Build-up above its Scene, and Back returns to the row", async () => {
   const app = await mountApp("/topics/first-days", { content });
   const row = page.getByRole("link", { name: /^Build a sentence with “can”/ });
@@ -23,6 +30,25 @@ test("a Topic has a row for each Build-up above its Scene, and Back returns to t
   await expect.element(page.getByRole("heading", { level: 1, name: "Can" })).toBeVisible();
   expect(app.address()).toBe("/phrases/build/can");
   click(page.getByRole("link", { name: "Back to First days" }).element());
+  await expect.element(row).toHaveFocus();
+});
+
+test("the way back over a Build-up to its Topic leads to the row of the Build-up, also after its Next phrase", async () => {
+  const app = await mountApp("/topics/first-days", { content });
+  const row = page.getByRole("link", { name: /^Build a sentence with “can”/ });
+  await expect.element(row).toBeVisible();
+  click(row.element());
+  await expect.poll(app.address).toBe("/phrases/build/can");
+  app.router.history.push("/phrases/build/can#4");
+  const next = page.getByRole("button", { name: "Next phrase" });
+  await expect.element(next).toBeVisible();
+  click(next.element());
+  await expect.poll(app.address).toMatch(/^\/phrases\/(?!build)/);
+  await expect.element(page.getByRole("link", { name: "Back to First days" })).toBeVisible();
+  app.router.history.back();
+  await expect.element(next).toBeVisible();
+  click(page.getByRole("link", { name: "Back to First days" }).element());
+  await expect.poll(app.address).toBe("/topics/first-days");
   await expect.element(row).toHaveFocus();
 });
 
@@ -81,7 +107,7 @@ test("a number that no step has opens the last one", async () => {
     .toBeVisible();
 });
 
-test("a reply takes the place of the sentence, which waits at the top, and the way on stays the Scene", async () => {
+test("a reply takes the place of the sentence, which waits at the top, and the way on stays the same", async () => {
   const app = await mountApp("/phrases/build/can#4", { content });
   const sentence = page.getByRole("heading", {
     level: 1,
@@ -103,14 +129,14 @@ test("a reply takes the place of the sentence, which waits at the top, and the w
   expect(tops()).toEqual(before);
   expect(app.audio.started).toHaveLength(1);
   expect(slot("step-voice").textContent, "nothing speaks over the reply").toBe("");
-  await expect.element(page.getByRole("button", { name: "Next, to the Scene" })).toBeVisible();
+  await expect.element(page.getByRole("button", { name: "Next phrase" })).toBeVisible();
 
   await page.getByRole("button", { name: /^You say: / }).click();
   await expect.element(sentence).toBeVisible();
   await expect.element(sentence).toHaveFocus();
   await expect.poll(() => app.audio.started).toHaveLength(2);
   expect(app.address()).toBe("/phrases/build/can#4");
-  click(page.getByRole("button", { name: "Next, to the Scene" }).element());
+  click(page.getByRole("button", { name: "Next phrase" }).element());
   await expect.poll(app.address).toMatch(/^\/phrases\/(?!build)/);
 });
 
@@ -176,15 +202,60 @@ test("More on the last step explains the large line word by word, theirs or your
   await expect.element(page.getByRole("list", { name: /^You say: / })).toBeVisible();
 });
 
-test("Next on the last step opens the Scene, and does not move the Learner's place", async () => {
-  const kept = JSON.stringify({ opened: ["how-much"], recent: ["how-much"] });
-  const local = new Map([[placesKey, kept]]);
+test("Next on the last step opens a new phrase of the Scene, and does not move the Learner's place", async () => {
+  const local = opened("how-much");
   const app = await mountApp("/phrases/build/can#4", { content, local });
-  const skip = page.getByRole("button", { name: "Next, to the Scene" });
+  const skip = page.getByRole("button", { name: "Next phrase" });
   await expect.element(skip).toBeVisible();
-  expect(local.get(placesKey)).toBe(kept);
+  expect(JSON.parse(local.get(placesKey) ?? "")).toEqual({
+    opened: ["how-much"],
+    recent: ["how-much"],
+    built: ["pay-by-scan"],
+  });
   click(skip.element());
   await expect.poll(app.address).toBe("/phrases/takeaway");
+});
+
+test("a sentence that was built has its tick in the Topic, and Home stays where it was", async () => {
+  const app = await mountApp("/phrases/build/can#3", { content, local: opened("how-much") });
+  await expect.element(page.getByRole("heading", { level: 1, name: "Can I pay?" })).toBeVisible();
+  const name = "Open: Can I pay by scanning a QR code?";
+  const row = page.getByRole("link", { name, exact: true });
+  const ticked = page.getByRole("link", { name: `${name} Opened before.`, exact: true });
+  const homeText = async () => {
+    await app.router.navigate({ to: "/" });
+    await expect.element(page.getByText(/^Next .*take it to go, please$/)).toBeVisible();
+    return page.getByRole("main").element().textContent;
+  };
+  const home = await homeText();
+  await app.router.navigate({ to: "/topics/$id", params: { id: "first-days" } });
+  await expect.element(row).toBeVisible();
+  await app.router.navigate({ to: "/phrases/build/$id", params: { id: "can" }, hash: "4" });
+  await expect.element(page.getByText(/^The sentence is complete/)).toBeVisible();
+  await app.router.navigate({ to: "/topics/$id", params: { id: "first-days" } });
+  await expect.element(ticked).toBeVisible();
+  expect(await homeText()).toBe(home);
+});
+
+test("after the last step Next says which new phrase comes, and opens it", async () => {
+  const local = opened(...ids.filter((id) => id !== "less-sweet"));
+  const app = await mountApp("/phrases/build/can#4", { content, local });
+  const end = page.getByText(/^The sentence is complete\./);
+  await expect
+    .element(end)
+    .toHaveTextContent("The sentence is complete. Next: “Less sweet, please”");
+  await page.getByRole("button", { name: "Next phrase" }).click();
+  await expect.poll(app.address).toBe("/phrases/less-sweet");
+});
+
+test.each([390, 1280])("at %i px Next is Done when no phrase is new", async (width) => {
+  await page.viewport(width, 844);
+  const app = await mountApp("/phrases/build/can#4", { content, local: opened(...ids) });
+  await expect
+    .element(page.getByText("The sentence is complete. This Topic is finished."))
+    .toBeVisible();
+  await page.getByRole("button", { name: /^Done/ }).click();
+  await expect.poll(app.address).toBe("/topics/first-days");
 });
 
 test("on a desktop the row stands over its Scene and in the list, where Up and Down reach it", async () => {
@@ -201,8 +272,20 @@ test("on a desktop the row stands over its Scene and in the list, where Up and D
     .toBeVisible();
   press("ArrowUp");
   await expect.poll(app.address).toBe("/phrases/build/can");
+  await expect.element(page.getByRole("heading", { level: 2, name: "Can" })).toBeVisible();
   press("Escape");
   await expect.poll(app.address).toBe("/topics/first-days");
+  await expect.element(row).toHaveFocus();
+  click(row.element());
+  await expect.element(page.getByRole("heading", { level: 2, name: "Can" })).toBeVisible();
+  press("ArrowDown");
+  await expect
+    .element(page.getByRole("heading", { level: 2, name: "How much is this?" }))
+    .toBeVisible();
+  press("Escape");
+  await expect
+    .element(page.getByRole("link", { name: "How much is this? Opened before." }))
+    .toHaveFocus();
 });
 
 test("on a desktop the address of the replies shows the last step with the first reply large", async () => {
@@ -256,13 +339,13 @@ test("a step that somebody writes into the address opens", async () => {
 test.for([
   { width: 390, level: 1 },
   { width: 1280, level: 2 },
-])("at $width px the last step stays until the Scene is there", async ({ width, level }) => {
+])("at $width px the last step stays until the phrase is there", async ({ width, level }) => {
   await page.viewport(width, 844);
   const slow = slowContent();
   const app = await mountApp("/phrases/build/can#4", { content: slow.content });
   const name = "Can I pay by scanning a QR code?";
   await expect.element(page.getByRole("heading", { level, name })).toBeVisible();
-  const next = page.getByRole("button", { name: "Next, to the Scene" });
+  const next = page.getByRole("button", { name: "Next phrase" });
   const left = await leave(slow, () => click(next.element()));
   await expect.element(page.getByRole("heading", { level, name })).not.toBeInTheDocument();
   expect(app.address()).toMatch(/^\/phrases\/(?!build)/);
@@ -334,3 +417,43 @@ function press(key: string): void {
 function click(element: Element): void {
   if (element instanceof HTMLElement) element.click();
 }
+
+test.each([
+  { width: 390, says: "The sentence is complete. Next: “How much is this?”" },
+  { width: 1024, says: "The sentence is complete." },
+  { width: 1200, says: "The sentence is complete." },
+  { width: 1280, says: "The sentence is complete. Next: “How much is this?”" },
+])("at $width px the last step says: $says", async ({ width, says }) => {
+  await page.viewport(width, 844);
+  await mountApp("/phrases/build/can#4", { content });
+  const ends = page.getByText(says, { exact: true });
+  await expect.element(ends).toBeVisible();
+  const play = page.getByRole("button", { name: "Play", exact: true }).element();
+  const { height } = ends.element().getBoundingClientRect();
+  expect(height).toBeLessThan(play.getBoundingClientRect().height);
+});
+
+test("before the last step nobody sees or hears that the sentence is complete", async () => {
+  await mountApp("/phrases/build/can#3", { content });
+  await expect.element(page.getByRole("button", { name: /^Next/ }).first()).toBeVisible();
+  await expect.element(page.getByText(/^The sentence is complete/)).not.toBeVisible();
+});
+
+test.each([
+  [320, 568],
+  [375, 553],
+  [360, 640],
+])("at %i x %i “The sentence is complete.” stands over the player", async (width, height) => {
+  await page.viewport(width, height);
+  await mountApp("/phrases/build/can#4", { content });
+  const ends = page.getByText(/^The sentence is complete\./);
+  await expect.element(ends).toBeVisible();
+  const player = document.querySelector('[data-slot="screen-footer"]');
+  const replies = page.getByRole("group", { name: "What they may say back" }).element();
+  const underSentence = page
+    .getByText(/^Next: “How much is this\?”$/)
+    .element()
+    .getBoundingClientRect();
+  expect(underSentence.top).toBeLessThanOrEqual(player?.getBoundingClientRect().top ?? 0);
+  expect(underSentence.bottom).toBeLessThanOrEqual(replies.getBoundingClientRect().top);
+});

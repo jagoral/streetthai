@@ -1062,11 +1062,23 @@ html[data-hydrated="false"]:has([data-early][data-pressed]) body::after {
     @apply flex min-h-11 shrink-0 items-center gap-1 rounded-[1.125rem] py-2.5 pr-3 pl-3.5 text-ui-md transition-[background-color,color] duration-120 ease-settle select-none hover:bg-muted active:bg-tab-pill focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-foreground in-data-pointer:focus-visible:outline-transparent grand:min-h-12.5 grand:text-ui-lead-lg dark:hover:bg-card dark:active:bg-tab-pill;
   }
 
-  .stage-list-row-words {
+  .topic-list-row {
+    @apply gap-1.5 py-1.75 text-ui-note leading-5.5 grand:text-ui-lead;
+  }
+
+  .topic-text-row {
+    @apply flex min-h-11 items-center px-3 py-2 text-ui-lead text-muted-foreground wrap-anywhere;
+  }
+
+  .stage-list-row-number {
+    @apply min-w-6 shrink-0 text-right text-ui-sm font-normal text-muted-foreground tabular-nums grand:text-ui-md;
+  }
+
+  .row-words {
     @apply flex min-w-0 flex-1 flex-col wrap-anywhere;
   }
 
-  .stage-list-row-end {
+  .row-end {
     @apply flex w-4 shrink-0 items-center justify-end;
   }
 
@@ -1076,6 +1088,18 @@ html[data-hydrated="false"]:has([data-early][data-pressed]) body::after {
 
   .topic-stage-link {
     @apply transition-colors duration-120 ease-settle select-none -outline-offset-2 hover:bg-muted active:bg-tab-pill dark:hover:bg-card;
+  }
+
+  .toggle-base {
+    @apply inline-flex items-center justify-center whitespace-nowrap outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0;
+  }
+
+  .key-hint {
+    @apply flex h-6 min-w-6 shrink-0 items-center justify-center rounded-[0.4375rem] bg-muted px-1.75 font-interface text-ui-xs font-medium text-muted-foreground dark:text-foreground;
+  }
+
+  .line-card {
+    @apply flex h-26.25 origin-top-left flex-col rounded-3xl bg-card px-5.5 pt-2.5 pb-1 text-left text-card-foreground transition-colors duration-120 ease-settle hover:bg-muted/70 snug:h-40.75 snug:flex-1 snug:basis-0 snug:rounded-[1.625rem] snug:pt-4 snug:pb-3.5 grand:h-45.5;
   }
 
   .chevron {

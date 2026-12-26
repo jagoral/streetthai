@@ -12,7 +12,10 @@ import { readListSearch } from "../features/saved/list-search.parse.ts";
 import { listSearch, simpleSearch } from "../features/saved/list-search.ts";
 import { useListName, useSetBehind, useSimpleBehind } from "../features/saved/use-list-name.ts";
 import { SavedProvider, useSavedHere } from "../features/saved/use-saved.tsx";
+import { usePlaces } from "../features/topics/places.ts";
 import { ByWidth } from "../stage/by-width.tsx";
+import { asTitle } from "../lib/as-title.ts";
+import { pageTitle } from "../lib/page-title.ts";
 
 export const Route = createFileRoute("/phrases/$id")({
   validateSearch: readListSearch,
@@ -30,6 +33,7 @@ export const Route = createFileRoute("/phrases/$id")({
     if (card === undefined) throw notFound();
     return { card };
   },
+  head: ({ loaderData }) => pageTitle(loaderData && asTitle(loaderData.card.meaning)),
   component: PhrasePages,
 });
 
@@ -81,8 +85,17 @@ function PhraseOnPhone() {
 
 function PhraseOnDesktop() {
   const { card } = Route.useLoaderData();
-  const { access: store, content, audio, slower, stage } = Route.useRouteContext();
+  const {
+    access: store,
+    content,
+    audio,
+    focusReturn,
+    places,
+    slower,
+    stage,
+  } = Route.useRouteContext();
   const access = useAccess(store);
+  const here = usePlaces(places);
   const topic = content.topics.find(({ id }) => id === card.topicId);
   const voices = usePhraseVoices();
   const saved = useSavedHere();
@@ -98,12 +111,14 @@ function PhraseOnDesktop() {
   return (
     <PhrasesDesktop
       topic={topic}
+      places={here}
       card={card}
       access={access}
       audio={audio}
       slower={slower}
       voices={voices}
       memory={stage}
+      focusReturn={focusReturn}
       startWithReply={opensReplies ? 0 : undefined}
       saved={saved}
       set={set}

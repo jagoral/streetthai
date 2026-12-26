@@ -28,6 +28,23 @@
       }
     ]
   },
+  "came-for-the-food": {
+    "meaning": "I came because I like Thai food.",
+    "tip": "Put your own reason after prɔ́, because: maa prɔ́ chɔ̂ɔp tá-lee, I came because I like the sea.",
+    "line": "มา=maa:m=come เพราะ=prɔ́:h=because ชอบ=chɔ̂ɔp:f=like อาหาร=aa:m-hǎan:r=food ไทย=tai:m=Thai *",
+    "replies": [
+      {
+        "meaning": "What do you like most?",
+        "question": true,
+        "line": "ชอบ=chɔ̂ɔp:f อะไร=à:l-rai:m ที่สุด=tîi:f-sùt:l *"
+      },
+      {
+        "meaning": "Is there Thai food in your country?",
+        "question": true,
+        "line": "ประเทศ=bprà:l-têet:f พี่=pîi:f มี=mii:m อาหาร=aa:m-hǎan:r ไทย=tai:m ไหม=mái:h *"
+      }
+    ]
+  },
   "came-with-partner": {
     "meaning": "I came with my partner.",
     "tip": "It fits any couple, married or not; if you came with a friend, swap in pʉ̂an.",
@@ -42,6 +59,23 @@
         "meaning": "Are you married?",
         "question": true,
         "line": "แต่งงาน=dtɛ̀ng:l-ngaan:m กัน=gan:m หรือ=rʉ̌ʉ:r ยัง=yang:m *"
+      }
+    ]
+  },
+  "difficult-but-fun": {
+    "meaning": "It's difficult, but it's fun.",
+    "tip": "Other words fit around dtɛ̀ɛ, but, in the same way: pɛɛng dtɛ̀ɛ à-rɔ̀i, expensive but delicious.",
+    "line": "ยาก=yâak:f=difficult แต่=dtɛ̀ɛ:l=but สนุก=sà:l-nùk:l=fun *",
+    "replies": [
+      {
+        "meaning": "You can already say a lot!",
+        "question": false,
+        "line": "พูด=pûut:f ได้=dâai:f เยอะ=yə́:h แล้ว=lɛ́ɛo:h *"
+      },
+      {
+        "meaning": "What is the most difficult part?",
+        "question": true,
+        "line": "ตรงไหน=dtrong:m-nǎi:r ยาก=yâak:f ที่สุด=tîi:f-sùt:l *"
       }
     ]
   },
@@ -136,14 +170,14 @@
     "line": "อายุ=aa:m-yú:h=age สามสิบ=sǎam:r-sìp:l=thirty *",
     "replies": [
       {
-        "meaning": "So you're older than me.",
-        "question": false,
-        "line": "งั้น=ngán:h ก็=gɔ̂ɔ:f อายุ=aa:m-yú:h มาก=mâak:f กว่า=gwàa:l เรา=rao:m *"
-      },
-      {
         "meaning": "You look younger!",
         "question": false,
         "line": "หน้า=nâa:f เด็ก=dèk:l จัง=jang:m *"
+      },
+      {
+        "meaning": "So you're older than me.",
+        "question": false,
+        "line": "งั้น=ngán:h ก็=gɔ̂ɔ:f อายุ=aa:m-yú:h มาก=mâak:f กว่า=gwàa:l เรา=rao:m *"
       }
     ]
   },
@@ -229,23 +263,6 @@
         "meaning": "Almost. Say it like this.",
         "question": false,
         "line": "เกือบ=gʉ̀ap:l แล้ว=lɛ́ɛo:h _ พูด=pûut:f แบบนี้=bɛ̀ɛp:l-níi:h นะ=ná:h *"
-      }
-    ]
-  },
-  "speak-a-little-thai": {
-    "meaning": "I can speak a little Thai.",
-    "tip": "If the answer comes too fast, say pûut cháa cháa nɔ̀i to ask them to slow down.",
-    "line": "พูด=pûut:f=speak ไทย=tai:m=Thai ได้=dâai:f=can นิดหน่อย=nít:h-nɔ̀i:l=a_little *",
-    "replies": [
-      {
-        "meaning": "You speak really well!",
-        "question": false,
-        "line": "พูด=pûut:f เก่ง=gèng:l มาก=mâak:f เลย=ləəi:m *"
-      },
-      {
-        "meaning": "Where did you learn?",
-        "question": true,
-        "line": "ไป=bpai:m เรียน=rian:m ที่ไหน=tîi:f-nǎi:r มา=maa:m *"
       }
     ]
   },

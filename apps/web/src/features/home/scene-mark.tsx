@@ -7,16 +7,17 @@ import { toneStroke } from "../../stage/tone-stroke.ts";
 export interface SceneMarkProps {
   scene: SceneSummary;
   voice: Voice;
-  /** The place of the open phrase, where the ball stands. The strokes before it have their colour. */
+  /** The place of the phrase that stands on Home, where the ball is. */
   next: number;
-  /** Whether every phrase was opened before. Then all strokes keep their colour. */
-  isRepeat: boolean;
+  /** The ids of the phrases that were opened. Only their strokes have their colour. */
+  opened: ReadonlySet<string>;
 }
 
 /** The phrases of a Scene as one small row of joined strokes, beside the name of the Scene. */
-export function SceneMark({ scene, voice, next, isRepeat }: SceneMarkProps) {
+export function SceneMark({ scene, voice, next, opened }: SceneMarkProps) {
   const tones = scene.phrases.map((phrase) => phrase.tones[voice]);
   const width = tones.length * step - gap;
+  const isOpened = (index: number) => opened.has(scene.phrases[index]?.id ?? "");
   const place = (index: number, y: number) => ({ x: index * step, y: y * high });
   const ball = place(next, toneStrokePoint(tones[next] ?? "mid", 0).y);
 
@@ -40,7 +41,7 @@ export function SceneMark({ scene, voice, next, isRepeat }: SceneMarkProps) {
             {after !== undefined && (
               <path
                 d={`M${end} ${from}C${end + gap * 0.7} ${from} ${end + gap * 0.3} ${to} ${end + gap} ${to}`}
-                strokeWidth={3}
+                strokeWidth={1.5}
                 className="stroke-stroke-link"
               />
             )}
@@ -52,7 +53,7 @@ export function SceneMark({ scene, voice, next, isRepeat }: SceneMarkProps) {
               strokeWidth={4}
               className={cn(
                 "transition-[stroke] duration-200 ease-settle motion-reduce:transition-none",
-                isRepeat || index < next ? toneStroke[tone] : "stroke-stroke-locked",
+                isOpened(index) ? toneStroke[tone] : "stroke-stroke-locked",
               )}
             />
           </Fragment>

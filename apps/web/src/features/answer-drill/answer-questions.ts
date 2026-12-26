@@ -1,13 +1,25 @@
-import { voices, type TopicPhrase, type VendorLine, type Voice } from "@streetthai/content";
+import {
+  voices,
+  type PhraseLine,
+  type TopicPhrase,
+  type VendorLine,
+  type Voice,
+} from "@streetthai/content";
+import { shuffled, type Random } from "../../lib/shuffled.ts";
 
 /** A Phrase Card as this exercise needs it. */
-export type AskedPhrase = Pick<TopicPhrase, "id" | "topicId" | "meaning" | "replyVariants">;
+export type AskedPhrase = Pick<
+  TopicPhrase,
+  "id" | "topicId" | "meaning" | "lines" | "replyVariants"
+>;
 
 export interface AnswerQuestion {
   /** The id of the phrase, which is asked at most once in a run. */
   readonly id: string;
   /** What the Learner says first, in English. */
   readonly said: string;
+  /** The same in Thai, in the voice of the Learner. */
+  readonly own: Readonly<Record<Voice, PhraseLine>>;
   /** What the answer means, which is the right choice. */
   readonly meaning: string;
   readonly lines: Readonly<Record<Voice, VendorLine>>;
@@ -21,9 +33,6 @@ export const choiceCount = 3;
 
 /** The longest answer, in syllables without its polite particle. */
 const longestAnswer = 5;
-
-/** A number from 0 up to 1, as `Math.random` gives it. */
-export type Random = () => number;
 
 export interface AnswerSource {
   /** The phrases the Learner met. */
@@ -39,13 +48,16 @@ export interface HeardAnswer {
   readonly meaning: string;
   /** Whether the Learner picked another meaning. */
   readonly isMissed: boolean;
+  /** Whether it was missed in the run before, so the Learner still knows its meaning from the screen. */
+  readonly isHeld?: boolean;
 }
 
 /**
- * The questions of one run. A missed answer of an earlier run comes back first. After it come phrases with
- * two clearly different answers, because both of them fit the phrase and only the ear can tell which one it
- * was. `starters`, in the
- * order of the library, fill a run that the phrases the Learner met cannot fill. When none of them is
+ * The questions of one run. It takes the missed answers of earlier runs first, but not those of the run right
+ * before it. After them come phrases with two clearly different answers, because both of them fit the phrase
+ * and only the ear can tell which one it was. `starters`, in the order of the library, fill a run that the
+ * phrases the Learner met cannot fill. A run opens with a new phrase, so that it does not look like the last
+ * one. When none of them is
  * new any more, the new phrases with one answer take turns with the understood ones that have two, so that
  * a run never is only guessing. A phrase that comes back gets its other answer.
  */
@@ -54,8 +66,11 @@ export function answerQuestions(
   random: Random,
 ): AnswerQuestion[] {
   const metIds = new Set(met.map(({ id }) => id));
-  const isMissed = ({ id }: AskedPhrase) => heard.get(id)?.isMissed === true;
-  const isNew = ({ id }: AskedPhrase) => !heard.has(id);
+  const isMissed = ({ id }: AskedPhrase) => {
+    const last = heard.get(id);
+    return last?.isMissed === true && last.isHeld !== true;
+  };
+  const isNew = ({ id }: Pick<AskedPhrase, "id">) => !heard.has(id);
   const isEnough = met.filter(hasTwoAnswers).length >= runLength;
   const rest = starters.filter((it) => !metIds.has(it.id) && (!isEnough || isMissed(it)));
   const pool = [...met, ...rest].flatMap(answersOf);
@@ -87,7 +102,9 @@ export function answerQuestions(
       if (question !== undefined) questions.push(question);
     }
   }
-  return shuffled(questions, random);
+  const inRun = shuffled(questions, random);
+  const opening = inRun.find(isNew);
+  return opening === undefined ? inRun : [opening, ...inRun.filter((one) => one !== opening)];
 }
 
 /** Whether both answers to a phrase can stand side by side, so that the ear has to decide. */
@@ -127,14 +144,6 @@ export function answersOf({ id, topicId, meaning: said, replyVariants }: AskedPh
   });
 }
 
-/** The same items in another order. */
-export function shuffled<Item>(items: readonly Item[], random: Random): Item[] {
-  return items
-    .map((item) => ({ item, place: random() }))
-    .toSorted((one, other) => one.place - other.place)
-    .map(({ item }) => item);
-}
-
 interface NextQuestion {
   readonly phrase: AskedPhrase;
   readonly pool: readonly Answer[];
@@ -159,9 +168,10 @@ function questionFor({
   const open = answers.filter(({ meaning }) => !asked.has(meaning));
   const isLast = ({ meaning }: Answer) => meaning === last?.meaning;
   const answer =
-    last?.isMissed === true
+    last?.isMissed === true && last.isHeld !== true
       ? (open.find(isLast) ?? open[0])
-      : (open.find((one) => !isLast(one)) ?? (mayRepeat ? open[0] : undefined));
+      : (open.find((one) => !isLast(one)) ??
+        (mayRepeat && last?.isHeld !== true ? open[0] : undefined));
   if (answer === undefined) return undefined;
   const others = shuffled(
     pool.filter(({ phraseId }) => phraseId !== phrase.id),
@@ -176,6 +186,7 @@ function questionFor({
   return {
     id: phrase.id,
     said: phrase.meaning,
+    own: phrase.lines,
     meaning: answer.meaning,
     lines: answer.lines,
     choices: shuffled(

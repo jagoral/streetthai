@@ -27,11 +27,13 @@ import { createSavedStore } from "./features/saved/saved-store.ts";
 import { createSoundsMark } from "./features/sounds/sounds-mark.ts";
 import { createPlaceStore } from "./features/topics/places.ts";
 import { createEnglishFirst } from "./features/words/english-first.ts";
+import { changeVersionCalmly, createSurroundings } from "./lib/change-version.ts";
 import { createFocusReturn } from "./lib/focus-return.ts";
 import { createListScroll } from "./lib/list-scroll.ts";
 import { createScreenChange, landScreen } from "./lib/screen-change.ts";
 import { createConnection, stayWithoutSignal } from "./lib/stay-without-signal.ts";
 import { routeTree } from "./routeTree.gen.ts";
+import { focusNewTitles } from "./lib/title-focus.ts";
 import { createStageMemory } from "./stage/stage-memory.ts";
 import type { RouterContext } from "./routes/__root.tsx";
 
@@ -97,7 +99,12 @@ export function getRouter() {
     defaultNotFoundComponent: PageNotFound,
   });
   if (screenChange) router.subscribe("onRendered", landScreen);
-  if (typeof window !== "undefined") stayWithoutSignal(router, createConnection());
+  if (typeof window !== "undefined") {
+    focusNewTitles(router);
+    stayWithoutSignal(router, createConnection());
+    const isSounding = () => context.audio.clipTime() !== undefined;
+    changeVersionCalmly(router.history, createSurroundings(isSounding));
+  }
   return router;
 }
 
@@ -112,6 +119,9 @@ const loadDexieStorage = createClientOnlyFn(async () => {
   return getRxStorageDexie();
 });
 
+/** The plugin would reload the page as soon as a new version is stored. `changeVersionCalmly` waits. */
 const registerServiceWorker = createClientOnlyFn(() => {
-  void import("virtual:pwa-register").then(({ registerSW }) => registerSW({ immediate: true }));
+  void import("virtual:pwa-register").then(({ registerSW }) =>
+    registerSW({ immediate: true, onNeedReload: () => {} }),
+  );
 });

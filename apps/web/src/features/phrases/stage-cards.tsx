@@ -2,6 +2,7 @@ import { useVoiced } from "../../components/device-marks.tsx";
 import type { PhraseCard, PhraseLine, SpokenLine, VendorLine, Voice } from "@streetthai/content";
 import { fitLine, largestFitting, lineSize } from "@streetthai/ui";
 import { useLayoutEffect, useRef, type RefObject } from "react";
+import { asTitle } from "../../lib/as-title.ts";
 import { prefersReducedMotion } from "../../lib/reduced-motion.ts";
 import { KeyHint } from "../../stage/stage-controls.tsx";
 import { largestWords, stageWidth } from "../../stage/stage-frame.tsx";
@@ -81,6 +82,11 @@ export function cardWordSize(
   );
 }
 
+/** What a screen reader hears when another line becomes the large one. */
+export function saidLine({ who, meaning }: Pick<StageLine, "who" | "meaning">): string {
+  return `${who}: ${asTitle(meaning)}`;
+}
+
 /** Says that a line has Preview Audio. */
 export function previewNote({ clip }: SpokenLine): string | undefined {
   return clip?.source === "preview" ? "Preview Audio" : undefined;
@@ -116,7 +122,7 @@ export function LineCard({
       className={
         isStrip
           ? "flex min-h-15 flex-1 origin-top-left items-center gap-3 rounded-3xl bg-card px-5.5 py-2.5 text-left text-card-foreground transition-colors duration-120 ease-settle hover:bg-muted/70 snug:min-h-19 snug:basis-0"
-          : "flex h-26.25 origin-top-left flex-col rounded-3xl bg-card px-5.5 pt-2.5 pb-1 text-left text-card-foreground transition-colors duration-120 ease-settle hover:bg-muted/70 snug:h-40.75 snug:flex-1 snug:basis-0 snug:rounded-[1.625rem] snug:pt-4 snug:pb-3.5 grand:h-45.5"
+          : "line-card"
       }
     >
       <span

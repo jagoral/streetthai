@@ -175,3 +175,14 @@ function cssAlpha(byte: number): number {
 
 /** What only a screen reader finds. With the focus, as a skip link, it is in sight. */
 const unseen = ".sr-only:not(:focus)";
+
+/** What the hidden line for screen readers says after a clip. */
+export function saidAfterSound(): string | null | undefined {
+  return document.querySelector('[data-slot="said-after-sound"]')?.textContent;
+}
+
+/** Presses a key where the focus is, at this very moment: before the page can draw or run an effect again. */
+export function pressAtOnce(key: string): void {
+  const press = new KeyboardEvent("keydown", { key, bubbles: true, cancelable: true });
+  (document.activeElement ?? document.body).dispatchEvent(press);
+}

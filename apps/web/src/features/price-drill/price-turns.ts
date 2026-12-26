@@ -1,5 +1,12 @@
 import type { PriceItem } from "@streetthai/content";
-import { inOtherVoice, questionsInTurns, type PriceQuestion } from "./price-questions.ts";
+import type { StageMemory } from "../../stage/stage-memory.ts";
+import type { Random } from "../../lib/shuffled.ts";
+import {
+  askedAnew,
+  inOtherVoice,
+  questionsInTurns,
+  type PriceQuestion,
+} from "./price-questions.ts";
 import { missedPrices, type MissedPrice, type PriceRound } from "./price-run.ts";
 
 /**
@@ -20,8 +27,8 @@ export interface PriceScore {
   readonly of: number;
 }
 
-export function startTurns(prices: readonly PriceItem[]): PriceTurns {
-  const questions = questionsInTurns(prices, "female");
+export function startTurns(prices: readonly PriceItem[], random: Random): PriceTurns {
+  const questions = questionsInTurns(prices, "female", random);
   return { questions, lastPicks: new Map(), round: { questions, index: 0, picks: [] } };
 }
 
@@ -50,16 +57,25 @@ export function skipPrice({ questions, lastPicks, round }: PriceTurns): PriceTur
   };
 }
 
-/** Asks only the missed prices again, each in the other voice. */
-export function retryMissed(turns: PriceTurns, prices: readonly PriceItem[]): PriceTurns {
+/** Asks only the missed prices again, each in the other voice, in another order and beside other amounts. */
+export function retryMissed(
+  turns: PriceTurns,
+  prices: readonly PriceItem[],
+  random: Random,
+): PriceTurns {
   const missed = new Set(stillMissed(turns).map(({ question }) => question.id));
-  const questions = turns.questions.map((question) =>
-    missed.has(question.id) ? inOtherVoice(prices, question) : question,
+  const inLastOrder = turns.round.questions.filter(({ id }) => missed.has(id));
+  const inLastRound = new Set(inLastOrder.map(({ id }) => id));
+  const skipped = turns.questions.filter(({ id }) => missed.has(id) && !inLastRound.has(id));
+  const again = askedAnew(prices, [...inLastOrder, ...skipped], random).map((question) =>
+    inOtherVoice(prices, question),
   );
   return {
     ...turns,
-    questions,
-    round: { questions: questions.filter(({ id }) => missed.has(id)), index: 0, picks: [] },
+    questions: turns.questions.map(
+      (question) => again.find(({ id }) => id === question.id) ?? question,
+    ),
+    round: { questions: again, index: 0, picks: [] },
   };
 }
 
@@ -80,3 +96,21 @@ export function scoreOf(turns: PriceTurns): PriceScore {
       : [questions.length, stillMissed(turns).length];
   return { heard: of - missed, of };
 }
+
+/** Keeps an unfinished run for this visit. A finished one is forgotten, so the next starts at 1. */
+export function keepTurns(memory: StageMemory, turns: PriceTurns): void {
+  if (turns.round.index < turns.round.questions.length) keptRuns.set(memory, turns);
+  else keptRuns.delete(memory);
+}
+
+/** The unfinished run of this visit, unless one of its prices is not among `prices` any more. */
+export function keptTurns(
+  memory: StageMemory,
+  prices: readonly PriceItem[],
+): PriceTurns | undefined {
+  const ids = new Set(prices.map(({ id }) => id));
+  const kept = keptRuns.get(memory);
+  return kept?.questions.every(({ id }) => ids.has(id)) === true ? kept : undefined;
+}
+
+const keptRuns = new WeakMap<StageMemory, PriceTurns>();

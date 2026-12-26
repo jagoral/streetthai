@@ -172,23 +172,6 @@
       }
     ]
   },
-  "no-thank-you": {
-    "meaning": "No, thank you.",
-    "tip": "Use it with street sellers, for more food, or when you leave a shop. Saying only mâi ao, don't want, sounds rude.",
-    "line": "ไม่เป็นไร=mâi:f-bpen:m-rai:m=never_mind _ ขอบคุณ=kɔ̀ɔp:l-kun:m=thank_you *",
-    "replies": [
-      {
-        "meaning": "OK!",
-        "question": false,
-        "line": "โอเค=oo:m-kee:m *"
-      },
-      {
-        "meaning": "Just have a look!",
-        "question": false,
-        "line": "ดู=duu:m ก่อน=gɔ̀ɔn:l ได้=dâai:f นะ=ná:h *"
-      }
-    ]
-  },
   "paid-already": {
     "meaning": "I've paid already.",
     "tip": "Say it calmly, and have the payment slip ready on your phone if you paid by QR.",
@@ -237,6 +220,23 @@
         "meaning": "Sure, just a moment.",
         "question": false,
         "line": "ได้=dâai:f เลย=ləəi:m _ รอ=rɔɔ:m แป๊บ=bpɛ́p:h นะ=ná:h *"
+      }
+    ]
+  },
+  "receipt-please": {
+    "meaning": "Can I have a receipt, please?",
+    "tip": "Ask right after you pay. Staff may ask first: ráp bai-sèt mái, would you like a receipt?",
+    "line": "ขอ=kɔ̌ɔ:r=may_I_have ใบเสร็จ=bai:m-sèt:l=receipt *",
+    "replies": [
+      {
+        "meaning": "Here you are.",
+        "question": false,
+        "line": "นี่=nîi:f *"
+      },
+      {
+        "meaning": "One moment, please.",
+        "question": false,
+        "line": "รอ=rɔɔ:m แป๊บนึง=bpɛ́p:h-nʉng:m นะ=ná:h *"
       }
     ]
   },

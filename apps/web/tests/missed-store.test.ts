@@ -18,17 +18,26 @@ test("a missed answer is still there after a reload, and leaves once it is under
   expect([...createMissedStore(() => storage).read()]).toEqual([["b", "Meaning b"]]);
 });
 
+test("a phrase keeps both of its missed answers, and each one leaves by itself", () => {
+  const store = createMissedStore(() => storageWith());
+  store.record("a", "One", false);
+  store.record("a", "Other", false);
+  expect(store.read()).toEqual([
+    ["a", "One"],
+    ["a", "Other"],
+  ]);
+  store.record("a", "One", true);
+  expect(store.read()).toEqual([["a", "Other"]]);
+});
+
 test("two open tabs keep the missed answers of each other", () => {
   const storage = storageWith();
   const [one, other] = [createMissedStore(() => storage), createMissedStore(() => storage)];
-  expect([one.read().size, other.read().size]).toEqual([0, 0]);
+  expect([one.read().length, other.read().length]).toEqual([0, 0]);
   one.record("a", "Meaning a", false);
   other.record("b", "Meaning b", false);
-  expect([
-    ...createMissedStore(() => storage)
-      .read()
-      .keys(),
-  ]).toEqual(["a", "b"]);
+  const both = createMissedStore(() => storage).read();
+  expect(both.map(([id]) => id)).toEqual(["a", "b"]);
 });
 
 test("a full storage keeps the later answers until the app reloads", () => {
@@ -41,7 +50,7 @@ test("a full storage keeps the later answers until the app reloads", () => {
   }));
   store.record("b", "Meaning b", false);
   store.record("c", "Meaning c", false);
-  expect([...store.read().keys()]).toEqual(["a", "b", "c"]);
+  expect(store.read().map(([id]) => id)).toEqual(["a", "b", "c"]);
 });
 
 test.each(["{", "[1]", '{"a":"b"}', '[["a"]]'])(

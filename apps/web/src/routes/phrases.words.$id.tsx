@@ -15,6 +15,7 @@ import { loadFirstWords, useSetWords } from "../features/words/use-set-words.ts"
 import { WordSetOnDesktop } from "../features/words/word-set-on-desktop.tsx";
 import { WordSetScreen } from "../features/words/word-set-screen.tsx";
 import { ByWidth } from "../stage/by-width.tsx";
+import { pageTitle } from "../lib/page-title.ts";
 
 export const Route = createFileRoute("/phrases/words/$id")({
   validateSearch: readSetSearch,
@@ -23,6 +24,8 @@ export const Route = createFileRoute("/phrases/words/$id")({
     if (set === undefined) throw notFound();
     return { words: await loadFirstWords(context, set) };
   },
+  head: ({ params, match }) =>
+    pageTitle(match.context.content.wordSets.find(({ id }) => id === params.id)?.title),
   component: WordSetPage,
 });
 

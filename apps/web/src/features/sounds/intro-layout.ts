@@ -53,13 +53,16 @@ export interface PhoneRoom {
   readonly largest?: number;
 }
 
+/** How high the label of each screen is on a phone, in px. The last one has two lines. */
+const labelHeights: readonly number[] = [26, 26, 24, 38];
+
 /** Every screen on a phone. The first two show pairs of large words, which have the same size. */
 export function layOutPhoneScreens(
   screens: readonly (readonly (readonly Syllable[])[])[],
   room: Omit<PhoneRoom, "label">,
 ): readonly IntroLook[] {
   const looks = screens.map((words, screen) =>
-    layOutPhone(screen, words, { ...room, label: screen < 2 ? 26 : 24 }),
+    layOutPhone(screen, words, { ...room, label: labelHeights[screen] ?? 24 }),
   );
   const pair = Math.min(...looks.slice(0, 2).map(({ word }) => word));
   const paired = screens
@@ -171,7 +174,7 @@ const phoneScreens: readonly PhoneScreen[] = [
   { wide: 70, narrow: 56, rowGap: 40, columnGap: 0 },
   { wide: 70, narrow: 56, rowGap: 40, columnGap: 0 },
   { wide: 47, narrow: 42, rowGap: 64, columnGap: 29, labelGap: 12 },
-  { wide: 60, narrow: 52, rowGap: 34, columnGap: 29, labelGap: 12 },
+  { wide: 60, narrow: 52, rowGap: 21, columnGap: 29, labelGap: 6 },
 ];
 const noScreen: PhoneScreen = { wide: 40, narrow: 40, rowGap: 0, columnGap: 0 };
 const desktopWords: readonly number[] = [122, 122, 76, 88];

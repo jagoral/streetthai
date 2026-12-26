@@ -14,9 +14,11 @@ import { AnswersRow } from "../answer-drill/answers-row.tsx";
 import { PricesRow } from "../price-drill/prices-row.tsx";
 import { SavedLink } from "../saved/saved-link.tsx";
 import { WordsLink } from "../words/words-link.tsx";
-import { LineStrokes, type StrokeLook } from "./line-strokes.tsx";
 import { accessSections } from "./access-sections.ts";
+import { isBegun, progressIn, rowWords } from "./opened-phrases.ts";
+import type { Places } from "./places.ts";
 import { TopicPicture } from "./topic-picture.tsx";
+import { TopicRowLine } from "./topic-row-line.tsx";
 import { countWords, phrasesIn } from "./topic-words.ts";
 
 export interface TopicsTabProps {
@@ -24,6 +26,7 @@ export interface TopicsTabProps {
   voice: Voice;
   /** The last access this device knew, or `undefined` when it knows nothing: then no Topic has a lock. */
   access: ListAccess | undefined;
+  places: Places;
   focusReturn: FocusReturn;
   /** How many phrases are saved. The row that opens Saved shows from the first one on. */
   savedCount?: number | undefined;
@@ -37,14 +40,15 @@ export interface TopicsTabProps {
 
 /**
  * The Phrases tab on a phone: every Topic, the free ones first, each with the strokes of the line it is
- * best known by. Topics that need the Thailand Pass stand under their own heading with a lock, and open
- * too. With paid access all of them stand in one list. After a Pass ended, a line under the title says
- * when. No Thai script on the list (ch.07 §1C).
+ * best known by and with how much of it was opened. Topics that need the Thailand Pass stand under their
+ * own heading with a lock, and open too. With paid access all of them stand in one list. After a Pass
+ * ended, a line under the title says when. No Thai script on the list (ch.07 §1C).
  */
 export function TopicsTab({
   topics,
   voice,
   access,
+  places,
   focusReturn,
   savedCount = 0,
   sets = [],
@@ -114,7 +118,13 @@ export function TopicsTab({
                   focusReturn={focusReturn}
                 />
               ) : (
-                <OpenRow key={topic.id} topic={topic} voice={voice} focusReturn={focusReturn} />
+                <OpenRow
+                  key={topic.id}
+                  topic={topic}
+                  voice={voice}
+                  places={places}
+                  focusReturn={focusReturn}
+                />
               ),
             )}
           </ListSection>
@@ -152,14 +162,16 @@ interface TopicRowProps {
 
 interface OpenRowProps extends TopicRowProps {
   voice: Voice;
+  places: Places;
 }
 
-function OpenRow({ topic, voice, focusReturn }: OpenRowProps) {
+function OpenRow({ topic, voice, places, focusReturn }: OpenRowProps) {
+  const progress = progressIn(topic, places);
   return (
     <li data-slot="topic-row">
       <Link
         {...linkTo(topic, focusReturn)}
-        aria-label={`${topic.title}, ${countWords(topic)}`}
+        aria-label={`${topic.title}, ${rowWords(topic, progress)}`}
         className="flex min-h-19 items-center rounded-3xl py-2.5 pl-3 transition-colors duration-120 ease-settle wrap-anywhere touch-control active:bg-tab-pill active:duration-0"
       >
         <TopicPicture topic={topic.id} drawing="small" className={rowPicture} />
@@ -167,13 +179,14 @@ function OpenRow({ topic, voice, focusReturn }: OpenRowProps) {
           <span className="text-[18px] leading-[26px] font-medium tracking-[-0.01em]">
             {topic.title}
           </span>
-          <LineStrokes
-            strokes={topic.bestKnown.strokes[voice]}
-            look={rowStrokes}
+          <TopicRowLine
+            topic={topic}
+            voice={voice}
+            progress={progress}
             tune={`topics/${topic.id}`}
           />
         </span>
-        <Count topic={topic} />
+        {!isBegun(progress) && <Count topic={topic} />}
         <span className="-my-2 flex size-11 shrink-0 items-center justify-center text-muted-foreground">
           <Chevron direction="forward" className="size-5.5" />
         </span>
@@ -227,4 +240,3 @@ function linkTo({ id }: TopicSummary, focusReturn: FocusReturn) {
 }
 
 const rowPicture = "mr-3.5 size-[56px] rounded-[16px] @max-[16rem]:hidden";
-const rowStrokes: StrokeLook = { length: 19, gap: 11, line: 5, high: 11 };

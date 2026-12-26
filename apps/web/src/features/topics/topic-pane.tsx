@@ -4,14 +4,25 @@ import { Fragment, useEffect } from "react";
 import type { ListAccess } from "../../billing/last-access.ts";
 import { Chevron } from "../../components/chevron.tsx";
 import { asTitle } from "../../lib/as-title.ts";
+import type { FocusReturn } from "../../lib/focus-return.ts";
 import { cn } from "../../lib/utils.ts";
-import { ListPane, ListRow, isPlainClick, useRowSteps } from "../../stage/list-stage.tsx";
+import {
+  ListPane,
+  ListRow,
+  isPlainClick,
+  takesEnterOnOpenRow,
+  useRowSteps,
+} from "../../stage/list-stage.tsx";
 import { KeyHint } from "../../stage/stage-controls.tsx";
 import { useStageKeys } from "../../stage/stage-keys.ts";
 import type { StageMemory } from "../../stage/stage-memory.ts";
+import { stagePlace } from "../../stage/stage-scroll.ts";
+import { OpenedTitle } from "../phrases/opened-title.tsx";
 import { phraseLink } from "../phrases/phrase-link.ts";
 import { originSearch, type SetBehind, type SimpleBehind } from "../saved/list-search.ts";
 import { wordsOf, wordsTitle } from "../words/set-words.ts";
+import { openedIds } from "./opened-phrases.ts";
+import type { Places } from "./places.ts";
 import { buildUpKey, buildUpLink, buildUpName, phrasesOf, topicsList } from "./topic-words.ts";
 
 export interface TopicPaneProps {
@@ -19,7 +30,11 @@ export interface TopicPaneProps {
   /** The id of the open phrase, or the `buildUpKey` of the open Build-up. */
   openId: string | undefined;
   access: ListAccess | undefined;
+  /** Where the Learner is. A phrase that was opened has a tick. */
+  places: Places;
   memory: StageMemory;
+  /** Hears which row is open, so that the way back to the Topic leads there. */
+  focusReturn: FocusReturn;
   /** Whether the open phrase or Build-up plays. */
   playing?: boolean;
   /** Plays or stops what is open, as a click on its own row does. */
@@ -35,14 +50,18 @@ export interface TopicPaneProps {
 /**
  * The phrases of one Topic beside the open one, under the names of their Scenes. A Build-up stands over the
  * Scene that it ends in. A click opens a phrase
- * and plays it. Up and Down open the next one silently and stay in the Topic. Escape and the arrow go
- * back to the Topic, or to the Word Set or the simple phrase that opened the phrase.
+ * and plays it. Up and Down open the next one silently and stay in the Topic. Enter on the row of the open
+ * phrase goes on as Down does. Escape and the arrow go
+ * back to the Topic, or to the Word Set or the simple phrase that opened the phrase. In the Topic the focus
+ * is on what opened the phrase, or on the row of the phrase that the Learner has moved on to.
  */
 export function TopicPane({
   topic,
   openId,
   access,
+  places,
   memory,
+  focusReturn,
   playing = false,
   onReplay,
   set,
@@ -51,6 +70,7 @@ export function TopicPane({
 }: TopicPaneProps) {
   const navigate = useNavigate();
   const locked = phraseGate(topic, access) === "locked";
+  const opened = openedIds(places);
   const rows = topic.scenes.flatMap(({ buildUps, phrases }) => [
     ...buildUps.map((buildUp) => ({
       key: buildUpKey(buildUp),
@@ -67,8 +87,20 @@ export function TopicPane({
       return;
     }
     if (wasFound) return;
-    memory.backTo = set === undefined ? phrasesOf(topic.id) : wordsOf(set.id);
+    if (set !== undefined) {
+      memory.backTo = wordsOf(set.id);
+      return;
+    }
+    const list = phrasesOf(topic.id);
+    memory.backTo = list;
+    if (openId !== undefined && focusReturn.follow(list, openId)) {
+      memory.scrolled.delete(stagePlace(list));
+    }
   };
+  const leadsToTopic = set === undefined && simple === undefined && !wasFound;
+  useEffect(() => {
+    if (leadsToTopic && openId !== undefined) focusReturn.follow(phrasesOf(topic.id), openId);
+  }, [focusReturn, leadsToTopic, openId, topic.id]);
   const step = useRowSteps(
     rows,
     rows.findIndex(({ key }) => key === openId),
@@ -77,14 +109,19 @@ export function TopicPane({
   useEffect(() => {
     memory.lastOpen.set(topicsList, topic.id);
   }, [memory, topic.id]);
-  useStageKeys({
-    ArrowDown: () => step(1),
-    ArrowUp: () => step(-1),
-    Escape: () => {
-      goBack();
-      void navigate(back);
+  const isPhrase = topic.scenes.some(({ phrases }) => phrases.some(({ id }) => id === openId));
+  useStageKeys(
+    {
+      ArrowDown: () => step(1),
+      ArrowUp: () => step(-1),
+      Enter: isPhrase ? () => step(1) : undefined,
+      Escape: () => {
+        goBack();
+        void navigate(back);
+      },
     },
-  });
+    takesEnterOnOpenRow,
+  );
 
   return (
     <ListPane
@@ -142,6 +179,14 @@ export function TopicPane({
               key={id}
               link={phraseLink(id, locked)}
               title={asTitle(meaning)}
+              marked={
+                locked || !opened.has(id)
+                  ? undefined
+                  : {
+                      title: <OpenedTitle meaning={meaning} isOpened />,
+                      words: id === openId ? undefined : "opened before",
+                    }
+              }
               open={id === openId}
               locked={locked}
               playsThai={!locked}

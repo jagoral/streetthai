@@ -104,12 +104,12 @@
           ],
           "wordMeanings": ["temple"],
           "clip": {
-            "url": "https://audio.streetthai.app/preview/places-in-town/word-temple-female-67ac384f3d90.mp3",
+            "url": "https://audio.streetthai.app/preview/places-in-town/word-temple-female-4a30126bfcf1.mp3",
             "source": "preview",
             "timing": {
-              "starts": [0.26],
-              "ends": [0.68],
-              "length": 0.86
+              "starts": [0.16],
+              "ends": [0.58],
+              "length": 0.76
             }
           }
         }
@@ -750,6 +750,294 @@
               "starts": [0.18, 0.68],
               "ends": [0.64, 1.2],
               "length": 1.33
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "word-pharmacy",
+      "status": "generated",
+      "meaning": "pharmacy",
+      "lines": {
+        "male": {
+          "thai": "ร้านขายยา",
+          "syllables": [
+            {
+              "soundSpelling": "ráan",
+              "tone": "high",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kǎai",
+              "tone": "rising",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "yaa",
+              "tone": "mid",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["shop", "sell", "medicine"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/places-in-town/word-pharmacy-male-fee88ae3c292.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.18, 0.52, 0.86],
+              "ends": [0.52, 0.86, 1.12],
+              "length": 1.44
+            }
+          }
+        },
+        "female": {
+          "thai": "ร้านขายยา",
+          "syllables": [
+            {
+              "soundSpelling": "ráan",
+              "tone": "high",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kǎai",
+              "tone": "rising",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "yaa",
+              "tone": "mid",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["shop", "sell", "medicine"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/places-in-town/word-pharmacy-female-32643b403fdc.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.18, 0.56, 0.92],
+              "ends": [0.54, 0.92, 1.32],
+              "length": 1.54
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "word-hospital",
+      "status": "generated",
+      "meaning": "hospital",
+      "lines": {
+        "male": {
+          "thai": "โรงพยาบาล",
+          "syllables": [
+            {
+              "soundSpelling": "roong",
+              "tone": "mid",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "pá",
+              "tone": "high",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "yaa",
+              "tone": "mid",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "baan",
+              "tone": "mid",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["hospital"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/places-in-town/word-hospital-male-5e1b1aa0be10.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.16, 0.48, 0.56, 0.76],
+              "ends": [0.46, 0.56, 0.76, 1.12],
+              "length": 1.31
+            }
+          }
+        },
+        "female": {
+          "thai": "โรงพยาบาล",
+          "syllables": [
+            {
+              "soundSpelling": "roong",
+              "tone": "mid",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "pá",
+              "tone": "high",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "yaa",
+              "tone": "mid",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "baan",
+              "tone": "mid",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["hospital"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/places-in-town/word-hospital-female-aebe2b676537.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.18, 0.48, 0.58, 0.76],
+              "ends": [0.48, 0.56, 0.76, 1.18],
+              "length": 1.33
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "word-police-station",
+      "status": "generated",
+      "meaning": "police station",
+      "lines": {
+        "male": {
+          "thai": "โรงพัก",
+          "syllables": [
+            {
+              "soundSpelling": "roong",
+              "tone": "mid",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "pák",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["police station"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/places-in-town/word-police-station-male-9eec5c839e39.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.18, 0.56],
+              "ends": [0.56, 0.9],
+              "length": 1.18
+            }
+          }
+        },
+        "female": {
+          "thai": "โรงพัก",
+          "syllables": [
+            {
+              "soundSpelling": "roong",
+              "tone": "mid",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "pák",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["police station"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/places-in-town/word-police-station-female-08e73b4ec314.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.16, 0.58],
+              "ends": [0.56, 1.02],
+              "length": 1.18
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "word-park",
+      "status": "generated",
+      "meaning": "park",
+      "lines": {
+        "male": {
+          "thai": "สวนสาธารณะ",
+          "syllables": [
+            {
+              "soundSpelling": "sǔan",
+              "tone": "rising",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "sǎa",
+              "tone": "rising",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "taa",
+              "tone": "mid",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "rá",
+              "tone": "high",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "ná",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["park"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/places-in-town/word-park-male-1e6b390c4e33.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.18, 0.58, 0.82, 0.96, 1.12],
+              "ends": [0.58, 0.8, 0.96, 1.12, 1.32],
+              "length": 1.54
+            }
+          }
+        },
+        "female": {
+          "thai": "สวนสาธารณะ",
+          "syllables": [
+            {
+              "soundSpelling": "sǔan",
+              "tone": "rising",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "sǎa",
+              "tone": "rising",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "taa",
+              "tone": "mid",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "rá",
+              "tone": "high",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "ná",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["park"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/places-in-town/word-park-female-c4ab358cad3c.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.18, 0.6, 0.86, 1.04, 1.22],
+              "ends": [0.6, 0.86, 1.04, 1.22, 1.46],
+              "length": 1.7
             }
           }
         }

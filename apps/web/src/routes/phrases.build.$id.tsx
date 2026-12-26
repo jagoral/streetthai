@@ -1,5 +1,6 @@
 import { phraseGate } from "@streetthai/content";
 import { Navigate, createFileRoute, notFound } from "@tanstack/react-router";
+import { useEffect } from "react";
 import { useAccess } from "../billing/access-store.ts";
 import { ScreenFrame } from "../components/screen-frame.tsx";
 import { BuildUpDesktop } from "../features/build-up/build-up-desktop.tsx";
@@ -9,8 +10,10 @@ import { useBuildUpPage } from "../features/build-up/use-build-up-page.ts";
 import { useLearnerVoiceChoice } from "../features/learner/use-learner-voice.ts";
 import { PhraseVoicesProvider, usePhraseVoices } from "../features/phrases/phrase-voices.tsx";
 import { SavedProvider, useSavedHere } from "../features/saved/use-saved.tsx";
-import { phrasesOf } from "../features/topics/topic-words.ts";
+import { buildUpKey, buildUpName, phrasesOf } from "../features/topics/topic-words.ts";
+import { usePlaces } from "../features/topics/places.ts";
 import { ByWidth } from "../stage/by-width.tsx";
+import { pageTitle } from "../lib/page-title.ts";
 
 export const Route = createFileRoute("/phrases/build/$id")({
   loader: async ({ params, context: { content } }) => {
@@ -19,6 +22,7 @@ export const Route = createFileRoute("/phrases/build/$id")({
     return { buildUp };
   },
   staleTime: Number.POSITIVE_INFINITY,
+  head: ({ loaderData }) => pageTitle(loaderData && buildUpName(loaderData.buildUp.summary)),
   component: BuildUpPages,
 });
 
@@ -62,16 +66,21 @@ function BuildUpPages() {
 
 function BuildUpOnPhone() {
   const { buildUp } = Route.useLoaderData();
-  const { audio, listScroll, slower, stage } = Route.useRouteContext();
+  const { audio, focusReturn, listScroll, slower, stage } = Route.useRouteContext();
   const voices = usePhraseVoices();
   const { save } = useSavedHere();
-  const { topic, key, opensAt, opensWithReply, keepStep, openScene } = useBuildUpPage();
+  const { topic, following, key, opensAt, opensWithReply, keepStep, goOn } = useBuildUpPage();
+  const { summary } = buildUp;
+  useEffect(() => {
+    focusReturn.follow(phrasesOf(summary.topicId), buildUpKey(summary));
+  }, [focusReturn, summary]);
   if (topic === undefined) return null;
   return (
     <BuildUpScreen
       key={key}
       buildUp={buildUp}
       topic={topic}
+      following={following}
       audio={audio}
       slower={slower}
       voices={voices}
@@ -80,7 +89,10 @@ function BuildUpOnPhone() {
       save={save}
       isSettled={opensAt !== undefined}
       {...(opensAt === undefined ? {} : { opensAt, onStep: keepStep })}
-      onDone={openScene}
+      onDone={() => {
+        if (following === undefined) listScroll.returnTo(phrasesOf(topic.id));
+        goOn();
+      }}
       onBack={() => listScroll.returnTo(phrasesOf(topic.id))}
     />
   );
@@ -88,10 +100,11 @@ function BuildUpOnPhone() {
 
 function BuildUpOnDesktop() {
   const { buildUp } = Route.useLoaderData();
-  const { access, audio, slower, stage } = Route.useRouteContext();
+  const { access, audio, focusReturn, places, slower, stage } = Route.useRouteContext();
+  const here = usePlaces(places);
   const voices = usePhraseVoices();
   const { save } = useSavedHere();
-  const { topic, key, opensAt, opensWithReply, keepStep, openScene } = useBuildUpPage();
+  const { topic, following, key, opensAt, opensWithReply, keepStep, goOn } = useBuildUpPage();
   const known = useAccess(access);
   if (topic === undefined) return null;
   return (
@@ -99,8 +112,11 @@ function BuildUpOnDesktop() {
       key={key}
       buildUp={buildUp}
       topic={topic}
+      following={following}
+      places={here}
       access={known}
       memory={stage}
+      focusReturn={focusReturn}
       audio={audio}
       slower={slower}
       voices={voices}
@@ -108,7 +124,7 @@ function BuildUpOnDesktop() {
       startWithReply={opensWithReply ? 0 : undefined}
       isSettled={opensAt !== undefined}
       {...(opensAt === undefined ? {} : { opensAt, onStep: keepStep })}
-      onDone={openScene}
+      onDone={goOn}
     />
   );
 }

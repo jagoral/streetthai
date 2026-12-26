@@ -6,7 +6,7 @@ export const aboutMe: MapTopic = {
   access: "pass",
   time: "12 noon",
   promise: "Talk about your stay, your family and your Thai.",
-  bestKnown: "speak-a-little-thai",
+  bestKnown: "im-thirty",
   story:
     "Two of Nat's friends join you. They want to know how long you are staying, how old you are and who you came with. Then they praise your Thai.",
   cultureNotes: [],
@@ -61,6 +61,18 @@ export const aboutMe: MapTopic = {
           localUse: "To a stranger at night you can say that a friend is waiting for you.",
           swapIn: "use this line or the next one, whichever is true",
         },
+        {
+          id: "came-for-the-food",
+          meaning: "I came because I like Thai food.",
+          intent: 'Answer "Why did you come to Thailand?" with one short reason.',
+          hint: "Teaches because inside a sentence: come, because, like, Thai food. The everyday words and no word for I. The first reply asks about Thai food in general, so it does not say plate or dish. The tip: put your own reason after because.",
+          sentence: "statement",
+          to: "new-friend",
+          verbs: ["come", "like"],
+          warnings: [],
+          replies: ["What do you like most?", "Is there Thai food in your country?"],
+          swapIn: "your own reason",
+        },
       ],
     },
     {
@@ -71,12 +83,12 @@ export const aboutMe: MapTopic = {
           id: "im-thirty",
           meaning: "I'm thirty.",
           intent: "Say your age.",
-          hint: "The first reply says clearly who is older: older than me.",
+          hint: "The reply about age says clearly who is older: older than me.",
           sentence: "statement",
           to: "new-friend",
           verbs: [],
           warnings: ["word-for-word"],
-          replies: ["So you're older than me.", "You look younger!"],
+          replies: ["You look younger!", "So you're older than me."],
           localUse:
             'Your answer to "How old are you?", a normal question here, because age decides what people call each other. If you ask it back, ask people of about your own age.',
           swapIn: "your age",
@@ -93,18 +105,6 @@ export const aboutMe: MapTopic = {
           localUse:
             "This word fits any couple, married or not. Husband and wife are in the Family Word Set.",
           swapIn: "husband, wife, friend or family",
-        },
-        {
-          id: "what-to-call-you",
-          meaning: "What should I call you?",
-          intent:
-            "Ask a new friend, who may be older, which name to use. Polite and short; the friend answers with a nickname and often with older sibling in front.",
-          hint: "No word for you, unless the line needs it. The tip, in exactly these words: Dii, good, at the end asks what would be best. If they put pîi, older brother or sister, first, keep it.",
-          sentence: "question",
-          to: "new-friend",
-          verbs: [],
-          warnings: [],
-          replies: ["Just call me Bee.", "Pîi Bee is fine."],
         },
         {
           id: "not-married-yet",
@@ -137,14 +137,16 @@ export const aboutMe: MapTopic = {
       title: "Your Thai",
       phrases: [
         {
-          id: "speak-a-little-thai",
-          meaning: "I can speak a little Thai.",
-          intent: "Say modestly that you can speak a little Thai.",
-          sentence: "statement",
+          id: "what-to-call-you",
+          meaning: "What should I call you?",
+          intent:
+            "Ask a new friend, who may be older, which name to use. Polite and short; the friend answers with a nickname and often with older sibling in front.",
+          hint: "No word for you, unless the line needs it. The tip, in exactly these words: Dii, good, at the end asks what would be best. If they put pîi, older brother or sister, first, keep it.",
+          sentence: "question",
           to: "new-friend",
-          verbs: ["speak", "can"],
-          warnings: ["word-for-word"],
-          replies: ["You speak really well!", "Where did you learn?"],
+          verbs: [],
+          warnings: [],
+          replies: ["Just call me Bee.", "Pîi Bee is fine."],
         },
         {
           id: "not-that-good-yet",
@@ -157,6 +159,17 @@ export const aboutMe: MapTopic = {
           verbs: [],
           warnings: ["word-for-word"],
           replies: ["You are, really!", "Keep practising!"],
+        },
+        {
+          id: "difficult-but-fun",
+          meaning: "It's difficult, but it's fun.",
+          intent: 'Answer "Is Thai difficult?"',
+          hint: "Two describing words the Learner knows, joined by but. The tip shows that any two describing words fit around but, with one example.",
+          sentence: "statement",
+          to: "new-friend",
+          verbs: [],
+          warnings: [],
+          replies: ["You can already say a lot!", "What is the most difficult part?"],
         },
         {
           id: "said-that-right",

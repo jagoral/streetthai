@@ -236,7 +236,7 @@ describe("a finished Topic on a phone", () => {
 
   test("a Topic with a new phrase says nothing of the kind", async () => {
     await open("/topics/greetings", ["how-much", "takeaway"]);
-    await expect.element(link("Start: It was really delicious")).toBeVisible();
+    await expect.element(link("Continue: It was really delicious")).toBeVisible();
     expect(page.getByText(topicDone).elements()).toEqual([]);
     expect(page.getByText("Finished", { exact: true }).elements()).toEqual([]);
   });
@@ -252,7 +252,7 @@ describe("on a desktop", () => {
     await page.viewport(width, height);
     await open("/", everyFree);
     await expect.element(heading(allFree)).toBeVisible();
-    await expect.element(heading("Repeat from How much is this?")).toBeVisible();
+    await expect.element(heading("How much is this?")).toBeVisible();
     await expect.element(page.getByRole("button", { name: "Next phrase" })).toBeVisible();
     const main = page.getByRole("main").element();
     await settle(main);
@@ -273,7 +273,7 @@ describe("on a desktop", () => {
       .toSorted((a, b) => b.meaning.length - a.meaning.length)[0];
     const before = ids[ids.indexOf(long?.id ?? "") - 1] ?? "";
     await open("/", [...ids.filter((id) => id !== before), before], { content: frozenCatalog });
-    await expect.element(heading(`Repeat from ${long?.meaning}`)).toBeVisible();
+    await expect.element(heading(long?.meaning ?? "")).toBeVisible();
     const main = page.getByRole("main").element();
     await settle(main);
     expect(main.scrollHeight).toBeLessThanOrEqual(main.clientHeight);
@@ -285,20 +285,28 @@ describe("on a desktop", () => {
     await open("/", greetings);
     await expect.element(heading("I'll pay in cash.")).toBeVisible();
     expect(page.getByText(allFree).elements()).toEqual([]);
+    const count = page.getByText(/^\d+ of \d+ opened$/);
     const seen: (string | undefined)[] = [];
     for (const _ of everyFree) {
       await page.getByRole("button", { name: "Next phrase" }).click();
       await expect.element(heading(allFree)).toBeVisible();
       seen.push(document.querySelector("main h2.text-ui-title")?.textContent);
     }
-    expect(seen.at(0)).toBe("Repeat from How much is this?");
+    expect(count.elements()).toEqual([]);
+    expect(seen.at(0)).toBe("How much is this?");
     expect(new Set(seen).size).toBe(everyFree.length);
+    for (const _ of everyFree) {
+      await page.getByRole("button", { name: "Previous phrase" }).click();
+      await expect.element(heading(allFree)).toBeVisible();
+    }
+    expect(count.elements()).toEqual([]);
   });
 
   test("a finished Topic says so and leads on to the next one", async () => {
     await page.viewport(1280, 800);
     await open("/topics/greetings", greetings);
-    await expect.element(page.getByText("Finished", { exact: true })).toBeVisible();
+    await expect.element(link("The Topic greetings, 3 phrases, finished, open")).toBeVisible();
+    await expect.poll(() => page.getByText("Finished", { exact: true }).elements()).toHaveLength(2);
     const next = link("Next: The Topic first-days");
     await expect.element(next).toBeVisible();
     expect(boxOf(next.element()).height).toBe(64);

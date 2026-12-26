@@ -162,6 +162,41 @@ describe("recordPack", () => {
       expect(spoken).toEqual(["สี่ ห้า ... หก 1", "สี่ ห้า ... หก 1"]);
     });
 
+    describe("that people say by another spelling", () => {
+      const high = { soundSpelling: "chán", tone: "high", joinsNext: false } as const;
+      const [politely] = oneOfEach.words;
+      if (politely === undefined) throw new TypeError("no word");
+      const pronoun = (thai: string, soundSpelling: string): StudioPack => {
+        const line = { thai, syllables: [{ ...high, soundSpelling }] };
+        return { ...oneOfEach, words: [{ ...politely, lines: { male: line, female: line } }] };
+      };
+      test.each([
+        ["ฉัน", "chán", "ชั้น"],
+        ["เขา", "káo", "เค้า"],
+      ])(
+        "%s (%s) is read as %s, and the card and the check keep its own",
+        async (thai, said, read) => {
+          const own = { ...wordOnly, pack: pronoun(thai, said) };
+          const { run, spoken } = recorder({ hear: () => `คำว่า ${thai}` });
+          const { pack, reports } = await run(own);
+          expect(spoken).toEqual([`คำว่า ... ${read} 1`, `คำว่า ... ${read} 1`]);
+          expect(pack.automatedChecksPassed).toBe(true);
+          expect(pack.words[0]?.lines.male.thai).toBe(thai);
+          expect(reports[0]?.takes["politely-male"]?.[0]?.thai).toBe(thai);
+          const other = recorder({ hear: () => `คำว่า ${read}` });
+          expect((await other.run(own)).pack.words).toEqual([]);
+        },
+      );
+
+      test("is read as it is written in a phrase", async () => {
+        const come = { ...high, soundSpelling: "maa", tone: "mid" } as const;
+        const polite = { ...high, soundSpelling: "kráp" };
+        const { run, spoken } = recorder();
+        await run({ pack: saying("ฉันมาครับ", [high, come, polite]) });
+        expect(spoken).toContain("ฉันมาครับ 1");
+      });
+    });
+
     test.each([
       ["the sentence was heard with another word", { hear: () => "คำว่า อื่น" }],
       ["there is no pause before it", { pause: 0.05 }],

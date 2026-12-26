@@ -5,14 +5,14 @@
     "line": "มี=mii:m=have ของ=kɔ̌ɔng:r=something มา=maa:m=come ฝาก=fàak:l=as_a_gift *",
     "replies": [
       {
-        "meaning": "Oh, you didn't have to!",
-        "question": false,
-        "line": "ไม่=mâi:f เห็น=hěn:r ต้อง=dtɔ̂ng:f เอา=ao:m มา=maa:m เลย=ləəi:m *"
-      },
-      {
         "meaning": "Thank you so much.",
         "question": false,
         "line": "ขอบคุณ=kɔ̀ɔp:l-kun:m มาก=mâak:f เลย=ləəi:m *"
+      },
+      {
+        "meaning": "Oh, you didn't have to!",
+        "question": false,
+        "line": "ไม่=mâi:f เห็น=hěn:r ต้อง=dtɔ̂ng:f เอา=ao:m มา=maa:m เลย=ləəi:m *"
       }
     ]
   },

@@ -1,0 +1,473 @@
+{
+  "id": "drinks",
+  "automatedChecksPassed": true,
+  "spotCheck": null,
+  "isWhole": true,
+  "wordSet": {
+    "title": "Drinks",
+    "note": "Nám and a fruit make a drink: nám-sôm, orange juice, and nám-má-práao, coconut water.",
+    "endsOn": "get-some-water"
+  },
+  "phrases": [],
+  "prices": [],
+  "dishes": [],
+  "words": [
+    {
+      "id": "word-water",
+      "status": "generated",
+      "meaning": "water",
+      "lines": {
+        "male": {
+          "thai": "น้ำ",
+          "syllables": [
+            {
+              "soundSpelling": "náam",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["water"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/drinks/word-water-male-f3cd54717bd5.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.16],
+              "ends": [0.66],
+              "length": 0.89
+            }
+          }
+        },
+        "female": {
+          "thai": "น้ำ",
+          "syllables": [
+            {
+              "soundSpelling": "náam",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["water"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/drinks/word-water-female-9200d90173a3.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.16],
+              "ends": [0.7],
+              "length": 0.91
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "word-coconut-water",
+      "status": "generated",
+      "meaning": "coconut water",
+      "lines": {
+        "male": {
+          "thai": "น้ำมะพร้าว",
+          "syllables": [
+            {
+              "soundSpelling": "nám",
+              "tone": "high",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "má",
+              "tone": "high",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "práao",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["coconut water"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/drinks/word-coconut-water-male-7a2b5ef683de.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.18, 0.46, 0.6],
+              "ends": [0.44, 0.6, 1.08],
+              "length": 1.28
+            }
+          }
+        },
+        "female": {
+          "thai": "น้ำมะพร้าว",
+          "syllables": [
+            {
+              "soundSpelling": "nám",
+              "tone": "high",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "má",
+              "tone": "high",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "práao",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["coconut water"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/drinks/word-coconut-water-female-0435907f9968.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.16, 0.48, 0.66],
+              "ends": [0.48, 0.66, 1.2],
+              "length": 1.36
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "word-orange-juice",
+      "status": "generated",
+      "meaning": "orange juice",
+      "lines": {
+        "male": {
+          "thai": "น้ำส้ม",
+          "syllables": [
+            {
+              "soundSpelling": "nám",
+              "tone": "high",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "sôm",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["orange juice"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/drinks/word-orange-juice-male-126c2fecd85d.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.18, 0.56],
+              "ends": [0.56, 0.94],
+              "length": 1.18
+            }
+          }
+        },
+        "female": {
+          "thai": "น้ำส้ม",
+          "syllables": [
+            {
+              "soundSpelling": "nám",
+              "tone": "high",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "sôm",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["orange juice"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/drinks/word-orange-juice-female-4b8df246756c.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.16, 0.58],
+              "ends": [0.58, 0.96],
+              "length": 1.2
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "word-lime-juice",
+      "status": "generated",
+      "meaning": "lime juice",
+      "lines": {
+        "male": {
+          "thai": "น้ำมะนาว",
+          "syllables": [
+            {
+              "soundSpelling": "nám",
+              "tone": "high",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "má",
+              "tone": "high",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "naao",
+              "tone": "mid",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["lime juice"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/drinks/word-lime-juice-male-64bbd1e9a8eb.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.18, 0.46, 0.62],
+              "ends": [0.46, 0.6, 1],
+              "length": 1.18
+            }
+          }
+        },
+        "female": {
+          "thai": "น้ำมะนาว",
+          "syllables": [
+            {
+              "soundSpelling": "nám",
+              "tone": "high",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "má",
+              "tone": "high",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "naao",
+              "tone": "mid",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["lime juice"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/drinks/word-lime-juice-female-6512c1a7eb96.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.18, 0.48, 0.64],
+              "ends": [0.48, 0.62, 1.1],
+              "length": 1.28
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "word-soft-drink",
+      "status": "generated",
+      "meaning": "soft drink, such as cola",
+      "lines": {
+        "male": {
+          "thai": "น้ำอัดลม",
+          "syllables": [
+            {
+              "soundSpelling": "nám",
+              "tone": "high",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "àt",
+              "tone": "low",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "lom",
+              "tone": "mid",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["soft drink"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/drinks/word-soft-drink-male-6b7acaee44f9.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.16, 0.46, 0.72],
+              "ends": [0.46, 0.7, 1.02],
+              "length": 1.12
+            }
+          }
+        },
+        "female": {
+          "thai": "น้ำอัดลม",
+          "syllables": [
+            {
+              "soundSpelling": "nám",
+              "tone": "high",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "àt",
+              "tone": "low",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "lom",
+              "tone": "mid",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["soft drink"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/drinks/word-soft-drink-female-fd028c69cb57.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.16, 0.5, 0.78],
+              "ends": [0.5, 0.76, 1.14],
+              "length": 1.28
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "word-soda-water",
+      "status": "generated",
+      "meaning": "soda water",
+      "lines": {
+        "male": {
+          "thai": "โซดา",
+          "syllables": [
+            {
+              "soundSpelling": "soo",
+              "tone": "mid",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "daa",
+              "tone": "mid",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["soda water"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/drinks/word-soda-water-male-3b23d10fee40.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.16, 0.48],
+              "ends": [0.42, 0.78],
+              "length": 1.18
+            }
+          }
+        },
+        "female": {
+          "thai": "โซดา",
+          "syllables": [
+            {
+              "soundSpelling": "soo",
+              "tone": "mid",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "daa",
+              "tone": "mid",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["soda water"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/drinks/word-soda-water-female-db2cb3ca34a6.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.14, 0.48],
+              "ends": [0.42, 0.86],
+              "length": 1.12
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "word-beer",
+      "status": "generated",
+      "meaning": "beer",
+      "lines": {
+        "male": {
+          "thai": "เบียร์",
+          "syllables": [
+            {
+              "soundSpelling": "bia",
+              "tone": "mid",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["beer"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/drinks/word-beer-male-25a9a865e6e0.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.18],
+              "ends": [0.62],
+              "length": 0.89
+            }
+          }
+        },
+        "female": {
+          "thai": "เบียร์",
+          "syllables": [
+            {
+              "soundSpelling": "bia",
+              "tone": "mid",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["beer"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/drinks/word-beer-female-29cd65d3ed30.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.18],
+              "ends": [0.66],
+              "length": 0.91
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "word-wine",
+      "status": "generated",
+      "meaning": "wine",
+      "lines": {
+        "male": {
+          "thai": "ไวน์",
+          "syllables": [
+            {
+              "soundSpelling": "waai",
+              "tone": "mid",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["wine"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/drinks/word-wine-male-9bed9ec8cbf1.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.16],
+              "ends": [0.7],
+              "length": 0.97
+            }
+          }
+        },
+        "female": {
+          "thai": "ไวน์",
+          "syllables": [
+            {
+              "soundSpelling": "waai",
+              "tone": "mid",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["wine"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/drinks/word-wine-female-e65e808870eb.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.16],
+              "ends": [0.82],
+              "length": 1.12
+            }
+          }
+        }
+      }
+    }
+  ],
+  "buildUps": []
+}

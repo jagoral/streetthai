@@ -1,4 +1,5 @@
 import { createFileRoute, useHydrated } from "@tanstack/react-router";
+import { useState, type ReactNode } from "react";
 import { PriceDrillScreen } from "../features/price-drill/price-drill-screen.tsx";
 import { PriceDrillStage } from "../features/price-drill/price-drill-stage.tsx";
 import { readPricesSearch } from "../features/price-drill/prices-search.parse.ts";
@@ -9,12 +10,15 @@ import {
 } from "../features/price-drill/prices-search.ts";
 import { phrasesOf } from "../features/topics/topic-words.ts";
 import { wordsOf } from "../features/words/set-words.ts";
-import { useTitleFocusAfter } from "../lib/title-focus.ts";
 import { ByWidth } from "../stage/by-width.tsx";
+import { pricesTitle } from "../features/price-drill/prices-words.ts";
+import { pageTitle } from "../lib/page-title.ts";
+import { createStageMemory } from "../stage/stage-memory.ts";
 
 export const Route = createFileRoute("/prices")({
   validateSearch: readPricesSearch,
   loader: ({ context }) => context.content.listPrices(),
+  head: () => pageTitle(pricesTitle),
   component: PriceDrillPage,
 });
 
@@ -22,7 +26,6 @@ function PriceDrillPage() {
   const prices = Route.useLoaderData();
   const { audio, listScroll, stage } = Route.useRouteContext();
   const opened = useOpenedIn();
-  useTitleFocusAfter();
   const link = pricesBack(opened);
   const list = listOf(opened);
   const onPhone: PricesExit = { link, onLeave: () => listScroll.returnTo(list) };
@@ -33,12 +36,38 @@ function PriceDrillPage() {
       else stage.backTo = list;
     },
   };
-  return (
-    <ByWidth
-      phone={<PriceDrillScreen prices={prices} audio={audio} exit={onPhone} />}
-      desktop={<PriceDrillStage prices={prices} audio={audio} memory={stage} exit={onDesktop} />}
-    />
+  const isRunning = useHydrated();
+  const [untouched] = useState(createStageMemory);
+  const shared = {
+    prices,
+    audio,
+    memory: isRunning ? stage : untouched,
+    random: isRunning ? random : unmixed,
+  };
+  const phone = <PriceDrillScreen {...shared} exit={onPhone} />;
+  const desktop = <PriceDrillStage {...shared} exit={onDesktop} />;
+  return isRunning ? (
+    <ByWidth phone={phone} desktop={desktop} />
+  ) : (
+    <WithoutAmounts>
+      <ByWidth phone={phone} desktop={desktop} />
+    </WithoutAmounts>
   );
+}
+
+const random = () => Math.random();
+const unmixed = () => 0;
+
+interface WithoutAmountsProps {
+  children: ReactNode;
+}
+
+/**
+ * The page as the build writes it and the phone stores it. It cannot know the order of this run, so its amounts
+ * stay hidden until the app runs and mixes them.
+ */
+function WithoutAmounts({ children }: WithoutAmountsProps) {
+  return <div className="contents [&_[data-result]>*]:invisible">{children}</div>;
 }
 
 /** Where the exercise was opened, as far as this build has it. The first render does not know it. */

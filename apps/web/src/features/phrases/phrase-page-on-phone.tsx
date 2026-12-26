@@ -1,6 +1,8 @@
 import { phraseGate } from "@streetthai/content";
 import { getRouteApi, useNavigate } from "@tanstack/react-router";
+import { useEffect, useRef } from "react";
 import { useAccess } from "../../billing/access-store.ts";
+import { forgetListStart } from "../../lib/list-start.ts";
 import { listSearch } from "../saved/list-search.ts";
 import { openRowBeside } from "../saved/saved-rows.ts";
 import { useSetBehind, useSimpleBehind } from "../saved/use-list-name.ts";
@@ -11,12 +13,15 @@ import { AlsoSayRow } from "./also-say-row.tsx";
 import { useReturnToRow } from "./also-say.tsx";
 import { PhraseCardScreen, type PhraseCardScreenProps } from "./phrase-card-screen.tsx";
 import { usePhraseVoices } from "./phrase-voices.tsx";
+import { SceneLine } from "./scene-line.tsx";
+import { sceneNews, scenePlaceOf } from "./scene-place.ts";
 import { useAtReplies } from "./use-at-replies.ts";
 import { usePhraseCards } from "./use-phrase-cards.ts";
 
 /**
  * The open phrase on a phone. The address of its replies opens the same card with the first reply large. Every
- * phrase opens in this one page, so the player stays while the Learner goes on.
+ * phrase opens in this one page, so the player stays while the Learner goes on. When the list opened
+ * the page, Back leads to the row of the phrase that is open now.
  */
 export function PhrasePageOnPhone() {
   const { card } = phrase.useLoaderData();
@@ -44,10 +49,27 @@ export function PhrasePageOnPhone() {
       stage.returnsTo = { id: simple.id, step: undefined };
     });
   const topic = content.topics.find(({ id }) => id === card.topicId);
+  const listName = list ?? (set === undefined ? phrasesOf(card.topicId) : wordsOf(set.id));
+  const standsAlone = list === "words" || set !== undefined || simple !== undefined;
+  const hasMoved = useRef(false);
+  useEffect(() => {
+    if (standsAlone) {
+      hasMoved.current = false;
+      return;
+    }
+    const wasMoved = hasMoved.current;
+    hasMoved.current = focusReturn.follow(listName, card.id);
+    if (!hasMoved.current && !wasMoved) return;
+    stage.lastOpen.set(listName, card.id);
+    forgetListStart(listName);
+  }, [card.id, focusReturn, listName, stage, standsAlone]);
   if (topic === undefined) return null;
-  const listName = list ?? (set === undefined ? phrasesOf(topic.id) : wordsOf(set.id));
+  const isInTopic = !standsAlone && list !== "saved";
   return (
     <PhraseCardScreen
+      scenePlace={isInTopic ? scenePlaceOf(topic, card) : undefined}
+      sceneText={isInTopic ? sceneNews(topic, card)?.text : undefined}
+      foot={isInTopic ? (other) => <SceneLine topic={topic} card={other} /> : undefined}
       card={card}
       topic={topic}
       set={set}
@@ -56,7 +78,7 @@ export function PhrasePageOnPhone() {
       slower={slower}
       voices={voices}
       memory={stage}
-      {...useWalk(list === "words" || set !== undefined || simple !== undefined)}
+      {...useWalk(standsAlone)}
       onOpen={({ id }) =>
         void navigate({
           to: "/phrases/$id",
@@ -77,7 +99,12 @@ export function PhrasePageOnPhone() {
           <AlsoSayRow fuller={fuller} simple={id} memory={id === card.id ? stage : undefined} />
         );
       }}
-      onBack={toRow ?? (() => listScroll.returnTo(listName))}
+      onBack={
+        toRow ??
+        (() => {
+          if (!hasMoved.current) listScroll.returnTo(listName);
+        })
+      }
       onDone={() => {
         if (toRow !== undefined) {
           toRow();
@@ -88,6 +115,7 @@ export function PhrasePageOnPhone() {
           return;
         }
         stage.lastOpen.set(listName, card.id);
+        forgetListStart(listName);
         focusReturn.leftFrom(listName, card.id);
       }}
     />

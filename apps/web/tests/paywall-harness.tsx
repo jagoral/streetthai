@@ -1,3 +1,4 @@
+import { noPlaces } from "../src/features/topics/places.ts";
 import { loadFonts, type PageSize } from "./screen-checks.ts";
 import { resetZoom } from "./zoom-text.ts";
 import type { PhraseCard, TopicSummary } from "@streetthai/content";
@@ -185,6 +186,7 @@ async function preparePaywall({
         phrase={phrase}
         topics={frozenCatalog.topics}
         sets={[]}
+        places={noPlaces}
         hasPrices={false}
         hasAnswers={false}
         topic={frozenCatalog.topics.find(({ id }) => id === topic) ?? topicWith(phrase?.id)}

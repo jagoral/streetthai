@@ -15,6 +15,7 @@ import { useLearnerVoice } from "../learner/use-learner-voice.ts";
 import { SavedPane } from "../saved/saved-pane.tsx";
 import type { PhraseSave, SavedHere } from "../saved/use-saved.tsx";
 import { SettingsPane } from "../settings/settings-pane.tsx";
+import type { Places } from "../topics/places.ts";
 import { TopicsPane } from "../topics/topics-pane.tsx";
 import { WordsPane } from "../words/words-pane.tsx";
 import { DelayedDialog } from "./delayed-dialog.tsx";
@@ -37,6 +38,7 @@ export interface PaywallDesktopFrameProps {
   clickSoundsSetting: ClickSoundsSetting;
   topics: readonly TopicSummary[];
   sets: readonly WordSetSummary[];
+  places: Places;
   /** Whether the list of Topics leads to Listen to prices. */
   hasPrices: boolean;
   /** Whether it leads to Listen to answers. */
@@ -174,6 +176,7 @@ function OfferPane({
   clickSoundsSetting,
   topics,
   sets,
+  places,
   hasPrices,
   hasAnswers,
   set,
@@ -219,6 +222,7 @@ function OfferPane({
         memory={memory}
         savedCount={saved?.rows?.length}
         sets={sets}
+        places={places}
         hasPrices={hasPrices}
         hasAnswers={hasAnswers}
         onReopen={onClose}

@@ -1,0 +1,346 @@
+{
+  "id": "i-you-we",
+  "automatedChecksPassed": true,
+  "spotCheck": null,
+  "isWhole": true,
+  "wordSet": {
+    "title": "I, you, we",
+    "note": "Thai often leaves out “I” and “you”. Not sure of an adult's age? Say pîi, not bpâa or lung.",
+    "endsOn": "this-is-my-friend"
+  },
+  "phrases": [],
+  "prices": [],
+  "dishes": [],
+  "words": [
+    {
+      "id": "word-i",
+      "status": "generated",
+      "meaning": "I",
+      "lines": {
+        "male": {
+          "thai": "ผม",
+          "syllables": [
+            {
+              "soundSpelling": "pǒm",
+              "tone": "rising",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["I"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/i-you-we/word-i-male-f787fd3c5ab1.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.2],
+              "ends": [0.56],
+              "length": 0.81
+            }
+          }
+        },
+        "female": {
+          "thai": "ฉัน",
+          "syllables": [
+            {
+              "soundSpelling": "chán",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["I"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/i-you-we/word-i-female-ace5dfa3911e.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.16],
+              "ends": [0.68],
+              "length": 0.86
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "word-we",
+      "status": "generated",
+      "meaning": "we",
+      "lines": {
+        "male": {
+          "thai": "เรา",
+          "syllables": [
+            {
+              "soundSpelling": "rao",
+              "tone": "mid",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["we"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/i-you-we/word-we-male-ad8e8ccb1f7e.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.18],
+              "ends": [0.42],
+              "length": 0.81
+            }
+          }
+        },
+        "female": {
+          "thai": "เรา",
+          "syllables": [
+            {
+              "soundSpelling": "rao",
+              "tone": "mid",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["we"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/i-you-we/word-we-female-3ee3ac845486.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.16],
+              "ends": [0.6],
+              "length": 0.81
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "word-you-older",
+      "status": "generated",
+      "meaning": "you (to somebody a little older)",
+      "lines": {
+        "male": {
+          "thai": "พี่",
+          "syllables": [
+            {
+              "soundSpelling": "pîi",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["you"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/i-you-we/word-you-older-male-58fa5cbe8bd7.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.16],
+              "ends": [0.6],
+              "length": 0.91
+            }
+          }
+        },
+        "female": {
+          "thai": "พี่",
+          "syllables": [
+            {
+              "soundSpelling": "pîi",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["you"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/i-you-we/word-you-older-female-c0bc7a4ac57e.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.12],
+              "ends": [0.62],
+              "length": 0.81
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "word-you-younger",
+      "status": "generated",
+      "meaning": "you (to somebody younger)",
+      "lines": {
+        "male": {
+          "thai": "น้อง",
+          "syllables": [
+            {
+              "soundSpelling": "nɔ́ɔng",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["you"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/i-you-we/word-you-younger-male-37de38c44761.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.16],
+              "ends": [0.6],
+              "length": 0.84
+            }
+          }
+        },
+        "female": {
+          "thai": "น้อง",
+          "syllables": [
+            {
+              "soundSpelling": "nɔ́ɔng",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["you"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/i-you-we/word-you-younger-female-6973e5d28d48.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.18],
+              "ends": [0.72],
+              "length": 0.89
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "word-you-older-man",
+      "status": "generated",
+      "meaning": "you (to a man about your parents' age)",
+      "lines": {
+        "male": {
+          "thai": "ลุง",
+          "syllables": [
+            {
+              "soundSpelling": "lung",
+              "tone": "mid",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["you"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/family/word-uncle-male-14b6854ea535.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.44],
+              "ends": [0.8],
+              "length": 0.99
+            }
+          }
+        },
+        "female": {
+          "thai": "ลุง",
+          "syllables": [
+            {
+              "soundSpelling": "lung",
+              "tone": "mid",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["you"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/family/word-uncle-female-a6e1ba49a571.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.3],
+              "ends": [0.72],
+              "length": 0.94
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "word-you-older-woman",
+      "status": "generated",
+      "meaning": "you (to a woman about your parents' age)",
+      "lines": {
+        "male": {
+          "thai": "ป้า",
+          "syllables": [
+            {
+              "soundSpelling": "bpâa",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["you"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/family/word-aunt-male-a37bfeeb0bec.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.46],
+              "ends": [0.86],
+              "length": 1.12
+            }
+          }
+        },
+        "female": {
+          "thai": "ป้า",
+          "syllables": [
+            {
+              "soundSpelling": "bpâa",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["you"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/family/word-aunt-female-9642f831f55b.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.1],
+              "ends": [0.62],
+              "length": 0.86
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "word-he-she-they",
+      "status": "generated",
+      "meaning": "he, she, they",
+      "lines": {
+        "male": {
+          "thai": "เขา",
+          "syllables": [
+            {
+              "soundSpelling": "káo",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["he she they"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/i-you-we/word-he-she-they-male-a2f17d9867fb.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.14],
+              "ends": [0.64],
+              "length": 0.94
+            }
+          }
+        },
+        "female": {
+          "thai": "เขา",
+          "syllables": [
+            {
+              "soundSpelling": "káo",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["he she they"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/i-you-we/word-he-she-they-female-6b0aec6a8e2c.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.1],
+              "ends": [0.62],
+              "length": 0.89
+            }
+          }
+        }
+      }
+    }
+  ],
+  "buildUps": []
+}

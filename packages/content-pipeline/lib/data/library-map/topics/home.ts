@@ -74,7 +74,7 @@ export const home: MapTopic = {
           to: "condo",
           verbs: ["come"],
           warnings: [],
-          replies: ["Yes, sign here.", "Not yet."],
+          replies: ["Not yet.", "Yes, sign here."],
         },
       ],
     },
@@ -122,7 +122,7 @@ export const home: MapTopic = {
           to: "condo",
           verbs: [],
           warnings: [],
-          replies: ["I'll come and look.", "Which room are you in?"],
+          replies: ["Which room are you in?", "I'll come and look."],
         },
         {
           id: "internet-down",
@@ -237,7 +237,7 @@ export const home: MapTopic = {
           to: "condo",
           verbs: [],
           warnings: [],
-          replies: ["Send me the slip too, please.", "The money's in, thank you."],
+          replies: ["The money's in, thank you.", "Send me the slip too, please."],
           localUse: "For the rent, or any payment you have just made by bank app.",
         },
         {

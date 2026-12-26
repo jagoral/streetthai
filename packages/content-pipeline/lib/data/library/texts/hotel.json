@@ -1,4 +1,21 @@
 {
+  "a-cheaper-one": {
+    "meaning": "Do you have a cheaper one?",
+    "tip": "Say it after you hear the price. The same line works at a market or in a shop.",
+    "line": "มี=mii:m=have ถูก=tùuk:l=cheap กว่า=gwàa:l=more_than นี้=níi:h=this ไหม=mái:h=or_not? *",
+    "replies": [
+      {
+        "meaning": "Yes, but only with a fan.",
+        "question": false,
+        "line": "มี=mii:m _ แต่=dtɛ̀ɛ:l เป็น=bpen:m ห้อง=hɔ̂ng:f พัดลม=pát:h-lom:m *"
+      },
+      {
+        "meaning": "Sorry, this is the cheapest.",
+        "question": false,
+        "line": "ขอโทษ=kɔ̌ɔ:r-tôot:f ด้วย=dûai:f _ นี่=nîi:f ถูก=tùuk:l สุด=sùt:l แล้ว=lɛ́ɛo:h *"
+      }
+    ]
+  },
   "a-towel": {
     "meaning": "A towel, please.",
     "tip": "For one more, say ìik pʉ̌ʉn, one more piece, at the end instead of nɔ̀i.",
@@ -166,6 +183,23 @@
         "meaning": "Yes, here is your luggage ticket.",
         "question": false,
         "line": "ได้=dâai:f _ นี่=nîi:f บัตร=bàt:l รับ=ráp:h กระเป๋า=grà:l-bpǎo:r *"
+      }
+    ]
+  },
+  "leaving-tomorrow": {
+    "meaning": "I'm leaving tomorrow.",
+    "tip": "For another day, change only the first word: wan-níi, today, or má-rʉʉn, the day after tomorrow.",
+    "line": "พรุ่งนี้=prûng:f-níi:h=tomorrow จะ=jà:l=will ไป=bpai:m=go แล้ว=lɛ́ɛo:h=already *",
+    "replies": [
+      {
+        "meaning": "What time are you leaving?",
+        "question": true,
+        "line": "ออก=ɔ̀ɔk:l กี่โมง=gìi:l-moong:m *"
+      },
+      {
+        "meaning": "Where are you going next?",
+        "question": true,
+        "line": "ไป=bpai:m ไหน=nǎi:r ต่อ=dtɔ̀ɔ:l *"
       }
     ]
   },
