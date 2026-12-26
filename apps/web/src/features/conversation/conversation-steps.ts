@@ -7,26 +7,14 @@ import {
   type WordLine,
 } from "@streetthai/content";
 import { meantWords } from "../phrases/word-meanings.ts";
-
-/** What the Learner said about themselves. It stays on this device. */
-export interface Choices {
-  /** Empty until they write one. */
-  readonly name: string;
-  /** The id of a country, or `another` for one without a line. */
-  readonly country: string | undefined;
-  /** What the Learner wrote for a country without a line. It stays on the device, as the name does. */
-  readonly ownCountry: string;
-  /** The id of an occupation, or `none`, which takes the question back. */
-  readonly occupation: string | undefined;
-}
-
-export type StepKey = (typeof stepKeys)[number];
-
-/** `learn`: line by line. `talk`: the same conversation from memory, which the Learner begins. */
-export type Part = "learn" | "talk";
-
-/** A page with the Learner's lines. `lines`: before Talk with Bee. `done`: after it. */
-export type EndPage = "lines" | "done";
+import {
+  keysOf,
+  otherVoice,
+  type Choices,
+  type EndPage,
+  type Part,
+  type StepKey,
+} from "./conversation-places.ts";
 
 /** How the lines of a part are said, and what stands around them. */
 export interface TalkPart {
@@ -65,28 +53,6 @@ export interface ConversationStep {
   readonly card: ConversationCard;
   readonly line: WordLine;
   readonly words: readonly StepWord[];
-}
-
-export const noChoices: Choices = {
-  name: "",
-  country: undefined,
-  ownCountry: "",
-  occupation: undefined,
-};
-
-/**
- * The keys of the lines in the order they are said. After “None of these” there is no line about work. The
- * talk from memory leaves its question out too, but whoever starts the lines again is asked again.
- */
-export function keysOf(
-  part: Part,
-  { occupation }: Pick<Choices, "occupation">,
-): readonly StepKey[] {
-  return stepKeys.filter((key) => {
-    if (key === "own-hello") return part === "talk";
-    if (occupation !== "none") return true;
-    return key !== "own-work" && (key !== "ask-work" || part === "learn");
-  });
 }
 
 export function speakerOf(key: StepKey): Speaker {
@@ -167,24 +133,6 @@ export function saidIds({ country, occupation }: Choices): readonly string[] {
 export function spelled(syllables: readonly Pick<Syllable, "soundSpelling">[]): string {
   return syllables.map(({ soundSpelling }) => soundSpelling).join("-");
 }
-
-export function otherVoice(voice: Voice): Voice {
-  return voice === "male" ? "female" : "male";
-}
-
-const stepKeys = [
-  "own-hello",
-  "hello",
-  "own-name",
-  "ask-name",
-  "name",
-  "ask-country",
-  "own-country",
-  "ask-work",
-  "own-work",
-  "nice",
-  "nice-too",
-] as const;
 
 const neighbourKeys = [
   "hello",
