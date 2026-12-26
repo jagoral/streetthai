@@ -46,6 +46,7 @@ import {
 import { VoiceSwitch } from "./voice-switch.tsx";
 import { meantWords, useWordMeanings } from "./word-meanings.ts";
 import { WordSwitch, useWordSwitch } from "./word-switch.tsx";
+import { inWholeNames } from "../../lib/in-whole-names.ts";
 
 export interface PhraseStageProps {
   card: NotedPhrase;
@@ -175,7 +176,7 @@ export function PhraseStage({
   const tip = (
     <>
       <span className="font-medium text-foreground">Tip </span>
-      {card.tip}
+      {inWholeNames(card.tip)}
     </>
   );
 
@@ -277,7 +278,7 @@ export function PhraseStage({
                     className="flex min-h-32.5 w-142 flex-col gap-1.5"
                   >
                     <PopoverTitle className="text-ui-sm text-muted-foreground">Tip</PopoverTitle>
-                    <p className="text-ui-lead">{card.tip}</p>
+                    <p className="text-ui-lead">{inWholeNames(card.tip)}</p>
                     {sounds !== undefined && (
                       <OpensSounds onClick={sounds.onClick} className={soundsClassName}>
                         {soundsTitle}
