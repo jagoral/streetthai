@@ -21,7 +21,7 @@ export interface LineRowPartsProps {
   /** What stands before the label, such as an arrow back. */
   lead?: ReactNode;
   /** The English of the line, without its last full stop. */
-  sentence: string;
+  sentence: ReactNode;
   /** What a tap does: a small Play, an arrow or a lock. Or `SavedMark` in a row that leads back. */
   sign?: ReactNode;
   /** Whether the row is the filled one, whose line is large. */

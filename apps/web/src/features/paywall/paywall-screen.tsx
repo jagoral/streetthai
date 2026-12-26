@@ -88,6 +88,7 @@ function PaywallContent(props: PaywallScreenProps) {
         db={paywall.db}
         clock={clock}
         onSignedIn={paywall.finishSignIn}
+        finalFocus={paywall.signInOpener}
       />
       <CheckoutPopup paywall={paywall} />
     </>

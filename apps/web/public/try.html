@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="robots" content="noindex" />
-    <title>Try two changes</title>
+    <title>Try three changes</title>
     <style>
       :root {
         --bg: #f9f7f8;
@@ -112,9 +112,9 @@
   </head>
   <body>
     <main>
-      <h1>Try two changes</h1>
+      <h1>Try three changes</h1>
       <p class="soft">
-        About three minutes, with the sound on. The buttons pretend that you have learned for some
+        About four minutes, with the sound on. The buttons pretend that you have learned for some
         days. To come back here, use the back button of your browser or open the link again.
       </p>
 
@@ -161,6 +161,24 @@
         </select>
         <button type="button" data-country="">Open the phrase</button>
         <p class="ask"><strong>One question:</strong> does this feel like your own sentence?</p>
+      </section>
+
+      <section>
+        <h2>3. When they ask you something back</h2>
+        <p class="soft">On a phone. You order something, and the seller asks a question.</p>
+        <ol>
+          <li>
+            Press the first button. The seller asks, and under the question stands what you can say.
+          </li>
+          <li>Press the small Play beside it and say it aloud.</li>
+          <li>Come back here for a question about yourself.</li>
+        </ol>
+        <button type="button" data-to="/phrases/have-this-one/replies">The seller asks</button>
+        <button type="button" class="second" data-to="/phrases/my-name-sam">
+          A question about yourself
+        </button>
+        <p class="soft">On this second page tap “Where are you from?”.</p>
+        <p class="ask"><strong>One question:</strong> would you now dare to answer?</p>
       </section>
     </main>
     <script>
@@ -221,6 +239,7 @@
           country: document.getElementById("country").value,
         });
         if (target.dataset.day !== undefined) return location.assign("/");
+        if (target.dataset.to !== undefined) return location.assign(target.dataset.to);
         location.assign("/phrases/from-uk");
       });
     </script>

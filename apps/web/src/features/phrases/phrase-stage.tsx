@@ -5,6 +5,7 @@ import { useLayoutEffect, useRef, useState } from "react";
 import type { AudioPlayer } from "../../audio/audio-player.ts";
 import { useSlower, type SlowerStore } from "../../audio/slower-store.ts";
 import { useHeard } from "../../audio/use-heard.ts";
+import { useRepliesAhead } from "../../audio/use-clips-ahead.ts";
 import { useClipPlayback, type ClipPlayback } from "../../audio/use-clip-playback.ts";
 import { ClipError, PlayButton } from "../../components/play-button.tsx";
 import { SaidAfterSound } from "../../components/said-after-sound.tsx";
@@ -116,6 +117,7 @@ export function PhraseStage({
     autoPlay: url !== undefined && url === startUrl,
     playbackRate: isSlower ? slowerRate : 1,
   });
+  useRepliesAhead(audio, card, chosen);
   const ride = useBallRide({ playback, line: large.line, motion });
   useHeard(playback, reply === undefined ? onMeet : undefined);
   const stage = useRef<HTMLDivElement>(null);
