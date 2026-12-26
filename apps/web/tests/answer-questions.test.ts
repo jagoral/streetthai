@@ -137,6 +137,16 @@ test("every phrase asked in the free Topics has a third choice that somebody cou
   expect(without.map(({ id }) => id)).toEqual([]);
 });
 
+test("wherever a Learner begins in the free Topics, a run opens after the phrases that its row names", async () => {
+  const cards = await freeCards();
+  const closed = cards.slice(firstPhrases - 1).flatMap((_, index) => {
+    const met = cards.slice(index, index + firstPhrases);
+    const run = answerQuestions({ met, starters: cards }, randomFrom(index + 1));
+    return run.length < shortestRun ? [met[0]?.id] : [];
+  });
+  expect(closed).toEqual([]);
+});
+
 test("a run does not open for a Learner who met one phrase or none", () => {
   expect(answerQuestions({ met: [], starters: library }, randomFrom(4))).toEqual([]);
   expect(answerQuestions({ met: library.slice(0, 1), starters: library }, randomFrom(4))).toEqual(

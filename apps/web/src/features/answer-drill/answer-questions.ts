@@ -6,6 +6,7 @@ import {
   type Voice,
 } from "@streetthai/content";
 import { shuffled, type Random } from "../../lib/shuffled.ts";
+import { firstPhrases } from "./answers-words.ts";
 import { believableAnswers } from "./believable-answers.ts";
 
 /** A Phrase Card as this exercise needs it. */
@@ -61,7 +62,8 @@ export interface HeardAnswer {
  * before it. After them come the phrases that were not asked before, and then the others, the one asked longest
  * ago first. It never asks about a phrase that the Learner did not meet, so it is shorter while they met few,
  * and empty below `shortestRun`. A run opens with a new phrase, so that it does not look like the last one. A
- * phrase that comes back gets its other answer.
+ * phrase that comes back gets its other answer. After `firstPhrases` the way to the exercise says that it is open, so
+ * a run with too few phrases that need the ear is filled with easier ones.
  */
 export function answerQuestions(
   { met, starters, heard = new Map() }: AnswerSource,
@@ -75,7 +77,10 @@ export function answerQuestions(
   const isNew = ({ id }: Pick<AskedPhrase, "id">) => !heard.has(id);
   const others = starters.filter(({ id }) => !metIds.has(id));
   const pool = [...met, ...others].flatMap(answersOf).filter(({ isShort }) => isShort);
-  const askable = shuffled(met, random).filter(needsTheEar);
+  const mixed = shuffled(met, random);
+  const best = mixed.filter(needsTheEar);
+  const isEnough = best.length >= shortestRun || met.length < firstPhrases;
+  const askable = isEnough ? best : [...best, ...mixed.filter(isEasier)];
   const heardIds = [...heard.keys()];
   const waiting = askable
     .filter((phrase) => !isMissed(phrase))
@@ -109,6 +114,15 @@ export function answerQuestions(
  */
 export function needsTheEar(phrase: AskedPhrase): boolean {
   return !neverAsked.has(phrase.id) && hasTwoAnswers(phrase);
+}
+
+/** Whether a phrase can be asked although only one of its answers can stand among the choices. */
+function isEasier(phrase: AskedPhrase): boolean {
+  return (
+    !neverAsked.has(phrase.id) &&
+    !needsTheEar(phrase) &&
+    answersOf(phrase).some(({ isShort }) => isShort)
+  );
 }
 
 /** Whether both answers to a phrase can stand side by side, and one of them is short enough to be asked. */
