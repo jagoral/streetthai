@@ -12,6 +12,7 @@ import {
   lineRowInGridClassName,
   lineRowsClassName,
 } from "./line-row.tsx";
+import { AllergyLine } from "./allergy-line.tsx";
 import type { PhraseVoices } from "./phrase-voices.tsx";
 import { useCardFit } from "./use-card-fit.ts";
 import { useLineChange } from "./use-line-change.ts";
@@ -129,6 +130,7 @@ export function CardBody({
           />
         </button>
       )}
+      {large !== undefined && <AllergyLine phrase={card} className="pt-1 pb-3 text-ui-md" />}
       {steps !== undefined && (
         <div
           data-slot="card-own"
@@ -165,6 +167,7 @@ export function CardBody({
             {large === undefined && aside}
           </div>
           {large === undefined && also}
+          {large === undefined && <AllergyLine phrase={card} className="pt-1.5 text-ui-md" />}
           <div
             data-slot="card-strokes"
             className="flex flex-1 flex-col justify-center py-3.5 group-data-[heading=small]/card:py-2"

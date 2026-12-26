@@ -20,7 +20,7 @@ import { FakeRideMotion } from "./fake-ride-motion.ts";
 import { frozenCatalog } from "./frozen-pack.ts";
 import type { MountedRoutes } from "./router-harness.tsx";
 import { free, paid } from "./topic-page.tsx";
-import { expectReadable, rgb, saidAfterSound, settle } from "./screen-checks.ts";
+import { boxOf, expectReadable, rgb, saidAfterSound, settle } from "./screen-checks.ts";
 
 const howMuch = phraseCard("how-much");
 
@@ -331,6 +331,17 @@ test("in a very low window the stage scrolls under a player that stays in sight"
 interface MountedPhrases extends MountedRoutes {
   audio: FakeAudioPlayer;
 }
+
+test("the line on allergies has one place over the cards, also while a reply is large", async () => {
+  mount("how-much", free, { id: "eat-jee", meaning: "I eat strict vegan food (jee)." });
+  const line = page.getByText(/^Allergy: “I eat strict vegan food \(jee\)” does not tell the cook/);
+  await expect.element(line).toBeVisible();
+  const place = boxOf(line.element());
+  await userEvent.keyboard("1");
+  await expect.element(page.getByText("They may say", { exact: true }).first()).toBeVisible();
+  await settle(line.element());
+  expect(boxOf(line.element()).top).toBeCloseTo(place.top, 0);
+});
 
 function mount(
   id: string,

@@ -302,6 +302,17 @@ interface MountOptions {
   leaves?: boolean;
 }
 
+test("the line on allergies follows the phrase it names, also while a reply is large", async () => {
+  await mount({ ...card, id: "vegetarian", meaning: "I'm vegetarian." });
+  const line = page.getByText(/^Allergy: “I'm vegetarian” does not tell the cook about an allergy/);
+  await expect.element(line).toBeVisible();
+  expect(boxOf(line.element()).top).toBeGreaterThanOrEqual(boxOf(title.element()).bottom);
+  await rows.second.click();
+  await expect.element(rows.own).toBeVisible();
+  expect(boxOf(line.element()).top).toBeGreaterThanOrEqual(boxOf(rows.own.element()).bottom);
+  expect(boxOf(line.element()).bottom).toBeLessThan(boxOf(title.element()).top);
+});
+
 async function mount(
   phrase: PhraseCard = card,
   {
