@@ -136,7 +136,7 @@ export function PhrasePageOnPhone({ onMeet }: Pick<PhraseCardScreenProps, "onMee
       also={({ id }) => {
         const version = content.fullerVersion(id);
         if (version === undefined) {
-          const words = isInTopic ? wordsOfPhrase(content, id) : undefined;
+          const words = isInTopic ? wordsOfPhrase(content, id, ownHint(id)) : undefined;
           return (
             words && (
               <WordsRow words={words} phrase={id} memory={id === card.id ? stage : undefined} />

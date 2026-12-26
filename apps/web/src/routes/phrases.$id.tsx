@@ -155,7 +155,7 @@ function PhraseOnDesktop({ onMeet }: PhrasePageProps) {
       saved={saved}
       set={set}
       simple={simple}
-      words={standsAlone ? undefined : wordsOfPhrase(content, card.id)}
+      words={standsAlone ? undefined : wordsOfPhrase(content, card.id, ownHint(card.id))}
       hint={ownHint(card.id)}
       fuller={
         fuller && {
