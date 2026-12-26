@@ -69,8 +69,11 @@ function PhrasePages() {
  * phrase is no place.
  */
 function useRememberPlace(card: TopicPhrase, isInTopic: boolean): (() => void) | undefined {
-  const { access, places } = Route.useRouteContext();
+  const { access, places, stage } = Route.useRouteContext();
   const counts = phraseGate(card, useAccess(access)) === "open" && isInTopic;
+  useEffect(() => {
+    if (stage.homeVisit?.held?.phrase.id !== card.id) stage.homeVisit = undefined;
+  }, [card, stage]);
   useEffect(() => {
     if (counts) places.open(card);
   }, [card, counts, places]);
