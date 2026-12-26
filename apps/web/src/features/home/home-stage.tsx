@@ -26,16 +26,17 @@ import { ignoreHeldKey, keepFocus, useStageKeys } from "../../stage/stage-keys.t
 import type { StageMemory } from "../../stage/stage-memory.ts";
 import { useStageWindow } from "../../stage/stage-window.ts";
 import { StageWords } from "../../stage/stage-words.tsx";
+import { DEFAULT_REPLY_VOICE } from "../phrases/phrase-voices.tsx";
 import { useCardPlayback } from "../phrases/use-card-playback.ts";
 import { useWordMeanings } from "../phrases/word-meanings.ts";
 import { WordSwitch, useWordSwitch } from "../phrases/word-switch.tsx";
 import { usePhraseCards } from "../phrases/use-phrase-cards.ts";
-import { openerIn, type FocusReturn } from "../../lib/focus-return.ts";
+import type { FocusReturn } from "../../lib/focus-return.ts";
 import { SkippedNote } from "../conversation/skipped-note.tsx";
-import { SoundsLink, soundsTitle } from "../sounds/sounds-link.tsx";
 import { FinishedNote } from "../topics/finished-note.tsx";
 import { TopicPicture } from "../topics/topic-picture.tsx";
 import type { HomeContent } from "./home-content.ts";
+import { HomeRow } from "./home-row.tsx";
 import { howManyDone } from "./how-many-done.ts";
 import { KnownNote } from "./known-note.tsx";
 import { PageLink } from "./page-link.tsx";
@@ -50,8 +51,8 @@ export interface HomeStageProps extends HomeSource, HomeContent {
   voice: Voice;
   onVoiceChange: (voice: Voice) => void;
   focusReturn: FocusReturn;
-  /** Keeps whether Word by word is on, and the phrase that the Learner leaves for its page. */
-  memory: Pick<StageMemory, "wordByWord" | "homeVisit">;
+  /** Keeps whether Word by word is on, the voice of the replies, and the phrase that the Learner leaves for its page. */
+  memory: Pick<StageMemory, "wordByWord" | "homeVisit" | "replyVoice">;
   /** Whether the Learner has just skipped the first conversation. */
   hasSkipped?: boolean;
   /** Whether the Learner has come to the end of the first conversation. */
@@ -65,7 +66,8 @@ export interface HomeStageProps extends HomeSource, HomeContent {
  * and plays it, on into the next Scene and Topic. Previous phrase goes back through the phrases of this visit and
  * plays them, and the way on then leads through the same ones. The line over the phrase says how many of the
  * Scene are done, as Phrases does. One that only stands here is not done yet. The polite word is the learner's
- * saved one. The link beside the title leads to the page of the phrase, with its Tip and replies, and Home
+ * saved one. Once the phrase was heard to its end, one answer to it stands over the player and waits to be
+ * played. The link beside the title leads to the page of the phrase, with its Tip and replies, and Home
  * stands at the same phrase when the Learner comes back. Play, Slower and Word by word stand on the left, and Next phrase keeps its place on the right margin, also while a sound error shows.
  */
 export function HomeStage({
@@ -97,8 +99,10 @@ export function HomeStage({
     following,
     previous,
     done,
+    isHeardOut,
     keep,
     meet,
+    hearOut,
     goOn,
     goBack,
   } = useNextOnHome({ content, places, hasPaidAccess, isWaiting, from });
@@ -106,6 +110,8 @@ export function HomeStage({
   const [startId, setStartId] = useState<string | undefined>(undefined);
   /** The phrase that Next or Previous brought. */
   const [arrivedId, setArrivedId] = useState<string | undefined>(undefined);
+  /** The phrase whose answer has just come, which a screen reader says once. */
+  const [heardHere, setHeardHere] = useState<string | undefined>(undefined);
   const isSlower = useSlower(slower);
   const window = useStageWindow();
   const nextKey = useRef<HTMLButtonElement>(null);
@@ -125,6 +131,18 @@ export function HomeStage({
     audio,
     url,
     autoPlay: url !== undefined && phrase?.id === startId,
+    playbackRate: isSlower ? slowerRate : 1,
+    onEnd() {
+      if (!isHeardOut) setHeardHere(phrase?.id);
+      hearOut();
+    },
+  });
+  const replyVoice = memory.replyVoice ?? DEFAULT_REPLY_VOICE;
+  const firstReply = isHeardOut && next?.isRepeat !== true ? card?.replyVariants[0] : undefined;
+  const answer = firstReply?.lines[replyVoice].clip === undefined ? undefined : firstReply;
+  const answerPlayback = useClipPlayback({
+    audio,
+    url: answer?.lines[replyVoice].clip?.url,
     playbackRate: isSlower ? slowerRate : 1,
   });
   const ride = useBallRide({ playback, line, motion });
@@ -162,6 +180,7 @@ export function HomeStage({
   function openNext() {
     if (isWaiting) return;
     goOn();
+    setHeardHere(undefined);
     setStartId(following?.phrase.id);
     setArrivedId(following?.phrase.id);
   }
@@ -169,6 +188,7 @@ export function HomeStage({
   function openPrevious() {
     if (isWaiting) return;
     goBack();
+    setHeardHere(undefined);
     setStartId(previous?.phrase.id);
     setArrivedId(previous?.phrase.id);
   }
@@ -316,13 +336,7 @@ export function HomeStage({
       {next?.isRepeat === true ? (
         <div className="h-7 shrink-0" />
       ) : (
-        <p className="mb-7 shrink-0 text-ui-md text-muted-foreground tall:mb-10 grand:text-ui-lead-lg">
-          Each line shows how your voice moves. Each colour is one of the five tones.{" "}
-          <SoundsLink name={openerIn("home", "sounds")} className={soundsClassName}>
-            {soundsTitle}
-            <Chevron direction="forward" className="size-4" />
-          </SoundsLink>
-        </p>
+        <HomeRow answer={answer} voice={replyVoice} playback={answerPlayback} />
       )}
       {next !== undefined && (
         <div className="flex shrink-0 items-center justify-between gap-4">
@@ -338,7 +352,10 @@ export function HomeStage({
           >
             <StageSlower slower={isSlower} onSlowerChange={slower.set} />
             {(card === undefined || hasMeanings) && <WordSwitch {...words} />}
-            <ClipError playback={openAndPlay} className="max-w-60 text-left" />
+            <ClipError
+              playback={answerPlayback.status === "failed" ? answerPlayback : openAndPlay}
+              className="max-w-60 text-left"
+            />
           </StagePlayer>
           <div className="flex shrink-0 gap-2">
             {previous !== undefined && (
@@ -368,6 +385,9 @@ export function HomeStage({
         hasSound={card === undefined ? cards.isWaiting : !isSilent}
         isSounding={playback.status === "playing"}
       />
+      <p aria-live="polite" data-slot="said-answer" className="sr-only">
+        {answer !== undefined && phrase?.id === heardHere && `They may say: ${answer.meaning}`}
+      </p>
     </main>
   );
 }
@@ -378,8 +398,6 @@ const noteLook = {
 };
 const wayClassName =
   "flex h-13 shrink-0 items-center gap-2 rounded-full text-ui-md font-medium transition-[scale,background-color] duration-120 ease-settle hover:bg-muted active:scale-96 motion-reduce:active:scale-100";
-const soundsClassName =
-  "group/way ml-2 inline-flex min-h-6 items-center gap-1 rounded-full font-medium whitespace-nowrap text-foreground hover:underline underline-offset-4";
 const noLine: SpokenLine = { syllables: [] };
 
 interface PreviousKeyProps {
