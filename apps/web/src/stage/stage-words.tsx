@@ -2,6 +2,7 @@ import type { Syllable } from "@streetthai/content";
 import {
   fitLine,
   lineJoinGap,
+  lineWidth,
   lineWordGap,
   spokenWords,
   wordAdvances,
@@ -221,6 +222,7 @@ export function WordRow({
   meanings,
 }: WordRowProps) {
   const starts = wordStarts(syllables);
+  const words = spokenWords(syllables);
   const extra = meanings === undefined ? [] : extraSpace(syllables, size.word, meanings.widths);
   return (
     <div
@@ -257,12 +259,15 @@ export function WordRow({
             <span
               data-slot="word-meaning"
               className={cn(
-                "absolute left-0 font-interface text-muted-foreground motion-safe:animate-meaning-in",
+                "absolute left-0 text-center font-interface text-muted-foreground motion-safe:animate-meaning-in",
                 meanings.marks?.[starts.indexOf(index)] === true
                   ? cn(markedType, "text-foreground")
                   : meaningType,
               )}
-              style={{ top: size.rowHeight + meaningTop * meanings.scale }}
+              style={{
+                top: size.rowHeight + meaningTop * meanings.scale,
+                width: lineWidth(words[starts.indexOf(index)] ?? []) * size.word,
+              }}
             >
               {meanings.texts[starts.indexOf(index)]}
             </span>
