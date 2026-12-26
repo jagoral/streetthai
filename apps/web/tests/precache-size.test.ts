@@ -63,6 +63,9 @@ const largestPage: Readonly<Record<PhraseAccess, number>> = {
   pass: 34_500,
 };
 
+/** With less room than this, in bytes, the next small change can be too much. */
+const littleRoom = 500;
+
 /** The largest page of a Topic, in bytes. A free one has room for 40 phrases. */
 const largestTopicPage: Readonly<Record<PhraseAccess, number>> = {
   free: 205_000,
@@ -70,18 +73,18 @@ const largestTopicPage: Readonly<Record<PhraseAccess, number>> = {
 };
 
 /**
- * The most code that a page may ask for before it can be used, compressed, in bytes: up to 2% over the
+ * The most code that a page may ask for before it can be used, compressed, in bytes: 12 kB over the
  * builds of 26 December 2026. On a line of 1.6 Mbit/s each 20 kB take 0.1 s. Code that a page
  * needs only later belongs in a dynamic import, which this does not count.
  */
 const mostCodeBeforeUse = {
-  "/": 334_000,
-  phrases: 337_500,
-  "phrases/hello": 370_000,
-  "topics/greetings": 339_000,
-  food: 350_000,
-  prices: 362_500,
-  answers: 366_000,
+  "/": 286_000,
+  phrases: 290_500,
+  "phrases/hello": 353_500,
+  "topics/greetings": 292_000,
+  food: 250_500,
+  prices: 346_000,
+  answers: 349_500,
 } as const;
 
 /** What a red run says. The list of all phrases is part of this code, so a content PR can be the one. */
@@ -331,6 +334,25 @@ test("the app a Learner installs stays under its ceiling", () => {
   expect(size.compressed).toBeLessThanOrEqual(allowed(ceiling.compressed));
 });
 
+test("no page has a script in its head, where it would hold back the code files until the styles are there", () => {
+  const names = precachedUrls().filter((url) => !/\.\w+$/.test(url));
+  expect(names.length).toBeGreaterThan(topics.length);
+  const heads = names.map((name) => {
+    const [head = ""] = builtFile(name).toString("utf8").split("<body");
+    return { name, scripts: head.match(/<script/g)?.length ?? 0 };
+  });
+  expect(heads.filter(({ scripts }) => scripts > 0)).toEqual([]);
+});
+
+test("Home loads no window for signing in, and none of the code of dialogs, before it can be used", () => {
+  const html = builtFile("/").toString("utf8");
+  const scripts = new Set([...html.matchAll(scriptInPage)].flatMap(([, url]) => url ?? []));
+  const code = [...scripts].map((url) => builtFile(url).toString("utf8")).join("");
+  expect(["Check your inbox", "data-base-ui-inert"].filter((text) => code.includes(text))).toEqual(
+    [],
+  );
+});
+
 function isCode(text: string): boolean {
   try {
     return new Script(text) instanceof Script;
@@ -351,14 +373,20 @@ interface PageSize {
 
 /**
  * Shows the room under the ceiling as a note on the CI run, which `gh run view` prints too. Two PRs that
- * both fit alone can be too large together, so compare it with the note of the last run on main.
+ * both fit alone can be too large together, so compare it with the note of the last run on main. With little
+ * room it is a warning.
  */
 function noteLargest(title: string, sizes: readonly PageSize[], limit: number): void {
   const [largest] = sizes.toSorted((one, other) => other.bytes - one.bytes);
   if (largest === undefined) return;
   const { route, bytes } = largest;
+  const room = limit - bytes;
+  const [level, advice] =
+    room < littleRoom
+      ? ["warning", " Merge the PRs that touch it one after the other, each on the newest main."]
+      : ["notice", ""];
   console.log(
-    `::notice title=${title}::${route} has ${bytes} bytes of ${limit}, room for ${limit - bytes} more.`,
+    `::${level} title=${title}::${route} has ${bytes} bytes of ${limit}, room for ${room} more.${advice}`,
   );
 }
 

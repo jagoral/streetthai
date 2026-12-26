@@ -82,6 +82,24 @@ test("Enter on the open row goes on as Down does, in silence, and stays on the l
   expect(router.history.length).toBe(1);
 });
 
+test("Enter counts the phrase it leaves, but not when its clip failed", async () => {
+  const met: string[] = [];
+  const { audio } = mount("how-much", free, {}, (id) => met.push(id));
+  const names = rowsOfTopic().map(({ title }) => title);
+  const [second, third] = names.slice(names.indexOf("How much is this?") + 1);
+  await expect.element(row("How much is this?, open")).toBeVisible();
+  await play(howMuch.meaning).click();
+  audio.fail(new ClipPlaybackError("clip"));
+  await expect.element(page.getByText(/^This clip didn't play/)).toBeVisible();
+  focusRow("How much is this?");
+  await userEvent.keyboard("{Enter}");
+  await expect.element(row(`${second}, open`)).toHaveFocus();
+  expect(met).toEqual([]);
+  await userEvent.keyboard("{Enter}");
+  await expect.element(row(`${third}, open`)).toHaveFocus();
+  expect(met).toEqual([rowsOfTopic().find(({ title }) => title === second)?.id]);
+});
+
 test("Enter held down goes on once, also onto the last phrase", async () => {
   const last = rowsOfTopic().slice(-3);
   const [from, second, end] = last;
@@ -161,6 +179,13 @@ test("1 puts what they may say in the large place and plays it, and 1 again trad
   await userEvent.keyboard("1");
   await expect.element(heading(howMuch.meaning)).toBeVisible();
   expect(audio.started.at(-1)).toBe(howMuch.lines.male.clip?.url);
+});
+
+test("both replies are loaded before a click", async () => {
+  const { audio } = mount("how-much");
+  await expect.element(heading(howMuch.meaning)).toBeVisible();
+  const replies = howMuch.replyVariants.slice(0, 2).map(({ lines }) => lines.male.clip?.url);
+  await expect.poll(() => audio.loaded).toEqual(expect.arrayContaining(replies));
 });
 
 test("a screen reader hears who says the large line, after its Thai and not over it", async () => {
@@ -336,6 +361,7 @@ function mount(
   id: string,
   access: ListAccess | undefined = arguments.length > 1 ? undefined : free,
   change: Partial<PhraseCard> = {},
+  onMeet?: (id: string) => void,
 ): MountedPhrases {
   const audio = new FakeAudioPlayer();
   const motion = new FakeRideMotion();
@@ -359,6 +385,7 @@ function mount(
         memory={memory}
         focusReturn={createFocusReturn()}
         motion={motion}
+        onMeet={() => onMeet?.(open)}
       />
     );
   }

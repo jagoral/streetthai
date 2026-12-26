@@ -5754,7 +5754,7 @@
               "joinsNext": false
             }
           ],
-          "wordMeanings": ["excuse me", "softens", "thing", "this", "not", "did", "order"],
+          "wordMeanings": ["excuse me", "friendly word", "thing", "this", "not", "did", "order"],
           "clip": {
             "url": "https://audio.streetthai.app/preview/street-food/didnt-order-this-male-190d071762d5.mp3",
             "source": "preview",
@@ -5815,7 +5815,7 @@
               "joinsNext": false
             }
           ],
-          "wordMeanings": ["excuse me", "softens", "thing", "this", "not", "did", "order"],
+          "wordMeanings": ["excuse me", "friendly word", "thing", "this", "not", "did", "order"],
           "clip": {
             "url": "https://audio.streetthai.app/preview/street-food/didnt-order-this-female-9349b20f642b.mp3",
             "source": "preview",
@@ -6468,6 +6468,85 @@
               "starts": [0.16, 0.38, 0.64, 0.84, 1.22],
               "ends": [0.38, 0.64, 0.84, 1.22, 1.44],
               "length": 1.59
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "sauce-on-the-side",
+      "status": "generated",
+      "meaning": "Sauce on the side, please.",
+      "lines": {
+        "male": {
+          "thai": "แยกน้ำจิ้มครับ",
+          "particle": "kráp",
+          "syllables": [
+            {
+              "soundSpelling": "yɛ̂ɛk",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "nám",
+              "tone": "high",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "jîm",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kráp",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["separate", "dipping sauce"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/street-food/sauce-on-the-side-male-8bc2463a9ee8.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.18, 0.44, 0.68, 0.96],
+              "ends": [0.44, 0.68, 0.96, 1.18],
+              "length": 1.28
+            }
+          }
+        },
+        "female": {
+          "thai": "แยกน้ำจิ้มค่ะ",
+          "particle": "kâ",
+          "syllables": [
+            {
+              "soundSpelling": "yɛ̂ɛk",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "nám",
+              "tone": "high",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "jîm",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kâ",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["separate", "dipping sauce"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/street-food/sauce-on-the-side-female-1b6e5c6c6b9e.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.14, 0.44, 0.68, 1.02],
+              "ends": [0.42, 0.68, 1, 1.22],
+              "length": 1.36
             }
           }
         }

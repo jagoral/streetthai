@@ -12,6 +12,7 @@ import { loadBuildContent } from "./src/build-content.ts";
 import { BUILD_MODE } from "./src/build-mode.ts";
 import { writePlatesInPage } from "./src/features/food/plates-in-page.ts";
 import { writePrecacheBundles } from "./src/service-worker/write-bundles.ts";
+import { sharedLinks, sharePicture, writeSharedLinks } from "./src/shared-links.ts";
 import { shortenPages } from "./src/shorter-pages.ts";
 import { tokensInStylesheet } from "./src/tokens-in-stylesheet.ts";
 
@@ -135,7 +136,7 @@ export const pwaOptions = {
   },
   workbox: {
     globPatterns: ["**/*.{js,css,html,png,svg,woff2,mp3}"],
-    globIgnores: ["try.html"],
+    globIgnores: ["try.html", sharePicture.file],
     navigateFallback: appShell,
     navigateFallbackAllowlist: [phrasePages],
     ignoreURLParametersMatching: [/^utm_/, /^fbclid$/, /^list$/, /^set$/, /^from$/],
@@ -190,6 +191,7 @@ export const nitroOptions = {
     "vite:compile:before": async (app) => {
       nitroPublicDir = app.options.output.publicDir;
       if (dishes.length > 0) writePlatesInPage(nitroPublicDir);
+      writeSharedLinks(nitroPublicDir, sharedLinks(catalog), BUILD_MODE);
       shortenPages(nitroPublicDir);
       await pwaApi.generateSW();
       await writePrecacheBundles(nitroPublicDir);
@@ -222,7 +224,7 @@ const pwaApi = findPwaApi(pwaPlugins);
 const filesTogether = [
   {
     name: "every-page",
-    test: /\/src\/(?:components\/(?:action-class|backdrop-class|close-icon|logo-mark|ui\/modal-backdrop|warning-icon)|lib\/(?:logo-paths|reduced-motion)|ride\/ride-motion)\.tsx?$/,
+    test: /\/src\/(?:components\/(?:action-class|backdrop-class|close-icon|logo-mark|warning-icon)|lib\/(?:logo-paths|reduced-motion)|ride\/ride-motion)\.tsx?$/,
     includeDependenciesRecursively: false,
   },
   {

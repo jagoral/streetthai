@@ -155,14 +155,14 @@
     "line": "มา=maa:m=come จาก=jàak:l=from อังกฤษ=ang:m-grìt:l=the_UK *",
     "replies": [
       {
-        "meaning": "I'm from Chiang Mai.",
-        "question": false,
-        "line": "มา=maa:m จาก=jàak:l เชียงใหม่=chiang:m-mài:l *"
-      },
-      {
         "meaning": "You live here, right?",
         "question": true,
         "line": "อยู่=yùu:l ที่นี่=tîi:f-nîi:f ใช่=châi:f ไหม=mái:h *"
+      },
+      {
+        "meaning": "I'm from Chiang Mai.",
+        "question": false,
+        "line": "มา=maa:m จาก=jàak:l เชียงใหม่=chiang:m-mài:l *"
       }
     ]
   },

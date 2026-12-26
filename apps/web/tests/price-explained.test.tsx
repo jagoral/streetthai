@@ -1,4 +1,4 @@
-import type { PriceItem } from "@streetthai/content";
+import { numberWords, type PriceItem, type VendorLine } from "@streetthai/content";
 import { expect, test } from "vitest";
 import { page } from "vitest/browser";
 import { PriceDrillScreen } from "../src/features/price-drill/price-drill-screen.tsx";
@@ -67,6 +67,31 @@ test("on the smallest phone the sum of every price stands in sight without scrol
     unmount();
   }
 });
+
+test.each([
+  [360, 640],
+  [390, 664],
+  [390, 844],
+])(
+  "at %i x %i the amounts keep their places when a bare number is explained",
+  async (width, height) => {
+    await page.viewport(width, height);
+    const bare = pricesOf(20, 60).map(onlyNumber);
+    expect(bare).toHaveLength(2);
+    for (const price of bare) {
+      const { audio, unmount } = mount(price.amount, 1, false, [price, ...pricesOf(14, 100, 250)]);
+      await hear(audio);
+      await settle(page.getByRole("main").element());
+      const before = tilePlaces();
+      await page.getByRole("button", { name: `${price.amount} baht`, exact: true }).click();
+      await expect.poll(sumText).toContain("=");
+      await settle(page.getByRole("main").element());
+      expect(tilePlaces(), `${price.amount}`).toEqual(before);
+      expect(boxOf(slot("price-sum")).top).toBeGreaterThan(boxOf(slot("answer-words")).top);
+      unmount();
+    }
+  },
+);
 
 test("Slower plays the price slowly at once, and goes off when the clip ends", async () => {
   const { audio } = mount();
@@ -160,10 +185,10 @@ test.each([
 );
 
 /** The drill with the price of `amount` first, in a run of `length`. */
-function mount(amount = 1500, length = 1, onStage = false) {
+function mount(amount = 1500, length = 1, onStage = false, given?: readonly PriceItem[]) {
   const audio = new FakeAudioPlayer();
   const others = [14, 100, 250, 40].filter((other) => other !== amount);
-  const all = pricesOf(amount, ...others);
+  const all = given ?? pricesOf(amount, ...others);
   const prices = all.map((price, index) =>
     index < length ? price : { ...price, lines: silent(price.lines) },
   );
@@ -189,10 +214,38 @@ function mount(amount = 1500, length = 1, onStage = false) {
   return { audio, routes, unmount: routes.unmount };
 }
 
+/** The price said as its number alone, as a Word Set says it. */
+function onlyNumber({ lines: { female, male }, ...price }: PriceItem): PriceItem {
+  return {
+    ...price,
+    lines: {
+      ...(female && { female: numberLine(female) }),
+      ...(male && { male: numberLine(male) }),
+    },
+  };
+}
+
+function numberLine(line: VendorLine): VendorLine {
+  const words = numberWords(line);
+  return {
+    thai: line.thai,
+    clip: line.clip,
+    syllables: words.flatMap(({ syllables }) => syllables),
+    wordMeanings: words.flatMap(({ meaning }) => meaning ?? []),
+  };
+}
+
 /** The same lines without clips, so that they are not asked but still give their words. */
 function silent({ female, male }: PriceItem["lines"]): PriceItem["lines"] {
   const [her, his] = [female, male].map((line) => line && { ...line, clip: undefined });
   return { ...(her && { female: her }), ...(his && { male: his }) };
+}
+
+function tilePlaces(): number[][] {
+  return [...document.querySelectorAll("[data-result]")].map((tile) => {
+    const { left, top, height } = boxOf(tile);
+    return [left, top, height].map(Math.round);
+  });
 }
 
 async function hear(audio: FakeAudioPlayer): Promise<void> {
