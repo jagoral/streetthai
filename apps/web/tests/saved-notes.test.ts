@@ -1,7 +1,6 @@
 import { createDb } from "@streetthai/db";
 import { getRxStorageMemory } from "rxdb/plugins/storage-memory";
 import { expect, test } from "vitest";
-import { inTurnAcrossTabs } from "../src/lib/in-turn.ts";
 import { SavedDevice, finish, type Tab } from "./saved-device.ts";
 
 test("a phrase saved before the database is open is there at the next start, from the first moment", async () => {
@@ -104,18 +103,42 @@ test("the last saved phrase stands first, also after the device's clock went bac
   });
 });
 
-test("without locks the work starts at once, and work that fails is not done twice", async () => {
-  const inTurn = inTurnAcrossTabs("test", () => {
-    throw new DOMException("blocked", "SecurityError");
-  });
-  let runs = 0;
-  const failing = inTurn(() => {
-    runs += 1;
-    return Promise.reject(new Error("the disk is full"));
-  });
+test("no tap is called done when the device refused all of them", async () => {
+  await withDevice("refused-chain", async (device) => {
+    device.isDiskFull = true;
+    const { store, ...tab } = device.open();
+    const saving = store.save("how-much");
+    const phrases = store.read().phrases;
+    const taps = [
+      saving,
+      store.remove(phrases),
+      store.restore(phrases),
+      store.remove(phrases),
+      store.restore(phrases),
+    ];
+    const answers = Promise.all(taps.map((done) => done.catch(() => "refused")));
+    await finish({ store, ...tab });
 
-  await expect(failing).rejects.toThrow("the disk is full");
-  expect(runs).toBe(1);
+    expect(await answers).toEqual(taps.map(() => "refused"));
+    expect(device.local.size).toBe(0);
+  });
+});
+
+test("a save in one tab is not called done once another tab removed the phrase", async () => {
+  await withDevice("removed-elsewhere", async (device) => {
+    const one = device.open();
+    const saving = one.store.save("how-much");
+    const other = device.open();
+    void other.store.load();
+    device.now += 1000;
+    const removing = other.store.remove(other.store.read().phrases);
+    await finish(one);
+    await finish(other);
+
+    expect(await saving).toBe(false);
+    expect(await removing).toBe(true);
+    expect(await afterRestart(device)).toEqual([]);
+  });
 });
 
 async function withDevice(

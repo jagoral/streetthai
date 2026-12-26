@@ -11,13 +11,14 @@
   Covered paths (correspondence targets):
     - apps/web/src/features/saved/saved-notes.ts
         Tap, TapBlocked  = keep, called by write inside the tap
-        Read             = due and left, the first thing that a turn does
-        Drop             = drop, deletes a note only if it did not change
+        Newest           = of and left, the first thing that a turn does (Read)
+        Drop             = drop, deletes the notes of this tap and of older ones
     - apps/web/src/features/saved/saved-store.ts
-        Acquire          = inTurn, one tab at a time (Web Locks in router.tsx)
         Write            = settle. For a phrase that was removed and saved again it is
                            two writes; a crash between them leaves the note, as here
-        Reopen           = load, the first call of a new tab
+        CrashAndReopen   = carryOutLeft, in the first load of a new tab
+    - apps/web/src/lib/in-turn.ts and apps/web/src/router.tsx
+        Acquire          = inTurnAcrossTabs, one tab at a time (Web Locks)
 
   Last confirmed sync commit:
     6a957b94ed292d05a71f4682b45e8a3eb5f9e8e7
@@ -33,9 +34,13 @@
       crash of the app. A phone that loses power may lose either.
     - The browser gives a lock back when its tab is gone.
     - A write that the device refuses is told to the Learner ("Couldn't save")
-      and takes its note away. That, the place in the list, malformed notes and
-      several phrases at once hold on the TypeScript code only, in
-      apps/web/tests/sync.verify.test.ts and saved-notes.test.ts.
+      and takes the note of that tap away; notes of an earlier visit stay. That,
+      the place in the list, malformed notes and several phrases at once hold on
+      the TypeScript code only, in apps/web/tests/sync.verify.test.ts and
+      saved-notes.test.ts.
+    - A note that the browser refuses to keep ("mem") lasts until its tab closes, so
+      such a tap promises nothing after a crash: "promised" is FALSE from there
+      until a tap that is noted while no other tab holds such a note.
     - Signing in does not touch the Memory Bank: it belongs to the device.
     - A tap without a note (storage blocked or full) promises nothing, as before
       the notes: "promised" is FALSE from there until a tap that is noted while
@@ -55,18 +60,18 @@ VARIABLES
   wanted,  \* the last wish that was shown
   holder,  \* the tabs whose turn it is
   step,    \* per tab: "idle", "asked", "turn", "read", "written"
-  held,    \* per tab: the note, or the loose wish, that its turn works on
-  loose,   \* per tab: a wish that could not be noted, or None
+  held,    \* per tab: the note that its turn works on
+  mem,     \* per tab: a note that the browser refused to keep, or None
   promised, \* whether the last wish that was shown had its note
   taps,
   crashes
 
-vars == <<note, bank, wanted, holder, step, held, loose, promised, taps, crashes>>
+vars == <<note, bank, wanted, holder, step, held, mem, promised, taps, crashes>>
 
 \* What a new start of the app shows: the note first, else the Memory Bank.
 Reopened == IF note # None THEN note.wish ELSE bank
 
-NoLoose == \A t \in TABS : loose[t] = None
+Newest(t) == IF mem[t].tap > note.tap THEN mem[t] ELSE note
 
 Init ==
   /\ note = None
@@ -75,7 +80,7 @@ Init ==
   /\ holder = {}
   /\ step = [t \in TABS |-> "idle"]
   /\ held = [t \in TABS |-> None]
-  /\ loose = [t \in TABS |-> None]
+  /\ mem = [t \in TABS |-> None]
   /\ promised = TRUE
   /\ taps = 0
   /\ crashes = 0
@@ -86,20 +91,20 @@ Tap(t, w) ==
   /\ taps' = taps + 1
   /\ note' = [wish |-> w, tap |-> taps + 1]
   /\ wanted' = w
-  /\ promised' = NoLoose
+  /\ promised' = \A o \in TABS \ {t} : mem[o] = None
+  /\ mem' = [mem EXCEPT ![t] = None]
   /\ step' = [step EXCEPT ![t] = IF @ = "idle" THEN "asked" ELSE @]
-  /\ UNCHANGED <<bank, holder, held, loose, crashes>>
+  /\ UNCHANGED <<bank, holder, held, crashes>>
 
-\* The storage is full: an older note of the phrase goes, and the wish stays in the tab.
+\* The browser refuses: an older note of the phrase goes, and the new one stays in the tab.
 TapBlocked(t, w) ==
   /\ taps < MAX_TAPS
-  /\ step[t] = "idle"
   /\ taps' = taps + 1
   /\ note' = None
   /\ wanted' = w
   /\ promised' = FALSE
-  /\ loose' = [loose EXCEPT ![t] = [wish |-> w, tap |-> taps + 1]]
-  /\ step' = [step EXCEPT ![t] = "asked"]
+  /\ mem' = [mem EXCEPT ![t] = [wish |-> w, tap |-> taps + 1]]
+  /\ step' = [step EXCEPT ![t] = IF @ = "idle" THEN "asked" ELSE @]
   /\ UNCHANGED <<bank, holder, held, crashes>>
 
 Acquire(t) ==
@@ -107,30 +112,31 @@ Acquire(t) ==
   /\ holder = {}
   /\ holder' = {t}
   /\ step' = [step EXCEPT ![t] = "turn"]
-  /\ UNCHANGED <<note, bank, wanted, held, loose, promised, taps, crashes>>
+  /\ UNCHANGED <<note, bank, wanted, held, mem, promised, taps, crashes>>
 
 Read(t) ==
   /\ step[t] = "turn"
-  /\ held' = [held EXCEPT ![t] = IF loose[t] # None THEN loose[t] ELSE note]
+  /\ held' = [held EXCEPT ![t] = Newest(t)]
   /\ step' = [step EXCEPT ![t] = "read"]
-  /\ UNCHANGED <<note, bank, wanted, holder, loose, promised, taps, crashes>>
+  /\ UNCHANGED <<note, bank, wanted, holder, mem, promised, taps, crashes>>
 
 \* Without a note another tab has done the work already, and nothing is written.
 Write(t) ==
   /\ step[t] = "read"
   /\ bank' = IF held[t] = None THEN bank ELSE held[t].wish
   /\ step' = [step EXCEPT ![t] = "written"]
-  /\ UNCHANGED <<note, wanted, holder, held, loose, promised, taps, crashes>>
+  /\ UNCHANGED <<note, wanted, holder, held, mem, promised, taps, crashes>>
 
-\* A note that changed meanwhile stays, and the tab that changed it takes a turn of its own.
+\* The note of a later tap stays, and the tab that wrote it takes a turn of its own.
 Drop(t) ==
   /\ step[t] = "written"
-  /\ LET left == IF note = held[t] THEN None ELSE note IN
+  /\ LET left == IF note.tap <= held[t].tap THEN None ELSE note
+         own  == IF mem[t].tap <= held[t].tap THEN None ELSE mem[t] IN
      /\ note' = left
-     /\ step' = [step EXCEPT ![t] = IF left = None THEN "idle" ELSE "asked"]
+     /\ mem' = [mem EXCEPT ![t] = own]
+     /\ step' = [step EXCEPT ![t] = IF left = None /\ own = None THEN "idle" ELSE "asked"]
   /\ holder' = holder \ {t}
   /\ held' = [held EXCEPT ![t] = None]
-  /\ loose' = [loose EXCEPT ![t] = None]
   /\ UNCHANGED <<bank, wanted, promised, taps, crashes>>
 
 \* The tab is gone at any step, and a new one starts in its place and asks for a turn.
@@ -139,7 +145,7 @@ CrashAndReopen(t) ==
   /\ crashes' = crashes + 1
   /\ holder' = holder \ {t}
   /\ held' = [held EXCEPT ![t] = None]
-  /\ loose' = [loose EXCEPT ![t] = None]
+  /\ mem' = [mem EXCEPT ![t] = None]
   /\ step' = [step EXCEPT ![t] = IF note = None THEN "idle" ELSE "asked"]
   /\ UNCHANGED <<note, bank, wanted, promised, taps>>
 
@@ -167,8 +173,8 @@ ShownIsThere == promised => Reopened = wanted
 
 \* A wish without a note must not be undone later by an older note of the phrase.
 NoOlderNoteOutlivesABlockedTap ==
-  \A t \in TABS : loose[t] # None => note = None \/ note.tap > loose[t].tap
+  \A t \in TABS : mem[t] # None => note = None \/ note.tap > mem[t].tap
 
 \* Every wish reaches the Memory Bank, and no note stays behind.
-NotesReachTheBank == <>[](note = None /\ (promised => bank = wanted))
+NotesReachTheBank == <>[](note = None /\ (\A t \in TABS : mem[t] = None) /\ (promised => bank = wanted))
 =============================================================================

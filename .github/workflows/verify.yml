@@ -10,6 +10,8 @@ on:
       - packages/api/**
       - apps/web/src/features/saved/**
       - apps/web/src/lib/in-turn.ts
+      - apps/web/src/router.tsx
+      - apps/web/tests/map-storage.ts
       - apps/web/tests/saved-device.ts
       - apps/web/tests/sync.verify.test.ts
       - vitest.config.ts
@@ -26,6 +28,8 @@ on:
       - packages/api/**
       - apps/web/src/features/saved/**
       - apps/web/src/lib/in-turn.ts
+      - apps/web/src/router.tsx
+      - apps/web/tests/map-storage.ts
       - apps/web/tests/saved-device.ts
       - apps/web/tests/sync.verify.test.ts
       - vitest.config.ts

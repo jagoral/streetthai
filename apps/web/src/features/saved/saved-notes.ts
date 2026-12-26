@@ -11,98 +11,96 @@ export type NoteStorage = Pick<Storage, "getItem" | "setItem" | "removeItem" | "
 /**
  * Notes of the taps on Save that the database does not hold yet. A note is on the device before the tap ends,
  * so it outlives a close or a crash while the database still loads. Each phrase has one note, with the last
- * wish, so a note that is carried out twice changes nothing. `specs/tla/SavedNotes.tla` is the model.
+ * wish, so a note that is carried out twice changes nothing. One that the browser refuses to keep lasts until
+ * the tab closes. `specs/tla/SavedNotes.tla` is the model.
  */
 export interface SavedNotes {
-  /**
-   * Keeps one note per wish. When the browser refuses, it keeps none of them, and older notes of the same
-   * phrases go, so that they cannot undo what the Learner wants now.
-   */
-  keep(wishes: readonly SavedNote[]): KeptNotes;
-  /** Every note on the device, the oldest save first. One that is not readable is left out. */
+  /** Notes a tap. A phrase that is about to be saved already keeps the time of its first save. */
+  keep(note: SavedNote): void;
+  /** The notes of these phrases as they are now. A phrase without one has nothing left to do. */
+  of(ids: readonly string[]): readonly SavedNote[];
+  /** Every note, the oldest save first. One that is not readable is left out. */
   left(): readonly SavedNote[];
-  /** Deletes the notes that still say the same. One that a later tap changed stays. */
+  /** Deletes these notes, and leaves those of later taps. */
   drop(notes: readonly SavedNote[]): void;
 }
 
-/** The notes of one tap. */
-export interface KeptNotes {
-  /**
-   * What is still to be done for this tap: its notes as they read now, without those that are done already.
-   * Without notes it is what the tap asked for.
-   */
-  due(): readonly SavedNote[];
-  /** Deletes the notes of this tap, for a device that refused to save. */
-  drop(): void;
-}
-
 export function createSavedNotes(openStorage: () => NoteStorage): SavedNotes {
-  function read(id: string): SavedNote | undefined {
-    const wish = parseWish(openStorage().getItem(prefix + id));
-    return wish && { id, ...wish };
+  const refused = new Map<string, SavedNote>();
+
+  function stored(id: string): SavedNote | undefined {
+    try {
+      const wish = parseWish(openStorage().getItem(prefix + id));
+      return wish && { id, ...wish };
+    } catch {
+      return undefined;
+    }
   }
 
-  function drop(notes: readonly SavedNote[]): void {
+  function remove(id: string): void {
     try {
-      for (const note of notes) {
-        const now = read(note.id);
-        if (now !== undefined && isSame(now, note)) openStorage().removeItem(prefix + note.id);
-      }
+      openStorage().removeItem(prefix + id);
     } catch {
       return;
     }
   }
 
-  /** A phrase that is about to be saved keeps its place. One that is about to go loses it. */
-  function after(wish: SavedNote): SavedNote {
-    const before = read(wish.id);
-    if (before === undefined || wish.savedAt === null) return wish;
-    if (before.savedAt !== null) return before;
-    return { ...wish, isAgain: true };
+  function read(id: string): SavedNote | undefined {
+    const [here, there] = [refused.get(id), stored(id)];
+    if (here === undefined || there === undefined) return here ?? there;
+    return here.tappedAt > there.tappedAt ? here : there;
+  }
+
+  function after(note: SavedNote): SavedNote {
+    const before = read(note.id);
+    if (before === undefined || note.savedAt === null) return note;
+    const { savedAt, isAfterRemoval } = before;
+    return savedAt === null
+      ? { ...note, isAfterRemoval: true }
+      : { ...note, savedAt, isAfterRemoval };
+  }
+
+  function of(ids: readonly string[]): readonly SavedNote[] {
+    return ids.flatMap((id) => read(id) ?? []);
   }
 
   return {
-    keep(wishes) {
+    keep(note) {
+      const next = after(note);
+      const { id, ...wish } = next;
       try {
-        const notes = wishes.map(after);
-        for (const { id, savedAt, isAgain } of notes) {
-          openStorage().setItem(prefix + id, JSON.stringify({ savedAt, isAgain }));
-        }
-        return {
-          due: () => notes.flatMap(({ id }) => read(id) ?? []),
-          drop: () => drop(notes),
-        };
+        openStorage().setItem(prefix + id, JSON.stringify(wish));
+        refused.delete(id);
       } catch {
-        forget(openStorage, wishes);
-        return { due: () => wishes, drop: () => {} };
+        refused.set(id, next);
+        remove(id);
       }
     },
-    left() {
-      try {
-        const storage = openStorage();
-        const keys = Array.from({ length: storage.length }, (_, index) => storage.key(index) ?? "");
-        return keys
-          .filter((key) => key.startsWith(prefix))
-          .flatMap((key) => read(key.slice(prefix.length)) ?? [])
-          .toSorted((one, other) => (one.savedAt ?? "").localeCompare(other.savedAt ?? ""));
-      } catch {
-        return [];
+    of,
+    left: () =>
+      of([...new Set([...refused.keys(), ...storedIds(openStorage)])]).toSorted((one, other) =>
+        (one.savedAt ?? "").localeCompare(other.savedAt ?? ""),
+      ),
+    drop(notes) {
+      for (const { id, tappedAt } of notes) {
+        if ((refused.get(id)?.tappedAt ?? later) <= tappedAt) refused.delete(id);
+        if ((stored(id)?.tappedAt ?? later) <= tappedAt) remove(id);
       }
     },
-    drop,
   };
 }
 
 const prefix = "streetthai.saved-note.v1:";
 
-function isSame(one: SavedNote, other: SavedNote): boolean {
-  return one.savedAt === other.savedAt && one.isAgain === other.isAgain;
-}
+/** Stands after every time. */
+const later = "~";
 
-function forget(openStorage: () => NoteStorage, notes: readonly SavedNote[]): void {
+function storedIds(openStorage: () => NoteStorage): readonly string[] {
   try {
-    for (const { id } of notes) openStorage().removeItem(prefix + id);
+    const storage = openStorage();
+    const keys = Array.from({ length: storage.length }, (_, index) => storage.key(index) ?? "");
+    return keys.filter((key) => key.startsWith(prefix)).map((key) => key.slice(prefix.length));
   } catch {
-    return;
+    return [];
   }
 }

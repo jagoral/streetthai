@@ -28,6 +28,11 @@ export class SavedDevice {
     this.#db = db;
   }
 
+  /** Whether the Memory Bank holds the phrase. */
+  holds(id: string): boolean {
+    return (this.#db.memoryBank.phrases() ?? []).some((phrase) => phrase.id === id);
+  }
+
   open(): Tab {
     const gates: (() => void)[] = [];
     let isGone = false;
@@ -135,7 +140,7 @@ export class SavedDevice {
   }
 
   async #settle(): Promise<void> {
-    do await new Promise((resolve) => setTimeout(resolve, 0));
+    do await new Promise((resolve) => setImmediate(resolve));
     while (this.#running > 0);
   }
 

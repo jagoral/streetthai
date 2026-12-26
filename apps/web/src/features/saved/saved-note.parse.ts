@@ -1,10 +1,12 @@
 import * as z from "zod/mini";
 
 const wishSchema = z.object({
+  /** When the Learner tapped. It tells two taps on one phrase apart. */
+  tappedAt: z.iso.datetime(),
   /** When the phrase was saved, or `null` for a phrase that was removed. */
   savedAt: z.nullable(z.iso.datetime()),
-  /** Whether it was removed just before, so that its old place in the list must not come back. */
-  isAgain: z.boolean(),
+  /** Whether a removal went before the save, so that the old place in the list must not come back. */
+  isAfterRemoval: z.boolean(),
 });
 
 /** What the Learner last wanted for one phrase. */
