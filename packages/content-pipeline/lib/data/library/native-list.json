@@ -62,7 +62,7 @@
     "dont-like-running": ["sample"],
     "dont-splash-me": ["sample"],
     "dont-understand": ["free"],
-    "eat-jee": ["food choice"],
+    "eat-jee": ["food choice", "sample"],
     "eaten-already": ["Build-up", "free"],
     "eaten-yet": ["Build-up", "free"],
     "fell-off-scooter": ["sample"],

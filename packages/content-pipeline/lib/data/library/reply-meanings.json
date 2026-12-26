@@ -149,6 +149,11 @@
     "wordMeanings": ["wait", "a little", "can", "or not?"],
     "date": "2026-12-25"
   },
+  "090882f1a68cfca6f58f9c78ef4982e3c952acc377bc3c566906373dc4d27df0": {
+    "thai": "เหมือนเดิมไหมครับ",
+    "wordMeanings": ["same", "as before", "or not?"],
+    "date": "2026-12-26"
+  },
   "09f4b542660462e608427419bf1ce525fd5276b6ec7eb65ce88e1bcf7a4ce644": {
     "thai": "แยกกี่บิลครับ",
     "wordMeanings": ["split", "how many", "bill"],
@@ -163,6 +168,11 @@
     "thai": "ชอบไหมครับ",
     "wordMeanings": ["like", "or not?"],
     "date": "2026-12-25"
+  },
+  "0b4aeca419bdc8436c28915ea68a5dde5745a519e61e5a8d954e8b9ea3834393": {
+    "thai": "ในซอยนี้ครับ",
+    "wordMeanings": ["in", "lane", "this"],
+    "date": "2026-12-26"
   },
   "0bfa6e10acc31d619df8acd649793a3a4529ce5a6deb93560eda2b42f715fe6b": {
     "thai": "เกิดอะไรขึ้นครับ",
@@ -344,6 +354,11 @@
     "wordMeanings": ["like", "song", "Thai", "or not?"],
     "date": "2026-12-25"
   },
+  "1a85dcedcf03cbd1692b15ccd1d715b6a2161df6f3d457fbb795c05c78dc65c6": {
+    "thai": "สองปีแล้วครับ",
+    "wordMeanings": ["two", "year", "already"],
+    "date": "2026-12-26"
+  },
   "1b882ddac80e5f5c29ae23ded8672a575c02ed1fdcaddbd3920ae24b3853f7d3": {
     "thai": "ใช่ครับ",
     "wordMeanings": ["right"],
@@ -363,6 +378,11 @@
     "thai": "มีครับ",
     "wordMeanings": ["have"],
     "date": "2026-12-25"
+  },
+  "1e89a734f522ab017f468c088ec0724e91b2cf9e725022fdfcaa37439d4f0690": {
+    "thai": "เพิ่งมาครับ",
+    "wordMeanings": ["just now", "come"],
+    "date": "2026-12-26"
   },
   "1eac43530a6031fd46f7d0da4c7b7f9bbba476d4989defde30d744786ae76548": {
     "thai": "ใช่ ร้อนกว่าเยอะเลยครับ",
@@ -788,6 +808,11 @@
     "thai": "ได้เลย หนึ่ง สอง สาม",
     "wordMeanings": ["can", "go ahead", "one", "two", "three"],
     "date": "2026-12-25"
+  },
+  "39be39cfae0c8a127347b56ca932f84dba254029c41a4e322b7c4203f47d1bb4": {
+    "thai": "ใกล้ตลาดครับ",
+    "wordMeanings": ["near", "market"],
+    "date": "2026-12-26"
   },
   "39d5aae025e47c0edfedc8147a3f626790a9db34137796afadf2b034906c310a": {
     "thai": "อยู่ตรงโน้น ทางซ้ายมือครับ",
@@ -2620,6 +2645,11 @@
     "thai": "ใกล้จะหยุดแล้วครับ",
     "wordMeanings": ["near", "will", "stop", "now"],
     "date": "2026-12-25"
+  },
+  "b6c581a815842c1f79187c43f3a3472e35a1fd956d87aeb8002d3f9e51113ac7": {
+    "thai": "ได้ รอเดี๋ยวนะครับ",
+    "wordMeanings": ["can", "wait", "a moment", "okay?"],
+    "date": "2026-12-26"
   },
   "b72eb5d50181ad1da4fd4bca5b9056d4fdd2102fbfeff5c28ead88b890484ccb": {
     "thai": "ตั้งแต่วันนี้ใช่ไหมครับ",

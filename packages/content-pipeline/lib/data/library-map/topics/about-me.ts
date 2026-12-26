@@ -16,6 +16,18 @@ export const aboutMe: MapTopic = {
       title: "Your stay in Thailand",
       phrases: [
         {
+          id: "how-long-here",
+          meaning: "How long have you been here?",
+          intent:
+            "Ask another newcomer, or anyone who came from somewhere else, how long they have been in this place so far.",
+          hint: "The short everyday question between new friends, without a word for you unless the line needs it. It asks about the time up to now, not about how long somebody will stay. Say it with the verb for being or living in a place, because with come alone it sounds as if a verb is missing. The replies are short, natural answers with the time first.",
+          sentence: "question",
+          to: "new-friend",
+          verbs: ["be-at"],
+          warnings: ["word-for-word"],
+          replies: ["Two years already.", "I've only just come."],
+        },
+        {
           id: "here-a-week",
           meaning: "I've been here a week.",
           intent: "Say how long you have been in Thailand so far.",
@@ -37,6 +49,17 @@ export const aboutMe: MapTopic = {
           warnings: ["word-for-word"],
           replies: ["So short!", "Where will you go next?"],
           swapIn: "your own time",
+        },
+        {
+          id: "where-do-you-live",
+          meaning: "Where do you live?",
+          intent: "Ask a new friend which part of town they live in, in the shortest natural form.",
+          hint: "No word for you, unless the line needs it. It must ask where somebody lives, not where they are at this moment. The replies name a kind of place and no address.",
+          sentence: "question",
+          to: "new-friend",
+          verbs: ["be-at"],
+          warnings: ["word-for-word"],
+          replies: ["Near the market.", "In this lane."],
         },
         {
           id: "live-near-here",

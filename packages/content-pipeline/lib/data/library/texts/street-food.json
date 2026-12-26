@@ -245,6 +245,23 @@
       }
     ]
   },
+  "one-more-please": {
+    "meaning": "One more, please.",
+    "tip": "Hold up your glass as you say it. For one more plate, say kɔ̌ɔ ìik jaan.",
+    "line": "ขอ=kɔ̌ɔ:r=may_I_have อีก=ìik:l=one_more แก้ว=gɛ̂ɛo:f=glass *",
+    "replies": [
+      {
+        "meaning": "The same again?",
+        "question": true,
+        "line": "เหมือน=mʉ̌an:r เดิม=dəəm:m ไหม=mái:h *"
+      },
+      {
+        "meaning": "Sure, one moment.",
+        "question": false,
+        "line": "ได้=dâai:f _ รอ=rɔɔ:m เดี๋ยว=dǐao:r นะ=ná:h *"
+      }
+    ]
+  },
   "order-holy-basil": {
     "meaning": "Holy basil stir-fry with minced pork, no chili, and a fried egg, please.",
     "tip": "Say the dish first, then pause briefly before each change so the cook catches both.",
