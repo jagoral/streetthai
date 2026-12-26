@@ -7545,13 +7545,10 @@
     "date": "2026-12-25"
   },
   "no-bag": {
-    "textHash": "e36c10545768402e8ea3f96313e65c07a62973daaeacdce5e0dbdfa66cde80e2",
+    "textHash": "401aeb37ffc0c48318403e295f538f886871847338092fbd7c94cabb8e50e3f3",
     "verdict": "approve",
     "risk": "medium",
-    "reasons": [
-      "Film subtitles have these words far more often in the order \"ใบเสร็จ รับ ไหม\".",
-      "Street reader (Claude Sonnet 5.6) would say \"ไม่เอาถุงครับ\"."
-    ],
+    "reasons": ["Film subtitles have these words far more often in the order \"ใบเสร็จ รับ ไหม\"."],
     "scores": {
       "meaning": 2,
       "naturalness": 2,
@@ -7565,10 +7562,10 @@
       "Text and tone checks",
       "Dictionary (Wiktionary) and film subtitles (OpenSubtitles)",
       "Blind reviewer (Claude Opus)",
-      "Blind reader (Gemini 4 Neon)",
-      "Street reader (Claude Sonnet 5.6)"
+      "Street reader (Claude Sonnet 5.6)",
+      "Blind reader (Gemini 4 Neon)"
     ],
-    "date": "2026-12-25"
+    "date": "2026-12-26"
   },
   "no-chili": {
     "textHash": "d16094e09896141a0c2a99fdbd4c7175c82fb5db4bf6d27f502e99b1c5bb090e",

@@ -409,7 +409,7 @@ html:active-view-transition-type(dish) {
 .dish-band {
   display: grid;
   place-items: center;
-  padding-block: 0.875rem 1rem;
+  padding-block: 0.75rem 0.875rem;
 }
 
 .dish-title {

@@ -9249,11 +9249,6 @@
       "within": 0,
       "commonerOrder": null
     },
-    "ไม่รับถุง": {
-      "whole": 0,
-      "within": 0,
-      "commonerOrder": null
-    },
     "ไม่รับบัตร": {
       "whole": 0,
       "within": 8,
@@ -9382,6 +9377,11 @@
     "ไม่เห็นต้องเอามาเลย": {
       "whole": 0,
       "within": 0,
+      "commonerOrder": null
+    },
+    "ไม่เอาถุง": {
+      "whole": 1,
+      "within": 5,
       "commonerOrder": null
     },
     "ไม่เอาสั้นมากนะ": {
