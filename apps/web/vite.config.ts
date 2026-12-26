@@ -12,6 +12,7 @@ import { loadBuildContent } from "./src/build-content.ts";
 import { BUILD_MODE } from "./src/build-mode.ts";
 import { writePlatesInPage } from "./src/features/food/plates-in-page.ts";
 import { writePrecacheBundles } from "./src/service-worker/write-bundles.ts";
+import { sharedLinks, sharePicture, writeSharedLinks } from "./src/shared-links.ts";
 import { tokensInStylesheet } from "./src/tokens-in-stylesheet.ts";
 
 const catalog = await loadBuildContent(BUILD_MODE);
@@ -132,6 +133,7 @@ export const pwaOptions = {
   },
   workbox: {
     globPatterns: ["**/*.{js,css,html,png,svg,woff2,mp3}"],
+    globIgnores: [sharePicture.file],
     navigateFallback: appShell,
     navigateFallbackAllowlist: [phrasePages],
     ignoreURLParametersMatching: [/^utm_/, /^fbclid$/, /^list$/, /^set$/, /^from$/],
@@ -186,6 +188,7 @@ export const nitroOptions = {
     "vite:compile:before": async (app) => {
       nitroPublicDir = app.options.output.publicDir;
       if (dishes.length > 0) writePlatesInPage(nitroPublicDir);
+      writeSharedLinks(nitroPublicDir, sharedLinks(catalog), BUILD_MODE);
       await pwaApi.generateSW();
       await writePrecacheBundles(nitroPublicDir);
     },
