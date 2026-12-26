@@ -79,6 +79,10 @@ const mostCodeBeforeUse = {
   answers: 364_500,
 } as const;
 
+/** What a red run says. The list of all phrases is part of this code, so a content PR can be the one. */
+const codeCeilingHelp =
+  "Raise the number in mostCodeBeforeUse in this PR and give the reason in its text, as for new phrases, or let the page load less code.";
+
 /** The address of a script that a page starts, or asks for ahead of time. */
 const scriptInPage = /<(?:script|link)\b[^>]*?\b(?:src|href)="\/(assets\/[^"]+\.js)"/g;
 
@@ -211,7 +215,7 @@ test("no page asks for more code than its ceiling before it can be used", () => 
     noteLargest(`Code before ${route} can be used`, [{ route, bytes }], most);
     return bytes <= most ? [] : [`${route}: ${bytes} bytes of ${most}`];
   });
-  expect(tooLarge).toEqual([]);
+  expect(tooLarge, codeCeilingHelp).toEqual([]);
 });
 
 test("the design tokens stand once, in the stylesheet, and in no page", () => {
