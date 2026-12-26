@@ -52,10 +52,10 @@
       "id": "how-long-here",
       "status": "generated",
       "meaning": "How long have you been here?",
-      "tip": "When people ask you this, say your own time and lɛ́ɛo, already: sɔ̌ɔng dʉan lɛ́ɛo, two months already.",
+      "tip": "Word for word: “long yet?”. People also ask gìi wan lɛ́ɛo, how many days? Answer with your time: sɔ̌ɔng dʉan lɛ́ɛo, two months already.",
       "lines": {
         "male": {
-          "thai": "อยู่มานานแค่ไหนแล้วครับ",
+          "thai": "อยู่ที่นี่นานหรือยังครับ",
           "particle": "kráp",
           "syllables": [
             {
@@ -64,8 +64,13 @@
               "joinsNext": false
             },
             {
-              "soundSpelling": "maa",
-              "tone": "mid",
+              "soundSpelling": "tîi",
+              "tone": "falling",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "nîi",
+              "tone": "falling",
               "joinsNext": false
             },
             {
@@ -74,18 +79,13 @@
               "joinsNext": false
             },
             {
-              "soundSpelling": "kɛ̂ɛ",
-              "tone": "falling",
-              "joinsNext": true
-            },
-            {
-              "soundSpelling": "nǎi",
+              "soundSpelling": "rʉ̌ʉ",
               "tone": "rising",
               "joinsNext": false
             },
             {
-              "soundSpelling": "lɛ́ɛo",
-              "tone": "high",
+              "soundSpelling": "yang",
+              "tone": "mid",
               "joinsNext": false
             },
             {
@@ -94,19 +94,19 @@
               "joinsNext": false
             }
           ],
-          "wordMeanings": ["stay", "until now", "long time", "how much", "already"],
+          "wordMeanings": ["stay", "here", "long time", "or", "not yet"],
           "clip": {
-            "url": "https://audio.streetthai.app/preview/about-me/how-long-here-male-472dfdcc9c40.mp3",
+            "url": "https://audio.streetthai.app/preview/about-me/how-long-here-male-7fd18a26a445.mp3",
             "source": "preview",
             "timing": {
-              "starts": [0.26, 0.54, 0.68, 1, 1.32, 1.54, 1.76],
-              "ends": [0.54, 0.68, 1, 1.32, 1.54, 1.76, 2.02],
-              "length": 2.22
+              "starts": [0.2, 0.44, 0.62, 1.1, 1.36, 1.52, 1.74],
+              "ends": [0.44, 0.62, 1.06, 1.36, 1.52, 1.74, 2],
+              "length": 2.14
             }
           }
         },
         "female": {
-          "thai": "อยู่มานานแค่ไหนแล้วคะ",
+          "thai": "อยู่ที่นี่นานหรือยังคะ",
           "particle": "ká",
           "syllables": [
             {
@@ -115,8 +115,13 @@
               "joinsNext": false
             },
             {
-              "soundSpelling": "maa",
-              "tone": "mid",
+              "soundSpelling": "tîi",
+              "tone": "falling",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "nîi",
+              "tone": "falling",
               "joinsNext": false
             },
             {
@@ -125,18 +130,13 @@
               "joinsNext": false
             },
             {
-              "soundSpelling": "kɛ̂ɛ",
-              "tone": "falling",
-              "joinsNext": true
-            },
-            {
-              "soundSpelling": "nǎi",
+              "soundSpelling": "rʉ̌ʉ",
               "tone": "rising",
               "joinsNext": false
             },
             {
-              "soundSpelling": "lɛ́ɛo",
-              "tone": "high",
+              "soundSpelling": "yang",
+              "tone": "mid",
               "joinsNext": false
             },
             {
@@ -145,14 +145,14 @@
               "joinsNext": false
             }
           ],
-          "wordMeanings": ["stay", "until now", "long time", "how much", "already"],
+          "wordMeanings": ["stay", "here", "long time", "or", "not yet"],
           "clip": {
-            "url": "https://audio.streetthai.app/preview/about-me/how-long-here-female-9ea5c9206daf.mp3",
+            "url": "https://audio.streetthai.app/preview/about-me/how-long-here-female-35e52e376b68.mp3",
             "source": "preview",
             "timing": {
-              "starts": [0.2, 0.48, 0.6, 0.9, 1.18, 1.4, 1.62],
-              "ends": [0.46, 0.6, 0.9, 1.18, 1.4, 1.62, 1.86],
-              "length": 2.09
+              "starts": [0.2, 0.48, 0.68, 1.16, 1.46, 1.64, 1.9],
+              "ends": [0.48, 0.68, 1.16, 1.46, 1.64, 1.9, 2.14],
+              "length": 2.35
             }
           }
         }
@@ -604,7 +604,7 @@
       "id": "how-long-staying",
       "status": "generated",
       "meaning": "How long are you staying?",
-      "tip": "Jà, will, asks about the time ahead. For the time until now, ask yùu maa naan kɛ̂ɛ-nǎi lɛ́ɛo, how long have you been here?",
+      "tip": "Jà, will, asks about the time ahead. For the time until now, people ask yùu tîi-nîi naan rʉ̌ʉ yang, how long have you been here?",
       "lines": {
         "male": {
           "thai": "จะอยู่นานแค่ไหนครับ",
