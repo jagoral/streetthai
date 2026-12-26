@@ -216,7 +216,7 @@ export const dishTastes: Readonly<Record<string, DishTaste>> = {
   },
   "sai-krok-isan": {
     heat: "not-spicy",
-    words: ["not spicy", "grilled", "sour"],
+    words: ["not spicy", "sour", "grilled"],
     hotBeside: "chilies",
     isFried: false,
     changes: [],
