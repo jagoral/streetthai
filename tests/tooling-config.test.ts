@@ -162,6 +162,24 @@ test("OXLint bans Radix imports because shadcn/ui runs on Base UI (ADR-0002)", (
   });
 });
 
+test("OXLint bans overlapping tests in the files that bun runs, and only there", () => {
+  const [banned, ...others] = oxlintrc.overrides.filter(({ rules }) =>
+    JSON.stringify(rules).includes('"concurrent"'),
+  );
+  expect(others).toEqual([]);
+  expect(banned?.files).toEqual(["**/*.test.ts"]);
+  expect(banned).toHaveProperty("excludeFiles", [
+    "**/*.node.test.ts",
+    "**/*.browser.test.ts",
+    "**/*.verify.test.ts",
+  ]);
+  expect(banned?.rules).toHaveProperty("eslint/no-restricted-properties", [
+    "error",
+    expect.objectContaining({ object: "page", property: "waitForTimeout" }),
+    { property: "concurrent", message: expect.stringContaining("bun 1.4.5") },
+  ]);
+});
+
 test("OXLint bans focused, skipped and deferred Playwright specs", () => {
   const restricted = oxlintrc.overrides
     .filter((override) => override.files.includes("e2e/**"))
