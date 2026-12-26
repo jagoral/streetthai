@@ -53,7 +53,7 @@ test("the picture waits until the word was said, and goes one step further the n
   const app = await open();
   await word("big").click();
   await expect.poll(step).toBe("0");
-  app.audio.setClipTime({ position: 0.3, length: 0.8 });
+  app.audio.setClipTime({ position: 0.05, length: longestClip });
   await framesPassed();
   expect(step()).toBe("0");
   await say(app);
@@ -68,7 +68,7 @@ test("the picture waits until the word was said, and goes one step further the n
 test("a word that is stopped before its end moves nothing", async () => {
   const app = await open();
   await word("big").click();
-  app.audio.setClipTime({ position: 0.3, length: 0.8 });
+  app.audio.setClipTime({ position: 0.05, length: longestClip });
   await framesPassed();
   await word("big").click();
   await expect.element(word("big")).not.toHaveAttribute("aria-current");
@@ -198,9 +198,12 @@ async function open(setup: AppSetup = {}): Promise<MountedApp> {
   return app;
 }
 
-/** The voice comes to the end of the word, before the end of its clip. */
+/** Longer than any clip of a word, in seconds, because the clips change with the library. */
+const longestClip = 60;
+
+/** The voice comes to the end of the word. */
 async function say({ audio }: MountedApp): Promise<void> {
-  audio.setClipTime({ position: 0.79, length: 0.8 });
+  audio.setClipTime({ position: longestClip, length: longestClip });
   await framesPassed();
 }
 
