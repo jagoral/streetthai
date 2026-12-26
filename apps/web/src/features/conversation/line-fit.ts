@@ -6,7 +6,7 @@ import {
   type PhraseSize,
   type Tone,
 } from "@streetthai/ui";
-import { gapWord } from "./conversation-copy.ts";
+import { gapHint, ownWord } from "./conversation-copy.ts";
 import type { Choices, ConversationStep, StepWord } from "./conversation-steps.ts";
 
 /** Where every part of a line stands, in px from its top left. */
@@ -76,12 +76,9 @@ export function fitConversationLine(
   const widest = room.width / leastInRows;
   const parts = words.map((word): Part => {
     const isOwn = isOpen && word.isGap;
-    const own = isOwn && key === "own-name" && choices.name !== "" ? choices.name : undefined;
-    const meaning = !isOwn
-      ? word.meaning
-      : key === "own-name"
-        ? "your name"
-        : gapWord(key, choices);
+    const written = isOwn ? ownWord(key, choices) : "";
+    const own = written === "" ? undefined : written;
+    const meaning = isOwn ? gapHint(key) : word.meaning;
     return {
       word,
       isOwn,

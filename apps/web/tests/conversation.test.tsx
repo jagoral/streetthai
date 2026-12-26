@@ -66,6 +66,7 @@ test("the whole way through: ten lines, the Learner's own lines, and Talk with B
   expect(opened.kept.at(-1)).toEqual({
     name: "",
     country: "from-poland",
+    ownCountry: "",
     occupation: "studying",
   });
 });
@@ -348,10 +349,7 @@ describe("the name", () => {
     expect(audio.started).toHaveLength(1);
     expect(rowText(1)).toBe("My name’s Sam.chʉ̂ʉsɛɛmkráp");
     await act(() => document.querySelectorAll<HTMLElement>("ol button")[3]?.click());
-    expect([rowText(1), rowText(3)]).toEqual([
-      "My name’s Jo.chʉ̂ʉJokráp",
-      "I’m from the UK.maajàakanggrìtkráp",
-    ]);
+    expect([rowText(1), rowText(3)]).toEqual(["My name’s Jo.chʉ̂ʉJokráp", "I’m from …maajàakkráp"]);
     await glide(motion, 350);
     await act(() => audio.fail(new ClipPlaybackError("")));
     expect(voice()).toBe("This recording did not load. You can read the line and go on.");
@@ -453,10 +451,10 @@ describe("the questions", () => {
     expect(document.querySelector('section[aria-label="Player"]')).toBeNull();
     await glide(motion, 800);
     await pressText("Another country");
-    expect(title()).toBe("I’m from the UK.");
-    expect(document.activeElement?.ariaLabel).toBe("Play");
+    expect(document.activeElement?.tagName).toBe("INPUT");
+    await pressText("Cancel");
+    expect(document.activeElement?.textContent).toBe("Write your country");
     await glide(motion, 450);
-    await press("Next, without playing");
     expect([title(), largeWords()]).toEqual(["I’m from …", ["maa", "jàak", "", "kráp"]]);
   });
 
