@@ -23,6 +23,7 @@ import {
   type Speaker,
 } from "./conversation-steps.ts";
 import { whyHighPoliteWord } from "../../lib/high-polite-word.ts";
+import { vowelHelp } from "../sounds/vowel-help.ts";
 
 /** A note under the line. The part in `now` is what the Learner does now, and stands out. */
 export interface Note {
@@ -318,7 +319,7 @@ function talkNote(
 /** Its bar looks like deleted text inside a word, so it stands alone too. The sound intro teaches it again. */
 const newVowel: LetterHelp = {
   letter: "ʉ",
-  text: "This letter is a vowel. Say “oo” as in “food”, with your lips spread, not round.",
+  text: `This letter is a vowel. ${vowelHelp["ʉ"]}`,
 };
 /** What a recording says that stops before the word of the Learner. */
 function saysOnly(words: ConversationStep["words"]): Note {
