@@ -1,4 +1,4 @@
-import { voices, type Dish, type Voice } from "@streetthai/content";
+import type { Dish, OrderChange, Voice } from "@streetthai/content";
 import { Link } from "@tanstack/react-router";
 import type { AudioPlayer } from "../../audio/audio-player.ts";
 import { useSlower, type SlowerStore } from "../../audio/slower-store.ts";
@@ -10,19 +10,24 @@ import { ScreenFrame } from "../../components/screen-frame.tsx";
 import { slowerRate } from "../../components/slower-toggle.tsx";
 import { cn } from "../../lib/utils.ts";
 import type { RideMotion } from "../../ride/ride-motion.ts";
-import { useBallRide } from "../../ride/use-ball-ride.ts";
+import { useBallRide, type BallRideOptions } from "../../ride/use-ball-ride.ts";
 import { isPlainClick } from "../../stage/list-stage.tsx";
-import { StageChoice, StageSlower } from "../../stage/stage-controls.tsx";
-import { useStageWindow } from "../../stage/stage-window.ts";
+import { StageSlower } from "../../stage/stage-controls.tsx";
 import { dishWayBack, type DishSearch } from "./dish-way-back.ts";
 import { DishPlate } from "./dish-plate.tsx";
 import { notEverything, whatTheLinesAre } from "./dish-words.ts";
 import { OrderWords } from "./order-words.tsx";
+import { OrderCard } from "./order-card.tsx";
 import { ShowTheVendor } from "./show-the-vendor.tsx";
-import { WhoSaysWhich } from "./who-says-which.tsx";
+import { adviceFor, TasteAdvice, TasteLine } from "./taste-line.tsx";
+import { Caution } from "./taste-marks.tsx";
+import { useDishOrder } from "./use-dish-order.ts";
+import { useSpokenLines, type SpokenLines } from "./use-spoken-lines.ts";
 
 export interface DishScreenProps {
   dish: Dish;
+  /** What the Learner can ask for after the order. */
+  changes?: readonly OrderChange[];
   audio: AudioPlayer;
   slower: SlowerStore;
   voice: Voice;
@@ -35,14 +40,16 @@ export interface DishScreenProps {
 }
 
 /**
- * The core dish page, a pushed screen: the picture and the name of the dish with what it is, the order as tone syllables, the polite word
- * choice (kráp or kâ), which is saved for the whole app, Slower, and at the bottom Show the vendor, the main
- * button, with a quiet Play beside it, whose ball rides the strokes.
+ * The core dish page, a pushed screen, for somebody who is about to order and for somebody who learns. First the
+ * dish with what it is and the warning, then the order in plain words with the polite word (kráp or kâ), which is
+ * saved for the whole app, and the changes. One scroll below, all of it large as tone syllables, with Slower.
+ * At the bottom always Show the vendor, the main button, with a quiet Play beside it, which says the order and the change, and whose ball rides the strokes of both.
  * Each polite word has its own stored sentence and clip; the page never splices a particle onto a
  * shared stem. The Thai script is only in Show the vendor.
  */
 export function DishScreen({
   dish,
+  changes = noChanges,
   audio,
   slower,
   voice,
@@ -52,15 +59,25 @@ export function DishScreen({
   onBack,
 }: DishScreenProps) {
   const back = dishWayBack(search);
-  const sentence = dish.sentences[voice];
-  const isSlower = useSlower(slower);
-  const playback = useClipPlayback({
-    audio,
-    url: sentence.clip?.url,
-    playbackRate: isSlower ? slowerRate : 1,
+  const { change, choose, order, after, urls } = useDishOrder(dish, changes, voice);
+  const playbackRate = useSlower(slower) ? slowerRate : 1;
+  const alone = useClipPlayback({ audio, url: order.clip?.url, playbackRate });
+  const both = useSpokenLines({ audio, urls, playbackRate });
+  const playback = after === undefined ? alone : both;
+  const orderRide = useBallRide({
+    playback: after === undefined ? alone : whileOn(both, 0),
+    line: order,
+    motion,
+    carry: audio,
   });
-  const ride = useBallRide({ playback, line: sentence, motion, carry: audio });
-  const { height } = useStageWindow();
+  const afterRide = useBallRide({
+    playback: whileOn(both, 1),
+    line: after ?? order,
+    motion,
+    carry: audio,
+  });
+  const ride = both.at === 1 ? afterRide : orderRide;
+  const advice = adviceFor(dish.slug);
 
   return (
     <ScreenFrame
@@ -78,7 +95,7 @@ export function DishScreen({
           <Chevron direction="back" className="size-5.5" />
         </Link>
       }
-      footerClassName="bg-background pt-3.5 pb-[max(34px,env(safe-area-inset-bottom,0px))] compact:pt-2.5 compact:pb-[max(16px,env(safe-area-inset-bottom,0px))] short:pt-1.5 short:pb-[max(10px,env(safe-area-inset-bottom,0px))]"
+      footerClassName="bg-background before:pointer-events-none before:absolute before:inset-x-0 before:bottom-full before:h-4 before:bg-linear-to-t before:from-background before:to-transparent pt-2 pb-[max(34px,env(safe-area-inset-bottom,0px))] compact:pt-2.5 compact:pb-[max(16px,env(safe-area-inset-bottom,0px))] short:pt-1.5 short:pb-[max(10px,env(safe-area-inset-bottom,0px))]"
       footer={
         <div className="@container mx-auto max-w-[390px]">
           <div className="flex flex-col gap-3 px-3 @min-[320px]:px-6">
@@ -87,10 +104,12 @@ export function DishScreen({
               <ShowTheVendor
                 name={dish.name}
                 description={dish.description}
-                sentence={sentence}
+                sentence={order}
+                after={after}
+                afterMeaning={change?.meaning}
                 playback={playback}
               />
-              {sentence.clip && (
+              {order.clip && (
                 <PlayButton
                   playback={playback}
                   label="Play your order"
@@ -122,51 +141,61 @@ export function DishScreen({
         </div>
         <p
           data-slot="dish-description"
-          className="pt-0.5 text-ui-lead text-pretty wrap-anywhere compact:text-ui-md"
+          className="pt-1.5 text-ui-lead text-pretty wrap-anywhere compact:text-ui-md short:pt-0.5"
         >
           {dish.description}
         </p>
-        {dish.note !== undefined && (
-          <p className="pt-2 text-ui-md text-pretty compact:pt-1 short:order-1 short:pb-3">
-            {dish.note}
-          </p>
-        )}
-        <p className="pt-2 text-ui-md text-pretty compact:pt-1">{notEverything}</p>
-        <div className="flex flex-1 flex-col justify-center py-1.5 short:pt-1">
-          <p className="pb-1 text-ui-sm text-muted-foreground [@media(height<50rem)]:hidden">
-            {whatTheLinesAre}
-          </p>
-          <OrderWords
-            sentence={sentence}
-            largest={largestWord(height)}
-            ride={sentence.clip === undefined ? undefined : ride}
-          />
-        </div>
-        <div className="@container flex flex-col gap-2 pb-1 short:order-2">
-          <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
-            <StageChoice
-              label="Your polite word"
-              options={voices.map((value) => ({ value, text: dish.sentences[value].particle }))}
-              chosen={voice}
-              onChoose={onVoiceChange}
-              sound
-            />
-            {sentence.clip !== undefined && (
-              <StageSlower slower={isSlower} onSlowerChange={slower.set} />
+        <TasteLine slug={dish.slug} className="pt-1 text-ui-lead compact:text-ui-md" />
+        {dish.note !== undefined && <p className="pt-1 text-ui-md text-pretty">{dish.note}</p>}
+        <Caution className="pt-2.5 text-ui-md text-pretty compact:pt-1.5">{notEverything}</Caution>
+        <OrderCard
+          dish={dish}
+          changes={changes}
+          change={change}
+          onChoose={choose}
+          voice={voice}
+          onVoiceChange={onVoiceChange}
+        />
+        <TasteAdvice sentences={advice} className="pt-3 text-ui-md" />
+        <section aria-labelledby="learn-to-say-it" className="flex flex-col pt-7 pb-4">
+          <div className="flex flex-wrap items-center justify-between gap-x-3">
+            <h2 id="learn-to-say-it" className="text-[1.5rem] leading-7.5 tracking-[-0.02em]">
+              Learn to say it
+            </h2>
+            {order.clip !== undefined && (
+              <StageSlower slower={playbackRate !== 1} onSlowerChange={slower.set} />
             )}
           </div>
-          <WhoSaysWhich className="text-ui-md text-pretty" />
-          <p className="text-ui-md text-pretty [@media(height>=50rem)]:hidden">{whatTheLinesAre}</p>
-          {sentence.clip?.source === "preview" && (
+          <p className="pb-3 text-ui-md text-pretty text-muted-foreground">{whatTheLinesAre}</p>
+          <OrderWords
+            sentence={order}
+            largest={largestWord}
+            ride={order.clip === undefined ? undefined : orderRide}
+          />
+          {after !== undefined && (
+            <div className="pt-5">
+              <OrderWords
+                sentence={after}
+                isOneRow
+                largest={largestWord}
+                ride={after.clip === undefined ? undefined : afterRide}
+              />
+            </div>
+          )}
+          {order.clip?.source === "preview" && (
             <p className="text-ui-sm text-muted-foreground">AI voice</p>
           )}
-        </div>
+        </section>
       </div>
     </ScreenFrame>
   );
 }
 
-/** The largest word in frame px, so that the whole order stands above the buttons on a phone of this height. */
-function largestWord(height: number): number {
-  return Math.max(24, Math.min(42, Math.round(height * 0.043)));
+/** The playback of the line at `index`, for a ball that rides only that line. */
+function whileOn({ at, clipTime }: SpokenLines, index: number): BallRideOptions["playback"] {
+  return { status: at === index ? "playing" : "idle", clipTime };
 }
+
+const noChanges: readonly OrderChange[] = [];
+/** The largest word of the lesson, in frame px. */
+const largestWord = 42;

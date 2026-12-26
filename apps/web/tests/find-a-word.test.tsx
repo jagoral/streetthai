@@ -191,6 +191,29 @@ test.each([390, 1280])(
   },
 );
 
+test.each([390, 1280])(
+  "at %i px a taste leads to Food with that choice made, under the warning",
+  async (width) => {
+    await page.viewport(width, 844);
+    const app = await open({ ...withPass, content: withDishes });
+    await field().fill("not spicy");
+    const row = page.getByRole("link", { name: /^Not spicy, \d+ dishes in Food$/ });
+    await expect.element(row).toBeVisible();
+    expect(headings()[0]).toBe("Dishes");
+    const warning = page.getByText(notEverything, { exact: true });
+    expect(boxOf(warning.element()).bottom).toBeLessThanOrEqual(boxOf(row.element()).top);
+    await expect.element(page.getByText(/^Dishes are found by name/)).not.toBeInTheDocument();
+    await row.click();
+    await expect.poll(app.address).toBe("/food");
+    await expect
+      .element(page.getByRole("button", { name: "Not spicy" }))
+      .toHaveAttribute("aria-pressed", "true");
+    await expect
+      .element(page.getByRole("heading", { level: 2, name: /^Not spicy: \d+ dishes$/ }))
+      .toBeVisible();
+  },
+);
+
 test("a food that finds a dish has the warning once, over the dish", async () => {
   const dishes = withDishes.dishes.slice(0, 1).map((dish) => ({ ...dish, name: "Coconut" }));
   await open({ ...withPass, content: { ...withDishes, dishes } });

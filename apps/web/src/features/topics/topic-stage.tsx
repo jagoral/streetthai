@@ -25,7 +25,9 @@ import { useStageWindow } from "../../stage/stage-window.ts";
 import { conversationTopic } from "@streetthai/content";
 import { ConversationRow } from "../conversation/conversation-row.tsx";
 import { BuildUpRow } from "../build-up/build-up-row.tsx";
-import { OpenedTitle, openedName } from "../phrases/opened-title.tsx";
+import { OpenedTitle } from "../phrases/opened-title.tsx";
+import { PhraseWarning } from "../phrases/phrase-warning.tsx";
+import { nameInList, warningOf } from "../phrases/phrase-warnings.ts";
 import { lockedLabel, type RowCard } from "../phrases/phrase-row.tsx";
 import { VoiceSwitch } from "../phrases/voice-switch.tsx";
 import { PricesLine } from "../price-drill/prices-row.tsx";
@@ -37,6 +39,7 @@ import { FinishedNote } from "./finished-note.tsx";
 import type { StrokeLook } from "./line-strokes.tsx";
 import { doneIds, progressIn } from "./opened-phrases.ts";
 import type { Places } from "./places.ts";
+import { RepeatLink } from "./repeat-link.tsx";
 import { pressAct, topicAct } from "./topic-act.ts";
 import { NotOpenedLine } from "./not-opened-line.tsx";
 import { TopicActWords } from "./topic-act-words.tsx";
@@ -187,6 +190,11 @@ export function TopicStage({
                 {open === undefined ? seePass : <TopicActWords act={open} />}
               </Link>
               <KeyHint>Enter</KeyHint>
+              {open?.repeat && (
+                <span className="ml-4 min-w-0">
+                  <RepeatLink repeat={open.repeat} list={list} focusReturn={focusReturn} />
+                </span>
+              )}
             </>
           )}
         </div>
@@ -359,7 +367,11 @@ function OpenRow({ phrase: { id, meaning }, isOpened, list, focusReturn, memory 
       params={{ id }}
       ref={opener.ref}
       data-practice=""
-      aria-label={isOpened ? openedName(meaning, true) : undefined}
+      aria-label={
+        isOpened || warningOf({ id }) !== undefined
+          ? nameInList({ id, meaning }, isOpened)
+          : undefined
+      }
       onClick={(event) => {
         opener.onClick(event);
         if (isPlainClick(event)) memory.playNext(id);
@@ -368,6 +380,7 @@ function OpenRow({ phrase: { id, meaning }, isOpened, list, focusReturn, memory 
     >
       <span>
         <OpenedTitle meaning={meaning} isOpened={isOpened} />
+        <PhraseWarning phrase={{ id }} />
       </span>
     </Link>
   );

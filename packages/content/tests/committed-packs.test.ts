@@ -11,6 +11,7 @@ import {
   wordGroups,
   type DishKind,
 } from "../index.ts";
+import { orderLinesOf } from "../order-lines.ts";
 import { committedLibrary } from "../committed.ts";
 import { cardsOf } from "./builders.ts";
 
@@ -120,6 +121,12 @@ test("the index is made from the packs, so run content:topics after a change to 
   const { index, entries } = committedLibrary;
   const packs = await Promise.all(entries.map(async ({ load }) => parseStudioPack(await load())));
   expect(index).toEqual(indexOf(packs));
+});
+
+test("the lines for a dish are made from the packs, so run content:topics after a change to one", async () => {
+  const { entries, loadOrderLines } = committedLibrary;
+  const packs = await Promise.all(entries.map(async ({ load }) => parseStudioPack(await load())));
+  expect(await loadOrderLines()).toEqual(orderLinesOf(packs));
 });
 
 test("the first conversation is said to be in a Topic by its real title", () => {

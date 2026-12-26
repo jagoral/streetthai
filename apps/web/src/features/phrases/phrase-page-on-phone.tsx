@@ -3,6 +3,7 @@ import { getRouteApi, useNavigate } from "@tanstack/react-router";
 import { useEffect, useRef } from "react";
 import { useAccess } from "../../billing/access-store.ts";
 import { forgetListStart } from "../../lib/list-start.ts";
+import { useCountryHint } from "../conversation/own-country.ts";
 import { listSearch } from "../saved/list-search.ts";
 import { openRowBeside } from "../saved/saved-rows.ts";
 import { useSetBehind, useSimpleBehind } from "../saved/use-list-name.ts";
@@ -12,6 +13,8 @@ import { usePlaces } from "../topics/places.ts";
 import { phrasesOf } from "../topics/topic-words.ts";
 import { wordsOf } from "../words/set-words.ts";
 import { wordsOfPhrase } from "../words/phrase-words.ts";
+import { AnswerRow } from "./answer-row.tsx";
+import { answerTo } from "./answers-to-questions.ts";
 import { AlsoSayRow } from "./also-say-row.tsx";
 import { useReturnToRow } from "./also-say.tsx";
 import { PhraseCardScreen, type PhraseCardScreenProps } from "./phrase-card-screen.tsx";
@@ -40,6 +43,7 @@ export function PhrasePageOnPhone({ onMeet }: Pick<PhraseCardScreenProps, "onMee
     listScroll,
     places,
     meaningsSetting,
+    conversationStore,
   } = phrase.useRouteContext();
   const here = usePlaces(places);
   const { built = [] } = here;
@@ -49,6 +53,7 @@ export function PhrasePageOnPhone({ onMeet }: Pick<PhraseCardScreenProps, "onMee
   const { list } = saved;
   const navigate = useNavigate();
   const opensWithReply = useAtReplies();
+  const countryHint = useCountryHint();
   const set = useSetBehind(content.wordSets);
   const simple = useSimpleBehind(content, card.id);
   useReturnToRow(simple, stage);
@@ -74,7 +79,10 @@ export function PhrasePageOnPhone({ onMeet }: Pick<PhraseCardScreenProps, "onMee
   }, [card.id, focusReturn, listName, stage, standsAlone]);
   if (topic === undefined) return null;
   const isInTopic = !standsAlone && list !== "saved";
-  const stepByStep = ({ id }: Pick<PhraseCard, "id">) => {
+  const aside = ({ id }: Pick<PhraseCard, "id">) => {
+    const hint = countryHint(id);
+    if (hint !== undefined) return <p className="text-ui-md text-muted-foreground">{hint}</p>;
+    if (!isInTopic) return undefined;
     const buildUp = topic.scenes
       .flatMap(({ buildUps }) => buildUps)
       .find(({ phrase: end }) => end.id === id);
@@ -94,7 +102,12 @@ export function PhrasePageOnPhone({ onMeet }: Pick<PhraseCardScreenProps, "onMee
       isDone={doneIds(here).has(card.id)}
       sceneText={isInTopic ? sceneNews(topic, card)?.text : undefined}
       foot={isInTopic ? (other) => <SceneLine topic={topic} card={other} /> : undefined}
-      aside={isInTopic ? stepByStep : undefined}
+      aside={aside}
+      answerTo={({ id }, question) => {
+        const answer = answerTo(content, conversationStore.read(), id, question);
+        if (answer === undefined || phraseGate(answer.phrase, access) !== "open") return undefined;
+        return <AnswerRow key={`${id} ${question}`} answer={answer} voice={voices.voice} />;
+      }}
       card={card}
       topic={topic}
       set={set}

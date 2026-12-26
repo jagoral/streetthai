@@ -56,6 +56,11 @@ test("a finished Topic leads on to where Home goes on, by the name of that Topic
     text: "Next: The Topic first-days",
     name: "Next: The Topic first-days",
     opens: "pay-cash",
+    repeat: {
+      phrase: expect.objectContaining({ id: "how-much" }),
+      text: "Repeat this Topic",
+      name: "Repeat this Topic: How much is this?",
+    },
     notOpened: [],
     isFinished: true,
     isAllFinished: false,
