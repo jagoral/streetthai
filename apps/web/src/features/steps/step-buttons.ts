@@ -1,4 +1,4 @@
-import { useLayoutEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import type { RideMotion } from "../../ride/ride-motion.ts";
 import { afterTime } from "../price-drill/after-time.ts";
 
@@ -32,6 +32,29 @@ export function useNextGuard(isReady: boolean, motion: RideMotion): boolean {
     return afterTime(motion, guardTime, () => setGuarded(false));
   }, [isReady, motion]);
   return isGuarded;
+}
+
+/** The last tap on a button, for a hurried finger that taps twice where one tap is enough. */
+export interface LastTap {
+  /** Whether it was so short ago that another tap belongs to it. */
+  readonly isFresh: () => boolean;
+  readonly keep: () => void;
+}
+
+export function useLastTap(motion: RideMotion): LastTap {
+  const isFresh = useRef(false);
+  const cancel = useRef<(() => void) | undefined>(undefined);
+  useEffect(() => () => cancel.current?.(), []);
+  return {
+    isFresh: () => isFresh.current,
+    keep() {
+      cancel.current?.();
+      isFresh.current = true;
+      cancel.current = afterTime(motion, guardTime, () => {
+        isFresh.current = false;
+      });
+    },
+  };
 }
 
 /** The names of the buttons. `onward` is what Next says instead at the end of a page. */

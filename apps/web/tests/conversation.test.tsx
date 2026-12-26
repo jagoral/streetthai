@@ -138,8 +138,11 @@ describe("the ball and the voice", () => {
   test("Stop rolls the ball to the end, and the line counts as heard", async () => {
     const { audio, motion } = await openConversation({ part: "learn", key: "ask-name" });
     await press("Play");
-    await glide(motion, 50);
+    await glide(motion, 200);
     expect(audio.started).toHaveLength(1);
+    await press("Stop");
+    expect(document.querySelector('[aria-label="Stop"]'), "a double tap").not.toBeNull();
+    await glide(motion, 110);
     await press("Stop");
     await glide(motion, 400);
     const last = [...document.querySelectorAll("section [data-stroke]")].at(-1);

@@ -9,7 +9,7 @@ import { slowerRate } from "../../components/slower-toggle.tsx";
 import { createFrameOrder, type FrameOrder } from "../../ride/frame-order.ts";
 import type { RideMotion } from "../../ride/ride-motion.ts";
 import { useBallRide, type BallRide } from "../../ride/use-ball-ride.ts";
-import { useNextGuard, type StepButtons } from "../steps/step-buttons.ts";
+import { useLastTap, useNextGuard, type StepButtons } from "../steps/step-buttons.ts";
 import { buildUpRun, buttonsOf, canGoOn, openRun, type BuildUpRun } from "./build-up-run.ts";
 import { followWords, type BuildUpWords } from "./step-words.ts";
 
@@ -109,6 +109,8 @@ export function useBuildUp({
   }, [voice]);
 
   const isGuarded = useNextGuard(buttons.isReady, motion);
+  const mainTap = useLastTap(motion);
+  const nextTap = useLastTap(motion);
   const inTheTap = soundStarts === "in-the-tap";
   const waitsToPlay =
     run.waits !== undefined && (run.words === "still" || (run.waits === "next" && inTheTap));
@@ -160,12 +162,17 @@ export function useBuildUp({
     ride,
     frames,
     pressMain() {
-      if (buttons.main === "stop") stop();
-      else play();
+      if (buttons.main === "stop") {
+        if (!mainTap.isFresh()) stop();
+        return;
+      }
+      mainTap.keep();
+      play();
     },
     pressNext() {
-      if (buttons.isReady) goOn(true);
-      else if (!isGuarded) goOn(false);
+      if (nextTap.isFresh() || (isGuarded && !buttons.isReady)) return;
+      nextTap.keep();
+      goOn(buttons.isReady);
     },
     play,
     stop,

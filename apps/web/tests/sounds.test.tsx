@@ -178,6 +178,7 @@ test("with less motion both words stand there all the time, and screens change a
   const { audio, motion } = await open(0, { motion: new FakeRideMotion(true) });
   await press("Play");
   expect(letters("intro-white")).toBe(1);
+  await glide(motion, 310);
   await press("Stop");
   await glide(motion, 310);
   await press("Next");
@@ -214,7 +215,7 @@ test("the ball of the second word holds on to the line that is still on its way"
 test("two quick presses of the arrow leave one screen to be seen", async () => {
   const { motion } = await open();
   await press("Next, without playing");
-  await glide(motion, 50);
+  await glide(motion, 310);
   await press("Next, without playing");
   await glide(motion, 500);
   const seen = [...document.querySelectorAll("[data-heading]")].filter(
@@ -223,6 +224,20 @@ test("two quick presses of the arrow leave one screen to be seen", async () => {
   expect(seen.map((one) => one.querySelector("h1, p")?.textContent)).toEqual([
     "Similar consonants",
   ]);
+});
+
+test("a double tap on Next skips no screen, and one on Play does not stop the sound", async () => {
+  const { audio, motion } = await open();
+  await press("Next, without playing");
+  await glide(motion, 200);
+  await press("Next, without playing");
+  expect(title()).toBe("Short and long vowels");
+  await glide(motion, 500);
+  await press("Play");
+  await glide(motion, 200);
+  await press("Stop");
+  expect(document.querySelector('[aria-label="Stop"]')).not.toBeNull();
+  expect(audio.started).toHaveLength(1);
 });
 
 test("Slower slows the clip that sounds and the ones after it", async () => {

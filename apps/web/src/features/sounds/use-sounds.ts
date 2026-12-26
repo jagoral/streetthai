@@ -19,6 +19,7 @@ import type { RideMotion } from "../../ride/ride-motion.ts";
 import {
   guardTime,
   namesOf,
+  useLastTap,
   useNextGuard,
   type ButtonNames,
   type StepButtons,
@@ -140,6 +141,8 @@ export function useSounds({
   const { status, prepare } = playback;
   const buttons = soundsButtons(run);
   const isGuarded = useNextGuard(buttons.isReady, motion);
+  const mainTap = useLastTap(motion);
+  const nextTap = useLastTap(motion);
   const inTheTap = soundStarts === "in-the-tap";
 
   const lastStatus = useRef(status);
@@ -243,9 +246,15 @@ export function useSounds({
     pressStarts() {
       beganReady.current = isReady;
     },
-    pressMain: toggle,
+    pressMain() {
+      if (buttons.main === "stop" && mainTap.isFresh()) return;
+      if (buttons.main === "play") mainTap.keep();
+      toggle();
+    },
     pressNext() {
-      if (buttons.isReady || !isGuarded) goForward(buttons.isReady);
+      if (nextTap.isFresh() || (isGuarded && !buttons.isReady)) return;
+      nextTap.keep();
+      goForward(buttons.isReady);
     },
     toggle,
     goOn: () => byKey(() => goForward(buttons.isReady)),

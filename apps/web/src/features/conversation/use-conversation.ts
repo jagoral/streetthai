@@ -10,6 +10,7 @@ import type { RideMotion } from "../../ride/ride-motion.ts";
 import { afterTime } from "../price-drill/after-time.ts";
 import {
   namesOf,
+  useLastTap,
   useNextGuard,
   type ButtonNames,
   type StepButtons,
@@ -178,6 +179,7 @@ export function useConversation({
 
   const buttons = conversationButtons(run);
   const isGuarded = useNextGuard(buttons.isReady, motion);
+  const mainTap = useLastTap(motion);
   const isNewLine = useLineGuard(place, motion);
 
   function send(event: ConversationEvent): void {
@@ -208,7 +210,9 @@ export function useConversation({
     isGuarded: isNewLine || (isGuarded && buttons.isReady),
     clipTime,
     pressMain() {
-      if (!isNewLine) send({ type: "pressed" });
+      if (isNewLine || (buttons.main === "stop" && mainTap.isFresh())) return;
+      if (buttons.main === "play") mainTap.keep();
+      send({ type: "pressed" });
     },
     pressNext: goOn,
     toggle: () => send({ type: "pressed" }),
