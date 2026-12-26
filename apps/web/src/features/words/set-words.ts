@@ -93,6 +93,11 @@ export function noteParts(note: string): readonly NotePart[] {
   });
 }
 
+/** A word joiner after the hyphen between two syllables, so that no line ends inside a Thai word. */
+export function keepWordWhole(text: string): string {
+  return text === "-" ? "-\u2060" : text;
+}
+
 export interface NotePart {
   readonly text: string;
   readonly tone?: Tone;
@@ -112,7 +117,7 @@ const narrowLanes = { plain: 196, swatch: 160 };
 
 /** The Thai syllables without a tone mark that a note says as a word of their own. */
 const midSyllables: ReadonlySet<string> = new Set(
-  "bai bpai bpen chaam dii dtua gin glai kruu lung pan wan yen".split(" "),
+  "bai bpai bpen chaam dii dtua gin glai kruu lung maa pan wan yen".split(" "),
 );
 
 const toneMarks: readonly (readonly [mark: string, tone: Tone])[] = [
