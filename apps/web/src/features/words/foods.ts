@@ -17,8 +17,18 @@ export function namesFood(text: string): boolean {
   const words = wordsOf(text);
   const typed = ` ${words.join(" ")} `;
   return (
-    words.some((word) => refusals.has(word) || formsOf(word).some((form) => known.has(form))) ||
-    foods.some((food) => typed.includes(` ${food} `))
+    words.some((word) => formsOf(word).some((form) => known.has(form))) ||
+    foods.some((food) => typed.includes(` ${food} `)) ||
+    mayRefuseFood(words)
+  );
+}
+
+/** Whether the text asks for food as such, and names no single one: the page of all dishes answers it. */
+export function asksForAllDishes(text: string): boolean {
+  const words = wordsOf(text);
+  return (
+    words.length === 1 &&
+    ["food", "foods", "dish", "dishes", "menu", "menus", "eat"].includes(words.join())
   );
 }
 
@@ -37,6 +47,7 @@ export interface TextsOfApp {
  */
 export function isPlainlyNoFood(text: string, where: TextsOfApp): boolean {
   const typed = wordsOf(text);
+  if (typed.every((word) => refusals.has(word))) return false;
   if (namesFood(text) || asksAboutFood(text) || typed.some(isAboutEating)) return false;
   if (typed.some(startsFood)) return false;
   const meant = typed.filter((word) => !smallWords.has(word));
@@ -90,6 +101,22 @@ const known: ReadonlySet<string> = new Set([
 ]);
 
 const refusals: ReadonlySet<string> = new Set([no, "free"]);
+
+/** What stands beside a "no" in everyday sentences such as "no problem" and "I don't understand". */
+const besideNo: ReadonlySet<string> = new Set(
+  "problem problems worry worries thank thanks idea mind sure yet now understand know remember speak".split(
+    " ",
+  ),
+);
+
+/** "No shrimp" and "sugar free", but neither "no" alone nor "no problem". */
+function mayRefuseFood(words: readonly string[]): boolean {
+  if (words.length < 2 || !words.some((word) => refusals.has(word))) return false;
+  const others = words.filter(
+    (word) => !refusals.has(word) && (word === "eat" || !smallWords.has(word)),
+  );
+  return others.length === 0 || !others.every((word) => besideNo.has(word));
+}
 
 /** Words around food that name none. A text with one of them says nothing about its other words. */
 const aroundFood: ReadonlySet<string> = new Set(

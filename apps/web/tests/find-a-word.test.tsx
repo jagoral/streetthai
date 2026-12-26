@@ -79,7 +79,7 @@ test("nothing found says so, and Clear and Escape bring the list back", async ()
   await expect
     .element(page.getByRole("status"))
     .toHaveTextContent(
-      "Nothing found for “elephant”. Try another word. Dishes are found by their name or kind, not by what is in them.",
+      "Nothing found for “elephant”. Try another word. Dishes are found by name, such as Pad Thai, or by words such as soup and noodles, not by what is in them.",
     );
   expect(headings().length).toBeGreaterThan(1);
   await page.getByRole("button", { name: "Clear" }).click();
@@ -123,14 +123,15 @@ test("a food finds its word, and no dish that has it in its description", async 
   await field().fill("coconut");
   await expect.poll(headings).toEqual(["Words"]);
   const howFound = page.getByText(
-    "Dishes are found by their name or kind, not by what is in them.",
+    "Dishes are found by name, such as Pad Thai, or by words such as soup and noodles, not by what is in them.",
   );
-  await expect.element(howFound).toBeVisible();
+  await expect.element(ofFoods()).toBeVisible();
+  await expect.element(howFound).not.toBeInTheDocument();
   await field().fill("coconut curry");
   await expect
     .element(page.getByRole("status"))
     .toHaveTextContent(
-      "Nothing found for “coconut curry”. Try another word. Dishes are found by their name or kind, not by what is in them.",
+      "Nothing found for “coconut curry”. Try another word. This search cannot tell you what is in a dish. It finds dishes by name, such as Pad Thai, or by words such as soup and noodles.",
     );
   await field().fill("curry");
   await expect.poll(headings).toEqual(["How to order"]);
@@ -141,16 +142,19 @@ test("a food finds its word, and no dish that has it in its description", async 
   await field().fill("num");
   await expect.poll(headings).toEqual(["Sets"]);
   await expect.element(howFound).toBeVisible();
-  const boxes = (heading: string) => ({
-    line: boxOf(howFound.element()),
+  const boxes = (heading: string, line = howFound) => ({
+    line: boxOf(line.element()),
     heading: boxOf(page.getByRole("heading", { level: 2, name: heading }).element()),
   });
   const last = boxes("Sets");
   expect(last.line.top).toBeGreaterThan(last.heading.bottom);
   await field().fill("coconut");
   await expect.poll(headings).toEqual(["Words"]);
-  const first = boxes("Words");
+  const first = boxes("Words", ofFoods());
   expect(first.line.bottom, "a food has the line first").toBeLessThanOrEqual(first.heading.top);
+  const main = page.getByRole("main").element();
+  const colour = getComputedStyle(ofFoods().element()).color;
+  expect(colour, "it is no grey print").toBe(getComputedStyle(main).color);
 });
 
 test("on a small phone with large text the line about allergies stands in full over the first dish", async () => {
@@ -168,14 +172,51 @@ test("on a small phone with large text the line about allergies stands in full o
   expectNoHorizontalOverflow(main);
 });
 
+test.each([390, 1280])(
+  "at %i px a search for the menu leads to all dishes in Food, and coconut does not",
+  async (width) => {
+    await page.viewport(width, 844);
+    const app = await open({ ...withPass, content: withDishes });
+    const all = page.getByRole("link", { name: `All dishes, ${withDishes.dishes.length} in Food` });
+    await field().fill("coconut");
+    await expect.element(page.getByText("1 word", { exact: true })).toBeInTheDocument();
+    await expect.element(all).not.toBeInTheDocument();
+    await field().fill("menu");
+    await expect.element(all).toBeVisible();
+    await expect.element(page.getByText("all dishes in Food", { exact: true })).toBeInTheDocument();
+    await all.click();
+    await expect.poll(app.address).toBe("/food");
+  },
+);
+
 test("a food that finds only phrases says how dishes are found", async () => {
   const { phrases, topics } = frozenCatalog;
   await open({ content: { ...withDishes, phrases, topics } });
   await field().fill("fried egg");
   await expect.poll(headings).toEqual(["Phrases"]);
   await expect
-    .element(page.getByText("Dishes are found by their name or kind, not by what is in them."))
+    .element(
+      page.getByText(
+        "This search cannot tell you what is in a dish. It finds dishes by name, such as Pad Thai, or by words such as soup and noodles.",
+      ),
+    )
     .toBeVisible();
+});
+
+test("for “no” the phrase that says it stands over the words, also when they are open", async () => {
+  const wordSets = manySetsCatalog.wordSets.map((set) => ({
+    ...set,
+    words: set.words.map((word) => ({ ...word, meaning: `${word.meaning} (not this)` })),
+  }));
+  const phrases = frozenCatalog.phrases
+    .slice(0, 1)
+    .map((phrase) => ({ ...phrase, id: "it-isnt", meaning: "No, not this." }));
+  const { topics } = frozenCatalog;
+  await open({ ...withPass, content: { ...manySetsCatalog, wordSets, phrases, topics } });
+  await field().fill("not");
+  await expect.poll(headings).toEqual(["Words", "Phrases"]);
+  await field().fill("no");
+  await expect.poll(headings).toEqual(["Phrases", "Words"]);
 });
 
 test("what was looked for is still there on the way back from a set, and gone after Phrases", async () => {
@@ -554,6 +595,13 @@ async function open(setup: AppSetup): Promise<MountedApp> {
   const app = await mountApp("/phrases/words", setup);
   await expect.element(field()).toBeVisible();
   return app;
+}
+
+/** The line that stands first when somebody looks for a food. */
+function ofFoods() {
+  return page.getByText(
+    "This search cannot tell you what is in a dish. It finds dishes by name, such as Pad Thai, or by words such as soup and noodles.",
+  );
 }
 
 function field() {
