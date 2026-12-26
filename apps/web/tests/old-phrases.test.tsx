@@ -124,6 +124,51 @@ test("a very low phone keeps Home as it is", async () => {
   expect(rows()).toHaveLength(0);
 });
 
+test("where one fits, One more brings the next in its place, until all three were heard", async () => {
+  await page.viewport(360, 640);
+  const { audio } = mountHome("phone");
+  const more = page.getByRole("button", { name: "One more" });
+  await expect.poll(rows).toHaveLength(1);
+  await expect.element(more).not.toBeInTheDocument();
+  for (const id of [first, second]) {
+    await hear(audio, id);
+    expect(sounds()).toHaveLength(1);
+    await more.click();
+    await expect.poll(sounds).toHaveLength(0);
+    expect(rows()).toHaveLength(1);
+    expect(document.activeElement).toBe(rows()[0]);
+    expect(document.documentElement.scrollHeight).toBeLessThanOrEqual(640);
+  }
+  await hear(audio, third);
+  expect(rows()).toHaveLength(1);
+  await expect.element(more).not.toBeInTheDocument();
+});
+
+test("on a laptop the answer waits until the old phrases are gone, and then has its row back", async () => {
+  await page.viewport(1280, 720);
+  const { audio } = mountHome("stage", {
+    met: courseUpTo(library, "whats-your-name"),
+    content: library,
+  });
+  const answer = page.getByRole("button", { name: /^They may say: / });
+  await expect.poll(rows).toHaveLength(3);
+  const main = page.getByRole("main").element();
+  expect(main.scrollHeight).toBeLessThanOrEqual(main.clientHeight);
+  await page.getByRole("button", { name: /^Play: / }).click();
+  await soundThenEnd(audio);
+  await expect.element(answer).not.toBeInTheDocument();
+  for (const key of ["1", "2", "3"]) {
+    await userEvent.keyboard(key);
+    await soundThenEnd(audio);
+    await expect.poll(sounds).toHaveLength(Number(key));
+  }
+  await page.getByRole("button", { name: "Next phrase" }).click();
+  await expect.poll(rows).toHaveLength(0);
+  await expect.poll(() => audio.started).toHaveLength(5);
+  await soundThenEnd(audio);
+  await expect.element(answer).toBeVisible();
+});
+
 test("on a laptop the keys 1 to 3 play them, and once all were heard they go with Next phrase", async () => {
   await page.viewport(1280, 800);
   const { audio } = mountHome("stage");

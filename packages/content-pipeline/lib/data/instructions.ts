@@ -38,9 +38,9 @@ TONES
 - Write lowercase Unicode NFC.`;
 
 /** The Word Meanings that are the same on every card, for learner lines and replies alike. */
-export const settledMeanings = `- The same word with the same job has the same meaning in every card, and one meaning does not stand for two words. Words that are easy to get wrong:
+export const settledMeanings = `- The same word with the same job has the same meaning in every card, and one meaning does not stand for two words, except please, which stands for the softening หน่อย and ด้วย. Words that are easy to get wrong:
   - ไหม=or_not? with the question mark. นะ=okay?, but softens after ขอโทษ and in a cheer or congratulations, and again? in อะไรนะ, ล่ะ=what_about, จัง=so, หรือ=or, ด้วย=please in a request (otherwise too or with_you), ช่วย=help.
-  - หน่อย=a_little, also where it only makes a request polite. น้อย=not_much. เหมือนกัน=also.
+  - หน่อย=a_little where the line asks for or names a small amount, as in "a bit shorter" or "wait a little", and please where it only softens the request, as in "the menu, please". น้อย=not_much. เหมือนกัน=also.
   - ขอ=ask_to before an action, may_I_have before a thing.
   - กว่า=more_than before what it compares with, otherwise more. ให้=for_me, or for_us when the request is for two people, but let_me before what the learner does, as in "let me watch".
   - อัน=thing. The numbers หนึ่ง and นึง are one.

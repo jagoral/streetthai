@@ -23,6 +23,7 @@ import { createSoundsMark } from "../src/features/sounds/sounds-mark.ts";
 import { createMissedStore } from "../src/features/answer-drill/missed-store.ts";
 import { createMetDaysStore } from "../src/features/topics/met-days.ts";
 import { createPlaceStore } from "../src/features/topics/places.ts";
+import { createMeaningsSetting } from "../src/features/phrases/meanings-setting.ts";
 import { createEnglishFirst } from "../src/features/words/english-first.ts";
 import { createFocusReturn } from "../src/lib/focus-return.ts";
 import { createListScroll } from "../src/lib/list-scroll.ts";
@@ -162,6 +163,7 @@ export async function mountApp(path: string, setup: AppSetup = {}): Promise<Moun
     clickSounds,
     clickSoundsSetting: clickSoundsSetting(),
     englishFirst: createEnglishFirst(() => window.localStorage),
+    meaningsSetting: createMeaningsSetting(() => window.localStorage),
     slower: createSlowerStore(),
     clock,
     billingApi: server.api,

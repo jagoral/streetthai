@@ -2,7 +2,7 @@ import { designTokensCss } from "@streetthai/ui";
 import { createRoot } from "react-dom/client";
 import { getRxStorageDexie } from "rxdb/plugins/storage-dexie";
 import { afterEach, beforeAll, beforeEach, expect, test } from "vitest";
-import { page } from "vitest/browser";
+import { page, userEvent } from "vitest/browser";
 import { createDbConnection, type DbConnection } from "../src/db/use-street-thai-db.ts";
 import { politeParticleForVoice, voiceForPoliteParticle } from "../src/db/learner-voice-store.ts";
 import {
@@ -150,7 +150,7 @@ test("a dish opened from a menu that was loaded directly plays in the saved voic
     routes: [
       {
         path: "/food",
-        component: () => <FoodMenu dishes={[dish]} connection={connection} memory={memory} />,
+        component: () => <FoodMenu dishes={[dish]} memory={memory} />,
       },
       {
         path: "/food/$slug",
@@ -172,6 +172,7 @@ test("a dish opened from a menu that was loaded directly plays in the saved voic
   await expect
     .element(page.getByRole("button", { name: "kâ", exact: true, pressed: true }))
     .toBeVisible();
+  await userEvent.keyboard(" ");
   await expect.poll(() => audio.started).toEqual([dish.sentences.female.clip?.url]);
   unmount();
 });

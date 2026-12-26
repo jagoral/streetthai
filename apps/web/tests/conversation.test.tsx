@@ -591,6 +591,15 @@ describe("on a desktop", () => {
     expect(title()).not.toBe("What’s your name?");
   });
 
+  test("while Next has the focus, Space still says the line of the Learner and skips nothing", async () => {
+    const { audio, motion } = await openConversation({ part: "talk", key: "own-hello" }, wide);
+    expect(document.activeElement?.ariaLabel).toBe("Next");
+    await userEvent.keyboard(" ");
+    await glide(motion, 700);
+    expect(title()).toBe("Hello!");
+    expect(audio.started).toHaveLength(1);
+  });
+
   test("a key that is pressed twice in a hurry does not skip a line", async () => {
     const { motion } = await openConversation({ part: "talk", key: "own-hello" }, wide);
     blur();

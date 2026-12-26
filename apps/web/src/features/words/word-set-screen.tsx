@@ -190,7 +190,7 @@ export function WordSetScreen({
                 <span>{countSetWords(set)}</span>
               )}
               {set.hasPreviewAudio && (state === "ready" || state === "loading") && (
-                <span>Preview Audio</span>
+                <span>AI voice</span>
               )}
             </p>
             {(state === "ready" || state === "loading") && <LettersLink set={set} />}
@@ -292,7 +292,8 @@ const actClassName =
 
 /**
  * With large text Play all scrolls with the page and a small Stop at the bottom has the focus meanwhile. It
- * gives the focus to the row that opens the phrase at the end, and to the row that played after Stop.
+ * gives the focus to the row that opens the phrase at the end, and to the row that played after Stop, or at
+ * the end of a set without a row for its phrase.
  */
 function useStopFocus(
   stop: RefObject<HTMLButtonElement | null>,
@@ -315,9 +316,8 @@ function useStopFocus(
     }
     const played = place.current;
     if (played === undefined || document.activeElement !== stop.current) return;
-    const next = hasEnded
-      ? closingRowOf(page.current)
-      : rowsOf(page.current)[played]?.querySelector("button");
+    const word = rowsOf(page.current)[played]?.querySelector("button");
+    const next = hasEnded ? (closingRowOf(page.current) ?? word) : word;
     next?.focus({ preventScroll: true });
   }, [hasEnded, isOn, page, stop]);
 }

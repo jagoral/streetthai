@@ -5,6 +5,7 @@ import type { AudioPlayer } from "../../audio/audio-player.ts";
 import { useClipPlayback } from "../../audio/use-clip-playback.ts";
 import { useHeard } from "../../audio/use-heard.ts";
 import type { Clock } from "../../billing/clock.ts";
+import { Chevron } from "../../components/chevron.tsx";
 import { ClipError } from "../../components/play-button.tsx";
 import { toneText, wordsOfLine } from "../../components/tone-syllables.tsx";
 import { asTitle } from "../../lib/as-title.ts";
@@ -43,6 +44,7 @@ export interface OldPhrasesProps extends OldPhrasesSource {
  * Up to three phrases from an earlier day on Home. The Learner says each one in Thai from its meaning, and then
  * plays it to hear whether it was right. Its Sound Spelling shows only then. A phrase that was heard here counts
  * as met today, but the Learner's place in the Topics stays. Once all were heard, they are gone for the day.
+ * Where fewer than three fit, One more brings the next one in the place of those that were heard.
  */
 export function OldPhrases(props: OldPhrasesProps) {
   const isReady = useHydrated() && !props.isWaiting;
@@ -69,19 +71,23 @@ function ChosenPhrases({
       metDays,
       hasPaidAccess: hasPaidAccess === true,
       next,
-      room: roomFor(look),
+      room: oldPhrasesADay,
     }),
   );
-  const [room, setRoom] = useState(chosen.length);
+  const [room, setRoom] = useState(() => roomFor(look));
   const [isTight, setTight] = useState(false);
-  const phrases = chosen
-    .filter(({ access }) => hasPaidAccess === true || access === "free")
-    .slice(0, room);
+  const [passed, setPassed] = useState<ReadonlySet<string>>(new Set());
+  const today = chosen.filter(({ access }) => hasPaidAccess === true || access === "free");
+  const left = today.filter(({ id }) => !passed.has(id));
+  const phrases = left.slice(0, room);
+  const section = useRef<HTMLElement>(null);
+  const shown = phrases.length;
   useLayoutEffect(() => {
-    if (look !== "phone" || room === 0 || !isTooTall()) return;
-    if (room === 1 && !isTight) setTight(true);
-    else setRoom(room - 1);
-  }, [isTight, look, room]);
+    if (shown === 0 || !isTooTall(section.current, look)) return;
+    if (look === "stage") setRoom(0);
+    else if (shown === 1 && !isTight) setTight(true);
+    else setRoom(shown - 1);
+  }, [isTight, look, passed, shown]);
   const [heard, setHeard] = useState<ReadonlySet<string>>(new Set());
   const [at, setAt] = useState(next);
   const [isGone, setGone] = useState(false);
@@ -91,6 +97,9 @@ function ChosenPhrases({
     clock,
   );
   const rows = useRef<HTMLUListElement>(null);
+  useLayoutEffect(() => {
+    if (passed.size > 0) rows.current?.querySelector("button")?.focus({ preventScroll: true });
+  }, [passed]);
   const press = (index: number) =>
     index < phrases.length && !isGone
       ? () => rows.current?.querySelectorAll<HTMLButtonElement>("li > button")[index]?.click()
@@ -99,20 +108,24 @@ function ChosenPhrases({
 
   if (at !== next) {
     setAt(next);
-    if (phrases.every(({ id }) => heard.has(id))) setGone(true);
+    if (today.every(({ id }) => heard.has(id))) setGone(true);
   }
   if (phrases.length === 0 || isGone) return children;
 
   const isOne = phrases.length === 1;
+  const hasMore = left.length > phrases.length && phrases.some(({ id }) => heard.has(id));
   const earlier = isOne ? "From an earlier day" : "From earlier days";
   return (
     <section
+      ref={section}
       aria-labelledby="old-phrases"
       data-slot="old-phrases"
       data-tight={isTight}
       className={cn("shrink-0", look === "phone" ? "pb-3 tall:pb-5" : "pb-6 tall:pb-9")}
     >
-      <div className={cn(look === "stage" && "flex flex-wrap items-baseline gap-x-4 pb-3")}>
+      <div
+        className={cn(look === "stage" ? "flex flex-wrap items-baseline gap-x-4 pb-3" : "relative")}
+      >
         <h3
           id="old-phrases"
           className={cn(
@@ -132,6 +145,21 @@ function ChosenPhrases({
             ? "Say it aloud in Thai, then press Play."
             : "Say each one aloud in Thai, then press Play."}
         </p>
+        {hasMore && (
+          <button
+            type="button"
+            data-practice=""
+            onClick={() => {
+              setPassed(
+                new Set([...passed, ...phrases.map(({ id }) => id).filter((id) => heard.has(id))]),
+              );
+            }}
+            className="absolute -top-2.5 -right-3 flex min-h-11 touch-control items-center gap-1 rounded-full px-3 text-ui-md font-medium active:bg-muted motion-safe:animate-in motion-safe:duration-180 motion-safe:ease-settle motion-safe:fade-in-0"
+          >
+            One more
+            <Chevron direction="forward" className="size-4.5" />
+          </button>
+        )}
       </div>
       <ul
         ref={rows}
@@ -250,9 +278,11 @@ function OldPhrase({
 
 const rowLook = { length: 26, gap: 4, line: 5, high: 16 };
 
-/** Whether the page has to scroll, so that its button would stand under the tab bar. */
-function isTooTall(): boolean {
-  return document.documentElement.scrollHeight > window.innerHeight;
+/** Whether the page has to scroll, so that its buttons would stand under the tab bar or out of sight. */
+function isTooTall(section: HTMLElement | null, look: OldPhrasesProps["look"]): boolean {
+  if (look === "phone") return document.documentElement.scrollHeight > window.innerHeight;
+  const page = section?.closest("main");
+  return page != null && page.scrollHeight > page.clientHeight;
 }
 
 /** A phone that is not tall shows fewer, and a very low one none: Home has to stay calm. */

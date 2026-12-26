@@ -5,14 +5,27 @@ import { mountApp, useAppPage } from "./app-harness.tsx";
 import { expectNoHorizontalOverflow, expectTargets } from "./screen-checks.ts";
 import { topicOf } from "./topic-library.ts";
 import { wordSetPacks } from "./word-set-library.ts";
+import { resetZoom, zoomText } from "./zoom-text.ts";
 
-const content = createContentCatalog(
+const market = topicOf({
+  id: "market",
+  access: "free",
+  scenes: { buy: ["how-much", "takeaway"] },
+});
+const content = createContentCatalog("internal", libraryFrom([...wordSetPacks, market]));
+/** The same, but the last row of Numbers opens the phrase that leads to Numbers. */
+const circle = createContentCatalog(
   "internal",
   libraryFrom([
-    ...wordSetPacks,
-    topicOf({ id: "market", access: "free", scenes: { buy: ["how-much", "takeaway"] } }),
+    ...wordSetPacks.map((pack) =>
+      pack.id === "numbers" && pack.wordSet !== undefined
+        ? { ...pack, wordSet: { ...pack.wordSet, endsOn: "how-much" } }
+        : pack,
+    ),
+    market,
   ]),
 );
+const lastRow = page.getByRole("link", { name: /phrase.*“/ });
 const row = page.getByRole("link", { name: "To understand the price Numbers" });
 const back = page.getByRole("link", { name: "Back to How much is this?" });
 const numbers = page.getByRole("heading", { name: "Numbers", exact: true });
@@ -20,6 +33,7 @@ const numbers = page.getByRole("heading", { name: "Numbers", exact: true });
 useAppPage("words-of-phrase-test", [360, 640]);
 
 beforeEach(async () => {
+  await resetZoom();
   await page.viewport(360, 640);
 });
 
@@ -58,4 +72,46 @@ test("on a laptop Escape leads from the numbers back to the row", async () => {
   await userEvent.keyboard("{Escape}");
   await expect.element(row).toHaveFocus();
   expect(app.address()).toBe("/phrases/how-much");
+});
+
+test.each([
+  [360, 640],
+  [1280, 800],
+])(
+  "at %i px the last row does not lead back to the phrase the Learner came from",
+  async (width, height) => {
+    await page.viewport(width, height);
+    const app = await mountApp("/phrases/how-much", { content: circle });
+    await row.click();
+    await expect.element(page.getByRole("button", { name: "Play all" })).toBeVisible();
+    await expect.element(lastRow).not.toBeInTheDocument();
+    for (const from of [{}, { from: "topic" }] as const) {
+      await app.router.navigate({
+        to: "/phrases/words/$id",
+        params: { id: "numbers" },
+        search: from,
+      });
+      await expect.element(lastRow).toBeInTheDocument();
+    }
+  },
+);
+
+test("a set that ends on another phrase keeps its last row", async () => {
+  await mountApp("/phrases/words/numbers?from=phrase", { content });
+  await expect.element(lastRow).toBeInTheDocument();
+});
+
+test("with large text and no last row, the last word has the focus after Play all", async () => {
+  await zoomText(2);
+  const { audio } = await mountApp("/phrases/words/numbers?from=phrase", { content: circle });
+  await page.getByRole("button", { name: "Play all" }).click();
+  const words = [...document.querySelectorAll('[data-slot="word-row"] button')];
+  const last = words.at(-1);
+  if (!(last instanceof HTMLElement)) throw new Error("Numbers has no words.");
+  last.click();
+  const stop = page.getByRole("button", { name: "Stop" });
+  await expect.element(stop).toBeInTheDocument();
+  stop.element().focus();
+  audio.finish();
+  await expect.poll(() => document.activeElement).toBe(last);
 });

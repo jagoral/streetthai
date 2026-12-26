@@ -2,7 +2,7 @@ import { noPlaces } from "../src/features/topics/places.ts";
 import type { Voice } from "@streetthai/content";
 import { useState } from "react";
 import { expect, test } from "vitest";
-import { page } from "vitest/browser";
+import { page, userEvent } from "vitest/browser";
 import { ClipPlaybackError } from "../src/audio/audio-player.ts";
 import { createSlowerStore } from "../src/audio/slower-store.ts";
 import { BuildUpDesktop } from "../src/features/build-up/build-up-desktop.tsx";
@@ -48,6 +48,16 @@ test("Space plays and stops, and Enter does what the button Next does, with the 
   expect(audio.started).toHaveLength(2);
   expect(word("dâai")).toBe(known);
   expect(buttons()).toEqual(["Stop, Space", "Next, without playing, Enter"]);
+});
+
+test("while Next has the focus, Space plays the step and skips nothing", async () => {
+  const { audio, motion } = await open("can");
+  const first = title();
+  document.querySelector<HTMLElement>('button[aria-keyshortcuts="Enter"]')?.focus();
+  await userEvent.keyboard(" ");
+  await glide(motion, 700);
+  expect(title()).toBe(first);
+  expect(audio.started).toHaveLength(1);
 });
 
 test("Enter before a step was heard goes on in silence, and opens the Scene from the last step", async () => {
@@ -167,7 +177,7 @@ test("the last step has Save, Show to a local and two replies, and the other ste
   await key("Enter");
   await glide(motion, 700);
   expect(extras()).toEqual([1, 1, 2]);
-  expect(page.getByRole("button", { name: "Word by word" }).elements()).toEqual([]);
+  expect(page.getByRole("button", { name: "Word meanings" }).elements()).toEqual([]);
   expect(page.getByText("Tip").elements()).toEqual([]);
 });
 

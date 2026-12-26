@@ -86,10 +86,10 @@ export const termsOfService: LegalDocument = {
     },
     {
       id: "audio-and-ai",
-      title: "7. Audio, AI and Preview Audio",
+      title: "7. Audio and AI",
       blocks: [
         p(
-          "Audio made by a machine voice is badged Preview Audio. The audio and phrase cards stay ours or our licensors'. Machine-made content can be wrong, so check anything important, such as allergies, with a person.",
+          'Audio made by an AI voice is marked "AI voice" in the app. The audio and phrase cards stay ours or our licensors\'. Machine-made content can be wrong, so check anything important, such as allergies, with a person.',
         ),
       ],
     },
