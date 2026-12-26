@@ -25,6 +25,7 @@ import {
   expectNoHorizontalOverflow,
   expectReadable,
   expectTargets,
+  framesPassed,
   settle,
 } from "./screen-checks.ts";
 import { zoomText } from "./zoom-text.ts";
@@ -328,6 +329,27 @@ test.each([
   const shown = zoom === 1 ? choice(`${meaning} Correct answer`).element() : slot("large-result");
   expect(boxOf(shown).top).toBeGreaterThanOrEqual(0);
   expect(boxOf(shown).bottom).toBeLessThanOrEqual(footer);
+});
+
+test("with large text the page goes to the result in one movement", async () => {
+  await page.viewport(320, 640);
+  const mounted = mountAnswers({ motion: new FakeRideMotion(true) });
+  await zoomText(2);
+  await hear(mounted);
+  await framesPassed();
+  const tops: number[] = [];
+  const keepTop = () => {
+    const [result] = mainOf().querySelectorAll('[data-slot="large-result"]');
+    if (result !== undefined) tops.push(boxOf(result).top);
+  };
+  document.addEventListener("scroll", keepTop);
+  await choice(choiceNames()[0] ?? "").click();
+  await expect.element(next()).toBeVisible();
+  await framesPassed();
+  await framesPassed();
+  document.removeEventListener("scroll", keepTop);
+  expect(tops.length).toBeGreaterThan(0);
+  for (const top of tops) expect(top).toBeGreaterThanOrEqual(0);
 });
 
 /** What shows the words of an answer. */

@@ -1,5 +1,5 @@
 import type { PhraseLine } from "@streetthai/content";
-import { useEffect, useId, useRef, useState } from "react";
+import { useEffect, useId, useLayoutEffect, useRef, useState } from "react";
 import type { AudioPlayer } from "../../audio/audio-player.ts";
 import { PlayButton } from "../../components/play-button.tsx";
 import { SlowerToggle } from "../../components/slower-toggle.tsx";
@@ -93,13 +93,14 @@ export function AnswerQuestionScreen({
   const playLabel = `Play the answer, ${voice} voice`;
   const slower = { slower: slow.isSlower, onSlowerChange: slow.onSlowerChange };
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     (isAnswered ? result : area).current?.focus({ preventScroll: true });
     const { current: words } = answered;
     if (!isAnswered || words === null) {
       window.scrollTo(0, 0);
       return;
     }
+    showResult();
     const observer = new ResizeObserver(showResult);
     observer.observe(words);
     return () => observer.disconnect();
@@ -130,7 +131,8 @@ export function AnswerQuestionScreen({
 
   /**
    * Runs again when the words get their size, because they move the choices down. On a low screen, and where the page
-   * does not fit, the line of the Learner goes under the choices, so that the words of the answer stay in sight.
+   * does not fit, the line of the Learner goes under the choices, so that the words of the answer stay
+   * in sight. The page scrolls in the same update, so the result is never out of sight in between.
    */
   function showResult() {
     const { documentElement: screen } = document;
