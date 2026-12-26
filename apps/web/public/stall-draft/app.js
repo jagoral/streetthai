@@ -161,7 +161,7 @@ function acts(g) {
       return ask + say("thats-right") + say("it-isnt");
     case "pay": {
       const put = sum([...S.put].map((i) => S.purse[i]));
-      return `<p class="q">Give Lek the money.</p><div class="notes">${S.purse.map((n, i) => `<button class="note n${n}${S.put.has(i) ? " put" : ""}" data-note="${i}" aria-pressed="${S.put.has(i)}" aria-label="${n} baht">${n}</button>`).join("")}</div><button class="big" data-do="give"${put ? "" : " disabled"}>${put ? `Give ${put} baht` : "Give"}</button>${S.short ? say("sorry") : ""}`;
+      return `<p class="q">Give Lek the money.</p><div class="notes">${S.purse.map((n, i) => `<button class="note n${n}${S.put.has(i) ? " put" : ""}" data-note="${i}" aria-pressed="${S.put.has(i)}" aria-label="${n} baht">${n}</button>`).join("")}</div><button class="big" data-do="give"${put ? "" : " disabled"}>${put ? `Give ${put} baht` : "Give"}</button>${S.short || sum(S.purse) < g.price ? say("sorry") : ""}`;
     }
     case "thanks":
       return S.busy

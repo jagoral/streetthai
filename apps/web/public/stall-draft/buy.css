@@ -1,0 +1,201 @@
+#app.buy {
+  display: flex;
+  flex-direction: column;
+  max-width: 560px;
+  height: auto;
+  min-height: 100dvh;
+}
+.buy .top button {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 44px;
+  margin-left: -8px;
+}
+.buy h1 {
+  margin: 14px 0 6px;
+}
+.buy h2 {
+  margin: 24px 0 8px;
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--dim);
+}
+.buy .dim {
+  color: var(--dim);
+}
+.things {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+  margin-top: 18px;
+}
+.things button {
+  display: grid;
+  justify-items: center;
+  align-content: end;
+  gap: 8px;
+  min-height: 128px;
+  padding: 14px 8px 12px;
+  border-radius: 22px;
+  background: var(--sky);
+  text-align: center;
+  font-weight: 500;
+  line-height: 20px;
+}
+.things svg {
+  height: 74px;
+  width: auto;
+  max-width: 90%;
+}
+.things button:active,
+.line:active {
+  transform: scale(0.98);
+}
+.stack {
+  display: grid;
+  gap: 8px;
+  margin-top: 16px;
+}
+h2 + .stack {
+  margin-top: 0;
+}
+.line {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 11px 16px;
+  border-radius: 18px;
+  background: var(--card);
+  font-weight: 500;
+}
+.line > span {
+  flex: 1;
+  min-width: 0;
+}
+.line em {
+  display: block;
+  font:
+    600 15px/21px "Noto Sans",
+    sans-serif;
+  font-style: normal;
+}
+.line s {
+  text-decoration: none;
+  color: var(--c);
+  margin-right: 0.28em;
+}
+.line s.j {
+  margin-right: 0;
+}
+.line.xl {
+  padding: 15px 18px;
+  font-size: 19px;
+}
+.line.xl em {
+  font-size: 21px;
+  line-height: 30px;
+}
+.line.price > b {
+  width: 62px;
+  font-size: 26px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.line .tl {
+  font-size: 20px;
+  line-height: 25px;
+}
+.line.wide {
+  margin-top: 18px;
+  padding: 20px;
+}
+.line.wide .tl,
+.hear .tl {
+  font-size: 29px;
+  line-height: 35px;
+}
+.line + .line {
+  margin-top: 0;
+}
+h2 ~ .line {
+  margin-bottom: 8px;
+}
+.foot2 {
+  display: grid;
+  gap: 8px;
+  margin-top: auto;
+  padding-top: 22px;
+}
+.hear {
+  flex: 1;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 14px;
+  min-height: 230px;
+  text-align: center;
+}
+.ring {
+  display: grid;
+  place-items: center;
+  width: 108px;
+  height: 108px;
+  border-radius: 50%;
+  background: var(--sec);
+}
+.ring .ear {
+  width: 40px;
+  height: 40px;
+  margin: 0;
+  opacity: 1;
+}
+.want {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-top: 8px;
+}
+.want svg {
+  height: 76px;
+  width: auto;
+  max-width: 90px;
+}
+.amount {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 12px;
+  margin: 34px 0 14px;
+  font-size: 24px;
+}
+.amount input {
+  width: 3.2ch;
+  padding: 6px 4px;
+  border: 0;
+  border-bottom: 3px solid var(--fg);
+  background: none;
+  color: inherit;
+  font:
+    600 64px/72px "Schibsted Grotesk",
+    sans-serif;
+  text-align: center;
+  outline-offset: 6px;
+}
+.buy .got {
+  display: grid;
+  place-items: center;
+  height: 170px;
+  border-radius: 24px;
+  background: var(--sky);
+}
+.buy .got svg {
+  height: 130px;
+  width: auto;
+}
+@media (min-width: 900px) {
+  .things {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
