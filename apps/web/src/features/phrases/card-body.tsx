@@ -170,6 +170,7 @@ export function CardBody({
             className={cn(
               "relative flex flex-col gap-1 pt-3",
               large !== undefined && "group-data-[heading=small]/card:pt-1",
+              large !== undefined && answer !== undefined && "compact:-mt-2",
             )}
           >
             <p className="flex flex-wrap items-baseline gap-x-3.5 text-ui-sm text-muted-foreground">
