@@ -31,7 +31,7 @@ export function LettersLink({ set }: SetProps) {
           ? soundsTitle
           : `How to read ${letters.map(({ before, letter }) => before + letter).join("")}, how to read the sounds`
       }
-      className="-mt-1.5 -ml-3 flex min-h-11 items-center gap-1 rounded-full py-1 pr-2 pl-3 text-[15px] leading-5 font-medium touch-control active:bg-muted grand:text-ui-lead"
+      className="-mt-1.5 -ml-3 flex min-h-11 items-center gap-1 rounded-full py-1 pr-2 pl-3 text-[15px] leading-5 font-medium touch-control lg:text-[0.9375rem] active:bg-muted grand:text-ui-lead"
     >
       {letters.length === 0 ? (
         <span>{soundsTitle}</span>
@@ -92,7 +92,7 @@ export interface SetNoteProps extends SetProps {
 export function SetNote({ set, cards }: SetNoteProps) {
   const { note = "Each line and colour shows how your voice moves." } = set;
   return (
-    <p className="text-[14px] leading-5.5 text-pretty text-muted-foreground grand:text-ui-md">
+    <p className="text-[14px] leading-5.5 text-pretty text-muted-foreground lg:text-[0.875rem] grand:text-ui-md">
       {noteParts(note, cards).map(({ text, tone }, index) =>
         tone === undefined ? (
           text

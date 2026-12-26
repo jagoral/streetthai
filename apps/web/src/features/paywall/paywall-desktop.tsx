@@ -60,7 +60,7 @@ export interface PaywallDesktopProps extends PaywallDesktopFrameProps {
 }
 
 /**
- * The Paywall from 64rem: the list that led here stays, and the offer stands on the stage. The list
+ * The Paywall from 1024px: the list that led here stays, and the offer stands on the stage. The list
  * rests while a payment runs. A locked phrase that a payment opened wakes up where it stands, and only
  * then the locks leave the list.
  */

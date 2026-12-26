@@ -51,7 +51,7 @@ apps/
         ui/           # shadcn/ui components, owned source (ADR-0002)
       features/       # Feature screens and feature-local logic (ADR-0002)
       service-worker/ # Bundles the files that the phone stores, and the worker's install step
-      stage/          # Desktop layout from 64rem: window, large words, player and keys
+      stage/          # Desktop layout from 1024px: window, large words, player and keys
       lib/utils.ts    # `cn` helper (clsx + tailwind-merge)
       legal/          # Legal page copy as typed data (Terms, Privacy, Refund) and seller facts
 packages/

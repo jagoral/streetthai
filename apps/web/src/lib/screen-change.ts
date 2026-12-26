@@ -67,7 +67,7 @@ export const carryChange: ScreenChange = {
 
 /** Whether screens move here: on a phone or a tablet, unless the Learner asks for reduced motion. */
 export function movesOnPhone(): boolean {
-  return !prefersReducedMotion() && window.matchMedia("(width < 64rem)").matches;
+  return !prefersReducedMotion() && window.matchMedia("(width < 1024px)").matches;
 }
 
 /** The view transition types between two paths, or `false` where the screen changes at once. */

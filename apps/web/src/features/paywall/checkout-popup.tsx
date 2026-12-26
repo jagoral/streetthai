@@ -27,7 +27,7 @@ export interface CheckoutPopupProps {
 }
 
 /**
- * Our popup around Paddle's payment form (ADR-0012): a sheet on a phone, and a dialog from 64rem. Close
+ * Our popup around Paddle's payment form (ADR-0012): a sheet on a phone, and a dialog from 1024px. Close
  * always leaves it. A press beside it never does, and Escape and a swipe wait while a payment runs.
  */
 export function CheckoutPopup({ paywall }: CheckoutPopupProps) {

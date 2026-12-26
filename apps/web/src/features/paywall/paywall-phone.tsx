@@ -66,7 +66,7 @@ export interface PaywallPhoneProps {
   onGoToSettings: () => void;
 }
 
-/** The Paywall below 64rem: one column, with the button at the bottom edge. */
+/** The Paywall below 1024px: one column, with the button at the bottom edge. */
 export function PaywallPhone({
   paywall,
   connection,
