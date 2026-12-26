@@ -26,7 +26,7 @@
 }
 
 .fast-spin {
-  transform-origin: 60px -17px;
+  transform-origin: 60px -5px;
 }
 
 .fast-look {
@@ -121,11 +121,7 @@
     }
 
     & .fast-spin {
-      animation: fast-spin 900ms calc(var(--voice-at) + 180ms);
-    }
-
-    & .fast-spin .moving-shadow {
-      animation: fast-off-ground 900ms linear calc(var(--voice-at) + 180ms);
+      animation: fast-wobble 900ms ease-in-out calc(var(--voice-at) + 180ms);
     }
 
     & .fast-spin .tortoise-eye {
@@ -198,39 +194,18 @@
   }
 }
 
-/* It is thrown up, turns over once, and lands on its feet. */
-@keyframes fast-spin {
-  0% {
-    transform: none;
+/* The wind of the dog pushes it along the ground. */
+@keyframes fast-wobble {
+  25% {
+    transform: rotate(9deg);
   }
 
-  35% {
-    transform: translateY(-26px) rotate(150deg);
+  50% {
+    transform: rotate(-6deg);
   }
 
-  72% {
-    transform: translateY(0) rotate(360deg);
-  }
-
-  84% {
-    transform: translateY(-4px) rotate(364deg);
-  }
-
-  100% {
-    transform: rotate(360deg);
-  }
-}
-
-@keyframes fast-off-ground {
-  0%,
-  72%,
-  100% {
-    opacity: 0.55;
-  }
-
-  10%,
-  60% {
-    opacity: 0;
+  75% {
+    transform: rotate(3deg);
   }
 }
 

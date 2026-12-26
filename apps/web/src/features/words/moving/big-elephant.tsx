@@ -1,7 +1,7 @@
 import { Ant } from "./ant.tsx";
 import { Elephant } from "./elephant.tsx";
 
-/** It grows until it fills its row, and then until the row is too small. An ant looks up at it. */
+/** It grows, and then it grows until it fills its row, with an ant beside it that has to look up. */
 export function BigElephant() {
   return (
     <>
@@ -12,7 +12,7 @@ export function BigElephant() {
         </g>
       </g>
       <g className="big-ant">
-        <g transform="translate(148 -4) scale(-1.05 1.05)">
+        <g transform="translate(153 -4) scale(-.95 .95)">
           <Ant />
         </g>
       </g>

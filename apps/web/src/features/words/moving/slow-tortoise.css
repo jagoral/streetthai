@@ -16,7 +16,7 @@
 
 .slow-walk {
   :is([data-step="1"], [data-step="2"]) & {
-    transform: translateX(15px);
+    transform: translateX(30px);
   }
 }
 
@@ -35,23 +35,23 @@
 @media (prefers-reduced-motion: no-preference) {
   [data-step="1"]:not([data-next]) {
     & .slow-walk {
-      animation: slow-walk 2200ms ease-in-out var(--voice-at) backwards;
+      animation: slow-walk 2400ms ease-in-out var(--voice-at) backwards;
     }
 
     & .slow-walk .tortoise-front {
-      animation: slow-foot 1100ms ease-in-out var(--voice-at) 2;
+      animation: slow-foot 1200ms ease-in-out var(--voice-at) 2;
     }
 
     & .slow-walk .tortoise-back {
-      animation: slow-foot 1100ms ease-in-out calc(var(--voice-at) + 200ms) 2;
+      animation: slow-foot 1200ms ease-in-out calc(var(--voice-at) + 200ms) 2;
     }
 
     & .slow-walk .tortoise-head {
-      animation: slow-stretch 1100ms ease-in-out var(--voice-at) 2;
+      animation: slow-stretch 1200ms ease-in-out var(--voice-at) 2;
     }
 
     & .slow-walk .tortoise-eye {
-      animation: moving-blink 260ms linear calc(var(--voice-at) + 2200ms);
+      animation: moving-blink 260ms linear calc(var(--voice-at) + 2400ms);
     }
   }
 
@@ -65,7 +65,7 @@
     }
 
     & .slow-walk .tortoise-eye {
-      animation: moving-blink 260ms linear calc(var(--voice-at) + 2200ms);
+      animation: moving-blink 260ms linear calc(var(--voice-at) + 2400ms);
     }
   }
 }
@@ -78,13 +78,13 @@
 
   45%,
   55% {
-    transform: translateX(7.5px);
+    transform: translateX(15px);
   }
 }
 
 @keyframes slow-foot {
   40% {
-    transform: translate(4px, -5px) rotate(-14deg);
+    transform: translate(6px, -7px) rotate(-18deg);
   }
 
   80% {
@@ -94,7 +94,7 @@
 
 @keyframes slow-stretch {
   40% {
-    transform: translateX(4px) rotate(4deg);
+    transform: translateX(6px) rotate(5deg);
   }
 }
 

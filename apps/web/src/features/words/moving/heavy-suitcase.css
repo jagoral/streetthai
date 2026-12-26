@@ -98,18 +98,6 @@
   }
 }
 
-/* Where it came from, for the still picture. */
-.heavy-was {
-  display: none;
-  opacity: 0.3;
-
-  @media (prefers-reduced-motion: reduce) {
-    [data-step="1"] & {
-      display: inline;
-    }
-  }
-}
-
 /* It hits the ground on the last sound of the word. */
 @keyframes heavy-fall {
   0% {

@@ -24,7 +24,7 @@ export function MovingPicture({ drawing: Drawing, timing, ...options }: MovingPi
           className="moving-picture"
           style={voiceTimes(timing)}
         >
-          <svg key={state.round} viewBox="0 -86 166 86" className="moving-drawing">
+          <svg viewBox="0 -86 166 86" className="moving-drawing">
             <Drawing />
           </svg>
         </span>

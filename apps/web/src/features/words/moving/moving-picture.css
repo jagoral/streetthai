@@ -62,6 +62,10 @@
   }
 }
 
+.moving-spark {
+  fill: #f4c23c;
+}
+
 .moving-shadow {
   fill: var(--picture-sh);
   opacity: 0.55;

@@ -47,7 +47,7 @@ beforeEach(async () => {
 });
 afterEach(() => setMotion("reduce"));
 
-test("every picture belongs to a word of its set, and the page is empty before a tap", async () => {
+test("a set has a picture for each of its words or for none, and the page is empty before a tap", async () => {
   const { wordSets } = createContentCatalog("internal", committedLibrary);
   const sets = await Promise.all(
     wordSets.map(async ({ id, words }) => ({
@@ -57,7 +57,9 @@ test("every picture belongs to a word of its set, and the page is empty before a
   );
   const withPictures = sets.filter(({ drawn }) => drawn.length > 0);
   expect(withPictures).toHaveLength(1);
-  for (const { words, drawn } of withPictures) expect(words).toEqual(expect.arrayContaining(drawn));
+  for (const { words, drawn } of withPictures) {
+    expect(drawn.toSorted()).toEqual(words.toSorted());
+  }
   await open();
   expect(shown()).toHaveLength(0);
 });
@@ -111,17 +113,18 @@ test("the first voice has no picture, and the second one moves it, a step furthe
   expect(new Set(app.audio.started).size).toBe(1);
 });
 
-test("a known word sounds once, and its picture moves with it, a step at each tap", async () => {
+test("a known word sounds once, and its picture moves after the voice, a step at each tap", async () => {
   const app = await open();
   for (const _ of [1, 2]) await seeStep(app, "big");
   for (const wanted of ["1", "2", "1"]) {
     const clips = app.audio.started.length;
     await word("big").click();
-    expect(shown()).toHaveLength(1);
-    app.audio.setClipTime({ position: 0.02, length: 0.8 });
-    await expect.poll(step).toBe(wanted);
+    await framesPassed();
+    expect(shown()).toHaveLength(0);
     await say(app, "big");
+    await expect.poll(step).toBe(wanted);
     await pausesPassed();
+    expect(step()).toBe(wanted);
     expect(app.audio.started).toHaveLength(clips + 1);
   }
 });

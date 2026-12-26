@@ -1,6 +1,6 @@
 import { Tortoise } from "./tortoise.tsx";
 
-/** It races past a tortoise. Then it races back, and the tortoise is blown head over heels. */
+/** It races past a tortoise. Then it races back, and its wind pushes the tortoise along. */
 export function FastDog() {
   return (
     <>
