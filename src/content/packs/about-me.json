@@ -4437,7 +4437,7 @@
       "id": "dont-eat-meat",
       "status": "generated",
       "meaning": "I don't eat meat.",
-      "tip": "Nʉ́a-sàt is the meat of any animal. If a friend invites you home, say it before the day, not at the table.",
+      "tip": "Nʉ́a-sàt is the word for meat. A dish without meat can still have fish sauce, oyster sauce, shrimp paste or meat stock in it.",
       "lines": {
         "male": {
           "thai": "ไม่กินเนื้อสัตว์ครับ",
@@ -4601,30 +4601,25 @@
           }
         },
         {
-          "meaning": "No problem.",
+          "meaning": "Do you eat fish?",
           "lines": {
             "male": {
-              "thai": "ไม่มีปัญหาครับ",
+              "thai": "กินปลาไหมครับ",
               "particle": "kráp",
               "syllables": [
                 {
-                  "soundSpelling": "mâi",
-                  "tone": "falling",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "mii",
+                  "soundSpelling": "gin",
                   "tone": "mid",
                   "joinsNext": false
                 },
                 {
-                  "soundSpelling": "bpan",
+                  "soundSpelling": "bplaa",
                   "tone": "mid",
-                  "joinsNext": true
+                  "joinsNext": false
                 },
                 {
-                  "soundSpelling": "hǎa",
-                  "tone": "rising",
+                  "soundSpelling": "mái",
+                  "tone": "high",
                   "joinsNext": false
                 },
                 {
@@ -4633,55 +4628,50 @@
                   "joinsNext": false
                 }
               ],
-              "wordMeanings": ["not", "there is", "problem"],
+              "wordMeanings": ["eat", "fish", "or not?"],
               "clip": {
-                "url": "https://audio.streetthai.app/preview/about-me/dont-eat-meat-reply-2-male-89a89bb408d7.mp3",
+                "url": "https://audio.streetthai.app/preview/about-me/dont-eat-meat-reply-2-male-edcd476b2312.mp3",
                 "source": "preview",
                 "timing": {
-                  "starts": [0.3, 0.62, 0.82, 1.1, 1.4],
-                  "ends": [0.58, 0.82, 1.08, 1.4, 1.72],
-                  "length": 1.91
+                  "starts": [0.14, 0.5, 0.8, 1],
+                  "ends": [0.5, 0.8, 1, 1.28],
+                  "length": 1.44
                 }
               }
             },
             "female": {
-              "thai": "ไม่มีปัญหาค่ะ",
-              "particle": "kâ",
+              "thai": "กินปลาไหมคะ",
+              "particle": "ká",
               "syllables": [
                 {
-                  "soundSpelling": "mâi",
-                  "tone": "falling",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "mii",
+                  "soundSpelling": "gin",
                   "tone": "mid",
                   "joinsNext": false
                 },
                 {
-                  "soundSpelling": "bpan",
+                  "soundSpelling": "bplaa",
                   "tone": "mid",
-                  "joinsNext": true
-                },
-                {
-                  "soundSpelling": "hǎa",
-                  "tone": "rising",
                   "joinsNext": false
                 },
                 {
-                  "soundSpelling": "kâ",
-                  "tone": "falling",
+                  "soundSpelling": "mái",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ká",
+                  "tone": "high",
                   "joinsNext": false
                 }
               ],
-              "wordMeanings": ["not", "there is", "problem"],
+              "wordMeanings": ["eat", "fish", "or not?"],
               "clip": {
-                "url": "https://audio.streetthai.app/preview/about-me/dont-eat-meat-reply-2-female-acc18505a370.mp3",
+                "url": "https://audio.streetthai.app/preview/about-me/dont-eat-meat-reply-2-female-52be6ff9919b.mp3",
                 "source": "preview",
                 "timing": {
-                  "starts": [0.18, 0.46, 0.68, 0.94, 1.3],
-                  "ends": [0.46, 0.68, 0.94, 1.28, 1.6],
-                  "length": 1.88
+                  "starts": [0.1, 0.42, 0.74, 0.96],
+                  "ends": [0.42, 0.74, 0.96, 1.18],
+                  "length": 1.38
                 }
               }
             }
@@ -4693,7 +4683,7 @@
       "id": "dont-eat-pork",
       "status": "generated",
       "meaning": "I don't eat pork.",
-      "tip": "Say it before you order, because many dishes come with pork.",
+      "tip": "Say it before you order, because many dishes come with pork. A dish without it can still have pork stock in it.",
       "lines": {
         "male": {
           "thai": "ไม่กินหมูครับ",
@@ -4847,30 +4837,30 @@
           }
         },
         {
-          "meaning": "No problem.",
+          "meaning": "What would you like?",
           "lines": {
             "male": {
-              "thai": "ไม่มีปัญหาครับ",
+              "thai": "เอาอะไรดีครับ",
               "particle": "kráp",
               "syllables": [
                 {
-                  "soundSpelling": "mâi",
-                  "tone": "falling",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "mii",
+                  "soundSpelling": "ao",
                   "tone": "mid",
                   "joinsNext": false
                 },
                 {
-                  "soundSpelling": "bpan",
-                  "tone": "mid",
+                  "soundSpelling": "à",
+                  "tone": "low",
                   "joinsNext": true
                 },
                 {
-                  "soundSpelling": "hǎa",
-                  "tone": "rising",
+                  "soundSpelling": "rai",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "dii",
+                  "tone": "mid",
                   "joinsNext": false
                 },
                 {
@@ -4879,55 +4869,55 @@
                   "joinsNext": false
                 }
               ],
-              "wordMeanings": ["not", "there is", "problem"],
+              "wordMeanings": ["take", "what", "good"],
               "clip": {
-                "url": "https://audio.streetthai.app/preview/about-me/dont-eat-pork-reply-2-male-85213670a084.mp3",
+                "url": "https://audio.streetthai.app/preview/greetings/not-yet-hungry-reply-2-male-8696a56e3f35.mp3",
                 "source": "preview",
                 "timing": {
-                  "starts": [0.3, 0.58, 0.82, 1.1, 1.42],
-                  "ends": [0.58, 0.82, 1.08, 1.4, 1.72],
-                  "length": 1.91
+                  "starts": [0.16, 0.4, 0.5, 0.74, 0.98],
+                  "ends": [0.4, 0.5, 0.72, 0.98, 1.3],
+                  "length": 1.67
                 }
               }
             },
             "female": {
-              "thai": "ไม่มีปัญหาค่ะ",
-              "particle": "kâ",
+              "thai": "เอาอะไรดีคะ",
+              "particle": "ká",
               "syllables": [
                 {
-                  "soundSpelling": "mâi",
-                  "tone": "falling",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "mii",
+                  "soundSpelling": "ao",
                   "tone": "mid",
                   "joinsNext": false
                 },
                 {
-                  "soundSpelling": "bpan",
-                  "tone": "mid",
+                  "soundSpelling": "à",
+                  "tone": "low",
                   "joinsNext": true
                 },
                 {
-                  "soundSpelling": "hǎa",
-                  "tone": "rising",
+                  "soundSpelling": "rai",
+                  "tone": "mid",
                   "joinsNext": false
                 },
                 {
-                  "soundSpelling": "kâ",
-                  "tone": "falling",
+                  "soundSpelling": "dii",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ká",
+                  "tone": "high",
                   "joinsNext": false
                 }
               ],
-              "wordMeanings": ["not", "there is", "problem"],
+              "wordMeanings": ["take", "what", "good"],
               "clip": {
-                "url": "https://audio.streetthai.app/preview/about-me/dont-eat-pork-reply-2-female-85b4c200317e.mp3",
+                "url": "https://audio.streetthai.app/preview/greetings/not-yet-hungry-reply-2-female-4c058e9e1d9f.mp3",
                 "source": "preview",
                 "timing": {
-                  "starts": [0.18, 0.46, 0.68, 0.94, 1.3],
-                  "ends": [0.44, 0.68, 0.94, 1.28, 1.6],
-                  "length": 1.88
+                  "starts": [0.1, 0.28, 0.42, 0.68, 0.92],
+                  "ends": [0.28, 0.42, 0.66, 0.92, 1.22],
+                  "length": 1.54
                 }
               }
             }
@@ -5103,30 +5093,30 @@
           }
         },
         {
-          "meaning": "No problem.",
+          "meaning": "What would you like?",
           "lines": {
             "male": {
-              "thai": "ไม่มีปัญหาครับ",
+              "thai": "เอาอะไรดีครับ",
               "particle": "kráp",
               "syllables": [
                 {
-                  "soundSpelling": "mâi",
-                  "tone": "falling",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "mii",
+                  "soundSpelling": "ao",
                   "tone": "mid",
                   "joinsNext": false
                 },
                 {
-                  "soundSpelling": "bpan",
-                  "tone": "mid",
+                  "soundSpelling": "à",
+                  "tone": "low",
                   "joinsNext": true
                 },
                 {
-                  "soundSpelling": "hǎa",
-                  "tone": "rising",
+                  "soundSpelling": "rai",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "dii",
+                  "tone": "mid",
                   "joinsNext": false
                 },
                 {
@@ -5135,55 +5125,55 @@
                   "joinsNext": false
                 }
               ],
-              "wordMeanings": ["not", "there is", "problem"],
+              "wordMeanings": ["take", "what", "good"],
               "clip": {
-                "url": "https://audio.streetthai.app/preview/about-me/dont-eat-beef-reply-2-male-df70162127e6.mp3",
+                "url": "https://audio.streetthai.app/preview/greetings/not-yet-hungry-reply-2-male-8696a56e3f35.mp3",
                 "source": "preview",
                 "timing": {
-                  "starts": [0.3, 0.58, 0.82, 1.08, 1.4],
-                  "ends": [0.58, 0.82, 1.08, 1.4, 1.72],
-                  "length": 1.91
+                  "starts": [0.16, 0.4, 0.5, 0.74, 0.98],
+                  "ends": [0.4, 0.5, 0.72, 0.98, 1.3],
+                  "length": 1.67
                 }
               }
             },
             "female": {
-              "thai": "ไม่มีปัญหาค่ะ",
-              "particle": "kâ",
+              "thai": "เอาอะไรดีคะ",
+              "particle": "ká",
               "syllables": [
                 {
-                  "soundSpelling": "mâi",
-                  "tone": "falling",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "mii",
+                  "soundSpelling": "ao",
                   "tone": "mid",
                   "joinsNext": false
                 },
                 {
-                  "soundSpelling": "bpan",
-                  "tone": "mid",
+                  "soundSpelling": "à",
+                  "tone": "low",
                   "joinsNext": true
                 },
                 {
-                  "soundSpelling": "hǎa",
-                  "tone": "rising",
+                  "soundSpelling": "rai",
+                  "tone": "mid",
                   "joinsNext": false
                 },
                 {
-                  "soundSpelling": "kâ",
-                  "tone": "falling",
+                  "soundSpelling": "dii",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ká",
+                  "tone": "high",
                   "joinsNext": false
                 }
               ],
-              "wordMeanings": ["not", "there is", "problem"],
+              "wordMeanings": ["take", "what", "good"],
               "clip": {
-                "url": "https://audio.streetthai.app/preview/about-me/dont-eat-beef-reply-2-female-2ba0b86d41a1.mp3",
+                "url": "https://audio.streetthai.app/preview/greetings/not-yet-hungry-reply-2-female-4c058e9e1d9f.mp3",
                 "source": "preview",
                 "timing": {
-                  "starts": [0.18, 0.46, 0.66, 0.94, 1.28],
-                  "ends": [0.44, 0.66, 0.94, 1.28, 1.6],
-                  "length": 1.88
+                  "starts": [0.1, 0.28, 0.42, 0.68, 0.92],
+                  "ends": [0.28, 0.42, 0.66, 0.92, 1.22],
+                  "length": 1.54
                 }
               }
             }
@@ -5195,7 +5185,7 @@
       "id": "vegetarian",
       "status": "generated",
       "meaning": "I'm vegetarian.",
-      "tip": "Some people who say this still eat egg and milk. Eating jee is stricter: gin jee, I eat strict vegan food.",
+      "tip": "Some vegetarians eat egg and milk. A dish without meat can still have fish sauce, oyster sauce, shrimp paste or meat stock in it.",
       "lines": {
         "male": {
           "thai": "กินมังสวิรัติครับ",
