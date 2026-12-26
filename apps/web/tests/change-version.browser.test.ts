@@ -3,6 +3,8 @@ import { afterEach, describe, expect, test } from "vitest";
 import { changeVersionCalmly, createSurroundings } from "../src/lib/change-version.ts";
 
 const start = window.location.href;
+/** Tells the app that was opened last that a file is gone. It says whether it takes care of that. */
+let loseFile: () => boolean = () => false;
 afterEach(() => {
   window.history.replaceState(null, "", start);
   document.body.replaceChildren();
@@ -131,13 +133,13 @@ describe("on a first visit, when nothing is stored", () => {
   test("a file that is gone loads the page that the tap leads to, and once", async () => {
     const app = openAt("/");
     app.history.push("/settings");
-    expect([loseFile(), loseFile(), loseFile()]).toEqual([false, false, false]);
+    expect([loseFile(), loseFile(), loseFile()]).toEqual([true, true, true]);
     await expect.poll(() => app.loads).not.toEqual([]);
     loseFile();
     await answered();
     expect(app.loads).toEqual(["/settings"]);
-    const again = openAt("/settings");
-    loseFile();
+    const again = openAt("/settings", { isReload: true });
+    expect(loseFile()).toBe(true);
     await answered();
     expect(again.loads).toEqual([]);
   });
@@ -146,7 +148,7 @@ describe("on a first visit, when nothing is stored", () => {
     const app = openAt("/food");
     app.history.push("/");
     app.arrive();
-    loseFile();
+    expect(loseFile()).toBe(false);
     await answered();
     expect(app.loads).toEqual([]);
   });
@@ -185,7 +187,7 @@ async function answered(): Promise<void> {
 }
 
 /** The page of a test has no worker, so the first one that takes over is the one it came with. */
-function openAt(path: string) {
+function openAt(path: string, { isReload = false } = {}) {
   window.history.replaceState(null, "", path);
   const history = createBrowserHistory();
   const loads: string[] = [];
@@ -208,6 +210,10 @@ function openAt(path: string) {
       },
       doesServerAnswer: () => Promise.resolve(app.isOnline),
     }),
+    isReload: () => isReload,
+    onFileGone: (tell) => {
+      loseFile = tell;
+    },
     reload: () => loads.push(window.location.pathname),
   });
   return app;
@@ -215,11 +221,6 @@ function openAt(path: string) {
 
 function changeWorker(): void {
   navigator.serviceWorker.dispatchEvent(new Event("controllerchange"));
-}
-
-/** Whether the router still hears of the file, and may load the page anew too. */
-function loseFile(): boolean {
-  return window.dispatchEvent(new Event("vite:preloadError", { cancelable: true }));
 }
 
 function openWindow(): HTMLElement {

@@ -10,6 +10,8 @@ export interface Surroundings {
    * answer says that this is taken care of, so that the router does not load the page anew as well.
    */
   readonly onFileGone: (tell: () => boolean) => void;
+  /** Whether this page was loaded anew at its address, by the app or by the Learner. */
+  readonly isReload: () => boolean;
   /** Tells when the page that a move leads to has loaded, or has failed. */
   readonly onArrival: (tell: () => void) => void;
   /** Whether the server answers, so that a full load does not end on the browser's own error page. */
@@ -32,7 +34,8 @@ export interface Surroundings {
  *
  * On a first visit nothing is stored, so no version takes over and nothing tells of the new one. There a file
  * that is gone loads the page that the Learner is on the way to, when the server answers. Each such load needs
- * a move of the Learner before it, so there is no circle.
+ * a move of the Learner before it, so there is no circle. A page that was just loaded anew and still misses a
+ * file shows the error, and the router does not load it once more.
  */
 export function changeVersionCalmly(history: RouterHistory, surroundings: Surroundings): void {
   const { isSounding, openWindow, openField } = surroundings;
@@ -40,6 +43,7 @@ export function changeVersionCalmly(history: RouterHistory, surroundings: Surrou
   let left: Element | null = null;
   let from = history.location.pathname;
   let isOnTheWay = false;
+  let isLoadedAnew = surroundings.isReload();
   /** A page misses several files at once, and one load is enough for all of them. */
   let isChanging = false;
 
@@ -65,6 +69,7 @@ export function changeVersionCalmly(history: RouterHistory, surroundings: Surrou
     left = openWindow() ?? openField();
     from = to;
     isOnTheWay = action.type !== "REPLACE";
+    if (isOnTheWay) isLoadedAnew = false;
     if (isWaiting && isCalm) change();
   });
   surroundings.onFileGone(() => {
@@ -72,7 +77,7 @@ export function changeVersionCalmly(history: RouterHistory, surroundings: Surrou
     if (inUse !== null && inUse !== left) return false;
     if (isWaiting) change();
     else if (isOnTheWay) void changeWithServer();
-    return isWaiting || isOnTheWay;
+    return isWaiting || isOnTheWay || isLoadedAnew;
   });
   surroundings.onArrival(() => {
     isOnTheWay = false;
@@ -88,6 +93,10 @@ export function createSurroundings(
 ): Surroundings {
   return {
     ...app,
+    isReload: () => {
+      const [visit] = performance.getEntriesByType("navigation");
+      return visit instanceof PerformanceNavigationTiming && visit.type === "reload";
+    },
     openWindow: () => document.querySelector("[role=dialog]"),
     openField: () => document.activeElement?.closest("input, textarea") ?? null,
     onTakeover: (tell) => {
