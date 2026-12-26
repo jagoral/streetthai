@@ -1,6 +1,7 @@
 import type { PhraseCard, Voice } from "@streetthai/content";
 import { useLayoutEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { TextRuler } from "../../components/text-ruler.tsx";
+import { Chevron } from "../../components/chevron.tsx";
 import { ToneSyllables } from "../../components/tone-syllables.tsx";
 import { asTitle } from "../../lib/as-title.ts";
 import { cn } from "../../lib/utils.ts";
@@ -60,7 +61,7 @@ export interface StepsInCard {
 
 /**
  * The large line of a Phrase Card and the way to the others. The learner's own line has its place at the top,
- * as the title or, while a reply is large, as a row. What they may say back stands at the bottom, always in
+ * as the title or, while a reply is large, as a row that leads back to it. What they may say back stands at the bottom, always in
  * the same order. A tap on a row makes its line large and plays it, and the row stays where it is. In a
  * reaction, which has no replies, its Cue stands there.
  */
@@ -127,19 +128,21 @@ export function CardBody({
           type="button"
           data-slot="own-row"
           data-practice=""
-          aria-label={spoken(
-            "You say",
-            card.meaning,
-            [isSaved && "Saved.", own.clip && "Play"].filter(Boolean).join(" "),
-          )}
+          aria-label={[
+            `Back to ${asSentence(card.meaning)}`,
+            isSaved && "Saved.",
+            own.clip && "Plays it.",
+          ]
+            .filter(Boolean)
+            .join(" ")}
           onClick={({ timeStamp }) => choose(undefined, timeStamp)}
           className={cn(lineRowClassName, "mt-1")}
         >
           <LineRowParts
-            label="You say"
+            lead={<Chevron direction="back" className="size-4.5 text-foreground" />}
+            label="Back to"
             sentence={asTitle(card.meaning)}
-            mark={isSaved ? <SavedMark /> : undefined}
-            sign={own.clip && <PlayGlyph sounds={false} className="size-5" />}
+            sign={isSaved ? <SavedMark /> : undefined}
           />
         </button>
       )}
@@ -326,8 +329,11 @@ function ReplyRows({
 
 /** What a screen reader says for a row: who says it, what it means, and what a tap does. */
 function spoken(who: string, meaning: string, act: string | false | undefined): string {
-  const sentence = /[.!?]$/.test(meaning) ? meaning : `${meaning}.`;
-  return `${who}: ${sentence}${act ? ` ${act}` : ""}`;
+  return `${who}: ${asSentence(meaning)}${act ? ` ${act}` : ""}`;
+}
+
+function asSentence(meaning: string): string {
+  return /[.!?]$/.test(meaning) ? meaning : `${meaning}.`;
 }
 
 /** Scrolls a card that is taller than the screen, so that the strokes and the filled row are in sight. */
