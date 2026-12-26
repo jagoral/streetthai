@@ -176,7 +176,7 @@ function KindLinks({ groups, menu }: KindLinksProps) {
     <nav
       ref={row}
       aria-label="Kinds of food"
-      className="sticky top-[env(safe-area-inset-top,0px)] z-10 -mx-6 flex scroll-px-6 gap-1 overflow-x-auto bg-background px-2.5 py-3 [scrollbar-width:none] max-[359px]:-mx-4 max-[359px]:px-0.5 lg:mx-0 lg:-ml-3.5 lg:px-0"
+      className="sticky top-[env(safe-area-inset-top,0px)] z-10 -mx-6 flex scroll-px-6 gap-1 overflow-x-auto bg-background px-2.5 py-3 [scrollbar-width:none] max-[359px]:-mx-4 max-[359px]:px-0.5 lg:mx-0 lg:-ml-2.5 lg:px-0 snug:-ml-3.5"
     >
       {groups.map(({ kind, title }) => (
         <button
@@ -190,7 +190,7 @@ function KindLinks({ groups, menu }: KindLinksProps) {
               ?.querySelector(`section[data-kind="${kind}"]`)
               ?.scrollIntoView({ behavior: scrollBehavior() });
           }}
-          className="min-h-11 shrink-0 rounded-full px-3.5 text-ui-md whitespace-nowrap text-muted-foreground transition-colors duration-150 ease-settle hover:text-foreground aria-[current]:bg-tab-pill aria-[current]:font-medium aria-[current]:text-foreground forced-colors:aria-[current]:outline-2 grand:px-4.5 grand:text-[1.1875rem]"
+          className="min-h-11 shrink-0 rounded-full px-3.5 text-ui-md lg:max-snug:px-2.5 whitespace-nowrap text-muted-foreground transition-colors duration-150 ease-settle hover:text-foreground aria-[current]:bg-tab-pill aria-[current]:font-medium aria-[current]:text-foreground forced-colors:aria-[current]:outline-2 grand:px-4.5 grand:text-[1.1875rem]"
         >
           {title}
         </button>

@@ -78,7 +78,11 @@ test.each(["light", "dark"] as const)(
     mountFood([packDish("massaman-curry"), worstCaseDish()], "/food");
     const main = page.getByRole("main");
     await expect.element(main).toBeVisible();
-    expectNoHorizontalOverflow(main.element());
+    const kinds = page.getByRole("navigation", { name: "Kinds of food" }).element();
+    for (const part of main.element().querySelectorAll("header, section")) {
+      expectNoHorizontalOverflow(part);
+    }
+    expect(boxOf(kinds).right, "the kinds scroll sideways").toBeLessThanOrEqual(360);
     expectTargets(main.element());
     expectReadable(main.element());
   },

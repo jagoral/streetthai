@@ -173,7 +173,7 @@ test("an open dish has the others of its kind under it, and the arrows go on to 
   const same = page.getByRole("list", { name: "Rice dishes" });
   await expect
     .element(same.getByRole("link", { name: "Joke" }))
-    .toHaveAttribute("aria-current", "true");
+    .toHaveAttribute("aria-current", "page");
   const [rice] = dishGroups(dishes);
   expect(same.getByRole("link").elements()).toHaveLength((rice?.others.length ?? 0) + 1);
   await userEvent.keyboard("{ArrowDown}");
@@ -199,7 +199,7 @@ test("the polite word changes the order, its Thai and its clip, silently", async
   expect(chosen).toEqual(["female"]);
   await expect
     .element(page.getByRole("button", { name: /Show the vendor$/ }))
-    .toHaveTextContent(first.sentences.female.thai);
+    .toHaveTextContent(`${first.sentences.female.thai}Show the vendor`);
   expect(audio.started).toEqual([]);
   await userEvent.keyboard(" ");
   expect(audio.started).toEqual([first.sentences.female.clip?.url]);

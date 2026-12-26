@@ -19,6 +19,7 @@ test("the arrows lead to the nearest plate in their direction, also beside a lar
 test("at the edge of the menu and with another key nothing is next", () => {
   expect(step(star, "ArrowLeft")).toBeUndefined();
   expect(step(third, "ArrowRight")).toBeUndefined();
+  expect(step(nextStar, "ArrowLeft")).toBeUndefined();
   expect(step(nextStar, "ArrowDown")).toBeUndefined();
   expect(step(star, "Enter")).toBeUndefined();
   expect(nearestDish(boxes, -1, "ArrowDown")).toBeUndefined();

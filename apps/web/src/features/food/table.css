@@ -141,7 +141,7 @@
   }
 }
 
-@media (width >= 64rem) {
+@media (width >= 1024px) {
   .menu-plates {
     grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 2.25rem 1.5rem;
@@ -472,7 +472,7 @@ html:active-view-transition-type(dish) {
   }
 }
 
-@media (height < 43.75rem) and (width < 64rem) {
+@media (height < 43.75rem) and (width < 1024px) {
   .dish-plate-phone {
     width: 15dvh;
   }
