@@ -213,9 +213,9 @@ test("no page asks for more code than its ceiling before it can be used", () => 
     const bytes = total([...scripts].map((url) => gzipSync(builtFile(url)).length));
     expect(scripts.size).toBeGreaterThan(1);
     noteLargest(`Code before ${route} can be used`, [{ route, bytes }], most);
-    return bytes <= most ? [] : [`${route}: ${bytes} bytes of ${most}`];
+    return bytes <= most ? [] : [`${route}: ${bytes} bytes of ${most}. ${codeCeilingHelp}`];
   });
-  expect(tooLarge, codeCeilingHelp).toEqual([]);
+  expect(tooLarge).toEqual([]);
 });
 
 test("the design tokens stand once, in the stylesheet, and in no page", () => {
