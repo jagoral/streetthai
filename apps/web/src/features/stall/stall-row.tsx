@@ -6,18 +6,18 @@ import { knowsOwnLines, stallDetail, stallTitle } from "./stall-lines.ts";
 export interface StallRowProps {
   /** Names the row, so that it takes the focus back. */
   name: string;
-  /** The ids of the phrases that the Learner has opened. */
-  opened: ReadonlySet<string>;
+  /** The ids of the phrases that the Learner met. */
+  met: ReadonlySet<string>;
 }
 
 /**
  * The row of the Topic "First days" that opens the talk at the drinks stall. It comes once the Learner has
- * opened all their lines of the talk, so the page from the server never has it.
+ * met all their lines of the talk, so the page from the server never has it.
  */
-export function StallRow({ name, opened }: StallRowProps) {
+export function StallRow({ name, met }: StallRowProps) {
   const { content, focusReturn = noReturn } = useRouteContext({ strict: false });
   const opener = useOpener(focusReturn, name);
-  if (content?.hasStallTalk !== true || !knowsOwnLines(opened)) return null;
+  if (content?.hasStallTalk !== true || !knowsOwnLines(met)) return null;
   return (
     <Link
       to="/stall"

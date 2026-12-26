@@ -219,7 +219,7 @@ export function TopicScreen({
           />
         )}
         {topic.id === stallTopic && (
-          <StallRow name={openerIn(phrasesOf(topic.id), "stall")} opened={opened} />
+          <StallRow name={openerIn(phrasesOf(topic.id), "stall")} met={opened} />
         )}
         {sets.length > 0 && (
           <Section title={wordsTitle} rowGap={false}>

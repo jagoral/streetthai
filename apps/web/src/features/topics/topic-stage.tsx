@@ -264,7 +264,7 @@ export function TopicStage({
         />
       )}
       {topic.id === stallTopic && (
-        <StallRow name={openerIn(phrasesOf(topic.id), "stall")} opened={opened} />
+        <StallRow name={openerIn(phrasesOf(topic.id), "stall")} met={opened} />
       )}
       {hasPrices && (
         <PricesLine

@@ -4,11 +4,11 @@ import { expect, test } from "vitest";
 import { page } from "vitest/browser";
 import { placesKey } from "../src/features/topics/places.ts";
 import { mountApp, useAppPage } from "./app-harness.tsx";
-import { boxOf, expectNoHorizontalOverflow, expectReadable } from "./screen-checks.ts";
+import { boxOf, expectNoHorizontalOverflow, expectReadable, soundBegins } from "./screen-checks.ts";
 
 const own = Object.values(stallPhrases);
-const lastOpened = stallPhrases.toGo;
-const others = own.filter((id) => id !== lastOpened);
+const lastMet = stallPhrases.toGo;
+const others = own.filter((id) => id !== lastMet);
 const content = createContentCatalog("user-testing", committedLibrary);
 
 useAppPage("stall-row-test", [390, 844]);
@@ -29,12 +29,14 @@ test.each([
   await expect.poll(app.address).toBe("/stall");
 });
 
-test("the row waits until the last of the Learner's four lines was opened, in whatever Topic", async () => {
+test("the row waits until the last of the Learner's four lines was heard, in whatever Topic", async () => {
   const app = await open("/topics/first-days", others);
   await expect.element(page.getByRole("heading", { name: "First days", level: 1 })).toBeVisible();
   await expect.element(row()).not.toBeInTheDocument();
-  await app.router.navigate({ to: "/phrases/$id", params: { id: lastOpened } });
-  await expect.poll(app.address).toBe(`/phrases/${lastOpened}`);
+  await app.router.navigate({ to: "/phrases/$id", params: { id: lastMet } });
+  await expect.poll(app.address).toBe(`/phrases/${lastMet}`);
+  await page.getByRole("button", { name: "Play your line" }).click();
+  await soundBegins(app.audio, 1);
   await app.router.navigate({ to: "/topics/$id", params: { id: "first-days" } });
   await expect.element(row()).toBeVisible();
 });

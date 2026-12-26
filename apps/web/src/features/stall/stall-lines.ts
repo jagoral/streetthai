@@ -9,9 +9,9 @@ const ownLines = Object.values(stallPhrases);
 export const stallDetail = `Your ${ownLines.length} lines. You can show the words`;
 
 /**
- * Whether the Learner has opened every line that they say at the stall, in whatever Topic it stands. Before
+ * Whether the Learner met every line that they say at the stall, in whatever Topic it stands. Before
  * that the talk would ask for a line from memory that they never met.
  */
-export function knowsOwnLines(opened: ReadonlySet<string>): boolean {
-  return ownLines.every((id) => opened.has(id));
+export function knowsOwnLines(met: ReadonlySet<string>): boolean {
+  return ownLines.every((id) => met.has(id));
 }
