@@ -67,6 +67,7 @@ export function dish(overrides: Record<string, unknown> = {}) {
     slug: "pad-kra-pao",
     status: "generated",
     name: "Pad kra pao",
+    kind: "rice",
     description: "Minced pork stir-fried with chili and holy basil, over rice",
     sentences: {
       male: { ...maleLine, thai: "ผัดกะเพราหมูสับ ไม่ใส่พริก เพิ่มไข่ดาว ครับ" },

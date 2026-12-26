@@ -104,6 +104,8 @@ test.each([
   ["two pad thai please", "pad-thai"],
   ["noodle dishes", "boat-noodles"],
   ["tom yum soup", "tom-yum-goong"],
+  ["tom yum", "tom-yum-goong"],
+  ["tomyum", "tom-yum-goong"],
   ["fried noodles", "pad-thai"],
   ["where can i eat pad thai", "pad-thai"],
   ["sticky rice with mango", "mango-sticky-rice"],
