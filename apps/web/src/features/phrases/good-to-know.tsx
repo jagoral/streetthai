@@ -108,7 +108,7 @@ function isInSight(replies: HTMLElement | null, player: HTMLElement | null): boo
   return replies.getBoundingClientRect().bottom <= player.getBoundingClientRect().top;
 }
 
-/** Keeps a name such as 7-Eleven on one line, with a word joiner after its hyphen. */
+/** Keeps a name such as 7-Eleven, and a number and its word such as 74 million, on one line. */
 function inWholeNames(text: string): string {
-  return text.replace(/(?<=\d-)(?=\p{L})/gu, "\u2060");
+  return text.replace(/(?<=\d-)(?=\p{L})/gu, "\u2060").replace(/(?<=\d) (?=\p{Ll})/gu, "\u00A0");
 }
