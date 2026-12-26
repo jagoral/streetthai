@@ -15,7 +15,7 @@ import { PricesRow } from "../price-drill/prices-row.tsx";
 import { SavedLink } from "../saved/saved-link.tsx";
 import { WordsLink } from "../words/words-link.tsx";
 import { accessSections } from "./access-sections.ts";
-import { isBegun, progressIn, rowWords } from "./opened-phrases.ts";
+import { isBegun, metIds, progressIn, rowWords } from "./opened-phrases.ts";
 import type { Places } from "./places.ts";
 import { TopicPicture } from "./topic-picture.tsx";
 import { TopicRowLine } from "./topic-row-line.tsx";
@@ -101,7 +101,12 @@ export function TopicsTab({
             )}
             {hasAnswers && (
               <li>
-                <AnswersRow access={access} list="topics" focusReturn={focusReturn} />
+                <AnswersRow
+                  access={access}
+                  met={metIds(places).size}
+                  list="topics"
+                  focusReturn={focusReturn}
+                />
               </li>
             )}
           </ul>

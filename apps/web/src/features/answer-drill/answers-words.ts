@@ -7,7 +7,8 @@ export const answersTitle = "Listen to answers";
 export const answersPicture = "answers-by-ear";
 
 /** What stands over the choices: on the first answer how it works, and then the question alone. */
-export const howItWorks = "Listen. Then pick what the answer means.";
+export const howItWorks =
+  "Listen. Then pick what the answer means. A guess is fine: after it you see every word.";
 export const asks = "What did they answer?";
 
 /** What a screen reader calls the choices once the line over them holds the result. */
@@ -18,16 +19,23 @@ export const nowPick = "Now pick what it means.";
 
 export const couldNotPlay = "Couldn't play this answer.";
 
-/** Its second line. "Free" goes once the app knows that the Learner has the Thailand Pass. */
-export function answersDetail(access: ListAccess | undefined): string {
+/**
+ * Its second line. "Free" goes once the app knows that the Learner has the Thailand Pass. While the Learner
+ * has met fewer phrases than a run needs, it says when the exercise opens.
+ */
+export function answersDetail(access: ListAccess | undefined, met: number): string {
+  if (met < firstPhrases) return "Opens after your first phrases";
   const task = "Pick what it means";
   return access?.hasPaidAccess === true ? task : `Free. ${task}`;
 }
 
 /** What a screen reader says for the way to it. */
-export function answersLabel(access: ListAccess | undefined): string {
-  return `${answersTitle}. ${answersDetail(access)}`;
+export function answersLabel(access: ListAccess | undefined, met: number): string {
+  return `${answersTitle}. ${answersDetail(access, met)}`;
 }
+
+/** After the third phrase of the library the first run opens. */
+const firstPhrases = 3;
 
 /** What stands over the phrase that the Learner says first. */
 export function leadIn(said: string): string {
@@ -40,6 +48,11 @@ export function spokenResult(meaning: string, pick: string): string {
     ? `Right. They answered: ${meaning}`
     : `Not quite. They answered: ${meaning} You picked: ${pick}`;
 }
+
+/** What stands there while the Learner met too few phrases for a run, and the way on. */
+export const opensLater =
+  "Here you hear answers to the phrases you have listened to. Listen to about five phrases first, then come back.";
+export const toNextPhrase = "Go to your next phrase";
 
 /** How a run went, in numbers of answers. */
 export interface RunCounts {
@@ -56,10 +69,11 @@ export interface RunCounts {
  */
 export function endTitle({ total, missed, comeBack }: RunCounts): string {
   if (missed > 0) return `${asTitle(inWords(missed))} to hear again`;
-  if (comeBack === 0) return `You understood all ${inWords(total)}`;
-  if (comeBack === total) return `You got all ${inWords(total)} after another try`;
+  const all = total === 2 ? "both" : `all ${inWords(total)}`;
+  if (comeBack === 0) return `You understood ${all}`;
+  if (comeBack === total) return `You got ${all} after another try`;
   const which = asTitle(inWords(comeBack));
-  return `You got all ${inWords(total)}. ${which} of them needed another try.`;
+  return `You got ${all}. ${which} of them needed another try.`;
 }
 
 /** What happens to the answers that needed another try, or `undefined` when there are none or some are missed. */

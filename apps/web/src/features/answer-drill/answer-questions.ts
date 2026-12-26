@@ -6,6 +6,7 @@ import {
   type Voice,
 } from "@streetthai/content";
 import { shuffled, type Random } from "../../lib/shuffled.ts";
+import { believableAnswers } from "./believable-answers.ts";
 
 /** A Phrase Card as this exercise needs it. */
 export type AskedPhrase = Pick<
@@ -27,17 +28,20 @@ export interface AnswerQuestion {
   readonly choices: readonly string[];
 }
 
-/** One run asks this many answers, each with `choiceCount` choices. */
+/** One run asks at most this many answers, each with `choiceCount` choices. */
 export const runLength = 6;
+
+/** A run with fewer answers than this does not open. */
+export const shortestRun = 2;
 export const choiceCount = 3;
 
 /** The longest answer, in syllables without its polite particle. */
 const longestAnswer = 5;
 
 export interface AnswerSource {
-  /** The phrases the Learner met. */
+  /** The phrases the Learner met. Only these are asked about. */
   readonly met: readonly AskedPhrase[];
-  /** The first phrases of the library, for a Learner who met too few. */
+  /** The first phrases of the library, whose answers are only choices. */
   readonly starters: readonly AskedPhrase[];
   /** What was asked before, by the id of the phrase, the oldest first. */
   readonly heard?: ReadonlyMap<string, HeardAnswer>;
@@ -55,8 +59,8 @@ export interface HeardAnswer {
 /**
  * The questions of one run. It takes the missed answers of earlier runs first, but not those of the run right
  * before it. After them come phrases with two clearly different answers, because both of them fit the phrase
- * and only the ear can tell which one it was. `starters`, in the order of the library, fill a run that the
- * phrases the Learner met cannot fill. A run opens with a new phrase, so that it does not look like the last
+ * and only the ear can tell which one it was. It never asks about a phrase that the Learner did not meet, so
+ * it is shorter while they met few, and empty below `shortestRun`. A run opens with a new phrase, so that it does not look like the last
  * one. When none of them is
  * new any more, the new phrases with one answer take turns with the understood ones that have two, so that
  * a run never is only guessing. A phrase that comes back gets its other answer.
@@ -71,19 +75,15 @@ export function answerQuestions(
     return last?.isMissed === true && last.isHeld !== true;
   };
   const isNew = ({ id }: Pick<AskedPhrase, "id">) => !heard.has(id);
-  const isEnough = met.filter(hasTwoAnswers).length >= runLength;
-  const rest = starters.filter((it) => !metIds.has(it.id) && (!isEnough || isMissed(it)));
-  const pool = [...met, ...rest].flatMap(answersOf);
-  const groups = [shuffled(met, random), rest].map((phrases) =>
-    phrases.filter(({ id }) => !namesNoTopic.has(id)),
-  );
+  const others = starters.filter(({ id }) => !metIds.has(id));
+  const pool = [...met, ...others].flatMap(answersOf);
+  const askable = shuffled(met, random).filter(({ id }) => !namesNoTopic.has(id));
   const heardIds = [...heard.keys()];
-  const waiting = groups
-    .flat()
+  const waiting = askable
     .filter((phrase) => !isMissed(phrase))
     .toSorted((one, other) => heardIds.indexOf(one.id) - heardIds.indexOf(other.id));
   const inOrder = [
-    ...groups.flat().filter(isMissed),
+    ...askable.filter(isMissed),
     ...waiting.filter((phrase) => isNew(phrase) && hasTwoAnswers(phrase)),
     ...inTurns(
       waiting.filter((phrase) => isNew(phrase) && !hasTwoAnswers(phrase)),
@@ -98,10 +98,12 @@ export function answerQuestions(
       if (questions.some(({ id }) => id === phrase.id)) continue;
       const asked = new Set(questions.map(({ meaning }) => meaning));
       const last = heard.get(phrase.id);
-      const question = questionFor({ phrase, pool, asked, last, mayRepeat, random });
+      const shown = new Set(questions.flatMap(({ choices }) => choices));
+      const question = questionFor({ phrase, pool, asked, shown, last, mayRepeat, random });
       if (question !== undefined) questions.push(question);
     }
   }
+  if (questions.length < shortestRun) return [];
   const inRun = shuffled(questions, random);
   const opening = inRun.find(isNew);
   return opening === undefined ? inRun : [opening, ...inRun.filter((one) => one !== opening)];
@@ -149,6 +151,8 @@ interface NextQuestion {
   readonly pool: readonly Answer[];
   /** The meanings that this run asks already. */
   readonly asked: ReadonlySet<string>;
+  /** The meanings that stood among the choices of this run already. */
+  readonly shown: ReadonlySet<string>;
   /** The answer that the phrase got last. */
   readonly last: HeardAnswer | undefined;
   /** Whether an answer that was understood may be asked again. */
@@ -160,6 +164,7 @@ function questionFor({
   phrase,
   pool,
   asked,
+  shown,
   last,
   mayRepeat,
   random,
@@ -173,10 +178,15 @@ function questionFor({
       : (open.find((one) => !isLast(one)) ??
         (mayRepeat && last?.isHeld !== true ? open[0] : undefined));
   if (answer === undefined) return undefined;
+  const believable = believableAnswers[phrase.id] ?? [];
+  const fitness = (other: Answer) =>
+    (believable.includes(other.meaning) ? 8 : 0) +
+    likeness(other, answer) -
+    (shown.has(other.meaning) ? 4 : 0);
   const others = shuffled(
     pool.filter(({ phraseId }) => phraseId !== phrase.id),
     random,
-  ).toSorted((one, other) => likeness(other, answer) - likeness(one, answer));
+  ).toSorted((one, other) => fitness(other) - fitness(one));
   const choices = [answer];
   for (const other of [...answers, ...others]) {
     if (choices.length === choiceCount) break;
@@ -196,10 +206,20 @@ function questionFor({
   };
 }
 
-/** How well a choice from another phrase hides beside the right one: the same Topic, then the same form. */
+/**
+ * How well a choice from another phrase hides beside the right one: the same Topic, then the same form, which is
+ * a question or not, and somebody who speaks of themselves or not.
+ */
 function likeness(other: Answer, answer: Answer): number {
   const isLikeInForm = other.meaning.endsWith("?") === answer.meaning.endsWith("?");
-  return (other.topicId === answer.topicId ? 2 : 0) + (isLikeInForm ? 1 : 0);
+  const isLikeInPerson = speaksOfSelf(other) === speaksOfSelf(answer);
+  return (
+    (other.topicId === answer.topicId ? 2 : 0) + (isLikeInForm ? 1 : 0) + (isLikeInPerson ? 1 : 0)
+  );
+}
+
+function speaksOfSelf({ meaning }: Answer): boolean {
+  return /^(?:I|My)\b/u.test(meaning);
 }
 
 function isShort({ syllables, particle }: VendorLine): boolean {
