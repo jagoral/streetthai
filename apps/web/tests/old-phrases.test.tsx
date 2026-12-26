@@ -40,6 +40,7 @@ test("Continue leads through six of them, and then to the first new phrase", asy
     await expect.element(title()).toHaveTextContent(meaningOf(id));
     await expect.element(trail(index + 1, 6)).toBeInTheDocument();
     expect(isHidden(firstWord())).toBe(true);
+    expect(isHidden(only('[data-slot="tone-syllables"] .sr-only'))).toBe(true);
     const before = boxOf(firstStroke());
     await hear(app);
     expect(isHidden(firstWord())).toBe(false);

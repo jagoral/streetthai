@@ -18,6 +18,7 @@ test("on a laptop they stand on Home itself, and after the last one Home stands 
   const app = await openHome();
   await expect.element(trail(1)).toBeInTheDocument();
   expect(isHidden()).toBe(true);
+  expect(spoken()).not.toMatch(/[\u0E00-\u0E7F]| tone/);
   await expect
     .element(page.getByRole("button", { name: "I didn't remember it" }))
     .not.toBeInTheDocument();
@@ -28,6 +29,7 @@ test("on a laptop they stand on Home itself, and after the last one Home stands 
   await userEvent.keyboard(" ");
   await expect.poll(() => app.audio.started).toHaveLength(1);
   await expect.poll(isHidden).toBe(false);
+  expect(spoken()).toMatch(/[\u0E00-\u0E7F].*low tone/s);
   await expect.element(page.getByRole("button", { name: "I didn't remember it" })).toBeVisible();
 
   await userEvent.keyboard("{ArrowRight}");
@@ -57,6 +59,11 @@ function openHome() {
     [metDaysKey, JSON.stringify({ last, lines: met.map((id) => [id, { days: 1, last }]) })],
   ]);
   return mountApp("/", { content, local });
+}
+
+/** What a screen reader can read of the large line. */
+function spoken(): string {
+  return document.querySelector<HTMLElement>('[data-slot="stage-words"]')?.innerText ?? "";
 }
 
 function trail(at: number) {

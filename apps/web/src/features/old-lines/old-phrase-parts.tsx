@@ -9,9 +9,12 @@ import type { OldPhrases } from "./use-old-phrases.ts";
 /** What the page of the old phrases, and their place on Home, is called. */
 export const earlierTitle = "Phrases from earlier days";
 
-/** Hides the Thai of the large line and what each word means, and leaves the strokes. Everything keeps its place. */
+/**
+ * Hides the Thai of the large line and what each word means, also from a screen reader, and leaves the strokes.
+ * Everything keeps its place.
+ */
 export const hiddenWordsClassName =
-  "[&_[data-slot=tone-syllable-text]]:invisible [&_[data-slot=word-meaning]]:invisible";
+  "[&_[data-slot=tone-syllable-text]]:invisible [&_[data-slot=word-meaning]]:invisible [&_[data-slot=stage-words]_.sr-only]:invisible [&_[data-slot=tone-syllables]_.sr-only]:invisible";
 
 /** What the way out of the old phrases is called. Somebody who has done every phrase has no new ones. */
 export function nameOfNext(next: Pick<NextPhrase, "isRepeat"> | undefined): string {
