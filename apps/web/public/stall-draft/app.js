@@ -55,8 +55,7 @@ const isPrice = (k) => /^\d+$/.test(k);
 
 function draw() {
   if (S.step === "end") return drawEnd();
-  const g = good(),
-    notes = S.purse.map((n) => `<span class="note n${n}">${n}</span>`).join("");
+  const g = good();
   const hidden = S.lek && isPrice(S.lek.k) && !g?.shown;
   const lek =
     S.lek &&
@@ -96,7 +95,7 @@ function acts() {
         : say("how-much") + say("have-this-one"))
     );
   if (S.step === "pay")
-    return `<p class="q">Give Lek the money for ${A[g.k].replace(/^an? /, "the ")}.</p><div class="notes">${S.purse.map((n, i) => `<button class="note n${n}${S.put.has(i) ? " put" : ""}" data-note="${i}" aria-pressed="${S.put.has(i)}" aria-label="${n} baht">${n}</button>`).join("")}</div><button class="big" data-do="give"${S.put.size ? "" : " disabled"}>${S.put.size ? `Give ${sum([...S.put].map((i) => S.purse[i]))} baht` : "Choose your money"}</button>${true ? `<button class="say" data-say="sorry"><span>${esc(mine.sorry[me].m)} <span style="font-weight:400;color:var(--dim)">I don't have enough.</span><em>${spelled(mine.sorry[me])}</em></span></button>` : ""}${lost()}`;
+    return `<p class="q">Give Lek the money for ${A[g.k].replace(/^an? /, "the ")}.</p><div class="notes">${S.purse.map((n, i) => `<button class="note n${n}${S.put.has(i) ? " put" : ""}" data-note="${i}" aria-pressed="${S.put.has(i)}" aria-label="${n} baht">${n}</button>`).join("")}</div><button class="big" data-do="give"${S.put.size ? "" : " disabled"}>${S.put.size ? `Give ${sum([...S.put].map((i) => S.purse[i]))} baht` : "Choose your money"}</button><button class="say" data-say="sorry"><span>${esc(mine.sorry[me].m)} <span style="font-weight:400;color:var(--dim)">I don't have enough.</span><em>${spelled(mine.sorry[me])}</em></span></button>${lost()}`;
   if (S.step === "thanks") return ask + say("thank-you");
   return "";
 }
