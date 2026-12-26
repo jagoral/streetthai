@@ -30,6 +30,7 @@ import { StageWords } from "../../stage/stage-words.tsx";
 import { ThaiWindow } from "../../stage/thai-window.tsx";
 import { saveSlot, StageSaveWithMessage } from "../saved/save-button.tsx";
 import type { PhraseSave } from "../saved/use-saved.tsx";
+import { AllergyLine } from "./allergy-line.tsx";
 import { AlsoSay, alsoSaySlot, type FullerLink } from "./also-say.tsx";
 import type { PhraseVoices } from "./phrase-voices.tsx";
 import {
@@ -317,6 +318,7 @@ export function PhraseStage({
             <span className="min-w-0">{card.cue}</span>
           </p>
         )}
+        <AllergyLine phrase={card} className="shrink-0 text-ui-lead grand:text-ui-lead-lg" />
         <div className="flex shrink-0 flex-col gap-2.5 snug:flex-row snug:gap-4 empty:hidden">
           {cards.map((line, index) => (
             <LineCard
