@@ -172,6 +172,23 @@ test("on a small phone with large text the line about allergies stands in full o
   expectNoHorizontalOverflow(main);
 });
 
+test.each([390, 1280])(
+  "at %i px a search for the menu leads to all dishes in Food, and coconut does not",
+  async (width) => {
+    await page.viewport(width, 844);
+    const app = await open({ ...withPass, content: withDishes });
+    const all = page.getByRole("link", { name: `All dishes, ${withDishes.dishes.length} in Food` });
+    await field().fill("coconut");
+    await expect.element(page.getByText("1 word", { exact: true })).toBeInTheDocument();
+    await expect.element(all).not.toBeInTheDocument();
+    await field().fill("menu");
+    await expect.element(all).toBeVisible();
+    await expect.element(page.getByText("all dishes in Food", { exact: true })).toBeInTheDocument();
+    await all.click();
+    await expect.poll(app.address).toBe("/food");
+  },
+);
+
 test("a food that finds only phrases says how dishes are found", async () => {
   const { phrases, topics } = frozenCatalog;
   await open({ content: { ...withDishes, phrases, topics } });

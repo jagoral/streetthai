@@ -22,6 +22,15 @@ export function namesFood(text: string): boolean {
   );
 }
 
+/** Whether the text asks for food as such, and names no single one: the page of all dishes answers it. */
+export function asksForAllDishes(text: string): boolean {
+  const words = wordsOf(text);
+  return (
+    words.length === 1 &&
+    ["food", "foods", "dish", "dishes", "menu", "menus", "eat"].includes(words.join())
+  );
+}
+
 /** The texts of the app that can show that a word has nothing to do with food. */
 export interface TextsOfApp {
   readonly sets: readonly Pick<WordSetSummary, "id" | "title" | "words">[];

@@ -55,7 +55,7 @@ export interface FoundWordsProps {
  * the sets, the phrases, which open and say which Topic they are from, and the dishes of Food. The sets go
  * before the words when no word has the text itself. When nothing over them is open, the open phrases go
  * first and then the dishes, which are all free. What is locked shows no Thai and leads to the Thailand Pass,
- * and a line under the first part with a lock says so.
+ * and a line under the first part with a lock says so. For "food" or "menu" the page of all dishes goes first.
  */
 export function FoundWords({
   found,
@@ -118,9 +118,22 @@ export function FoundWords({
       </ul>
     </FoundPart>
   );
-  const dishes = found.dishes.length > 0 && (
-    <FoundPart heading="How to order" before={notEverything}>
+  const [firstDish] = content.dishes;
+  const dishes = (found.dishes.length > 0 || found.leadsToFood) && (
+    <FoundPart heading="How to order" before={found.dishes.length > 0 ? notEverything : undefined}>
       <ul className="@container">
+        {found.leadsToFood && firstDish !== undefined && (
+          <SilentRow
+            way={{ to: "/food" }}
+            name="food"
+            title="All dishes"
+            from={`${content.dishes.length} in Food`}
+            picture={<DishPicture slug={firstDish.slug} />}
+            isLocked={false}
+            focusReturn={focusReturn}
+            hasArrow
+          />
+        )}
         {found.dishes.map(({ slug, name, description }) => (
           <SilentRow
             key={slug}
@@ -158,8 +171,9 @@ export function FoundWords({
   return (
     <>
       {lineFirst && line}
+      {found.leadsToFood && dishes}
       {phrasesFirst && phrases}
-      {isLockedAbove && dishes}
+      {!found.leadsToFood && isLockedAbove && dishes}
       {setsFirst && sets}
       {found.words.length > 0 && (
         <FoundPart
@@ -225,7 +239,7 @@ export function FoundWords({
       )}
       {!setsFirst && sets}
       {!phrasesFirst && phrases}
-      {!isLockedAbove && dishes}
+      {!found.leadsToFood && !isLockedAbove && dishes}
       {!lineFirst && line}
     </>
   );
@@ -294,7 +308,7 @@ interface FoundPartProps {
   /** The heading, which takes the focus from a button that goes. */
   ref?: Ref<HTMLHeadingElement>;
   /** A line between the heading and the rows, which has to be read before them. */
-  before?: string;
+  before?: string | undefined;
   /** A line under the rows, which says what a lock means. */
   note?: string | undefined;
   children: ReactNode;

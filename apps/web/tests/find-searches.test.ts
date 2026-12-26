@@ -422,6 +422,21 @@ test("a search that is plainly about something else does not say how dishes are 
   expect(typed.filter(saysHowDishesAreFound)).toEqual([]);
 });
 
+test("food as such leads to all dishes, and a single food, a diet or a refusal never does", () => {
+  const typed = ["food", "Foods", "dish", "dishes", "menu", "eat", " Menu "];
+  expect(typed.filter((text) => !find(text).leadsToFood)).toEqual([]);
+  const others = [
+    "no food",
+    "food without egg",
+    "vegetarian",
+    "vegan food",
+    "friend",
+    "noodles",
+    "fo",
+  ];
+  expect([...foods, ...others].filter((text) => find(text).leadsToFood)).toEqual([]);
+});
+
 test("the line on dishes names a food only when the text is that one food", () => {
   expect(
     ["shrimp", " Shrimp ", "eggs", "Peanuts", "fish sauce", "holy basil"].map(foodNamed),
