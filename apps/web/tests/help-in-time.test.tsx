@@ -63,6 +63,20 @@ describe("the Topic about help", () => {
   });
 });
 
+test.each(["/", "/phrases", "/topics/health"])(
+  "%s loads the sound of the free phrases that call for help, for a time without a signal",
+  async (path) => {
+    const { audio } = await open(path);
+    const wanted = await Promise.all(
+      ["help-me", "call-an-ambulance", "to-hospital", "call-the-police"].map(
+        async (id) => (await content.getPhrase(id))?.lines.male.clip?.url,
+      ),
+    );
+    expect(wanted).not.toContain(undefined);
+    await expect.poll(() => audio.loaded).toEqual(expect.arrayContaining(wanted));
+  },
+);
+
 describe.each([390, 1280])("the field on Phrases at %i px", (width) => {
   test("finds the free phrase first, and Back leads to what was found", async () => {
     await page.viewport(width, 844);
