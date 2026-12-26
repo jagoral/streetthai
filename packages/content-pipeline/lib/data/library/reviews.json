@@ -616,6 +616,27 @@
       "date": "2026-12-25"
     }
   ],
+  "another-plate-of-rice": [
+    {
+      "textHash": "35e96bac80d972545780e43bbdd3c48f62cfda54b2d7b5479d0b66a3de4202fe",
+      "backTranslation": {
+        "line": "Another plate of rice, please. (polite, male speaker)",
+        "replies": ["Just one plate, right?", "Sure, just a moment."]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-26"
+    }
+  ],
   "any-free-table": [
     {
       "textHash": "b3fc2aadc9e00a8565bc52ceb1c6327f4cd00cd7465d099a43a7c20d6ee989b0",
@@ -6561,6 +6582,27 @@
       "date": "2026-12-24"
     }
   ],
+  "have-a-fork": [
+    {
+      "textHash": "1fa5351a2c1ad1e9e653bf5ab208efa6a13fc0b3834f1eaa0404602e75e40b11",
+      "backTranslation": {
+        "line": "A fork, please. (one fork; polite, male speaker)",
+        "replies": ["Here you are.", "Would you like a spoon too?"]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-26"
+    }
+  ],
   "have-a-helmet": [
     {
       "textHash": "efb86b2848ab20b4ab6b0250fa4ec4b9b95c8df65191bfd1ba1ddc7f0292ca3a",
@@ -9126,6 +9168,48 @@
       "problems": [],
       "better": null,
       "date": "2026-12-25"
+    }
+  ],
+  "is-this-fresh": [
+    {
+      "textHash": "771eb6a7c79248e431ff67895e19ffe6f653b4e22d212c60fd24ea201f7e3bb7",
+      "backTranslation": {
+        "line": "Is this one fresh? (polite, male speaker)",
+        "replies": ["It came in just this morning.", "It is fresh. Go ahead and choose."]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-26"
+    }
+  ],
+  "is-this-one-spicy": [
+    {
+      "textHash": "1e69b1062dd20e50c1feddbe3d810964aa136b2963d55be671e6de55af8a2307",
+      "backTranslation": {
+        "line": "Is this one spicy? (polite, male speaker)",
+        "replies": ["Very spicy.", "Just a little."]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-26"
     }
   ],
   "it-hurts-here": [
@@ -12797,6 +12881,48 @@
       "date": "2026-12-25"
     }
   ],
+  "one-coconut": [
+    {
+      "textHash": "8277a826dce4d4a385de6089a3aaa964a6e6bf0677eecd6c26210144d8e1c8f7",
+      "backTranslation": {
+        "line": "One coconut, please. (a whole coconut; polite, male speaker)",
+        "replies": ["Would you like a cold one?", "Fifty baht."]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-26"
+    }
+  ],
+  "one-grilled-fish": [
+    {
+      "textHash": "7c9b55df7e02afb1cf56d42a13b0d02967404d0f8d14527c96cdf6fb921e392b",
+      "backTranslation": {
+        "line": "One grilled fish, please. (a whole fish grilled over charcoal; polite, male speaker)",
+        "replies": ["A big one or a small one?", "Would you like rice with it?"]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-26"
+    }
+  ],
   "one-hour-massage": [
     {
       "textHash": "3098f3bb6c9d9bc2b57cfe368665b72a44f24118a1a19d2bfde955f1385ccf3f",
@@ -15688,6 +15814,52 @@
       "date": "2026-12-25"
     }
   ],
+  "sit-in-the-shade": [
+    {
+      "textHash": "372d1aa1bce8c5019ce77073b3786dfe31cf3f89afc42c9ff21d42b4419b6947",
+      "backTranslation": {
+        "line": "Can I sit in the shade? (polite, male speaker)",
+        "replies": [
+          "Sure, over there, under the tree.",
+          "The places in the shade are all taken right now."
+        ]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-26"
+    },
+    {
+      "textHash": "af86ee1065380450d02e70c063f8b3d3edc8294e6149be9e656bc86302e8a458",
+      "backTranslation": {
+        "line": "Can I sit in the shade? (polite, male speaker)",
+        "replies": [
+          "Sure, over there, under the tree.",
+          "The places in the shade are all taken right now."
+        ]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-26"
+    }
+  ],
   "slept-well": [
     {
       "textHash": "bf111b8b656dde315d73dbbc73c87bb62ab1e30fd96c31c6ebfba234a904c848",
@@ -16186,6 +16358,27 @@
       "problems": [],
       "better": null,
       "date": "2026-12-24"
+    }
+  ],
+  "some-ice": [
+    {
+      "textHash": "e30cb129058abeefc5c8010f78dc89c6edd4e6f67aa19ff19e28defc10672578",
+      "backTranslation": {
+        "line": "Could I have some ice, please? (polite, male speaker)",
+        "replies": ["Would you like a glass or a bucket?", "Sure, just a moment."]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-26"
     }
   ],
   "some-more-please": [
@@ -17044,6 +17237,27 @@
       ],
       "better": "เหมาะมากครับ",
       "date": "2026-12-25"
+    }
+  ],
+  "table-by-the-sea": [
+    {
+      "textHash": "86a7d446ea0c052b96f461579865e18c0b4c7b2867cf6774656ed0a465245d46",
+      "backTranslation": {
+        "line": "Do you have a table by the sea? (polite, male speaker)",
+        "replies": ["Yes. How many of you are there?", "Not at the moment. Can you wait a little?"]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-26"
     }
   ],
   "table-for-two": [
@@ -20555,6 +20769,27 @@
       "problems": [],
       "better": null,
       "date": "2026-12-25"
+    }
+  ],
+  "well-share-everything": [
+    {
+      "textHash": "fe6603f621cea4a8697f5ebbdce5a7835fb985f1a6f319f8658f61786c340d38",
+      "backTranslation": {
+        "line": "We are sharing everything. (we eat all the dishes together; who is left out; polite, male speaker)",
+        "replies": ["How many plates would you like?", "I will put it in the middle for you."]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-26"
     }
   ],
   "what-a-pity": [

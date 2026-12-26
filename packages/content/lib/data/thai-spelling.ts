@@ -86,8 +86,9 @@ export const vowelPatterns: Readonly<Record<string, readonly string[]>> = {
   ɛɛo: ["แOTว"],
 };
 
-/** Syllables of single words whose letters follow no pattern, without their tone marks. */
+/** Syllables of single words whose letters follow no pattern, with the tone mark they are written with. */
 export const irregularSyllables: Readonly<Record<string, readonly string[]>> = {
+  dtaai: ["ใต้"],
   gra: ["ร"],
   grit: ["กฤษ"],
   maat: ["มารถ"],
