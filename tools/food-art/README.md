@@ -9,6 +9,7 @@ Dishes and drinks as inline SVG, drawn in code. No image files, no generated pic
 - Larb moo (`larb`), nam tok moo (`nam-tok`) and pad pak boong (`morning-glory`) are below the bar too (averages 8.83, 8.82 and 8.70; newcomers 8.2, 8.15 and 8.1). They are shown on the owner's word of 25 December 2026.
 - Sticky rice (`sticky-rice`), joke (`rice-porridge`) and hoi tod (`hoi-tod`) are below the bar as well (averages 8.79, 8.76 and 8.75; newcomers 8.08, 7.98 and 8.25), on the owner's word of the same day. The bar, an average of 9.0 with no score below 8.5, stays the same for later pictures.
 - Sticky rice (`sticky-rice`) and tom yum noodles (`tom-yum-noodles`) were drawn again on 26 December 2026. Five AI judges saw the old and the new drawing side by side, without knowing which was new, and all five chose the new one: sticky rice 7.4 against 6.2, tom yum noodles 7.4 against 5.7. Both are below the bar. These scores come from another panel, so do not compare them with the averages above.
+- Som tam (`papaya-salad`) and pad kra pao (`holy-basil`) were drawn again on the same day and compared in the same way. All five judges clearly chose the new ones: som tam 7.6 against 5.1, pad kra pao 8.1 against 6.1. After that the rice of pad kra pao got smaller grains and an edge of its own, which no judge has seen. Both are below the bar and shown on the owner's word of 26 December 2026.
 - **The app has no allergy or diet setting yet.** The change that adds one must also hide these pictures when any card or diet is on.
 
 | File | What it is |
