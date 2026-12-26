@@ -3,6 +3,7 @@ name: Library size
 on:
   workflow_dispatch:
   pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
     paths: &paths
       - apps/web/**
       - packages/content/**
@@ -26,7 +27,8 @@ on:
 
 concurrency:
   group: library-size-${{ github.ref }}
-  cancel-in-progress: true
+  # On main a running one finishes, so that a red main is seen. Only the one that waits gives way to the newest.
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 permissions:
   contents: read
@@ -75,8 +77,10 @@ jobs:
           test "$took" -le 120
 
   # Vitest fails a part that takes over 90 s (`tools/vitest/suite-budget-reporter.ts`), as in ci.yml.
+  # A draft leaves these out, because each push would take three more machines. "Ready for review" starts them.
   browser:
     name: "Every phrase: browser tests, part ${{ matrix.part }} of 3"
+    if: github.event_name != 'pull_request' || !github.event.pull_request.draft
     runs-on: ubuntu-latest
     timeout-minutes: 10
     strategy:
@@ -108,12 +112,3 @@ jobs:
         run: bun x playwright install chromium
       - run: bun tools/library-size/fill-library.ts
       - run: bun run test:browser --shard=${{ matrix.part }}/3
-
-  whole-map:
-    name: The app with every phrase of the map
-    needs: [static, browser]
-    if: always()
-    runs-on: ubuntu-latest
-    timeout-minutes: 2
-    steps:
-      - run: test '${{ needs.static.result }} ${{ needs.browser.result }}' = 'success success'

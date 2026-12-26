@@ -1,9 +1,8 @@
-import { Link } from "@tanstack/react-router";
-import { Suspense, useRef, useState, type RefObject } from "react";
+import { Link, useNavigate } from "@tanstack/react-router";
+import { useRef, useState, type ComponentType } from "react";
 import type { BillingApiClient } from "../../billing/api-client.ts";
 import type { Clock } from "../../billing/clock.ts";
 import { useLearnerSession } from "../../billing/use-entitlement.ts";
-import { ErrorFallback } from "../../components/error-fallback.tsx";
 import { NavGlyph } from "../../components/nav-items.tsx";
 import {
   RailPill,
@@ -11,29 +10,45 @@ import {
   railGlyphClassName,
   railItemClassName,
 } from "../../components/side-rail.tsx";
-import { useStreetThaiDb, type DbConnection } from "../../db/use-street-thai-db.ts";
+import type { DbConnection } from "../../db/use-street-thai-db.ts";
 import { cn } from "../../lib/utils.ts";
-import { SignInFailedDialog } from "./sign-in-dialog.tsx";
-import { SignInSheet } from "./sign-in-sheet.tsx";
+import type { RailSignInProps } from "./rail-sign-in.tsx";
 
 export interface RailAccountProps {
   readonly connection: DbConnection;
   readonly billingApi: BillingApiClient;
   readonly clock: Clock;
+  readonly loadSignIn?: () => Promise<ComponentType<RailSignInProps>>;
 }
 
-/** The foot of the rail: signs in without leaving the screen, or opens the account. */
-export function RailAccount({ connection, billingApi, clock }: RailAccountProps) {
+/**
+ * The foot of the rail: signs in without leaving the screen, or opens the account. The window for it loads as
+ * the pointer or the focus comes near, and where it cannot load, Settings signs in on its own stage.
+ */
+export function RailAccount({
+  connection,
+  billingApi,
+  clock,
+  loadSignIn = loadRailSignIn,
+}: RailAccountProps) {
+  const navigate = useNavigate();
   const session = useLearnerSession(billingApi.session);
-  const [signIn, setSignIn] = useState<"never" | "open" | "closed">("never");
+  const [SignIn, setSignIn] = useState<ComponentType<RailSignInProps>>();
+  const [isOpen, setIsOpen] = useState(false);
   const item = useRef<HTMLElement>(null);
   const holdItem = (element: HTMLElement | null) => {
     item.current = element;
   };
-  const dialog = {
-    open: signIn === "open",
-    onOpenChange: (open: boolean) => setSignIn(open ? "open" : "closed"),
-  };
+  const loadEarly = () => void loadSignIn().catch(() => undefined);
+  async function openSignIn(): Promise<void> {
+    try {
+      const Loaded = await loadSignIn();
+      setSignIn(() => Loaded);
+      setIsOpen(true);
+    } catch {
+      await navigate({ to: "/settings" });
+    }
+  }
 
   return (
     <>
@@ -41,7 +56,9 @@ export function RailAccount({ connection, billingApi, clock }: RailAccountProps)
         <button
           ref={holdItem}
           type="button"
-          onClick={() => setSignIn("open")}
+          onClick={() => void openSignIn()}
+          onPointerEnter={loadEarly}
+          onFocus={loadEarly}
           onPointerMove={followPointer}
           className={railItemClassName}
         >
@@ -60,18 +77,15 @@ export function RailAccount({ connection, billingApi, clock }: RailAccountProps)
           Account
         </Link>
       )}
-      {signIn !== "never" && (
-        <ErrorFallback fallback={<SignInFailedDialog {...dialog} />}>
-          <Suspense fallback={null}>
-            <RailSignIn
-              connection={connection}
-              billingApi={billingApi}
-              clock={clock}
-              item={item}
-              {...dialog}
-            />
-          </Suspense>
-        </ErrorFallback>
+      {SignIn !== undefined && (
+        <SignIn
+          connection={connection}
+          billingApi={billingApi}
+          clock={clock}
+          item={item}
+          open={isOpen}
+          onOpenChange={setIsOpen}
+        />
       )}
     </>
   );
@@ -81,27 +95,8 @@ export function RailAccount({ connection, billingApi, clock }: RailAccountProps)
 const quietWhenCurrentClassName =
   "aria-[current=page]:font-medium aria-[current=page]:text-muted-foreground aria-[current=page]:not-hover:[&_[data-rail-pill]]:bg-transparent aria-[current=page]:[&_[data-rail-pill]]:outline-0";
 
-interface RailSignInProps extends RailAccountProps {
-  readonly open: boolean;
-  readonly onOpenChange: (open: boolean) => void;
-  /** Sign in, and Account after it: whichever the rail shows takes the focus in the end. */
-  readonly item: RefObject<HTMLElement | null>;
-}
-
-function RailSignIn({ connection, billingApi, clock, open, onOpenChange, item }: RailSignInProps) {
-  const { db } = useStreetThaiDb(connection);
-  return (
-    <SignInSheet
-      open={open}
-      onOpenChange={onOpenChange}
-      reason="settings"
-      billingApi={billingApi}
-      db={db}
-      clock={clock}
-      onSignedIn={() => {}}
-      finalFocus={item}
-    />
-  );
+async function loadRailSignIn(): Promise<ComponentType<RailSignInProps>> {
+  return (await import("./rail-sign-in.tsx")).RailSignIn;
 }
 
 function PersonIcon() {
