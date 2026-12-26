@@ -32,7 +32,7 @@ export interface AnswerQuestion {
 export const runLength = 6;
 
 /** A run with fewer answers than this does not open. */
-export const shortestRun = 2;
+export const shortestRun = 3;
 export const choiceCount = 3;
 
 /** The longest answer, in syllables without its polite particle. */
@@ -58,12 +58,10 @@ export interface HeardAnswer {
 
 /**
  * The questions of one run. It takes the missed answers of earlier runs first, but not those of the run right
- * before it. After them come phrases with two clearly different answers, because both of them fit the phrase
- * and only the ear can tell which one it was. It never asks about a phrase that the Learner did not meet, so
- * it is shorter while they met few, and empty below `shortestRun`. A run opens with a new phrase, so that it does not look like the last
- * one. When none of them is
- * new any more, the new phrases with one answer take turns with the understood ones that have two, so that
- * a run never is only guessing. A phrase that comes back gets its other answer.
+ * before it. After them come the phrases that were not asked before, and then the others, the one asked longest
+ * ago first. It never asks about a phrase that the Learner did not meet, so it is shorter while they met few,
+ * and empty below `shortestRun`. A run opens with a new phrase, so that it does not look like the last one. A
+ * phrase that comes back gets its other answer.
  */
 export function answerQuestions(
   { met, starters, heard = new Map() }: AnswerSource,
@@ -76,20 +74,16 @@ export function answerQuestions(
   };
   const isNew = ({ id }: Pick<AskedPhrase, "id">) => !heard.has(id);
   const others = starters.filter(({ id }) => !metIds.has(id));
-  const pool = [...met, ...others].flatMap(answersOf);
-  const askable = shuffled(met, random).filter(({ id }) => !namesNoTopic.has(id));
+  const pool = [...met, ...others].flatMap(answersOf).filter(({ isShort }) => isShort);
+  const askable = shuffled(met, random).filter(needsTheEar);
   const heardIds = [...heard.keys()];
   const waiting = askable
     .filter((phrase) => !isMissed(phrase))
     .toSorted((one, other) => heardIds.indexOf(one.id) - heardIds.indexOf(other.id));
   const inOrder = [
     ...askable.filter(isMissed),
-    ...waiting.filter((phrase) => isNew(phrase) && hasTwoAnswers(phrase)),
-    ...inTurns(
-      waiting.filter((phrase) => isNew(phrase) && !hasTwoAnswers(phrase)),
-      waiting.filter((phrase) => !isNew(phrase) && hasTwoAnswers(phrase)),
-    ),
-    ...waiting.filter((phrase) => !isNew(phrase) && !hasTwoAnswers(phrase)),
+    ...waiting.filter(isNew),
+    ...waiting.filter((phrase) => !isNew(phrase)),
   ];
   const questions: AnswerQuestion[] = [];
   for (const mayRepeat of [false, true]) {
@@ -109,10 +103,19 @@ export function answerQuestions(
   return opening === undefined ? inRun : [opening, ...inRun.filter((one) => one !== opening)];
 }
 
-/** Whether both answers to a phrase can stand side by side, so that the ear has to decide. */
+/**
+ * Whether the ear is needed to tell what somebody answered. The Learner has read the answers to a phrase on its
+ * page, so a phrase with one answer among the choices needs only a good memory.
+ */
+export function needsTheEar(phrase: AskedPhrase): boolean {
+  return !neverAsked.has(phrase.id) && hasTwoAnswers(phrase);
+}
+
+/** Whether both answers to a phrase can stand side by side, and one of them is short enough to be asked. */
 export function hasTwoAnswers(phrase: AskedPhrase): boolean {
   const [one, other] = answersOf(phrase);
-  return one !== undefined && other !== undefined && areClearlyDifferent(one, other);
+  if (one === undefined || other === undefined) return false;
+  return (one.isShort || other.isShort) && areClearlyDifferent(one, other);
 }
 
 /** Whether two answers share no syllable but the polite particle, and no English word that carries meaning. */
@@ -127,23 +130,23 @@ export interface Answer {
   readonly lines: Readonly<Record<Voice, VendorLine>>;
   readonly sounds: ReadonlySet<string>;
   readonly words: ReadonlySet<string>;
+  /** Whether it is short enough to be asked. A long one is only a choice beside the other answer. */
+  readonly isShort: boolean;
 }
 
-/**
- * The answers to a phrase that are short enough, have a clip in both voices and do not repeat a word of the
- * phrase, which would give them away.
- */
-export function answersOf({ id, topicId, meaning: said, replyVariants }: AskedPhrase): Answer[] {
-  const saidWords = wordsOf(said);
-  return replyVariants.flatMap(({ meaning, lines }) => {
-    const words = wordsOf(meaning);
-    const isAskable =
-      !overlaps(words, saidWords) &&
-      voices.every((voice) => lines[voice].clip !== undefined && isShort(lines[voice]));
-    return isAskable
-      ? [{ phraseId: id, topicId, meaning, lines, sounds: soundsOf(lines), words }]
-      : [];
-  });
+/** The answers to a phrase that have a clip in both voices. */
+export function answersOf({ id, topicId, replyVariants }: AskedPhrase): Answer[] {
+  return replyVariants
+    .filter(({ lines }) => voices.every((voice) => lines[voice].clip !== undefined))
+    .map(({ meaning, lines }) => ({
+      phraseId: id,
+      topicId,
+      meaning,
+      lines,
+      sounds: soundsOf(lines),
+      words: wordsOf(meaning),
+      isShort: voices.every((voice) => hasFewSyllables(lines[voice])),
+    }));
 }
 
 interface NextQuestion {
@@ -170,7 +173,7 @@ function questionFor({
   random,
 }: NextQuestion): AnswerQuestion | undefined {
   const answers = shuffled(answersOf(phrase), random);
-  const open = answers.filter(({ meaning }) => !asked.has(meaning));
+  const open = answers.filter(({ meaning, isShort }) => isShort && !asked.has(meaning));
   const isLast = ({ meaning }: Answer) => meaning === last?.meaning;
   const answer =
     last?.isMissed === true && last.isHeld !== true
@@ -222,7 +225,7 @@ function speaksOfSelf({ meaning }: Answer): boolean {
   return /^(?:I|My)\b/u.test(meaning);
 }
 
-function isShort({ syllables, particle }: VendorLine): boolean {
+function hasFewSyllables({ syllables, particle }: VendorLine): boolean {
   return syllables.length - (particle === undefined ? 0 : 1) <= longestAnswer;
 }
 
@@ -248,21 +251,15 @@ function wordsOf(meaning: string): Set<string> {
   ]);
 }
 
-/** One of each list after the other, and then the rest of the longer one. */
-function inTurns<Item>(one: readonly Item[], other: readonly Item[]): Item[] {
-  const longest = one.length > other.length ? one : other;
-  return longest.flatMap((_item, index) => [
-    ...one.slice(index, index + 1),
-    ...other.slice(index, index + 1),
-  ]);
-}
-
 function overlaps(one: ReadonlySet<string>, other: ReadonlySet<string>): boolean {
   return [...one].some((item) => other.has(item));
 }
 
-/** Phrases that say nothing alone, because they lean on what was said before. */
-const namesNoTopic: ReadonlySet<string> = new Set([
+/**
+ * Phrases that say nothing alone, because they lean on what was said before, and one to which no other phrase of the
+ * free Topics has a believable answer.
+ */
+const neverAsked: ReadonlySet<string> = new Set([
   "and-you",
   "sorry-what",
   "say-that-again",
@@ -272,6 +269,7 @@ const namesNoTopic: ReadonlySet<string> = new Set([
   "it-isnt",
   "yes-i-have",
   "never-been",
+  "what-do-you-do",
 ]);
 
 /** Different words with one meaning, so two of one row never stand side by side. */

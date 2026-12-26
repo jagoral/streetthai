@@ -1,4 +1,6 @@
 import type { ListAccess } from "../../billing/last-access.ts";
+import type { AnswerQuestion } from "./answer-questions.ts";
+import { saidWhere } from "./believable-answers.ts";
 
 /** What the screens call the exercise. */
 export const answersTitle = "Listen to answers";
@@ -24,7 +26,10 @@ export const couldNotPlay = "Couldn't play this answer.";
  * has met fewer phrases than a run needs, it says when the exercise opens.
  */
 export function answersDetail(access: ListAccess | undefined, met: number): string {
-  if (met < firstPhrases) return "Opens after your first phrases";
+  if (met < firstPhrases) {
+    const opens = `Opens after ${inWords(firstPhrases)} phrases`;
+    return met === 0 ? opens : `${opens}. ${asTitle(inWords(met))} done`;
+  }
   const task = "Pick what it means";
   return access?.hasPaidAccess === true ? task : `Free. ${task}`;
 }
@@ -39,13 +44,16 @@ export function answersLabel(access: ListAccess | undefined, met: number): strin
   return `${answersTitle}. ${answersDetail(access, met)}`;
 }
 
-/** After the third phrase of the library the first run opens. */
-const firstPhrases = 3;
+/** After this many phrases of the library, in their order, the first run opens. */
+export const firstPhrases = 8;
 
-/** What stands over the phrase that the Learner says first. */
-export function leadIn(said: string): string {
-  return said.endsWith("?") ? "You ask" : "You say";
+/** What stands over the phrase that the Learner says first. Only where the answer needs one, it names the place. */
+export function leadIn({ id, said }: Pick<AnswerQuestion, "id" | "said">): string {
+  return saidWhere[id] ?? (said.endsWith("?") ? "You ask" : "You say");
 }
+
+/** What stands over the words of the answer after the pick, so that nobody takes them for the own line. */
+export const theyAnswered = "They answered";
 
 /** The whole result for a screen reader. The page shows the first words of it and marks the choices. */
 export function spokenResult(meaning: string, pick: string): string {
@@ -54,9 +62,15 @@ export function spokenResult(meaning: string, pick: string): string {
     : `Not quite. They answered: ${meaning} You picked: ${pick}`;
 }
 
-/** What stands there while the Learner met too few phrases for a run, and the way on. */
-export const opensLater =
-  "Here you hear answers to the phrases you have listened to. Listen to about five phrases first, then come back.";
+/** What stands there while the Learner met too few phrases for a run. */
+export function opensLater(met: number): string {
+  const what = "You say something, a Thai person answers, and you pick what the answer means.";
+  if (!opensLaterThan(met)) return `${what} Listen to a few more phrases first.`;
+  const so = met === 0 ? "" : ` You have listened to ${inWords(met)} so far.`;
+  return `${what} It opens after ${inWords(firstPhrases)} phrases.${so}`;
+}
+
+/** The way on from there. */
 export const toNextPhrase = "Go to your next phrase";
 
 /** How a run went, in numbers of answers. */
@@ -69,26 +83,26 @@ export interface RunCounts {
 }
 
 /**
- * The title of the end. It says "understood" only for the first try, because after it the meaning of the
- * answer stood on the screen.
+ * The title of the end. It says what was picked and not what was understood, because a guess can be right too.
  */
 export function endTitle({ total, missed, comeBack }: RunCounts): string {
   if (missed > 0) return `${asTitle(inWords(missed))} to hear again`;
   const all = total === 2 ? "both" : `all ${inWords(total)}`;
-  if (comeBack === 0) return `You understood ${all}`;
+  if (comeBack === 0) return `${asTitle(all)} were right`;
   if (comeBack === total) return `You got ${all} after another try`;
   const which = asTitle(inWords(comeBack));
   return `You got ${all}. ${which} of them needed another try.`;
 }
 
-/** What happens to the answers that needed another try, or `undefined` when there are none or some are missed. */
-export function comeBackNote({ missed, comeBack }: RunCounts): string | undefined {
-  if (comeBack === 0 || missed > 0) return undefined;
+/** What the list under the title is for, or `undefined` when some are missed and the title says it. */
+export function endNote({ missed, comeBack }: RunCounts): string | undefined {
+  if (missed > 0) return undefined;
+  if (comeBack === 0) return "Hear them again, word by word.";
   const which = comeBack === 1 ? "this one" : `these ${inWords(comeBack)}`;
   return `You will hear ${which} again later.`;
 }
 
-/** Starts another run. The questions are not the same. */
+/** Starts another run while there are phrases that were not asked before. */
 export const moreAnswers = "More answers";
 
 function inWords(count: number): string {
@@ -99,4 +113,4 @@ function asTitle(word: string): string {
   return word.charAt(0).toUpperCase() + word.slice(1);
 }
 
-const countWords = ["one", "two", "three", "four", "five", "six"] as const;
+const countWords = ["one", "two", "three", "four", "five", "six", "seven", "eight"] as const;

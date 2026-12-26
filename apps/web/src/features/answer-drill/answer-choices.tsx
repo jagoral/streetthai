@@ -98,7 +98,7 @@ export function choiceState(
 export const choiceWords = {
   dim: { spoken: "", said: "" },
   live: { spoken: "", said: "" },
-  right: { spoken: " Correct answer", said: "They answered" },
+  right: { spoken: " Correct answer", said: "The answer" },
   picked: { spoken: " Your pick, not right", said: "You picked" },
   out: { spoken: "", said: "" },
 } as const;

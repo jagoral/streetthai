@@ -134,7 +134,7 @@ test("a wrong pick says what they answered and what was picked", async () => {
   expect(choiceStates().toSorted()).toEqual(["out", "picked", "right"]);
   expect(choiceNames()).toContain(`${picked} Your pick, not right`);
   await expect.element(page.getByText("You picked", { exact: true })).toBeVisible();
-  await expect.element(page.getByText("They answered", { exact: true })).toBeVisible();
+  await expect.element(page.getByText("The answer", { exact: true })).toBeVisible();
   expect(mounted.missed.read()).toEqual([["where-toilet", meaning]]);
 });
 
@@ -171,13 +171,19 @@ test.each([
     .toBe(true);
 });
 
-test("Slower comes after the pick, plays the answer slowly at once, and goes off when it ends", async () => {
+test("Slower plays the answer slowly at once, before the pick too, and goes off when it ends", async () => {
   const mounted = mountAnswers();
   const { audio } = mounted;
   const slower = page.getByRole("button", { name: "Slower" });
   await expect.element(play()).toBeVisible();
-  await expect.element(slower).not.toBeInTheDocument();
-  await answer(mounted);
+  await slower.click();
+  expect(audio.speed).toBe(0.75);
+  expect(audio.started).toHaveLength(1);
+  audio.finish();
+  await expect.element(slower).toHaveAttribute("aria-pressed", "false");
+  await expect.poll(choiceStates).toEqual(["live", "live", "live"]);
+  await choice(heardMeaning(audio)).click();
+  await expect.element(next()).toBeVisible();
   const heard = audio.started.length;
   const clip = audio.started.at(-1);
   await slower.click();
@@ -244,21 +250,61 @@ test("the end lists the missed answers, plays them, and asks only them again in 
   expect(document.querySelectorAll('[data-slot="missed-answer"]')).toHaveLength(2);
 });
 
-test("More answers after a bad run asks other answers, and the missed ones stay on the list", async () => {
+test("a tap on Slower before the clip starts by itself does not stop it", async () => {
+  const mounted = mountAnswers();
+  const { audio, motion } = mounted;
+  await answer(mounted);
+  await expect.element(page.getByText("They answered", { exact: true })).toBeVisible();
+  await next().click();
+  await expect.element(page.getByText("2 of 6")).toBeVisible();
+  await expect.element(page.getByText("They answered", { exact: true })).not.toBeInTheDocument();
+  const before = audio.started.length;
+  await page.getByRole("button", { name: "Slower" }).click();
+  motion.advance();
+  motion.advance(700);
+  await expect.element(play()).toHaveAttribute("aria-pressed", "true");
+  expect(audio.started).toHaveLength(before + 1);
+  expect(audio.speed).toBe(0.75);
+});
+
+test.each([false, true])(
+  "at the end More answers leads on while there are new phrases, on a desktop: %s",
+  async (onStage) => {
+    const met = cardsOf([...askedIds, "less-sweet"]);
+    const mounted = mountAnswers({ onStage, source: { met, starters: [] } });
+    await finishRound(mounted, 6);
+    const more = page.getByRole("button", { name: /^More answers/ });
+    await expect.element(more).toBeVisible();
+    const done = page.getByRole("link", { name: /^Done/ });
+    expect(more.element().compareDocumentPosition(done.element())).toBe(
+      Node.DOCUMENT_POSITION_FOLLOWING,
+    );
+    await more.click();
+    await expect.element(page.getByText("1 of 6")).toBeVisible();
+  },
+);
+
+test("the next visit after a bad run asks the other answers, and the missed ones stay on the list", async () => {
   const mounted = mountAnswers({ source: { met: cardsOf(askedIds), starters: [] } });
-  const { audio, missed } = mounted;
+  const { audio, missed, routes } = mounted;
   const all = [0, 1, 2, 3, 4, 5];
   const first = await finishRound(mounted, 6, new Set(all));
   await page.getByRole("button", { name: "Try 6 again" }).click();
   await finishRound(mounted, 6);
   await expect.element(heading("You got all six after another try")).toHaveFocus();
   const started = audio.started.length;
-  await page.getByRole("button", { name: "More answers" }).click();
+  await expect
+    .element(page.getByRole("link", { name: "Go to your next phrase" }))
+    .toHaveAttribute("href", "/");
+  await expect.element(page.getByRole("button", { name: "More answers" })).not.toBeInTheDocument();
+  await page.getByRole("link", { name: "Done" }).click();
+  await expect.element(page.getByText("Phrases", { exact: true })).toBeVisible();
+  routes.router.history.push("/answers");
   await expect.element(page.getByText("1 of 6")).toBeVisible();
   expect(audio.started).toHaveLength(started);
   const second = await finishRound(mounted, 6);
   expect(second.filter((meaning) => first.includes(meaning))).toEqual([]);
-  await expect.element(heading("You understood all six")).toHaveFocus();
+  await expect.element(heading("All six were right")).toHaveFocus();
   expect(
     missed
       .read()
@@ -276,7 +322,7 @@ test("a double tap on the last Next stays at the end", async () => {
   }
   await answer(mounted);
   await next().dblClick();
-  await expect.element(heading("You understood all six")).toBeVisible();
+  await expect.element(heading("All six were right")).toBeVisible();
   expect(mounted.routes.router.state.location.pathname).toBe("/answers");
 });
 
@@ -292,18 +338,18 @@ test("with reduced motion the ball stays on Play", async () => {
 
 test("an exercise that was left goes on at the same answer, silently, and a finished one starts again", async () => {
   const mounted = mountAnswers({
-    source: { met: cardsOf(["takeaway", "check-bill"]), starters: [] },
+    source: { met: cardsOf(["takeaway", "check-bill", "pay-cash"]), starters: [] },
   });
   const { audio, routes } = mounted;
   await answer(mounted);
   await next().click();
   const asked = page.getByRole("heading", { level: 1 }).element().textContent;
-  await expect.element(page.getByText("2 of 2")).toBeVisible();
+  await expect.element(page.getByText("2 of 3")).toBeVisible();
   const started = audio.started.length;
   routes.router.history.push("/phrases");
   await expect.element(page.getByText("Phrases", { exact: true })).toBeVisible();
   routes.router.history.push("/answers");
-  await expect.element(page.getByText("2 of 2")).toBeVisible();
+  await expect.element(page.getByText("2 of 3")).toBeVisible();
   await expect.element(heading(asked)).toBeVisible();
   expect(audio.started).toHaveLength(started);
   await play().click();
@@ -311,15 +357,18 @@ test("an exercise that was left goes on at the same answer, silently, and a fini
   await expect.poll(choiceStates).toEqual(["live", "live", "live"]);
   await choice(heardMeaning(audio)).click();
   await next().click();
+  await expect.element(page.getByText("3 of 3")).toBeVisible();
+  await answer(mounted);
+  await next().click();
   routes.router.history.push("/phrases");
   await expect.element(page.getByText("Phrases", { exact: true })).toBeVisible();
   routes.router.history.push("/answers");
-  await expect.element(page.getByText("1 of 2")).toBeVisible();
+  await expect.element(page.getByText("1 of 3")).toBeVisible();
 });
 
 test("a Learner who met too few phrases reads what to do first, and can go there or close", async () => {
   mountAnswers({ source: { met: cardsOf(["takeaway"]), starters: cardsOf(askedIds) } });
-  await expect.element(page.getByText(/^Here you hear answers to the phrases/)).toBeVisible();
+  await expect.element(page.getByText(/^You say something, a Thai person answers/)).toBeVisible();
   await expect
     .element(page.getByRole("link", { name: "Go to your next phrase" }))
     .toHaveAttribute("href", "/");
