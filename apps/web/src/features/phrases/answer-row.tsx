@@ -46,7 +46,7 @@ export function AnswerRow({ answer: { phrase, isExample }, voice }: AnswerRowPro
       data-practice=""
       aria-label={`${label}: ${sentence}${/[.!?]$/u.test(sentence) ? "" : "."} ${isPlaying ? "Stop" : "Play"}`}
       onClick={playback.toggle}
-      className={cn("mt-1 scroll-mb-56", lineRowClassName)}
+      className={cn("mt-1 scroll-mb-56 compact:-mt-1.5 compact:-mb-4", lineRowClassName)}
     >
       <LineRowParts
         label={label}
