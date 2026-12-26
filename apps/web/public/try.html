@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Try two changes</title>
+<style>
+:root{--bg:#f9f7f8;--ink:#12304f;--soft:#4b607c;--card:#fff;--line:#dbe2ee}
+@media (prefers-color-scheme:dark){:root{--bg:#0e0f11;--ink:#eef2f7;--soft:#a5b1c2;--card:#191b1f;--line:#2b2f36}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 system-ui,sans-serif}
+main{max-width:35rem;margin:0 auto;padding:28px 20px 48px}
+h1{font-size:28px;line-height:1.2;margin:0 0 6px;font-weight:600}
+h2{font-size:21px;line-height:1.3;margin:0 0 4px;font-weight:600}
+p{margin:0 0 12px}
+.soft{color:var(--soft)}
+section{background:var(--card);border-radius:24px;padding:20px;margin-top:20px}
+ol{margin:0 0 12px;padding-left:22px}
+li{margin:4px 0}
+button{display:block;width:100%;min-height:56px;margin-top:10px;border:0;border-radius:28px;background:var(--ink);color:var(--bg);font:inherit;font-weight:600;cursor:pointer}
+button.second{background:none;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line)}
+button:focus-visible{outline:3px solid var(--soft);outline-offset:3px}
+select{display:block;width:100%;min-height:52px;margin-top:4px;padding:0 14px;border-radius:16px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:inherit}
+.ask{border-top:1px solid var(--line);padding-top:12px;margin-top:16px}
+</style>
+</head>
+<body>
+<main>
+<h1>Try two changes</h1>
+<p class="soft">About three minutes, with the sound on. The buttons pretend that you have learned for some days. To come back here, use the back button of your browser or open the link again.</p>
+
+<section>
+<h2>1. Phrases from earlier days</h2>
+<p class="soft">Home brings back up to three phrases that you met on an earlier day.</p>
+<ol>
+<li>Press the first button. Say each phrase under “From earlier days” aloud in Thai, then press Play.</li>
+<li>Come back here and press the second button. The day before, you skipped three phrases. They come again, on a low screen one by one.</li>
+</ol>
+<button type="button" data-day="4">Day 4: in the middle of a topic</button>
+<button type="button" class="second" data-day="7">Day 7: three phrases were skipped</button>
+<p class="ask"><strong>One question:</strong> would you say these three phrases before you press Continue, or would you skip them?</p>
+</section>
+
+<section>
+<h2>2. Your own country</h2>
+<p class="soft">In the first talk you chose a country. The lesson now teaches that country, not the UK.</p>
+<ol>
+<li>Choose a country and press the button. The phrase page opens.</li>
+<li>Press Play and say it aloud.</li>
+</ol>
+<label for="country">Country</label>
+<select id="country"><option value="from-poland">Poland</option><option value="from-canada">Canada</option><option value="from-germany">Germany</option><option value="from-the-netherlands">The Netherlands</option><option value="from-spain">Spain</option><option value="another">A country without a recording</option></select>
+<button type="button" data-country="">Open the phrase</button>
+<p class="ask"><strong>One question:</strong> does this feel like your own sentence?</p>
+</section>
+</main>
+<script>
+const scenes = [["hello","my-name-sam","whats-your-name","and-you","thank-you"],["sorry","no-worries","dont-understand","speak-slowly","say-that-again"],["how-much","have-this-one","no-thank-you","bottle-of-water","check-bill"],["thats-right","it-isnt","ok-can-do","speak-a-little-thai","im-off-see-you"]];
+const daysAgo = (n) => { const t = new Date(); t.setDate(t.getDate() - n); return [t.getFullYear(), String(t.getMonth() + 1).padStart(2, "0"), String(t.getDate()).padStart(2, "0")].join("-"); };
+const met = (ids, days, ago) => ids.map((id) => [id, { days, last: daysAgo(ago) }]);
+const [a, b, c, d] = scenes;
+const weeks = {
+  4: { opened: [...a, ...b, ...c], lines: [...met(a.slice(0, 4), 2, 1), ...met(a.slice(4), 1, 3), ...met(b.slice(0, 2), 2, 1), ...met(b.slice(2), 1, 2), ...met(c, 1, 1)] },
+  7: { opened: [...scenes.flat(), "where-from"], lines: [...met(["where-from"], 1, 1), ...met(a, 2, 3), ...met(b.slice(0, 4), 2, 2), ...met(b.slice(4), 1, 5), ...met(c, 1, 3), ...met(d, 1, 1)], offer: { day: daysAgo(1), lines: ["say-that-again", "how-much", "have-this-one"], again: [] } },
+};
+const put = (key, value) => localStorage.setItem(key, typeof value === "string" ? value : JSON.stringify(value));
+document.addEventListener("click", ({ target }) => {
+  if (!(target instanceof HTMLButtonElement)) return;
+  put("streetthai.started.v1", "1");
+  const { opened, lines, offer } = weeks[target.dataset.day ?? "4"];
+  put("streetthai.places.v2", { opened, recent: [...opened].reverse() });
+  put("streetthai.met-days.v1", { last: daysAgo(1), lines, ...(offer && { offer }) });
+  if (target.dataset.day !== undefined) return location.assign("/");
+  put("streetthai.first-conversation.v1", { country: document.getElementById("country").value });
+  location.assign("/phrases/from-uk");
+});
+</script>
+</body>
+</html>
