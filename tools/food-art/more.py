@@ -34,14 +34,14 @@ def massaman(p,lo):
 def friedrice(p,lo):
     "fried rice with pork and egg, loose grains all over, cucumber and lime at the side"
     R=random.Random(5)
-    def grain(x,y,a,c,k=1):return f'<ellipse cx="{f1(x)}" cy="{f1(y)}" rx="{f1((4.6 if not lo else 7.4)*k)}" ry="{f1((2.8 if not lo else 4.8)*k)}" fill="{p[c]}" transform="rotate({int(a)} {f1(x)} {f1(y)})"/>'
-    o=P(wob(98,94,60,50,4,22 if not lo else 16,.06,.06),p['fr2'])
-    rim=[(98+62*math.cos(k*6.283/(34 if not lo else 17))*R.uniform(.9,.98),94+52*math.sin(k*6.283/(34 if not lo else 17))*R.uniform(.9,.98)) for k in range(34 if not lo else 17)]
-    o+=''.join(grain(x,y,R.uniform(0,180),'fr' if i%2 else 'fr3') for i,(x,y) in enumerate(rim))
-    pt=spread(7,98,93,57,47,7.800 if not lo else 13,120 if not lo else 40)
-    o+=''.join(grain(x,y,R.uniform(0,180),('fr3','fr','fr3','fr4')[i%4]) for i,(x,y) in enumerate(pt))
-    eg=G('Egg',*(P(wob(x,y+2,r,r*.6,i,8,.25),p['egg5'])+P(wob(x,y,r,r*.58,i,8,.25),p['scr']) for i,(x,y,r) in enumerate([(68,74,12),(126,78,13),(88,126,11)] if not lo else [(76,70,17),(102,98,13)])))
-    mt=G('Meat',*(slab(x,y,a,p,30,16,1 if not lo else 1.35,i,('psp','pkd','fat','psh'),1) for i,(x,y,a) in enumerate([(96,66,-16),(134,106,20),(62,106,24),(100,108,-20)] if not lo else [(116,74,-12),(78,108,20),(124,118,-24)])))
+    def grain(x,y,a,c,k=1):return f'<ellipse cx="{f1(x)}" cy="{f1(y)}" rx="{f1((4.3 if not lo else 7)*k)}" ry="{f1((1.9 if not lo else 3.4)*k)}" fill="{p[c]}" transform="rotate({int(a)} {f1(x)} {f1(y)})"/>'
+    o=P(wob(98,94,60,50,4,22 if not lo else 16,.06,.06),p['fr4'])
+    n=34 if not lo else 17
+    rim=[(98+62*math.cos(k*6.283/n)*R.uniform(.9,.98),94+52*math.sin(k*6.283/n)*R.uniform(.9,.98)) for k in range(n)]+spread(7,98,93,57,47,6.400 if not lo else 10.500,180 if not lo else 60)
+    o+=''.join(grains(rim[k::4],p[c],4 if not lo else 7,k+3,2.500 if not lo else 4) for k,c in enumerate(('fr2','fr','fr3','fr3')))
+    def torn(x,y,a,k,i):return T(x,y,a,P(wob(-4,2,8,5.500,i,9,.24),p['egg3'])+P(wob(5,1,8.500,5,i+4,9,.24),p['egg3'])+P(wob(-4,0,8,5,i,9,.24),p['egg'])+P(wob(5,-1.500,8,4.500,i+4,9,.24),p['scr'])+P(wob(1,-.5,3.200,2,i+2,7,.2),p['white']),k)
+    eg=G('Egg',*(torn(x,y,a,k,i) for i,(x,y,a,k) in enumerate([(66,76,-20,1),(128,82,24,1.05),(86,122,10,1),(104,88,-30,.8),(140,112,-12,.8)] if not lo else [(74,72,-16,1.6),(112,104,18,1.5)])))
+    mt=G('Meat',*(slab(x,y,a,p,27,12,k,i,('psp','bits','fat','psh'),1) for i,(x,y,a,k) in enumerate([(92,62,-16,1),(120,66,22,.92),(60,98,34,.95),(84,102,-24,1),(120,104,12,1.05),(104,126,-14,.95)] if not lo else [(114,70,-14,1.5),(74,106,24,1.45),(126,112,-24,1.4)])))
     top=''.join(grain(x,y,a,c) for x,y,a,c in(((110,76,30,'fr3'),(84,75,-40,'fr'),(126,115,10,'fr3'),(138,114,70,'fr'),(58,112,-20,'fr3'),(70,113,50,'fr'),(114,108,0,'fr3'),(102,107,60,'fr'),(76,79,20,'fr3'),(118,87,-30,'fr3')) if not lo else ((104,85,30,'fr3'),(122,84,-30,'fr'),(68,120,20,'fr3'),(86,120,-40,'fr'))))
     on=G('Spring onion',*(T(x,y,a,P('M-6 -2.600Q0 -4 6 -2.600V2.600Q0 4 -6 2.600Z',p['mg'])+P('M-6 -2.600Q0 -4 6 -2.600V0Q0 1.500 -6 0Z',p['mg2']),1 if not lo else 1.5) for x,y,a in(((104,58,20),(80,94,-40),(142,92,60),(112,124,10),(52,90,70),(120,66,-20)) if not lo else ((92,58,20),(134,102,-40),(98,102,60)))))
     return plate(p)+G('Rice',o)+eg+mt+top+on+cucumber([(56,150,0),(78,160,20),(102,163,-10)] if not lo else [(62,154,0),(94,162,10)],p,lo,1.02 if not lo else 1.25)+G('Lime',lime(136,156,-14,p,1.05 if not lo else 1.2))+food.dip(p,lo,160,52,'#a9602f','#e0a46a',[(p['chili'],-6,5),(p['cuke2'],7,-1),(p['chili'],5,10),(p['cuke2'],-9,-4)])
@@ -52,9 +52,12 @@ def khamoo(p,lo):
         d=f'M{top[0]}L{top[1]}L{top[2]}L{top[3]}L{q(34,5)}L{q(22,12)}L{q(8,10)}L{q(-6,15)}L{q(-20,11)}L{q(-33,7)}Z';j=lambda f:f'<path d="{d}" fill="{f}" stroke="{f}" stroke-width="4" stroke-linejoin="round"/>';e='M'+'L'.join(top)
         return T(x,y,a,T(1,4.500,0,j(p['kha2']))+j(p['kha'])+T(0,6.500,0,S(e,p['khaf'],6.500))+S(e,p['kskin'],8)+T(0,-1.500,0,S(f'M{top[1]}L{top[2]}',p['gloss'],2.600))+S('M-20 6L-4 4M6 5L22 3',p['kha3'],2.400 if not lo else 3.200),k)
     mt=G('Meat',P(wob(118,96,50,46,3,14,.09),p['ksau']),*(cut(x,y,a,k,i) for i,(x,y,a,k) in enumerate([(116,54,-12,.95),(136,72,12,.92),(104,84,-20,.98),(128,98,6,.98),(108,116,-10,.95)] if not lo else [(114,60,-16,1.1),(130,88,12,1.08),(110,114,-10,1.14)])))
-    def stem(x,y,a,l):return T(x,y,a,S(f'M{f1(-l/2)} 2Q0 -2 {f1(l/2)} 1',p['kale'],9 if not lo else 13)+S(f'M{f1(-l/2)} 0Q0 -4 {f1(l/2)} -1',p['kale3'],5.500 if not lo else 8))
-    wilt=lambda x,y,a,k,i:T(x,y,a,P(wob(1,3,20,12,i+3,11,.16,.08),p['kale2'])+P(wob(0,0,20,12,i+3,11,.16,.08),p['kale'])+S('M-11 -2Q-2 -8 9 -4M-5 5Q3 1 11 3',p['mg2'],2.200 if not lo else 3),k)
-    gr=G('Greens',*(stem(*v) for v in([(46,62,-62,30),(56,70,-50,28),(38,112,70,30)] if not lo else [(48,68,-58,34)])),*(wilt(x,y,a,k,i) for i,(x,y,a,k) in enumerate([(50,88,20,1),(46,108,-24,1.05),(56,126,14,1)] if not lo else [(48,96,10,1.35),(54,122,-16,1.3)])),*(stem(*v) for v in([(60,104,-30,26),(48,136,24,28)] if not lo else [(58,108,-28,32)])))
+    def leaf(x,y,a,k,i):
+        "one wilted leaf that grows out of its pale stalk, stalk to the left"
+        st=S('M-26 3Q-14 -2 2 0',p['kale'],8 if not lo else 11)+S('M-26 1.500Q-14 -3 2 -1',p['kale3'],4.600 if not lo else 6.500)
+        bl='M-6 -1C-2 -13 12 -16 24 -9C31 -5 31 5 23 9C11 15 -2 11 -6 1Z'
+        return T(x,y,a,T(1,3,0,P(bl,p['kale2']))+P(bl,p['kale'])+st+S('M0 -.5Q10 -3 22 -1M8 -2L13 -8M9 -1L15 5' if not lo else 'M0 -.5Q10 -3 21 -1',p['kale3'],2 if not lo else 3.200),k)
+    gr=G('Greens',*(leaf(x,y,a,k,i) for i,(x,y,a,k) in enumerate([(56,66,112,.98),(42,92,84,1),(62,96,100,1),(48,118,72,.98)] if not lo else [(58,76,104,1.25),(46,108,78,1.25)])))
     return plate(p)+loose(p,lo,106,108,66,58,'gap',('rice','rice','rice'),3)+mt+gr+food.dip(p,lo,146,150,'#d9702f','#ffc48f',[('#b3170f',-7,4),('#b3170f',7,8),('#fbf0cf',6,-4),('#b3170f',0,-3),('#fbf0cf',-2,12),('#b3170f',11,1),('#fbf0cf',-11,-3)])
 def mooping(p,lo):
     "five sticks of sweet grilled pork, as many as the order asks for: thin strips folded onto the stick, glossy, charred at the edges"
