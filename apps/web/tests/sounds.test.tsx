@@ -2,6 +2,7 @@ import { expect, test } from "vitest";
 import { page } from "vitest/browser";
 import { ClipPlaybackError } from "../src/audio/audio-player.ts";
 import { SoundsStage } from "../src/features/sounds/sounds-stage.tsx";
+import { vowelHelp } from "../src/features/sounds/vowel-help.ts";
 import { useRidePage } from "./ball-ride-harness.tsx";
 import { act, finger, glide, key, press, sound, spoken } from "./build-up-harness.tsx";
 import { FakeRideMotion } from "./fake-ride-motion.ts";
@@ -338,7 +339,7 @@ test("Stop, or a tap on the word, ends the time to repeat it at once", async () 
   await press("Play");
   await act(() => audio.finish());
   await glide(motion, 500);
-  await press("lɛ́ɛo, high tone, already");
+  await press(spokenAlready);
   expect(audio.started).toHaveLength(2);
   await act(() => audio.finish());
   await press("Play");
@@ -433,10 +434,10 @@ test("a screen reader hears each word with what it teaches and its tone", async 
       "pàa, p as in pet, low tone, cut, as in surgery",
       "gài, g as in sky, low tone, chicken",
       "kài, k as in kiss, low tone, egg",
-      "kʉʉn, mid tone, give back",
-      "lɛ́ɛo, high tone, already",
-      "bɔ̀ɔk, low tone, tell",
-      "təə, mid tone, you (to a close friend)",
+      "kʉʉn, mid tone, give back, ʉ: Say “oo” as in “food”, with your lips spread, not round.",
+      "lɛ́ɛo, high tone, already, ɛ: Say “e” as in “bed”, with your mouth a little more open.",
+      "bɔ̀ɔk, low tone, tell, ɔ: Hold one sound between “ah” and “oh”, with your lips a little round.",
+      "təə, mid tone, you (to a close friend), ə: Hold one steady “oh”, with your lips flat, not round.",
     ]
   `);
 });
@@ -592,3 +593,5 @@ test.for([
     expect(covered.map(({ outerHTML }) => outerHTML.slice(0, 160))).toEqual([]);
   },
 );
+
+const spokenAlready = `lɛ́ɛo, high tone, already, ɛ: ${vowelHelp["ɛ"]}`;
