@@ -232,12 +232,28 @@ const filesTogether = [
   },
 ];
 
+/**
+ * A page names dozens of files, most of them twice, so a piece of code that screens share has no other name than
+ * its hash. A screen and a file of content keep their names, because a page asks for few of them.
+ */
+function shortName({ facadeModuleId }: ChunkPlace): string {
+  return /\/src\/(?:content|routes)\//.test(facadeModuleId ?? "")
+    ? "assets/[name]-[hash].js"
+    : "assets/[hash].js";
+}
+
+interface ChunkPlace {
+  readonly facadeModuleId?: string | null;
+}
+
 export default defineConfig({
   define: buildModeDefine,
   environments: {
     client: {
       build: {
-        rolldownOptions: { output: { codeSplitting: { groups: filesTogether } } },
+        rolldownOptions: {
+          output: { chunkFileNames: shortName, codeSplitting: { groups: filesTogether } },
+        },
       },
     },
   },

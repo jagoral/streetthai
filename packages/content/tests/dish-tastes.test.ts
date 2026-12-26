@@ -1,6 +1,7 @@
 import { expect, test } from "vitest";
 import { committedLibrary } from "../committed.ts";
-import { createContentCatalog, dishTastes } from "../index.ts";
+import { createContentCatalog, dishTastes, orderChanges, parseStudioPack } from "../index.ts";
+import { orderLinesOf } from "../order-lines.ts";
 
 const catalog = createContentCatalog("internal", committedLibrary);
 const tastes = Object.entries(dishTastes);
@@ -93,4 +94,52 @@ test("a dish that is always hot can be asked for with less, or says why not", ()
         heat === "spicy" && !changes.includes("less-spicy") && advice.length === 0,
     ),
   ).toEqual([]);
+});
+
+test("a dish says only changes with sound, in its own order", async () => {
+  const [less, none] = await catalog.getOrderChanges("som-tam");
+  expect(less).toMatchObject({ id: "less-spicy", name: "Less spicy" });
+  expect(none).toMatchObject({ id: "no-chili", name: "No chili" });
+  expect(less?.lines.male.clip?.url).toMatch(/less-spicy-male/);
+  expect(less?.lines.female.particle).toBe("kâ");
+  expect(await catalog.getOrderChanges("green-curry")).toEqual([]);
+  expect(await catalog.getOrderChanges("a-new-dish")).toEqual([]);
+});
+
+test("every change that has a name is asked for by a dish, so no other line goes to the browser", () => {
+  const asked = new Set<string>(tastes.flatMap(([, { changes }]) => changes));
+  expect(Object.keys(orderChanges).toSorted()).toEqual([...asked].toSorted());
+});
+
+test("without the Pass a dish says these lines of a paid Topic and no others, and loads nothing else of it", async () => {
+  const loaded = new Set<string>();
+  const { topics, listDishes, getOrderChanges } = createContentCatalog("internal", {
+    ...committedLibrary,
+    entries: committedLibrary.entries.map(({ id, load }) => ({
+      id,
+      load: () => {
+        loaded.add(id);
+        return load();
+      },
+    })),
+  });
+  const paid = new Set(topics.flatMap(({ id, access }) => (access === "pass" ? [id] : [])));
+  const packs = await Promise.all(committedLibrary.entries.map(({ load }) => load()));
+  const lines = orderLinesOf(packs.map(parseStudioPack));
+  const said = await Promise.all((await listDishes()).map(({ slug }) => getOrderChanges(slug)));
+  const open = new Set(said.flat().map(({ id }) => id));
+  const paidAndOpen = lines.filter(({ id, packId }) => open.has(id) && paid.has(packId));
+  const phrases = ["fried-egg", "less-ice", "less-spicy", "no-coriander", "no-sugar"];
+  const versionsOfPhrases = [
+    "less-oil",
+    "less-rice",
+    "more-vegetables",
+    "no-pepper",
+    "no-skin",
+    "sauce-on-the-side",
+  ];
+  const ids = paidAndOpen.map(({ id }) => String(id));
+  expect(ids).toEqual(expect.arrayContaining(phrases));
+  expect(ids.filter((id) => ![...phrases, ...versionsOfPhrases].includes(id))).toEqual([]);
+  expect([...loaded].filter((id) => paid.has(id))).toEqual([]);
 });

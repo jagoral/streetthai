@@ -452,6 +452,47 @@ test("food as such leads to all dishes, and a single food, a diet or a refusal n
   expect([...foods, ...others].filter((text) => find(text).leadsToFood)).toEqual([]);
 });
 
+test("a taste leads to Food with that choice made", () => {
+  const typed: readonly (readonly [string, readonly string[]])[] = [
+    ["spicy", ["spicy"]],
+    ["Spicy food", ["spicy"]],
+    ["not spicy", ["not-spicy"]],
+    ["non-spicy dishes", ["not-spicy"]],
+    ["spicy no", ["not-spicy"]],
+    ["mild", ["not-spicy"]],
+    ["something that isn't spicy", ["not-spicy"]],
+    ["I want something not too spicy", ["not-spicy"]],
+    ["not fried", ["not-fried"]],
+    ["food without fried", ["not-fried"]],
+    ["not spicy, not fried", ["not-spicy", "not-fried"]],
+    ["spicy but not fried", ["spicy", "not-fried"]],
+  ];
+  expect(typed.map(([text]) => [text, find(text).taste?.chosen])).toEqual(typed);
+  expect(typed.filter(([text]) => find(text).saysHowDishesAreFound)).toEqual([]);
+});
+
+test("what is in a dish never leads to a taste", () => {
+  const typed = [
+    ...foods,
+    "peanuts",
+    "no chili",
+    "no spicy sauce",
+    "not fried egg",
+    "is this spicy",
+    "are there spicy dishes with shrimp",
+    "allergic to spicy food",
+    "fried",
+    "healthy",
+    "spicy shrimp",
+    "vegetarian",
+    "menu",
+  ];
+  expect(typed.filter((text) => find(text).taste !== undefined)).toEqual([]);
+  expect(
+    ["peanuts", "shrimp", "no chili"].filter((text) => !find(text).saysHowDishesAreFound),
+  ).toEqual([]);
+});
+
 test("the line on dishes stands first for a food, a diet and a refusal, and not for a plain no", () => {
   const first = ["shrimp", "eggs", "vegan", "halal", "no shrimp", "without egg", "gluten free"];
   const alsoFirst = ["no durian", "i do not eat pork", "i can't eat", "papaya salad", "without it"];

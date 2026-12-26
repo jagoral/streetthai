@@ -11,14 +11,17 @@ import { zoomText } from "./zoom-text.ts";
 
 useRidePage([390, 844]);
 
-test("each dish has its own picture, the star over the whole row and the others two by two", async () => {
+test("each dish has its own picture, the first one on a cloth over the whole row and the others two by two", async () => {
   await open([packDish("pad-thai"), packDish("khao-soi"), packDish("pad-see-ew")]);
   expect(pictures().map(shownFile)).toEqual(["pad-thai", "khao-soi", "pad-see-ew"]);
   const [star, left, right] = pictures().map(boxOf);
   if (star === undefined || left === undefined || right === undefined) {
     throw new Error("a dish has no picture");
   }
-  expect(star.width).toBeGreaterThan(left.width * 1.4);
+  const cloth = document.querySelector(".menu-cloth");
+  if (cloth === null) throw new Error("the first dish has no cloth");
+  expect(boxOf(cloth).width).toBeGreaterThan(left.width * 2);
+  expect(star.width).toBeGreaterThan(130);
   expect(left.width).toBeGreaterThan(130);
   expect(right.top).toBe(left.top);
   expect(right.left).toBeGreaterThan(left.right);
