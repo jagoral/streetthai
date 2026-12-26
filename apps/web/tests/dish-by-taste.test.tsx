@@ -119,6 +119,28 @@ test.each(
   },
 );
 
+test.each([
+  [360, 640],
+  [375, 667],
+  [390, 844],
+])("at %i x %i the vendor sees every line of the longest order at once", async (width, height) => {
+  await page.viewport(width, height);
+  await mountApp("/food/pad-kra-pao");
+  await changeButton("Fried egg").click();
+  await changeButton("Less spicy").click();
+  await page.getByRole("button", { name: "Show the vendor" }).first().click();
+  const vendor = page.getByRole("dialog");
+  await expect.element(vendor).toBeVisible();
+  const lines = () => [...vendor.element().querySelectorAll('[data-slot="thai-to-show"]')];
+  await expect.poll(() => lines().length).toBe(3);
+  await settle(vendor.element());
+  const words = vendor.element().querySelector('[data-slot="vendor-words"]');
+  if (words === null) throw new Error("the vendor has nothing to read");
+  const more = vendor.element().querySelector('[data-slot="more-below"]');
+  const end = more === null ? boxOf(words).bottom : boxOf(more).top;
+  expect(Math.max(...lines().map((line) => boxOf(line).bottom))).toBeLessThanOrEqual(end);
+});
+
 test("taking one change back leaves the other in the order", async () => {
   await mountApp("/food/pad-kra-pao");
   await changeButton("Fried egg").click();

@@ -278,7 +278,9 @@ function Order({
         <OrderWords
           sentence={sentence}
           isOneRow={after.length > 0}
-          largest={largestWord(window) - (hasMore ? moreHeight : 0)}
+          largest={
+            largestWord(window) - (hasMore ? moreHeight : 0) - (after.length > 1 ? longFirst : 0)
+          }
           ride={url === undefined ? undefined : ride}
         />
         {hasMore && (
@@ -342,6 +344,8 @@ const politeLabel = "Polite word";
 const noChanges: readonly OrderChange[] = [];
 /** How much smaller the words are, in frame px, where changes or advice stand under them. */
 const moreHeight = 14;
+/** How much smaller they are, in frame px, where the order and a change before them stand over them. */
+const longFirst = 4;
 /** Under this height, in frame px, the words are smaller by `lowHeight`, so that Play stays in sight. */
 const lowWindow = 780;
 const lowHeight = 5;
@@ -374,7 +378,8 @@ function ForTheVendor({ dish, said: { order, after, chosen }, playback, note }: 
   const shown = useShownInHistory("vendor");
   const window = useStageWindow();
   const lines = [order.thai, ...after.map(({ thai }) => thai)];
-  const longest = lines.reduce((long, line) => (line.length > long.length ? line : long));
+  const together = after.map(({ thai }) => thai).join("  ");
+  const longest = together.length > order.thai.length ? together : order.thai;
   return (
     <ThaiWindow
       {...shown}
@@ -405,11 +410,13 @@ function ForTheVendor({ dish, said: { order, after, chosen }, playback, note }: 
             style={{ fontSize: `${vendorSize(longest, window) / 16}rem` }}
           >
             {order.thai}
-            {after.map(({ thai }) => (
-              <span key={thai} className="block">
-                {thai}
+            {after.length > 0 && (
+              <span className="flex flex-wrap gap-x-4">
+                {after.map(({ thai }) => (
+                  <span key={thai}>{thai}</span>
+                ))}
               </span>
-            ))}
+            )}
           </span>
           <span className="flex shrink-0 items-center gap-2 text-ui-md font-medium">
             Show the vendor

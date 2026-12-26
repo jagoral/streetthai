@@ -4,6 +4,7 @@ import type { ClipPlayback } from "../../audio/use-clip-playback.ts";
 import { pillClassName, ShowThaiSheet, showThaiGutter } from "../../components/show-thai-sheet.tsx";
 import { ThaiToShow } from "../../components/thai-to-show.tsx";
 import { Sheet, SheetTrigger } from "../../components/ui/sheet.tsx";
+import { useStageWindow } from "../../stage/stage-window.ts";
 import { notEverything } from "./dish-words.ts";
 import { useShownInHistory } from "../../lib/shown-in-history.ts";
 import { cn } from "../../lib/utils.ts";
@@ -69,6 +70,8 @@ function VendorWords({ name, description, sentence, after, afterMeanings }: Vend
   const page = useRef<HTMLDivElement>(null);
   const end = useRef<HTMLDivElement>(null);
   const [moreBelow, setMoreBelow] = useState(false);
+  const { height } = useStageWindow();
+  const isOneOfMany = after.length > 1 && height < tallPhone;
 
   useEffect(() => {
     if (end.current === null) return;
@@ -90,10 +93,10 @@ function VendorWords({ name, description, sentence, after, afterMeanings }: Vend
         className={cn(showThaiGutter, "min-h-0 flex-1 overflow-y-auto overscroll-contain pt-2")}
       >
         <p className="text-ui-sm text-muted-foreground">In Thai (for the vendor)</p>
-        <ThaiToShow line={sentence} />
+        <ThaiToShow line={sentence} isOneOfMany={isOneOfMany} />
         {after.map((line) => (
-          <div key={line.thai} className="pt-5">
-            <ThaiToShow line={line} />
+          <div key={line.thai} className={isOneOfMany ? "pt-1" : "pt-5"}>
+            <ThaiToShow line={line} isOneOfMany={isOneOfMany} />
           </div>
         ))}
         <p className="pt-7 text-ui-sm text-muted-foreground">Your order (for you)</p>
@@ -136,6 +139,9 @@ function VendorWords({ name, description, sentence, after, afterMeanings }: Vend
 export function playWith(changes: number): string {
   return changes > 1 ? "Play all out loud" : "Play both out loud";
 }
+
+/** From this height, in px, three lines stand whole at their full size. */
+const tallPhone = 780;
 
 /** Words that were scrolled past are not below. */
 const everythingAbove = "100000px 0px 0px 0px";
