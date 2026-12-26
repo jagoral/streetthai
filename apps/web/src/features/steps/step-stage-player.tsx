@@ -15,7 +15,7 @@ export interface StepStagePlayerProps extends StepControls {
 
 /**
  * The player of a page of steps on a desktop stage: Play and its key, Next and its key, and Slower. Once the
- * step was heard, Next turns dark. While Play has the focus, Enter still belongs to Next.
+ * step was heard, Next turns dark. Whichever of the two has the focus, Space plays and Enter goes on.
  */
 export function StepStagePlayer({
   buttons,
@@ -71,6 +71,7 @@ export function StepStagePlayer({
         aria-keyshortcuts="Enter"
         data-practice=""
         data-ready={buttons.isReady}
+        data-stage-space=""
         onMouseDown={keepFocus}
         {...press}
         onClick={onNext}
