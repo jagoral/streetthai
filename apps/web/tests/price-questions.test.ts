@@ -59,6 +59,14 @@ test("a run opens with a number that Numbers has taught, then come tens, then te
   expect(opened.size).toBeGreaterThan(3);
 });
 
+test("when a run leaves a price out, it is never the one that Numbers has taught", () => {
+  expect(committedPrices.length).toBeGreaterThan(drillLength);
+  for (let run = 1; run <= 100; run += 1) {
+    const random = randomFrom(run * 20_000_003);
+    expect(priceQuestions(committedPrices, "male", random)[0]?.amount).toBe(20);
+  }
+});
+
 test("the taught number never stands beside two amounts of the same words", () => {
   for (let seed = 1; seed <= 200; seed += 1) {
     const run = priceQuestions(committedPrices, "male", randomFrom(seed));
@@ -149,9 +157,8 @@ test("a run stops at fifteen questions", () => {
 
   expect(questions).toHaveLength(drillLength);
   expect(drillLength).toBe(15);
-  expect(questions.map(({ amount }) => amount).toSorted((one, other) => one - other)).toEqual(
-    prices.slice(0, 15).map(({ amount }) => amount),
-  );
+  const asked = questions.map(({ amount }) => amount).toSorted((one, other) => one - other);
+  expect(asked).toEqual([...prices.slice(0, 14).map(({ amount }) => amount), 20]);
 });
 
 function price(amount: number, clipVoice?: Voice): PriceItem {

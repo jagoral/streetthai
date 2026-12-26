@@ -96,12 +96,16 @@ function spoken({ id, amount, lines }: PriceItem, voice: Voice): SpokenPrice | u
   return line?.clip && { id, amount, voice, line, clipUrl: line.clip.url };
 }
 
-/** At most `drillLength` of the prices, step by step, and inside each step in a new order. */
+/**
+ * At most `drillLength` of the prices, step by step, and inside each step in a new order. When there are more,
+ * the ones that Numbers has taught are never among those left out, so that a run opens with one of them.
+ */
 function inSteps<Price extends Pick<PriceItem, "amount">>(
   prices: readonly Price[],
   random: Random,
 ): Price[] {
   return shuffled(prices, random)
+    .toSorted((one, other) => Number(isTaught(other.amount)) - Number(isTaught(one.amount)))
     .slice(0, drillLength)
     .toSorted((one, other) => stepOf(one.amount) - stepOf(other.amount));
 }
