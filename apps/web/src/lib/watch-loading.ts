@@ -1,70 +1,23 @@
-/** What the page says when it stays incomplete. It must not need the app. */
-export const incompletePage = {
-  message: "StreetThai did not load completely. Please reload the page.",
-  offline:
-    "StreetThai did not load completely, because there is no connection. Please reload the page when you are online again.",
-  button: "Reload",
-} as const;
+const boxStyle =
+  "position:fixed;z-index:99;inset:12px 12px auto;max-width:30rem;margin:auto;padding:16px 20px;border-radius:24px;background:var(--card,#fff);color:var(--foreground,#000);font:1rem/1.5 system-ui;box-shadow:0 4px 24px #0004";
+const buttonStyle =
+  "display:block;margin-top:12px;padding:10px 20px;border:0;border-radius:24px;background:var(--primary,#000);color:var(--primary-foreground,#fff);font:inherit";
+
+/** Puts the sentence over the page. The words after "completely" say why, and what to do. */
+const tell = `function t(w){d.body.insertAdjacentHTML("beforeend",'<div role=alert style="${boxStyle}">StreetThai did not load completely'+w+'<button onclick=location.reload() style="${buttonStyle}">Reload</button></div>')}`;
+
+/** Asks the server first: without an answer the page stays, because a reload would lose it. */
+const help = `function h(){if(e.dataset.hydrated=="true"||n++)return;fetch(location,{method:"HEAD",cache:"no-store"}).then(function(r){var v=performance.getEntriesByType("navigation")[0];r.ok&&v&&v.type!="reload"?location.reload():t(". Please reload the page.")},function(){t(", because there is no connection. Please reload the page when you are online again.")})}`;
+
+/** A script of the app or the styles did not come. Styles can fail before this script runs. */
+const watch = `addEventListener("error",function(f){f=f.target;(f.type=="module"||f.rel=="stylesheet")&&h()},!0);addEventListener("DOMContentLoaded",function(){d.querySelectorAll("link[rel=stylesheet]").forEach(function(l){l.sheet||h()})})`;
 
 /**
  * Helps a page whose app never starts because one of its files is missing, as while a new version replaces
- * the old one. It loads the page again once. A page that was already loaded again says so instead, with a
- * button, and so does one without a connection. The browser itself knows whether this page is a reload, so
- * there is no circle, also where storage is blocked.
+ * the old one. It loads the page again once. A page that was already loaded again says that it is incomplete,
+ * with a button, and so does one without a connection. The browser itself knows whether a page is a reload, so
+ * there is no circle, also where storage is blocked. Once the app runs, the app speaks about its own errors.
  *
- * It runs from the HTML before any other script and must stay complete in itself: `loadingScript` sends its
- * source. Once the app runs, the app speaks about its own errors.
+ * It stands in the HTML of every page and runs without the app, so each letter of it counts.
  */
-export function watchLoading(words: typeof incompletePage): void {
-  let isTold = false;
-
-  function tell(message: string): void {
-    const box = document.createElement("div");
-    box.setAttribute("role", "alert");
-    box.dataset["slot"] = "incomplete-page";
-    box.style.cssText =
-      "position:fixed;z-index:100;top:calc(env(safe-area-inset-top,0px) + 12px);left:12px;right:12px;max-width:30rem;margin:0 auto;padding:16px 20px;border-radius:24px;box-sizing:border-box;display:flex;flex-wrap:wrap;gap:12px;align-items:center;font:400 1rem/1.5 system-ui,sans-serif;background:var(--card,Canvas);color:var(--card-foreground,CanvasText);box-shadow:0 4px 24px rgb(0 0 0/.24)";
-    const text = document.createElement("p");
-    text.style.cssText = "margin:0;flex:1 1 12rem";
-    text.textContent = message;
-    const button = document.createElement("button");
-    button.type = "button";
-    button.style.cssText =
-      "min-height:44px;padding:0 20px;border:0;border-radius:22px;font:500 1rem/1.5 system-ui,sans-serif;cursor:pointer;background:var(--primary,CanvasText);color:var(--primary-foreground,Canvas)";
-    button.textContent = words.button;
-    button.addEventListener("click", () => location.reload());
-    box.append(text, button);
-    document.body.append(box);
-  }
-
-  async function help(): Promise<void> {
-    if (isTold) return;
-    isTold = true;
-    const answer = await fetch(location.href, { method: "HEAD", cache: "no-store" }).catch(
-      () => undefined,
-    );
-    const [visit] = performance.getEntriesByType("navigation");
-    const isFirstLoad = visit instanceof PerformanceNavigationTiming && visit.type !== "reload";
-    if (answer === undefined) tell(words.offline);
-    else if (answer.ok && isFirstLoad) location.reload();
-    else tell(words.message);
-  }
-
-  addEventListener(
-    "error",
-    ({ target }) => {
-      if (document.documentElement.dataset["hydrated"] === "true") return;
-      const isScript = target instanceof HTMLScriptElement && target.type === "module";
-      const isStyle = target instanceof HTMLLinkElement && target.rel === "stylesheet";
-      if (isScript || isStyle) void help();
-    },
-    { capture: true },
-  );
-  addEventListener("DOMContentLoaded", () => {
-    const styles = [...document.querySelectorAll<HTMLLinkElement>('link[rel="stylesheet"]')];
-    if (styles.some(({ sheet }) => sheet === null)) void help();
-  });
-}
-
-/** The script for the HTML of every page. */
-export const loadingScript = `(${watchLoading.toString()})(${JSON.stringify(incompletePage)})`;
+export const loadingScript = `(function(){var d=document,e=d.documentElement,n=0;${tell}${help}${watch}})()`;
