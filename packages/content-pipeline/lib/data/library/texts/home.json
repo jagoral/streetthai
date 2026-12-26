@@ -50,6 +50,23 @@
       }
     ]
   },
+  "door-wont-close": {
+    "meaning": "The door won't close.",
+    "tip": "For a window, swap bprà-dtuu (door) for nâa-dtàang (window): nâa-dtàang bpìt mâi dâai.",
+    "line": "ประตู=bprà:l-dtuu:m=door ปิด=bpìt:l=close ไม่=mâi:f=not ได้=dâai:f=can *",
+    "replies": [
+      {
+        "meaning": "Which door?",
+        "question": true,
+        "line": "ประตู=bprà:l-dtuu:m ไหน=nǎi:r *"
+      },
+      {
+        "meaning": "I'll come and take a look.",
+        "question": false,
+        "line": "เดี๋ยว=dǐao:r ไป=bpai:m ดู=duu:m ให้=hâi:f นะ=ná:h *"
+      }
+    ]
+  },
   "electricity-bill": {
     "meaning": "How much is the electricity bill?",
     "tip": "Ask this before you rent, too. The answer is often a price for each unit you use.",

@@ -135,6 +135,18 @@ export const home: MapTopic = {
           warnings: ["word-for-word"],
           replies: ["The whole building is down.", "Try turning it off and on."],
         },
+        {
+          id: "door-wont-close",
+          meaning: "The door won't close.",
+          intent:
+            "Tell the condo office or a technician what is broken: door, close, not (it does not work).",
+          hint: "The tip shows how to say the same about a window.",
+          sentence: "statement",
+          to: "condo",
+          verbs: [],
+          warnings: [],
+          replies: ["Which door?", "I'll come and take a look."],
+        },
       ],
     },
     {

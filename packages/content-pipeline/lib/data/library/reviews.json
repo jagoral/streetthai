@@ -616,6 +616,27 @@
       "date": "2026-12-25"
     }
   ],
+  "another-pillow": [
+    {
+      "textHash": "41eb75f4e470f2f099d3a0668d12d83ba98d9c0c850231d4486dc40d84e6bfd3",
+      "backTranslation": {
+        "line": "Do you have any more pillows? (polite, male speaker)",
+        "replies": ["Yes. How many would you like?", "I'll bring it up for you."]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-26"
+    }
+  ],
   "another-plate-of-rice": [
     {
       "textHash": "35e96bac80d972545780e43bbdd3c48f62cfda54b2d7b5479d0b66a3de4202fe",
@@ -3076,6 +3097,46 @@
       "date": "2026-12-25"
     }
   ],
+  "cant-sleep": [
+    {
+      "textHash": "52b4efb006e5bc9117ffc3522836e50b3c84abc16d68bc98ade9a86ed67c05c8",
+      "backTranslation": {
+        "line": "I can't sleep. (polite, male speaker)",
+        "replies": ["What's wrong?", "Is it too hot?"]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-26"
+    },
+    {
+      "textHash": "b7d6df968da376cfe10f65d4dee32f5035111e31ed699773c9681aaffb77a20b",
+      "backTranslation": {
+        "line": "I can't sleep. (also \"I couldn't sleep\", when said the next morning; polite, male speaker)",
+        "replies": ["What's wrong?", "Is it too hot?"]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-26"
+    }
+  ],
   "card-minimum": [
     {
       "textHash": "5da54a3a71f44127361ca4808d2e9b180991ea95c429ff1b0397ca6d63f9aa6d",
@@ -4762,6 +4823,27 @@
       "date": "2026-12-25"
     }
   ],
+  "door-wont-close": [
+    {
+      "textHash": "ce4b35bf0e10385b6df24ca125f6eabe05cc916e9e30b5e3d354ef863c4751dd",
+      "backTranslation": {
+        "line": "The door won't close. (polite, male speaker)",
+        "replies": ["Which door?", "I'll go and have a look for you."]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-26"
+    }
+  ],
   "drive-slower": [
     {
       "textHash": "d1a29ddfedfaaf59e7eb1c20c253101dcc078570787be4f9f99f1897c61ed61e",
@@ -6311,6 +6393,27 @@
       "date": "2026-12-24"
     }
   ],
+  "gecko-in-my-room": [
+    {
+      "textHash": "cff21dccc09d96810c322780aa2817ccb10c7111152bedaadc03a469018dc6cd",
+      "backTranslation": {
+        "line": "There's a gecko in the room. (the small house lizard; polite, male speaker)",
+        "replies": ["Don't worry, it eats mosquitoes.", "Shall I come up and have a look?"]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-26"
+    }
+  ],
   "get-home-safely": [
     {
       "textHash": "cdaf2b75e1d500567e715ef5a1d6ceec87fd1d9d20e0404d77b477a02ef5ffe6",
@@ -7682,6 +7785,25 @@
       "problems": [],
       "better": null,
       "date": "2026-12-25"
+    },
+    {
+      "textHash": "b6c6d97239805b0b643f8b03563b925e1efd7dc50635865a21cdd0b569c23da1",
+      "backTranslation": {
+        "line": "Hello. (also used for goodbye; polite, male speaker)",
+        "replies": ["Hello.", "Hello. What's your name?"]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-26"
     }
   ],
   "help-me": [
@@ -8969,6 +9091,25 @@
       "problems": [],
       "better": null,
       "date": "2026-12-25"
+    },
+    {
+      "textHash": "035761301d8a13aeeb84084f18fe354dcf587923fe8e76932100ba738548f0ce",
+      "backTranslation": {
+        "line": "I'm heading off now, okay? (said when leaving before the others; literally \"go first\"; polite, male speaker)",
+        "replies": ["Okay.", "See you later."]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-26"
     }
   ],
   "im-sleepy": [
@@ -12344,6 +12485,48 @@
       "date": "2026-12-25"
     }
   ],
+  "nice-and-quiet-here": [
+    {
+      "textHash": "5275511b8b54a871baae468abb8b84eb171d7e480175e28c0ee236434beed51c",
+      "backTranslation": {
+        "line": "It's nice and quiet here. (polite, male speaker)",
+        "replies": ["Yes, there are few guests today.", "Sleep well. (a kind wish)"]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 1
+      },
+      "problems": [
+        "The tip and reply 2 do not fit together: the tip gives breakfast as the moment to say the line, while reply 2 wishes the guest a good sleep, which people say in the evening. Move the example in the tip to the evening, such as when you arrive, or change reply 2."
+      ],
+      "better": null,
+      "date": "2026-12-26"
+    },
+    {
+      "textHash": "988f33b8e4a3a833313cbcde9b9eb88a1f154bca48646b51c81ef93eda986fad",
+      "backTranslation": {
+        "line": "It's nice and quiet here. (polite, male speaker)",
+        "replies": ["Yes, there are few guests today.", "Sleep well. (a kind wish)"]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-26"
+    }
+  ],
   "nice-to-meet-you": [
     {
       "textHash": "4f61c57b768ce502d0e35bdf2741d3bfca6311ab798ae139a80cd373384b51bf",
@@ -13603,6 +13786,27 @@
       "problems": [],
       "better": null,
       "date": "2026-12-25"
+    }
+  ],
+  "open-the-window": [
+    {
+      "textHash": "9ae16c16c86ab24fd0c3845bf2cf452e52be26b7aae1ab403d3a33f26c7e9991",
+      "backTranslation": {
+        "line": "Please open the window. (a polite request to somebody else to do it; male speaker)",
+        "replies": ["Sure, just a moment.", "This window doesn't open."]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-26"
     }
   ],
   "order-holy-basil": [
@@ -15385,6 +15589,25 @@
       "problems": [],
       "better": null,
       "date": "2026-12-26"
+    },
+    {
+      "textHash": "da204458249c9a2ef3466ba93565cdbdd4a6ce009e288213707095c7664861d3",
+      "backTranslation": {
+        "line": "Once more, please. (asks for something to be said or done again; what it is depends on the situation; polite, male speaker)",
+        "replies": ["I'll speak slowly, okay?", "Sure."]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-26"
     }
   ],
   "sea-is-beautiful": [
@@ -17000,6 +17223,28 @@
       ],
       "better": null,
       "date": "2026-12-24"
+    },
+    {
+      "textHash": "ec898926938ee0683e2603d92f4ada0652a6a3dc2ddb060fab6bd66c87cfaf45",
+      "backTranslation": {
+        "line": "Sorry. / Excuse me. (polite, male speaker)",
+        "replies": [
+          "That's all right.",
+          "That's all right, it was nothing much. (literally \"only a little\")"
+        ]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-26"
     }
   ],
   "sorry-for-your-loss": [
@@ -20294,6 +20539,51 @@
       "problems": [],
       "better": null,
       "date": "2026-12-25"
+    }
+  ],
+  "turn-on-the-fan": [
+    {
+      "textHash": "98a6b30684560c9083118e15e4a70089fe6ad39ab2906678386a2c2dd6884487",
+      "backTranslation": {
+        "line": "Please turn on the fan. (a polite request to somebody else to do it; male speaker)",
+        "replies": ["The switch is next to the door.", "Isn't the air conditioning cold?"]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 1,
+        "consistency": 2
+      },
+      "problems": [
+        "Reply 1 does not do what the guest asks. The guest politely asks the staff to turn on the fan, and the answer only says where the switch is, which sounds like \"do it yourself\". Hotel staff would first say yes, and could then add where the switch is."
+      ],
+      "better": null,
+      "date": "2026-12-26"
+    },
+    {
+      "textHash": "7e92c2af74235726f702c48e00efcfb3b37cd3f2ce48ec4a393c1859d2723cd9",
+      "backTranslation": {
+        "line": "Please turn on the fan. (a polite request to somebody else to do it; male speaker)",
+        "replies": [
+          "Sure. The switch is next to the door. (can also be heard as \"go ahead, the switch is next to the door\")",
+          "Isn't the air conditioning cold?"
+        ]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-26"
     }
   ],
   "turn-right-ahead": [
