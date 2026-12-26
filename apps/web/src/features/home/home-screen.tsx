@@ -15,6 +15,7 @@ import { SoundsRow } from "../sounds/sounds-row.tsx";
 import { FinishedNote } from "../topics/finished-note.tsx";
 import type { NextPhrase } from "../topics/next-phrase.ts";
 import { TopicPicture } from "../topics/topic-picture.tsx";
+import { KnownNote } from "./known-note.tsx";
 import { ScenePath } from "./scene-path.tsx";
 import { useNextOnHome, type HomeSource } from "./use-next-on-home.ts";
 
@@ -25,6 +26,8 @@ export interface HomeScreenProps extends HomeSource {
   soundsMark: SoundsMark;
   /** Whether the Learner has just skipped the first conversation. */
   hasSkipped?: boolean;
+  /** Whether the Learner has come to the end of the first conversation. */
+  hasTalked?: boolean;
 }
 
 /**
@@ -38,6 +41,7 @@ export function HomeScreen({
   focusReturn,
   soundsMark,
   hasSkipped = false,
+  hasTalked = false,
   ...source
 }: HomeScreenProps) {
   const { next, isFinished, done } = useNextOnHome(source);
@@ -50,7 +54,7 @@ export function HomeScreen({
           <span className="sr-only">StreetThai</span>
         </h1>
       </header>
-      {hasSkipped && <SkippedNote />}
+      {hasSkipped ? <SkippedNote /> : <KnownNote next={next} done={done} hasTalked={hasTalked} />}
       {next !== undefined && (
         <SceneOnHome
           key={sceneName(next)}
@@ -103,7 +107,9 @@ function SceneOnHome({
   const doneHere = scene.phrases.filter(({ id }) => done.has(id)).length;
   const count = doneHere > index && !isRepeat ? ` ${doneHere} so far.` : "";
   const lead = isRepeat ? "Repeat from" : "Next";
-  const act = isRepeat ? "Repeat" : "Start";
+  const isBegun = topic.scenes.some(({ phrases }) => phrases.some(({ id }) => done.has(id)));
+  const goOn = isBegun ? "Continue" : "Start";
+  const act = isRepeat ? "Repeat" : goOn;
   const opener = useOpener(focusReturn, openerIn("home", "start"));
   const start = useRef<HTMLAnchorElement>(null);
   const { ref: openerRef } = opener;

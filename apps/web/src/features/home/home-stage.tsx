@@ -32,6 +32,7 @@ import { SoundsLink, soundsTitle } from "../sounds/sounds-link.tsx";
 import { FinishedNote } from "../topics/finished-note.tsx";
 import { TopicPicture } from "../topics/topic-picture.tsx";
 import type { HomeContent } from "./home-content.ts";
+import { KnownNote } from "./known-note.tsx";
 import { SceneMark } from "./scene-mark.tsx";
 import { useNextOnHome, type HomeSource } from "./use-next-on-home.ts";
 
@@ -44,6 +45,8 @@ export interface HomeStageProps extends HomeSource, HomeContent {
   focusReturn: FocusReturn;
   /** Whether the Learner has just skipped the first conversation. */
   hasSkipped?: boolean;
+  /** Whether the Learner has come to the end of the first conversation. */
+  hasTalked?: boolean;
   motion?: RideMotion | undefined;
 }
 
@@ -68,6 +71,7 @@ export function HomeStage({
   onVoiceChange,
   focusReturn,
   hasSkipped = false,
+  hasTalked = false,
   motion,
 }: HomeStageProps) {
   const { next, isFinished, following, previous, done, keep, meet, goOn, goBack } = useNextOnHome({
@@ -173,7 +177,7 @@ export function HomeStage({
           sound
         />
       </header>
-      {hasSkipped && <SkippedNote />}
+      {hasSkipped ? <SkippedNote /> : <KnownNote next={next} done={done} hasTalked={hasTalked} />}
       {isFinished && (
         <div data-settled={settled} className={cn("shrink-0 pt-6", hiddenForPlace)}>
           <FinishedNote
@@ -209,7 +213,7 @@ export function HomeStage({
                 <span className="sr-only">{`${next.index + 1} of ${next.scene.phrases.length}`}</span>
                 {doneHere > 0 && !isFinished && (
                   <span className="text-muted-foreground">
-                    {`${doneHere} of ${next.scene.phrases.length} so far`}
+                    {`${doneHere} of ${next.scene.phrases.length} phrases so far`}
                   </span>
                 )}
                 {line.clip?.source === "preview" && (

@@ -46,7 +46,9 @@ test("a phrase that was only opened stays the next one on Home, until it was hea
   audio.finish();
   await expect.poll(firstStrokeIsOn).toBe("true");
   await router.navigate({ to: "/" });
-  await expect.element(page.getByRole("link", { name: "Start: No chili, please" })).toBeVisible();
+  await expect
+    .element(page.getByRole("link", { name: "Continue: No chili, please" }))
+    .toBeVisible();
   expect(JSON.parse(local.get(placesKey) ?? "")).toEqual({
     opened: ["not-spicy"],
     recent: ["not-spicy"],
@@ -60,7 +62,9 @@ test("Next phrase is done with the phrase it leaves, and the one it opens is sti
   await page.getByRole("link", { name: "Next phrase" }).click();
   await expect.poll(address).toBe("/phrases/no-chili");
   await router.navigate({ to: "/" });
-  await expect.element(page.getByRole("link", { name: "Start: No chili, please" })).toBeVisible();
+  await expect
+    .element(page.getByRole("link", { name: "Continue: No chili, please" }))
+    .toBeVisible();
 });
 
 test.each([
@@ -109,7 +113,7 @@ test("a clip that never sounded does not count as heard", async () => {
 test("on a desktop Enter goes on and is done with the phrase, and Down only looks", async () => {
   await page.viewport(1280, 800);
   const { address, router } = await mountApp("/phrases/not-spicy");
-  const count = page.getByText(/^\d of 5 so far$/);
+  const count = page.getByText(/^\d of 5 phrases so far$/);
   await expect.element(page.getByRole("link", { name: /^Not spicy, please/ })).toBeVisible();
   await userEvent.keyboard("{ArrowDown}");
   await expect.poll(address).toBe("/phrases/no-chili");
@@ -125,7 +129,7 @@ test("on a desktop Enter goes on and is done with the phrase, and Down only look
   await userEvent.keyboard("{Enter}");
   await expect.poll(address).toBe("/phrases/no-chili");
   await router.navigate({ to: "/" });
-  await expect.element(count).toHaveTextContent("1 of 5 so far");
+  await expect.element(count).toHaveTextContent("1 of 5 phrases so far");
 });
 
 test.each([
@@ -225,7 +229,7 @@ test("an answer about access that comes after a touch does not change Home", asy
   await expect.element(free).toBeVisible();
   await userEvent.keyboard("{Tab}");
   held.resolve();
-  await page.getByRole("link", { name: /^Start: / }).hover();
+  await page.getByRole("link", { name: /^Continue: / }).hover();
   await expect.element(free).toBeVisible();
 });
 

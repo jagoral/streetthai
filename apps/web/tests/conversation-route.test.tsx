@@ -4,6 +4,7 @@ import {
   conversationKey,
   placeKey,
   practiceKey,
+  talkedKey,
 } from "../src/features/conversation/conversation-store.ts";
 import { politeWordKey, startedKey } from "../src/db/learner-voice-store.ts";
 import { mountApp, useAppPage } from "./app-harness.tsx";
@@ -199,6 +200,23 @@ describe("the ways in", () => {
     await seen("StreetThai");
     expect([app.address(), app.router.history.canGoBack()]).toEqual(["/", false]);
     expect(page.getByText(note).elements()).toEqual([]);
+    expect(local.has(talkedKey)).toBe(true);
+  });
+
+  const known = page.getByText(/^You know the first lines from your conversation with Bee\./);
+
+  test("Home says after the talk that its first lines are known, until the first one is done", async () => {
+    const local = new Map([[talkedKey, "done"]]);
+    const { router } = await mountApp("/", { content, local });
+    await expect.element(known).toBeVisible();
+    await router.navigate({ to: "/phrases" });
+    await expect.element(known).not.toBeInTheDocument();
+    await router.navigate({ to: "/" });
+    await expect.element(known, { message: "nothing is done yet" }).toBeVisible();
+    await page.viewport(1280, 800);
+    await expect.element(known).toBeVisible();
+    await page.getByRole("button", { name: "Next phrase" }).click();
+    await expect.element(known).not.toBeInTheDocument();
   });
 
   test("a practice goes on where it was left, and the way back to Bee stays", async () => {

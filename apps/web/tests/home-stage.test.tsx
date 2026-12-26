@@ -102,7 +102,7 @@ test("Previous phrase goes back and plays, and Next phrase then leads through th
   expect(boxOf(nextPhrase().element())).toEqual(place);
   expect(places.read().opened).toEqual([first, second].map(({ id }) => id));
   expect(coloured().slice(0, 4)).toEqual([true, true, false, false]);
-  await expect.element(page.getByText("2 of 5 so far", { exact: true })).toBeVisible();
+  await expect.element(page.getByText("2 of 5 phrases so far", { exact: true })).toBeVisible();
 
   for (const { meaning } of [second, third, fourth]) {
     await nextPhrase().click();
@@ -196,7 +196,7 @@ test("a phrase is done once it was heard, and the ball stays with it", async () 
   expect(places.read().opened).toEqual([]);
   await soundBegins(audio);
   audio.finish();
-  await expect.element(page.getByText("1 of 5 so far", { exact: true })).toBeVisible();
+  await expect.element(page.getByText("1 of 5 phrases so far", { exact: true })).toBeVisible();
   expect(places.read().opened).toEqual(["not-spicy"]);
   await expect.element(phrase("Not spicy, please.")).toBeVisible();
   await expect.element(page.getByText("1 of 5")).toBeInTheDocument();
@@ -210,7 +210,7 @@ test("in a new visit Previous leads to the opened phrase directly before, and Ne
   await expect.element(phrase("I'll take it to go, please.")).toBeVisible();
   await expect.poll(() => audio.started).toHaveLength(1);
   expect(places.read().opened).toEqual(opened);
-  await expect.element(page.getByText("2 of 5 so far", { exact: true })).toBeVisible();
+  await expect.element(page.getByText("2 of 5 phrases so far", { exact: true })).toBeVisible();
   expect(coloured()).toEqual([true, true, false, false, false]);
   await nextPhrase().click();
   await expect.element(phrase("Less sweet, please.")).toBeVisible();
@@ -218,29 +218,29 @@ test("in a new visit Previous leads to the opened phrase directly before, and Ne
 
 test("a phrase that only stands on Home is not done, until it was heard or Next phrase leaves it", async () => {
   const { audio, places } = mountHome();
-  const count = page.getByText(/^\d of 5 so far$/);
+  const count = page.getByText(/^\d of 5 phrases so far$/);
   await expect.element(nextPhrase()).toBeVisible();
   expect(count.elements()).toEqual([]);
   expect(coloured()).toEqual([false, false, false, false, false]);
   await userEvent.keyboard(" ");
   await soundBegins(audio);
   await userEvent.keyboard(" ");
-  await expect.element(count).toHaveTextContent("1 of 5 so far");
+  await expect.element(count).toHaveTextContent("1 of 5 phrases so far");
   await nextPhrase().click();
-  await expect.element(count).toHaveTextContent("1 of 5 so far");
+  await expect.element(count).toHaveTextContent("1 of 5 phrases so far");
   await nextPhrase().click();
-  await expect.element(count).toHaveTextContent("2 of 5 so far");
+  await expect.element(count).toHaveTextContent("2 of 5 phrases so far");
   await previousPhrase().click();
-  await expect.element(count).toHaveTextContent("2 of 5 so far");
+  await expect.element(count).toHaveTextContent("2 of 5 phrases so far");
   expect(places.read().opened).toHaveLength(2);
 });
 
 test("a sentence that a Build-up ended in counts as done, and does not move Home", async () => {
   const { places } = mountHome({ opened: courseUpTo(frozenCatalog, "how-much") });
   await expect.element(phrase("I'll take it to go, please.")).toBeVisible();
-  await expect.element(page.getByText("1 of 5 so far", { exact: true })).toBeVisible();
+  await expect.element(page.getByText("1 of 5 phrases so far", { exact: true })).toBeVisible();
   places.build({ id: "pay-by-scan" });
-  await expect.element(page.getByText("2 of 5 so far", { exact: true })).toBeVisible();
+  await expect.element(page.getByText("2 of 5 phrases so far", { exact: true })).toBeVisible();
   expect(coloured()).toEqual([true, false, false, true, false]);
   await expect.element(phrase("I'll take it to go, please.")).toBeVisible();
 });
@@ -272,7 +272,7 @@ test("a phrase opened ahead has its colour, and Home stays before it with the fi
   mountHome({ opened: [...courseUpTo(frozenCatalog, "how-much"), "pay-cash"] });
   await expect.element(phrase("I'll take it to go, please.")).toBeVisible();
   expect(coloured()).toEqual([true, false, false, false, true]);
-  await expect.element(page.getByText("2 of 5 so far", { exact: true })).toBeVisible();
+  await expect.element(page.getByText("2 of 5 phrases so far", { exact: true })).toBeVisible();
 });
 
 test("the polite word changes the words without playing, and a click on it keeps Space for Play", async () => {
