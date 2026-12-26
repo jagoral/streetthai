@@ -65,7 +65,7 @@ const switches: readonly SwitchCase[] = [
   { name: "Home", screen: Home, lines: howMuch.lines, choice: "kâ" },
   { name: "Phrases", screen: Phrase, lines: howMuch.lines, choice: "kâ" },
   { name: "a reply", screen: Phrase, key: "1", lines: firstReply.lines, choice: "Female" },
-  { name: "Food", screen: Food, lines: packDish("pad-thai").sentences, choice: "kâ" },
+  { name: "Food", screen: Food, lines: packDish("pad-thai").sentences, choice: "Women say kâ" },
   { name: "Prices", screen: Prices, key: "4", lines: firstPrice.lines, choice: "Female" },
 ];
 

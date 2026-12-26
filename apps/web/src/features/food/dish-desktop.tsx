@@ -1,10 +1,12 @@
 import {
   voices,
   type Dish,
+  type DishSentence,
   type OrderChange,
   type OrderChangeId,
   type Voice,
 } from "@streetthai/content";
+import { spokenWords } from "@streetthai/ui";
 import { Link, linkOptions, useNavigate } from "@tanstack/react-router";
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties } from "react";
 import type { AudioPlayer } from "../../audio/audio-player.ts";
@@ -41,7 +43,6 @@ import { playWith, useStopOnClose } from "./show-the-vendor.tsx";
 import { useDishOrder, type DishOrder } from "./use-dish-order.ts";
 import { useSaidTwice, type RunningLine } from "./use-said-twice.ts";
 import { useSpokenLines } from "./use-spoken-lines.ts";
-import { WhoSaysWhich } from "./who-says-which.tsx";
 
 export interface DishDesktopProps {
   dishes: readonly Dish[];
@@ -136,7 +137,7 @@ export function DishDesktop({
           <LivingPlate
             key={slug}
             dish={dish}
-            chosen={said.chosen}
+            chosen={said.askedOf(slug)}
             className={side === 0 ? "dish-plate" : "dish-plate next-plate"}
           />
         </div>
@@ -153,7 +154,7 @@ export function DishDesktop({
         <SameKind
           dishes={dishes}
           dish={dish}
-          chosen={said.chosen}
+          askedOf={said.askedOf}
           search={search}
           memory={memory}
         />
@@ -195,13 +196,13 @@ function sideStyle(side: number): SideStyle {
 interface SameKindProps {
   readonly dishes: readonly Dish[];
   readonly dish: Dish;
-  readonly chosen: readonly OrderChange[];
+  readonly askedOf: DishOrder["askedOf"];
   readonly search: DishSearch;
   readonly memory: StageMemory;
 }
 
 /** The dishes of the same kind, one stop for Tab. The name of a dish stands under it at the pointer and the focus. */
-function SameKind({ dishes, dish, chosen, search, memory }: SameKindProps) {
+function SameKind({ dishes, dish, askedOf, search, memory }: SameKindProps) {
   const list = useRef<HTMLUListElement>(null);
   const { slug, kind } = dish;
   const group = dishGroups(dishes).find((candidate) => candidate.kind === kind);
@@ -246,7 +247,7 @@ function SameKind({ dishes, dish, chosen, search, memory }: SameKindProps) {
               {candidate.slug in livingPlateFiles ? (
                 <LivingPlate
                   dish={candidate}
-                  chosen={isOpen ? chosen : noChanges}
+                  chosen={askedOf(candidate.slug)}
                   className={smallPlate}
                 />
               ) : (
@@ -296,7 +297,7 @@ function Order({
   const sentence = change?.lines[voice] ?? order;
   const amount = amountOf(order);
   const [playsAtOnce] = useState(() => memory.takePlay(dish.slug));
-  const { playback, isYourTurn, startWith } = useSaidTwice({
+  const { playback, isYourTurn } = useSaidTwice({
     running,
     audio,
     clip: sentence.clip,
@@ -312,6 +313,18 @@ function Order({
     motion,
     carry: audio,
   });
+  const lines = [
+    {
+      id: undefined,
+      says: amount === undefined ? dish.name : `${dish.name}, ${amount}`,
+      line: order,
+    },
+    ...chosen.map((asked) => ({
+      id: asked.id,
+      says: asked.meaning,
+      line: asked.lines[voice],
+    })),
+  ];
   const canPlay = sentence.clip !== undefined;
   const playWhole = () => {
     const starts = whole.status !== "playing";
@@ -333,11 +346,28 @@ function Order({
   return (
     <div
       data-ride-scroller=""
-      className="flex min-w-0 flex-1 flex-col overflow-y-auto px-10 pt-3 pb-3 [@media(44rem<height<=50rem)]:pt-5 tall:snug:px-14 tall:pt-8 tall:pb-6 grand:px-20 grand:pt-12"
+      className="flex min-w-0 flex-1 flex-col overflow-y-auto px-10 pt-2 pb-2.5 [@media(44rem<height<=50rem)]:pt-5 tall:snug:px-14 tall:pt-8 tall:pb-6 grand:px-20 grand:pt-12"
     >
-      <h1 className="text-[2.25rem] leading-9 font-medium tracking-[-0.03em] text-balance wrap-anywhere tall:text-[3.75rem] tall:leading-16 grand:text-[5.5rem] grand:leading-23">
-        {dish.name}
-      </h1>
+      <div className="flex flex-wrap items-center justify-between gap-x-4">
+        <h1 className="text-[2.25rem] leading-9 font-medium tracking-[-0.03em] text-balance wrap-anywhere tall:text-[3.75rem] tall:leading-16 grand:text-[5.5rem] grand:leading-23">
+          {dish.name}
+        </h1>
+        <div className="-mr-2 shrink-0">
+          <StageChoice
+            label={politeLabel}
+            options={voices.map((value) => ({
+              value,
+              text: politeText(dish.sentences[value].particle, value, window),
+            }))}
+            chosen={voice}
+            onChoose={(next) => {
+              endLine(running);
+              onVoiceChange(next);
+            }}
+            sound
+          />
+        </div>
+      </div>
       <div className="flex flex-wrap gap-x-5 pt-1 text-ui-lead-lg tall:block tall:pt-2 tall:text-[1.3125rem] tall:leading-7.25 grand:text-[1.6875rem] grand:leading-9">
         <p className="text-pretty">{dish.description}</p>
         <TasteLine slug={dish.slug} className="tall:pt-1.5" />
@@ -356,65 +386,58 @@ function Order({
       </Caution>
       <section
         aria-label="Learn to say it"
-        className="flex flex-1 shrink-0 flex-col py-1.5 [@media(44rem<height<=50rem)]:pt-3.5 tall:pt-5 tall:pb-3"
+        className="flex flex-1 shrink-0 flex-col py-0.5 [@media(44rem<height<=50rem)]:pt-3.5 tall:pt-5 tall:pb-3"
       >
-        {chosen.length > 0 && (
-          <div className="flex items-center justify-between gap-x-2">
-            <Lines
-              changes={chosen}
-              chosen={change?.id}
-              onChoose={(next) => {
-                const line = chosen.find(({ id }) => id === next)?.lines[voice] ?? order;
-                setPicked({ id: next, chosen });
-                if (line === sentence && whole.at === undefined) playback.toggle();
-                else if (line.clip !== undefined) startWith(line.clip.url);
-              }}
-            />
-            <button
-              type="button"
-              aria-pressed={whole.status === "playing"}
-              onMouseDown={keepFocus}
-              onClick={playWhole}
-              className="flex h-11 shrink-0 items-center gap-2 rounded-full bg-card px-4 text-ui-md font-medium text-card-foreground transition-[scale,background-color] duration-120 ease-settle hover:bg-muted active:scale-97 motion-reduce:active:scale-100 forced-colors:border"
-            >
-              <svg aria-hidden="true" viewBox="0 0 24 24" className="size-4" fill="currentColor">
-                <path d={whole.status === "playing" ? "M6 6h12v12H6z" : "M7 4.5v15l12-7.5z"} />
-              </svg>
-              Play all
-            </button>
-          </div>
-        )}
-        <div className="flex flex-wrap items-baseline justify-between gap-x-4 pt-2 text-ui-md tall:pb-2 grand:text-ui-lead-lg">
-          <p>
-            <span className="font-medium">
-              {change?.meaning ?? (amount === undefined ? dish.name : `${dish.name}, ${amount}`)}
-            </span>{" "}
-            <span aria-live="polite" className="pl-2 text-muted-foreground">
-              {isYourTurn ? (
-                <span className="font-medium text-foreground">Your turn: say it</span>
-              ) : (
-                status
-              )}
-            </span>
-          </p>
-          {note !== undefined && (
-            <p className="text-ui-sm text-muted-foreground grand:text-ui-md">{note}</p>
+        <ol aria-label="Your order, line by line" className="flex flex-1 flex-col">
+          {lines.map(({ id, says, line }, index) =>
+            id === change?.id ? (
+              <li key={id ?? "order"} className="flex flex-1 flex-col">
+                <div className="flex flex-wrap items-baseline gap-x-3 pt-0.5 text-ui-md tall:pb-2 grand:text-ui-lead-lg">
+                  <LineNumber place={index} of={lines.length} />
+                  <p className="font-medium">{says}</p>
+                  <p aria-live="polite" className="text-muted-foreground">
+                    {isYourTurn ? (
+                      <span className="font-medium text-foreground">Your turn: say it</span>
+                    ) : (
+                      status
+                    )}
+                  </p>
+                </div>
+                <OrderWords
+                  sentence={sentence}
+                  isOneRow={change !== undefined}
+                  largest={largestWord(window)}
+                  least={window.width >= 1800 ? 40 : leastWord}
+                  ride={canPlay ? ride : undefined}
+                  onPart={(part) => {
+                    const { clip } = sentence;
+                    if (clip === undefined) return;
+                    endLine(running);
+                    audio.playPart(clip.url, part);
+                  }}
+                />
+              </li>
+            ) : (
+              <li key={id ?? "order"}>
+                <button
+                  type="button"
+                  data-slot="closed-line"
+                  onMouseDown={keepFocus}
+                  onClick={() => {
+                    endLine(running);
+                    setPicked({ id, chosen });
+                  }}
+                  className="-mx-3 flex h-8 w-[calc(100%+1.5rem)] flex-wrap items-center gap-x-3 overflow-hidden rounded-full px-3 text-left text-ui-md leading-8 transition-colors duration-120 hover:bg-secondary tall:h-11 tall:leading-11 grand:text-ui-lead-lg"
+                >
+                  <LineNumber place={index} of={lines.length} />
+                  <span className="font-sound font-semibold">{soundOf(line)}</span>{" "}
+                  <span className="text-muted-foreground">{says}</span>
+                </button>
+              </li>
+            ),
           )}
-        </div>
-        <OrderWords
-          sentence={sentence}
-          isOneRow={change !== undefined}
-          largest={largestWord(window)}
-          least={window.width >= 1800 ? 40 : leastWord}
-          ride={canPlay ? ride : undefined}
-          onPart={(part) => {
-            const { clip } = sentence;
-            if (clip === undefined) return;
-            endLine(running);
-            audio.playPart(clip.url, part);
-          }}
-        />
-        <p className="pt-1 text-ui-sm text-muted-foreground grand:text-ui-md">
+        </ol>
+        <p className="pt-0.5 text-ui-sm tall:pt-1 text-muted-foreground grand:text-ui-md">
           {whatTheLinesAre}{" "}
           <SoundsLink
             name="dish-sounds"
@@ -424,7 +447,7 @@ function Order({
           </SoundsLink>
         </p>
       </section>
-      <div className="flex shrink-0 flex-wrap items-center gap-4 pt-2.5 max-snug:gap-2 max-roomy:[&_kbd]:hidden tall:pt-4.5">
+      <div className="flex shrink-0 flex-wrap items-center gap-4 pt-1 max-snug:gap-2 max-roomy:[&_kbd]:hidden tall:pt-4.5">
         <StagePlayer
           play={
             canPlay && (
@@ -439,19 +462,22 @@ function Order({
         >
           <StageSlower slower={playbackRate !== 1} onSlowerChange={slower.set} />
         </StagePlayer>
-        <div className="-mr-2 ml-auto flex items-center gap-2.5">
-          <WhoSaysWhich className="w-36 text-right text-ui-sm text-balance text-muted-foreground max-[1279px]:hidden grand:w-44 grand:text-ui-md" />
-          <StageChoice
-            label={politeLabel}
-            options={voices.map((value) => ({ value, text: dish.sentences[value].particle }))}
-            chosen={voice}
-            onChoose={(next) => {
-              endLine(running);
-              onVoiceChange(next);
-            }}
-            sound
-          />
-        </div>
+        {chosen.length > 0 && canPlay && (
+          <button
+            type="button"
+            aria-pressed={whole.status === "playing"}
+            onMouseDown={keepFocus}
+            onClick={playWhole}
+            className="h-13 shrink-0 rounded-full bg-card px-4 text-ui-md font-medium text-card-foreground transition-[scale,background-color,color] duration-120 ease-settle active:scale-96 aria-pressed:bg-primary aria-pressed:text-primary-foreground motion-reduce:active:scale-100 forced-colors:border"
+          >
+            Play all
+          </button>
+        )}
+        {note !== undefined && (
+          <p className="ml-auto shrink-0 text-ui-sm text-muted-foreground grand:text-ui-md">
+            {note}
+          </p>
+        )}
       </div>
       <StageClipError playback={playback} />
     </div>
@@ -465,47 +491,33 @@ interface Picked {
   readonly chosen: readonly OrderChange[];
 }
 
-interface LinesProps {
-  readonly changes: readonly OrderChange[];
-  readonly chosen: OrderChangeId | undefined;
-  readonly onChoose: (id: OrderChangeId | undefined) => void;
+interface LineNumberProps {
+  readonly place: number;
+  readonly of: number;
 }
 
-/** What the Learner orders, line by line, with its place in the order. A click says the line and shows it large. */
-function Lines({ changes, chosen, onChoose }: LinesProps) {
-  const lines = [{ id: undefined, name: "The order" }, ...changes];
-  return (
-    <div
-      role="group"
-      aria-label="Lines of your order"
-      className="relative grid max-w-full auto-cols-fr grid-flow-col self-start"
-    >
-      <SelectionPill
-        current={lines.findIndex(({ id }) => id === chosen)}
-        count={lines.length}
-        className="bg-secondary"
-      />
-      {lines.map(({ id, name }, index) => (
-        <button
-          key={name}
-          type="button"
-          aria-pressed={id === chosen}
-          onMouseDown={keepFocus}
-          onClick={() => onChoose(id)}
-          className="relative h-11 rounded-full px-2.5 text-ui-md font-medium whitespace-nowrap text-muted-foreground transition-colors duration-120 hover:text-foreground aria-pressed:text-foreground snug:px-4"
-        >
-          <span className="pr-1.5 font-normal text-muted-foreground">{index + 1}</span> {name}
-        </button>
-      ))}
-    </div>
-  );
+/** The place of a line in the order. A line that stands alone has none. */
+function LineNumber({ place, of }: LineNumberProps) {
+  return of === 1 ? null : <span className="text-muted-foreground">{place + 1} </span>;
+}
+
+function soundOf({ syllables }: DishSentence): string {
+  return spokenWords(syllables)
+    .map((word) => word.map(({ soundSpelling }) => soundSpelling).join("-"))
+    .join(" ");
+}
+
+/** The polite word, with who says it where the player has the room. */
+function politeText(word: string, voice: Voice, { width }: StageWindow): string {
+  if (width < 1200) return word;
+  return `${voice === "male" ? "Men" : "Women"} say ${word}`;
 }
 
 const smallPlate = "w-11 max-w-full snug:w-12.5 roomy:w-15 grand:w-21";
 const politeLabel = "Polite word";
 const noChanges: readonly OrderChange[] = [];
 /** The smallest words of an order, in frame px. They grow into the room that the text over them leaves. */
-const leastWord = 26;
+const leastWord = 24;
 
 function largestWord({ width, height }: StageWindow): number {
   if (width >= 1800 && height >= 900) return 88;
@@ -534,6 +546,8 @@ function ForTheVendor({
   const playbackRate = useSlower(slower) ? slowerRate : 1;
   const playback = useSpokenLines({ audio, urls, playbackRate });
   useStopOnClose(shown.open, playback);
+  const amount = amountOf(order);
+  const says = amount === undefined ? dish.name : `${dish.name}, ${amount}`;
   const lines = [order.thai, ...after.map(({ thai }) => thai)];
   return (
     <ThaiWindow
@@ -544,9 +558,7 @@ function ForTheVendor({
       rows={after.length === 0 ? orderParts(order).thaiRows : lines}
       nameLabel="Your order (for you)"
       name={
-        chosen.length === 0
-          ? dish.name
-          : `${dish.name}. ${chosen.map(({ meaning }) => meaning).join(" ")}`
+        chosen.length === 0 ? says : `${says}. ${chosen.map(({ meaning }) => meaning).join(" ")}`
       }
       detail={dish.description}
       remark={notEverything}

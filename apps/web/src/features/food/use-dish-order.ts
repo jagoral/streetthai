@@ -4,6 +4,8 @@ import { useState } from "react";
 export interface DishOrder {
   /** Every change that the Learner asks for, in the order they were chosen. None for the usual plate. */
   readonly chosen: readonly OrderChange[];
+  /** What was chosen for a dish, also for one that is not open. */
+  readonly askedOf: (slug: string) => readonly OrderChangeId[];
   /** Adds a change to the order, or takes it back. */
   readonly toggle: (id: OrderChangeId) => void;
   /** The order itself. */
@@ -14,39 +16,32 @@ export interface DishOrder {
   readonly urls: readonly string[];
 }
 
-/** What a Learner says for a dish: the order, and every change after it. Another dish starts without changes. */
+/**
+ * What a Learner says for a dish: the order, and every change after it. Each dish keeps its own changes for as
+ * long as the page is open, so that a look at another dish loses none of them.
+ */
 export function useDishOrder(dish: Dish, changes: readonly OrderChange[], voice: Voice): DishOrder {
   const { slug } = dish;
-  const [last, setLast] = useState<Asked>({ slug, ids: [] });
-  const ids = idsFor(slug, last);
-  const chosen = ids.flatMap((id) => changes.find((candidate) => candidate.id === id) ?? []);
+  const [asked, setAsked] = useState<ReadonlyMap<string, readonly OrderChangeId[]>>(new Map());
+  const askedOf = (other: string) => asked.get(other) ?? [];
+  const chosen = askedOf(slug).flatMap((id) => changes.find((change) => change.id === id) ?? []);
   const order = dish.sentences[voice];
   const after = chosen.map(({ lines }) => lines[voice]);
   return {
     chosen,
+    askedOf,
     toggle: (id) =>
-      setLast((asked) => {
-        const before = idsFor(slug, asked);
-        return {
-          slug,
-          ids: before.includes(id)
-            ? before.filter((other) => other !== id)
-            : [...before.filter((other) => insteadOf.get(id) !== other), id],
-        };
+      setAsked((last) => {
+        const before = last.get(slug) ?? [];
+        const now = before.includes(id)
+          ? before.filter((other) => other !== id)
+          : [...before.filter((other) => insteadOf.get(id) !== other), id];
+        return new Map([...last, [slug, now]]);
       }),
     order,
     after,
     urls: [order, ...after].flatMap(({ clip }) => clip?.url ?? []),
   };
-}
-
-interface Asked {
-  readonly slug: string;
-  readonly ids: readonly OrderChangeId[];
-}
-
-function idsFor(slug: string, asked: Asked): readonly OrderChangeId[] {
-  return asked.slug === slug ? asked.ids : [];
 }
 
 /** Changes that say two different things about the chili, so that one takes the place of the other. */

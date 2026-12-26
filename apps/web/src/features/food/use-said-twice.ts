@@ -8,8 +8,6 @@ export interface SaidTwice {
   /** Plays the line, leaves time to say it, and plays it again. A press on it while it runs ends it. */
   readonly playback: ClipPlayback;
   readonly isYourTurn: boolean;
-  /** Starts another line inside the tap that brings it, which the next render gives as `clip`. */
-  readonly startWith: (url: string) => void;
 }
 
 /** Ends the line of the lesson that runs, also in the silence, where the player does not know of it. */
@@ -71,12 +69,6 @@ export function useSaidTwice({
 
   return {
     isYourTurn: part === "your-turn",
-    startWith: (url) => {
-      running.current?.();
-      running.current = end;
-      prepare(url);
-      setPart("first");
-    },
     playback: {
       ...playback,
       status: status === "failed" ? "failed" : part === "idle" ? "idle" : "playing",

@@ -160,30 +160,23 @@ test.each([
   expect(Math.max(...lines().map((line) => boxOf(line).bottom))).toBeLessThanOrEqual(end);
 });
 
-test("on a laptop the lines of the order come with what was added, in the order they are said", async () => {
+test("on a laptop the whole order stands line by line, and Play all says it", async () => {
   await page.viewport(1280, 800);
   const { audio } = await mountApp("/food/pad-kra-pao");
-  const lines = page.getByRole("group", { name: "Lines of your order" });
   await expect.element(changeButton("Fried egg")).toBeVisible();
-  await expect.element(lines).not.toBeInTheDocument();
   await changeButton("Fried egg").click();
   await changeButton("Less spicy").click();
-  const names = () =>
-    lines
-      .getByRole("button")
-      .elements()
-      .map((line) => line.textContent);
-  await expect.poll(names).toEqual(["1 The order", "2 Fried egg", "3 Less spicy"]);
+  const [egg, spice] = [orderOf("pad-kra-pao", "fried-egg"), orderOf("pad-kra-pao", "less-spicy")];
+  await expect.poll(openLine).toContain(spice.change.meaning);
+  expect(linesOfOrder()).toEqual(["1", "2", "3"]);
   expect(audio.started).toEqual([]);
 
-  const [egg, spice] = [orderOf("pad-kra-pao", "fried-egg"), orderOf("pad-kra-pao", "less-spicy")];
   await page.getByRole("button", { name: "Play all" }).click();
-  const isOpen = (name: string) => lines.getByRole("button", { name, pressed: true });
-  await expect.element(isOpen("1 The order")).toBeVisible();
+  await expect.poll(openLine).toContain(egg.order.thai);
   audio.finish();
-  await expect.element(isOpen("2 Fried egg")).toBeVisible();
+  await expect.poll(openLine).toContain(egg.change.meaning);
   audio.finish();
-  await expect.element(isOpen("3 Less spicy")).toBeVisible();
+  await expect.poll(openLine).toContain(spice.change.meaning);
   audio.finish();
   await expect
     .element(page.getByRole("button", { name: "Play all" }))
@@ -191,25 +184,43 @@ test("on a laptop the lines of the order come with what was added, in the order 
   expect(audio.started).toEqual([egg.order, egg.after, spice.after].map(({ clip }) => clip?.url));
 });
 
-test("on a laptop another dish starts without the extras of the last one", async () => {
+test("on a laptop a click on another line shows it silently, and ends the one that runs", async () => {
+  await page.viewport(1280, 800);
+  const { audio } = await mountApp("/food/som-tam");
+  const { change, after } = orderOf("som-tam", "less-spicy");
+  await changeButton("Less spicy").click();
+  await page.getByRole("button", { name: `Play: ${change.meaning}` }).click();
+  await expect.poll(() => audio.started).toEqual([after.clip?.url]);
+  await closedLine("Som tam").click();
+  await expect.poll(openLine).toContain(packDish("som-tam").sentences.male.thai);
+  await expect
+    .element(page.getByRole("button", { name: "Play: Som tam" }))
+    .toHaveAttribute("aria-pressed", "false");
+  expect(audio.started).toHaveLength(1);
+});
+
+test("on a laptop each dish keeps its own extras while the page is open", async () => {
   await page.viewport(1280, 800);
   const { address } = await mountApp("/food/khao-man-gai", { content: today });
   await changeButton("No skin").click();
-  await expect.element(changeButton("No skin")).toHaveAttribute("aria-pressed", "true");
   await page.getByRole("link", { name: "Khao kha moo", exact: true }).click();
   await expect.poll(address).toBe("/food/khao-kha-moo");
   await expect.element(changeButton("No skin")).toHaveAttribute("aria-pressed", "false");
+  await page.getByRole("link", { name: "Khao man gai", exact: true }).click();
+  await expect.poll(address).toBe("/food/khao-man-gai");
+  await expect.element(changeButton("No skin")).toHaveAttribute("aria-pressed", "true");
+  await expect.element(closedLine("No skin, please.")).toBeVisible();
 });
 
 test("on a laptop No chili takes the place of Less spicy, also as the line to learn", async () => {
   await page.viewport(1280, 800);
   await mountApp("/food/som-tam");
+  const [less, none] = [orderOf("som-tam", "less-spicy"), orderOf("som-tam", "no-chili")];
   await changeButton("Less spicy").click();
-  await expect.element(orderLine("2 Less spicy")).toHaveAttribute("aria-pressed", "true");
+  await expect.poll(openLine).toContain(less.change.meaning);
   await changeButton("No chili").click();
-  await expect.element(orderLine("2 No chili")).toHaveAttribute("aria-pressed", "true");
-  await expect.element(orderLine("Less spicy")).not.toBeInTheDocument();
-  await expect.element(page.getByText(orderOf("som-tam", "no-chili").change.meaning)).toBeVisible();
+  await expect.poll(openLine).toContain(none.change.meaning);
+  await expect.element(page.getByText(less.change.meaning)).not.toBeInTheDocument();
 });
 
 test("on a laptop an extra that is taken back while its line runs starts nothing", async () => {
@@ -357,8 +368,26 @@ function added(): string {
   return document.querySelector('[data-slot="added"]')?.textContent.trim() ?? "no line for it";
 }
 
-function orderLine(name: string) {
-  return page.getByRole("group", { name: "Lines of your order" }).getByRole("button", { name });
+/** The line that stands large. */
+function openLine(): string {
+  return (
+    document.querySelector("[data-ride-scroller] li:has([data-slot='stage-words'])")?.textContent ??
+    ""
+  );
+}
+
+/** The number of each line of the order. */
+function linesOfOrder(): readonly (string | undefined)[] {
+  return page
+    .getByRole("list", { name: "Your order, line by line" })
+    .getByRole("listitem")
+    .elements()
+    .map(({ textContent }) => /^\d/.exec(textContent)?.[0])
+    .filter((place) => place !== undefined);
+}
+
+function closedLine(meaning: string) {
+  return page.getByRole("listitem").getByRole("button", { name: new RegExp(`${meaning}$`) });
 }
 
 function changeButton(name: string) {

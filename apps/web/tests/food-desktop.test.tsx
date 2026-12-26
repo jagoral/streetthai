@@ -219,7 +219,7 @@ test("a click opens another dish and plays it, and Down opens the next one silen
 
 test("the polite word changes the order, its Thai and its clip, silently", async () => {
   const { audio, chosen } = mount(`/food/${first.slug}`);
-  await page.getByRole("button", { name: "kâ", exact: true }).click();
+  await page.getByRole("button", { name: "Women say kâ", exact: true }).click();
   expect(chosen).toEqual(["female"]);
   await expect
     .poll(() => document.querySelector('[data-slot="stage-words"] [lang="th"]')?.textContent)
@@ -313,7 +313,7 @@ test.each([
         expect(stage.scrollHeight, `${slug}, ${change.id}`).toBeLessThanOrEqual(stage.clientHeight);
       }
       if (extras.elements().length === 0) continue;
-      await pressButton(page.getByRole("button", { name: "1 The order" }));
+      await pressButton(page.getByRole("button", { name: /^1 / }));
       expect(rowsOfWords(), `${slug} with every extra`).toBe(2);
       expect(stage.scrollHeight, `${slug} with every extra`).toBeLessThanOrEqual(
         stage.clientHeight,

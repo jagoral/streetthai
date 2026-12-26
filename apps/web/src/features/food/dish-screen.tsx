@@ -55,7 +55,7 @@ export function DishScreen({
   onBack,
 }: DishScreenProps) {
   const back = dishWayBack(search);
-  const { chosen, toggle, order, urls } = useDishOrder(dish, changes, voice);
+  const { chosen, askedOf, toggle, order, urls } = useDishOrder(dish, changes, voice);
   const playbackRate = useSlower(slower) ? slowerRate : 1;
   const spoken = useSpokenLines({ audio, urls, playbackRate });
   const running = useRef<(() => void) | undefined>(undefined);
@@ -108,7 +108,7 @@ export function DishScreen({
               />
             </div>
           </div>
-          <LivingPlate dish={dish} chosen={chosen} className="dish-plate-phone" />
+          <LivingPlate dish={dish} chosen={askedOf(dish.slug)} className="dish-plate-phone" />
           <AddToOrder changes={changes} chosen={chosen} onToggle={toggle} />
         </div>
       }

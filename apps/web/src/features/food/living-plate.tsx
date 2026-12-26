@@ -1,11 +1,11 @@
-import type { Dish, OrderChange, OrderChangeId } from "@streetthai/content";
+import type { Dish, OrderChangeId } from "@streetthai/content";
 import { cn } from "../../lib/utils.ts";
 import { DishPlate, EmptyPlate } from "./dish-plate.tsx";
 import { livingPlateFiles } from "./pictures/files.ts";
 
 export interface LivingPlateProps {
   readonly dish: Dish;
-  readonly chosen: readonly OrderChange[];
+  readonly chosen: readonly OrderChangeId[];
   readonly className?: string;
 }
 
@@ -17,7 +17,7 @@ export interface LivingPlateProps {
 export function LivingPlate({ dish, chosen, className }: LivingPlateProps) {
   const file = livingPlateFiles[dish.slug];
   if (file === undefined) return <DishPlate dish={dish} className={cn(className)} />;
-  const asksFor = (...ids: readonly OrderChangeId[]) => chosen.some(({ id }) => ids.includes(id));
+  const asksFor = (...ids: readonly OrderChangeId[]) => chosen.some((id) => ids.includes(id));
   return (
     <svg
       aria-hidden="true"
