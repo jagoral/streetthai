@@ -21,7 +21,7 @@ export function TopicRowLine({ topic, voice, progress, tune }: TopicRowLineProps
   const strokes = topic.bestKnown.strokes[voice];
   const count = strokes.length;
   const line = <LineStrokes strokes={strokes} look={rowStrokes} {...(tune && { tune })} />;
-  if (progress.opened === 0) return line;
+  if (progress.done === 0) return line;
   return (
     <span className="flex flex-wrap items-center gap-x-2.5 gap-y-1">
       <span
@@ -40,7 +40,7 @@ export function TopicRowLine({ topic, voice, progress, tune }: TopicRowLineProps
             Finished
           </>
         ) : (
-          `${progress.opened} of ${phrasesIn(topic)} opened`
+          `${progress.done} of ${phrasesIn(topic)} done`
         )}
       </span>
     </span>

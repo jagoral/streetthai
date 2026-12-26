@@ -4,7 +4,7 @@ import {
   type SceneSummary,
   type TopicSummary,
 } from "@streetthai/content";
-import { openedIds } from "./opened-phrases.ts";
+import { doneIds } from "./opened-phrases.ts";
 import { placesAfter, type Places } from "./places.ts";
 
 /** The phrase that comes next for the Learner, and the Scene it stands in. */
@@ -58,7 +58,7 @@ export function openedBefore(
 ): NextPhrase | undefined {
   const walk = openIn(topics, hasPaidAccess).flatMap(phrasesIn);
   const step = walk[walk.findIndex(({ phrase }) => phrase.id === next.phrase.id) - 1];
-  if (step === undefined || !openedIds(places).has(step.phrase.id)) return undefined;
+  if (step === undefined || !doneIds(places).has(step.phrase.id)) return undefined;
   return { ...step, isRepeat: next.isRepeat };
 }
 
@@ -100,7 +100,7 @@ export function topicOpenedLast(
 
 function nextIn(walk: readonly Step[], places: Places): NextPhrase | undefined {
   const step = phraseToOpen(walk, places);
-  const known = openedIds(places);
+  const known = doneIds(places);
   return step && { ...step, isRepeat: walk.every(({ phrase }) => known.has(phrase.id)) };
 }
 
@@ -111,7 +111,7 @@ function nextIn(walk: readonly Step[], places: Places): NextPhrase | undefined {
  */
 function begunLast(topics: readonly TopicSummary[], places: Places): TopicSummary | undefined {
   const { opened, started = [] } = places;
-  const known = openedIds(places);
+  const known = doneIds(places);
   const byStart = new Set(started.map((id) => currentPhraseId(id)));
   const turns = new Map(opened.map((id, turn) => [currentPhraseId(id), turn]));
   let begun: TopicSummary | undefined;
@@ -144,7 +144,7 @@ function newPhraseIn<Item extends Pick<NextPhrase, "phrase">>(
   walk: readonly Item[],
   places: Places,
 ): Item | undefined {
-  const known = openedIds(places);
+  const known = doneIds(places);
   return walk.find(({ phrase }) => !known.has(phrase.id));
 }
 

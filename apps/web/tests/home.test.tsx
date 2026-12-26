@@ -74,7 +74,7 @@ test("the phrases done in the Scene have their colour, and the ball waits at the
 test("a sentence that a Build-up ended in has its colour further on, and the ball stays", async () => {
   mountHome({ opened: ["not-spicy"], built: ["check-bill"] });
 
-  await expect.element(page.getByText(/ 2 of 5\. 2 opened\.$/)).toBeInTheDocument();
+  await expect.element(page.getByText(/ 2 of 5\. 2 done\.$/)).toBeInTheDocument();
   const done = all("path-stroke").map(
     ({ parentElement }) => parentElement?.querySelector('[data-slot="path-stroke-done"]') !== null,
   );

@@ -2,7 +2,7 @@ import type { PhraseGate, TopicSummary } from "@streetthai/content";
 import type { ReactNode } from "react";
 import { LockIcon } from "../../components/lock-icon.tsx";
 import { Tick } from "../steps/step-player.tsx";
-import { openedWords, type TopicProgress } from "./opened-phrases.ts";
+import { doneWords, type TopicProgress } from "./opened-phrases.ts";
 import { countWords, lockedWords } from "./topic-words.ts";
 
 export interface TopicSizeProps {
@@ -23,7 +23,7 @@ export function TopicSize({ topic, gate, progress }: TopicSizeProps): ReactNode 
   }
   return (
     <>
-      <span>{gate === "open" ? openedWords(topic, progress) : countWords(topic)}</span>
+      <span>{gate === "open" ? doneWords(topic, progress) : countWords(topic)}</span>
       {gate === "open" && topic.hasPreviewAudio && <span>Preview Audio</span>}
       {gate === "open" && progress.isFinished && (
         <span className="flex items-center gap-1 text-foreground">

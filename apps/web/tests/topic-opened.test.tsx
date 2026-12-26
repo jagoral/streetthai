@@ -21,11 +21,11 @@ useAppPage("topic-opened-test", [390, 844]);
 afterEach(resetZoom);
 
 describe("on a phone", () => {
-  test("the list says how much of a Topic was opened, and which one is finished", async () => {
+  test("the list says how much of a Topic is done, and which one is finished", async () => {
     await open("/phrases", [...begun, "pay-cash"]);
-    const greetings = link("The Topic greetings, 3 phrases, 2 opened");
+    const greetings = link("The Topic greetings, 3 phrases, 2 done");
     await expect.element(greetings).toBeVisible();
-    expect(greetings.element().textContent).toContain("2 of 3 opened");
+    expect(greetings.element().textContent).toContain("2 of 3 done");
     const finished = link("The Topic first-days, 1 phrase, finished");
     expect(finished.element().textContent).toContain("Finished");
     expect(link("The Topic shopping, 2 phrases, locked").elements()).toHaveLength(1);
@@ -37,10 +37,10 @@ describe("on a phone", () => {
     expect(document.querySelectorAll('[data-slot="topic-progress"]')).toHaveLength(0);
   });
 
-  test("a Topic says how many phrases were opened, and marks these", async () => {
+  test("a Topic says how many phrases are done, and marks these", async () => {
     await open("/topics/greetings", begun);
-    await expect.element(page.getByText("2 of 3 phrases opened")).toBeVisible();
-    await expect.element(link("Open: How much is this? Opened before.")).toBeInTheDocument();
+    await expect.element(page.getByText("2 of 3 phrases done")).toBeVisible();
+    await expect.element(link("Open: How much is this? Done before.")).toBeInTheDocument();
     await expect.element(link("Open: It was really delicious.")).toBeInTheDocument();
     expect(ticks()).toEqual([true, true, false]);
   });
@@ -48,10 +48,10 @@ describe("on a phone", () => {
   test("a Topic names the first gap, opens it, and says nothing more once no gap is left", async () => {
     await open("/topics/greetings", ["takeaway"]);
     await expect.element(link("Start: How much is this?")).toBeVisible();
-    await link("Not opened yet: How much is this? and 1 more").click();
-    await expect.element(link("Back to The Topic greetings")).toBeVisible();
+    await link("Not done yet: How much is this? and 1 more").click();
+    await page.getByRole("button", { name: "Play your line" }).click();
     await link("Back to The Topic greetings").click();
-    await expect.element(link("Open: How much is this? Opened before.")).toHaveFocus();
+    await expect.element(link("Open: How much is this? Done before.")).toHaveFocus();
     expect(document.querySelector('[data-slot="topic-not-opened"]')).toBeNull();
   });
 
@@ -61,9 +61,9 @@ describe("on a phone", () => {
     await expect.element(row).toBeVisible();
     const before = boxOf(row.element()).height;
     await app.router.navigate({ to: "/phrases/$id", params: { id: "how-much" } });
-    await expect.element(link("Back to The Topic greetings")).toBeVisible();
+    await page.getByRole("button", { name: "Play your line" }).click();
     await app.router.navigate({ to: "/phrases" });
-    const marked = link("The Topic greetings, 3 phrases, 1 opened");
+    const marked = link("The Topic greetings, 3 phrases, 1 done");
     await expect.element(marked).toBeVisible();
     expect(boxOf(marked.element()).height).toBe(before);
   });
@@ -166,10 +166,10 @@ describe("a row comes back to its place on the screen", () => {
     const place = Math.round(row().getBoundingClientRect().top);
     row().dispatchEvent(new MouseEvent("click", { bubbles: true, cancelable: true }));
     const back = link(`Back to ${topic.title}`);
-    await expect.element(back).toBeVisible();
+    await page.getByRole("button", { name: "Play your line" }).click();
     if (way === "the arrow") await back.click();
     else app.router.history.back();
-    const marked = page.getByRole("link", { name: /Opened before\.$/ });
+    const marked = page.getByRole("link", { name: /Done before\.$/ });
     await expect.element(marked.first()).toBeInTheDocument();
     const hasLine = document.querySelector('[data-slot="topic-not-opened"]') !== null;
     const rowAgain = link(`Open: ${openedName(opens.meaning, true)}`).element();
@@ -182,17 +182,17 @@ describe("on a desktop", () => {
   test("the list and the open Topic say the same", async () => {
     await page.viewport(1280, 800);
     await open("/topics/greetings", begun);
-    await expect.element(link("The Topic greetings, 3 phrases, 2 opened, open")).toBeVisible();
-    await expect.element(page.getByText("2 of 3 phrases opened")).toBeVisible();
+    await expect.element(link("The Topic greetings, 3 phrases, 2 done, open")).toBeVisible();
+    await expect.element(page.getByText("2 of 3 phrases done")).toBeVisible();
     await expect.element(link("Continue: It was really delicious")).toBeVisible();
-    await expect.element(link("How much is this? Opened before.")).toBeVisible();
+    await expect.element(link("How much is this? Done before.")).toBeVisible();
     await expect.element(link("It was really delicious")).toBeVisible();
   });
 
-  test("the list beside an open phrase marks the opened ones too", async () => {
+  test("the list beside an open phrase marks the ones that are done too", async () => {
     await page.viewport(1280, 800);
     await open("/phrases/how-much", begun);
-    const opened = link("I'll take it to go, please, opened before");
+    const opened = link("I'll take it to go, please, done before");
     await expect.element(opened).toBeVisible();
     expect(opened.element().querySelector("svg")).not.toBeNull();
     await expect.element(link("It was really delicious")).toBeVisible();

@@ -34,7 +34,7 @@ import { BestLine, useBestLine, type BestLineSource } from "./best-line.tsx";
 import { CultureNotes } from "./culture-notes.tsx";
 import { FinishedNote } from "./finished-note.tsx";
 import type { StrokeLook } from "./line-strokes.tsx";
-import { openedIds, progressIn } from "./opened-phrases.ts";
+import { doneIds, progressIn } from "./opened-phrases.ts";
 import type { Places } from "./places.ts";
 import { pressAct, topicAct } from "./topic-act.ts";
 import { NotOpenedLine } from "./not-opened-line.tsx";
@@ -107,7 +107,7 @@ export function TopicStage({
       : open !== undefined
         ? ({ to: "/phrases/$id", params: { id: open.phrase.id } } as const)
         : undefined;
-  const opened = openedIds(places);
+  const opened = doneIds(places);
   const list = phrasesOf(topic.id);
   const router = useRouter();
   useState(() => {

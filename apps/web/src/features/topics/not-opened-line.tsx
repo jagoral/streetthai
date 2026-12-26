@@ -38,5 +38,5 @@ export function NotOpenedLine({ notOpened, onOpen }: NotOpenedLineProps) {
 
 function notOpenedWords({ meaning }: PhraseSummary, others: number): string {
   const title = asTitle(meaning);
-  return `Not opened yet: ${title}${others === 0 ? "" : `${/[?!]$/.test(title) ? "" : ","} and ${others} more`}`;
+  return `Not done yet: ${title}${others === 0 ? "" : `${/[?!]$/.test(title) ? "" : ","} and ${others} more`}`;
 }

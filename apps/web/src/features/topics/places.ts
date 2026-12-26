@@ -5,12 +5,20 @@ import { parsePlaces } from "./places.parse.ts";
 
 /** Where the Learner is in the Topics: the phrases that stood large. */
 export interface Places {
-  /** The ids of these phrases, each once, in the order they were opened for the first time. */
+  /**
+   * The ids of these phrases, each once, in the order they were opened for the first time. All of them are
+   * done, except those in `unheard`.
+   */
   readonly opened: readonly string[];
   /** The same ids, in the order they were opened for the last time. */
   readonly recent: readonly string[];
   /**
-   * The ids of the phrases that a Build-up ended in. They count as opened, and they alone never begin a
+   * The ids of the opened phrases that the Learner has neither heard nor left with Next. They are still new.
+   * Missing on a device from before it, where every opened phrase stays done.
+   */
+  readonly unheard?: readonly string[] | undefined;
+  /**
+   * The ids of the phrases that a Build-up ended in. They count as done, and they alone never begin a
    * Topic.
    */
   readonly built?: readonly string[] | undefined;
@@ -27,10 +35,15 @@ export type OpenedPhrase = Pick<PhraseSummary, "id">;
 export interface PlaceStore {
   read(): Places;
   /**
-   * Remembers a phrase that stands large, on top of what another tab has kept since. A row that plays in a
-   * list does not count.
+   * Remembers a phrase that stands large, on top of what another tab has kept since. A new one is not done
+   * before `meet`.
    */
   open(phrase: OpenedPhrase): void;
+  /**
+   * Remembers that the Learner has met a phrase that stands large: they heard it, or went on from it with
+   * Next or Done. A row that plays in a list does not count.
+   */
+  meet(phrase: OpenedPhrase): void;
   /** Remembers a phrase that stood whole at the end of its Build-up. */
   build(phrase: OpenedPhrase): void;
   /** Remembers that Start of a Topic leads to this phrase, so that Home goes on there once it is open. */
@@ -89,7 +102,8 @@ export function createPlaceStore(openStorage: () => SettingStorage): PlaceStore 
 
   return {
     read,
-    open: (phrase) => change((kept) => placesAfter(kept, phrase)),
+    open: (phrase) => change((kept) => placesOpened(kept, phrase)),
+    meet: (phrase) => change((kept) => placesAfter(kept, phrase)),
     build: ({ id }) =>
       change((kept) => {
         const { built = [] } = kept;
@@ -108,14 +122,24 @@ export function usePlaces({ read, subscribe }: PlaceStore): Places {
   return useSyncExternalStore(subscribe, read, () => noPlaces);
 }
 
-/** The places once `phrase` was opened, or the same object when that changes nothing. */
-export function placesAfter(places: Places, { id }: OpenedPhrase): Places {
+/** The places once the Learner has met `phrase`, or the same object when that changes nothing. */
+export function placesAfter(places: Places, phrase: OpenedPhrase): Places {
+  const after = placesOpened(places, phrase);
+  const isThis = (kept: string) => currentPhraseId(kept) === phrase.id;
+  if (after.unheard?.some(isThis) !== true) return after;
+  const unheard = after.unheard.filter((kept) => !isThis(kept));
+  return { ...after, unheard: unheard.length === 0 ? undefined : unheard };
+}
+
+/** The places once `phrase` stood large, or the same object when that changes nothing. A new one is unheard. */
+function placesOpened(places: Places, { id }: OpenedPhrase): Places {
   const { opened, recent } = places;
   const isThis = (kept: string) => currentPhraseId(kept) === id;
   if (recent.at(-1) === id) return places;
+  const isNew = !opened.some(isThis);
   return {
     ...places,
-    opened: opened.some(isThis) ? opened : [...opened, id],
+    ...(isNew && { opened: [...opened, id], unheard: [...(places.unheard ?? []), id] }),
     recent: [...recent.filter((kept) => !isThis(kept)), id],
   };
 }

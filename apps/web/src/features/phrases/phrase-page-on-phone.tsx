@@ -25,7 +25,7 @@ import { usePhraseCards } from "./use-phrase-cards.ts";
  * phrase opens in this one page, so the player stays while the Learner goes on. When the list opened
  * the page, Back leads to the row of the phrase that is open now.
  */
-export function PhrasePageOnPhone() {
+export function PhrasePageOnPhone({ onMeet }: Pick<PhraseCardScreenProps, "onMeet">) {
   const { card } = phrase.useLoaderData();
   const {
     access: store,
@@ -124,6 +124,7 @@ export function PhrasePageOnPhone() {
           if (!hasMoved.current) listScroll.returnTo(listName);
         })
       }
+      onMeet={onMeet}
       onDone={() => {
         if (toRow !== undefined) {
           toRow();

@@ -2,7 +2,7 @@ import type { PhraseGate, PhraseSummary, TopicSummary } from "@streetthai/conten
 import type { ListAccess } from "../../billing/last-access.ts";
 import { asTitle } from "../../lib/as-title.ts";
 import { nextOnHome, startOfTopic } from "./next-phrase.ts";
-import { openedIds, progressIn } from "./opened-phrases.ts";
+import { doneIds, progressIn } from "./opened-phrases.ts";
 import type { Places } from "./places.ts";
 
 /** The one filled button of an open Topic. */
@@ -56,7 +56,7 @@ export function topicAct({
     const isFirst = phrase.id === topic.scenes[0]?.phrases[0]?.id;
     return {
       ...act(phrase, isFirst ? "Start" : "Continue"),
-      ...(progressIn(topic, places).opened > 0 && { next: asTitle(phrase.meaning) }),
+      ...(progressIn(topic, places).done > 0 && { next: asTitle(phrase.meaning) }),
       notOpened: notOpenedIn(topic, places),
       isFinished,
       isAllFinished: false,
@@ -83,7 +83,7 @@ export function topicAct({
 }
 
 function notOpenedIn({ scenes }: TopicSummary, places: Places): readonly PhraseSummary[] {
-  const known = openedIds(places);
+  const known = doneIds(places);
   const phrases = scenes.flatMap((scene) => scene.phrases);
   const isNew = ({ id }: PhraseSummary) => !known.has(id);
   const hasGap = phrases.findIndex(isNew) < phrases.findLastIndex((phrase) => !isNew(phrase));

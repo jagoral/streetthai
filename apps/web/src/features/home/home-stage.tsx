@@ -3,6 +3,7 @@ import { useHydrated } from "@tanstack/react-router";
 import { useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import type { AudioPlayer } from "../../audio/audio-player.ts";
 import { useSlower, type SlowerStore } from "../../audio/slower-store.ts";
+import { useHeard } from "../../audio/use-heard.ts";
 import { useClipPlayback } from "../../audio/use-clip-playback.ts";
 import type { Clock } from "../../billing/clock.ts";
 import { Chevron } from "../../components/chevron.tsx";
@@ -69,7 +70,7 @@ export function HomeStage({
   hasSkipped = false,
   motion,
 }: HomeStageProps) {
-  const { next, isFinished, following, previous, opened, open, goOn, goBack } = useNextOnHome({
+  const { next, isFinished, following, previous, done, keep, meet, goOn, goBack } = useNextOnHome({
     content,
     places,
     hasPaidAccess,
@@ -97,11 +98,12 @@ export function HomeStage({
     playbackRate: isSlower ? slowerRate : 1,
   });
   const ride = useBallRide({ playback, line, motion });
+  useHeard(playback.status, meet);
   const openAndPlay = useCardPlayback({
     playback: {
       ...playback,
       toggle() {
-        open();
+        keep();
         playback.toggle();
       },
     },
@@ -115,7 +117,7 @@ export function HomeStage({
       },
     },
   });
-  const openedHere = next?.scene.phrases.filter(({ id }) => opened.has(id)).length ?? 0;
+  const doneHere = next?.scene.phrases.filter(({ id }) => done.has(id)).length ?? 0;
   const player = isWaiting ? { ...openAndPlay, toggle() {} } : openAndPlay;
   const isSilent = card !== undefined && url === undefined;
   useStageKeys({
@@ -203,11 +205,11 @@ export function HomeStage({
               <p className="flex flex-wrap items-center gap-x-3.5 text-ui-sm grand:text-ui-md">
                 <span className="text-muted-foreground">{next.topic.title}</span>
                 <span>{next.scene.title}</span>
-                <SceneMark scene={next.scene} voice={voice} next={next.index} opened={opened} />
+                <SceneMark scene={next.scene} voice={voice} next={next.index} done={done} />
                 <span className="sr-only">{`${next.index + 1} of ${next.scene.phrases.length}`}</span>
-                {openedHere > 0 && !isFinished && (
+                {doneHere > 0 && !isFinished && (
                   <span className="text-muted-foreground">
-                    {`${openedHere} of ${next.scene.phrases.length} opened`}
+                    {`${doneHere} of ${next.scene.phrases.length} done`}
                   </span>
                 )}
                 {line.clip?.source === "preview" && (

@@ -3,6 +3,7 @@ import { Link, linkOptions } from "@tanstack/react-router";
 import { useLayoutEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import type { AudioPlayer } from "../../audio/audio-player.ts";
 import type { SlowerStore } from "../../audio/slower-store.ts";
+import { useHeard } from "../../audio/use-heard.ts";
 import { useClipPlayback } from "../../audio/use-clip-playback.ts";
 import { iconButtonClassName } from "../../components/action-class.ts";
 import { Chevron } from "../../components/chevron.tsx";
@@ -69,6 +70,8 @@ export interface PhraseCardScreenProps {
   aside?: ((card: PhraseCard) => ReactNode) | undefined;
   /** Hears a tap on the arrow back to the list. */
   onBack?: () => void;
+  /** Hears that the learner has met the phrase: they heard their own line, or went on with Next or Done. */
+  onMeet?: (() => void) | undefined;
   /** Hears a tap on Done, which leads to the list too. */
   onDone?: () => void;
 }
@@ -110,6 +113,7 @@ export function PhraseCardScreen({
   foot,
   aside,
   onBack,
+  onMeet,
   onDone,
 }: PhraseCardScreenProps) {
   const leavingId = useRef<string | undefined>(undefined);
@@ -136,6 +140,7 @@ export function PhraseCardScreen({
     audio,
     url: large === undefined ? undefined : card.lines[voices.voice].clip?.url,
   });
+  useHeard(large === undefined ? playback.status : ownPlayback.status, onMeet);
   const back = wayBack({ list, topic, set, simple });
   const isEnd = nextId === undefined;
   const onward = (
@@ -147,7 +152,10 @@ export function PhraseCardScreen({
           : { to: "/phrases/$id", params: { id: nextId }, search: listSearch(list) }
       }
       onGo={neighbours.next === undefined ? undefined : () => swipe.current?.goOn()}
-      onDone={isEnd ? onDone : undefined}
+      onDone={() => {
+        onMeet?.();
+        if (isEnd) onDone?.();
+      }}
     />
   );
   return (
@@ -226,7 +234,10 @@ export function PhraseCardScreen({
         hand={swipe}
         neighbours={neighbours}
         list={list}
-        onOpen={onOpen}
+        onOpen={(other) => {
+          if (other.id === nextId) onMeet?.();
+          onOpen(other);
+        }}
         onLeave={() => {
           leavingId.current = card.id;
           setLeftId(card.id);

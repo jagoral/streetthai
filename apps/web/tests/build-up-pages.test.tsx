@@ -223,7 +223,7 @@ test("a sentence that was built has its tick in the Topic, and Home counts it an
   await expect.element(page.getByRole("heading", { level: 1, name: "Can I pay?" })).toBeVisible();
   const name = "Open: Can I pay by scanning a QR code?";
   const row = page.getByRole("link", { name, exact: true });
-  const ticked = page.getByRole("link", { name: `${name} Opened before.`, exact: true });
+  const ticked = page.getByRole("link", { name: `${name} Done before.`, exact: true });
   const homeText = async () => {
     await app.router.navigate({ to: "/" });
     await expect.element(page.getByText(/^Next .*take it to go, please$/)).toBeVisible();
@@ -237,7 +237,7 @@ test("a sentence that was built has its tick in the Topic, and Home counts it an
   await expect.element(page.getByText(/^The sentence is complete/)).toBeVisible();
   await app.router.navigate({ to: "/topics/$id", params: { id: "first-days" } });
   await expect.element(ticked).toBeVisible();
-  expect(await homeText()).toBe(home.replace(" 2 of 5.", " 2 of 5. 2 opened."));
+  expect(await homeText()).toBe(home.replace(" 2 of 5.", " 2 of 5. 2 done."));
 });
 
 test("after the last step Next says which new phrase comes, and opens it", async () => {
@@ -287,7 +287,7 @@ test("on a desktop the row stands over its Scene and in the list, where Up and D
     .toBeVisible();
   press("Escape");
   await expect
-    .element(page.getByRole("link", { name: "How much is this? Opened before." }))
+    .element(page.getByRole("link", { name: "How much is this?", exact: true }))
     .toHaveFocus();
 });
 

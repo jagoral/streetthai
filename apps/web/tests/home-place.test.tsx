@@ -1,6 +1,7 @@
 import { createContentCatalog, libraryFrom } from "@streetthai/content";
 import { describe, expect, test } from "vitest";
 import { page, userEvent } from "vitest/browser";
+import { ClipPlaybackError } from "../src/audio/audio-player.ts";
 import { lastAccessKey } from "../src/billing/last-access.ts";
 import { mountApp, useAppPage } from "./app-harness.tsx";
 import { daysAfter, learner } from "./billing-harness.ts";
@@ -30,17 +31,65 @@ const twoTopics = createContentCatalog(
   ]),
 );
 
-test("Start, a phrase and Back: Home stands at the phrase after it, also on the next visit", async () => {
+test("a phrase that was only opened stays the next one on Home, until it was heard", async () => {
   const local = new Map<string, string>();
-  const { router } = await mountApp("/", { local });
-  await page.getByRole("link", { name: "Start: Not spicy, please" }).click();
+  const { audio, router } = await mountApp("/", { local });
+  const start = page.getByRole("link", { name: "Start: Not spicy, please" });
+  await start.click();
   await expect.element(page.getByRole("heading", { name: "Not spicy, please" })).toBeVisible();
+  await router.navigate({ to: "/" });
+  await expect.element(start).toBeVisible();
+  await start.click();
+  await page.getByRole("button", { name: "Play your line" }).click();
+  await expect.poll(() => audio.started).toHaveLength(1);
   await router.navigate({ to: "/" });
   await expect.element(page.getByRole("link", { name: "Start: No chili, please" })).toBeVisible();
   expect(JSON.parse(local.get(placesKey) ?? "")).toEqual({
     opened: ["not-spicy"],
     recent: ["not-spicy"],
   });
+});
+
+test("Next phrase is done with the phrase it leaves, and the one it opens is still new", async () => {
+  const { address, router } = await mountApp("/");
+  await page.getByRole("link", { name: "Start: Not spicy, please" }).click();
+  await expect.element(page.getByRole("heading", { name: "Not spicy, please" })).toBeVisible();
+  await page.getByRole("link", { name: "Next phrase" }).click();
+  await expect.poll(address).toBe("/phrases/no-chili");
+  await router.navigate({ to: "/" });
+  await expect.element(page.getByRole("link", { name: "Start: No chili, please" })).toBeVisible();
+});
+
+test("a clip that could not load does not count as heard", async () => {
+  const { audio, router } = await mountApp("/phrases/not-spicy");
+  await page.getByRole("button", { name: "Play your line" }).click();
+  await expect.poll(() => audio.started).toHaveLength(1);
+  audio.fail(new ClipPlaybackError("offline"));
+  await expect.element(page.getByRole("alert")).toBeVisible();
+  await router.navigate({ to: "/" });
+  await expect.element(page.getByRole("link", { name: "Start: Not spicy, please" })).toBeVisible();
+});
+
+test("on a desktop Enter goes on and is done with the phrase, and Down only looks", async () => {
+  await page.viewport(1280, 800);
+  const { address, router } = await mountApp("/phrases/not-spicy");
+  const count = page.getByText(/^\d of 5 done$/);
+  await expect.element(page.getByRole("link", { name: /^Not spicy, please/ })).toBeVisible();
+  await userEvent.keyboard("{ArrowDown}");
+  await expect.poll(address).toBe("/phrases/no-chili");
+  await router.navigate({ to: "/" });
+  await expect.element(page.getByRole("button", { name: "Next phrase" })).toBeVisible();
+  expect(count.elements()).toEqual([]);
+  await router.navigate({ to: "/phrases/$id", params: { id: "not-spicy" } });
+  await expect.poll(address).toBe("/phrases/not-spicy");
+  page
+    .getByRole("link", { name: /^Not spicy, please/ })
+    .element()
+    .focus();
+  await userEvent.keyboard("{Enter}");
+  await expect.poll(address).toBe("/phrases/no-chili");
+  await router.navigate({ to: "/" });
+  await expect.element(count).toHaveTextContent("1 of 5 done");
 });
 
 test.each([
@@ -202,7 +251,7 @@ describe("Start of a later Topic", () => {
       await expect.poll(address).toBe("/phrases/pay-cash");
       await router.navigate({ to: "/" });
       await expect.element(home.getByText("The Scene pay", { exact: true })).toBeVisible();
-      await expect.element(home.getByText(/Less sweet, please/).first()).toBeVisible();
+      await expect.element(home.getByText(/I'll pay in cash/).first()).toBeVisible();
     },
   );
 });
@@ -212,7 +261,7 @@ test("Back on Home from the phrase that Start opened, Start has the focus", asyn
   await page.getByRole("link", { name: "Start: Not spicy, please" }).click();
   await expect.element(page.getByRole("heading", { name: "Not spicy, please" })).toBeVisible();
   router.history.back();
-  await expect.element(page.getByRole("link", { name: "Start: No chili, please" })).toHaveFocus();
+  await expect.element(page.getByRole("link", { name: "Start: Not spicy, please" })).toHaveFocus();
 });
 
 function startOfCity() {
