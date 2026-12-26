@@ -452,7 +452,14 @@
             ]
           }
         ],
-        "bestKnown": "where-from"
+        "bestKnown": "where-from",
+        "goodToKnow": {
+          "eaten-already": {
+            "title": "Older than hello",
+            "text": "As a greeting, sà-wàt-dii, hello, is less than a hundred years old: a scholar introduced it in the 1930s. Before that, people asked questions such as “Have you eaten yet?”, and many still do.",
+            "confirmedBy": "ai"
+          }
+        }
       },
       "nativeReads": "sample",
       "isTestOnly": false,
