@@ -217,7 +217,7 @@ const pwaApi = findPwaApi(pwaPlugins);
 const filesTogether = [
   {
     name: "every-page",
-    test: /\/src\/(?:components\/(?:action-class|backdrop-class|close-icon|logo-mark|ui\/modal-backdrop|warning-icon)|lib\/(?:logo-paths|reduced-motion)|ride\/ride-motion)\.tsx?$/,
+    test: /\/src\/(?:components\/(?:action-class|backdrop-class|close-icon|logo-mark|warning-icon)|lib\/(?:logo-paths|reduced-motion)|ride\/ride-motion)\.tsx?$/,
     includeDependenciesRecursively: false,
   },
   {
