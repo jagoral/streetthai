@@ -10,6 +10,7 @@ import { VitePWA, type VitePWAOptions, type VitePluginPWAAPI } from "vite-plugin
 import { APP_TAGLINE } from "./src/app-tagline.ts";
 import { loadBuildContent } from "./src/build-content.ts";
 import { BUILD_MODE } from "./src/build-mode.ts";
+import { writePlatesInPage } from "./src/features/food/plates-in-page.ts";
 import { writePrecacheBundles } from "./src/service-worker/write-bundles.ts";
 import { tokensInStylesheet } from "./src/tokens-in-stylesheet.ts";
 
@@ -184,6 +185,7 @@ export const nitroOptions = {
   hooks: {
     "vite:compile:before": async (app) => {
       nitroPublicDir = app.options.output.publicDir;
+      if (dishes.length > 0) writePlatesInPage(nitroPublicDir);
       await pwaApi.generateSW();
       await writePrecacheBundles(nitroPublicDir);
     },
