@@ -108,6 +108,20 @@ test("the card fills the screen with the meaning and boxless tone syllables, and
   expect(designTokens.light.tone.mid).toBe(designTokens.light.color.foreground);
 });
 
+test("the call for help says under its title that it is only for real danger", async () => {
+  const [card] = seedPhrases();
+  if (card === undefined) throw new Error("the seed has no phrase cards");
+  await page.viewport(360, 640);
+  mountCard({ ...card, id: "help-me" }, new FakeAudioPlayer());
+  const warning = page.getByText("Only for real danger");
+  await expect.element(warning).toBeVisible();
+  const title = page.getByRole("heading", { level: 1 }).element();
+  const strokes = page.getByRole("main").element().querySelector('[data-slot="tone-syllables"]');
+  if (strokes === null) throw new Error("the card has no phrase");
+  expect(boxOf(warning.element()).top).toBeGreaterThanOrEqual(boxOf(title).bottom);
+  expect(boxOf(warning.element()).bottom).toBeLessThanOrEqual(boxOf(strokes).top);
+});
+
 test("at 200% text the card grows past the screen instead of clipping", async () => {
   await page.viewport(390, 844);
   mountCard(worstCaseCard(), new FakeAudioPlayer());
