@@ -26,6 +26,7 @@
         "id": "getting-to-know-you",
         "title": "Getting to know you",
         "phrases": [
+          "how-long-staying",
           "im-thirty",
           "what-to-call-you",
           "came-with-partner",
@@ -1922,6 +1923,282 @@
                   "starts": [0.08, 0.24, 0.6, 0.92, 1.1, 1.24, 1.48, 1.74, 1.94],
                   "ends": [0.22, 0.58, 0.92, 1.1, 1.24, 1.48, 1.74, 1.94, 2.16],
                   "length": 2.32
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "how-long-staying",
+      "status": "generated",
+      "meaning": "How long are you staying?",
+      "tip": "Jà, will, asks about the time ahead. For the time until now, ask yùu maa naan kɛ̂ɛ-nǎi lɛ́ɛo, how long have you been here?",
+      "lines": {
+        "male": {
+          "thai": "จะอยู่นานแค่ไหนครับ",
+          "particle": "kráp",
+          "syllables": [
+            {
+              "soundSpelling": "jà",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "yùu",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "naan",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kɛ̂ɛ",
+              "tone": "falling",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "nǎi",
+              "tone": "rising",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kráp",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["will", "stay", "long time", "how much"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/about-me/how-long-staying-male-7b56511f66dd.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.12, 0.3, 0.58, 0.92, 1.18, 1.5],
+              "ends": [0.3, 0.58, 0.92, 1.18, 1.5, 1.76],
+              "length": 1.96
+            }
+          }
+        },
+        "female": {
+          "thai": "จะอยู่นานแค่ไหนคะ",
+          "particle": "ká",
+          "syllables": [
+            {
+              "soundSpelling": "jà",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "yùu",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "naan",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kɛ̂ɛ",
+              "tone": "falling",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "nǎi",
+              "tone": "rising",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "ká",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["will", "stay", "long time", "how much"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/about-me/how-long-staying-female-e5259a8f96d5.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.14, 0.34, 0.66, 0.98, 1.26, 1.6],
+              "ends": [0.32, 0.64, 0.98, 1.26, 1.6, 1.82],
+              "length": 2.01
+            }
+          }
+        }
+      },
+      "replyVariants": [
+        {
+          "meaning": "Two more weeks.",
+          "lines": {
+            "male": {
+              "thai": "อีกสองอาทิตย์ครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "ìik",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "sɔ̌ɔng",
+                  "tone": "rising",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "aa",
+                  "tone": "mid",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "tít",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["another", "two", "week"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/about-me/how-long-staying-reply-1-male-5636d82de798.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.1, 0.4, 0.7, 0.84, 1.18],
+                  "ends": [0.36, 0.7, 0.84, 1.18, 1.48],
+                  "length": 1.7
+                }
+              }
+            },
+            "female": {
+              "thai": "อีกสองอาทิตย์ค่ะ",
+              "particle": "kâ",
+              "syllables": [
+                {
+                  "soundSpelling": "ìik",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "sɔ̌ɔng",
+                  "tone": "rising",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "aa",
+                  "tone": "mid",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "tít",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kâ",
+                  "tone": "falling",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["another", "two", "week"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/about-me/how-long-staying-reply-1-female-2a37d6083003.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.1, 0.38, 0.7, 0.86, 1.2],
+                  "ends": [0.36, 0.7, 0.84, 1.2, 1.46],
+                  "length": 1.72
+                }
+              }
+            }
+          }
+        },
+        {
+          "meaning": "I don't know yet.",
+          "lines": {
+            "male": {
+              "thai": "ยังไม่รู้เลยครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "yang",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "mâi",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "rúu",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ləəi",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["still", "not", "know", "at all"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/about-me/how-long-staying-reply-2-male-e851c166a3a4.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.3, 0.54, 0.72, 1.08, 1.3],
+                  "ends": [0.54, 0.72, 1.08, 1.3, 1.6],
+                  "length": 1.8
+                }
+              }
+            },
+            "female": {
+              "thai": "ยังไม่รู้เลยค่ะ",
+              "particle": "kâ",
+              "syllables": [
+                {
+                  "soundSpelling": "yang",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "mâi",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "rúu",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ləəi",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kâ",
+                  "tone": "falling",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["still", "not", "know", "at all"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/about-me/how-long-staying-reply-2-female-1e14cfd12737.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.22, 0.42, 0.72, 0.98, 1.22],
+                  "ends": [0.42, 0.72, 0.96, 1.22, 1.52],
+                  "length": 1.78
                 }
               }
             }

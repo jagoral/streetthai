@@ -34,6 +34,11 @@
         ]
       },
       {
+        "id": "after-dinner",
+        "title": "After dinner",
+        "phrases": ["live-with-family", "have-any-children", "have-any-pets", "everyone-is-kind"]
+      },
+      {
         "id": "time-to-go",
         "title": "Say goodbye",
         "phrases": ["have-to-go-now", "thank-you-for-today", "come-and-visit-me", "get-home-safely"]
@@ -3187,6 +3192,1080 @@
                   "starts": [0.1, 0.34, 0.58, 0.9, 1.18],
                   "ends": [0.34, 0.58, 0.9, 1.18, 1.52],
                   "length": 1.78
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "live-with-family",
+      "status": "generated",
+      "meaning": "Do you live with your family?",
+      "tip": "Many adults in Thailand live with their family, so this is a normal and warm question.",
+      "lines": {
+        "male": {
+          "thai": "อยู่กับครอบครัวไหมครับ",
+          "particle": "kráp",
+          "syllables": [
+            {
+              "soundSpelling": "yùu",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "gàp",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "krɔ̂ɔp",
+              "tone": "falling",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "krua",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "mái",
+              "tone": "high",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kráp",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["live", "with", "family", "or not?"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/visiting/live-with-family-male-e99564c26e1d.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.22, 0.52, 0.76, 1.1, 1.4, 1.56],
+              "ends": [0.52, 0.76, 1.1, 1.4, 1.56, 1.88],
+              "length": 2.14
+            }
+          }
+        },
+        "female": {
+          "thai": "อยู่กับครอบครัวไหมคะ",
+          "particle": "ká",
+          "syllables": [
+            {
+              "soundSpelling": "yùu",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "gàp",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "krɔ̂ɔp",
+              "tone": "falling",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "krua",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "mái",
+              "tone": "high",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "ká",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["live", "with", "family", "or not?"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/visiting/live-with-family-female-519becb23dec.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.2, 0.46, 0.68, 0.98, 1.24, 1.44],
+              "ends": [0.46, 0.68, 0.98, 1.24, 1.44, 1.68],
+              "length": 1.88
+            }
+          }
+        }
+      },
+      "replyVariants": [
+        {
+          "meaning": "Yes, with my parents.",
+          "lines": {
+            "male": {
+              "thai": "อยู่กับพ่อแม่ครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "yùu",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "gàp",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "pɔ̂ɔ",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "mɛ̂ɛ",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["live", "with", "father", "mother"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/visiting/live-with-family-reply-1-male-c6de3e5188e6.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.2, 0.5, 0.78, 1.06, 1.44],
+                  "ends": [0.5, 0.78, 1.06, 1.44, 1.76],
+                  "length": 1.99
+                }
+              }
+            },
+            "female": {
+              "thai": "อยู่กับพ่อแม่ค่ะ",
+              "particle": "kâ",
+              "syllables": [
+                {
+                  "soundSpelling": "yùu",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "gàp",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "pɔ̂ɔ",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "mɛ̂ɛ",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kâ",
+                  "tone": "falling",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["live", "with", "father", "mother"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/visiting/live-with-family-reply-1-female-d1c27ff3f356.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.18, 0.44, 0.72, 1, 1.44],
+                  "ends": [0.44, 0.72, 1, 1.42, 1.7],
+                  "length": 1.93
+                }
+              }
+            }
+          }
+        },
+        {
+          "meaning": "No, I live alone.",
+          "lines": {
+            "male": {
+              "thai": "เปล่า อยู่คนเดียวครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "bplàao",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "yùu",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kon",
+                  "tone": "mid",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "diao",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["no", "live", "alone"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/visiting/live-with-family-reply-2-male-e446e48588f9.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.1, 1.34, 1.54, 1.7, 2],
+                  "ends": [0.44, 1.54, 1.7, 2, 2.28],
+                  "length": 2.38
+                }
+              }
+            },
+            "female": {
+              "thai": "เปล่า อยู่คนเดียวค่ะ",
+              "particle": "kâ",
+              "syllables": [
+                {
+                  "soundSpelling": "bplàao",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "yùu",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kon",
+                  "tone": "mid",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "diao",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kâ",
+                  "tone": "falling",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["no", "live", "alone"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/visiting/live-with-family-reply-2-female-f150b54b1ded.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.08, 1.32, 1.52, 1.7, 2.08],
+                  "ends": [0.68, 1.52, 1.7, 2.08, 2.34],
+                  "length": 2.53
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "have-any-children",
+      "status": "generated",
+      "meaning": "Do you have any children?",
+      "tip": "This is a normal question in Thailand. If somebody answers in one word, do not ask more, and talk about something else.",
+      "lines": {
+        "male": {
+          "thai": "มีลูกไหมครับ",
+          "particle": "kráp",
+          "syllables": [
+            {
+              "soundSpelling": "mii",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "lûuk",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "mái",
+              "tone": "high",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kráp",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["have", "child", "or not?"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/visiting/have-any-children-male-638ed3396fd4.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.3, 0.62, 0.92, 1.1],
+              "ends": [0.62, 0.9, 1.1, 1.48],
+              "length": 1.67
+            }
+          }
+        },
+        "female": {
+          "thai": "มีลูกไหมคะ",
+          "particle": "ká",
+          "syllables": [
+            {
+              "soundSpelling": "mii",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "lûuk",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "mái",
+              "tone": "high",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "ká",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["have", "child", "or not?"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/visiting/have-any-children-female-d562de4eb6b3.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.18, 0.48, 0.8, 1],
+              "ends": [0.48, 0.8, 1, 1.24],
+              "length": 1.46
+            }
+          }
+        }
+      },
+      "replyVariants": [
+        {
+          "meaning": "I have two.",
+          "lines": {
+            "male": {
+              "thai": "มีสองคนครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "mii",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "sɔ̌ɔng",
+                  "tone": "rising",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kon",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["have", "two", "people"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/visiting/have-any-children-reply-1-male-cc830a34b28d.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.28, 0.62, 1, 1.34],
+                  "ends": [0.62, 1, 1.34, 1.66],
+                  "length": 1.88
+                }
+              }
+            },
+            "female": {
+              "thai": "มีสองคนค่ะ",
+              "particle": "kâ",
+              "syllables": [
+                {
+                  "soundSpelling": "mii",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "sɔ̌ɔng",
+                  "tone": "rising",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kon",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kâ",
+                  "tone": "falling",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["have", "two", "people"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/visiting/have-any-children-reply-1-female-2555ecf1ed81.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.2, 0.54, 0.98, 1.4],
+                  "ends": [0.54, 0.98, 1.38, 1.68],
+                  "length": 1.88
+                }
+              }
+            }
+          }
+        },
+        {
+          "meaning": "Not yet.",
+          "lines": {
+            "male": {
+              "thai": "ยังไม่มีครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "yang",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "mâi",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "mii",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["still", "not", "have"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/visiting/have-any-children-reply-2-male-96b6042b2c40.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.32, 0.58, 0.86, 1.24],
+                  "ends": [0.56, 0.86, 1.24, 1.58],
+                  "length": 1.83
+                }
+              }
+            },
+            "female": {
+              "thai": "ยังไม่มีค่ะ",
+              "particle": "kâ",
+              "syllables": [
+                {
+                  "soundSpelling": "yang",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "mâi",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "mii",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kâ",
+                  "tone": "falling",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["still", "not", "have"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/visiting/have-any-children-reply-2-female-b1223f493d28.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.22, 0.46, 0.76, 1.18],
+                  "ends": [0.46, 0.76, 1.16, 1.48],
+                  "length": 1.7
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "have-any-pets",
+      "status": "generated",
+      "meaning": "Do you have any pets?",
+      "tip": "Líang here means to keep an animal. To ask about one kind, say líang mɛɛo mái, do you have a cat?",
+      "lines": {
+        "male": {
+          "thai": "เลี้ยงสัตว์ไหมครับ",
+          "particle": "kráp",
+          "syllables": [
+            {
+              "soundSpelling": "líang",
+              "tone": "high",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "sàt",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "mái",
+              "tone": "high",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kráp",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["keep", "animal", "or not?"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/visiting/have-any-pets-male-01ce7d377938.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.28, 0.76, 1.02, 1.2],
+              "ends": [0.76, 1.02, 1.2, 1.54],
+              "length": 1.78
+            }
+          }
+        },
+        "female": {
+          "thai": "เลี้ยงสัตว์ไหมคะ",
+          "particle": "ká",
+          "syllables": [
+            {
+              "soundSpelling": "líang",
+              "tone": "high",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "sàt",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "mái",
+              "tone": "high",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "ká",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["keep", "animal", "or not?"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/visiting/have-any-pets-female-67d31f3d2d40.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.18, 0.64, 0.88, 1.1],
+              "ends": [0.64, 0.88, 1.1, 1.34],
+              "length": 1.57
+            }
+          }
+        }
+      },
+      "replyVariants": [
+        {
+          "meaning": "I have a cat.",
+          "lines": {
+            "male": {
+              "thai": "เลี้ยงแมวตัวนึงครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "líang",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "mɛɛo",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "dtua",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "nʉng",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["keep", "cat", "animal", "one"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/visiting/have-any-pets-reply-1-male-990ce6ce51ea.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.26, 0.68, 1.12, 1.34, 1.68],
+                  "ends": [0.68, 1.12, 1.34, 1.66, 1.9],
+                  "length": 1.93
+                }
+              }
+            },
+            "female": {
+              "thai": "เลี้ยงแมวตัวนึงค่ะ",
+              "particle": "kâ",
+              "syllables": [
+                {
+                  "soundSpelling": "líang",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "mɛɛo",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "dtua",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "nʉng",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kâ",
+                  "tone": "falling",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["keep", "cat", "animal", "one"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/visiting/have-any-pets-reply-1-female-300b13019099.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.16, 0.56, 0.98, 1.24, 1.62],
+                  "ends": [0.56, 0.98, 1.24, 1.62, 1.92],
+                  "length": 2.09
+                }
+              }
+            }
+          }
+        },
+        {
+          "meaning": "I have two dogs.",
+          "lines": {
+            "male": {
+              "thai": "มีหมาสองตัวครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "mii",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "mǎa",
+                  "tone": "rising",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "sɔ̌ɔng",
+                  "tone": "rising",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "dtua",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["have", "dog", "two", "animal"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/visiting/have-any-pets-reply-2-male-d19027eef9eb.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.2, 0.48, 0.86, 1.24, 1.58],
+                  "ends": [0.46, 0.84, 1.24, 1.58, 1.84],
+                  "length": 2.04
+                }
+              }
+            },
+            "female": {
+              "thai": "มีหมาสองตัวค่ะ",
+              "particle": "kâ",
+              "syllables": [
+                {
+                  "soundSpelling": "mii",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "mǎa",
+                  "tone": "rising",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "sɔ̌ɔng",
+                  "tone": "rising",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "dtua",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kâ",
+                  "tone": "falling",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["have", "dog", "two", "animal"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/visiting/have-any-pets-reply-2-female-79bf2f276264.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.2, 0.46, 0.84, 1.22, 1.6],
+                  "ends": [0.46, 0.82, 1.2, 1.6, 1.88],
+                  "length": 2.06
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "everyone-is-kind",
+      "status": "generated",
+      "meaning": "Everyone here is so kind.",
+      "tip": "Say it when people have welcomed or helped you. To one person, say jai-dii jang, you are so kind.",
+      "lines": {
+        "male": {
+          "thai": "คนที่นี่ใจดีทุกคนเลยครับ",
+          "particle": "kráp",
+          "syllables": [
+            {
+              "soundSpelling": "kon",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "tîi",
+              "tone": "falling",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "nîi",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "jai",
+              "tone": "mid",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "dii",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "túk",
+              "tone": "high",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "kon",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "ləəi",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kráp",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["people", "here", "kind", "everyone", "really"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/visiting/everyone-is-kind-male-0d8a0f325e31.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.14, 0.4, 0.58, 1.22, 1.5, 1.7, 1.96, 2.2, 2.44],
+              "ends": [0.4, 0.58, 1.22, 1.5, 1.7, 1.94, 2.2, 2.42, 2.74],
+              "length": 2.93
+            }
+          }
+        },
+        "female": {
+          "thai": "คนที่นี่ใจดีทุกคนเลยค่ะ",
+          "particle": "kâ",
+          "syllables": [
+            {
+              "soundSpelling": "kon",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "tîi",
+              "tone": "falling",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "nîi",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "jai",
+              "tone": "mid",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "dii",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "túk",
+              "tone": "high",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "kon",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "ləəi",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kâ",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["people", "here", "kind", "everyone", "really"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/visiting/everyone-is-kind-female-b510aae8b539.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.24, 0.52, 0.7, 1.44, 1.76, 1.96, 2.18, 2.42, 2.66],
+              "ends": [0.52, 0.7, 1.44, 1.76, 1.96, 2.18, 2.42, 2.66, 2.96],
+              "length": 3.16
+            }
+          }
+        }
+      },
+      "replyVariants": [
+        {
+          "meaning": "Thank you!",
+          "lines": {
+            "male": {
+              "thai": "ขอบคุณครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "kɔ̀ɔp",
+                  "tone": "low",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "kun",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["thank you"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/greetings/thank-you-male-be670d876822.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.22, 0.6, 0.88],
+                  "ends": [0.58, 0.88, 1.3],
+                  "length": 1.65
+                }
+              }
+            },
+            "female": {
+              "thai": "ขอบคุณค่ะ",
+              "particle": "kâ",
+              "syllables": [
+                {
+                  "soundSpelling": "kɔ̀ɔp",
+                  "tone": "low",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "kun",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kâ",
+                  "tone": "falling",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["thank you"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/greetings/thank-you-female-48b868ba198f.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.16, 0.52, 0.9],
+                  "ends": [0.52, 0.88, 1.36],
+                  "length": 1.59
+                }
+              }
+            }
+          }
+        },
+        {
+          "meaning": "You are kind too.",
+          "lines": {
+            "male": {
+              "thai": "พี่ก็ใจดีเหมือนกันครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "pîi",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "gɔ̂ɔ",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "jai",
+                  "tone": "mid",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "dii",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "mʉ̌an",
+                  "tone": "rising",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "gan",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["you", "then", "kind", "also"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/visiting/everyone-is-kind-reply-2-male-58695d3a4645.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.14, 0.56, 1.14, 1.48, 1.68, 1.92, 2.18],
+                  "ends": [0.56, 1.14, 1.46, 1.68, 1.92, 2.18, 2.48],
+                  "length": 2.66
+                }
+              }
+            },
+            "female": {
+              "thai": "พี่ก็ใจดีเหมือนกันค่ะ",
+              "particle": "kâ",
+              "syllables": [
+                {
+                  "soundSpelling": "pîi",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "gɔ̂ɔ",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "jai",
+                  "tone": "mid",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "dii",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "mʉ̌an",
+                  "tone": "rising",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "gan",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kâ",
+                  "tone": "falling",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["you", "then", "kind", "also"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/visiting/everyone-is-kind-reply-2-female-8728924ac0d6.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.14, 0.56, 1, 1.34, 1.54, 1.82, 2.1],
+                  "ends": [0.56, 1, 1.34, 1.54, 1.8, 2.1, 2.4],
+                  "length": 2.61
                 }
               }
             }
