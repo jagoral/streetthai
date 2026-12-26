@@ -71,6 +71,17 @@ test("the phrases done in the Scene have their colour, and the ball waits at the
     .toBeVisible();
 });
 
+test("a sentence that a Build-up ended in has its colour further on, and the ball stays", async () => {
+  mountHome({ opened: ["not-spicy"], built: ["check-bill"] });
+
+  await expect.element(page.getByText(/ 2 of 5\. 2 opened\.$/)).toBeInTheDocument();
+  const done = all("path-stroke").map(
+    ({ parentElement }) => parentElement?.querySelector('[data-slot="path-stroke-done"]') !== null,
+  );
+  expect(done).toEqual([true, false, false, false, true]);
+  expectBallAt(1);
+});
+
 test("after the last phrase of a Scene, Home shows the next Scene in grey", async () => {
   mountHome({ opened: courseUpTo(frozenCatalog, "check-bill") });
 
@@ -226,11 +237,18 @@ function noStorage(): never {
 interface HomeSetup {
   /** The phrases the Learner has opened, the last one last. */
   opened?: readonly string[];
+  /** The phrases that a Build-up ended in. */
+  built?: readonly string[];
   memory?: StageMemory;
 }
 
-function mountHome({ opened = [], memory = createStageMemory() }: HomeSetup = {}): MountedRoutes {
+function mountHome({
+  opened = [],
+  built = [],
+  memory = createStageMemory(),
+}: HomeSetup = {}): MountedRoutes {
   const source = homeSource(frozenCatalog, opened);
+  for (const id of built) source.places.build({ id });
   const focusReturn = createFocusReturn();
   const routes = mountRoutes({
     initialPath: "/",
