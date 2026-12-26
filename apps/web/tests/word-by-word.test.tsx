@@ -123,7 +123,7 @@ test("More explains the large line, also a reply, says whose it is, and has no r
   await expect.element(hears).not.toBeInTheDocument();
 
   await userEvent.keyboard("{Escape}");
-  await page.getByRole("button", { name: /^You say: Can I pay by scanning/ }).click();
+  await page.getByRole("button", { name: /^Back to Can I pay by scanning/ }).click();
   await more.click();
   await expect.element(hears).toHaveAttribute("aria-expanded", "true");
   const yours = page.getByRole("list", { name: "You say: Can I pay by scanning a QR code?" });

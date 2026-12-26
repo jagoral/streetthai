@@ -133,7 +133,7 @@ test("a reply takes the place of the sentence, which waits at the top, and the w
   expect(slot("step-voice").textContent, "nothing speaks over the reply").toBe("");
   await expect.element(page.getByRole("button", { name: "Next phrase" })).toBeVisible();
 
-  await page.getByRole("button", { name: /^You say: / }).click();
+  await page.getByRole("button", { name: /^Back to / }).click();
   await expect.element(sentence).toBeVisible();
   await expect.element(sentence).toHaveFocus();
   await expect.poll(() => app.audio.started).toHaveLength(2);
@@ -199,7 +199,7 @@ test("More on the last step explains the large line word by word, theirs or your
   await expect.element(page.getByRole("list", { name: /^They may say: / })).toBeVisible();
   await userEvent.keyboard("{Escape}");
   await expect.element(opener).not.toBeInTheDocument();
-  click(page.getByRole("button", { name: /^You say: / }).element());
+  click(page.getByRole("button", { name: /^Back to / }).element());
   click(more.element());
   await expect.element(page.getByRole("list", { name: /^You say: / })).toBeVisible();
 });

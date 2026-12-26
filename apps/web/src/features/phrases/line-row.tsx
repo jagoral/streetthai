@@ -18,6 +18,8 @@ export const lineRowsClassName =
 export interface LineRowPartsProps {
   /** Who says it, such as "They may say". */
   label: string;
+  /** What stands before the label, such as an arrow back. */
+  lead?: ReactNode;
   /** What stands beside the label and is no button, such as `SavedMark`. */
   mark?: ReactNode;
   /** The English of the line, without its last full stop. */
@@ -33,7 +35,14 @@ export interface LineRowPartsProps {
  * what a tap does. With large text the label stands over the sentence. The element around it needs a
  * `@container` and one of the classes above.
  */
-export function LineRowParts({ label, mark, sentence, sign, isLarge = false }: LineRowPartsProps) {
+export function LineRowParts({
+  label,
+  lead,
+  mark,
+  sentence,
+  sign,
+  isLarge = false,
+}: LineRowPartsProps) {
   return (
     <>
       <span
@@ -42,6 +51,9 @@ export function LineRowParts({ label, mark, sentence, sign, isLarge = false }: L
           !isLarge && "text-muted-foreground",
         )}
       >
+        {lead !== undefined && (
+          <span className="mr-1.5 -ml-1 inline-block align-[-0.1875rem]">{lead}</span>
+        )}
         {label}
         {mark !== undefined && <span className="ml-2 inline-block align-[-0.1875rem]">{mark}</span>}
       </span>{" "}

@@ -47,7 +47,7 @@ if (!firstReply || !secondReply) throw new Error("the card needs two Reply Varia
 const playTheirs = page.getByRole("button", { name: "Play their line" });
 const title = page.getByRole("heading", { level: 1 });
 const rows = {
-  own: page.getByRole("button", { name: /^You say: / }),
+  own: page.getByRole("button", { name: /^Back to / }),
   first: page.getByRole("button", { name: /^They may say: / }),
   second: page.getByRole("button", { name: /^or: / }),
 };
