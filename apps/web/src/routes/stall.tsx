@@ -1,6 +1,7 @@
 import { stallTopic } from "@streetthai/content";
 import { createFileRoute, redirect, useHydrated } from "@tanstack/react-router";
 import { useState } from "react";
+import { z } from "zod";
 import type { Place } from "../features/conversation/conversation-run.ts";
 import { ConversationScreen } from "../features/conversation/conversation-screen.tsx";
 import { useLearnerVoice } from "../features/learner/use-learner-voice.ts";
@@ -10,6 +11,7 @@ import { pageTitle } from "../lib/page-title.ts";
 import { ByWidth } from "../stage/by-width.tsx";
 
 export const Route = createFileRoute("/stall")({
+  validateSearch: z.object({ price: z.literal("curves").optional().catch(undefined) }),
   loader: async ({ context: { content } }) => {
     const talk = await content.getStallTalk();
     if (talk === undefined)
@@ -32,6 +34,7 @@ interface StallProps {
 function Stall({ isWide }: StallProps) {
   const { talk } = Route.useLoaderData();
   const { audio, db } = Route.useRouteContext();
+  const { price } = Route.useSearch();
   const leave = useStallPage();
   const isHydrated = useHydrated();
   const [firstRound] = useState(() =>
@@ -46,6 +49,7 @@ function Stall({ isWide }: StallProps) {
       isSettled={isHydrated}
       firstPlace={firstLine}
       firstRound={firstRound}
+      showsPriceCurves={price === "curves"}
       onLeave={leave}
       onSkip={leave}
       onDone={leave}

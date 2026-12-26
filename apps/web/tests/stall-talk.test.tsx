@@ -202,6 +202,13 @@ test("before the pick every price is one plain stroke of the same size, and then
   expect(seen).toEqual([first, first, first]);
 });
 
+test("to compare, the address with curves shows them before the pick, and still no words", async () => {
+  await openTalk({ part: "stall", key: "price" }, stall, { showsPriceCurves: true });
+  expect(largeStrokes().length).toBeGreaterThan(1);
+  expect(largeStrokes()).not.toContain("text-stroke-locked");
+  expect(largeWords()).toEqual([]);
+});
+
 test("on a desktop the numbers pick a price", async () => {
   await page.viewport(1280, 720);
   const { audio, motion } = await openPrice(true);

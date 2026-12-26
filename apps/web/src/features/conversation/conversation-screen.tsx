@@ -74,6 +74,8 @@ export interface ConversationScreenProps {
   firstChoices?: Choices;
   /** Which of the prices the seller names first. */
   firstRound?: number;
+  /** Whether the curves of a price show before the Learner has picked it. */
+  showsPriceCurves?: boolean;
   /** Whether the neighbour says the first line at once, because Start has just been pressed. */
   isGreeted?: boolean;
   /** Whether Back leaves from the page with the lines, because a row opened that page. */
@@ -110,6 +112,7 @@ export function ConversationScreen({
   firstPlace = theStart,
   firstChoices = noChoices,
   firstRound = 0,
+  showsPriceCurves = false,
   isGreeted = false,
   leavesFromLines = false,
   visit = "",
@@ -156,13 +159,14 @@ export function ConversationScreen({
   });
   const openAt = all.findIndex(({ key }) => key === step?.key);
   const ruler = useTextRuler(look.meaningSize);
+  const isPlain = isAskingPrice(run) && !showsPriceCurves;
   const fitted = useMemo(
     () =>
       step &&
-      (isAskingPrice(run)
+      (isPlain
         ? plainConversationLine(step, look.line)
         : fitConversationLine(step, run, look.line, ruler)),
-    [look.line, ruler, run, step],
+    [isPlain, look.line, ruler, run, step],
   );
   const wordNames = useMemo(() => {
     const greeting = place.part === "learn" ? own.slice(0, 1) : [];
@@ -194,7 +198,7 @@ export function ConversationScreen({
 
   const space = look.spaceAround(tallest);
 
-  const goal = goalOf({ run, step, fitted, own, ownFits });
+  const goal = goalOf({ run, step, fitted, isPlain, own, ownFits });
   noteBefore.current = useConversationMotion({
     root,
     layer,
@@ -614,11 +618,13 @@ function takesKey(key: string): boolean {
 
 interface GoalOptions extends Pick<ReturnType<typeof useConversation>, "run" | "step" | "own"> {
   readonly fitted: BallGoal["fitted"] | undefined;
+  /** Whether the line shows as one plain stroke. */
+  readonly isPlain: boolean;
   readonly ownFits: readonly BallGoal["fitted"][];
 }
 
 /** Where the ball belongs: at the start of a line that nobody has said yet, and at its end after that. */
-function goalOf({ run, step, fitted, own, ownFits }: GoalOptions): BallGoal | undefined {
+function goalOf({ run, step, fitted, isPlain, own, ownFits }: GoalOptions): BallGoal | undefined {
   const { saying, place } = run;
   if (run.isWriting) return undefined;
   if (step === undefined || fitted === undefined) {
@@ -644,7 +650,7 @@ function goalOf({ run, step, fitted, own, ownFits }: GoalOptions): BallGoal | un
   return {
     line: "key" in place ? `${place.part}-${place.key}` : place.part,
     fitted,
-    spoken: isAskingPrice(run) ? asOneSound(step.line) : step.line,
+    spoken: isPlain ? asOneSound(step.line) : step.line,
     stroke: isOver ? fitted.strokes.length - 1 : Math.max(0, gap),
     progress: isOver ? 1 : 0,
     isRing: step.speaker === "you" && !isOver && !isSaid,

@@ -12,6 +12,7 @@ import { glide } from "./build-up-harness.tsx";
 import { pageReady } from "./page-changed.ts";
 
 export interface OpenOptions {
+  showsPriceCurves?: boolean;
   readonly motion?: FakeRideMotion;
   readonly wordMotion?: LandingMotion;
   readonly soundStarts?: SoundStart;
@@ -53,6 +54,7 @@ export async function openConversation(place: Place, options: OpenOptions = {}):
     talk,
     isWide = false,
     isGreeted = false,
+    showsPriceCurves = false,
   } = options;
   const audio = new FakeAudioPlayer();
   const log: string[] = [];
@@ -65,6 +67,7 @@ export async function openConversation(place: Place, options: OpenOptions = {}):
         path: "/",
         component: () => (
           <ConversationScreen
+            showsPriceCurves={showsPriceCurves}
             conversation={talk ?? conversation}
             voice={learner}
             audio={audio}
