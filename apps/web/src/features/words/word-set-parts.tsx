@@ -84,16 +84,12 @@ export function Hint({ line, state, hasSound, className }: HintProps) {
   );
 }
 
-export interface SetNoteProps extends SetProps {
-  cards: readonly RowCard[];
-}
-
 /** What the lines and colours of the words mean, or the note of the set. */
-export function SetNote({ set, cards }: SetNoteProps) {
+export function SetNote({ set }: SetProps) {
   const { note = "Each line and colour shows how your voice moves." } = set;
   return (
     <p className="text-[14px] leading-5.5 text-pretty text-muted-foreground lg:text-[0.875rem] grand:text-ui-md">
-      {noteParts(note, cards).map(({ text, tone }, index) =>
+      {noteParts(note).map(({ text, tone }, index) =>
         tone === undefined ? (
           text
         ) : (

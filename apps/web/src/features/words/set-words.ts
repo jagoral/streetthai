@@ -62,20 +62,18 @@ export interface LetterPart {
 }
 
 /**
- * The note of a set in parts. A part has a tone when it is Sound Spelling, which is a word of one syllable
- * that a line of this set says.
+ * The note of a set in parts. Every syllable of Sound Spelling has its tone, which its mark says. One without
+ * a mark is a mid tone when a hyphen joins it to Sound Spelling, or when it is one of `midSyllables`. Some of
+ * those are English words too (pan, gin), so a test names every note that says them.
  */
-export function noteParts(note: string, cards: readonly RowCard[]): readonly NotePart[] {
-  const tones = new Map(
-    cards
-      .flatMap(({ lines }) => spokenWords(lines.male.syllables))
-      .flatMap(([first, ...more]) =>
-        first === undefined || more.length > 0 ? [] : [[first.soundSpelling, first.tone] as const],
-      ),
-  );
-  return note.split(/([\p{L}\p{M}]+)/u).flatMap((text): readonly NotePart[] => {
+export function noteParts(note: string): readonly NotePart[] {
+  const texts = note.split(/([\p{L}\p{M}]+)/u);
+  return texts.flatMap((text, index): readonly NotePart[] => {
     if (text === "") return [];
-    const tone = tones.get(text);
+    const joined =
+      (texts[index - 1] === "-" && hasMark(texts[index - 2])) ||
+      (texts[index + 1] === "-" && hasMark(texts[index + 2]));
+    const tone = markOf(text) ?? (joined || midSyllables.has(text) ? "mid" : undefined);
     return [tone === undefined ? { text } : { text, tone }];
   });
 }
@@ -96,3 +94,28 @@ export function hasLanes(cards: readonly RowCard[]): boolean {
 
 /** The room for one Thai word on a phone 360 px wide, in px. */
 const narrowLanes = { plain: 196, swatch: 160 };
+
+/** The Thai syllables without a tone mark that a note says as a word of their own. */
+const midSyllables: ReadonlySet<string> = new Set(
+  "bai bpai bpen chaam dii dtua gin glai kruu lung pan wan yen".split(" "),
+);
+
+const toneMarks: readonly (readonly [mark: string, tone: Tone])[] = [
+  ["\u0300", "low"],
+  ["\u0302", "falling"],
+  ["\u0301", "high"],
+  ["\u030C", "rising"],
+];
+
+/** A syllable has one group of vowels, so “café” is no Sound Spelling. */
+const consonants = /[^aeiouɛɔəʉ\p{M}]+/iu;
+
+function markOf(syllable: string): Tone | undefined {
+  const letters = syllable.normalize("NFD");
+  if (letters.split(consonants).filter((vowels) => vowels !== "").length > 1) return undefined;
+  return toneMarks.find(([mark]) => letters.includes(mark))?.[1];
+}
+
+function hasMark(text: string | undefined): boolean {
+  return text !== undefined && markOf(text) !== undefined;
+}
