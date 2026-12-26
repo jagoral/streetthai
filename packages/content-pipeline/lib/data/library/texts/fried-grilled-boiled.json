@@ -1,0 +1,42 @@
+{
+  "word-boiled": {
+    "meaning": "boiled",
+    "line": "ต้ม=dtôm:f=boiled"
+  },
+  "word-chili": {
+    "meaning": "chili",
+    "line": "พริก=prík:h=chili"
+  },
+  "word-deep-fried": {
+    "meaning": "deep-fried",
+    "line": "ทอด=tɔ̂ɔt:f=deep_fried"
+  },
+  "word-garlic": {
+    "meaning": "garlic",
+    "line": "กระเทียม=grà:l-tiam:m=garlic"
+  },
+  "word-grilled": {
+    "meaning": "grilled",
+    "line": "ย่าง=yâang:f=grilled"
+  },
+  "word-lime": {
+    "meaning": "lime",
+    "line": "มะนาว=má:h-naao:m=lime"
+  },
+  "word-mushroom": {
+    "meaning": "mushroom",
+    "line": "เห็ด=hèt:l=mushroom"
+  },
+  "word-soup": {
+    "meaning": "soup (Western style)",
+    "line": "ซุป=súp:h=soup"
+  },
+  "word-stir-fried": {
+    "meaning": "stir-fried",
+    "line": "ผัด=pàt:l=stir_fry"
+  },
+  "word-tofu": {
+    "meaning": "tofu",
+    "line": "เต้าหู้=dtâo:f-hûu:f=tofu"
+  }
+}

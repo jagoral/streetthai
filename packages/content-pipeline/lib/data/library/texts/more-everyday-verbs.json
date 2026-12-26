@@ -1,0 +1,42 @@
+{
+  "word-do-call": {
+    "meaning": "call (on the phone)",
+    "line": "โทร=too:m=call_by_phone"
+  },
+  "word-do-find": {
+    "meaning": "look for",
+    "line": "หา=hǎa:r=look_for"
+  },
+  "word-do-meet": {
+    "meaning": "meet",
+    "line": "เจอ=jəə:m=meet"
+  },
+  "word-do-play": {
+    "meaning": "play",
+    "line": "เล่น=lên:f=play"
+  },
+  "word-do-send": {
+    "meaning": "send",
+    "line": "ส่ง=sòng:l=send"
+  },
+  "word-do-start": {
+    "meaning": "start",
+    "line": "เริ่ม=rə̂əm:f=start"
+  },
+  "word-do-stop": {
+    "meaning": "stop (doing something)",
+    "line": "หยุด=yùt:l=stop"
+  },
+  "word-do-teach": {
+    "meaning": "teach",
+    "line": "สอน=sɔ̌ɔn:r=teach"
+  },
+  "word-do-try": {
+    "meaning": "try (to see how it is)",
+    "line": "ลอง=lɔɔng:m=try"
+  },
+  "word-do-wash": {
+    "meaning": "wash (hands, dishes)",
+    "line": "ล้าง=láang:h=wash"
+  }
+}

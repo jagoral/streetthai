@@ -25513,6 +25513,32 @@
       "date": "2026-12-25"
     }
   ],
+  "word-boiled": [
+    {
+      "textHash": "252526eaf94e52989cc975649eb8e8f85d41b8b6ea5f38ccbe7f5b752e26316f",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "ต้ม",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-26"
+    },
+    {
+      "textHash": "252526eaf94e52989cc975649eb8e8f85d41b8b6ea5f38ccbe7f5b752e26316f",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "to boil / boiled; fine.",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-26"
+    }
+  ],
   "word-bored": [
     {
       "textHash": "f073a9a08f379dc18915dfdc6f77563162b641c0148d81d48599ce3939d37dd1",
@@ -25977,6 +26003,32 @@
         }
       ],
       "date": "2026-12-25"
+    }
+  ],
+  "word-chili": [
+    {
+      "textHash": "ce41395b461a8ef3d45c2d93ff4ebe11c6501b8abb21d858c9f3478d820cd3e5",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "พริก",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-26"
+    },
+    {
+      "textHash": "ce41395b461a8ef3d45c2d93ff4ebe11c6501b8abb21d858c9f3478d820cd3e5",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "chili / chili pepper; fine.",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-26"
     }
   ],
   "word-chopsticks": [
@@ -26525,6 +26577,32 @@
       "date": "2026-12-25"
     }
   ],
+  "word-day": [
+    {
+      "textHash": "913cc22b9c51de87f52fe52ff43af32d601c7dd2127c9371ea1e1557e1d1645c",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "วัน",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-26"
+    },
+    {
+      "textHash": "913cc22b9c51de87f52fe52ff43af32d601c7dd2127c9371ea1e1557e1d1645c",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "day; fine.",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-26"
+    }
+  ],
   "word-december": [
     {
       "textHash": "c897c854a568e7002fb4cfa436f01424e5091ee0f882854417965caa1839fddb",
@@ -26549,6 +26627,32 @@
         }
       ],
       "date": "2026-12-25"
+    }
+  ],
+  "word-deep-fried": [
+    {
+      "textHash": "f2990b7fb1462c0a67fa2d31f3950a1356a36729783276214783c2510f4ac215",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "ทอด",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-26"
+    },
+    {
+      "textHash": "f2990b7fb1462c0a67fa2d31f3950a1356a36729783276214783c2510f4ac215",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "to fry / deep-fried; fine.",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-26"
     }
   ],
   "word-designer": [
@@ -26707,6 +26811,32 @@
       "date": "2026-12-25"
     }
   ],
+  "word-do-call": [
+    {
+      "textHash": "13b8cab1f58441eb5f46a6fdba7b697b5cf4afcc224f5097ad39df78c7996d35",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "โทร",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-26"
+    },
+    {
+      "textHash": "13b8cab1f58441eb5f46a6fdba7b697b5cf4afcc224f5097ad39df78c7996d35",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "to call (by phone); fine.",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-26"
+    }
+  ],
   "word-do-can": [
     {
       "textHash": "af2df966a1444dee460dbbba0b03ef56cfcbf212de9ee49d00a0ab896d2c80d7",
@@ -26859,6 +26989,32 @@
         }
       ],
       "date": "2026-12-25"
+    }
+  ],
+  "word-do-find": [
+    {
+      "textHash": "01d68c44a9248bf5f26bc468cf535100f719e25ff44939ceadeb05b232f31452",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "หา",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-26"
+    },
+    {
+      "textHash": "01d68c44a9248bf5f26bc468cf535100f719e25ff44939ceadeb05b232f31452",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "to look for / to find / to visit someone; fine.",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-26"
     }
   ],
   "word-do-forget": [
@@ -27197,6 +27353,32 @@
       "date": "2026-12-25"
     }
   ],
+  "word-do-meet": [
+    {
+      "textHash": "9600bbea48aba6a003fc3b89bb9e4762f81d9ed2ac8f4a4346f3d93b63d7d71b",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "เจอ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-26"
+    },
+    {
+      "textHash": "9600bbea48aba6a003fc3b89bb9e4762f81d9ed2ac8f4a4346f3d93b63d7d71b",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "to meet / to find / to run into; fine.",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-26"
+    }
+  ],
   "word-do-open": [
     {
       "textHash": "3c99d87e7a2ca8c5992836708565ac484ea19ac5b10e9d205d8011943125e968",
@@ -27245,6 +27427,32 @@
         }
       ],
       "date": "2026-12-25"
+    }
+  ],
+  "word-do-play": [
+    {
+      "textHash": "72b5d9700e8401424edc587634fcae6552112e74f1548f93e67dec2b3679589e",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "เล่น",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-26"
+    },
+    {
+      "textHash": "72b5d9700e8401424edc587634fcae6552112e74f1548f93e67dec2b3679589e",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "to play; fine.",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-26"
     }
   ],
   "word-do-read": [
@@ -27297,6 +27505,32 @@
         }
       ],
       "date": "2026-12-25"
+    }
+  ],
+  "word-do-send": [
+    {
+      "textHash": "f72b8f7938656f200232522b7d01ad51426cfe3b0bd5811e9c9bc2cfad24b23c",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "ส่ง",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-26"
+    },
+    {
+      "textHash": "f72b8f7938656f200232522b7d01ad51426cfe3b0bd5811e9c9bc2cfad24b23c",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "to send / to deliver / to drop someone off; fine.",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-26"
     }
   ],
   "word-do-sit": [
@@ -27377,6 +27611,58 @@
       "date": "2026-12-25"
     }
   ],
+  "word-do-start": [
+    {
+      "textHash": "3bdbe67ed2f9165f80dc863070b7f2e2c491c2b49f143dc74f16fe6e63eb363a",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "เริ่ม",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-26"
+    },
+    {
+      "textHash": "3bdbe67ed2f9165f80dc863070b7f2e2c491c2b49f143dc74f16fe6e63eb363a",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "to start / to begin; fine.",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-26"
+    }
+  ],
+  "word-do-stop": [
+    {
+      "textHash": "99f888d625562dca1c92d8786851c1184faf6a36b5a7857b00de158f1c0cac5e",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "หยุด",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-26"
+    },
+    {
+      "textHash": "99f888d625562dca1c92d8786851c1184faf6a36b5a7857b00de158f1c0cac5e",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "to stop / to take a day off; fine.",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-26"
+    }
+  ],
   "word-do-take": [
     {
       "textHash": "453b38439584152ec9972d7d8e6532be4e2efb581d4376c9c9ca1df8bfcbf6cd",
@@ -27401,6 +27687,32 @@
         }
       ],
       "date": "2026-12-25"
+    }
+  ],
+  "word-do-teach": [
+    {
+      "textHash": "2152bc26970250f9c4078908297761bfa1b637ee7ae053aa70140f6a4931877a",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "สอน",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-26"
+    },
+    {
+      "textHash": "2152bc26970250f9c4078908297761bfa1b637ee7ae053aa70140f6a4931877a",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "to teach; fine.",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-26"
     }
   ],
   "word-do-tell": [
@@ -27453,6 +27765,32 @@
         }
       ],
       "date": "2026-12-25"
+    }
+  ],
+  "word-do-try": [
+    {
+      "textHash": "e85eff72cfefc17fbed61554d4983a63a8b758e4b1bbac01155e98ae7436810e",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "ลอง",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-26"
+    },
+    {
+      "textHash": "e85eff72cfefc17fbed61554d4983a63a8b758e4b1bbac01155e98ae7436810e",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "to try / to test; fine.",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-26"
     }
   ],
   "word-do-understand": [
@@ -27609,6 +27947,32 @@
         }
       ],
       "date": "2026-12-25"
+    }
+  ],
+  "word-do-wash": [
+    {
+      "textHash": "c2a0488dd7605cc63d137b54ea1d5a1597fea5bc4772c3a6664ece6a4086f88c",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "ล้าง",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-26"
+    },
+    {
+      "textHash": "c2a0488dd7605cc63d137b54ea1d5a1597fea5bc4772c3a6664ece6a4086f88c",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "to wash (hands, dishes, face, vegetables — not laundry); fine.",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-26"
     }
   ],
   "word-do-work": [
@@ -28075,6 +28439,58 @@
         }
       ],
       "date": "2026-12-25"
+    }
+  ],
+  "word-evening": [
+    {
+      "textHash": "18b95e1cb1dce33f3d43c37976d39adad76976074ee8d76ea694689a6f241d70",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "ตอนเย็น",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-26"
+    },
+    {
+      "textHash": "18b95e1cb1dce33f3d43c37976d39adad76976074ee8d76ea694689a6f241d70",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "evening / in the evening; fine.",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-26"
+    }
+  ],
+  "word-every-day": [
+    {
+      "textHash": "01791145b0789c6c07950001e7ff2d56af66e78b809e0a6767cdb7236c8152d5",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "ทุกวัน",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-26"
+    },
+    {
+      "textHash": "01791145b0789c6c07950001e7ff2d56af66e78b809e0a6767cdb7236c8152d5",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "every day; fine.",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-26"
     }
   ],
   "word-everyone": [
@@ -28827,6 +29243,32 @@
       "date": "2026-12-25"
     }
   ],
+  "word-garlic": [
+    {
+      "textHash": "8bd59e0a9b2338bfec9c6878589d439fd4dfbaf5d6dd07631eaf7e295eb2322f",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "กระเทียม",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-26"
+    },
+    {
+      "textHash": "8bd59e0a9b2338bfec9c6878589d439fd4dfbaf5d6dd07631eaf7e295eb2322f",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "garlic; fine.",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-26"
+    }
+  ],
   "word-gecko": [
     {
       "textHash": "6c961976446424f295b96ec6d38787be63d6c60a4b5653bb840383e18d838750",
@@ -28981,6 +29423,32 @@
         }
       ],
       "date": "2026-12-25"
+    }
+  ],
+  "word-grilled": [
+    {
+      "textHash": "311af97fc971e75f49d10242c8167ecec294a317b39999dc3d0d57c968763d9d",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "ย่าง",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-26"
+    },
+    {
+      "textHash": "311af97fc971e75f49d10242c8167ecec294a317b39999dc3d0d57c968763d9d",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "to grill / grilled; fine.",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-26"
     }
   ],
   "word-grilled-chicken": [
@@ -29423,6 +29891,32 @@
       "date": "2026-12-25"
     }
   ],
+  "word-hour": [
+    {
+      "textHash": "b61c7a4c4f6d5a571b62df0c26868216e886396d8d988cab06ba0383a390c416",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "ชั่วโมง",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-26"
+    },
+    {
+      "textHash": "b61c7a4c4f6d5a571b62df0c26868216e886396d8d988cab06ba0383a390c416",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "hour (duration); fine.",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-26"
+    }
+  ],
   "word-how": [
     {
       "textHash": "dd45017c36e00ba7a8cd13816efa153671ee76bd61c85592f5e51885513c6680",
@@ -29809,6 +30303,314 @@
         }
       ],
       "date": "2026-12-25"
+    }
+  ],
+  "word-is-cheap": [
+    {
+      "textHash": "556ef0103bbba5bc42bc42616f71e235e7ce2f7a89399e213319f7c67f39859b",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "ถูก",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-26"
+    },
+    {
+      "textHash": "556ef0103bbba5bc42bc42616f71e235e7ce2f7a89399e213319f7c67f39859b",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "cheap / inexpensive (also correct/right); fine.",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-26"
+    }
+  ],
+  "word-is-different": [
+    {
+      "textHash": "26ffca04ba0a95d756c6dc6c2d56015fe5cc2bd174895b716597cbc768ad7711",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "ต่างกัน",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-26"
+    },
+    {
+      "textHash": "26ffca04ba0a95d756c6dc6c2d56015fe5cc2bd174895b716597cbc768ad7711",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "different (from each other); fine.",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-26"
+    },
+    {
+      "textHash": "2553c3c1ebc22129e6c24ca77aaafc8ac821a412a9a04e875121d58dd69844cd",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "ต่างกัน",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-26"
+    },
+    {
+      "textHash": "2553c3c1ebc22129e6c24ca77aaafc8ac821a412a9a04e875121d58dd69844cd",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "different (from each other); fine.",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-26"
+    }
+  ],
+  "word-is-expensive": [
+    {
+      "textHash": "2fd925b9ecd4b6fa6ed18812a4f57ff67509c98155c81a5d9cc1dcb1dd8a0370",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "แพง",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-26"
+    },
+    {
+      "textHash": "2fd925b9ecd4b6fa6ed18812a4f57ff67509c98155c81a5d9cc1dcb1dd8a0370",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "expensive; fine.",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-26"
+    }
+  ],
+  "word-is-far": [
+    {
+      "textHash": "9d28ced1d9e11630d781c90d9d0f51b325f518575c3bf9cdf189058730aa6976",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "ไกล",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-26"
+    },
+    {
+      "textHash": "9d28ced1d9e11630d781c90d9d0f51b325f518575c3bf9cdf189058730aa6976",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "far; fine.",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-26"
+    }
+  ],
+  "word-is-near": [
+    {
+      "textHash": "2371703fdc5ba818cfd4681ce90ff3ea8299ee11c0c5a5907f799f937be5c7f8",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "ใกล้",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-26"
+    },
+    {
+      "textHash": "2371703fdc5ba818cfd4681ce90ff3ea8299ee11c0c5a5907f799f937be5c7f8",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "near / close; fine.",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-26"
+    }
+  ],
+  "word-is-noisy": [
+    {
+      "textHash": "011b9e28312bc1e62987aad00f7c1f65c5758a896f74d3cfb579e6cdd0e8553c",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "เสียงดัง",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-26"
+    },
+    {
+      "textHash": "011b9e28312bc1e62987aad00f7c1f65c5758a896f74d3cfb579e6cdd0e8553c",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "loud / noisy; fine.",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-26"
+    }
+  ],
+  "word-is-quiet": [
+    {
+      "textHash": "59f542edca3587d46465672ab7b5a62764be27b81251c691f1148121d1625979",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "เงียบ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-26"
+    },
+    {
+      "textHash": "59f542edca3587d46465672ab7b5a62764be27b81251c691f1148121d1625979",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "quiet / silent; fine.",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-26"
+    }
+  ],
+  "word-is-strong": [
+    {
+      "textHash": "c74fed9c9e037e596f5e304edc93563df1762edd8d070fda139c73a0940bcf19",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "แข็งแรง",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-26"
+    },
+    {
+      "textHash": "c74fed9c9e037e596f5e304edc93563df1762edd8d070fda139c73a0940bcf19",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "strong / healthy; fine.",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-26"
+    }
+  ],
+  "word-is-the-same": [
+    {
+      "textHash": "976d389245c75e5588d7418f80cd7441356e597d4eb2effd293e8deb90e0ce03",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "เหมือนกัน",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-26"
+    },
+    {
+      "textHash": "976d389245c75e5588d7418f80cd7441356e597d4eb2effd293e8deb90e0ce03",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "the same / likewise / too; fine.",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-26"
+    },
+    {
+      "textHash": "cdd03a6af31c179e79dc32d12a3bd22eb992f8a9457633d86c3ec67590df7d87",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "เหมือนกัน",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-26"
+    },
+    {
+      "textHash": "cdd03a6af31c179e79dc32d12a3bd22eb992f8a9457633d86c3ec67590df7d87",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "the same / likewise / too; fine.",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-26"
+    }
+  ],
+  "word-is-weak": [
+    {
+      "textHash": "5f6b37871f1fbe54043fcdd6ea683e387157e5851158980388efe526befc0369",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "อ่อนแอ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-26"
+    },
+    {
+      "textHash": "5f6b37871f1fbe54043fcdd6ea683e387157e5851158980388efe526befc0369",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "weak (physically or emotionally); fine.",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-26"
     }
   ],
   "word-island": [
@@ -30201,6 +31003,32 @@
       "date": "2026-12-25"
     }
   ],
+  "word-lime": [
+    {
+      "textHash": "282f93acf68efe8710ba2e83f74ce2115878923523e96e526397b8de5e62c350",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "มะนาว",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-26"
+    },
+    {
+      "textHash": "282f93acf68efe8710ba2e83f74ce2115878923523e96e526397b8de5e62c350",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "lime; fine.",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-26"
+    }
+  ],
   "word-lime-juice": [
     {
       "textHash": "be36c4f718c5e68b47ffc227aa24233cfd313c9868f7824d7ef37920aa91a6a6",
@@ -30513,6 +31341,32 @@
       "date": "2026-12-25"
     }
   ],
+  "word-minute": [
+    {
+      "textHash": "5230133a09e21532760e2481eed717ad70701baeffafe29c7abf7fb72e7df926",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "นาที",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-26"
+    },
+    {
+      "textHash": "5230133a09e21532760e2481eed717ad70701baeffafe29c7abf7fb72e7df926",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "minute; fine.",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-26"
+    }
+  ],
   "word-monday": [
     {
       "textHash": "e88e5e67fb9182c5d048cfc6beb45343b66fe313d55087f5677a38403b17ba45",
@@ -30563,6 +31417,58 @@
         }
       ],
       "date": "2026-12-25"
+    }
+  ],
+  "word-month": [
+    {
+      "textHash": "4785de740c3dbca2018f9ef507b305fffa2a425e7d77d2dcf00be5e7986f6b53",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "เดือน",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-26"
+    },
+    {
+      "textHash": "4785de740c3dbca2018f9ef507b305fffa2a425e7d77d2dcf00be5e7986f6b53",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "month (also moon); fine.",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-26"
+    }
+  ],
+  "word-morning": [
+    {
+      "textHash": "459fd66e60710833ba46f2537d04c313cf1f1cd717e63ab731f1be7fb3075a23",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "ตอนเช้า",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-26"
+    },
+    {
+      "textHash": "459fd66e60710833ba46f2537d04c313cf1f1cd717e63ab731f1be7fb3075a23",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "morning / early in the morning (people also commonly say ตอนเช้า); fine.",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-26"
     }
   ],
   "word-mosquito": [
@@ -30747,6 +31653,32 @@
       "date": "2026-12-25"
     }
   ],
+  "word-mushroom": [
+    {
+      "textHash": "07d789734bb9a382e4ee6f0ddfabd6cb8678903d125c10d2c518c20264df8a4d",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "เห็ด",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-26"
+    },
+    {
+      "textHash": "07d789734bb9a382e4ee6f0ddfabd6cb8678903d125c10d2c518c20264df8a4d",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "mushroom; fine.",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-26"
+    }
+  ],
   "word-neck": [
     {
       "textHash": "53a5ea333a4436605009df3d02852159f508e183ec692760772a457d3c42a617",
@@ -30927,6 +31859,32 @@
         }
       ],
       "date": "2026-12-25"
+    }
+  ],
+  "word-night": [
+    {
+      "textHash": "fd002e8aa2c4131aa698017a209ef2a587e5d082a38a49f259a90aeb7eade318",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "กลางคืน",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-26"
+    },
+    {
+      "textHash": "fd002e8aa2c4131aa698017a209ef2a587e5d082a38a49f259a90aeb7eade318",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "night / nighttime; fine.",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-26"
     }
   ],
   "word-nine": [
@@ -33237,6 +34195,56 @@
       "date": "2026-12-25"
     }
   ],
+  "word-soup": [
+    {
+      "textHash": "21caf17331303d939bc440f37b10cc297d87338e5ff8034ed18ff01041fc567c",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "ซุป",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-26"
+    },
+    {
+      "textHash": "21caf17331303d939bc440f37b10cc297d87338e5ff8034ed18ff01041fc567c",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "soup (especially clear or Western-style soup); fine.",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-26"
+    },
+    {
+      "textHash": "ef8365efe169fc393be5039d00d709cae230619570d9536cae091027b6a1cfbc",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "ซุป",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-26"
+    },
+    {
+      "textHash": "ef8365efe169fc393be5039d00d709cae230619570d9536cae091027b6a1cfbc",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "soup (especially clear or Western-style soup); fine.",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-26"
+    }
+  ],
   "word-sour": [
     {
       "textHash": "9b3c44c2ad853402666c1db6b13c7b6e9ffb25b5237b4c0040eaf9e8fc6170ce",
@@ -33339,6 +34347,32 @@
         }
       ],
       "date": "2026-12-25"
+    }
+  ],
+  "word-stir-fried": [
+    {
+      "textHash": "4b78e9c8af1c117bc2727bf8030603d11d71ca6a11df86ac1fc180eaca1e8d56",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "ผัด",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-26"
+    },
+    {
+      "textHash": "4b78e9c8af1c117bc2727bf8030603d11d71ca6a11df86ac1fc180eaca1e8d56",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "to stir-fry / stir-fried; fine.",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-26"
     }
   ],
   "word-stomach": [
@@ -34271,6 +35305,32 @@
       "date": "2026-12-25"
     }
   ],
+  "word-tofu": [
+    {
+      "textHash": "e2824c1c910873c3136b88751d93d944ca9b59dec1a6bf793889769ba755c3f7",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "เต้าหู้",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-26"
+    },
+    {
+      "textHash": "e2824c1c910873c3136b88751d93d944ca9b59dec1a6bf793889769ba755c3f7",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "tofu; fine.",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-26"
+    }
+  ],
   "word-tom-yum": [
     {
       "textHash": "b57c0c589e86c97ea848321d39d34b13a3e891e251f21750f47e0be63c74f5c6",
@@ -35051,6 +36111,32 @@
       "date": "2026-12-25"
     }
   ],
+  "word-week": [
+    {
+      "textHash": "1a5f1cab2744567a282f2ca1bbb5672a0a661be1e9268d20490620d00634fc2e",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "อาทิตย์",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-26"
+    },
+    {
+      "textHash": "1a5f1cab2744567a282f2ca1bbb5672a0a661be1e9268d20490620d00634fc2e",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "week (everyday spoken word; also Sunday in วันอาทิตย์, or sun); fine.",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-26"
+    }
+  ],
   "word-weekend": [
     {
       "textHash": "b39116fb17a6b8acac8121ee1acaa05b1b88f192f01ae2015100e9b6b7714e7d",
@@ -35439,6 +36525,32 @@
         }
       ],
       "date": "2026-12-25"
+    }
+  ],
+  "word-year": [
+    {
+      "textHash": "fbe82ced4871fdef9c8d1ec52e5e492eb8a8fe6d2094360f6233a9960932ba5a",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "ปี",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-26"
+    },
+    {
+      "textHash": "fbe82ced4871fdef9c8d1ec52e5e492eb8a8fe6d2094360f6233a9960932ba5a",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "year; fine.",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-26"
     }
   ],
   "word-yellow": [

@@ -1,0 +1,42 @@
+{
+  "word-day": {
+    "meaning": "day",
+    "line": "วัน=wan:m=day"
+  },
+  "word-evening": {
+    "meaning": "early evening",
+    "line": "ตอนเย็น=dtɔɔn:m-yen:m=evening"
+  },
+  "word-every-day": {
+    "meaning": "every day",
+    "line": "ทุก=túk:h=every วัน=wan:m=day"
+  },
+  "word-hour": {
+    "meaning": "hour (how long)",
+    "line": "ชั่วโมง=chûa:f-moong:m=hour"
+  },
+  "word-minute": {
+    "meaning": "minute",
+    "line": "นาที=naa:m-tii:m=minute"
+  },
+  "word-month": {
+    "meaning": "month",
+    "line": "เดือน=dʉan:m=month"
+  },
+  "word-morning": {
+    "meaning": "morning",
+    "line": "เช้า=cháao:h=morning"
+  },
+  "word-night": {
+    "meaning": "night (when it is dark)",
+    "line": "กลางคืน=glaang:m-kʉʉn:m=night"
+  },
+  "word-week": {
+    "meaning": "week",
+    "line": "อาทิตย์=aa:m-tít:h=week"
+  },
+  "word-year": {
+    "meaning": "year",
+    "line": "ปี=bpii:m=year"
+  }
+}
