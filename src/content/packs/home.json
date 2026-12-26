@@ -745,7 +745,7 @@
                   "joinsNext": false
                 }
               ],
-              "wordMeanings": ["wait", "right now", "in front of", "building", "okay?"],
+              "wordMeanings": ["wait", "right now", "in front of", "building", "softens"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/thin-slice/coming-down-reply-1-male-0c759c22cc5d.mp3",
                 "source": "preview",
@@ -791,7 +791,7 @@
                   "joinsNext": false
                 }
               ],
-              "wordMeanings": ["wait", "right now", "in front of", "building", "okay?"],
+              "wordMeanings": ["wait", "right now", "in front of", "building", "softens"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/thin-slice/coming-down-reply-1-female-f6f1665a27bd.mp3",
                 "source": "preview",
@@ -4527,7 +4527,7 @@
                 "water",
                 "cost",
                 "electricity",
-                "okay?"
+                "softens"
               ],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/home/how-much-a-month-reply-2-male-fc678be05440.mp3",
@@ -4597,7 +4597,7 @@
                 "water",
                 "cost",
                 "electricity",
-                "okay?"
+                "softens"
               ],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/home/how-much-a-month-reply-2-female-b47b3b441a06.mp3",

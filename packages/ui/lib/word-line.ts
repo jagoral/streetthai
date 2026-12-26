@@ -1,7 +1,6 @@
 import type { Tone } from "./design-tokens.ts";
-import { sentenceRows } from "./sentence-rows.ts";
 import { soundWidth } from "./sound-widths.ts";
-import { toneStrokeTop, type PhraseSize } from "./tone-strokes.ts";
+import { toneStrokePoint, toneStrokeTop, type PhraseSize } from "./tone-strokes.ts";
 
 /** What a line needs to know about one syllable. */
 export interface LineSyllable {
@@ -24,11 +23,6 @@ export interface FitLineOptions {
   readonly smallest?: number;
   /** How many syllables the first of two rows holds, where the sense breaks. */
   readonly firstRow?: number | undefined;
-  /**
-   * The words that open a new sentence, by their place in the line. The second row starts there when the words
-   * lose no more than a tenth of their size, which nobody sees.
-   */
-  readonly sentences?: readonly number[] | undefined;
   /** `home` has the thinner strokes of the one giant phrase on Home. */
   readonly look?: LineLook;
   /** The meanings that stand under the strokes. They make the words smaller, and the rows more only with `breaksForMeanings`. */
@@ -78,7 +72,6 @@ export function fitLine({
   largestInTwoRows,
   smallest = 40,
   firstRow,
-  sentences = [],
   look = "stage",
   meanings,
   breaksForMeanings = false,
@@ -102,13 +95,7 @@ export function fitLine({
   }
   const space = { width, room, largest: Math.min(largest, largestInTwoRows), meanings };
   const cut = firstRow ?? middleBreak(syllables);
-  const even = twoRows(syllables, cut, space);
-  const word = even.rows[0]?.size.word ?? leastInWidth;
-  const least = Math.ceil(word * leastBySentence);
-  const bySentence = sentenceCut(syllables, cut, sentences, least, space);
-  if (bySentence === undefined) return even;
-  const line = twoRows(syllables, bySentence, { ...space, largest: word });
-  return (line.rows[0]?.size.word ?? 0) >= least ? line : even;
+  return twoRows(syllables, cut, space);
 }
 
 /**
@@ -187,9 +174,11 @@ const leastInRoom = 28;
 const leastInTwoRows = 23;
 const leastInWidth = 21;
 const highInTwoRows = 1.2;
-const leastBySentence = 0.9;
 const topSpace = 6;
 const strokeOffset = 0.04;
+/** How far the tail of a p or a g hangs under its line, in em, and the least space between it and the ring. */
+const letterTail = 0.24;
+const ringClearance = 3;
 
 interface DrawnSize {
   readonly high: number;
@@ -200,7 +189,7 @@ interface DrawnSize {
 }
 
 function sized(word: number, { high, stroke, ball, ring }: DrawnSize, unused = 0): PhraseSize {
-  const lift = word * 0.25 + Math.max(stroke / 2 + 4, ball * 0.8) - unused * high;
+  const lift = liftOf(word, { stroke, ball }) - unused * high;
   return {
     word,
     wordLineHeight: word * 1.3,
@@ -214,6 +203,11 @@ function sized(word: number, { high, stroke, ball, ring }: DrawnSize, unused = 0
     ball: ball * 2,
     ballEdge: 4,
   };
+}
+
+/** How far under the letters the middle of the highest stroke runs, in px. */
+function liftOf(word: number, { stroke, ball }: Pick<DrawnSize, "stroke" | "ball">): number {
+  return word * 0.25 + Math.max(stroke / 2 + 4, ball * 0.8);
 }
 
 interface TwoRowSpace {
@@ -235,7 +229,12 @@ function twoRows(
   const sizesAt = (word: number) => {
     const { stroke, ball, ring } = lineSize(word);
     const drawn = { high: word * highInTwoRows, stroke, ball: ball / 2, ring: ring / 2.42 };
-    return unused.map((share) => sized(word, drawn, share));
+    const ringStart = toneStrokePoint(parts[0]?.[0]?.tone ?? "mid", 0).y - strokeOffset;
+    const under = word * letterTail + ringClearance + (drawn.ring * 2.42) / 2;
+    const most = ringStart + (liftOf(word, drawn) - under) / drawn.high;
+    return unused.map((share, row) =>
+      sized(word, drawn, row === 0 ? Math.max(0, Math.min(share, most)) : share),
+    );
   };
   const widest = Math.max(...parts.map(lineWidth));
   const below = 2 * (meanings?.height ?? 0);
@@ -259,27 +258,6 @@ function twoRows(
     size,
   }));
   return { rows, gap, height: heightOf(sizes) + below + gap };
-}
-
-/** How many syllables the first row holds when the second one starts with a sentence. */
-function sentenceCut(
-  syllables: readonly LineSyllable[],
-  cut: number,
-  sentences: readonly number[],
-  word: number,
-  { width, meanings }: TwoRowSpace,
-): number | undefined {
-  const said = spokenWords(syllables);
-  const gap = lineWordGap * word;
-  const words = said.map((one, index) =>
-    Math.max(
-      lineWidth(one) * word,
-      (meanings?.widths[index] ?? 0) + Math.max(0, (meanings?.gap ?? 0) - gap),
-    ),
-  );
-  const wordsBefore = (at: number) => spokenWords(syllables.slice(0, at)).length;
-  const starts = sentenceRows({ words, gap }, [0, wordsBefore(cut)], sentences, width);
-  return starts && said.slice(0, starts[1]).flat().length;
 }
 
 function heightOf(sizes: readonly PhraseSize[]): number {

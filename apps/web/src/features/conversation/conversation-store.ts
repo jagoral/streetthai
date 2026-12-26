@@ -1,7 +1,6 @@
 import type { SettingStorage } from "../../audio/click-sounds-setting.ts";
 import { parseChoices } from "./choices.parse.ts";
-import { isSamePlace, places, type Place } from "./conversation-run.ts";
-import { noChoices, type Choices } from "./conversation-steps.ts";
+import { isSamePlace, noChoices, places, type Choices, type Place } from "./conversation-places.ts";
 
 /**
  * What the Learner said about themselves in the first conversation. It never leaves this device. Injected
