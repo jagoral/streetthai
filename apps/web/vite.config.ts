@@ -29,7 +29,7 @@ const appShell = "phrases/app-shell";
  * the root tabs, the Settings screens, one page per Topic, one Phrase Card per phrase, one page per
  * Build-up, the list of Word Sets and one page per set, the Sound
  * Spelling intro and the First Conversation when they are complete, Saved, and one dish page per dish this
- * build loads, the price drill, and the legal pages.
+ * build loads, the price drill, the phrases from earlier days, and the legal pages.
  */
 export const prerenderedRoutes: readonly string[] = [
   "/",
@@ -52,6 +52,7 @@ export const prerenderedRoutes: readonly string[] = [
   "/settings/help",
   "/prices",
   "/answers",
+  "/earlier",
   "/privacy",
   "/terms",
   "/refund",

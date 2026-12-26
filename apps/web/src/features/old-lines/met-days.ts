@@ -20,14 +20,16 @@ export interface MetRecord {
   /** The lines by their ids: phrases, and the words that the Learner says in the first conversation. */
   readonly lines: ReadonlyMap<string, MetDays>;
   readonly offer?: Offer | undefined;
+  /** The old lines that the Learner did not remember when they last came back. */
+  readonly missed?: readonly string[] | undefined;
 }
 
 /** The old lines that Home brought back on one day. */
 export interface Offer {
   readonly day: LocalDay;
   readonly lines: readonly string[];
-  /** Those of them that came for the second time, because the Learner had skipped them. */
-  readonly again: readonly string[];
+  /** Those of them that the Learner has left behind today, heard or not. */
+  readonly passed: readonly string[];
 }
 
 /**
@@ -46,6 +48,10 @@ export interface MetDaysStore {
   meet(id: string, wasMet?: boolean): void;
   /** Counts today for an old line that was heard where it came back. The Learner's place in the Topics stays. */
   repeat(id: string): void;
+  /** The old lines that the Learner did not remember. One that is heard again leaves them. */
+  missed(): ReadonlySet<string>;
+  /** Notes whether the Learner did not remember an old line. */
+  miss(id: string, isMissed: boolean): void;
   /** The lines that came back last. */
   offer(): Offer | undefined;
   keepOffer(offer: Offer): void;
@@ -91,7 +97,15 @@ export function createMetDaysStore(
       ...daysOnce(kept, now),
       lines: new Map([...(kept?.lines ?? []), [id, { days, last: now }]]),
       offer: kept?.offer,
+      missed: kept?.missed,
     });
+  }
+
+  function miss(id: string, isMissed: boolean): void {
+    const kept = (isFull ? undefined : readKept()) ?? record();
+    const others = kept?.missed?.filter((one) => one !== id) ?? [];
+    if (kept === undefined || (!isMissed && others.length === (kept.missed?.length ?? 0))) return;
+    keep({ ...kept, missed: isMissed ? [...others, id] : others });
   }
 
   function keep(next: MetRecord): void {
@@ -124,11 +138,16 @@ export function createMetDaysStore(
       return day === undefined ? undefined : (Date.parse(now) - Date.parse(day)) / dayLength;
     },
     meet,
-    repeat: (id) => meet(id, true),
+    repeat(id) {
+      meet(id, true);
+      miss(id, false);
+    },
+    missed: () => new Set(record()?.missed),
+    miss,
     offer: () => record()?.offer,
     keepOffer(offer) {
       const kept = (isFull ? undefined : readKept()) ?? record();
-      if (kept !== undefined) keep({ ...kept, offer });
+      keep({ ...(kept ?? { last: today(), lines: new Map() }), offer });
     },
   };
 }

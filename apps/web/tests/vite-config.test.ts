@@ -184,6 +184,7 @@ test("the four root tabs, the page that stands in for others, the Settings scree
     "/settings/help",
     "/prices",
     "/answers",
+    "/earlier",
     "/privacy",
     "/terms",
     "/refund",

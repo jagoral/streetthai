@@ -1,6 +1,6 @@
-import { politeWords, type SpokenLine, type Voice } from "@streetthai/content";
+import type { SpokenLine, Voice } from "@streetthai/content";
 import { useHydrated } from "@tanstack/react-router";
-import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import type { AudioPlayer } from "../../audio/audio-player.ts";
 import { useSlower, type SlowerStore } from "../../audio/slower-store.ts";
 import { useHeard } from "../../audio/use-heard.ts";
@@ -16,12 +16,7 @@ import { slowerRate } from "../../components/slower-toggle.tsx";
 import { cn } from "../../lib/utils.ts";
 import type { RideMotion } from "../../ride/ride-motion.ts";
 import { useBallRide } from "../../ride/use-ball-ride.ts";
-import {
-  StageChoice,
-  StagePlayer,
-  StageSlower,
-  politeOptions,
-} from "../../stage/stage-controls.tsx";
+import { StagePlayer, StageSlower } from "../../stage/stage-controls.tsx";
 import { ignoreHeldKey, keepFocus, useStageKeys } from "../../stage/stage-keys.ts";
 import type { StageMemory } from "../../stage/stage-memory.ts";
 import { useStageWindow } from "../../stage/stage-window.ts";
@@ -36,12 +31,12 @@ import { SkippedNote } from "../conversation/skipped-note.tsx";
 import { FinishedNote } from "../topics/finished-note.tsx";
 import { TopicPicture } from "../topics/topic-picture.tsx";
 import type { HomeContent } from "./home-content.ts";
+import { HomeHeader } from "./home-header.tsx";
 import { HomeRow } from "./home-row.tsx";
 import { howManyDone } from "./how-many-done.ts";
 import { KnownNote } from "./known-note.tsx";
 import { PageLink } from "./page-link.tsx";
 import { SceneMark } from "./scene-mark.tsx";
-import { OldPhrases, type OldPhrasesSource } from "./old-phrases.tsx";
 import { TopicFinishedNote } from "./topic-finished-note.tsx";
 import { useNextOnHome, type HomeSource } from "./use-next-on-home.ts";
 
@@ -59,8 +54,6 @@ export interface HomeStageProps extends HomeSource, HomeContent {
   /** Whether the Learner has come to the end of the first conversation. */
   hasSaidLines?: boolean;
   motion?: RideMotion | undefined;
-  /** What brings phrases from earlier days back. */
-  oldPhrases?: OldPhrasesSource;
 }
 
 /**
@@ -89,7 +82,6 @@ export function HomeStage({
   hasSkipped = false,
   hasSaidLines = false,
   motion,
-  oldPhrases,
 }: HomeStageProps) {
   const [from] = useState(memory.homeVisit);
   useEffect(() => {
@@ -205,46 +197,18 @@ export function HomeStage({
       ? `Phrase ${next.index + 1} of ${next.scene.phrases.length}: ${asTitle(next.phrase.meaning)}`
       : undefined;
 
-  const answerRow = (
-    <>
-      {next?.isRepeat === true ? (
-        <div className="h-7 shrink-0" />
-      ) : (
-        <HomeRow answer={answer} voice={replyVoice} playback={answerPlayback} />
-      )}
-      <p aria-live="polite" data-slot="said-answer" className="sr-only">
-        {answer !== undefined && phrase?.id === heardHere && `They may say: ${answer.meaning}`}
-      </p>
-    </>
-  );
-
   return (
     <main
       data-ride-scroller=""
       className="flex h-dvh flex-col overflow-y-auto bg-background px-10 pt-5 pb-9 text-foreground snug:px-14 grand:px-22"
     >
-      <header className="flex min-h-11 shrink-0 items-center gap-3.5">
-        <div className="flex flex-1 items-baseline gap-3.5">
-          <h1 tabIndex={-1} className="text-ui-xl font-medium outline-none">
-            StreetThai
-          </h1>
-          <p className="text-ui-md text-muted-foreground">Say it in Thai</p>
-        </div>
-        <p className="text-ui-sm text-muted-foreground grand:text-ui-md">
-          Men usually say <PoliteSound voice="male" />, women usually say{" "}
-          <PoliteSound voice="female" />.
-        </p>
-        <StageChoice
-          label="Polite word"
-          options={politeOptions}
-          chosen={voice}
-          onChoose={(chosen) => {
-            setStartId(undefined);
-            onVoiceChange(chosen);
-          }}
-          sound
-        />
-      </header>
+      <HomeHeader
+        voice={voice}
+        onVoiceChange={(chosen) => {
+          setStartId(undefined);
+          onVoiceChange(chosen);
+        }}
+      />
       {hasSkipped ? (
         <SkippedNote />
       ) : (
@@ -357,21 +321,14 @@ export function HomeStage({
           </div>
         </>
       )}
-      {oldPhrases === undefined ? (
-        answerRow
+      {next?.isRepeat === true ? (
+        <div className="h-7 shrink-0" />
       ) : (
-        <OldPhrases
-          {...oldPhrases}
-          look="stage"
-          voice={voice}
-          hasPaidAccess={hasPaidAccess}
-          isWaiting={isWaiting}
-          next={phrase?.id}
-          playbackRate={isSlower ? slowerRate : 1}
-        >
-          {answerRow}
-        </OldPhrases>
+        <HomeRow answer={answer} voice={replyVoice} playback={answerPlayback} />
       )}
+      <p aria-live="polite" data-slot="said-answer" className="sr-only">
+        {answer !== undefined && phrase?.id === heardHere && `They may say: ${answer.meaning}`}
+      </p>
       {next !== undefined && (
         <div className="flex shrink-0 items-center justify-between gap-4">
           <StagePlayer
@@ -465,17 +422,5 @@ function PreviousKey({ onPress, onLeave }: PreviousKeyProps) {
       <Chevron direction="back" className="size-4.5" />
       Previous
     </button>
-  );
-}
-
-interface PoliteSoundProps {
-  voice: Voice;
-}
-
-function PoliteSound({ voice }: PoliteSoundProps): ReactNode {
-  return (
-    <span className="font-sound font-semibold text-foreground">
-      {politeWords[voice].syllable.soundSpelling}
-    </span>
   );
 }

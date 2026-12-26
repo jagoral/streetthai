@@ -1,0 +1,61 @@
+import { Navigate, createFileRoute, useNavigate } from "@tanstack/react-router";
+import { useAccess } from "../billing/access-store.ts";
+import { useAwaitsPaidAccess } from "../billing/last-access.ts";
+import { useNextOnHome } from "../features/home/use-next-on-home.ts";
+import { useLearnerVoiceChoice } from "../features/learner/use-learner-voice.ts";
+import { earlierTitle, nameOfNext } from "../features/old-lines/old-phrase-parts.tsx";
+import { EmptyScreen, OldPhraseScreen } from "../features/old-lines/old-phrase-screen.tsx";
+import { useOldPhrases } from "../features/old-lines/use-old-phrases.ts";
+import { PhraseVoicesProvider, usePhraseVoices } from "../features/phrases/phrase-voices.tsx";
+import { pageTitle } from "../lib/page-title.ts";
+import { ByWidth } from "../stage/by-width.tsx";
+
+export const Route = createFileRoute("/earlier")({
+  head: () => pageTitle(earlierTitle),
+  component: EarlierPage,
+});
+
+/** The phrases from earlier days on a phone. On a desktop they stand on Home itself. */
+function EarlierPage() {
+  const { db, stage } = Route.useRouteContext();
+  return (
+    <PhraseVoicesProvider learner={useLearnerVoiceChoice(db)} memory={stage}>
+      <ByWidth phone={<EarlierOnPhone />} desktop={<Navigate to="/" replace />} />
+    </PhraseVoicesProvider>
+  );
+}
+
+function EarlierOnPhone() {
+  const { content, places, metDays, clock, audio, slower, meaningsSetting, ...context } =
+    Route.useRouteContext();
+  const access = useAccess(context.access);
+  const navigate = useNavigate();
+  const source = {
+    content,
+    places,
+    hasPaidAccess: access?.hasPaidAccess,
+    isWaiting: useAwaitsPaidAccess(access, context.lastAccess, clock),
+  };
+  const old = useOldPhrases({ ...source, metDays });
+  const { next } = useNextOnHome(source);
+  const voices = usePhraseVoices();
+  if (!old.isKnown) return <EmptyScreen />;
+  if (old.at === undefined) return <Navigate to="/" replace />;
+  return (
+    <OldPhraseScreen
+      old={old}
+      content={content}
+      clock={clock}
+      audio={audio}
+      slower={slower}
+      voices={voices}
+      meanings={meaningsSetting}
+      after={nameOfNext(next)}
+      onEnd={() => {
+        old.leave();
+        if (next === undefined) void navigate({ to: "/", replace: true });
+        else void navigate({ to: "/phrases/$id", params: { id: next.phrase.id }, replace: true });
+      }}
+    />
+  );
+}

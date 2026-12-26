@@ -9,10 +9,14 @@ import { otherVoice, type Place } from "../../features/conversation/conversation
 import { loadHomeContent } from "../../features/home/home-content.ts";
 import { HomeScreen } from "../../features/home/home-screen.tsx";
 import { HomeStage } from "../../features/home/home-stage.tsx";
+import { useNextOnHome } from "../../features/home/use-next-on-home.ts";
 import { loadLandingContent, type LandingContent } from "../../features/landing/landing-content.ts";
 import { LandingMarks, takeEarlyPress } from "../../features/landing/landing-marks.tsx";
 import { LandingPage } from "../../features/landing/landing-page.tsx";
 import { useLearner, useLearnerVoiceChoice } from "../../features/learner/use-learner-voice.ts";
+import { nameOfNext } from "../../features/old-lines/old-phrase-parts.tsx";
+import { OldPhraseStage } from "../../features/old-lines/old-phrase-stage.tsx";
+import { useOldPhrases } from "../../features/old-lines/use-old-phrases.ts";
 import { useOpener } from "../../lib/focus-return.ts";
 import { ByWidth } from "../../stage/by-width.tsx";
 
@@ -178,18 +182,27 @@ function HomePage() {
     conversationStore,
     ...context
   } = Route.useRouteContext();
+  const { home } = Route.useLoaderData();
   const access = useAccess(context.access);
   const { voice, choose } = useLearnerVoiceChoice(db);
   const [hasSkipped] = useState(() => conversationStore.left() === "skipped");
   const [hasSaidLines] = useState(() => conversationStore.hasSaidLines());
   useEffect(() => conversationStore.forgetLeft(), [conversationStore]);
-  const oldPhrases = { content, places, metDays, audio, clock };
   const source = {
     content,
     places,
     hasPaidAccess: access?.hasPaidAccess,
     isWaiting: useAwaitsPaidAccess(access, context.lastAccess, clock),
   };
+  const old = useOldPhrases({ ...source, metDays });
+  const { next } = useNextOnHome(source);
+  const oldLeft = old.at === undefined ? 0 : old.phrases.length - old.at;
+  const hasBegun = useRef(false);
+  useEffect(() => {
+    if (oldLeft > 0 || !hasBegun.current) return;
+    hasBegun.current = false;
+    document.querySelector<HTMLElement>("main h1")?.focus({ preventScroll: true });
+  }, [oldLeft]);
   return (
     <ByWidth
       phone={
@@ -201,24 +214,42 @@ function HomePage() {
           memory={stage}
           focusReturn={focusReturn}
           soundsMark={soundsMark}
-          oldPhrases={oldPhrases}
+          oldPhrases={oldLeft}
         />
       }
       desktop={
-        <HomeStage
-          {...source}
-          hasSkipped={hasSkipped}
-          hasSaidLines={hasSaidLines}
-          {...Route.useLoaderData().home}
-          clock={clock}
-          audio={audio}
-          slower={slower}
-          voice={voice}
-          onVoiceChange={choose}
-          oldPhrases={oldPhrases}
-          focusReturn={focusReturn}
-          memory={stage}
-        />
+        oldLeft > 0 ? (
+          <OldPhraseStage
+            old={old}
+            content={content}
+            clock={clock}
+            audio={audio}
+            slower={slower}
+            voice={voice}
+            onVoiceChange={choose}
+            memory={stage}
+            after={nameOfNext(next)}
+            onEnd={() => {
+              hasBegun.current = true;
+              old.leave();
+              old.close();
+            }}
+          />
+        ) : (
+          <HomeStage
+            {...source}
+            hasSkipped={hasSkipped}
+            hasSaidLines={hasSaidLines}
+            {...home}
+            clock={clock}
+            audio={audio}
+            slower={slower}
+            voice={voice}
+            onVoiceChange={choose}
+            focusReturn={focusReturn}
+            memory={stage}
+          />
+        )
       }
     />
   );

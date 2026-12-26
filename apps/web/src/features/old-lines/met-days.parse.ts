@@ -5,8 +5,14 @@ import type { MetRecord } from "./met-days.ts";
 export function parseMetDays(kept: string | null): MetRecord | undefined {
   if (kept === null) return undefined;
   try {
-    const { last, before, lines, offer } = recordSchema.parse(JSON.parse(kept));
-    return { last, before, lines: new Map(lines), ...(offer && { offer }) };
+    const { last, before, lines, offer, missed } = recordSchema.parse(JSON.parse(kept));
+    return {
+      last,
+      before,
+      lines: new Map(lines),
+      ...(offer && { offer: { ...offer, passed: offer.passed ?? [] } }),
+      ...(missed && { missed }),
+    };
   } catch {
     return undefined;
   }
@@ -22,8 +28,13 @@ const recordSchema = z.object({
   ),
   offer: z.catch(
     z.optional(
-      z.object({ day: daySchema, lines: z.array(z.string()), again: z.array(z.string()) }),
+      z.object({
+        day: daySchema,
+        lines: z.array(z.string()),
+        passed: z.optional(z.array(z.string())),
+      }),
     ),
     undefined,
   ),
+  missed: z.catch(z.optional(z.array(z.string())), undefined),
 });

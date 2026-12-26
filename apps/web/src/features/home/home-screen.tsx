@@ -1,5 +1,5 @@
 import type { TopicSummary, Voice } from "@streetthai/content";
-import { Link, useHydrated } from "@tanstack/react-router";
+import { Link, linkOptions, useHydrated } from "@tanstack/react-router";
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, type RefObject } from "react";
 import { DeviceMarks, hiddenForPlace } from "../../components/device-marks.tsx";
 import { LogoMark } from "../../components/logo-mark.tsx";
@@ -12,12 +12,12 @@ import type { SceneSeen, StageMemory } from "../../stage/stage-memory.ts";
 import { SkippedNote } from "../conversation/skipped-note.tsx";
 import type { SoundsMark } from "../sounds/sounds-mark.ts";
 import { SoundsRow } from "../sounds/sounds-row.tsx";
+import { earlierTitle } from "../old-lines/old-phrase-parts.tsx";
 import { FinishedNote } from "../topics/finished-note.tsx";
 import type { NextPhrase } from "../topics/next-phrase.ts";
 import { TopicPicture } from "../topics/topic-picture.tsx";
 import { howManyDone } from "./how-many-done.ts";
 import { KnownNote } from "./known-note.tsx";
-import { OldPhrases, type OldPhrasesSource } from "./old-phrases.tsx";
 import { ScenePath } from "./scene-path.tsx";
 import { TopicFinishedNote } from "./topic-finished-note.tsx";
 import { useNextOnHome, type HomeSource } from "./use-next-on-home.ts";
@@ -31,8 +31,8 @@ export interface HomeScreenProps extends HomeSource {
   hasSkipped?: boolean;
   /** Whether the Learner has come to the end of the first conversation. */
   hasSaidLines?: boolean;
-  /** What brings phrases from earlier days back. */
-  oldPhrases?: OldPhrasesSource;
+  /** How many phrases from earlier days are left for today. They come before the next one. */
+  oldPhrases?: number;
 }
 
 /**
@@ -46,7 +46,7 @@ export function HomeScreen({
   focusReturn,
   soundsMark,
   hasSkipped = false,
-  oldPhrases,
+  oldPhrases = 0,
   hasSaidLines = false,
   ...source
 }: HomeScreenProps) {
@@ -96,7 +96,7 @@ interface SceneOnHomeProps extends Pick<HomeSource, "isWaiting" | "hasPaidAccess
   memory: StageMemory;
   focusReturn: FocusReturn;
   soundsMark: SoundsMark;
-  oldPhrases: OldPhrasesSource | undefined;
+  oldPhrases: number;
 }
 
 function SceneOnHome({
@@ -126,6 +126,8 @@ function SceneOnHome({
   const isBegun = topic.scenes.some(({ phrases }) => phrases.some(({ id }) => done.has(id)));
   const goOn = isBegun ? "Continue" : "Start";
   const act = isRepeat ? "Repeat" : goOn;
+  const first =
+    oldPhrases === 1 ? "A phrase from an earlier day comes first" : `${earlierTitle} come first`;
   const opener = useOpener(focusReturn, openerIn("home", "start"));
   const start = useRef<HTMLAnchorElement>(null);
   const { ref: openerRef } = opener;
@@ -220,16 +222,20 @@ function SceneOnHome({
           isRepeat && "short:pt-2 sideways:pt-3",
         )}
       >
-        <span aria-hidden="true">
-          <span className="text-muted-foreground">{lead}</span> {meaning}
-        </span>
-        {!isRepeat && (
+        {oldPhrases > 0 ? (
+          <span>{first}</span>
+        ) : (
+          <span aria-hidden="true">
+            <span className="text-muted-foreground">{lead}</span> {meaning}
+          </span>
+        )}
+        {!isRepeat && oldPhrases === 0 && (
           <span aria-hidden="true" className="whitespace-nowrap text-muted-foreground">
             {howManyDone(doneHere, scene.phrases.length)}
           </span>
         )}
         <span className="sr-only">
-          {`${lead}: ${phrase.meaning} ${index + 1} of ${scene.phrases.length}.${count}`}
+          {`${oldPhrases > 0 ? ". " : ""}${lead}: ${phrase.meaning} ${index + 1} of ${scene.phrases.length}.${count}`}
         </span>
       </p>
       <div ref={path} className="flex flex-1 flex-col">
@@ -248,30 +254,18 @@ function SceneOnHome({
         </p>
       )}
       <div className="contents sideways:flex sideways:shrink-0 sideways:items-stretch sideways:gap-3 sideways:[&>*]:mb-0 sideways:[&>*]:flex-1">
-        {oldPhrases === undefined ? (
-          soundsRow
-        ) : (
-          <OldPhrases
-            {...oldPhrases}
-            look="phone"
-            voice={voice}
-            hasPaidAccess={hasPaidAccess}
-            isWaiting={isWaiting}
-            next={phrase.id}
-          >
-            {soundsRow}
-          </OldPhrases>
-        )}
+        {soundsRow}
         <p role="status" className="sr-only">
           {isRowHidden && "You can find it in Help."}
         </p>
         <Link
-          to="/phrases/$id"
-          params={{ id: phrase.id }}
+          {...(oldPhrases > 0
+            ? linkOptions({ to: "/earlier" })
+            : linkOptions({ to: "/phrases/$id", params: { id: phrase.id } }))}
           viewTransition={carryChange}
           ref={startRef}
           onClick={opener.onClick}
-          aria-label={`${act}: ${meaning}`}
+          aria-label={`${act}: ${oldPhrases > 0 ? earlierTitle : meaning}`}
           className="screen-act flex min-h-16 shrink-0 items-center sideways:min-h-12 justify-center rounded-full bg-primary px-5 text-ui-lead font-medium text-primary-foreground transition-[scale] duration-120 ease-settle touch-control active:scale-96 motion-reduce:active:scale-100"
         >
           {act}
