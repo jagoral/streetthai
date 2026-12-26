@@ -22,7 +22,7 @@ import { pageTitle } from "../lib/page-title.ts";
 export const Route = createFileRoute("/phrases/words/$id")({
   validateSearch: readSetSearch,
   loader: async ({ params, context }) => {
-    const set = context.content.wordSets.find(({ id }) => id === params.id);
+    const set = openSample(context.content.wordSets.find(({ id }) => id === params.id));
     if (set === undefined) throw notFound();
     return { words: await loadFirstWords(context, set) };
   },
@@ -33,7 +33,8 @@ export const Route = createFileRoute("/phrases/words/$id")({
 
 function WordSetPage() {
   const { id } = Route.useParams();
-  const set = Route.useRouteContext().content.wordSets.find((one) => one.id === id);
+  const { wordSets } = Route.useRouteContext().content;
+  const set = useMemo(() => openSample(wordSets.find((one) => one.id === id)), [id, wordSets]);
   if (set === undefined) throw notFound();
   return (
     <ByWidth
@@ -41,6 +42,11 @@ function WordSetPage() {
       desktop={<OpenOnDesktop key={id} set={set} />}
     />
   );
+}
+
+// SHORTCUT: opens one set without the Thailand Pass, so that everyone can try the moving words; delete before a merge.
+function openSample(set: WordSetSummary | undefined): WordSetSummary | undefined {
+  return set?.id === "size-weight-age-speed" ? { ...set, access: "free" } : set;
 }
 
 /** The words that came with the page. */
