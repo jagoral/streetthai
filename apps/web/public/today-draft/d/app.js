@@ -11,6 +11,8 @@ const day = q.get('d') || '4', FIRST = ['from-uk', 'on-holiday', 'nice-to-meet-y
 const S = { done: new Set(course.slice(0, { 1: 0, 4: 12, 11: 15, all: 999 }[day]).concat(day === '1' ? [] : FIRST)), saved: ['where-toilet'], late: [], voice: 'f', slow: false, theme: q.get('theme') || 'same', part: 'Phrases', find: '', begun: null };
 if (day === '1') S.saved = [];
 const OLD = { 1: [], 4: ['how-much', 'nice-to-meet-you', 'dont-understand'], 11: ['how-much', 'whats-your-name', 'on-holiday', 'speak-slowly', 'check-bill'], all: ['where-toilet', 'pay-by-scan', 'where-from', 'no-chili', 'stop-here'] }[day];
+const keep = { get: k => { try { return localStorage.getItem('st-draft-' + k); } catch { return null; } }, set: (k, v) => { try { localStorage.setItem('st-draft-' + k, v); } catch {} } };
+S.voice = q.get('voice') || keep.get('voice') || ''; const asked = S.voice !== ''; S.voice ||= '';
 const mine = p => S.voice === 'f' ? p.f : p.m_, theirs = p => S.voice === 'f' ? p.m_ : p.f;
 function setTheme(t) { S.theme = t; const dark = t === 'dark' || (t === 'same' && matchMedia('(prefers-color-scheme:dark)').matches); document.documentElement.classList.toggle('dark', dark); $('meta[name=theme-color]').content = dark ? '#060607' : '#f9f7f7'; }
 matchMedia('(prefers-color-scheme:dark)').addEventListener('change', () => setTheme(S.theme));
@@ -94,7 +96,7 @@ const steps = r => { const g = []; r.it.forEach((x, i) => { if (g.at(-1)?.k !== 
 
 /* ---- places ---- */
 const TABS = ['Today', 'Library', 'Food', 'Settings'], HOME = B ? 'Today' : 'Now';
-let at = { v: q.get('v') || HOME, id: q.get('id') || undefined }, acts = [], way = 0, tilt = null;
+let at = { v: asked ? q.get('v') || HOME : 'Polite', id: q.get('id') || undefined }, acts = [], way = 0, tilt = null;
 const act = f => { acts.push(f); return `data-a="${acts.length - 1}"`; };
 const btn = (html, f, c = '', label, more = '') => `<button type="button" class="${c}" ${label ? `aria-label="${esc(label)}"` : ''} ${more} ${act(f)}>${html}</button>`;
 const note = o => { if (q.get('t')) fetch('../log', { method: 'POST', keepalive: true, body: JSON.stringify({ t: q.get('t'), k: B ? 'b' : 'd', d: day, w: innerWidth, ...o }) }).catch(() => {}); };
@@ -143,6 +145,7 @@ function stage(top, bottom, o = {}) {
 
 /* ---- the first screen ---- */
 const V = {};
+V.Polite = () => `<main class="stage choose"><div class="body"><h1 class="huge">Which polite word do you use?</h1><p class="who">Thai sentences often end with a polite word. Press one to hear “Hello” with it.</p><div class="choices">${[['m', 'kráp', 'Usually men'], ['f', 'kâ', 'Usually women']].map(([v, w, t]) => btn(`<b class="pw">${w}</b><small>${t}</small><span class="hear">${tri(16)}Hello</span>`, () => { S.voice = v; render(true); play(mine(P.hello), null, null); }, 'choice' + (S.voice === v ? ' on' : ''), `${w}. ${t}. Hear Hello`, `aria-pressed="${S.voice === v}"`)).join('')}</div></div>${btn(S.voice ? `Use ${S.voice === 'f' ? 'kâ' : 'kráp'}` : 'Choose one', () => { if (!S.voice) return; keep.set('voice', S.voice); go(HOME, {}, { same: 1 }); }, 'cta' + (S.voice ? '' : ' wait'), '', S.voice ? '' : 'disabled')}</main>`;
 const sceneLine = r => { const x = r.it[r.i], id = x.id || nextNew(), sc = x.k === 'n' ? sceneOf(id) : r.title && nextNew() ? sceneOf(nextNew()) : null; return sc ? mini(sc.ids.map(id => ({ k: 'n', id })), x.k === 'n' ? sc.ids.indexOf(id) : sc.ids.findIndex(i => !S.done.has(i)), 'song') : '<span></span>'; };
 V.Today = () => { if (!S.run?.main) lineUp(); const r = S.run, x = r.it[r.i]; if (!x) return ending(r); return stage(`<div class="top">${plan(r)}</div>`, '', {}); };
 V.Now = () => {
@@ -214,7 +217,7 @@ V.Food = () => `<main class="list food">${B ? '' : `<div class="top">${menuBtn()
 V.dish = () => { const d = D.dishes.find(x => x.slug === at.id), l = mine(d); return `<main class="list onedish"><div class="top">${back('Food', () => go('Food', {}, { back: 1 }))}</div><div class="plates">${dishPic(d.slug)}</div><h1>${esc(d.name)}</h1><p class="story">${esc(d.d)}</p><p class="who">Order it</p><div class="item">${btn(tune(l, wide() ? 40 : 30), b => play(l, b), 'openit', 'Play')}${btn(tri(20), b => play(l, b.parentNode), 'round', 'Play the order')}</div><p class="warn">${WARN}</p></main>`; };
 V.sounds = () => `<main class="list"><div class="top">${back(B ? 'Library' : 'Your phrase', () => history.back())}</div><h1>How to read the sounds</h1><p class="story">The line under a word shows how your voice moves. The colour shows which of the five tones it is.</p><div class="tones">${Object.keys(TONE).map(t => `<div style="--c:var(--${t})"><svg aria-hidden="true" viewBox="0 0 1 1" preserveAspectRatio="none"><path d="${path(t)}"/></svg><strong>${t[0].toUpperCase() + t.slice(1)} tone</strong></div>`).join('')}</div></main>`;
 const seg = (list, cur, f, n) => `<div class="seg">${list.map(([v, t]) => btn(`${cur === v ? `<span class="lens" data-flip="${n}"></span>` : ''}<span>${t}</span>`, () => { f(v); render(true); }, cur === v ? 'on' : '', t.replace(/<[^>]+>/g, '') || v)).join('')}</div>`;
-V.Settings = () => `<main class="list">${B ? '' : `<div class="top">${menuBtn()}</div>`}<h1>Settings</h1><h2>Your polite word</h2><p class="dim sm">Men usually say kráp, women usually say kâ.</p>${seg([['m', 'kráp'], ['f', 'kâ']], S.voice, v => { S.voice = v; }, 'sv')}<h2>Theme</h2>${seg([['light', 'Light'], ['same', 'Same as phone'], ['dark', 'Dark']], S.theme, setTheme, 'st')}<h2>Help</h2>${row(sq('wave'), 'How to read the sounds', '1 minute', () => go('sounds', { tab: 'Settings' }))}</main>`;
+V.Settings = () => `<main class="list">${B ? '' : `<div class="top">${menuBtn()}</div>`}<h1>Settings</h1><h2>Your polite word</h2><p class="dim sm">Men usually say kráp, women usually say kâ.</p>${seg([['m', 'kráp'], ['f', 'kâ']], S.voice, v => { S.voice = v; keep.set('voice', v); }, 'sv')}<h2>Theme</h2>${seg([['light', 'Light'], ['same', 'Same as phone'], ['dark', 'Dark']], S.theme, setTheme, 'st')}<h2>Help</h2>${row(sq('wave'), 'How to read the sounds', '1 minute', () => go('sounds', { tab: 'Settings' }))}</main>`;
 
 /* ---- on the screen ---- */
 const rail = () => B ? `<nav class="rail" aria-label="Main">${logo}${TABS.map(t => { const on = tabOf() === t; return btn(`${on ? '<span class="lens" data-flip="rail"></span>' : ''}<span class="face">${ic(t, 24, on)}<span>${t}</span></span>`, () => go(t, {}, { way: 0 }), 'tab' + (on ? ' on' : ''), t, on ? 'aria-current="page"' : ''); }).join('')}</nav>` : `<nav class="rail wide" aria-label="Menu">${menuList()}</nav>`;
