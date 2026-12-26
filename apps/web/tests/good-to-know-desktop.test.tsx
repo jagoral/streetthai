@@ -56,6 +56,21 @@ test("Close and a click beside it close the note, and nothing else happens", asy
   expect(app.audio.started).toEqual([]);
 });
 
+test("the keys of the page rest while the note is open, and work again after it", async () => {
+  const app = await mountApp("/phrases/how-much", { content });
+  await line.click();
+  await expect.element(box).toBeVisible();
+  await userEvent.keyboard("1");
+  await userEvent.keyboard("2");
+  await expect.element(heading("How much is this?")).toBeVisible();
+  await expect.element(box).toBeVisible();
+  expect(app.audio.started).toEqual([]);
+  await userEvent.keyboard("{Escape}");
+  await expect.element(box).not.toBeInTheDocument();
+  await userEvent.keyboard("2");
+  await expect.element(heading("Which one?")).toBeVisible();
+});
+
 test("another phrase opens with its note closed", async () => {
   await mountApp("/phrases/how-much", { content });
   await line.click();

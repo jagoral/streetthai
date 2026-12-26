@@ -89,19 +89,12 @@ export function GoodToKnowLine({ note: { title, text }, over, above, isLow }: Go
         )}
       >
         <div className="flex items-center justify-between gap-3">
-          <PopoverTitle className="text-ui-lead font-medium">{title}</PopoverTitle>
+          <PopoverTitle className="text-ui-lead-lg font-medium">{title}</PopoverTitle>
           <PopoverClose aria-label="Close" className={cn(iconButtonClassName, "hover:bg-muted")}>
             <CloseIcon className="size-5" />
           </PopoverClose>
         </div>
-        <p
-          className={cn(
-            "max-w-160 pr-3 text-ui-lead text-pretty",
-            isOver && "max-snug:text-ui-lead-lg max-snug:leading-7",
-          )}
-        >
-          {inWholeNames(text)}
-        </p>
+        <p className="max-w-160 pr-3 text-ui-lead-lg leading-7 text-pretty">{inWholeNames(text)}</p>
       </PopoverContent>
     </Popover>
   );
