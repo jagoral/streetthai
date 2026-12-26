@@ -1,6 +1,12 @@
 import { expect, test } from "vitest";
 import { committedLibrary } from "../committed.ts";
-import { createContentCatalog, dishTastes, orderChanges } from "../index.ts";
+import {
+  createContentCatalog,
+  dishTastes,
+  orderChanges,
+  orderLinesOf,
+  parseStudioPack,
+} from "../index.ts";
 
 const catalog = createContentCatalog("internal", committedLibrary);
 const tastes = Object.entries(dishTastes);
@@ -108,4 +114,30 @@ test("a dish says only changes with sound, in its own order", async () => {
 test("every change that has a name is asked for by a dish, so no other line goes to the browser", () => {
   const asked = new Set<string>(tastes.flatMap(([, { changes }]) => changes));
   expect(Object.keys(orderChanges).toSorted()).toEqual([...asked].toSorted());
+});
+
+test("without the Pass a dish says these lines of a paid Topic and no others, and loads nothing else of it", async () => {
+  const loaded = new Set<string>();
+  const { topics, listDishes, getOrderChanges } = createContentCatalog("internal", {
+    ...committedLibrary,
+    entries: committedLibrary.entries.map(({ id, load }) => ({
+      id,
+      load: () => {
+        loaded.add(id);
+        return load();
+      },
+    })),
+  });
+  const paid = new Set(topics.flatMap(({ id, access }) => (access === "pass" ? [id] : [])));
+  const packs = await Promise.all(committedLibrary.entries.map(({ load }) => load()));
+  const lines = orderLinesOf(packs.map(parseStudioPack));
+  const said = await Promise.all((await listDishes()).map(({ slug }) => getOrderChanges(slug)));
+  const open = new Set(said.flat().map(({ id }) => id));
+  const paidAndOpen = lines.filter(({ id, packId }) => open.has(id) && paid.has(packId));
+  const recorded = ["less-ice", "less-spicy", "no-coriander", "no-sugar"];
+  const waiting = ["less-oil", "less-rice", "more-vegetables", "no-pepper", "no-skin"];
+  const ids = paidAndOpen.map(({ id }) => String(id));
+  expect(ids).toEqual(expect.arrayContaining(recorded));
+  expect(ids.filter((id) => ![...recorded, ...waiting].includes(id))).toEqual([]);
+  expect([...loaded].filter((id) => paid.has(id))).toEqual([]);
 });

@@ -115,6 +115,14 @@ test.each([
   expectReadable(main);
 });
 
+test("without the Pass a dish says a line of a paid Topic, and its Phrase Card stays behind the Pass", async () => {
+  const { address, router } = await mountApp("/food/som-tam");
+  await changeButton("Less spicy").click();
+  await expect.element(page.getByText("A bit less spicy, please.")).toBeVisible();
+  await router.navigate({ to: "/phrases/$id", params: { id: "less-spicy" } });
+  await expect.poll(address).toBe("/plans?phrase=less-spicy");
+});
+
 function changeButton(name: string) {
   return page.getByRole("group", { name: "Change your order" }).getByRole("button", { name });
 }

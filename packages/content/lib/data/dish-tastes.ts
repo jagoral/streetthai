@@ -4,7 +4,10 @@
  */
 export type DishHeat = "not-spicy" | "unsure" | "a-little" | "spicy";
 
-/** What a Learner can ask for after the order: the id of the card that says it, and its short name. */
+/**
+ * What a Learner can ask for after the order: the id of the card that says it, and its short name. The page of a
+ * dish says these lines without the Thailand Pass, also those of a paid Topic (ADR-0012), and no others.
+ */
 export const orderChanges = {
   "less-spicy": "Less spicy",
   "no-chili": "No chili",
@@ -20,12 +23,6 @@ export const orderChanges = {
 } as const;
 
 export type OrderChangeId = keyof typeof orderChanges;
-
-/**
- * Whether the page of a dish says the lines of a paid Topic too, with their sound. Only the line is free there: its
- * Phrase Card, the replies and the Topic need the Thailand Pass. `false` leaves the lines of the free Topics.
- */
-export const dishesSayPaidLines: boolean = true;
 
 /**
  * What the usual plate of a dish is like. It never says that something is missing from a dish, because

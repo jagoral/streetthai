@@ -1,6 +1,6 @@
 import type { BuildMode } from "./build-mode.ts";
 import { currentPhraseId } from "./current-phrase-id.ts";
-import { dishesSayPaidLines, dishTastes, orderChanges } from "./data/dish-tastes.ts";
+import { dishTastes, orderChanges } from "./data/dish-tastes.ts";
 import { conversationTopic, helloTopic } from "./data/first-conversation.ts";
 import { notYetLive } from "./data/not-yet-live.ts";
 import { soundIntroPack, soundIntroScreens } from "./data/sound-intro.ts";
@@ -364,11 +364,7 @@ export function createContentCatalog(
     const wanted = dishTastes[slug]?.changes ?? [];
     if (wanted.length === 0) return [];
     const lines = parseOrderLines(await loadOrderLines()).filter(
-      (line) =>
-        shows(line) &&
-        admitted.some(
-          ({ id, topic }) => id === line.packId && (dishesSayPaidLines || topic?.access !== "pass"),
-        ),
+      (line) => shows(line) && admitted.some(({ id }) => id === line.packId),
     );
     return wanted.flatMap((id) => {
       const line = lines.find((candidate) => candidate.id === id);
