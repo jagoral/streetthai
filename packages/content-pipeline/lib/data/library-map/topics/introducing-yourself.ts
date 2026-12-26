@@ -90,6 +90,21 @@ export const introducingYourself: MapTopic = {
           verbs: ["be-at"],
           warnings: [],
           replies: ["Where are you from?", "I live here too."],
+          goodToKnow: {
+            title: "The Thai name of Bangkok",
+            text: "In Thai, Bangkok has another name: grung-têep. That is what most Thai people say when they talk about the city. In English letters you will also see it as Krung Thep.",
+            sources: [
+              {
+                url: "https://www.spokesman.com/stories/2022/feb/17/its-still-bangkok-thailand-quells-talk-of-name-cha/",
+                read: "2026-12-26",
+              },
+            ],
+            confirmed: {
+              aiReaders: ["gemini-4-neon", "claude-sonnet-5-6"],
+              date: "2026-12-26",
+              textHash: "7bc92549c186964cd23fece90a153e65191663b3aa7cb051f0f79213161f1825",
+            },
+          },
         },
         {
           id: "on-holiday",
@@ -199,6 +214,21 @@ export const introducingYourself: MapTopic = {
           verbs: ["eat"],
           warnings: [],
           replies: ["What did you have?", "Good! Where are you off to?"],
+          goodToKnow: {
+            title: "Older than hello",
+            text: "As a greeting, sà-wàt-dii, hello, is less than a hundred years old: a scholar introduced it in the 1930s. Before that, people asked questions such as “Have you eaten yet?”, and many still do.",
+            sources: [
+              {
+                url: "https://www.nationthailand.com/life/art-culture/40051517",
+                read: "2026-12-26",
+              },
+            ],
+            confirmed: {
+              aiReaders: ["gemini-4-neon", "claude-sonnet-5-6"],
+              date: "2026-12-26",
+              textHash: "1d60163d8042ae9938f13bcfeacdbe66b11455b7b3cdfdd520d92e62fc31d0c0",
+            },
+          },
         },
         {
           id: "not-yet-hungry",

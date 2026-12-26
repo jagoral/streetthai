@@ -55,12 +55,42 @@ export const conversation: FirstConversation = {
     "Poland",
     "the UK",
     "the US",
-  ].map((name) => ({
+  ].map(fromCountry),
+};
+
+/** The same with the countries behind "Another country". */
+export const manyCountries: FirstConversation = {
+  ...conversation,
+  moreCountries: [
+    "Austria",
+    "Belgium",
+    "China",
+    "Denmark",
+    "Finland",
+    "Ireland",
+    "Israel",
+    "Italy",
+    "Korea",
+    "Malaysia",
+    "the Netherlands",
+    "New Zealand",
+    "Norway",
+    "the Philippines",
+    "Russia",
+    "Singapore",
+    "Spain",
+    "Sweden",
+    "Switzerland",
+  ].map(fromCountry),
+};
+
+function fromCountry(name: string): ConversationCard {
+  return {
     ...loaded.lines.exampleCountry,
     id: `from-${name.toLowerCase().replace(" ", "-").replace("the-uk", "uk")}`,
     meaning: `I'm from ${name}.`,
-  })),
-};
+  };
+}
 
 function withOwnClips(card: ConversationCard): ConversationCard {
   const own = (voice: Voice): WordLine => {

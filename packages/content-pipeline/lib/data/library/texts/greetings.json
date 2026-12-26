@@ -381,8 +381,8 @@
   },
   "speak-slowly": {
     "meaning": "Please speak a bit slower.",
-    "tip": "Chûai, help, and nɔ̀i, a little, make the request polite, so you need no word for please.",
-    "line": "ช่วย=chûai:f=help พูด=pûut:f=speak ช้า=cháa:h=slowly ๆ=cháa:h=slowly _ หน่อย=nɔ̀i:l=a_little *",
+    "tip": "Chûai means help. In front of a request it means could you, and makes the request polite.",
+    "line": "ช่วย=chûai:f=could_you พูด=pûut:f=speak ช้า=cháa:h=slowly ๆ=cháa:h=slowly _ หน่อย=nɔ̀i:l=a_little *",
     "replies": [
       {
         "meaning": "Sorry!",

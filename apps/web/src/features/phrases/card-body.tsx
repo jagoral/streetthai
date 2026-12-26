@@ -37,7 +37,8 @@ export interface CardBodyProps {
   /** What stands under the title while the learner's own line is large, such as a fuller way to say it. */
   also?: ReactNode;
   /**
-   * What stands under the replies, such as what ends with this phrase. On a short screen it stands above them,
+   * What stands under the replies, such as what ends with this phrase. A low screen leaves it out while a reply
+   * is large, so that the reply needs no scrolling. On a short screen it stands above them,
    * so that the player never hides it. On a page of steps the last step has it, and is taller, so there it
    * stands above them on a low screen too.
    */
@@ -92,7 +93,7 @@ export function CardBody({
     () => texts && { widths, gap: meaningGap, height: meaningHeight },
     [texts, widths],
   );
-  const fit = useCardFit(body, line.syllables, under);
+  const fit = useCardFit(body, line, under);
   const leave = useLineChange(body, reply);
   const warning = warningOf(card);
   const isInSteps = steps !== undefined && large === undefined;
@@ -237,6 +238,7 @@ export function CardBody({
           data-arrives={steps?.last}
           className={cn(
             "pt-5 text-center group-data-[heading=small]/card:pt-1 empty:hidden short:pt-1 short:pb-3",
+            large !== undefined && "compact:hidden",
             steps !== undefined && "brief:pt-1 brief:pb-3",
             steps !== undefined &&
               !steps.isLast &&
@@ -334,7 +336,9 @@ function ReplyRows({
           })}
         </div>
       )}
-      {note !== undefined && <GoodToKnowRow note={note} />}
+      {note !== undefined && (
+        <GoodToKnowRow note={note} className={reply === undefined ? undefined : "compact:hidden"} />
+      )}
     </div>
   );
 }
@@ -348,17 +352,17 @@ function asSentence(meaning: string): string {
   return /[.!?]$/.test(meaning) ? meaning : `${meaning}.`;
 }
 
-/** Scrolls a card that is taller than the screen, so that the strokes and the filled row are in sight. */
+/** Scrolls a card that is taller than the screen towards the filled row, but never past the title of the line. */
 function showLine(body: HTMLElement): void {
   const main = body.closest("main");
   if (main === null) return;
-  const strokes = body.querySelector('[data-slot="tone-syllables"]')?.getBoundingClientRect();
+  const title = body.querySelector('[data-slot="card-head"]')?.getBoundingClientRect();
   const player = main.querySelector('[data-slot="screen-footer"]')?.getBoundingClientRect();
-  if (strokes === undefined || player === undefined) return;
+  if (title === undefined || player === undefined) return;
   const row = body.querySelector('[aria-current="true"]')?.getBoundingClientRect();
   const toRow = row === undefined ? Number.NEGATIVE_INFINITY : row.bottom + rowSpace - player.top;
   const statusBar = Number.parseFloat(getComputedStyle(main).paddingTop);
-  const by = Math.min(strokes.top - statusBar - strokesSpace, toRow);
+  const by = Math.min(title.top - statusBar, toRow);
   window.scrollTo({ top: Math.max(0, window.scrollY + by), behavior: "instant" });
 }
 
@@ -372,4 +376,3 @@ const meaningHeight = 20;
 
 /** In px, so that the fade over the player leaves the row alone. */
 const rowSpace = 44;
-const strokesSpace = 28;

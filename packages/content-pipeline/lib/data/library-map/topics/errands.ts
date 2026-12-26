@@ -68,7 +68,7 @@ export const errands: MapTopic = {
           meaning: "Please set it up for me.",
           intent:
             "Hand over your phone and ask the shop to set up the SIM card: help, set up or do, for me, a little.",
-          hint: "The line is dtâng-kâa hâi nɔ̀i. The tip, in exactly these words: Unlock your phone first and point at the screen. To be more polite, start with chûai, help.",
+          hint: "The line is dtâng-kâa hâi nɔ̀i. The tip, in exactly these words: Unlock your phone first and point at the screen. To be more polite, start with chûai, could you.",
           sentence: "statement",
           to: "shop",
           verbs: [],
