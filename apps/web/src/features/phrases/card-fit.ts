@@ -37,8 +37,9 @@ export interface CardFit {
  * Sets the large line as large as the screen has room for. The words get smaller in steps, then the title
  * does. Two rows come before three as long as the words stay at 30 px, and no word is broken while a size
  * fits it. When the last word would have a row to itself, the words get smaller too, down to 34 px, as long as
- * that brings it to the others and leaves the title as it is. With `meanings` a word takes at least the width
- * of what stands under it.
+ * that brings it to the others and leaves the title as it is. The first word is brought to the others in the
+ * same way, but only when that saves a row. With `meanings` a word takes at least the width of what stands
+ * under it.
  */
 export function fitCardLine(
   syllables: readonly Syllable[],
@@ -87,11 +88,18 @@ export function fitCardLine(
   };
   const found = largest(inWidth);
   if (found === undefined) return fitted(smallest, "small", false);
-  if (!leavesLastAlone(at(found.size.word), room.width)) return found;
+  const alone = aloneIn(at(found.size.word), room.width);
+  if (!alone.first && !alone.last) return found;
   const together = largest(
     sizesTogether.filter((letters) => {
       const line = at(letters);
-      return Math.max(...line.words) <= room.width && !leavesLastAlone(line, room.width);
+      const now = aloneIn(line, room.width);
+      const savesRow = rowsOf(line, room.width) < found.rows;
+      return (
+        Math.max(...line.words) <= room.width &&
+        !now.last &&
+        (alone.last || (savesRow && !now.first))
+      );
     }),
   );
   return together?.title === found.title ? together : found;
@@ -116,7 +124,7 @@ const letterSizes = [48, 40, 34, 30, 26, smallest] as const;
 /** Three rows come only when two would need smaller words than this, in px. */
 const leastInTwoRows = 30;
 /**
- * The sizes that bring the last word to the others, in px. They go down in steps of one, so that the words
+ * The sizes that bring the first or the last word to the others, in px. They go down in steps of one, so that the words
  * stay as large as the row allows.
  */
 const sizesTogether = Array.from({ length: 48 - 34 + 1 }, (_, step) => 48 - step);
@@ -182,11 +190,19 @@ function meantRows(
 const rowGap = 0.5;
 const leastRowGap = 12;
 
-/** Whether the last word, which is mostly the polite word, has a row to itself. */
-function leavesLastAlone(line: LineAtSize, full: number): boolean {
-  const rows = rowsOf(line, full);
-  const others = { ...line, words: line.words.slice(0, -1) };
-  return rows > 1 && rowsOf(others, evenWidth(line, rows, full) ?? full) < rows;
+/** Whether the first and the last word have a row to themselves. The last one is mostly the polite word. */
+interface Alone {
+  readonly first: boolean;
+  readonly last: boolean;
+}
+
+function aloneIn(line: LineAtSize, full: number): Alone {
+  const starts = startsOf(line, evenWidth(line, rowsOf(line, full), full) ?? full);
+  const inRows = starts.length > 1;
+  return {
+    first: inRows && starts[1] === 1,
+    last: inRows && starts.at(-1) === line.words.length - 1,
+  };
 }
 
 /** The least width in px that still gives as many rows. */

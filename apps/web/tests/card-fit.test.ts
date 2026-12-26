@@ -50,6 +50,29 @@ test("the last word stays alone when only words under 34 px would bring it to th
   expect(size.word).toBeGreaterThanOrEqual(30);
 });
 
+test.each(["chʉ̂ʉ sɛɛm kráp", "kâo-jai mái kráp", "nâa-rák jang kráp"])(
+  "%s gets a little smaller rather than leave its first word alone",
+  (spelling) => {
+    const { rows, size } = fitCardLine(lineOf(spelling), { ...tall, width: 312 });
+    expect(rows).toBe(1);
+    expect(size.word).toBeGreaterThanOrEqual(34);
+  },
+);
+
+test("the first word stays alone when smaller words would only move the break", () => {
+  const meanings = { widths: [48, 25, 27, 79], gap: 14, height: 20 };
+  const { size, meant } = fitCardLine(lineOf("má-mûang loo nʉng kráp"), tall, meanings);
+  expect(size.word).toBe(48);
+  expect(meant?.map(({ from, to }) => [from, to])).toEqual([
+    [0, 1],
+    [1, 4],
+  ]);
+});
+
+test("a line of one word stays as large as the row allows", () => {
+  expect(fitCardLine(lineOf("kráp"), tall)).toMatchObject({ rows: 1, size: { word: 48 } });
+});
+
 test("with meanings each word takes at least the width of what stands under it", () => {
   const line = lineOf("maa jàak nǎi kráp");
   const plain = fitCardLine(line, tall);
