@@ -4,12 +4,13 @@ import { useClipPlayback } from "../../audio/use-clip-playback.ts";
 import { ClipError } from "../../components/play-button.tsx";
 import { toneText, wordsOfLine } from "../../components/tone-syllables.tsx";
 import { cn } from "../../lib/utils.ts";
-import { leadIn } from "./answers-words.ts";
 import { PlayGlyph } from "../steps/step-player.tsx";
 
 export interface OwnLineProps {
   /** What the Learner says first, in their own voice. */
   line: PhraseLine;
+  /** Whose line it is, such as "You say". */
+  lead: string;
   /** What it means, which stands over it as the title. */
   said: string;
   audio: AudioPlayer;
@@ -23,7 +24,14 @@ export interface OwnLineProps {
  * The line of the Learner in Sound Spelling, quiet under its meaning once the answer was picked. A tap plays it,
  * so that the Learner hears what the answer belongs to.
  */
-export function OwnLine({ line, said, audio, onStage = false, isLast = false }: OwnLineProps) {
+export function OwnLine({
+  line,
+  lead,
+  said,
+  audio,
+  onStage = false,
+  isLast = false,
+}: OwnLineProps) {
   const playback = useClipPlayback({ audio, url: line.clip?.url });
   const isPlaying = playback.status === "playing";
   return (
@@ -45,7 +53,7 @@ export function OwnLine({ line, said, audio, onStage = false, isLast = false }: 
       >
         {isLast && (
           <span aria-hidden="true" className="text-ui-sm text-muted-foreground">
-            {leadIn(said)}
+            {lead}
           </span>
         )}
         <PlayGlyph sounds={isPlaying} className="size-4.5 shrink-0" />

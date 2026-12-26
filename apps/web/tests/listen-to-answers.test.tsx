@@ -16,7 +16,7 @@ import { catalogOf } from "./word-set-library.ts";
 import { resetZoom, zoomText } from "./zoom-text.ts";
 
 const freeName = "Listen to answers. Free. Pick what it means";
-const laterName = "Listen to answers. Opens after your first phrases";
+const laterName = "Listen to answers. Opens after six phrases";
 const phone: PageSize = [390, 640];
 const desktop: PageSize = [1280, 700];
 const withPass: AppSetup = {
@@ -54,13 +54,13 @@ describe.each<[string, PageSize]>([
       .toBeVisible();
   });
 
-  test("before the third phrase the row says when the exercise opens", async () => {
-    await mountApp("/phrases", { local: deviceThatMet(...askedIds.slice(0, 2)) });
+  test("before the sixth phrase the row says when the exercise opens", async () => {
+    await mountApp("/phrases", { local: deviceThatMet(...askedIds.slice(0, 5)) });
     await expect.element(page.getByRole("link", { name: laterName })).toBeVisible();
   });
 
   test("phrases that were only opened do not open the exercise", async () => {
-    const opened = askedIds.slice(0, 3);
+    const opened = askedIds;
     const places = { opened, recent: opened, unheard: opened };
     const local = new Map([["streetthai.places.v2", JSON.stringify(places)]]);
     await mountApp("/phrases", { local });

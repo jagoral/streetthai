@@ -187,10 +187,10 @@ test("a kept run with a phrase that is closed by now is dropped", async () => {
 });
 
 test("skipping every answer leaves, and the next visit starts a new run", async () => {
-  const source = { met: cardsOf(["takeaway", "check-bill"]), starters: [] };
+  const source = { met: cardsOf(["takeaway", "check-bill", "pay-cash"]), starters: [] };
   const { audio, routes } = mountAnswers({ onStage: true, source });
   await play().click();
-  for (const count of ["1 of 2", "1 of 1"]) {
+  for (const count of ["1 of 3", "1 of 2", "1 of 1"]) {
     await expect.element(page.getByText(count)).toBeVisible();
     await expect.element(play()).toHaveAttribute("aria-pressed", "true");
     audio.fail(new ClipPlaybackError("clip"));
@@ -198,7 +198,7 @@ test("skipping every answer leaves, and the next visit starts a new run", async 
   }
   await expect.element(page.getByText("Phrases", { exact: true })).toBeVisible();
   routes.router.history.push("/answers");
-  await expect.element(page.getByText("1 of 2")).toBeVisible();
+  await expect.element(page.getByText("1 of 3")).toBeVisible();
 });
 
 test("More answers keeps the voice that the Learner chose", async () => {
@@ -235,12 +235,15 @@ test("the end names the missed answers and asks them again", async () => {
 test("Enter tries again and then leaves, but not right after the last Next", async () => {
   const mounted = mountAnswers({
     onStage: true,
-    source: { met: cardsOf(["takeaway", "check-bill"]), starters: [] },
+    source: { met: cardsOf(["takeaway", "check-bill", "pay-cash"]), starters: [] },
   });
   const { motion } = mounted;
   await answer(mounted, true);
   await next().click();
-  await expect.element(page.getByText("2 of 2")).toBeVisible();
+  await expect.element(page.getByText("2 of 3")).toBeVisible();
+  await answer(mounted);
+  await next().click();
+  await expect.element(page.getByText("3 of 3")).toBeVisible();
   await answer(mounted);
   await userEvent.keyboard("{Enter}{Enter}");
   await expect.element(heading("One to hear again")).toHaveFocus();
@@ -250,7 +253,7 @@ test("Enter tries again and then leaves, but not right after the last Next", asy
   await expect.element(page.getByText("1 of 1")).toBeVisible();
   await answer(mounted);
   await userEvent.keyboard("{Enter}");
-  await expect.element(heading("You got both. One of them needed another try.")).toHaveFocus();
+  await expect.element(heading("You got all three. One of them needed another try.")).toHaveFocus();
   motion.advance();
   motion.advance(500);
   pressAtOnce("Enter");

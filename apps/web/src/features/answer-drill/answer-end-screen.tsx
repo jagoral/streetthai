@@ -11,7 +11,7 @@ import {
 } from "../price-drill/price-question-screen.tsx";
 import type { PricesExit } from "../price-drill/prices-search.ts";
 import { answersToHear, countsOf, lineOf, missedAnswers, type AnswerRun } from "./answer-run.ts";
-import { comeBackNote, endTitle, moreAnswers } from "./answers-words.ts";
+import { endNote, endTitle, moreAnswers } from "./answers-words.ts";
 import { usePeek } from "./use-peek.ts";
 import { keepOnDoubleTap, MissedAnswers, RunBars, unlessDoubleTap } from "./missed-answers.tsx";
 
@@ -39,7 +39,7 @@ export function AnswerEndScreen({ run, audio, exit, onRetry, onAgain, motion }: 
   const isUnderstood = missed.length === 0;
   const answers = answersToHear(run);
   const counts = countsOf(run);
-  const note = comeBackNote(counts);
+  const note = endNote(counts);
 
   useEffect(() => {
     title.current?.focus({ preventScroll: true });

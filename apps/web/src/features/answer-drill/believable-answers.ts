@@ -5,18 +5,15 @@
  */
 export const believableAnswers: Readonly<Record<string, readonly string[]>> = {
   "my-name-sam": ["I'm Bee. And you?", "Do you like it here?", "What do you do?"],
-  "whats-your-name": ["Where are you from?", "I'm from Chiang Mai.", "I'm good."],
-  "thank-you": ["It's nothing.", "See you!", "OK!"],
+  "thank-you": ["OK!", "Twenty baht.", "Which one?"],
   sorry: ["What happened?", "Oh, sorry!", "Which one?"],
   "speak-slowly": ["I'll write it down.", "Where did you learn?", "OK!"],
   "have-this-one": ["Just a moment, please.", "Which one, then?", "Sure."],
   "bottle-of-water": ["Twenty baht.", "Just a moment, please.", "OK!"],
-  "where-from": ["I'm going to the market.", "I work online.", "My name's Bee."],
   "live-here": ["What do you do?", "Where are you from?", "Where did you learn?"],
   "on-holiday": ["What do you do?", "Do you like it here?", "Where are you going?"],
   "nice-to-meet-you": ["Where are you from?", "Do you like it here?", "I'm Bee. And you?"],
   "im-good": ["I'm so glad!", "Where are you going?", "Have you eaten yet?"],
-  "what-do-you-do": ["I'm from Chiang Mai.", "Just out for a walk.", "I've been up north."],
   "im-a-teacher": ["Do you like it here?", "Where are you from?", "You're really good!"],
   studying: ["Where did you learn?", "Do you like it here?", "What do you do?"],
   "speak-a-little-thai": ["You're really good!", "I'll speak slowly.", "What do you do?"],
@@ -30,4 +27,9 @@ export const believableAnswers: Readonly<Record<string, readonly string[]>> = {
   "long-time-no-see": ["Busy with work.", "You look tired, though.", "I'm so glad!"],
   "im-lost": ["What happened?", "Just have a look!", "It's on the second floor."],
   "to-hospital": ["What happened?", "Where do you want to go?", "Sure, no problem.", "Don't move."],
+};
+
+/** Where the Learner says a phrase, when its answer fits only one place. A seller says "Come again!", and a friend does not. */
+export const saidWhere: Readonly<Record<string, string>> = {
+  "thank-you": "You say to a seller",
 };

@@ -1,8 +1,13 @@
 import { expect, test } from "vitest";
-import { comeBackNote, endTitle } from "../src/features/answer-drill/answers-words.ts";
+import {
+  answersDetail,
+  endNote,
+  endTitle,
+  opensLater,
+} from "../src/features/answer-drill/answers-words.ts";
 
 test.each([
-  [0, 0, "You understood all six", undefined],
+  [0, 0, "All six were right", "Hear them again, word by word."],
   [2, 2, "Two to hear again", undefined],
   [1, 3, "One to hear again", undefined],
   [0, 1, "You got all six. One of them needed another try.", "You will hear this one again later."],
@@ -18,6 +23,20 @@ test.each([
   (missed, comeBack, title, note) => {
     const counts = { total: 6, missed, comeBack };
     expect(endTitle(counts)).toBe(title);
-    expect(comeBackNote(counts)).toBe(note);
+    expect(endNote(counts)).toBe(note);
   },
 );
+
+test("the page and the row say how many phrases are missing", () => {
+  const tasks = [0, 3, 5, 6].map((met) => opensLater(met).split(". ")[1]);
+  expect(tasks).toEqual([
+    "Listen to six phrases first, then come back.",
+    "Listen to three more phrases first, then come back.",
+    "Listen to one more phrase first, then come back.",
+    "Listen to a few more phrases first, then come back.",
+  ]);
+  expect([5, 6].map((met) => answersDetail(undefined, met))).toEqual([
+    "Opens after six phrases",
+    "Free. Pick what it means",
+  ]);
+});

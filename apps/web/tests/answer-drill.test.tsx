@@ -234,7 +234,7 @@ test("More answers after a bad run asks other answers, and the missed ones stay 
   expect(audio.started).toHaveLength(started);
   const second = await finishRound(mounted, 6);
   expect(second.filter((meaning) => first.includes(meaning))).toEqual([]);
-  await expect.element(heading("You understood all six")).toHaveFocus();
+  await expect.element(heading("All six were right")).toHaveFocus();
   expect(
     missed
       .read()
@@ -252,7 +252,7 @@ test("a double tap on the last Next stays at the end", async () => {
   }
   await answer(mounted);
   await next().dblClick();
-  await expect.element(heading("You understood all six")).toBeVisible();
+  await expect.element(heading("All six were right")).toBeVisible();
   expect(mounted.routes.router.state.location.pathname).toBe("/answers");
 });
 
@@ -268,18 +268,18 @@ test("with reduced motion the ball stays on Play", async () => {
 
 test("an exercise that was left goes on at the same answer, silently, and a finished one starts again", async () => {
   const mounted = mountAnswers({
-    source: { met: cardsOf(["takeaway", "check-bill"]), starters: [] },
+    source: { met: cardsOf(["takeaway", "check-bill", "pay-cash"]), starters: [] },
   });
   const { audio, routes } = mounted;
   await answer(mounted);
   await next().click();
   const asked = page.getByRole("heading", { level: 1 }).element().textContent;
-  await expect.element(page.getByText("2 of 2")).toBeVisible();
+  await expect.element(page.getByText("2 of 3")).toBeVisible();
   const started = audio.started.length;
   routes.router.history.push("/phrases");
   await expect.element(page.getByText("Phrases", { exact: true })).toBeVisible();
   routes.router.history.push("/answers");
-  await expect.element(page.getByText("2 of 2")).toBeVisible();
+  await expect.element(page.getByText("2 of 3")).toBeVisible();
   await expect.element(heading(asked)).toBeVisible();
   expect(audio.started).toHaveLength(started);
   await play().click();
@@ -287,10 +287,13 @@ test("an exercise that was left goes on at the same answer, silently, and a fini
   await expect.poll(choiceStates).toEqual(["live", "live", "live"]);
   await choice(heardMeaning(audio)).click();
   await next().click();
+  await expect.element(page.getByText("3 of 3")).toBeVisible();
+  await answer(mounted);
+  await next().click();
   routes.router.history.push("/phrases");
   await expect.element(page.getByText("Phrases", { exact: true })).toBeVisible();
   routes.router.history.push("/answers");
-  await expect.element(page.getByText("1 of 2")).toBeVisible();
+  await expect.element(page.getByText("1 of 3")).toBeVisible();
 });
 
 test("a Learner who met too few phrases reads what to do first, and can go there or close", async () => {

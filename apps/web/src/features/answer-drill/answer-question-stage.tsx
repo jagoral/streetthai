@@ -197,7 +197,7 @@ export function AnswerQuestionStage({
         className="flex w-full max-w-415 flex-1 shrink-0 flex-col pt-4.5 outline-none snug:pt-5.5 roomy:pt-8.5 grand:pt-13"
       >
         <div className="flex shrink-0 items-baseline gap-4 text-muted-foreground">
-          <p className="text-ui-lead">{leadIn(said)}</p>
+          <p className="text-ui-lead">{leadIn(question)}</p>
           <p className="min-h-5 text-ui-sm grand:text-ui-md">
             {line.clip?.source === "preview" && "Preview Audio"}
           </p>
@@ -205,7 +205,9 @@ export function AnswerQuestionStage({
         <h1 id={titleId} className={cn("mt-1", stageTitle)}>
           {said}
         </h1>
-        {isAnswered && <OwnLine line={own} said={said} audio={audio} onStage />}
+        {isAnswered && (
+          <OwnLine line={own} lead={leadIn(question)} said={said} audio={audio} onStage />
+        )}
         <div
           ref={answered}
           className="flex flex-1 shrink-0 flex-col justify-center py-4"

@@ -32,7 +32,7 @@ export interface AnswerQuestion {
 export const runLength = 6;
 
 /** A run with fewer answers than this does not open. */
-export const shortestRun = 2;
+export const shortestRun = 3;
 export const choiceCount = 3;
 
 /** The longest answer, in syllables without its polite particle. */
@@ -77,7 +77,7 @@ export function answerQuestions(
   const isNew = ({ id }: Pick<AskedPhrase, "id">) => !heard.has(id);
   const others = starters.filter(({ id }) => !metIds.has(id));
   const pool = [...met, ...others].flatMap(answersOf);
-  const askable = shuffled(met, random).filter(({ id }) => !namesNoTopic.has(id));
+  const askable = shuffled(met, random).filter(needsTheEar);
   const heardIds = [...heard.keys()];
   const waiting = askable
     .filter((phrase) => !isMissed(phrase))
@@ -107,6 +107,15 @@ export function answerQuestions(
   const inRun = shuffled(questions, random);
   const opening = inRun.find(isNew);
   return opening === undefined ? inRun : [opening, ...inRun.filter((one) => one !== opening)];
+}
+
+/**
+ * Whether the ear is needed to tell what somebody answered. After "What's your name?" only a name makes sense, so
+ * a question of this kind is asked only when it has two clearly different answers.
+ */
+export function needsTheEar(phrase: AskedPhrase): boolean {
+  if (namesNoTopic.has(phrase.id)) return false;
+  return !asksForOneThing.test(phrase.meaning) || hasTwoAnswers(phrase);
 }
 
 /** Whether both answers to a phrase can stand side by side, so that the ear has to decide. */
@@ -260,6 +269,9 @@ function inTurns<Item>(one: readonly Item[], other: readonly Item[]): Item[] {
 function overlaps(one: ReadonlySet<string>, other: ReadonlySet<string>): boolean {
   return [...one].some((item) => other.has(item));
 }
+
+/** How a question begins that names what the answer is about. */
+const asksForOneThing = /^(?:how|what|when|where|which|who|why)\b.*\?$/iu;
 
 /** Phrases that say nothing alone, because they lean on what was said before. */
 const namesNoTopic: ReadonlySet<string> = new Set([

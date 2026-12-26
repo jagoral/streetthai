@@ -7,10 +7,12 @@ import {
   areClearlyDifferent,
   choiceCount,
   hasTwoAnswers,
+  needsTheEar,
   runLength,
   shortestRun,
   type AskedPhrase,
 } from "../src/features/answer-drill/answer-questions.ts";
+import { firstPhrases } from "../src/features/answer-drill/answers-words.ts";
 import { believableAnswers } from "../src/features/answer-drill/believable-answers.ts";
 import { loadAnswerSource } from "../src/features/answer-drill/met-phrases.ts";
 import { randomFrom } from "./random-from.ts";
@@ -36,7 +38,7 @@ test("both answers to a phrase are choices when they differ clearly, so the ear 
 });
 
 test("a Learner who met few phrases gets a shorter run, and every question is about one of them", () => {
-  for (const count of [2, 3, 5]) {
+  for (const count of [3, 4, 5]) {
     const met = library.slice(-count);
     const questions = answerQuestions({ met, starters: library }, randomFrom(3));
     expect(questions.map(({ id }) => id).toSorted()).toEqual(met.map(({ id }) => id).toSorted());
@@ -52,15 +54,20 @@ test("a phrase with one answer that the Learner met is asked before any that the
   expect(questions.map(({ id }) => id).toSorted()).toEqual(met.map(({ id }) => id));
 });
 
-test("in the library a run opens after the first Scene, and asks only about what was met", async () => {
+test("in the library a run opens after as many phrases as the page says, not before, and asks only about what was met", async () => {
   const content = createContentCatalog("user-testing", committedLibrary);
-  const [firstScene] = content.topics[0]?.scenes ?? [];
-  const opened = firstScene?.phrases.map(({ id }) => id) ?? [];
-  const places = { opened, recent: opened };
-  const source = await loadAnswerSource({ content, places, access: undefined });
-  const questions = answerQuestions(source, randomFrom(5));
-  expect(questions.length).toBeGreaterThanOrEqual(shortestRun);
-  for (const { id } of questions) expect(opened).toContain(id);
+  const inOrder = content.topics.flatMap(({ scenes }) => scenes.flatMap(({ phrases }) => phrases));
+  const questionsAfter = async (count: number) => {
+    const opened = inOrder.slice(0, count).map(({ id }) => id);
+    const places = { opened, recent: opened };
+    const source = await loadAnswerSource({ content, places, access: undefined });
+    return answerQuestions(source, randomFrom(5)).map(({ id }) => id);
+  };
+  const first = await questionsAfter(firstPhrases);
+  expect(first).toHaveLength(shortestRun);
+  const met = inOrder.slice(0, firstPhrases).map(({ id }) => id);
+  expect(met).toEqual(expect.arrayContaining(first));
+  expect(await questionsAfter(firstPhrases - 1)).toEqual([]);
 });
 
 test("a phrase that was only opened, and neither heard nor left with Next, is not asked", async () => {
@@ -87,7 +94,7 @@ test("a wrong choice from another phrase does not come back in the run while the
 });
 
 test("beside somebody who speaks of themselves stand others who do", () => {
-  const met = [phrase("name", [["My name's Bee.", "bee"]]), ...library.slice(0, 1)];
+  const met = [phrase("name", [["My name's Bee.", "bee"]]), ...library.slice(0, 2)];
   const starters = [
     phrase("from", [["I'm from Chiang Mai.", "mai"]]),
     phrase("ice", [["Ice?", "ice"]]),
@@ -102,11 +109,23 @@ test("beside somebody who speaks of themselves stand others who do", () => {
   ]);
 });
 
+test("a question that only one kind of answer fits is not asked, because nobody has to listen", async () => {
+  const content = createContentCatalog("user-testing", committedLibrary);
+  const places = { opened: [], recent: [] };
+  const { starters } = await loadAnswerSource({ content, places, access: undefined });
+  const known = starters.filter((it) => answersOf(it).length > 0 && !needsTheEar(it));
+  const ids = known.map(({ id }) => id);
+  expect(ids).toEqual(expect.arrayContaining(["whats-your-name", "where-from", "what-do-you-do"]));
+  expect(starters.filter(needsTheEar).map(({ id }) => id)).toContain("how-much");
+});
+
 test("a phrase with one short answer has two others that somebody could say there, all in the library", async () => {
   const content = createContentCatalog("user-testing", committedLibrary);
   const places = { opened: [], recent: [] };
   const { starters } = await loadAnswerSource({ content, places, access: undefined });
-  const single = starters.filter((it) => answersOf(it).length > 0 && !hasTwoAnswers(it));
+  const single = starters.filter(
+    (it) => answersOf(it).length > 0 && !hasTwoAnswers(it) && needsTheEar(it),
+  );
   const answers = starters.flatMap(answersOf);
   for (const one of single) {
     const found = (believableAnswers[one.id] ?? []).flatMap(

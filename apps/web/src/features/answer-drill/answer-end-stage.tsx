@@ -6,7 +6,7 @@ import { ExitLink } from "../price-drill/exit-link.tsx";
 import { useLateEnter } from "../price-drill/use-late-enter.ts";
 import type { AnswerEndProps } from "./answer-end-screen.tsx";
 import { answersToHear, countsOf, lineOf, missedAnswers } from "./answer-run.ts";
-import { comeBackNote, endTitle, moreAnswers } from "./answers-words.ts";
+import { endNote, endTitle, moreAnswers } from "./answers-words.ts";
 import { keepOnDoubleTap, MissedAnswers, RunBars, unlessDoubleTap } from "./missed-answers.tsx";
 
 export interface AnswerEndStageProps extends AnswerEndProps {
@@ -33,7 +33,7 @@ export function AnswerEndStage({
   const isUnderstood = missed.length === 0;
   const answers = answersToHear(run);
   const counts = countsOf(run);
-  const note = comeBackNote(counts);
+  const note = endNote(counts);
 
   useEffect(() => title.current?.focus({ preventScroll: true }), []);
   const enter = isUnderstood ? onClose : onRetry;

@@ -180,9 +180,9 @@ function Drill({
   }
   if (questions.length === 0)
     return onStage ? (
-      <AnswersLaterStage exit={exit} onClose={() => leave("key")} />
+      <AnswersLaterStage exit={exit} met={source.met.length} onClose={() => leave("key")} />
     ) : (
-      <AnswersLater exit={exit} />
+      <AnswersLater exit={exit} met={source.met.length} />
     );
   const hasMore = newRun(voice).questions.length > 0;
   const end = {
