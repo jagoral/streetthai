@@ -93,6 +93,7 @@ export {
   type ClipSource,
   type ClipTiming,
   type CultureNote,
+  type GoodToKnow,
   type Dish,
   type DishKind,
   type DishSentence,
