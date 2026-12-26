@@ -22,8 +22,8 @@ import type { RideMotion } from "../../ride/ride-motion.ts";
 import { isPlainClick } from "../../stage/list-stage.tsx";
 import { useStageKeys } from "../../stage/stage-keys.ts";
 import type { StageMemory } from "../../stage/stage-memory.ts";
-import { conversationTopic } from "@streetthai/content";
-import { ConversationRow } from "../conversation/conversation-row.tsx";
+import { conversationTopic, helloTopic } from "@streetthai/content";
+import { ConversationAgainRow, ConversationRow } from "../conversation/conversation-row.tsx";
 import { BuildUpRow } from "../build-up/build-up-row.tsx";
 import { PhraseRow, PlainRow, lockedLabel, type RowCard } from "../phrases/phrase-row.tsx";
 import { PricesRow } from "../price-drill/prices-row.tsx";
@@ -231,6 +231,9 @@ export function TopicScreen({
           {topic.story}
         </p>
         <CultureNotes notes={topic.cultureNotes} className="-mx-4 pt-5" />
+        {topic.id === helloTopic && (
+          <ConversationAgainRow name={openerIn(phrasesOf(topic.id), "conversation")} />
+        )}
         {topic.id === conversationTopic && (
           <ConversationRow
             name={openerIn(phrasesOf(topic.id), "conversation")}

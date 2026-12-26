@@ -355,6 +355,23 @@ describe("the ways in", () => {
     },
   );
 
+  test.for([390, 1440])(
+    "at %s px the Topic with “Hello!” leads back to it too, once the Learner has had it",
+    async (width) => {
+      await page.viewport(width, 900);
+      const local = new Map([[conversationKey, spoken]]);
+      const app = await mountApp("/topics/greetings", { content, local });
+      const row = page.getByRole("link", {
+        name: "Your first conversation Talk with Bee, your neighbour, again",
+      });
+      await row.click();
+      await seen("These are your lines.");
+      await page.getByRole("button", { name: "Back" }).click();
+      await expect.poll(app.address).toBe("/topics/greetings");
+      await expect.element(row).toHaveFocus();
+    },
+  );
+
   test("the open line is kept for the next time the app opens", async () => {
     const { local } = await landed();
     await start.click();
