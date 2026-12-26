@@ -33,7 +33,6 @@ export function WordSetOnDesktop({ set, first }: WordSetOnDesktopProps) {
   return (
     <WordsDesktop
       sets={content.wordSets}
-      topics={content.topics}
       source={useFoundWordsSource()}
       set={set}
       from={useSetOrigin()}
