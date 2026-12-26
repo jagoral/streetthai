@@ -183,6 +183,25 @@ test("a wrong price is corrected, and the talk goes on", async () => {
   await expect.poll(title).toBe("Can I scan to pay?");
 });
 
+test("before the pick every price is one plain stroke of the same size, and then its curves come", async () => {
+  const { audio, motion } = await openPrice();
+  const seen: unknown[] = [];
+  for (const baht of [20, 50, 100]) {
+    if (baht === 20) await page.getByRole("button", { name: "Play", exact: true }).click();
+    else await page.getByRole("button", { name: "Try another price" }).click();
+    await glide(motion, 400);
+    await hearAll({ audio, motion });
+    await expect.poll(title).toBe("What is the price?");
+    const { width, height } = boxOf(largeLine());
+    seen.push([largeStrokes(), width, height]);
+    await page.getByRole("button", { name: `${baht === 20 ? 50 : 20} baht` }).click();
+    await expect.poll(largeStrokes).not.toEqual(["text-stroke-locked"]);
+  }
+  const [first] = seen;
+  expect(first).toEqual([["text-stroke-locked"], expect.any(Number), expect.any(Number)]);
+  expect(seen).toEqual([first, first, first]);
+});
+
 test("on a desktop the numbers pick a price", async () => {
   await page.viewport(1280, 720);
   const { audio, motion } = await openPrice(true);
@@ -333,4 +352,17 @@ async function next(): Promise<void> {
 
 function noteBottom(): number | undefined {
   return document.querySelector("#conversation-note")?.getBoundingClientRect().bottom;
+}
+
+function largeLine(): Element {
+  const line = document.querySelector('[data-line="stall-price"]');
+  if (line === null) throw new Error("the price has no line");
+  return line;
+}
+
+/** The colour of each large stroke of the price. */
+function largeStrokes(): (string | undefined)[] {
+  return [...largeLine().querySelectorAll('[data-slot="tone-stroke"]')].map((stroke) =>
+    [...stroke.classList].find((name) => name.startsWith("text-")),
+  );
 }

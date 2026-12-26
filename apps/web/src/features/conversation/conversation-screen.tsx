@@ -1,4 +1,4 @@
-import type { ConversationCard, StallPrice, Voice } from "@streetthai/content";
+import type { ConversationCard, SpokenLine, StallPrice, Voice } from "@streetthai/content";
 import { useEffect, useLayoutEffect, useMemo, useRef, type ReactNode } from "react";
 import { browserHasShown } from "../../lib/screen-change.ts";
 import type { AudioPlayer } from "../../audio/audio-player.ts";
@@ -49,7 +49,7 @@ import {
   type Place,
 } from "./conversation-run.ts";
 import { noChoices, talkParts, type Choices, type TalkLines } from "./conversation-steps.ts";
-import { fitConversationLine } from "./line-fit.ts";
+import { fitConversationLine, plainConversationLine } from "./line-fit.ts";
 import { NameButtons, NameField } from "./name-field.tsx";
 import { footerClassName, OwnLines } from "./own-lines.tsx";
 import { PriceChoices } from "./price-choices.tsx";
@@ -157,7 +157,11 @@ export function ConversationScreen({
   const openAt = all.findIndex(({ key }) => key === step?.key);
   const ruler = useTextRuler(look.meaningSize);
   const fitted = useMemo(
-    () => step && fitConversationLine(step, run, look.line, ruler),
+    () =>
+      step &&
+      (isAskingPrice(run)
+        ? plainConversationLine(step, look.line)
+        : fitConversationLine(step, run, look.line, ruler)),
     [look.line, ruler, run, step],
   );
   const wordNames = useMemo(() => {
@@ -640,7 +644,7 @@ function goalOf({ run, step, fitted, own, ownFits }: GoalOptions): BallGoal | un
   return {
     line: "key" in place ? `${place.part}-${place.key}` : place.part,
     fitted,
-    spoken: step.line,
+    spoken: isAskingPrice(run) ? asOneSound(step.line) : step.line,
     stroke: isOver ? fitted.strokes.length - 1 : Math.max(0, gap),
     progress: isOver ? 1 : 0,
     isRing: step.speaker === "you" && !isOver && !isSaid,
@@ -649,6 +653,16 @@ function goalOf({ run, step, fitted, own, ownFits }: GoalOptions): BallGoal | un
     holder: step.speaker,
     isBack: run.change.way === "back",
   };
+}
+
+/** The ball crosses the plain stroke of a price at an even speed, however many syllables it has. */
+function asOneSound(line: SpokenLine): SpokenLine {
+  const syllables = line.syllables.slice(0, 1);
+  const { clip } = line;
+  if (clip?.timing === undefined) return { ...line, syllables };
+  const { starts, ends, length } = clip.timing;
+  const timing = { starts: starts.slice(0, 1), ends: ends.slice(-1), length };
+  return { ...line, syllables, clip: { ...clip, timing } };
 }
 
 interface TrailProps extends Pick<ReturnType<typeof useConversation>, "run" | "all"> {

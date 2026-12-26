@@ -136,6 +136,31 @@ export function fitConversationLine(
   };
 }
 
+/**
+ * One straight grey stroke in the place of a line that the Learner has to understand by ear. It has the same
+ * size for every line, so it shows neither a tone nor how many syllables there are.
+ */
+export function plainConversationLine(
+  { words: [first] }: ConversationStep,
+  room: LineRoom,
+): FittedConversationLine {
+  const size = lineSize(Math.min(room.largest, plainLetters));
+  const width = Math.min(room.width, plainWidth);
+  const place = { x: 0, y: 0, width };
+  return {
+    size,
+    words:
+      first === undefined
+        ? []
+        : [{ ...place, word: first, own: undefined, letterRows: 1, meaning: "" }],
+    strokes: [{ ...place, word: 0, tone: undefined, y: size.strokesTop }],
+    meaningTop: size.rowHeight,
+    width,
+    height: size.rowHeight,
+    rows: 1,
+  };
+}
+
 export interface LineState {
   readonly choices: Choices;
   readonly isOpen: boolean;
@@ -147,6 +172,8 @@ export const roughRuler: TextRuler = {
   own: (text) => text.length * 0.6,
 };
 
+const plainLetters = 44;
+const plainWidth = 560;
 const rowGap = 14;
 const meaningGap = 12;
 const leastName = 1.6;
