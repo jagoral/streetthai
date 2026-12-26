@@ -1477,10 +1477,10 @@
           "phrases": [
             "how-long-here",
             "here-a-week",
+            "how-long-staying",
             "staying-another-month",
             "where-do-you-live",
             "live-near-here",
-            "came-alone",
             "came-for-the-food"
           ]
         },
@@ -1488,12 +1488,12 @@
           "id": "getting-to-know-you",
           "title": "Getting to know you",
           "phrases": [
-            "how-long-staying",
-            "im-thirty",
-            "what-to-call-you",
+            "came-alone",
             "came-with-partner",
             "not-married-yet",
-            "younger-brother"
+            "younger-brother",
+            "im-thirty",
+            "what-to-call-you"
           ]
         },
         {
@@ -1578,6 +1578,16 @@
         "replies": 2
       },
       {
+        "id": "how-long-staying",
+        "status": "generated",
+        "meaning": "How long are you staying?",
+        "tones": {
+          "male": "low",
+          "female": "low"
+        },
+        "replies": 2
+      },
+      {
         "id": "staying-another-month",
         "status": "generated",
         "meaning": "I'm staying another month.",
@@ -1608,16 +1618,6 @@
         "replies": 2
       },
       {
-        "id": "came-alone",
-        "status": "generated",
-        "meaning": "I came alone.",
-        "tones": {
-          "male": "mid",
-          "female": "mid"
-        },
-        "replies": 2
-      },
-      {
         "id": "came-for-the-food",
         "status": "generated",
         "meaning": "I came because I like Thai food.",
@@ -1628,32 +1628,12 @@
         "replies": 2
       },
       {
-        "id": "how-long-staying",
+        "id": "came-alone",
         "status": "generated",
-        "meaning": "How long are you staying?",
-        "tones": {
-          "male": "low",
-          "female": "low"
-        },
-        "replies": 2
-      },
-      {
-        "id": "im-thirty",
-        "status": "generated",
-        "meaning": "I'm thirty.",
+        "meaning": "I came alone.",
         "tones": {
           "male": "mid",
           "female": "mid"
-        },
-        "replies": 2
-      },
-      {
-        "id": "what-to-call-you",
-        "status": "generated",
-        "meaning": "What should I call you?",
-        "tones": {
-          "male": "falling",
-          "female": "falling"
         },
         "replies": 2
       },
@@ -1684,6 +1664,26 @@
         "tones": {
           "male": "mid",
           "female": "mid"
+        },
+        "replies": 2
+      },
+      {
+        "id": "im-thirty",
+        "status": "generated",
+        "meaning": "I'm thirty.",
+        "tones": {
+          "male": "mid",
+          "female": "mid"
+        },
+        "replies": 2
+      },
+      {
+        "id": "what-to-call-you",
+        "status": "generated",
+        "meaning": "What should I call you?",
+        "tones": {
+          "male": "falling",
+          "female": "falling"
         },
         "replies": 2
       },
@@ -6690,12 +6690,12 @@
           "id": "when-it-goes-wrong",
           "title": "Trouble and bad news",
           "phrases": [
-            "lost-my-phone",
-            "leave-me-alone",
-            "fell-off-scooter",
-            "call-the-police",
             "my-friend-is-ill",
             "get-well-soon",
+            "fell-off-scooter",
+            "call-the-police",
+            "lost-my-phone",
+            "leave-me-alone",
             "sorry-for-your-loss"
           ]
         }
@@ -6813,22 +6813,22 @@
         "replies": 2
       },
       {
-        "id": "lost-my-phone",
+        "id": "my-friend-is-ill",
         "status": "generated",
-        "meaning": "I've lost my phone.",
+        "meaning": "My friend is ill.",
         "tones": {
-          "male": "mid",
-          "female": "mid"
+          "male": "falling",
+          "female": "falling"
         },
         "replies": 2
       },
       {
-        "id": "leave-me-alone",
+        "id": "get-well-soon",
         "status": "generated",
-        "meaning": "Please leave me alone!",
+        "meaning": "Get well soon!",
         "tones": {
-          "male": "low",
-          "female": "low"
+          "male": "rising",
+          "female": "rising"
         },
         "replies": 2
       },
@@ -6853,22 +6853,22 @@
         "replies": 2
       },
       {
-        "id": "my-friend-is-ill",
+        "id": "lost-my-phone",
         "status": "generated",
-        "meaning": "My friend is ill.",
+        "meaning": "I've lost my phone.",
         "tones": {
-          "male": "falling",
-          "female": "falling"
+          "male": "mid",
+          "female": "mid"
         },
         "replies": 2
       },
       {
-        "id": "get-well-soon",
+        "id": "leave-me-alone",
         "status": "generated",
-        "meaning": "Get well soon!",
+        "meaning": "Please leave me alone!",
         "tones": {
-          "male": "rising",
-          "female": "rising"
+          "male": "low",
+          "female": "low"
         },
         "replies": 2
       },

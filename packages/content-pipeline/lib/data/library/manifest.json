@@ -1955,10 +1955,10 @@
             "phrases": [
               "how-long-here",
               "here-a-week",
+              "how-long-staying",
               "staying-another-month",
               "where-do-you-live",
               "live-near-here",
-              "came-alone",
               "came-for-the-food"
             ]
           },
@@ -1966,12 +1966,12 @@
             "id": "getting-to-know-you",
             "title": "Getting to know you",
             "phrases": [
-              "how-long-staying",
-              "im-thirty",
-              "what-to-call-you",
+              "came-alone",
               "came-with-partner",
               "not-married-yet",
-              "younger-brother"
+              "younger-brother",
+              "im-thirty",
+              "what-to-call-you"
             ]
           },
           {
@@ -2029,6 +2029,22 @@
         },
         {
           "kind": "phrase",
+          "id": "how-long-staying",
+          "situation": "About me, Your stay in Thailand",
+          "intent": "Ask another traveller how much longer they will be here, looking ahead.",
+          "sentence": "question",
+          "replies": 2,
+          "notes": [
+            "The line means: How long are you staying?",
+            "Said to: Someone you have just met. Address: Their nickname once you know it. Before that, older sibling when unsure.",
+            "They may reply: Two more weeks.",
+            "They may reply: I don't know yet.",
+            "A word-for-word translation goes wrong here.",
+            "From an earlier review: It looks ahead and must differ clearly from How long have you been here?. Keep the line, the Word Meanings and the replies. The tip, in exactly these words: Jà, will, asks about the time ahead. For the time until now, people ask yùu tîi-nîi naan rʉ̌ʉ yang, how long have you been here?"
+          ]
+        },
+        {
+          "kind": "phrase",
           "id": "staying-another-month",
           "situation": "About me, Your stay in Thailand",
           "intent": "Answer \"How long are you staying?\" with the time still to come.",
@@ -2077,22 +2093,6 @@
         },
         {
           "kind": "phrase",
-          "id": "came-alone",
-          "situation": "About me, Your stay in Thailand",
-          "intent": "Say you are travelling by yourself.",
-          "sentence": "statement",
-          "replies": 2,
-          "notes": [
-            "The line means: I came alone.",
-            "Said to: Someone you have just met. Address: Their nickname once you know it. Before that, older sibling when unsure.",
-            "They may reply: You're brave!",
-            "They may reply: Is it fun on your own?",
-            "How locals use it: To a stranger at night you can say that a friend is waiting for you.",
-            "What a Learner swaps in: use this line or the next one, whichever is true"
-          ]
-        },
-        {
-          "kind": "phrase",
           "id": "came-for-the-food",
           "situation": "About me, Your stay in Thailand",
           "intent": "Answer \"Why did you come to Thailand?\" with one short reason.",
@@ -2109,51 +2109,18 @@
         },
         {
           "kind": "phrase",
-          "id": "how-long-staying",
+          "id": "came-alone",
           "situation": "About me, Getting to know you",
-          "intent": "Ask another traveller how much longer they will be here, looking ahead.",
-          "sentence": "question",
-          "replies": 2,
-          "notes": [
-            "The line means: How long are you staying?",
-            "Said to: Someone you have just met. Address: Their nickname once you know it. Before that, older sibling when unsure.",
-            "They may reply: Two more weeks.",
-            "They may reply: I don't know yet.",
-            "A word-for-word translation goes wrong here.",
-            "From an earlier review: It looks ahead and must differ clearly from How long have you been here?. Keep the line, the Word Meanings and the replies. The tip, in exactly these words: Jà, will, asks about the time ahead. For the time until now, people ask yùu tîi-nîi naan rʉ̌ʉ yang, how long have you been here?"
-          ]
-        },
-        {
-          "kind": "phrase",
-          "id": "im-thirty",
-          "situation": "About me, Getting to know you",
-          "intent": "Say your age.",
+          "intent": "Say you are travelling by yourself.",
           "sentence": "statement",
           "replies": 2,
           "notes": [
-            "The line means: I'm thirty.",
+            "The line means: I came alone.",
             "Said to: Someone you have just met. Address: Their nickname once you know it. Before that, older sibling when unsure.",
-            "They may reply: You look younger!",
-            "They may reply: So you're older than me.",
-            "A word-for-word translation goes wrong here.",
-            "How locals use it: Your answer to \"How old are you?\", a normal question here, because age decides what people call each other. If you ask it back, ask people of about your own age.",
-            "What a Learner swaps in: your age",
-            "From an earlier review: The reply about age says clearly who is older: older than me."
-          ]
-        },
-        {
-          "kind": "phrase",
-          "id": "what-to-call-you",
-          "situation": "About me, Getting to know you",
-          "intent": "Ask a new friend, who may be older, which name to use. Polite and short; the friend answers with a nickname and often with older sibling in front.",
-          "sentence": "question",
-          "replies": 2,
-          "notes": [
-            "The line means: What should I call you?",
-            "Said to: Someone you have just met. Address: Their nickname once you know it. Before that, older sibling when unsure.",
-            "They may reply: Just call me Bee.",
-            "They may reply: Pîi Bee is fine.",
-            "From an earlier review: No word for you, unless the line needs it. The tip, in exactly these words: Dii, good, at the end asks what would be best. If they put pîi, older brother or sister, first, keep it."
+            "They may reply: You're brave!",
+            "They may reply: Is it fun on your own?",
+            "How locals use it: To a stranger at night you can say that a friend is waiting for you.",
+            "What a Learner swaps in: use this line or the next one, whichever is true"
           ]
         },
         {
@@ -2203,6 +2170,39 @@
             "They may reply: Does he live in Thailand too?",
             "A word-for-word translation goes wrong here.",
             "What a Learner swaps in: your own family"
+          ]
+        },
+        {
+          "kind": "phrase",
+          "id": "im-thirty",
+          "situation": "About me, Getting to know you",
+          "intent": "Say your age.",
+          "sentence": "statement",
+          "replies": 2,
+          "notes": [
+            "The line means: I'm thirty.",
+            "Said to: Someone you have just met. Address: Their nickname once you know it. Before that, older sibling when unsure.",
+            "They may reply: You look younger!",
+            "They may reply: So you're older than me.",
+            "A word-for-word translation goes wrong here.",
+            "How locals use it: Your answer to \"How old are you?\", a normal question here, because age decides what people call each other. If you ask it back, ask people of about your own age.",
+            "What a Learner swaps in: your age",
+            "From an earlier review: The reply about age says clearly who is older: older than me."
+          ]
+        },
+        {
+          "kind": "phrase",
+          "id": "what-to-call-you",
+          "situation": "About me, Getting to know you",
+          "intent": "Ask a new friend, who may be older, which name to use. Polite and short; the friend answers with a nickname and often with older sibling in front.",
+          "sentence": "question",
+          "replies": 2,
+          "notes": [
+            "The line means: What should I call you?",
+            "Said to: Someone you have just met. Address: Their nickname once you know it. Before that, older sibling when unsure.",
+            "They may reply: Just call me Bee.",
+            "They may reply: Pîi Bee is fine.",
+            "From an earlier review: No word for you, unless the line needs it. The tip, in exactly these words: Dii, good, at the end asks what would be best. If they put pîi, older brother or sister, first, keep it."
           ]
         },
         {
@@ -8040,12 +8040,12 @@
             "id": "when-it-goes-wrong",
             "title": "Trouble and bad news",
             "phrases": [
-              "lost-my-phone",
-              "leave-me-alone",
-              "fell-off-scooter",
-              "call-the-police",
               "my-friend-is-ill",
               "get-well-soon",
+              "fell-off-scooter",
+              "call-the-police",
+              "lost-my-phone",
+              "leave-me-alone",
               "sorry-for-your-loss"
             ]
           }
@@ -8163,37 +8163,33 @@
         },
         {
           "kind": "phrase",
-          "id": "lost-my-phone",
+          "id": "my-friend-is-ill",
           "situation": "Health and help, Trouble and bad news",
-          "intent": "Say that your phone is gone.",
+          "intent": "Tell a pharmacist, a nurse or hotel staff that the person with you is not well, not you.",
           "sentence": "statement",
           "replies": 2,
           "notes": [
-            "The line means: I've lost my phone.",
-            "Said to: A stranger. Address: Older sibling when you need to get their attention.",
-            "They may reply: Where did you last have it?",
-            "They may reply: I'll help you look.",
-            "A word-for-word translation goes wrong here.",
-            "What a Learner swaps in: passport, wallet, bag",
-            "From an earlier review: The tip says that the line only tells that the phone is gone, and gives doon kà-mooi (it was stolen) for a theft. For a bag, grà-bpǎo. In the first reply, the word for last comes before the word for seen."
+            "The line means: My friend is ill.",
+            "Said to: A pharmacist or a nurse. Address: No word for \"you\" is needed. Keep every polite particle.",
+            "They may reply: What's wrong?",
+            "They may reply: Since when?",
+            "What a Learner swaps in: Another person, such as my child or my partner.",
+            "From an earlier review: Built like \"I don't feel well.\", with the word for friend in front. The tip says only how to swap the person. Claim nothing about any illness and give no advice."
           ]
         },
         {
           "kind": "phrase",
-          "id": "leave-me-alone",
+          "id": "get-well-soon",
           "situation": "Health and help, Trouble and bad news",
-          "intent": "A firm, clear line to someone who does not stop bothering you, loud enough for others to hear. Firm but not an insult.",
+          "intent": "Wish a friend who has a cold that they feel better soon: recover, quickly. Only the wish, no advice and nothing about medicine.",
           "sentence": "statement",
           "replies": 2,
           "notes": [
-            "The line means: Please leave me alone!",
-            "Said to: A stranger. Address: Older sibling when you need to get their attention.",
-            "They may reply: OK, OK, sorry.",
-            "They may reply: Is everything all right here?",
-            "A word-for-word translation goes wrong here.",
-            "The wrong register can offend or mislead here.",
-            "How locals use it: Only when \"No, thank you\" did not work. Firm and steady, not angry. Say it once, then walk towards other people.",
-            "From an earlier review: The tip says that the Thai is blunter than the English \"please\"."
+            "The line means: Get well soon!",
+            "Said to: A Thai friend, such as Nat. Address: Their nickname.",
+            "They may reply: Thank you.",
+            "They may reply: I feel better already.",
+            "From an earlier review: Keep the line, the Word Meanings and the replies. The tip, in exactly these words: Hǎai also means missing, but here it means that an illness goes away. It fits a friend and an older person."
           ]
         },
         {
@@ -8229,33 +8225,37 @@
         },
         {
           "kind": "phrase",
-          "id": "my-friend-is-ill",
+          "id": "lost-my-phone",
           "situation": "Health and help, Trouble and bad news",
-          "intent": "Tell a pharmacist, a nurse or hotel staff that the person with you is not well, not you.",
+          "intent": "Say that your phone is gone.",
           "sentence": "statement",
           "replies": 2,
           "notes": [
-            "The line means: My friend is ill.",
-            "Said to: A pharmacist or a nurse. Address: No word for \"you\" is needed. Keep every polite particle.",
-            "They may reply: What's wrong?",
-            "They may reply: Since when?",
-            "What a Learner swaps in: Another person, such as my child or my partner.",
-            "From an earlier review: Built like \"I don't feel well.\", with the word for friend in front. The tip says only how to swap the person. Claim nothing about any illness and give no advice."
+            "The line means: I've lost my phone.",
+            "Said to: A stranger. Address: Older sibling when you need to get their attention.",
+            "They may reply: Where did you last have it?",
+            "They may reply: I'll help you look.",
+            "A word-for-word translation goes wrong here.",
+            "What a Learner swaps in: passport, wallet, bag",
+            "From an earlier review: The tip says that the line only tells that the phone is gone, and gives doon kà-mooi (it was stolen) for a theft. For a bag, grà-bpǎo. In the first reply, the word for last comes before the word for seen."
           ]
         },
         {
           "kind": "phrase",
-          "id": "get-well-soon",
+          "id": "leave-me-alone",
           "situation": "Health and help, Trouble and bad news",
-          "intent": "Wish a friend who has a cold that they feel better soon: recover, quickly. Only the wish, no advice and nothing about medicine.",
+          "intent": "A firm, clear line to someone who does not stop bothering you, loud enough for others to hear. Firm but not an insult.",
           "sentence": "statement",
           "replies": 2,
           "notes": [
-            "The line means: Get well soon!",
-            "Said to: A Thai friend, such as Nat. Address: Their nickname.",
-            "They may reply: Thank you.",
-            "They may reply: I feel better already.",
-            "From an earlier review: Keep the line, the Word Meanings and the replies. The tip, in exactly these words: Hǎai also means missing, but here it means that an illness goes away. It fits a friend and an older person."
+            "The line means: Please leave me alone!",
+            "Said to: A stranger. Address: Older sibling when you need to get their attention.",
+            "They may reply: OK, OK, sorry.",
+            "They may reply: Is everything all right here?",
+            "A word-for-word translation goes wrong here.",
+            "The wrong register can offend or mislead here.",
+            "How locals use it: Only when \"No, thank you\" did not work. Firm and steady, not angry. Say it once, then walk towards other people.",
+            "From an earlier review: The tip says that the Thai is blunter than the English \"please\"."
           ]
         },
         {
