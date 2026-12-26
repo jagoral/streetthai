@@ -228,11 +228,11 @@ const filesTogether = [
 ];
 
 /**
- * A page names dozens of files, most of them twice, so a file of code has no other name than its hash. Content
- * keeps its name, because a page asks for it only later.
+ * A page names dozens of files, most of them twice, so a piece of code that screens share has no other name than
+ * its hash. A screen and a file of content keep their names, because a page asks for few of them.
  */
 function shortName({ facadeModuleId }: ChunkPlace): string {
-  return facadeModuleId?.includes("/src/content/") === true
+  return /\/src\/(?:content|routes)\//.test(facadeModuleId ?? "")
     ? "assets/[name]-[hash].js"
     : "assets/[hash].js";
 }
