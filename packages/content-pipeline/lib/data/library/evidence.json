@@ -820,8 +820,6 @@
     "เกาะ": ["gɔ̀"],
     "เกิด": ["gə̀ət"],
     "เกิน": ["gəən"],
-    "เกี่ยว": ["gìao"],
-    "เกี่ยวกับ": ["gìao-gàp"],
     "เกือบ": ["gʉ̀ʉap"],
     "เก่ง": ["gèng"],
     "เก่า": ["gào"],
@@ -2697,11 +2695,6 @@
       "within": 9069,
       "commonerOrder": null
     },
-    "ดีแล้วไปไหน": {
-      "whole": 0,
-      "within": 0,
-      "commonerOrder": null
-    },
     "ดีใจ": {
       "whole": 16,
       "within": 11689,
@@ -3615,11 +3608,6 @@
     "บนรถ": {
       "whole": 2,
       "within": 1122,
-      "commonerOrder": null
-    },
-    "บริษัททำเกี่ยวกับอะไร": {
-      "whole": 0,
-      "within": 0,
       "commonerOrder": null
     },
     "บริษัทอยู่แถวไหน": {
@@ -5620,11 +5608,6 @@
     "สอนที่เมืองไทยเหรอ": {
       "whole": 0,
       "within": 0,
-      "commonerOrder": null
-    },
-    "สอนอะไร": {
-      "whole": 8,
-      "within": 254,
       "commonerOrder": null
     },
     "สอนให้ได้นะ": {
@@ -8222,11 +8205,6 @@
       "within": 7,
       "commonerOrder": null
     },
-    "แต่ดูเหนื่อยนะ": {
-      "whole": 0,
-      "within": 0,
-      "commonerOrder": null
-    },
     "แถวนี้มีร้านมังสวิรัตินะ": {
       "whole": 0,
       "within": 0,
@@ -9165,11 +9143,6 @@
     "ไปไหนต่อ": {
       "whole": 8,
       "within": 194,
-      "commonerOrder": null
-    },
-    "ไปไหนมาบ้างแล้ว": {
-      "whole": 0,
-      "within": 0,
       "commonerOrder": null
     },
     "ไฟ": {

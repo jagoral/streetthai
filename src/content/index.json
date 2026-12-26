@@ -339,7 +339,7 @@
     "topic": {
       "title": "Getting to know people",
       "access": "free",
-      "story": "You and Bee tell each other where you are from and how you are. In “Your first conversation” you say it all in one talk. Later you eat together and talk about work.",
+      "story": "You and Bee tell each other where you are from and how you are. In “Your first conversation” you get to know each other in one talk. Later you eat together and talk about work.",
       "canSay": "You can say where you are from and what you do, and ask the same, in Thai.",
       "cultureNotes": [],
       "scenes": [
@@ -10954,7 +10954,7 @@
         "status": "generated",
         "name": "Pad kra pao",
         "kind": "rice",
-        "description": "Minced pork stir-fried with chili and holy basil, over rice"
+        "description": "Minced pork, chili and holy basil on rice, sometimes a fried egg"
       },
       {
         "slug": "khao-man-gai",

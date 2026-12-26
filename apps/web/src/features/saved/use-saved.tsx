@@ -134,6 +134,7 @@ function useSaved({
   async function keep(id: string) {
     const own = begin(id, removed);
     if (!firstSave.isTold()) onFirstSave?.();
+    void firstSave.askToKeep();
     try {
       await (removed.length > 0 ? store.restore(removed) : store.save(id));
       if (visit.read().tap === own && firstSave.take()) say("Saved on this device");

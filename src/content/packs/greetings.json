@@ -2567,7 +2567,7 @@
       "id": "have-this-one",
       "status": "generated",
       "meaning": "I'll have this one.",
-      "tip": "If you want two plates of it, add sɔ̌ɔng jaan after níi.",
+      "tip": "If they repeat it to check, say châi, that's right. If you want two plates of it, add sɔ̌ɔng jaan after níi.",
       "lines": {
         "male": {
           "thai": "เอาอันนี้ครับ",
@@ -2803,7 +2803,7 @@
       "id": "no-thank-you",
       "status": "generated",
       "meaning": "No, thank you.",
-      "tip": "Use it to turn down a street seller or more food, or when you leave a shop. Saying only mâi ao, don't want, sounds rude.",
+      "tip": "Use it to turn down offers. Mâi ao, don't want, sounds rude without the polite word. To accept, say ao and your polite word.",
       "lines": {
         "male": {
           "thai": "ไม่เป็นไร ขอบคุณครับ",
