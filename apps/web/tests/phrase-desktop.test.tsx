@@ -114,6 +114,20 @@ test("Enter opens another row and keeps its use on a button, and a click without
   await expect.element(row(`${first?.title}, open`)).toHaveFocus();
 });
 
+test("a screen reader gets each syllable of the large line with its tone, also of a reply", async () => {
+  mount("how-much");
+  await expect.element(heading(howMuch.meaning)).toBeVisible();
+  const { thai, syllables } = howMuch.lines.male;
+  expect(spoken()).toEqual([
+    thai,
+    syllables.map(({ soundSpelling, tone }) => `${soundSpelling} ${tone} tone`).join(", "),
+  ]);
+
+  await userEvent.keyboard("1");
+  const [first] = howMuch.replyVariants[0]?.lines.male.syllables ?? [];
+  await expect.poll(() => spoken()[1]).toMatch(`${first?.soundSpelling} ${first?.tone} tone, `);
+});
+
 test("Down and Up open the next row silently and replace the address", async () => {
   const { audio, router } = mount("how-much");
   await expect.element(heading(howMuch.meaning)).toBeVisible();
@@ -389,6 +403,13 @@ function rowsOfTopic(): readonly TopicRow[] {
   return frozenCatalog.phrases
     .filter(({ topicId }) => topicId === howMuch.topicId)
     .map(({ id, meaning }) => ({ id, title: asTitle(meaning) }));
+}
+
+/** What a screen reader gets of the large line: the Thai, then the syllables with their tones. */
+function spoken(): readonly (string | null)[] {
+  return [...document.querySelectorAll('[data-slot="stage-words"] > p.sr-only')].map(
+    ({ textContent }) => textContent,
+  );
 }
 
 function focusRow(title: string): void {
