@@ -93,7 +93,7 @@ const idInPage = /(?:phrases\/|phrase=|\bid:")([a-z0-9-]+)/g;
 const phraseInTopicPage = /<li data-slot="phrase-row".*?<\/li>|<li><a data-practice="".*?<\/li>/gs;
 
 /** The cards that the page hands to the app. */
-const cardsInTopicPage = /cards:\$R\[.*?(?=<\/script>)/gs;
+const cardsInTopicPage = /cards:(?:\$R\[\d+\]=)?\[.*?(?=<\/script>)/gs;
 
 const { phrases, topics, wordSets, hasSoundIntro, fullerVersion, getPhrase } = createContentCatalog(
   "internal",
