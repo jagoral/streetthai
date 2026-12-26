@@ -51,10 +51,11 @@ test("the first Save asks the browser to keep the saves, and a no or an error ch
     return Promise.reject(new TypeError("not here"));
   };
   const app = await mountApp("/phrases/how-much", { persist });
+  app.clock.hold();
   await expect.element(save).toHaveAttribute("aria-pressed", "false");
   expect(asked).toBe(0);
   await save.click();
-  expect(asked).toBe(1);
+  await expect.poll(() => asked).toBe(1);
   await expect.element(save).toHaveAttribute("aria-pressed", "true");
   await expect.element(status).toHaveTextContent("Saved on this device");
   await expect.poll(app.stored).toEqual(["how-much"]);
