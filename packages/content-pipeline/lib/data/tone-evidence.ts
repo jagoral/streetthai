@@ -26,6 +26,7 @@ export const toneEvidence: readonly ProvenTone[] = [
     tones: ["high", "low", "low"],
     source: wiktionary("พาสปอร์ต", "páat-sà-bpɔ̀ɔt"),
   },
+  { word: "เชฟ", tones: ["high"], source: wiktionary("เชฟ", "chéep") },
   { word: "ชาร์จ", tones: ["high"], source: wiktionary("ชาร์จ", "cháat") },
   { word: "ตำรวจ", tones: ["mid", "low"], source: wiktionary("ตำรวจ", "dtam-rùuat") },
   { word: "คลาส", tones: ["high"], source: wiktionary("คลาส", "kláas") },

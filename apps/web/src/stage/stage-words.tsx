@@ -33,6 +33,11 @@ export interface StageWordsProps {
   smallest?: number;
   /** How many syllables the first of two rows holds. */
   firstRow?: number | undefined;
+  /**
+   * The words that open a new sentence, where the second row starts if it can (`sentenceStarts`). Home leaves
+   * them out, because finding them needs more code than it may load.
+   */
+  sentences?: readonly number[] | undefined;
   look?: LineLook;
   /** The meaning of each word, on one line under the strokes of its row. */
   meanings?: readonly string[] | undefined;
@@ -59,6 +64,7 @@ export function StageWords({
   largestInTwoRows,
   smallest = 40,
   firstRow,
+  sentences,
   look = "stage",
   meanings,
   marked,
@@ -96,6 +102,7 @@ export function StageWords({
       largestInTwoRows: largestInTwoRows * scale,
       smallest: smallest * scale,
       firstRow,
+      sentences,
       look,
       meanings: meanings && {
         widths: meaningWidths,

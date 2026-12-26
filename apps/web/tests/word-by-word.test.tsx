@@ -24,6 +24,16 @@ const onPhone = page.getByRole("switch", { name: "Word meanings" });
 const more = page.getByRole("button", { name: "More" });
 const words = page.getByRole("list", { name: /^(?:Hear each word$|You say: )/ });
 
+test("in the smallest laptop window the list does not cover the switch", async () => {
+  await page.viewport(1024, 768);
+  await mountApp(scan, { content: buildUpCatalog, ...withPass });
+  await expect.element(row).toBeVisible();
+  await expect.element(page.getByRole("button", { name: /^Save/ })).toBeVisible();
+  const stage = row.element().closest("[data-ride-scroller]");
+  if (stage === null) throw new Error("the switch stands outside the stage");
+  expect(boxOf(row.element()).left).toBeGreaterThanOrEqual(boxOf(stage).left + 8);
+});
+
 test("on a phone the meanings stand under the words at once, each one under its own row", async () => {
   await page.viewport(390, 844);
   await mountApp(scan, { content: buildUpCatalog });

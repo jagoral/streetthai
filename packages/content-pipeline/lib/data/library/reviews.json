@@ -2618,6 +2618,52 @@
       ],
       "better": null,
       "date": "2026-12-26"
+    },
+    {
+      "textHash": "6f6666656e398dcf24b0407ac262fadac9080cf8244c275e26b75a19aa94d7f0",
+      "backTranslation": {
+        "line": "Please call an ambulance! (an urgent request for help; polite, male speaker)",
+        "replies": [
+          "Okay, I'll phone them for you now.",
+          "The ambulance is on its way. (literally \"the vehicle is coming now\")"
+        ]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 1
+      },
+      "problems": [
+        "The Word Meanings still give \"please\" twice, for the first word and for the last, so a beginner cannot tell what either word does, and the tip does not explain it. On other cards the first word is \"could you\"; use that here too and keep \"please\" for the last word."
+      ],
+      "better": null,
+      "date": "2026-12-26"
+    },
+    {
+      "textHash": "99ef0d95a0ae89fe591c455726d4d17ce12bfba4fb760d3de247fba1e6141f5a",
+      "backTranslation": {
+        "line": "Please call an ambulance! (an urgent request for help; polite, male speaker)",
+        "replies": [
+          "Okay, I'll phone them for you now.",
+          "The ambulance is on its way. (literally \"the vehicle is coming now\")"
+        ]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-26"
     }
   ],
   "call-the-police": [
@@ -8696,6 +8742,25 @@
       "problems": [],
       "better": null,
       "date": "2026-12-25"
+    },
+    {
+      "textHash": "5c8ad09d6331f6f9fef2b4c218f111c3bca8732e9ee2bb995af95aa0e00a3bb6",
+      "backTranslation": {
+        "line": "How much is this one? (polite, male speaker)",
+        "replies": ["Twenty baht.", "Which one?"]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-26"
     }
   ],
   "how-much-a-class": [
@@ -9122,6 +9187,111 @@
       "date": "2026-12-25"
     }
   ],
+  "im-a-chef": [
+    {
+      "textHash": "31bf058bcc3322fdb8e1a8924092f231c2d57a9ba6a5670acd770f644b930ffb",
+      "backTranslation": {
+        "line": "I'm a chef. (polite, male speaker)",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-26"
+    }
+  ],
+  "im-a-designer": [
+    {
+      "textHash": "cd7651041e62d4fd05c41ac93ff81309e312387abf59d405c7fc5be46c0baf0d",
+      "backTranslation": {
+        "line": "I'm a designer. (polite, male speaker)",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-26"
+    }
+  ],
+  "im-a-doctor": [
+    {
+      "textHash": "37bbd6d67da6e5e34091fd904cccd5d47f8f3719df15c359fc31b5904f2146e0",
+      "backTranslation": {
+        "line": "I'm a doctor. (a medical doctor; the everyday word; polite, male speaker)",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-26"
+    }
+  ],
+  "im-a-nurse": [
+    {
+      "textHash": "699df5a69b6f7e0f54982e4781744769a6741cb2404f1c00644d02c26b220416",
+      "backTranslation": {
+        "line": "I'm a nurse. (polite, male speaker)",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-26"
+    }
+  ],
+  "im-a-programmer": [
+    {
+      "textHash": "1ee0c2eae61042dc8673c7555940caa503b2533da93bbe7cc21cfce4a299995d",
+      "backTranslation": {
+        "line": "I'm a programmer. (polite, male speaker)",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-26"
+    }
+  ],
   "im-a-teacher": [
     {
       "textHash": "f7a309ab15d162aeac74af4167f636793976506fb1f431ea899583903579dbe7",
@@ -9141,6 +9311,27 @@
       "problems": [],
       "better": null,
       "date": "2026-12-25"
+    }
+  ],
+  "im-an-engineer": [
+    {
+      "textHash": "16df00f0b613d1d6daa66f5d82054edb2fdda1412da40e0a20191676c97342a5",
+      "backTranslation": {
+        "line": "I'm an engineer. (polite, male speaker)",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-26"
     }
   ],
   "im-bored": [
@@ -12768,6 +12959,27 @@
       "date": "2026-12-25"
     }
   ],
+  "my-own-business": [
+    {
+      "textHash": "625ff0f1e3c1d46060f786285b5163c702fa1b253d9276520e3655642ec0d9d8",
+      "backTranslation": {
+        "line": "I run my own business. (polite, male speaker)",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-26"
+    }
+  ],
   "my-treat": [
     {
       "textHash": "9679709d30c1c8244a639fccec5b7ff3a3d44f432b27fd700160f0f69e8bb8c4",
@@ -15924,6 +16136,27 @@
       "problems": [],
       "better": null,
       "date": "2026-12-24"
+    }
+  ],
+  "sauce-on-the-side": [
+    {
+      "textHash": "cf1ca6593ba397c019587575b838c143fac32f2f64be4b5443ce9d8b458c5921",
+      "backTranslation": {
+        "line": "Dipping sauce on the side, please. (literally \"separate the dipping sauce\"; an order for food; polite, male speaker)",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-26"
     }
   ],
   "say-that-again": [
@@ -34913,6 +35146,27 @@
       ],
       "better": null,
       "date": "2026-12-25"
+    },
+    {
+      "textHash": "56d0e376e1334eab248c49b487e205e4432db0e35248fd6a4db1cfcb379506b5",
+      "backTranslation": {
+        "line": "I like it. / Yes, I do. (what is liked is left out, so it needs a question before it; polite, male speaker)",
+        "replies": ["Thank you.", "I'm so glad!"]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 1,
+        "consistency": 2
+      },
+      "problems": [
+        "Reply 1 is possible but a weak fit: a Thai person may thank a visitor who praises the country, but a bare thank you after a plain one-word yes to their own question sounds thin. They would sooner sound pleased, as in reply 2, or ask what the visitor likes."
+      ],
+      "better": null,
+      "date": "2026-12-26"
     }
   ],
   "you-can-do-it": [

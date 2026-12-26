@@ -8,6 +8,7 @@ import { actionClassName } from "../../components/action-class.ts";
 import { useStreetThaiDb, type DbConnection } from "../../db/use-street-thai-db.ts";
 import { supportEmail } from "../../legal/refund.ts";
 import { cn } from "../../lib/utils.ts";
+import { accountKeeps } from "../account/sign-in-copy.ts";
 import { SettingsExternalRow, SettingsLegalRow } from "./settings-row.tsx";
 import { SettingsScreen } from "./settings-screen.tsx";
 
@@ -51,7 +52,7 @@ function Account({ connection, billingApi, clock }: AccountScreenProps) {
         {session.email}
       </h1>
       <p className="pt-1.5 text-muted-foreground">Signed in with email</p>
-      <p className="pt-6">Your pass is saved to your account, so it works on any phone.</p>
+      <p className="pt-6">{accountKeeps.phone}</p>
       <h2 className="pt-13 pb-1 text-ui-sm font-medium text-muted-foreground">Your rights</h2>
       <div className="-mx-3">
         <SettingsLegalRow

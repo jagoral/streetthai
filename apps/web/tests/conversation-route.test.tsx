@@ -218,7 +218,9 @@ describe("the ways in", () => {
     expect(page.getByText(note).elements(), "it is said once").toEqual([]);
   });
 
-  test("Go to Home ends it too, without the note", async () => {
+  const known = page.getByText(/^You have already said the first lines to Bee\./);
+
+  test("Go to Home after the lines ends it too, and Home says that its first lines are known", async () => {
     const { app, local } = await landed();
     local.set(conversationKey, spoken);
     await app.router.navigate({ to: "/hello", hash: "11" });
@@ -226,6 +228,7 @@ describe("the ways in", () => {
     await page.getByRole("button", { name: "Go to Home" }).click();
     await seen("StreetThai");
     expect([local.has(startedKey), page.getByText(note).elements()]).toEqual([true, []]);
+    await expect.element(known).toBeVisible();
   });
 
   test("the lines of the Learner count as met at the end of the talk", async () => {
@@ -278,8 +281,6 @@ describe("the ways in", () => {
     expect(page.getByText(note).elements()).toEqual([]);
     expect(local.has(talkedKey)).toBe(true);
   });
-
-  const known = page.getByText(/^You have already said the first lines to Bee\./);
 
   test("Home says after the talk that its first lines are known, until the first one is done", async () => {
     const local = new Map([[talkedKey, "done"]]);

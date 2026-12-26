@@ -56,7 +56,7 @@ export interface HomeStageProps extends HomeSource, HomeContent {
   /** Whether the Learner has just skipped the first conversation. */
   hasSkipped?: boolean;
   /** Whether the Learner has come to the end of the first conversation. */
-  hasTalked?: boolean;
+  hasSaidLines?: boolean;
   motion?: RideMotion | undefined;
 }
 
@@ -84,7 +84,7 @@ export function HomeStage({
   focusReturn,
   memory,
   hasSkipped = false,
-  hasTalked = false,
+  hasSaidLines = false,
   motion,
 }: HomeStageProps) {
   const [from] = useState(memory.homeVisit);
@@ -228,7 +228,11 @@ export function HomeStage({
           sound
         />
       </header>
-      {hasSkipped ? <SkippedNote /> : <KnownNote next={next} done={done} hasTalked={hasTalked} />}
+      {hasSkipped ? (
+        <SkippedNote />
+      ) : (
+        <KnownNote next={next} done={done} hasSaidLines={hasSaidLines} />
+      )}
       {isFinished && (
         <div data-settled={settled} className={cn("shrink-0 pt-6", hiddenForPlace)}>
           <FinishedNote
