@@ -48,7 +48,10 @@ export interface ToneSyllablesProps {
   ring?: boolean;
   /** What the line belongs to, by which it travels to the next screen (`tuneOf`). */
   tune?: string | undefined;
-  /** The meaning of each word, under its strokes. It needs `fitted`, which knows their widths. */
+  /**
+   * The meaning of each word, under its strokes: in the middle of a word of several syllables, so that it
+   * belongs to all of them. It needs `fitted`, which knows their widths.
+   */
   meanings?: MeaningsUnder | undefined;
 }
 
@@ -158,7 +161,8 @@ export function ToneSyllables({
                 <span
                   data-slot="word-meaning"
                   className={cn(
-                    "absolute left-0 font-interface font-normal whitespace-nowrap text-foreground",
+                    "absolute font-interface font-normal whitespace-nowrap text-foreground",
+                    word.length > 1 ? "inset-x-0 text-center" : "left-0",
                     meanings?.className,
                   )}
                   style={{ top: row.meaningTop }}

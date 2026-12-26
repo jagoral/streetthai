@@ -41,11 +41,25 @@ test("on a phone the meanings stand under the words at once, each one under its 
     expect(new Set(others.map(({ top }) => top - (first?.top ?? 0)))).toEqual(new Set([0]));
     expect(first?.top).toBeGreaterThan(Math.max(...strokes.map((stroke) => boxOf(stroke).bottom)));
     expect(first?.bottom).toBeLessThanOrEqual(tops[at + 1] ?? Number.POSITIVE_INFINITY);
-    under.map(boxOf).reduce((left, right) => {
+    under.map(textBoxOf).reduce((left, right) => {
       expect(right.left).toBeGreaterThanOrEqual(left.right + 9);
       return right;
     });
   }
+});
+
+test("the meaning of a word of several syllables stands in its middle, so that it belongs to all of them", async () => {
+  await page.viewport(390, 844);
+  await mountApp(scan, { content: buildUpCatalog });
+  await expect.poll(meanings).toContain("scan");
+  const under = [...document.querySelectorAll('[data-slot="word-meaning"]')]
+    .filter(isOnScreen)
+    .find((one) => one.textContent === "scan");
+  const said = [...(under?.parentElement?.querySelectorAll("[data-tone]") ?? [])].map(boxOf);
+  expect(said.length).toBeGreaterThan(1);
+  const { left, right } = textBoxOf(under ?? document.body);
+  const word = { left: said[0]?.left ?? 0, right: said.at(-1)?.right ?? 0 };
+  expect(Math.abs(left + right - word.left - word.right) / 2).toBeLessThan(2);
 });
 
 test("the switch in More takes the meanings away, the phone keeps that, and a reply follows it", async () => {
@@ -265,6 +279,13 @@ function meanings(): readonly (string | null)[] {
   return [...document.querySelectorAll('[data-slot="word-meaning"]')]
     .filter(isOnScreen)
     .map((one) => one.textContent);
+}
+
+/** Where the text itself stands, without the room of its element. */
+function textBoxOf(element: Element): DOMRect {
+  const text = document.createRange();
+  text.selectNodeContents(element);
+  return text.getBoundingClientRect();
 }
 
 /** The phrases beside the open one stand ready outside of the screen. */
