@@ -227,12 +227,17 @@ const filesTogether = [
   },
 ];
 
+/** A page names dozens of files, most of them twice, so a file of code has no other name than its hash. */
+const shortName = "assets/[hash].js";
+
 export default defineConfig({
   define: buildModeDefine,
   environments: {
     client: {
       build: {
-        rolldownOptions: { output: { codeSplitting: { groups: filesTogether } } },
+        rolldownOptions: {
+          output: { chunkFileNames: shortName, codeSplitting: { groups: filesTogether } },
+        },
       },
     },
   },
