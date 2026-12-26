@@ -23,6 +23,9 @@ export const toneText = {
   rising: "text-tone-rising",
 } as const satisfies Record<Tone, string>;
 
+/** How pale a stroke is while the ball rides and has not filled it yet. It keeps a contrast of 3 to 1. */
+export const strokeAhead = "opacity-75 dark:opacity-56";
+
 /**
  * The hyphen after a syllable of a large line whose syllables are placed one by one, `lineJoinGap` apart. It takes
  * no space of its own, and it stands as high as in every other line.
@@ -300,10 +303,7 @@ export function ToneSyllable({
         className={opening && "motion-safe:animate-line-draw"}
         style={opening && drawingTime(opening)}
       >
-        <path
-          d={toneStrokePath(tone)}
-          className={filling ? "opacity-75 dark:opacity-56" : undefined}
-        />
+        <path d={toneStrokePath(tone)} className={filling ? strokeAhead : undefined} />
         {ride !== undefined && (
           <path data-slot="tone-fill" className={filling ? undefined : "hidden"} />
         )}

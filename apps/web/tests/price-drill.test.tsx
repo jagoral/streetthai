@@ -37,6 +37,11 @@ test("the first price waits silently, dim, and gives nothing about the answer aw
   const main = page.getByRole("main").element();
   expect(main.querySelector('[lang="th"], [data-tone]')).toBeNull();
   expect(tileStates()).toEqual(["dim", "dim", "dim", "dim"]);
+  for (const tile of tiles())
+    expect(
+      Number(getComputedStyle(tile).opacity),
+      "a waiting amount can be read",
+    ).toBeGreaterThanOrEqual(0.65);
   await page.getByRole("button", { name: "20 baht" }).click({ force: true });
   await expect.element(heading(question)).toBeVisible();
 
