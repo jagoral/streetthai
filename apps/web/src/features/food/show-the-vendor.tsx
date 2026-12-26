@@ -71,7 +71,7 @@ function VendorWords({ name, description, sentence }: VendorWordsProps) {
         <p className="pt-7 text-ui-sm text-muted-foreground">Your order (for you)</p>
         <p className="pt-1 text-ui-md font-medium wrap-anywhere">{name}</p>
         <p className="text-ui-md text-pretty wrap-anywhere">{description}</p>
-        <p className="pt-1 text-ui-md text-pretty text-muted-foreground">{notEverything}</p>
+        <p className="pt-1 text-ui-md text-pretty">{notEverything}</p>
         <div ref={end} className="h-px" />
         <div className="h-4" />
       </div>

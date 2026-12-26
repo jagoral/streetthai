@@ -170,19 +170,25 @@ test.each([
     const footer = document.querySelector('[data-slot="screen-footer"]');
     if (lastWord === undefined || footer === null) throw new Error("the page has no order");
     expect(boxOf(lastWord).bottom).toBeLessThanOrEqual(boxOf(footer).top);
+    const words = document.querySelector('main [data-slot="tone-syllables"]');
+    if (words === null) throw new Error("the page has no order");
+    const warning = boxOf(page.getByText(notEverything).element());
+    expect(warning.bottom, "the warning stands over the order").toBeLessThanOrEqual(
+      boxOf(words).top,
+    );
     await page.getByRole("link", { name: "Back to Food", exact: true }).click();
     await expect.poll(app.address).toBe("/food");
   },
 );
 
 test.each([
-  [320, 568],
-  [390, 844],
-  [1280, 720],
-  [1280, 800],
+  [320, 568, "under"],
+  [390, 844, "over"],
+  [1280, 720, "over"],
+  [1280, 800, "over"],
 ])(
-  "at %i x %i the note about the order is on the page, not for the vendor",
-  async (width, height) => {
+  "at %i x %i the note stands %s the order, and is not for the vendor",
+  async (width, height, place) => {
     await page.viewport(width, height);
     const note = "A fried egg is usually not included, so ask for one and pay a little more.";
     const dishes = (await frozenCatalog.listDishes()).map((dish) => ({ ...dish, note }));
@@ -197,8 +203,9 @@ test.each([
       'main [data-slot="tone-syllables"], main [data-slot="stage-row"]',
     );
     if (words === null) throw new Error("the page has no order");
-    const above = page.getByText(note, { exact: false }).element();
-    expect(boxOf(above).bottom).toBeLessThanOrEqual(boxOf(words).top);
+    const noteLine = page.getByText(note, { exact: false }).element();
+    const [upper, lower] = place === "over" ? [noteLine, words] : [words, noteLine];
+    expect(boxOf(upper).bottom).toBeLessThanOrEqual(boxOf(lower).top);
     await page.getByRole("button", { name: "Show the vendor" }).first().click();
     await expect.element(page.getByRole("dialog")).toBeVisible();
     await expect
