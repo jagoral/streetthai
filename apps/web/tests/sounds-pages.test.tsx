@@ -141,7 +141,7 @@ test("the sheet More has it after Word by word, and its button takes the focus b
   const more = page.getByRole("button", { name: "More", exact: true });
   click(await seen(more));
   const row = await seen(way);
-  const words = page.getByRole("button", { name: "Word by word" }).element();
+  const words = page.getByRole("button", { name: "Hear each word" }).element();
   expect(words.compareDocumentPosition(row) & Node.DOCUMENT_POSITION_FOLLOWING).not.toBe(0);
   click(row);
   await opened("Tone changes meaning");

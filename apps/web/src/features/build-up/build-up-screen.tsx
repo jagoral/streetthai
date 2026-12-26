@@ -241,6 +241,7 @@ export function BuildUpScreen({
           <CardBody
             card={card}
             voices={voices}
+            showsMeanings
             reply={isReply ? reply : undefined}
             isSaved={save.isSaved}
             isPlaying={large.playback.status === "playing"}

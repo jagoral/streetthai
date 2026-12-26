@@ -167,15 +167,22 @@ function meantRows(
     const to = starts[row + 1] ?? words.length;
     const tones = words.slice(from, to).flatMap((said) => said.map(({ tone }) => tone));
     const lowest = Math.max(...tones.map(toneStrokeBottom));
-    const meaningTop = strokesTop + lowest * high + ball / 2 + underBall;
+    const meaningTop = strokesTop + lowest * high + ball / 2;
     const isLast = to === words.length;
-    return { from, to, meaningTop, height: meaningTop + height + (isLast ? 0 : word * rowGap) };
+    return {
+      from,
+      to,
+      meaningTop,
+      height:
+        meaningTop +
+        height +
+        (isLast ? 0 : word * (word === smallest ? rowGap.smallest : rowGap.usual)),
+    };
   });
 }
 
-/** In px, and between two rows in em. */
-const underBall = 2;
-const rowGap = 0.4;
+/** The space between two rows with meanings, in em. */
+const rowGap = { usual: 0.4, smallest: 0.15 } as const;
 
 /** Whether the last word, which is mostly the polite word, has a row to itself. */
 function leavesLastAlone(line: LineAtSize, full: number): boolean {

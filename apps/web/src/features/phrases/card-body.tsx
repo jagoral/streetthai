@@ -232,7 +232,7 @@ export function CardBody({
           data-slot="card-foot"
           data-arrives={steps?.last}
           className={cn(
-            "pt-5 text-center empty:hidden short:pt-1 short:pb-3",
+            "pt-5 text-center group-data-[heading=small]/card:pt-1 empty:hidden short:pt-1 short:pb-3",
             steps !== undefined && "brief:pt-1 brief:pb-3",
             steps !== undefined &&
               !steps.isLast &&
@@ -347,7 +347,7 @@ function showLine(body: HTMLElement): void {
 /** Rows that stand under the foot of the card on a short screen. */
 const afterFootClassName = "short:order-1";
 
-const meaningType = "text-ui-sm";
+const meaningType = "text-[0.9375rem] leading-5 short:text-ui-sm";
 /** In px. */
 const meaningGap = 10;
 const meaningHeight = 20;

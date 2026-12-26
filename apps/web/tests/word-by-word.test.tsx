@@ -1,5 +1,6 @@
 import { expect, test } from "vitest";
 import { page, userEvent } from "vitest/browser";
+import { createMeaningsSetting } from "../src/features/phrases/meanings-setting.ts";
 import { mountApp, useAppPage, type AppSetup } from "./app-harness.tsx";
 import { daysAfter, learner } from "./billing-harness.ts";
 import {
@@ -18,18 +19,60 @@ const withPass: AppSetup = {
 };
 const scan = "/phrases/pay-by-scan";
 const row = page.getByRole("button", { name: "Word by word" });
+const hears = page.getByRole("button", { name: "Hear each word" });
+const onPhone = page.getByRole("switch", { name: "Word by word" });
 const more = page.getByRole("button", { name: "More" });
-const words = page.getByRole("list", { name: /^(?:Word by word$|You say: )/ });
+const words = page.getByRole("list", { name: /^(?:Hear each word$|You say: )/ });
+
+test("on a phone the meanings stand under the words at once, each one under its own row", async () => {
+  await page.viewport(390, 844);
+  await mountApp(scan, { content: buildUpCatalog });
+  await expect.poll(meanings).toEqual(["scan", "pay", "can", "or not?", "polite word"]);
+  const drawn = [
+    ...document.querySelectorAll('[data-slot="card-strokes"] [data-slot="tone-word"]'),
+  ].filter(isOnScreen);
+  const rows = Map.groupBy(drawn, (word) => Math.round(boxOf(word).top));
+  expect(rows.size).toBeGreaterThan(1);
+  const tops = [...rows.keys()];
+  for (const [at, inRow] of [...rows.values()].entries()) {
+    const under = inRow.flatMap((word) => [...word.querySelectorAll('[data-slot="word-meaning"]')]);
+    const strokes = inRow.flatMap((word) => [...word.querySelectorAll("path")]);
+    const [first, ...others] = under.map(boxOf);
+    expect(new Set(others.map(({ top }) => top - (first?.top ?? 0)))).toEqual(new Set([0]));
+    expect(first?.top).toBeGreaterThan(Math.max(...strokes.map((stroke) => boxOf(stroke).bottom)));
+    expect(first?.bottom).toBeLessThanOrEqual(tops[at + 1] ?? Number.POSITIVE_INFINITY);
+    under.map(boxOf).reduce((left, right) => {
+      expect(right.left).toBeGreaterThanOrEqual(left.right + 9);
+      return right;
+    });
+  }
+});
+
+test("the switch in More takes the meanings away, the phone keeps that, and a reply follows it", async () => {
+  await page.viewport(390, 844);
+  await mountApp(scan, { content: meantReplyCatalog });
+  await page.getByRole("button", { name: /^They may say: / }).click();
+  await expect.poll(meanings).toEqual(["scan", "here", "can", "go ahead", "polite word"]);
+  await more.click();
+  await expect.element(onPhone).toBeChecked();
+  await onPhone.click();
+  await expect.element(onPhone).not.toBeChecked();
+  await expect.poll(meanings).toEqual([]);
+  expect(createMeaningsSetting(() => window.localStorage).isOn()).toBe(false);
+  await onPhone.click();
+  await expect.poll(meanings).toHaveLength(5);
+  expect(createMeaningsSetting(() => window.localStorage).isOn()).toBe(true);
+});
 
 test("on a phone the row opens in place, a tap on a word plays it, and the next phrase keeps it open", async () => {
   await page.viewport(390, 844);
   const { audio, router } = await mountApp(scan, { content: buildUpCatalog });
   await more.click();
-  await expect.element(row).toHaveAttribute("aria-expanded", "false");
+  await expect.element(hears).toHaveAttribute("aria-expanded", "false");
   const isClosed = () => words.element().closest("[inert]") !== null;
   expect(isClosed()).toBe(true);
 
-  await row.click();
+  await hears.click();
   const said = words.getByRole("button");
   await expect.element(said.first()).toBeVisible();
   expect(isClosed()).toBe(false);
@@ -43,14 +86,14 @@ test("on a phone the row opens in place, a tap on a word plays it, and the next 
   await router.navigate({ to: "/phrases/$id", params: { id: "how-much" } });
   await expect.element(page.getByRole("heading", { name: "How much is this?" })).toBeVisible();
   await more.click();
-  await expect.element(row).toHaveAttribute("aria-expanded", "true");
+  await expect.element(hears).toHaveAttribute("aria-expanded", "true");
 });
 
 test("More explains the large line, also a reply, says whose it is, and has no row for a line without meanings", async () => {
   await page.viewport(390, 844);
   const { audio } = await mountApp(`${scan}/replies`, { content: meantReplyCatalog });
   await more.click();
-  await row.click();
+  await hears.click();
   const theirs = page.getByRole("list", { name: "They may say: You can scan right here" });
   await expect.element(theirs).toBeVisible();
   expect(meaningsIn(theirs.element())).toEqual(["scan", "here", "can", "go ahead", "polite word"]);
@@ -63,12 +106,12 @@ test("More explains the large line, also a reply, says whose it is, and has no r
   await page.getByRole("button", { name: /^or: / }).click();
   await more.click();
   await expect.element(page.getByRole("button", { name: "Show to a local" })).toBeVisible();
-  await expect.element(row).not.toBeInTheDocument();
+  await expect.element(hears).not.toBeInTheDocument();
 
   await userEvent.keyboard("{Escape}");
   await page.getByRole("button", { name: /^You say: Can I pay by scanning/ }).click();
   await more.click();
-  await expect.element(row).toHaveAttribute("aria-expanded", "true");
+  await expect.element(hears).toHaveAttribute("aria-expanded", "true");
   const yours = page.getByRole("list", { name: "You say: Can I pay by scanning a QR code?" });
   expect(meaningsIn(yours.element())).toEqual(["scan", "pay", "can", "or not?", "polite word"]);
 });
@@ -77,7 +120,7 @@ test("with 200% zoom on a small phone a long word goes on in the next line and i
   await page.viewport(160, 284);
   await mountApp("/phrases/have-sunscreen", { content: buildUpCatalog, ...withPass });
   await more.click();
-  await row.click();
+  await hears.click();
   await expect.element(words.getByRole("button").first()).toBeVisible();
   const syllables = [...words.element().querySelectorAll("[data-tone]")].map(boxOf);
   expect(syllables.length).toBeGreaterThan(3);
@@ -198,7 +241,7 @@ test("on a phone a meaning is nearer to its own stroke than to the row of words 
   await page.viewport(320, 640);
   await mountApp("/phrases/eaten-yet", { content: buildUpCatalog });
   await more.click();
-  await row.click();
+  await hears.click();
   await expect.element(words.getByRole("button").first()).toBeVisible();
   const boxes = words
     .getByRole("listitem")
@@ -219,7 +262,19 @@ function meaningsIn(list: Element): readonly (string | null | undefined)[] {
 }
 
 function meanings(): readonly (string | null)[] {
-  return [...document.querySelectorAll('[data-slot="word-meaning"]')].map((one) => one.textContent);
+  return [...document.querySelectorAll('[data-slot="word-meaning"]')]
+    .filter(isOnScreen)
+    .map((one) => one.textContent);
+}
+
+/** The phrases beside the open one stand ready outside of the screen. */
+function isOnScreen(element: Element): boolean {
+  const { left, right } = boxOf(element);
+  return (
+    element.checkVisibility({ visibilityProperty: true, opacityProperty: true }) &&
+    right > 0 &&
+    left < window.innerWidth
+  );
 }
 
 function leftOfShow(): number {

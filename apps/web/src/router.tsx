@@ -26,6 +26,7 @@ import { createFirstSave } from "./features/saved/first-save.ts";
 import { createSavedStore } from "./features/saved/saved-store.ts";
 import { createSoundsMark } from "./features/sounds/sounds-mark.ts";
 import { createPlaceStore } from "./features/topics/places.ts";
+import { createMeaningsSetting } from "./features/phrases/meanings-setting.ts";
 import { createEnglishFirst } from "./features/words/english-first.ts";
 import { changeVersionCalmly, createSurroundings } from "./lib/change-version.ts";
 import { createFocusReturn } from "./lib/focus-return.ts";
@@ -68,6 +69,7 @@ export function getRouter() {
     ),
     clickSoundsSetting: createClickSoundsSetting(() => window.localStorage),
     englishFirst: createEnglishFirst(() => window.localStorage),
+    meaningsSetting: createMeaningsSetting(() => window.localStorage),
     slower: createSlowerStore(),
     clock,
     billingApi,

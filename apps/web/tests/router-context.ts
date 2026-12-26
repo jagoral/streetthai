@@ -11,6 +11,7 @@ import { createSoundsMark } from "../src/features/sounds/sounds-mark.ts";
 import { createFirstSave } from "../src/features/saved/first-save.ts";
 import { createMissedStore } from "../src/features/answer-drill/missed-store.ts";
 import { createSavedStore } from "../src/features/saved/saved-store.ts";
+import { createMeaningsSetting } from "../src/features/phrases/meanings-setting.ts";
 import { createEnglishFirst } from "../src/features/words/english-first.ts";
 import { createFocusReturn } from "../src/lib/focus-return.ts";
 import { createListScroll } from "../src/lib/list-scroll.ts";
@@ -33,6 +34,7 @@ export function routerContext(content: ContentCatalog): RouterContext {
     clickSounds: new FakeClickSounds(),
     clickSoundsSetting: clickSoundsSetting(),
     englishFirst: createEnglishFirst(() => window.localStorage),
+    meaningsSetting: createMeaningsSetting(() => window.localStorage),
     slower: createSlowerStore(),
     clock,
     billingApi,

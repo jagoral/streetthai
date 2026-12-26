@@ -13,6 +13,7 @@ import { ScreenFrame } from "../../components/screen-frame.tsx";
 import { asTitle } from "../../lib/as-title.ts";
 import type { RideMotion } from "../../ride/ride-motion.ts";
 import { isPlainClick } from "../../stage/list-stage.tsx";
+import { useDeviceSwitch } from "../../lib/use-device-switch.ts";
 import type { StageMemory } from "../../stage/stage-memory.ts";
 import {
   listSearch,
@@ -25,6 +26,7 @@ import type { SavedHere } from "../saved/use-saved.tsx";
 import { TrailBar } from "../steps/trail-bar.tsx";
 import { wordsTitle } from "../words/set-words.ts";
 import { CardBody } from "./card-body.tsx";
+import { noMeanings, type MeaningsSetting } from "./meanings-setting.ts";
 import { OnwardKey } from "./onward-key.tsx";
 import { PhraseMoreSheet } from "./phrase-more-sheet.tsx";
 import { PhrasePlayer } from "./phrase-player.tsx";
@@ -40,6 +42,8 @@ export interface PhraseCardScreenProps {
   slower: SlowerStore;
   voices: PhraseVoices;
   memory: StageMemory;
+  /** Whether the meaning of each word stands under the large line, and its switch in More. */
+  meanings?: MeaningsSetting | undefined;
   motion?: RideMotion | undefined;
   /** The phrases that a swipe opens. */
   neighbours?: PhraseNeighbours;
@@ -99,6 +103,7 @@ export function PhraseCardScreen({
   slower,
   voices,
   memory,
+  meanings,
   motion,
   neighbours = noNeighbours,
   nextId,
@@ -129,6 +134,7 @@ export function PhraseCardScreen({
   if (!hasMoved && card.id !== firstId) setHasMoved(true);
   const [leftId, setLeftId] = useState<string | undefined>(undefined);
   if (leftId !== undefined && leftId !== card.id) setLeftId(undefined);
+  const showsMeanings = useDeviceSwitch(meanings ?? noMeanings);
   const list = saved?.list;
   const { reply, line, playback, ride, choose } = useLargeLine({
     card,
@@ -207,6 +213,7 @@ export function PhraseCardScreen({
               card={card}
               audio={audio}
               memory={memory}
+              meanings={meanings}
               playback={large === undefined ? playback : ownPlayback}
               {...(card.replyVariants.length > 0 && {
                 reply: { voice: voices.replyVoice, onVoiceChange: voices.onReplyVoiceChange },
@@ -254,9 +261,9 @@ export function PhraseCardScreen({
         }}
         drawn={(other) => (
           <CardBody
-            showsMeanings
             card={other}
             voices={voices}
+            showsMeanings={showsMeanings}
             also={also?.(other)}
             foot={foot?.(other)}
             aside={aside?.(other)}
@@ -264,9 +271,9 @@ export function PhraseCardScreen({
         )}
       >
         <CardBody
-          showsMeanings
           card={card}
           voices={voices}
+          showsMeanings={showsMeanings}
           reply={reply}
           isSaved={saved?.save.isSaved}
           isPlaying={playback.status === "playing"}

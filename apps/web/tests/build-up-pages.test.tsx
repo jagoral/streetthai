@@ -191,7 +191,7 @@ test("on a small phone the keyboard scrolls a reply clear of the player", async 
 test("More on the last step explains the large line word by word, theirs or yours", async () => {
   await mountApp("/phrases/build/can/replies", { content: meantReplyCatalog });
   const more = page.getByRole("button", { name: "More" });
-  const opener = page.getByRole("button", { name: "Word by word" });
+  const opener = page.getByRole("button", { name: "Hear each word" });
   await expect.element(more).toBeVisible();
   click(more.element());
   await expect.element(opener).toBeVisible();
