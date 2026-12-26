@@ -27,10 +27,19 @@ export interface PriceResultsScreenProps {
   audio: AudioPlayer;
   exit: PricesExit;
   /** Asks the missed prices again. */
-  onRetry: () => void;
+  onRetry?: () => void;
   /** Starts a new run. */
-  onAgain: () => void;
+  onAgain?: () => void;
+  /** Stands for a run that was closed before its end, and leads back into it. */
+  rest?: RestOfRun | undefined;
   motion?: RideMotion | undefined;
+}
+
+/** The prices that a Learner has not answered yet. */
+export interface RestOfRun {
+  /** The number of the next price. */
+  readonly next: number;
+  readonly onGoOn: () => void;
 }
 
 /**
@@ -44,6 +53,7 @@ export function PriceResultsScreen({
   exit,
   onRetry,
   onAgain,
+  rest,
   motion,
 }: PriceResultsScreenProps) {
   const missedId = useId();
@@ -66,7 +76,16 @@ export function PriceResultsScreen({
       headerClassName="hidden"
       footerClassName="scroll-fade-bottom flex flex-col gap-2 bg-background px-6 pt-4 pb-[max(40px,env(safe-area-inset-bottom,0px))]"
       footer={
-        isPerfect ? (
+        rest ? (
+          <>
+            <ExitLink exit={exit} onClick={keepOnDoubleTap} className={pillLook}>
+              Done
+            </ExitLink>
+            <QuietButton onClick={unlessDoubleTap(rest.onGoOn)}>
+              Go on with price {rest.next}
+            </QuietButton>
+          </>
+        ) : isPerfect ? (
           <>
             <ExitLink exit={exit} onClick={keepOnDoubleTap} className={pillLook}>
               Done
@@ -200,9 +219,9 @@ function MissedRow({
 }
 
 /** The second tap of a double tap on the last Next lands on these buttons, and must do nothing. */
-function unlessDoubleTap(act: () => void): (event: MouseEvent) => void {
+function unlessDoubleTap(act: (() => void) | undefined): (event: MouseEvent) => void {
   return ({ detail }) => {
-    if (detail < 2) act();
+    if (detail < 2) act?.();
   };
 }
 

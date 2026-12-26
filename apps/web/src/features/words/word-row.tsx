@@ -135,19 +135,16 @@ export const WordRow = memo(function WordRow({
             ring={isTurn}
           />
         </div>
-        {isPlayable &&
-          isLast &&
-          step === undefined &&
-          drawing !== undefined && (
-            <MovingPicture
-              key={line.clip?.url}
-              drawing={drawing}
-              heard={heard}
-              timing={line.clip?.timing}
-              playback={playback}
-              motion={pictureMotion}
-            />
-          )}
+        {isPlayable && isLast && step === undefined && drawing !== undefined && (
+          <MovingPicture
+            key={line.clip?.url}
+            drawing={drawing}
+            heard={heard}
+            timing={line.clip?.timing}
+            playback={playback}
+            motion={pictureMotion}
+          />
+        )}
         {from === undefined ? (
           <YourTurn isOn={isTurn} />
         ) : (

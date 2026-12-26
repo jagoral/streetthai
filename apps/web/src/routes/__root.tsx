@@ -40,6 +40,7 @@ import type { PlaceStore } from "../features/topics/places.ts";
 import type { FocusReturn } from "../lib/focus-return.ts";
 import type { MeaningsSetting } from "../features/phrases/meanings-setting.ts";
 import type { MovingPictures } from "../features/words/moving/moving-pictures.ts";
+import type { NumbersFirst } from "../features/price-drill/numbers-first.tsx";
 import type { EnglishFirst } from "../features/words/english-first.ts";
 import { offerLaunchImages } from "../lib/launch-image.ts";
 import type { ListScroll } from "../lib/list-scroll.ts";
@@ -55,6 +56,7 @@ export interface RouterContext {
   clickSounds: ClickSounds;
   clickSoundsSetting: ClickSoundsSetting;
   englishFirst: EnglishFirst;
+  numbersFirst: NumbersFirst;
   meaningsSetting: MeaningsSetting;
   slower: SlowerStore;
   clock: Clock;

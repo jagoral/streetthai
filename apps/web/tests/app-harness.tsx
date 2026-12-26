@@ -24,6 +24,7 @@ import { createMissedStore } from "../src/features/answer-drill/missed-store.ts"
 import { createMetDaysStore } from "../src/features/old-lines/met-days.ts";
 import { createPlaceStore } from "../src/features/topics/places.ts";
 import { createMeaningsSetting } from "../src/features/phrases/meanings-setting.ts";
+import { createNumbersFirst } from "../src/features/price-drill/numbers-first.tsx";
 import { createEnglishFirst } from "../src/features/words/english-first.ts";
 import {
   movingPictures,
@@ -171,6 +172,7 @@ export async function mountApp(path: string, setup: AppSetup = {}): Promise<Moun
     clickSounds,
     clickSoundsSetting: clickSoundsSetting(),
     englishFirst: createEnglishFirst(() => window.localStorage),
+    numbersFirst: createNumbersFirst(() => localStorage),
     meaningsSetting: createMeaningsSetting(() => window.localStorage),
     slower: createSlowerStore(),
     clock,
