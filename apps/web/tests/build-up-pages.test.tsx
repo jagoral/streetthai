@@ -34,6 +34,25 @@ test("a Topic has a row for each Build-up above its Scene, and Back returns to t
   await expect.element(row).toHaveFocus();
 });
 
+test("the way back over a Build-up to its Topic leads to the row of the Build-up, also after its Next phrase", async () => {
+  const app = await mountApp("/topics/first-days", { content });
+  const row = page.getByRole("link", { name: /^Build a sentence with “can”/ });
+  await expect.element(row).toBeVisible();
+  click(row.element());
+  await expect.poll(app.address).toBe("/phrases/build/can");
+  app.router.history.push("/phrases/build/can#4");
+  const next = page.getByRole("button", { name: "Next phrase" });
+  await expect.element(next).toBeVisible();
+  click(next.element());
+  await expect.poll(app.address).toMatch(/^\/phrases\/(?!build)/);
+  await expect.element(page.getByRole("link", { name: "Back to First days" })).toBeVisible();
+  app.router.history.back();
+  await expect.element(next).toBeVisible();
+  click(page.getByRole("link", { name: "Back to First days" }).element());
+  await expect.poll(app.address).toBe("/topics/first-days");
+  await expect.element(row).toHaveFocus();
+});
+
 test("a locked Build-up leads to the Thailand Pass, by its row and by its address", async () => {
   const app = await mountApp("/topics/street-food", { content });
   const row = page.getByRole("link", {
@@ -425,18 +444,24 @@ test("before the last step nobody sees or hears that the sentence is complete", 
 test.each([
   [320, 568],
   [375, 553],
+  [360, 592],
   [360, 640],
-])("at %i x %i “The sentence is complete.” stands over the player", async (width, height) => {
-  await page.viewport(width, height);
-  await mountApp("/phrases/build/can#4", { content });
-  const ends = page.getByText(/^The sentence is complete\./);
-  await expect.element(ends).toBeVisible();
-  const player = document.querySelector('[data-slot="screen-footer"]');
-  const replies = page.getByRole("group", { name: "What they may say back" }).element();
-  const underSentence = page
-    .getByText(/^Next: “How much is this\?”$/)
-    .element()
-    .getBoundingClientRect();
-  expect(underSentence.top).toBeLessThanOrEqual(player?.getBoundingClientRect().top ?? 0);
-  expect(underSentence.bottom).toBeLessThanOrEqual(replies.getBoundingClientRect().top);
-});
+  [375, 667],
+])(
+  "at %i x %i “The sentence is complete.” stands clear of the player and its soft edge",
+  async (width, height) => {
+    await page.viewport(width, height);
+    await mountApp("/phrases/build/can#4", { content });
+    const ends = page.getByText(/^The sentence is complete\./);
+    await expect.element(ends).toBeVisible();
+    const player = document.querySelector('[data-slot="screen-footer"]');
+    const edge = document.querySelector('[data-slot="scroll-fade"]') ?? player;
+    const replies = page.getByRole("group", { name: "What they may say back" }).element();
+    const underSentence = page
+      .getByText(/^Next: “How much is this\?”$/)
+      .element()
+      .getBoundingClientRect();
+    expect(underSentence.top).toBeLessThanOrEqual(edge?.getBoundingClientRect().top ?? 0);
+    expect(underSentence.bottom).toBeLessThanOrEqual(replies.getBoundingClientRect().top);
+  },
+);

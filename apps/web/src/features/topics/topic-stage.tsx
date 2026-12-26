@@ -53,6 +53,8 @@ export interface TopicStageProps {
   hasPrices?: boolean;
   /** The card of the best-known phrase, once it is loaded. */
   best: RowCard | undefined;
+  /** The card of a phrase of the Topic, once it is loaded. */
+  cardOf: (id: string) => RowCard | undefined;
   /** Whether that card may come soon, and how to ask for it again. */
   cards: BestLineSource["cards"];
   access: ListAccess | undefined;
@@ -80,6 +82,7 @@ export function TopicStage({
   sets,
   hasPrices = false,
   best: card,
+  cardOf,
   cards,
   access,
   places,
@@ -238,7 +241,11 @@ export function TopicStage({
         className="-mx-4 shrink-0 pt-6.5 snug:grid-cols-[calc(50%-0.625rem)_minmax(0,1fr)]"
       />
       {topic.id === conversationTopic && (
-        <ConversationRow name={openerIn(phrasesOf(topic.id), "conversation")} />
+        <ConversationRow
+          name={openerIn(phrasesOf(topic.id), "conversation")}
+          cardOf={cardOf}
+          voice={voice}
+        />
       )}
       {hasPrices && (
         <PricesLine

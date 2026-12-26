@@ -260,6 +260,49 @@ describe("a Topic on a phone", () => {
     await expect.element(page.getByRole("link", { name: /^(Start|Continue): / })).toHaveFocus();
   });
 
+  test.each(["the arrow", "the browser"])(
+    "after Next phrase the way back by %s leads to the last phrase, in sight",
+    async (by) => {
+      await page.viewport(390, 560);
+      const app = await mountApp("/topics/first-days");
+      const [first] = free;
+      const last = free.at(-1);
+      if (first === undefined || last === undefined) throw new Error("the Topic has no phrases");
+      await expect.poll(() => arrowOf(first)).toBeDefined();
+      const arrow = arrowOf(first);
+      if (arrow instanceof HTMLElement) arrow.click();
+      await expect.poll(app.address).toBe(`/phrases/${first.id}`);
+      for (const { id } of free.slice(1)) {
+        await link("Next phrase").click();
+        await expect.poll(app.address).toBe(`/phrases/${id}`);
+      }
+      if (by === "the browser") app.router.history.back();
+      else await link("Back to First days").click();
+      await expect.poll(app.address).toBe("/topics/first-days");
+      await expect.poll(() => document.activeElement === arrowOf(last)).toBe(true);
+      await framesPassed();
+      const { top, bottom } = boxOf(document.activeElement ?? document.body);
+      expect(top).toBeGreaterThanOrEqual(0);
+      const act = document.querySelector("main .screen-act") ?? document.body;
+      expect(bottom).toBeLessThanOrEqual(boxOf(act).top);
+    },
+  );
+
+  test("Next phrase and the way back to the first one keep Start as the place to go back to", async () => {
+    const app = await mountApp("/topics/first-days");
+    await page.getByRole("link", { name: /^Start: / }).click();
+    await expect.poll(app.address).toBe(`/phrases/${free[0]?.id}`);
+    await link("Back to First days").click();
+    await expect.element(page.getByRole("link", { name: /^Continue: / })).toHaveFocus();
+    await page.getByRole("link", { name: /^Continue: / }).click();
+    await link("Next phrase").click();
+    await expect.poll(app.address).toBe(`/phrases/${free[2]?.id}`);
+    await link("Back to First days").click();
+    await expect
+      .poll(() => document.activeElement?.getAttribute("aria-label"))
+      .toMatch(new RegExp(`^Open: ${free[2]?.title}`));
+  });
+
   test("a swipe goes on in the Topic, and after its last phrase nothing opens", async () => {
     const app = await open("/phrases/takeaway");
     await expectBeside("after", "It was really delicious");
@@ -821,6 +864,13 @@ function openSounds(): Element {
 
 function heading(name: string) {
   return page.getByRole("heading", { name, exact: true });
+}
+
+/** The arrow of a phrase in its Topic on a phone. */
+function arrowOf({ title }: (typeof free)[number]): Element | undefined {
+  return [...document.querySelectorAll("main li a")].find((one) =>
+    one.getAttribute("aria-label")?.startsWith(`Open: ${title}`),
+  );
 }
 
 function link(name: string) {

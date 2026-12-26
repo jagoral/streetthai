@@ -5,43 +5,33 @@
     "spotCheck": null,
     "isWhole": true,
     "topic": {
-      "title": "Greetings and small talk",
+      "title": "First words",
       "access": "free",
-      "story": "You step out for a walk, and Lek calls from the food stall in your lane. Nat, a friend from a short trip last year, gets off the night bus. A new neighbour joins you.",
+      "story": "You say hello to Bee, your new neighbour. Lek, at the food stall in your lane, talks fast, but you know what to say. You buy water and tell Bee that you are learning Thai.",
       "cultureNotes": [],
       "scenes": [
         {
-          "id": "lek-calls-out",
-          "title": "Lek calls out",
-          "phrases": [
-            "hello",
-            "eaten-yet",
-            "eaten-already",
-            "not-yet-hungry",
-            "where-off-to",
-            "out-for-walk"
-          ]
+          "id": "say-hello",
+          "title": "Say hello",
+          "phrases": ["hello", "my-name-sam", "whats-your-name", "and-you", "thank-you"]
         },
         {
-          "id": "nat-is-back",
-          "title": "Nat is back",
-          "phrases": ["long-time-no-see", "slept-well", "hows-it-going", "im-good", "table-for-two"]
+          "id": "when-you-are-stuck",
+          "title": "When you are stuck",
+          "phrases": ["sorry", "no-worries", "dont-understand", "speak-slowly", "im-off-see-you"]
         },
         {
-          "id": "new-neighbour",
-          "title": "A new neighbour",
-          "phrases": ["so-hot-today", "sorry", "thank-you", "thank-you-so-much"]
+          "id": "buy-something",
+          "title": "Buy something",
+          "phrases": ["how-much", "have-this-one", "no-thank-you", "bottle-of-water", "check-bill"]
         },
         {
-          "id": "off-you-go",
-          "title": "Off you go",
-          "phrases": ["really-really-delicious", "awesome", "im-off-see-you", "take-care"]
+          "id": "yes-and-no",
+          "title": "Yes and no",
+          "phrases": ["thats-right", "it-isnt", "dont-know", "ok-can-do", "learning-thai"]
         }
       ],
       "bestKnown": "hello",
-      "fullerVersions": {
-        "thank-you-so-much": "thank-you"
-      },
       "strokes": {
         "male": [
           {
@@ -94,6 +84,372 @@
         "replies": 2
       },
       {
+        "id": "my-name-sam",
+        "status": "generated",
+        "meaning": "My name's Sam.",
+        "tones": {
+          "male": "falling",
+          "female": "falling"
+        },
+        "replies": 2
+      },
+      {
+        "id": "whats-your-name",
+        "status": "generated",
+        "meaning": "What's your name?",
+        "tones": {
+          "male": "falling",
+          "female": "falling"
+        },
+        "replies": 2
+      },
+      {
+        "id": "and-you",
+        "status": "generated",
+        "meaning": "And you?",
+        "tones": {
+          "male": "high",
+          "female": "high"
+        },
+        "replies": 2
+      },
+      {
+        "id": "thank-you",
+        "status": "generated",
+        "meaning": "Thank you.",
+        "tones": {
+          "male": "low",
+          "female": "low"
+        },
+        "replies": 2
+      },
+      {
+        "id": "sorry",
+        "status": "generated",
+        "meaning": "Sorry!",
+        "tones": {
+          "male": "rising",
+          "female": "rising"
+        },
+        "replies": 2
+      },
+      {
+        "id": "no-worries",
+        "status": "generated",
+        "meaning": "No worries!",
+        "tones": {
+          "male": "falling",
+          "female": "falling"
+        },
+        "replies": 0,
+        "cue": "Nat spills a little coffee and says sorry."
+      },
+      {
+        "id": "dont-understand",
+        "status": "generated",
+        "meaning": "I don't understand.",
+        "tones": {
+          "male": "falling",
+          "female": "falling"
+        },
+        "replies": 2
+      },
+      {
+        "id": "speak-slowly",
+        "status": "generated",
+        "meaning": "Please speak a bit slower.",
+        "tones": {
+          "male": "falling",
+          "female": "falling"
+        },
+        "replies": 2
+      },
+      {
+        "id": "im-off-see-you",
+        "status": "generated",
+        "meaning": "I'm off!",
+        "tones": {
+          "male": "mid",
+          "female": "mid"
+        },
+        "replies": 2
+      },
+      {
+        "id": "how-much",
+        "status": "generated",
+        "meaning": "How much is this?",
+        "tones": {
+          "male": "mid",
+          "female": "mid"
+        },
+        "replies": 2
+      },
+      {
+        "id": "have-this-one",
+        "status": "generated",
+        "meaning": "I'll have this one.",
+        "tones": {
+          "male": "mid",
+          "female": "mid"
+        },
+        "replies": 2
+      },
+      {
+        "id": "no-thank-you",
+        "status": "generated",
+        "meaning": "No, thank you.",
+        "tones": {
+          "male": "falling",
+          "female": "falling"
+        },
+        "replies": 2
+      },
+      {
+        "id": "bottle-of-water",
+        "status": "generated",
+        "meaning": "One bottle of plain water, please.",
+        "tones": {
+          "male": "rising",
+          "female": "rising"
+        },
+        "replies": 2
+      },
+      {
+        "id": "check-bill",
+        "status": "generated",
+        "meaning": "The bill, please.",
+        "tones": {
+          "male": "high",
+          "female": "high"
+        },
+        "replies": 2
+      },
+      {
+        "id": "thats-right",
+        "status": "generated",
+        "meaning": "That's right!",
+        "tones": {
+          "male": "falling",
+          "female": "falling"
+        },
+        "replies": 0,
+        "cue": "Nat asks, \"You're learning Thai, right?\""
+      },
+      {
+        "id": "it-isnt",
+        "status": "generated",
+        "meaning": "No, it isn't.",
+        "tones": {
+          "male": "falling",
+          "female": "falling"
+        },
+        "replies": 2
+      },
+      {
+        "id": "dont-know",
+        "status": "generated",
+        "meaning": "I don't know.",
+        "tones": {
+          "male": "falling",
+          "female": "falling"
+        },
+        "replies": 2
+      },
+      {
+        "id": "ok-can-do",
+        "status": "generated",
+        "meaning": "OK, no problem.",
+        "tones": {
+          "male": "falling",
+          "female": "falling"
+        },
+        "replies": 0,
+        "cue": "Nat asks, \"Shall we have lunch at one?\""
+      },
+      {
+        "id": "learning-thai",
+        "status": "generated",
+        "meaning": "I'm learning Thai.",
+        "tones": {
+          "male": "mid",
+          "female": "mid"
+        },
+        "replies": 2
+      }
+    ],
+    "words": [],
+    "prices": [],
+    "dishes": [],
+    "buildUps": []
+  },
+  {
+    "id": "introducing-yourself",
+    "automatedChecksPassed": true,
+    "spotCheck": null,
+    "isWhole": true,
+    "topic": {
+      "title": "Getting to know people",
+      "access": "free",
+      "story": "You and Bee tell each other where you are from and how you are. Then “Your first conversation” shows what you can say already. Later you eat together and talk about work.",
+      "cultureNotes": [],
+      "scenes": [
+        {
+          "id": "where-you-are-from",
+          "title": "Where you are from",
+          "phrases": ["where-from", "from-uk", "live-here", "on-holiday", "nice-to-meet-you"]
+        },
+        {
+          "id": "how-are-you",
+          "title": "How are you?",
+          "phrases": ["hows-it-going", "im-good"]
+        },
+        {
+          "id": "out-with-bee",
+          "title": "Out with Bee",
+          "phrases": [
+            "eaten-yet",
+            "eaten-already",
+            "not-yet-hungry",
+            "table-for-two",
+            "so-hot-today",
+            "where-toilet",
+            "help-me"
+          ]
+        },
+        {
+          "id": "what-you-do",
+          "title": "What you do",
+          "phrases": [
+            "what-do-you-do",
+            "work-online",
+            "im-a-teacher",
+            "work-at-a-company",
+            "studying",
+            "retired"
+          ]
+        }
+      ],
+      "bestKnown": "where-from",
+      "strokes": {
+        "male": [
+          {
+            "tone": "mid",
+            "joinsNext": false
+          },
+          {
+            "tone": "mid",
+            "joinsNext": false
+          },
+          {
+            "tone": "falling",
+            "joinsNext": true
+          },
+          {
+            "tone": "rising",
+            "joinsNext": false
+          },
+          {
+            "tone": "high",
+            "joinsNext": false
+          }
+        ],
+        "female": [
+          {
+            "tone": "mid",
+            "joinsNext": false
+          },
+          {
+            "tone": "mid",
+            "joinsNext": false
+          },
+          {
+            "tone": "falling",
+            "joinsNext": true
+          },
+          {
+            "tone": "rising",
+            "joinsNext": false
+          },
+          {
+            "tone": "high",
+            "joinsNext": false
+          }
+        ]
+      },
+      "hasPreviewAudio": true
+    },
+    "phrases": [
+      {
+        "id": "where-from",
+        "status": "generated",
+        "meaning": "Where are you from?",
+        "tones": {
+          "male": "mid",
+          "female": "mid"
+        },
+        "replies": 2
+      },
+      {
+        "id": "from-uk",
+        "status": "generated",
+        "meaning": "I'm from the UK.",
+        "tones": {
+          "male": "mid",
+          "female": "mid"
+        },
+        "replies": 2
+      },
+      {
+        "id": "live-here",
+        "status": "generated",
+        "meaning": "I live here.",
+        "tones": {
+          "male": "low",
+          "female": "low"
+        },
+        "replies": 2
+      },
+      {
+        "id": "on-holiday",
+        "status": "generated",
+        "meaning": "I'm here on holiday.",
+        "tones": {
+          "male": "mid",
+          "female": "mid"
+        },
+        "replies": 2
+      },
+      {
+        "id": "nice-to-meet-you",
+        "status": "generated",
+        "meaning": "Nice to meet you.",
+        "tones": {
+          "male": "mid",
+          "female": "mid"
+        },
+        "replies": 2
+      },
+      {
+        "id": "hows-it-going",
+        "status": "generated",
+        "meaning": "How's it going?",
+        "tones": {
+          "male": "mid",
+          "female": "mid"
+        },
+        "replies": 2
+      },
+      {
+        "id": "im-good",
+        "status": "generated",
+        "meaning": "I'm good.",
+        "tones": {
+          "male": "low",
+          "female": "low"
+        },
+        "replies": 2
+      },
+      {
         "id": "eaten-yet",
         "status": "generated",
         "meaning": "Have you eaten yet?",
@@ -124,66 +480,6 @@
         "replies": 2
       },
       {
-        "id": "where-off-to",
-        "status": "generated",
-        "meaning": "Where are you off to?",
-        "tones": {
-          "male": "mid",
-          "female": "mid"
-        },
-        "replies": 2
-      },
-      {
-        "id": "out-for-walk",
-        "status": "generated",
-        "meaning": "Just out for a walk.",
-        "tones": {
-          "male": "mid",
-          "female": "mid"
-        },
-        "replies": 2
-      },
-      {
-        "id": "long-time-no-see",
-        "status": "generated",
-        "meaning": "Long time no see!",
-        "tones": {
-          "male": "falling",
-          "female": "falling"
-        },
-        "replies": 2
-      },
-      {
-        "id": "slept-well",
-        "status": "generated",
-        "meaning": "Did you sleep well?",
-        "tones": {
-          "male": "low",
-          "female": "low"
-        },
-        "replies": 2
-      },
-      {
-        "id": "hows-it-going",
-        "status": "generated",
-        "meaning": "How's it going?",
-        "tones": {
-          "male": "mid",
-          "female": "mid"
-        },
-        "replies": 2
-      },
-      {
-        "id": "im-good",
-        "status": "generated",
-        "meaning": "I'm good.",
-        "tones": {
-          "male": "low",
-          "female": "low"
-        },
-        "replies": 2
-      },
-      {
         "id": "table-for-two",
         "status": "generated",
         "meaning": "There are two of us.",
@@ -204,237 +500,9 @@
         "replies": 2
       },
       {
-        "id": "sorry",
+        "id": "where-toilet",
         "status": "generated",
-        "meaning": "Sorry!",
-        "tones": {
-          "male": "rising",
-          "female": "rising"
-        },
-        "replies": 2
-      },
-      {
-        "id": "thank-you",
-        "status": "generated",
-        "meaning": "Thank you.",
-        "tones": {
-          "male": "low",
-          "female": "low"
-        },
-        "replies": 2
-      },
-      {
-        "id": "thank-you-so-much",
-        "status": "generated",
-        "meaning": "Thank you so much.",
-        "tones": {
-          "male": "low",
-          "female": "low"
-        },
-        "replies": 2
-      },
-      {
-        "id": "really-really-delicious",
-        "status": "generated",
-        "meaning": "Really, really delicious!",
-        "tones": {
-          "male": "low",
-          "female": "low"
-        },
-        "replies": 0,
-        "cue": "Lek gives you a spoon to taste the new soup."
-      },
-      {
-        "id": "awesome",
-        "status": "generated",
-        "meaning": "Awesome!",
-        "tones": {
-          "male": "low",
-          "female": "low"
-        },
-        "replies": 0,
-        "cue": "Nat tells you about a new job."
-      },
-      {
-        "id": "im-off-see-you",
-        "status": "generated",
-        "meaning": "I'm off!",
-        "tones": {
-          "male": "mid",
-          "female": "mid"
-        },
-        "replies": 2
-      },
-      {
-        "id": "take-care",
-        "status": "generated",
-        "meaning": "Have a safe trip!",
-        "tones": {
-          "male": "mid",
-          "female": "mid"
-        },
-        "replies": 2
-      }
-    ],
-    "words": [
-      {
-        "id": "build-eat",
-        "status": "generated",
-        "meaning": "eat",
-        "isVoiced": true
-      },
-      {
-        "id": "build-eat-a-meal",
-        "status": "generated",
-        "meaning": "eat (a meal)",
-        "isVoiced": true
-      },
-      {
-        "id": "build-go",
-        "status": "generated",
-        "meaning": "go",
-        "isVoiced": true
-      },
-      {
-        "id": "build-go-walking",
-        "status": "generated",
-        "meaning": "go walking",
-        "isVoiced": true
-      }
-    ],
-    "prices": [],
-    "dishes": [],
-    "buildUps": [
-      {
-        "id": "build-up-eat",
-        "steps": [
-          {
-            "word": "build-eat"
-          },
-          {
-            "word": "build-eat-a-meal"
-          },
-          {
-            "phrase": "eaten-already"
-          },
-          {
-            "phrase": "eaten-yet"
-          }
-        ],
-        "meaning": "eat",
-        "tones": {
-          "male": ["mid", "falling", "high", "rising"],
-          "female": ["mid", "falling", "high", "rising"]
-        }
-      },
-      {
-        "id": "build-up-go",
-        "steps": [
-          {
-            "word": "build-go"
-          },
-          {
-            "word": "build-go-walking"
-          },
-          {
-            "phrase": "out-for-walk"
-          }
-        ],
-        "meaning": "go",
-        "tones": {
-          "male": ["mid", "mid", "falling"],
-          "female": ["mid", "mid", "falling"]
-        }
-      }
-    ]
-  },
-  {
-    "id": "introducing-yourself",
-    "automatedChecksPassed": true,
-    "spotCheck": null,
-    "isWhole": true,
-    "topic": {
-      "title": "Introducing yourself",
-      "access": "free",
-      "story": "The new neighbour, Bee, sits down at Lek's too. You tell each other your names and where you are from. Then Bee asks what you do.",
-      "cultureNotes": [],
-      "scenes": [
-        {
-          "id": "your-name",
-          "title": "Your name",
-          "phrases": [
-            "my-name-sam",
-            "and-you",
-            "whats-your-name",
-            "sorry-what",
-            "say-that-again",
-            "nice-to-meet-you"
-          ]
-        },
-        {
-          "id": "where-are-you-from",
-          "title": "Where are you from?",
-          "phrases": ["where-from", "from-uk", "on-holiday", "live-here"]
-        },
-        {
-          "id": "what-do-you-do",
-          "title": "What do you do?",
-          "phrases": [
-            "what-do-you-do",
-            "work-online",
-            "im-a-teacher",
-            "work-at-a-company",
-            "studying",
-            "retired"
-          ]
-        }
-      ],
-      "bestKnown": "whats-your-name",
-      "strokes": {
-        "male": [
-          {
-            "tone": "falling",
-            "joinsNext": false
-          },
-          {
-            "tone": "low",
-            "joinsNext": true
-          },
-          {
-            "tone": "mid",
-            "joinsNext": false
-          },
-          {
-            "tone": "high",
-            "joinsNext": false
-          }
-        ],
-        "female": [
-          {
-            "tone": "falling",
-            "joinsNext": false
-          },
-          {
-            "tone": "low",
-            "joinsNext": true
-          },
-          {
-            "tone": "mid",
-            "joinsNext": false
-          },
-          {
-            "tone": "high",
-            "joinsNext": false
-          }
-        ]
-      },
-      "hasPreviewAudio": true
-    },
-    "phrases": [
-      {
-        "id": "my-name-sam",
-        "status": "generated",
-        "meaning": "My name's Sam.",
+        "meaning": "Where is the restroom?",
         "tones": {
           "male": "falling",
           "female": "falling"
@@ -442,92 +510,12 @@
         "replies": 2
       },
       {
-        "id": "and-you",
+        "id": "help-me",
         "status": "generated",
-        "meaning": "And you?",
-        "tones": {
-          "male": "high",
-          "female": "high"
-        },
-        "replies": 2
-      },
-      {
-        "id": "whats-your-name",
-        "status": "generated",
-        "meaning": "What's your name?",
+        "meaning": "Please help me!",
         "tones": {
           "male": "falling",
           "female": "falling"
-        },
-        "replies": 2
-      },
-      {
-        "id": "sorry-what",
-        "status": "generated",
-        "meaning": "Sorry, what was that?",
-        "tones": {
-          "male": "low",
-          "female": "low"
-        },
-        "replies": 2
-      },
-      {
-        "id": "say-that-again",
-        "status": "generated",
-        "meaning": "Could you say that again?",
-        "tones": {
-          "male": "rising",
-          "female": "rising"
-        },
-        "replies": 2
-      },
-      {
-        "id": "nice-to-meet-you",
-        "status": "generated",
-        "meaning": "Nice to meet you.",
-        "tones": {
-          "male": "mid",
-          "female": "mid"
-        },
-        "replies": 2
-      },
-      {
-        "id": "where-from",
-        "status": "generated",
-        "meaning": "Where are you from?",
-        "tones": {
-          "male": "mid",
-          "female": "mid"
-        },
-        "replies": 2
-      },
-      {
-        "id": "from-uk",
-        "status": "generated",
-        "meaning": "I'm from the UK.",
-        "tones": {
-          "male": "mid",
-          "female": "mid"
-        },
-        "replies": 2
-      },
-      {
-        "id": "on-holiday",
-        "status": "generated",
-        "meaning": "I'm here on holiday.",
-        "tones": {
-          "male": "mid",
-          "female": "mid"
-        },
-        "replies": 2
-      },
-      {
-        "id": "live-here",
-        "status": "generated",
-        "meaning": "I live here.",
-        "tones": {
-          "male": "low",
-          "female": "low"
         },
         "replies": 2
       },
@@ -640,12 +628,78 @@
         "status": "generated",
         "meaning": "I'm from the US.",
         "isVoiced": true
+      },
+      {
+        "id": "build-eat",
+        "status": "generated",
+        "meaning": "eat",
+        "isVoiced": true
+      },
+      {
+        "id": "build-eat-a-meal",
+        "status": "generated",
+        "meaning": "eat (a meal)",
+        "isVoiced": true
+      },
+      {
+        "id": "build-be-at",
+        "status": "generated",
+        "meaning": "is at",
+        "isVoiced": true
+      },
+      {
+        "id": "build-where-is-it",
+        "status": "generated",
+        "meaning": "Where is it?",
+        "isVoiced": true
       }
     ],
     "prices": [],
     "dishes": [],
     "holdsFirstConversation": true,
-    "buildUps": []
+    "buildUps": [
+      {
+        "id": "build-up-eat",
+        "steps": [
+          {
+            "word": "build-eat"
+          },
+          {
+            "word": "build-eat-a-meal"
+          },
+          {
+            "phrase": "eaten-already"
+          },
+          {
+            "phrase": "eaten-yet"
+          }
+        ],
+        "meaning": "eat",
+        "tones": {
+          "male": ["mid", "falling", "high", "rising"],
+          "female": ["mid", "falling", "high", "rising"]
+        }
+      },
+      {
+        "id": "build-up-be-at",
+        "steps": [
+          {
+            "word": "build-be-at"
+          },
+          {
+            "word": "build-where-is-it"
+          },
+          {
+            "phrase": "where-toilet"
+          }
+        ],
+        "meaning": "is at",
+        "tones": {
+          "male": ["low", "rising", "falling"],
+          "female": ["low", "rising", "falling"]
+        }
+      }
+    ]
   },
   {
     "id": "first-days",
@@ -655,50 +709,60 @@
     "topic": {
       "title": "First days",
       "access": "free",
-      "story": "You eat breakfast at Lek's, the food stall in your lane. You buy an iced tea and a snack, then lose your way. A taxi brings you home.",
+      "story": "You ask people to say things again and order at Lek's, just how you like it. You pay, get lost and take a taxi home. Next morning your friend Nat arrives by night bus.",
       "cultureNotes": [],
       "scenes": [
         {
-          "id": "first-breakfast",
-          "title": "Breakfast at Lek's",
-          "phrases": ["not-spicy", "no-chili", "bottle-of-water", "delicious", "check-bill"]
+          "id": "more-ways-to-ask-again",
+          "title": "More ways to ask again",
+          "phrases": ["say-that-again", "sorry-what", "speak-a-little-thai", "thank-you-so-much"]
         },
         {
-          "id": "tea-and-a-snack",
-          "title": "Iced tea and a snack",
-          "phrases": ["how-much", "takeaway", "less-sweet", "pay-by-scan", "pay-cash"]
-        },
-        {
-          "id": "finding-your-way",
-          "title": "Finding your way",
+          "id": "just-how-you-like-it",
+          "title": "Just how you like it",
           "phrases": [
-            "learning-thai",
-            "dont-understand",
-            "speak-slowly",
-            "where-toilet",
-            "stop-here"
+            "not-spicy",
+            "no-chili",
+            "less-sweet",
+            "takeaway",
+            "delicious",
+            "really-really-delicious"
           ]
         },
         {
-          "id": "finding-help",
-          "title": "Finding help",
-          "phrases": ["im-lost", "help-me", "to-hospital", "call-an-ambulance"]
+          "id": "pay-and-get-around",
+          "title": "Pay and get around",
+          "phrases": [
+            "pay-by-scan",
+            "pay-cash",
+            "stop-here",
+            "im-lost",
+            "to-hospital",
+            "call-an-ambulance"
+          ]
+        },
+        {
+          "id": "friends-and-neighbours",
+          "title": "Friends and neighbours",
+          "phrases": [
+            "where-off-to",
+            "out-for-walk",
+            "long-time-no-see",
+            "slept-well",
+            "awesome",
+            "take-care"
+          ]
         }
       ],
-      "bestKnown": "how-much",
+      "bestKnown": "not-spicy",
+      "fullerVersions": {
+        "thank-you-so-much": "thank-you"
+      },
       "strokes": {
         "male": [
           {
-            "tone": "mid",
-            "joinsNext": false
-          },
-          {
-            "tone": "high",
-            "joinsNext": false
-          },
-          {
             "tone": "falling",
-            "joinsNext": true
+            "joinsNext": false
           },
           {
             "tone": "low",
@@ -711,23 +775,15 @@
         ],
         "female": [
           {
-            "tone": "mid",
-            "joinsNext": false
-          },
-          {
-            "tone": "high",
-            "joinsNext": false
-          },
-          {
             "tone": "falling",
-            "joinsNext": true
+            "joinsNext": false
           },
           {
             "tone": "low",
             "joinsNext": false
           },
           {
-            "tone": "high",
+            "tone": "falling",
             "joinsNext": false
           }
         ]
@@ -735,6 +791,46 @@
       "hasPreviewAudio": true
     },
     "phrases": [
+      {
+        "id": "say-that-again",
+        "status": "generated",
+        "meaning": "Could you say that again?",
+        "tones": {
+          "male": "rising",
+          "female": "rising"
+        },
+        "replies": 2
+      },
+      {
+        "id": "sorry-what",
+        "status": "generated",
+        "meaning": "Sorry, what was that?",
+        "tones": {
+          "male": "low",
+          "female": "low"
+        },
+        "replies": 2
+      },
+      {
+        "id": "speak-a-little-thai",
+        "status": "generated",
+        "meaning": "I can speak a little Thai.",
+        "tones": {
+          "male": "falling",
+          "female": "falling"
+        },
+        "replies": 2
+      },
+      {
+        "id": "thank-you-so-much",
+        "status": "generated",
+        "meaning": "Thank you so much.",
+        "tones": {
+          "male": "low",
+          "female": "low"
+        },
+        "replies": 2
+      },
       {
         "id": "not-spicy",
         "status": "generated",
@@ -756,42 +852,12 @@
         "replies": 2
       },
       {
-        "id": "bottle-of-water",
+        "id": "less-sweet",
         "status": "generated",
-        "meaning": "One bottle of plain water, please.",
+        "meaning": "Less sweet, please.",
         "tones": {
           "male": "rising",
           "female": "rising"
-        },
-        "replies": 2
-      },
-      {
-        "id": "delicious",
-        "status": "generated",
-        "meaning": "It was really delicious.",
-        "tones": {
-          "male": "low",
-          "female": "low"
-        },
-        "replies": 2
-      },
-      {
-        "id": "check-bill",
-        "status": "generated",
-        "meaning": "The bill, please.",
-        "tones": {
-          "male": "high",
-          "female": "high"
-        },
-        "replies": 2
-      },
-      {
-        "id": "how-much",
-        "status": "generated",
-        "meaning": "How much is this?",
-        "tones": {
-          "male": "mid",
-          "female": "mid"
         },
         "replies": 2
       },
@@ -806,14 +872,25 @@
         "replies": 2
       },
       {
-        "id": "less-sweet",
+        "id": "delicious",
         "status": "generated",
-        "meaning": "Less sweet, please.",
+        "meaning": "It was really delicious.",
         "tones": {
-          "male": "rising",
-          "female": "rising"
+          "male": "low",
+          "female": "low"
         },
         "replies": 2
+      },
+      {
+        "id": "really-really-delicious",
+        "status": "generated",
+        "meaning": "Really, really delicious!",
+        "tones": {
+          "male": "low",
+          "female": "low"
+        },
+        "replies": 0,
+        "cue": "Lek gives you a spoon to taste the new soup."
       },
       {
         "id": "pay-by-scan",
@@ -832,46 +909,6 @@
         "tones": {
           "male": "low",
           "female": "low"
-        },
-        "replies": 2
-      },
-      {
-        "id": "learning-thai",
-        "status": "generated",
-        "meaning": "I'm learning Thai.",
-        "tones": {
-          "male": "mid",
-          "female": "mid"
-        },
-        "replies": 2
-      },
-      {
-        "id": "dont-understand",
-        "status": "generated",
-        "meaning": "I don't understand.",
-        "tones": {
-          "male": "falling",
-          "female": "falling"
-        },
-        "replies": 2
-      },
-      {
-        "id": "speak-slowly",
-        "status": "generated",
-        "meaning": "Please speak a bit slower.",
-        "tones": {
-          "male": "falling",
-          "female": "falling"
-        },
-        "replies": 2
-      },
-      {
-        "id": "where-toilet",
-        "status": "generated",
-        "meaning": "Where is the restroom?",
-        "tones": {
-          "male": "falling",
-          "female": "falling"
         },
         "replies": 2
       },
@@ -896,16 +933,6 @@
         "replies": 2
       },
       {
-        "id": "help-me",
-        "status": "generated",
-        "meaning": "Please help me!",
-        "tones": {
-          "male": "falling",
-          "female": "falling"
-        },
-        "replies": 2
-      },
-      {
         "id": "to-hospital",
         "status": "generated",
         "meaning": "Please take me to hospital.",
@@ -924,9 +951,82 @@
           "female": "falling"
         },
         "replies": 2
+      },
+      {
+        "id": "where-off-to",
+        "status": "generated",
+        "meaning": "Where are you off to?",
+        "tones": {
+          "male": "mid",
+          "female": "mid"
+        },
+        "replies": 2
+      },
+      {
+        "id": "out-for-walk",
+        "status": "generated",
+        "meaning": "Just out for a walk.",
+        "tones": {
+          "male": "mid",
+          "female": "mid"
+        },
+        "replies": 2
+      },
+      {
+        "id": "long-time-no-see",
+        "status": "generated",
+        "meaning": "Long time no see!",
+        "tones": {
+          "male": "falling",
+          "female": "falling"
+        },
+        "replies": 2
+      },
+      {
+        "id": "slept-well",
+        "status": "generated",
+        "meaning": "Did you sleep well?",
+        "tones": {
+          "male": "low",
+          "female": "low"
+        },
+        "replies": 2
+      },
+      {
+        "id": "awesome",
+        "status": "generated",
+        "meaning": "Awesome!",
+        "tones": {
+          "male": "low",
+          "female": "low"
+        },
+        "replies": 0,
+        "cue": "Nat tells you about a new job."
+      },
+      {
+        "id": "take-care",
+        "status": "generated",
+        "meaning": "Have a safe trip!",
+        "tones": {
+          "male": "mid",
+          "female": "mid"
+        },
+        "replies": 2
       }
     ],
     "words": [
+      {
+        "id": "build-go",
+        "status": "generated",
+        "meaning": "go",
+        "isVoiced": true
+      },
+      {
+        "id": "build-go-walking",
+        "status": "generated",
+        "meaning": "go walking",
+        "isVoiced": true
+      },
       {
         "id": "build-can",
         "status": "generated",
@@ -940,15 +1040,21 @@
         "isVoiced": true
       },
       {
-        "id": "build-be-at",
+        "id": "build-speak",
         "status": "generated",
-        "meaning": "is at",
+        "meaning": "speak",
         "isVoiced": true
       },
       {
-        "id": "build-where-is-it",
+        "id": "build-speak-thai",
         "status": "generated",
-        "meaning": "Where is it?",
+        "meaning": "speak Thai",
+        "isVoiced": true
+      },
+      {
+        "id": "build-can-speak-thai",
+        "status": "generated",
+        "meaning": "can speak Thai",
         "isVoiced": true
       },
       {
@@ -967,6 +1073,25 @@
     "prices": [],
     "dishes": [],
     "buildUps": [
+      {
+        "id": "build-up-go",
+        "steps": [
+          {
+            "word": "build-go"
+          },
+          {
+            "word": "build-go-walking"
+          },
+          {
+            "phrase": "out-for-walk"
+          }
+        ],
+        "meaning": "go",
+        "tones": {
+          "male": ["mid", "mid", "falling"],
+          "female": ["mid", "mid", "falling"]
+        }
+      },
       {
         "id": "build-up-can",
         "steps": [
@@ -987,22 +1112,25 @@
         }
       },
       {
-        "id": "build-up-be-at",
+        "id": "build-up-speak",
         "steps": [
           {
-            "word": "build-be-at"
+            "word": "build-speak"
           },
           {
-            "word": "build-where-is-it"
+            "word": "build-speak-thai"
           },
           {
-            "phrase": "where-toilet"
+            "word": "build-can-speak-thai"
+          },
+          {
+            "phrase": "speak-a-little-thai"
           }
         ],
-        "meaning": "is at",
+        "meaning": "speak",
         "tones": {
-          "male": ["low", "rising", "falling"],
-          "female": ["low", "rising", "falling"]
+          "male": ["falling", "mid", "falling", "high"],
+          "female": ["falling", "mid", "falling", "high"]
         }
       },
       {
@@ -1034,13 +1162,21 @@
     "topic": {
       "title": "Everyday reactions",
       "access": "pass",
-      "story": "Nat is awake and comes over for coffee. First the photos: a puppy, a beach, a bad haircut. Then the news: lost sunglasses, a driving test, a new baby. Then your plans for today.",
+      "story": "Nat is awake and comes over for coffee. First the photos: a puppy, a beach, a bad haircut. Then the news: lost sunglasses, a driving test, a new baby.",
       "cultureNotes": [],
       "scenes": [
         {
           "id": "nats-photos",
           "title": "Nat's photos",
-          "phrases": ["so-cute", "so-beautiful", "so-funny", "so-good-at-this", "really"]
+          "phrases": [
+            "so-cute",
+            "so-beautiful",
+            "so-funny",
+            "so-good-at-this",
+            "really",
+            "me-too",
+            "up-to-you"
+          ]
         },
         {
           "id": "nats-news",
@@ -1049,16 +1185,10 @@
             "oh-no",
             "what-a-pity",
             "sorry-for-your-loss",
-            "no-worries",
             "didnt-mean-to",
             "you-can-do-it",
             "congratulations"
           ]
-        },
-        {
-          "id": "making-up-your-minds",
-          "title": "Making up your minds",
-          "phrases": ["thats-right", "it-isnt", "me-too", "ok-can-do", "up-to-you", "dont-know"]
         }
       ],
       "bestKnown": "so-cute",
@@ -1159,6 +1289,27 @@
         "cue": "Nat says the haircut cost two thousand baht."
       },
       {
+        "id": "me-too",
+        "status": "generated",
+        "meaning": "Me too!",
+        "tones": {
+          "male": "rising",
+          "female": "rising"
+        },
+        "replies": 0,
+        "cue": "Nat says, \"I'm hungry.\""
+      },
+      {
+        "id": "up-to-you",
+        "status": "generated",
+        "meaning": "Up to you.",
+        "tones": {
+          "male": "high",
+          "female": "high"
+        },
+        "replies": 2
+      },
+      {
         "id": "oh-no",
         "status": "generated",
         "meaning": "Oh no!",
@@ -1192,17 +1343,6 @@
         "cue": "A friend tells you that their grandmother has died."
       },
       {
-        "id": "no-worries",
-        "status": "generated",
-        "meaning": "No worries!",
-        "tones": {
-          "male": "falling",
-          "female": "falling"
-        },
-        "replies": 0,
-        "cue": "Nat spills a little coffee and says sorry."
-      },
-      {
         "id": "didnt-mean-to",
         "status": "generated",
         "meaning": "I didn't mean to.",
@@ -1233,22 +1373,201 @@
         },
         "replies": 0,
         "cue": "Nat's sister has a new baby."
-      },
-      {
-        "id": "thats-right",
-        "status": "generated",
-        "meaning": "That's right!",
-        "tones": {
-          "male": "falling",
-          "female": "falling"
+      }
+    ],
+    "words": [],
+    "prices": [],
+    "dishes": [],
+    "buildUps": []
+  },
+  {
+    "id": "about-me",
+    "automatedChecksPassed": true,
+    "spotCheck": null,
+    "isWhole": true,
+    "topic": {
+      "title": "About me",
+      "access": "pass",
+      "story": "Two of Nat's friends join you. They want to know how long you are staying, how old you are and who you came with. Then they praise your Thai.",
+      "cultureNotes": [],
+      "scenes": [
+        {
+          "id": "your-stay",
+          "title": "Your stay in Thailand",
+          "phrases": [
+            "here-a-week",
+            "staying-another-month",
+            "live-near-here",
+            "came-alone",
+            "came-for-the-food"
+          ]
         },
-        "replies": 0,
-        "cue": "Nat asks, \"You're learning Thai, right?\""
+        {
+          "id": "getting-to-know-you",
+          "title": "Getting to know you",
+          "phrases": ["im-thirty", "came-with-partner", "not-married-yet", "younger-brother"]
+        },
+        {
+          "id": "your-thai",
+          "title": "Your Thai",
+          "phrases": [
+            "what-to-call-you",
+            "not-that-good-yet",
+            "difficult-but-fun",
+            "said-that-right",
+            "like-thailand"
+          ]
+        },
+        {
+          "id": "what-you-eat",
+          "title": "What you eat",
+          "phrases": ["dont-eat-meat", "dont-eat-pork", "dont-eat-beef", "vegetarian", "eat-jee"]
+        }
+      ],
+      "bestKnown": "im-thirty",
+      "strokes": {
+        "male": [
+          {
+            "tone": "mid",
+            "joinsNext": true
+          },
+          {
+            "tone": "high",
+            "joinsNext": false
+          },
+          {
+            "tone": "rising",
+            "joinsNext": true
+          },
+          {
+            "tone": "low",
+            "joinsNext": false
+          },
+          {
+            "tone": "high",
+            "joinsNext": false
+          }
+        ],
+        "female": [
+          {
+            "tone": "mid",
+            "joinsNext": true
+          },
+          {
+            "tone": "high",
+            "joinsNext": false
+          },
+          {
+            "tone": "rising",
+            "joinsNext": true
+          },
+          {
+            "tone": "low",
+            "joinsNext": false
+          },
+          {
+            "tone": "falling",
+            "joinsNext": false
+          }
+        ]
+      },
+      "hasPreviewAudio": true
+    },
+    "phrases": [
+      {
+        "id": "here-a-week",
+        "status": "generated",
+        "meaning": "I've been here a week.",
+        "tones": {
+          "male": "mid",
+          "female": "mid"
+        },
+        "replies": 2
       },
       {
-        "id": "it-isnt",
+        "id": "staying-another-month",
         "status": "generated",
-        "meaning": "No, it isn't.",
+        "meaning": "I'm staying another month.",
+        "tones": {
+          "male": "low",
+          "female": "low"
+        },
+        "replies": 2
+      },
+      {
+        "id": "live-near-here",
+        "status": "generated",
+        "meaning": "I live near here.",
+        "tones": {
+          "male": "low",
+          "female": "low"
+        },
+        "replies": 2
+      },
+      {
+        "id": "came-alone",
+        "status": "generated",
+        "meaning": "I came alone.",
+        "tones": {
+          "male": "mid",
+          "female": "mid"
+        },
+        "replies": 2
+      },
+      {
+        "id": "came-for-the-food",
+        "status": "generated",
+        "meaning": "I came because I like Thai food.",
+        "tones": {
+          "male": "mid",
+          "female": "mid"
+        },
+        "replies": 2
+      },
+      {
+        "id": "im-thirty",
+        "status": "generated",
+        "meaning": "I'm thirty.",
+        "tones": {
+          "male": "mid",
+          "female": "mid"
+        },
+        "replies": 2
+      },
+      {
+        "id": "came-with-partner",
+        "status": "generated",
+        "meaning": "I came with my partner.",
+        "tones": {
+          "male": "mid",
+          "female": "mid"
+        },
+        "replies": 2
+      },
+      {
+        "id": "not-married-yet",
+        "status": "generated",
+        "meaning": "I'm not married yet.",
+        "tones": {
+          "male": "mid",
+          "female": "mid"
+        },
+        "replies": 2
+      },
+      {
+        "id": "younger-brother",
+        "status": "generated",
+        "meaning": "I have a younger brother.",
+        "tones": {
+          "male": "mid",
+          "female": "mid"
+        },
+        "replies": 2
+      },
+      {
+        "id": "what-to-call-you",
+        "status": "generated",
+        "meaning": "What should I call you?",
         "tones": {
           "male": "falling",
           "female": "falling"
@@ -1256,31 +1575,221 @@
         "replies": 2
       },
       {
-        "id": "me-too",
+        "id": "not-that-good-yet",
         "status": "generated",
-        "meaning": "Me too!",
+        "meaning": "I'm not that good yet!",
         "tones": {
-          "male": "rising",
-          "female": "rising"
+          "male": "mid",
+          "female": "mid"
         },
-        "replies": 0,
-        "cue": "Nat says, \"I'm hungry.\""
+        "replies": 2
       },
       {
-        "id": "ok-can-do",
+        "id": "difficult-but-fun",
         "status": "generated",
-        "meaning": "OK, no problem.",
+        "meaning": "It's difficult, but it's fun.",
         "tones": {
           "male": "falling",
           "female": "falling"
         },
-        "replies": 0,
-        "cue": "Nat asks, \"Shall we have lunch at one?\""
+        "replies": 2
       },
       {
-        "id": "up-to-you",
+        "id": "said-that-right",
         "status": "generated",
-        "meaning": "Up to you.",
+        "meaning": "Did I say that right?",
+        "tones": {
+          "male": "falling",
+          "female": "falling"
+        },
+        "replies": 2
+      },
+      {
+        "id": "like-thailand",
+        "status": "generated",
+        "meaning": "I really like Thailand.",
+        "tones": {
+          "male": "falling",
+          "female": "falling"
+        },
+        "replies": 2
+      },
+      {
+        "id": "dont-eat-meat",
+        "status": "generated",
+        "meaning": "I don't eat meat.",
+        "tones": {
+          "male": "falling",
+          "female": "falling"
+        },
+        "replies": 2
+      },
+      {
+        "id": "dont-eat-pork",
+        "status": "generated",
+        "meaning": "I don't eat pork.",
+        "tones": {
+          "male": "falling",
+          "female": "falling"
+        },
+        "replies": 2
+      },
+      {
+        "id": "dont-eat-beef",
+        "status": "generated",
+        "meaning": "I don't eat beef.",
+        "tones": {
+          "male": "falling",
+          "female": "falling"
+        },
+        "replies": 2
+      },
+      {
+        "id": "vegetarian",
+        "status": "generated",
+        "meaning": "I'm vegetarian.",
+        "tones": {
+          "male": "mid",
+          "female": "mid"
+        },
+        "replies": 2
+      },
+      {
+        "id": "eat-jee",
+        "status": "generated",
+        "meaning": "I eat strict vegan food (jee).",
+        "tones": {
+          "male": "mid",
+          "female": "mid"
+        },
+        "replies": 2
+      }
+    ],
+    "words": [],
+    "prices": [],
+    "dishes": [],
+    "buildUps": []
+  },
+  {
+    "id": "street-food",
+    "automatedChecksPassed": true,
+    "spotCheck": null,
+    "isWhole": true,
+    "topic": {
+      "title": "Street food and drinks",
+      "access": "pass",
+      "story": "Nat's friends leave, and you two go to Lek's for lunch. It is full, but there is space for two. You call Lek over, order your way, and find out how spicy \"a little\" is.",
+      "cultureNotes": [],
+      "scenes": [
+        {
+          "id": "sit-down-and-choose",
+          "title": "Sit down and choose",
+          "phrases": ["eat-here", "menu-please", "can-i-order", "whats-good", "want-to-try-this"]
+        },
+        {
+          "id": "order-it-your-way",
+          "title": "Order it your way",
+          "phrases": [
+            "less-spicy",
+            "can-eat-spicy",
+            "fried-egg",
+            "no-coriander",
+            "holy-basil-and-egg",
+            "order-holy-basil",
+            "thats-all"
+          ]
+        },
+        {
+          "id": "coffee-and-cold-drinks",
+          "title": "Coffee and cold drinks",
+          "phrases": ["iced-coffee", "no-sugar", "less-ice", "same-again"]
+        },
+        {
+          "id": "at-the-table",
+          "title": "At the table",
+          "phrases": ["food-not-here", "too-spicy", "not-my-order", "didnt-order-this", "so-full"]
+        }
+      ],
+      "bestKnown": "less-spicy",
+      "fullerVersions": {
+        "order-holy-basil": "holy-basil-and-egg",
+        "didnt-order-this": "not-my-order"
+      },
+      "strokes": {
+        "male": [
+          {
+            "tone": "low",
+            "joinsNext": false
+          },
+          {
+            "tone": "high",
+            "joinsNext": false
+          },
+          {
+            "tone": "low",
+            "joinsNext": false
+          },
+          {
+            "tone": "high",
+            "joinsNext": false
+          }
+        ],
+        "female": [
+          {
+            "tone": "low",
+            "joinsNext": false
+          },
+          {
+            "tone": "high",
+            "joinsNext": false
+          },
+          {
+            "tone": "low",
+            "joinsNext": false
+          },
+          {
+            "tone": "falling",
+            "joinsNext": false
+          }
+        ]
+      },
+      "hasPreviewAudio": true
+    },
+    "phrases": [
+      {
+        "id": "eat-here",
+        "status": "generated",
+        "meaning": "We'll eat here.",
+        "tones": {
+          "male": "mid",
+          "female": "mid"
+        },
+        "replies": 2
+      },
+      {
+        "id": "menu-please",
+        "status": "generated",
+        "meaning": "Can I have the menu, please?",
+        "tones": {
+          "male": "rising",
+          "female": "rising"
+        },
+        "replies": 2
+      },
+      {
+        "id": "can-i-order",
+        "status": "generated",
+        "meaning": "I'd like to order, please.",
+        "tones": {
+          "male": "low",
+          "female": "low"
+        },
+        "replies": 2
+      },
+      {
+        "id": "whats-good",
+        "status": "generated",
+        "meaning": "What's good here?",
         "tones": {
           "male": "high",
           "female": "high"
@@ -1288,14 +1797,875 @@
         "replies": 2
       },
       {
-        "id": "dont-know",
+        "id": "want-to-try-this",
         "status": "generated",
-        "meaning": "I don't know.",
+        "meaning": "I want to try this.",
+        "tones": {
+          "male": "low",
+          "female": "low"
+        },
+        "replies": 2
+      },
+      {
+        "id": "less-spicy",
+        "status": "generated",
+        "meaning": "A bit less spicy, please.",
+        "tones": {
+          "male": "low",
+          "female": "low"
+        },
+        "replies": 2
+      },
+      {
+        "id": "can-eat-spicy",
+        "status": "generated",
+        "meaning": "I can eat spicy food.",
+        "tones": {
+          "male": "mid",
+          "female": "mid"
+        },
+        "replies": 2
+      },
+      {
+        "id": "fried-egg",
+        "status": "generated",
+        "meaning": "Add a fried egg, please.",
         "tones": {
           "male": "falling",
           "female": "falling"
         },
         "replies": 2
+      },
+      {
+        "id": "no-coriander",
+        "status": "generated",
+        "meaning": "No coriander, please.",
+        "tones": {
+          "male": "falling",
+          "female": "falling"
+        },
+        "replies": 2
+      },
+      {
+        "id": "holy-basil-and-egg",
+        "status": "generated",
+        "meaning": "Holy basil with minced pork and a fried egg, please.",
+        "tones": {
+          "male": "low",
+          "female": "low"
+        },
+        "replies": 2
+      },
+      {
+        "id": "order-holy-basil",
+        "status": "generated",
+        "meaning": "Holy basil stir-fry with minced pork, no chili, and a fried egg, please.",
+        "tones": {
+          "male": "low",
+          "female": "low"
+        },
+        "replies": 2
+      },
+      {
+        "id": "thats-all",
+        "status": "generated",
+        "meaning": "That's all, thanks.",
+        "tones": {
+          "male": "falling",
+          "female": "falling"
+        },
+        "replies": 2
+      },
+      {
+        "id": "iced-coffee",
+        "status": "generated",
+        "meaning": "One iced coffee, please.",
+        "tones": {
+          "male": "mid",
+          "female": "mid"
+        },
+        "replies": 2
+      },
+      {
+        "id": "no-sugar",
+        "status": "generated",
+        "meaning": "No sugar, please.",
+        "tones": {
+          "male": "falling",
+          "female": "falling"
+        },
+        "replies": 2
+      },
+      {
+        "id": "less-ice",
+        "status": "generated",
+        "meaning": "Less ice, please.",
+        "tones": {
+          "male": "high",
+          "female": "high"
+        },
+        "replies": 2
+      },
+      {
+        "id": "same-again",
+        "status": "generated",
+        "meaning": "Same again, please.",
+        "tones": {
+          "male": "rising",
+          "female": "rising"
+        },
+        "replies": 2
+      },
+      {
+        "id": "food-not-here",
+        "status": "generated",
+        "meaning": "My food hasn't come yet.",
+        "tones": {
+          "male": "mid",
+          "female": "mid"
+        },
+        "replies": 2
+      },
+      {
+        "id": "too-spicy",
+        "status": "generated",
+        "meaning": "It's a bit too spicy.",
+        "tones": {
+          "male": "low",
+          "female": "low"
+        },
+        "replies": 2
+      },
+      {
+        "id": "not-my-order",
+        "status": "generated",
+        "meaning": "I didn't order this.",
+        "tones": {
+          "male": "mid",
+          "female": "mid"
+        },
+        "replies": 2
+      },
+      {
+        "id": "didnt-order-this",
+        "status": "generated",
+        "meaning": "Excuse me, I didn't order this.",
+        "tones": {
+          "male": "rising",
+          "female": "rising"
+        },
+        "replies": 2
+      },
+      {
+        "id": "so-full",
+        "status": "generated",
+        "meaning": "I'm so full!",
+        "tones": {
+          "male": "low",
+          "female": "low"
+        },
+        "replies": 2
+      }
+    ],
+    "words": [
+      {
+        "id": "build-want",
+        "status": "generated",
+        "meaning": "want to",
+        "isVoiced": true
+      },
+      {
+        "id": "build-want-to-try",
+        "status": "generated",
+        "meaning": "want to try",
+        "isVoiced": true
+      }
+    ],
+    "prices": [],
+    "dishes": [],
+    "buildUps": [
+      {
+        "id": "build-up-want",
+        "steps": [
+          {
+            "word": "build-want"
+          },
+          {
+            "word": "build-want-to-try"
+          },
+          {
+            "phrase": "want-to-try-this"
+          }
+        ],
+        "meaning": "want to",
+        "tones": {
+          "male": ["low", "mid", "mid"],
+          "female": ["low", "mid", "mid"]
+        }
+      }
+    ]
+  },
+  {
+    "id": "shopping",
+    "automatedChecksPassed": true,
+    "spotCheck": null,
+    "isWhole": true,
+    "topic": {
+      "title": "Paying and shopping",
+      "access": "pass",
+      "story": "You and Nat cross the road to the market. You look and you bargain. Then the 7-Eleven, and iced drinks at a cafe. Who is paying?",
+      "cultureNotes": [],
+      "scenes": [
+        {
+          "id": "at-the-market",
+          "title": "At the market",
+          "phrases": [
+            "just-looking",
+            "have-a-look",
+            "see-that-one",
+            "bit-expensive",
+            "lower-the-price",
+            "take-two"
+          ]
+        },
+        {
+          "id": "at-the-7-eleven",
+          "title": "At the 7-Eleven",
+          "phrases": ["have-sunscreen", "no-bag", "paid-already", "receipt-please", "heat-it-up"]
+        },
+        {
+          "id": "who-is-paying",
+          "title": "Who is paying?",
+          "phrases": [
+            "where-atm",
+            "change-for-thousand",
+            "write-it-down",
+            "pay-by-card",
+            "bill-in-a-restaurant",
+            "split-bill",
+            "pay-together"
+          ]
+        }
+      ],
+      "bestKnown": "lower-the-price",
+      "fullerVersions": {
+        "see-that-one": "have-a-look",
+        "bill-in-a-restaurant": "check-bill"
+      },
+      "strokes": {
+        "male": [
+          {
+            "tone": "high",
+            "joinsNext": false
+          },
+          {
+            "tone": "falling",
+            "joinsNext": false
+          },
+          {
+            "tone": "high",
+            "joinsNext": false
+          },
+          {
+            "tone": "high",
+            "joinsNext": false
+          }
+        ],
+        "female": [
+          {
+            "tone": "high",
+            "joinsNext": false
+          },
+          {
+            "tone": "falling",
+            "joinsNext": false
+          },
+          {
+            "tone": "high",
+            "joinsNext": false
+          },
+          {
+            "tone": "high",
+            "joinsNext": false
+          }
+        ]
+      },
+      "hasPreviewAudio": true
+    },
+    "phrases": [
+      {
+        "id": "just-looking",
+        "status": "generated",
+        "meaning": "I'm just looking.",
+        "tones": {
+          "male": "mid",
+          "female": "mid"
+        },
+        "replies": 2
+      },
+      {
+        "id": "have-a-look",
+        "status": "generated",
+        "meaning": "Can I have a look?",
+        "tones": {
+          "male": "rising",
+          "female": "rising"
+        },
+        "replies": 2
+      },
+      {
+        "id": "see-that-one",
+        "status": "generated",
+        "meaning": "Can I see that one?",
+        "tones": {
+          "male": "rising",
+          "female": "rising"
+        },
+        "replies": 2
+      },
+      {
+        "id": "bit-expensive",
+        "status": "generated",
+        "meaning": "It's a bit expensive.",
+        "tones": {
+          "male": "mid",
+          "female": "mid"
+        },
+        "replies": 2
+      },
+      {
+        "id": "lower-the-price",
+        "status": "generated",
+        "meaning": "Can you lower the price?",
+        "tones": {
+          "male": "high",
+          "female": "high"
+        },
+        "replies": 2
+      },
+      {
+        "id": "take-two",
+        "status": "generated",
+        "meaning": "I'll take two.",
+        "tones": {
+          "male": "mid",
+          "female": "mid"
+        },
+        "replies": 2
+      },
+      {
+        "id": "have-sunscreen",
+        "status": "generated",
+        "meaning": "Do you have sunscreen?",
+        "tones": {
+          "male": "mid",
+          "female": "mid"
+        },
+        "replies": 2
+      },
+      {
+        "id": "no-bag",
+        "status": "generated",
+        "meaning": "I don't need a bag.",
+        "tones": {
+          "male": "falling",
+          "female": "falling"
+        },
+        "replies": 2
+      },
+      {
+        "id": "paid-already",
+        "status": "generated",
+        "meaning": "I've paid already.",
+        "tones": {
+          "male": "low",
+          "female": "low"
+        },
+        "replies": 2
+      },
+      {
+        "id": "receipt-please",
+        "status": "generated",
+        "meaning": "Can I have a receipt, please?",
+        "tones": {
+          "male": "rising",
+          "female": "rising"
+        },
+        "replies": 2
+      },
+      {
+        "id": "heat-it-up",
+        "status": "generated",
+        "meaning": "Yes, heat it up, please.",
+        "tones": {
+          "male": "low",
+          "female": "low"
+        },
+        "replies": 2
+      },
+      {
+        "id": "where-atm",
+        "status": "generated",
+        "meaning": "Where is the ATM?",
+        "tones": {
+          "male": "falling",
+          "female": "falling"
+        },
+        "replies": 2
+      },
+      {
+        "id": "change-for-thousand",
+        "status": "generated",
+        "meaning": "Do you have change?",
+        "tones": {
+          "male": "mid",
+          "female": "mid"
+        },
+        "replies": 2
+      },
+      {
+        "id": "write-it-down",
+        "status": "generated",
+        "meaning": "Please write it down for me.",
+        "tones": {
+          "male": "rising",
+          "female": "rising"
+        },
+        "replies": 2
+      },
+      {
+        "id": "pay-by-card",
+        "status": "generated",
+        "meaning": "Do you take cards?",
+        "tones": {
+          "male": "high",
+          "female": "high"
+        },
+        "replies": 2
+      },
+      {
+        "id": "bill-in-a-restaurant",
+        "status": "generated",
+        "meaning": "Could I have the bill, please?",
+        "tones": {
+          "male": "rising",
+          "female": "rising"
+        },
+        "replies": 2
+      },
+      {
+        "id": "split-bill",
+        "status": "generated",
+        "meaning": "Can we pay separately?",
+        "tones": {
+          "male": "falling",
+          "female": "falling"
+        },
+        "replies": 2
+      },
+      {
+        "id": "pay-together",
+        "status": "generated",
+        "meaning": "Let's just pay it all together.",
+        "tones": {
+          "male": "low",
+          "female": "low"
+        },
+        "replies": 2
+      }
+    ],
+    "words": [
+      {
+        "id": "build-have",
+        "status": "generated",
+        "meaning": "have",
+        "isVoiced": true
+      },
+      {
+        "id": "build-have-sunscreen",
+        "status": "generated",
+        "meaning": "have sunscreen",
+        "isVoiced": true
+      },
+      {
+        "id": "build-pay",
+        "status": "generated",
+        "meaning": "pay",
+        "isVoiced": true
+      },
+      {
+        "id": "build-pay-separately",
+        "status": "generated",
+        "meaning": "pay separately",
+        "isVoiced": true
+      },
+      {
+        "id": "build-can-pay-separately",
+        "status": "generated",
+        "meaning": "can pay separately",
+        "isVoiced": true
+      }
+    ],
+    "prices": [],
+    "dishes": [],
+    "buildUps": [
+      {
+        "id": "build-up-have",
+        "steps": [
+          {
+            "word": "build-have"
+          },
+          {
+            "word": "build-have-sunscreen"
+          },
+          {
+            "phrase": "have-sunscreen"
+          }
+        ],
+        "meaning": "have",
+        "tones": {
+          "male": ["mid", "mid", "high"],
+          "female": ["mid", "mid", "high"]
+        }
+      },
+      {
+        "id": "build-up-pay",
+        "steps": [
+          {
+            "word": "build-pay"
+          },
+          {
+            "word": "build-pay-separately"
+          },
+          {
+            "word": "build-can-pay-separately"
+          },
+          {
+            "phrase": "split-bill"
+          }
+        ],
+        "meaning": "pay",
+        "tones": {
+          "male": ["low", "falling", "falling", "high"],
+          "female": ["low", "falling", "falling", "high"]
+        }
+      }
+    ]
+  },
+  {
+    "id": "getting-around",
+    "automatedChecksPassed": true,
+    "spotCheck": null,
+    "isWhole": true,
+    "topic": {
+      "title": "Getting around",
+      "access": "pass",
+      "story": "Nat rides ahead to the old town, and you follow. You ask the way and take a taxi. To get around on your own, you rent a scooter for three days.",
+      "cultureNotes": [],
+      "scenes": [
+        {
+          "id": "which-way",
+          "title": "Which way?",
+          "phrases": [
+            "speak-english",
+            "how-to-get-there",
+            "show-me-on-the-map",
+            "is-it-far",
+            "how-long-to-get-there",
+            "going-to-old-town",
+            "how-much-to-this-place"
+          ]
+        },
+        {
+          "id": "in-the-taxi",
+          "title": "In the taxi",
+          "phrases": [
+            "to-this-place",
+            "use-meter",
+            "go-straight",
+            "turn-left-here",
+            "turn-left-up-ahead",
+            "turn-right-ahead",
+            "drive-slower"
+          ]
+        },
+        {
+          "id": "scooter",
+          "title": "Rent a scooter",
+          "phrases": [
+            "rent-a-scooter",
+            "how-much-per-day",
+            "for-three-days",
+            "have-a-helmet",
+            "brakes-not-right",
+            "fill-it-up",
+            "be-careful"
+          ]
+        }
+      ],
+      "bestKnown": "use-meter",
+      "fullerVersions": {
+        "turn-left-up-ahead": "turn-left-here"
+      },
+      "strokes": {
+        "male": [
+          {
+            "tone": "low",
+            "joinsNext": false
+          },
+          {
+            "tone": "high",
+            "joinsNext": true
+          },
+          {
+            "tone": "falling",
+            "joinsNext": false
+          },
+          {
+            "tone": "high",
+            "joinsNext": false
+          },
+          {
+            "tone": "high",
+            "joinsNext": false
+          }
+        ],
+        "female": [
+          {
+            "tone": "low",
+            "joinsNext": false
+          },
+          {
+            "tone": "high",
+            "joinsNext": true
+          },
+          {
+            "tone": "falling",
+            "joinsNext": false
+          },
+          {
+            "tone": "high",
+            "joinsNext": false
+          },
+          {
+            "tone": "high",
+            "joinsNext": false
+          }
+        ]
+      },
+      "hasPreviewAudio": true
+    },
+    "phrases": [
+      {
+        "id": "speak-english",
+        "status": "generated",
+        "meaning": "Do you speak English?",
+        "tones": {
+          "male": "falling",
+          "female": "falling"
+        },
+        "replies": 2
+      },
+      {
+        "id": "how-to-get-there",
+        "status": "generated",
+        "meaning": "How do I get to the old town?",
+        "tones": {
+          "male": "mid",
+          "female": "mid"
+        },
+        "replies": 2
+      },
+      {
+        "id": "show-me-on-the-map",
+        "status": "generated",
+        "meaning": "Can you point and show me?",
+        "tones": {
+          "male": "high",
+          "female": "high"
+        },
+        "replies": 2
+      },
+      {
+        "id": "is-it-far",
+        "status": "generated",
+        "meaning": "Is it far?",
+        "tones": {
+          "male": "mid",
+          "female": "mid"
+        },
+        "replies": 2
+      },
+      {
+        "id": "how-long-to-get-there",
+        "status": "generated",
+        "meaning": "How long does it take?",
+        "tones": {
+          "male": "high",
+          "female": "high"
+        },
+        "replies": 2
+      },
+      {
+        "id": "going-to-old-town",
+        "status": "generated",
+        "meaning": "Are you going to the old town?",
+        "tones": {
+          "male": "mid",
+          "female": "mid"
+        },
+        "replies": 2
+      },
+      {
+        "id": "how-much-to-this-place",
+        "status": "generated",
+        "meaning": "How much to this place?",
+        "tones": {
+          "male": "mid",
+          "female": "mid"
+        },
+        "replies": 2
+      },
+      {
+        "id": "to-this-place",
+        "status": "generated",
+        "meaning": "To this place, please.",
+        "tones": {
+          "male": "mid",
+          "female": "mid"
+        },
+        "replies": 2
+      },
+      {
+        "id": "use-meter",
+        "status": "generated",
+        "meaning": "Will you use the meter?",
+        "tones": {
+          "male": "low",
+          "female": "low"
+        },
+        "replies": 2
+      },
+      {
+        "id": "go-straight",
+        "status": "generated",
+        "meaning": "Go straight.",
+        "tones": {
+          "male": "mid",
+          "female": "mid"
+        },
+        "replies": 2
+      },
+      {
+        "id": "turn-left-here",
+        "status": "generated",
+        "meaning": "Turn left, please.",
+        "tones": {
+          "male": "high",
+          "female": "high"
+        },
+        "replies": 2
+      },
+      {
+        "id": "turn-left-up-ahead",
+        "status": "generated",
+        "meaning": "Turn left up ahead, please.",
+        "tones": {
+          "male": "falling",
+          "female": "falling"
+        },
+        "replies": 2
+      },
+      {
+        "id": "turn-right-ahead",
+        "status": "generated",
+        "meaning": "Turn right, please.",
+        "tones": {
+          "male": "high",
+          "female": "high"
+        },
+        "replies": 2
+      },
+      {
+        "id": "drive-slower",
+        "status": "generated",
+        "meaning": "Please drive a bit slower.",
+        "tones": {
+          "male": "low",
+          "female": "low"
+        },
+        "replies": 2
+      },
+      {
+        "id": "rent-a-scooter",
+        "status": "generated",
+        "meaning": "I'd like to rent a scooter.",
+        "tones": {
+          "male": "low",
+          "female": "low"
+        },
+        "replies": 2
+      },
+      {
+        "id": "how-much-per-day",
+        "status": "generated",
+        "meaning": "How much is it per day?",
+        "tones": {
+          "male": "mid",
+          "female": "mid"
+        },
+        "replies": 2
+      },
+      {
+        "id": "for-three-days",
+        "status": "generated",
+        "meaning": "For three days.",
+        "tones": {
+          "male": "rising",
+          "female": "rising"
+        },
+        "replies": 2
+      },
+      {
+        "id": "have-a-helmet",
+        "status": "generated",
+        "meaning": "Do you have a helmet?",
+        "tones": {
+          "male": "mid",
+          "female": "mid"
+        },
+        "replies": 2
+      },
+      {
+        "id": "brakes-not-right",
+        "status": "generated",
+        "meaning": "The brakes don't feel right.",
+        "tones": {
+          "male": "low",
+          "female": "low"
+        },
+        "replies": 2
+      },
+      {
+        "id": "fill-it-up",
+        "status": "generated",
+        "meaning": "Fill it up with 95 petrol, please.",
+        "tones": {
+          "male": "falling",
+          "female": "falling"
+        },
+        "replies": 2
+      },
+      {
+        "id": "be-careful",
+        "status": "generated",
+        "meaning": "Be careful!",
+        "tones": {
+          "male": "high",
+          "female": "high"
+        },
+        "replies": 0,
+        "cue": "Nat steps into the road in front of a scooter."
       }
     ],
     "words": [],
@@ -1813,362 +3183,6 @@
     "buildUps": []
   },
   {
-    "id": "about-me",
-    "automatedChecksPassed": true,
-    "spotCheck": null,
-    "isWhole": true,
-    "topic": {
-      "title": "About me",
-      "access": "pass",
-      "story": "Two of Nat's friends join you. They want to know how long you are staying, how old you are and who you came with. Then they praise your Thai.",
-      "cultureNotes": [],
-      "scenes": [
-        {
-          "id": "your-stay",
-          "title": "Your stay in Thailand",
-          "phrases": [
-            "here-a-week",
-            "staying-another-month",
-            "live-near-here",
-            "came-alone",
-            "came-for-the-food"
-          ]
-        },
-        {
-          "id": "getting-to-know-you",
-          "title": "Getting to know you",
-          "phrases": [
-            "im-thirty",
-            "came-with-partner",
-            "what-to-call-you",
-            "not-married-yet",
-            "younger-brother"
-          ]
-        },
-        {
-          "id": "your-thai",
-          "title": "Your Thai",
-          "phrases": [
-            "speak-a-little-thai",
-            "not-that-good-yet",
-            "difficult-but-fun",
-            "said-that-right",
-            "like-thailand"
-          ]
-        },
-        {
-          "id": "what-you-eat",
-          "title": "What you eat",
-          "phrases": ["dont-eat-meat", "dont-eat-pork", "dont-eat-beef", "vegetarian", "eat-jee"]
-        }
-      ],
-      "bestKnown": "speak-a-little-thai",
-      "strokes": {
-        "male": [
-          {
-            "tone": "falling",
-            "joinsNext": false
-          },
-          {
-            "tone": "mid",
-            "joinsNext": false
-          },
-          {
-            "tone": "falling",
-            "joinsNext": false
-          },
-          {
-            "tone": "high",
-            "joinsNext": true
-          },
-          {
-            "tone": "low",
-            "joinsNext": false
-          },
-          {
-            "tone": "high",
-            "joinsNext": false
-          }
-        ],
-        "female": [
-          {
-            "tone": "falling",
-            "joinsNext": false
-          },
-          {
-            "tone": "mid",
-            "joinsNext": false
-          },
-          {
-            "tone": "falling",
-            "joinsNext": false
-          },
-          {
-            "tone": "high",
-            "joinsNext": true
-          },
-          {
-            "tone": "low",
-            "joinsNext": false
-          },
-          {
-            "tone": "falling",
-            "joinsNext": false
-          }
-        ]
-      },
-      "hasPreviewAudio": true
-    },
-    "phrases": [
-      {
-        "id": "here-a-week",
-        "status": "generated",
-        "meaning": "I've been here a week.",
-        "tones": {
-          "male": "mid",
-          "female": "mid"
-        },
-        "replies": 2
-      },
-      {
-        "id": "staying-another-month",
-        "status": "generated",
-        "meaning": "I'm staying another month.",
-        "tones": {
-          "male": "low",
-          "female": "low"
-        },
-        "replies": 2
-      },
-      {
-        "id": "live-near-here",
-        "status": "generated",
-        "meaning": "I live near here.",
-        "tones": {
-          "male": "low",
-          "female": "low"
-        },
-        "replies": 2
-      },
-      {
-        "id": "came-alone",
-        "status": "generated",
-        "meaning": "I came alone.",
-        "tones": {
-          "male": "mid",
-          "female": "mid"
-        },
-        "replies": 2
-      },
-      {
-        "id": "came-for-the-food",
-        "status": "generated",
-        "meaning": "I came because I like Thai food.",
-        "tones": {
-          "male": "mid",
-          "female": "mid"
-        },
-        "replies": 2
-      },
-      {
-        "id": "im-thirty",
-        "status": "generated",
-        "meaning": "I'm thirty.",
-        "tones": {
-          "male": "mid",
-          "female": "mid"
-        },
-        "replies": 2
-      },
-      {
-        "id": "came-with-partner",
-        "status": "generated",
-        "meaning": "I came with my partner.",
-        "tones": {
-          "male": "mid",
-          "female": "mid"
-        },
-        "replies": 2
-      },
-      {
-        "id": "what-to-call-you",
-        "status": "generated",
-        "meaning": "What should I call you?",
-        "tones": {
-          "male": "falling",
-          "female": "falling"
-        },
-        "replies": 2
-      },
-      {
-        "id": "not-married-yet",
-        "status": "generated",
-        "meaning": "I'm not married yet.",
-        "tones": {
-          "male": "mid",
-          "female": "mid"
-        },
-        "replies": 2
-      },
-      {
-        "id": "younger-brother",
-        "status": "generated",
-        "meaning": "I have a younger brother.",
-        "tones": {
-          "male": "mid",
-          "female": "mid"
-        },
-        "replies": 2
-      },
-      {
-        "id": "speak-a-little-thai",
-        "status": "generated",
-        "meaning": "I can speak a little Thai.",
-        "tones": {
-          "male": "falling",
-          "female": "falling"
-        },
-        "replies": 2
-      },
-      {
-        "id": "not-that-good-yet",
-        "status": "generated",
-        "meaning": "I'm not that good yet!",
-        "tones": {
-          "male": "mid",
-          "female": "mid"
-        },
-        "replies": 2
-      },
-      {
-        "id": "difficult-but-fun",
-        "status": "generated",
-        "meaning": "It's difficult, but it's fun.",
-        "tones": {
-          "male": "falling",
-          "female": "falling"
-        },
-        "replies": 2
-      },
-      {
-        "id": "said-that-right",
-        "status": "generated",
-        "meaning": "Did I say that right?",
-        "tones": {
-          "male": "falling",
-          "female": "falling"
-        },
-        "replies": 2
-      },
-      {
-        "id": "like-thailand",
-        "status": "generated",
-        "meaning": "I really like Thailand.",
-        "tones": {
-          "male": "falling",
-          "female": "falling"
-        },
-        "replies": 2
-      },
-      {
-        "id": "dont-eat-meat",
-        "status": "generated",
-        "meaning": "I don't eat meat.",
-        "tones": {
-          "male": "falling",
-          "female": "falling"
-        },
-        "replies": 2
-      },
-      {
-        "id": "dont-eat-pork",
-        "status": "generated",
-        "meaning": "I don't eat pork.",
-        "tones": {
-          "male": "falling",
-          "female": "falling"
-        },
-        "replies": 2
-      },
-      {
-        "id": "dont-eat-beef",
-        "status": "generated",
-        "meaning": "I don't eat beef.",
-        "tones": {
-          "male": "falling",
-          "female": "falling"
-        },
-        "replies": 2
-      },
-      {
-        "id": "vegetarian",
-        "status": "generated",
-        "meaning": "I'm vegetarian.",
-        "tones": {
-          "male": "mid",
-          "female": "mid"
-        },
-        "replies": 2
-      },
-      {
-        "id": "eat-jee",
-        "status": "generated",
-        "meaning": "I eat strict vegan food (jee).",
-        "tones": {
-          "male": "mid",
-          "female": "mid"
-        },
-        "replies": 2
-      }
-    ],
-    "words": [
-      {
-        "id": "build-speak",
-        "status": "generated",
-        "meaning": "speak",
-        "isVoiced": true
-      },
-      {
-        "id": "build-speak-thai",
-        "status": "generated",
-        "meaning": "speak Thai",
-        "isVoiced": true
-      },
-      {
-        "id": "build-can-speak-thai",
-        "status": "generated",
-        "meaning": "can speak Thai",
-        "isVoiced": true
-      }
-    ],
-    "prices": [],
-    "dishes": [],
-    "buildUps": [
-      {
-        "id": "build-up-speak",
-        "steps": [
-          {
-            "word": "build-speak"
-          },
-          {
-            "word": "build-speak-thai"
-          },
-          {
-            "word": "build-can-speak-thai"
-          },
-          {
-            "phrase": "speak-a-little-thai"
-          }
-        ],
-        "meaning": "speak",
-        "tones": {
-          "male": ["falling", "mid", "falling", "high"],
-          "female": ["falling", "mid", "falling", "high"]
-        }
-      }
-    ]
-  },
-  {
     "id": "free-time",
     "automatedChecksPassed": true,
     "spotCheck": null,
@@ -2424,716 +3438,6 @@
     "prices": [],
     "dishes": [],
     "buildUps": []
-  },
-  {
-    "id": "street-food",
-    "automatedChecksPassed": true,
-    "spotCheck": null,
-    "isWhole": true,
-    "topic": {
-      "title": "Street food and drinks",
-      "access": "pass",
-      "story": "Nat's friends leave, and you two go to Lek's for lunch. It is full, but there is space for two. You call Lek over, order your way, and find out how spicy \"a little\" is.",
-      "cultureNotes": [],
-      "scenes": [
-        {
-          "id": "sit-down-and-choose",
-          "title": "Sit down and choose",
-          "phrases": [
-            "eat-here",
-            "menu-please",
-            "can-i-order",
-            "whats-good",
-            "want-to-try-this",
-            "have-this-one"
-          ]
-        },
-        {
-          "id": "order-it-your-way",
-          "title": "Order it your way",
-          "phrases": [
-            "less-spicy",
-            "can-eat-spicy",
-            "fried-egg",
-            "no-coriander",
-            "holy-basil-and-egg",
-            "order-holy-basil",
-            "thats-all"
-          ]
-        },
-        {
-          "id": "coffee-and-cold-drinks",
-          "title": "Coffee and cold drinks",
-          "phrases": ["iced-coffee", "no-sugar", "less-ice", "same-again"]
-        },
-        {
-          "id": "at-the-table",
-          "title": "At the table",
-          "phrases": ["food-not-here", "too-spicy", "not-my-order", "didnt-order-this", "so-full"]
-        }
-      ],
-      "bestKnown": "less-spicy",
-      "fullerVersions": {
-        "order-holy-basil": "holy-basil-and-egg",
-        "didnt-order-this": "not-my-order"
-      },
-      "strokes": {
-        "male": [
-          {
-            "tone": "low",
-            "joinsNext": false
-          },
-          {
-            "tone": "high",
-            "joinsNext": false
-          },
-          {
-            "tone": "low",
-            "joinsNext": false
-          },
-          {
-            "tone": "high",
-            "joinsNext": false
-          }
-        ],
-        "female": [
-          {
-            "tone": "low",
-            "joinsNext": false
-          },
-          {
-            "tone": "high",
-            "joinsNext": false
-          },
-          {
-            "tone": "low",
-            "joinsNext": false
-          },
-          {
-            "tone": "falling",
-            "joinsNext": false
-          }
-        ]
-      },
-      "hasPreviewAudio": true
-    },
-    "phrases": [
-      {
-        "id": "eat-here",
-        "status": "generated",
-        "meaning": "We'll eat here.",
-        "tones": {
-          "male": "mid",
-          "female": "mid"
-        },
-        "replies": 2
-      },
-      {
-        "id": "menu-please",
-        "status": "generated",
-        "meaning": "Can I have the menu, please?",
-        "tones": {
-          "male": "rising",
-          "female": "rising"
-        },
-        "replies": 2
-      },
-      {
-        "id": "can-i-order",
-        "status": "generated",
-        "meaning": "I'd like to order, please.",
-        "tones": {
-          "male": "low",
-          "female": "low"
-        },
-        "replies": 2
-      },
-      {
-        "id": "whats-good",
-        "status": "generated",
-        "meaning": "What's good here?",
-        "tones": {
-          "male": "high",
-          "female": "high"
-        },
-        "replies": 2
-      },
-      {
-        "id": "want-to-try-this",
-        "status": "generated",
-        "meaning": "I want to try this.",
-        "tones": {
-          "male": "low",
-          "female": "low"
-        },
-        "replies": 2
-      },
-      {
-        "id": "have-this-one",
-        "status": "generated",
-        "meaning": "I'll have this one.",
-        "tones": {
-          "male": "mid",
-          "female": "mid"
-        },
-        "replies": 2
-      },
-      {
-        "id": "less-spicy",
-        "status": "generated",
-        "meaning": "A bit less spicy, please.",
-        "tones": {
-          "male": "low",
-          "female": "low"
-        },
-        "replies": 2
-      },
-      {
-        "id": "can-eat-spicy",
-        "status": "generated",
-        "meaning": "I can eat spicy food.",
-        "tones": {
-          "male": "mid",
-          "female": "mid"
-        },
-        "replies": 2
-      },
-      {
-        "id": "fried-egg",
-        "status": "generated",
-        "meaning": "Add a fried egg, please.",
-        "tones": {
-          "male": "falling",
-          "female": "falling"
-        },
-        "replies": 2
-      },
-      {
-        "id": "no-coriander",
-        "status": "generated",
-        "meaning": "No coriander, please.",
-        "tones": {
-          "male": "falling",
-          "female": "falling"
-        },
-        "replies": 2
-      },
-      {
-        "id": "holy-basil-and-egg",
-        "status": "generated",
-        "meaning": "Holy basil with minced pork and a fried egg, please.",
-        "tones": {
-          "male": "low",
-          "female": "low"
-        },
-        "replies": 2
-      },
-      {
-        "id": "order-holy-basil",
-        "status": "generated",
-        "meaning": "Holy basil stir-fry with minced pork, no chili, and a fried egg, please.",
-        "tones": {
-          "male": "low",
-          "female": "low"
-        },
-        "replies": 2
-      },
-      {
-        "id": "thats-all",
-        "status": "generated",
-        "meaning": "That's all, thanks.",
-        "tones": {
-          "male": "falling",
-          "female": "falling"
-        },
-        "replies": 2
-      },
-      {
-        "id": "iced-coffee",
-        "status": "generated",
-        "meaning": "One iced coffee, please.",
-        "tones": {
-          "male": "mid",
-          "female": "mid"
-        },
-        "replies": 2
-      },
-      {
-        "id": "no-sugar",
-        "status": "generated",
-        "meaning": "No sugar, please.",
-        "tones": {
-          "male": "falling",
-          "female": "falling"
-        },
-        "replies": 2
-      },
-      {
-        "id": "less-ice",
-        "status": "generated",
-        "meaning": "Less ice, please.",
-        "tones": {
-          "male": "high",
-          "female": "high"
-        },
-        "replies": 2
-      },
-      {
-        "id": "same-again",
-        "status": "generated",
-        "meaning": "Same again, please.",
-        "tones": {
-          "male": "rising",
-          "female": "rising"
-        },
-        "replies": 2
-      },
-      {
-        "id": "food-not-here",
-        "status": "generated",
-        "meaning": "My food hasn't come yet.",
-        "tones": {
-          "male": "mid",
-          "female": "mid"
-        },
-        "replies": 2
-      },
-      {
-        "id": "too-spicy",
-        "status": "generated",
-        "meaning": "It's a bit too spicy.",
-        "tones": {
-          "male": "low",
-          "female": "low"
-        },
-        "replies": 2
-      },
-      {
-        "id": "not-my-order",
-        "status": "generated",
-        "meaning": "I didn't order this.",
-        "tones": {
-          "male": "mid",
-          "female": "mid"
-        },
-        "replies": 2
-      },
-      {
-        "id": "didnt-order-this",
-        "status": "generated",
-        "meaning": "Excuse me, I didn't order this.",
-        "tones": {
-          "male": "rising",
-          "female": "rising"
-        },
-        "replies": 2
-      },
-      {
-        "id": "so-full",
-        "status": "generated",
-        "meaning": "I'm so full!",
-        "tones": {
-          "male": "low",
-          "female": "low"
-        },
-        "replies": 2
-      }
-    ],
-    "words": [
-      {
-        "id": "build-want",
-        "status": "generated",
-        "meaning": "want to",
-        "isVoiced": true
-      },
-      {
-        "id": "build-want-to-try",
-        "status": "generated",
-        "meaning": "want to try",
-        "isVoiced": true
-      }
-    ],
-    "prices": [],
-    "dishes": [],
-    "buildUps": [
-      {
-        "id": "build-up-want",
-        "steps": [
-          {
-            "word": "build-want"
-          },
-          {
-            "word": "build-want-to-try"
-          },
-          {
-            "phrase": "want-to-try-this"
-          }
-        ],
-        "meaning": "want to",
-        "tones": {
-          "male": ["low", "mid", "mid"],
-          "female": ["low", "mid", "mid"]
-        }
-      }
-    ]
-  },
-  {
-    "id": "shopping",
-    "automatedChecksPassed": true,
-    "spotCheck": null,
-    "isWhole": true,
-    "topic": {
-      "title": "Paying and shopping",
-      "access": "pass",
-      "story": "You and Nat cross the road to the market. You look, you bargain, you say no once. Then the 7-Eleven, and iced drinks at a cafe. Who is paying?",
-      "cultureNotes": [],
-      "scenes": [
-        {
-          "id": "at-the-market",
-          "title": "At the market",
-          "phrases": [
-            "just-looking",
-            "have-a-look",
-            "see-that-one",
-            "bit-expensive",
-            "lower-the-price",
-            "take-two",
-            "no-thank-you"
-          ]
-        },
-        {
-          "id": "at-the-7-eleven",
-          "title": "At the 7-Eleven",
-          "phrases": ["have-sunscreen", "no-bag", "paid-already", "receipt-please", "heat-it-up"]
-        },
-        {
-          "id": "who-is-paying",
-          "title": "Who is paying?",
-          "phrases": [
-            "where-atm",
-            "change-for-thousand",
-            "write-it-down",
-            "pay-by-card",
-            "bill-in-a-restaurant",
-            "split-bill",
-            "pay-together"
-          ]
-        }
-      ],
-      "bestKnown": "lower-the-price",
-      "fullerVersions": {
-        "see-that-one": "have-a-look",
-        "bill-in-a-restaurant": "check-bill"
-      },
-      "strokes": {
-        "male": [
-          {
-            "tone": "high",
-            "joinsNext": false
-          },
-          {
-            "tone": "falling",
-            "joinsNext": false
-          },
-          {
-            "tone": "high",
-            "joinsNext": false
-          },
-          {
-            "tone": "high",
-            "joinsNext": false
-          }
-        ],
-        "female": [
-          {
-            "tone": "high",
-            "joinsNext": false
-          },
-          {
-            "tone": "falling",
-            "joinsNext": false
-          },
-          {
-            "tone": "high",
-            "joinsNext": false
-          },
-          {
-            "tone": "high",
-            "joinsNext": false
-          }
-        ]
-      },
-      "hasPreviewAudio": true
-    },
-    "phrases": [
-      {
-        "id": "just-looking",
-        "status": "generated",
-        "meaning": "I'm just looking.",
-        "tones": {
-          "male": "mid",
-          "female": "mid"
-        },
-        "replies": 2
-      },
-      {
-        "id": "have-a-look",
-        "status": "generated",
-        "meaning": "Can I have a look?",
-        "tones": {
-          "male": "rising",
-          "female": "rising"
-        },
-        "replies": 2
-      },
-      {
-        "id": "see-that-one",
-        "status": "generated",
-        "meaning": "Can I see that one?",
-        "tones": {
-          "male": "rising",
-          "female": "rising"
-        },
-        "replies": 2
-      },
-      {
-        "id": "bit-expensive",
-        "status": "generated",
-        "meaning": "It's a bit expensive.",
-        "tones": {
-          "male": "mid",
-          "female": "mid"
-        },
-        "replies": 2
-      },
-      {
-        "id": "lower-the-price",
-        "status": "generated",
-        "meaning": "Can you lower the price?",
-        "tones": {
-          "male": "high",
-          "female": "high"
-        },
-        "replies": 2
-      },
-      {
-        "id": "take-two",
-        "status": "generated",
-        "meaning": "I'll take two.",
-        "tones": {
-          "male": "mid",
-          "female": "mid"
-        },
-        "replies": 2
-      },
-      {
-        "id": "no-thank-you",
-        "status": "generated",
-        "meaning": "No, thank you.",
-        "tones": {
-          "male": "falling",
-          "female": "falling"
-        },
-        "replies": 2
-      },
-      {
-        "id": "have-sunscreen",
-        "status": "generated",
-        "meaning": "Do you have sunscreen?",
-        "tones": {
-          "male": "mid",
-          "female": "mid"
-        },
-        "replies": 2
-      },
-      {
-        "id": "no-bag",
-        "status": "generated",
-        "meaning": "I don't need a bag.",
-        "tones": {
-          "male": "falling",
-          "female": "falling"
-        },
-        "replies": 2
-      },
-      {
-        "id": "paid-already",
-        "status": "generated",
-        "meaning": "I've paid already.",
-        "tones": {
-          "male": "low",
-          "female": "low"
-        },
-        "replies": 2
-      },
-      {
-        "id": "receipt-please",
-        "status": "generated",
-        "meaning": "Can I have a receipt, please?",
-        "tones": {
-          "male": "rising",
-          "female": "rising"
-        },
-        "replies": 2
-      },
-      {
-        "id": "heat-it-up",
-        "status": "generated",
-        "meaning": "Yes, heat it up, please.",
-        "tones": {
-          "male": "low",
-          "female": "low"
-        },
-        "replies": 2
-      },
-      {
-        "id": "where-atm",
-        "status": "generated",
-        "meaning": "Where is the ATM?",
-        "tones": {
-          "male": "falling",
-          "female": "falling"
-        },
-        "replies": 2
-      },
-      {
-        "id": "change-for-thousand",
-        "status": "generated",
-        "meaning": "Do you have change?",
-        "tones": {
-          "male": "mid",
-          "female": "mid"
-        },
-        "replies": 2
-      },
-      {
-        "id": "write-it-down",
-        "status": "generated",
-        "meaning": "Please write it down for me.",
-        "tones": {
-          "male": "rising",
-          "female": "rising"
-        },
-        "replies": 2
-      },
-      {
-        "id": "pay-by-card",
-        "status": "generated",
-        "meaning": "Do you take cards?",
-        "tones": {
-          "male": "high",
-          "female": "high"
-        },
-        "replies": 2
-      },
-      {
-        "id": "bill-in-a-restaurant",
-        "status": "generated",
-        "meaning": "Could I have the bill, please?",
-        "tones": {
-          "male": "rising",
-          "female": "rising"
-        },
-        "replies": 2
-      },
-      {
-        "id": "split-bill",
-        "status": "generated",
-        "meaning": "Can we pay separately?",
-        "tones": {
-          "male": "falling",
-          "female": "falling"
-        },
-        "replies": 2
-      },
-      {
-        "id": "pay-together",
-        "status": "generated",
-        "meaning": "Let's just pay it all together.",
-        "tones": {
-          "male": "low",
-          "female": "low"
-        },
-        "replies": 2
-      }
-    ],
-    "words": [
-      {
-        "id": "build-have",
-        "status": "generated",
-        "meaning": "have",
-        "isVoiced": true
-      },
-      {
-        "id": "build-have-sunscreen",
-        "status": "generated",
-        "meaning": "have sunscreen",
-        "isVoiced": true
-      },
-      {
-        "id": "build-pay",
-        "status": "generated",
-        "meaning": "pay",
-        "isVoiced": true
-      },
-      {
-        "id": "build-pay-separately",
-        "status": "generated",
-        "meaning": "pay separately",
-        "isVoiced": true
-      },
-      {
-        "id": "build-can-pay-separately",
-        "status": "generated",
-        "meaning": "can pay separately",
-        "isVoiced": true
-      }
-    ],
-    "prices": [],
-    "dishes": [],
-    "buildUps": [
-      {
-        "id": "build-up-have",
-        "steps": [
-          {
-            "word": "build-have"
-          },
-          {
-            "word": "build-have-sunscreen"
-          },
-          {
-            "phrase": "have-sunscreen"
-          }
-        ],
-        "meaning": "have",
-        "tones": {
-          "male": ["mid", "mid", "high"],
-          "female": ["mid", "mid", "high"]
-        }
-      },
-      {
-        "id": "build-up-pay",
-        "steps": [
-          {
-            "word": "build-pay"
-          },
-          {
-            "word": "build-pay-separately"
-          },
-          {
-            "word": "build-can-pay-separately"
-          },
-          {
-            "phrase": "split-bill"
-          }
-        ],
-        "meaning": "pay",
-        "tones": {
-          "male": ["low", "falling", "falling", "high"],
-          "female": ["low", "falling", "falling", "high"]
-        }
-      }
-    ]
   },
   {
     "id": "fruit",
@@ -3585,327 +3889,6 @@
           "female": "mid"
         },
         "replies": 2
-      }
-    ],
-    "words": [],
-    "prices": [],
-    "dishes": [],
-    "buildUps": []
-  },
-  {
-    "id": "getting-around",
-    "automatedChecksPassed": true,
-    "spotCheck": null,
-    "isWhole": true,
-    "topic": {
-      "title": "Getting around",
-      "access": "pass",
-      "story": "Nat rides ahead to the old town, and you follow. You ask the way and take a taxi. To get around on your own, you rent a scooter for three days.",
-      "cultureNotes": [],
-      "scenes": [
-        {
-          "id": "which-way",
-          "title": "Which way?",
-          "phrases": [
-            "speak-english",
-            "how-to-get-there",
-            "show-me-on-the-map",
-            "is-it-far",
-            "how-long-to-get-there",
-            "going-to-old-town",
-            "how-much-to-this-place"
-          ]
-        },
-        {
-          "id": "in-the-taxi",
-          "title": "In the taxi",
-          "phrases": [
-            "to-this-place",
-            "use-meter",
-            "go-straight",
-            "turn-left-here",
-            "turn-left-up-ahead",
-            "turn-right-ahead",
-            "drive-slower"
-          ]
-        },
-        {
-          "id": "scooter",
-          "title": "Rent a scooter",
-          "phrases": [
-            "rent-a-scooter",
-            "how-much-per-day",
-            "for-three-days",
-            "have-a-helmet",
-            "brakes-not-right",
-            "fill-it-up",
-            "be-careful"
-          ]
-        }
-      ],
-      "bestKnown": "use-meter",
-      "fullerVersions": {
-        "turn-left-up-ahead": "turn-left-here"
-      },
-      "strokes": {
-        "male": [
-          {
-            "tone": "low",
-            "joinsNext": false
-          },
-          {
-            "tone": "high",
-            "joinsNext": true
-          },
-          {
-            "tone": "falling",
-            "joinsNext": false
-          },
-          {
-            "tone": "high",
-            "joinsNext": false
-          },
-          {
-            "tone": "high",
-            "joinsNext": false
-          }
-        ],
-        "female": [
-          {
-            "tone": "low",
-            "joinsNext": false
-          },
-          {
-            "tone": "high",
-            "joinsNext": true
-          },
-          {
-            "tone": "falling",
-            "joinsNext": false
-          },
-          {
-            "tone": "high",
-            "joinsNext": false
-          },
-          {
-            "tone": "high",
-            "joinsNext": false
-          }
-        ]
-      },
-      "hasPreviewAudio": true
-    },
-    "phrases": [
-      {
-        "id": "speak-english",
-        "status": "generated",
-        "meaning": "Do you speak English?",
-        "tones": {
-          "male": "falling",
-          "female": "falling"
-        },
-        "replies": 2
-      },
-      {
-        "id": "how-to-get-there",
-        "status": "generated",
-        "meaning": "How do I get to the old town?",
-        "tones": {
-          "male": "mid",
-          "female": "mid"
-        },
-        "replies": 2
-      },
-      {
-        "id": "show-me-on-the-map",
-        "status": "generated",
-        "meaning": "Can you point and show me?",
-        "tones": {
-          "male": "high",
-          "female": "high"
-        },
-        "replies": 2
-      },
-      {
-        "id": "is-it-far",
-        "status": "generated",
-        "meaning": "Is it far?",
-        "tones": {
-          "male": "mid",
-          "female": "mid"
-        },
-        "replies": 2
-      },
-      {
-        "id": "how-long-to-get-there",
-        "status": "generated",
-        "meaning": "How long does it take?",
-        "tones": {
-          "male": "high",
-          "female": "high"
-        },
-        "replies": 2
-      },
-      {
-        "id": "going-to-old-town",
-        "status": "generated",
-        "meaning": "Are you going to the old town?",
-        "tones": {
-          "male": "mid",
-          "female": "mid"
-        },
-        "replies": 2
-      },
-      {
-        "id": "how-much-to-this-place",
-        "status": "generated",
-        "meaning": "How much to this place?",
-        "tones": {
-          "male": "mid",
-          "female": "mid"
-        },
-        "replies": 2
-      },
-      {
-        "id": "to-this-place",
-        "status": "generated",
-        "meaning": "To this place, please.",
-        "tones": {
-          "male": "mid",
-          "female": "mid"
-        },
-        "replies": 2
-      },
-      {
-        "id": "use-meter",
-        "status": "generated",
-        "meaning": "Will you use the meter?",
-        "tones": {
-          "male": "low",
-          "female": "low"
-        },
-        "replies": 2
-      },
-      {
-        "id": "go-straight",
-        "status": "generated",
-        "meaning": "Go straight.",
-        "tones": {
-          "male": "mid",
-          "female": "mid"
-        },
-        "replies": 2
-      },
-      {
-        "id": "turn-left-here",
-        "status": "generated",
-        "meaning": "Turn left, please.",
-        "tones": {
-          "male": "high",
-          "female": "high"
-        },
-        "replies": 2
-      },
-      {
-        "id": "turn-left-up-ahead",
-        "status": "generated",
-        "meaning": "Turn left up ahead, please.",
-        "tones": {
-          "male": "falling",
-          "female": "falling"
-        },
-        "replies": 2
-      },
-      {
-        "id": "turn-right-ahead",
-        "status": "generated",
-        "meaning": "Turn right, please.",
-        "tones": {
-          "male": "high",
-          "female": "high"
-        },
-        "replies": 2
-      },
-      {
-        "id": "drive-slower",
-        "status": "generated",
-        "meaning": "Please drive a bit slower.",
-        "tones": {
-          "male": "low",
-          "female": "low"
-        },
-        "replies": 2
-      },
-      {
-        "id": "rent-a-scooter",
-        "status": "generated",
-        "meaning": "I'd like to rent a scooter.",
-        "tones": {
-          "male": "low",
-          "female": "low"
-        },
-        "replies": 2
-      },
-      {
-        "id": "how-much-per-day",
-        "status": "generated",
-        "meaning": "How much is it per day?",
-        "tones": {
-          "male": "mid",
-          "female": "mid"
-        },
-        "replies": 2
-      },
-      {
-        "id": "for-three-days",
-        "status": "generated",
-        "meaning": "For three days.",
-        "tones": {
-          "male": "rising",
-          "female": "rising"
-        },
-        "replies": 2
-      },
-      {
-        "id": "have-a-helmet",
-        "status": "generated",
-        "meaning": "Do you have a helmet?",
-        "tones": {
-          "male": "mid",
-          "female": "mid"
-        },
-        "replies": 2
-      },
-      {
-        "id": "brakes-not-right",
-        "status": "generated",
-        "meaning": "The brakes don't feel right.",
-        "tones": {
-          "male": "low",
-          "female": "low"
-        },
-        "replies": 2
-      },
-      {
-        "id": "fill-it-up",
-        "status": "generated",
-        "meaning": "Fill it up with 95 petrol, please.",
-        "tones": {
-          "male": "falling",
-          "female": "falling"
-        },
-        "replies": 2
-      },
-      {
-        "id": "be-careful",
-        "status": "generated",
-        "meaning": "Be careful!",
-        "tones": {
-          "male": "high",
-          "female": "high"
-        },
-        "replies": 0,
-        "cue": "Nat steps into the road in front of a scooter."
       }
     ],
     "words": [],
@@ -10020,6 +10003,12 @@
         "status": "generated",
         "name": "Thai iced tea",
         "description": "Iced milk tea, sweet and orange in colour"
+      },
+      {
+        "slug": "mango-smoothie",
+        "status": "generated",
+        "name": "Mango smoothie",
+        "description": "Cold, sweet drink of ripe mango blended with ice"
       }
     ],
     "buildUps": []

@@ -174,6 +174,7 @@ export function PhraseCardScreen({
               <>
                 <SaveMessage save={saved.save} className="mr-0.5 min-w-0 text-right text-ui-sm" />
                 <SaveButton
+                  isAway={large !== undefined}
                   save={{
                     ...saved.save,
                     toggle: () => {
@@ -237,6 +238,7 @@ export function PhraseCardScreen({
           card={card}
           voices={voices}
           reply={reply}
+          isSaved={saved?.save.isSaved}
           isPlaying={playback.status === "playing"}
           ride={ride}
           onChoose={choose}

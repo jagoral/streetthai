@@ -17,7 +17,7 @@ import {
   play,
 } from "./answer-harness.tsx";
 import { useRidePage } from "./ball-ride-harness.tsx";
-import { boxOf, expectReadable, expectTargets, settle } from "./screen-checks.ts";
+import { boxOf, expectReadable, expectTargets, pressAtOnce, settle } from "./screen-checks.ts";
 
 useRidePage([1280, 800]);
 
@@ -246,14 +246,14 @@ test("Enter tries again and then leaves, but not right after the last Next", asy
   await expect.element(heading("One to hear again")).toHaveFocus();
   motion.advance();
   motion.advance(500);
-  await userEvent.keyboard("{Enter}");
+  pressAtOnce("Enter");
   await expect.element(page.getByText("1 of 1")).toBeVisible();
   await answer(mounted);
   await userEvent.keyboard("{Enter}");
   await expect.element(heading("You got all two. One of them needed another try.")).toHaveFocus();
   motion.advance();
   motion.advance(500);
-  await userEvent.keyboard("{Enter}");
+  pressAtOnce("Enter");
   await expect.element(page.getByText("Phrases", { exact: true })).toBeVisible();
 });
 

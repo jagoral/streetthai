@@ -27,7 +27,7 @@ for (const mode of ["internal", "user-testing", "live"] as const) {
   });
 }
 
-test("the phrase is the first of Greetings and small talk, once that Topic is there", () => {
+test("the phrase is the first of First words, once that Topic is there", () => {
   const [published] = createContentCatalog("internal", committedLibrary).topics;
   if (published === undefined) throw new Error("the library is empty");
   const first = { ...published, id: "first-days" };

@@ -186,7 +186,7 @@ export function BuildUpScreen({
               style={{ visibility: isLast ? undefined : "hidden" }}
             >
               <SaveMessage save={save} className="mr-0.5 min-w-0 text-right text-ui-sm" />
-              <SaveButton save={save} />
+              <SaveButton save={save} isAway={isReply} />
               <PhraseMoreSheet
                 card={card}
                 audio={audio}
@@ -236,6 +236,7 @@ export function BuildUpScreen({
             card={card}
             voices={voices}
             reply={isReply ? reply : undefined}
+            isSaved={save.isSaved}
             isPlaying={large.playback.status === "playing"}
             ride={large.ride}
             onChoose={choose}
@@ -279,7 +280,7 @@ export function BuildUpScreen({
                   </div>
                   <div
                     data-slot="step-area"
-                    className="relative flex flex-1 flex-col justify-center py-3"
+                    className="relative flex flex-1 flex-col justify-center py-3 short:py-1"
                   >
                     <div className="relative" style={{ top: lowered[step] }}>
                       <StepLine

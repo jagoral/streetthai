@@ -1344,6 +1344,93 @@
       },
       "replyVariants": [
         {
+          "meaning": "Not yet.",
+          "lines": {
+            "male": {
+              "thai": "ยังไม่มาเลยครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "yang",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "mâi",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "maa",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ləəi",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["still", "not", "come", "at all"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/home/parcel-arrived-reply-2-male-bfbad873efb7.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.3, 0.52, 0.86, 1.16, 1.4],
+                  "ends": [0.52, 0.82, 1.16, 1.38, 1.74],
+                  "length": 2.04
+                }
+              }
+            },
+            "female": {
+              "thai": "ยังไม่มาเลยค่ะ",
+              "particle": "kâ",
+              "syllables": [
+                {
+                  "soundSpelling": "yang",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "mâi",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "maa",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ləəi",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kâ",
+                  "tone": "falling",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["still", "not", "come", "at all"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/home/parcel-arrived-reply-2-female-1b2675a55bb0.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.2, 0.44, 0.72, 0.98, 1.24],
+                  "ends": [0.44, 0.72, 0.98, 1.24, 1.54],
+                  "length": 1.75
+                }
+              }
+            }
+          }
+        },
+        {
           "meaning": "Yes, sign here.",
           "lines": {
             "male": {
@@ -1445,93 +1532,6 @@
                   "starts": [0.2, 0.42, 1.58, 1.88, 2.04, 2.18, 2.38],
                   "ends": [0.42, 0.98, 1.88, 2.04, 2.18, 2.38, 2.66],
                   "length": 2.85
-                }
-              }
-            }
-          }
-        },
-        {
-          "meaning": "Not yet.",
-          "lines": {
-            "male": {
-              "thai": "ยังไม่มาเลยครับ",
-              "particle": "kráp",
-              "syllables": [
-                {
-                  "soundSpelling": "yang",
-                  "tone": "mid",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "mâi",
-                  "tone": "falling",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "maa",
-                  "tone": "mid",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "ləəi",
-                  "tone": "mid",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "kráp",
-                  "tone": "high",
-                  "joinsNext": false
-                }
-              ],
-              "wordMeanings": ["still", "not", "come", "at all"],
-              "clip": {
-                "url": "https://audio.streetthai.app/preview/home/parcel-arrived-reply-2-male-bfbad873efb7.mp3",
-                "source": "preview",
-                "timing": {
-                  "starts": [0.3, 0.52, 0.86, 1.16, 1.4],
-                  "ends": [0.52, 0.82, 1.16, 1.38, 1.74],
-                  "length": 2.04
-                }
-              }
-            },
-            "female": {
-              "thai": "ยังไม่มาเลยค่ะ",
-              "particle": "kâ",
-              "syllables": [
-                {
-                  "soundSpelling": "yang",
-                  "tone": "mid",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "mâi",
-                  "tone": "falling",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "maa",
-                  "tone": "mid",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "ləəi",
-                  "tone": "mid",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "kâ",
-                  "tone": "falling",
-                  "joinsNext": false
-                }
-              ],
-              "wordMeanings": ["still", "not", "come", "at all"],
-              "clip": {
-                "url": "https://audio.streetthai.app/preview/home/parcel-arrived-reply-2-female-1b2675a55bb0.mp3",
-                "source": "preview",
-                "timing": {
-                  "starts": [0.2, 0.44, 0.72, 0.98, 1.24],
-                  "ends": [0.44, 0.72, 0.98, 1.24, 1.54],
-                  "length": 1.75
                 }
               }
             }
@@ -2368,6 +2368,83 @@
       },
       "replyVariants": [
         {
+          "meaning": "Which room are you in?",
+          "lines": {
+            "male": {
+              "thai": "อยู่ห้องไหนครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "yùu",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "hɔ̂ng",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "nǎi",
+                  "tone": "rising",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["is at", "room", "which"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/thin-slice/aircon-technician-reply-1-male-f98aee1147ad.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.2, 0.56, 0.86, 1.18],
+                  "ends": [0.56, 0.86, 1.16, 1.48],
+                  "length": 1.57
+                }
+              }
+            },
+            "female": {
+              "thai": "อยู่ห้องไหนคะ",
+              "particle": "ká",
+              "syllables": [
+                {
+                  "soundSpelling": "yùu",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "hɔ̂ng",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "nǎi",
+                  "tone": "rising",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ká",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["is at", "room", "which"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/thin-slice/aircon-technician-reply-1-female-f99bc1252707.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.2, 0.54, 0.82, 1.16],
+                  "ends": [0.54, 0.82, 1.16, 1.42],
+                  "length": 1.65
+                }
+              }
+            }
+          }
+        },
+        {
           "meaning": "I'll come and look.",
           "lines": {
             "male": {
@@ -2469,83 +2546,6 @@
                   "starts": [0.2, 0.56, 0.8, 0.96, 1.18, 1.44, 1.6],
                   "ends": [0.54, 0.8, 0.96, 1.18, 1.44, 1.6, 1.88],
                   "length": 2.12
-                }
-              }
-            }
-          }
-        },
-        {
-          "meaning": "Which room are you in?",
-          "lines": {
-            "male": {
-              "thai": "อยู่ห้องไหนครับ",
-              "particle": "kráp",
-              "syllables": [
-                {
-                  "soundSpelling": "yùu",
-                  "tone": "low",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "hɔ̂ng",
-                  "tone": "falling",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "nǎi",
-                  "tone": "rising",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "kráp",
-                  "tone": "high",
-                  "joinsNext": false
-                }
-              ],
-              "wordMeanings": ["is at", "room", "which"],
-              "clip": {
-                "url": "https://audio.streetthai.app/preview/thin-slice/aircon-technician-reply-1-male-f98aee1147ad.mp3",
-                "source": "preview",
-                "timing": {
-                  "starts": [0.2, 0.56, 0.86, 1.18],
-                  "ends": [0.56, 0.86, 1.16, 1.48],
-                  "length": 1.57
-                }
-              }
-            },
-            "female": {
-              "thai": "อยู่ห้องไหนคะ",
-              "particle": "ká",
-              "syllables": [
-                {
-                  "soundSpelling": "yùu",
-                  "tone": "low",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "hɔ̂ng",
-                  "tone": "falling",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "nǎi",
-                  "tone": "rising",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "ká",
-                  "tone": "high",
-                  "joinsNext": false
-                }
-              ],
-              "wordMeanings": ["is at", "room", "which"],
-              "clip": {
-                "url": "https://audio.streetthai.app/preview/thin-slice/aircon-technician-reply-1-female-f99bc1252707.mp3",
-                "source": "preview",
-                "timing": {
-                  "starts": [0.2, 0.54, 0.82, 1.16],
-                  "ends": [0.54, 0.82, 1.16, 1.42],
-                  "length": 1.65
                 }
               }
             }
@@ -4978,6 +4978,103 @@
       },
       "replyVariants": [
         {
+          "meaning": "The money's in, thank you.",
+          "lines": {
+            "male": {
+              "thai": "เงินเข้าแล้ว ขอบคุณครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "ngən",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kâo",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "lɛ́ɛo",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kɔ̀ɔp",
+                  "tone": "low",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "kun",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["money", "go in", "already", "thank you"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/thin-slice/rent-transferred-reply-2-male-6e474572a459.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.28, 0.58, 0.96, 2.12, 2.32, 2.52],
+                  "ends": [0.58, 0.96, 1.48, 2.32, 2.52, 2.8],
+                  "length": 2.98
+                }
+              }
+            },
+            "female": {
+              "thai": "เงินเข้าแล้ว ขอบคุณค่ะ",
+              "particle": "kâ",
+              "syllables": [
+                {
+                  "soundSpelling": "ngən",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kâo",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "lɛ́ɛo",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kɔ̀ɔp",
+                  "tone": "low",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "kun",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kâ",
+                  "tone": "falling",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["money", "go in", "already", "thank you"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/thin-slice/rent-transferred-reply-2-female-c2ed1adf47f2.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.14, 0.48, 0.86, 1.94, 2.16, 2.4],
+                  "ends": [0.48, 0.86, 1.46, 2.16, 2.4, 2.74],
+                  "length": 2.9
+                }
+              }
+            }
+          }
+        },
+        {
           "meaning": "Send me the slip too, please.",
           "lines": {
             "male": {
@@ -5079,103 +5176,6 @@
                   "starts": [0.24, 0.52, 0.68, 0.9, 1.02, 1.28, 1.44],
                   "ends": [0.52, 0.6, 0.88, 1.02, 1.26, 1.44, 1.74],
                   "length": 2.01
-                }
-              }
-            }
-          }
-        },
-        {
-          "meaning": "The money's in, thank you.",
-          "lines": {
-            "male": {
-              "thai": "เงินเข้าแล้ว ขอบคุณครับ",
-              "particle": "kráp",
-              "syllables": [
-                {
-                  "soundSpelling": "ngən",
-                  "tone": "mid",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "kâo",
-                  "tone": "falling",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "lɛ́ɛo",
-                  "tone": "high",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "kɔ̀ɔp",
-                  "tone": "low",
-                  "joinsNext": true
-                },
-                {
-                  "soundSpelling": "kun",
-                  "tone": "mid",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "kráp",
-                  "tone": "high",
-                  "joinsNext": false
-                }
-              ],
-              "wordMeanings": ["money", "go in", "already", "thank you"],
-              "clip": {
-                "url": "https://audio.streetthai.app/preview/thin-slice/rent-transferred-reply-2-male-6e474572a459.mp3",
-                "source": "preview",
-                "timing": {
-                  "starts": [0.28, 0.58, 0.96, 2.12, 2.32, 2.52],
-                  "ends": [0.58, 0.96, 1.48, 2.32, 2.52, 2.8],
-                  "length": 2.98
-                }
-              }
-            },
-            "female": {
-              "thai": "เงินเข้าแล้ว ขอบคุณค่ะ",
-              "particle": "kâ",
-              "syllables": [
-                {
-                  "soundSpelling": "ngən",
-                  "tone": "mid",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "kâo",
-                  "tone": "falling",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "lɛ́ɛo",
-                  "tone": "high",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "kɔ̀ɔp",
-                  "tone": "low",
-                  "joinsNext": true
-                },
-                {
-                  "soundSpelling": "kun",
-                  "tone": "mid",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "kâ",
-                  "tone": "falling",
-                  "joinsNext": false
-                }
-              ],
-              "wordMeanings": ["money", "go in", "already", "thank you"],
-              "clip": {
-                "url": "https://audio.streetthai.app/preview/thin-slice/rent-transferred-reply-2-female-c2ed1adf47f2.mp3",
-                "source": "preview",
-                "timing": {
-                  "starts": [0.14, 0.48, 0.86, 1.94, 2.16, 2.4],
-                  "ends": [0.48, 0.86, 1.46, 2.16, 2.4, 2.74],
-                  "length": 2.9
                 }
               }
             }

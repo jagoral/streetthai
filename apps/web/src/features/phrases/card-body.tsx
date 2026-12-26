@@ -3,6 +3,7 @@ import { useLayoutEffect, useRef, type ReactNode } from "react";
 import { ToneSyllables } from "../../components/tone-syllables.tsx";
 import { asTitle } from "../../lib/as-title.ts";
 import { cn } from "../../lib/utils.ts";
+import { SavedMark } from "../saved/save-button.tsx";
 import type { BallRide } from "../../ride/use-ball-ride.ts";
 import { PlayGlyph } from "../steps/step-player.tsx";
 import {
@@ -21,6 +22,8 @@ export interface CardBodyProps {
   /** The place of the large Reply Variant, or `undefined` for the learner's own line. */
   reply?: number | undefined;
   isPlaying?: boolean;
+  /** Whether the phrase is saved, which the row of the learner's own line shows. */
+  isSaved?: boolean | undefined;
   /** The ball of the large line. Without it the strokes have no ring. */
   ride?: BallRide | undefined;
   /** Hears a tap on a line, and when it was. */
@@ -29,7 +32,8 @@ export interface CardBodyProps {
   also?: ReactNode;
   /**
    * What stands under the replies, such as what ends with this phrase. On a short screen it stands above them,
-   * so that the player never hides it. On a page of steps the last step has it.
+   * so that the player never hides it. On a page of steps the last step has it, and is taller, so there it
+   * stands above them on a low screen too.
    */
   foot?: ReactNode;
   /**
@@ -57,6 +61,7 @@ export function CardBody({
   voices,
   reply,
   isPlaying = false,
+  isSaved = false,
   ride,
   onChoose,
   also,
@@ -105,13 +110,18 @@ export function CardBody({
           type="button"
           data-slot="own-row"
           data-practice=""
-          aria-label={spoken("You say", card.meaning, own.clip && "Play")}
+          aria-label={spoken(
+            "You say",
+            card.meaning,
+            [isSaved && "Saved.", own.clip && "Play"].filter(Boolean).join(" "),
+          )}
           onClick={({ timeStamp }) => choose(undefined, timeStamp)}
           className={cn(lineRowClassName, "mt-1")}
         >
           <LineRowParts
             label="You say"
             sentence={asTitle(card.meaning)}
+            mark={isSaved ? <SavedMark /> : undefined}
             sign={own.clip && <PlayGlyph sounds={false} className="size-5" />}
           />
         </button>
@@ -187,6 +197,7 @@ export function CardBody({
           data-arrives={steps?.last}
           className={cn(
             "pt-5 text-center empty:hidden short:pt-1 short:pb-3",
+            steps !== undefined && "brief:pt-1 brief:pb-3",
             steps !== undefined &&
               !steps.isLast &&
               "pointer-events-none invisible absolute inset-x-6 bottom-0",
@@ -199,7 +210,10 @@ export function CardBody({
         <div
           aria-hidden="true"
           data-slot="scroll-fade"
-          className="pointer-events-none sticky order-2 -mx-6 -mt-6 h-11 shrink-0 bg-linear-to-b from-transparent to-background"
+          className={cn(
+            "pointer-events-none sticky order-2 -mx-6 -mt-6 h-11 shrink-0 bg-linear-to-b from-transparent to-background",
+            steps !== undefined && "brief:mt-0 brief:h-4",
+          )}
           style={{ bottom: fit.playerHeight }}
         />
       )}

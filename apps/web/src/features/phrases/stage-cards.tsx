@@ -9,6 +9,7 @@ import { largestWords, stageWidth } from "../../stage/stage-frame.tsx";
 import { keepFocus } from "../../stage/stage-keys.ts";
 import type { StageWindow } from "../../stage/stage-window.ts";
 import { WordRow } from "../../stage/stage-words.tsx";
+import { SavedMark } from "../saved/save-button.tsx";
 import type { PhraseVoices } from "./phrase-voices.tsx";
 
 /** One of the lines of a phrase on a stage: the learner's own or a reply. */
@@ -97,6 +98,8 @@ export interface LineCardProps {
   number: number;
   /** The word size in px, or `undefined` for a low card with the meaning only. */
   word: number | undefined;
+  /** Whether the phrase is saved, which only the card of the learner's own line shows. */
+  isSaved?: boolean | undefined;
   onChoose: () => void;
 }
 
@@ -105,8 +108,10 @@ export function LineCard({
   line: { who, meaning, line, reply },
   number,
   word,
+  isSaved = false,
   onChoose,
 }: LineCardProps) {
+  const showsSaved = isSaved && reply === undefined;
   const voiced = useVoiced();
   const isStrip = word === undefined;
   return (
@@ -115,14 +120,14 @@ export function LineCard({
       data-trade="card"
       data-option=""
       data-practice=""
-      aria-label={`${who}: ${meaning}`}
+      aria-label={`${who}: ${meaning}${showsSaved ? " Saved." : ""}`}
       aria-keyshortcuts={String(number)}
       onMouseDown={keepFocus}
       onClick={onChoose}
       className={
         isStrip
           ? "flex min-h-15 flex-1 origin-top-left items-center gap-3 rounded-3xl bg-card px-5.5 py-2.5 text-left text-card-foreground transition-colors duration-120 ease-settle hover:bg-muted/70 snug:min-h-19 snug:basis-0"
-          : "flex h-26.25 origin-top-left flex-col rounded-3xl bg-card px-5.5 pt-2.5 pb-1 text-left text-card-foreground transition-colors duration-120 ease-settle hover:bg-muted/70 snug:h-40.75 snug:flex-1 snug:basis-0 snug:rounded-[1.625rem] snug:pt-4 snug:pb-3.5 grand:h-45.5"
+          : "line-card"
       }
     >
       <span
@@ -132,8 +137,14 @@ export function LineCard({
             : "flex min-h-6.5 w-full items-center gap-3 snug:min-h-6 snug:justify-between"
         }
       >
-        <span className="shrink-0 text-ui-sm whitespace-nowrap text-muted-foreground grand:text-ui-md">
+        <span className="flex shrink-0 items-center gap-2 text-ui-sm whitespace-nowrap text-muted-foreground grand:text-ui-md">
           {who}
+          {showsSaved && (
+            <span className="flex items-center gap-1 text-foreground">
+              <SavedMark />
+              Saved
+            </span>
+          )}
         </span>
         <span
           className={

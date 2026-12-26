@@ -15,10 +15,7 @@ export interface KeyHintProps {
 /** The name of a key beside what it does. Screen readers skip it. */
 export function KeyHint({ children }: KeyHintProps) {
   return (
-    <kbd
-      aria-hidden="true"
-      className="flex h-6 min-w-6 shrink-0 items-center justify-center rounded-[0.4375rem] bg-muted px-1.75 font-interface text-ui-xs font-medium text-muted-foreground dark:text-foreground"
-    >
+    <kbd aria-hidden="true" className="key-hint">
       {children}
     </kbd>
   );

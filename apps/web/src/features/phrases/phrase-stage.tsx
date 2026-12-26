@@ -27,7 +27,7 @@ import type { StageMemory } from "../../stage/stage-memory.ts";
 import { useStageWindow } from "../../stage/stage-window.ts";
 import { StageWords } from "../../stage/stage-words.tsx";
 import { ThaiWindow } from "../../stage/thai-window.tsx";
-import { SaveMessage, StageSave } from "../saved/save-button.tsx";
+import { saveSlot, StageSaveWithMessage } from "../saved/save-button.tsx";
 import type { PhraseSave } from "../saved/use-saved.tsx";
 import { AlsoSay, alsoSaySlot, type FullerLink } from "./also-say.tsx";
 import type { PhraseVoices } from "./phrase-voices.tsx";
@@ -73,7 +73,8 @@ export interface StagePlayback {
  * is not there while that line has no Word Meanings; Play, or the card without a clip to play, then
  * takes the focus it had. The row "You can also say" is there with the learner's line only, and loses the
  * focus in the same way. A reaction has no replies: its Cue stands in their place, and says when to
- * say it. The words, the cards and Play keep their places from phrase to phrase. Key it by the phrase.
+ * say it. Save is there with the learner's line only. The words, the cards and Play keep their places from
+ * phrase to phrase. Key it by the phrase.
  */
 export function PhraseStage({
   card,
@@ -120,7 +121,8 @@ export function PhraseStage({
     if (picked === undefined) return;
     const focused = document.activeElement;
     const losesSwitch = meantWords(picked.line).length === 0 && focused === wordSwitch.current;
-    if (losesSwitch || focused?.matches(`[data-slot="${alsoSaySlot}"]`) === true) {
+    const isLeaving = `[data-slot="${alsoSaySlot}"], [data-slot="${saveSlot}"]`;
+    if (losesSwitch || focused?.matches(isLeaving) === true) {
       const hasPlay = url !== undefined && picked.line.clip !== undefined;
       const next = hasPlay
         ? foot.current?.querySelector("button")
@@ -177,7 +179,6 @@ export function PhraseStage({
               Word by word
             </Toggle>
           )}
-          {save !== undefined && <StageSave save={save} />}
           <ThaiWindow
             trigger={
               <button
@@ -198,6 +199,7 @@ export function PhraseStage({
             playback={card.lines[chosen.voice].clip && playback}
             note={previewNote(card.lines[chosen.voice])}
           />
+          {save !== undefined && <StageSaveWithMessage save={save} isAway={reply !== undefined} />}
           <VoiceSwitch
             of={reply === undefined ? "learner" : "local"}
             voice={reply === undefined ? chosen.voice : chosen.replyVoice}
@@ -291,14 +293,6 @@ export function PhraseStage({
             isBeside: isLow,
           }
         }
-        message={
-          save && (
-            <SaveMessage
-              save={save}
-              className="ml-auto w-106.75 min-w-max snug:w-122.75 grand:w-125.25"
-            />
-          )
-        }
       />
       <div ref={stage} className="flex min-h-0 flex-1 shrink-0 flex-col gap-5.5">
         <div data-trade="large" className="flex flex-1 origin-top-left flex-col">
@@ -324,6 +318,7 @@ export function PhraseStage({
               key={index}
               line={line}
               number={index + 1}
+              isSaved={save?.isSaved}
               word={cardWord && cardWord * window.scale}
               onChoose={() => choose(index)}
             />

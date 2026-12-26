@@ -215,7 +215,7 @@ export function WordsPane({
       >
         {isFinding && source !== undefined ? (
           <div data-finding={isElsewhere ? "" : undefined} className="-mx-0.5">
-            <FoundWords found={found} source={source} playsPhrases>
+            <FoundWords found={found} text={text} source={source} playsPhrases>
               <div className="flex flex-col px-0.5">{found.sets.map(row)}</div>
             </FoundWords>
           </div>

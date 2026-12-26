@@ -3,6 +3,7 @@ import { committedLibrary } from "@streetthai/content/committed";
 import { expect, test } from "vitest";
 import { dishKinds, findDishes } from "../src/features/words/dish-search.ts";
 import { extraDishWords, extraSetWords, extraWords } from "../src/features/words/extra-words.ts";
+import { foods, namesFood } from "../src/features/words/foods.ts";
 import { findWords, isNothing } from "../src/features/words/find-words.ts";
 
 const {
@@ -107,8 +108,19 @@ test.each([
   ["where can i eat pad thai", "pad-thai"],
   ["sticky rice with mango", "mango-sticky-rice"],
   ["congee", "joke"],
+  ["mango smoothies", "mango-smoothie"],
+  ["mango shake", "mango-smoothie"],
 ])("“%s” finds the dish %s first", (typed, slug) => {
   expect(slugs(typed)[0]).toBe(slug);
+});
+
+test("a search for a smoothie finds the dish beside the watermelon shake, and mango alone finds no dish", () => {
+  for (const typed of ["smoothie", "shake", "fruit shake"]) {
+    expect(slugs(typed)).toEqual(["mango-smoothie"]);
+  }
+  expect(phraseIds("smoothie")).toContain("watermelon-shake");
+  expect(phraseIds("shake")).toContain("watermelon-shake");
+  expect(slugs("mango")).toEqual([]);
 });
 
 test("a question about what is there finds no dish, because a description does not name everything", () => {
@@ -234,33 +246,6 @@ test("no word of a description finds a dish, unless it says what kind of dish it
   expect(others.filter(findsDish)).toEqual([]);
 });
 
-/** What people avoid, in English and as menus write it in Latin letters. */
-const foods = [
-  "almond bacon banana basil bean beef blood broth butter cashew celery cheese chicken chili chilli cockle",
-  "clam coconut coriander crab cream dairy duck egg eggplant fish galangal garlic gluten honey kale",
-  "lard leek lime liver lobster lupin mango meat milk mollusc msg mushroom mussel mustard noodle nut offal",
-  "onion oyster papaya peanut pepper pork prawn rice salt sausage seafood sesame shallot shellfish",
-  "shrimp soy squid sugar tamarind tofu tomato vegetable wheat",
-  "moo mu goong kung gung gai kai khai nuea neua pla poo pu hoi pak phak kana het tua khao mamuang",
-  "som horapa manao tomato potato mussels",
-]
-  .flatMap((line) => line.split(" "))
-  .filter((food) => food !== "noodle")
-  .concat(
-    ["coconut milk", "crispy pork", "dried shrimp", "fish sauce", "holy basil", "minced pork"],
-    ["morning glory", "oyster sauce", "peanut butter", "pork leg", "shrimp paste", "soy sauce"],
-    [
-      "thai basil",
-      "water spinach",
-      "chicken fat",
-      "pak bung",
-      "pak boong",
-      "bai krapao",
-      "kha moo",
-    ],
-    ["moo krob", "dark soy sauce", "fried mussels", "eggs on rice", "grilled pork", "pork sausage"],
-  );
-
 test("a food finds no dish, alone, as a plural, in a sentence and with a kind of dish", () => {
   const typed = foods.flatMap((food) => [
     ...bothForms(food),
@@ -305,6 +290,28 @@ test("a dish that somebody refuses, or asks about, is not found", () => {
 test("every food and diet finds no dish beside its words and phrases, so the page says how dishes are found", () => {
   const typed = [...foods, "vegetarian", "vegan", "fried egg", "nom", "halal", "kosher"];
   expect(typed.filter((text) => find(text).dishes.length > 0)).toEqual([]);
+});
+
+test("a food, a diet and a refusal are known, so the line on dishes stands over the other results", () => {
+  const typed = [
+    ...foods,
+    "eggs",
+    "with egg",
+    "dish with shrimp",
+    "Fried egg",
+    "peanuts",
+    "chillies",
+    "vegetarian",
+    "vegan",
+    "halal",
+    "kosher",
+    "no egg",
+    "without meat",
+    "gluten free",
+  ];
+  expect(typed.filter((text) => !namesFood(text))).toEqual([]);
+  const others = ["taxi", "toilet", "numbers", "plane", "how much", "coffee shop", "good morning"];
+  expect(others.filter(namesFood)).toEqual([]);
 });
 
 test("a food still finds its word, and the phrases that say it", () => {

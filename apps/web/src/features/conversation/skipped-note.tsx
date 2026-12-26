@@ -1,3 +1,4 @@
+import { conversationTopicTitle } from "@streetthai/content";
 import { useEffect, useState } from "react";
 
 /** Says once on Home where the conversation is that the Learner has just skipped. */
@@ -19,4 +20,4 @@ export function SkippedNote() {
   );
 }
 
-const skippedText = "You find the first conversation in the Topic “Introducing yourself”.";
+const skippedText = `You find the first conversation in the Topic “${conversationTopicTitle}”.`;

@@ -7,6 +7,7 @@ import {
   soundIntroScreens,
 } from "@streetthai/content";
 import frozenLibrary from "../../../src/content/fixtures/frozen-library.json";
+import greetings from "../lib/data/library/texts/greetings.json";
 import introducingYourself from "../lib/data/library/texts/introducing-yourself.json";
 import {
   buildUps,
@@ -19,6 +20,36 @@ import {
   verdicts,
   wordSets,
 } from "../library-map.ts";
+
+/** Agreed with the owner on 25 December 2026 (TOM-131). The first six Scenes are a day each. */
+const firstWeek = {
+  greetings: [
+    ["hello", "my-name-sam", "whats-your-name", "and-you", "thank-you"],
+    ["sorry", "no-worries", "dont-understand", "speak-slowly", "im-off-see-you"],
+    ["how-much", "have-this-one", "no-thank-you", "bottle-of-water", "check-bill"],
+    ["thats-right", "it-isnt", "dont-know", "ok-can-do", "learning-thai"],
+  ],
+  "introducing-yourself": [
+    ["where-from", "from-uk", "live-here", "on-holiday", "nice-to-meet-you"],
+    ["hows-it-going", "im-good", "do-you-like-thailand", "yes-i-like-it"],
+    [
+      "eaten-yet",
+      "eaten-already",
+      "not-yet-hungry",
+      "table-for-two",
+      "so-hot-today",
+      "where-toilet",
+      "help-me",
+    ],
+    ["what-do-you-do", "work-online", "im-a-teacher", "work-at-a-company", "studying", "retired"],
+  ],
+  "first-days": [
+    ["say-that-again", "sorry-what", "speak-a-little-thai", "thank-you-so-much"],
+    ["not-spicy", "no-chili", "less-sweet", "takeaway", "delicious", "really-really-delicious"],
+    ["pay-by-scan", "pay-cash", "stop-here", "im-lost", "to-hospital", "call-an-ambulance"],
+    ["where-off-to", "out-for-walk", "long-time-no-see", "slept-well", "awesome", "take-care"],
+  ],
+} as const;
 
 const existing = frozenLibrary.map(parseStudioPack);
 const existingPhrases = existing.flatMap((pack) => pack.phrases);
@@ -64,8 +95,9 @@ test("the first conversation finds its phrases and occupations in the library", 
 
 test("the neighbour's lines still say the words that the first conversation explains", () => {
   const { beeName, askCountry, niceToMeetYouToo } = conversationReplies;
+  const conversationTexts = { ...greetings, ...introducingYourself };
   const said = [beeName, askCountry, niceToMeetYouToo].map(({ to, place, wordMeanings }) => {
-    const words = introducingYourself[to].replies[place]?.line.split(" ") ?? [];
+    const words = conversationTexts[to].replies[place]?.line.split(" ") ?? [];
     const spelled = words.flatMap((word) => word.split("=")[1]?.replaceAll(/:[a-z]/gu, "") ?? []);
     return spelled.map((word, at) => [word, wordMeanings[at]]);
   });
@@ -113,52 +145,20 @@ test("only the first three Topics are free", () => {
   ]);
 });
 
-test("Greetings and small talk holds the 19 agreed phrases", () => {
-  expect(idsIn("greetings").toSorted()).toEqual(
-    [
-      "hello",
-      "eaten-yet",
-      "eaten-already",
-      "not-yet-hungry",
-      "where-off-to",
-      "out-for-walk",
-      "hows-it-going",
-      "im-good",
-      "table-for-two",
-      "slept-well",
-      "long-time-no-see",
-      "thank-you",
-      "thank-you-so-much",
-      "sorry",
-      "so-hot-today",
-      "really-really-delicious",
-      "awesome",
-      "im-off-see-you",
-      "take-care",
-    ].toSorted(),
-  );
-  expect(topics[0]?.cultureNotes).toHaveLength(2);
+test("the free Topics hold the 64 phrases of the agreed first week, Scene by Scene", () => {
+  const free = topics
+    .slice(0, 3)
+    .map(({ id, scenes: own }) => [
+      id,
+      own.map((scene) => scene.phrases.map((phrase) => phrase.id)),
+    ]);
+  expect(Object.fromEntries(free)).toEqual(firstWeek);
+  expect(Object.values(firstWeek).flat(2)).toHaveLength(64);
 });
 
-test("Introducing yourself holds the lines of the first conversation", () => {
-  expect(idsIn("introducing-yourself")).toEqual([
-    "my-name-sam",
-    "and-you",
-    "whats-your-name",
-    "sorry-what",
-    "say-that-again",
-    "nice-to-meet-you",
-    "where-from",
-    "from-uk",
-    "on-holiday",
-    "live-here",
-    "what-do-you-do",
-    "work-online",
-    "im-a-teacher",
-    "work-at-a-company",
-    "studying",
-    "retired",
-  ]);
+test("a learner needs 29 phrases for the first conversation, five a day at most", () => {
+  const days = [...firstWeek.greetings, ...firstWeek["introducing-yourself"].slice(0, 2)];
+  expect(days.map(({ length }) => length)).toEqual([5, 5, 5, 5, 5, 4]);
 });
 
 test("a fuller version comes after its simple phrase, which is not a fuller version itself", () => {
@@ -172,21 +172,6 @@ test("a fuller version comes after its simple phrase, which is not a fuller vers
 
 test("a simple phrase has one fuller version at most", () => {
   expect(repeated(phrases.flatMap(({ fullerVersionOf }) => fullerVersionOf ?? []))).toEqual([]);
-});
-
-test("First days holds today's free phrases and the emergency lines the owner made free", () => {
-  const freeToday = existing
-    .filter(({ topic }) => topic?.access === "free")
-    .flatMap((pack) => pack.phrases);
-  expect(idsIn("first-days").toSorted()).toEqual(
-    [
-      ...freeToday.map(({ id }) => id),
-      "help-me",
-      "to-hospital",
-      "im-lost",
-      "call-an-ambulance",
-    ].toSorted(),
-  );
 });
 
 test("everything the friends asked for is in", () => {
