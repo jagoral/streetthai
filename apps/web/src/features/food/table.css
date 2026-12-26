@@ -528,8 +528,8 @@ html:active-view-transition-type(dish) {
   }
 }
 
-/* On all but tall phones the name stands on the cloth beside the plate, so that the order stays above the buttons. */
-@media (height < 50rem) and (width < 40rem) {
+/* On a phone the name stands on the cloth beside the plate, so that the order stays above the buttons. */
+@media (width < 40rem) {
   .dish-head {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
@@ -549,14 +549,22 @@ html:active-view-transition-type(dish) {
     z-index: 1;
     align-self: end;
     max-width: calc(100% - 16dvh);
-    padding-block: 0 0.625rem;
-    font-size: 1.5rem;
-    line-height: 1.1875;
+    padding-block: 0 0.875rem;
+    font-size: 1.875rem;
+    line-height: 1.125;
     color: #112d4e;
   }
 
   .dish-plate-phone {
     width: 16dvh;
+  }
+}
+
+@media (height < 50rem) and (width < 40rem) {
+  .dish-title {
+    padding-bottom: 0.625rem;
+    font-size: 1.5rem;
+    line-height: 1.1875;
   }
 }
 
