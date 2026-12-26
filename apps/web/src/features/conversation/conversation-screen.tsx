@@ -394,7 +394,7 @@ export function ConversationScreen({
                   name={`${placeName}-audio`}
                   className="pt-0.5 text-ui-sm text-muted-foreground"
                 >
-                  Preview Audio
+                  AI voice
                 </Text>
               )}
               {isHelpOver && note}

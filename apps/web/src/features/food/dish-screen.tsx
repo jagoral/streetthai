@@ -127,12 +127,12 @@ export function DishScreen({
           {dish.description}
         </p>
         {dish.note !== undefined && (
-          <p className="pt-3 text-ui-md text-pretty compact:pt-1 short:order-1 short:pb-3">
+          <p className="pt-2 text-ui-md text-pretty compact:pt-1 short:order-1 short:pb-3">
             {dish.note}
           </p>
         )}
-        <p className="pt-3 text-ui-md text-pretty compact:pt-1">{notEverything}</p>
-        <div className="flex flex-1 flex-col justify-center py-3 short:pt-1">
+        <p className="pt-2 text-ui-md text-pretty compact:pt-1">{notEverything}</p>
+        <div className="flex flex-1 flex-col justify-center py-1.5 short:pt-1">
           <p className="pb-1 text-ui-sm text-muted-foreground [@media(height<50rem)]:hidden">
             {whatTheLinesAre}
           </p>
@@ -158,7 +158,7 @@ export function DishScreen({
           <WhoSaysWhich className="text-ui-md text-pretty" />
           <p className="text-ui-md text-pretty [@media(height>=50rem)]:hidden">{whatTheLinesAre}</p>
           {sentence.clip?.source === "preview" && (
-            <p className="text-ui-sm text-muted-foreground">Preview Audio</p>
+            <p className="text-ui-sm text-muted-foreground">AI voice</p>
           )}
         </div>
       </div>

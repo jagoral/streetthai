@@ -157,7 +157,7 @@ export function PriceResultsStage({
                 Missed · {missed.length}
               </h2>
               {missed.some(({ line }) => line.clip?.source === "preview") && (
-                <p className="text-ui-sm text-muted-foreground grand:text-ui-md">Preview Audio</p>
+                <p className="text-ui-sm text-muted-foreground grand:text-ui-md">AI voice</p>
               )}
             </div>
             <ul

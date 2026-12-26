@@ -184,6 +184,19 @@ test("no phrase page is larger than its ceiling, however many phrases there are"
   expect(tooLarge).toEqual([]);
 });
 
+test("each plate of the first kind of dish has its drawing in the page of Food", () => {
+  const html = builtFile("food").toString("utf8");
+  const [section = ""] = html.match(/<section data-kind=".*?<\/section>/s) ?? [];
+  const plates = [...section.matchAll(/data-plate="([^"]+)".*?<use href="#([^"]+)"/gs)];
+  expect(plates).toHaveLength(section.match(/data-slot="dish-picture"/g)?.length ?? 0);
+  expect(plates.length).toBeGreaterThan(1);
+  for (const [, slug = "", id = ""] of plates) {
+    const file = readFileSync(join(dishPictureDir, `${slug}.svg`), "utf8");
+    expect(drawingOf(file, "large")).toBeDefined();
+    expect(drawingOf(html, id)).toBe(drawingOf(file, "large"));
+  }
+});
+
 test("the design tokens stand once, in the stylesheet, and in no page", () => {
   const declaration = "--st-color-background:";
   const files = readdirSync(publicDir, { recursive: true, encoding: "utf8" });
@@ -242,6 +255,11 @@ test("the app a Learner installs stays under its ceiling", () => {
   expect(size.raw).toBeLessThanOrEqual(allowed(ceiling.raw));
   expect(size.compressed).toBeLessThanOrEqual(allowed(ceiling.compressed));
 });
+
+/** The drawing with this id in a picture file or a page. */
+function drawingOf(text: string, id: string): string | undefined {
+  return text.match(new RegExp(`<symbol id="${id}"([^>]*>.*?)</symbol>`, "s"))?.[1];
+}
 
 interface PageSize {
   readonly route: string;

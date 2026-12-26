@@ -27,14 +27,63 @@ export function DishPlate({ dish, className, isSmall = false }: DishPlateProps) 
       data-plate={isSmall ? undefined : dish.slug}
       className={cn("on-table aspect-square shrink-0 overflow-visible", className)}
     >
+      {!isSmall && <EmptyPlate slug={dish.slug} />}
       <use href={`${file}#${isSmall ? "small" : "large"}`} />
     </svg>
   );
 }
 
+/** The dishes that come in a bowl. */
+export const inBowl: ReadonlySet<string> = new Set([
+  "boat-noodles",
+  "green-curry",
+  "joke",
+  "khao-soi",
+  "massaman-curry",
+  "panang-curry",
+  "tom-kha-gai",
+  "tom-yum-goong",
+  "tom-yum-noodles",
+]);
+
+/** The dishes that come in a bag or a glass, which only their picture shows. */
+export const inOwnThing: ReadonlySet<string> = new Set([
+  "mango-smoothie",
+  "sticky-rice",
+  "thai-iced-tea",
+]);
+
 /** Whether a dish has no true picture and shows its name in Thai letters. */
 export function isWithoutPicture({ slug }: Dish): boolean {
   return dishPictureFiles[slug] === undefined;
+}
+
+interface EmptyPlateProps {
+  readonly slug: string;
+}
+
+/** The plate or bowl of the picture without the food, in its place until it has come, and pale, so that nobody takes it for the picture. */
+function EmptyPlate({ slug }: EmptyPlateProps) {
+  if (inOwnThing.has(slug)) return null;
+  return (
+    <svg data-slot="empty-plate" viewBox="0 0 200 200" overflow="visible" opacity="0.4">
+      {inBowl.has(slug) ? (
+        <>
+          <path
+            d="M5 82C5 132 42 172 68 182L69 192H131L132 182C158 172 195 132 195 82Z"
+            fill="var(--dish-bowl)"
+          />
+          <ellipse cx="100" cy="82" rx="95" ry="72" fill="var(--dish-rim)" />
+          <ellipse cx="100" cy="83" rx="86" ry="64" fill="var(--dish-bowl)" />
+        </>
+      ) : (
+        <>
+          <circle cx="100" cy="100" r="95" fill="var(--dish-rim)" />
+          <circle cx="100" cy="100" r="79" fill="var(--dish-plate)" />
+        </>
+      )}
+    </svg>
+  );
 }
 
 interface ThaiNameProps {

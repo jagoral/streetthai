@@ -109,7 +109,7 @@ export function PriceResultsScreen({
                 {countWords[missed.length - 1] ?? missed.length} to hear again
               </h2>
               {missed.some(({ question }) => question.line.clip?.source === "preview") && (
-                <p className="text-ui-sm text-muted-foreground">Preview Audio</p>
+                <p className="text-ui-sm text-muted-foreground">AI voice</p>
               )}
             </div>
             <ul className="flex flex-col">
