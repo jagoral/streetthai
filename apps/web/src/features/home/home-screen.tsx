@@ -254,6 +254,7 @@ function SceneOnHome({
             hasPaidAccess={hasPaidAccess}
             isWaiting={isWaiting}
             next={phrase.id}
+            isCrowded={isRepeat || finishedTopic !== undefined}
           >
             {soundsRow}
           </OldPhrases>

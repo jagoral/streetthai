@@ -52,6 +52,33 @@ test.each([
   },
 );
 
+const everyFree = frozenCatalog.phrases
+  .filter(({ access }) => access === "free")
+  .map(({ id }) => id);
+
+test.each(
+  [
+    { state: "on the way", met: opened },
+    { state: "with every free phrase done", met: everyFree },
+    { state: "between two Topics", met: firstTopicIds() },
+  ].flatMap((home) =>
+    [
+      [360, 620],
+      [360, 640],
+      [390, 720],
+      [390, 780],
+      [390, 844],
+    ].map(([width = 0, height = 0]) => ({ ...home, width, height })),
+  ),
+)("$state, Home fits $width x $height without scrolling", async ({ met, width, height }) => {
+  await page.viewport(width, height);
+  mountHome("phone", met);
+  await expect
+    .element(page.getByRole("link", { name: /^(Continue|Start|Repeat): / }))
+    .toBeVisible();
+  expect(document.documentElement.scrollHeight).toBeLessThanOrEqual(height);
+});
+
 test("a very low phone keeps Home as it is", async () => {
   await page.viewport(360, 568);
   mountHome("phone");
@@ -85,8 +112,13 @@ test("on a laptop they stay with Next phrase until all were heard", async () => 
   expect(rows()).toHaveLength(3);
 });
 
-function mountHome(look: "phone" | "stage") {
-  const source = homeSource(frozenCatalog, opened);
+function firstTopicIds(): string[] {
+  const [topic] = frozenCatalog.topics;
+  return topic?.scenes.flatMap(({ phrases }) => phrases.map(({ id }) => id)) ?? [];
+}
+
+function mountHome(look: "phone" | "stage", met: readonly string[] = opened) {
+  const source = homeSource(frozenCatalog, met);
   const audio = new FakeAudioPlayer();
   const kept = new Map<string, string>();
   const storage = () => ({
@@ -94,7 +126,7 @@ function mountHome(look: "phone" | "stage") {
     setItem: (key: string, value: string) => void kept.set(key, value),
   });
   const before = createMetDaysStore(storage, { now: () => new Date(2026, 0, 5, 9) });
-  for (const id of opened) before.note(id, false);
+  for (const id of met) before.note(id, false);
   const metDays = createMetDaysStore(storage, { now: () => today });
   const oldPhrases: OldPhrasesSource = {
     content: source.content,
@@ -134,7 +166,9 @@ function mountHome(look: "phone" | "stage") {
 }
 
 async function hear(audio: FakeAudioPlayer, id: string) {
-  await page.getByRole("button", { name: `Play: ${asTitle(phraseCard(id).meaning)}` }).click();
+  await page
+    .getByRole("button", { name: `Play again: ${asTitle(phraseCard(id).meaning)}` })
+    .click();
   await expect.poll(() => audio.started.at(-1)).toBe(clipOf(id));
   await soundThenEnd(audio);
 }

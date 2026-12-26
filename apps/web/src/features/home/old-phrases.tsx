@@ -34,6 +34,8 @@ export interface OldPhrasesProps extends OldPhrasesSource {
   isWaiting: boolean;
   /** The phrase that Home stands at. Once all old ones were heard, they go with the next one. */
   next: string | undefined;
+  /** Whether Home also says that something is finished, and so has room for one phrase fewer. */
+  isCrowded?: boolean;
   playbackRate?: number;
   /** What stands here on a day without old phrases. */
   children?: ReactNode;
@@ -59,6 +61,7 @@ function ChosenPhrases({
   voice,
   hasPaidAccess,
   next,
+  isCrowded = false,
   playbackRate = 1,
   children,
 }: OldPhrasesProps) {
@@ -69,7 +72,7 @@ function ChosenPhrases({
       metDays,
       hasPaidAccess: hasPaidAccess === true,
       next,
-      room: roomFor(look),
+      room: roomFor(look) - (isCrowded && look === "phone" ? 1 : 0),
     }),
   );
   const phrases = chosen.filter(({ access }) => hasPaidAccess === true || access === "free");
@@ -188,7 +191,7 @@ function OldPhrase({
       <button
         type="button"
         data-practice=""
-        aria-label={`Play: ${asTitle(meaning)}`}
+        aria-label={`Play again: ${asTitle(meaning)}`}
         aria-pressed={isPlaying}
         aria-keyshortcuts={onStage ? keyName : undefined}
         onMouseDown={onStage ? keepFocus : undefined}
@@ -242,8 +245,8 @@ const rowLook = { length: 26, gap: 4, line: 5, high: 16 };
 
 /** A phone that is not tall shows fewer, and a very low one none: Home has to stay calm. */
 function roomFor(look: OldPhrasesProps["look"]): number {
-  if (look === "stage") return window.innerHeight < 640 ? 0 : oldPhrasesADay;
-  if (window.innerHeight < 592) return 0;
-  if (window.innerHeight < 700) return 1;
+  if (look === "stage") return window.innerHeight < 680 ? 0 : oldPhrasesADay;
+  if (window.innerHeight < 620) return 0;
+  if (window.innerHeight < 720) return 1;
   return window.innerHeight < 780 ? 2 : oldPhrasesADay;
 }
