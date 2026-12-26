@@ -12283,77 +12283,77 @@
     },
     {
       "id": "more-everyday-verbs",
-      "title": "Meet, call, send, find",
+      "title": "Meet, send, play, stop",
       "nativeReads": "sample",
       "isTestOnly": false,
       "items": [
         {
           "kind": "word",
           "id": "word-do-meet",
-          "situation": "The Word Set \"Meet, call, send, find\"",
+          "situation": "The Word Set \"Meet, send, play, stop\"",
           "intent": "Say \"meet\" on its own.",
           "sentence": "statement"
         },
         {
           "kind": "word",
           "id": "word-do-call",
-          "situation": "The Word Set \"Meet, call, send, find\"",
+          "situation": "The Word Set \"Meet, send, play, stop\"",
           "intent": "Say \"call (on the phone)\" on its own.",
           "sentence": "statement"
         },
         {
           "kind": "word",
           "id": "word-do-send",
-          "situation": "The Word Set \"Meet, call, send, find\"",
+          "situation": "The Word Set \"Meet, send, play, stop\"",
           "intent": "Say \"send\" on its own.",
           "sentence": "statement"
         },
         {
           "kind": "word",
           "id": "word-do-find",
-          "situation": "The Word Set \"Meet, call, send, find\"",
+          "situation": "The Word Set \"Meet, send, play, stop\"",
           "intent": "Say \"look for\" on its own.",
           "sentence": "statement"
         },
         {
           "kind": "word",
           "id": "word-do-try",
-          "situation": "The Word Set \"Meet, call, send, find\"",
+          "situation": "The Word Set \"Meet, send, play, stop\"",
           "intent": "Say \"try (to see how it is)\" on its own.",
           "sentence": "statement"
         },
         {
           "kind": "word",
           "id": "word-do-teach",
-          "situation": "The Word Set \"Meet, call, send, find\"",
+          "situation": "The Word Set \"Meet, send, play, stop\"",
           "intent": "Say \"teach\" on its own.",
           "sentence": "statement"
         },
         {
           "kind": "word",
           "id": "word-do-start",
-          "situation": "The Word Set \"Meet, call, send, find\"",
+          "situation": "The Word Set \"Meet, send, play, stop\"",
           "intent": "Say \"start\" on its own.",
           "sentence": "statement"
         },
         {
           "kind": "word",
           "id": "word-do-stop",
-          "situation": "The Word Set \"Meet, call, send, find\"",
+          "situation": "The Word Set \"Meet, send, play, stop\"",
           "intent": "Say \"stop (doing something)\" on its own.",
           "sentence": "statement"
         },
         {
           "kind": "word",
           "id": "word-do-play",
-          "situation": "The Word Set \"Meet, call, send, find\"",
+          "situation": "The Word Set \"Meet, send, play, stop\"",
           "intent": "Say \"play\" on its own.",
           "sentence": "statement"
         },
         {
           "kind": "word",
           "id": "word-do-wash",
-          "situation": "The Word Set \"Meet, call, send, find\"",
+          "situation": "The Word Set \"Meet, send, play, stop\"",
           "intent": "Say \"wash (hands, dishes)\" on its own.",
           "sentence": "statement"
         }

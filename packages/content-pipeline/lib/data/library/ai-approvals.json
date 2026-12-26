@@ -13518,9 +13518,11 @@
   },
   "word-do-call": {
     "textHash": "13b8cab1f58441eb5f46a6fdba7b697b5cf4afcc224f5097ad39df78c7996d35",
-    "verdict": "approve",
-    "risk": "low",
-    "reasons": [],
+    "verdict": "hold",
+    "risk": "high",
+    "reasons": [
+      "The library map proposes: Cut. The voices cannot say it: both read the short word for \"call\" as the long word for \"telephone\". The set \"Meet, send, play, stop\" has eight words without it and \"find\"."
+    ],
     "scores": {
       "meaning": 2,
       "naturalness": 2,
@@ -13658,9 +13660,11 @@
   },
   "word-do-find": {
     "textHash": "01d68c44a9248bf5f26bc468cf535100f719e25ff44939ceadeb05b232f31452",
-    "verdict": "approve",
-    "risk": "low",
-    "reasons": [],
+    "verdict": "hold",
+    "risk": "high",
+    "reasons": [
+      "The library map proposes: Cut. The man's voice cannot say it: the tone of the word rises, and in the recording it measures high. A learner would copy another word."
+    ],
     "scores": {
       "meaning": 2,
       "naturalness": 2,
