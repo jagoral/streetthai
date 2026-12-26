@@ -73,6 +73,8 @@ export interface Sounds {
   readonly buttons: StepButtons;
   readonly names: ButtonNames;
   readonly isLast: boolean;
+  /** Whether a press of Done counts. It does once the last words stood still for a moment. */
+  readonly mayEnd: boolean;
   /** Whether anything is said, or is about to be. */
   readonly isSaying: boolean;
   /** Whether a screen reader may speak about the screen. A single word does not make it do so again. */
@@ -240,6 +242,7 @@ export function useSounds({
     buttons,
     names: namesOf(buttons, isLast ? "Done" : undefined),
     isLast,
+    mayEnd: isReady,
     isSaying: saying !== undefined || run.waits,
     isQuiet: saying?.kind !== "list" && !run.waits && run.isStill,
     status: run.hasFailed ? "failed" : status === "failed" ? "idle" : status,

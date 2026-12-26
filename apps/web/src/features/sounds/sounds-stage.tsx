@@ -90,6 +90,7 @@ export function SoundsStage({
     <main
       ref={page}
       data-slot="sounds"
+      data-may-end={sounds.mayEnd}
       className="flex h-dvh flex-col overflow-y-auto bg-background px-12 text-foreground"
     >
       <div className="mx-auto flex w-full max-w-260 flex-1 flex-col pb-9">

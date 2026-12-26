@@ -446,7 +446,9 @@ test("Done works for a click without a press before it, once the words were stil
   const { motion, log } = await open(3);
   await press("Done");
   expect(log).toEqual([]);
+  expect(document.querySelector('[data-may-end="true"]')).toBeNull();
   await glide(motion, 350);
+  expect(document.querySelector('[data-may-end="true"]')).not.toBeNull();
   await press("Done");
   expect(log).toEqual(["done"]);
 });

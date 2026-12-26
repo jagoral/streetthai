@@ -209,13 +209,9 @@ describe("one set", () => {
     await sounds.click();
     await expect.element(heading("Four new vowel letters")).toBeVisible();
     expect(app.address()).toBe("/sounds#4");
-    const done = page.getByRole("button", { name: "Done" });
-    await expect
-      .poll(async () => {
-        if (done.query() !== null) await done.click();
-        return app.address();
-      })
-      .toBe("/phrases/words/fruits");
+    await expect.poll(() => document.querySelector('[data-may-end="true"]')).not.toBeNull();
+    await page.getByRole("button", { name: "Done" }).click();
+    await expect.poll(app.address).toBe("/phrases/words/fruits");
     await expect.element(sounds).toHaveFocus();
     expect(local.has(soundsMarkKey), "Home still offers the screens before it").toBe(false);
   });
