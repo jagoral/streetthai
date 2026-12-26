@@ -1,6 +1,7 @@
 import type { RouteComponent } from "@tanstack/react-router";
 import { expect, test } from "vitest";
 import { page } from "vitest/browser";
+import { AppErrorView } from "../src/components/app-error-view.tsx";
 import { LearnerShell } from "../src/components/app-shell.tsx";
 import { PageNotFound, PageNotLoaded } from "../src/components/page-problem.tsx";
 import { mountPaths, useRidePage } from "./ball-ride-harness.tsx";
@@ -65,6 +66,16 @@ test("from 1024px the page stands beside the rail with a button as wide as its w
   const home = page.getByRole("link", { name: "Go to Home" });
   await expect.element(home).toBeVisible();
   expect(boxOf(home.element()).width).toBeLessThan(240);
+});
+
+test("from 1024px a page that failed has Try again too, as wide as its words", async () => {
+  await page.viewport(1280, 800);
+  mountProblem(() => <AppErrorView />, LearnerShell);
+  await expect.element(page.getByRole("alert")).toBeVisible();
+  const button = page.getByRole("button", { name: "Try again" });
+  await expect.element(button).toBeVisible();
+  expect(boxOf(button.element()).width).toBeLessThan(240);
+  expectReadable(page.getByRole("main").element());
 });
 
 function mountProblem(component: RouteComponent, layout?: RouteComponent) {

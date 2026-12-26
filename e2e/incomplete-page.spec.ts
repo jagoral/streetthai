@@ -105,6 +105,34 @@ test.describe("with the app stored on the phone", () => {
   });
 });
 
+for (const [name, viewport] of [
+  ["phone", { width: 390, height: 844 }],
+  ["laptop", { width: 1280, height: 800 }],
+] as const) {
+  test(`on a first visit on a ${name}, a tab whose files are gone opens by itself from the new version`, async ({
+    page,
+  }) => {
+    await page.setViewportSize(viewport);
+    const pages = await openWithout(page, anyScript, { pages: 0 });
+    await expect(page.locator("html")).toHaveAttribute("data-hydrated", "true");
+    await page.waitForLoadState("networkidle");
+    await page.route("**/assets/**", (route) =>
+      pages() > 1
+        ? route.fallback()
+        : route.fulfill({ status: 404, contentType: "application/json", body: "{}" }),
+    );
+    await page
+      .getByRole("navigation", { name: "Main" })
+      .getByRole("link", { name: "Settings" })
+      .click();
+    await expect.poll(pages).toBe(2);
+    await expect(page.locator("html")).toHaveAttribute("data-hydrated", "true");
+    await expect(page).toHaveURL("/settings");
+    await expect(page.getByRole("heading", { level: 1, name: "Settings" })).toBeVisible();
+    expect(pages()).toBe(2);
+  });
+}
+
 /** How long a slow line takes for the styles, in ms. */
 const slowAnswer = 2000;
 

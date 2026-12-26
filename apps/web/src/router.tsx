@@ -103,9 +103,16 @@ export function getRouter() {
   if (screenChange) router.subscribe("onRendered", landScreen);
   if (typeof window !== "undefined") {
     focusNewTitles(router);
-    stayWithoutSignal(router, createConnection());
-    const isSounding = () => context.audio.clipTime() !== undefined;
-    changeVersionCalmly(router.history, createSurroundings(isSounding));
+    const connection = createConnection();
+    stayWithoutSignal(router, connection);
+    changeVersionCalmly(
+      router.history,
+      createSurroundings({
+        isSounding: () => context.audio.clipTime() !== undefined,
+        onArrival: (tell) => router.subscribe("onResolved", tell),
+        doesServerAnswer: connection.doesServerAnswer,
+      }),
+    );
   }
   return router;
 }

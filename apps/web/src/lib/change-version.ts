@@ -7,6 +7,10 @@ export interface Surroundings {
   readonly onTakeover: (tell: () => void) => void;
   /** Tells when a file of the open version could not be loaded, because the new one replaced it. */
   readonly onFileGone: (tell: () => void) => void;
+  /** Tells when the page that a move leads to has loaded, or has failed. */
+  readonly onArrival: (tell: () => void) => void;
+  /** Whether the server answers, so that a full load does not end on the browser's own error page. */
+  readonly doesServerAnswer: () => Promise<boolean>;
   readonly isSounding: () => boolean;
   /** The open window, such as the checkout, which a full load would close. */
   readonly openWindow: () => Element | null;
@@ -22,12 +26,17 @@ export interface Surroundings {
  *
  * A file of the open version that is gone brings the change at once, because the page needs it to go on. An
  * open window and a text field hold that back, unless the Learner has moved on from it.
+ *
+ * On a first visit nothing is stored, so no version takes over and nothing tells of the new one. There a file
+ * that is gone loads the page that the Learner is on the way to, when the server answers. Each such load needs
+ * a move of the Learner before it, so there is no circle.
  */
 export function changeVersionCalmly(history: RouterHistory, surroundings: Surroundings): void {
   const { isSounding, openWindow, openField } = surroundings;
   let isWaiting = false;
   let left: Element | null = null;
   let from = history.location.pathname;
+  let isOnTheWay = false;
 
   /** The history writes the address a moment after it tells of a move, and a reload must not overtake it. */
   function change(): void {
@@ -35,17 +44,28 @@ export function changeVersionCalmly(history: RouterHistory, surroundings: Surrou
     surroundings.reload();
   }
 
-  history.subscribe(({ location }) => {
+  async function changeWithServer(): Promise<void> {
+    const { location } = history;
+    if ((await surroundings.doesServerAnswer()) && history.location === location) change();
+  }
+
+  history.subscribe(({ location, action }) => {
     const to = location.pathname;
     if (to === from) return;
     const isCalm = isTab(from) && isTab(to) && !isSounding() && openWindow() === null;
     left = openWindow() ?? openField();
     from = to;
+    isOnTheWay = action.type !== "REPLACE";
     if (isWaiting && isCalm) change();
   });
   surroundings.onFileGone(() => {
     const inUse = openWindow() ?? openField();
-    if (isWaiting && (inUse === null || inUse === left)) change();
+    if (inUse !== null && inUse !== left) return;
+    if (isWaiting) change();
+    else if (isOnTheWay) void changeWithServer();
+  });
+  surroundings.onArrival(() => {
+    isOnTheWay = false;
   });
   surroundings.onTakeover(() => {
     isWaiting = true;
@@ -53,9 +73,11 @@ export function changeVersionCalmly(history: RouterHistory, surroundings: Surrou
 }
 
 /** Listens to the browser. The first version that takes over an open page is the one the page came with. */
-export function createSurroundings(isSounding: () => boolean): Surroundings {
+export function createSurroundings(
+  app: Pick<Surroundings, "isSounding" | "onArrival" | "doesServerAnswer">,
+): Surroundings {
   return {
-    isSounding,
+    ...app,
     openWindow: () => document.querySelector("[role=dialog]"),
     openField: () => document.activeElement?.closest("input, textarea") ?? null,
     onTakeover: (tell) => {
