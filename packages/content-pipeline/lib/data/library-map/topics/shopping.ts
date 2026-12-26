@@ -8,7 +8,7 @@ export const shopping: MapTopic = {
   promise: "Bargain, pay and leave politely.",
   bestKnown: "lower-the-price",
   story:
-    "You and Nat cross the road to the market. You look and you bargain. Then the 7-Eleven, and iced drinks at a cafe. Who is paying?",
+    "You and Nat cross the road to the market. You look and you bargain. Then you go to the 7-Eleven, and to a cafe, where the bill comes. Who is paying?",
   cultureNotes: [],
   scenes: [
     {

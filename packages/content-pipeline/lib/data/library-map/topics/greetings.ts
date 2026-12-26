@@ -220,7 +220,7 @@ export const greetings: MapTopic = {
     },
     {
       id: "yes-and-no",
-      title: "Short answers",
+      title: "Answer a question",
       phrases: [
         {
           id: "thats-right",

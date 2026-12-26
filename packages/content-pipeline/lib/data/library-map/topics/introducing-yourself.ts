@@ -9,7 +9,7 @@ export const introducingYourself: MapTopic = {
   promise: "Say where you are from, how you are and what you do.",
   bestKnown: "where-from",
   story:
-    "You and Bee tell each other where you are from and how you are. Then “Your first conversation” shows what you can say already. Later you eat together and talk about work.",
+    "You and Bee tell each other where you are from and how you are. In “Your first conversation” you say it all in one talk. Later you eat together and talk about work.",
   cultureNotes: [
     {
       title: "What to call people",

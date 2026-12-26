@@ -8,7 +8,7 @@ export const reactions: MapTopic = {
   promise: "React out loud, not just with a smile.",
   bestKnown: "so-cute",
   story:
-    "Nat is awake and comes over. First the photos: a puppy, a beach, a bad haircut. Then the news: lost sunglasses, a driving test, a new baby. Over coffee, you two make a plan.",
+    "Nat is awake and comes over. First the photos: a puppy, a beach, a bad haircut, a cake Nat baked. Then lost sunglasses, a driving test, a new baby. Over coffee, you make a plan.",
   cultureNotes: [],
   scenes: [
     {

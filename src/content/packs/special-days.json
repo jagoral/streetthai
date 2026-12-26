@@ -10,22 +10,10 @@
     "cultureNotes": [],
     "scenes": [
       {
-        "id": "good-wishes",
-        "title": "Holidays and wishes",
-        "phrases": [
-          "happy-birthday",
-          "happy-new-year",
-          "happy-songkran",
-          "dont-splash-me",
-          "good-luck",
-          "get-well-soon",
-          "sorry-for-your-loss"
-        ]
-      },
-      {
         "id": "a-party",
         "title": "A party",
         "phrases": [
+          "happy-birthday",
           "when-is-your-birthday",
           "my-birthday-in-may",
           "this-is-a-present",
@@ -33,6 +21,11 @@
           "my-treat",
           "photo-together"
         ]
+      },
+      {
+        "id": "good-wishes",
+        "title": "Holidays and wishes",
+        "phrases": ["happy-new-year", "happy-songkran", "dont-splash-me", "good-luck"]
       }
     ],
     "bestKnown": "happy-birthday"
@@ -293,1418 +286,6 @@
           }
         }
       ]
-    },
-    {
-      "id": "happy-new-year",
-      "status": "generated",
-      "meaning": "Happy New Year!",
-      "tip": "Sà-wàt-dii is hello, but here it is a good wish. People say it on the first of January and again at Songkran.",
-      "lines": {
-        "male": {
-          "thai": "สวัสดีปีใหม่ครับ",
-          "particle": "kráp",
-          "syllables": [
-            {
-              "soundSpelling": "sà",
-              "tone": "low",
-              "joinsNext": true
-            },
-            {
-              "soundSpelling": "wàt",
-              "tone": "low",
-              "joinsNext": true
-            },
-            {
-              "soundSpelling": "dii",
-              "tone": "mid",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "bpii",
-              "tone": "mid",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "mài",
-              "tone": "low",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "kráp",
-              "tone": "high",
-              "joinsNext": false
-            }
-          ],
-          "wordMeanings": ["hello", "year", "new"],
-          "clip": {
-            "url": "https://audio.streetthai.app/preview/special-days/happy-new-year-male-5bac55131e6b.mp3",
-            "source": "preview",
-            "timing": {
-              "starts": [0.18, 0.32, 0.58, 0.88, 1.08, 1.44],
-              "ends": [0.26, 0.58, 0.88, 1.08, 1.44, 1.76],
-              "length": 1.93
-            }
-          }
-        },
-        "female": {
-          "thai": "สวัสดีปีใหม่ค่ะ",
-          "particle": "kâ",
-          "syllables": [
-            {
-              "soundSpelling": "sà",
-              "tone": "low",
-              "joinsNext": true
-            },
-            {
-              "soundSpelling": "wàt",
-              "tone": "low",
-              "joinsNext": true
-            },
-            {
-              "soundSpelling": "dii",
-              "tone": "mid",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "bpii",
-              "tone": "mid",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "mài",
-              "tone": "low",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "kâ",
-              "tone": "falling",
-              "joinsNext": false
-            }
-          ],
-          "wordMeanings": ["hello", "year", "new"],
-          "clip": {
-            "url": "https://audio.streetthai.app/preview/special-days/happy-new-year-female-c152420779ac.mp3",
-            "source": "preview",
-            "timing": {
-              "starts": [0.2, 0.34, 0.6, 0.86, 1.04, 1.46],
-              "ends": [0.28, 0.58, 0.84, 1.04, 1.44, 1.78],
-              "length": 1.96
-            }
-          }
-        }
-      },
-      "replyVariants": [
-        {
-          "meaning": "Happy New Year to you too!",
-          "lines": {
-            "male": {
-              "thai": "สวัสดีปีใหม่เช่นกันครับ",
-              "particle": "kráp",
-              "syllables": [
-                {
-                  "soundSpelling": "sà",
-                  "tone": "low",
-                  "joinsNext": true
-                },
-                {
-                  "soundSpelling": "wàt",
-                  "tone": "low",
-                  "joinsNext": true
-                },
-                {
-                  "soundSpelling": "dii",
-                  "tone": "mid",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "bpii",
-                  "tone": "mid",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "mài",
-                  "tone": "low",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "chên",
-                  "tone": "falling",
-                  "joinsNext": true
-                },
-                {
-                  "soundSpelling": "gan",
-                  "tone": "mid",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "kráp",
-                  "tone": "high",
-                  "joinsNext": false
-                }
-              ],
-              "wordMeanings": ["hello", "year", "new", "likewise"],
-              "clip": {
-                "url": "https://audio.streetthai.app/preview/special-days/happy-new-year-reply-1-male-11f91e9bd7f3.mp3",
-                "source": "preview",
-                "timing": {
-                  "starts": [0.22, 0.36, 0.6, 0.88, 1.08, 1.38, 1.68, 1.92],
-                  "ends": [0.28, 0.58, 0.88, 1.08, 1.36, 1.68, 1.92, 2.22],
-                  "length": 2.32
-                }
-              }
-            },
-            "female": {
-              "thai": "สวัสดีปีใหม่เช่นกันค่ะ",
-              "particle": "kâ",
-              "syllables": [
-                {
-                  "soundSpelling": "sà",
-                  "tone": "low",
-                  "joinsNext": true
-                },
-                {
-                  "soundSpelling": "wàt",
-                  "tone": "low",
-                  "joinsNext": true
-                },
-                {
-                  "soundSpelling": "dii",
-                  "tone": "mid",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "bpii",
-                  "tone": "mid",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "mài",
-                  "tone": "low",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "chên",
-                  "tone": "falling",
-                  "joinsNext": true
-                },
-                {
-                  "soundSpelling": "gan",
-                  "tone": "mid",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "kâ",
-                  "tone": "falling",
-                  "joinsNext": false
-                }
-              ],
-              "wordMeanings": ["hello", "year", "new", "likewise"],
-              "clip": {
-                "url": "https://audio.streetthai.app/preview/special-days/happy-new-year-reply-1-female-4524542a84e1.mp3",
-                "source": "preview",
-                "timing": {
-                  "starts": [0.22, 0.34, 0.58, 0.86, 1.08, 1.36, 1.72, 2.04],
-                  "ends": [0.3, 0.58, 0.86, 1.08, 1.36, 1.72, 2.04, 2.34],
-                  "length": 2.53
-                }
-              }
-            }
-          }
-        },
-        {
-          "meaning": "Are you going anywhere?",
-          "lines": {
-            "male": {
-              "thai": "ไปเที่ยวไหนไหมครับ",
-              "particle": "kráp",
-              "syllables": [
-                {
-                  "soundSpelling": "bpai",
-                  "tone": "mid",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "tîao",
-                  "tone": "falling",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "nǎi",
-                  "tone": "rising",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "mái",
-                  "tone": "high",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "kráp",
-                  "tone": "high",
-                  "joinsNext": false
-                }
-              ],
-              "wordMeanings": ["go", "sightsee", "where", "or not?"],
-              "clip": {
-                "url": "https://audio.streetthai.app/preview/special-days/happy-new-year-reply-2-male-a13698fda329.mp3",
-                "source": "preview",
-                "timing": {
-                  "starts": [0.16, 0.36, 0.74, 0.94, 1.14],
-                  "ends": [0.36, 0.74, 0.94, 1.12, 1.38],
-                  "length": 1.62
-                }
-              }
-            },
-            "female": {
-              "thai": "ไปเที่ยวไหนไหมคะ",
-              "particle": "ká",
-              "syllables": [
-                {
-                  "soundSpelling": "bpai",
-                  "tone": "mid",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "tîao",
-                  "tone": "falling",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "nǎi",
-                  "tone": "rising",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "mái",
-                  "tone": "high",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "ká",
-                  "tone": "high",
-                  "joinsNext": false
-                }
-              ],
-              "wordMeanings": ["go", "sightsee", "where", "or not?"],
-              "clip": {
-                "url": "https://audio.streetthai.app/preview/special-days/happy-new-year-reply-2-female-c44bc4c3fcc4.mp3",
-                "source": "preview",
-                "timing": {
-                  "starts": [0.08, 0.26, 0.66, 0.9, 1.14],
-                  "ends": [0.26, 0.66, 0.9, 1.12, 1.38],
-                  "length": 1.59
-                }
-              }
-            }
-          }
-        }
-      ]
-    },
-    {
-      "id": "happy-songkran",
-      "status": "generated",
-      "meaning": "Happy Songkran!",
-      "tip": "Songkran is from 13 to 15 April. You can also say sà-wàt-dii bpii mài, happy new year.",
-      "lines": {
-        "male": {
-          "thai": "สุขสันต์วันสงกรานต์ครับ",
-          "particle": "kráp",
-          "syllables": [
-            {
-              "soundSpelling": "sùk",
-              "tone": "low",
-              "joinsNext": true
-            },
-            {
-              "soundSpelling": "sǎn",
-              "tone": "rising",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "wan",
-              "tone": "mid",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "sǒng",
-              "tone": "rising",
-              "joinsNext": true
-            },
-            {
-              "soundSpelling": "graan",
-              "tone": "mid",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "kráp",
-              "tone": "high",
-              "joinsNext": false
-            }
-          ],
-          "wordMeanings": ["happy", "day", "Songkran"],
-          "clip": {
-            "url": "https://audio.streetthai.app/preview/special-days/happy-songkran-male-061bffd0ee95.mp3",
-            "source": "preview",
-            "timing": {
-              "starts": [0.22, 0.56, 0.9, 1.14, 1.4, 1.84],
-              "ends": [0.56, 0.9, 1.14, 1.4, 1.84, 2.2],
-              "length": 2.32
-            }
-          }
-        },
-        "female": {
-          "thai": "สุขสันต์วันสงกรานต์ค่ะ",
-          "particle": "kâ",
-          "syllables": [
-            {
-              "soundSpelling": "sùk",
-              "tone": "low",
-              "joinsNext": true
-            },
-            {
-              "soundSpelling": "sǎn",
-              "tone": "rising",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "wan",
-              "tone": "mid",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "sǒng",
-              "tone": "rising",
-              "joinsNext": true
-            },
-            {
-              "soundSpelling": "graan",
-              "tone": "mid",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "kâ",
-              "tone": "falling",
-              "joinsNext": false
-            }
-          ],
-          "wordMeanings": ["happy", "day", "Songkran"],
-          "clip": {
-            "url": "https://audio.streetthai.app/preview/special-days/happy-songkran-female-34fdf381e71e.mp3",
-            "source": "preview",
-            "timing": {
-              "starts": [0.22, 0.5, 0.82, 1.04, 1.3, 1.76],
-              "ends": [0.5, 0.82, 1.04, 1.28, 1.74, 2.12],
-              "length": 2.3
-            }
-          }
-        }
-      },
-      "replyVariants": [
-        {
-          "meaning": "Happy Songkran!",
-          "lines": {
-            "male": {
-              "thai": "สุขสันต์วันสงกรานต์ครับ",
-              "particle": "kráp",
-              "syllables": [
-                {
-                  "soundSpelling": "sùk",
-                  "tone": "low",
-                  "joinsNext": true
-                },
-                {
-                  "soundSpelling": "sǎn",
-                  "tone": "rising",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "wan",
-                  "tone": "mid",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "sǒng",
-                  "tone": "rising",
-                  "joinsNext": true
-                },
-                {
-                  "soundSpelling": "graan",
-                  "tone": "mid",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "kráp",
-                  "tone": "high",
-                  "joinsNext": false
-                }
-              ],
-              "wordMeanings": ["happy", "day", "Songkran"],
-              "clip": {
-                "url": "https://audio.streetthai.app/preview/special-days/happy-songkran-reply-1-male-19cbdff77874.mp3",
-                "source": "preview",
-                "timing": {
-                  "starts": [0.22, 0.56, 0.9, 1.14, 1.4, 1.82],
-                  "ends": [0.52, 0.88, 1.14, 1.4, 1.82, 2.18],
-                  "length": 2.32
-                }
-              }
-            },
-            "female": {
-              "thai": "สุขสันต์วันสงกรานต์ค่ะ",
-              "particle": "kâ",
-              "syllables": [
-                {
-                  "soundSpelling": "sùk",
-                  "tone": "low",
-                  "joinsNext": true
-                },
-                {
-                  "soundSpelling": "sǎn",
-                  "tone": "rising",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "wan",
-                  "tone": "mid",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "sǒng",
-                  "tone": "rising",
-                  "joinsNext": true
-                },
-                {
-                  "soundSpelling": "graan",
-                  "tone": "mid",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "kâ",
-                  "tone": "falling",
-                  "joinsNext": false
-                }
-              ],
-              "wordMeanings": ["happy", "day", "Songkran"],
-              "clip": {
-                "url": "https://audio.streetthai.app/preview/special-days/happy-songkran-reply-1-female-9f84d5a17389.mp3",
-                "source": "preview",
-                "timing": {
-                  "starts": [0.22, 0.5, 0.82, 1.04, 1.3, 1.76],
-                  "ends": [0.5, 0.82, 1.04, 1.28, 1.76, 2.08],
-                  "length": 2.32
-                }
-              }
-            }
-          }
-        },
-        {
-          "meaning": "Let's go out together.",
-          "lines": {
-            "male": {
-              "thai": "ไปเที่ยวด้วยกันนะครับ",
-              "particle": "kráp",
-              "syllables": [
-                {
-                  "soundSpelling": "bpai",
-                  "tone": "mid",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "tîao",
-                  "tone": "falling",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "dûai",
-                  "tone": "falling",
-                  "joinsNext": true
-                },
-                {
-                  "soundSpelling": "gan",
-                  "tone": "mid",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "ná",
-                  "tone": "high",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "kráp",
-                  "tone": "high",
-                  "joinsNext": false
-                }
-              ],
-              "wordMeanings": ["go", "sightsee", "together", "okay?"],
-              "clip": {
-                "url": "https://audio.streetthai.app/preview/special-days/happy-songkran-reply-2-male-3c505996b7cd.mp3",
-                "source": "preview",
-                "timing": {
-                  "starts": [0.18, 0.42, 0.82, 1.02, 1.22, 1.36],
-                  "ends": [0.42, 0.8, 1, 1.2, 1.34, 1.62],
-                  "length": 1.8
-                }
-              }
-            },
-            "female": {
-              "thai": "ไปเที่ยวด้วยกันนะคะ",
-              "particle": "ká",
-              "syllables": [
-                {
-                  "soundSpelling": "bpai",
-                  "tone": "mid",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "tîao",
-                  "tone": "falling",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "dûai",
-                  "tone": "falling",
-                  "joinsNext": true
-                },
-                {
-                  "soundSpelling": "gan",
-                  "tone": "mid",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "ná",
-                  "tone": "high",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "ká",
-                  "tone": "high",
-                  "joinsNext": false
-                }
-              ],
-              "wordMeanings": ["go", "sightsee", "together", "okay?"],
-              "clip": {
-                "url": "https://audio.streetthai.app/preview/special-days/happy-songkran-reply-2-female-68e67fe31d29.mp3",
-                "source": "preview",
-                "timing": {
-                  "starts": [0.1, 0.28, 0.62, 0.8, 0.98, 1.16],
-                  "ends": [0.28, 0.62, 0.8, 0.98, 1.14, 1.42],
-                  "length": 1.7
-                }
-              }
-            }
-          }
-        }
-      ]
-    },
-    {
-      "id": "dont-splash-me",
-      "status": "generated",
-      "meaning": "Please don't splash me!",
-      "tip": "Say it with a smile, and hold up your phone or bag to show why.",
-      "lines": {
-        "male": {
-          "thai": "อย่าสาดนะครับ",
-          "particle": "kráp",
-          "syllables": [
-            {
-              "soundSpelling": "yàa",
-              "tone": "low",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "sàat",
-              "tone": "low",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "ná",
-              "tone": "high",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "kráp",
-              "tone": "high",
-              "joinsNext": false
-            }
-          ],
-          "wordMeanings": ["do not", "splash", "okay?"],
-          "clip": {
-            "url": "https://audio.streetthai.app/preview/special-days/dont-splash-me-male-b75d5dd127d4.mp3",
-            "source": "preview",
-            "timing": {
-              "starts": [0.2, 0.58, 1, 1.14],
-              "ends": [0.54, 1, 1.14, 1.58],
-              "length": 1.75
-            }
-          }
-        },
-        "female": {
-          "thai": "อย่าสาดนะคะ",
-          "particle": "ká",
-          "syllables": [
-            {
-              "soundSpelling": "yàa",
-              "tone": "low",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "sàat",
-              "tone": "low",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "ná",
-              "tone": "high",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "ká",
-              "tone": "high",
-              "joinsNext": false
-            }
-          ],
-          "wordMeanings": ["do not", "splash", "okay?"],
-          "clip": {
-            "url": "https://audio.streetthai.app/preview/special-days/dont-splash-me-female-818219170f9c.mp3",
-            "source": "preview",
-            "timing": {
-              "starts": [0.2, 0.52, 0.98, 1.14],
-              "ends": [0.5, 0.96, 1.14, 1.56],
-              "length": 1.83
-            }
-          }
-        }
-      },
-      "replyVariants": [
-        {
-          "meaning": "OK, you can pass.",
-          "lines": {
-            "male": {
-              "thai": "ได้ ไปได้เลยครับ",
-              "particle": "kráp",
-              "syllables": [
-                {
-                  "soundSpelling": "dâai",
-                  "tone": "falling",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "bpai",
-                  "tone": "mid",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "dâai",
-                  "tone": "falling",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "ləəi",
-                  "tone": "mid",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "kráp",
-                  "tone": "high",
-                  "joinsNext": false
-                }
-              ],
-              "wordMeanings": ["can", "go", "can", "go ahead"],
-              "clip": {
-                "url": "https://audio.streetthai.app/preview/special-days/dont-splash-me-reply-1-male-67699ccede5d.mp3",
-                "source": "preview",
-                "timing": {
-                  "starts": [0.22, 1.5, 1.7, 1.92, 2.12],
-                  "ends": [0.74, 1.7, 1.92, 2.12, 2.42],
-                  "length": 2.51
-                }
-              }
-            },
-            "female": {
-              "thai": "ได้ ไปได้เลยค่ะ",
-              "particle": "kâ",
-              "syllables": [
-                {
-                  "soundSpelling": "dâai",
-                  "tone": "falling",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "bpai",
-                  "tone": "mid",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "dâai",
-                  "tone": "falling",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "ləəi",
-                  "tone": "mid",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "kâ",
-                  "tone": "falling",
-                  "joinsNext": false
-                }
-              ],
-              "wordMeanings": ["can", "go", "can", "go ahead"],
-              "clip": {
-                "url": "https://audio.streetthai.app/preview/special-days/dont-splash-me-reply-1-female-0ad800011547.mp3",
-                "source": "preview",
-                "timing": {
-                  "starts": [0.18, 1.44, 1.64, 1.86, 2.1],
-                  "ends": [0.72, 1.62, 1.86, 2.08, 2.38],
-                  "length": 2.51
-                }
-              }
-            }
-          }
-        },
-        {
-          "meaning": "Just a little!",
-          "lines": {
-            "male": {
-              "thai": "นิดเดียวเองครับ",
-              "particle": "kráp",
-              "syllables": [
-                {
-                  "soundSpelling": "nít",
-                  "tone": "high",
-                  "joinsNext": true
-                },
-                {
-                  "soundSpelling": "diao",
-                  "tone": "mid",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "eeng",
-                  "tone": "mid",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "kráp",
-                  "tone": "high",
-                  "joinsNext": false
-                }
-              ],
-              "wordMeanings": ["just a little", "only"],
-              "clip": {
-                "url": "https://audio.streetthai.app/preview/special-days/dont-splash-me-reply-2-male-2a98206c0705.mp3",
-                "source": "preview",
-                "timing": {
-                  "starts": [0.3, 0.64, 1, 1.26],
-                  "ends": [0.6, 1, 1.24, 1.64],
-                  "length": 1.85
-                }
-              }
-            },
-            "female": {
-              "thai": "นิดเดียวเองค่ะ",
-              "particle": "kâ",
-              "syllables": [
-                {
-                  "soundSpelling": "nít",
-                  "tone": "high",
-                  "joinsNext": true
-                },
-                {
-                  "soundSpelling": "diao",
-                  "tone": "mid",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "eeng",
-                  "tone": "mid",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "kâ",
-                  "tone": "falling",
-                  "joinsNext": false
-                }
-              ],
-              "wordMeanings": ["just a little", "only"],
-              "clip": {
-                "url": "https://audio.streetthai.app/preview/special-days/dont-splash-me-reply-2-female-d9bf57142414.mp3",
-                "source": "preview",
-                "timing": {
-                  "starts": [0.16, 0.46, 0.8, 1.1],
-                  "ends": [0.42, 0.8, 1.1, 1.48],
-                  "length": 1.75
-                }
-              }
-            }
-          }
-        }
-      ]
-    },
-    {
-      "id": "good-luck",
-      "status": "generated",
-      "meaning": "Good luck!",
-      "tip": "Say it before an exam or a new job. People also say chôok dii when they say goodbye.",
-      "lines": {
-        "male": {
-          "thai": "โชคดีนะครับ",
-          "particle": "kráp",
-          "syllables": [
-            {
-              "soundSpelling": "chôok",
-              "tone": "falling",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "dii",
-              "tone": "mid",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "ná",
-              "tone": "high",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "kráp",
-              "tone": "high",
-              "joinsNext": false
-            }
-          ],
-          "wordMeanings": ["luck", "good", "softens"],
-          "clip": {
-            "url": "https://audio.streetthai.app/preview/special-days/good-luck-male-a3bf2ea8f80e.mp3",
-            "source": "preview",
-            "timing": {
-              "starts": [0.22, 0.64, 0.84, 1],
-              "ends": [0.64, 0.84, 1, 1.3],
-              "length": 1.49
-            }
-          }
-        },
-        "female": {
-          "thai": "โชคดีนะคะ",
-          "particle": "ká",
-          "syllables": [
-            {
-              "soundSpelling": "chôok",
-              "tone": "falling",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "dii",
-              "tone": "mid",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "ná",
-              "tone": "high",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "ká",
-              "tone": "high",
-              "joinsNext": false
-            }
-          ],
-          "wordMeanings": ["luck", "good", "softens"],
-          "clip": {
-            "url": "https://audio.streetthai.app/preview/special-days/good-luck-female-f2bd92878307.mp3",
-            "source": "preview",
-            "timing": {
-              "starts": [0.18, 0.62, 0.84, 1.02],
-              "ends": [0.6, 0.84, 1.02, 1.38],
-              "length": 1.65
-            }
-          }
-        }
-      },
-      "replyVariants": [
-        {
-          "meaning": "Thank you!",
-          "lines": {
-            "male": {
-              "thai": "ขอบคุณครับ",
-              "particle": "kráp",
-              "syllables": [
-                {
-                  "soundSpelling": "kɔ̀ɔp",
-                  "tone": "low",
-                  "joinsNext": true
-                },
-                {
-                  "soundSpelling": "kun",
-                  "tone": "mid",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "kráp",
-                  "tone": "high",
-                  "joinsNext": false
-                }
-              ],
-              "wordMeanings": ["thank you"],
-              "clip": {
-                "url": "https://audio.streetthai.app/preview/greetings/thank-you-male-be670d876822.mp3",
-                "source": "preview",
-                "timing": {
-                  "starts": [0.22, 0.6, 0.88],
-                  "ends": [0.58, 0.88, 1.3],
-                  "length": 1.65
-                }
-              }
-            },
-            "female": {
-              "thai": "ขอบคุณค่ะ",
-              "particle": "kâ",
-              "syllables": [
-                {
-                  "soundSpelling": "kɔ̀ɔp",
-                  "tone": "low",
-                  "joinsNext": true
-                },
-                {
-                  "soundSpelling": "kun",
-                  "tone": "mid",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "kâ",
-                  "tone": "falling",
-                  "joinsNext": false
-                }
-              ],
-              "wordMeanings": ["thank you"],
-              "clip": {
-                "url": "https://audio.streetthai.app/preview/greetings/thank-you-female-48b868ba198f.mp3",
-                "source": "preview",
-                "timing": {
-                  "starts": [0.16, 0.52, 0.9],
-                  "ends": [0.52, 0.88, 1.36],
-                  "length": 1.59
-                }
-              }
-            }
-          }
-        },
-        {
-          "meaning": "I'm a bit nervous.",
-          "lines": {
-            "male": {
-              "thai": "ตื่นเต้นนิดหน่อยครับ",
-              "particle": "kráp",
-              "syllables": [
-                {
-                  "soundSpelling": "dtʉ̀ʉn",
-                  "tone": "low",
-                  "joinsNext": true
-                },
-                {
-                  "soundSpelling": "dtên",
-                  "tone": "falling",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "nít",
-                  "tone": "high",
-                  "joinsNext": true
-                },
-                {
-                  "soundSpelling": "nɔ̀i",
-                  "tone": "low",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "kráp",
-                  "tone": "high",
-                  "joinsNext": false
-                }
-              ],
-              "wordMeanings": ["nervous", "a little"],
-              "clip": {
-                "url": "https://audio.streetthai.app/preview/special-days/good-luck-reply-2-male-52d667a75f78.mp3",
-                "source": "preview",
-                "timing": {
-                  "starts": [0.12, 0.36, 0.78, 1, 1.34],
-                  "ends": [0.36, 0.78, 1, 1.34, 1.68],
-                  "length": 1.91
-                }
-              }
-            },
-            "female": {
-              "thai": "ตื่นเต้นนิดหน่อยค่ะ",
-              "particle": "kâ",
-              "syllables": [
-                {
-                  "soundSpelling": "dtʉ̀ʉn",
-                  "tone": "low",
-                  "joinsNext": true
-                },
-                {
-                  "soundSpelling": "dtên",
-                  "tone": "falling",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "nít",
-                  "tone": "high",
-                  "joinsNext": true
-                },
-                {
-                  "soundSpelling": "nɔ̀i",
-                  "tone": "low",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "kâ",
-                  "tone": "falling",
-                  "joinsNext": false
-                }
-              ],
-              "wordMeanings": ["nervous", "a little"],
-              "clip": {
-                "url": "https://audio.streetthai.app/preview/special-days/good-luck-reply-2-female-693477a6af14.mp3",
-                "source": "preview",
-                "timing": {
-                  "starts": [0.1, 0.4, 0.8, 1.02, 1.42],
-                  "ends": [0.38, 0.78, 1.02, 1.42, 1.7],
-                  "length": 1.93
-                }
-              }
-            }
-          }
-        }
-      ]
-    },
-    {
-      "id": "get-well-soon",
-      "status": "generated",
-      "meaning": "Get well soon!",
-      "tip": "Hǎai also means missing, but here it means that an illness goes away. It fits a friend and an older person.",
-      "lines": {
-        "male": {
-          "thai": "หายเร็วๆ นะครับ",
-          "particle": "kráp",
-          "syllables": [
-            {
-              "soundSpelling": "hǎai",
-              "tone": "rising",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "reo",
-              "tone": "mid",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "reo",
-              "tone": "mid",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "ná",
-              "tone": "high",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "kráp",
-              "tone": "high",
-              "joinsNext": false
-            }
-          ],
-          "wordMeanings": ["get well", "quickly", "quickly", "softens"],
-          "clip": {
-            "url": "https://audio.streetthai.app/preview/special-days/get-well-soon-male-fc4d66288277.mp3",
-            "source": "preview",
-            "timing": {
-              "starts": [0.32, 0.58, 0.84, 1.72, 1.88],
-              "ends": [0.56, 0.84, 1.24, 1.88, 2.16],
-              "length": 2.3
-            }
-          }
-        },
-        "female": {
-          "thai": "หายเร็วๆ นะคะ",
-          "particle": "ká",
-          "syllables": [
-            {
-              "soundSpelling": "hǎai",
-              "tone": "rising",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "reo",
-              "tone": "mid",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "reo",
-              "tone": "mid",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "ná",
-              "tone": "high",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "ká",
-              "tone": "high",
-              "joinsNext": false
-            }
-          ],
-          "wordMeanings": ["get well", "quickly", "quickly", "softens"],
-          "clip": {
-            "url": "https://audio.streetthai.app/preview/special-days/get-well-soon-female-9152aa9ed528.mp3",
-            "source": "preview",
-            "timing": {
-              "starts": [0.24, 0.5, 0.76, 1.12, 1.28],
-              "ends": [0.5, 0.76, 1.08, 1.28, 1.58],
-              "length": 1.8
-            }
-          }
-        }
-      },
-      "replyVariants": [
-        {
-          "meaning": "Thank you.",
-          "lines": {
-            "male": {
-              "thai": "ขอบคุณครับ",
-              "particle": "kráp",
-              "syllables": [
-                {
-                  "soundSpelling": "kɔ̀ɔp",
-                  "tone": "low",
-                  "joinsNext": true
-                },
-                {
-                  "soundSpelling": "kun",
-                  "tone": "mid",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "kráp",
-                  "tone": "high",
-                  "joinsNext": false
-                }
-              ],
-              "wordMeanings": ["thank you"],
-              "clip": {
-                "url": "https://audio.streetthai.app/preview/greetings/thank-you-male-be670d876822.mp3",
-                "source": "preview",
-                "timing": {
-                  "starts": [0.22, 0.6, 0.88],
-                  "ends": [0.58, 0.88, 1.3],
-                  "length": 1.65
-                }
-              }
-            },
-            "female": {
-              "thai": "ขอบคุณค่ะ",
-              "particle": "kâ",
-              "syllables": [
-                {
-                  "soundSpelling": "kɔ̀ɔp",
-                  "tone": "low",
-                  "joinsNext": true
-                },
-                {
-                  "soundSpelling": "kun",
-                  "tone": "mid",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "kâ",
-                  "tone": "falling",
-                  "joinsNext": false
-                }
-              ],
-              "wordMeanings": ["thank you"],
-              "clip": {
-                "url": "https://audio.streetthai.app/preview/greetings/thank-you-female-48b868ba198f.mp3",
-                "source": "preview",
-                "timing": {
-                  "starts": [0.16, 0.52, 0.9],
-                  "ends": [0.52, 0.88, 1.36],
-                  "length": 1.59
-                }
-              }
-            }
-          }
-        },
-        {
-          "meaning": "I feel better already.",
-          "lines": {
-            "male": {
-              "thai": "ดีขึ้นแล้วครับ",
-              "particle": "kráp",
-              "syllables": [
-                {
-                  "soundSpelling": "dii",
-                  "tone": "mid",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "kʉ̂n",
-                  "tone": "falling",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "lɛ́ɛo",
-                  "tone": "high",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "kráp",
-                  "tone": "high",
-                  "joinsNext": false
-                }
-              ],
-              "wordMeanings": ["good", "up", "already"],
-              "clip": {
-                "url": "https://audio.streetthai.app/preview/special-days/get-well-soon-reply-2-male-0c7596e3fb3c.mp3",
-                "source": "preview",
-                "timing": {
-                  "starts": [0.24, 0.5, 0.7, 0.92],
-                  "ends": [0.5, 0.7, 0.92, 1.3],
-                  "length": 1.62
-                }
-              }
-            },
-            "female": {
-              "thai": "ดีขึ้นแล้วค่ะ",
-              "particle": "kâ",
-              "syllables": [
-                {
-                  "soundSpelling": "dii",
-                  "tone": "mid",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "kʉ̂n",
-                  "tone": "falling",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "lɛ́ɛo",
-                  "tone": "high",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "kâ",
-                  "tone": "falling",
-                  "joinsNext": false
-                }
-              ],
-              "wordMeanings": ["good", "up", "already"],
-              "clip": {
-                "url": "https://audio.streetthai.app/preview/special-days/get-well-soon-reply-2-female-27ef37c31bd6.mp3",
-                "source": "preview",
-                "timing": {
-                  "starts": [0.26, 0.52, 0.72, 1.04],
-                  "ends": [0.52, 0.72, 1.04, 1.32],
-                  "length": 1.59
-                }
-              }
-            }
-          }
-        }
-      ]
-    },
-    {
-      "id": "sorry-for-your-loss",
-      "status": "generated",
-      "meaning": "I'm so sorry for your loss.",
-      "tip": "Say it quietly, and do not smile. At a funeral, put your palms together (a wai) as you say it.",
-      "lines": {
-        "male": {
-          "thai": "เสียใจด้วยนะครับ",
-          "particle": "kráp",
-          "syllables": [
-            {
-              "soundSpelling": "sǐa",
-              "tone": "rising",
-              "joinsNext": true
-            },
-            {
-              "soundSpelling": "jai",
-              "tone": "mid",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "dûai",
-              "tone": "falling",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "ná",
-              "tone": "high",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "kráp",
-              "tone": "high",
-              "joinsNext": false
-            }
-          ],
-          "wordMeanings": ["feel sad", "with you", "softens"],
-          "clip": {
-            "url": "https://audio.streetthai.app/preview/reactions/sorry-for-your-loss-male-1ff3ce423a46.mp3",
-            "source": "preview",
-            "timing": {
-              "starts": [0.24, 0.6, 0.92, 1.14, 1.3],
-              "ends": [0.6, 0.9, 1.14, 1.3, 1.6],
-              "length": 1.78
-            }
-          }
-        },
-        "female": {
-          "thai": "เสียใจด้วยนะคะ",
-          "particle": "ká",
-          "syllables": [
-            {
-              "soundSpelling": "sǐa",
-              "tone": "rising",
-              "joinsNext": true
-            },
-            {
-              "soundSpelling": "jai",
-              "tone": "mid",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "dûai",
-              "tone": "falling",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "ná",
-              "tone": "high",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "ká",
-              "tone": "high",
-              "joinsNext": false
-            }
-          ],
-          "wordMeanings": ["feel sad", "with you", "softens"],
-          "clip": {
-            "url": "https://audio.streetthai.app/preview/reactions/sorry-for-your-loss-female-d5131db03c55.mp3",
-            "source": "preview",
-            "timing": {
-              "starts": [0.22, 0.54, 0.86, 1.08, 1.24],
-              "ends": [0.54, 0.84, 1.08, 1.24, 1.56],
-              "length": 1.85
-            }
-          }
-        }
-      },
-      "cue": "A friend tells you that their grandmother has died.",
-      "replyVariants": []
     },
     {
       "id": "when-is-your-birthday",
@@ -3315,6 +1896,1090 @@
                   "starts": [0.1, 0.38, 0.72, 1.06],
                   "ends": [0.34, 0.7, 1.06, 1.32],
                   "length": 1.52
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "happy-new-year",
+      "status": "generated",
+      "meaning": "Happy New Year!",
+      "tip": "Sà-wàt-dii is hello, but here it is a good wish. People say it on the first of January and again at Songkran.",
+      "lines": {
+        "male": {
+          "thai": "สวัสดีปีใหม่ครับ",
+          "particle": "kráp",
+          "syllables": [
+            {
+              "soundSpelling": "sà",
+              "tone": "low",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "wàt",
+              "tone": "low",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "dii",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "bpii",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "mài",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kráp",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["hello", "year", "new"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/special-days/happy-new-year-male-5bac55131e6b.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.18, 0.32, 0.58, 0.88, 1.08, 1.44],
+              "ends": [0.26, 0.58, 0.88, 1.08, 1.44, 1.76],
+              "length": 1.93
+            }
+          }
+        },
+        "female": {
+          "thai": "สวัสดีปีใหม่ค่ะ",
+          "particle": "kâ",
+          "syllables": [
+            {
+              "soundSpelling": "sà",
+              "tone": "low",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "wàt",
+              "tone": "low",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "dii",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "bpii",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "mài",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kâ",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["hello", "year", "new"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/special-days/happy-new-year-female-c152420779ac.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.2, 0.34, 0.6, 0.86, 1.04, 1.46],
+              "ends": [0.28, 0.58, 0.84, 1.04, 1.44, 1.78],
+              "length": 1.96
+            }
+          }
+        }
+      },
+      "replyVariants": [
+        {
+          "meaning": "Happy New Year to you too!",
+          "lines": {
+            "male": {
+              "thai": "สวัสดีปีใหม่เช่นกันครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "sà",
+                  "tone": "low",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "wàt",
+                  "tone": "low",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "dii",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "bpii",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "mài",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "chên",
+                  "tone": "falling",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "gan",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["hello", "year", "new", "likewise"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/special-days/happy-new-year-reply-1-male-11f91e9bd7f3.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.22, 0.36, 0.6, 0.88, 1.08, 1.38, 1.68, 1.92],
+                  "ends": [0.28, 0.58, 0.88, 1.08, 1.36, 1.68, 1.92, 2.22],
+                  "length": 2.32
+                }
+              }
+            },
+            "female": {
+              "thai": "สวัสดีปีใหม่เช่นกันค่ะ",
+              "particle": "kâ",
+              "syllables": [
+                {
+                  "soundSpelling": "sà",
+                  "tone": "low",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "wàt",
+                  "tone": "low",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "dii",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "bpii",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "mài",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "chên",
+                  "tone": "falling",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "gan",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kâ",
+                  "tone": "falling",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["hello", "year", "new", "likewise"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/special-days/happy-new-year-reply-1-female-4524542a84e1.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.22, 0.34, 0.58, 0.86, 1.08, 1.36, 1.72, 2.04],
+                  "ends": [0.3, 0.58, 0.86, 1.08, 1.36, 1.72, 2.04, 2.34],
+                  "length": 2.53
+                }
+              }
+            }
+          }
+        },
+        {
+          "meaning": "Are you going anywhere?",
+          "lines": {
+            "male": {
+              "thai": "ไปเที่ยวไหนไหมครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "bpai",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "tîao",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "nǎi",
+                  "tone": "rising",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "mái",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["go", "sightsee", "where", "or not?"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/special-days/happy-new-year-reply-2-male-a13698fda329.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.16, 0.36, 0.74, 0.94, 1.14],
+                  "ends": [0.36, 0.74, 0.94, 1.12, 1.38],
+                  "length": 1.62
+                }
+              }
+            },
+            "female": {
+              "thai": "ไปเที่ยวไหนไหมคะ",
+              "particle": "ká",
+              "syllables": [
+                {
+                  "soundSpelling": "bpai",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "tîao",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "nǎi",
+                  "tone": "rising",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "mái",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ká",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["go", "sightsee", "where", "or not?"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/special-days/happy-new-year-reply-2-female-c44bc4c3fcc4.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.08, 0.26, 0.66, 0.9, 1.14],
+                  "ends": [0.26, 0.66, 0.9, 1.12, 1.38],
+                  "length": 1.59
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "happy-songkran",
+      "status": "generated",
+      "meaning": "Happy Songkran!",
+      "tip": "Songkran is from 13 to 15 April. You can also say sà-wàt-dii bpii mài, happy new year.",
+      "lines": {
+        "male": {
+          "thai": "สุขสันต์วันสงกรานต์ครับ",
+          "particle": "kráp",
+          "syllables": [
+            {
+              "soundSpelling": "sùk",
+              "tone": "low",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "sǎn",
+              "tone": "rising",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "wan",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "sǒng",
+              "tone": "rising",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "graan",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kráp",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["happy", "day", "Songkran"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/special-days/happy-songkran-male-061bffd0ee95.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.22, 0.56, 0.9, 1.14, 1.4, 1.84],
+              "ends": [0.56, 0.9, 1.14, 1.4, 1.84, 2.2],
+              "length": 2.32
+            }
+          }
+        },
+        "female": {
+          "thai": "สุขสันต์วันสงกรานต์ค่ะ",
+          "particle": "kâ",
+          "syllables": [
+            {
+              "soundSpelling": "sùk",
+              "tone": "low",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "sǎn",
+              "tone": "rising",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "wan",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "sǒng",
+              "tone": "rising",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "graan",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kâ",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["happy", "day", "Songkran"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/special-days/happy-songkran-female-34fdf381e71e.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.22, 0.5, 0.82, 1.04, 1.3, 1.76],
+              "ends": [0.5, 0.82, 1.04, 1.28, 1.74, 2.12],
+              "length": 2.3
+            }
+          }
+        }
+      },
+      "replyVariants": [
+        {
+          "meaning": "Happy Songkran!",
+          "lines": {
+            "male": {
+              "thai": "สุขสันต์วันสงกรานต์ครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "sùk",
+                  "tone": "low",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "sǎn",
+                  "tone": "rising",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "wan",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "sǒng",
+                  "tone": "rising",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "graan",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["happy", "day", "Songkran"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/special-days/happy-songkran-reply-1-male-19cbdff77874.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.22, 0.56, 0.9, 1.14, 1.4, 1.82],
+                  "ends": [0.52, 0.88, 1.14, 1.4, 1.82, 2.18],
+                  "length": 2.32
+                }
+              }
+            },
+            "female": {
+              "thai": "สุขสันต์วันสงกรานต์ค่ะ",
+              "particle": "kâ",
+              "syllables": [
+                {
+                  "soundSpelling": "sùk",
+                  "tone": "low",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "sǎn",
+                  "tone": "rising",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "wan",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "sǒng",
+                  "tone": "rising",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "graan",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kâ",
+                  "tone": "falling",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["happy", "day", "Songkran"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/special-days/happy-songkran-reply-1-female-9f84d5a17389.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.22, 0.5, 0.82, 1.04, 1.3, 1.76],
+                  "ends": [0.5, 0.82, 1.04, 1.28, 1.76, 2.08],
+                  "length": 2.32
+                }
+              }
+            }
+          }
+        },
+        {
+          "meaning": "Let's go out together.",
+          "lines": {
+            "male": {
+              "thai": "ไปเที่ยวด้วยกันนะครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "bpai",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "tîao",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "dûai",
+                  "tone": "falling",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "gan",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ná",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["go", "sightsee", "together", "okay?"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/special-days/happy-songkran-reply-2-male-3c505996b7cd.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.18, 0.42, 0.82, 1.02, 1.22, 1.36],
+                  "ends": [0.42, 0.8, 1, 1.2, 1.34, 1.62],
+                  "length": 1.8
+                }
+              }
+            },
+            "female": {
+              "thai": "ไปเที่ยวด้วยกันนะคะ",
+              "particle": "ká",
+              "syllables": [
+                {
+                  "soundSpelling": "bpai",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "tîao",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "dûai",
+                  "tone": "falling",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "gan",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ná",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ká",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["go", "sightsee", "together", "okay?"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/special-days/happy-songkran-reply-2-female-68e67fe31d29.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.1, 0.28, 0.62, 0.8, 0.98, 1.16],
+                  "ends": [0.28, 0.62, 0.8, 0.98, 1.14, 1.42],
+                  "length": 1.7
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "dont-splash-me",
+      "status": "generated",
+      "meaning": "Please don't splash me!",
+      "tip": "Say it with a smile, and hold up your phone or bag to show why.",
+      "lines": {
+        "male": {
+          "thai": "อย่าสาดนะครับ",
+          "particle": "kráp",
+          "syllables": [
+            {
+              "soundSpelling": "yàa",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "sàat",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "ná",
+              "tone": "high",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kráp",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["do not", "splash", "okay?"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/special-days/dont-splash-me-male-b75d5dd127d4.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.2, 0.58, 1, 1.14],
+              "ends": [0.54, 1, 1.14, 1.58],
+              "length": 1.75
+            }
+          }
+        },
+        "female": {
+          "thai": "อย่าสาดนะคะ",
+          "particle": "ká",
+          "syllables": [
+            {
+              "soundSpelling": "yàa",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "sàat",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "ná",
+              "tone": "high",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "ká",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["do not", "splash", "okay?"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/special-days/dont-splash-me-female-818219170f9c.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.2, 0.52, 0.98, 1.14],
+              "ends": [0.5, 0.96, 1.14, 1.56],
+              "length": 1.83
+            }
+          }
+        }
+      },
+      "replyVariants": [
+        {
+          "meaning": "OK, you can pass.",
+          "lines": {
+            "male": {
+              "thai": "ได้ ไปได้เลยครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "dâai",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "bpai",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "dâai",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ləəi",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["can", "go", "can", "go ahead"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/special-days/dont-splash-me-reply-1-male-67699ccede5d.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.22, 1.5, 1.7, 1.92, 2.12],
+                  "ends": [0.74, 1.7, 1.92, 2.12, 2.42],
+                  "length": 2.51
+                }
+              }
+            },
+            "female": {
+              "thai": "ได้ ไปได้เลยค่ะ",
+              "particle": "kâ",
+              "syllables": [
+                {
+                  "soundSpelling": "dâai",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "bpai",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "dâai",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ləəi",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kâ",
+                  "tone": "falling",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["can", "go", "can", "go ahead"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/special-days/dont-splash-me-reply-1-female-0ad800011547.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.18, 1.44, 1.64, 1.86, 2.1],
+                  "ends": [0.72, 1.62, 1.86, 2.08, 2.38],
+                  "length": 2.51
+                }
+              }
+            }
+          }
+        },
+        {
+          "meaning": "Just a little!",
+          "lines": {
+            "male": {
+              "thai": "นิดเดียวเองครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "nít",
+                  "tone": "high",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "diao",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "eeng",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["just a little", "only"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/special-days/dont-splash-me-reply-2-male-2a98206c0705.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.3, 0.64, 1, 1.26],
+                  "ends": [0.6, 1, 1.24, 1.64],
+                  "length": 1.85
+                }
+              }
+            },
+            "female": {
+              "thai": "นิดเดียวเองค่ะ",
+              "particle": "kâ",
+              "syllables": [
+                {
+                  "soundSpelling": "nít",
+                  "tone": "high",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "diao",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "eeng",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kâ",
+                  "tone": "falling",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["just a little", "only"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/special-days/dont-splash-me-reply-2-female-d9bf57142414.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.16, 0.46, 0.8, 1.1],
+                  "ends": [0.42, 0.8, 1.1, 1.48],
+                  "length": 1.75
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "good-luck",
+      "status": "generated",
+      "meaning": "Good luck!",
+      "tip": "Say it before an exam or a new job. People also say chôok dii when they say goodbye.",
+      "lines": {
+        "male": {
+          "thai": "โชคดีนะครับ",
+          "particle": "kráp",
+          "syllables": [
+            {
+              "soundSpelling": "chôok",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "dii",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "ná",
+              "tone": "high",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kráp",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["luck", "good", "softens"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/special-days/good-luck-male-a3bf2ea8f80e.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.22, 0.64, 0.84, 1],
+              "ends": [0.64, 0.84, 1, 1.3],
+              "length": 1.49
+            }
+          }
+        },
+        "female": {
+          "thai": "โชคดีนะคะ",
+          "particle": "ká",
+          "syllables": [
+            {
+              "soundSpelling": "chôok",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "dii",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "ná",
+              "tone": "high",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "ká",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["luck", "good", "softens"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/special-days/good-luck-female-f2bd92878307.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.18, 0.62, 0.84, 1.02],
+              "ends": [0.6, 0.84, 1.02, 1.38],
+              "length": 1.65
+            }
+          }
+        }
+      },
+      "replyVariants": [
+        {
+          "meaning": "Thank you!",
+          "lines": {
+            "male": {
+              "thai": "ขอบคุณครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "kɔ̀ɔp",
+                  "tone": "low",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "kun",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["thank you"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/greetings/thank-you-male-be670d876822.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.22, 0.6, 0.88],
+                  "ends": [0.58, 0.88, 1.3],
+                  "length": 1.65
+                }
+              }
+            },
+            "female": {
+              "thai": "ขอบคุณค่ะ",
+              "particle": "kâ",
+              "syllables": [
+                {
+                  "soundSpelling": "kɔ̀ɔp",
+                  "tone": "low",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "kun",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kâ",
+                  "tone": "falling",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["thank you"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/greetings/thank-you-female-48b868ba198f.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.16, 0.52, 0.9],
+                  "ends": [0.52, 0.88, 1.36],
+                  "length": 1.59
+                }
+              }
+            }
+          }
+        },
+        {
+          "meaning": "I'm a bit nervous.",
+          "lines": {
+            "male": {
+              "thai": "ตื่นเต้นนิดหน่อยครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "dtʉ̀ʉn",
+                  "tone": "low",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "dtên",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "nít",
+                  "tone": "high",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "nɔ̀i",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["nervous", "a little"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/special-days/good-luck-reply-2-male-52d667a75f78.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.12, 0.36, 0.78, 1, 1.34],
+                  "ends": [0.36, 0.78, 1, 1.34, 1.68],
+                  "length": 1.91
+                }
+              }
+            },
+            "female": {
+              "thai": "ตื่นเต้นนิดหน่อยค่ะ",
+              "particle": "kâ",
+              "syllables": [
+                {
+                  "soundSpelling": "dtʉ̀ʉn",
+                  "tone": "low",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "dtên",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "nít",
+                  "tone": "high",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "nɔ̀i",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kâ",
+                  "tone": "falling",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["nervous", "a little"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/special-days/good-luck-reply-2-female-693477a6af14.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.1, 0.4, 0.8, 1.02, 1.42],
+                  "ends": [0.38, 0.78, 1.02, 1.42, 1.7],
+                  "length": 1.93
                 }
               }
             }

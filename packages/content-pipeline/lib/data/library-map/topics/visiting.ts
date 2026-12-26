@@ -8,7 +8,7 @@ export const visiting: MapTopic = {
   promise: "Visit a friend, praise the food and say goodbye.",
   bestKnown: "smells-so-good",
   story:
-    "Nat invites you home for dinner. You take off your shoes at the door and give Nat some fruit. Nat has cooked too much food, and you leave late and very full.",
+    "Nat invites you home for dinner, and you bring Bee. You take off your shoes and give Nat some fruit. Nat has cooked too much food, and you leave late and very full.",
   cultureNotes: [],
   scenes: [
     {

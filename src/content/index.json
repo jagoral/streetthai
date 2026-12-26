@@ -27,7 +27,7 @@
         },
         {
           "id": "yes-and-no",
-          "title": "Short answers",
+          "title": "Answer a question",
           "phrases": ["thats-right", "it-isnt", "dont-know", "ok-can-do", "learning-thai"]
         }
       ],
@@ -290,7 +290,7 @@
     "topic": {
       "title": "Getting to know people",
       "access": "free",
-      "story": "You and Bee tell each other where you are from and how you are. Then “Your first conversation” shows what you can say already. Later you eat together and talk about work.",
+      "story": "You and Bee tell each other where you are from and how you are. In “Your first conversation” you say it all in one talk. Later you eat together and talk about work.",
       "cultureNotes": [],
       "scenes": [
         {
@@ -721,7 +721,7 @@
     "topic": {
       "title": "First days",
       "access": "free",
-      "story": "People talk fast, and you ask them to say it again. You order at Lek's, just how you like it, pay and take a taxi home. Next morning your friend Nat arrives by night bus.",
+      "story": "People talk fast, so you ask them again. You order at Lek's, just how you like it, and take a taxi home. Then Bee leaves for the day, and your friend Nat arrives.",
       "cultureNotes": [],
       "scenes": [
         {
@@ -745,10 +745,10 @@
           "phrases": [
             "where-off-to",
             "out-for-walk",
+            "take-care",
             "long-time-no-see",
             "slept-well",
-            "awesome",
-            "take-care"
+            "awesome"
           ]
         },
         {
@@ -936,6 +936,16 @@
         "replies": 2
       },
       {
+        "id": "take-care",
+        "status": "generated",
+        "meaning": "Have a safe trip!",
+        "tones": {
+          "male": "mid",
+          "female": "mid"
+        },
+        "replies": 2
+      },
+      {
         "id": "long-time-no-see",
         "status": "generated",
         "meaning": "Long time no see!",
@@ -965,16 +975,6 @@
         },
         "replies": 0,
         "cue": "Your friend Nat has just got a new job."
-      },
-      {
-        "id": "take-care",
-        "status": "generated",
-        "meaning": "Have a safe trip!",
-        "tones": {
-          "male": "mid",
-          "female": "mid"
-        },
-        "replies": 2
       },
       {
         "id": "im-lost",
@@ -1165,7 +1165,7 @@
     "topic": {
       "title": "Everyday reactions",
       "access": "pass",
-      "story": "Nat is awake and comes over. First the photos: a puppy, a beach, a bad haircut. Then the news: lost sunglasses, a driving test, a new baby. Over coffee, you two make a plan.",
+      "story": "Nat is awake and comes over. First the photos: a puppy, a beach, a bad haircut, a cake Nat baked. Then lost sunglasses, a driving test, a new baby. Over coffee, you make a plan.",
       "cultureNotes": [],
       "scenes": [
         {
@@ -1460,7 +1460,7 @@
     "topic": {
       "title": "About me",
       "access": "pass",
-      "story": "Two of Nat's friends join you. They want to know how long you are staying, how old you are and who you came with. Then they praise your Thai.",
+      "story": "Two of Nat's friends join you. They want to know how long you are staying, how old you are and who you came with. They praise your Thai and ask what you eat.",
       "cultureNotes": [],
       "scenes": [
         {
@@ -2135,7 +2135,7 @@
     "topic": {
       "title": "Paying and shopping",
       "access": "pass",
-      "story": "You and Nat cross the road to the market. You look and you bargain. Then the 7-Eleven, and iced drinks at a cafe. Who is paying?",
+      "story": "You and Nat cross the road to the market. You look and you bargain. Then you go to the 7-Eleven, and to a cafe, where the bill comes. Who is paying?",
       "cultureNotes": [],
       "scenes": [
         {
@@ -4381,19 +4381,19 @@
           "id": "is-there-a-room",
           "title": "Is there a room?",
           "phrases": [
+            "have-a-booking",
             "have-a-room",
+            "see-the-room",
             "two-nights",
             "how-much-a-night",
             "a-cheaper-one",
-            "see-the-room",
-            "breakfast-included",
-            "have-a-booking"
+            "breakfast-included"
           ]
         },
         {
           "id": "in-the-room",
           "title": "In the room",
-          "phrases": ["a-towel", "very-noisy", "clean-the-room", "change-rooms"]
+          "phrases": ["a-towel", "clean-the-room", "very-noisy", "change-rooms"]
         },
         {
           "id": "leaving",
@@ -4450,12 +4450,32 @@
     },
     "phrases": [
       {
+        "id": "have-a-booking",
+        "status": "generated",
+        "meaning": "I have a booking.",
+        "tones": {
+          "male": "mid",
+          "female": "mid"
+        },
+        "replies": 2
+      },
+      {
         "id": "have-a-room",
         "status": "generated",
         "meaning": "Do you have a room?",
         "tones": {
           "male": "mid",
           "female": "mid"
+        },
+        "replies": 2
+      },
+      {
+        "id": "see-the-room",
+        "status": "generated",
+        "meaning": "Can I see the room?",
+        "tones": {
+          "male": "rising",
+          "female": "rising"
         },
         "replies": 2
       },
@@ -4490,29 +4510,9 @@
         "replies": 2
       },
       {
-        "id": "see-the-room",
-        "status": "generated",
-        "meaning": "Can I see the room?",
-        "tones": {
-          "male": "rising",
-          "female": "rising"
-        },
-        "replies": 2
-      },
-      {
         "id": "breakfast-included",
         "status": "generated",
         "meaning": "Is breakfast included?",
-        "tones": {
-          "male": "mid",
-          "female": "mid"
-        },
-        "replies": 2
-      },
-      {
-        "id": "have-a-booking",
-        "status": "generated",
-        "meaning": "I have a booking.",
         "tones": {
           "male": "mid",
           "female": "mid"
@@ -4530,22 +4530,22 @@
         "replies": 2
       },
       {
-        "id": "very-noisy",
-        "status": "generated",
-        "meaning": "It's very noisy.",
-        "tones": {
-          "male": "rising",
-          "female": "rising"
-        },
-        "replies": 2
-      },
-      {
         "id": "clean-the-room",
         "status": "generated",
         "meaning": "Please clean the room.",
         "tones": {
           "male": "falling",
           "female": "falling"
+        },
+        "replies": 2
+      },
+      {
+        "id": "very-noisy",
+        "status": "generated",
+        "meaning": "It's very noisy.",
+        "tones": {
+          "male": "rising",
+          "female": "rising"
         },
         "replies": 2
       },
@@ -4642,7 +4642,15 @@
         {
           "id": "cafe-and-massage",
           "title": "At a cafe",
-          "phrases": ["can-i-sit-here", "wifi-password", "is-the-internet-fast", "charge-my-phone"]
+          "phrases": [
+            "can-i-sit-here",
+            "whats-this",
+            "whats-this-in-thai",
+            "wifi-password",
+            "is-the-internet-fast",
+            "charge-my-phone",
+            "what-time-close"
+          ]
         },
         {
           "id": "massage-shop",
@@ -4651,10 +4659,8 @@
             "one-hour-massage",
             "softer-please",
             "harder-please",
-            "please-stop",
-            "whats-this",
-            "whats-this-in-thai",
-            "what-time-close"
+            "that-hurts",
+            "please-stop"
           ]
         }
       ],
@@ -4793,6 +4799,26 @@
         "replies": 2
       },
       {
+        "id": "whats-this",
+        "status": "generated",
+        "meaning": "What's this?",
+        "tones": {
+          "male": "mid",
+          "female": "mid"
+        },
+        "replies": 2
+      },
+      {
+        "id": "whats-this-in-thai",
+        "status": "generated",
+        "meaning": "What's this called in Thai?",
+        "tones": {
+          "male": "mid",
+          "female": "mid"
+        },
+        "replies": 2
+      },
+      {
         "id": "wifi-password",
         "status": "generated",
         "meaning": "What is the Wi-Fi password?",
@@ -4819,6 +4845,16 @@
         "tones": {
           "male": "high",
           "female": "high"
+        },
+        "replies": 2
+      },
+      {
+        "id": "what-time-close",
+        "status": "generated",
+        "meaning": "What time do you close?",
+        "tones": {
+          "male": "low",
+          "female": "low"
         },
         "replies": 2
       },
@@ -4853,39 +4889,19 @@
         "replies": 2
       },
       {
+        "id": "that-hurts",
+        "status": "generated",
+        "meaning": "Ow, that hurts!",
+        "tones": {
+          "male": "high",
+          "female": "high"
+        },
+        "replies": 2
+      },
+      {
         "id": "please-stop",
         "status": "generated",
         "meaning": "Please stop.",
-        "tones": {
-          "male": "low",
-          "female": "low"
-        },
-        "replies": 2
-      },
-      {
-        "id": "whats-this",
-        "status": "generated",
-        "meaning": "What's this?",
-        "tones": {
-          "male": "mid",
-          "female": "mid"
-        },
-        "replies": 2
-      },
-      {
-        "id": "whats-this-in-thai",
-        "status": "generated",
-        "meaning": "What's this called in Thai?",
-        "tones": {
-          "male": "mid",
-          "female": "mid"
-        },
-        "replies": 2
-      },
-      {
-        "id": "what-time-close",
-        "status": "generated",
-        "meaning": "What time do you close?",
         "tones": {
           "male": "low",
           "female": "low"
@@ -5507,25 +5523,25 @@
         {
           "id": "a-table-for-tonight",
           "title": "A table for tonight",
-          "phrases": ["any-free-table", "book-a-table", "for-tonight", "for-four-people"]
+          "phrases": ["book-a-table", "for-tonight", "for-four-people", "any-free-table"]
+        },
+        {
+          "id": "way-to-dinner",
+          "title": "On the way to dinner",
+          "phrases": ["on-my-way", "where-are-you-now", "in-front-of-7-eleven", "sorry-im-late"]
         },
         {
           "id": "at-dinner",
           "title": "At dinner",
           "phrases": [
-            "on-my-way",
-            "where-are-you-now",
-            "in-front-of-7-eleven",
-            "sorry-im-late",
             "cheers",
+            "what-did-you-do-yesterday",
             "so-full",
-            "what-did-you-do-yesterday"
+            "want-to-go-to-the-sea",
+            "want-to-come-along",
+            "add-on-line",
+            "that-was-fun"
           ]
-        },
-        {
-          "id": "the-next-plan",
-          "title": "Before you say goodbye",
-          "phrases": ["want-to-go-to-the-sea", "want-to-come-along", "add-on-line", "that-was-fun"]
         }
       ],
       "bestKnown": "lets-go-eat",
@@ -5649,16 +5665,6 @@
         "replies": 2
       },
       {
-        "id": "any-free-table",
-        "status": "generated",
-        "meaning": "Do you have a free table?",
-        "tones": {
-          "male": "mid",
-          "female": "mid"
-        },
-        "replies": 2
-      },
-      {
         "id": "book-a-table",
         "status": "generated",
         "meaning": "I'd like to book a table.",
@@ -5685,6 +5691,16 @@
         "tones": {
           "male": "low",
           "female": "low"
+        },
+        "replies": 2
+      },
+      {
+        "id": "any-free-table",
+        "status": "generated",
+        "meaning": "Do you have a free table?",
+        "tones": {
+          "male": "mid",
+          "female": "mid"
         },
         "replies": 2
       },
@@ -5740,22 +5756,22 @@
         "cue": "Nat lifts a glass."
       },
       {
-        "id": "so-full",
-        "status": "generated",
-        "meaning": "I'm so full!",
-        "tones": {
-          "male": "low",
-          "female": "low"
-        },
-        "replies": 2
-      },
-      {
         "id": "what-did-you-do-yesterday",
         "status": "generated",
         "meaning": "What did you do yesterday?",
         "tones": {
           "male": "falling",
           "female": "falling"
+        },
+        "replies": 2
+      },
+      {
+        "id": "so-full",
+        "status": "generated",
+        "meaning": "I'm so full!",
+        "tones": {
+          "male": "low",
+          "female": "low"
         },
         "replies": 2
       },
@@ -6048,7 +6064,7 @@
     "topic": {
       "title": "Visiting a friend",
       "access": "pass",
-      "story": "Nat invites you home for dinner. You take off your shoes at the door and give Nat some fruit. Nat has cooked too much food, and you leave late and very full.",
+      "story": "Nat invites you home for dinner, and you bring Bee. You take off your shoes and give Nat some fruit. Nat has cooked too much food, and you leave late and very full.",
       "cultureNotes": [],
       "scenes": [
         {
@@ -6343,22 +6359,10 @@
       "cultureNotes": [],
       "scenes": [
         {
-          "id": "good-wishes",
-          "title": "Holidays and wishes",
-          "phrases": [
-            "happy-birthday",
-            "happy-new-year",
-            "happy-songkran",
-            "dont-splash-me",
-            "good-luck",
-            "get-well-soon",
-            "sorry-for-your-loss"
-          ]
-        },
-        {
           "id": "a-party",
           "title": "A party",
           "phrases": [
+            "happy-birthday",
             "when-is-your-birthday",
             "my-birthday-in-may",
             "this-is-a-present",
@@ -6366,6 +6370,11 @@
             "my-treat",
             "photo-together"
           ]
+        },
+        {
+          "id": "good-wishes",
+          "title": "Holidays and wishes",
+          "phrases": ["happy-new-year", "happy-songkran", "dont-splash-me", "good-luck"]
         }
       ],
       "bestKnown": "happy-birthday",
@@ -6429,67 +6438,6 @@
         "replies": 2
       },
       {
-        "id": "happy-new-year",
-        "status": "generated",
-        "meaning": "Happy New Year!",
-        "tones": {
-          "male": "low",
-          "female": "low"
-        },
-        "replies": 2
-      },
-      {
-        "id": "happy-songkran",
-        "status": "generated",
-        "meaning": "Happy Songkran!",
-        "tones": {
-          "male": "low",
-          "female": "low"
-        },
-        "replies": 2
-      },
-      {
-        "id": "dont-splash-me",
-        "status": "generated",
-        "meaning": "Please don't splash me!",
-        "tones": {
-          "male": "low",
-          "female": "low"
-        },
-        "replies": 2
-      },
-      {
-        "id": "good-luck",
-        "status": "generated",
-        "meaning": "Good luck!",
-        "tones": {
-          "male": "falling",
-          "female": "falling"
-        },
-        "replies": 2
-      },
-      {
-        "id": "get-well-soon",
-        "status": "generated",
-        "meaning": "Get well soon!",
-        "tones": {
-          "male": "rising",
-          "female": "rising"
-        },
-        "replies": 2
-      },
-      {
-        "id": "sorry-for-your-loss",
-        "status": "generated",
-        "meaning": "I'm so sorry for your loss.",
-        "tones": {
-          "male": "rising",
-          "female": "rising"
-        },
-        "replies": 0,
-        "cue": "A friend tells you that their grandmother has died."
-      },
-      {
         "id": "when-is-your-birthday",
         "status": "generated",
         "meaning": "When is your birthday?",
@@ -6548,6 +6496,46 @@
           "female": "low"
         },
         "replies": 2
+      },
+      {
+        "id": "happy-new-year",
+        "status": "generated",
+        "meaning": "Happy New Year!",
+        "tones": {
+          "male": "low",
+          "female": "low"
+        },
+        "replies": 2
+      },
+      {
+        "id": "happy-songkran",
+        "status": "generated",
+        "meaning": "Happy Songkran!",
+        "tones": {
+          "male": "low",
+          "female": "low"
+        },
+        "replies": 2
+      },
+      {
+        "id": "dont-splash-me",
+        "status": "generated",
+        "meaning": "Please don't splash me!",
+        "tones": {
+          "male": "low",
+          "female": "low"
+        },
+        "replies": 2
+      },
+      {
+        "id": "good-luck",
+        "status": "generated",
+        "meaning": "Good luck!",
+        "tones": {
+          "male": "falling",
+          "female": "falling"
+        },
+        "replies": 2
       }
     ],
     "words": [],
@@ -6563,7 +6551,7 @@
     "topic": {
       "title": "Health and help",
       "access": "pass",
-      "story": "Too much sun, too much chili. A pharmacy is still open, and you say where it hurts. You also learn what to say after an accident, or when your phone is gone.",
+      "story": "Too much sun, too much chili. A pharmacy is still open, and you say where it hurts. You also learn what to say after an accident, or when a friend has bad news.",
       "cultureNotes": [],
       "scenes": [
         {
@@ -6581,14 +6569,15 @@
         },
         {
           "id": "when-it-goes-wrong",
-          "title": "Trouble and accidents",
+          "title": "Trouble and bad news",
           "phrases": [
             "lost-my-phone",
             "leave-me-alone",
             "fell-off-scooter",
             "call-the-police",
-            "that-hurts",
-            "my-friend-is-ill"
+            "my-friend-is-ill",
+            "get-well-soon",
+            "sorry-for-your-loss"
           ]
         }
       ],
@@ -6745,16 +6734,6 @@
         "replies": 2
       },
       {
-        "id": "that-hurts",
-        "status": "generated",
-        "meaning": "Ow, that hurts!",
-        "tones": {
-          "male": "high",
-          "female": "high"
-        },
-        "replies": 2
-      },
-      {
         "id": "my-friend-is-ill",
         "status": "generated",
         "meaning": "My friend is ill.",
@@ -6763,6 +6742,27 @@
           "female": "falling"
         },
         "replies": 2
+      },
+      {
+        "id": "get-well-soon",
+        "status": "generated",
+        "meaning": "Get well soon!",
+        "tones": {
+          "male": "rising",
+          "female": "rising"
+        },
+        "replies": 2
+      },
+      {
+        "id": "sorry-for-your-loss",
+        "status": "generated",
+        "meaning": "I'm so sorry for your loss.",
+        "tones": {
+          "male": "rising",
+          "female": "rising"
+        },
+        "replies": 0,
+        "cue": "A friend tells you that their grandmother has died."
       }
     ],
     "words": [],
@@ -8363,7 +8363,7 @@
     "spotCheck": null,
     "isWhole": true,
     "wordSet": {
-      "title": "Words you need after a number",
+      "title": "Counting people, plates, bottles",
       "note": "Say the thing, the number, then the counting word: dtǔa sɔ̌ɔng bai, two tickets.",
       "endsOn": "bottle-of-water",
       "saidWordId": "word-count-bottles",

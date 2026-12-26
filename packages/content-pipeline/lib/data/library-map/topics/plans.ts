@@ -101,16 +101,6 @@ export const plans: MapTopic = {
       title: "A table for tonight",
       phrases: [
         {
-          id: "any-free-table",
-          meaning: "Do you have a free table?",
-          intent: "At the door of a restaurant, or on the phone, ask whether there is a table.",
-          sentence: "question",
-          to: "staff",
-          verbs: ["have"],
-          warnings: [],
-          replies: ["How many of you?", "We are full. Can you wait?"],
-        },
-        {
           id: "book-a-table",
           meaning: "I'd like to book a table.",
           intent: "Book a table at a restaurant, on the phone or at the door.",
@@ -144,11 +134,21 @@ export const plans: MapTopic = {
           replies: ["Inside or outside?", "OK, see you tonight."],
           swapIn: "Another number.",
         },
+        {
+          id: "any-free-table",
+          meaning: "Do you have a free table?",
+          intent: "At the door of a restaurant, or on the phone, ask whether there is a table.",
+          sentence: "question",
+          to: "staff",
+          verbs: ["have"],
+          warnings: [],
+          replies: ["How many of you?", "We are full. Can you wait?"],
+        },
       ],
     },
     {
-      id: "at-dinner",
-      title: "At dinner",
+      id: "way-to-dinner",
+      title: "On the way to dinner",
       phrases: [
         {
           id: "on-my-way",
@@ -191,6 +191,12 @@ export const plans: MapTopic = {
           warnings: [],
           replies: ["No worries, I just got here.", "Was there traffic?"],
         },
+      ],
+    },
+    {
+      id: "at-dinner",
+      title: "At dinner",
+      phrases: [
         {
           id: "cheers",
           meaning: "Cheers!",
@@ -201,18 +207,6 @@ export const plans: MapTopic = {
           warnings: [],
           replies: [],
           cue: "Nat lifts a glass.",
-        },
-        {
-          id: "so-full",
-          meaning: "I'm so full!",
-          intent:
-            "Say happily that you cannot eat any more. It also turns down more food politely.",
-          hint: "Keep the line, the Word Meanings, the tip and the other reply exactly. Only the reply that asked 'Really?' changes: the recorded voice says that word wrongly, so do not use it.",
-          sentence: "statement",
-          to: "friend",
-          verbs: [],
-          warnings: [],
-          replies: ["Have a little more!", "Was it good?"],
         },
         {
           id: "what-did-you-do-yesterday",
@@ -226,12 +220,18 @@ export const plans: MapTopic = {
           replies: ["I stayed at home.", "I went to the sea."],
           localUse: "Best once you are already chatting.",
         },
-      ],
-    },
-    {
-      id: "the-next-plan",
-      title: "Before you say goodbye",
-      phrases: [
+        {
+          id: "so-full",
+          meaning: "I'm so full!",
+          intent:
+            "Say happily that you cannot eat any more. It also turns down more food politely.",
+          hint: "Keep the line, the Word Meanings, the tip and the other reply exactly. Only the reply that asked 'Really?' changes: the recorded voice says that word wrongly, so do not use it.",
+          sentence: "statement",
+          to: "friend",
+          verbs: [],
+          warnings: [],
+          replies: ["Have a little more!", "Was it good?"],
+        },
         {
           id: "want-to-go-to-the-sea",
           meaning: "I want to go to the sea.",

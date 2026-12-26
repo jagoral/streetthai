@@ -25,7 +25,15 @@
       {
         "id": "cafe-and-massage",
         "title": "At a cafe",
-        "phrases": ["can-i-sit-here", "wifi-password", "is-the-internet-fast", "charge-my-phone"]
+        "phrases": [
+          "can-i-sit-here",
+          "whats-this",
+          "whats-this-in-thai",
+          "wifi-password",
+          "is-the-internet-fast",
+          "charge-my-phone",
+          "what-time-close"
+        ]
       },
       {
         "id": "massage-shop",
@@ -34,10 +42,8 @@
           "one-hour-massage",
           "softer-please",
           "harder-please",
-          "please-stop",
-          "whats-this",
-          "whats-this-in-thai",
-          "what-time-close"
+          "that-hurts",
+          "please-stop"
         ]
       }
     ],
@@ -2183,6 +2189,598 @@
       ]
     },
     {
+      "id": "whats-this",
+      "status": "generated",
+      "meaning": "What's this?",
+      "tip": "Point with an open hand, then repeat the name you hear. Use it only for things, not for people.",
+      "lines": {
+        "male": {
+          "thai": "อันนี้อะไรครับ",
+          "particle": "kráp",
+          "syllables": [
+            {
+              "soundSpelling": "an",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "níi",
+              "tone": "high",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "à",
+              "tone": "low",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "rai",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kráp",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["thing", "this", "what"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/out-and-about/whats-this-male-a37011499766.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.14, 0.38, 1.14, 1.24, 1.5],
+              "ends": [0.38, 1.14, 1.24, 1.5, 1.78],
+              "length": 1.93
+            }
+          }
+        },
+        "female": {
+          "thai": "อันนี้อะไรคะ",
+          "particle": "ká",
+          "syllables": [
+            {
+              "soundSpelling": "an",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "níi",
+              "tone": "high",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "à",
+              "tone": "low",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "rai",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "ká",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["thing", "this", "what"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/out-and-about/whats-this-female-28b82d0aedfb.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.12, 0.36, 1.14, 1.24, 1.56],
+              "ends": [0.34, 1.14, 1.24, 1.56, 1.8],
+              "length": 2.04
+            }
+          }
+        }
+      },
+      "replyVariants": [
+        {
+          "meaning": "It's ginger tea.",
+          "lines": {
+            "male": {
+              "thai": "ชาขิงครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "chaa",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kǐng",
+                  "tone": "rising",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["tea", "ginger"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/out-and-about/whats-this-reply-1-male-5c967f6bd185.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.2, 0.5, 1.06],
+                  "ends": [0.5, 1.04, 1.4],
+                  "length": 1.59
+                }
+              }
+            },
+            "female": {
+              "thai": "ชาขิงค่ะ",
+              "particle": "kâ",
+              "syllables": [
+                {
+                  "soundSpelling": "chaa",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kǐng",
+                  "tone": "rising",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kâ",
+                  "tone": "falling",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["tea", "ginger"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/out-and-about/whats-this-reply-1-female-1f84d2e2bc3e.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.16, 0.66, 1.14],
+                  "ends": [0.52, 1.14, 1.46],
+                  "length": 1.67
+                }
+              }
+            }
+          }
+        },
+        {
+          "meaning": "It's massage oil.",
+          "lines": {
+            "male": {
+              "thai": "น้ำมันนวดครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "nám",
+                  "tone": "high",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "man",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "nûat",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["oil", "massage"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/out-and-about/whats-this-reply-2-male-3b1f141f9f40.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.18, 0.46, 0.82, 1.24],
+                  "ends": [0.46, 0.78, 1.24, 1.5],
+                  "length": 1.67
+                }
+              }
+            },
+            "female": {
+              "thai": "น้ำมันนวดค่ะ",
+              "particle": "kâ",
+              "syllables": [
+                {
+                  "soundSpelling": "nám",
+                  "tone": "high",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "man",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "nûat",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kâ",
+                  "tone": "falling",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["oil", "massage"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/out-and-about/whats-this-reply-2-female-b1dfb45365ad.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.16, 0.42, 0.76, 1.2],
+                  "ends": [0.42, 0.72, 1.2, 1.52],
+                  "length": 1.72
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "whats-this-in-thai",
+      "status": "generated",
+      "meaning": "What's this called in Thai?",
+      "tip": "Use this when you want to learn the Thai word. To ask only what something is, an níi à-rai is enough.",
+      "lines": {
+        "male": {
+          "thai": "อันนี้ภาษาไทยเรียกว่าอะไรครับ",
+          "particle": "kráp",
+          "syllables": [
+            {
+              "soundSpelling": "an",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "níi",
+              "tone": "high",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "paa",
+              "tone": "mid",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "sǎa",
+              "tone": "rising",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "tai",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "rîak",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "wâa",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "à",
+              "tone": "low",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "rai",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kráp",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["thing", "this", "language", "Thai", "called", "as", "what"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/out-and-about/whats-this-in-thai-male-14c7cfc88096.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.14, 0.38, 1.08, 1.22, 1.46, 1.84, 2.24, 2.38, 2.46, 2.68],
+              "ends": [0.34, 1.08, 1.22, 1.46, 1.82, 2.24, 2.38, 2.46, 2.68, 2.92],
+              "length": 3
+            }
+          }
+        },
+        "female": {
+          "thai": "อันนี้ภาษาไทยเรียกว่าอะไรคะ",
+          "particle": "ká",
+          "syllables": [
+            {
+              "soundSpelling": "an",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "níi",
+              "tone": "high",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "paa",
+              "tone": "mid",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "sǎa",
+              "tone": "rising",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "tai",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "rîak",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "wâa",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "à",
+              "tone": "low",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "rai",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "ká",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["thing", "this", "language", "Thai", "called", "as", "what"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/out-and-about/whats-this-in-thai-female-f1be7f731b19.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.12, 0.36, 1.08, 1.24, 1.52, 1.86, 2.28, 2.44, 2.52, 2.76],
+              "ends": [0.36, 1.08, 1.24, 1.46, 1.82, 2.28, 2.44, 2.52, 2.76, 2.98],
+              "length": 3.16
+            }
+          }
+        }
+      },
+      "replyVariants": [
+        {
+          "meaning": "It's called a fan.",
+          "lines": {
+            "male": {
+              "thai": "เรียกว่าพัดลมครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "rîak",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "wâa",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "pát",
+                  "tone": "high",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "lom",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["called", "as", "fan"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/out-and-about/whats-this-in-thai-reply-1-male-3292c559fae0.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.14, 0.54, 1.42, 1.8, 2.16],
+                  "ends": [0.54, 1.42, 1.76, 2.14, 2.44],
+                  "length": 2.51
+                }
+              }
+            },
+            "female": {
+              "thai": "เรียกว่าพัดลมค่ะ",
+              "particle": "kâ",
+              "syllables": [
+                {
+                  "soundSpelling": "rîak",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "wâa",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "pát",
+                  "tone": "high",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "lom",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kâ",
+                  "tone": "falling",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["called", "as", "fan"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/out-and-about/whats-this-in-thai-reply-1-female-815e5246b41e.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.12, 0.54, 0.82, 1.16, 1.52],
+                  "ends": [0.52, 0.82, 1.14, 1.52, 1.78],
+                  "length": 1.93
+                }
+              }
+            }
+          }
+        },
+        {
+          "meaning": "What do you call it in English?",
+          "lines": {
+            "male": {
+              "thai": "ภาษาอังกฤษเรียกว่าอะไรครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "paa",
+                  "tone": "mid",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "sǎa",
+                  "tone": "rising",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ang",
+                  "tone": "mid",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "grìt",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "rîak",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "wâa",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "à",
+                  "tone": "low",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "rai",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["language", "English", "called", "as", "what"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/out-and-about/whats-this-in-thai-reply-2-male-d64545bbb8c5.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.2, 0.3, 0.52, 0.76, 1.02, 1.54, 1.7, 1.76, 1.96],
+                  "ends": [0.3, 0.52, 0.76, 1.02, 1.54, 1.7, 1.76, 1.96, 2.2],
+                  "length": 2.35
+                }
+              }
+            },
+            "female": {
+              "thai": "ภาษาอังกฤษเรียกว่าอะไรคะ",
+              "particle": "ká",
+              "syllables": [
+                {
+                  "soundSpelling": "paa",
+                  "tone": "mid",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "sǎa",
+                  "tone": "rising",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ang",
+                  "tone": "mid",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "grìt",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "rîak",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "wâa",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "à",
+                  "tone": "low",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "rai",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ká",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["language", "English", "called", "as", "what"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/out-and-about/whats-this-in-thai-reply-2-female-6db4da5128ff.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.1, 0.28, 0.54, 0.8, 1.06, 1.68, 1.82, 1.9, 2.12],
+                  "ends": [0.22, 0.54, 0.8, 1.06, 1.66, 1.82, 1.9, 2.12, 2.34],
+                  "length": 2.56
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
       "id": "wifi-password",
       "status": "generated",
       "meaning": "What is the Wi-Fi password?",
@@ -3001,6 +3599,252 @@
       ]
     },
     {
+      "id": "what-time-close",
+      "status": "generated",
+      "meaning": "What time do you close?",
+      "tip": "To ask when they open, swap bpìt for bpə̀ət.",
+      "lines": {
+        "male": {
+          "thai": "ปิดกี่โมงครับ",
+          "particle": "kráp",
+          "syllables": [
+            {
+              "soundSpelling": "bpìt",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "gìi",
+              "tone": "low",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "moong",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kráp",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["close", "what time"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/out-and-about/what-time-close-male-18a127547c8c.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.08, 0.4, 0.62, 0.98],
+              "ends": [0.4, 0.62, 0.96, 1.26],
+              "length": 1.44
+            }
+          }
+        },
+        "female": {
+          "thai": "ปิดกี่โมงคะ",
+          "particle": "ká",
+          "syllables": [
+            {
+              "soundSpelling": "bpìt",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "gìi",
+              "tone": "low",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "moong",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "ká",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["close", "what time"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/out-and-about/what-time-close-female-9ff51d1cdbd9.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.1, 0.42, 0.62, 1.04],
+              "ends": [0.42, 0.62, 1.02, 1.28],
+              "length": 1.54
+            }
+          }
+        }
+      },
+      "replyVariants": [
+        {
+          "meaning": "Six in the evening.",
+          "lines": {
+            "male": {
+              "thai": "หกโมงเย็นครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "hòk",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "moong",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "yen",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["six", "o'clock", "late afternoon"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/out-and-about/what-time-close-reply-1-male-1cb8dba8d182.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.26, 0.52, 0.96, 1.4],
+                  "ends": [0.5, 0.94, 1.38, 1.72],
+                  "length": 1.85
+                }
+              }
+            },
+            "female": {
+              "thai": "หกโมงเย็นค่ะ",
+              "particle": "kâ",
+              "syllables": [
+                {
+                  "soundSpelling": "hòk",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "moong",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "yen",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kâ",
+                  "tone": "falling",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["six", "o'clock", "late afternoon"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/out-and-about/what-time-close-reply-1-female-686f315d5367.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.16, 0.48, 0.84, 1.34],
+                  "ends": [0.44, 0.84, 1.32, 1.6],
+                  "length": 1.83
+                }
+              }
+            }
+          }
+        },
+        {
+          "meaning": "We never close!",
+          "lines": {
+            "male": {
+              "thai": "เปิดตลอดเลยครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "bpə̀ət",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "dtà",
+                  "tone": "low",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "lɔ̀ɔt",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ləəi",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["open", "always", "really"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/out-and-about/what-time-close-reply-2-male-52e2c33d9cab.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.2, 0.6, 0.68, 1.1, 1.34],
+                  "ends": [0.6, 0.68, 1.08, 1.32, 1.62],
+                  "length": 1.88
+                }
+              }
+            },
+            "female": {
+              "thai": "เปิดตลอดเลยค่ะ",
+              "particle": "kâ",
+              "syllables": [
+                {
+                  "soundSpelling": "bpə̀ət",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "dtà",
+                  "tone": "low",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "lɔ̀ɔt",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ləəi",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kâ",
+                  "tone": "falling",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["open", "always", "really"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/out-and-about/what-time-close-reply-2-female-c130ea970db6.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.06, 0.46, 0.64, 0.96, 1.2],
+                  "ends": [0.46, 0.52, 0.96, 1.2, 1.46],
+                  "length": 1.75
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
       "id": "one-hour-massage",
       "status": "generated",
       "meaning": "A one-hour Thai massage, please.",
@@ -3799,6 +4643,262 @@
       ]
     },
     {
+      "id": "that-hurts",
+      "status": "generated",
+      "meaning": "Ow, that hurts!",
+      "tip": "Say it at once, while it hurts. If they ask where, point to the place and say dtrong-níi, here.",
+      "lines": {
+        "male": {
+          "thai": "โอ๊ย เจ็บครับ",
+          "particle": "kráp",
+          "syllables": [
+            {
+              "soundSpelling": "óoi",
+              "tone": "high",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "jèp",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kráp",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["ow", "hurts"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/health/that-hurts-male-a27a6e59e433.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.16, 1.32, 1.68],
+              "ends": [0.74, 1.68, 2.08],
+              "length": 2.3
+            }
+          }
+        },
+        "female": {
+          "thai": "โอ๊ย เจ็บค่ะ",
+          "particle": "kâ",
+          "syllables": [
+            {
+              "soundSpelling": "óoi",
+              "tone": "high",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "jèp",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kâ",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["ow", "hurts"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/health/that-hurts-female-c20780736a0d.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.12, 1.24, 1.68],
+              "ends": [0.92, 1.66, 2.04],
+              "length": 2.25
+            }
+          }
+        }
+      },
+      "replyVariants": [
+        {
+          "meaning": "Sorry! I will be gentler.",
+          "lines": {
+            "male": {
+              "thai": "ขอโทษ เดี๋ยวเบาให้นะครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "kɔ̌ɔ",
+                  "tone": "rising",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "tôot",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "dǐao",
+                  "tone": "rising",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "bao",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "hâi",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ná",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["sorry", "in a moment", "gently", "for you", "okay?"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/health/that-hurts-reply-1-male-d13c51198fd5.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.24, 0.42, 1.58, 1.8, 2.04, 2.22, 2.36],
+                  "ends": [0.42, 1.02, 1.8, 2.04, 2.22, 2.34, 2.6],
+                  "length": 2.72
+                }
+              }
+            },
+            "female": {
+              "thai": "ขอโทษ เดี๋ยวเบาให้นะคะ",
+              "particle": "ká",
+              "syllables": [
+                {
+                  "soundSpelling": "kɔ̌ɔ",
+                  "tone": "rising",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "tôot",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "dǐao",
+                  "tone": "rising",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "bao",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "hâi",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ná",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ká",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["sorry", "in a moment", "gently", "for you", "okay?"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/health/that-hurts-reply-1-female-a09cc54357bd.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.12, 0.28, 1.4, 1.62, 1.88, 2.08, 2.22],
+                  "ends": [0.28, 0.94, 1.62, 1.88, 2.06, 2.22, 2.5],
+                  "length": 2.69
+                }
+              }
+            }
+          }
+        },
+        {
+          "meaning": "Where does it hurt?",
+          "lines": {
+            "male": {
+              "thai": "เจ็บตรงไหนครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "jèp",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "dtrong",
+                  "tone": "mid",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "nǎi",
+                  "tone": "rising",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["hurts", "where"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/health/fell-off-scooter-reply-1-male-e868c7f73588.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.12, 0.48, 0.68, 1],
+                  "ends": [0.46, 0.68, 0.98, 1.26],
+                  "length": 1.44
+                }
+              }
+            },
+            "female": {
+              "thai": "เจ็บตรงไหนคะ",
+              "particle": "ká",
+              "syllables": [
+                {
+                  "soundSpelling": "jèp",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "dtrong",
+                  "tone": "mid",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "nǎi",
+                  "tone": "rising",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ká",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["hurts", "where"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/health/fell-off-scooter-reply-1-female-7490beb6fd38.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.08, 0.46, 0.66, 1.02],
+                  "ends": [0.46, 0.66, 1.02, 1.26],
+                  "length": 1.52
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
       "id": "please-stop",
       "status": "generated",
       "meaning": "Please stop.",
@@ -4067,844 +5167,6 @@
                   "starts": [0.1, 0.2, 1.58, 1.9, 2.14, 2.28],
                   "ends": [0.2, 0.62, 1.9, 2.14, 2.28, 2.54],
                   "length": 2.8
-                }
-              }
-            }
-          }
-        }
-      ]
-    },
-    {
-      "id": "whats-this",
-      "status": "generated",
-      "meaning": "What's this?",
-      "tip": "Point with an open hand, then repeat the name you hear. Use it only for things, not for people.",
-      "lines": {
-        "male": {
-          "thai": "อันนี้อะไรครับ",
-          "particle": "kráp",
-          "syllables": [
-            {
-              "soundSpelling": "an",
-              "tone": "mid",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "níi",
-              "tone": "high",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "à",
-              "tone": "low",
-              "joinsNext": true
-            },
-            {
-              "soundSpelling": "rai",
-              "tone": "mid",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "kráp",
-              "tone": "high",
-              "joinsNext": false
-            }
-          ],
-          "wordMeanings": ["thing", "this", "what"],
-          "clip": {
-            "url": "https://audio.streetthai.app/preview/out-and-about/whats-this-male-a37011499766.mp3",
-            "source": "preview",
-            "timing": {
-              "starts": [0.14, 0.38, 1.14, 1.24, 1.5],
-              "ends": [0.38, 1.14, 1.24, 1.5, 1.78],
-              "length": 1.93
-            }
-          }
-        },
-        "female": {
-          "thai": "อันนี้อะไรคะ",
-          "particle": "ká",
-          "syllables": [
-            {
-              "soundSpelling": "an",
-              "tone": "mid",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "níi",
-              "tone": "high",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "à",
-              "tone": "low",
-              "joinsNext": true
-            },
-            {
-              "soundSpelling": "rai",
-              "tone": "mid",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "ká",
-              "tone": "high",
-              "joinsNext": false
-            }
-          ],
-          "wordMeanings": ["thing", "this", "what"],
-          "clip": {
-            "url": "https://audio.streetthai.app/preview/out-and-about/whats-this-female-28b82d0aedfb.mp3",
-            "source": "preview",
-            "timing": {
-              "starts": [0.12, 0.36, 1.14, 1.24, 1.56],
-              "ends": [0.34, 1.14, 1.24, 1.56, 1.8],
-              "length": 2.04
-            }
-          }
-        }
-      },
-      "replyVariants": [
-        {
-          "meaning": "It's ginger tea.",
-          "lines": {
-            "male": {
-              "thai": "ชาขิงครับ",
-              "particle": "kráp",
-              "syllables": [
-                {
-                  "soundSpelling": "chaa",
-                  "tone": "mid",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "kǐng",
-                  "tone": "rising",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "kráp",
-                  "tone": "high",
-                  "joinsNext": false
-                }
-              ],
-              "wordMeanings": ["tea", "ginger"],
-              "clip": {
-                "url": "https://audio.streetthai.app/preview/out-and-about/whats-this-reply-1-male-5c967f6bd185.mp3",
-                "source": "preview",
-                "timing": {
-                  "starts": [0.2, 0.5, 1.06],
-                  "ends": [0.5, 1.04, 1.4],
-                  "length": 1.59
-                }
-              }
-            },
-            "female": {
-              "thai": "ชาขิงค่ะ",
-              "particle": "kâ",
-              "syllables": [
-                {
-                  "soundSpelling": "chaa",
-                  "tone": "mid",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "kǐng",
-                  "tone": "rising",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "kâ",
-                  "tone": "falling",
-                  "joinsNext": false
-                }
-              ],
-              "wordMeanings": ["tea", "ginger"],
-              "clip": {
-                "url": "https://audio.streetthai.app/preview/out-and-about/whats-this-reply-1-female-1f84d2e2bc3e.mp3",
-                "source": "preview",
-                "timing": {
-                  "starts": [0.16, 0.66, 1.14],
-                  "ends": [0.52, 1.14, 1.46],
-                  "length": 1.67
-                }
-              }
-            }
-          }
-        },
-        {
-          "meaning": "It's massage oil.",
-          "lines": {
-            "male": {
-              "thai": "น้ำมันนวดครับ",
-              "particle": "kráp",
-              "syllables": [
-                {
-                  "soundSpelling": "nám",
-                  "tone": "high",
-                  "joinsNext": true
-                },
-                {
-                  "soundSpelling": "man",
-                  "tone": "mid",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "nûat",
-                  "tone": "falling",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "kráp",
-                  "tone": "high",
-                  "joinsNext": false
-                }
-              ],
-              "wordMeanings": ["oil", "massage"],
-              "clip": {
-                "url": "https://audio.streetthai.app/preview/out-and-about/whats-this-reply-2-male-3b1f141f9f40.mp3",
-                "source": "preview",
-                "timing": {
-                  "starts": [0.18, 0.46, 0.82, 1.24],
-                  "ends": [0.46, 0.78, 1.24, 1.5],
-                  "length": 1.67
-                }
-              }
-            },
-            "female": {
-              "thai": "น้ำมันนวดค่ะ",
-              "particle": "kâ",
-              "syllables": [
-                {
-                  "soundSpelling": "nám",
-                  "tone": "high",
-                  "joinsNext": true
-                },
-                {
-                  "soundSpelling": "man",
-                  "tone": "mid",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "nûat",
-                  "tone": "falling",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "kâ",
-                  "tone": "falling",
-                  "joinsNext": false
-                }
-              ],
-              "wordMeanings": ["oil", "massage"],
-              "clip": {
-                "url": "https://audio.streetthai.app/preview/out-and-about/whats-this-reply-2-female-b1dfb45365ad.mp3",
-                "source": "preview",
-                "timing": {
-                  "starts": [0.16, 0.42, 0.76, 1.2],
-                  "ends": [0.42, 0.72, 1.2, 1.52],
-                  "length": 1.72
-                }
-              }
-            }
-          }
-        }
-      ]
-    },
-    {
-      "id": "whats-this-in-thai",
-      "status": "generated",
-      "meaning": "What's this called in Thai?",
-      "tip": "Use this when you want to learn the Thai word. To ask only what something is, an níi à-rai is enough.",
-      "lines": {
-        "male": {
-          "thai": "อันนี้ภาษาไทยเรียกว่าอะไรครับ",
-          "particle": "kráp",
-          "syllables": [
-            {
-              "soundSpelling": "an",
-              "tone": "mid",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "níi",
-              "tone": "high",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "paa",
-              "tone": "mid",
-              "joinsNext": true
-            },
-            {
-              "soundSpelling": "sǎa",
-              "tone": "rising",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "tai",
-              "tone": "mid",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "rîak",
-              "tone": "falling",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "wâa",
-              "tone": "falling",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "à",
-              "tone": "low",
-              "joinsNext": true
-            },
-            {
-              "soundSpelling": "rai",
-              "tone": "mid",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "kráp",
-              "tone": "high",
-              "joinsNext": false
-            }
-          ],
-          "wordMeanings": ["thing", "this", "language", "Thai", "called", "as", "what"],
-          "clip": {
-            "url": "https://audio.streetthai.app/preview/out-and-about/whats-this-in-thai-male-14c7cfc88096.mp3",
-            "source": "preview",
-            "timing": {
-              "starts": [0.14, 0.38, 1.08, 1.22, 1.46, 1.84, 2.24, 2.38, 2.46, 2.68],
-              "ends": [0.34, 1.08, 1.22, 1.46, 1.82, 2.24, 2.38, 2.46, 2.68, 2.92],
-              "length": 3
-            }
-          }
-        },
-        "female": {
-          "thai": "อันนี้ภาษาไทยเรียกว่าอะไรคะ",
-          "particle": "ká",
-          "syllables": [
-            {
-              "soundSpelling": "an",
-              "tone": "mid",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "níi",
-              "tone": "high",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "paa",
-              "tone": "mid",
-              "joinsNext": true
-            },
-            {
-              "soundSpelling": "sǎa",
-              "tone": "rising",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "tai",
-              "tone": "mid",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "rîak",
-              "tone": "falling",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "wâa",
-              "tone": "falling",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "à",
-              "tone": "low",
-              "joinsNext": true
-            },
-            {
-              "soundSpelling": "rai",
-              "tone": "mid",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "ká",
-              "tone": "high",
-              "joinsNext": false
-            }
-          ],
-          "wordMeanings": ["thing", "this", "language", "Thai", "called", "as", "what"],
-          "clip": {
-            "url": "https://audio.streetthai.app/preview/out-and-about/whats-this-in-thai-female-f1be7f731b19.mp3",
-            "source": "preview",
-            "timing": {
-              "starts": [0.12, 0.36, 1.08, 1.24, 1.52, 1.86, 2.28, 2.44, 2.52, 2.76],
-              "ends": [0.36, 1.08, 1.24, 1.46, 1.82, 2.28, 2.44, 2.52, 2.76, 2.98],
-              "length": 3.16
-            }
-          }
-        }
-      },
-      "replyVariants": [
-        {
-          "meaning": "It's called a fan.",
-          "lines": {
-            "male": {
-              "thai": "เรียกว่าพัดลมครับ",
-              "particle": "kráp",
-              "syllables": [
-                {
-                  "soundSpelling": "rîak",
-                  "tone": "falling",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "wâa",
-                  "tone": "falling",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "pát",
-                  "tone": "high",
-                  "joinsNext": true
-                },
-                {
-                  "soundSpelling": "lom",
-                  "tone": "mid",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "kráp",
-                  "tone": "high",
-                  "joinsNext": false
-                }
-              ],
-              "wordMeanings": ["called", "as", "fan"],
-              "clip": {
-                "url": "https://audio.streetthai.app/preview/out-and-about/whats-this-in-thai-reply-1-male-3292c559fae0.mp3",
-                "source": "preview",
-                "timing": {
-                  "starts": [0.14, 0.54, 1.42, 1.8, 2.16],
-                  "ends": [0.54, 1.42, 1.76, 2.14, 2.44],
-                  "length": 2.51
-                }
-              }
-            },
-            "female": {
-              "thai": "เรียกว่าพัดลมค่ะ",
-              "particle": "kâ",
-              "syllables": [
-                {
-                  "soundSpelling": "rîak",
-                  "tone": "falling",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "wâa",
-                  "tone": "falling",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "pát",
-                  "tone": "high",
-                  "joinsNext": true
-                },
-                {
-                  "soundSpelling": "lom",
-                  "tone": "mid",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "kâ",
-                  "tone": "falling",
-                  "joinsNext": false
-                }
-              ],
-              "wordMeanings": ["called", "as", "fan"],
-              "clip": {
-                "url": "https://audio.streetthai.app/preview/out-and-about/whats-this-in-thai-reply-1-female-815e5246b41e.mp3",
-                "source": "preview",
-                "timing": {
-                  "starts": [0.12, 0.54, 0.82, 1.16, 1.52],
-                  "ends": [0.52, 0.82, 1.14, 1.52, 1.78],
-                  "length": 1.93
-                }
-              }
-            }
-          }
-        },
-        {
-          "meaning": "What do you call it in English?",
-          "lines": {
-            "male": {
-              "thai": "ภาษาอังกฤษเรียกว่าอะไรครับ",
-              "particle": "kráp",
-              "syllables": [
-                {
-                  "soundSpelling": "paa",
-                  "tone": "mid",
-                  "joinsNext": true
-                },
-                {
-                  "soundSpelling": "sǎa",
-                  "tone": "rising",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "ang",
-                  "tone": "mid",
-                  "joinsNext": true
-                },
-                {
-                  "soundSpelling": "grìt",
-                  "tone": "low",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "rîak",
-                  "tone": "falling",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "wâa",
-                  "tone": "falling",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "à",
-                  "tone": "low",
-                  "joinsNext": true
-                },
-                {
-                  "soundSpelling": "rai",
-                  "tone": "mid",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "kráp",
-                  "tone": "high",
-                  "joinsNext": false
-                }
-              ],
-              "wordMeanings": ["language", "English", "called", "as", "what"],
-              "clip": {
-                "url": "https://audio.streetthai.app/preview/out-and-about/whats-this-in-thai-reply-2-male-d64545bbb8c5.mp3",
-                "source": "preview",
-                "timing": {
-                  "starts": [0.2, 0.3, 0.52, 0.76, 1.02, 1.54, 1.7, 1.76, 1.96],
-                  "ends": [0.3, 0.52, 0.76, 1.02, 1.54, 1.7, 1.76, 1.96, 2.2],
-                  "length": 2.35
-                }
-              }
-            },
-            "female": {
-              "thai": "ภาษาอังกฤษเรียกว่าอะไรคะ",
-              "particle": "ká",
-              "syllables": [
-                {
-                  "soundSpelling": "paa",
-                  "tone": "mid",
-                  "joinsNext": true
-                },
-                {
-                  "soundSpelling": "sǎa",
-                  "tone": "rising",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "ang",
-                  "tone": "mid",
-                  "joinsNext": true
-                },
-                {
-                  "soundSpelling": "grìt",
-                  "tone": "low",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "rîak",
-                  "tone": "falling",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "wâa",
-                  "tone": "falling",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "à",
-                  "tone": "low",
-                  "joinsNext": true
-                },
-                {
-                  "soundSpelling": "rai",
-                  "tone": "mid",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "ká",
-                  "tone": "high",
-                  "joinsNext": false
-                }
-              ],
-              "wordMeanings": ["language", "English", "called", "as", "what"],
-              "clip": {
-                "url": "https://audio.streetthai.app/preview/out-and-about/whats-this-in-thai-reply-2-female-6db4da5128ff.mp3",
-                "source": "preview",
-                "timing": {
-                  "starts": [0.1, 0.28, 0.54, 0.8, 1.06, 1.68, 1.82, 1.9, 2.12],
-                  "ends": [0.22, 0.54, 0.8, 1.06, 1.66, 1.82, 1.9, 2.12, 2.34],
-                  "length": 2.56
-                }
-              }
-            }
-          }
-        }
-      ]
-    },
-    {
-      "id": "what-time-close",
-      "status": "generated",
-      "meaning": "What time do you close?",
-      "tip": "To ask when they open, swap bpìt for bpə̀ət.",
-      "lines": {
-        "male": {
-          "thai": "ปิดกี่โมงครับ",
-          "particle": "kráp",
-          "syllables": [
-            {
-              "soundSpelling": "bpìt",
-              "tone": "low",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "gìi",
-              "tone": "low",
-              "joinsNext": true
-            },
-            {
-              "soundSpelling": "moong",
-              "tone": "mid",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "kráp",
-              "tone": "high",
-              "joinsNext": false
-            }
-          ],
-          "wordMeanings": ["close", "what time"],
-          "clip": {
-            "url": "https://audio.streetthai.app/preview/out-and-about/what-time-close-male-18a127547c8c.mp3",
-            "source": "preview",
-            "timing": {
-              "starts": [0.08, 0.4, 0.62, 0.98],
-              "ends": [0.4, 0.62, 0.96, 1.26],
-              "length": 1.44
-            }
-          }
-        },
-        "female": {
-          "thai": "ปิดกี่โมงคะ",
-          "particle": "ká",
-          "syllables": [
-            {
-              "soundSpelling": "bpìt",
-              "tone": "low",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "gìi",
-              "tone": "low",
-              "joinsNext": true
-            },
-            {
-              "soundSpelling": "moong",
-              "tone": "mid",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "ká",
-              "tone": "high",
-              "joinsNext": false
-            }
-          ],
-          "wordMeanings": ["close", "what time"],
-          "clip": {
-            "url": "https://audio.streetthai.app/preview/out-and-about/what-time-close-female-9ff51d1cdbd9.mp3",
-            "source": "preview",
-            "timing": {
-              "starts": [0.1, 0.42, 0.62, 1.04],
-              "ends": [0.42, 0.62, 1.02, 1.28],
-              "length": 1.54
-            }
-          }
-        }
-      },
-      "replyVariants": [
-        {
-          "meaning": "Six in the evening.",
-          "lines": {
-            "male": {
-              "thai": "หกโมงเย็นครับ",
-              "particle": "kráp",
-              "syllables": [
-                {
-                  "soundSpelling": "hòk",
-                  "tone": "low",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "moong",
-                  "tone": "mid",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "yen",
-                  "tone": "mid",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "kráp",
-                  "tone": "high",
-                  "joinsNext": false
-                }
-              ],
-              "wordMeanings": ["six", "o'clock", "late afternoon"],
-              "clip": {
-                "url": "https://audio.streetthai.app/preview/out-and-about/what-time-close-reply-1-male-1cb8dba8d182.mp3",
-                "source": "preview",
-                "timing": {
-                  "starts": [0.26, 0.52, 0.96, 1.4],
-                  "ends": [0.5, 0.94, 1.38, 1.72],
-                  "length": 1.85
-                }
-              }
-            },
-            "female": {
-              "thai": "หกโมงเย็นค่ะ",
-              "particle": "kâ",
-              "syllables": [
-                {
-                  "soundSpelling": "hòk",
-                  "tone": "low",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "moong",
-                  "tone": "mid",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "yen",
-                  "tone": "mid",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "kâ",
-                  "tone": "falling",
-                  "joinsNext": false
-                }
-              ],
-              "wordMeanings": ["six", "o'clock", "late afternoon"],
-              "clip": {
-                "url": "https://audio.streetthai.app/preview/out-and-about/what-time-close-reply-1-female-686f315d5367.mp3",
-                "source": "preview",
-                "timing": {
-                  "starts": [0.16, 0.48, 0.84, 1.34],
-                  "ends": [0.44, 0.84, 1.32, 1.6],
-                  "length": 1.83
-                }
-              }
-            }
-          }
-        },
-        {
-          "meaning": "We never close!",
-          "lines": {
-            "male": {
-              "thai": "เปิดตลอดเลยครับ",
-              "particle": "kráp",
-              "syllables": [
-                {
-                  "soundSpelling": "bpə̀ət",
-                  "tone": "low",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "dtà",
-                  "tone": "low",
-                  "joinsNext": true
-                },
-                {
-                  "soundSpelling": "lɔ̀ɔt",
-                  "tone": "low",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "ləəi",
-                  "tone": "mid",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "kráp",
-                  "tone": "high",
-                  "joinsNext": false
-                }
-              ],
-              "wordMeanings": ["open", "always", "really"],
-              "clip": {
-                "url": "https://audio.streetthai.app/preview/out-and-about/what-time-close-reply-2-male-52e2c33d9cab.mp3",
-                "source": "preview",
-                "timing": {
-                  "starts": [0.2, 0.6, 0.68, 1.1, 1.34],
-                  "ends": [0.6, 0.68, 1.08, 1.32, 1.62],
-                  "length": 1.88
-                }
-              }
-            },
-            "female": {
-              "thai": "เปิดตลอดเลยค่ะ",
-              "particle": "kâ",
-              "syllables": [
-                {
-                  "soundSpelling": "bpə̀ət",
-                  "tone": "low",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "dtà",
-                  "tone": "low",
-                  "joinsNext": true
-                },
-                {
-                  "soundSpelling": "lɔ̀ɔt",
-                  "tone": "low",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "ləəi",
-                  "tone": "mid",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "kâ",
-                  "tone": "falling",
-                  "joinsNext": false
-                }
-              ],
-              "wordMeanings": ["open", "always", "really"],
-              "clip": {
-                "url": "https://audio.streetthai.app/preview/out-and-about/what-time-close-reply-2-female-c130ea970db6.mp3",
-                "source": "preview",
-                "timing": {
-                  "starts": [0.06, 0.46, 0.64, 0.96, 1.2],
-                  "ends": [0.46, 0.52, 0.96, 1.2, 1.46],
-                  "length": 1.75
                 }
               }
             }

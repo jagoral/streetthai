@@ -6,7 +6,7 @@
   "topic": {
     "title": "First days",
     "access": "free",
-    "story": "People talk fast, and you ask them to say it again. You order at Lek's, just how you like it, pay and take a taxi home. Next morning your friend Nat arrives by night bus.",
+    "story": "People talk fast, so you ask them again. You order at Lek's, just how you like it, and take a taxi home. Then Bee leaves for the day, and your friend Nat arrives.",
     "cultureNotes": [],
     "scenes": [
       {
@@ -30,10 +30,10 @@
         "phrases": [
           "where-off-to",
           "out-for-walk",
+          "take-care",
           "long-time-no-see",
           "slept-well",
-          "awesome",
-          "take-care"
+          "awesome"
         ]
       },
       {
@@ -3489,6 +3489,342 @@
       ]
     },
     {
+      "id": "take-care",
+      "status": "generated",
+      "meaning": "Have a safe trip!",
+      "tip": "Say this to someone leaving on a journey. After ná, women say ká, even when it is not a question.",
+      "lines": {
+        "male": {
+          "thai": "เดินทางปลอดภัยนะครับ",
+          "particle": "kráp",
+          "syllables": [
+            {
+              "soundSpelling": "dəən",
+              "tone": "mid",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "taang",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "bplɔ̀ɔt",
+              "tone": "low",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "pai",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "ná",
+              "tone": "high",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kráp",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["travel", "safely", "okay?"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/greetings/take-care-male-7c533e3b8fe4.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.22, 0.56, 0.9, 1.24, 1.48, 1.64],
+              "ends": [0.56, 0.88, 1.22, 1.48, 1.64, 1.88],
+              "length": 2.09
+            }
+          }
+        },
+        "female": {
+          "thai": "เดินทางปลอดภัยนะคะ",
+          "particle": "ká",
+          "syllables": [
+            {
+              "soundSpelling": "dəən",
+              "tone": "mid",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "taang",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "bplɔ̀ɔt",
+              "tone": "low",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "pai",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "ná",
+              "tone": "high",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "ká",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["travel", "safely", "okay?"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/greetings/take-care-female-e3f7f44dcc31.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.16, 0.48, 0.82, 1.12, 1.4, 1.58],
+              "ends": [0.46, 0.82, 1.12, 1.4, 1.58, 1.9],
+              "length": 2.14
+            }
+          }
+        }
+      },
+      "replyVariants": [
+        {
+          "meaning": "See you when I'm back!",
+          "lines": {
+            "male": {
+              "thai": "กลับมาแล้วเจอกันนะครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "glàp",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "maa",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "lɛ́ɛo",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "jəə",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "gan",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ná",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["return", "come", "and then", "meet", "each other", "okay?"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/greetings/take-care-reply-2-male-245ee9c77b89.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.1, 0.38, 0.52, 1.4, 1.66, 1.8, 1.94],
+                  "ends": [0.38, 0.52, 1.02, 1.66, 1.8, 1.94, 2.2],
+                  "length": 2.38
+                }
+              }
+            },
+            "female": {
+              "thai": "กลับมาแล้วเจอกันนะคะ",
+              "particle": "ká",
+              "syllables": [
+                {
+                  "soundSpelling": "glàp",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "maa",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "lɛ́ɛo",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "jəə",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "gan",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ná",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ká",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["return", "come", "and then", "meet", "each other", "okay?"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/greetings/take-care-reply-2-female-82181a551b84.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.1, 0.38, 0.54, 1.36, 1.64, 1.8, 1.96],
+                  "ends": [0.38, 0.54, 1.08, 1.62, 1.8, 1.94, 2.2],
+                  "length": 2.4
+                }
+              }
+            }
+          }
+        },
+        {
+          "meaning": "Thank you, you take care too!",
+          "lines": {
+            "male": {
+              "thai": "ขอบคุณ ดูแลตัวเองด้วยนะครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "kɔ̀ɔp",
+                  "tone": "low",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "kun",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "duu",
+                  "tone": "mid",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "lɛɛ",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "dtua",
+                  "tone": "mid",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "eeng",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "dûai",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ná",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["thank you", "take care of", "yourself", "too", "okay?"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/greetings/take-care-reply-1-male-0a1ca364d230.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.28, 0.64, 1.66, 1.78, 2, 2.1, 2.3, 2.44, 2.58],
+                  "ends": [0.64, 1.04, 1.78, 2, 2.1, 2.3, 2.44, 2.58, 2.84],
+                  "length": 3.03
+                }
+              }
+            },
+            "female": {
+              "thai": "ขอบคุณ ดูแลตัวเองด้วยนะคะ",
+              "particle": "ká",
+              "syllables": [
+                {
+                  "soundSpelling": "kɔ̀ɔp",
+                  "tone": "low",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "kun",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "duu",
+                  "tone": "mid",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "lɛɛ",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "dtua",
+                  "tone": "mid",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "eeng",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "dûai",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ná",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ká",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["thank you", "take care of", "yourself", "too", "okay?"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/greetings/take-care-reply-1-female-2419c13debdd.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.14, 0.52, 1.72, 1.86, 2.08, 2.22, 2.46, 2.62, 2.78],
+                  "ends": [0.5, 1.04, 1.86, 2.08, 2.22, 2.46, 2.62, 2.78, 3.06],
+                  "length": 3.27
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
       "id": "long-time-no-see",
       "status": "generated",
       "meaning": "Long time no see!",
@@ -4141,342 +4477,6 @@
       },
       "cue": "Your friend Nat has just got a new job.",
       "replyVariants": []
-    },
-    {
-      "id": "take-care",
-      "status": "generated",
-      "meaning": "Have a safe trip!",
-      "tip": "Say this to someone leaving on a journey. After ná, women say ká, even when it is not a question.",
-      "lines": {
-        "male": {
-          "thai": "เดินทางปลอดภัยนะครับ",
-          "particle": "kráp",
-          "syllables": [
-            {
-              "soundSpelling": "dəən",
-              "tone": "mid",
-              "joinsNext": true
-            },
-            {
-              "soundSpelling": "taang",
-              "tone": "mid",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "bplɔ̀ɔt",
-              "tone": "low",
-              "joinsNext": true
-            },
-            {
-              "soundSpelling": "pai",
-              "tone": "mid",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "ná",
-              "tone": "high",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "kráp",
-              "tone": "high",
-              "joinsNext": false
-            }
-          ],
-          "wordMeanings": ["travel", "safely", "okay?"],
-          "clip": {
-            "url": "https://audio.streetthai.app/preview/greetings/take-care-male-7c533e3b8fe4.mp3",
-            "source": "preview",
-            "timing": {
-              "starts": [0.22, 0.56, 0.9, 1.24, 1.48, 1.64],
-              "ends": [0.56, 0.88, 1.22, 1.48, 1.64, 1.88],
-              "length": 2.09
-            }
-          }
-        },
-        "female": {
-          "thai": "เดินทางปลอดภัยนะคะ",
-          "particle": "ká",
-          "syllables": [
-            {
-              "soundSpelling": "dəən",
-              "tone": "mid",
-              "joinsNext": true
-            },
-            {
-              "soundSpelling": "taang",
-              "tone": "mid",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "bplɔ̀ɔt",
-              "tone": "low",
-              "joinsNext": true
-            },
-            {
-              "soundSpelling": "pai",
-              "tone": "mid",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "ná",
-              "tone": "high",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "ká",
-              "tone": "high",
-              "joinsNext": false
-            }
-          ],
-          "wordMeanings": ["travel", "safely", "okay?"],
-          "clip": {
-            "url": "https://audio.streetthai.app/preview/greetings/take-care-female-e3f7f44dcc31.mp3",
-            "source": "preview",
-            "timing": {
-              "starts": [0.16, 0.48, 0.82, 1.12, 1.4, 1.58],
-              "ends": [0.46, 0.82, 1.12, 1.4, 1.58, 1.9],
-              "length": 2.14
-            }
-          }
-        }
-      },
-      "replyVariants": [
-        {
-          "meaning": "See you when I'm back!",
-          "lines": {
-            "male": {
-              "thai": "กลับมาแล้วเจอกันนะครับ",
-              "particle": "kráp",
-              "syllables": [
-                {
-                  "soundSpelling": "glàp",
-                  "tone": "low",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "maa",
-                  "tone": "mid",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "lɛ́ɛo",
-                  "tone": "high",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "jəə",
-                  "tone": "mid",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "gan",
-                  "tone": "mid",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "ná",
-                  "tone": "high",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "kráp",
-                  "tone": "high",
-                  "joinsNext": false
-                }
-              ],
-              "wordMeanings": ["return", "come", "and then", "meet", "each other", "okay?"],
-              "clip": {
-                "url": "https://audio.streetthai.app/preview/greetings/take-care-reply-2-male-245ee9c77b89.mp3",
-                "source": "preview",
-                "timing": {
-                  "starts": [0.1, 0.38, 0.52, 1.4, 1.66, 1.8, 1.94],
-                  "ends": [0.38, 0.52, 1.02, 1.66, 1.8, 1.94, 2.2],
-                  "length": 2.38
-                }
-              }
-            },
-            "female": {
-              "thai": "กลับมาแล้วเจอกันนะคะ",
-              "particle": "ká",
-              "syllables": [
-                {
-                  "soundSpelling": "glàp",
-                  "tone": "low",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "maa",
-                  "tone": "mid",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "lɛ́ɛo",
-                  "tone": "high",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "jəə",
-                  "tone": "mid",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "gan",
-                  "tone": "mid",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "ná",
-                  "tone": "high",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "ká",
-                  "tone": "high",
-                  "joinsNext": false
-                }
-              ],
-              "wordMeanings": ["return", "come", "and then", "meet", "each other", "okay?"],
-              "clip": {
-                "url": "https://audio.streetthai.app/preview/greetings/take-care-reply-2-female-82181a551b84.mp3",
-                "source": "preview",
-                "timing": {
-                  "starts": [0.1, 0.38, 0.54, 1.36, 1.64, 1.8, 1.96],
-                  "ends": [0.38, 0.54, 1.08, 1.62, 1.8, 1.94, 2.2],
-                  "length": 2.4
-                }
-              }
-            }
-          }
-        },
-        {
-          "meaning": "Thank you, you take care too!",
-          "lines": {
-            "male": {
-              "thai": "ขอบคุณ ดูแลตัวเองด้วยนะครับ",
-              "particle": "kráp",
-              "syllables": [
-                {
-                  "soundSpelling": "kɔ̀ɔp",
-                  "tone": "low",
-                  "joinsNext": true
-                },
-                {
-                  "soundSpelling": "kun",
-                  "tone": "mid",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "duu",
-                  "tone": "mid",
-                  "joinsNext": true
-                },
-                {
-                  "soundSpelling": "lɛɛ",
-                  "tone": "mid",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "dtua",
-                  "tone": "mid",
-                  "joinsNext": true
-                },
-                {
-                  "soundSpelling": "eeng",
-                  "tone": "mid",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "dûai",
-                  "tone": "falling",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "ná",
-                  "tone": "high",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "kráp",
-                  "tone": "high",
-                  "joinsNext": false
-                }
-              ],
-              "wordMeanings": ["thank you", "take care of", "yourself", "too", "okay?"],
-              "clip": {
-                "url": "https://audio.streetthai.app/preview/greetings/take-care-reply-1-male-0a1ca364d230.mp3",
-                "source": "preview",
-                "timing": {
-                  "starts": [0.28, 0.64, 1.66, 1.78, 2, 2.1, 2.3, 2.44, 2.58],
-                  "ends": [0.64, 1.04, 1.78, 2, 2.1, 2.3, 2.44, 2.58, 2.84],
-                  "length": 3.03
-                }
-              }
-            },
-            "female": {
-              "thai": "ขอบคุณ ดูแลตัวเองด้วยนะคะ",
-              "particle": "ká",
-              "syllables": [
-                {
-                  "soundSpelling": "kɔ̀ɔp",
-                  "tone": "low",
-                  "joinsNext": true
-                },
-                {
-                  "soundSpelling": "kun",
-                  "tone": "mid",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "duu",
-                  "tone": "mid",
-                  "joinsNext": true
-                },
-                {
-                  "soundSpelling": "lɛɛ",
-                  "tone": "mid",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "dtua",
-                  "tone": "mid",
-                  "joinsNext": true
-                },
-                {
-                  "soundSpelling": "eeng",
-                  "tone": "mid",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "dûai",
-                  "tone": "falling",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "ná",
-                  "tone": "high",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "ká",
-                  "tone": "high",
-                  "joinsNext": false
-                }
-              ],
-              "wordMeanings": ["thank you", "take care of", "yourself", "too", "okay?"],
-              "clip": {
-                "url": "https://audio.streetthai.app/preview/greetings/take-care-reply-1-female-2419c13debdd.mp3",
-                "source": "preview",
-                "timing": {
-                  "starts": [0.14, 0.52, 1.72, 1.86, 2.08, 2.22, 2.46, 2.62, 2.78],
-                  "ends": [0.5, 1.04, 1.86, 2.08, 2.22, 2.46, 2.62, 2.78, 3.06],
-                  "length": 3.27
-                }
-              }
-            }
-          }
-        }
-      ]
     },
     {
       "id": "im-lost",

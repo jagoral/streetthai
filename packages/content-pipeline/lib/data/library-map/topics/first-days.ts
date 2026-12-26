@@ -8,7 +8,7 @@ export const firstDays: MapTopic = {
   promise: "Eat, pay, get around and ask for help.",
   bestKnown: "not-spicy",
   story:
-    "People talk fast, and you ask them to say it again. You order at Lek's, just how you like it, pay and take a taxi home. Next morning your friend Nat arrives by night bus.",
+    "People talk fast, so you ask them again. You order at Lek's, just how you like it, and take a taxi home. Then Bee leaves for the day, and your friend Nat arrives.",
   cultureNotes: [],
   scenes: [
     {
@@ -201,6 +201,19 @@ export const firstDays: MapTopic = {
           replies: ["It's hot, take some water!", "Have you eaten yet?"],
         },
         {
+          id: "take-care",
+          meaning: "Have a safe trip!",
+          intent:
+            "A warm goodbye to someone who is about to travel. Here the neighbour is leaving for a trip.",
+          hint: "Keep the line, the Word Meanings and the tip. Keep both replies word for word, but put the one about coming back first, because it is the easier one.",
+          sentence: "statement",
+          to: "neighbour",
+          verbs: [],
+          warnings: ["word-for-word"],
+          replies: ["See you when I'm back!", "Thank you, you take care too!"],
+          localUse: "Mostly for a longer goodbye or a journey, not for every goodbye.",
+        },
+        {
           id: "long-time-no-see",
           meaning: "Long time no see!",
           intent: "Greet a friend you have not met for months.",
@@ -235,19 +248,6 @@ export const firstDays: MapTopic = {
           cue: "Your friend Nat has just got a new job.",
           localUse:
             "Slang for friends. Say something calmer to an official or a much older person.",
-        },
-        {
-          id: "take-care",
-          meaning: "Have a safe trip!",
-          intent:
-            "A warm goodbye to someone who is about to travel. Here the neighbour is leaving for a trip.",
-          hint: "Keep the line, the Word Meanings and the tip. Keep both replies word for word, but put the one about coming back first, because it is the easier one.",
-          sentence: "statement",
-          to: "neighbour",
-          verbs: [],
-          warnings: ["word-for-word"],
-          replies: ["See you when I'm back!", "Thank you, you take care too!"],
-          localUse: "Mostly for a longer goodbye or a journey, not for every goodbye.",
         },
       ],
     },
