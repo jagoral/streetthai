@@ -21,13 +21,14 @@ function opened(...phrases: readonly string[]): Map<string, string> {
   return new Map([[placesKey, JSON.stringify({ opened: phrases, recent: phrases })]]);
 }
 
-test("a Topic has a row for each Build-up above its Scene, and Back returns to the row", async () => {
+test("a Topic has a row for each Build-up under the heading of its Scene, over its phrases, and Back returns to the row", async () => {
   const app = await mountApp("/topics/first-days", { content });
   const row = page.getByRole("link", { name: /^Build a sentence with “can”/ });
   await expect.element(row).toBeVisible();
   expect(row.element().textContent).toContain("In 4 steps: “Can I pay by scanning a QR code?”");
-  const scene = row.element().closest("ul")?.nextElementSibling;
-  expect(scene?.querySelector('[href="/phrases/pay-by-scan"]')).not.toBeNull();
+  const rows = row.element().closest("ul");
+  expect(rows?.previousElementSibling?.textContent).toBe("Iced tea and a snack");
+  expect(rows?.nextElementSibling?.querySelector('[href="/phrases/pay-by-scan"]')).not.toBeNull();
   click(row.element());
   await expect.element(page.getByRole("heading", { level: 1, name: "Can" })).toBeVisible();
   expect(app.address()).toBe("/phrases/build/can");

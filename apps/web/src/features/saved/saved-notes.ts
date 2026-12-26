@@ -24,6 +24,11 @@ export interface SavedNotes {
   /** Deletes these notes, which are carried out, and leaves those of later taps. */
   drop(notes: readonly SavedNote[]): void;
   /**
+   * Leaves the notes of these phrases for the next start. `false`, and nothing changes, when the browser refused
+   * to keep one, because that one goes with this tab.
+   */
+  leave(ids: readonly string[]): boolean;
+  /**
    * Takes back the notes of a tap that the database refused, unless a later tap has replaced them. The note of
    * an earlier visit or of another tab that they replaced comes back, because nobody was told that it failed.
    */
@@ -104,6 +109,11 @@ export function createSavedNotes(openStorage: () => NoteStorage): SavedNotes {
         forget(id, tappedAt);
         replaced.delete(id);
       }
+    },
+    leave(ids) {
+      if (ids.some((id) => refused.has(id))) return false;
+      for (const { tappedAt } of of(ids)) ownTaps.delete(tappedAt);
+      return true;
     },
     takeBack(ids, tappedAt) {
       for (const id of ids) {

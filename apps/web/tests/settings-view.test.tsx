@@ -95,7 +95,11 @@ describe("the list", () => {
       name: TEST_DB_NAME,
     });
     mountRoutesFor(connection, null, "/settings");
-    await expect.element(page.getByRole("alert")).toHaveTextContent("storage unavailable");
+    await expect
+      .element(page.getByRole("alert"))
+      .toHaveTextContent(
+        "The code of the database could not be loaded: Error: storage unavailable",
+      );
   });
 });
 
