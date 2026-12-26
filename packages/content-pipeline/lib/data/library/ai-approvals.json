@@ -3811,11 +3811,12 @@
     "date": "2026-12-25"
   },
   "from-uk": {
-    "textHash": "0cdc04a7b74cc6f97e5bad37434131ca3d3868d292fc2f826020dd06db80ce80",
+    "textHash": "50cc3aaaf44f80630e5d2b09ba3150c233e975bd0769de5470e37961e98f7615",
     "verdict": "approve",
     "risk": "medium",
     "reasons": [
-      "Reply 1 now mirrors the learner's line, which makes it easier to follow, but nobody asked the neighbour, so changing the subject to himself without a word for \"I\" or \"as for me\" is still a little abrupt.",
+      "Reply 1 has no clear word for living or staying somewhere, so it can also be heard as 'You're here, right?'. A verb for staying or living would make it clear.",
+      "Reply 2 gives the neighbour's own origin with nothing that marks the change of speaker, such as 'as for me'. It is understandable in context but a little abrupt.",
       "Street reader (Claude Sonnet 5.6) would say \"ผมมาจากอังกฤษครับ\"."
     ],
     "scores": {
@@ -3831,10 +3832,10 @@
       "Text and tone checks",
       "Dictionary (Wiktionary) and film subtitles (OpenSubtitles)",
       "Blind reviewer (Claude Opus)",
-      "Blind reader (Gemini 4 Neon)",
-      "Street reader (Claude Sonnet 5.6)"
+      "Street reader (Claude Sonnet 5.6)",
+      "Blind reader (Gemini 4 Neon)"
     ],
-    "date": "2026-12-25"
+    "date": "2026-12-26"
   },
   "gecko-in-my-room": {
     "textHash": "cff21dccc09d96810c322780aa2817ccb10c7111152bedaadc03a469018dc6cd",
@@ -4618,10 +4619,14 @@
     "date": "2026-12-25"
   },
   "hello": {
-    "textHash": "b6c6d97239805b0b643f8b03563b925e1efd7dc50635865a21cdd0b569c23da1",
+    "textHash": "2989ff69f3147c88f626b5158bb645c9cd6aea2dfebe8a314c6ec170da91391e",
     "verdict": "approve",
-    "risk": "low",
-    "reasons": [],
+    "risk": "medium",
+    "reasons": [
+      "Minor: the Word Meanings list only \"hello\" and leave out the polite particle, so only the tip explains the last syllable.",
+      "Minor: the tip's last sentence, about the particle women use in a question, is correct but does not apply to this line, which is not a question. It is extra load on a first card.",
+      "Minor: in reply 2 the hello has no polite particle of its own; the one at the end covers the whole reply. That is natural and friendly, but a little more casual than the line it answers."
+    ],
     "scores": {
       "meaning": 2,
       "naturalness": 2,
