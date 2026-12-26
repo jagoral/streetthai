@@ -29,7 +29,7 @@ import {
   tasteChoices,
   type TasteChoice,
 } from "./taste-choice.ts";
-import { Caution, Chili } from "./taste-marks.tsx";
+import { Caution, Chili, SideDish } from "./taste-marks.tsx";
 
 export interface FoodMenuProps {
   dishes: readonly Dish[];
@@ -406,7 +406,7 @@ function TasteWords({ id, taste: { words, hotBeside } }: TasteWordsProps) {
       {hotBeside !== undefined && (
         <span className="block">
           {" "}
-          <Chili className="mr-1 size-[1.05em] -translate-y-[0.08em]" />
+          <SideDish className="mr-1 size-[1.05em] -translate-y-[0.08em]" />
           {hotOnTheSide[hotBeside]}
         </span>
       )}
@@ -416,11 +416,13 @@ function TasteWords({ id, taste: { words, hotBeside } }: TasteWordsProps) {
 
 /** In the whole menu only what can be hot, so that a dish without a word here is a mild one. */
 function HeatWords({ id, taste: { heat, words, hotBeside } }: TasteWordsProps) {
-  const hot = heat === "not-spicy" ? hotBeside && hotOnTheSide[hotBeside] : words[0];
+  const isMild = heat === "not-spicy";
+  const hot = isMild ? hotBeside && hotOnTheSide[hotBeside] : words[0];
   if (hot === undefined) return null;
+  const Mark = isMild ? SideDish : Chili;
   return (
     <span id={id} className="block pt-0.5 text-ui-md font-medium grand:text-ui-lead">
-      {hot.endsWith("peppery") || <Chili className="mr-1 size-[1.05em] -translate-y-[0.08em]" />}
+      {hot.endsWith("peppery") || <Mark className="mr-1 size-[1.05em] -translate-y-[0.08em]" />}
       <span className="inline-block first-letter:uppercase">{hot}</span>
     </span>
   );
