@@ -62,6 +62,10 @@ test("the whole way through: ten lines, the Learner's own lines, and Talk with B
     await glide(opened.motion, 800);
   }
   expect(title()).toBe("You can introduce yourself in Thai.");
+  expect(
+    document.querySelector("main")?.textContent,
+    "the lines stand in two Topics",
+  ).not.toContain("Topic");
   await pressText("Go to Home");
   expect(opened.log).toEqual(["home"]);
   expect(opened.kept.at(-1)).toEqual({
