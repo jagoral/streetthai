@@ -158,8 +158,9 @@ def omelette(p,lo):
     for i,(x,y,u,v,r) in enumerate(A):
         o+=T(x,y,r,P(wob(0,0,u,v,i+3,9,.2),p['egg3']))
     L=[(74,78,6.5),(98,74,8),(122,72,6),(140,94,7),(94,104,6.5),(122,108,6),(66,98,5),(142,68,5),(110,60,4),(84,92,4),(126,92,4),(104,118,4)] if not lo else [(80,92,8),(104,70,11),(138,84,7),(120,112,9)]
-    o+=''.join(blister(x,y,r,p,i) for i,(x,y,r) in enumerate(L))
-    return plate(p)+rice(p,lo,92,112,77,70)+G('Omelette','<g transform="rotate(-10 108 88)">'+o+'</g>')+dip(p,lo,150,150,'#d8351f','#ff9a7d',[])
+    o+=''.join(P(wob(x,y,r*1.05,r*.8,i,8,.14),p['egg3'])+P(wob(x-r*.1,y-r*.1,r*.72,r*.5,i,8,.12),p['egg4']) for i,(x,y,r) in enumerate(L))
+    from more import loose,pal2
+    return plate(p)+loose(pal2(p),lo,94,120,64,58,'gap',('rice','rice','rice'),3)+G('Omelette','<g transform="rotate(-10 108 88) translate(9 5) scale(.92)">'+o+'</g>')+dip(p,lo,150,150,'#d8351f','#ff9a7d',[('#8e1b12',-7,4),('#ffe3a3',6,-3),('#8e1b12',6,9),('#ffe3a3',-3,12),('#8e1b12',-1,-4),('#ffe3a3',11,3)])
 def swirl(cx,cy,r0,r1,step,a0,sweep,w,cols,k=.8):
     "a twist of noodles curling round one centre"
     o='';r=r1;i=0
