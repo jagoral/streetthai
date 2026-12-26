@@ -87,16 +87,23 @@ test("a tap on Play before the app runs brings one line, which goes when Play wo
     await app.promise;
     await route.fallback();
   });
+  await page.clock.install();
   await page.goto("/phrases/hello", { waitUntil: "commit" });
+  const line = page.getByText("This page is still loading.");
   const play = page.getByRole("button", { name: "Play your line" });
   await expect(play).toBeVisible();
-  await expect(alert(page)).toHaveCount(0);
   await play.click();
   await play.click();
-  await expect(alert(page)).toHaveText("StreetThai is still loading. Please wait a moment.");
+  await page.clock.fastForward(1000);
+  await expect(line).toBeVisible();
+  await expect(line).toHaveText("This page is still loading.");
+  await page.clock.fastForward(7000);
+  await expect(line).toHaveText(
+    "This page is still loading. If nothing changes, close it and open it again.",
+  );
   app.resolve();
   await expect(page.locator("html")).toHaveAttribute("data-hydrated", "true");
-  await expect(alert(page)).toBeHidden();
+  await expect(line).toBeHidden();
   const plays = page.evaluate(
     () =>
       new Promise<void>((resolve) => {
