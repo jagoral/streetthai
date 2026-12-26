@@ -13,6 +13,7 @@
       display: block;
       grid-column: 3;
       grid-row: 1 / span 2;
+      align-self: stretch;
     }
   }
 }

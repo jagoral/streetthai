@@ -99,6 +99,7 @@ test.each([
         throw new Error("a row without its parts");
       }
       expect(shown.getBoundingClientRect().width).toBeGreaterThan(110);
+      expect(shown.getBoundingClientRect().height).toBeGreaterThan(70);
       expectNoOverlap([english, thai, shown]);
       const [box, ground] = [boxOf(shown), boxOf(row)];
       expect(box.right).toBeLessThanOrEqual(ground.right);
