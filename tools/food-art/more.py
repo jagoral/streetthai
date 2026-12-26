@@ -80,12 +80,18 @@ def tomyumnoodles(p,lo):
     "rice noodles in hot and sour soup with slices of pork, crushed peanuts and lime"
     w=4.600 if not lo else 6.500;A=[p['noo'],p['noo'],p['noo2']]
     ol=oil([(40,108,5),(54,150,4),(126,164,4.500),(162,112,4),(146,62,4)] if not lo else [(46,136,7),(154,126,7)],p,'tyb2')
-    n=P(wob(88,120,52,42,6,14,.03),p['noo2' if not lo else 'tynd'])+''.join(swirl(x,y,6 if not lo else 24,r,5.400 if not lo else 10.500,a0,sw,w,A if not lo else A[:1]) for x,y,r,a0,sw in((68,114,30,120,315),(106,126,31,-70,320))[:2 if not lo else 2])+across(['M44 124C64 106 84 142 106 120S124 106 134 116','M58 146C78 130 96 152 120 136'] if not lo else ['M40 108C60 88 78 124 98 104S126 92 138 106','M40 122C60 102 78 138 98 118S126 106 138 120','M44 136C62 116 80 152 100 132S124 120 134 134','M54 151C72 135 90 161 116 145'],w*1.150 if lo else w,[p['noo']])
-    mt=G('Meat',*(slab(x,y,a,p,38,22,1 if not lo else 1.4,i+3,('psp','pkd','fat','psh')) for i,(x,y,a) in enumerate([(64,76,-24),(92,66,-10),(78,92,-16)] if not lo else [(74,80,-20)])))
+    curl=[(66,112,29,120,318),(108,122,31,-70,320),(84,142,20,30,300)] if not lo else [(66,114,28,120,318),(108,124,30,-70,320)]
+    n=''.join(S(d,p['tynd'],w*1.700) for d in('M44 128C64 108 84 146 106 124S126 108 138 120',))+''.join(swirl(x,y+2,5 if not lo else 8,r,5.200 if not lo else 11,a0,sw,w,[p['noo2']]) for x,y,r,a0,sw in curl)+''.join(swirl(x,y,5 if not lo else 8,r,5.200 if not lo else 11,a0,sw,w*.8,[p['noo']]) for x,y,r,a0,sw in curl)+across(['M42 126C62 106 82 144 104 122S124 106 136 118','M54 152C74 134 94 158 120 140'] if not lo else ['M40 124C60 104 78 140 98 120S126 108 138 122'],w,[p['noo']])
+    def soft(x,y,a,k,i):
+        "a thin slice of boiled pork: rounded, pale, a rim of fat"
+        b=wob(0,0,21,12.500,i+11,9,.07)
+        return T(x,y,a,T(1,3,0,P(b,p['mpork2']))+P(b,p['fat'])+T(1,1.800,0,P(wob(0,0,19,10,i+11,9,.07),p['mpork3']))+S('M-11 0Q-3 -4 5 -1M-6 5Q2 1 11 4',p['mpork'],1.800 if not lo else 2.600),k)
+    mt=G('Meat',*(soft(x,y,a,k,i) for i,(x,y,a,k) in enumerate([(58,80,-22,1),(90,68,-6,1),(76,92,-14,1.050)] if not lo else [(66,78,-20,1.350),(98,72,4,1.250)])))
     pn=G('Peanuts',*(T(x,y,a,E(0,0,8,5.600,p['nut2'])+E(-.6,-.9,7,4.500,p['nut'])+S('M-4 -2Q-1 -4 2 -3.500',p['seed'],1.600),1 if not lo else 1.45) for x,y,a in((124,78,20),(136,88,-30),(120,94,50),(146,76,10),(108,150,-20))[:5 if not lo else 2]))
     ch=slices([(104,104,20),(60,132,-30),(136,112,50),(84,152,10)] if not lo else [(122,104,20),(56,144,-30)],p,lo,4)
     cs=G('Lime',lime(142,132,-24,p,1.05 if not lo else 1.4))
-    return bowl(p,'tyb','tyb2',ol+G('Noodles',n)+mt+pn+ch+cs+coriander([(108,84,0),(90,112,30),(120,108,-20)] if not lo else [(112,76,0)],p,lo),G('Chopsticks',*(P(f'M{x} {y}L{u} {v}A4 4 0 0 1 {f1(u+4*z)} {f1(v+7*z)}L{f1(x+1.500*z)} {f1(y+3*z)}A1.700 1.700 0 0 1 {x} {y}Z',p[c]) for x,y,u,v,c in((112,50,180,2,'stick2'),(124,56,192,14,'stick')) for z in[1 if not lo else 1.5])),lo)
+    held=G('Held noodles',*(S(d,p[c],q) for c,q in(('noo2',w*1.250),('noo',w*.850)) for d in(['M100 96C104 78 116 78 121 96','M108 99C112 84 124 82 130 98','M94 92C99 74 110 74 114 90'] if not lo else ['M96 98C102 76 118 76 124 98'])))
+    return bowl(p,'tyb','tyb2',ol+G('Noodles',n)+mt+pn+ch+cs+coriander([(108,84,0),(90,112,30),(120,108,-20)] if not lo else [(112,76,0)],p,lo),G('Chopsticks',*(P(f'M{x} {y}L{u} {v}A4 4 0 0 1 {f1(u+4*z)} {f1(v+7*z)}L{f1(x+1.500*z)} {f1(y+3*z)}A1.700 1.700 0 0 1 {x} {y}Z',p[c]) for x,y,u,v,c in((104,88,176,2,'stick2'),(118,92,190,12,'stick')) for z in[1 if not lo else 1.5]))+held,lo)
 def icedtea(p,lo):
     "strong orange tea with ice, evaporated milk poured on top, in a tall glass with a straw"
     g='M52 34H148L136 180C135 188 130 192 122 192H78C70 192 65 188 64 180Z';t='M57 56C72 52 84 60 100 56S130 52 143 56L133 178C132 184 128 187 121 187H79C72 187 68 184 67 178Z'

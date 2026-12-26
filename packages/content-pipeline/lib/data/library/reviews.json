@@ -4237,6 +4237,25 @@
       "problems": [],
       "better": null,
       "date": "2026-12-24"
+    },
+    {
+      "textHash": "2b163958f07bed683ee0ccb17d9112624ce0be438c8844d008fd20c7116642e2",
+      "backTranslation": {
+        "line": "Congratulations. (I'm happy for you.)",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-26"
     }
   ],
   "cut-it-for-me": [
@@ -4660,6 +4679,27 @@
       },
       "problems": [
         "The tip and the line do not quite agree. The tip says that a stranger should also hear the polite word after the opening \"excuse me\", but the staff at a stall are usually strangers, and the line on the card leaves it out there. The line is still polite, because the polite word stands at the end. Either add it to the line, or say in the tip that one polite word at the end is enough and a second one is extra polite."
+      ],
+      "better": "ขอโทษนะครับ อันนี้ไม่ได้สั่งครับ",
+      "date": "2026-12-26"
+    },
+    {
+      "textHash": "a34bca92828e4af294fbb1dd41124f97f345baf0499b4f1dabdc3537ca28c238",
+      "backTranslation": {
+        "line": "Sorry, I didn't order this one.",
+        "replies": ["Oh, sorry about that. What did you order?", "It's for the next table."]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 1,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [
+        "This is meant to be the more polite version, but the opening apology has only the friendly word and no polite word. Staff at a food stall are usually strangers, so the opening sounds a little casual. The tip itself says to add the polite word for a stranger; the line should already have it."
       ],
       "better": "ขอโทษนะครับ อันนี้ไม่ได้สั่งครับ",
       "date": "2026-12-26"
@@ -5125,6 +5165,27 @@
       "problems": [],
       "better": null,
       "date": "2026-12-25"
+    },
+    {
+      "textHash": "95369ebe39d44dc9e58ffc396808eebb5e7aa17b43aef731b452299503361e2e",
+      "backTranslation": {
+        "line": "I don't think so. (I don't see it that way.)",
+        "replies": ["Why not?", "I like it, though. (Could also be heard as \"We like it.\")"]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 1,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [
+        "The learner wants to disagree gently, but this is a flat, direct denial, softened only by the friendly word. The tip itself points to another line for a gentler answer. A small softener such as \"not really\" before \"think\" would fit the aim better."
+      ],
+      "better": "ไม่ค่อยคิดแบบนั้นนะครับ",
+      "date": "2026-12-26"
     }
   ],
   "dont-understand": [
@@ -6788,6 +6849,31 @@
       ],
       "better": null,
       "date": "2026-12-25"
+    },
+    {
+      "textHash": "50cc3aaaf44f80630e5d2b09ba3150c233e975bd0769de5470e37961e98f7615",
+      "backTranslation": {
+        "line": "I'm from England.",
+        "replies": [
+          "You live here, right? (Could also be heard as: You're here, right?)",
+          "I'm from Chiang Mai."
+        ]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 1,
+        "consistency": 2
+      },
+      "problems": [
+        "Reply 1 has no clear word for living or staying somewhere, so it can also be heard as 'You're here, right?'. A verb for staying or living would make it clear.",
+        "Reply 2 gives the neighbour's own origin with nothing that marks the change of speaker, such as 'as for me'. It is understandable in context but a little abrupt."
+      ],
+      "better": null,
+      "date": "2026-12-26"
     }
   ],
   "gai-yang": [
@@ -6870,6 +6956,27 @@
         "consistency": 2
       },
       "problems": [],
+      "better": null,
+      "date": "2026-12-26"
+    },
+    {
+      "textHash": "75ce1e4fc807c255ef3063c6989452c70023220c59b7ab21e5eb0d9e927ec755",
+      "backTranslation": {
+        "line": "Get home safely.",
+        "replies": ["Thank you, you too.", "See you later."]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 1,
+        "consistency": 2
+      },
+      "problems": [
+        "Reply 1 says \"you too\", which works only when both people are going home. The card sits in \"Visiting a friend\", where one person leaves and the other is already at home, so there the reply does not quite fit. A plain thank you, or a promise to send a message on arrival, would fit. The line itself is good."
+      ],
       "better": null,
       "date": "2026-12-26"
     }
@@ -7040,6 +7147,25 @@
       "problems": [],
       "better": null,
       "date": "2026-12-25"
+    },
+    {
+      "textHash": "13b8d88f3b10c9221acce606c802b5b8e936344df1a8389520b5bbe17f39cfcf",
+      "backTranslation": {
+        "line": "Get well soon.",
+        "replies": ["Thank you.", "I'm feeling better now."]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-26"
     }
   ],
   "getting-off-here": [
@@ -7268,6 +7394,25 @@
       "problems": [],
       "better": null,
       "date": "2026-12-25"
+    },
+    {
+      "textHash": "54b78e5026ede76f201f06769cbe1b92e21ec134214bc08350466846d23ab082",
+      "backTranslation": {
+        "line": "Good luck.",
+        "replies": ["Thank you.", "I'm a little nervous. (Or: a little excited.)"]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-26"
     }
   ],
   "great": [
@@ -8319,6 +8464,29 @@
       "problems": [],
       "better": null,
       "date": "2026-12-26"
+    },
+    {
+      "textHash": "2989ff69f3147c88f626b5158bb645c9cd6aea2dfebe8a314c6ec170da91391e",
+      "backTranslation": {
+        "line": "Hello. (polite, male speaker)",
+        "replies": ["Hello. (polite, male speaker)", "Hi, what's your name? (polite, male speaker)"]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [
+        "Minor: the Word Meanings list only \"hello\" and leave out the polite particle, so only the tip explains the last syllable.",
+        "Minor: the tip's last sentence, about the particle women use in a question, is correct but does not apply to this line, which is not a question. It is extra load on a first card.",
+        "Minor: in reply 2 the hello has no polite particle of its own; the one at the end covers the whole reply. That is natural and friendly, but a little more casual than the line it answers."
+      ],
+      "better": null,
+      "date": "2026-12-26"
     }
   ],
   "help-me": [
@@ -8466,6 +8634,25 @@
       ],
       "better": null,
       "date": "2026-12-25"
+    },
+    {
+      "textHash": "5463e8dc26bc74f2db6c7702debe0cf2dae18bc74055d6a6ecce96c5ee7439ca",
+      "backTranslation": {
+        "line": "I hope you like it.",
+        "replies": ["I like it very much!", "It's so beautiful!"]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-26"
     }
   ],
   "hotter-than-yesterday": [
@@ -13876,6 +14063,25 @@
       "problems": [],
       "better": null,
       "date": "2026-12-26"
+    },
+    {
+      "textHash": "eef100f3a79fa105cecbefd4ba3abaa6e5700eede01f0ea301c194deb701fdc6",
+      "backTranslation": {
+        "line": "If it rains, I'm not going. (Could also be heard as \"we're not going.\")",
+        "replies": ["OK, let's go another day.", "Just take an umbrella, then."]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-26"
     }
   ],
   "not-married-yet": [
@@ -16127,6 +16333,25 @@
           "The money has come in. Thank you.",
           "Please send me the slip too. (the picture that proves the transfer)"
         ]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-26"
+    },
+    {
+      "textHash": "0debfe3adbda7ea33db508079906b7b526d63def21fbc6cae322648445388e09",
+      "backTranslation": {
+        "line": "I've transferred the money.",
+        "replies": ["The money has come in. Thank you.", "Please send me the transfer slip too."]
       },
       "scores": {
         "meaning": 2,
@@ -18533,6 +18758,25 @@
       "problems": [],
       "better": null,
       "date": "2026-12-25"
+    },
+    {
+      "textHash": "028bdf25ed60618b3737d5f077845632a3ed5d4830a107773d92473d850a3685",
+      "backTranslation": {
+        "line": "I'm sorry for your loss. (Also said for other bad news: I'm sorry to hear that.)",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-26"
     }
   ],
   "sorry-im-late": [
@@ -19563,6 +19807,25 @@
       "problems": [],
       "better": null,
       "date": "2026-12-26"
+    },
+    {
+      "textHash": "a2487a94bef7b09acb0ee7eca1799e7744043d37f35c013f5dd37815cac35c1f",
+      "backTranslation": {
+        "line": "Have a safe trip.",
+        "replies": ["See you when you're back.", "Thank you. Take care of yourself too."]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-26"
     }
   ],
   "take-my-seat": [
@@ -19976,6 +20239,25 @@
       "problems": [],
       "better": null,
       "date": "2026-12-25"
+    },
+    {
+      "textHash": "84ffac7de1280edbe9cf206f6596a4319bb53a5cdab1344cf6869fbcd6cc70d5",
+      "backTranslation": {
+        "line": "Thank you very much for today.",
+        "replies": ["Thank you for coming.", "You're welcome to come again any time."]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-26"
     }
   ],
   "thank-you-so-much": [
@@ -35526,6 +35808,25 @@
       "problems": [],
       "better": null,
       "date": "2026-12-25"
+    },
+    {
+      "textHash": "cf8fb458386bda265f615bc9511be7ce74a4ddd46af86c41a4a271bf147a2597",
+      "backTranslation": {
+        "line": "Keep going, you can do it! (Hang in there.)",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-26"
     }
   ],
   "younger-brother": [

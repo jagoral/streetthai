@@ -30,7 +30,7 @@ export const greetings: MapTopic = {
           id: "hello",
           meaning: "Hello!",
           intent: "The everyday polite hello, said to anyone at any time of day.",
-          hint: "Keep the line and the Word Meanings. Keep the tip in exactly these words: It works at any time of day. Men end a line with kráp, women with kâ. In a question, and after ná, kâ becomes ká. The first reply is only the same hello. The second is the hello and then chʉ̂ʉ à-rai, the question that the card 'What's your name?' teaches.",
+          hint: "Keep the line and the Word Meanings. Keep the tip in exactly these words: It works at any time of day. Men end a line with kráp, women with kâ. In a question, kâ becomes ká. The first reply is only the same hello. The second is the hello and then chʉ̂ʉ à-rai, the question that the card 'What's your name?' teaches.",
           sentence: "statement",
           to: "neighbour",
           verbs: [],
