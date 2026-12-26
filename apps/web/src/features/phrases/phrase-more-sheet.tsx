@@ -25,7 +25,7 @@ export interface PhraseMoreSheetProps {
   audio: AudioPlayer;
   /** Keeps whether Word by word is open. Without it the sheet has no such row. */
   memory?: StageMemory | undefined;
-  /** The playback of the learner's own line, which Show to Local plays. */
+  /** The playback of the learner's own line, which Show to a local plays. */
   playback: ClipPlayback;
   voice: Voice;
   onVoiceChange: (voice: Voice) => void;
@@ -45,10 +45,10 @@ export interface VoiceSetting {
 }
 
 /**
- * The More button of a Phrase Card and its sheet: the line word by word, Show to Local, which opens the Thai full screen, the
+ * The More button of a Phrase Card and its sheet: the line word by word, Show to a local, which opens the Thai full screen, the
  * voice of the learner's line, on a card with replies also the voice of the other person, and the Tip. A tap on
  * a voice switches it in place. A clip that plays goes on while the sheet is open. Closing either sheet
- * gives the focus back to the button, and Show to Local keeps it while it is open.
+ * gives the focus back to the button, and Show to a local keeps it while it is open.
  */
 export function PhraseMoreSheet({
   card,
@@ -119,7 +119,7 @@ export function PhraseMoreSheet({
             <RowIcon>
               <path d="M5 7V5h14v2M12 5v14M9 19h6" />
             </RowIcon>
-            <span className="min-w-0 flex-1">Show to Local</span>
+            <span className="min-w-0 flex-1">Show to a local</span>
             <Chevron direction="forward" className="size-4.5 shrink-0 text-muted-foreground" />
           </button>
           <VoiceRow

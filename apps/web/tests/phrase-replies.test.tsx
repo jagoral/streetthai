@@ -192,11 +192,11 @@ test("More has both voices from the start, and another voice does not play by it
   expect(audio.started.at(-1)).toBe(card.lines.female.clip?.url);
 });
 
-test("Show to Local says the learner's line, also while a reply is large", async () => {
+test("Show to a local says the learner's line, also while a reply is large", async () => {
   const { audio } = await mount();
   await rows.first.click();
   await page.getByRole("button", { name: "More" }).click();
-  await page.getByRole("button", { name: "Show to Local" }).click();
+  await page.getByRole("button", { name: "Show to a local" }).click();
   await page.getByRole("button", { name: /^Play it out loud/ }).click();
   expect(audio.started.at(-1)).toBe(card.lines.male.clip?.url);
 });

@@ -176,7 +176,7 @@ export function WordSetStage({
                 hasPicture(set.id) && (isTall ? "mr-44" : "mr-32"),
               )}
             >
-              <SetNote set={set} cards={words.cards} />
+              <SetNote set={set} />
             </div>
           )}
           {hasPicture(set.id) && (

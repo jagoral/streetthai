@@ -327,7 +327,7 @@ function ProcessorTable({ table }: ProcessorTableProps) {
         tabIndex={0}
         className="overflow-x-auto overscroll-x-contain rounded-md border border-input bg-card"
       >
-        <table className="w-full min-w-[774px] snug:min-w-0 border-collapse text-left text-ui-sm">
+        <table className="w-full min-w-[774px] snug:min-w-0 border-collapse text-left text-ui-sm [&_a]:wrap-normal">
           <thead className="bg-muted">
             <tr>
               {table.columns.map((column, index) => (

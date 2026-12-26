@@ -6891,6 +6891,23 @@
             ]
           },
           {
+            "id": "mat-in-the-shade",
+            "title": "A mat in the shade",
+            "phrases": ["sit-in-the-shade", "one-coconut", "some-ice", "well-share-everything"]
+          },
+          {
+            "id": "lunch-by-the-sea",
+            "title": "Lunch by the sea",
+            "phrases": [
+              "table-by-the-sea",
+              "one-grilled-fish",
+              "is-this-fresh",
+              "is-this-one-spicy",
+              "another-plate-of-rice",
+              "have-a-fork"
+            ]
+          },
+          {
             "id": "the-boat",
             "title": "The boat",
             "phrases": [
@@ -6993,6 +7010,154 @@
             "They may reply: Yes, it's behind the shop.",
             "They may reply: Yes, twenty baht.",
             "From an earlier review: Keep the line and the replies. The tip, in exactly these words: There is often a small charge, so ask tâo-rài, how much. For the restroom, say hɔ̂ng-náam."
+          ]
+        },
+        {
+          "kind": "phrase",
+          "id": "sit-in-the-shade",
+          "situation": "A day by the sea, A mat in the shade",
+          "intent": "Ask the seller who rents out the mats and chairs whether you two can sit where there is no sun: sit, in the shade, can, or not.",
+          "sentence": "question",
+          "replies": 2,
+          "notes": [
+            "The line means: Can we sit in the shade?",
+            "Said to: A market seller. Address: Older sibling, or aunt or uncle for someone your parents' age.",
+            "They may reply: Of course. Over there, under the trees.",
+            "They may reply: The shade is full now.",
+            "From an earlier review: Everyday word for shade, not a formal one. The tip can say what to say about strong sun."
+          ]
+        },
+        {
+          "kind": "phrase",
+          "id": "one-coconut",
+          "situation": "A day by the sea, A mat in the shade",
+          "intent": "Order a whole young coconut to drink from: ask for or take, coconut, one, with the right counting word.",
+          "sentence": "statement",
+          "replies": 2,
+          "notes": [
+            "The line means: One coconut, please.",
+            "Said to: A food vendor, such as Lek. Address: Older sibling, or aunt or uncle for someone your parents' age.",
+            "They may reply: Would you like it cold?",
+            "They may reply: Fifty baht.",
+            "What a Learner swaps in: two coconuts",
+            "From an earlier review: The tip explains the counting word for fruit, or the swap for two."
+          ]
+        },
+        {
+          "kind": "phrase",
+          "id": "some-ice",
+          "situation": "A day by the sea, A mat in the shade",
+          "intent": "Ask for ice for a drink you already have: ask for, ice, a little. In the shortest polite form.",
+          "sentence": "statement",
+          "replies": 2,
+          "notes": [
+            "The line means: Can I have some ice, please?",
+            "Said to: A food vendor, such as Lek. Address: Older sibling, or aunt or uncle for someone your parents' age.",
+            "They may reply: One glass or a bucket?",
+            "They may reply: Sure, one moment."
+          ]
+        },
+        {
+          "kind": "phrase",
+          "id": "well-share-everything",
+          "situation": "A day by the sea, A mat in the shade",
+          "intent": "Tell the staff that all dishes are for everybody at the table, as Thais eat: eat together, or share, everything. What people really say in a restaurant.",
+          "sentence": "statement",
+          "replies": 2,
+          "notes": [
+            "The line means: We'll share everything.",
+            "Said to: Temple, museum, cafe, massage, hotel or station staff. Address: Usually no word for \"you\". Older sibling when you need one.",
+            "They may reply: How many plates?",
+            "They may reply: I will put it in the middle.",
+            "From an earlier review: The tip: in Thailand people order a few dishes for the table and everybody takes a little at a time. The first reply asks how many empty plates they want: take, plate, how many, with the counting word for plates."
+          ]
+        },
+        {
+          "kind": "phrase",
+          "id": "table-by-the-sea",
+          "situation": "A day by the sea, Lunch by the sea",
+          "intent": "At a restaurant on the beach, ask for a table right beside the water: have, table, beside the sea, or not.",
+          "sentence": "question",
+          "replies": 2,
+          "notes": [
+            "The line means: Do you have a table by the sea?",
+            "Said to: Temple, museum, cafe, massage, hotel or station staff. Address: Usually no word for \"you\". Older sibling when you need one.",
+            "They may reply: Yes. How many of you?",
+            "They may reply: Not now. Can you wait a little?"
+          ]
+        },
+        {
+          "kind": "phrase",
+          "id": "one-grilled-fish",
+          "situation": "A day by the sea, Lunch by the sea",
+          "intent": "Order one whole grilled fish, the way people order in a restaurant by the sea: take or ask for, grilled fish, one, with the right counting word.",
+          "sentence": "statement",
+          "replies": 2,
+          "notes": [
+            "The line means: One grilled fish, please.",
+            "Said to: Temple, museum, cafe, massage, hotel or station staff. Address: Usually no word for \"you\". Older sibling when you need one.",
+            "They may reply: Big or small?",
+            "They may reply: With rice?",
+            "From an earlier review: Use the everyday name on menus for a whole fish grilled over charcoal. No reply says that something is safe to eat."
+          ]
+        },
+        {
+          "kind": "phrase",
+          "id": "is-this-fresh",
+          "situation": "A day by the sea, Lunch by the sea",
+          "intent": "Point at the fish or the seafood on ice and ask whether it is fresh: this one, fresh, or not.",
+          "sentence": "question",
+          "replies": 2,
+          "notes": [
+            "The line means: Is this fresh?",
+            "Said to: A market seller. Address: Older sibling, or aunt or uncle for someone your parents' age.",
+            "They may reply: It came in this morning.",
+            "They may reply: Yes, choose one!",
+            "From an earlier review: Say what people really ask. No reply says that something is safe to eat."
+          ]
+        },
+        {
+          "kind": "phrase",
+          "id": "is-this-one-spicy",
+          "situation": "A day by the sea, Lunch by the sea",
+          "intent": "Point at a dish on the menu or on the table and ask whether it is spicy: this one, spicy, or not.",
+          "sentence": "question",
+          "replies": 2,
+          "notes": [
+            "The line means: Is this one spicy?",
+            "Said to: Temple, museum, cafe, massage, hotel or station staff. Address: Usually no word for \"you\". Older sibling when you need one.",
+            "They may reply: Yes, very spicy.",
+            "They may reply: Only a little.",
+            "From an earlier review: The question is only about how hot the chili is."
+          ]
+        },
+        {
+          "kind": "phrase",
+          "id": "another-plate-of-rice",
+          "situation": "A day by the sea, Lunch by the sea",
+          "intent": "Ask for one more plate of plain rice: ask for, rice, more, plate. In the shortest polite form.",
+          "sentence": "statement",
+          "replies": 2,
+          "notes": [
+            "The line means: Another plate of rice, please.",
+            "Said to: Temple, museum, cafe, massage, hotel or station staff. Address: Usually no word for \"you\". Older sibling when you need one.",
+            "They may reply: One plate?",
+            "They may reply: Sure, one moment."
+          ]
+        },
+        {
+          "kind": "phrase",
+          "id": "have-a-fork",
+          "situation": "A day by the sea, Lunch by the sea",
+          "intent": "Ask the staff for a fork: ask for, fork, one, with the right counting word. In the shortest polite form.",
+          "sentence": "statement",
+          "replies": 2,
+          "notes": [
+            "The line means: Can I have a fork, please?",
+            "Said to: Temple, museum, cafe, massage, hotel or station staff. Address: Usually no word for \"you\". Older sibling when you need one.",
+            "They may reply: Here you are.",
+            "They may reply: And a spoon?",
+            "What a Learner swaps in: a spoon, a glass or chopsticks"
           ]
         },
         {
@@ -12283,77 +12448,77 @@
     },
     {
       "id": "more-everyday-verbs",
-      "title": "Meet, call, send, find",
+      "title": "Meet, send, play, stop",
       "nativeReads": "sample",
       "isTestOnly": false,
       "items": [
         {
           "kind": "word",
           "id": "word-do-meet",
-          "situation": "The Word Set \"Meet, call, send, find\"",
+          "situation": "The Word Set \"Meet, send, play, stop\"",
           "intent": "Say \"meet\" on its own.",
           "sentence": "statement"
         },
         {
           "kind": "word",
           "id": "word-do-call",
-          "situation": "The Word Set \"Meet, call, send, find\"",
+          "situation": "The Word Set \"Meet, send, play, stop\"",
           "intent": "Say \"call (on the phone)\" on its own.",
           "sentence": "statement"
         },
         {
           "kind": "word",
           "id": "word-do-send",
-          "situation": "The Word Set \"Meet, call, send, find\"",
+          "situation": "The Word Set \"Meet, send, play, stop\"",
           "intent": "Say \"send\" on its own.",
           "sentence": "statement"
         },
         {
           "kind": "word",
           "id": "word-do-find",
-          "situation": "The Word Set \"Meet, call, send, find\"",
+          "situation": "The Word Set \"Meet, send, play, stop\"",
           "intent": "Say \"look for\" on its own.",
           "sentence": "statement"
         },
         {
           "kind": "word",
           "id": "word-do-try",
-          "situation": "The Word Set \"Meet, call, send, find\"",
+          "situation": "The Word Set \"Meet, send, play, stop\"",
           "intent": "Say \"try (to see how it is)\" on its own.",
           "sentence": "statement"
         },
         {
           "kind": "word",
           "id": "word-do-teach",
-          "situation": "The Word Set \"Meet, call, send, find\"",
+          "situation": "The Word Set \"Meet, send, play, stop\"",
           "intent": "Say \"teach\" on its own.",
           "sentence": "statement"
         },
         {
           "kind": "word",
           "id": "word-do-start",
-          "situation": "The Word Set \"Meet, call, send, find\"",
+          "situation": "The Word Set \"Meet, send, play, stop\"",
           "intent": "Say \"start\" on its own.",
           "sentence": "statement"
         },
         {
           "kind": "word",
           "id": "word-do-stop",
-          "situation": "The Word Set \"Meet, call, send, find\"",
+          "situation": "The Word Set \"Meet, send, play, stop\"",
           "intent": "Say \"stop (doing something)\" on its own.",
           "sentence": "statement"
         },
         {
           "kind": "word",
           "id": "word-do-play",
-          "situation": "The Word Set \"Meet, call, send, find\"",
+          "situation": "The Word Set \"Meet, send, play, stop\"",
           "intent": "Say \"play\" on its own.",
           "sentence": "statement"
         },
         {
           "kind": "word",
           "id": "word-do-wash",
-          "situation": "The Word Set \"Meet, call, send, find\"",
+          "situation": "The Word Set \"Meet, send, play, stop\"",
           "intent": "Say \"wash (hands, dishes)\" on its own.",
           "sentence": "statement"
         }

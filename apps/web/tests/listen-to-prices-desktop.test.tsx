@@ -11,7 +11,7 @@ const content = catalogOf([
   ...wordSetPacks,
   ...frozenPacks.filter(({ id }) => id === "shopping" || id === "thin-slice"),
 ]);
-const answersName = "Listen to answers. Free. Pick what it means";
+const answersName = "Listen to answers. Opens after your first phrases";
 const freeName = "Listen to prices. Free. Pick the price you hear";
 const numbers = "/phrases/words/numbers";
 
@@ -72,7 +72,7 @@ describe.each(["Escape", "the cross"])("%s", (way) => {
     async (address) => {
       const app = await open(address);
       await expect.element(onStage()).toBeInTheDocument();
-      await scrollTo(stage(), address.startsWith("/topics") ? 40 : stage().scrollHeight);
+      await scrollTo(stage(), address.startsWith("/topics") ? 64 : stage().scrollHeight);
       const place = stage().scrollTop;
       expect(place).toBeGreaterThan(20);
       await onStage().click();

@@ -1,6 +1,7 @@
 import { expect, test } from "vitest";
 import { page, userEvent } from "vitest/browser";
-import { mountApp, useAppPage } from "./app-harness.tsx";
+import { mountApp, useAppPage, type AppSetup } from "./app-harness.tsx";
+import { daysAfter, learner } from "./billing-harness.ts";
 import {
   buildUpCatalog,
   meantCard,
@@ -11,6 +12,10 @@ import { boxOf } from "./screen-checks.ts";
 
 useAppPage("streetthai-word-by-word-test");
 
+const withPass: AppSetup = {
+  signedInAs: learner,
+  serve: (server) => server.passUntil(daysAfter(30)),
+};
 const scan = "/phrases/pay-by-scan";
 const row = page.getByRole("button", { name: "Word by word" });
 const more = page.getByRole("button", { name: "More" });
@@ -57,7 +62,7 @@ test("More explains the large line, also a reply, says whose it is, and has no r
   await userEvent.keyboard("{Escape}");
   await page.getByRole("button", { name: /^or: / }).click();
   await more.click();
-  await expect.element(page.getByRole("button", { name: "Show to Local" })).toBeVisible();
+  await expect.element(page.getByRole("button", { name: "Show to a local" })).toBeVisible();
   await expect.element(row).not.toBeInTheDocument();
 
   await userEvent.keyboard("{Escape}");
@@ -68,16 +73,30 @@ test("More explains the large line, also a reply, says whose it is, and has no r
   expect(meaningsIn(yours.element())).toEqual(["scan", "pay", "can", "or not?", "polite word"]);
 });
 
+test("with 200% zoom on a small phone a long word goes on in the next line and is not cut off", async () => {
+  await page.viewport(160, 284);
+  await mountApp("/phrases/have-sunscreen", { content: buildUpCatalog, ...withPass });
+  await more.click();
+  await row.click();
+  await expect.element(words.getByRole("button").first()).toBeVisible();
+  const syllables = [...words.element().querySelectorAll("[data-tone]")].map(boxOf);
+  expect(syllables.length).toBeGreaterThan(3);
+  for (const { left, right } of syllables) {
+    expect(left).toBeGreaterThanOrEqual(0);
+    expect(right).toBeLessThanOrEqual(160);
+  }
+});
+
 test("a phrase without Word Meanings has no row, no switch, and W does nothing", async () => {
   await page.viewport(390, 844);
   await mountApp("/phrases/how-much");
   await more.click();
-  await expect.element(page.getByRole("button", { name: "Show to Local" })).toBeVisible();
+  await expect.element(page.getByRole("button", { name: "Show to a local" })).toBeVisible();
   await expect.element(row).not.toBeInTheDocument();
 
   await userEvent.keyboard("{Escape}");
   await page.viewport(1280, 800);
-  await expect.element(page.getByRole("button", { name: "Show to Local" })).toBeVisible();
+  await expect.element(page.getByRole("button", { name: "Show to a local" })).toBeVisible();
   await expect.element(row).not.toBeInTheDocument();
   await userEvent.keyboard("w");
   expect(document.querySelector('[data-slot="word-meaning"]')).toBeNull();
@@ -158,7 +177,7 @@ test.each([1024, 1280, 1920])(
   async (width) => {
     await page.viewport(width, 800);
     await mountApp(scan, { content: meantReplyCatalog });
-    const show = page.getByRole("button", { name: "Show to Local" });
+    const show = page.getByRole("button", { name: "Show to a local" });
     const save = page.getByRole("button", { name: "Save phrase" });
     await expect.element(row).toBeVisible();
     const places = [row, show, save].map((one) => one.element());
@@ -204,7 +223,7 @@ function meanings(): readonly (string | null)[] {
 }
 
 function leftOfShow(): number {
-  return boxOf(page.getByRole("button", { name: "Show to Local" }).element()).left;
+  return boxOf(page.getByRole("button", { name: "Show to a local" }).element()).left;
 }
 
 function firstWord(): Element {

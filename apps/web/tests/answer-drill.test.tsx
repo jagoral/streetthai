@@ -1,5 +1,6 @@
 import { expect, test } from "vitest";
 import { page, userEvent } from "vitest/browser";
+import { howItWorks } from "../src/features/answer-drill/answers-words.ts";
 import { ClipPlaybackError } from "../src/audio/audio-player.ts";
 import {
   answer,
@@ -24,6 +25,7 @@ import {
   expectNoHorizontalOverflow,
   expectReadable,
   expectTargets,
+  framesPassed,
   settle,
 } from "./screen-checks.ts";
 import { zoomText } from "./zoom-text.ts";
@@ -40,9 +42,7 @@ test("the first answer waits silently, and nothing gives it away", async () => {
   expect(audio.started).toEqual([]);
   expect(mainOf().querySelector(spoken)).toBeNull();
   expect(choiceStates()).toEqual(["dim", "dim", "dim"]);
-  await expect
-    .element(page.getByRole("group", { name: "Listen. Then pick what the answer means." }))
-    .toBeVisible();
+  await expect.element(page.getByRole("group", { name: howItWorks })).toBeVisible();
   await choice(choiceNames()[0] ?? "").click({ force: true });
   expect(choiceStates()).toEqual(["dim", "dim", "dim"]);
 });
@@ -86,6 +86,17 @@ test("a right pick shows the words with their meanings, and Next plays the next 
   await expect
     .element(page.getByRole("button", { name: "Play the answer, male voice" }))
     .toHaveAttribute("aria-pressed", "true");
+});
+
+test("a tap on Stop leaves choices to pick, also in the first hearing", async () => {
+  const { audio } = mountAnswers();
+  await play().click();
+  await expect.element(play()).toHaveAttribute("aria-pressed", "true");
+  expect(choiceStates()).not.toContain("live");
+  await play().click();
+  await expect.element(play()).toHaveAttribute("aria-pressed", "false");
+  await expect.poll(choiceStates).toEqual(["live", "live", "live"]);
+  expect(audio.started).toHaveLength(1);
 });
 
 test("a wrong pick says what they answered and what was picked", async () => {
@@ -282,9 +293,12 @@ test("an exercise that was left goes on at the same answer, silently, and a fini
   await expect.element(page.getByText("1 of 2")).toBeVisible();
 });
 
-test("without an answer to ask the screen says so and can be closed", async () => {
-  mountAnswers({ source: { met: [], starters: [] } });
-  await expect.element(page.getByText("No answers to practise yet.")).toBeVisible();
+test("a Learner who met too few phrases reads what to do first, and can go there or close", async () => {
+  mountAnswers({ source: { met: cardsOf(["takeaway"]), starters: cardsOf(askedIds) } });
+  await expect.element(page.getByText(/^Here you hear answers to the phrases/)).toBeVisible();
+  await expect
+    .element(page.getByRole("link", { name: "Go to your next phrase" }))
+    .toHaveAttribute("href", "/");
   await expect
     .element(page.getByRole("link", { name: "Close" }))
     .toHaveAttribute("href", "/phrases");
@@ -315,6 +329,27 @@ test.each([
   const shown = zoom === 1 ? choice(`${meaning} Correct answer`).element() : slot("large-result");
   expect(boxOf(shown).top).toBeGreaterThanOrEqual(0);
   expect(boxOf(shown).bottom).toBeLessThanOrEqual(footer);
+});
+
+test("with large text the page goes to the result in one movement", async () => {
+  await page.viewport(320, 640);
+  const mounted = mountAnswers({ motion: new FakeRideMotion(true) });
+  await zoomText(2);
+  await hear(mounted);
+  await framesPassed();
+  const tops: number[] = [];
+  const keepTop = () => {
+    const [result] = mainOf().querySelectorAll('[data-slot="large-result"]');
+    if (result !== undefined) tops.push(boxOf(result).top);
+  };
+  document.addEventListener("scroll", keepTop);
+  await choice(choiceNames()[0] ?? "").click();
+  await expect.element(next()).toBeVisible();
+  await framesPassed();
+  await framesPassed();
+  document.removeEventListener("scroll", keepTop);
+  expect(tops.length).toBeGreaterThan(0);
+  for (const top of tops) expect(top).toBeGreaterThanOrEqual(0);
 });
 
 /** What shows the words of an answer. */

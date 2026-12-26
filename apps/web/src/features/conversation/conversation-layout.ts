@@ -1,5 +1,5 @@
 import type { TrailSize } from "../steps/trail.ts";
-import { isAsking, type ConversationRun } from "./conversation-run.ts";
+import { isAsking, isFromMemory, type ConversationRun } from "./conversation-run.ts";
 import type { ConversationStep } from "./conversation-steps.ts";
 import type { FittedConversationLine, LineRoom } from "./line-fit.ts";
 import type { PageRoom } from "./use-page-room.ts";
@@ -94,8 +94,8 @@ function noteHeight(step: ConversationStep | undefined): number {
 }
 
 /** Whether "Show the words" or "Write your name" can stand with the line. */
-function hasTextButton({ place }: ConversationRun, step: ConversationStep | undefined): boolean {
-  return place.part === "talk" ? step?.speaker === "you" : step?.key === "own-name";
+function hasTextButton(run: ConversationRun, step: ConversationStep | undefined): boolean {
+  return isFromMemory(run) ? step?.speaker === "you" : step?.key === "own-name";
 }
 
 interface WideOptions extends Pick<LayoutOptions, "run" | "step"> {
@@ -109,8 +109,7 @@ function wideLayout({ width, height, scale, asks, run, step }: WideOptions): Con
   const pad = width < 1200 ? 48 : 88;
   const column = width - 2 * pad;
   const isLow = height < 860 * scale;
-  const besidesLow =
-    besidesLowLine({ run, step, hasTwoRows: asks && column < 1060 * scale }) * scale;
+  const besidesLow = besidesLowLine({ step, hasTwoRows: asks && column < 1060 * scale }) * scale;
   const lineRoom = isLow
     ? height - besidesLow - Math.min(48, Math.max(0, height - 600) * 0.3)
     : height - besidesHighLine(run, step);
@@ -160,15 +159,15 @@ const letterHelpWidth = 400;
 /** How high a row of a line is on a desktop without its meanings, for each px of its letters. */
 const wideRowShare = 2.95;
 
-interface LowLineOptions extends Pick<LayoutOptions, "run" | "step"> {
+interface LowLineOptions extends Pick<LayoutOptions, "step"> {
   /** Whether the answers about the work need a second row. */
   readonly hasTwoRows: boolean;
 }
 
 /** What stands over and under a line in a low window, where the page draws together. */
-function besidesLowLine({ run, step, hasTwoRows }: LowLineOptions): number {
+function besidesLowLine({ step, hasTwoRows }: LowLineOptions): number {
   if (step?.key === "ask-work" && hasTwoRows) return 526;
-  if (step?.key === "own-hello" && run.place.part === "talk") return 486;
+  if (step?.key === "own-hello") return 486;
   return step?.key === "hello" ? 476 : 468;
 }
 
@@ -179,7 +178,7 @@ function besidesHighLine(run: ConversationRun, step: ConversationStep | undefine
     120 +
     268 +
     (step?.key === "hello" ? 30 : 0) +
-    (step?.key === "own-name" || run.place.part === "talk" ? 46 : 0)
+    (step?.key === "own-name" || isFromMemory(run) ? 46 : 0)
   );
 }
 

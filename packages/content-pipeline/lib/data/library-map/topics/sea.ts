@@ -85,6 +85,136 @@ export const sea: MapTopic = {
       ],
     },
     {
+      id: "mat-in-the-shade",
+      title: "A mat in the shade",
+      phrases: [
+        {
+          id: "sit-in-the-shade",
+          meaning: "Can we sit in the shade?",
+          intent:
+            "Ask the seller who rents out the mats and chairs whether you two can sit where there is no sun: sit, in the shade, can, or not.",
+          hint: "Everyday word for shade, not a formal one. The tip can say what to say about strong sun.",
+          sentence: "question",
+          to: "seller",
+          verbs: ["can"],
+          warnings: [],
+          replies: ["Of course. Over there, under the trees.", "The shade is full now."],
+        },
+        {
+          id: "one-coconut",
+          meaning: "One coconut, please.",
+          intent:
+            "Order a whole young coconut to drink from: ask for or take, coconut, one, with the right counting word.",
+          hint: "The tip explains the counting word for fruit, or the swap for two.",
+          sentence: "statement",
+          to: "vendor",
+          verbs: ["ask-for"],
+          warnings: [],
+          replies: ["Would you like it cold?", "Fifty baht."],
+          swapIn: "two coconuts",
+        },
+        {
+          id: "some-ice",
+          meaning: "Can I have some ice, please?",
+          intent:
+            "Ask for ice for a drink you already have: ask for, ice, a little. In the shortest polite form.",
+          sentence: "statement",
+          to: "vendor",
+          verbs: ["ask-for"],
+          warnings: [],
+          replies: ["One glass or a bucket?", "Sure, one moment."],
+        },
+        {
+          id: "well-share-everything",
+          meaning: "We'll share everything.",
+          intent:
+            "Tell the staff that all dishes are for everybody at the table, as Thais eat: eat together, or share, everything. What people really say in a restaurant.",
+          hint: "The tip: in Thailand people order a few dishes for the table and everybody takes a little at a time. The first reply asks how many empty plates they want: take, plate, how many, with the counting word for plates.",
+          sentence: "statement",
+          to: "staff",
+          verbs: ["eat"],
+          warnings: [],
+          replies: ["How many plates?", "I will put it in the middle."],
+        },
+      ],
+    },
+    {
+      id: "lunch-by-the-sea",
+      title: "Lunch by the sea",
+      phrases: [
+        {
+          id: "table-by-the-sea",
+          meaning: "Do you have a table by the sea?",
+          intent:
+            "At a restaurant on the beach, ask for a table right beside the water: have, table, beside the sea, or not.",
+          sentence: "question",
+          to: "staff",
+          verbs: ["have"],
+          warnings: [],
+          replies: ["Yes. How many of you?", "Not now. Can you wait a little?"],
+        },
+        {
+          id: "one-grilled-fish",
+          meaning: "One grilled fish, please.",
+          intent:
+            "Order one whole grilled fish, the way people order in a restaurant by the sea: take or ask for, grilled fish, one, with the right counting word.",
+          hint: "Use the everyday name on menus for a whole fish grilled over charcoal. No reply says that something is safe to eat.",
+          sentence: "statement",
+          to: "staff",
+          verbs: [],
+          warnings: [],
+          replies: ["Big or small?", "With rice?"],
+        },
+        {
+          id: "is-this-fresh",
+          meaning: "Is this fresh?",
+          intent:
+            "Point at the fish or the seafood on ice and ask whether it is fresh: this one, fresh, or not.",
+          hint: "Say what people really ask. No reply says that something is safe to eat.",
+          sentence: "question",
+          to: "seller",
+          verbs: [],
+          warnings: [],
+          replies: ["It came in this morning.", "Yes, choose one!"],
+        },
+        {
+          id: "is-this-one-spicy",
+          meaning: "Is this one spicy?",
+          intent:
+            "Point at a dish on the menu or on the table and ask whether it is spicy: this one, spicy, or not.",
+          hint: "The question is only about how hot the chili is.",
+          sentence: "question",
+          to: "staff",
+          verbs: [],
+          warnings: [],
+          replies: ["Yes, very spicy.", "Only a little."],
+        },
+        {
+          id: "another-plate-of-rice",
+          meaning: "Another plate of rice, please.",
+          intent:
+            "Ask for one more plate of plain rice: ask for, rice, more, plate. In the shortest polite form.",
+          sentence: "statement",
+          to: "staff",
+          verbs: ["ask-for"],
+          warnings: [],
+          replies: ["One plate?", "Sure, one moment."],
+        },
+        {
+          id: "have-a-fork",
+          meaning: "Can I have a fork, please?",
+          intent:
+            "Ask the staff for a fork: ask for, fork, one, with the right counting word. In the shortest polite form.",
+          sentence: "statement",
+          to: "staff",
+          verbs: ["ask-for"],
+          warnings: [],
+          replies: ["Here you are.", "And a spoon?"],
+          swapIn: "a spoon, a glass or chopsticks",
+        },
+      ],
+    },
+    {
       id: "the-boat",
       title: "The boat",
       phrases: [

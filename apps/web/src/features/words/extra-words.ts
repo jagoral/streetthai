@@ -35,6 +35,9 @@ export const extraWords: Readonly<Record<string, readonly string[]>> = {
   "check-bill": ["pay"],
   "how-much": ["price"],
   "pay-by-scan": ["qr code"],
+  "thats-right": ["yes", "yeah", "yep", "correct"],
+  "it-isnt": ["no", "nope"],
+  "ok-can-do": ["okay", "sure", "of course"],
   "stop-here": ["taxi", "driver", "stop", "stop here", "drop me off"],
   "im-lost": ["directions"],
   "help-me": ["emergency"],
@@ -276,3 +279,9 @@ export const extraDishWords: Readonly<Record<string, readonly string[]>> = {
   ],
   "mango-smoothie": ["mango shake", "mamuang pan", "ma muang pan", "mamuang bpan", "ma muang bpan"],
 };
+
+/** The phrase that is the answer itself. It stands before those that only have the word, as "Yes, I like it" does. */
+export const answers: ReadonlyMap<string, string> = new Map([
+  ["yes", "thats-right"],
+  ["no", "it-isnt"],
+]);

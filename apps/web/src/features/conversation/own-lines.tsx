@@ -1,16 +1,14 @@
-import { conversationTopicTitle } from "@streetthai/content";
 import type { RefObject } from "react";
 import { actionClassName } from "../../components/action-class.ts";
 import { cn } from "../../lib/utils.ts";
 import { ConversationLine } from "./conversation-line.tsx";
-import { asCopy, failedText, meaningOfStep, spokenLine } from "./conversation-copy.ts";
+import { asCopy, endPageCopy, failedText, meaningOfStep, spokenLine } from "./conversation-copy.ts";
 import type { ConversationRun } from "./conversation-run.ts";
-import type { ConversationStep } from "./conversation-steps.ts";
+import type { ConversationStep, EndPage } from "./conversation-steps.ts";
 import type { FittedConversationLine } from "./line-fit.ts";
 
 export interface OwnLinesProps {
-  /** Whether the Learner has just talked with Bee from memory. */
-  isAfterTalk: boolean;
+  page: EndPage;
   steps: readonly ConversationStep[];
   fits: readonly FittedConversationLine[];
   run: ConversationRun;
@@ -29,7 +27,7 @@ export const footerClassName =
 
 /** What the Learner can now say about themselves. A tap on a line plays it. */
 export function OwnLines({
-  isAfterTalk,
+  page,
   steps,
   fits,
   run,
@@ -40,6 +38,12 @@ export function OwnLines({
   onTalk,
   onDone,
 }: OwnLinesProps) {
+  const {
+    title,
+    text,
+    buttons: [first, second],
+  } = endPageCopy[page];
+  const act = { "to-talk": onTalk, away: onDone };
   const head = (
     <div data-leaves="">
       <h1
@@ -51,19 +55,13 @@ export function OwnLines({
           isWide ? "text-[2.75rem] leading-13 font-medium tracking-[-0.02em]" : "text-ui-xl",
         )}
       >
-        {isAfterTalk ? "You can introduce yourself in Thai." : "These are your lines."}
+        {title}
       </h1>
       <p
         data-enters=""
         className="relative z-2 pt-2 text-ui-md text-balance text-muted-foreground lg:text-ui-lead-lg"
       >
-        {run.hasFailed ? (
-          <span className="text-destructive">{failedText}</span>
-        ) : isAfterTalk ? (
-          `Say hello to someone today. Your lines are in the Topic “${conversationTopicTitle}”.`
-        ) : (
-          "Now talk with Bee from memory. You can show the words at any time."
-        )}
+        {run.hasFailed ? <span className="text-destructive">{failedText}</span> : text}
       </p>
     </div>
   );
@@ -80,17 +78,17 @@ export function OwnLines({
     >
       <button
         type="button"
-        onClick={isAfterTalk ? onDone : onTalk}
+        onClick={act[first.leads]}
         className={cn(actionClassName, "bg-primary text-primary-foreground")}
       >
-        {isAfterTalk ? "Go to Home" : "Talk with Bee"}
+        {first.label}
       </button>
       <button
         type="button"
-        onClick={isAfterTalk ? onTalk : onDone}
+        onClick={act[second.leads]}
         className="min-h-12 w-full touch-control text-ui-lead font-medium"
       >
-        {isAfterTalk ? "Talk with Bee again" : "Go to Home"}
+        {second.label}
       </button>
     </div>
   );
@@ -110,7 +108,7 @@ export function OwnLines({
               onClick={() => onSay(index)}
               className={cn(
                 "block w-full touch-control text-left",
-                isWide ? "pt-1" : isAfterTalk ? "pt-1.75" : "pt-2.5",
+                isWide ? "pt-1" : page === "lines" ? "pt-2.5" : "pt-1.75",
               )}
             >
               <span

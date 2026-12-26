@@ -25,7 +25,7 @@ const withPass: AppSetup = {
   signedInAs: learner,
   serve: (server) => server.passUntil(daysAfter(30)),
 };
-const answersName = "Listen to answers. Free. Pick what it means";
+const answersName = "Listen to answers. Opens after your first phrases";
 const freeName = "Listen to prices. Free. Pick the price you hear";
 
 useAppPage("listen-to-prices-test", [390, 640]);

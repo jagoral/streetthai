@@ -123,7 +123,7 @@ export function SoundsScreen({
               isHeard={run.heard.has(screen)}
               onStep={(next) => sounds.goTo(next, "back")}
               isSettled={isSettled}
-              className="relative shrink-0"
+              className="relative shrink-0 max-[219px]:hidden"
             />
             {note !== undefined && (
               <p className="mr-3 ml-auto text-right text-ui-sm text-muted-foreground max-[20.0625rem]:hidden">

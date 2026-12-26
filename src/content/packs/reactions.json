@@ -23,6 +23,19 @@
         "id": "over-coffee",
         "title": "Over coffee",
         "phrases": ["really", "me-too", "up-to-you", "didnt-mean-to"]
+      },
+      {
+        "id": "nats-plan",
+        "title": "Nat has a plan",
+        "phrases": [
+          "good-idea",
+          "great",
+          "of-course",
+          "thats-fine-too",
+          "oh-i-see",
+          "lets-go",
+          "see-you-later"
+        ]
       }
     ],
     "bestKnown": "so-cute"
@@ -1309,6 +1322,600 @@
           }
         }
       ]
+    },
+    {
+      "id": "good-idea",
+      "status": "generated",
+      "meaning": "Good idea!",
+      "tip": "Ai-dia is the English word idea, said in the Thai way. Say it when a friend suggests something.",
+      "lines": {
+        "male": {
+          "thai": "ไอเดียดีจังครับ",
+          "particle": "kráp",
+          "syllables": [
+            {
+              "soundSpelling": "ai",
+              "tone": "mid",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "dia",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "dii",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "jang",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kráp",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["idea", "good", "so"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/reactions/good-idea-male-92e70f3b1448.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.14, 0.32, 0.98, 1.22, 1.46],
+              "ends": [0.32, 0.98, 1.22, 1.46, 1.78],
+              "length": 2.09
+            }
+          }
+        },
+        "female": {
+          "thai": "ไอเดียดีจังค่ะ",
+          "particle": "kâ",
+          "syllables": [
+            {
+              "soundSpelling": "ai",
+              "tone": "mid",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "dia",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "dii",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "jang",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kâ",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["idea", "good", "so"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/reactions/good-idea-female-5a40e2a799c9.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.1, 0.3, 0.76, 1.02, 1.28],
+              "ends": [0.28, 0.74, 1.02, 1.28, 1.58],
+              "length": 1.83
+            }
+          }
+        }
+      },
+      "cue": "Nat says, \"Let us take the boat across the river.\"",
+      "replyVariants": []
+    },
+    {
+      "id": "great",
+      "status": "generated",
+      "meaning": "Great!",
+      "tip": "Say it when a plan suits you. For big good news, say sùt-yɔ̂ɔt ləəi, awesome.",
+      "lines": {
+        "male": {
+          "thai": "ดีเลยครับ",
+          "particle": "kráp",
+          "syllables": [
+            {
+              "soundSpelling": "dii",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "ləəi",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kráp",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["good", "really"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/opinions/think-so-too-reply-1-male-eb9b43ea13a6.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.26, 0.56, 0.82],
+              "ends": [0.48, 0.82, 1.22],
+              "length": 1.46
+            }
+          }
+        },
+        "female": {
+          "thai": "ดีเลยค่ะ",
+          "particle": "kâ",
+          "syllables": [
+            {
+              "soundSpelling": "dii",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "ləəi",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kâ",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["good", "really"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/opinions/think-so-too-reply-1-female-5a61297f3a5b.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.28, 0.56, 0.88],
+              "ends": [0.54, 0.86, 1.24],
+              "length": 1.52
+            }
+          }
+        }
+      },
+      "cue": "Nat can meet you at ten, the time you like best.",
+      "replyVariants": []
+    },
+    {
+      "id": "of-course",
+      "status": "generated",
+      "meaning": "Of course!",
+      "tip": "Say it when a friend asks for something small, or asks if they may do something. The sì makes your yes warm.",
+      "lines": {
+        "male": {
+          "thai": "ได้สิครับ",
+          "particle": "kráp",
+          "syllables": [
+            {
+              "soundSpelling": "dâai",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "sì",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kráp",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["can", "surely"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/reactions/of-course-male-573d6c6fbeb3.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.34, 0.7, 0.84],
+              "ends": [0.7, 0.84, 1.18],
+              "length": 1.52
+            }
+          }
+        },
+        "female": {
+          "thai": "ได้สิคะ",
+          "particle": "ká",
+          "syllables": [
+            {
+              "soundSpelling": "dâai",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "sì",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "ká",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["can", "surely"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/reactions/of-course-female-9df06ad9ef68.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.18, 0.56, 0.76],
+              "ends": [0.56, 0.72, 1.08],
+              "length": 1.38
+            }
+          }
+        }
+      },
+      "cue": "Nat asks, \"Can my friend come too?\"",
+      "replyVariants": []
+    },
+    {
+      "id": "thats-fine-too",
+      "status": "generated",
+      "meaning": "That's fine too.",
+      "tip": "Say it with a smile, because said flatly it can sound as if you would like something else.",
+      "lines": {
+        "male": {
+          "thai": "ก็ดีเหมือนกันครับ",
+          "particle": "kráp",
+          "syllables": [
+            {
+              "soundSpelling": "gɔ̂ɔ",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "dii",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "mʉ̌an",
+              "tone": "rising",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "gan",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kráp",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["then", "good", "also"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/reactions/thats-fine-too-male-84e370e8bab7.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.08, 0.3, 0.54, 0.78, 1.06],
+              "ends": [0.24, 0.46, 0.78, 1.06, 1.3],
+              "length": 1.62
+            }
+          }
+        },
+        "female": {
+          "thai": "ก็ดีเหมือนกันค่ะ",
+          "particle": "kâ",
+          "syllables": [
+            {
+              "soundSpelling": "gɔ̂ɔ",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "dii",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "mʉ̌an",
+              "tone": "rising",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "gan",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kâ",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["then", "good", "also"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/reactions/thats-fine-too-female-3a005daa288e.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.1, 0.26, 0.48, 0.74, 1.1],
+              "ends": [0.26, 0.46, 0.72, 0.94, 1.38],
+              "length": 1.67
+            }
+          }
+        }
+      },
+      "cue": "The boat is full, so Nat wants to take the bus.",
+      "replyVariants": []
+    },
+    {
+      "id": "oh-i-see",
+      "status": "generated",
+      "meaning": "Oh, I see.",
+      "tip": "Say it when somebody has just told you the reason. Make ɔ̌ɔ a little longer, and say the rest quickly, as one piece.",
+      "lines": {
+        "male": {
+          "thai": "อ๋อ แบบนี้นี่เองครับ",
+          "particle": "kráp",
+          "syllables": [
+            {
+              "soundSpelling": "ɔ̌ɔ",
+              "tone": "rising",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "bɛ̀ɛp",
+              "tone": "low",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "níi",
+              "tone": "high",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "nîi",
+              "tone": "falling",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "eeng",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kráp",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["oh", "like this", "this is it"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/reactions/oh-i-see-male-12fa08a2586d.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.16, 1.3, 1.64, 1.88, 2, 2.28],
+              "ends": [0.82, 1.62, 1.88, 2, 2.28, 2.6],
+              "length": 2.66
+            }
+          }
+        },
+        "female": {
+          "thai": "อ๋อ แบบนี้นี่เองค่ะ",
+          "particle": "kâ",
+          "syllables": [
+            {
+              "soundSpelling": "ɔ̌ɔ",
+              "tone": "rising",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "bɛ̀ɛp",
+              "tone": "low",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "níi",
+              "tone": "high",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "nîi",
+              "tone": "falling",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "eeng",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kâ",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["oh", "like this", "this is it"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/reactions/oh-i-see-female-86f53ec2b99c.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.14, 1.34, 1.66, 1.86, 2, 2.38],
+              "ends": [0.8, 1.66, 1.86, 2, 2.38, 2.76],
+              "length": 2.9
+            }
+          }
+        }
+      },
+      "cue": "Nat explains why the boat stops early today.",
+      "replyVariants": []
+    },
+    {
+      "id": "lets-go",
+      "status": "generated",
+      "meaning": "Let's go!",
+      "tip": "Say it to one friend or to a whole group, when everybody is ready to leave.",
+      "lines": {
+        "male": {
+          "thai": "ไปกันเลยครับ",
+          "particle": "kráp",
+          "syllables": [
+            {
+              "soundSpelling": "bpai",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "gan",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "ləəi",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kráp",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["go", "together", "right away"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/plans/lets-go-eat-reply-1-male-3c94626a5c08.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.14, 0.42, 0.56, 0.82],
+              "ends": [0.4, 0.56, 0.8, 1.28],
+              "length": 1.62
+            }
+          }
+        },
+        "female": {
+          "thai": "ไปกันเลยค่ะ",
+          "particle": "kâ",
+          "syllables": [
+            {
+              "soundSpelling": "bpai",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "gan",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "ləəi",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kâ",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["go", "together", "right away"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/plans/lets-go-eat-reply-1-female-f944bbb130a1.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.08, 0.32, 0.46, 0.78],
+              "ends": [0.3, 0.46, 0.78, 1.1],
+              "length": 1.38
+            }
+          }
+        }
+      },
+      "cue": "Everybody has their shoes on.",
+      "replyVariants": []
+    },
+    {
+      "id": "see-you-later",
+      "status": "generated",
+      "meaning": "See you later!",
+      "tip": "If you will meet again in a short time, you can also say dǐao jəə gan, see you soon.",
+      "lines": {
+        "male": {
+          "thai": "แล้วเจอกันครับ",
+          "particle": "kráp",
+          "syllables": [
+            {
+              "soundSpelling": "lɛ́ɛo",
+              "tone": "high",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "jəə",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "gan",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kráp",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["and then", "meet", "each other"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/greetings/im-off-see-you-reply-1-male-3a343fe23fe5.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.24, 0.56, 0.96, 1.24],
+              "ends": [0.56, 0.96, 1.24, 1.58],
+              "length": 1.83
+            }
+          }
+        },
+        "female": {
+          "thai": "แล้วเจอกันค่ะ",
+          "particle": "kâ",
+          "syllables": [
+            {
+              "soundSpelling": "lɛ́ɛo",
+              "tone": "high",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "jəə",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "gan",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kâ",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["and then", "meet", "each other"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/greetings/im-off-see-you-reply-1-female-2013a295f766.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.2, 0.52, 0.9, 1.2],
+              "ends": [0.5, 0.88, 1.18, 1.52],
+              "length": 1.8
+            }
+          }
+        }
+      },
+      "cue": "Nat has to go home first and meets you again at ten.",
+      "replyVariants": []
     }
   ],
   "prices": [],

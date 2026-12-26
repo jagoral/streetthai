@@ -1,0 +1,537 @@
+{
+  "id": "opposites",
+  "automatedChecksPassed": true,
+  "spotCheck": null,
+  "isWhole": true,
+  "wordSet": {
+    "title": "Opposites",
+    "note": "Only your voice tells near from far: glâi, near, falls, and glai, far, stays level.",
+    "endsOn": "bit-expensive"
+  },
+  "phrases": [],
+  "prices": [],
+  "dishes": [],
+  "words": [
+    {
+      "id": "word-is-near",
+      "status": "generated",
+      "meaning": "near",
+      "lines": {
+        "male": {
+          "thai": "ใกล้",
+          "syllables": [
+            {
+              "soundSpelling": "glâi",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["near"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/opposites/word-is-near-male-c72fc17cf2ee.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.16],
+              "ends": [0.58],
+              "length": 0.84
+            }
+          }
+        },
+        "female": {
+          "thai": "ใกล้",
+          "syllables": [
+            {
+              "soundSpelling": "glâi",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["near"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/opposites/word-is-near-female-6080d7f0e017.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.08],
+              "ends": [0.6],
+              "length": 0.78
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "word-is-far",
+      "status": "generated",
+      "meaning": "far",
+      "lines": {
+        "male": {
+          "thai": "ไกล",
+          "syllables": [
+            {
+              "soundSpelling": "glai",
+              "tone": "mid",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["far"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/opposites/word-is-far-male-7d97a38b88bf.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.16],
+              "ends": [0.34],
+              "length": 0.91
+            }
+          }
+        },
+        "female": {
+          "thai": "ไกล",
+          "syllables": [
+            {
+              "soundSpelling": "glai",
+              "tone": "mid",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["far"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/opposites/word-is-far-female-ac834c076d22.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.08],
+              "ends": [0.22],
+              "length": 0.84
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "word-is-cheap",
+      "status": "generated",
+      "meaning": "cheap",
+      "lines": {
+        "male": {
+          "thai": "ถูก",
+          "syllables": [
+            {
+              "soundSpelling": "tùuk",
+              "tone": "low",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["cheap"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/opposites/word-is-cheap-male-4d4815232e7c.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.16],
+              "ends": [0.6],
+              "length": 0.76
+            }
+          }
+        },
+        "female": {
+          "thai": "ถูก",
+          "syllables": [
+            {
+              "soundSpelling": "tùuk",
+              "tone": "low",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["cheap"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/opposites/word-is-cheap-female-d66fecaca121.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.14],
+              "ends": [0.72],
+              "length": 0.78
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "word-is-expensive",
+      "status": "generated",
+      "meaning": "expensive",
+      "lines": {
+        "male": {
+          "thai": "แพง",
+          "syllables": [
+            {
+              "soundSpelling": "pɛɛng",
+              "tone": "mid",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["expensive"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/opposites/word-is-expensive-male-131ab9f43ddc.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.16],
+              "ends": [0.74],
+              "length": 0.94
+            }
+          }
+        },
+        "female": {
+          "thai": "แพง",
+          "syllables": [
+            {
+              "soundSpelling": "pɛɛng",
+              "tone": "mid",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["expensive"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/opposites/word-is-expensive-female-5b1a0a05950f.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.1],
+              "ends": [0.7],
+              "length": 0.86
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "word-is-quiet",
+      "status": "generated",
+      "meaning": "quiet",
+      "lines": {
+        "male": {
+          "thai": "เงียบ",
+          "syllables": [
+            {
+              "soundSpelling": "ngîap",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["quiet"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/opposites/word-is-quiet-male-be05e66c22bc.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.18],
+              "ends": [0.68],
+              "length": 0.86
+            }
+          }
+        },
+        "female": {
+          "thai": "เงียบ",
+          "syllables": [
+            {
+              "soundSpelling": "ngîap",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["quiet"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/opposites/word-is-quiet-female-6a07475ea36c.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.18],
+              "ends": [0.78],
+              "length": 0.86
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "word-is-noisy",
+      "status": "generated",
+      "meaning": "noisy",
+      "lines": {
+        "male": {
+          "thai": "เสียงดัง",
+          "syllables": [
+            {
+              "soundSpelling": "sǐang",
+              "tone": "rising",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "dang",
+              "tone": "mid",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["noise", "loud"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/opposites/word-is-noisy-male-c9ac14db058e.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.16, 0.52],
+              "ends": [0.5, 0.78],
+              "length": 0.89
+            }
+          }
+        },
+        "female": {
+          "thai": "เสียงดัง",
+          "syllables": [
+            {
+              "soundSpelling": "sǐang",
+              "tone": "rising",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "dang",
+              "tone": "mid",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["noise", "loud"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/opposites/word-is-noisy-female-f2e8851231e4.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.18, 0.56],
+              "ends": [0.56, 0.9],
+              "length": 1.1
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "word-is-the-same",
+      "status": "generated",
+      "meaning": "the same (as each other)",
+      "lines": {
+        "male": {
+          "thai": "เหมือนกัน",
+          "syllables": [
+            {
+              "soundSpelling": "mʉ̌an",
+              "tone": "rising",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "gan",
+              "tone": "mid",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["the same"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/opposites/word-is-the-same-male-355a1bea652d.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.12, 0.52],
+              "ends": [0.52, 0.76],
+              "length": 0.97
+            }
+          }
+        },
+        "female": {
+          "thai": "เหมือนกัน",
+          "syllables": [
+            {
+              "soundSpelling": "mʉ̌an",
+              "tone": "rising",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "gan",
+              "tone": "mid",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["the same"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/opposites/word-is-the-same-female-b04eae746488.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.14, 0.54],
+              "ends": [0.52, 0.82],
+              "length": 1.02
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "word-is-different",
+      "status": "generated",
+      "meaning": "different (from each other)",
+      "lines": {
+        "male": {
+          "thai": "ต่างกัน",
+          "syllables": [
+            {
+              "soundSpelling": "dtàang",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "gan",
+              "tone": "mid",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["different", "each other"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/opposites/word-is-different-male-886fb6974588.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.16, 0.54],
+              "ends": [0.52, 0.8],
+              "length": 0.99
+            }
+          }
+        },
+        "female": {
+          "thai": "ต่างกัน",
+          "syllables": [
+            {
+              "soundSpelling": "dtàang",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "gan",
+              "tone": "mid",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["different", "each other"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/opposites/word-is-different-female-077da163301a.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.1, 0.5],
+              "ends": [0.48, 0.82],
+              "length": 0.99
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "word-is-strong",
+      "status": "generated",
+      "meaning": "strong (a person)",
+      "lines": {
+        "male": {
+          "thai": "แข็งแรง",
+          "syllables": [
+            {
+              "soundSpelling": "kɛ̌ng",
+              "tone": "rising",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "rɛɛng",
+              "tone": "mid",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["strong"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/opposites/word-is-strong-male-76fc67aaa065.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.18, 0.54],
+              "ends": [0.48, 0.98],
+              "length": 1.18
+            }
+          }
+        },
+        "female": {
+          "thai": "แข็งแรง",
+          "syllables": [
+            {
+              "soundSpelling": "kɛ̌ng",
+              "tone": "rising",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "rɛɛng",
+              "tone": "mid",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["strong"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/opposites/word-is-strong-female-5c113f482954.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.1, 0.48],
+              "ends": [0.46, 1],
+              "length": 1.18
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "word-is-weak",
+      "status": "generated",
+      "meaning": "weak (a person)",
+      "lines": {
+        "male": {
+          "thai": "อ่อนแอ",
+          "syllables": [
+            {
+              "soundSpelling": "ɔ̀ɔn",
+              "tone": "low",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "ɛɛ",
+              "tone": "mid",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["weak"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/opposites/word-is-weak-male-46580988ecb3.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.18, 0.52],
+              "ends": [0.52, 0.84],
+              "length": 1.1
+            }
+          }
+        },
+        "female": {
+          "thai": "อ่อนแอ",
+          "syllables": [
+            {
+              "soundSpelling": "ɔ̀ɔn",
+              "tone": "low",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "ɛɛ",
+              "tone": "mid",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["weak"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/opposites/word-is-weak-female-17d5c1c52877.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.12, 0.48],
+              "ends": [0.48, 0.94],
+              "length": 1.15
+            }
+          }
+        }
+      }
+    }
+  ],
+  "buildUps": []
+}

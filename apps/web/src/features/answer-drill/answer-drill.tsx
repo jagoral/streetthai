@@ -27,6 +27,7 @@ import {
   wasJustMissed,
   type AnswerRun,
 } from "./answer-run.ts";
+import { AnswersLater, AnswersLaterStage } from "./answers-later.tsx";
 import { answersTitle } from "./answers-words.ts";
 import type { MissedStore } from "./missed-store.ts";
 
@@ -84,7 +85,7 @@ function Drill({
   /** The unfinished run of this visit, unless a phrase of it is closed by now, as after the Pass ended. */
   function openRun(): AnswerRun | undefined {
     const kept = keptRun(memory);
-    const open = new Set([...source.met, ...source.starters].map(({ id }) => id));
+    const open = new Set(source.met.map(({ id }) => id));
     if (kept === undefined || !kept.questions.every(({ id }) => open.has(id))) return undefined;
     return onStage ? inVoice(kept, openAnswer(kept)?.voice ?? "female") : kept;
   }
@@ -173,7 +174,12 @@ function Drill({
       />
     );
   }
-  if (questions.length === 0) return <Waiting exit={exit} onStage={onStage} text={nothingToAsk} />;
+  if (questions.length === 0)
+    return onStage ? (
+      <AnswersLaterStage exit={exit} onClose={() => leave("key")} />
+    ) : (
+      <AnswersLater exit={exit} />
+    );
   const hasMore = newRun(voice).questions.length > 0;
   const end = {
     run,
@@ -190,21 +196,13 @@ function Drill({
   );
 }
 
-interface WaitingProps extends Pick<AnswerDrillProps, "exit" | "onStage"> {
-  /** What to say when there is nothing to wait for. */
-  text?: string;
-}
-
-/** Stands while the phrases load, and when this build has none to ask about. */
-function Waiting({ exit, onStage = false, text }: WaitingProps) {
+/** Stands while the phrases load. */
+function Waiting({ exit, onStage = false }: Pick<AnswerDrillProps, "exit" | "onStage">) {
   const words = (
-    <div aria-busy={text === undefined} className="flex flex-col gap-2 px-6 pt-4">
-      <h1 className={text === undefined ? "sr-only" : "text-ui-xl font-medium"}>{answersTitle}</h1>
-      {text !== undefined && <p className="text-ui-md text-muted-foreground">{text}</p>}
-    </div>
+    <h1 aria-busy="true" className="sr-only">
+      {answersTitle}
+    </h1>
   );
-  if (onStage) return <main className="h-dvh bg-background pt-5 text-foreground">{words}</main>;
+  if (onStage) return <main className="h-dvh bg-background text-foreground">{words}</main>;
   return <PriceScreenFrame exit={exit}>{words}</PriceScreenFrame>;
 }
-
-const nothingToAsk = "No answers to practise yet.";
