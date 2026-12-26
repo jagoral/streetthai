@@ -7,7 +7,7 @@ import {
   type WordSetSummary,
 } from "@streetthai/content";
 import { Link, useHydrated, useNavigate } from "@tanstack/react-router";
-import { Fragment, useId, useState, type ReactNode } from "react";
+import { useId, useState, type ReactNode } from "react";
 import type { AudioPlayer } from "../../audio/audio-player.ts";
 import type { ListAccess } from "../../billing/last-access.ts";
 import { Chevron } from "../../components/chevron.tsx";
@@ -243,24 +243,28 @@ export function TopicScreen({
           </div>
         )}
         {topic.scenes.map((scene) => (
-          <Fragment key={scene.id}>
-            {scene.buildUps.length > 0 && (
-              <ul aria-label="Build a sentence" className="-mx-4 flex flex-col gap-2 pt-7">
-                {scene.buildUps.map((buildUp) => (
-                  <BuildUpRow
-                    key={buildUp.id}
-                    buildUp={buildUp}
-                    gate={gate}
-                    opener={openerIn(list, buildUpKey(buildUp))}
-                    focusReturn={focusReturn}
-                  />
-                ))}
-              </ul>
-            )}
-            <Section title={scene.title} rowGap={gate === "open"}>
-              {scene.phrases.map(row)}
-            </Section>
-          </Fragment>
+          <Section
+            key={scene.id}
+            title={scene.title}
+            rowGap={gate === "open"}
+            first={
+              scene.buildUps.length > 0 && (
+                <ul aria-label="Build a sentence" className="-mx-1 flex flex-col gap-2 pt-2 pb-1">
+                  {scene.buildUps.map((buildUp) => (
+                    <BuildUpRow
+                      key={buildUp.id}
+                      buildUp={buildUp}
+                      gate={gate}
+                      opener={openerIn(list, buildUpKey(buildUp))}
+                      focusReturn={focusReturn}
+                    />
+                  ))}
+                </ul>
+              )
+            }
+          >
+            {scene.phrases.map(row)}
+          </Section>
         ))}
         {act?.isFinished === true && (
           <div data-slot="topic-finished" className="flex items-start gap-2 pt-6 pb-3.5">
@@ -348,10 +352,12 @@ const actClassName =
 interface SectionProps {
   title: string;
   rowGap: boolean;
+  /** What stands between the heading and the rows. */
+  first?: ReactNode;
   children: ReactNode;
 }
 
-function Section({ title, rowGap, children }: SectionProps) {
+function Section({ title, rowGap, first, children }: SectionProps) {
   const headingId = useId();
   return (
     <section aria-labelledby={headingId} className="-mx-3 pt-7">
@@ -361,6 +367,7 @@ function Section({ title, rowGap, children }: SectionProps) {
       >
         {title}
       </h2>
+      {first}
       <ul
         className={rowGap ? "@container flex flex-col gap-1 pt-1" : "@container flex flex-col pt-1"}
       >
