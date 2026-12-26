@@ -46,6 +46,17 @@ export interface DbConnection {
   readonly learner: LearnerVoiceStore;
 }
 
+/**
+ * The code of the database did not come, as without a signal or after a new release replaced its files. The
+ * browser does not ask for it again before the page is loaded anew, so the database stays closed until then.
+ */
+export class DbCodeMissingError extends Error {
+  constructor(cause: unknown) {
+    super("The code of the database could not be loaded", { cause });
+    this.name = "DbCodeMissingError";
+  }
+}
+
 /** Creates a connection whose database (and `@streetthai/db` code) loads only when first opened. */
 export function createDbConnection<TInternals, TInstanceCreationOptions>(
   options: DbConnectionOptions<TInternals, TInstanceCreationOptions>,
@@ -96,13 +107,25 @@ async function openStreetThaiDb<TInternals, TInstanceCreationOptions>(
   if (import.meta.env.SSR) {
     throw new ClientOnlyDbError();
   }
-  const [module, storage] = await Promise.all([import("@streetthai/db"), options.loadStorage()]);
-  const db = await module.createDb({
+  const { createDb, politeParticles, storage } = await loadCode(options);
+  const db = await createDb({
     storage,
     ...(options.name === undefined ? {} : { name: options.name }),
   });
   await Promise.all([db.learnerSettings.preload(), db.entitlement.preload()]);
-  return { db, politeParticles: module.politeParticles };
+  return { db, politeParticles };
+}
+
+/** A missing file can also come back as an empty module, because the page may be about to load anew. */
+async function loadCode<TInternals, TInstanceCreationOptions>({
+  loadStorage,
+}: DbConnectionOptions<TInternals, TInstanceCreationOptions>) {
+  try {
+    const [module, storage] = await Promise.all([import("@streetthai/db"), loadStorage()]);
+    return { createDb: module.createDb, politeParticles: module.politeParticles, storage };
+  } catch (error) {
+    throw new DbCodeMissingError(error);
+  }
 }
 
 class ClientOnlyDbError extends Error {
