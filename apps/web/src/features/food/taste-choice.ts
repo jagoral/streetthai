@@ -64,15 +64,18 @@ interface NamedDish {
   readonly slug: string;
 }
 
-/** The dishes that suit, in their order. For "Not spicy" those with something hot beside them come last. */
+/** The dishes that suit, in their order, but what fits best comes first: nothing hot beside a mild dish, and the hottest for "Spicy". */
 export function suiting<T extends NamedDish>(
   dishes: readonly T[],
   chosen: readonly TasteChoice[],
 ): readonly T[] {
   const found = dishes.filter(({ slug }) => suits(slug, chosen));
-  if (!chosen.includes("not-spicy")) return found;
-  const isHotBeside = ({ slug }: T) => Number(dishTastes[slug]?.hotBeside !== undefined);
-  return found.toSorted((one, other) => isHotBeside(one) - isHotBeside(other));
+  const isFirst = ({ slug }: T) => {
+    const taste = dishTastes[slug];
+    if (chosen.includes("not-spicy")) return taste?.hotBeside === undefined;
+    return chosen.includes("spicy") && taste?.words[0] === "very spicy";
+  };
+  return found.toSorted((one, other) => Number(isFirst(other)) - Number(isFirst(one)));
 }
 
 /** The heading over the chosen dishes, such as "Not spicy and not fried: 7 dishes". */

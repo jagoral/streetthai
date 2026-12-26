@@ -157,6 +157,8 @@ test("the choices stay in sight down the list, and another choice starts the lis
   await tasteButton("Spicy").click();
   const title = page.getByRole("heading", { level: 2 });
   await expect.element(title).toHaveTextContent("Spicy: 9 dishes");
+  const first = page.getByRole("main").getByRole("listitem").first();
+  await expect.element(first.getByRole("link", { name: "Som tam" })).toBeVisible();
   const { bottom } = boxOf(tasteButton("Spicy").element());
   const { top } = boxOf(title.element());
   expect(top).toBeGreaterThan(bottom);
