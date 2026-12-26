@@ -221,6 +221,11 @@ const filesTogether = [
     includeDependenciesRecursively: false,
   },
   {
+    name: "react",
+    test: /\/node_modules\/(?:react\/(?:index|jsx-runtime|cjs\/react(?:-jsx-runtime)?\.production)|@tanstack\/react-router\/dist\/esm\/(?:useRouter|routerContext))\.js$/,
+    includeDependenciesRecursively: false,
+  },
+  {
     name: "playback",
     test: /\/src\/(?:components\/(?:play-button|tone-syllables)|audio\/use-clip-playback|ride\/voice-clock)\.tsx?$/,
     includeDependenciesRecursively: false,
