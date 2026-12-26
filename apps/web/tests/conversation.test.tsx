@@ -7,6 +7,7 @@ import { act, glide, key, press } from "./build-up-harness.tsx";
 import { ball, largeWords, openConversation, title, voice } from "./conversation-harness.tsx";
 import { oneCountry } from "./conversation-library.ts";
 import { FakeRideMotion } from "./fake-ride-motion.ts";
+import { hyphensIn } from "./hyphens.ts";
 
 useRidePage([390, 844]);
 
@@ -70,6 +71,30 @@ test("the whole way through: ten lines, the Learner's own lines, and Talk with B
     occupation: "studying",
   });
 });
+
+test.each([360, 390, 1280])(
+  "at %i px the hyphens of the large line stand between their syllables",
+  async (width) => {
+    await page.viewport(width, 800);
+    await openConversation({ part: "learn", key: "hello" }, { isWide: width > 1000 });
+    const word = document.querySelector('main section [data-glide$="-letters"]');
+    expect(hyphensIn(word)).toEqual(["in the middle", "in the middle"]);
+  },
+);
+
+test.each([360, 390])(
+  "at %i px the help for a new letter ends at the right edge, as the Learner's line does",
+  async (width) => {
+    await page.viewport(width, 844);
+    await openConversation({ part: "learn", key: "own-name" });
+    const help = document.querySelector('[data-slot="letter-help"]');
+    const note = document.querySelector("#conversation-note");
+    if (help === null || note === null) throw new Error("the page has no help or no note");
+    expect(getComputedStyle(help).textAlign).toBe("right");
+    const letter = help.firstElementChild?.getBoundingClientRect().right;
+    expect(letter, "the letter itself").toBeCloseTo(note.getBoundingClientRect().right, 0);
+  },
+);
 
 describe("the ball and the voice", () => {
   test("Bee speaks once the ball has landed, and the clip was started in the tap", async () => {

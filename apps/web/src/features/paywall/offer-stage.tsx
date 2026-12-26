@@ -87,11 +87,7 @@ export function OfferStage({ paywall, counts, lead, onBack, save }: OfferStagePr
               </>
             )}
             {session === null && (
-              <button
-                type="button"
-                onClick={paywall.restore}
-                className="h-11 shrink-0 rounded-full bg-card px-4.5 text-ui-md font-medium text-card-foreground transition-[scale,background-color] duration-120 ease-settle hover:bg-muted active:scale-96 motion-reduce:active:scale-100"
-              >
+              <button type="button" onClick={paywall.restore} className="stage-button px-4.5">
                 Already have a pass?
               </button>
             )}

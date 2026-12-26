@@ -17,6 +17,7 @@ import { useStreetThaiDb, type DbConnection } from "../../db/use-street-thai-db.
 import { paddleBuyerPortalUrl } from "../../legal/refund.ts";
 import type { FocusReturn } from "../../lib/focus-return.ts";
 import type { RideMotion } from "../../ride/ride-motion.ts";
+import { signInRowDetail } from "../account/sign-in-copy.ts";
 import { SignInSteps } from "../account/sign-in-sheet.tsx";
 import type { SignIn } from "../account/use-sign-in.ts";
 import { useLearner } from "../learner/use-learner-voice.ts";
@@ -88,7 +89,7 @@ function SettingsRows({
               onClick={() => onSignInOpenChange(true)}
               className={settingsRowClassName}
             >
-              <SettingsRowContent title="Sign in" detail="Your progress is only on this phone" />
+              <SettingsRowContent title="Sign in" detail={signInRowDetail} />
             </button>
           ) : (
             <SettingsLinkRow
