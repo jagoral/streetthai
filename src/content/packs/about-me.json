@@ -13,8 +13,10 @@
         "id": "your-stay",
         "title": "Your stay in Thailand",
         "phrases": [
+          "how-long-here",
           "here-a-week",
           "staying-another-month",
+          "where-do-you-live",
           "live-near-here",
           "came-alone",
           "came-for-the-food"
@@ -45,6 +47,262 @@
     "bestKnown": "im-thirty"
   },
   "phrases": [
+    {
+      "id": "how-long-here",
+      "status": "generated",
+      "meaning": "How long have you been here?",
+      "tip": "When people ask you this, say your own time and lɛ́ɛo, already: sɔ̌ɔng dʉan lɛ́ɛo, two months already.",
+      "lines": {
+        "male": {
+          "thai": "อยู่มานานแค่ไหนแล้วครับ",
+          "particle": "kráp",
+          "syllables": [
+            {
+              "soundSpelling": "yùu",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "maa",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "naan",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kɛ̂ɛ",
+              "tone": "falling",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "nǎi",
+              "tone": "rising",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "lɛ́ɛo",
+              "tone": "high",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kráp",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["stay", "until now", "long time", "how much", "already"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/about-me/how-long-here-male-472dfdcc9c40.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.26, 0.54, 0.68, 1, 1.32, 1.54, 1.76],
+              "ends": [0.54, 0.68, 1, 1.32, 1.54, 1.76, 2.02],
+              "length": 2.22
+            }
+          }
+        },
+        "female": {
+          "thai": "อยู่มานานแค่ไหนแล้วคะ",
+          "particle": "ká",
+          "syllables": [
+            {
+              "soundSpelling": "yùu",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "maa",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "naan",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kɛ̂ɛ",
+              "tone": "falling",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "nǎi",
+              "tone": "rising",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "lɛ́ɛo",
+              "tone": "high",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "ká",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["stay", "until now", "long time", "how much", "already"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/about-me/how-long-here-female-9ea5c9206daf.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.2, 0.48, 0.6, 0.9, 1.18, 1.4, 1.62],
+              "ends": [0.46, 0.6, 0.9, 1.18, 1.4, 1.62, 1.86],
+              "length": 2.09
+            }
+          }
+        }
+      },
+      "replyVariants": [
+        {
+          "meaning": "Two years already.",
+          "lines": {
+            "male": {
+              "thai": "สองปีแล้วครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "sɔ̌ɔng",
+                  "tone": "rising",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "bpii",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "lɛ́ɛo",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["two", "year", "already"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/about-me/how-long-here-reply-1-male-d23c84a883cc.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.24, 0.66, 0.88, 1.08],
+                  "ends": [0.64, 0.88, 1.08, 1.42],
+                  "length": 1.59
+                }
+              }
+            },
+            "female": {
+              "thai": "สองปีแล้วค่ะ",
+              "particle": "kâ",
+              "syllables": [
+                {
+                  "soundSpelling": "sɔ̌ɔng",
+                  "tone": "rising",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "bpii",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "lɛ́ɛo",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kâ",
+                  "tone": "falling",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["two", "year", "already"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/about-me/how-long-here-reply-1-female-7c775f0ae2d5.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.26, 0.66, 0.9, 1.26],
+                  "ends": [0.66, 0.9, 1.26, 1.6],
+                  "length": 1.8
+                }
+              }
+            }
+          }
+        },
+        {
+          "meaning": "I've only just come.",
+          "lines": {
+            "male": {
+              "thai": "เพิ่งมาครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "pə̂ng",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "maa",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["just now", "come"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/about-me/how-long-here-reply-2-male-ee84c0d190d0.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.1, 0.6, 0.94],
+                  "ends": [0.56, 0.94, 1.32],
+                  "length": 1.54
+                }
+              }
+            },
+            "female": {
+              "thai": "เพิ่งมาค่ะ",
+              "particle": "kâ",
+              "syllables": [
+                {
+                  "soundSpelling": "pə̂ng",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "maa",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kâ",
+                  "tone": "falling",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["just now", "come"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/about-me/how-long-here-reply-2-female-b95498dff9da.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.1, 0.56, 0.98],
+                  "ends": [0.56, 0.98, 1.3],
+                  "length": 1.49
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
     {
       "id": "here-a-week",
       "status": "generated",
@@ -590,6 +848,242 @@
                   "starts": [0.18, 0.96, 1.14, 1.46, 1.74],
                   "ends": [0.96, 1.14, 1.44, 1.74, 2],
                   "length": 2.22
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "where-do-you-live",
+      "status": "generated",
+      "meaning": "Where do you live?",
+      "tip": "Ask it face to face. On the phone, the same words can ask where somebody is right now.",
+      "lines": {
+        "male": {
+          "thai": "อยู่แถวไหนครับ",
+          "particle": "kráp",
+          "syllables": [
+            {
+              "soundSpelling": "yùu",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "tɛ̌ɛo",
+              "tone": "rising",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "nǎi",
+              "tone": "rising",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kráp",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["live", "which area"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/about-me/where-do-you-live-male-f0ce522e6ec2.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.22, 0.58, 0.94, 1.26],
+              "ends": [0.58, 0.94, 1.26, 1.58],
+              "length": 1.85
+            }
+          }
+        },
+        "female": {
+          "thai": "อยู่แถวไหนคะ",
+          "particle": "ká",
+          "syllables": [
+            {
+              "soundSpelling": "yùu",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "tɛ̌ɛo",
+              "tone": "rising",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "nǎi",
+              "tone": "rising",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "ká",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["live", "which area"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/about-me/where-do-you-live-female-e7c52c698d38.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.2, 0.52, 0.86, 1.22],
+              "ends": [0.52, 0.84, 1.22, 1.46],
+              "length": 1.67
+            }
+          }
+        }
+      },
+      "replyVariants": [
+        {
+          "meaning": "Near the market.",
+          "lines": {
+            "male": {
+              "thai": "ใกล้ตลาดครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "glâi",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "dtà",
+                  "tone": "low",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "làat",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["near", "market"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/about-me/where-do-you-live-reply-1-male-6b6838a5d1cd.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.08, 0.5, 0.68, 1.06],
+                  "ends": [0.48, 0.56, 1.06, 1.34],
+                  "length": 1.57
+                }
+              }
+            },
+            "female": {
+              "thai": "ใกล้ตลาดค่ะ",
+              "particle": "kâ",
+              "syllables": [
+                {
+                  "soundSpelling": "glâi",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "dtà",
+                  "tone": "low",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "làat",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kâ",
+                  "tone": "falling",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["near", "market"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/about-me/where-do-you-live-reply-1-female-c099343c2f2d.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.08, 0.5, 0.68, 1.1],
+                  "ends": [0.48, 0.56, 1.08, 1.4],
+                  "length": 1.57
+                }
+              }
+            }
+          }
+        },
+        {
+          "meaning": "In this lane.",
+          "lines": {
+            "male": {
+              "thai": "ในซอยนี้ครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "nai",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "sɔɔi",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "níi",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["in", "lane", "this"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/about-me/where-do-you-live-reply-2-male-acca8b641041.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.3, 0.62, 0.94, 1.22],
+                  "ends": [0.62, 0.94, 1.22, 1.54],
+                  "length": 1.7
+                }
+              }
+            },
+            "female": {
+              "thai": "ในซอยนี้ค่ะ",
+              "particle": "kâ",
+              "syllables": [
+                {
+                  "soundSpelling": "nai",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "sɔɔi",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "níi",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kâ",
+                  "tone": "falling",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["in", "lane", "this"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/about-me/where-do-you-live-reply-2-female-d9c669127876.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.16, 0.48, 0.8, 1.1],
+                  "ends": [0.48, 0.8, 1.1, 1.4],
+                  "length": 1.62
                 }
               }
             }

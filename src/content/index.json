@@ -1407,8 +1407,10 @@
           "id": "your-stay",
           "title": "Your stay in Thailand",
           "phrases": [
+            "how-long-here",
             "here-a-week",
             "staying-another-month",
+            "where-do-you-live",
             "live-near-here",
             "came-alone",
             "came-for-the-food"
@@ -1487,6 +1489,16 @@
     },
     "phrases": [
       {
+        "id": "how-long-here",
+        "status": "generated",
+        "meaning": "How long have you been here?",
+        "tones": {
+          "male": "low",
+          "female": "low"
+        },
+        "replies": 2
+      },
+      {
         "id": "here-a-week",
         "status": "generated",
         "meaning": "I've been here a week.",
@@ -1500,6 +1512,16 @@
         "id": "staying-another-month",
         "status": "generated",
         "meaning": "I'm staying another month.",
+        "tones": {
+          "male": "low",
+          "female": "low"
+        },
+        "replies": 2
+      },
+      {
+        "id": "where-do-you-live",
+        "status": "generated",
+        "meaning": "Where do you live?",
         "tones": {
           "male": "low",
           "female": "low"
@@ -1714,7 +1736,7 @@
         {
           "id": "coffee-and-cold-drinks",
           "title": "Coffee and cold drinks",
-          "phrases": ["iced-coffee", "no-sugar", "less-ice", "same-again"]
+          "phrases": ["iced-coffee", "no-sugar", "less-ice", "one-more-please", "same-again"]
         },
         {
           "id": "at-the-table",
@@ -1915,6 +1937,16 @@
         "tones": {
           "male": "high",
           "female": "high"
+        },
+        "replies": 2
+      },
+      {
+        "id": "one-more-please",
+        "status": "generated",
+        "meaning": "One more, please.",
+        "tones": {
+          "male": "rising",
+          "female": "rising"
         },
         "replies": 2
       },
