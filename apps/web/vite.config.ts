@@ -134,7 +134,7 @@ export const pwaOptions = {
   },
   workbox: {
     globPatterns: ["**/*.{js,css,html,png,svg,woff2,mp3}"],
-    globIgnores: [sharePicture.file],
+    globIgnores: [sharePicture.file, "pull-draft/**"],
     navigateFallback: appShell,
     navigateFallbackAllowlist: [phrasePages],
     ignoreURLParametersMatching: [/^utm_/, /^fbclid$/, /^list$/, /^set$/, /^from$/],
