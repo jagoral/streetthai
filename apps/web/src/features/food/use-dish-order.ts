@@ -2,28 +2,40 @@ import type { Dish, DishSentence, OrderChange, OrderChangeId, Voice } from "@str
 import { useState } from "react";
 
 export interface DishOrder {
-  /** The change that the Learner asks for, or `undefined` for the usual plate. */
-  readonly change: OrderChange | undefined;
-  readonly choose: (id: OrderChangeId | undefined) => void;
+  /** Every change that the Learner asks for, in the order they were chosen. None for the usual plate. */
+  readonly chosen: readonly OrderChange[];
+  /** Adds a change to the order, or takes it back. */
+  readonly toggle: (id: OrderChangeId) => void;
   /** The order itself. */
   readonly order: DishSentence;
-  /** What the change says, right after the order. */
-  readonly after: DishSentence | undefined;
-  /** The clips of both, in the order they are said. */
+  /** What the changes say, one after the other, right after the order. */
+  readonly after: readonly DishSentence[];
+  /** The clips of all of them, in the order they are said. */
   readonly urls: readonly string[];
 }
 
-/** What a Learner says for a dish: the order, and one change after it. */
+/** What a Learner says for a dish: the order, and every change after it. */
 export function useDishOrder(dish: Dish, changes: readonly OrderChange[], voice: Voice): DishOrder {
-  const [id, choose] = useState<OrderChangeId | undefined>(undefined);
-  const change = changes.find((candidate) => candidate.id === id);
+  const [ids, setIds] = useState<readonly OrderChangeId[]>([]);
+  const chosen = ids.flatMap((id) => changes.find((candidate) => candidate.id === id) ?? []);
   const order = dish.sentences[voice];
-  const after = change?.lines[voice];
+  const after = chosen.map(({ lines }) => lines[voice]);
   return {
-    change,
-    choose,
+    chosen,
+    toggle: (id) =>
+      setIds((before) =>
+        before.includes(id)
+          ? before.filter((other) => other !== id)
+          : [...before.filter((other) => insteadOf.get(id) !== other), id],
+      ),
     order,
     after,
-    urls: [order, after].flatMap((sentence) => sentence?.clip?.url ?? []),
+    urls: [order, ...after].flatMap(({ clip }) => clip?.url ?? []),
   };
 }
+
+/** Changes that say two different things about the chili, so that one takes the place of the other. */
+const insteadOf: ReadonlyMap<OrderChangeId, OrderChangeId> = new Map([
+  ["less-spicy", "no-chili"],
+  ["no-chili", "less-spicy"],
+]);
