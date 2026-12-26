@@ -1718,7 +1718,14 @@
         {
           "id": "sit-down-and-choose",
           "title": "Sit down and choose",
-          "phrases": ["eat-here", "menu-please", "can-i-order", "whats-good", "want-to-try-this"]
+          "phrases": [
+            "eat-here",
+            "menu-please",
+            "can-i-order",
+            "whats-good",
+            "want-to-try-this",
+            "one-pad-thai"
+          ]
         },
         {
           "id": "order-it-your-way",
@@ -1741,7 +1748,7 @@
         {
           "id": "at-the-table",
           "title": "At the table",
-          "phrases": ["food-not-here", "too-spicy", "not-my-order", "didnt-order-this", "so-full"]
+          "phrases": ["food-not-here", "too-spicy", "not-my-order", "didnt-order-this"]
         }
       ],
       "bestKnown": "less-spicy",
@@ -1834,6 +1841,16 @@
         "id": "want-to-try-this",
         "status": "generated",
         "meaning": "I want to try this.",
+        "tones": {
+          "male": "low",
+          "female": "low"
+        },
+        "replies": 2
+      },
+      {
+        "id": "one-pad-thai",
+        "status": "generated",
+        "meaning": "One pad thai, please.",
         "tones": {
           "male": "low",
           "female": "low"
@@ -1997,16 +2014,6 @@
         "tones": {
           "male": "rising",
           "female": "rising"
-        },
-        "replies": 2
-      },
-      {
-        "id": "so-full",
-        "status": "generated",
-        "meaning": "I'm so full!",
-        "tones": {
-          "male": "low",
-          "female": "low"
         },
         "replies": 2
       }
@@ -5363,8 +5370,8 @@
             "where-are-you-now",
             "in-front-of-7-eleven",
             "sorry-im-late",
-            "one-pad-thai",
             "cheers",
+            "so-full",
             "what-did-you-do-yesterday"
           ]
         },
@@ -5575,16 +5582,6 @@
         "replies": 2
       },
       {
-        "id": "one-pad-thai",
-        "status": "generated",
-        "meaning": "One pad thai, please.",
-        "tones": {
-          "male": "low",
-          "female": "low"
-        },
-        "replies": 2
-      },
-      {
         "id": "cheers",
         "status": "generated",
         "meaning": "Cheers!",
@@ -5594,6 +5591,16 @@
         },
         "replies": 0,
         "cue": "Nat lifts a glass."
+      },
+      {
+        "id": "so-full",
+        "status": "generated",
+        "meaning": "I'm so full!",
+        "tones": {
+          "male": "low",
+          "female": "low"
+        },
+        "replies": 2
       },
       {
         "id": "what-did-you-do-yesterday",
@@ -6782,8 +6789,7 @@
     "wordSet": {
       "title": "Numbers",
       "note": "52 is “five ten two”. In 20, two becomes yîi. One at the end becomes èt, as in 11, 21 and 31.",
-      "endsOn": "table-for-two",
-      "saidWordId": "word-two",
+      "endsOn": "bottle-of-water",
       "hasPreviewAudio": true,
       "specialLetters": ["ʉ", "ɛ", "ɔ"]
     },
@@ -7335,8 +7341,7 @@
     "wordSet": {
       "title": "Drinks",
       "note": "Nám and a fruit make a drink: nám-sôm, orange juice, and nám-má-práao, coconut water.",
-      "endsOn": "get-some-water",
-      "saidWordId": "word-water",
+      "endsOn": "one-more-please",
       "hasPreviewAudio": true,
       "specialLetters": []
     },
@@ -7642,8 +7647,8 @@
     "wordSet": {
       "title": "Days",
       "note": "The card gives the full name of Thursday. People often say just wan pá-rʉ́-hàt.",
-      "endsOn": "see-you-tomorrow",
-      "saidWordId": "word-tomorrow",
+      "endsOn": "cant-go-today",
+      "saidWordId": "word-today",
       "hasPreviewAudio": true,
       "specialLetters": ["ʉ", "ɔ"]
     },
@@ -8434,7 +8439,8 @@
     "isWhole": true,
     "wordSet": {
       "title": "Where things are",
-      "endsOn": "in-front-of-7-eleven",
+      "endsOn": "turn-left-up-ahead",
+      "saidWordId": "word-left-side",
       "hasPreviewAudio": true,
       "specialLetters": ["ɔ"]
     },
@@ -9025,8 +9031,7 @@
     "wordSet": {
       "title": "I, you, we",
       "note": "Thai often leaves out “I” and “you”. Not sure of an adult's age? Say pîi, not bpâa or lung.",
-      "endsOn": "this-is-my-friend",
-      "saidWordId": "word-we",
+      "endsOn": "what-to-call-you",
       "hasPreviewAudio": true,
       "specialLetters": ["ɔ"]
     },
@@ -9087,7 +9092,8 @@
     "wordSet": {
       "title": "People",
       "note": "You will often hear fà-ràng for a Westerner. It is casual, and usually not meant to be rude.",
-      "endsOn": "came-alone",
+      "endsOn": "this-is-my-friend",
+      "saidWordId": "word-friend",
       "hasPreviewAudio": true,
       "specialLetters": ["ʉ"]
     },
