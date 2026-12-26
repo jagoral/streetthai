@@ -9,6 +9,7 @@ import type { RowCard } from "../features/phrases/phrase-row.tsx";
 import { usePhraseCards } from "../features/phrases/use-phrase-cards.ts";
 import { useSavedRows } from "../features/saved/use-saved.tsx";
 import { pricesTopic } from "../features/price-drill/prices-words.ts";
+import { useEmergencyClips } from "../features/topics/use-emergency-clips.ts";
 import { emergencyPhrases } from "../features/topics/emergency.ts";
 import { packCard, unpackCard } from "../features/topics/packed-cards.ts";
 import { usePlaces } from "../features/topics/places.ts";
@@ -33,6 +34,7 @@ export const Route = createFileRoute("/topics/$id")({
 
 function TopicPage() {
   const { stage } = Route.useRouteContext();
+  useEmergencyClips(Route.useParams().id);
   useEffect(() => {
     stage.findText.words = "";
     stage.findText.phrases = "";
