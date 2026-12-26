@@ -1,3 +1,4 @@
+import { wordsOfPhrase } from "../features/words/phrase-words.ts";
 import { phraseGate, type TopicPhrase } from "@streetthai/content";
 import { Navigate, createFileRoute, notFound, redirect } from "@tanstack/react-router";
 import { useEffect } from "react";
@@ -117,6 +118,7 @@ function PhraseOnDesktop({ onMeet }: PhrasePageProps) {
   const set = useSetBehind(content.wordSets);
   const simple = useSimpleBehind(content, card.id);
   const fuller = content.fullerVersion(card.id);
+  const standsAlone = saved.list !== undefined || set !== undefined || simple !== undefined;
   const opensReplies = useAtReplies();
   if (phraseGate(card, access) === "locked") {
     const search = { phrase: card.id, ...listSearch(saved.list), ...simpleSearch(simple) };
@@ -139,6 +141,7 @@ function PhraseOnDesktop({ onMeet }: PhrasePageProps) {
       saved={saved}
       set={set}
       simple={simple}
+      words={standsAlone ? undefined : wordsOfPhrase(content, card.id)}
       fuller={
         fuller && {
           id: fuller.id,
