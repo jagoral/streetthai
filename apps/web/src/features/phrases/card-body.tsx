@@ -45,6 +45,8 @@ export interface CardBodyProps {
   foot?: ReactNode;
   /** What stands at the end of the line over the title. */
   aside?: ReactNode;
+  /** What the Learner can say to the large reply, as a row under its title. The note of the phrase waits then. */
+  answer?: ReactNode;
   /**
    * What a page of steps shows in the place of the title and the strokes of the learner's own line. It keeps
    * its size while a reply is large, but nobody sees it then.
@@ -77,6 +79,7 @@ export function CardBody({
   onChoose,
   also,
   aside,
+  answer,
   foot,
   steps,
   showsMeanings = false,
@@ -183,7 +186,7 @@ export function CardBody({
             </h1>
             {large === undefined && aside}
           </div>
-          {large === undefined && also}
+          {large === undefined ? also : answer}
           {large === undefined && warning !== undefined && (
             <p className={cn("mt-1", lineRowClassName, "active:bg-transparent")}>
               <LineRowParts label="When" sentence={warning} />
@@ -223,6 +226,7 @@ export function CardBody({
         isPlaying={isPlaying}
         onChoose={choose}
         steps={steps}
+        hasAnswer={answer !== undefined}
         isAfterFoot={isInSteps && fit.isTall}
       />
       {card.cue !== undefined && (
@@ -272,6 +276,8 @@ interface ReplyRowsProps {
   isPlaying: boolean;
   onChoose: (reply: number, at: number) => void;
   steps?: Pick<StepsInCard, "last" | "isLast"> | undefined;
+  /** Whether the title has a row with what the Learner can say. */
+  hasAnswer: boolean;
   /** Whether they stand under the foot, because the page of steps is taller than the screen. */
   isAfterFoot: boolean;
 }
@@ -287,9 +293,10 @@ function ReplyRows({
   isPlaying,
   onChoose,
   steps,
+  hasAnswer,
   isAfterFoot,
 }: ReplyRowsProps) {
-  const note = steps === undefined ? card.goodToKnow : undefined;
+  const note = steps === undefined && !hasAnswer ? card.goodToKnow : undefined;
   if (card.replyVariants.length === 0 && note === undefined) return null;
   const isAway = steps !== undefined && !steps.isLast;
   return (

@@ -1,0 +1,230 @@
+import type { ContentCatalog, PhraseSummary } from "@streetthai/content";
+import { conversationOccupations } from "@streetthai/content";
+import type { Choices } from "../conversation/conversation-places.ts";
+
+/** What the Learner can say when somebody asks them something back. */
+export interface AnswerToQuestion {
+  readonly phrase: PhraseSummary;
+  /** Whether it depends on the person, such as the name, and the app does not know theirs. */
+  readonly isExample: boolean;
+}
+
+/**
+ * The phrase that answers the question which somebody asks after `card`, or `undefined` for every other line and
+ * where no phrase of the library is a good answer.
+ */
+export function answerTo(
+  { phrases }: Pick<ContentCatalog, "phrases">,
+  { occupation }: Pick<Choices, "occupation">,
+  card: string,
+  question: string,
+): AnswerToQuestion | undefined {
+  const found = answers.find((one) => one.card === card && one.question === question);
+  if (found === undefined) return undefined;
+  const own = question === "What do you do?" && isOccupation(occupation) ? occupation : undefined;
+  const phrase = phrases.find(({ id }) => id === (own ?? found.answer));
+  if (phrase === undefined) return undefined;
+  const isTheirs = own !== undefined || phrase.meaning !== found.meaning;
+  return { phrase, isExample: found.isExample === true && !isTheirs };
+}
+
+interface KnownAnswer {
+  readonly card: string;
+  readonly question: string;
+  /** The id of the answer, and what it means. */
+  readonly answer: string;
+  readonly meaning: string;
+  readonly isExample?: true;
+}
+
+function isOccupation(id: string | undefined): boolean {
+  return conversationOccupations.some((one) => one === id);
+}
+
+/** The questions among the answers of the free Topics. The place of an answer on its card may change. */
+export const answers: readonly KnownAnswer[] = [
+  {
+    card: "hello",
+    question: "Hello! What's your name?",
+    answer: "my-name-sam",
+    meaning: "My name's Sam.",
+    isExample: true,
+  },
+  {
+    card: "my-name-sam",
+    question: "Where are you from?",
+    answer: "from-uk",
+    meaning: "I'm from the UK.",
+    isExample: true,
+  },
+  {
+    card: "whats-your-name",
+    question: "I'm Bee. And you?",
+    answer: "my-name-sam",
+    meaning: "My name's Sam.",
+    isExample: true,
+  },
+  {
+    card: "how-much",
+    question: "Which one?",
+    answer: "have-this-one",
+    meaning: "I'll have this one.",
+  },
+  {
+    card: "have-this-one",
+    question: "This one, right?",
+    answer: "thats-right",
+    meaning: "That's right!",
+  },
+  {
+    card: "bottle-of-water",
+    question: "One bottle, right?",
+    answer: "thats-right",
+    meaning: "That's right!",
+  },
+  {
+    card: "bottle-of-water",
+    question: "Would you like ice with that?",
+    answer: "no-thank-you",
+    meaning: "No, thank you.",
+  },
+  {
+    card: "it-isnt",
+    question: "Which one, then?",
+    answer: "have-this-one",
+    meaning: "I'll have this one.",
+  },
+  {
+    card: "where-from",
+    question: "I'm from Bangkok. And you?",
+    answer: "from-uk",
+    meaning: "I'm from the UK.",
+    isExample: true,
+  },
+  {
+    card: "from-uk",
+    question: "You live here, right?",
+    answer: "thats-right",
+    meaning: "That's right!",
+  },
+  {
+    card: "live-here",
+    question: "Where are you from?",
+    answer: "from-uk",
+    meaning: "I'm from the UK.",
+    isExample: true,
+  },
+  {
+    card: "on-holiday",
+    question: "Where are you from?",
+    answer: "from-uk",
+    meaning: "I'm from the UK.",
+    isExample: true,
+  },
+  {
+    card: "on-holiday",
+    question: "Do you like Thailand?",
+    answer: "yes-i-like-it",
+    meaning: "Yes, I like it.",
+  },
+  {
+    card: "nice-to-meet-you",
+    question: "What do you do?",
+    answer: "work-online",
+    meaning: "I work online.",
+    isExample: true,
+  },
+  {
+    card: "im-good",
+    question: "Have you eaten yet?",
+    answer: "eaten-already",
+    meaning: "I've eaten already.",
+  },
+  {
+    card: "eaten-yet",
+    question: "Not yet. Have you?",
+    answer: "eaten-already",
+    meaning: "I've eaten already.",
+  },
+  {
+    card: "not-yet-hungry",
+    question: "What would you like?",
+    answer: "have-this-one",
+    meaning: "I'll have this one.",
+  },
+  {
+    card: "table-for-two",
+    question: "Two people, right?",
+    answer: "thats-right",
+    meaning: "That's right!",
+  },
+  {
+    card: "delicious",
+    question: "Would you like another plate?",
+    answer: "no-thank-you",
+    meaning: "No, thank you.",
+  },
+  {
+    card: "work-online",
+    question: "What kind of work?",
+    answer: "im-a-teacher",
+    meaning: "I'm a teacher.",
+    isExample: true,
+  },
+  {
+    card: "im-a-teacher",
+    question: "Do you teach in Thailand?",
+    answer: "thats-right",
+    meaning: "That's right!",
+  },
+  {
+    card: "work-at-a-company",
+    question: "What kind of work?",
+    answer: "im-a-teacher",
+    meaning: "I'm a teacher.",
+    isExample: true,
+  },
+  {
+    card: "sorry-what",
+    question: "What's your name?",
+    answer: "my-name-sam",
+    meaning: "My name's Sam.",
+    isExample: true,
+  },
+  {
+    card: "not-spicy",
+    question: "No chili at all, right?",
+    answer: "thats-right",
+    meaning: "That's right!",
+  },
+  {
+    card: "no-chili",
+    question: "Is it okay to add pepper?",
+    answer: "ok-can-do",
+    meaning: "OK, no problem.",
+  },
+  {
+    card: "takeaway",
+    question: "Do you want a spoon and fork?",
+    answer: "no-thank-you",
+    meaning: "No, thank you.",
+  },
+  {
+    card: "stop-here",
+    question: "Is just ahead okay?",
+    answer: "ok-can-do",
+    meaning: "OK, no problem.",
+  },
+  {
+    card: "out-for-walk",
+    question: "Have you eaten yet?",
+    answer: "eaten-already",
+    meaning: "I've eaten already.",
+  },
+  {
+    card: "im-lost",
+    question: "Where do you want to go?",
+    answer: "to-this-place",
+    meaning: "To this place, please.",
+  },
+];
