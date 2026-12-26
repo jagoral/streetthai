@@ -58,7 +58,8 @@ export interface LetterPart {
 
 /**
  * The note of a set in parts. Every syllable of Sound Spelling has its tone, which its mark says. One without
- * a mark is a mid tone when a hyphen joins it to Sound Spelling, or when it is one of `midSyllables`.
+ * a mark is a mid tone when a hyphen joins it to Sound Spelling, or when it is one of `midSyllables`. Some of
+ * those are English words too (pan, gin), so a test names every note that says them.
  */
 export function noteParts(note: string): readonly NotePart[] {
   const texts = note.split(/([\p{L}\p{M}]+)/u);
@@ -101,8 +102,12 @@ const toneMarks: readonly (readonly [mark: string, tone: Tone])[] = [
   ["\u030C", "rising"],
 ];
 
+/** A syllable has one group of vowels, so “café” is no Sound Spelling. */
+const consonants = /[^aeiouɛɔəʉ\p{M}]+/iu;
+
 function markOf(syllable: string): Tone | undefined {
   const letters = syllable.normalize("NFD");
+  if (letters.split(consonants).filter((vowels) => vowels !== "").length > 1) return undefined;
   return toneMarks.find(([mark]) => letters.includes(mark))?.[1];
 }
 

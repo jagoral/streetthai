@@ -59,6 +59,7 @@ test.each([
   ["no word of the set", "Say mâi in front: mâi yài, not big.", "mâi falling|mâi falling|yài low"],
   ["no mark", "To be: bpen kruu, a teacher. Say pîi.", "bpen mid|kruu mid|pîi falling"],
   ["no mark beside a hyphen", "mee-sǎa for April", "mee mid|sǎa rising"],
+  ["an English word with an accent", "In a café, a sauté or a purée. Say yen.", "yen mid"],
   ["no Thai", "Two well-known shops, a man and a 7-Eleven.", ""],
 ])("the Sound Spelling in a note has its tone: %s", (_rule, note, expected) => {
   const parts = noteParts(note);
@@ -82,6 +83,24 @@ test("every Thai syllable in the notes of the library has a tone", async () => {
     .flatMap(({ note = "" }) => noteParts(note))
     .flatMap(({ text, tone }) => (tone === undefined && midInWords.has(text) ? [text] : []));
   expect(plain.filter((text) => !english.has(text))).toEqual([]);
+});
+
+test("no English word in the notes of the library has a tone", () => {
+  const { wordSets } = createContentCatalog("internal", committedLibrary);
+  const inBothLanguages = new Set(["pan", "gin", "wan", "lung", "yen"]);
+  const said = wordSets.flatMap(({ id, note = "" }) =>
+    noteParts(note)
+      .filter(({ text, tone }) => tone !== undefined && inBothLanguages.has(text))
+      .map(({ text }) => `${id}: ${text}`),
+  );
+  expect(said.toSorted()).toEqual([
+    "building-numbers: pan",
+    "days: wan",
+    "everyday-actions: gin",
+    "family: lung",
+    "i-you-we: lung",
+    "weather-and-nature: yen",
+  ]);
 });
 
 test("a set stands in lanes unless one Thai word is wider than its lane", () => {
