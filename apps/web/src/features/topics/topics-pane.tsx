@@ -26,7 +26,7 @@ import { savedTitle } from "../saved/saved-words.ts";
 import { SetPicture } from "../words/set-picture.tsx";
 import { countSetsAndFree, wordsTitle } from "../words/set-words.ts";
 import { accessSections } from "./access-sections.ts";
-import { isBegun, progressIn, rowWords } from "./opened-phrases.ts";
+import { isBegun, metIds, progressIn, rowWords } from "./opened-phrases.ts";
 import type { Places } from "./places.ts";
 import { TopicPicture } from "./topic-picture.tsx";
 import { TopicRowLine } from "./topic-row-line.tsx";
@@ -159,7 +159,7 @@ export function TopicsPane({
             <WayRow
               name="answers"
               link={{ to: "/answers" }}
-              label={answersLabel(access, places.opened.length)}
+              label={answersLabel(access, metIds(places).size)}
               lead={
                 <TopicPicture
                   topic={answersPicture}
@@ -168,7 +168,7 @@ export function TopicsPane({
                 />
               }
               title={answersTitle}
-              detail={answersDetail(access, places.opened.length)}
+              detail={answersDetail(access, metIds(places).size)}
               waiting={waiting}
             />
           )}

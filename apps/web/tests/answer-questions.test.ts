@@ -52,7 +52,7 @@ test("a phrase with one answer that the Learner met is asked before any that the
   expect(questions.map(({ id }) => id).toSorted()).toEqual(met.map(({ id }) => id));
 });
 
-test("in the library a run opens after the first Scene, and asks only about what was opened", async () => {
+test("in the library a run opens after the first Scene, and asks only about what was met", async () => {
   const content = createContentCatalog("user-testing", committedLibrary);
   const [firstScene] = content.topics[0]?.scenes ?? [];
   const opened = firstScene?.phrases.map(({ id }) => id) ?? [];
@@ -61,6 +61,17 @@ test("in the library a run opens after the first Scene, and asks only about what
   const questions = answerQuestions(source, randomFrom(5));
   expect(questions.length).toBeGreaterThanOrEqual(shortestRun);
   for (const { id } of questions) expect(opened).toContain(id);
+});
+
+test("a phrase that was only opened, and neither heard nor left with Next, is not asked", async () => {
+  const content = createContentCatalog("user-testing", committedLibrary);
+  const [firstScene] = content.topics[0]?.scenes ?? [];
+  const opened = firstScene?.phrases.map(({ id }) => id) ?? [];
+  const unheard = opened.slice(1);
+  const places = { opened, recent: opened, unheard };
+  const source = await loadAnswerSource({ content, places, access: undefined });
+  expect(source.met.map(({ id }) => id)).toEqual(opened.slice(0, 1));
+  expect(answerQuestions(source, randomFrom(5))).toEqual([]);
 });
 
 test("a wrong choice from another phrase does not come back in the run while there are others", () => {

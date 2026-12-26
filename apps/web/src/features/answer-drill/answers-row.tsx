@@ -6,21 +6,21 @@ import { answersDetail, answersPicture, answersTitle } from "./answers-words.ts"
 export interface AnswersRowProps {
   /** The Learner's access, or `undefined` while the app does not know it. */
   access: ListAccess | undefined;
-  /** How many phrases the Learner has opened. */
-  opened: number;
+  /** How many phrases the Learner met. */
+  met: number;
   /** The list the row stands in, for the way back to it. */
   list: string;
   focusReturn: FocusReturn;
 }
 
 /** The row that opens Listen to answers. */
-export function AnswersRow({ access, opened, list, focusReturn }: AnswersRowProps) {
+export function AnswersRow({ access, met, list, focusReturn }: AnswersRowProps) {
   const opener = useOpener(focusReturn, openerIn(list, "answers"));
   return (
     <PracticeRow
       link={{ to: "/answers" }}
       title={answersTitle}
-      detail={answersDetail(access, opened)}
+      detail={answersDetail(access, met)}
       picture={answersPicture}
       opener={opener}
     />

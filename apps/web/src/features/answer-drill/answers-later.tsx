@@ -14,7 +14,7 @@ export interface AnswersLaterProps {
   exit: PricesExit;
 }
 
-/** Listen to answers on a phone while the Learner has opened too few phrases: what it is, and the way on. */
+/** Listen to answers on a phone while the Learner met too few phrases: what it is, and the way on. */
 export function AnswersLater({ exit }: AnswersLaterProps) {
   return (
     <PriceScreenFrame

@@ -59,6 +59,14 @@ describe.each<[string, PageSize]>([
     await expect.element(page.getByRole("link", { name: laterName })).toBeVisible();
   });
 
+  test("phrases that were only opened do not open the exercise", async () => {
+    const opened = askedIds.slice(0, 3);
+    const places = { opened, recent: opened, unheard: opened };
+    const local = new Map([["streetthai.places.v2", JSON.stringify(places)]]);
+    await mountApp("/phrases", { local });
+    await expect.element(page.getByRole("link", { name: laterName })).toBeVisible();
+  });
+
   test("a build without answers does not show it", async () => {
     await mountApp("/phrases", { content: silent });
     await expect.element(page.getByRole("link", { name: /^Listen to prices/ })).toBeVisible();
@@ -180,7 +188,7 @@ function row() {
   return page.getByRole("link", { name: freeName, exact: true });
 }
 
-/** A device on which these phrases were opened. */
+/** A device on which these phrases were met. */
 function deviceThatMet(...opened: string[]): Map<string, string> {
   return new Map([["streetthai.places.v2", JSON.stringify({ opened, recent: opened })]]);
 }

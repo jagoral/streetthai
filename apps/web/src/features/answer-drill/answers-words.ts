@@ -21,17 +21,17 @@ export const couldNotPlay = "Couldn't play this answer.";
 
 /**
  * Its second line. "Free" goes once the app knows that the Learner has the Thailand Pass. While the Learner
- * has opened fewer phrases than a run needs, it says when the exercise opens.
+ * has met fewer phrases than a run needs, it says when the exercise opens.
  */
-export function answersDetail(access: ListAccess | undefined, opened: number): string {
-  if (opened < firstPhrases) return "Opens after your first phrases";
+export function answersDetail(access: ListAccess | undefined, met: number): string {
+  if (met < firstPhrases) return "Opens after your first phrases";
   const task = "Pick what it means";
   return access?.hasPaidAccess === true ? task : `Free. ${task}`;
 }
 
 /** What a screen reader says for the way to it. */
-export function answersLabel(access: ListAccess | undefined, opened: number): string {
-  return `${answersTitle}. ${answersDetail(access, opened)}`;
+export function answersLabel(access: ListAccess | undefined, met: number): string {
+  return `${answersTitle}. ${answersDetail(access, met)}`;
 }
 
 /** After the third phrase of the library the first run opens. */
@@ -51,7 +51,7 @@ export function spokenResult(meaning: string, pick: string): string {
 
 /** What stands there while the Learner met too few phrases for a run, and the way on. */
 export const opensLater =
-  "Here you hear answers to the phrases you have opened. Open about five phrases first, then come back.";
+  "Here you hear answers to the phrases you have listened to. Listen to about five phrases first, then come back.";
 export const toNextPhrase = "Go to your next phrase";
 
 /** How a run went, in numbers of answers. */
