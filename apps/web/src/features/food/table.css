@@ -20,7 +20,10 @@
     linear-gradient(90deg, var(--thread) 50%, transparent 50%),
     linear-gradient(var(--thread) 50%, transparent 50%);
   background-size: var(--check) var(--check);
+}
 
+.tablecloth,
+.dish-head {
   &[data-kind="rice"] {
     --cloth: #68a4d9;
   }
@@ -420,7 +423,7 @@ html:active-view-transition-type(dish) {
 }
 
 .dish-plate-phone {
-  width: min(52%, 26dvh);
+  width: min(52%, 20dvh);
   filter: drop-shadow(0 0.5rem 0.625rem rgb(20 30 50 / 0.22));
 
   &.stall-sign {
@@ -482,11 +485,12 @@ html:active-view-transition-type(dish) {
   }
 }
 
-/* On a low phone the name stands on the cloth beside the plate, so that the order stays above the buttons. */
-@media (height < 43.75rem) and (width < 40rem) {
+/* On all but tall phones the name stands on the cloth beside the plate, so that the order stays above the buttons. */
+@media (height < 50rem) and (width < 40rem) {
   .dish-head {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
+    background-color: var(--cloth);
 
     & > * {
       grid-area: 1 / 1;
@@ -501,15 +505,21 @@ html:active-view-transition-type(dish) {
   .dish-title {
     z-index: 1;
     align-self: end;
-    max-width: calc(100% - 15dvh);
+    max-width: calc(100% - 16dvh);
     padding-block: 0 0.625rem;
     font-size: 1.5rem;
-    line-height: 1.75rem;
+    line-height: 1.1875;
     color: #112d4e;
   }
 
   .dish-plate-phone {
-    width: 15dvh;
+    width: 16dvh;
+  }
+}
+
+@media (height < 43.75rem) and (width < 40rem) {
+  .dish-plate-phone {
+    width: 13dvh;
   }
 }
 

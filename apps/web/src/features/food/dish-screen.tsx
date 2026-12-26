@@ -6,10 +6,12 @@ import { iconButtonClassName } from "../../components/action-class.ts";
 import { Chevron } from "../../components/chevron.tsx";
 import { ClipError, PlayButton } from "../../components/play-button.tsx";
 import { ScreenFrame } from "../../components/screen-frame.tsx";
+import { cn } from "../../lib/utils.ts";
 import type { RideMotion } from "../../ride/ride-motion.ts";
 import { useBallRide } from "../../ride/use-ball-ride.ts";
 import { isPlainClick } from "../../stage/list-stage.tsx";
 import { StageChoice } from "../../stage/stage-controls.tsx";
+import { useStageWindow } from "../../stage/stage-window.ts";
 import { dishWayBack, type DishSearch } from "./dish-way-back.ts";
 import { DishPlate } from "./dish-plate.tsx";
 import { notEverything } from "./dish-words.ts";
@@ -48,6 +50,7 @@ export function DishScreen({
   const sentence = dish.sentences[voice];
   const playback = useClipPlayback({ audio, url: sentence.clip?.url });
   const ride = useBallRide({ playback, line: sentence, motion, carry: audio });
+  const { height } = useStageWindow();
 
   return (
     <ScreenFrame
@@ -60,7 +63,7 @@ export function DishScreen({
             if (isPlainClick(event)) onBack?.();
           }}
           aria-label={`Back to ${back.name}`}
-          className={iconButtonClassName}
+          className={cn(iconButtonClassName, "outline-[#112d4e]")}
         >
           <Chevron direction="back" className="size-5.5" />
         </Link>
@@ -92,7 +95,7 @@ export function DishScreen({
       }
     >
       <div className="dish-body flex flex-1 flex-col px-6 short:px-4">
-        <div className="dish-head -mx-6 -mt-13 short:-mx-4">
+        <div data-kind={dish.kind} className="dish-head rounded-b-4xl -mx-6 -mt-13 short:-mx-4">
           <div
             data-kind={dish.kind}
             data-cloth={dish.slug}
@@ -102,7 +105,7 @@ export function DishScreen({
           </div>
           <h1
             tabIndex={-1}
-            className="dish-title px-6 text-[2rem] leading-9.5 font-medium tracking-[-0.025em] text-balance wrap-anywhere outline-none short:px-4"
+            className="dish-title px-6 text-[2rem] leading-[1.1875] font-medium tracking-[-0.025em] text-balance wrap-anywhere outline-none short:px-4"
           >
             {dish.name}
           </h1>
@@ -119,11 +122,10 @@ export function DishScreen({
           </p>
         )}
         <p className="pt-3 text-ui-md text-pretty compact:pt-1">{notEverything}</p>
-        <div className="flex flex-1 flex-col justify-center py-6 compact:py-3 short:pt-1">
+        <div className="flex flex-1 flex-col justify-center py-4 compact:py-3 short:pt-1">
           <OrderWords
             sentence={sentence}
-            largest={42}
-            largestWhenLow={34}
+            largest={largestWord(height)}
             ride={sentence.clip === undefined ? undefined : ride}
           />
           {sentence.clip?.source === "preview" && (
@@ -145,4 +147,9 @@ export function DishScreen({
       </div>
     </ScreenFrame>
   );
+}
+
+/** The largest word in frame px, so that the whole order stands above the buttons on a phone of this height. */
+function largestWord(height: number): number {
+  return Math.max(24, Math.min(42, Math.round(height * 0.043)));
 }

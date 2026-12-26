@@ -161,6 +161,29 @@ test("the menu is one stop for Tab, the arrows move to the nearest plate and Ent
   await expect.element(row(opened.name)).toHaveFocus();
 });
 
+test("after a press on a kind, Tab goes on to the first dish of that kind", async () => {
+  mount("/food");
+  await page.getByRole("button", { name: "Curries and soups" }).click();
+  await expect
+    .poll(() => menuLinks().filter(({ tabIndex }) => tabIndex === 0))
+    .toEqual([menuLink("Tom yum goong").element()]);
+});
+
+test("under each word of an order stands what it means, when the content says it", async () => {
+  const { male, female } = first.sentences;
+  const wordMeanings = ["holy basil", "minced pork", "over", "rice", "one", "plate"];
+  const meant = {
+    ...first,
+    sentences: { male: { ...male, wordMeanings }, female: { ...female, wordMeanings } },
+  };
+  mount(`/food/${first.slug}`, [meant]);
+  const words = page.getByRole("list", { name: "Word by word" });
+  await expect
+    .element(words.getByRole("listitem").first())
+    .toHaveTextContent("gà-prao: holy basil");
+  await expect.element(words.getByRole("listitem").last()).toHaveTextContent("kráp: polite word");
+});
+
 test("Escape goes back to the menu and the focus to the dish that was open", async () => {
   const { router } = mount("/food/khao-mok-gai");
   await expect.element(heading("Khao mok gai")).toBeVisible();

@@ -95,7 +95,7 @@ export function DishDesktop({
             }}
             aria-label={`Back to ${back.name}`}
             aria-keyshortcuts="Escape"
-            className="flex h-11 items-center gap-2 rounded-full pr-4 pl-3 text-ui-xl transition-colors duration-120 hover:bg-[#ffffff59] grand:text-ui-xl-wide"
+            className="flex h-11 items-center gap-2 rounded-full pr-4 pl-3 text-ui-xl outline-[#112d4e] transition-colors duration-120 hover:bg-[#ffffff59] grand:text-ui-xl-wide"
           >
             <Chevron direction="back" className="size-5.5" />
             {back.name}
@@ -161,7 +161,7 @@ function SameKind({ dishes, dish, search, memory }: SameKindProps) {
     <ul
       ref={list}
       aria-label={kindTitles[kind]}
-      className="relative grid shrink-0 auto-cols-fr grid-flow-col self-center"
+      className="relative grid max-w-full shrink-0 auto-cols-fr grid-flow-col self-center"
     >
       <SelectionPill
         current={row.findIndex((candidate) => candidate.slug === slug)}
@@ -191,7 +191,7 @@ function SameKind({ dishes, dish, search, memory }: SameKindProps) {
             >
               <DishPlate
                 dish={candidate}
-                className="w-11 snug:w-12.5 roomy:w-15 grand:w-21"
+                className="w-11 max-w-full snug:w-12.5 roomy:w-15 grand:w-21"
                 isSmall
               />
             </Link>
@@ -255,7 +255,7 @@ function Order({ dish, audio, slower, voice, onVoiceChange, memory, motion }: Or
         />
       </div>
       <ForTheVendor dish={dish} voice={voice} playback={playback} note={note} />
-      <div className="flex shrink-0 flex-wrap items-center gap-4 pt-2.5 tall:pt-4.5">
+      <div className="flex shrink-0 flex-wrap items-center gap-4 pt-2.5 max-snug:gap-2 tall:pt-4.5">
         <StagePlayer
           play={
             url !== undefined && (
@@ -271,7 +271,10 @@ function Order({ dish, audio, slower, voice, onVoiceChange, memory, motion }: Or
           <StageSlower slower={isSlower} onSlowerChange={slower.set} />
         </StagePlayer>
         <div className="-mr-2 ml-auto flex items-center gap-2.5">
-          <span aria-hidden="true" className="text-ui-sm text-muted-foreground grand:text-ui-md">
+          <span
+            aria-hidden="true"
+            className="text-ui-sm text-muted-foreground max-snug:hidden grand:text-ui-md"
+          >
             {politeLabel}
           </span>
           <StageChoice
@@ -336,12 +339,12 @@ function ForTheVendor({ dish, voice, playback, note }: ForTheVendorProps) {
         <button
           type="button"
           aria-label="Show the vendor"
-          className="flex shrink-0 items-center justify-between gap-4 rounded-[1.625rem] bg-card py-2 pr-5 pl-6.5 text-left text-card-foreground transition-[scale,background-color] duration-120 ease-settle hover:bg-muted/70 active:scale-98 motion-reduce:active:scale-100 tall:py-3.5"
+          className="flex shrink-0 flex-wrap forced-colors:border items-center justify-between gap-x-4 rounded-[1.625rem] bg-card py-2 pr-5 pl-6.5 text-left text-card-foreground transition-[scale,background-color] duration-120 ease-settle hover:bg-muted/70 active:scale-98 motion-reduce:active:scale-100 tall:py-3.5"
         >
           <span
             {...voiced}
             lang="th"
-            className="min-w-0 font-thai leading-[1.7] wrap-anywhere"
+            className="min-w-0 flex-1 basis-40 font-thai leading-[1.7] wrap-anywhere"
             style={{ fontSize: `${vendorSize(sentence.thai, window) / 16}rem` }}
           >
             {sentence.thai}
