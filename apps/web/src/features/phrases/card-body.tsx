@@ -303,7 +303,11 @@ function ReplyRows({
       )}
     >
       {card.replyVariants.length > 0 && (
-        <div role="group" aria-label="What they may say back" className="contents">
+        <div
+          role="group"
+          aria-label="What they may say back"
+          className="col-span-full grid grid-cols-subgrid gap-y-1"
+        >
           {card.replyVariants.map(({ meaning, lines }, index) => {
             const isLarge = index === reply;
             const label = index === 0 ? "They may say" : "or";
