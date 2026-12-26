@@ -14,6 +14,7 @@ import { createSavedStore } from "../src/features/saved/saved-store.ts";
 import { createEnglishFirst } from "../src/features/words/english-first.ts";
 import { createFocusReturn } from "../src/lib/focus-return.ts";
 import { createListScroll } from "../src/lib/list-scroll.ts";
+import { createMetDaysStore } from "../src/features/topics/met-days.ts";
 import { createStageMemory } from "../src/stage/stage-memory.ts";
 import type { RouterContext } from "../src/routes/__root.tsx";
 import { FakeAudioPlayer } from "./fake-audio-player.ts";
@@ -41,6 +42,7 @@ export function routerContext(content: ContentCatalog): RouterContext {
     lastAccess: { read: () => undefined },
     saved: createSavedStore({ connection: db, clock }),
     places: placeStore(),
+    metDays: createMetDaysStore(() => window.localStorage, clock),
     missedAnswers: createMissedStore(() => window.localStorage),
     firstSave: createFirstSave(() => window.localStorage),
     focusReturn: createFocusReturn(),

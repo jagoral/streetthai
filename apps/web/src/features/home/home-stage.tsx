@@ -40,6 +40,7 @@ import { howManyDone } from "./how-many-done.ts";
 import { KnownNote } from "./known-note.tsx";
 import { PageLink } from "./page-link.tsx";
 import { SceneMark } from "./scene-mark.tsx";
+import { OldPhrases, type OldPhrasesSource } from "./old-phrases.tsx";
 import { TopicFinishedNote } from "./topic-finished-note.tsx";
 import { useNextOnHome, type HomeSource } from "./use-next-on-home.ts";
 
@@ -57,6 +58,8 @@ export interface HomeStageProps extends HomeSource, HomeContent {
   /** Whether the Learner has come to the end of the first conversation. */
   hasTalked?: boolean;
   motion?: RideMotion | undefined;
+  /** What brings phrases from earlier days back. */
+  oldPhrases?: OldPhrasesSource;
 }
 
 /**
@@ -84,6 +87,7 @@ export function HomeStage({
   hasSkipped = false,
   hasTalked = false,
   motion,
+  oldPhrases,
 }: HomeStageProps) {
   const [from] = useState(memory.homeVisit);
   useEffect(() => {
@@ -177,6 +181,19 @@ export function HomeStage({
     next !== undefined && next.phrase.id === arrivedId
       ? `Phrase ${next.index + 1} of ${next.scene.phrases.length}: ${asTitle(next.phrase.meaning)}`
       : undefined;
+
+  const note =
+    next?.isRepeat === true ? (
+      <div className="h-7 shrink-0" />
+    ) : (
+      <p className="mb-7 shrink-0 text-ui-md text-muted-foreground tall:mb-10 grand:text-ui-lead-lg">
+        Each line shows how your voice moves. Each colour is one of the five tones.{" "}
+        <SoundsLink name={openerIn("home", "sounds")} className={soundsClassName}>
+          {soundsTitle}
+          <Chevron direction="forward" className="size-4" />
+        </SoundsLink>
+      </p>
+    );
 
   return (
     <main
@@ -313,16 +330,20 @@ export function HomeStage({
           </div>
         </>
       )}
-      {next?.isRepeat === true ? (
-        <div className="h-7 shrink-0" />
+      {oldPhrases === undefined ? (
+        note
       ) : (
-        <p className="mb-7 shrink-0 text-ui-md text-muted-foreground tall:mb-10 grand:text-ui-lead-lg">
-          Each line shows how your voice moves. Each colour is one of the five tones.{" "}
-          <SoundsLink name={openerIn("home", "sounds")} className={soundsClassName}>
-            {soundsTitle}
-            <Chevron direction="forward" className="size-4" />
-          </SoundsLink>
-        </p>
+        <OldPhrases
+          {...oldPhrases}
+          look="stage"
+          voice={voice}
+          hasPaidAccess={hasPaidAccess}
+          isWaiting={isWaiting}
+          next={phrase?.id}
+          playbackRate={isSlower ? slowerRate : 1}
+        >
+          {note}
+        </OldPhrases>
       )}
       {next !== undefined && (
         <div className="flex shrink-0 items-center justify-between gap-4">

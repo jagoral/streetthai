@@ -1,0 +1,161 @@
+import { expect, test } from "vitest";
+import { page, userEvent } from "vitest/browser";
+import { createSlowerStore } from "../src/audio/slower-store.ts";
+import { HomeScreen } from "../src/features/home/home-screen.tsx";
+import { HomeStage } from "../src/features/home/home-stage.tsx";
+import type { OldPhrasesSource } from "../src/features/home/old-phrases.tsx";
+import { createSoundsMark } from "../src/features/sounds/sounds-mark.ts";
+import { createMetDaysStore } from "../src/features/topics/met-days.ts";
+import { asTitle } from "../src/lib/as-title.ts";
+import { createFocusReturn } from "../src/lib/focus-return.ts";
+import { createStageMemory } from "../src/stage/stage-memory.ts";
+import { mountPaths, phraseCard, useRidePage } from "./ball-ride-harness.tsx";
+import { FakeAudioPlayer } from "./fake-audio-player.ts";
+import { frozenCatalog } from "./frozen-pack.ts";
+import { courseUpTo, homeSource } from "./home-source.ts";
+import { boxOf, expectNoHorizontalOverflow, expectTargets } from "./screen-checks.ts";
+
+useRidePage([390, 844]);
+
+const opened = courseUpTo(frozenCatalog, "check-bill").slice(0, 4);
+const [first = "", second = "", third = ""] = opened;
+const today = new Date(2026, 0, 6, 9);
+
+test("a phone shows three phrases from yesterday, and one that was heard counts as met today", async () => {
+  const { audio, metDays, places } = mountHome("phone");
+  await expect.element(page.getByRole("heading", { name: "From yesterday" })).toBeVisible();
+  expect(rows()).toHaveLength(3);
+  expect(sounds()).toHaveLength(0);
+  const place = places.read();
+
+  await hear(audio, first);
+  await expect.poll(() => metDays.read().get(first)).toEqual({ days: 2, last: "2026-01-06" });
+  expect(sounds()).toHaveLength(1);
+  expect(rows()).toHaveLength(3);
+  expect(places.read()).toBe(place);
+});
+
+test.each([
+  [360, 640, 1],
+  [390, 740, 2],
+  [390, 844, 3],
+] as const)(
+  "at %i x %i there is room for %i, and the way on stays on the screen",
+  async (width, height, count) => {
+    await page.viewport(width, height);
+    mountHome("phone");
+    await expect.poll(rows).toHaveLength(count);
+    const wayOn = page.getByRole("link", { name: /^Continue: / });
+    expect(boxOf(wayOn.element()).bottom).toBeLessThan(height - 80);
+    expectNoHorizontalOverflow(page.getByRole("main").element());
+    expectTargets(page.getByRole("main").element());
+  },
+);
+
+test("a very low phone keeps Home as it is", async () => {
+  await page.viewport(360, 568);
+  mountHome("phone");
+  await expect.element(page.getByRole("link", { name: /^Continue: / })).toBeVisible();
+  expect(rows()).toHaveLength(0);
+});
+
+test("on a laptop the keys 1 to 3 play them, and once all were heard they go with Next phrase", async () => {
+  await page.viewport(1280, 800);
+  const { audio } = mountHome("stage");
+  await expect.poll(rows).toHaveLength(3);
+  for (const [index, id] of [first, second, third].entries()) {
+    await userEvent.keyboard(String(index + 1));
+    await expect.poll(() => audio.started.at(-1)).toBe(clipOf(id));
+    await soundThenEnd(audio);
+    await expect.poll(sounds).toHaveLength(index + 1);
+  }
+  expect(rows()).toHaveLength(3);
+  await page.getByRole("button", { name: "Next phrase" }).click();
+  await expect.poll(rows).toHaveLength(0);
+  await expect.element(page.getByText(/^Each line shows how your voice moves/)).toBeVisible();
+});
+
+test("on a laptop they stay with Next phrase until all were heard", async () => {
+  await page.viewport(1280, 800);
+  const { audio } = mountHome("stage");
+  await expect.poll(rows).toHaveLength(3);
+  await hear(audio, first);
+  await page.getByRole("button", { name: "Next phrase" }).click();
+  await expect.poll(() => audio.started).toHaveLength(2);
+  expect(rows()).toHaveLength(3);
+});
+
+function mountHome(look: "phone" | "stage") {
+  const source = homeSource(frozenCatalog, opened);
+  const audio = new FakeAudioPlayer();
+  const kept = new Map<string, string>();
+  const storage = () => ({
+    getItem: (key: string) => kept.get(key) ?? null,
+    setItem: (key: string, value: string) => void kept.set(key, value),
+  });
+  const before = createMetDaysStore(storage, { now: () => new Date(2026, 0, 5, 9) });
+  for (const id of opened) before.note(id, false);
+  const metDays = createMetDaysStore(storage, { now: () => today });
+  const oldPhrases: OldPhrasesSource = {
+    content: source.content,
+    places: source.places,
+    metDays,
+    audio,
+    clock: source.clock,
+  };
+  const shared = {
+    ...source,
+    voice: "male",
+    memory: createStageMemory(),
+    focusReturn: createFocusReturn(),
+    oldPhrases,
+  } as const;
+  const screen =
+    look === "phone" ? (
+      <HomeScreen {...shared} soundsMark={createSoundsMark(storage)} />
+    ) : (
+      <HomeStage
+        {...shared}
+        first={undefined}
+        audio={audio}
+        slower={createSlowerStore()}
+        onVoiceChange={() => {}}
+      />
+    );
+  mountPaths({
+    initialPath: "/",
+    routes: [
+      { path: "/", component: () => screen },
+      { path: "/phrases/$id", component: () => null },
+      { path: "/sounds", component: () => null },
+    ],
+  });
+  return { audio, metDays, places: source.places };
+}
+
+async function hear(audio: FakeAudioPlayer, id: string) {
+  await page.getByRole("button", { name: `Play: ${asTitle(phraseCard(id).meaning)}` }).click();
+  await expect.poll(() => audio.started.at(-1)).toBe(clipOf(id));
+  await soundThenEnd(audio);
+}
+
+/** Lets the clip sound for two frames, so that it counts as heard, and ends it. */
+async function soundThenEnd(audio: FakeAudioPlayer) {
+  audio.setClipTime({ position: 0.4, length: 1 });
+  await new Promise((resolve) => {
+    requestAnimationFrame(() => requestAnimationFrame(resolve));
+  });
+  audio.finish();
+}
+
+function clipOf(id: string) {
+  return phraseCard(id).lines.male.clip?.url;
+}
+
+function rows(): HTMLElement[] {
+  return [...document.querySelectorAll<HTMLElement>('[data-slot="old-phrases"] li > button')];
+}
+
+function sounds(): Element[] {
+  return [...document.querySelectorAll('[data-slot="old-phrase-sound"]')];
+}

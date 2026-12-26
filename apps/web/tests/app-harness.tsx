@@ -21,6 +21,7 @@ import { createSavedStore } from "../src/features/saved/saved-store.ts";
 import { createConversationStore } from "../src/features/conversation/conversation-store.ts";
 import { createSoundsMark } from "../src/features/sounds/sounds-mark.ts";
 import { createMissedStore } from "../src/features/answer-drill/missed-store.ts";
+import { createMetDaysStore } from "../src/features/topics/met-days.ts";
 import { createPlaceStore } from "../src/features/topics/places.ts";
 import { createEnglishFirst } from "../src/features/words/english-first.ts";
 import { createFocusReturn } from "../src/lib/focus-return.ts";
@@ -152,6 +153,7 @@ export async function mountApp(path: string, setup: AppSetup = {}): Promise<Moun
   const paddle = new FakePaddle();
   const clickSounds = new FakeClickSounds();
   const access = createAccessStore({ connection, billingApi: server.api, clock });
+  const metDays = createMetDaysStore(() => localStorage, clock);
   const context: RouterContext = {
     db: connection,
     registerServiceWorker: () => {},
@@ -173,7 +175,8 @@ export async function mountApp(path: string, setup: AppSetup = {}): Promise<Moun
     }),
     saved: createSavedStore({ connection, clock }),
     firstSave: createFirstSave(() => localStorage),
-    places: createPlaceStore(() => localStorage),
+    places: createPlaceStore(() => localStorage, metDays),
+    metDays,
     missedAnswers: createMissedStore(() => localStorage),
     focusReturn: createFocusReturn(),
     listScroll: createListScroll(),

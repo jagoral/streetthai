@@ -171,6 +171,7 @@ function HomePage() {
     db,
     content,
     places,
+    metDays,
     clock,
     focusReturn,
     stage,
@@ -183,6 +184,7 @@ function HomePage() {
   const [hasSkipped] = useState(() => conversationStore.left() === "skipped");
   const [hasTalked] = useState(() => conversationStore.hasTalked());
   useEffect(() => conversationStore.forgetLeft(), [conversationStore]);
+  const oldPhrases = { content, places, metDays, audio, clock };
   const source = {
     content,
     places,
@@ -200,6 +202,7 @@ function HomePage() {
           memory={stage}
           focusReturn={focusReturn}
           soundsMark={soundsMark}
+          oldPhrases={oldPhrases}
         />
       }
       desktop={
@@ -213,6 +216,7 @@ function HomePage() {
           slower={slower}
           voice={voice}
           onVoiceChange={choose}
+          oldPhrases={oldPhrases}
           focusReturn={focusReturn}
           memory={stage}
         />

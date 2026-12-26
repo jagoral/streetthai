@@ -17,6 +17,7 @@ import type { NextPhrase } from "../topics/next-phrase.ts";
 import { TopicPicture } from "../topics/topic-picture.tsx";
 import { howManyDone } from "./how-many-done.ts";
 import { KnownNote } from "./known-note.tsx";
+import { OldPhrases, type OldPhrasesSource } from "./old-phrases.tsx";
 import { ScenePath } from "./scene-path.tsx";
 import { TopicFinishedNote } from "./topic-finished-note.tsx";
 import { useNextOnHome, type HomeSource } from "./use-next-on-home.ts";
@@ -30,6 +31,8 @@ export interface HomeScreenProps extends HomeSource {
   hasSkipped?: boolean;
   /** Whether the Learner has come to the end of the first conversation. */
   hasTalked?: boolean;
+  /** What brings phrases from earlier days back. */
+  oldPhrases?: OldPhrasesSource;
 }
 
 /**
@@ -44,6 +47,7 @@ export function HomeScreen({
   soundsMark,
   hasSkipped = false,
   hasTalked = false,
+  oldPhrases,
   ...source
 }: HomeScreenProps) {
   const { next, isFinished, finishedTopic, done } = useNextOnHome(source);
@@ -71,6 +75,7 @@ export function HomeScreen({
           topics={source.content.topics}
           hasPaidAccess={source.hasPaidAccess}
           isWaiting={source.isWaiting}
+          oldPhrases={oldPhrases}
         />
       )}
     </main>
@@ -87,6 +92,7 @@ interface SceneOnHomeProps extends Pick<HomeSource, "isWaiting" | "hasPaidAccess
   memory: StageMemory;
   focusReturn: FocusReturn;
   soundsMark: SoundsMark;
+  oldPhrases: OldPhrasesSource | undefined;
 }
 
 function SceneOnHome({
@@ -101,6 +107,7 @@ function SceneOnHome({
   focusReturn,
   soundsMark,
   isWaiting,
+  oldPhrases,
 }: SceneOnHomeProps) {
   const { topic, scene, phrase, index, isRepeat } = next;
   const [seen] = useState<SceneSeen | undefined>(memory.home);
@@ -129,6 +136,17 @@ function SceneOnHome({
   const path = useRef<HTMLDivElement>(null);
   const leavesFrom = useGlide(path, isRowHidden);
   useEffect(() => focusReturn.returnElsewhere("home", start.current), [focusReturn]);
+
+  const soundsRow = !isRepeat && (
+    <SoundsRow
+      mark={soundsMark}
+      start={start}
+      onHide={() => {
+        leavesFrom();
+        setRowHidden(true);
+      }}
+    />
+  );
 
   return (
     <section
@@ -226,15 +244,19 @@ function SceneOnHome({
         </p>
       )}
       <div className="contents sideways:flex sideways:shrink-0 sideways:items-stretch sideways:gap-3 sideways:[&>*]:mb-0 sideways:[&>*]:flex-1">
-        {!isRepeat && (
-          <SoundsRow
-            mark={soundsMark}
-            start={start}
-            onHide={() => {
-              leavesFrom();
-              setRowHidden(true);
-            }}
-          />
+        {oldPhrases === undefined ? (
+          soundsRow
+        ) : (
+          <OldPhrases
+            {...oldPhrases}
+            look="phone"
+            voice={voice}
+            hasPaidAccess={hasPaidAccess}
+            isWaiting={isWaiting}
+            next={phrase.id}
+          >
+            {soundsRow}
+          </OldPhrases>
         )}
         <p role="status" className="sr-only">
           {isRowHidden && "You can find it in Help."}
