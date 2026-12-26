@@ -142,6 +142,17 @@ test("after a press on a kind, Tab goes on to the first dish of that kind", asyn
     .toEqual([menuLink("Tom yum goong").element()]);
 });
 
+test("chosen dishes stay one stop for Tab, which the arrows move", async () => {
+  mount("/food");
+  await page.getByRole("button", { name: "Not fried" }).click();
+  await expect.poll(() => menuLinks()).toHaveLength(16);
+  expect(menuLinks().filter(({ tabIndex }) => tabIndex === 0)).toHaveLength(1);
+  menuLinks()[0]?.focus();
+  await userEvent.keyboard("{ArrowRight}");
+  await expect.poll(() => document.activeElement).toBe(menuLinks()[1]);
+  expect(menuLinks().filter(({ tabIndex }) => tabIndex === 0)).toEqual([menuLinks()[1]]);
+});
+
 test("under each word of an order stands what it means, when the content says it", async () => {
   const { male, female } = first.sentences;
   const wordMeanings = ["holy basil", "minced pork", "over", "rice", "one", "plate"];

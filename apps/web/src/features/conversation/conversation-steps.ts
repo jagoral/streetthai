@@ -1,12 +1,13 @@
-import type {
-  ConversationCard,
-  FirstConversation,
-  StallLineId,
-  StallPrice,
-  StallTalk,
-  Syllable,
-  Voice,
-  WordLine,
+import {
+  conversationPhrases,
+  type ConversationCard,
+  type FirstConversation,
+  type StallLineId,
+  type StallPrice,
+  type StallTalk,
+  type Syllable,
+  type Voice,
+  type WordLine,
 } from "@streetthai/content";
 import { meantWords } from "../phrases/word-meanings.ts";
 
@@ -154,6 +155,17 @@ export function ownKeys(
   part: Part = "talk",
 ): readonly StepKey[] {
   return keysOf(part, choices).filter((key) => speakerOf(key) === "you");
+}
+
+/**
+ * The ids of the phrases and words that the Learner has said once the talk is over. A country without a line is
+ * not among them, because the page showed another one in its place.
+ */
+export function saidIds({ country, occupation }: Choices): readonly string[] {
+  const { hello, myName, askName, niceToMeetYou } = conversationPhrases;
+  const ownCountry = country === undefined || country === "another" ? [] : [country];
+  const work = occupation === undefined || occupation === "none" ? [] : [occupation];
+  return [hello, myName, askName, ...ownCountry, ...work, niceToMeetYou];
 }
 
 /** Sound Spelling as it is written and read out, such as `sà-wàt-dii`. */
