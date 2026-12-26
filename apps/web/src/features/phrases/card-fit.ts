@@ -173,16 +173,14 @@ function meantRows(
       from,
       to,
       meaningTop,
-      height:
-        meaningTop +
-        height +
-        (isLast ? 0 : word * (word === smallest ? rowGap.smallest : rowGap.usual)),
+      height: meaningTop + height + (isLast ? 0 : Math.max(leastRowGap, word * rowGap)),
     };
   });
 }
 
-/** The space between two rows with meanings, in em. */
-const rowGap = { usual: 0.4, smallest: 0.15 } as const;
+/** The space between two rows with meanings, in em, and the least one in px, so that a meaning stays with its own row. */
+const rowGap = 0.5;
+const leastRowGap = 12;
 
 /** Whether the last word, which is mostly the polite word, has a row to itself. */
 function leavesLastAlone(line: LineAtSize, full: number): boolean {

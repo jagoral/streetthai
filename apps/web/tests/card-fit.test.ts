@@ -70,6 +70,14 @@ test("the meanings of a row start under its own lowest stroke, so a flat row is 
     expect(meaningTop).toBeGreaterThan(size.strokesTop);
     expect(height).toBeGreaterThanOrEqual(meaningTop + 20);
   }
+  const small = fitCardLine(
+    line,
+    { width: 200, heights: { large: 10, small: 10 } },
+    { widths, gap: 10, height: 20 },
+  );
+  for (const { meaningTop, height } of small.meant?.slice(0, -1) ?? []) {
+    expect(height - meaningTop - 20).toBeGreaterThanOrEqual(12);
+  }
   const topOf = (tone: Syllable["tone"]) => {
     const said = lineOf("maa gin").map((syllable) => ({ ...syllable, tone }));
     return fitCardLine(said, tall, { widths: [30, 30], gap: 10, height: 20 }).meant?.[0]
