@@ -11,6 +11,7 @@ import { readSetSearch } from "../features/saved/list-search.parse.ts";
 import { useSetOrigin } from "../features/saved/use-list-name.ts";
 import { unpackCard } from "../features/topics/packed-cards.ts";
 import { phrasesOf } from "../features/topics/topic-words.ts";
+import { SampleSwitch } from "../features/words/moving/sample-switch.tsx";
 import { phraseBehind } from "../features/words/phrase-words.ts";
 import { wordsList, wordsOf } from "../features/words/set-words.ts";
 import { loadFirstWords, useSetWords } from "../features/words/use-set-words.ts";
@@ -37,10 +38,13 @@ function WordSetPage() {
   const set = useMemo(() => openSample(wordSets.find((one) => one.id === id)), [id, wordSets]);
   if (set === undefined) throw notFound();
   return (
-    <ByWidth
-      phone={<WordSetOnPhone key={id} set={set} />}
-      desktop={<OpenOnDesktop key={id} set={set} />}
-    />
+    <>
+      <ByWidth
+        phone={<WordSetOnPhone key={id} set={set} />}
+        desktop={<OpenOnDesktop key={id} set={set} />}
+      />
+      {id === "size-weight-age-speed" && <SampleSwitch />}
+    </>
   );
 }
 

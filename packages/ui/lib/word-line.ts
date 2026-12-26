@@ -167,6 +167,7 @@ const smallWord = 34;
 const thinnestStroke = 4;
 const leastInRoom = 28;
 const leastInTwoRows = 23;
+const leastInWidth = 21;
 const highInTwoRows = 1.2;
 const topSpace = 6;
 const strokeOffset = 0.04;
@@ -227,7 +228,7 @@ function twoRows(
         const widths = index === 0 ? meanings.widths : meanings.widths.slice(firstWords);
         return widthWithMeanings(part, at, { ...meanings, widths }) <= width;
       }));
-  let word = Math.max(leastInTwoRows, Math.min(largest, Math.floor(width / widest)));
+  let word = Math.max(leastInWidth, Math.min(largest, Math.floor(width / widest)));
   while (word > leastInTwoRows && !fits(word)) word -= 1;
   const sizes = sizesAt(word);
   const gap = Math.round(

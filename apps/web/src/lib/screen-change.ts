@@ -1,4 +1,5 @@
 import { navItems } from "../components/nav-items.tsx";
+import { landWithPlate, leaveWithPlate, settlePlate } from "./plate-travel.ts";
 import { prefersReducedMotion } from "./reduced-motion.ts";
 import { landWithTune, leaveWithTune, settleTune } from "./tune-travel.ts";
 
@@ -46,6 +47,7 @@ export function finishScreenChange(): void {
 /** Prepares a new screen for its picture. Call it on the router's `onRendered`. */
 export function landScreen(): void {
   landWithTune();
+  landWithPlate();
   document.documentElement.toggleAttribute("data-act-alone", !hasAct());
 }
 
@@ -99,10 +101,13 @@ const tabs: readonly string[] = navItems.map(({ to }) => to);
 
 function phoneTypes({ fromLocation, toLocation }: Navigation): string[] | false {
   settleTune();
+  settlePlate();
   isShown = isShownNext;
   isShownNext = false;
-  if (fromLocation === undefined || isShown || !movesOnPhone()) return false;
+  if (fromLocation === undefined || isShown || prefersReducedMotion()) return false;
   const [from, to] = [trimmed(fromLocation.pathname), trimmed(toLocation.pathname)];
+  if (leaveWithPlate(from, to)) return ["dish", to === "/food" ? "dish-out" : "dish-in"];
+  if (!movesOnPhone()) return false;
   const all = screenChangeTypes(from, to);
   if (all === false) return false;
   const types = hasAct() ? all : all.filter((type) => type !== "carry");

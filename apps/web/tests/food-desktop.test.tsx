@@ -2,10 +2,12 @@ import { particles, voices, type Dish, type Voice } from "@streetthai/content";
 import { useParams } from "@tanstack/react-router";
 import { useState } from "react";
 import { expect, test } from "vitest";
-import { cdp, page, userEvent } from "vitest/browser";
+import { page, userEvent } from "vitest/browser";
 import { ClipPlaybackError } from "../src/audio/audio-player.ts";
 import { createSlowerStore } from "../src/audio/slower-store.ts";
 import { DishDesktop } from "../src/features/food/dish-desktop.tsx";
+import { dishGroups, inMenuOrder } from "../src/features/food/dish-groups.ts";
+import { isWithoutPicture } from "../src/features/food/dish-plate.tsx";
 import { FoodMenu } from "../src/features/food/food-menu.tsx";
 import { orderParts } from "../src/features/food/order-parts.ts";
 import { createStageMemory } from "../src/stage/stage-memory.ts";
@@ -15,6 +17,7 @@ import { FakeAudioPlayer } from "./fake-audio-player.ts";
 import { FakeRideMotion } from "./fake-ride-motion.ts";
 import type { MountedRoutes } from "./router-harness.tsx";
 import {
+  boxOf,
   expectNoHorizontalOverflow,
   expectReadable,
   expectTargets,
@@ -46,95 +49,133 @@ test("every order breaks into the dish and how many plates, the same in Sound Sp
   }
 });
 
-test("the menu shows every dish down three columns with the tune of the dish alone", async () => {
+test("the menu shows every dish once by kind, and the star of each kind first and largest", async () => {
   mount("/food");
   await expect.element(page.getByRole("heading", { level: 1, name: "Food" })).toBeVisible();
-  const links = menuLinks();
-  expect(links.map((link) => link.getAttribute("href"))).toEqual(
-    dishes.map(({ slug }) => `/food/${slug}`),
+  const groups = dishGroups(dishes);
+  const titles = page.getByRole("heading", { level: 2 }).elements();
+  expect(titles.map(({ textContent }) => textContent)).toEqual(groups.map(({ title }) => title));
+  expect(menuLinks().map((link) => link.getAttribute("href"))).toEqual(
+    inMenuOrder(dishes).map(({ slug }) => `/food/${slug}`),
   );
-  const lefts = links.map((link) => Math.round(link.getBoundingClientRect().left));
-  expect(new Set(lefts).size).toBe(3);
-  expect(new Set(lefts.slice(0, 10)).size).toBe(1);
-  expect(links[0]?.querySelectorAll('[data-slot="dish-stroke"]')).toHaveLength(6);
-});
-
-test("the pointer on a dish makes its tune grow, and with reduced motion the ball is at the end at once", async () => {
-  mount("/food");
-  const link = menuLink("Pad Thai");
-  const ball = () => link.element().querySelector('[data-slot="dish-ball"]');
-  await menuLink("Som tam").hover();
-  await expect.poll(ball).toBeNull();
-  await link.hover();
-  await expect.poll(ball).not.toBeNull();
-  expect(ball()?.getAnimations()).toEqual([]);
-  const tune = link.element().querySelector("svg") ?? document.body;
-  await expect.poll(() => getComputedStyle(tune).scale).toBe("1.6");
-  await menuLink("Som tam").hover();
-  await expect.poll(ball).toBeNull();
-});
-
-test("the ball rides a dish once while the pointer rests on it, also when the focus moves", async () => {
-  await cdp().send("Emulation.setEmulatedMedia", {
-    features: [{ name: "prefers-reduced-motion", value: "no-preference" }],
-  });
-  await cdp().send("Animation.setPlaybackRate", { playbackRate: 0 });
-  try {
-    mount("/food");
-    const link = menuLink("Pad Thai");
-    await menuLink("Som tam").hover();
-    await link.hover();
-    const ride = () =>
-      link.element().querySelector('[data-slot="dish-ball"]')?.getAnimations().at(0);
-    await expect.poll(ride).toBeDefined();
-    const started = ride();
-    await userEvent.tab();
-    await userEvent.keyboard("{ArrowDown}{ArrowDown}");
-    expect(ride()).toBe(started);
-  } finally {
-    await cdp().send("Animation.setPlaybackRate", { playbackRate: 1 });
-    await cdp().send("Emulation.setEmulatedMedia", {
-      features: [{ name: "prefers-reduced-motion", value: "reduce" }],
-    });
+  expect(new Set(menuLinks().map((link) => link.getAttribute("href"))).size).toBe(dishes.length);
+  for (const { star, others, kind } of groups) {
+    const [other] = others.filter((dish) => !isWithoutPicture(dish));
+    if (other === undefined || kind === "drinks") continue;
+    const [large, small] = [star, other].map(({ slug }) => boxOf(plateOf(slug)).width);
+    expect(large, `${kind}`).toBeGreaterThan((small ?? 0) * 1.2);
   }
 });
 
-test("the menu is one stop for Tab, the arrows move inside it and Enter opens the dish and plays it", async () => {
-  const { audio, router } = mount("/food");
-  await expect.element(menuLink(first.name)).toBeVisible();
-  expect(menuLinks().filter(({ tabIndex }) => tabIndex === 0)).toHaveLength(1);
-  await userEvent.tab();
-  await expect.element(menuLink(first.name)).toHaveFocus();
-  await userEvent.keyboard("{ArrowRight}{ArrowDown}{ArrowLeft}");
-  await expect.element(menuLink(second.name)).toHaveFocus();
-  await userEvent.keyboard("{ArrowUp}{ArrowUp}");
-  await expect.element(menuLink(first.name)).toHaveFocus();
+test("a dish without a true picture is only words on the menu, and its name in Thai letters on its page", async () => {
+  const radNa = packDish("rad-na");
+  const menu = mount("/food");
+  await expect.element(menuLink(radNa.name)).toBeVisible();
+  expect(menuLink(radNa.name).element().querySelector("[data-plate], svg")).toBeNull();
+  menu.unmount();
+  mount(`/food/${radNa.slug}`);
+  await expect.element(heading(radNa.name)).toBeVisible();
+  const [name] = orderParts(radNa.sentences.male).thaiRows ?? [];
+  expect(plateOf(radNa.slug).querySelector('[lang="th"]')?.textContent).toBe(name);
+  expect(plateOf(radNa.slug).closest("[aria-hidden]")).not.toBeNull();
+});
 
-  await userEvent.keyboard("{ArrowDown}{Enter}");
-  await expect.element(heading(second.name)).toBeVisible();
-  expect(router.state.location.pathname).toBe(`/food/${second.slug}`);
-  expect(audio.started).toEqual([second.sentences.male.clip?.url]);
-  await expect.element(row(`${second.name}, open`)).toHaveFocus();
+test("a press on a kind brings its dishes to the top and marks it, also the last one", async () => {
+  mount("/food");
+  const kinds = page.getByRole("navigation", { name: "Kinds of food" });
+  await expect
+    .element(kinds.getByRole("button", { name: "Rice dishes" }))
+    .toHaveAttribute("aria-current", "true");
+  for (const name of ["Curries and soups", "Drinks"]) {
+    const kind = kinds.getByRole("button", { name });
+    await kind.click();
+    await expect.element(kind).toHaveAttribute("aria-current", "true");
+    await expect.element(page.getByRole("heading", { level: 2, name })).toBeInViewport();
+    expect(kinds.element().querySelectorAll("[aria-current]")).toHaveLength(1);
+  }
+});
+
+test("the menu is one stop for Tab, the arrows move to the nearest plate and Enter opens the dish, which waits for Play", async () => {
+  const { audio, router } = mount("/food");
+  await expect.element(menuLink("Khao mok gai")).toBeVisible();
+  expect(menuLinks().filter(({ tabIndex }) => tabIndex === 0)).toHaveLength(1);
+  menuLinks()[0]?.focus();
+  const steps = [
+    ["{ArrowRight}", "Pad kra pao"],
+    ["{ArrowRight}", "Khao man gai"],
+    ["{ArrowDown}", "Khao kai jiao"],
+    ["{ArrowUp}", "Khao man gai"],
+    ["{ArrowLeft}", "Pad kra pao"],
+    ["{ArrowLeft}", "Khao mok gai"],
+    ["{ArrowLeft}", "Khao mok gai"],
+    ["{ArrowUp}", "Khao mok gai"],
+  ] as const;
+  for (const [keys, name] of steps) {
+    await userEvent.keyboard(keys);
+    await expect.element(menuLink(name)).toHaveFocus();
+  }
+  await userEvent.keyboard("{ArrowRight}{Enter}");
+  const opened = packDish("pad-kra-pao");
+  await expect.element(heading(opened.name)).toBeVisible();
+  expect(router.state.location.pathname).toBe(`/food/${opened.slug}`);
+  expect(audio.started).toEqual([]);
+  await expect.element(row(opened.name)).toHaveFocus();
+});
+
+test("after a press on a kind, Tab goes on to the first dish of that kind", async () => {
+  mount("/food");
+  await page.getByRole("button", { name: "Curries and soups" }).click();
+  await expect
+    .poll(() => menuLinks().filter(({ tabIndex }) => tabIndex === 0))
+    .toEqual([menuLink("Tom yum goong").element()]);
+});
+
+test("under each word of an order stands what it means, when the content says it", async () => {
+  const { male, female } = first.sentences;
+  const wordMeanings = ["holy basil", "minced pork", "over", "rice", "one", "plate"];
+  const meant = {
+    ...first,
+    sentences: { male: { ...male, wordMeanings }, female: { ...female, wordMeanings } },
+  };
+  mount(`/food/${first.slug}`, [meant]);
+  const words = page.getByRole("list", { name: "Word by word" });
+  await expect
+    .element(words.getByRole("listitem").first())
+    .toHaveTextContent("gà-prao: holy basil");
+  await expect.element(words.getByRole("listitem").last()).toHaveTextContent("kráp: polite word");
 });
 
 test("Escape goes back to the menu and the focus to the dish that was open", async () => {
-  const { router } = mount(`/food/${first.slug}`);
-  await expect.element(heading(first.name)).toBeVisible();
-  await userEvent.keyboard("{ArrowDown}{Escape}");
-  await expect.element(menuLink(second.name)).toHaveFocus();
+  const { router } = mount("/food/khao-mok-gai");
+  await expect.element(heading("Khao mok gai")).toBeVisible();
+  await userEvent.keyboard("{ArrowRight}{Escape}");
+  await expect.element(menuLink("Pad kra pao")).toHaveFocus();
   expect(router.state.location.pathname).toBe("/food");
 });
 
-test("a click opens another dish and plays it, and Down opens the next one silently", async () => {
-  const { audio, router } = mount(`/food/${first.slug}`);
-  await row("Som tam").click();
-  await expect.element(heading("Som tam")).toBeVisible();
-  expect(audio.started).toEqual([packDish("som-tam").sentences.male.clip?.url]);
-  expect(router.history.length).toBe(2);
+test("an open dish has the others of its kind under it, and the arrows go on to the next kind", async () => {
+  const { router } = mount("/food/joke");
+  const same = page.getByRole("list", { name: "Rice dishes" });
+  await expect
+    .element(same.getByRole("link", { name: "Joke" }))
+    .toHaveAttribute("aria-current", "page");
+  const [rice] = dishGroups(dishes);
+  expect(same.getByRole("link").elements()).toHaveLength((rice?.others.length ?? 0) + 1);
   await userEvent.keyboard("{ArrowDown}");
-  await expect.element(heading("Pad Thai")).toBeVisible();
+  await expect.element(heading("Khao soi")).toBeVisible();
+  await expect.element(page.getByRole("list", { name: "Noodles" })).toBeVisible();
+  expect(router.history.length).toBe(1);
+});
+
+test("a click opens another dish and plays it, and Down opens the next one silently", async () => {
+  const { audio, router } = mount("/food/pad-thai");
+  await row("Pad see ew").click();
+  await expect.element(heading("Pad see ew")).toBeVisible();
+  expect(audio.started).toEqual([packDish("pad-see-ew").sentences.male.clip?.url]);
+  await userEvent.keyboard("{ArrowDown}");
+  await expect.element(heading("Pad see ew")).not.toBeInTheDocument();
   expect(audio.started).toHaveLength(1);
-  expect(router.history.length).toBe(2);
+  expect(router.history.length).toBe(1);
 });
 
 test("the polite word changes the order, its Thai and its clip, silently", async () => {
@@ -142,8 +183,8 @@ test("the polite word changes the order, its Thai and its clip, silently", async
   await page.getByRole("button", { name: "kâ", exact: true }).click();
   expect(chosen).toEqual(["female"]);
   await expect
-    .element(page.getByRole("button", { name: /^In Thai/ }))
-    .toHaveTextContent(`In Thai (for the vendor)${first.sentences.female.thai}`);
+    .element(page.getByRole("button", { name: /Show the vendor$/ }))
+    .toHaveTextContent(`${first.sentences.female.thai}Show the vendor`);
   expect(audio.started).toEqual([]);
   await userEvent.keyboard(" ");
   expect(audio.started).toEqual([first.sentences.female.clip?.url]);
@@ -160,26 +201,21 @@ test("Slower slows the order and Space still plays it", async () => {
   await expect.element(play(first.name)).toHaveAttribute("aria-pressed", "true");
 });
 
-test("the button and the Thai card both show the vendor the order in two rows, and Escape closes only that", async () => {
+test("the Thai card shows the vendor the order in two rows, and Escape closes only that", async () => {
   const { audio, router } = mount(`/food/${first.slug}`);
-  const openers = [
-    page.getByRole("button", { name: "Show the vendor" }),
-    page.getByRole("button", { name: /^In Thai/ }),
-  ];
-  for (const opener of openers) {
-    await opener.click();
-    const vendor = page.getByRole("dialog", { name: first.name });
-    await expect.element(vendor).toBeVisible();
-    const thai = document.querySelector('[role="dialog"] [lang="th"]');
-    expect(thai?.textContent).toBe(first.sentences.male.thai);
-    expect([...(thai?.children ?? [])].map(({ textContent }) => textContent)).toEqual(
-      orderParts(first.sentences.male).thaiRows,
-    );
-    await userEvent.keyboard("{Escape}");
-    await expect.element(vendor).not.toBeInTheDocument();
-    await expect.element(opener).toHaveFocus();
-    expect(router.state.location.pathname).toBe(`/food/${first.slug}`);
-  }
+  const opener = page.getByRole("button", { name: /Show the vendor$/ });
+  await opener.click();
+  const vendor = page.getByRole("dialog", { name: first.name });
+  await expect.element(vendor).toBeVisible();
+  const thai = document.querySelector('[role="dialog"] [lang="th"]');
+  expect(thai?.textContent).toBe(first.sentences.male.thai);
+  expect([...(thai?.children ?? [])].map(({ textContent }) => textContent)).toEqual(
+    orderParts(first.sentences.male).thaiRows,
+  );
+  await userEvent.keyboard("{Escape}");
+  await expect.element(vendor).not.toBeInTheDocument();
+  await expect.element(opener).toHaveFocus();
+  expect(router.state.location.pathname).toBe(`/food/${first.slug}`);
   expect(audio.started).toEqual([]);
 });
 
@@ -204,18 +240,16 @@ test.each([
   [1440, 900],
   [1920, 1080],
 ])(
-  "at %ix%i the whole menu and every order fit, and Play keeps its place",
+  "at %ix%i the menu fits the width, and every order with its warning fits the window",
   async (width, height) => {
     await page.viewport(width, height);
     const menu = mount("/food");
     await expect.element(menuLink(first.name)).toBeVisible();
     const screen = page.getByRole("main").element();
-    expect(screen.scrollHeight).toBeLessThanOrEqual(screen.clientHeight);
     expectNoHorizontalOverflow(screen);
     expectTargets(screen);
     menu.unmount();
 
-    const places = new Set<number>();
     const { router } = mount(`/food/${first.slug}`);
     for (const { slug, name } of dishes) {
       await router.navigate({ to: `/food/${slug}`, replace: true });
@@ -225,9 +259,8 @@ test.each([
       await expect.poll(() => stage.querySelector('[data-slot="stage-row"]')).not.toBeNull();
       expect(stage.scrollWidth, `${slug}`).toBeLessThanOrEqual(stage.clientWidth);
       expect(stage.scrollHeight, `${slug}`).toBeLessThanOrEqual(stage.clientHeight);
-      places.add(play(name).element().getBoundingClientRect().top);
+      expect(rowsOfWords(), `${slug}`).toBe(2);
     }
-    expect(places.size).toBe(1);
   },
 );
 
@@ -293,7 +326,7 @@ function mount(initialPath: string, shown: readonly Dish[] = dishes): MountedFoo
     routes: [
       {
         path: "/food",
-        component: () => <FoodMenu dishes={shown} connection={undefined} memory={memory} />,
+        component: () => <FoodMenu dishes={shown} memory={memory} />,
       },
       { path: "/food/$slug", component: OpenDish },
     ],
@@ -306,7 +339,17 @@ function menuLinks(): HTMLAnchorElement[] {
 }
 
 function menuLink(name: string) {
-  return page.getByRole("list").getByRole("link", { name, exact: true });
+  return page.getByRole("main").getByRole("link", { name, exact: true });
+}
+
+function plateOf(slug: string): Element {
+  const plate = document.querySelector(`[data-plate="${slug}"]`);
+  if (plate === null) throw new Error(`no plate of ${slug}`);
+  return plate;
+}
+
+function rowsOfWords(): number {
+  return document.querySelectorAll('[data-slot="stage-row"]').length;
 }
 
 function row(name: string) {
@@ -314,7 +357,7 @@ function row(name: string) {
 }
 
 function heading(name: string) {
-  return page.getByRole("heading", { level: 2, name, exact: true });
+  return page.getByRole("heading", { level: 1, name, exact: true });
 }
 
 function play(name: string) {

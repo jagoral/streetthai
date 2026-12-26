@@ -1,4 +1,4 @@
-import type { Voice } from "@streetthai/content";
+import type { SpokenLine, Voice } from "@streetthai/content";
 import { memo, useId } from "react";
 import type { AudioPlayer } from "../../audio/audio-player.ts";
 import { useClipPlayback } from "../../audio/use-clip-playback.ts";
@@ -110,9 +110,6 @@ export const WordRow = memo(function WordRow({
           className="word-row-play"
         />
       )}
-      {isPlayable && isLast && step === undefined && isMovingWord(id) && (
-        <MovingWord id={id} phase={ride.phase} isPlaying={playback.status === "playing"} />
-      )}
       <WordLanes id={id} lanes={lanes} isNamed={from !== undefined}>
         <div aria-hidden={isPlayable || undefined} className="word-lanes-english">
           <EnglishWord meaning={meaning} isHeavy={isMarked} />
@@ -132,6 +129,14 @@ export const WordRow = memo(function WordRow({
             ring={isTurn}
           />
         </div>
+        {isPlayable && isLast && step === undefined && isMovingWord(id) && (
+          <MovingWord
+            id={id}
+            phase={ride.phase}
+            isPlaying={playback.status === "playing"}
+            voiceTime={timeOfVoice(line)}
+          />
+        )}
         {from === undefined ? (
           <YourTurn isOn={isTurn} />
         ) : (
@@ -150,6 +155,11 @@ export const WordRow = memo(function WordRow({
     </li>
   );
 });
+
+function timeOfVoice({ clip }: SpokenLine): number {
+  const { starts, ends } = clip?.timing ?? { starts: [], ends: [] };
+  return ((ends.at(-1) ?? 0) - (starts[0] ?? 0)) * 1000;
+}
 
 export interface WaitingWordRowProps {
   id: string;

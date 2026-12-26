@@ -13,7 +13,7 @@ const sayings = [
 
 /** The sentences that name both words. */
 const bothWords =
-  /Men usually say.*?women usually say.*?<\/span>|Men end a line with kráp, women with kâ/gs;
+  /Men usually say.*?women usually say.*?<\/span>|Men end a line with kráp, women with kâ|<span[^>]*>kráp<\/span>(?:<!-- -->| |or)+<span[^>]*>kâ<\/span>/gs;
 
 test("every page hides the Learner's words from somebody who says kâ until the app runs", () => {
   const bare = prerenderedRoutes.flatMap((route) => {

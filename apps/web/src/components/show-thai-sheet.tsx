@@ -93,4 +93,4 @@ export const showThaiGutter = "px-1.5 @min-[320px]:px-3 @min-[384px]:px-6";
 
 /** The classes of a wide pill button at the bottom of a phone screen. */
 export const pillClassName =
-  "flex min-h-15 flex-wrap items-center justify-center gap-x-2.5 rounded-full px-2 py-2 @min-[320px]:px-5 text-center text-ui-lead font-medium transition-[scale] duration-120 ease-settle select-none active:scale-96 motion-reduce:active:scale-100";
+  "flex min-h-15 flex-wrap forced-colors:border items-center justify-center gap-x-2.5 rounded-full px-2 py-2 @min-[320px]:px-5 text-center text-ui-lead font-medium transition-[scale] duration-120 ease-settle select-none active:scale-96 motion-reduce:active:scale-100";

@@ -7529,6 +7529,7 @@
     "isWhole": true,
     "wordSet": {
       "title": "Countries",
+      "note": "Say maa jàak, come from, first: maa jàak sà-bpeen, I'm from Spain. End with kráp or kâ.",
       "endsOn": "from-uk",
       "saidWordId": "word-the-uk",
       "hasPreviewAudio": true,
