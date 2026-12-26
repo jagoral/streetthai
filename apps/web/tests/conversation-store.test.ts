@@ -154,7 +154,7 @@ test("the button back names the line, also after an answer took a line away", ()
     "Go on from line 3",
     "Go on with Bee, line 3",
     "Go on to your lines",
-    "Go on from line 7",
+    "Go on from line 8",
     "Go on",
   ]);
 });

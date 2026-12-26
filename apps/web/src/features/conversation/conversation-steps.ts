@@ -74,14 +74,18 @@ export const noChoices: Choices = {
   occupation: undefined,
 };
 
-/** The keys of the lines in the order they are said. A question that was taken back is not among them. */
+/**
+ * The keys of the lines in the order they are said. After “None of these” there is no line about work. The
+ * talk from memory leaves its question out too, but whoever starts the lines again is asked again.
+ */
 export function keysOf(
   part: Part,
   { occupation }: Pick<Choices, "occupation">,
 ): readonly StepKey[] {
   return stepKeys.filter((key) => {
     if (key === "own-hello") return part === "talk";
-    return occupation !== "none" || (key !== "ask-work" && key !== "own-work");
+    if (occupation !== "none") return true;
+    return key !== "own-work" && (key !== "ask-work" || part === "learn");
   });
 }
 

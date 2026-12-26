@@ -116,6 +116,23 @@ test("what the Learner says about themselves stays on the device and is there ne
   expect(local.get(conversationKey)).toContain("studying");
 });
 
+test("after “None of these” Bee asks again in the lines, and opening them deletes no answer", async () => {
+  const kept = JSON.stringify({
+    name: "Jo",
+    country: "from-uk",
+    ownCountry: "",
+    occupation: "none",
+  });
+  const local = new Map([[conversationKey, kept]]);
+  const app = await mountApp("/hello#6", { content, local });
+  await seen("I’m from the UK.");
+  await playerOpen();
+  await next.click();
+  await seen("What do you do?");
+  await expect.poll(app.address).toBe("/hello#7");
+  expect(local.get(conversationKey)).toBe(kept);
+});
+
 test("the lines of the last time open with the kept answers, also on a desktop, where Esc leads to Home", async () => {
   await page.viewport(1440, 900);
   const kept = JSON.stringify({ name: "Jo", country: "from-uk", occupation: "retired" });
@@ -149,6 +166,31 @@ describe("the ways in", () => {
     await expect.element(start).toBeVisible();
     return { app, local };
   }
+
+  test("somebody new with a direct link chooses their polite word first, and Start leads to the talk", async () => {
+    const local = new Map<string, string>();
+    const app = await mountApp("/hello", { content, local, isNew: true });
+    await expect.element(page.getByText("Choose your polite word")).toBeVisible();
+    expect([app.address(), app.router.history.canGoBack()]).toEqual(["/", false]);
+    expect(local.has(startedKey)).toBe(false);
+    await page.getByRole("button", { name: "kâ", exact: true }).click();
+    await expect.element(start).toBeVisible();
+    expect(local.get(politeWordKey), "a reload finds the choice").toMatch(/^ka/);
+    await start.click();
+    await seen("Hello!");
+    expect(app.address()).toBe("/hello");
+    await playerOpen();
+    await next.click();
+    await seen("My name’s Sam.");
+    await expect.element(page.getByText("kâ", { exact: true }).first()).toBeVisible();
+  });
+
+  test("somebody who has chosen a word stays in the talk with a direct link", async () => {
+    const local = new Map([[politeWordKey, "ka"]]);
+    const app = await mountApp("/hello", { content, local, isNew: true });
+    await seen("Hello!");
+    expect(app.address()).toBe("/hello");
+  });
 
   test("Start opens the conversation, Back returns to the landing page, and Skip ends both", async () => {
     const { app, local } = await landed();
@@ -410,15 +452,6 @@ describe("the ways in", () => {
     await mountApp("/topics/introducing-yourself", { content, local });
     const row = page.getByRole("link", { name: "Your first conversation", exact: true });
     await expect.element(row).toBeVisible();
-  });
-
-  test("without a polite word Skip leads to the landing page, which asks for it", async () => {
-    const local = new Map<string, string>();
-    await mountApp("/hello", { content, local, isNew: true });
-    await seen("Hello!");
-    await page.getByRole("button", { name: "Skip" }).click();
-    await seen("Speak everyday Thai");
-    expect(local.has(startedKey)).toBe(false);
   });
 
   test("when the conversation cannot load, Start opens Home", async () => {
