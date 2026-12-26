@@ -1,3 +1,4 @@
+import { setTimeout } from "node:timers/promises";
 import type { Page } from "@playwright/test";
 import { expect, test } from "./network-guard.ts";
 
@@ -62,6 +63,50 @@ test("a page without its styles loads again once, and the sentence can be read w
   const box = await alert(page).boundingBox();
   expect(box?.width).toBeLessThanOrEqual(390 - 24);
 });
+
+test("styles that come late, as on a slow line, bring no reload and no sentence", async ({
+  page,
+}) => {
+  await page.route(styles, async (route) => {
+    await setTimeout(slowAnswer);
+    await route.fallback();
+  });
+  const pages = await openWithout(page, anyScript, { pages: 0 });
+  await expect(page.locator("html")).toHaveAttribute("data-hydrated", "true");
+  expect(await page.evaluate(() => performance.now())).toBeGreaterThan(slowAnswer);
+  expect(pages()).toBe(1);
+  await expect(alert(page)).toBeHidden();
+});
+
+test.describe("with the app stored on the phone", () => {
+  test.use({ serviceWorkers: "allow" });
+
+  test("the page opens and works after its files are gone from the server", async ({
+    page,
+    context,
+  }) => {
+    const pages = await openWithout(page, anyScript, { pages: 0 });
+    await page.waitForFunction(() => navigator.serviceWorker.controller?.state === "activated");
+    let missing = 0;
+    await context.route("**/assets/**", (route) => {
+      missing += 1;
+      return route.fulfill({ status: 404, contentType: "application/json", body: "{}" });
+    });
+    await page.reload();
+    await expect(page.locator("html")).toHaveAttribute("data-hydrated", "true");
+    await page
+      .getByRole("navigation", { name: "Main" })
+      .getByRole("link", { name: "Settings" })
+      .click();
+    await expect(page.getByRole("heading", { level: 1, name: "Settings" })).toBeVisible();
+    expect(pages()).toBe(2);
+    expect(missing).toBe(0);
+    await expect(alert(page)).toBeHidden();
+  });
+});
+
+/** How long a slow line takes for the styles, in ms. */
+const slowAnswer = 2000;
 
 interface Missing {
   /** For how many loads of the page the file is missing. */
