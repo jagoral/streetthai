@@ -143,11 +143,11 @@ describe("recordPack", () => {
       expect(pack.automatedChecksPassed).toBe(true);
     });
 
-    test("starts soon after the tap, however long the pause before it is", async () => {
+    test("keeps its whole first sound and still starts soon after the tap, however long the pause is", async () => {
       const { run, drafts } = recorder({ pause: 1 });
       await run(wordOnly);
       expect(new TextDecoder().decode(bytesOf(drafts, "clips/politely-male.mp3"))).toContain(
-        '"from":"1.35"',
+        '"from":"1.25"',
       );
     });
 

@@ -122,8 +122,11 @@ function startOf(word: string, alignment: Alignment): number | undefined {
   return Math.max((before.end + first.start) / 2, first.start - longestLead);
 }
 
-/** The most sound, in seconds, kept before a word, so that it starts soon after the tap. */
-const longestLead = 0.15;
+/**
+ * The most, in seconds, kept before the time the alignment gives a word, so that it starts soon after the tap.
+ * That time is where the vowel begins, and a long first sound such as "s" or "m" mostly starts 0.1 to 0.24 before it.
+ */
+const longestLead = 0.25;
 
 /** The shortest pause, in seconds, at which a cut leaves both words whole. */
 const shortestPause = 0.1;
