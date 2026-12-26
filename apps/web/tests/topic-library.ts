@@ -3,6 +3,7 @@ import {
   libraryFrom,
   parseStudioPack,
   type CultureNote,
+  type GoodToKnow,
   type PhraseAccess,
   type PhraseCard,
   type StudioPack,
@@ -44,6 +45,8 @@ export interface TopicPlan {
   readonly title?: string;
   /** The ids of fuller versions in this Topic, each with its simple phrase. */
   readonly fullerVersions?: Readonly<Record<string, string>>;
+  /** The notes "Good to know", each with the id of its phrase. */
+  readonly goodToKnow?: Readonly<Record<string, GoodToKnow>>;
 }
 
 /** A Topic of frozen cards, for a test that needs another one, such as one with a long title. */
@@ -55,6 +58,7 @@ export function topicOf({
   title = `The Topic ${id}`,
   bestKnown = Object.values(scenes).flat()[0] ?? "",
   fullerVersions = {},
+  goodToKnow = {},
 }: TopicPlan): StudioPack {
   const ids = Object.values(scenes).flat();
   return parseStudioPack({
@@ -74,6 +78,7 @@ export function topicOf({
       })),
       bestKnown,
       fullerVersions,
+      goodToKnow,
     },
     phrases: ids.map(cardOf),
     prices: [],

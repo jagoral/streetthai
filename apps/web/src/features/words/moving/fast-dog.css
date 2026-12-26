@@ -1,0 +1,285 @@
+/* At first it only looks in from the left, behind the tortoise. */
+.fast-run,
+.fast-shadow {
+  transform: translateX(-180px);
+
+  [data-step="1"] & {
+    transform: none;
+  }
+
+  [data-step="2"] & {
+    transform: translateX(-137px);
+  }
+}
+
+.fast-turn {
+  transform-origin: 26px -40px;
+
+  [data-step="2"] & {
+    transform: scaleX(-1);
+  }
+}
+
+.fast-tortoise {
+  [data-step="2"] & {
+    transform: translateX(36px);
+  }
+}
+
+.fast-spin {
+  transform-origin: 62px -5px;
+
+  [data-step="2"] & {
+    transform: scaleX(-1);
+  }
+}
+
+.fast-look {
+  :is([data-step="1"], [data-step="2"]) & {
+    transform: rotate(-9deg);
+  }
+}
+
+.fast-lines {
+  opacity: 0;
+  transform-origin: 14px -45px;
+}
+
+.fast-tongue {
+  opacity: 0;
+
+  [data-step="2"] & {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-step="1"] {
+    & .fast-run,
+    & .fast-shadow {
+      animation: fast-pass 520ms;
+    }
+
+    & .fast-lines {
+      animation: fast-lines 900ms linear;
+    }
+
+    & .fast-leg {
+      animation: fast-stride 70ms linear 6 alternate;
+    }
+
+    & .fast-lean {
+      animation: fast-stop 800ms var(--ease-settle);
+    }
+
+    & .fast-look {
+      animation: fast-look 420ms var(--ease-spring) 850ms backwards;
+    }
+
+    & .fast-tortoise .tortoise-eye {
+      animation: moving-blink 260ms linear 1000ms;
+    }
+  }
+
+  [data-step="2"] {
+    & .fast-run,
+    & .fast-shadow {
+      animation: fast-back 620ms;
+    }
+
+    & .fast-lines {
+      animation: fast-lines-back 1000ms linear 100ms;
+    }
+
+    & .fast-leg {
+      animation: fast-stride 70ms linear 8 alternate;
+    }
+
+    & .fast-lean {
+      animation: fast-stop 900ms var(--ease-settle) 100ms;
+    }
+
+    & .fast-look {
+      animation: fast-look 420ms var(--ease-spring) 1250ms backwards;
+    }
+
+    & .fast-tongue {
+      animation: fast-pant 160ms ease-in-out 900ms 6 alternate;
+    }
+
+    & .fast-tortoise {
+      animation: fast-blown 1150ms var(--ease-settle) 300ms backwards;
+    }
+
+    & .fast-spin {
+      animation: fast-spin 1150ms 300ms backwards;
+    }
+
+    & .fast-spin .tortoise-eye {
+      animation: moving-blink 260ms linear 1550ms;
+    }
+  }
+
+  [data-step] .fast-leg-front {
+    animation-direction: alternate-reverse;
+  }
+}
+
+/* As one still picture it is in full run. */
+@media (prefers-reduced-motion: reduce) {
+  .moving-picture[data-step="0"] :is(.fast-run, .fast-shadow) {
+    transform: none;
+  }
+
+  .moving-picture {
+    & .fast-lines {
+      opacity: 1;
+    }
+
+    & .fast-lean {
+      transform: skewX(-10deg);
+    }
+
+    & .fast-leg {
+      transform: rotate(24deg);
+    }
+
+    & .fast-leg-front {
+      transform: rotate(-30deg);
+    }
+  }
+
+  .moving-picture[data-step="2"] .fast-lines {
+    transform: translateX(50px);
+  }
+}
+
+@keyframes fast-pass {
+  0% {
+    transform: translateX(-180px);
+    animation-timing-function: cubic-bezier(0.5, 0, 0.8, 0.8);
+  }
+
+  72% {
+    transform: translateX(14px);
+    animation-timing-function: var(--ease-settle);
+  }
+}
+
+@keyframes fast-lines {
+  0% {
+    opacity: 1;
+    transform: scaleX(0);
+  }
+
+  40%,
+  65% {
+    opacity: 1;
+    transform: none;
+  }
+
+  100% {
+    opacity: 0;
+    transform: none;
+  }
+}
+
+@keyframes fast-back {
+  0% {
+    transform: none;
+    animation-timing-function: cubic-bezier(0.5, 0, 0.8, 0.8);
+  }
+
+  75% {
+    transform: translateX(-150px);
+    animation-timing-function: var(--ease-settle);
+  }
+}
+
+@keyframes fast-lines-back {
+  0% {
+    opacity: 1;
+    transform: translateX(50px) scaleX(0);
+  }
+
+  40%,
+  65% {
+    opacity: 1;
+    transform: translateX(50px);
+  }
+
+  100% {
+    opacity: 0;
+    transform: translateX(50px);
+  }
+}
+
+@keyframes fast-blown {
+  0% {
+    transform: none;
+  }
+}
+
+/* Seen from the side, a top that turns gets thin and wide again, and each turn takes longer. */
+@keyframes fast-spin {
+  0% {
+    transform: none;
+  }
+
+  9% {
+    transform: scaleX(-1);
+  }
+
+  20% {
+    transform: none;
+  }
+
+  34% {
+    transform: scaleX(-1);
+  }
+
+  52% {
+    transform: none;
+  }
+
+  76% {
+    transform: scaleX(-1) rotate(3deg);
+  }
+
+  88% {
+    transform: scaleX(-1) rotate(-2deg);
+  }
+}
+
+@keyframes fast-stride {
+  from {
+    transform: rotate(-28deg);
+  }
+
+  to {
+    transform: rotate(28deg);
+  }
+}
+
+@keyframes fast-stop {
+  0%,
+  45% {
+    transform: skewX(-12deg);
+  }
+
+  68% {
+    transform: skewX(10deg);
+  }
+}
+
+@keyframes fast-look {
+  0% {
+    transform: none;
+  }
+}
+
+@keyframes fast-pant {
+  to {
+    transform: translateY(3px);
+  }
+}

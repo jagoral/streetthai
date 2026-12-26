@@ -1,0 +1,107 @@
+.small-size {
+  transform: scale(0.9);
+  transform-origin: 83px -5px;
+
+  :is([data-step="1"], [data-step="2"]) & {
+    transform: scale(0.2);
+  }
+}
+
+.small-ant {
+  transform: translateX(80px);
+
+  [data-step="2"] & {
+    transform: none;
+  }
+}
+
+[data-step="2"] .small-ant .ant-head {
+  transform: rotate(26deg);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-step="1"] .small-size {
+    animation: small-shrink 1000ms var(--ease-settle);
+  }
+
+  [data-step="2"] {
+    & .small-ant {
+      animation: small-walk 900ms linear;
+    }
+
+    & .small-ant .ant-leg {
+      animation: ant-stride 90ms linear 10 alternate;
+    }
+
+    & .small-ant .ant-head {
+      animation: small-look 420ms var(--ease-spring) 1000ms backwards;
+    }
+
+    & .small-size {
+      animation: small-hop 260ms var(--ease-settle) 1350ms;
+    }
+
+    & .small-ant .ant-eye {
+      animation: moving-blink 200ms linear 1750ms;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .moving-picture .small-size {
+    transform: scale(0.2);
+  }
+
+  .moving-picture .small-ant {
+    transform: none;
+  }
+
+  .moving-picture .small-ant .ant-head {
+    transform: rotate(26deg);
+  }
+}
+
+/* It shrinks in three breaths, and after each one it swells a little. */
+@keyframes small-shrink {
+  0% {
+    transform: scale(0.9);
+  }
+
+  24% {
+    transform: scale(0.62, 0.58);
+  }
+
+  34% {
+    transform: scale(0.62, 0.66);
+  }
+
+  56% {
+    transform: scale(0.37, 0.33);
+  }
+
+  66% {
+    transform: scale(0.37, 0.4);
+  }
+
+  88% {
+    transform: scale(0.2, 0.165);
+  }
+}
+
+@keyframes small-walk {
+  0% {
+    transform: translateX(80px);
+  }
+}
+
+@keyframes small-look {
+  0% {
+    transform: none;
+  }
+}
+
+@keyframes small-hop {
+  45% {
+    transform: translateY(-7px) scale(0.2);
+  }
+}

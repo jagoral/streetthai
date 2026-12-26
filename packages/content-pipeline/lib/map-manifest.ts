@@ -15,6 +15,7 @@ import { verdicts } from "./data/library-map/verdicts.ts";
 import { wordSets } from "./data/library-map/word-sets.ts";
 import { confirmedNotes } from "./culture-notes.ts";
 import { fullerVersionsOf } from "./fuller-versions.ts";
+import { goodToKnowOf } from "./good-to-know.ts";
 import type { Manifest, ManifestItem, Topic } from "./parse/manifest.ts";
 
 /** The Topic of the prices and dishes, which were recorded before the map. */
@@ -122,12 +123,14 @@ function phraseTopic(topic: MapTopic, replacedIn: ReplacedIn): Topic {
       })),
       bestKnown: topic.bestKnown,
       ...fullerVersionsOf(topic),
+      ...goodToKnowOf(topic),
     },
     nativeReads: "sample",
     isTestOnly: false,
     items: [
       ...scenes.flatMap(({ items }) => items),
       ...topic.scenes.flatMap(({ phrases }) => phrases.flatMap(variantItems)),
+      ...topic.scenes.flatMap(({ phrases }) => phrases.flatMap(moreLineItems)),
       ...own.flatMap(({ verb, steps }) =>
         steps.flatMap((step) =>
           "id" in step ? [wordItem(step, `A step of the Build-up for "${verb}"`, [])] : [],
@@ -195,6 +198,19 @@ function variantItems({ meaning, variants = [], to }: MapPhrase): readonly Manif
       "Everything but that one word is the same as in the phrase.",
     ]),
   );
+}
+
+function moreLineItems({ moreLines, to }: MapPhrase): readonly ManifestItem[] {
+  if (moreLines === undefined) return [];
+  const { situation, onlyTaste, lines } = moreLines;
+  return lines.map(({ intent, ...line }) => ({
+    ...wordItem(line, situation, [
+      `It is a whole sentence, said to: ${people[to].who}. End the line with *.`,
+      `The line means: ${line.meaning}`,
+      ...(onlyTaste ? ["It is a wish about taste. It says nothing about an allergy."] : []),
+    ]),
+    intent,
+  }));
 }
 
 function buildUp({ verb, steps }: MapBuildUp): Topic["buildUps"][number] {

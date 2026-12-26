@@ -1,0 +1,114 @@
+/* The rest of the row after the Thai word. Rows whose words stand above each other have none. */
+.moving-picture-room {
+  display: none;
+  position: relative;
+  container-type: inline-size;
+}
+
+@container (min-width: 264px) {
+  .word-lanes-beside:not(.word-lanes-swatch):has(.moving-picture-room) {
+    grid-template-columns: 104px fit-content(100%) minmax(0, 1fr);
+
+    & > .moving-picture-room {
+      display: block;
+      grid-column: 3;
+      grid-row: 1 / span 2;
+      align-self: stretch;
+    }
+  }
+}
+
+@container (min-width: 342px) {
+  .word-lanes-beside:not(.word-lanes-swatch):has(.moving-picture-room) {
+    grid-template-columns: 124px fit-content(100%) minmax(0, 1fr);
+  }
+}
+
+/* It reaches to the edges of the white ground, cuts off what does not fit, and needs room to be readable. */
+.moving-picture {
+  display: none;
+  position: absolute;
+  inset: -8px -16px -3px auto;
+  width: min(100% + 16px, 166px);
+  overflow: hidden;
+  border-radius: 20px;
+  mask-image: linear-gradient(to right, transparent, #000 20px);
+
+  @media (min-width: 1024px) {
+    bottom: 3px;
+  }
+
+  @container (min-width: 110px) {
+    display: block;
+  }
+}
+
+/* While it stands, it shows how the last step ended, and does not play it again. */
+.moving-picture[data-stands] g,
+.moving-picture[data-stands] path {
+  animation: none !important;
+  transition: none !important;
+}
+
+.moving-drawing {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  overflow: visible;
+  transition: opacity 220ms var(--ease-settle);
+
+  @starting-style {
+    opacity: 0;
+  }
+
+  & g {
+    transform-box: view-box;
+  }
+}
+
+.moving-shadow {
+  fill: var(--picture-sh);
+  opacity: 0.55;
+}
+
+.moving-eye {
+  transform-origin: 43px 83px;
+}
+
+.duck-eye {
+  transform-origin: 17px -24px;
+}
+
+.moving-spark {
+  fill: #f4c23c;
+}
+
+@keyframes moving-blink {
+  50% {
+    transform: scaleY(0.1);
+  }
+}
+
+.ant-head {
+  transform-origin: 6px -9px;
+}
+
+.ant-eye {
+  transform-origin: 9.5px -10.5px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-step] g:nth-of-type(even) > .ant-leg {
+    animation-direction: alternate-reverse !important;
+  }
+}
+
+@keyframes ant-stride {
+  from {
+    transform: rotate(-18deg);
+  }
+
+  to {
+    transform: rotate(18deg);
+  }
+}

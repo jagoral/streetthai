@@ -50,6 +50,22 @@ test("Space plays and stops, and Enter does what the button Next does, with the 
   expect(buttons()).toEqual(["Stop, Space", "Next, without playing, Enter"]);
 });
 
+test("in the list a Build-up stands under the title of its Scene, as on the page of the Topic", async () => {
+  await open("can");
+  const row = page
+    .getByRole("link", { name: /^Build a sentence with/ })
+    .first()
+    .element();
+  const topic = buildUpCatalog.topics.find(({ scenes }) =>
+    scenes.some(({ buildUps }) => buildUps.some(({ id }) => id === "can")),
+  );
+  const scene = topic?.scenes.find(({ buildUps }) => buildUps.some(({ id }) => id === "can"));
+  const titles = [...(row.closest("nav") ?? document).querySelectorAll("h2")].filter(
+    (heading) => (heading.compareDocumentPosition(row) & Node.DOCUMENT_POSITION_FOLLOWING) !== 0,
+  );
+  expect(titles.at(-1)?.textContent).toBe(scene?.title);
+});
+
 test("while Next has the focus, Space plays the step and skips nothing", async () => {
   const { audio, motion } = await open("can");
   const first = title();
@@ -177,7 +193,7 @@ test("the last step has Save, Show to a local and two replies, and the other ste
   await key("Enter");
   await glide(motion, 700);
   expect(extras()).toEqual([1, 1, 2]);
-  expect(page.getByRole("button", { name: "Word by word" }).elements()).toEqual([]);
+  expect(page.getByRole("button", { name: "Word meanings" }).elements()).toEqual([]);
   expect(page.getByText("Tip").elements()).toEqual([]);
 });
 

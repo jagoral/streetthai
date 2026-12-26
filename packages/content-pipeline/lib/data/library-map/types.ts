@@ -26,10 +26,26 @@ export interface MapPhrase {
   readonly cue?: string;
   /** How locals use the line, for the tip. A native speaker confirms it first. */
   readonly localUse?: string;
+  /** One interesting fact beside the phrase, for a few phrases only. Never about an allergy. */
+  readonly goodToKnow?: MapGoodToKnow;
   /** What a Learner swaps in for a fixed example. */
   readonly swapIn?: string;
   /** The same line with another word in it, such as another country. Each has its own clip, and none is a phrase of the Topic. */
   readonly variants?: readonly MapWord[];
+  /** Other short lines for the same moment. Each has its own clip, and none is a phrase of the Topic. */
+  readonly moreLines?: MapMoreLines;
+}
+
+export interface MapMoreLines {
+  /** Where all of them are said. */
+  readonly situation: string;
+  /** They wish for a taste, and the brief says so. */
+  readonly onlyTaste?: true;
+  readonly lines: readonly MapMoreLine[];
+}
+
+export interface MapMoreLine extends MapWord {
+  readonly intent: string;
 }
 
 export interface MapScene {
@@ -47,6 +63,27 @@ export interface ConfirmedNote {
   readonly reviewer: string;
   readonly date: string;
   /** The `cultureNoteHash` of the text they read, so an edited note is a claim again. */
+  readonly textHash: string;
+}
+
+/** A note beside a phrase. Testers see it once it is confirmed, and everybody else once a native speaker did it. */
+export interface MapGoodToKnow extends CultureNote {
+  /** What somebody has read for its facts. */
+  readonly sources: readonly [ReadSource, ...ReadSource[]];
+  readonly confirmed?: ConfirmedNote | AiConfirmedNote;
+}
+
+export interface ReadSource {
+  readonly url: string;
+  /** The day it was read. */
+  readonly read: string;
+}
+
+/** Two models of different companies found no serious doubt, each without the answer of the other (ADR-0009). */
+export interface AiConfirmedNote {
+  readonly aiReaders: readonly [string, string];
+  readonly date: string;
+  /** The `cultureNoteHash` of the text they read. */
   readonly textHash: string;
 }
 

@@ -8,17 +8,26 @@ export {
 } from "./lib/build-mode.ts";
 export { checkLibrary, LibraryError } from "./lib/check-library.ts";
 export {
+  conversationCountries,
   conversationOccupations,
   conversationPhrases,
   conversationReplies,
   conversationTopic,
   conversationTopicTitle,
+  moreConversationCountries,
 } from "./lib/data/first-conversation.ts";
 export {
   type ConversationCard,
   type ConversationSource,
   type FirstConversation,
 } from "./lib/first-conversation.ts";
+export {
+  dishTastes,
+  orderChanges,
+  type DishHeat,
+  type DishTaste,
+  type OrderChangeId,
+} from "./lib/data/dish-tastes.ts";
 export { freeTopics } from "./lib/data/free-topics.ts";
 export { setsOfPairs, wordGroups, type WordGroup } from "./lib/data/word-groups.ts";
 export {
@@ -86,6 +95,7 @@ export {
   type ClipSource,
   type ClipTiming,
   type CultureNote,
+  type GoodToKnow,
   type Dish,
   type DishKind,
   type DishSentence,
@@ -114,7 +124,7 @@ export {
   type SyllableMoment,
 } from "./lib/syllable-timing.ts";
 export { SyllableSplitError, thaiSyllables } from "./lib/thai-syllables.ts";
-export { thaiWords } from "./lib/thai-words.ts";
+export { sentenceStarts, thaiWords } from "./lib/thai-words.ts";
 export { numberWords } from "./lib/number-words.ts";
 export {
   soundIntroPack,

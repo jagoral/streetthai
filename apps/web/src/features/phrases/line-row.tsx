@@ -18,11 +18,11 @@ export const lineRowsClassName =
 export interface LineRowPartsProps {
   /** Who says it, such as "They may say". */
   label: string;
-  /** What stands beside the label and is no button, such as `SavedMark`. */
-  mark?: ReactNode;
+  /** What stands before the label, such as an arrow back. */
+  lead?: ReactNode;
   /** The English of the line, without its last full stop. */
   sentence: string;
-  /** What a tap does: a small Play, an arrow or a lock. */
+  /** What a tap does: a small Play, an arrow or a lock. Or `SavedMark` in a row that leads back. */
   sign?: ReactNode;
   /** Whether the row is the filled one, whose line is large. */
   isLarge?: boolean;
@@ -33,7 +33,7 @@ export interface LineRowPartsProps {
  * what a tap does. With large text the label stands over the sentence. The element around it needs a
  * `@container` and one of the classes above.
  */
-export function LineRowParts({ label, mark, sentence, sign, isLarge = false }: LineRowPartsProps) {
+export function LineRowParts({ label, lead, sentence, sign, isLarge = false }: LineRowPartsProps) {
   return (
     <>
       <span
@@ -42,8 +42,10 @@ export function LineRowParts({ label, mark, sentence, sign, isLarge = false }: L
           !isLarge && "text-muted-foreground",
         )}
       >
+        {lead !== undefined && (
+          <span className="mr-1.5 -ml-1 inline-block align-[-0.1875rem]">{lead}</span>
+        )}
         {label}
-        {mark !== undefined && <span className="ml-2 inline-block align-[-0.1875rem]">{mark}</span>}
       </span>{" "}
       <span className="min-w-0 flex-1 text-ui-md">{sentence}</span>
       <span className="flex h-5.5 items-center text-muted-foreground">{sign}</span>

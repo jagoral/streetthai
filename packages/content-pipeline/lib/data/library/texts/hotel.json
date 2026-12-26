@@ -19,7 +19,7 @@
   "a-towel": {
     "meaning": "A towel, please.",
     "tip": "For one more, say ìik pʉ̌ʉn, one more piece, at the end instead of nɔ̀i.",
-    "line": "ขอ=kɔ̌ɔ:r=may_I_have ผ้าเช็ดตัว=pâa:f-chét:h-dtua:m=towel หน่อย=nɔ̀i:l=a_little *",
+    "line": "ขอ=kɔ̌ɔ:r=may_I_have ผ้าเช็ดตัว=pâa:f-chét:h-dtua:m=towel หน่อย=nɔ̀i:l=please *",
     "replies": [
       {
         "meaning": "Sure, one moment.",
@@ -69,8 +69,8 @@
   },
   "call-a-taxi": {
     "meaning": "Please call a taxi for me.",
-    "tip": "To be more polite, start with chûai, help. In a small town, say rót, car, instead of tɛ́k-sîi.",
-    "line": "เรียก=rîak:f=call แท็กซี่=tɛ́k:h-sîi:f=taxi ให้=hâi:f=for_me หน่อย=nɔ̀i:l=a_little *",
+    "tip": "To be more polite, start with chûai, could you. In a small town, say rót, car, instead of tɛ́k-sîi.",
+    "line": "เรียก=rîak:f=call แท็กซี่=tɛ́k:h-sîi:f=taxi ให้=hâi:f=for_me หน่อย=nɔ̀i:l=please *",
     "replies": [
       {
         "meaning": "Where are you going?",
@@ -155,7 +155,7 @@
   "clean-the-room": {
     "meaning": "Please clean the room.",
     "tip": "At a hotel, tam hɔ̂ng means to clean the room and make the bed. Say your room number as well.",
-    "line": "ช่วย=chûai:f=help ทำ=tam:m=do ห้อง=hɔ̂ng:f=room หน่อย=nɔ̀i:l=a_little *",
+    "line": "ช่วย=chûai:f=could_you ทำ=tam:m=do ห้อง=hɔ̂ng:f=room หน่อย=nɔ̀i:l=please *",
     "replies": [
       {
         "meaning": "Is now OK?",
@@ -274,7 +274,7 @@
   "open-the-window": {
     "meaning": "Please open the window.",
     "tip": "For the opposite, swap bpə̀ət (open) for bpìt (close): bpìt nâa-dtàang nɔ̀i, please close the window.",
-    "line": "เปิด=bpə̀ət:l=open หน้าต่าง=nâa:f-dtàang:l=window หน่อย=nɔ̀i:l=a_little *",
+    "line": "เปิด=bpə̀ət:l=open หน้าต่าง=nâa:f-dtàang:l=window หน่อย=nɔ̀i:l=please *",
     "replies": [
       {
         "meaning": "Sure, one moment.",
@@ -291,7 +291,7 @@
   "see-the-room": {
     "meaning": "Can I see the room?",
     "tip": "It is normal to ask this before you pay.",
-    "line": "ขอ=kɔ̌ɔ:r=ask_to ดู=duu:m=look_at ห้อง=hɔ̂ng:f=room หน่อย=nɔ̀i:l=a_little *",
+    "line": "ขอ=kɔ̌ɔ:r=ask_to ดู=duu:m=look_at ห้อง=hɔ̂ng:f=room หน่อย=nɔ̀i:l=please *",
     "replies": [
       {
         "meaning": "Of course, this way.",
@@ -308,7 +308,7 @@
   "turn-on-the-fan": {
     "meaning": "Can you turn on the fan, please?",
     "tip": "Bpə̀ət means both open and turn on. Swap pát-lom (fan) for fai (light) or ɛɛ (air conditioner).",
-    "line": "เปิด=bpə̀ət:l=turn_on พัดลม=pát:h-lom:m=fan หน่อย=nɔ̀i:l=a_little *",
+    "line": "เปิด=bpə̀ət:l=turn_on พัดลม=pát:h-lom:m=fan หน่อย=nɔ̀i:l=please *",
     "replies": [
       {
         "meaning": "Sure, the switch is by the door.",

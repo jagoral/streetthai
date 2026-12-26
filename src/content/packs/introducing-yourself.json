@@ -46,7 +46,19 @@
         ]
       }
     ],
-    "bestKnown": "where-from"
+    "bestKnown": "where-from",
+    "goodToKnow": {
+      "live-here": {
+        "title": "The Thai name of Bangkok",
+        "text": "In Thai, Bangkok has another name: grung-têep. That is what most Thai people say when they talk about the city. In English letters you will also see it as Krung Thep.",
+        "confirmedBy": "ai"
+      },
+      "eaten-already": {
+        "title": "Older than hello",
+        "text": "As a greeting, sà-wàt-dii, hello, is less than a hundred years old: a scholar introduced it in the 1930s. Before that, people asked questions such as “Have you eaten yet?”, and many still do.",
+        "confirmedBy": "ai"
+      }
+    }
   },
   "phrases": [
     {
@@ -2061,7 +2073,7 @@
       "id": "yes-i-like-it",
       "status": "generated",
       "meaning": "Yes, I like it.",
-      "tip": "To this question, yes is just chɔ̂ɔp and no is mâi chɔ̂ɔp. Now open “Your first conversation” at the top of this Topic.",
+      "tip": "To this question, yes is just chɔ̂ɔp and no is mâi chɔ̂ɔp. Thai often says yes by repeating the main word of the question.",
       "lines": {
         "male": {
           "thai": "ชอบครับ",

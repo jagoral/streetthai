@@ -1,5 +1,5 @@
-import type { SpokenLine, Voice } from "@streetthai/content";
-import { memo, useId } from "react";
+import type { Voice } from "@streetthai/content";
+import { memo, useId, useState, type ComponentType } from "react";
 import type { AudioPlayer } from "../../audio/audio-player.ts";
 import { useClipPlayback } from "../../audio/use-clip-playback.ts";
 import { useVoiced } from "../../components/device-marks.tsx";
@@ -10,8 +10,8 @@ import type { RideMotion } from "../../ride/ride-motion.ts";
 import { useBallRide } from "../../ride/use-ball-ride.ts";
 import { ignoreHeldKey, keepFocus } from "../../stage/stage-keys.ts";
 import type { RowCard } from "../phrases/phrase-row.tsx";
-import { MovingWord } from "./moving/moving-word.tsx";
-import { isMovingWord } from "./moving/moving-words.ts";
+import { MovingPicture } from "./moving/moving-picture.tsx";
+import type { SeenPictures } from "./moving/seen-pictures.ts";
 import type { PlayAllPlace } from "./play-all.ts";
 import { rowLabel } from "./set-words.ts";
 import { swatches } from "./swatches.ts";
@@ -38,6 +38,11 @@ export interface WordRowProps {
   onBroken: PlayAllHere["onBroken"];
   /** Whether the English and the Thai stand side by side where the screen has room for it. */
   lanes: boolean;
+  /** The drawing that does what the word means, once the word has played. */
+  drawing?: ComponentType | undefined;
+  pictureMotion?: RideMotion | undefined;
+  /** The words whose drawing the Learner knows. */
+  seenPictures?: SeenPictures | undefined;
   /** Whether the Thai came after the page. It fades in then, and the English stays. */
   isLate: boolean;
   /** The name of its set, on a list of words from several sets. */
@@ -63,18 +68,23 @@ export const WordRow = memo(function WordRow({
   onHeard,
   onBroken,
   lanes,
+  drawing,
+  pictureMotion,
+  seenPictures,
   isLate,
   from,
 }: WordRowProps) {
   const errorId = useId();
   const voiced = useVoiced();
   const line = lines[voice];
+  const [heard, setHeard] = useState(0);
+  const countHeard = () => setHeard((times) => times + 1);
   const playback = useClipPlayback({
     audio,
     url: line.clip?.url,
     autoPlay: step === "sounding",
     turn,
-    onEnd: step === undefined ? undefined : onHeard,
+    onEnd: step !== undefined ? onHeard : drawing === undefined ? undefined : countHeard,
     onBroken: step === undefined ? undefined : onBroken,
   });
   const ride = useBallRide({ playback, line, motion });
@@ -129,14 +139,21 @@ export const WordRow = memo(function WordRow({
             ring={isTurn}
           />
         </div>
-        {isPlayable && isLast && step === undefined && isMovingWord(id) && (
-          <MovingWord
-            id={id}
-            phase={ride.phase}
-            isPlaying={playback.status === "playing"}
-            voiceTime={timeOfVoice(line)}
-          />
-        )}
+        {isPlayable &&
+          isLast &&
+          step === undefined &&
+          drawing !== undefined &&
+          seenPictures !== undefined && (
+            <MovingPicture
+              key={line.clip?.url}
+              drawing={drawing}
+              wordId={id}
+              heard={heard}
+              playback={playback}
+              motion={pictureMotion}
+              seen={seenPictures}
+            />
+          )}
         {from === undefined ? (
           <YourTurn isOn={isTurn} />
         ) : (
@@ -155,11 +172,6 @@ export const WordRow = memo(function WordRow({
     </li>
   );
 });
-
-function timeOfVoice({ clip }: SpokenLine): number {
-  const { starts, ends } = clip?.timing ?? { starts: [], ends: [] };
-  return ((ends.at(-1) ?? 0) - (starts[0] ?? 0)) * 1000;
-}
 
 export interface WaitingWordRowProps {
   id: string;

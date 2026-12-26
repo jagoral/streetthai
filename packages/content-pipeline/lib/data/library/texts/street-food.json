@@ -27,7 +27,7 @@
   "can-i-order": {
     "meaning": "I'd like to order, please.",
     "tip": "Call the vendor first with pîi, older sibling, and your polite word. Nɔ̀i means a little, but here it only softens the request.",
-    "line": "สั่ง=sàng:l=order อาหาร=aa:m-hǎan:r=food หน่อย=nɔ̀i:l=a_little *",
+    "line": "สั่ง=sàng:l=order อาหาร=aa:m-hǎan:r=food หน่อย=nɔ̀i:l=please *",
     "replies": [
       {
         "meaning": "Coming!",
@@ -160,9 +160,17 @@
       }
     ]
   },
+  "less-oil": {
+    "meaning": "A bit less oil, please.",
+    "line": "น้ำมัน=nám:h-man:m=oil น้อย=nɔ́ɔi:h=not_much หน่อย=nɔ̀i:l=a_little *"
+  },
+  "less-rice": {
+    "meaning": "A bit less rice, please.",
+    "line": "ข้าว=kâao:f=rice น้อย=nɔ́ɔi:h=not_much หน่อย=nɔ̀i:l=a_little *"
+  },
   "less-spicy": {
     "meaning": "A bit less spicy, please.",
-    "tip": "Nɔ̀i means a little, but here it only softens the request. For no chili at all, say mâi sài prík.",
+    "tip": "For no chili at all, say mâi sài prík.",
     "line": "เผ็ด=pèt:l=spicy น้อย=nɔ́ɔi:h=not_much หน่อย=nɔ̀i:l=a_little *",
     "replies": [
       {
@@ -180,7 +188,7 @@
   "menu-please": {
     "meaning": "Can I have the menu, please?",
     "tip": "If there is no menu, point at a dish and say ao an níi, I'll have this one.",
-    "line": "ขอ=kɔ̌ɔ:r=may_I_have เมนู=mee:m-nuu:m=menu หน่อย=nɔ̀i:l=a_little *",
+    "line": "ขอ=kɔ̌ɔ:r=may_I_have เมนู=mee:m-nuu:m=menu หน่อย=nɔ̀i:l=please *",
     "replies": [
       {
         "meaning": "Here you are.",
@@ -193,6 +201,10 @@
         "line": "เมนู=mee:m-nuu:m อยู่=yùu:l บน=bon:m ผนัง=pà:l-nǎng:r *"
       }
     ]
+  },
+  "more-vegetables": {
+    "meaning": "Lots of vegetables, please.",
+    "line": "ขอ=kɔ̌ɔ:r=may_I_have ผัก=pàk:l=vegetables เยอะ=yə́:h=a_lot ๆ=yə́:h=a_lot _ *"
   },
   "no-coriander": {
     "meaning": "No coriander, please.",
@@ -210,6 +222,14 @@
         "line": "ใส่=sài:l ไป=bpai:m แล้ว=lɛ́ɛo:h *"
       }
     ]
+  },
+  "no-pepper": {
+    "meaning": "No pepper, please.",
+    "line": "ไม่=mâi:f=not ใส่=sài:l=put_in พริกไทย=prík:h-tai:m=pepper *"
+  },
+  "no-skin": {
+    "meaning": "No skin, please.",
+    "line": "ไม่=mâi:f=not เอา=ao:m=take หนัง=nǎng:r=skin *"
   },
   "no-sugar": {
     "meaning": "No sugar, please.",
@@ -295,6 +315,10 @@
         "line": "ได้=dâai:f เลย=ləəi:m _ รอ=rɔɔ:m แป๊บ=bpɛ́p:h นะ=ná:h *"
       }
     ]
+  },
+  "sauce-on-the-side": {
+    "meaning": "Sauce on the side, please.",
+    "line": "แยก=yɛ̂ɛk:f=separate น้ำจิ้ม=nám:h-jîm:f=dipping_sauce *"
   },
   "so-full": {
     "meaning": "I'm so full!",

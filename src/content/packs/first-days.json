@@ -46,6 +46,18 @@
     "bestKnown": "not-spicy",
     "fullerVersions": {
       "thank-you-so-much": "thank-you"
+    },
+    "goodToKnow": {
+      "no-chili": {
+        "title": "Where chili comes from",
+        "text": "Chili first came from the Americas. It reached Thailand a few hundred years ago, when Ayutthaya was the capital.",
+        "confirmedBy": "ai"
+      },
+      "pay-by-scan": {
+        "title": "Payments by phone",
+        "text": "Thailand has about 70 million people. In mid-2025 PromptPay, the system behind these QR codes, handled more than 74 million payments and transfers a day.",
+        "confirmedBy": "ai"
+      }
     }
   },
   "phrases": [
@@ -2797,7 +2809,7 @@
               "joinsNext": false
             }
           ],
-          "wordMeanings": ["stop", "here", "a little"],
+          "wordMeanings": ["stop", "here", "please"],
           "clip": {
             "url": "https://audio.streetthai.app/preview/thin-slice/stop-here-male-bd35784a862d.mp3",
             "source": "preview",
@@ -2838,7 +2850,7 @@
               "joinsNext": false
             }
           ],
-          "wordMeanings": ["stop", "here", "a little"],
+          "wordMeanings": ["stop", "here", "please"],
           "clip": {
             "url": "https://audio.streetthai.app/preview/thin-slice/stop-here-female-0ca248fb7576.mp3",
             "source": "preview",
@@ -3836,7 +3848,7 @@
               "joinsNext": false
             }
           ],
-          "wordMeanings": ["travel", "safely", "okay?"],
+          "wordMeanings": ["travel", "safely", "softens"],
           "clip": {
             "url": "https://audio.streetthai.app/preview/greetings/take-care-male-7c533e3b8fe4.mp3",
             "source": "preview",
@@ -3882,7 +3894,7 @@
               "joinsNext": false
             }
           ],
-          "wordMeanings": ["travel", "safely", "okay?"],
+          "wordMeanings": ["travel", "safely", "softens"],
           "clip": {
             "url": "https://audio.streetthai.app/preview/greetings/take-care-female-e3f7f44dcc31.mp3",
             "source": "preview",
@@ -5032,7 +5044,7 @@
               "joinsNext": false
             }
           ],
-          "wordMeanings": ["take", "go", "hospital", "a little"],
+          "wordMeanings": ["take", "go", "hospital", "please"],
           "clip": {
             "url": "https://audio.streetthai.app/preview/first-days/to-hospital-male-9323a8d5216c.mp3",
             "source": "preview",
@@ -5088,7 +5100,7 @@
               "joinsNext": false
             }
           ],
-          "wordMeanings": ["take", "go", "hospital", "a little"],
+          "wordMeanings": ["take", "go", "hospital", "please"],
           "clip": {
             "url": "https://audio.streetthai.app/preview/first-days/to-hospital-female-1d50798e2aa4.mp3",
             "source": "preview",
@@ -5338,7 +5350,7 @@
               "joinsNext": false
             }
           ],
-          "wordMeanings": ["help", "call", "ambulance", "please"],
+          "wordMeanings": ["please", "call", "ambulance", "please"],
           "clip": {
             "url": "https://audio.streetthai.app/preview/first-days/call-an-ambulance-male-a783bad28d9c.mp3",
             "source": "preview",
@@ -5394,7 +5406,7 @@
               "joinsNext": false
             }
           ],
-          "wordMeanings": ["help", "call", "ambulance", "please"],
+          "wordMeanings": ["please", "call", "ambulance", "please"],
           "clip": {
             "url": "https://audio.streetthai.app/preview/first-days/call-an-ambulance-female-e542a708068c.mp3",
             "source": "preview",

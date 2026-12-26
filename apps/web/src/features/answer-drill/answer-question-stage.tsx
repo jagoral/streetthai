@@ -199,7 +199,7 @@ export function AnswerQuestionStage({
         <div className="flex shrink-0 items-baseline gap-4 text-muted-foreground">
           <p className="text-ui-lead">{leadIn(said)}</p>
           <p className="min-h-5 text-ui-sm grand:text-ui-md">
-            {line.clip?.source === "preview" && "Preview Audio"}
+            {line.clip?.source === "preview" && "AI voice"}
           </p>
         </div>
         <h1 id={titleId} className={cn("mt-1", stageTitle)}>

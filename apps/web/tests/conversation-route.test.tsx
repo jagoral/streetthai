@@ -1,11 +1,14 @@
 import { describe, expect, test, onTestFinished } from "vitest";
 import { page, userEvent } from "vitest/browser";
+import { addressOf } from "../src/features/conversation/conversation-address.ts";
 import {
   conversationKey,
   placeKey,
   practiceKey,
   talkedKey,
 } from "../src/features/conversation/conversation-store.ts";
+import { parseMetDays } from "../src/features/old-lines/met-days.parse.ts";
+import { metDaysKey } from "../src/features/old-lines/met-days.ts";
 import { politeWordKey, startedKey } from "../src/db/learner-voice-store.ts";
 import { mountApp, useAppPage } from "./app-harness.tsx";
 import { conversationCatalog as content } from "./conversation-library.ts";
@@ -113,6 +116,23 @@ test("what the Learner says about themselves stays on the device and is there ne
   expect(local.get(conversationKey)).toContain("studying");
 });
 
+test("after “None of these” Bee asks again in the lines, and opening them deletes no answer", async () => {
+  const kept = JSON.stringify({
+    name: "Jo",
+    country: "from-uk",
+    ownCountry: "",
+    occupation: "none",
+  });
+  const local = new Map([[conversationKey, kept]]);
+  const app = await mountApp("/hello#6", { content, local });
+  await seen("I’m from the UK.");
+  await playerOpen();
+  await next.click();
+  await seen("What do you do?");
+  await expect.poll(app.address).toBe("/hello#7");
+  expect(local.get(conversationKey)).toBe(kept);
+});
+
 test("the lines of the last time open with the kept answers, also on a desktop, where Esc leads to Home", async () => {
   await page.viewport(1440, 900);
   const kept = JSON.stringify({ name: "Jo", country: "from-uk", occupation: "retired" });
@@ -147,6 +167,31 @@ describe("the ways in", () => {
     return { app, local };
   }
 
+  test("somebody new with a direct link chooses their polite word first, and Start leads to the talk", async () => {
+    const local = new Map<string, string>();
+    const app = await mountApp("/hello", { content, local, isNew: true });
+    await expect.element(page.getByText("Choose your polite word")).toBeVisible();
+    expect([app.address(), app.router.history.canGoBack()]).toEqual(["/", false]);
+    expect(local.has(startedKey)).toBe(false);
+    await page.getByRole("button", { name: "kâ", exact: true }).click();
+    await expect.element(start).toBeVisible();
+    expect(local.get(politeWordKey), "a reload finds the choice").toMatch(/^ka/);
+    await start.click();
+    await seen("Hello!");
+    expect(app.address()).toBe("/hello");
+    await playerOpen();
+    await next.click();
+    await seen("My name’s Sam.");
+    await expect.element(page.getByText("kâ", { exact: true }).first()).toBeVisible();
+  });
+
+  test("somebody who has chosen a word stays in the talk with a direct link", async () => {
+    const local = new Map([[politeWordKey, "ka"]]);
+    const app = await mountApp("/hello", { content, local, isNew: true });
+    await seen("Hello!");
+    expect(app.address()).toBe("/hello");
+  });
+
   test("Start opens the conversation, Back returns to the landing page, and Skip ends both", async () => {
     const { app, local } = await landed();
     expect(page.getByRole("link", { name: "How to read the sounds" }).elements()).toEqual([]);
@@ -173,7 +218,9 @@ describe("the ways in", () => {
     expect(page.getByText(note).elements(), "it is said once").toEqual([]);
   });
 
-  test("Go to Home ends it too, without the note", async () => {
+  const known = page.getByText(/^You have already said the first lines to Bee\./);
+
+  test("Go to Home after the lines ends it too, and Home says that its first lines are known", async () => {
     const { app, local } = await landed();
     local.set(conversationKey, spoken);
     await app.router.navigate({ to: "/hello", hash: "11" });
@@ -181,6 +228,38 @@ describe("the ways in", () => {
     await page.getByRole("button", { name: "Go to Home" }).click();
     await seen("StreetThai");
     expect([local.has(startedKey), page.getByText(note).elements()]).toEqual([true, []]);
+    await expect.element(known).toBeVisible();
+  });
+
+  test("the lines of the Learner count as met at the end of the talk", async () => {
+    const local = new Map([
+      [politeWordKey, "krap"],
+      [placeKey, "talk nice-too"],
+      [conversationKey, spoken],
+    ]);
+    await mountApp("/", { content, local, isNew: true });
+    await page.getByRole("button", { name: /^Go on with Bee/ }).click();
+    await playerOpen();
+    expect(local.has(metDaysKey)).toBe(false);
+    await page.getByRole("button", { name: /^Next/ }).click();
+    await seen("You can introduce yourself in Thai.");
+    await expect
+      .poll(() => [...(parseMetDays(local.get(metDaysKey) ?? null)?.lines.keys() ?? [])])
+      .toEqual([
+        "hello",
+        "my-name-sam",
+        "whats-your-name",
+        "from-uk",
+        "studying",
+        "nice-to-meet-you",
+      ]);
+  });
+
+  test("the last page of the talk opened again counts nothing", async () => {
+    const local = new Map([[conversationKey, spoken]]);
+    await mountApp(`/hello${lastPage}`, { content, local });
+    await seen("You can introduce yourself in Thai.");
+    expect(local.has(metDaysKey)).toBe(false);
   });
 
   test("the last page ends it, so the app opens with Home also when it was closed there", async () => {
@@ -202,8 +281,6 @@ describe("the ways in", () => {
     expect(page.getByText(note).elements()).toEqual([]);
     expect(local.has(talkedKey)).toBe(true);
   });
-
-  const known = page.getByText(/^You have already said the first lines to Bee\./);
 
   test("Home says after the talk that its first lines are known, until the first one is done", async () => {
     const local = new Map([[talkedKey, "done"]]);
@@ -378,15 +455,6 @@ describe("the ways in", () => {
     await expect.element(row).toBeVisible();
   });
 
-  test("without a polite word Skip leads to the landing page, which asks for it", async () => {
-    const local = new Map<string, string>();
-    await mountApp("/hello", { content, local, isNew: true });
-    await seen("Hello!");
-    await page.getByRole("button", { name: "Skip" }).click();
-    await seen("Speak everyday Thai");
-    expect(local.has(startedKey)).toBe(false);
-  });
-
   test("when the conversation cannot load, Start opens Home", async () => {
     const local = new Map([[politeWordKey, "krap"]]);
     const broken = { ...content, getFirstConversation: () => Promise.reject(new Error("offline")) };
@@ -418,6 +486,7 @@ describe("the ways in", () => {
   });
 });
 
+const lastPage = `#${addressOf({ part: "done" })}`;
 const spoken = JSON.stringify({ name: "", country: "from-uk", occupation: "studying" });
 
 async function seen(title: string): Promise<void> {

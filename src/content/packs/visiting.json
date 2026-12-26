@@ -1618,7 +1618,7 @@
                   "joinsNext": false
                 }
               ],
-              "wordMeanings": ["thank you", "lift", "plate", "go", "at", "table", "a little"],
+              "wordMeanings": ["thank you", "carry", "plate", "go", "to", "table", "please"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/visiting/can-i-help-reply-2-male-7998027e45ce.mp3",
                 "source": "preview",
@@ -1679,7 +1679,7 @@
                   "joinsNext": false
                 }
               ],
-              "wordMeanings": ["thank you", "lift", "plate", "go", "at", "table", "a little"],
+              "wordMeanings": ["thank you", "carry", "plate", "go", "to", "table", "please"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/visiting/can-i-help-reply-2-female-1607ea92efd2.mp3",
                 "source": "preview",
@@ -5133,7 +5133,7 @@
               "joinsNext": false
             }
           ],
-          "wordMeanings": ["go back", "home", "good", "good", "okay?"],
+          "wordMeanings": ["go back", "home", "good", "good", "softens"],
           "clip": {
             "url": "https://audio.streetthai.app/preview/visiting/get-home-safely-male-6128fe0ae6ae.mp3",
             "source": "preview",
@@ -5179,7 +5179,7 @@
               "joinsNext": false
             }
           ],
-          "wordMeanings": ["go back", "home", "good", "good", "okay?"],
+          "wordMeanings": ["go back", "home", "good", "good", "softens"],
           "clip": {
             "url": "https://audio.streetthai.app/preview/visiting/get-home-safely-female-54877efc41a5.mp3",
             "source": "preview",

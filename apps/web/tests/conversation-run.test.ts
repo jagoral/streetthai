@@ -24,9 +24,15 @@ import {
   stepOf,
   type Choices,
 } from "../src/features/conversation/conversation-steps.ts";
-import { conversation } from "./conversation-library.ts";
+import { writtenCountry } from "../src/features/conversation/written-country.ts";
+import { conversation, manyCountries } from "./conversation-library.ts";
 
-const polish: Choices = { name: "Jo", country: "from-poland", occupation: "studying" };
+const polish: Choices = {
+  ...noChoices,
+  name: "Jo",
+  country: "from-poland",
+  occupation: "studying",
+};
 
 describe("line by line", () => {
   test("the neighbour speaks once the ball has landed, and the Learner's line waits for Play", () => {
@@ -62,12 +68,47 @@ describe("line by line", () => {
     expect(after(answered, "next").place).toEqual({ part: "learn", key: "ask-work" });
   });
 
-  test("another country is said with an example first", () => {
+  test("a country without a line is written first, and no other country stands there", () => {
     const asks = at({ part: "learn", key: "ask-country" });
     const answered = conversationRun(asks, { type: "chose-country", country: "another" });
-    expect(step(answered).card.meaning).toBe("I'm from the UK.");
-    expect(plain(answered)).toContain("This is an example.");
-    expect(after(answered, "next").isOpen).toBe(true);
+    expect([answered.isWriting, answered.isOpen]).toEqual([true, true]);
+    expect(plain(answered)).toBe(
+      "If your country is not in our lists, we have no Thai name and no sound for it yet. The English name is fine. It stays on this device.",
+    );
+    const wrote = conversationRun(answered, { type: "wrote", text: " Brazil " });
+    expect(wrote.choices).toMatchObject({ country: "another", ownCountry: "Brazil" });
+    expect(status(wrote)).toBe(
+      "Your turn: I’m from Brazil. maa jàak Brazil kráp. Listen first. The recording says only maa jàak. You say the rest.",
+    );
+    const sounds = after(wrote, "pressed", "landed");
+    expect([sounds.isOpen, status(sounds)]).toEqual([true, status(wrote)]);
+    expect(plain(said(sounds))).toBe("Now say it with your own country.");
+    expect(after(wrote, "next").place).toEqual({ part: "learn", key: "ask-work" });
+    expect(status(after(answered, "cancelled"))).toContain("I’m from … maa jàak your country kráp");
+  });
+
+  test("a country that has a line gives that line when it is written", () => {
+    const own = at({ part: "learn", key: "own-country" }, { ...noChoices, country: "another" });
+    const wrote = conversationRun(after(own, "writes"), {
+      type: "wrote",
+      text: "poland",
+      country: "from-poland",
+    });
+    expect([wrote.isOpen, wrote.isHeard, plain(wrote)]).toEqual([false, false, "Listen first."]);
+    expect(status(wrote)).toContain("I’m from Poland.");
+  });
+
+  test("the second list of countries closes with Back, and an answer from it goes on", () => {
+    const asks = at({ part: "learn", key: "ask-country" });
+    const open = conversationRun(asks, { type: "showed-countries" });
+    expect([open.showsMoreCountries, open.place]).toEqual([true, asks.place]);
+    const back = after(open, "back");
+    expect([back.showsMoreCountries, back.place]).toEqual([false, asks.place]);
+    const irish = conversationRun(open, { type: "chose-country", country: "from-ireland" });
+    expect([keyOf(irish), irish.showsMoreCountries]).toEqual(["own-country", false]);
+    expect(after(irish, "back").showsMoreCountries).toBe(false);
+    const work = at({ part: "learn", key: "ask-work" });
+    expect(conversationRun(work, { type: "showed-countries" })).toBe(work);
   });
 
   test("“None of these” takes the question back, and Back shows it again", () => {
@@ -75,7 +116,25 @@ describe("line by line", () => {
     const none = conversationRun(asks, { type: "chose-occupation", occupation: "none" });
     expect([keyOf(none), keyBefore(none)]).toEqual(["nice", "own-country"]);
     const back = after(none, "back");
-    expect([keyOf(back), back.choices.occupation]).toEqual(["ask-work", undefined]);
+    expect([keyOf(back), back.choices.occupation]).toEqual(["ask-work", "none"]);
+  });
+
+  test("whoever chose “None of these” and starts the lines again is asked again", () => {
+    const none: Choices = { ...polish, occupation: "none" };
+    const country = at({ part: "learn", key: "own-country" }, none);
+    const asks = after(country, "next");
+    expect(keyOf(asks)).toBe("ask-work");
+    expect(asks.choices.occupation, "opening the question deletes nothing").toBe("none");
+    const online = conversationRun(asks, { type: "chose-occupation", occupation: "work-online" });
+    expect([keyOf(online), online.choices.occupation]).toEqual(["own-work", "work-online"]);
+  });
+
+  test("a kept answer stays while the lines start again, and can be changed", () => {
+    const country = at({ part: "learn", key: "own-country" }, polish);
+    const asks = after(country, "next");
+    expect([keyOf(asks), asks.choices]).toEqual(["ask-work", polish]);
+    const other = conversationRun(asks, { type: "chose-occupation", occupation: "retired" });
+    expect(other.choices.occupation).toBe("retired");
   });
 
   test("Back is silent and shows the line as heard", () => {
@@ -186,9 +245,11 @@ describe("Talk with Bee", () => {
     expect(keyOf(after(bee, "next"))).toBe("own-name");
   });
 
-  test("the example of another country is called one while it sounds", () => {
+  test("another country is never an example while it sounds", () => {
     const own = at({ part: "talk", key: "own-country" }, { ...polish, country: "another" });
-    expect(plain(after(own, "pressed"))).toBe("The UK is an example.");
+    expect(plain(after(own, "pressed"))).toBe(
+      "The recording says only maa jàak. You say the rest.",
+    );
   });
 
   test("Bee's line that opens in silence shows its English", () => {
@@ -236,7 +297,7 @@ test("whoever says kâ reads why the first question ends in ká before, while an
 test("a written name stands in the line and is never empty space", () => {
   const writes = after(at({ part: "learn", key: "own-name" }), "next", "writes");
   expect(plain(writes)).toBe("Your name stays on this device. The recording does not say it.");
-  const wrote = conversationRun(writes, { type: "wrote", name: "  Jo " });
+  const wrote = conversationRun(writes, { type: "wrote", text: "  Jo " });
   expect([wrote.choices.name, status(wrote)]).toEqual([
     "Jo",
     "Your turn: My name’s Jo. chʉ̂ʉ Jo kráp. Now say it with your own name. ʉ: This letter is a vowel. Say “oo” as in “food”, with your lips spread, not round.",
@@ -245,13 +306,17 @@ test("a written name stands in the line and is never empty space", () => {
 });
 
 test("a kept country or occupation that is not there any more counts as another one, or none", () => {
-  const kept = { name: "Jo", country: "from-atlantis", occupation: "pirate" };
+  const kept = { ...noChoices, name: "Jo", country: "from-atlantis", occupation: "pirate" };
   expect(knownChoices(conversation, kept)).toEqual({
+    ...noChoices,
     name: "Jo",
     country: "another",
     occupation: "none",
   });
   expect(knownChoices(conversation, polish)).toEqual(polish);
+  const irish = { ...polish, country: "from-ireland" };
+  expect(knownChoices(manyCountries, irish)).toEqual(irish);
+  expect(knownChoices(conversation, irish).country).toBe("another");
 });
 
 test("every place has its own address, also one that the choices leave out", () => {
@@ -259,7 +324,7 @@ test("every place has its own address, also one that the choices leave out", () 
   const none: Choices = { ...polish, occupation: "none" };
   expect(keyOf(at({ part: "talk", key: "own-work" }, none))).toBe("nice");
   const asks = at({ part: "learn", key: "ask-work" }, none);
-  expect([keyOf(asks), asks.choices.occupation]).toEqual(["ask-work", undefined]);
+  expect([keyOf(asks), asks.choices.occupation]).toEqual(["ask-work", "none"]);
 });
 
 type Simple = Extract<ConversationEvent, { type: PlainType }>["type"];
@@ -303,3 +368,15 @@ function plain(run: ConversationRun, voice: Voice = "male"): string {
 function status(run: ConversationRun): string {
   return statusOf(run, step(run), "male");
 }
+
+test.each([
+  ["Spain", "from-spain"],
+  [" the netherlands ", "from-the-netherlands"],
+  ["Holland", "from-the-netherlands"],
+  ["USA", "from-the-us"],
+  ["U.K.", "from-uk"],
+  ["Brazil", undefined],
+  ["", undefined],
+])("the written country %j is the one of our list", (text, id) => {
+  expect(writtenCountry(manyCountries, text)?.id).toBe(id);
+});

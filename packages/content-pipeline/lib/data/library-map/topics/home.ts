@@ -158,7 +158,7 @@ export const home: MapTopic = {
           meaning: "Please call a technician for me.",
           intent:
             "Ask the condo office to get someone who can fix any fault: call, technician, for me, a little. No opening word for help.",
-          hint: "The tip, in exactly these words: Châng is a skilled worker, here a repairer. To be more polite, put chûai, help, in front.",
+          hint: "The tip, in exactly these words: Châng is a skilled worker, here a repairer. To be more polite, put chûai, could you, in front.",
           sentence: "statement",
           to: "condo",
           verbs: [],

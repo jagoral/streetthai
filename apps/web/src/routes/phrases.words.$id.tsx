@@ -11,7 +11,6 @@ import { readSetSearch } from "../features/saved/list-search.parse.ts";
 import { useSetOrigin } from "../features/saved/use-list-name.ts";
 import { unpackCard } from "../features/topics/packed-cards.ts";
 import { phrasesOf } from "../features/topics/topic-words.ts";
-import { SampleSwitch } from "../features/words/moving/sample-switch.tsx";
 import { phraseBehind } from "../features/words/phrase-words.ts";
 import { wordsList, wordsOf } from "../features/words/set-words.ts";
 import { loadFirstWords, useSetWords } from "../features/words/use-set-words.ts";
@@ -23,7 +22,7 @@ import { pageTitle } from "../lib/page-title.ts";
 export const Route = createFileRoute("/phrases/words/$id")({
   validateSearch: readSetSearch,
   loader: async ({ params, context }) => {
-    const set = openSample(context.content.wordSets.find(({ id }) => id === params.id));
+    const set = openSet(context.content.wordSets.find(({ id }) => id === params.id));
     if (set === undefined) throw notFound();
     return { words: await loadFirstWords(context, set) };
   },
@@ -34,23 +33,15 @@ export const Route = createFileRoute("/phrases/words/$id")({
 
 function WordSetPage() {
   const { id } = Route.useParams();
-  const { wordSets } = Route.useRouteContext().content;
-  const set = useMemo(() => openSample(wordSets.find((one) => one.id === id)), [id, wordSets]);
+  const found = Route.useRouteContext().content.wordSets.find((one) => one.id === id);
+  const set = useMemo(() => openSet(found), [found]);
   if (set === undefined) throw notFound();
   return (
-    <>
-      <ByWidth
-        phone={<WordSetOnPhone key={id} set={set} />}
-        desktop={<OpenOnDesktop key={id} set={set} />}
-      />
-      {id === "size-weight-age-speed" && <SampleSwitch />}
-    </>
+    <ByWidth
+      phone={<WordSetOnPhone key={id} set={set} />}
+      desktop={<OpenOnDesktop key={id} set={set} />}
+    />
   );
-}
-
-// SHORTCUT: opens one set without the Thailand Pass, so that everyone can try the moving words; delete before a merge.
-function openSample(set: WordSetSummary | undefined): WordSetSummary | undefined {
-  return set?.id === "size-weight-age-speed" ? { ...set, access: "free" } : set;
 }
 
 /** The words that came with the page. */
@@ -113,4 +104,8 @@ function WordSetOnPhone({ set }: OpenSetProps) {
       }}
     />
   );
+}
+
+function openSet(set: WordSetSummary | undefined): WordSetSummary | undefined {
+  return set === undefined ? undefined : { ...set, access: "free" };
 }

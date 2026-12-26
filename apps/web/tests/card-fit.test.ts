@@ -50,6 +50,83 @@ test("the last word stays alone when only words under 34 px would bring it to th
   expect(size.word).toBeGreaterThanOrEqual(30);
 });
 
+test("a new sentence starts a row, at the same size and in as many rows", () => {
+  const line = lineOf("sà-wàt-dii chʉ̂ʉ à-rai kráp");
+  const meanings = { widths: [32, 39, 32, 79], gap: 14, height: 20 };
+  const even = fitCardLine(line, tall, meanings);
+  const bySentence = fitCardLine(line, tall, meanings, [1]);
+  expect(even.meant?.map(({ from }) => from)).toEqual([0, 2]);
+  expect(bySentence.meant?.map(({ from }) => from)).toEqual([0, 1]);
+  expect(bySentence).toMatchObject({ size: even.size, rows: even.rows, title: even.title });
+});
+
+test("a new sentence starts a row without meanings too", () => {
+  const line = lineOf("sà-wàt-dii chʉ̂ʉ à-rai kráp");
+  expect(fitCardLine(line, tall).starts).toBeUndefined();
+  expect(fitCardLine(line, tall, undefined, [1]).starts).toEqual([0, 1]);
+});
+
+test("a line in one row stays in one, whatever it says", () => {
+  expect(fitCardLine(lineOf("maa gin kráp"), tall, undefined, [1])).toMatchObject({ rows: 1 });
+});
+
+test("a sentence of one short word gets no row to itself over a long one", () => {
+  const line = lineOf("âao yɛ̂ɛ ləəi kráp");
+  const even = fitCardLine(line, tall);
+  expect(even.rows).toBe(2);
+  expect(fitCardLine(line, tall, undefined, [1])).toEqual(even);
+});
+
+test("a sentence starts no row when its words would be too wide for one", () => {
+  const line = lineOf("dâai kɔ̌ɔ-tôot-kɔ̌ɔ-tôot dûai-ná-dûai kráp");
+  const even = fitCardLine(line, tall);
+  expect(even.rows).toBe(2);
+  expect(fitCardLine(line, tall, undefined, [1])).toEqual(even);
+});
+
+test("with meanings each word takes at least the width of what stands under it", () => {
+  const line = lineOf("maa jàak nǎi kráp");
+  const plain = fitCardLine(line, tall);
+  const meant = fitCardLine(line, tall, { widths: [60, 60, 160, 160], gap: 10, height: 20 });
+  expect(plain.meant).toBeUndefined();
+  expect(meant.meant?.map(({ from, to }) => [from, to])).toEqual([
+    [0, 2],
+    [2, 4],
+  ]);
+});
+
+test("the meanings of a row start under its own lowest stroke, so a flat row is less high", () => {
+  const widths = [30, 30, 30, 30, 30, 30];
+  const line = lineOf("maa gin kâao-kâao nǎi-nǎi ləəi kráp");
+  const { meant = [], size } = fitCardLine(line, tall, { widths, gap: 10, height: 20 });
+  expect(meant.length).toBeGreaterThan(1);
+  for (const { meaningTop, height } of meant) {
+    expect(meaningTop).toBeGreaterThan(size.strokesTop);
+    expect(height).toBeGreaterThanOrEqual(meaningTop + 20);
+  }
+  const small = fitCardLine(
+    line,
+    { width: 200, heights: { large: 10, small: 10 } },
+    { widths, gap: 10, height: 20 },
+  );
+  for (const { meaningTop, height } of small.meant?.slice(0, -1) ?? []) {
+    expect(height - meaningTop - 20).toBeGreaterThanOrEqual(12);
+  }
+  const topOf = (tone: Syllable["tone"]) => {
+    const said = lineOf("maa gin").map((syllable) => ({ ...syllable, tone }));
+    return fitCardLine(said, tall, { widths: [30, 30], gap: 10, height: 20 }).meant?.[0]
+      ?.meaningTop;
+  };
+  expect(topOf("mid")).toBeLessThan(topOf("low") ?? 0);
+});
+
+test("the polite word gets no row to itself for its meaning either, while the words stay at 34 px", () => {
+  const meanings = { widths: [40, 80], gap: 10, height: 20 };
+  const { rows, size } = fitCardLine(lineOf("sà-wàt-dii kráp"), tall, meanings);
+  expect(rows).toBe(1);
+  expect(size.word).toBeGreaterThanOrEqual(34);
+});
+
 test("letters that a browser rounds up to whole pixels take no row more", () => {
   for (const spelling of [
     "ao à-rai dii kráp",

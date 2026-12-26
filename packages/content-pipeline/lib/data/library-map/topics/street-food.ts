@@ -94,13 +94,55 @@ export const streetFood: MapTopic = {
           meaning: "A bit less spicy, please.",
           intent:
             "Ordering a dish at a street food stall. Ask for the dish a bit less spicy, in the shortest polite form: start with the spice level, with no opening request word.",
-          hint: "Keep the line, the Word Meanings and the replies. The second reply asks whether the learner wants it not spicy at all. The tip, in exactly these words: Nɔ̀i means a little, but here it only softens the request. For no chili at all, say mâi sài prík.",
+          hint: "Keep the line, the Word Meanings and the replies. The second reply asks whether the learner wants it not spicy at all. The tip, in exactly these words: For no chili at all, say mâi sài prík.",
           sentence: "statement",
           to: "vendor",
           verbs: [],
           warnings: [],
           replies: ["Sure, I can do that.", "Would you like no chili at all?"],
           localUse: "For people who do like some chili. It is still spicy.",
+          moreLines: {
+            situation: "At a food stall, right after ordering a dish that is cooked to order",
+            onlyTaste: true,
+            lines: [
+              {
+                id: "less-oil",
+                meaning: "A bit less oil, please.",
+                intent:
+                  "Ask for a stir-fry or fried rice with less oil: oil, not much, a little. The same pattern as 'A bit less spicy, please.', with no verb and no opening request word.",
+              },
+              {
+                id: "less-rice",
+                meaning: "A bit less rice, please.",
+                intent:
+                  "Ask for less rice with chicken rice or stewed pork leg: rice, not much, a little. The same pattern as 'A bit less spicy, please.', with no verb and no opening request word.",
+              },
+              {
+                id: "more-vegetables",
+                meaning: "Lots of vegetables, please.",
+                intent:
+                  "Ask for plenty of vegetables in noodle soup or stir-fried noodles: may I have, vegetables, a lot, said twice. Not the word for adding, which can mean a paid extra.",
+              },
+              {
+                id: "no-skin",
+                meaning: "No skin, please.",
+                intent:
+                  "Say that you do not want the skin, with chicken rice or stewed pork leg: not, want, skin. Not 'do not put in', because the skin is a part of the meat.",
+              },
+              {
+                id: "no-pepper",
+                meaning: "No pepper, please.",
+                intent:
+                  "Ask the cook to leave out the white pepper that is shaken over rice porridge: not, put in, pepper. The same pattern as 'No coriander, please.'",
+              },
+              {
+                id: "sauce-on-the-side",
+                meaning: "Sauce on the side, please.",
+                intent:
+                  "Ask for the dipping sauce in its own little bowl or bag, with chicken rice or fried chicken: separate, dipping sauce. Two words and the polite word. Not the word for the gravy poured over rice, and not the word for bottled sauce.",
+              },
+            ],
+          },
         },
         {
           id: "can-eat-spicy",

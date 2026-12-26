@@ -52,7 +52,7 @@
   },
   "have-a-fork": {
     "meaning": "Can I have a fork, please?",
-    "tip": "For a spoon, change sɔ̂m (fork) to chɔ́ɔn (spoon). For chopsticks, say kɔ̌ɔ dtà-gìap nɔ̀i (may I have, chopsticks, a little).",
+    "tip": "For a spoon, change sɔ̂m (fork) to chɔ́ɔn (spoon). For chopsticks, say kɔ̌ɔ dtà-gìap nɔ̀i (may I have, chopsticks, please).",
     "line": "ขอ=kɔ̌ɔ:r=may_I_have ส้อม=sɔ̂m:f=fork คัน=kan:m=utensil นึง=nʉng:m=one *",
     "replies": [
       {
@@ -257,7 +257,7 @@
   "some-ice": {
     "meaning": "Can I have some ice, please?",
     "tip": "To ask for water instead, change nám-kɛ̌ng (ice) to náam (water).",
-    "line": "ขอ=kɔ̌ɔ:r=may_I_have น้ำแข็ง=nám:h-kɛ̌ng:r=ice หน่อย=nɔ̀i:l=a_little *",
+    "line": "ขอ=kɔ̌ɔ:r=may_I_have น้ำแข็ง=nám:h-kɛ̌ng:r=ice หน่อย=nɔ̀i:l=please *",
     "replies": [
       {
         "meaning": "One glass or a bucket?",

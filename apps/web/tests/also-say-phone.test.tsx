@@ -144,7 +144,7 @@ test("the row goes while a reply is large, and comes back with the learner's lin
   await expect.element(open).toBeVisible();
   await page.getByRole("button", { name: /^They may say: / }).click();
   await expect.element(anyRow).not.toBeInTheDocument();
-  await page.getByRole("button", { name: /^You say: / }).click();
+  await page.getByRole("button", { name: /^Back to / }).click();
   await expect.element(open).toBeVisible();
   await expect.element(open).not.toHaveFocus();
 });

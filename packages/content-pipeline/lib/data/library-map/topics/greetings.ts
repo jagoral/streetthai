@@ -62,6 +62,25 @@ export const greetings: MapTopic = {
           replies: ["My name's Bee.", "I'm Bee. And you?"],
           localUse:
             "People give a nickname. Asking an older person works better after you have said your own name.",
+          goodToKnow: {
+            title: "Thai names and nicknames",
+            text: "Thai people have a formal name for official use, and nearly all of them also have a nickname, such as Bee or Lek. When somebody tells you a nickname, you can call them by it. You can give your own first name.",
+            sources: [
+              {
+                url: "https://so04.tci-thaijo.org/index.php/abc/article/download/53592/44435",
+                read: "2026-12-26",
+              },
+              {
+                url: "https://www.tbsnews.net/worldbiz/asia/beyond-id-card-inside-thailands-unique-culture-nicknames-1314456",
+                read: "2026-12-26",
+              },
+            ],
+            confirmed: {
+              aiReaders: ["gemini-4-neon", "claude-sonnet-5-6"],
+              date: "2026-12-26",
+              textHash: "84613390bf01d727170e4bba66a8b144174248ac05de060a0980dd12b2c0bff1",
+            },
+          },
         },
         {
           id: "and-you",
@@ -133,7 +152,7 @@ export const greetings: MapTopic = {
           id: "speak-slowly",
           meaning: "Please speak a bit slower.",
           intent: "A local is speaking too fast for you. Ask them to speak slowly.",
-          hint: "The line opens with chûai, help, because without it the line sounds like an instruction to a stranger or an older person: chûai, pûut, cháa, cháa, nɔ̀i. Keep the other Word Meanings. The first reply is kɔ̌ɔ-tôot alone, because they notice that they spoke too fast. The second is the old first reply, word for word. The tip, in exactly these words: Chûai, help, and nɔ̀i, a little, make the request polite, so you need no word for please.",
+          hint: "The line opens with chûai, could you, because without it the line sounds like an instruction to a stranger or an older person: chûai, pûut, cháa, cháa, nɔ̀i. Keep the other Word Meanings. The first reply is kɔ̌ɔ-tôot alone, because they notice that they spoke too fast. The second is the old first reply, word for word. The tip, in exactly these words: Chûai means help. In front of a request it means could you, and makes the request polite.",
           sentence: "statement",
           to: "stranger",
           verbs: ["speak"],
@@ -162,7 +181,7 @@ export const greetings: MapTopic = {
           id: "how-much",
           meaning: "How much is this?",
           intent: "Looking at something on a market stall. Ask how much this is.",
-          hint: "Keep the line, the Word Meanings and the replies. The tip, in exactly these words: Yîi-sìp is twenty, and baht is the money. You will find the numbers in Phrases, under Words, and can practise with “Listen to prices”.",
+          hint: "Keep the line, the Word Meanings and the replies. The tip, in exactly these words: Yîi-sìp is twenty, and baht is the money. The answer is nearly always a number, so learn the numbers early.",
           sentence: "question",
           to: "seller",
           verbs: [],

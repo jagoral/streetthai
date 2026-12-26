@@ -2,6 +2,7 @@ import { createFileRoute, redirect } from "@tanstack/react-router";
 import { ConversationScreen } from "../features/conversation/conversation-screen.tsx";
 import { useConversationPage } from "../features/conversation/use-conversation-page.ts";
 import { useLearnerVoice } from "../features/learner/use-learner-voice.ts";
+import { WordlessMark } from "../features/landing/landing-marks.tsx";
 import { RoomMark } from "../features/sounds/room-mark.tsx";
 import { PlaceMark } from "../features/steps/place-mark.tsx";
 import { ByWidth } from "../stage/by-width.tsx";
@@ -22,6 +23,7 @@ export const Route = createFileRoute("/hello")({
 function ConversationOnAnyScreen() {
   return (
     <>
+      <WordlessMark />
       <PlaceMark />
       <RoomMark />
       <ByWidth phone={<Conversation isWide={false} />} desktop={<Conversation isWide />} />

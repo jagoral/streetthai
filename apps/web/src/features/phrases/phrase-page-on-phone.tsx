@@ -39,6 +39,7 @@ export function PhrasePageOnPhone({ onMeet }: Pick<PhraseCardScreenProps, "onMee
     stage,
     listScroll,
     places,
+    meaningsSetting,
   } = phrase.useRouteContext();
   const here = usePlaces(places);
   const { built = [] } = here;
@@ -102,6 +103,7 @@ export function PhrasePageOnPhone({ onMeet }: Pick<PhraseCardScreenProps, "onMee
       slower={slower}
       voices={voices}
       memory={stage}
+      meanings={meaningsSetting}
       {...useWalk(standsAlone)}
       onOpen={({ id }) =>
         void navigate({

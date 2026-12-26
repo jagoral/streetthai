@@ -1,6 +1,7 @@
 import { currentPhraseId, type PhraseSummary } from "@streetthai/content";
 import { useSyncExternalStore } from "react";
 import type { SettingStorage } from "../../audio/click-sounds-setting.ts";
+import type { MetDaysStore } from "../old-lines/met-days.ts";
 import { parsePlaces } from "./places.parse.ts";
 
 /** Where the Learner is in the Topics: the phrases that stood large. */
@@ -61,9 +62,12 @@ export const noPlaces: Places = { opened: [], recent: [] };
 
 /**
  * Keeps the places in the storage that `openStorage` returns, read when they are first asked for. When
- * the browser blocks storage, they last until the app reloads.
+ * the browser blocks storage, they last until the app reloads. `metDays` counts the day of each phrase that is met.
  */
-export function createPlaceStore(openStorage: () => SettingStorage): PlaceStore {
+export function createPlaceStore(
+  openStorage: () => SettingStorage,
+  metDays?: Pick<MetDaysStore, "meet">,
+): PlaceStore {
   const listeners = new Set<() => void>();
   let places: Places | undefined;
   let text: string | null | undefined;
@@ -104,7 +108,10 @@ export function createPlaceStore(openStorage: () => SettingStorage): PlaceStore 
   return {
     read,
     open: (phrase) => change((kept) => placesOpened(kept, phrase)),
-    meet: (phrase) => change((kept) => placesAfter(kept, phrase)),
+    meet(phrase) {
+      metDays?.meet(phrase.id, isMet(read(), phrase));
+      change((kept) => placesAfter(kept, phrase));
+    },
     build: ({ id }) =>
       change((kept) => {
         const { built = [] } = kept;
@@ -130,6 +137,11 @@ export function placesAfter(places: Places, phrase: OpenedPhrase): Places {
   if (after.unheard?.some(isThis) !== true) return after;
   const unheard = after.unheard.filter((kept) => !isThis(kept));
   return { ...after, unheard: unheard.length === 0 ? undefined : unheard };
+}
+
+function isMet({ opened, unheard = [] }: Places, { id }: OpenedPhrase): boolean {
+  const isThis = (kept: string) => currentPhraseId(kept) === id;
+  return opened.some(isThis) && !unheard.some(isThis);
 }
 
 /**

@@ -89,6 +89,100 @@ test.each(["light", "dark"] as const)(
   },
 );
 
+test("with the keyboard a kind leads to its dishes, also where every dish is a stop for Tab", async () => {
+  const dishes = ["khao-man-gai", "khao-soi", "mango-sticky-rice", "thai-iced-tea"].map(packDish);
+  mountFood(dishes, "/food");
+  const sweets = page.getByRole("button", { name: "Sweets" });
+  await expect.element(sweets).toBeVisible();
+  sweets.element().focus();
+  await userEvent.keyboard("{Enter}");
+  await expect.element(page.getByRole("heading", { level: 2, name: "Sweets" })).toHaveFocus();
+  await userEvent.tab();
+  await expect.element(page.getByRole("link", { name: "Mango sticky rice" })).toHaveFocus();
+});
+
+test("a choice by taste shows only the dishes that suit, with their taste and the warning over them", async () => {
+  mountFood(packDishes(), "/food");
+  await tasteButton("Not spicy").click();
+  await tasteButton("Not fried").click();
+  const title = page.getByRole("heading", { level: 2 });
+  await expect.element(title).toHaveTextContent("Not spicy and not fried: 7 dishes");
+  expect(page.getByRole("main").getByRole("link").elements()).toHaveLength(7);
+  await expect
+    .element(page.getByRole("link", { name: "Khao kha moo" }))
+    .toHaveAccessibleDescription(
+      /^not spicy · rich · slightly sweet Spicy side sauce Stewed pork leg/i,
+    );
+  await expect.element(page.getByText(notEverything)).toBeVisible();
+  expect(page.getByRole("navigation", { name: "Kinds of food" }).elements()).toEqual([]);
+  await tasteButton("Spicy").click();
+  await expect.element(tasteButton("Not spicy")).toHaveAttribute("aria-pressed", "false");
+  await expect.element(title).toHaveTextContent("Spicy and not fried: 6 dishes");
+});
+
+test("the choices stay in sight down the list, and another choice starts the list again", async () => {
+  await page.viewport(390, 844);
+  mountFood(packDishes(), "/food");
+  await tasteButton("Not spicy").click();
+  await expect
+    .element(page.getByRole("link", { name: "Sai krok Isan" }))
+    .toHaveAccessibleDescription(/Hot chilies beside it/);
+  window.scrollTo({ top: document.body.scrollHeight, behavior: "instant" });
+  expect(window.scrollY).toBeGreaterThan(600);
+  expect(boxOf(tasteButton("Not spicy").element()).top).toBeGreaterThanOrEqual(0);
+  await tasteButton("Spicy").click();
+  const title = page.getByRole("heading", { level: 2 });
+  await expect.element(title).toHaveTextContent("Spicy: 9 dishes");
+  const { bottom } = boxOf(tasteButton("Spicy").element());
+  const { top } = boxOf(title.element());
+  expect(top).toBeGreaterThan(bottom);
+  expect(top).toBeLessThan(200);
+});
+
+test("the choice is still there after a look at a dish, and Show all dishes takes it back", async () => {
+  const { router } = mountFood(packDishes(), "/food");
+  await tasteButton("Spicy").click();
+  await page.getByRole("link", { name: "Som tam" }).click();
+  await expect.element(page.getByRole("heading", { level: 1, name: "Som tam" })).toBeVisible();
+  router.history.back();
+  await expect.element(tasteButton("Spicy")).toHaveAttribute("aria-pressed", "true");
+  await expect
+    .element(page.getByRole("heading", { level: 2 }))
+    .toHaveTextContent("Spicy: 9 dishes");
+  await page.getByRole("button", { name: "Show all dishes" }).click();
+  await expect.element(tasteButton("Spicy")).toHaveFocus();
+  await expect.element(tasteButton("Spicy")).toHaveAttribute("aria-pressed", "false");
+  expect(page.getByRole("main").getByRole("link").elements()).toHaveLength(packDishes().length);
+});
+
+test("a spicy dish says so in the whole menu, also to a screen reader", async () => {
+  mountFood(packDishes(), "/food");
+  await expect
+    .element(page.getByRole("link", { name: "Som tam" }))
+    .toHaveAccessibleDescription(/^Usually spicy\./);
+  await expect
+    .element(page.getByRole("link", { name: "Khao man gai" }))
+    .toHaveAccessibleDescription(/^Poached chicken/);
+});
+
+test.each([320, 375, 390])(
+  "the choices and the chosen dishes fit a phone of %i px",
+  async (width) => {
+    await page.viewport(width, 667);
+    mountFood(packDishes(), "/food");
+    await tasteButton("Not spicy").click();
+    await tasteButton("Not fried").click();
+    await expect.element(page.getByRole("heading", { level: 2 })).toBeVisible();
+    expectNoHorizontalOverflow(page.getByRole("main").element());
+    expectReadable(page.getByRole("main").element());
+    const middles = ["Not spicy", "Spicy", "Not fried"].map((name) => {
+      const { top, bottom } = boxOf(tasteButton(name).element());
+      return Math.round((top + bottom) / 2);
+    });
+    expect(middles).toEqual(middles.map(() => middles[0]));
+  },
+);
+
 test("/food says so when no dishes are loaded", async () => {
   mountFood([], "/food");
 
@@ -101,7 +195,7 @@ test("the dish page shows the name, the polite word, the strokes, Show the vendo
   mountDish(dish);
 
   await expect.element(page.getByRole("heading", { level: 1, name: dish.name })).toBeVisible();
-  await expect.element(page.getByText("Preview Audio")).toBeVisible();
+  await expect.element(page.getByText("AI voice")).toBeVisible();
   const main = page.getByRole("main").element();
   expectStrokes(dish.sentences.male);
   expect(controlNames(main)).toEqual([
@@ -117,7 +211,7 @@ test("the dish page shows the name, the polite word, the strokes, Show the vendo
 
   await openVendor();
   const vendor = page.getByRole("dialog").element();
-  expect(controlNames(vendor)).toEqual(["Close", "Play it out loudPreview Audio"]);
+  expect(controlNames(vendor)).toEqual(["Close", "Play it out loudAI voice"]);
   for (const screen of [main, vendor]) {
     const besideTheWarning = screen.textContent.split(notEverything);
     expect(besideTheWarning, "the warning stands there once, word for word").toHaveLength(2);
@@ -334,7 +428,7 @@ test.each(["light", "dark"] as const)(
 
     await openVendor();
     expect(inkButtons(page.getByRole("dialog").element(), primary)).toEqual([
-      "Play it out loudPreview Audio",
+      "Play it out loudAI voice",
     ]);
   },
 );
@@ -379,6 +473,10 @@ function mountFood(
     ],
   });
   return { ...routes, audio };
+}
+
+function tasteButton(name: string) {
+  return page.getByRole("button", { name, exact: true });
 }
 
 function mountDish(dish: Dish, motion?: FakeRideMotion): MountedDish {

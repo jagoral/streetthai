@@ -47,7 +47,7 @@ if (!firstReply || !secondReply) throw new Error("the card needs two Reply Varia
 const playTheirs = page.getByRole("button", { name: "Play their line" });
 const title = page.getByRole("heading", { level: 1 });
 const rows = {
-  own: page.getByRole("button", { name: /^You say: / }),
+  own: page.getByRole("button", { name: /^Back to / }),
   first: page.getByRole("button", { name: /^They may say: / }),
   second: page.getByRole("button", { name: /^or: / }),
 };
@@ -86,6 +86,7 @@ test("a tap makes a line large and plays it, the rows stay in place, and your li
   await expect.element(rows.first).not.toHaveAttribute("aria-current");
   expect(getComputedStyle(rows.first.element()).opacity).toBe("1");
 
+  await expect.element(rows.own).toHaveAccessibleName(/^Back to .+[.!?] Plays it\.$/);
   await rows.own.click();
   await expect.element(title).toHaveTextContent(asTitle(card.meaning));
   await expect.element(title).toHaveFocus();
@@ -290,6 +291,17 @@ test("with large text a tap brings the strokes of the line and its row into sigh
   const strokes = slot("tone-syllables");
   await expect.poll(() => boxOf(strokes).top).toBeGreaterThanOrEqual(0);
   expect(boxOf(strokes).top).toBeLessThan(boxOf(slot("screen-footer")).top);
+});
+
+test("with a page at 150% a reply opens with its title and the start of its strokes in sight", async () => {
+  await page.viewport(390, 844);
+  await zoomText(1.5);
+  await mount();
+  await rows.second.click();
+  const head = slot("card-head");
+  await expect.poll(() => window.scrollY).toBeGreaterThan(0);
+  expect(boxOf(head).top).toBeGreaterThanOrEqual(0);
+  expect(boxOf(slot("tone-word")).bottom).toBeLessThan(boxOf(slot("screen-footer")).top);
 });
 
 interface MountOptions {

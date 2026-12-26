@@ -6,8 +6,9 @@ import {
   type PhraseSize,
   type PhraseSizeName,
   type Tone,
+  lineJoinGap,
 } from "@streetthai/ui";
-import { useLayoutEffect, useRef, useState, type CSSProperties } from "react";
+import { Fragment, useLayoutEffect, useRef, useState, type CSSProperties } from "react";
 import { cn } from "../lib/utils.ts";
 import type { BallRide } from "../ride/use-ball-ride.ts";
 import { useVoiced } from "./device-marks.tsx";
@@ -20,6 +21,14 @@ export const toneText = {
   high: "text-tone-high",
   rising: "text-tone-rising",
 } as const satisfies Record<Tone, string>;
+
+/**
+ * The hyphen after a syllable of a large line whose syllables are placed one by one, `lineJoinGap` apart. It takes
+ * no space of its own, and it stands as high as in every other line.
+ */
+export function LineHyphen() {
+  return <span aria-hidden="true" className="tone-hyphen" style={lineHyphenStyle} />;
+}
 
 /** The syllables of a line, word by word. */
 export function wordsOfLine(syllables: readonly Syllable[]): Syllable[][] {
@@ -48,11 +57,38 @@ export interface ToneSyllablesProps {
   ring?: boolean;
   /** What the line belongs to, by which it travels to the next screen (`tuneOf`). */
   tune?: string | undefined;
+  /**
+   * The meaning of each word, under its strokes: in the middle of a word of several syllables, so that it
+   * belongs to all of them. It needs `fitted`, which knows their widths.
+   */
+  meanings?: MeaningsUnder | undefined;
+}
+
+export interface MeantRow {
+  /** Where the row starts and ends among the words, the end not included. */
+  readonly from: number;
+  readonly to: number;
+  /** Where its meanings start, in px. */
+  readonly meaningTop: number;
+  readonly height: number;
+}
+
+export interface MeaningsUnder {
+  readonly texts: readonly string[];
+  /** The least width of each word in px, so that its meaning keeps its space to the next one. */
+  readonly widths: readonly (number | undefined)[];
+  /** The row of each word. */
+  readonly rows: readonly MeantRow[];
+  /** The type of the texts. */
+  readonly className: string;
 }
 
 export interface FittedPhrase {
-  readonly size: PhraseSize;
+  /** Leave it out for a line that keeps the size of its list. */
+  readonly size?: PhraseSize;
   readonly width: number | undefined;
+  /** The words that start a row, where the width alone would break the rows somewhere else. */
+  readonly starts?: readonly number[] | undefined;
 }
 
 /**
@@ -69,6 +105,7 @@ export function ToneSyllables({
   ride,
   ring = true,
   tune,
+  meanings,
 }: ToneSyllablesProps) {
   const voiced = useVoiced();
   const ownContainer = useRef<HTMLDivElement>(null);
@@ -77,7 +114,7 @@ export function ToneSyllables({
   const [measured, setMeasured] = useState<PhraseSizeName | undefined>(undefined);
   const sizeName = measured ?? fittingSize(estimatedWidths(phrase), typicalRowWidth, largest);
   const size = fitted?.size ?? phraseSizes[sizeName];
-  const isFitted = fitted !== undefined;
+  const isFitted = fitted?.size !== undefined;
 
   useLayoutEffect(() => {
     const element = container.current;
@@ -109,21 +146,47 @@ export function ToneSyllables({
       className="tone-line transition-none **:transition-none"
       style={{ ...toneLineStyle(size, phraseGaps), maxWidth: fitted?.width }}
     >
-      {phrase.map((word, wordIndex) => (
-        <span key={wordIndex} data-slot="tone-word">
-          {word.map((syllable, syllableIndex) => (
-            <ToneSyllable
-              key={syllableIndex}
-              syllable={syllable}
-              joinsPrevious={syllableIndex > 0}
-              size={size}
-              gaps={phraseGaps}
-              ride={ride}
-              isFirst={ring && wordIndex === 0 && syllableIndex === 0}
-            />
-          ))}
-        </span>
-      ))}
+      {phrase.map((word, wordIndex) => {
+        const row = meanings?.rows.find(({ to }) => wordIndex < to);
+        return (
+          <Fragment key={wordIndex}>
+            {wordIndex > 0 &&
+              (row?.from === wordIndex || fitted?.starts?.includes(wordIndex) === true) && (
+                <span className="basis-full" />
+              )}
+            <span
+              data-slot="tone-word"
+              className={row && "relative"}
+              style={row && { minWidth: meanings?.widths[wordIndex], height: row.height }}
+            >
+              {word.map((syllable, syllableIndex) => (
+                <ToneSyllable
+                  key={syllableIndex}
+                  syllable={syllable}
+                  joinsPrevious={syllableIndex > 0}
+                  size={size}
+                  gaps={phraseGaps}
+                  ride={ride}
+                  isFirst={ring && wordIndex === 0 && syllableIndex === 0}
+                />
+              ))}
+              {row !== undefined && (
+                <span
+                  data-slot="word-meaning"
+                  className={cn(
+                    "absolute font-interface font-normal whitespace-nowrap text-foreground",
+                    word.length > 1 ? "inset-x-0 text-center" : "left-0",
+                    meanings?.className,
+                  )}
+                  style={{ top: row.meaningTop }}
+                >
+                  {meanings?.texts[wordIndex]}
+                </span>
+              )}
+            </span>
+          </Fragment>
+        );
+      })}
       {ride !== undefined && <RidingBall ride={ride} size={size} />}
     </div>
   );
@@ -394,3 +457,8 @@ function estimatedWidths(phrase: readonly (readonly Syllable[])[]): readonly (re
     ),
   );
 }
+
+const lineHyphenStyle: CSSProperties & Record<"--line-join-gap", string> = {
+  "--line-join-gap": `${lineJoinGap}em`,
+  marginRight: `-${lineJoinGap}em`,
+};
