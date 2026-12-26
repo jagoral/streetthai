@@ -11,6 +11,7 @@ import { hiddenForPlace } from "../../components/device-marks.tsx";
 import { ClipError, PlayButton } from "../../components/play-button.tsx";
 import { SaidAfterSound } from "../../components/said-after-sound.tsx";
 import { asTitle } from "../../lib/as-title.ts";
+import { useGlide } from "../../lib/glide.ts";
 import { slowerRate } from "../../components/slower-toggle.tsx";
 import { cn } from "../../lib/utils.ts";
 import type { RideMotion } from "../../ride/ride-motion.ts";
@@ -22,9 +23,12 @@ import {
   politeOptions,
 } from "../../stage/stage-controls.tsx";
 import { ignoreHeldKey, keepFocus, useStageKeys } from "../../stage/stage-keys.ts";
+import type { StageMemory } from "../../stage/stage-memory.ts";
 import { useStageWindow } from "../../stage/stage-window.ts";
 import { StageWords } from "../../stage/stage-words.tsx";
 import { useCardPlayback } from "../phrases/use-card-playback.ts";
+import { useWordMeanings } from "../phrases/word-meanings.ts";
+import { WordSwitch, useWordSwitch } from "../phrases/word-switch.tsx";
 import { usePhraseCards } from "../phrases/use-phrase-cards.ts";
 import { openerIn, type FocusReturn } from "../../lib/focus-return.ts";
 import { SkippedNote } from "../conversation/skipped-note.tsx";
@@ -32,6 +36,8 @@ import { SoundsLink, soundsTitle } from "../sounds/sounds-link.tsx";
 import { FinishedNote } from "../topics/finished-note.tsx";
 import { TopicPicture } from "../topics/topic-picture.tsx";
 import type { HomeContent } from "./home-content.ts";
+import { howManyDone } from "./how-many-done.ts";
+import { KnownNote } from "./known-note.tsx";
 import { SceneMark } from "./scene-mark.tsx";
 import { useNextOnHome, type HomeSource } from "./use-next-on-home.ts";
 
@@ -42,8 +48,12 @@ export interface HomeStageProps extends HomeSource, HomeContent {
   voice: Voice;
   onVoiceChange: (voice: Voice) => void;
   focusReturn: FocusReturn;
+  /** Keeps whether Word by word is on. */
+  memory: Pick<StageMemory, "wordByWord">;
   /** Whether the Learner has just skipped the first conversation. */
   hasSkipped?: boolean;
+  /** Whether the Learner has come to the end of the first conversation. */
+  hasTalked?: boolean;
   motion?: RideMotion | undefined;
 }
 
@@ -53,7 +63,7 @@ export interface HomeStageProps extends HomeSource, HomeContent {
  * and plays it, on into the next Scene and Topic. Previous phrase goes back through the phrases of this visit and
  * plays them, and the way on then leads through the same ones. The line over the phrase says how many of the
  * Scene are done, as Phrases does. One that only stands here is not done yet. The polite word is the learner's
- * saved one. Play and Slower stand on the left, and Next phrase keeps its place on the right margin, also while a sound error shows.
+ * saved one. Play, Slower and Word by word stand on the left, and Next phrase keeps its place on the right margin, also while a sound error shows.
  */
 export function HomeStage({
   content,
@@ -67,7 +77,9 @@ export function HomeStage({
   voice,
   onVoiceChange,
   focusReturn,
+  memory,
   hasSkipped = false,
+  hasTalked = false,
   motion,
 }: HomeStageProps) {
   const { next, isFinished, following, previous, done, keep, meet, goOn, goBack } = useNextOnHome({
@@ -91,6 +103,10 @@ export function HomeStage({
   const card = loaded ?? (first?.id === phrase?.id ? first : undefined);
   const line: SpokenLine = card?.lines[voice] ?? noLine;
   const url = line.clip?.url;
+  const stage = useRef<HTMLDivElement>(null);
+  const words = useWordSwitch(memory, useGlide(stage, '[data-slot="stage-syllable"]'));
+  const meanings = useWordMeanings(card?.lines[voice]);
+  const hasMeanings = meanings !== undefined;
   const playback = useClipPlayback({
     audio,
     url,
@@ -122,6 +138,8 @@ export function HomeStage({
   const isSilent = card !== undefined && url === undefined;
   useStageKeys({
     " ": isSilent ? undefined : player.toggle,
+    w: hasMeanings ? words.onSwitch : undefined,
+    W: hasMeanings ? words.onSwitch : undefined,
     ArrowLeft: previous && openPrevious,
     ArrowRight: following && openNext,
   });
@@ -173,7 +191,7 @@ export function HomeStage({
           sound
         />
       </header>
-      {hasSkipped && <SkippedNote />}
+      {hasSkipped ? <SkippedNote /> : <KnownNote next={next} done={done} hasTalked={hasTalked} />}
       {isFinished && (
         <div data-settled={settled} className={cn("shrink-0 pt-6", hiddenForPlace)}>
           <FinishedNote
@@ -207,9 +225,9 @@ export function HomeStage({
                 <span>{next.scene.title}</span>
                 <SceneMark scene={next.scene} voice={voice} next={next.index} done={done} />
                 <span className="sr-only">{`${next.index + 1} of ${next.scene.phrases.length}`}</span>
-                {doneHere > 0 && !isFinished && (
+                {!isFinished && (
                   <span className="text-muted-foreground">
-                    {`${doneHere} of ${next.scene.phrases.length} so far`}
+                    {howManyDone(doneHere, next.scene.phrases.length)}
                   </span>
                 )}
                 {line.clip?.source === "preview" && (
@@ -221,7 +239,12 @@ export function HomeStage({
           </div>
           <div
             data-settled={settled}
-            className={cn("flex w-full max-w-375 shrink-0 grow flex-col", hiddenForPlace)}
+            ref={stage}
+            className={cn(
+              "flex w-full max-w-375 shrink-0 grow flex-col",
+              words.isOn && hasMeanings && "pb-5",
+              hiddenForPlace,
+            )}
           >
             {card !== undefined && (
               <StageWords
@@ -231,6 +254,7 @@ export function HomeStage({
                 largest={Math.min(170, Math.floor(window.height * 0.17))}
                 largestInTwoRows={window.height > 800 ? 60 : 46}
                 look="home"
+                meanings={words.isOn ? meanings : undefined}
                 ride={line.clip === undefined ? undefined : ride}
               />
             )}
@@ -261,6 +285,7 @@ export function HomeStage({
             }
           >
             <StageSlower slower={isSlower} onSlowerChange={slower.set} />
+            {(card === undefined || hasMeanings) && <WordSwitch {...words} />}
             <ClipError playback={openAndPlay} className="max-w-60 text-left" />
           </StagePlayer>
           <div className="flex shrink-0 gap-2">

@@ -6,7 +6,7 @@
   "topic": {
     "title": "A day by the sea",
     "access": "pass",
-    "story": "You and Nat take the first bus to the sea. You swim, rent a mat and sit on the sand. Then you take a small boat to an island.",
+    "story": "You and Nat go to the sea. You swim, sit on a mat in the shade and have lunch by the water. Then you take a small boat to an island.",
     "cultureNotes": [],
     "scenes": [
       {
@@ -17,8 +17,25 @@
           "can-you-swim",
           "lets-go-swimming",
           "water-is-cold",
-          "one-mat",
           "shower-here"
+        ]
+      },
+      {
+        "id": "mat-in-the-shade",
+        "title": "A mat in the shade",
+        "phrases": ["sit-in-the-shade", "one-mat", "one-coconut", "some-ice"]
+      },
+      {
+        "id": "lunch-by-the-sea",
+        "title": "Lunch by the sea",
+        "phrases": [
+          "table-by-the-sea",
+          "one-grilled-fish",
+          "is-this-fresh",
+          "is-this-one-spicy",
+          "well-share-everything",
+          "another-plate-of-rice",
+          "have-a-fork"
         ]
       },
       {
@@ -28,8 +45,8 @@
           "how-much-boat",
           "how-many-islands",
           "where-get-on-boat",
-          "when-boat-back",
-          "are-we-going-now"
+          "are-we-going-now",
+          "when-boat-back"
         ]
       }
     ],
@@ -1011,262 +1028,6 @@
       ]
     },
     {
-      "id": "one-mat",
-      "status": "generated",
-      "meaning": "One mat, please.",
-      "tip": "Say sʉ̀a, mat, low from the start; sʉ̂a with a falling voice means shirt. For a chair, say kɔ̌ɔ gâo-îi dtua nʉng.",
-      "lines": {
-        "male": {
-          "thai": "ขอเสื่อผืนนึงครับ",
-          "particle": "kráp",
-          "syllables": [
-            {
-              "soundSpelling": "kɔ̌ɔ",
-              "tone": "rising",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "sʉ̀a",
-              "tone": "low",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "pʉ̌ʉn",
-              "tone": "rising",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "nʉng",
-              "tone": "mid",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "kráp",
-              "tone": "high",
-              "joinsNext": false
-            }
-          ],
-          "wordMeanings": ["may I have", "mat", "flat piece", "one"],
-          "clip": {
-            "url": "https://audio.streetthai.app/preview/sea/one-mat-male-44502a7ee07b.mp3",
-            "source": "preview",
-            "timing": {
-              "starts": [0.2, 0.46, 0.96, 1.26, 1.5],
-              "ends": [0.46, 0.94, 1.24, 1.5, 1.78],
-              "length": 2.01
-            }
-          }
-        },
-        "female": {
-          "thai": "ขอเสื่อผืนนึงค่ะ",
-          "particle": "kâ",
-          "syllables": [
-            {
-              "soundSpelling": "kɔ̌ɔ",
-              "tone": "rising",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "sʉ̀a",
-              "tone": "low",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "pʉ̌ʉn",
-              "tone": "rising",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "nʉng",
-              "tone": "mid",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "kâ",
-              "tone": "falling",
-              "joinsNext": false
-            }
-          ],
-          "wordMeanings": ["may I have", "mat", "flat piece", "one"],
-          "clip": {
-            "url": "https://audio.streetthai.app/preview/sea/one-mat-female-5acc28e56188.mp3",
-            "source": "preview",
-            "timing": {
-              "starts": [0.14, 0.4, 0.86, 1.14, 1.4],
-              "ends": [0.4, 0.84, 1.12, 1.4, 1.68],
-              "length": 1.93
-            }
-          }
-        }
-      },
-      "replyVariants": [
-        {
-          "meaning": "Fifty baht.",
-          "lines": {
-            "male": {
-              "thai": "ห้าสิบบาทครับ",
-              "particle": "kráp",
-              "syllables": [
-                {
-                  "soundSpelling": "hâa",
-                  "tone": "falling",
-                  "joinsNext": true
-                },
-                {
-                  "soundSpelling": "sìp",
-                  "tone": "low",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "bàat",
-                  "tone": "low",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "kráp",
-                  "tone": "high",
-                  "joinsNext": false
-                }
-              ],
-              "wordMeanings": ["fifty", "baht"],
-              "clip": {
-                "url": "https://audio.streetthai.app/preview/sea/one-mat-reply-1-male-c7c2f6e7e51e.mp3",
-                "source": "preview",
-                "timing": {
-                  "starts": [0.22, 0.56, 0.88, 1.2],
-                  "ends": [0.56, 0.88, 1.2, 1.54],
-                  "length": 1.67
-                }
-              }
-            },
-            "female": {
-              "thai": "ห้าสิบบาทค่ะ",
-              "particle": "kâ",
-              "syllables": [
-                {
-                  "soundSpelling": "hâa",
-                  "tone": "falling",
-                  "joinsNext": true
-                },
-                {
-                  "soundSpelling": "sìp",
-                  "tone": "low",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "bàat",
-                  "tone": "low",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "kâ",
-                  "tone": "falling",
-                  "joinsNext": false
-                }
-              ],
-              "wordMeanings": ["fifty", "baht"],
-              "clip": {
-                "url": "https://audio.streetthai.app/preview/sea/one-mat-reply-1-female-4c8e1524a8e3.mp3",
-                "source": "preview",
-                "timing": {
-                  "starts": [0.22, 0.52, 0.84, 1.24],
-                  "ends": [0.52, 0.84, 1.24, 1.52],
-                  "length": 1.72
-                }
-              }
-            }
-          }
-        },
-        {
-          "meaning": "Would you like an umbrella too?",
-          "lines": {
-            "male": {
-              "thai": "เอาร่มด้วยไหมครับ",
-              "particle": "kráp",
-              "syllables": [
-                {
-                  "soundSpelling": "ao",
-                  "tone": "mid",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "rôm",
-                  "tone": "falling",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "dûai",
-                  "tone": "falling",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "mái",
-                  "tone": "high",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "kráp",
-                  "tone": "high",
-                  "joinsNext": false
-                }
-              ],
-              "wordMeanings": ["take", "umbrella", "too", "or not?"],
-              "clip": {
-                "url": "https://audio.streetthai.app/preview/sea/one-mat-reply-2-male-bf90b8b83b05.mp3",
-                "source": "preview",
-                "timing": {
-                  "starts": [0.14, 0.46, 0.8, 0.98, 1.18],
-                  "ends": [0.46, 0.78, 0.98, 1.18, 1.48],
-                  "length": 1.65
-                }
-              }
-            },
-            "female": {
-              "thai": "เอาร่มด้วยไหมคะ",
-              "particle": "ká",
-              "syllables": [
-                {
-                  "soundSpelling": "ao",
-                  "tone": "mid",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "rôm",
-                  "tone": "falling",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "dûai",
-                  "tone": "falling",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "mái",
-                  "tone": "high",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "ká",
-                  "tone": "high",
-                  "joinsNext": false
-                }
-              ],
-              "wordMeanings": ["take", "umbrella", "too", "or not?"],
-              "clip": {
-                "url": "https://audio.streetthai.app/preview/sea/one-mat-reply-2-female-b57203a86532.mp3",
-                "source": "preview",
-                "timing": {
-                  "starts": [0.1, 0.44, 0.76, 0.96, 1.18],
-                  "ends": [0.42, 0.76, 0.96, 1.16, 1.46],
-                  "length": 1.72
-                }
-              }
-            }
-          }
-        }
-      ]
-    },
-    {
       "id": "shower-here",
       "status": "generated",
       "meaning": "Is there a shower here?",
@@ -1535,6 +1296,3052 @@
                   "starts": [0.22, 1.14, 1.42, 1.74, 2.12],
                   "ends": [0.72, 1.42, 1.74, 2.1, 2.4],
                   "length": 2.59
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "sit-in-the-shade",
+      "status": "generated",
+      "meaning": "Can we sit in the shade?",
+      "tip": "To say the sun is strong, say dɛ̀ɛt rɛɛng (sun, strong).",
+      "lines": {
+        "male": {
+          "thai": "นั่งในที่ร่มได้ไหมครับ",
+          "particle": "kráp",
+          "syllables": [
+            {
+              "soundSpelling": "nâng",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "nai",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "tîi",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "rôm",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "dâai",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "mái",
+              "tone": "high",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kráp",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["sit", "in", "place", "shade", "can", "or not?"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/sea/sit-in-the-shade-male-141597ffa5dd.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.24, 0.5, 0.78, 1.08, 1.36, 1.56, 1.72],
+              "ends": [0.5, 0.76, 1.04, 1.36, 1.56, 1.72, 2.04],
+              "length": 2.19
+            }
+          }
+        },
+        "female": {
+          "thai": "นั่งในที่ร่มได้ไหมคะ",
+          "particle": "ká",
+          "syllables": [
+            {
+              "soundSpelling": "nâng",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "nai",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "tîi",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "rôm",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "dâai",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "mái",
+              "tone": "high",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "ká",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["sit", "in", "place", "shade", "can", "or not?"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/sea/sit-in-the-shade-female-949f27cb3ea0.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.2, 0.46, 0.72, 1.02, 1.28, 1.5, 1.7],
+              "ends": [0.46, 0.7, 0.98, 1.28, 1.5, 1.7, 1.96],
+              "length": 2.19
+            }
+          }
+        }
+      },
+      "replyVariants": [
+        {
+          "meaning": "Of course. Over there, under the trees.",
+          "lines": {
+            "male": {
+              "thai": "ได้เลย ตรงโน้น ใต้ต้นไม้ครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "dâai",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ləəi",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "dtrong",
+                  "tone": "mid",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "nóon",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "dtâai",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "dtôn",
+                  "tone": "falling",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "máai",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["can", "go ahead", "over there", "under", "tree"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/sea/sit-in-the-shade-reply-1-male-7ca1be2a8a47.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.16, 0.46, 1.48, 1.7, 2.58, 2.8, 2.96, 3.26],
+                  "ends": [0.46, 0.86, 1.7, 2.2, 2.8, 2.96, 3.26, 3.48],
+                  "length": 3.58
+                }
+              }
+            },
+            "female": {
+              "thai": "ได้เลย ตรงโน้น ใต้ต้นไม้ค่ะ",
+              "particle": "kâ",
+              "syllables": [
+                {
+                  "soundSpelling": "dâai",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ləəi",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "dtrong",
+                  "tone": "mid",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "nóon",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "dtâai",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "dtôn",
+                  "tone": "falling",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "máai",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kâ",
+                  "tone": "falling",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["can", "go ahead", "over there", "under", "tree"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/sea/sit-in-the-shade-reply-1-female-2c5f065b82f5.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.22, 0.58, 1.62, 1.9, 2.78, 3.06, 3.22, 3.6],
+                  "ends": [0.56, 1.08, 1.9, 2.42, 3.06, 3.22, 3.6, 3.84],
+                  "length": 4.02
+                }
+              }
+            }
+          }
+        },
+        {
+          "meaning": "The shade is full now.",
+          "lines": {
+            "male": {
+              "thai": "ตอนนี้ที่ร่มเต็มแล้วครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "dtɔɔn",
+                  "tone": "mid",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "níi",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "tîi",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "rôm",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "dtem",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "lɛ́ɛo",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["now", "place", "shade", "full", "now"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/sea/sit-in-the-shade-reply-2-male-89aa55348ad9.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.2, 0.52, 1.3, 1.58, 1.84, 2.06, 2.28],
+                  "ends": [0.5, 1.3, 1.58, 1.84, 2.06, 2.26, 2.56],
+                  "length": 2.72
+                }
+              }
+            },
+            "female": {
+              "thai": "ตอนนี้ที่ร่มเต็มแล้วค่ะ",
+              "particle": "kâ",
+              "syllables": [
+                {
+                  "soundSpelling": "dtɔɔn",
+                  "tone": "mid",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "níi",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "tîi",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "rôm",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "dtem",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "lɛ́ɛo",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kâ",
+                  "tone": "falling",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["now", "place", "shade", "full", "now"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/sea/sit-in-the-shade-reply-2-female-4d62d873967c.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.1, 0.38, 1.1, 1.38, 1.62, 1.92, 2.18],
+                  "ends": [0.36, 1.1, 1.38, 1.62, 1.92, 2.18, 2.46],
+                  "length": 2.66
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "one-mat",
+      "status": "generated",
+      "meaning": "One mat, please.",
+      "tip": "Say sʉ̀a, mat, low from the start; sʉ̂a with a falling voice means shirt. For a chair, say kɔ̌ɔ gâo-îi dtua nʉng.",
+      "lines": {
+        "male": {
+          "thai": "ขอเสื่อผืนนึงครับ",
+          "particle": "kráp",
+          "syllables": [
+            {
+              "soundSpelling": "kɔ̌ɔ",
+              "tone": "rising",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "sʉ̀a",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "pʉ̌ʉn",
+              "tone": "rising",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "nʉng",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kráp",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["may I have", "mat", "flat piece", "one"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/sea/one-mat-male-44502a7ee07b.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.2, 0.46, 0.96, 1.26, 1.5],
+              "ends": [0.46, 0.94, 1.24, 1.5, 1.78],
+              "length": 2.01
+            }
+          }
+        },
+        "female": {
+          "thai": "ขอเสื่อผืนนึงค่ะ",
+          "particle": "kâ",
+          "syllables": [
+            {
+              "soundSpelling": "kɔ̌ɔ",
+              "tone": "rising",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "sʉ̀a",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "pʉ̌ʉn",
+              "tone": "rising",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "nʉng",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kâ",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["may I have", "mat", "flat piece", "one"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/sea/one-mat-female-5acc28e56188.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.14, 0.4, 0.86, 1.14, 1.4],
+              "ends": [0.4, 0.84, 1.12, 1.4, 1.68],
+              "length": 1.93
+            }
+          }
+        }
+      },
+      "replyVariants": [
+        {
+          "meaning": "Fifty baht.",
+          "lines": {
+            "male": {
+              "thai": "ห้าสิบบาทครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "hâa",
+                  "tone": "falling",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "sìp",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "bàat",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["fifty", "baht"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/sea/one-mat-reply-1-male-c7c2f6e7e51e.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.22, 0.56, 0.88, 1.2],
+                  "ends": [0.56, 0.88, 1.2, 1.54],
+                  "length": 1.67
+                }
+              }
+            },
+            "female": {
+              "thai": "ห้าสิบบาทค่ะ",
+              "particle": "kâ",
+              "syllables": [
+                {
+                  "soundSpelling": "hâa",
+                  "tone": "falling",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "sìp",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "bàat",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kâ",
+                  "tone": "falling",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["fifty", "baht"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/sea/one-mat-reply-1-female-4c8e1524a8e3.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.22, 0.52, 0.84, 1.24],
+                  "ends": [0.52, 0.84, 1.24, 1.52],
+                  "length": 1.72
+                }
+              }
+            }
+          }
+        },
+        {
+          "meaning": "Would you like an umbrella too?",
+          "lines": {
+            "male": {
+              "thai": "เอาร่มด้วยไหมครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "ao",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "rôm",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "dûai",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "mái",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["take", "umbrella", "too", "or not?"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/sea/one-mat-reply-2-male-bf90b8b83b05.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.14, 0.46, 0.8, 0.98, 1.18],
+                  "ends": [0.46, 0.78, 0.98, 1.18, 1.48],
+                  "length": 1.65
+                }
+              }
+            },
+            "female": {
+              "thai": "เอาร่มด้วยไหมคะ",
+              "particle": "ká",
+              "syllables": [
+                {
+                  "soundSpelling": "ao",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "rôm",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "dûai",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "mái",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ká",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["take", "umbrella", "too", "or not?"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/sea/one-mat-reply-2-female-b57203a86532.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.1, 0.44, 0.76, 0.96, 1.18],
+                  "ends": [0.42, 0.76, 0.96, 1.16, 1.46],
+                  "length": 1.72
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "one-coconut",
+      "status": "generated",
+      "meaning": "One coconut, please.",
+      "tip": "Thai counts fruit with the word lûuk (fruit). For two coconuts, say sɔ̌ɔng lûuk (two fruit) at the end.",
+      "lines": {
+        "male": {
+          "thai": "ขอมะพร้าวลูกนึงครับ",
+          "particle": "kráp",
+          "syllables": [
+            {
+              "soundSpelling": "kɔ̌ɔ",
+              "tone": "rising",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "má",
+              "tone": "high",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "práao",
+              "tone": "high",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "lûuk",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "nʉng",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kráp",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["may I have", "coconut", "fruit", "one"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/sea/one-coconut-male-cf214292a39e.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.26, 0.58, 0.8, 1.42, 1.74, 2],
+              "ends": [0.54, 0.78, 1.42, 1.74, 1.98, 2.3],
+              "length": 2.4
+            }
+          }
+        },
+        "female": {
+          "thai": "ขอมะพร้าวลูกนึงค่ะ",
+          "particle": "kâ",
+          "syllables": [
+            {
+              "soundSpelling": "kɔ̌ɔ",
+              "tone": "rising",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "má",
+              "tone": "high",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "práao",
+              "tone": "high",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "lûuk",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "nʉng",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kâ",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["may I have", "coconut", "fruit", "one"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/sea/one-coconut-female-fcde7769643d.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.18, 0.48, 0.7, 1.2, 1.48, 1.78],
+              "ends": [0.48, 0.68, 1.2, 1.48, 1.78, 2.02],
+              "length": 2.22
+            }
+          }
+        }
+      },
+      "replyVariants": [
+        {
+          "meaning": "Would you like it cold?",
+          "lines": {
+            "male": {
+              "thai": "เอาแบบเย็นไหมครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "ao",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "bɛ̀ɛp",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "yen",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "mái",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["take", "kind", "cold", "or not?"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/sea/one-coconut-reply-1-male-4da91078e685.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.22, 0.44, 0.74, 1.24, 1.44],
+                  "ends": [0.44, 0.74, 1.24, 1.42, 1.7],
+                  "length": 1.91
+                }
+              }
+            },
+            "female": {
+              "thai": "เอาแบบเย็นไหมคะ",
+              "particle": "ká",
+              "syllables": [
+                {
+                  "soundSpelling": "ao",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "bɛ̀ɛp",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "yen",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "mái",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ká",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["take", "kind", "cold", "or not?"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/sea/one-coconut-reply-1-female-2935260329e5.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.12, 0.36, 0.68, 1.04, 1.26],
+                  "ends": [0.36, 0.68, 1.04, 1.26, 1.5],
+                  "length": 1.8
+                }
+              }
+            }
+          }
+        },
+        {
+          "meaning": "Fifty baht.",
+          "lines": {
+            "male": {
+              "thai": "ห้าสิบบาทครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "hâa",
+                  "tone": "falling",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "sìp",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "bàat",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["fifty", "baht"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/sea/one-mat-reply-1-male-c7c2f6e7e51e.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.22, 0.56, 0.88, 1.2],
+                  "ends": [0.56, 0.88, 1.2, 1.54],
+                  "length": 1.67
+                }
+              }
+            },
+            "female": {
+              "thai": "ห้าสิบบาทค่ะ",
+              "particle": "kâ",
+              "syllables": [
+                {
+                  "soundSpelling": "hâa",
+                  "tone": "falling",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "sìp",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "bàat",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kâ",
+                  "tone": "falling",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["fifty", "baht"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/sea/one-mat-reply-1-female-4c8e1524a8e3.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.22, 0.52, 0.84, 1.24],
+                  "ends": [0.52, 0.84, 1.24, 1.52],
+                  "length": 1.72
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "some-ice",
+      "status": "generated",
+      "meaning": "Can I have some ice, please?",
+      "tip": "To ask for water instead, change nám-kɛ̌ng (ice) to náam (water).",
+      "lines": {
+        "male": {
+          "thai": "ขอน้ำแข็งหน่อยครับ",
+          "particle": "kráp",
+          "syllables": [
+            {
+              "soundSpelling": "kɔ̌ɔ",
+              "tone": "rising",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "nám",
+              "tone": "high",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "kɛ̌ng",
+              "tone": "rising",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "nɔ̀i",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kráp",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["may I have", "ice", "a little"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/sea/some-ice-male-0cdbd0f25f92.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.18, 0.44, 0.66, 1, 1.28],
+              "ends": [0.44, 0.66, 1, 1.28, 1.62],
+              "length": 1.83
+            }
+          }
+        },
+        "female": {
+          "thai": "ขอน้ำแข็งหน่อยค่ะ",
+          "particle": "kâ",
+          "syllables": [
+            {
+              "soundSpelling": "kɔ̌ɔ",
+              "tone": "rising",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "nám",
+              "tone": "high",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "kɛ̌ng",
+              "tone": "rising",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "nɔ̀i",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kâ",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["may I have", "ice", "a little"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/sea/some-ice-female-ca57f59d160a.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.16, 0.44, 0.7, 1.04, 1.38],
+              "ends": [0.44, 0.7, 1.04, 1.36, 1.66],
+              "length": 1.91
+            }
+          }
+        }
+      },
+      "replyVariants": [
+        {
+          "meaning": "One glass or a bucket?",
+          "lines": {
+            "male": {
+              "thai": "เอาเป็นแก้วหรือถังครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "ao",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "bpen",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "gɛ̂ɛo",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "rʉ̌ʉ",
+                  "tone": "rising",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "tǎng",
+                  "tone": "rising",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["take", "by the", "glass", "or", "bucket"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/sea/some-ice-reply-1-male-9ddd24f991a1.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.1, 0.26, 0.64, 1.38, 1.64, 1.96],
+                  "ends": [0.26, 0.5, 1.38, 1.64, 1.96, 2.2],
+                  "length": 2.3
+                }
+              }
+            },
+            "female": {
+              "thai": "เอาเป็นแก้วหรือถังคะ",
+              "particle": "ká",
+              "syllables": [
+                {
+                  "soundSpelling": "ao",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "bpen",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "gɛ̂ɛo",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "rʉ̌ʉ",
+                  "tone": "rising",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "tǎng",
+                  "tone": "rising",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ká",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["take", "by the", "glass", "or", "bucket"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/sea/some-ice-reply-1-female-5ffb1ca84454.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.1, 0.26, 0.64, 1.44, 1.72, 2.06],
+                  "ends": [0.24, 0.64, 1.44, 1.72, 2.06, 2.26],
+                  "length": 2.48
+                }
+              }
+            }
+          }
+        },
+        {
+          "meaning": "Sure, one moment.",
+          "lines": {
+            "male": {
+              "thai": "ได้ รอเดี๋ยวนะครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "dâai",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "rɔɔ",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "dǐao",
+                  "tone": "rising",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ná",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["can", "wait", "a moment", "okay?"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/street-food/one-more-please-reply-2-male-b75d538db81f.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.24, 1.44, 1.6, 1.9, 2.02],
+                  "ends": [0.74, 1.6, 1.9, 2.02, 2.28],
+                  "length": 2.38
+                }
+              }
+            },
+            "female": {
+              "thai": "ได้ รอเดี๋ยวนะคะ",
+              "particle": "ká",
+              "syllables": [
+                {
+                  "soundSpelling": "dâai",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "rɔɔ",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "dǐao",
+                  "tone": "rising",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ná",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ká",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["can", "wait", "a moment", "okay?"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/street-food/one-more-please-reply-2-female-3f402565e199.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.18, 1.44, 1.62, 1.92, 2.06],
+                  "ends": [0.74, 1.62, 1.92, 2.06, 2.3],
+                  "length": 2.51
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "table-by-the-sea",
+      "status": "generated",
+      "meaning": "Do you have a table by the sea?",
+      "tip": "For a table by the window, change tá-lee (sea) to nâa-dtàang (window).",
+      "lines": {
+        "male": {
+          "thai": "มีโต๊ะริมทะเลไหมครับ",
+          "particle": "kráp",
+          "syllables": [
+            {
+              "soundSpelling": "mii",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "dtó",
+              "tone": "high",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "rim",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "tá",
+              "tone": "high",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "lee",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "mái",
+              "tone": "high",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kráp",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["have", "table", "by", "sea", "or not?"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/sea/table-by-the-sea-male-5015a1e7f8b0.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.28, 0.48, 0.98, 1.22, 1.32, 1.56, 1.74],
+              "ends": [0.48, 0.98, 1.2, 1.32, 1.54, 1.74, 2.02],
+              "length": 2.25
+            }
+          }
+        },
+        "female": {
+          "thai": "มีโต๊ะริมทะเลไหมคะ",
+          "particle": "ká",
+          "syllables": [
+            {
+              "soundSpelling": "mii",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "dtó",
+              "tone": "high",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "rim",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "tá",
+              "tone": "high",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "lee",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "mái",
+              "tone": "high",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "ká",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["have", "table", "by", "sea", "or not?"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/sea/table-by-the-sea-female-aa09a4045582.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.18, 0.4, 0.88, 1.1, 1.22, 1.46, 1.66],
+              "ends": [0.4, 0.86, 1.1, 1.22, 1.44, 1.66, 1.9],
+              "length": 2.12
+            }
+          }
+        }
+      },
+      "replyVariants": [
+        {
+          "meaning": "Yes. How many of you?",
+          "lines": {
+            "male": {
+              "thai": "มี มากี่คนครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "mii",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "maa",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "gìi",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kon",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["have", "come", "how many", "people"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/sea/table-by-the-sea-reply-1-male-39b31066aa90.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.28, 1.34, 1.54, 1.78, 2.08],
+                  "ends": [0.64, 1.54, 1.78, 2.08, 2.38],
+                  "length": 2.51
+                }
+              }
+            },
+            "female": {
+              "thai": "มี มากี่คนคะ",
+              "particle": "ká",
+              "syllables": [
+                {
+                  "soundSpelling": "mii",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "maa",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "gìi",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kon",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ká",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["have", "come", "how many", "people"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/sea/table-by-the-sea-reply-1-female-9c11ca36f053.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.24, 1.32, 1.52, 1.76, 2.08],
+                  "ends": [0.8, 1.52, 1.76, 2.06, 2.3],
+                  "length": 2.48
+                }
+              }
+            }
+          }
+        },
+        {
+          "meaning": "Not now. Can you wait a little?",
+          "lines": {
+            "male": {
+              "thai": "ตอนนี้ยังไม่มี รอหน่อยได้ไหมครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "dtɔɔn",
+                  "tone": "mid",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "níi",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "yang",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "mâi",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "mii",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "rɔɔ",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "nɔ̀i",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "dâai",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "mái",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["now", "still", "not", "have", "wait", "a little", "can", "or not?"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/sea/table-by-the-sea-reply-2-male-703d3c8979f8.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.1, 0.36, 0.56, 0.72, 0.92, 2.02, 2.2, 2.42, 2.54, 2.7],
+                  "ends": [0.36, 0.56, 0.72, 0.92, 1.32, 2.2, 2.42, 2.54, 2.68, 2.96],
+                  "length": 3
+                }
+              }
+            },
+            "female": {
+              "thai": "ตอนนี้ยังไม่มี รอหน่อยได้ไหมคะ",
+              "particle": "ká",
+              "syllables": [
+                {
+                  "soundSpelling": "dtɔɔn",
+                  "tone": "mid",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "níi",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "yang",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "mâi",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "mii",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "rɔɔ",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "nɔ̀i",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "dâai",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "mái",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ká",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["now", "still", "not", "have", "wait", "a little", "can", "or not?"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/sea/table-by-the-sea-reply-2-female-bc21b32e3e4e.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.12, 0.38, 0.6, 0.8, 1.04, 2.14, 2.34, 2.56, 2.7, 2.88],
+                  "ends": [0.38, 0.6, 0.8, 1, 1.42, 2.34, 2.56, 2.7, 2.88, 3.08],
+                  "length": 3.29
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "one-grilled-fish",
+      "status": "generated",
+      "meaning": "One grilled fish, please.",
+      "tip": "On a menu, bplaa-pǎo (grilled fish) is a whole fish grilled over charcoal. Thai counts fish with the word dtua (animal).",
+      "lines": {
+        "male": {
+          "thai": "ขอปลาเผาตัวนึงครับ",
+          "particle": "kráp",
+          "syllables": [
+            {
+              "soundSpelling": "kɔ̌ɔ",
+              "tone": "rising",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "bplaa",
+              "tone": "mid",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "pǎo",
+              "tone": "rising",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "dtua",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "nʉng",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kráp",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["may I have", "grilled fish", "animal", "one"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/sea/one-grilled-fish-male-f975b099e157.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.18, 0.44, 0.88, 1.3, 1.54, 1.82],
+              "ends": [0.44, 0.82, 1.3, 1.54, 1.82, 2.12],
+              "length": 2.25
+            }
+          }
+        },
+        "female": {
+          "thai": "ขอปลาเผาตัวนึงค่ะ",
+          "particle": "kâ",
+          "syllables": [
+            {
+              "soundSpelling": "kɔ̌ɔ",
+              "tone": "rising",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "bplaa",
+              "tone": "mid",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "pǎo",
+              "tone": "rising",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "dtua",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "nʉng",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kâ",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["may I have", "grilled fish", "animal", "one"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/sea/one-grilled-fish-female-87c9cb1e4d56.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.16, 0.4, 0.78, 1.2, 1.42, 1.78],
+              "ends": [0.4, 0.74, 1.2, 1.42, 1.78, 2.04],
+              "length": 2.25
+            }
+          }
+        }
+      },
+      "replyVariants": [
+        {
+          "meaning": "Big or small?",
+          "lines": {
+            "male": {
+              "thai": "ตัวใหญ่หรือตัวเล็กครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "dtua",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "yài",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "rʉ̌ʉ",
+                  "tone": "rising",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "dtua",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "lék",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["animal", "big", "or", "animal", "small"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/sea/one-grilled-fish-reply-1-male-78af22a18379.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.2, 0.5, 1.2, 1.46, 1.66, 2.02],
+                  "ends": [0.44, 1.2, 1.46, 1.66, 2, 2.3],
+                  "length": 2.4
+                }
+              }
+            },
+            "female": {
+              "thai": "ตัวใหญ่หรือตัวเล็กคะ",
+              "particle": "ká",
+              "syllables": [
+                {
+                  "soundSpelling": "dtua",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "yài",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "rʉ̌ʉ",
+                  "tone": "rising",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "dtua",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "lék",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ká",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["animal", "big", "or", "animal", "small"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/sea/one-grilled-fish-reply-1-female-61451f01de03.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.12, 0.4, 1.16, 1.58, 1.76, 2.08],
+                  "ends": [0.4, 1.16, 1.58, 1.76, 2.08, 2.3],
+                  "length": 2.51
+                }
+              }
+            }
+          }
+        },
+        {
+          "meaning": "With rice?",
+          "lines": {
+            "male": {
+              "thai": "เอาข้าวด้วยไหมครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "ao",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kâao",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "dûai",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "mái",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["take", "rice", "too", "or not?"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/sea/one-grilled-fish-reply-2-male-df64d3c552f8.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.1, 0.38, 0.76, 0.92, 1.08],
+                  "ends": [0.36, 0.76, 0.92, 1.08, 1.36],
+                  "length": 1.52
+                }
+              }
+            },
+            "female": {
+              "thai": "เอาข้าวด้วยไหมคะ",
+              "particle": "ká",
+              "syllables": [
+                {
+                  "soundSpelling": "ao",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kâao",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "dûai",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "mái",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ká",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["take", "rice", "too", "or not?"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/sea/one-grilled-fish-reply-2-female-28d6481e420f.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.08, 0.4, 0.76, 0.96, 1.16],
+                  "ends": [0.4, 0.76, 0.96, 1.16, 1.44],
+                  "length": 1.7
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "is-this-fresh",
+      "status": "generated",
+      "meaning": "Is this fresh?",
+      "tip": "Point at the fish as you ask. If the seller says sòt (fresh), the answer is yes.",
+      "lines": {
+        "male": {
+          "thai": "อันนี้สดไหมครับ",
+          "particle": "kráp",
+          "syllables": [
+            {
+              "soundSpelling": "an",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "níi",
+              "tone": "high",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "sòt",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "mái",
+              "tone": "high",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kráp",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["thing", "this", "fresh", "or not?"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/sea/is-this-fresh-male-5bff8d628245.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.18, 0.42, 1.38, 1.62, 1.82],
+              "ends": [0.4, 1.38, 1.62, 1.82, 2.1],
+              "length": 2.22
+            }
+          }
+        },
+        "female": {
+          "thai": "อันนี้สดไหมคะ",
+          "particle": "ká",
+          "syllables": [
+            {
+              "soundSpelling": "an",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "níi",
+              "tone": "high",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "sòt",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "mái",
+              "tone": "high",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "ká",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["thing", "this", "fresh", "or not?"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/sea/is-this-fresh-female-59ad73e45064.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.12, 0.36, 1.24, 1.5, 1.72],
+              "ends": [0.34, 1.24, 1.5, 1.72, 1.96],
+              "length": 2.17
+            }
+          }
+        }
+      },
+      "replyVariants": [
+        {
+          "meaning": "It came in this morning.",
+          "lines": {
+            "male": {
+              "thai": "มาเมื่อเช้านี้เองครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "maa",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "mʉ̂a",
+                  "tone": "falling",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "cháao",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "níi",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "eeng",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["come", "morning", "this", "only"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/sea/is-this-fresh-reply-1-male-0f502fef9d2d.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.26, 0.44, 0.68, 1.08, 1.22, 1.48],
+                  "ends": [0.44, 0.68, 1.08, 1.22, 1.48, 1.76],
+                  "length": 2.09
+                }
+              }
+            },
+            "female": {
+              "thai": "มาเมื่อเช้านี้เองค่ะ",
+              "particle": "kâ",
+              "syllables": [
+                {
+                  "soundSpelling": "maa",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "mʉ̂a",
+                  "tone": "falling",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "cháao",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "níi",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "eeng",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kâ",
+                  "tone": "falling",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["come", "morning", "this", "only"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/sea/is-this-fresh-reply-1-female-2f9bdde8792a.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.2, 0.38, 0.62, 1, 1.16, 1.46],
+                  "ends": [0.38, 0.62, 1, 1.16, 1.46, 1.72],
+                  "length": 1.93
+                }
+              }
+            }
+          }
+        },
+        {
+          "meaning": "Yes, choose one!",
+          "lines": {
+            "male": {
+              "thai": "สด เลือกได้เลยครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "sòt",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "lʉ̂ak",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "dâai",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ləəi",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["fresh", "choose", "can", "go ahead"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/sea/is-this-fresh-reply-2-male-c3e4be4ebac9.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.34, 1.2, 1.48, 1.68, 1.9],
+                  "ends": [0.58, 1.48, 1.68, 1.9, 2.22],
+                  "length": 2.32
+                }
+              }
+            },
+            "female": {
+              "thai": "สด เลือกได้เลยค่ะ",
+              "particle": "kâ",
+              "syllables": [
+                {
+                  "soundSpelling": "sòt",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "lʉ̂ak",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "dâai",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ləəi",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kâ",
+                  "tone": "falling",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["fresh", "choose", "can", "go ahead"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/sea/is-this-fresh-reply-2-female-b58dff45f0eb.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.32, 1.22, 1.52, 1.72, 1.98],
+                  "ends": [0.58, 1.52, 1.72, 1.98, 2.3],
+                  "length": 2.51
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "is-this-one-spicy",
+      "status": "generated",
+      "meaning": "Is this one spicy?",
+      "tip": "Point at the dish as you ask. If the answer is mâi pèt (not spicy), it can still taste spicy to you.",
+      "lines": {
+        "male": {
+          "thai": "อันนี้เผ็ดไหมครับ",
+          "particle": "kráp",
+          "syllables": [
+            {
+              "soundSpelling": "an",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "níi",
+              "tone": "high",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "pèt",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "mái",
+              "tone": "high",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kráp",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["thing", "this", "spicy", "or not?"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/sea/is-this-one-spicy-male-f06fbd820c6e.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.16, 0.42, 0.86, 1.6, 1.8],
+              "ends": [0.38, 0.84, 1.6, 1.8, 2.08],
+              "length": 2.19
+            }
+          }
+        },
+        "female": {
+          "thai": "อันนี้เผ็ดไหมคะ",
+          "particle": "ká",
+          "syllables": [
+            {
+              "soundSpelling": "an",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "níi",
+              "tone": "high",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "pèt",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "mái",
+              "tone": "high",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "ká",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["thing", "this", "spicy", "or not?"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/sea/is-this-one-spicy-female-c6ff90a0c6d4.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.12, 0.32, 1.02, 1.42, 1.64],
+              "ends": [0.32, 0.76, 1.4, 1.64, 1.88],
+              "length": 2.12
+            }
+          }
+        }
+      },
+      "replyVariants": [
+        {
+          "meaning": "Yes, very spicy.",
+          "lines": {
+            "male": {
+              "thai": "เผ็ดมากครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "pèt",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "mâak",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["spicy", "very"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/sea/is-this-one-spicy-reply-1-male-31f9447b4c50.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.08, 0.68, 1.14],
+                  "ends": [0.64, 1.12, 1.48],
+                  "length": 1.83
+                }
+              }
+            },
+            "female": {
+              "thai": "เผ็ดมากค่ะ",
+              "particle": "kâ",
+              "syllables": [
+                {
+                  "soundSpelling": "pèt",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "mâak",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kâ",
+                  "tone": "falling",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["spicy", "very"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/sea/is-this-one-spicy-reply-1-female-f9a27bbff3f5.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.08, 0.62, 1.08],
+                  "ends": [0.58, 1.06, 1.4],
+                  "length": 1.67
+                }
+              }
+            }
+          }
+        },
+        {
+          "meaning": "Only a little.",
+          "lines": {
+            "male": {
+              "thai": "นิดเดียวครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "nít",
+                  "tone": "high",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "diao",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["just a little"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/sea/is-this-one-spicy-reply-2-male-8a7244010cae.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.3, 0.58, 1.06],
+                  "ends": [0.58, 1.04, 1.42],
+                  "length": 1.65
+                }
+              }
+            },
+            "female": {
+              "thai": "นิดเดียวค่ะ",
+              "particle": "kâ",
+              "syllables": [
+                {
+                  "soundSpelling": "nít",
+                  "tone": "high",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "diao",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kâ",
+                  "tone": "falling",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["just a little"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/sea/is-this-one-spicy-reply-2-female-e59a95446b1a.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.2, 0.54, 1.02],
+                  "ends": [0.48, 1, 1.3],
+                  "length": 1.59
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "well-share-everything",
+      "status": "generated",
+      "meaning": "We'll share everything.",
+      "tip": "In Thailand, people often order a few dishes for the table. Everybody takes a little at a time.",
+      "lines": {
+        "male": {
+          "thai": "แบ่งกันกินทุกอย่างครับ",
+          "particle": "kráp",
+          "syllables": [
+            {
+              "soundSpelling": "bɛ̀ng",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "gan",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "gin",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "túk",
+              "tone": "high",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "yàang",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kráp",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["share", "together", "eat", "everything"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/sea/well-share-everything-male-289cf19908df.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.26, 0.6, 0.86, 1.12, 1.34, 1.74],
+              "ends": [0.58, 0.84, 1.12, 1.34, 1.72, 2.02],
+              "length": 2.19
+            }
+          }
+        },
+        "female": {
+          "thai": "แบ่งกันกินทุกอย่างค่ะ",
+          "particle": "kâ",
+          "syllables": [
+            {
+              "soundSpelling": "bɛ̀ng",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "gan",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "gin",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "túk",
+              "tone": "high",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "yàang",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kâ",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["share", "together", "eat", "everything"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/sea/well-share-everything-female-3ec48edc0360.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.18, 0.52, 0.78, 1.02, 1.26, 1.72],
+              "ends": [0.5, 0.76, 1.02, 1.26, 1.72, 1.98],
+              "length": 2.19
+            }
+          }
+        }
+      },
+      "replyVariants": [
+        {
+          "meaning": "How many plates?",
+          "lines": {
+            "male": {
+              "thai": "เอาจานกี่ใบครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "ao",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "jaan",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "gìi",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "bai",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["take", "plate", "how many", "piece"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/sea/well-share-everything-reply-1-male-be28673aa4a3.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.14, 0.44, 0.86, 1.06, 1.4],
+                  "ends": [0.44, 0.86, 1.06, 1.4, 1.72],
+                  "length": 1.91
+                }
+              }
+            },
+            "female": {
+              "thai": "เอาจานกี่ใบคะ",
+              "particle": "ká",
+              "syllables": [
+                {
+                  "soundSpelling": "ao",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "jaan",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "gìi",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "bai",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ká",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["take", "plate", "how many", "piece"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/sea/well-share-everything-reply-1-female-f7c86b72f600.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.1, 0.4, 0.84, 1.02, 1.4],
+                  "ends": [0.38, 0.84, 1.02, 1.4, 1.62],
+                  "length": 1.85
+                }
+              }
+            }
+          }
+        },
+        {
+          "meaning": "I will put it in the middle.",
+          "lines": {
+            "male": {
+              "thai": "วางตรงกลางให้นะครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "waang",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "dtrong",
+                  "tone": "mid",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "glaang",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "hâi",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ná",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["put", "in the middle", "for you", "okay?"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/sea/well-share-everything-reply-2-male-12aebd023a19.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.28, 0.56, 0.82, 1.18, 1.44, 1.62],
+                  "ends": [0.56, 0.8, 1.18, 1.44, 1.6, 1.9],
+                  "length": 2.14
+                }
+              }
+            },
+            "female": {
+              "thai": "วางตรงกลางให้นะคะ",
+              "particle": "ká",
+              "syllables": [
+                {
+                  "soundSpelling": "waang",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "dtrong",
+                  "tone": "mid",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "glaang",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "hâi",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ná",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ká",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["put", "in the middle", "for you", "okay?"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/sea/well-share-everything-reply-2-female-6bc512775439.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.18, 0.46, 0.7, 1.04, 1.28, 1.44],
+                  "ends": [0.46, 0.7, 1.04, 1.28, 1.44, 1.74],
+                  "length": 1.99
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "another-plate-of-rice",
+      "status": "generated",
+      "meaning": "Another plate of rice, please.",
+      "tip": "For two more plates, say ìik sɔ̌ɔng jaan (more, two, plate) at the end.",
+      "lines": {
+        "male": {
+          "thai": "ขอข้าวอีกจานครับ",
+          "particle": "kráp",
+          "syllables": [
+            {
+              "soundSpelling": "kɔ̌ɔ",
+              "tone": "rising",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kâao",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "ìik",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "jaan",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kráp",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["may I have", "rice", "one more", "plate"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/sea/another-plate-of-rice-male-8ca740d85ca9.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.14, 0.52, 0.84, 1.08, 1.42],
+              "ends": [0.4, 0.84, 1.06, 1.32, 1.68],
+              "length": 1.93
+            }
+          }
+        },
+        "female": {
+          "thai": "ขอข้าวอีกจานค่ะ",
+          "particle": "kâ",
+          "syllables": [
+            {
+              "soundSpelling": "kɔ̌ɔ",
+              "tone": "rising",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kâao",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "ìik",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "jaan",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kâ",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["may I have", "rice", "one more", "plate"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/sea/another-plate-of-rice-female-b73629c8ea75.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.2, 0.58, 0.92, 1.18, 1.62],
+              "ends": [0.46, 0.92, 1.16, 1.62, 1.92],
+              "length": 2.14
+            }
+          }
+        }
+      },
+      "replyVariants": [
+        {
+          "meaning": "One plate?",
+          "lines": {
+            "male": {
+              "thai": "จานเดียวใช่ไหมครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "jaan",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "diao",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "châi",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "mái",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["plate", "single", "right", "or not?"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/sea/another-plate-of-rice-reply-1-male-321878a82f5e.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.14, 0.48, 1, 1.24, 1.46],
+                  "ends": [0.46, 1, 1.24, 1.44, 1.82],
+                  "length": 2.01
+                }
+              }
+            },
+            "female": {
+              "thai": "จานเดียวใช่ไหมคะ",
+              "particle": "ká",
+              "syllables": [
+                {
+                  "soundSpelling": "jaan",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "diao",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "châi",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "mái",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ká",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["plate", "single", "right", "or not?"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/sea/another-plate-of-rice-reply-1-female-0bb62701e801.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.12, 0.46, 0.92, 1.1, 1.3],
+                  "ends": [0.44, 0.92, 1.1, 1.3, 1.54],
+                  "length": 1.78
+                }
+              }
+            }
+          }
+        },
+        {
+          "meaning": "Sure, one moment.",
+          "lines": {
+            "male": {
+              "thai": "ได้ รอเดี๋ยวนะครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "dâai",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "rɔɔ",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "dǐao",
+                  "tone": "rising",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ná",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["can", "wait", "a moment", "okay?"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/street-food/one-more-please-reply-2-male-b75d538db81f.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.24, 1.44, 1.6, 1.9, 2.02],
+                  "ends": [0.74, 1.6, 1.9, 2.02, 2.28],
+                  "length": 2.38
+                }
+              }
+            },
+            "female": {
+              "thai": "ได้ รอเดี๋ยวนะคะ",
+              "particle": "ká",
+              "syllables": [
+                {
+                  "soundSpelling": "dâai",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "rɔɔ",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "dǐao",
+                  "tone": "rising",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ná",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ká",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["can", "wait", "a moment", "okay?"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/street-food/one-more-please-reply-2-female-3f402565e199.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.18, 1.44, 1.62, 1.92, 2.06],
+                  "ends": [0.74, 1.62, 1.92, 2.06, 2.3],
+                  "length": 2.51
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "have-a-fork",
+      "status": "generated",
+      "meaning": "Can I have a fork, please?",
+      "tip": "For a spoon, change sɔ̂m (fork) to chɔ́ɔn (spoon). For chopsticks, say kɔ̌ɔ dtà-gìap nɔ̀i (may I have, chopsticks, a little).",
+      "lines": {
+        "male": {
+          "thai": "ขอส้อมคันนึงครับ",
+          "particle": "kráp",
+          "syllables": [
+            {
+              "soundSpelling": "kɔ̌ɔ",
+              "tone": "rising",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "sɔ̂m",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kan",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "nʉng",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kráp",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["may I have", "fork", "utensil", "one"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/sea/have-a-fork-male-3516d7e70d70.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.16, 0.54, 0.92, 1.18, 1.44],
+              "ends": [0.54, 0.92, 1.18, 1.44, 1.78],
+              "length": 1.93
+            }
+          }
+        },
+        "female": {
+          "thai": "ขอส้อมคันนึงค่ะ",
+          "particle": "kâ",
+          "syllables": [
+            {
+              "soundSpelling": "kɔ̌ɔ",
+              "tone": "rising",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "sɔ̂m",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kan",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "nʉng",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kâ",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["may I have", "fork", "utensil", "one"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/sea/have-a-fork-female-63b4dd3e9d92.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.16, 0.54, 0.88, 1.14, 1.42],
+              "ends": [0.54, 0.88, 1.14, 1.42, 1.72],
+              "length": 1.96
+            }
+          }
+        }
+      },
+      "replyVariants": [
+        {
+          "meaning": "Here you are.",
+          "lines": {
+            "male": {
+              "thai": "นี่ครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "nîi",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["this"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/shopping/see-that-one-reply-2-male-272589672854.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.28, 0.72],
+                  "ends": [0.72, 1.12],
+                  "length": 1.52
+                }
+              }
+            },
+            "female": {
+              "thai": "นี่ค่ะ",
+              "particle": "kâ",
+              "syllables": [
+                {
+                  "soundSpelling": "nîi",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kâ",
+                  "tone": "falling",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["this"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/shopping/see-that-one-reply-2-female-3aa9bdd359d6.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.24, 0.68],
+                  "ends": [0.68, 1.02],
+                  "length": 1.31
+                }
+              }
+            }
+          }
+        },
+        {
+          "meaning": "And a spoon?",
+          "lines": {
+            "male": {
+              "thai": "เอาช้อนด้วยไหมครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "ao",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "chɔ́ɔn",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "dûai",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "mái",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["take", "spoon", "too", "or not?"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/sea/have-a-fork-reply-2-male-93e5ddb8b8e1.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.12, 0.36, 0.76, 0.9, 1.08],
+                  "ends": [0.36, 0.74, 0.9, 1.06, 1.4],
+                  "length": 1.65
+                }
+              }
+            },
+            "female": {
+              "thai": "เอาช้อนด้วยไหมคะ",
+              "particle": "ká",
+              "syllables": [
+                {
+                  "soundSpelling": "ao",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "chɔ́ɔn",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "dûai",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "mái",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ká",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["take", "spoon", "too", "or not?"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/sea/have-a-fork-reply-2-female-eae62b1f8261.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.1, 0.34, 0.74, 0.9, 1.1],
+                  "ends": [0.34, 0.74, 0.9, 1.1, 1.36],
+                  "length": 1.59
                 }
               }
             }
@@ -2311,262 +5118,6 @@
       ]
     },
     {
-      "id": "when-boat-back",
-      "status": "generated",
-      "meaning": "What time does the boat come back?",
-      "tip": "Ask this before you pay, so that you know how long you can stay.",
-      "lines": {
-        "male": {
-          "thai": "เรือกลับกี่โมงครับ",
-          "particle": "kráp",
-          "syllables": [
-            {
-              "soundSpelling": "rʉa",
-              "tone": "mid",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "glàp",
-              "tone": "low",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "gìi",
-              "tone": "low",
-              "joinsNext": true
-            },
-            {
-              "soundSpelling": "moong",
-              "tone": "mid",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "kráp",
-              "tone": "high",
-              "joinsNext": false
-            }
-          ],
-          "wordMeanings": ["boat", "go back", "what time"],
-          "clip": {
-            "url": "https://audio.streetthai.app/preview/sea/when-boat-back-male-695637ee2a2a.mp3",
-            "source": "preview",
-            "timing": {
-              "starts": [0.22, 0.62, 0.96, 1.14, 1.48],
-              "ends": [0.6, 0.96, 1.14, 1.46, 1.74],
-              "length": 1.96
-            }
-          }
-        },
-        "female": {
-          "thai": "เรือกลับกี่โมงคะ",
-          "particle": "ká",
-          "syllables": [
-            {
-              "soundSpelling": "rʉa",
-              "tone": "mid",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "glàp",
-              "tone": "low",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "gìi",
-              "tone": "low",
-              "joinsNext": true
-            },
-            {
-              "soundSpelling": "moong",
-              "tone": "mid",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "ká",
-              "tone": "high",
-              "joinsNext": false
-            }
-          ],
-          "wordMeanings": ["boat", "go back", "what time"],
-          "clip": {
-            "url": "https://audio.streetthai.app/preview/sea/when-boat-back-female-87ec9935083f.mp3",
-            "source": "preview",
-            "timing": {
-              "starts": [0.14, 0.5, 0.84, 1.04, 1.44],
-              "ends": [0.5, 0.84, 1.04, 1.4, 1.66],
-              "length": 1.88
-            }
-          }
-        }
-      },
-      "replyVariants": [
-        {
-          "meaning": "At four in the afternoon.",
-          "lines": {
-            "male": {
-              "thai": "สี่โมงเย็นครับ",
-              "particle": "kráp",
-              "syllables": [
-                {
-                  "soundSpelling": "sìi",
-                  "tone": "low",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "moong",
-                  "tone": "mid",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "yen",
-                  "tone": "mid",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "kráp",
-                  "tone": "high",
-                  "joinsNext": false
-                }
-              ],
-              "wordMeanings": ["four", "o'clock", "late afternoon"],
-              "clip": {
-                "url": "https://audio.streetthai.app/preview/muay-thai/next-class-time-reply-1-male-916b442d4e9a.mp3",
-                "source": "preview",
-                "timing": {
-                  "starts": [0.26, 0.56, 0.84, 1.24],
-                  "ends": [0.56, 0.84, 1.24, 1.54],
-                  "length": 1.67
-                }
-              }
-            },
-            "female": {
-              "thai": "สี่โมงเย็นค่ะ",
-              "particle": "kâ",
-              "syllables": [
-                {
-                  "soundSpelling": "sìi",
-                  "tone": "low",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "moong",
-                  "tone": "mid",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "yen",
-                  "tone": "mid",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "kâ",
-                  "tone": "falling",
-                  "joinsNext": false
-                }
-              ],
-              "wordMeanings": ["four", "o'clock", "late afternoon"],
-              "clip": {
-                "url": "https://audio.streetthai.app/preview/muay-thai/next-class-time-reply-1-female-2c27c2b74fe6.mp3",
-                "source": "preview",
-                "timing": {
-                  "starts": [0.28, 0.58, 0.9, 1.34],
-                  "ends": [0.54, 0.9, 1.32, 1.64],
-                  "length": 1.8
-                }
-              }
-            }
-          }
-        },
-        {
-          "meaning": "After lunch.",
-          "lines": {
-            "male": {
-              "thai": "หลังกินข้าวเที่ยงครับ",
-              "particle": "kráp",
-              "syllables": [
-                {
-                  "soundSpelling": "lǎng",
-                  "tone": "rising",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "gin",
-                  "tone": "mid",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "kâao",
-                  "tone": "falling",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "tîang",
-                  "tone": "falling",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "kráp",
-                  "tone": "high",
-                  "joinsNext": false
-                }
-              ],
-              "wordMeanings": ["after", "eat", "meal", "noon"],
-              "clip": {
-                "url": "https://audio.streetthai.app/preview/sea/when-boat-back-reply-2-male-6d37e4647f77.mp3",
-                "source": "preview",
-                "timing": {
-                  "starts": [0.2, 0.56, 0.86, 1.16, 1.66],
-                  "ends": [0.56, 0.86, 1.16, 1.64, 1.96],
-                  "length": 2.09
-                }
-              }
-            },
-            "female": {
-              "thai": "หลังกินข้าวเที่ยงค่ะ",
-              "particle": "kâ",
-              "syllables": [
-                {
-                  "soundSpelling": "lǎng",
-                  "tone": "rising",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "gin",
-                  "tone": "mid",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "kâao",
-                  "tone": "falling",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "tîang",
-                  "tone": "falling",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "kâ",
-                  "tone": "falling",
-                  "joinsNext": false
-                }
-              ],
-              "wordMeanings": ["after", "eat", "meal", "noon"],
-              "clip": {
-                "url": "https://audio.streetthai.app/preview/sea/when-boat-back-reply-2-female-916e3e3b8a9c.mp3",
-                "source": "preview",
-                "timing": {
-                  "starts": [0.18, 0.5, 0.8, 1.14, 1.64],
-                  "ends": [0.5, 0.8, 1.14, 1.64, 1.96],
-                  "length": 2.22
-                }
-              }
-            }
-          }
-        }
-      ]
-    },
-    {
       "id": "are-we-going-now",
       "status": "generated",
       "meaning": "Is the boat leaving now?",
@@ -2855,6 +5406,262 @@
                   "starts": [0.12, 0.48, 0.74, 0.94, 1.3],
                   "ends": [0.44, 0.74, 0.94, 1.28, 1.56],
                   "length": 1.72
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "when-boat-back",
+      "status": "generated",
+      "meaning": "What time does the boat come back?",
+      "tip": "Ask this before you pay, so that you know how long you can stay.",
+      "lines": {
+        "male": {
+          "thai": "เรือกลับกี่โมงครับ",
+          "particle": "kráp",
+          "syllables": [
+            {
+              "soundSpelling": "rʉa",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "glàp",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "gìi",
+              "tone": "low",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "moong",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kráp",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["boat", "go back", "what time"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/sea/when-boat-back-male-695637ee2a2a.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.22, 0.62, 0.96, 1.14, 1.48],
+              "ends": [0.6, 0.96, 1.14, 1.46, 1.74],
+              "length": 1.96
+            }
+          }
+        },
+        "female": {
+          "thai": "เรือกลับกี่โมงคะ",
+          "particle": "ká",
+          "syllables": [
+            {
+              "soundSpelling": "rʉa",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "glàp",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "gìi",
+              "tone": "low",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "moong",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "ká",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["boat", "go back", "what time"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/sea/when-boat-back-female-87ec9935083f.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.14, 0.5, 0.84, 1.04, 1.44],
+              "ends": [0.5, 0.84, 1.04, 1.4, 1.66],
+              "length": 1.88
+            }
+          }
+        }
+      },
+      "replyVariants": [
+        {
+          "meaning": "At four in the afternoon.",
+          "lines": {
+            "male": {
+              "thai": "สี่โมงเย็นครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "sìi",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "moong",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "yen",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["four", "o'clock", "late afternoon"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/muay-thai/next-class-time-reply-1-male-916b442d4e9a.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.26, 0.56, 0.84, 1.24],
+                  "ends": [0.56, 0.84, 1.24, 1.54],
+                  "length": 1.67
+                }
+              }
+            },
+            "female": {
+              "thai": "สี่โมงเย็นค่ะ",
+              "particle": "kâ",
+              "syllables": [
+                {
+                  "soundSpelling": "sìi",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "moong",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "yen",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kâ",
+                  "tone": "falling",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["four", "o'clock", "late afternoon"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/muay-thai/next-class-time-reply-1-female-2c27c2b74fe6.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.28, 0.58, 0.9, 1.34],
+                  "ends": [0.54, 0.9, 1.32, 1.64],
+                  "length": 1.8
+                }
+              }
+            }
+          }
+        },
+        {
+          "meaning": "After lunch.",
+          "lines": {
+            "male": {
+              "thai": "หลังกินข้าวเที่ยงครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "lǎng",
+                  "tone": "rising",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "gin",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kâao",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "tîang",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["after", "eat", "meal", "noon"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/sea/when-boat-back-reply-2-male-6d37e4647f77.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.2, 0.56, 0.86, 1.16, 1.66],
+                  "ends": [0.56, 0.86, 1.16, 1.64, 1.96],
+                  "length": 2.09
+                }
+              }
+            },
+            "female": {
+              "thai": "หลังกินข้าวเที่ยงค่ะ",
+              "particle": "kâ",
+              "syllables": [
+                {
+                  "soundSpelling": "lǎng",
+                  "tone": "rising",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "gin",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kâao",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "tîang",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kâ",
+                  "tone": "falling",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["after", "eat", "meal", "noon"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/sea/when-boat-back-reply-2-female-916e3e3b8a9c.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.18, 0.5, 0.8, 1.14, 1.64],
+                  "ends": [0.5, 0.8, 1.14, 1.64, 1.96],
+                  "length": 2.22
                 }
               }
             }

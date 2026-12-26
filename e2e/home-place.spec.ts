@@ -33,7 +33,7 @@ test("Start and Play on Home lead to a clip, and Home goes on after the last phr
   await expect(page.getByRole("alert")).toHaveCount(0);
   await page.goBack();
   await expect(
-    page.getByRole("link", { name: `Start: ${titleOf(first.phrases[1])}` }),
+    page.getByRole("link", { name: `Continue: ${titleOf(first.phrases[1])}` }),
   ).toBeVisible();
 
   const opened = [...first.phrases, ...second.phrases.slice(0, 1)];
@@ -44,7 +44,7 @@ test("Start and Play on Home lead to a clip, and Home goes on after the last phr
   await recordScenes(page);
   await page.reload();
   await expect(
-    page.getByRole("link", { name: `Start: ${titleOf(second.phrases[1])}` }),
+    page.getByRole("link", { name: `Continue: ${titleOf(second.phrases[1])}` }),
   ).toBeVisible();
   await expect.poll(() => scenesSeen(page)).toEqual([second.title]);
 });

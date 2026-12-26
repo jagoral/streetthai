@@ -58,6 +58,26 @@ test("a first visit shows the first Scene in grey, names its first phrase and ha
   expect(links.map((link) => link.getAttribute("href"))).toEqual([wayOn.path]);
 });
 
+test("one line says what the drawing is until a phrase is done, and not on a low screen", async () => {
+  mountHome();
+  const line = page.getByText(
+    "Each line is one phrase. Its shape shows how your voice moves in the first sound.",
+  );
+  await expect.element(line).toBeVisible();
+  for (const [width, height] of [
+    [360, 568],
+    [800, 360],
+  ] as const) {
+    await page.viewport(width, height);
+    await expect.element(line, { message: "Start needs the room" }).not.toBeVisible();
+  }
+  for (const routes of mounted.splice(0)) routes.unmount();
+  await page.viewport(414, 896);
+  mountHome({ opened: ["not-spicy"] });
+  await expect.element(page.getByRole("link", { name: /^Continue: / })).toBeVisible();
+  await expect.element(line).not.toBeInTheDocument();
+});
+
 test("the phrases done in the Scene have their colour, and the ball waits at the next one", async () => {
   mountHome({ opened: ["not-spicy", "no-chili"] });
 
@@ -67,7 +87,7 @@ test("the phrases done in the Scene have their colour, and the ball waits at the
   expect(all("path-stroke-done")).toHaveLength(2);
   expectBallAt(2);
   await expect
-    .element(page.getByRole("link", { name: "Start: One bottle of plain water, please" }))
+    .element(page.getByRole("link", { name: "Continue: One bottle of plain water, please" }))
     .toBeVisible();
 });
 
@@ -206,7 +226,7 @@ test.each([
   async (width, height, opened) => {
     await page.viewport(width, height);
     mountHome({ opened: courseUpTo(frozenCatalog, opened) });
-    const start = page.getByRole("link", { name: /^Start: / });
+    const start = page.getByRole("link", { name: /^Continue: / });
     await expect.element(start).toBeVisible();
     const main = page.getByRole("main").element();
     const spaceAboveBar = 16;

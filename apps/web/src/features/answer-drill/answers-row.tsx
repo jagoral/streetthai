@@ -1,7 +1,7 @@
 import type { ListAccess } from "../../billing/last-access.ts";
 import { openerIn, useOpener, type FocusReturn } from "../../lib/focus-return.ts";
 import { PracticeRow } from "../topics/practice-row.tsx";
-import { answersDetail, answersPicture, answersTitle } from "./answers-words.ts";
+import { answersDetail, answersPicture, answersTitle, opensLaterThan } from "./answers-words.ts";
 
 export interface AnswersRowProps {
   /** The Learner's access, or `undefined` while the app does not know it. */
@@ -22,6 +22,7 @@ export function AnswersRow({ access, met, list, focusReturn }: AnswersRowProps) 
       title={answersTitle}
       detail={answersDetail(access, met)}
       picture={answersPicture}
+      hasArrow={!opensLaterThan(met)}
       opener={opener}
     />
   );

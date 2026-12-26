@@ -60,6 +60,53 @@
       }
     },
     {
+      "id": "word-half",
+      "status": "generated",
+      "meaning": "half",
+      "lines": {
+        "male": {
+          "thai": "ครึ่ง",
+          "syllables": [
+            {
+              "soundSpelling": "krʉ̂ng",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["half"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/numbers/word-half-male-5e6b4710c86d.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.38],
+              "ends": [0.86],
+              "length": 1.07
+            }
+          }
+        },
+        "female": {
+          "thai": "ครึ่ง",
+          "syllables": [
+            {
+              "soundSpelling": "krʉ̂ng",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["half"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/numbers/word-half-female-8177ede251f0.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.12],
+              "ends": [0.58],
+              "length": 0.81
+            }
+          }
+        }
+      }
+    },
+    {
       "id": "word-one",
       "status": "generated",
       "meaning": "one",
@@ -722,53 +769,6 @@
               "starts": [0.22],
               "ends": [0.78],
               "length": 0.91
-            }
-          }
-        }
-      }
-    },
-    {
-      "id": "word-half",
-      "status": "generated",
-      "meaning": "half",
-      "lines": {
-        "male": {
-          "thai": "ครึ่ง",
-          "syllables": [
-            {
-              "soundSpelling": "krʉ̂ng",
-              "tone": "falling",
-              "joinsNext": false
-            }
-          ],
-          "wordMeanings": ["half"],
-          "clip": {
-            "url": "https://audio.streetthai.app/preview/numbers/word-half-male-5e6b4710c86d.mp3",
-            "source": "preview",
-            "timing": {
-              "starts": [0.38],
-              "ends": [0.86],
-              "length": 1.07
-            }
-          }
-        },
-        "female": {
-          "thai": "ครึ่ง",
-          "syllables": [
-            {
-              "soundSpelling": "krʉ̂ng",
-              "tone": "falling",
-              "joinsNext": false
-            }
-          ],
-          "wordMeanings": ["half"],
-          "clip": {
-            "url": "https://audio.streetthai.app/preview/numbers/word-half-female-8177ede251f0.mp3",
-            "source": "preview",
-            "timing": {
-              "starts": [0.12],
-              "ends": [0.58],
-              "length": 0.81
             }
           }
         }

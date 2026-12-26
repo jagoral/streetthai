@@ -227,7 +227,7 @@ test("Help stays readable when the browser blocks storage", async () => {
 test("Down and Up go from page to page and replace the address", async () => {
   const { router } = await mount("/settings/polite");
   await expect.element(title("Polite word")).toBeVisible();
-  await expect.element(row("Polite word, kráp, open")).toBeVisible();
+  await expect.element(row("Polite word, Not set, open")).toBeVisible();
   await userEvent.keyboard("{ArrowDown}");
   await expect.element(title("Help and legal")).toBeVisible();
   expect(router.state.location.pathname).toBe("/settings/help");
@@ -258,7 +258,7 @@ test("a polite word thumps under the mouse and an arrow, and Space then plays th
   const { setting, audio } = await mount("/settings/polite");
   const sounds = new FakeClickSounds();
   onTestFinished(watchPresses(window, { sounds, setting }));
-  await expect.element(row("Polite word, kráp, open")).toBeVisible();
+  await expect.element(row("Polite word, Not set, open")).toBeVisible();
   await choice("female").click();
   await expect.element(row("Polite word, kâ, open")).toBeVisible();
   expect(sounds.heard.splice(0)).toEqual(["option"]);
@@ -275,10 +275,22 @@ test("a polite word thumps under the mouse and an arrow, and Space then plays th
   await expect.poll(() => audio.started.length).toBe(length + 1);
 });
 
+test("the first choice can be the word that the app says already, and it plays", async () => {
+  const { audio, connection } = await mount("/settings/polite");
+  await expect.element(row("Polite word, Not set, open")).toBeVisible();
+  await choice("male").click();
+  await expect.element(row("Polite word, kráp, open")).toBeVisible();
+  await expect.element(choice("male")).toBeChecked();
+  expect(audio.started).toEqual([takeaway.lines.male.clip?.url]);
+  const { db } = await connection.open();
+  await expect.poll(() => db.politeParticle()).toBe("krap");
+});
+
 test("a click on a polite word plays it and saves it for the whole app", async () => {
   const { audio, connection } = await mount("/settings/polite");
-  await expect.element(choice("male")).toBeChecked();
-  await expect.element(row("Polite word, kráp, open")).toBeVisible();
+  await expect.element(row("Polite word, Not set, open")).toBeVisible();
+  await expect.element(choice("male")).not.toBeChecked();
+  await expect.element(choice("female")).not.toBeChecked();
   await userEvent.keyboard(" ");
   expect(audio.started).toEqual([takeaway.lines.male.clip?.url]);
   await userEvent.keyboard(" ");

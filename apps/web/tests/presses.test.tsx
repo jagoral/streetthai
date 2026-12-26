@@ -226,6 +226,7 @@ const screens: readonly Screen[] = [
         {...homeSource(topicCatalog)}
         first={undefined}
         focusReturn={createFocusReturn()}
+        memory={createStageMemory()}
         {...{ audio, slower, voice, onVoiceChange, motion }}
       />
     ),

@@ -19,6 +19,7 @@ import {
   type Speaker,
   type StepKey,
 } from "./conversation-steps.ts";
+import { whyHighPoliteWord } from "../../lib/high-polite-word.ts";
 
 /** A note under the line. The part in `now` is what the Learner does now, and stands out. */
 export interface Note {
@@ -208,21 +209,21 @@ export function noteOf(
             after: ". Listen first, then say it aloud or in your head. The microphone is off.",
             letter: newVowel,
           };
-    case "ask-name":
+    case "ask-name": {
+      if (voice === "female") {
+        const text = whyHighPoliteWord(voice, "question");
+        return isNow ? { now: "Now say it.", text } : { text: `Listen first. ${text}` };
+      }
       return isNow
-        ? {
-            now: "Now say it.",
-            text: voice === "female" ? `In a question, ${female} becomes ${lastSound(step)}.` : "",
-          }
+        ? listenFirst
         : { text: "Listen first. With the polite word, you can ask anyone you have just met." };
+    }
     case "name":
       return {
         text: "Thai often leaves out “I” and “my”. This line says: name, Bee, polite word.",
       };
     case "ask-country":
-      return voice === "male"
-        ? { text: `In a question, women say ${lastSound(step)}.` }
-        : undefined;
+      return voice === "male" ? { text: whyHighPoliteWord(voice, "question") } : undefined;
     case "own-country":
       if (run.isOpen)
         return {
@@ -317,10 +318,6 @@ function talkNote(
 }
 
 /** The polite word that ends the line, which a woman says in another tone in a question. */
-function lastSound({ words }: ConversationStep): string {
-  return spelled(words.at(-1)?.syllables ?? []);
-}
-
 /** Its bar looks like deleted text inside a word, so it stands alone too. The sound intro teaches it again. */
 const newVowel: LetterHelp = {
   letter: "ʉ",

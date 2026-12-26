@@ -66,6 +66,23 @@
       }
     ]
   },
+  "learning-thai": {
+    "meaning": "I'm learning Thai.",
+    "tip": "Say it when people switch to English, or when they speak too fast.",
+    "line": "เรียน=rian:m=learn ภาษา=paa:m-sǎa:r=language ไทย=tai:m=Thai อยู่=yùu:l=right_now *",
+    "replies": [
+      {
+        "meaning": "I'll speak slowly.",
+        "question": false,
+        "line": "เดี๋ยว=dǐao:r พูด=pûut:f ช้า=cháa:h ๆ=cháa:h _ นะ=ná:h *"
+      },
+      {
+        "meaning": "You're really good!",
+        "question": false,
+        "line": "เก่ง=gèng:l มาก=mâak:f เลย=ləəi:m *"
+      }
+    ]
+  },
   "less-sweet": {
     "meaning": "Less sweet, please.",
     "tip": "Say it when you order a drink. If they ask what percent, say hâa-sìp, fifty, for half sweet.",
@@ -148,40 +165,6 @@
         "meaning": "Do you have small change?",
         "question": true,
         "line": "มี=mii:m เศษ=sèet:l ไหม=mái:h *"
-      }
-    ]
-  },
-  "say-that-again": {
-    "meaning": "Could you say that again?",
-    "tip": "Say this to hear all of it again. If they spoke too fast, say chûai pûut cháa cháa nɔ̀i, please speak a bit slower.",
-    "line": "ขอ=kɔ̌ɔ:r=may_I_have อีก=ìik:l=one_more ที=tii:m=time *",
-    "replies": [
-      {
-        "meaning": "Sure.",
-        "question": false,
-        "line": "ได้=dâai:f *"
-      },
-      {
-        "meaning": "I'll write it down.",
-        "question": false,
-        "line": "เดี๋ยว=dǐao:r เขียน=kǐan:r ให้=hâi:f นะ=ná:h *"
-      }
-    ]
-  },
-  "speak-a-little-thai": {
-    "meaning": "I can speak a little Thai.",
-    "tip": "Say it when someone asks if you speak Thai, or when they answer you in English.",
-    "line": "พูด=pûut:f=speak ไทย=tai:m=Thai ได้=dâai:f=can นิดหน่อย=nít:h-nɔ̀i:l=a_little *",
-    "replies": [
-      {
-        "meaning": "You speak really well!",
-        "question": false,
-        "line": "พูด=pûut:f เก่ง=gèng:l มาก=mâak:f เลย=ləəi:m *"
-      },
-      {
-        "meaning": "Where did you learn?",
-        "question": true,
-        "line": "ไป=bpai:m เรียน=rian:m ที่ไหน=tîi:f-nǎi:r มา=maa:m *"
       }
     ]
   },

@@ -1,4 +1,9 @@
-import type { PhraseSummary } from "@streetthai/content";
+import {
+  lineWords,
+  type ContentCatalog,
+  type PhraseLine,
+  type PhraseSummary,
+} from "@streetthai/content";
 import { useState } from "react";
 import { afterEach, expect, test } from "vitest";
 import { page, userEvent } from "vitest/browser";
@@ -24,11 +29,13 @@ import {
 import { FakeAudioPlayer } from "./fake-audio-player.ts";
 import { FakeRideMotion } from "./fake-ride-motion.ts";
 import { courseUpTo, homeSource } from "./home-source.ts";
-import { frozenCatalog } from "./frozen-pack.ts";
+import { frozenCatalog, frozenPack } from "./frozen-pack.ts";
 import { asTitle } from "../src/lib/as-title.ts";
+import { createStageMemory } from "../src/stage/stage-memory.ts";
 import { boxOf, expectReadable, saidAfterSound, settle, soundBegins } from "./screen-checks.ts";
 
 const content = await loadHomeContent(frozenCatalog);
+const wordSwitch = page.getByRole("button", { name: "Word by word" });
 
 useRidePage([1280, 800]);
 
@@ -102,7 +109,7 @@ test("Previous phrase goes back and plays, and Next phrase then leads through th
   expect(boxOf(nextPhrase().element())).toEqual(place);
   expect(places.read().opened).toEqual([first, second].map(({ id }) => id));
   expect(coloured().slice(0, 4)).toEqual([true, true, false, false]);
-  await expect.element(page.getByText("2 of 5 so far", { exact: true })).toBeVisible();
+  await expect.element(page.getByText("2 of 5 phrases done", { exact: true })).toBeVisible();
 
   for (const { meaning } of [second, third, fourth]) {
     await nextPhrase().click();
@@ -196,7 +203,7 @@ test("a phrase is done once it was heard, and the ball stays with it", async () 
   expect(places.read().opened).toEqual([]);
   await soundBegins(audio);
   audio.finish();
-  await expect.element(page.getByText("1 of 5 so far", { exact: true })).toBeVisible();
+  await expect.element(page.getByText("1 of 5 phrases done", { exact: true })).toBeVisible();
   expect(places.read().opened).toEqual(["not-spicy"]);
   await expect.element(phrase("Not spicy, please.")).toBeVisible();
   await expect.element(page.getByText("1 of 5")).toBeInTheDocument();
@@ -210,7 +217,7 @@ test("in a new visit Previous leads to the opened phrase directly before, and Ne
   await expect.element(phrase("I'll take it to go, please.")).toBeVisible();
   await expect.poll(() => audio.started).toHaveLength(1);
   expect(places.read().opened).toEqual(opened);
-  await expect.element(page.getByText("2 of 5 so far", { exact: true })).toBeVisible();
+  await expect.element(page.getByText("2 of 5 phrases done", { exact: true })).toBeVisible();
   expect(coloured()).toEqual([true, true, false, false, false]);
   await nextPhrase().click();
   await expect.element(phrase("Less sweet, please.")).toBeVisible();
@@ -218,29 +225,29 @@ test("in a new visit Previous leads to the opened phrase directly before, and Ne
 
 test("a phrase that only stands on Home is not done, until it was heard or Next phrase leaves it", async () => {
   const { audio, places } = mountHome();
-  const count = page.getByText(/^\d of 5 so far$/);
+  const count = page.getByText(/^\d of 5 phrases done$/);
   await expect.element(nextPhrase()).toBeVisible();
   expect(count.elements()).toEqual([]);
   expect(coloured()).toEqual([false, false, false, false, false]);
   await userEvent.keyboard(" ");
   await soundBegins(audio);
   await userEvent.keyboard(" ");
-  await expect.element(count).toHaveTextContent("1 of 5 so far");
+  await expect.element(count).toHaveTextContent("1 of 5 phrases done");
   await nextPhrase().click();
-  await expect.element(count).toHaveTextContent("1 of 5 so far");
+  await expect.element(count).toHaveTextContent("1 of 5 phrases done");
   await nextPhrase().click();
-  await expect.element(count).toHaveTextContent("2 of 5 so far");
+  await expect.element(count).toHaveTextContent("2 of 5 phrases done");
   await previousPhrase().click();
-  await expect.element(count).toHaveTextContent("2 of 5 so far");
+  await expect.element(count).toHaveTextContent("2 of 5 phrases done");
   expect(places.read().opened).toHaveLength(2);
 });
 
 test("a sentence that a Build-up ended in counts as done, and does not move Home", async () => {
   const { places } = mountHome({ opened: courseUpTo(frozenCatalog, "how-much") });
   await expect.element(phrase("I'll take it to go, please.")).toBeVisible();
-  await expect.element(page.getByText("1 of 5 so far", { exact: true })).toBeVisible();
+  await expect.element(page.getByText("1 of 5 phrases done", { exact: true })).toBeVisible();
   places.build({ id: "pay-by-scan" });
-  await expect.element(page.getByText("2 of 5 so far", { exact: true })).toBeVisible();
+  await expect.element(page.getByText("2 of 5 phrases done", { exact: true })).toBeVisible();
   expect(coloured()).toEqual([true, false, false, true, false]);
   await expect.element(phrase("I'll take it to go, please.")).toBeVisible();
 });
@@ -272,7 +279,7 @@ test("a phrase opened ahead has its colour, and Home stays before it with the fi
   mountHome({ opened: [...courseUpTo(frozenCatalog, "how-much"), "pay-cash"] });
   await expect.element(phrase("I'll take it to go, please.")).toBeVisible();
   expect(coloured()).toEqual([true, false, false, false, true]);
-  await expect.element(page.getByText("2 of 5 so far", { exact: true })).toBeVisible();
+  await expect.element(page.getByText("2 of 5 phrases done", { exact: true })).toBeVisible();
 });
 
 test("the polite word changes the words without playing, and a click on it keeps Space for Play", async () => {
@@ -337,6 +344,22 @@ test("Home has no link to Food or to the prices, and reads the line as Thai", as
   );
 });
 
+test("Word by word shows what each word means, by click and by key, and stays on for the next phrase", async () => {
+  const { audio } = mountHome({ catalog: withMeanings });
+  await expect.element(wordSwitch).toHaveAttribute("aria-pressed", "false");
+  const meanings = page.getByRole("list", { name: "Word by word" });
+  expect(meanings.query()).toBeNull();
+  await wordSwitch.click();
+  await expect.element(meanings).toBeInTheDocument();
+  expect(audio.started).toEqual([]);
+  await userEvent.keyboard("{ArrowRight}");
+  await expect.element(phrase("Not spicy, please.")).not.toBeInTheDocument();
+  await expect.element(meanings).toBeInTheDocument();
+  await userEvent.keyboard("w");
+  await expect.element(wordSwitch).toHaveAttribute("aria-pressed", "false");
+  expect(meanings.query()).toBeNull();
+});
+
 test.each([1024, 1280, 1920])(
   "at %i px Next phrase stands at the right margin, also beside a sound error",
   async (width) => {
@@ -357,13 +380,15 @@ test.each([1024, 1280, 1920])(
   },
 );
 
-test("Tab goes from Play to Slower to Next phrase", async () => {
-  mountHome();
+test("Tab goes from Play to Slower to Word by word to Next phrase", async () => {
+  mountHome({ catalog: withMeanings });
   await expect.element(phrase("Not spicy, please.")).toBeVisible();
   const stop = play("Not spicy, please.").element();
   if (stop instanceof HTMLElement) stop.focus();
   await userEvent.keyboard("{Tab}");
   await expect.element(page.getByRole("button", { name: "Slower" })).toHaveFocus();
+  await userEvent.keyboard("{Tab}");
+  await expect.element(wordSwitch).toHaveFocus();
   await userEvent.keyboard("{Tab}");
   await expect.element(nextPhrase()).toHaveFocus();
 });
@@ -399,10 +424,11 @@ interface MountedHome {
 interface HomeSetup {
   /** The phrases the Learner has opened, the last one last. */
   opened?: readonly string[];
+  catalog?: ContentCatalog;
 }
 
-function mountHome({ opened = [] }: HomeSetup = {}): MountedHome {
-  const source = homeSource(frozenCatalog, opened);
+function mountHome({ opened = [], catalog = frozenCatalog }: HomeSetup = {}): MountedHome {
+  const source = homeSource(catalog, opened);
   const audio = new FakeAudioPlayer();
   const motion = new FakeRideMotion();
   const slower = createSlowerStore();
@@ -423,6 +449,7 @@ function mountHome({ opened = [] }: HomeSetup = {}): MountedHome {
               voice={voice}
               onVoiceChange={setVoice}
               focusReturn={focusReturn}
+              memory={createStageMemory()}
               motion={motion}
             />
           );
@@ -431,6 +458,25 @@ function mountHome({ opened = [] }: HomeSetup = {}): MountedHome {
     ],
   });
   return { audio, motion, places: source.places };
+}
+
+const explainedCards = new Map(
+  frozenPack.phrases.map((card) => {
+    const { male, female } = card.lines;
+    const lines = { male: explained(male), female: explained(female) };
+    return [card.id, { ...card, lines }] as const;
+  }),
+);
+
+/** The frozen library, with a meaning for each word of the learner's lines. */
+const withMeanings: ContentCatalog = {
+  ...frozenCatalog,
+  peekPhrase: (id) => explainedCards.get(id),
+};
+
+function explained(line: PhraseLine): PhraseLine {
+  const words = lineWords(line).filter(({ isParticle }) => !isParticle);
+  return { ...line, wordMeanings: words.map((_, index) => `word ${index + 1}`) };
 }
 
 function firstPhrase() {

@@ -38,17 +38,6 @@ export const plans: MapTopic = {
             "Fine with friends. To someone you have just met it can sound like asking for a date.",
         },
         {
-          id: "lets-go-eat",
-          meaning: "Let's go eat!",
-          intent: "Suggest going out for food together.",
-          hint: "In the line, kâao means meal. The tip does not repeat what kâao means: it says that the line works for one friend or a whole group.",
-          sentence: "statement",
-          to: "friend",
-          verbs: ["eat", "go"],
-          warnings: [],
-          replies: ["Let's go!", "Where shall we eat?"],
-        },
-        {
           id: "cant-go-today",
           meaning: "I can't go today.",
           intent: "Turn down an invitation without a long excuse.",
@@ -58,6 +47,17 @@ export const plans: MapTopic = {
           verbs: ["go", "can"],
           warnings: ["word-for-word"],
           replies: ["What a pity!", "That's OK, next time."],
+        },
+        {
+          id: "lets-go-eat",
+          meaning: "Let's go eat!",
+          intent: "Suggest going out for food together.",
+          hint: "In the line, kâao means meal. The tip does not repeat what kâao means: it says that the line works for one friend or a whole group.",
+          sentence: "statement",
+          to: "friend",
+          verbs: ["eat", "go"],
+          warnings: [],
+          replies: ["Let's go!", "Where shall we eat?"],
         },
         {
           id: "where-shall-we-meet",
@@ -147,8 +147,8 @@ export const plans: MapTopic = {
       ],
     },
     {
-      id: "at-dinner",
-      title: "At dinner",
+      id: "way-to-dinner",
+      title: "On the way to dinner",
       phrases: [
         {
           id: "on-my-way",
@@ -191,6 +191,12 @@ export const plans: MapTopic = {
           warnings: [],
           replies: ["No worries, I just got here.", "Was there traffic?"],
         },
+      ],
+    },
+    {
+      id: "at-dinner",
+      title: "At dinner",
+      phrases: [
         {
           id: "cheers",
           meaning: "Cheers!",
@@ -201,18 +207,6 @@ export const plans: MapTopic = {
           warnings: [],
           replies: [],
           cue: "Nat lifts a glass.",
-        },
-        {
-          id: "so-full",
-          meaning: "I'm so full!",
-          intent:
-            "Say happily that you cannot eat any more. It also turns down more food politely.",
-          hint: "Keep the line, the Word Meanings, the tip and the other reply exactly. Only the reply that asked 'Really?' changes: the recorded voice says that word wrongly, so do not use it.",
-          sentence: "statement",
-          to: "friend",
-          verbs: [],
-          warnings: [],
-          replies: ["Have a little more!", "Was it good?"],
         },
         {
           id: "what-did-you-do-yesterday",
@@ -226,12 +220,18 @@ export const plans: MapTopic = {
           replies: ["I stayed at home.", "I went to the sea."],
           localUse: "Best once you are already chatting.",
         },
-      ],
-    },
-    {
-      id: "the-next-plan",
-      title: "Before you say goodbye",
-      phrases: [
+        {
+          id: "so-full",
+          meaning: "I'm so full!",
+          intent:
+            "Say happily that you cannot eat any more. It also turns down more food politely.",
+          hint: "Keep the line, the Word Meanings, the tip and the other reply exactly. Only the reply that asked 'Really?' changes: the recorded voice says that word wrongly, so do not use it.",
+          sentence: "statement",
+          to: "friend",
+          verbs: [],
+          warnings: [],
+          replies: ["Have a little more!", "Was it good?"],
+        },
         {
           id: "want-to-go-to-the-sea",
           meaning: "I want to go to the sea.",

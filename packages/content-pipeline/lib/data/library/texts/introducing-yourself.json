@@ -45,9 +45,29 @@
     "meaning": "I'm from Australia.",
     "line": "มา=maa:m=come จาก=jàak:l=from ออสเตรเลีย=ɔ́t:h-dtree:m-lia:m=Australia *"
   },
+  "from-austria": {
+    "meaning": "I'm from Austria.",
+    "line": "มา=maa:m=come จาก=jàak:l=from ออสเตรีย=ɔ́t:h-dtria:m=Austria *"
+  },
+  "from-belgium": {
+    "meaning": "I'm from Belgium.",
+    "line": "มา=maa:m=come จาก=jàak:l=from เบลเยียม=been:m-yîam:f=Belgium *"
+  },
   "from-canada": {
     "meaning": "I'm from Canada.",
     "line": "มา=maa:m=come จาก=jàak:l=from แคนาดา=kɛɛ:m-naa:m-daa:m=Canada *"
+  },
+  "from-china": {
+    "meaning": "I'm from China.",
+    "line": "มา=maa:m=come จาก=jàak:l=from จีน=jiin:m=China *"
+  },
+  "from-denmark": {
+    "meaning": "I'm from Denmark.",
+    "line": "มา=maa:m=come จาก=jàak:l=from เดนมาร์ก=den:m-màak:l=Denmark *"
+  },
+  "from-finland": {
+    "meaning": "I'm from Finland.",
+    "line": "มา=maa:m=come จาก=jàak:l=from ฟินแลนด์=fin:m-lɛɛn:m=Finland *"
   },
   "from-france": {
     "meaning": "I'm from France.",
@@ -61,13 +81,69 @@
     "meaning": "I'm from India.",
     "line": "มา=maa:m=come จาก=jàak:l=from อินเดีย=in:m-dia:m=India *"
   },
+  "from-ireland": {
+    "meaning": "I'm from Ireland.",
+    "line": "มา=maa:m=come จาก=jàak:l=from ไอร์แลนด์=ai:m-lɛɛn:m=Ireland *"
+  },
+  "from-israel": {
+    "meaning": "I'm from Israel.",
+    "line": "มา=maa:m=come จาก=jàak:l=from อิสราเอล=ìt:l-sà:l-raa:m-een:m=Israel *"
+  },
+  "from-italy": {
+    "meaning": "I'm from Italy.",
+    "line": "มา=maa:m=come จาก=jàak:l=from อิตาลี=ì:l-dtaa:m-lîi:f=Italy *"
+  },
   "from-japan": {
     "meaning": "I'm from Japan.",
     "line": "มา=maa:m=come จาก=jàak:l=from ญี่ปุ่น=yîi:f-bpùn:l=Japan *"
   },
+  "from-malaysia": {
+    "meaning": "I'm from Malaysia.",
+    "line": "มา=maa:m=come จาก=jàak:l=from มาเลเซีย=maa:m-lee:m-sia:m=Malaysia *"
+  },
+  "from-new-zealand": {
+    "meaning": "I'm from New Zealand.",
+    "line": "มา=maa:m=come จาก=jàak:l=from นิวซีแลนด์=niu:m-sii:m-lɛɛn:m=New_Zealand *"
+  },
+  "from-norway": {
+    "meaning": "I'm from Norway.",
+    "line": "มา=maa:m=come จาก=jàak:l=from นอร์เวย์=nɔɔ:m-wee:m=Norway *"
+  },
   "from-poland": {
     "meaning": "I'm from Poland.",
     "line": "มา=maa:m=come จาก=jàak:l=from โปแลนด์=bpoo:m-lɛɛn:m=Poland *"
+  },
+  "from-russia": {
+    "meaning": "I'm from Russia.",
+    "line": "มา=maa:m=come จาก=jàak:l=from รัสเซีย=rát:h-sia:m=Russia *"
+  },
+  "from-singapore": {
+    "meaning": "I'm from Singapore.",
+    "line": "มา=maa:m=come จาก=jàak:l=from สิงคโปร์=sǐng:r-ká:h-bpoo:m=Singapore *"
+  },
+  "from-south-korea": {
+    "meaning": "I'm from Korea.",
+    "line": "มา=maa:m=come จาก=jàak:l=from เกาหลี=gao:m-lǐi:r=Korea *"
+  },
+  "from-spain": {
+    "meaning": "I'm from Spain.",
+    "line": "มา=maa:m=come จาก=jàak:l=from สเปน=sà:l-bpeen:m=Spain *"
+  },
+  "from-sweden": {
+    "meaning": "I'm from Sweden.",
+    "line": "มา=maa:m=come จาก=jàak:l=from สวีเดน=sà:l-wii:m-den:m=Sweden *"
+  },
+  "from-switzerland": {
+    "meaning": "I'm from Switzerland.",
+    "line": "มา=maa:m=come จาก=jàak:l=from สวิตเซอร์แลนด์=sà:l-wít:h-səə:m-lɛɛn:m=Switzerland *"
+  },
+  "from-the-netherlands": {
+    "meaning": "I'm from the Netherlands.",
+    "line": "มา=maa:m=come จาก=jàak:l=from เนเธอร์แลนด์=nee:m-tə̂ə:f-lɛɛn:m=the_Netherlands *"
+  },
+  "from-the-philippines": {
+    "meaning": "I'm from the Philippines.",
+    "line": "มา=maa:m=come จาก=jàak:l=from ฟิลิปปินส์=fí:h-líp:h-bpin:m=the_Philippines *"
   },
   "from-the-us": {
     "meaning": "I'm from the US.",
@@ -147,14 +223,14 @@
     "line": "อยู่=yùu:l=live ที่นี่=tîi:f-nîi:f=here *",
     "replies": [
       {
+        "meaning": "Where are you from?",
+        "question": true,
+        "line": "มา=maa:m จาก=jàak:l ไหน=nǎi:r *"
+      },
+      {
         "meaning": "I live here too.",
         "question": false,
         "line": "อยู่=yùu:l ที่นี่=tîi:f-nîi:f เหมือนกัน=mʉ̌an:r-gan:m *"
-      },
-      {
-        "meaning": "Do you like it here?",
-        "question": true,
-        "line": "ชอบ=chɔ̂ɔp:f ที่นี่=tîi:f-nîi:f ไหม=mái:h *"
       }
     ]
   },

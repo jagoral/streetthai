@@ -22,7 +22,7 @@ test("the last row names the word that the phrase says, or no word", () => {
     "Use “red” in a phrase",
   ]);
   const { saidWordId: _saidWordId, ...set } = setOf("fruits");
-  expect(closingTitle(set)).toBe("Use a word in a phrase");
+  expect(closingTitle(set)).toBe("A phrase for these words");
 });
 
 test("a count of one word has no s", () => {

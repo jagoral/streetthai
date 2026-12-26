@@ -42,6 +42,8 @@ export interface AnswerQuestionStageProps {
   total: number;
   onVoiceChange: (voice: Voice) => void;
   audio: AudioPlayer;
+  /** What the Learner reads under the words after the pick, such as why the polite word is another one. */
+  note?: string | undefined;
   pick: string | undefined;
   onPick: (meaning: string) => void;
   onNext: () => void;
@@ -66,6 +68,7 @@ export function AnswerQuestionStage({
   total,
   onVoiceChange,
   audio,
+  note,
   pick,
   onPick,
   onNext,
@@ -223,6 +226,11 @@ export function AnswerQuestionStage({
             <HopLine window={window} hops={hops} />
           )}
         </div>
+        {isAnswered && note !== undefined && (
+          <p className="shrink-0 pb-4 text-ui-md text-muted-foreground grand:text-ui-lead">
+            {note}
+          </p>
+        )}
         <p
           ref={result}
           id={taskId}

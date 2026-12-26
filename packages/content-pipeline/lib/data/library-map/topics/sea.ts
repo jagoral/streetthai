@@ -5,10 +5,10 @@ export const sea: MapTopic = {
   title: "A day by the sea",
   access: "pass",
   time: "9 am",
-  promise: "Go swimming, rent a mat and take a boat.",
+  promise: "Go swimming, have lunch by the sea and take a boat.",
   bestKnown: "lets-go-swimming",
   story:
-    "You and Nat take the first bus to the sea. You swim, rent a mat and sit on the sand. Then you take a small boat to an island.",
+    "You and Nat go to the sea. You swim, sit on a mat in the shade and have lunch by the water. Then you take a small boat to an island.",
   cultureNotes: [],
   scenes: [
     {
@@ -60,17 +60,6 @@ export const sea: MapTopic = {
           replies: ["Yes, it's very cold!", "I think it's nice."],
         },
         {
-          id: "one-mat",
-          meaning: "One mat, please.",
-          intent: "Rent a beach mat: ask for, mat, one, with the right counting word.",
-          hint: "The tip, in exactly these words: Say sʉ̀a, mat, low from the start; sʉ̂a with a falling voice means shirt. For a chair, say kɔ̌ɔ gâo-îi dtua nʉng.",
-          sentence: "statement",
-          to: "seller",
-          verbs: ["ask-for"],
-          warnings: [],
-          replies: ["Fifty baht.", "Would you like an umbrella too?"],
-        },
-        {
           id: "shower-here",
           meaning: "Is there a shower here?",
           intent:
@@ -101,6 +90,17 @@ export const sea: MapTopic = {
           replies: ["Of course. Over there, under the trees.", "The shade is full now."],
         },
         {
+          id: "one-mat",
+          meaning: "One mat, please.",
+          intent: "Rent a beach mat: ask for, mat, one, with the right counting word.",
+          hint: "The tip, in exactly these words: Say sʉ̀a, mat, low from the start; sʉ̂a with a falling voice means shirt. For a chair, say kɔ̌ɔ gâo-îi dtua nʉng.",
+          sentence: "statement",
+          to: "seller",
+          verbs: ["ask-for"],
+          warnings: [],
+          replies: ["Fifty baht.", "Would you like an umbrella too?"],
+        },
+        {
           id: "one-coconut",
           meaning: "One coconut, please.",
           intent:
@@ -123,18 +123,6 @@ export const sea: MapTopic = {
           verbs: ["ask-for"],
           warnings: [],
           replies: ["One glass or a bucket?", "Sure, one moment."],
-        },
-        {
-          id: "well-share-everything",
-          meaning: "We'll share everything.",
-          intent:
-            "Tell the staff that all dishes are for everybody at the table, as Thais eat: eat together, or share, everything. What people really say in a restaurant.",
-          hint: "The tip: in Thailand people order a few dishes for the table and everybody takes a little at a time. The first reply asks how many empty plates they want: take, plate, how many, with the counting word for plates.",
-          sentence: "statement",
-          to: "staff",
-          verbs: ["eat"],
-          warnings: [],
-          replies: ["How many plates?", "I will put it in the middle."],
         },
       ],
     },
@@ -188,6 +176,18 @@ export const sea: MapTopic = {
           verbs: [],
           warnings: [],
           replies: ["Yes, very spicy.", "Only a little."],
+        },
+        {
+          id: "well-share-everything",
+          meaning: "We'll share everything.",
+          intent:
+            "Tell the staff that all dishes are for everybody at the table, as Thais eat: eat together, or share, everything. What people really say in a restaurant.",
+          hint: "The tip: in Thailand people order a few dishes for the table and everybody takes a little at a time. The first reply asks how many empty plates they want: take, plate, how many, with the counting word for plates.",
+          sentence: "statement",
+          to: "staff",
+          verbs: ["eat"],
+          warnings: [],
+          replies: ["How many plates?", "I will put it in the middle."],
         },
         {
           id: "another-plate-of-rice",
@@ -250,18 +250,6 @@ export const sea: MapTopic = {
           replies: ["From that pier.", "Right here on the beach."],
         },
         {
-          id: "when-boat-back",
-          meaning: "What time does the boat come back?",
-          intent:
-            "Ask when the boat returns: boat, come back, what time. Name the boat, or it can be heard as 'when do you go home?'.",
-          hint: "Keep the line, the Word Meanings and the first reply. The second reply uses everyday words for lunch: after, eat, rice, noon. The tip, in exactly these words: Ask this before you pay, so that you know how long you can stay.",
-          sentence: "question",
-          to: "staff",
-          verbs: ["come"],
-          warnings: [],
-          replies: ["At four in the afternoon.", "After lunch."],
-        },
-        {
           id: "are-we-going-now",
           meaning: "Is the boat leaving now?",
           intent:
@@ -272,6 +260,18 @@ export const sea: MapTopic = {
           verbs: ["go"],
           warnings: [],
           replies: ["Yes, please get on.", "In five minutes."],
+        },
+        {
+          id: "when-boat-back",
+          meaning: "What time does the boat come back?",
+          intent:
+            "Ask when the boat returns: boat, come back, what time. Name the boat, or it can be heard as 'when do you go home?'.",
+          hint: "Keep the line, the Word Meanings and the first reply. The second reply uses everyday words for lunch: after, eat, rice, noon. The tip, in exactly these words: Ask this before you pay, so that you know how long you can stay.",
+          sentence: "question",
+          to: "staff",
+          verbs: ["come"],
+          warnings: [],
+          replies: ["At four in the afternoon.", "After lunch."],
         },
       ],
     },

@@ -16,6 +16,7 @@ import {
   SoundOffIcon,
   TryAgainButton,
 } from "../price-drill/price-question-screen.tsx";
+import { SilentHint } from "../price-drill/silent-hint.tsx";
 import { SoundLine, soundLineSize } from "../price-drill/sound-line.tsx";
 import { useFirstHearing } from "../price-drill/use-first-hearing.ts";
 import { AnswerChoices, PickNow } from "./answer-choices.tsx";
@@ -33,6 +34,8 @@ export interface AnswerQuestionScreenProps {
   total: number;
   audio: AudioPlayer;
   exit: PricesExit;
+  /** What the Learner reads under the words after the pick, such as why the polite word is another one. */
+  note?: string | undefined;
   pick: string | undefined;
   onPick: (meaning: string) => void;
   onNext: () => void;
@@ -57,6 +60,7 @@ export function AnswerQuestionScreen({
   total,
   audio,
   exit,
+  note,
   pick,
   onPick,
   onNext,
@@ -90,6 +94,7 @@ export function AnswerQuestionScreen({
   const taskId = useId();
   const isFailed = playback.status === "failed";
   const isSilent = isFailed && !isAnswered;
+  const mayBeSilent = position === 1 && !playsByItself && !isHeard && sound.isSounding;
   const playLabel = `Play the answer, ${voice} voice`;
   const slower = { slower: slow.isSlower, onSlowerChange: slow.onSlowerChange };
 
@@ -197,7 +202,7 @@ export function AnswerQuestionScreen({
           <div
             ref={foot}
             key="asked"
-            className="scroll-fade-bottom flex min-h-23 items-center justify-center @max-[10rem]:min-h-19 @max-[10rem]:[&_button]:size-15 @max-[10rem]:[&_svg]:size-7"
+            className="scroll-fade-bottom relative flex min-h-23 items-center justify-center @max-[10rem]:min-h-19 @max-[10rem]:[&_button]:size-15 @max-[10rem]:[&_svg]:size-7"
           >
             <PlayButton
               playback={{ ...playback, toggle: play }}
@@ -205,6 +210,7 @@ export function AnswerQuestionScreen({
               size="full"
               ride={{ home: ride.home, ballIsOut: sound.ballIsOut }}
             />
+            {mayBeSilent && <SilentHint place="under Play" />}
           </div>
         )
       }
@@ -260,18 +266,21 @@ export function AnswerQuestionScreen({
               <p className="text-ui-lead-lg">{couldNotPlay}</p>
             </div>
           ) : isAnswered ? (
-            <AnswerWords line={line} largest={30} ride={ride} />
+            <>
+              <AnswerWords line={line} largest={30} ride={ride} />
+              {note !== undefined && (
+                <p className="pt-4 text-ui-md text-muted-foreground [@media(height<43.5rem)]:pt-2 [@media(height<43.5rem)]:text-ui-sm">
+                  {note}
+                </p>
+              )}
+            </>
           ) : (
             <div className="relative">
               <SoundLine
                 isWaiting={playback.status === "playing" && !sound.isSounding}
                 sound={sound}
               />
-              {position === 1 && !playsByItself && !isHeard && sound.isSounding && (
-                <p className="absolute inset-x-0 top-15.5 text-ui-sm text-muted-foreground">
-                  Can't hear it? Check volume or silent mode
-                </p>
-              )}
+              {mayBeSilent && <SilentHint place="under the line" />}
             </div>
           )}
         </div>

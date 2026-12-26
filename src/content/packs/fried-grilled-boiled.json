@@ -1,0 +1,516 @@
+{
+  "id": "fried-grilled-boiled",
+  "automatedChecksPassed": true,
+  "spotCheck": null,
+  "isWhole": true,
+  "wordSet": {
+    "title": "Cooking and ingredients",
+    "endsOn": "order-holy-basil"
+  },
+  "phrases": [],
+  "prices": [],
+  "dishes": [],
+  "words": [
+    {
+      "id": "word-deep-fried",
+      "status": "generated",
+      "meaning": "deep-fried",
+      "lines": {
+        "male": {
+          "thai": "ทอด",
+          "syllables": [
+            {
+              "soundSpelling": "tɔ̂ɔt",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["deep fried"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/fried-grilled-boiled/word-deep-fried-male-2170d8ca701d.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.16],
+              "ends": [0.78],
+              "length": 0.94
+            }
+          }
+        },
+        "female": {
+          "thai": "ทอด",
+          "syllables": [
+            {
+              "soundSpelling": "tɔ̂ɔt",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["deep fried"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/fried-grilled-boiled/word-deep-fried-female-a0873ba76ec7.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.14],
+              "ends": [0.84],
+              "length": 0.97
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "word-stir-fried",
+      "status": "generated",
+      "meaning": "stir-fried",
+      "lines": {
+        "male": {
+          "thai": "ผัด",
+          "syllables": [
+            {
+              "soundSpelling": "pàt",
+              "tone": "low",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["stir fry"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/fried-grilled-boiled/word-stir-fried-male-9e008180f6ac.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.18],
+              "ends": [0.6],
+              "length": 0.76
+            }
+          }
+        },
+        "female": {
+          "thai": "ผัด",
+          "syllables": [
+            {
+              "soundSpelling": "pàt",
+              "tone": "low",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["stir fry"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/fried-grilled-boiled/word-stir-fried-female-9bdc2f244f19.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.16],
+              "ends": [0.46],
+              "length": 0.68
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "word-grilled",
+      "status": "generated",
+      "meaning": "grilled",
+      "lines": {
+        "male": {
+          "thai": "ย่าง",
+          "syllables": [
+            {
+              "soundSpelling": "yâang",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["grilled"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/fried-grilled-boiled/word-grilled-male-7ea691fc6a72.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.18],
+              "ends": [0.64],
+              "length": 0.89
+            }
+          }
+        },
+        "female": {
+          "thai": "ย่าง",
+          "syllables": [
+            {
+              "soundSpelling": "yâang",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["grilled"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/fried-grilled-boiled/word-grilled-female-483685ab70aa.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.18],
+              "ends": [0.76],
+              "length": 0.94
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "word-boiled",
+      "status": "generated",
+      "meaning": "boiled",
+      "lines": {
+        "male": {
+          "thai": "ต้ม",
+          "syllables": [
+            {
+              "soundSpelling": "dtôm",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["boiled"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/fried-grilled-boiled/word-boiled-male-86acd1f30619.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.16],
+              "ends": [0.56],
+              "length": 0.78
+            }
+          }
+        },
+        "female": {
+          "thai": "ต้ม",
+          "syllables": [
+            {
+              "soundSpelling": "dtôm",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["boiled"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/fried-grilled-boiled/word-boiled-female-9a56cc658482.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.1],
+              "ends": [0.48],
+              "length": 0.71
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "word-garlic",
+      "status": "generated",
+      "meaning": "garlic",
+      "lines": {
+        "male": {
+          "thai": "กระเทียม",
+          "syllables": [
+            {
+              "soundSpelling": "grà",
+              "tone": "low",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "tiam",
+              "tone": "mid",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["garlic"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/fried-grilled-boiled/word-garlic-male-432e504a1b9d.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.18, 0.4],
+              "ends": [0.4, 0.94],
+              "length": 1.1
+            }
+          }
+        },
+        "female": {
+          "thai": "กระเทียม",
+          "syllables": [
+            {
+              "soundSpelling": "grà",
+              "tone": "low",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "tiam",
+              "tone": "mid",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["garlic"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/fried-grilled-boiled/word-garlic-female-0fa70946c960.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.1, 0.3],
+              "ends": [0.3, 0.92],
+              "length": 1.07
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "word-chili",
+      "status": "generated",
+      "meaning": "chili",
+      "lines": {
+        "male": {
+          "thai": "พริก",
+          "syllables": [
+            {
+              "soundSpelling": "prík",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["chili"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/fried-grilled-boiled/word-chili-male-c1f0b5b9b9c6.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.16],
+              "ends": [0.56],
+              "length": 0.78
+            }
+          }
+        },
+        "female": {
+          "thai": "พริก",
+          "syllables": [
+            {
+              "soundSpelling": "prík",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["chili"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/fried-grilled-boiled/word-chili-female-6df33b87e682.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.1],
+              "ends": [0.6],
+              "length": 0.78
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "word-lime",
+      "status": "generated",
+      "meaning": "lime",
+      "lines": {
+        "male": {
+          "thai": "มะนาว",
+          "syllables": [
+            {
+              "soundSpelling": "má",
+              "tone": "high",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "naao",
+              "tone": "mid",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["lime"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/fried-grilled-boiled/word-lime-male-c29a917a3c57.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.16, 0.36],
+              "ends": [0.34, 0.78],
+              "length": 0.99
+            }
+          }
+        },
+        "female": {
+          "thai": "มะนาว",
+          "syllables": [
+            {
+              "soundSpelling": "má",
+              "tone": "high",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "naao",
+              "tone": "mid",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["lime"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/fried-grilled-boiled/word-lime-female-248c8291570f.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.18, 0.36],
+              "ends": [0.36, 0.9],
+              "length": 1.04
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "word-tofu",
+      "status": "generated",
+      "meaning": "tofu",
+      "lines": {
+        "male": {
+          "thai": "เต้าหู้",
+          "syllables": [
+            {
+              "soundSpelling": "dtâo",
+              "tone": "falling",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "hûu",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["tofu"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/fried-grilled-boiled/word-tofu-male-55157f4dbb24.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.16, 0.58],
+              "ends": [0.58, 0.92],
+              "length": 1.1
+            }
+          }
+        },
+        "female": {
+          "thai": "เต้าหู้",
+          "syllables": [
+            {
+              "soundSpelling": "dtâo",
+              "tone": "falling",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "hûu",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["tofu"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/fried-grilled-boiled/word-tofu-female-9d724b368995.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.08, 0.48],
+              "ends": [0.48, 1],
+              "length": 1.15
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "word-mushroom",
+      "status": "generated",
+      "meaning": "mushroom",
+      "lines": {
+        "male": {
+          "thai": "เห็ด",
+          "syllables": [
+            {
+              "soundSpelling": "hèt",
+              "tone": "low",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["mushroom"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/fried-grilled-boiled/word-mushroom-male-21fc92376b6f.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.14],
+              "ends": [0.6],
+              "length": 0.81
+            }
+          }
+        },
+        "female": {
+          "thai": "เห็ด",
+          "syllables": [
+            {
+              "soundSpelling": "hèt",
+              "tone": "low",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["mushroom"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/fried-grilled-boiled/word-mushroom-female-e46f996baf1b.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.16],
+              "ends": [0.64],
+              "length": 0.78
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "word-soup",
+      "status": "generated",
+      "meaning": "soup (Western style)",
+      "lines": {
+        "male": {
+          "thai": "ซุป",
+          "syllables": [
+            {
+              "soundSpelling": "súp",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["soup"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/fried-grilled-boiled/word-soup-male-b25b654b01ea.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.18],
+              "ends": [0.52],
+              "length": 0.76
+            }
+          }
+        },
+        "female": {
+          "thai": "ซุป",
+          "syllables": [
+            {
+              "soundSpelling": "súp",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["soup"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/fried-grilled-boiled/word-soup-female-892a2a079b0d.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.18],
+              "ends": [0.56],
+              "length": 0.78
+            }
+          }
+        }
+      }
+    }
+  ],
+  "buildUps": []
+}

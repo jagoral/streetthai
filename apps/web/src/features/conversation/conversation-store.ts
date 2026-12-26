@@ -23,6 +23,8 @@ export interface ConversationStore {
    * going on with the talk.
    */
   readPractice(): Place | undefined;
+  /** Whether the Learner has ever come to the end, also after the app was closed. */
+  hasTalked(): boolean;
   /** Forgets both places. */
   forgetPlace(): void;
   /** Notes what opens the conversation: Start on the landing page, or a row that leads back to it. */
@@ -44,12 +46,14 @@ export type WayOut = "skipped" | "finished";
 export const conversationKey = "streetthai.first-conversation.v1";
 export const placeKey = "streetthai.first-conversation-place.v1";
 export const practiceKey = "streetthai.first-conversation-practice.v1";
+export const talkedKey = "streetthai.first-conversation-talked.v1";
 
 /** Keeps the choices in the storage that `openStorage` returns, or until the app is closed when it is blocked. */
 export function createConversationStore(openStorage: () => SettingStorage): ConversationStore {
   let kept: Choices | undefined;
   const farthest = createKeptPlace(openStorage, placeKey);
   const practice = createKeptPlace(openStorage, practiceKey);
+  const end = createKeptPlace(openStorage, talkedKey);
   let way: WayOut | undefined;
   let wayIn: WayIn | undefined;
 
@@ -65,6 +69,7 @@ export function createConversationStore(openStorage: () => SettingStorage): Conv
     readPlace: farthest.read,
     keepPlace(place) {
       if (place.part === "done") {
+        end.write(place);
         farthest.write(undefined);
         practice.write(undefined);
         return;
@@ -80,6 +85,7 @@ export function createConversationStore(openStorage: () => SettingStorage): Conv
       const place = practice.read();
       return place !== undefined && distanceTo(place) > 0 ? place : undefined;
     },
+    hasTalked: () => end.read() !== undefined,
     forgetPlace() {
       farthest.write(undefined);
       practice.write(undefined);

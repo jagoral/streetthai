@@ -135,6 +135,39 @@ test("the words read down and then across, and twelve of them fit without a scro
   expect(scrollHeight).toBe(clientHeight);
 });
 
+test("two words that belong together stay in one column", async () => {
+  const [set] = wordSetCatalog.wordSets.filter(({ id }) => id === "fruits");
+  if (set === undefined) throw new Error("the library has no Fruit");
+  const pairs = { ...set, id: "opposites", title: "Opposites", words: set.words.slice(0, 10) };
+  const content = { ...wordSetCatalog, wordSets: [...wordSetCatalog.wordSets, pairs] };
+  await open("/phrases/words/opposites", { content });
+  await expect.element(heading("Opposites")).toBeVisible();
+  const lefts = [...document.querySelectorAll('[data-slot="text-word-row"]')].map(
+    (row) => boxOf(row).left,
+  );
+  expect(lefts).toHaveLength(10);
+  const perColumn = lefts.filter((left) => left === lefts[0]).length;
+  expect(perColumn).toBe(6);
+});
+
+test.each([
+  [1024, 950],
+  [1280, 950],
+  [1280, 800],
+])(
+  "at %i x %i the way to the sounds is one line, clear of the line over it",
+  async (width, height) => {
+    await page.viewport(width, height);
+    await open("/phrases/words/numbers");
+    const hint = page.getByText(/a word to hear it/);
+    await expect.element(hint).toBeVisible();
+    const words = page.getByRole("link", { name: /^How to read / }).element().firstElementChild;
+    if (words === null) throw new Error("the link has no words");
+    expect(boxOf(words).height).toBeLessThan(30);
+    expect(boxOf(words).top - boxOf(hint.element()).bottom).toBeGreaterThan(4);
+  },
+);
+
 test("the words stand in one column until 1240 px", async () => {
   await page.viewport(1239, 800);
   await openFruit();

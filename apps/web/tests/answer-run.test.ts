@@ -1,4 +1,4 @@
-import type { VendorLine } from "@streetthai/content";
+import type { Syllable, VendorLine } from "@streetthai/content";
 import { expect, test } from "vitest";
 import type { AnswerQuestion } from "../src/features/answer-drill/answer-questions.ts";
 import type { Random } from "../src/lib/shuffled.ts";
@@ -11,6 +11,7 @@ import {
   keepRun,
   keptRun,
   missedAnswers,
+  newHighPoliteReason,
   nextAnswer,
   openAnswer,
   pickMeaning,
@@ -31,6 +32,28 @@ test("the voices take turns, a woman first, and one voice can say all of them", 
     "male",
     "male",
   ]);
+});
+
+test("each reason for ká is told at its first answer only, and never in a man's voice", () => {
+  const ends = (id: string, ...sounds: readonly string[]): AnswerQuestion => ({
+    ...question(id, `right ${id}`),
+    lines: { male: line, female: { ...line, particle: "ká", syllables: sounds.map(syllable) } },
+  });
+  const asked = [
+    question("a", "right a"),
+    ends("b", "nǎi", "ká"),
+    ends("c", "nǎi", "ká"),
+    ends("d", "ná", "ká"),
+  ];
+  const run = inVoice(startRun(asked), "female");
+  const at = (index: number) => ({ ...run, round: { ...run.round, index } });
+  expect([0, 1, 2, 3].map((index) => newHighPoliteReason(at(index)))).toEqual([
+    undefined,
+    "question",
+    undefined,
+    "after-na",
+  ]);
+  expect(newHighPoliteReason(inVoice(at(1), "male"))).toBeUndefined();
 });
 
 test("a pick stays, and Next opens the answer after it", () => {
@@ -133,6 +156,10 @@ test("what was asked is remembered for the visit, the oldest first, with the mis
 
 const line: VendorLine = { thai: "", syllables: [] };
 const questions = ["a", "b", "c"].map((id) => question(id, `right ${id}`));
+
+function syllable(soundSpelling: string): Syllable {
+  return { soundSpelling, tone: "high", joinsNext: false };
+}
 
 function question(id: string, meaning: string): AnswerQuestion {
   return {

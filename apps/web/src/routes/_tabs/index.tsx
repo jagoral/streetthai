@@ -181,6 +181,7 @@ function HomePage() {
   const access = useAccess(context.access);
   const { voice, choose } = useLearnerVoiceChoice(db);
   const [hasSkipped] = useState(() => conversationStore.left() === "skipped");
+  const [hasTalked] = useState(() => conversationStore.hasTalked());
   useEffect(() => conversationStore.forgetLeft(), [conversationStore]);
   const source = {
     content,
@@ -194,6 +195,7 @@ function HomePage() {
         <HomeScreen
           {...source}
           hasSkipped={hasSkipped}
+          hasTalked={hasTalked}
           voice={voice}
           memory={stage}
           focusReturn={focusReturn}
@@ -204,6 +206,7 @@ function HomePage() {
         <HomeStage
           {...source}
           hasSkipped={hasSkipped}
+          hasTalked={hasTalked}
           {...Route.useLoaderData().home}
           clock={clock}
           audio={audio}
@@ -211,6 +214,7 @@ function HomePage() {
           voice={voice}
           onVoiceChange={choose}
           focusReturn={focusReturn}
+          memory={stage}
         />
       }
     />

@@ -126,12 +126,13 @@ test("a food finds its word, and no dish that has it in its description", async 
     "Dishes are found by name, such as Pad Thai, or by words such as soup and noodles, not by what is in them.",
   );
   await expect.element(ofFoods()).toBeVisible();
+  await expect.element(page.getByText(notEverything, { exact: true })).toBeVisible();
   await expect.element(howFound).not.toBeInTheDocument();
   await field().fill("coconut curry");
   await expect
     .element(page.getByRole("status"))
     .toHaveTextContent(
-      "Nothing found for “coconut curry”. Try another word. This search cannot tell you what is in a dish. It finds dishes by name, such as Pad Thai, or by words such as soup and noodles.",
+      `Nothing found for “coconut curry”. Try another word. This search cannot tell you what is in a dish. It finds dishes by name, such as Pad Thai, or by words such as soup and noodles. ${notEverything}`,
     );
   await field().fill("curry");
   await expect.poll(headings).toEqual(["How to order"]);
@@ -183,11 +184,32 @@ test.each([390, 1280])(
     await expect.element(all).not.toBeInTheDocument();
     await field().fill("menu");
     await expect.element(all).toBeVisible();
+    expect(headings()[0]).toBe("Dishes");
     await expect.element(page.getByText("all dishes in Food", { exact: true })).toBeInTheDocument();
     await all.click();
     await expect.poll(app.address).toBe("/food");
   },
 );
+
+test("a food that finds a dish has the warning once, over the dish", async () => {
+  const dishes = withDishes.dishes.slice(0, 1).map((dish) => ({ ...dish, name: "Coconut" }));
+  await open({ ...withPass, content: { ...withDishes, dishes } });
+  await field().fill("coconut");
+  await expect.poll(headings).toEqual(["Words", "How to order"]);
+  await expect.element(ofFoods()).toBeVisible();
+  expect(page.getByText(notEverything).elements()).toHaveLength(1);
+});
+
+test("while the access is unknown a paid phrase that was found has no arrow", async () => {
+  const { topics } = frozenCatalog;
+  const phrases = frozenCatalog.phrases.map((phrase) => ({ ...phrase, access: "pass" as const }));
+  const content = { ...manySetsCatalog, phrases, topics };
+  await open({ content, signedInAs: learner, neverAnswers: true });
+  await field().fill("spicy");
+  await expect.poll(headings).toContain("Phrases");
+  const row = page.getByRole("link", { name: /spicy/i }).first();
+  expect(row.element().querySelector("svg")).toBeNull();
+});
 
 test("a food that finds only phrases says how dishes are found", async () => {
   const { phrases, topics } = frozenCatalog;

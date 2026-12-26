@@ -14,10 +14,10 @@
         "title": "Is there a room?",
         "phrases": [
           "have-a-room",
+          "see-the-room",
           "two-nights",
           "how-much-a-night",
           "a-cheaper-one",
-          "see-the-room",
           "breakfast-included",
           "have-a-booking"
         ]
@@ -25,7 +25,7 @@
       {
         "id": "in-the-room",
         "title": "In the room",
-        "phrases": ["a-towel", "very-noisy", "clean-the-room", "change-rooms"]
+        "phrases": ["a-towel", "clean-the-room", "very-noisy", "change-rooms"]
       },
       {
         "id": "leaving",
@@ -301,6 +301,322 @@
                   "starts": [0.12, 0.32, 0.82, 1.84, 2.06, 2.3],
                   "ends": [0.32, 0.8, 1.3, 2.06, 2.3, 2.6],
                   "length": 2.77
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "see-the-room",
+      "status": "generated",
+      "meaning": "Can I see the room?",
+      "tip": "It is normal to ask this before you pay.",
+      "lines": {
+        "male": {
+          "thai": "ขอดูห้องหน่อยครับ",
+          "particle": "kráp",
+          "syllables": [
+            {
+              "soundSpelling": "kɔ̌ɔ",
+              "tone": "rising",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "duu",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "hɔ̂ng",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "nɔ̀i",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kráp",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["ask to", "look at", "room", "a little"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/hotel/see-the-room-male-f61c718b59be.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.24, 0.6, 0.88, 1.18, 1.46],
+              "ends": [0.6, 0.88, 1.18, 1.46, 1.8],
+              "length": 1.96
+            }
+          }
+        },
+        "female": {
+          "thai": "ขอดูห้องหน่อยค่ะ",
+          "particle": "kâ",
+          "syllables": [
+            {
+              "soundSpelling": "kɔ̌ɔ",
+              "tone": "rising",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "duu",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "hɔ̂ng",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "nɔ̀i",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kâ",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["ask to", "look at", "room", "a little"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/hotel/see-the-room-female-fbdce13379cb.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.16, 0.54, 0.84, 1.16, 1.5],
+              "ends": [0.54, 0.84, 1.16, 1.48, 1.78],
+              "length": 2.01
+            }
+          }
+        }
+      },
+      "replyVariants": [
+        {
+          "meaning": "Of course, this way.",
+          "lines": {
+            "male": {
+              "thai": "ได้ ทางนี้เลยครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "dâai",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "taang",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "níi",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ləəi",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["can", "way", "this", "really"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/hotel/see-the-room-reply-1-male-a2e00294e603.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.2, 1.46, 1.74, 1.9, 2.1],
+                  "ends": [0.74, 1.74, 1.9, 2.1, 2.4],
+                  "length": 2.51
+                }
+              }
+            },
+            "female": {
+              "thai": "ได้ ทางนี้เลยค่ะ",
+              "particle": "kâ",
+              "syllables": [
+                {
+                  "soundSpelling": "dâai",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "taang",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "níi",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ləəi",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kâ",
+                  "tone": "falling",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["can", "way", "this", "really"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/hotel/see-the-room-reply-1-female-39dad2c5ff10.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.18, 1.32, 1.62, 1.78, 2],
+                  "ends": [0.74, 1.6, 1.78, 2, 2.3],
+                  "length": 2.43
+                }
+              }
+            }
+          }
+        },
+        {
+          "meaning": "One moment, I'll get the key.",
+          "lines": {
+            "male": {
+              "thai": "รอแป๊บนึง ไปเอากุญแจก่อนนะครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "rɔɔ",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "bpɛ́p",
+                  "tone": "high",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "nʉng",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "bpai",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ao",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "gun",
+                  "tone": "mid",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "jɛɛ",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "gɔ̀ɔn",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ná",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["wait", "a moment", "go", "take", "key", "first", "okay?"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/hotel/see-the-room-reply-2-male-f0b4468e1ff3.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.3, 0.48, 0.82, 1.8, 1.9, 2.04, 2.18, 2.42, 2.58, 2.72],
+                  "ends": [0.48, 0.82, 1.18, 1.9, 2.04, 2.18, 2.4, 2.58, 2.7, 2.94],
+                  "length": 3.03
+                }
+              }
+            },
+            "female": {
+              "thai": "รอแป๊บนึง ไปเอากุญแจก่อนนะคะ",
+              "particle": "ká",
+              "syllables": [
+                {
+                  "soundSpelling": "rɔɔ",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "bpɛ́p",
+                  "tone": "high",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "nʉng",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "bpai",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ao",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "gun",
+                  "tone": "mid",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "jɛɛ",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "gɔ̀ɔn",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ná",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ká",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["wait", "a moment", "go", "take", "key", "first", "okay?"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/hotel/see-the-room-reply-2-female-57e0f7507dbb.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.18, 0.36, 0.68, 1.6, 1.7, 1.86, 2.02, 2.24, 2.46, 2.6],
+                  "ends": [0.36, 0.68, 1.1, 1.7, 1.86, 2.02, 2.2, 2.44, 2.6, 2.82],
+                  "length": 3.03
                 }
               }
             }
@@ -1189,322 +1505,6 @@
                   "starts": [0.14, 0.32, 0.76, 1.88, 2.06, 2.32, 2.46, 2.68],
                   "ends": [0.32, 0.76, 1.2, 2.06, 2.32, 2.46, 2.68, 2.92],
                   "length": 3.06
-                }
-              }
-            }
-          }
-        }
-      ]
-    },
-    {
-      "id": "see-the-room",
-      "status": "generated",
-      "meaning": "Can I see the room?",
-      "tip": "It is normal to ask this before you pay.",
-      "lines": {
-        "male": {
-          "thai": "ขอดูห้องหน่อยครับ",
-          "particle": "kráp",
-          "syllables": [
-            {
-              "soundSpelling": "kɔ̌ɔ",
-              "tone": "rising",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "duu",
-              "tone": "mid",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "hɔ̂ng",
-              "tone": "falling",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "nɔ̀i",
-              "tone": "low",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "kráp",
-              "tone": "high",
-              "joinsNext": false
-            }
-          ],
-          "wordMeanings": ["ask to", "look at", "room", "a little"],
-          "clip": {
-            "url": "https://audio.streetthai.app/preview/hotel/see-the-room-male-f61c718b59be.mp3",
-            "source": "preview",
-            "timing": {
-              "starts": [0.24, 0.6, 0.88, 1.18, 1.46],
-              "ends": [0.6, 0.88, 1.18, 1.46, 1.8],
-              "length": 1.96
-            }
-          }
-        },
-        "female": {
-          "thai": "ขอดูห้องหน่อยค่ะ",
-          "particle": "kâ",
-          "syllables": [
-            {
-              "soundSpelling": "kɔ̌ɔ",
-              "tone": "rising",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "duu",
-              "tone": "mid",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "hɔ̂ng",
-              "tone": "falling",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "nɔ̀i",
-              "tone": "low",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "kâ",
-              "tone": "falling",
-              "joinsNext": false
-            }
-          ],
-          "wordMeanings": ["ask to", "look at", "room", "a little"],
-          "clip": {
-            "url": "https://audio.streetthai.app/preview/hotel/see-the-room-female-fbdce13379cb.mp3",
-            "source": "preview",
-            "timing": {
-              "starts": [0.16, 0.54, 0.84, 1.16, 1.5],
-              "ends": [0.54, 0.84, 1.16, 1.48, 1.78],
-              "length": 2.01
-            }
-          }
-        }
-      },
-      "replyVariants": [
-        {
-          "meaning": "Of course, this way.",
-          "lines": {
-            "male": {
-              "thai": "ได้ ทางนี้เลยครับ",
-              "particle": "kráp",
-              "syllables": [
-                {
-                  "soundSpelling": "dâai",
-                  "tone": "falling",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "taang",
-                  "tone": "mid",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "níi",
-                  "tone": "high",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "ləəi",
-                  "tone": "mid",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "kráp",
-                  "tone": "high",
-                  "joinsNext": false
-                }
-              ],
-              "wordMeanings": ["can", "way", "this", "really"],
-              "clip": {
-                "url": "https://audio.streetthai.app/preview/hotel/see-the-room-reply-1-male-a2e00294e603.mp3",
-                "source": "preview",
-                "timing": {
-                  "starts": [0.2, 1.46, 1.74, 1.9, 2.1],
-                  "ends": [0.74, 1.74, 1.9, 2.1, 2.4],
-                  "length": 2.51
-                }
-              }
-            },
-            "female": {
-              "thai": "ได้ ทางนี้เลยค่ะ",
-              "particle": "kâ",
-              "syllables": [
-                {
-                  "soundSpelling": "dâai",
-                  "tone": "falling",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "taang",
-                  "tone": "mid",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "níi",
-                  "tone": "high",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "ləəi",
-                  "tone": "mid",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "kâ",
-                  "tone": "falling",
-                  "joinsNext": false
-                }
-              ],
-              "wordMeanings": ["can", "way", "this", "really"],
-              "clip": {
-                "url": "https://audio.streetthai.app/preview/hotel/see-the-room-reply-1-female-39dad2c5ff10.mp3",
-                "source": "preview",
-                "timing": {
-                  "starts": [0.18, 1.32, 1.62, 1.78, 2],
-                  "ends": [0.74, 1.6, 1.78, 2, 2.3],
-                  "length": 2.43
-                }
-              }
-            }
-          }
-        },
-        {
-          "meaning": "One moment, I'll get the key.",
-          "lines": {
-            "male": {
-              "thai": "รอแป๊บนึง ไปเอากุญแจก่อนนะครับ",
-              "particle": "kráp",
-              "syllables": [
-                {
-                  "soundSpelling": "rɔɔ",
-                  "tone": "mid",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "bpɛ́p",
-                  "tone": "high",
-                  "joinsNext": true
-                },
-                {
-                  "soundSpelling": "nʉng",
-                  "tone": "mid",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "bpai",
-                  "tone": "mid",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "ao",
-                  "tone": "mid",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "gun",
-                  "tone": "mid",
-                  "joinsNext": true
-                },
-                {
-                  "soundSpelling": "jɛɛ",
-                  "tone": "mid",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "gɔ̀ɔn",
-                  "tone": "low",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "ná",
-                  "tone": "high",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "kráp",
-                  "tone": "high",
-                  "joinsNext": false
-                }
-              ],
-              "wordMeanings": ["wait", "a moment", "go", "take", "key", "first", "okay?"],
-              "clip": {
-                "url": "https://audio.streetthai.app/preview/hotel/see-the-room-reply-2-male-f0b4468e1ff3.mp3",
-                "source": "preview",
-                "timing": {
-                  "starts": [0.3, 0.48, 0.82, 1.8, 1.9, 2.04, 2.18, 2.42, 2.58, 2.72],
-                  "ends": [0.48, 0.82, 1.18, 1.9, 2.04, 2.18, 2.4, 2.58, 2.7, 2.94],
-                  "length": 3.03
-                }
-              }
-            },
-            "female": {
-              "thai": "รอแป๊บนึง ไปเอากุญแจก่อนนะคะ",
-              "particle": "ká",
-              "syllables": [
-                {
-                  "soundSpelling": "rɔɔ",
-                  "tone": "mid",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "bpɛ́p",
-                  "tone": "high",
-                  "joinsNext": true
-                },
-                {
-                  "soundSpelling": "nʉng",
-                  "tone": "mid",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "bpai",
-                  "tone": "mid",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "ao",
-                  "tone": "mid",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "gun",
-                  "tone": "mid",
-                  "joinsNext": true
-                },
-                {
-                  "soundSpelling": "jɛɛ",
-                  "tone": "mid",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "gɔ̀ɔn",
-                  "tone": "low",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "ná",
-                  "tone": "high",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "ká",
-                  "tone": "high",
-                  "joinsNext": false
-                }
-              ],
-              "wordMeanings": ["wait", "a moment", "go", "take", "key", "first", "okay?"],
-              "clip": {
-                "url": "https://audio.streetthai.app/preview/hotel/see-the-room-reply-2-female-57e0f7507dbb.mp3",
-                "source": "preview",
-                "timing": {
-                  "starts": [0.18, 0.36, 0.68, 1.6, 1.7, 1.86, 2.02, 2.24, 2.46, 2.6],
-                  "ends": [0.36, 0.68, 1.1, 1.7, 1.86, 2.02, 2.2, 2.44, 2.6, 2.82],
-                  "length": 3.03
                 }
               }
             }
@@ -2431,262 +2431,6 @@
       ]
     },
     {
-      "id": "very-noisy",
-      "status": "generated",
-      "meaning": "It's very noisy.",
-      "tip": "Say kɔ̌ɔ-tôot, sorry, first, and say it calmly at the desk. Then ask for another room.",
-      "lines": {
-        "male": {
-          "thai": "เสียงดังมากครับ",
-          "particle": "kráp",
-          "syllables": [
-            {
-              "soundSpelling": "sǐang",
-              "tone": "rising",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "dang",
-              "tone": "mid",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "mâak",
-              "tone": "falling",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "kráp",
-              "tone": "high",
-              "joinsNext": false
-            }
-          ],
-          "wordMeanings": ["noise", "loud", "very"],
-          "clip": {
-            "url": "https://audio.streetthai.app/preview/hotel/very-noisy-male-19c3f597a21f.mp3",
-            "source": "preview",
-            "timing": {
-              "starts": [0.22, 0.72, 1.16, 1.58],
-              "ends": [0.72, 1.16, 1.56, 2.02],
-              "length": 2.14
-            }
-          }
-        },
-        "female": {
-          "thai": "เสียงดังมากค่ะ",
-          "particle": "kâ",
-          "syllables": [
-            {
-              "soundSpelling": "sǐang",
-              "tone": "rising",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "dang",
-              "tone": "mid",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "mâak",
-              "tone": "falling",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "kâ",
-              "tone": "falling",
-              "joinsNext": false
-            }
-          ],
-          "wordMeanings": ["noise", "loud", "very"],
-          "clip": {
-            "url": "https://audio.streetthai.app/preview/hotel/very-noisy-female-9683a76658bd.mp3",
-            "source": "preview",
-            "timing": {
-              "starts": [0.2, 0.66, 1.02, 1.44],
-              "ends": [0.64, 1.02, 1.44, 1.78],
-              "length": 1.96
-            }
-          }
-        }
-      },
-      "replyVariants": [
-        {
-          "meaning": "I'm sorry about that.",
-          "lines": {
-            "male": {
-              "thai": "ขอโทษด้วยนะครับ",
-              "particle": "kráp",
-              "syllables": [
-                {
-                  "soundSpelling": "kɔ̌ɔ",
-                  "tone": "rising",
-                  "joinsNext": true
-                },
-                {
-                  "soundSpelling": "tôot",
-                  "tone": "falling",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "dûai",
-                  "tone": "falling",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "ná",
-                  "tone": "high",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "kráp",
-                  "tone": "high",
-                  "joinsNext": false
-                }
-              ],
-              "wordMeanings": ["sorry", "softens", "softens"],
-              "clip": {
-                "url": "https://audio.streetthai.app/preview/hotel/very-noisy-reply-1-male-f3574a83ba85.mp3",
-                "source": "preview",
-                "timing": {
-                  "starts": [0.14, 0.34, 0.78, 0.98, 1.14],
-                  "ends": [0.34, 0.78, 0.98, 1.12, 1.42],
-                  "length": 1.67
-                }
-              }
-            },
-            "female": {
-              "thai": "ขอโทษด้วยนะคะ",
-              "particle": "ká",
-              "syllables": [
-                {
-                  "soundSpelling": "kɔ̌ɔ",
-                  "tone": "rising",
-                  "joinsNext": true
-                },
-                {
-                  "soundSpelling": "tôot",
-                  "tone": "falling",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "dûai",
-                  "tone": "falling",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "ná",
-                  "tone": "high",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "ká",
-                  "tone": "high",
-                  "joinsNext": false
-                }
-              ],
-              "wordMeanings": ["sorry", "softens", "softens"],
-              "clip": {
-                "url": "https://audio.streetthai.app/preview/hotel/very-noisy-reply-1-female-141909f15d1e.mp3",
-                "source": "preview",
-                "timing": {
-                  "starts": [0.14, 0.32, 0.8, 1.02, 1.22],
-                  "ends": [0.32, 0.8, 1.02, 1.2, 1.58],
-                  "length": 1.88
-                }
-              }
-            }
-          }
-        },
-        {
-          "meaning": "Would you like to change rooms?",
-          "lines": {
-            "male": {
-              "thai": "อยากเปลี่ยนห้องไหมครับ",
-              "particle": "kráp",
-              "syllables": [
-                {
-                  "soundSpelling": "yàak",
-                  "tone": "low",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "bplìan",
-                  "tone": "low",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "hɔ̂ng",
-                  "tone": "falling",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "mái",
-                  "tone": "high",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "kráp",
-                  "tone": "high",
-                  "joinsNext": false
-                }
-              ],
-              "wordMeanings": ["want to", "switch", "room", "or not?"],
-              "clip": {
-                "url": "https://audio.streetthai.app/preview/hotel/very-noisy-reply-2-male-92a1611c5834.mp3",
-                "source": "preview",
-                "timing": {
-                  "starts": [0.24, 0.5, 1, 1.22, 1.4],
-                  "ends": [0.5, 0.98, 1.22, 1.4, 1.7],
-                  "length": 1.88
-                }
-              }
-            },
-            "female": {
-              "thai": "อยากเปลี่ยนห้องไหมคะ",
-              "particle": "ká",
-              "syllables": [
-                {
-                  "soundSpelling": "yàak",
-                  "tone": "low",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "bplìan",
-                  "tone": "low",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "hɔ̂ng",
-                  "tone": "falling",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "mái",
-                  "tone": "high",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "ká",
-                  "tone": "high",
-                  "joinsNext": false
-                }
-              ],
-              "wordMeanings": ["want to", "switch", "room", "or not?"],
-              "clip": {
-                "url": "https://audio.streetthai.app/preview/hotel/very-noisy-reply-2-female-601ebafb7295.mp3",
-                "source": "preview",
-                "timing": {
-                  "starts": [0.18, 0.4, 0.86, 1.08, 1.28],
-                  "ends": [0.4, 0.84, 1.08, 1.28, 1.48],
-                  "length": 1.72
-                }
-              }
-            }
-          }
-        }
-      ]
-    },
-    {
       "id": "clean-the-room",
       "status": "generated",
       "meaning": "Please clean the room.",
@@ -2975,6 +2719,262 @@
                   "starts": [0.16, 1.32, 1.56, 1.78, 2, 2.2, 2.54, 2.68],
                   "ends": [0.72, 1.56, 1.78, 2, 2.2, 2.54, 2.68, 2.9],
                   "length": 3.08
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "very-noisy",
+      "status": "generated",
+      "meaning": "It's very noisy.",
+      "tip": "Say kɔ̌ɔ-tôot, sorry, first, and say it calmly at the desk. Then ask for another room.",
+      "lines": {
+        "male": {
+          "thai": "เสียงดังมากครับ",
+          "particle": "kráp",
+          "syllables": [
+            {
+              "soundSpelling": "sǐang",
+              "tone": "rising",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "dang",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "mâak",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kráp",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["noise", "loud", "very"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/hotel/very-noisy-male-19c3f597a21f.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.22, 0.72, 1.16, 1.58],
+              "ends": [0.72, 1.16, 1.56, 2.02],
+              "length": 2.14
+            }
+          }
+        },
+        "female": {
+          "thai": "เสียงดังมากค่ะ",
+          "particle": "kâ",
+          "syllables": [
+            {
+              "soundSpelling": "sǐang",
+              "tone": "rising",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "dang",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "mâak",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kâ",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["noise", "loud", "very"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/hotel/very-noisy-female-9683a76658bd.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.2, 0.66, 1.02, 1.44],
+              "ends": [0.64, 1.02, 1.44, 1.78],
+              "length": 1.96
+            }
+          }
+        }
+      },
+      "replyVariants": [
+        {
+          "meaning": "I'm sorry about that.",
+          "lines": {
+            "male": {
+              "thai": "ขอโทษด้วยนะครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "kɔ̌ɔ",
+                  "tone": "rising",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "tôot",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "dûai",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ná",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["sorry", "softens", "softens"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/hotel/very-noisy-reply-1-male-f3574a83ba85.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.14, 0.34, 0.78, 0.98, 1.14],
+                  "ends": [0.34, 0.78, 0.98, 1.12, 1.42],
+                  "length": 1.67
+                }
+              }
+            },
+            "female": {
+              "thai": "ขอโทษด้วยนะคะ",
+              "particle": "ká",
+              "syllables": [
+                {
+                  "soundSpelling": "kɔ̌ɔ",
+                  "tone": "rising",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "tôot",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "dûai",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ná",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ká",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["sorry", "softens", "softens"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/hotel/very-noisy-reply-1-female-141909f15d1e.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.14, 0.32, 0.8, 1.02, 1.22],
+                  "ends": [0.32, 0.8, 1.02, 1.2, 1.58],
+                  "length": 1.88
+                }
+              }
+            }
+          }
+        },
+        {
+          "meaning": "Would you like to change rooms?",
+          "lines": {
+            "male": {
+              "thai": "อยากเปลี่ยนห้องไหมครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "yàak",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "bplìan",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "hɔ̂ng",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "mái",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["want to", "switch", "room", "or not?"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/hotel/very-noisy-reply-2-male-92a1611c5834.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.24, 0.5, 1, 1.22, 1.4],
+                  "ends": [0.5, 0.98, 1.22, 1.4, 1.7],
+                  "length": 1.88
+                }
+              }
+            },
+            "female": {
+              "thai": "อยากเปลี่ยนห้องไหมคะ",
+              "particle": "ká",
+              "syllables": [
+                {
+                  "soundSpelling": "yàak",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "bplìan",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "hɔ̂ng",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "mái",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ká",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["want to", "switch", "room", "or not?"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/hotel/very-noisy-reply-2-female-601ebafb7295.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.18, 0.4, 0.86, 1.08, 1.28],
+                  "ends": [0.4, 0.84, 1.08, 1.28, 1.48],
+                  "length": 1.72
                 }
               }
             }
