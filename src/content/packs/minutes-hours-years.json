@@ -1,0 +1,546 @@
+{
+  "id": "minutes-hours-years",
+  "automatedChecksPassed": true,
+  "spotCheck": null,
+  "isWhole": true,
+  "wordSet": {
+    "title": "Minutes, hours, years",
+    "endsOn": "here-a-week"
+  },
+  "phrases": [],
+  "prices": [],
+  "dishes": [],
+  "words": [
+    {
+      "id": "word-minute",
+      "status": "generated",
+      "meaning": "minute",
+      "lines": {
+        "male": {
+          "thai": "นาที",
+          "syllables": [
+            {
+              "soundSpelling": "naa",
+              "tone": "mid",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "tii",
+              "tone": "mid",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["minute"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/minutes-hours-years/word-minute-male-546572a453e6.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.18, 0.38],
+              "ends": [0.36, 0.74],
+              "length": 1.02
+            }
+          }
+        },
+        "female": {
+          "thai": "นาที",
+          "syllables": [
+            {
+              "soundSpelling": "naa",
+              "tone": "mid",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "tii",
+              "tone": "mid",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["minute"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/minutes-hours-years/word-minute-female-ca4f420b2dec.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.16, 0.4],
+              "ends": [0.4, 0.9],
+              "length": 1.18
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "word-hour",
+      "status": "generated",
+      "meaning": "hour (how long)",
+      "lines": {
+        "male": {
+          "thai": "ชั่วโมง",
+          "syllables": [
+            {
+              "soundSpelling": "chûa",
+              "tone": "falling",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "moong",
+              "tone": "mid",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["hour"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/minutes-hours-years/word-hour-male-f4443df3f801.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.18, 0.4],
+              "ends": [0.4, 0.84],
+              "length": 1.07
+            }
+          }
+        },
+        "female": {
+          "thai": "ชั่วโมง",
+          "syllables": [
+            {
+              "soundSpelling": "chûa",
+              "tone": "falling",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "moong",
+              "tone": "mid",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["hour"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/minutes-hours-years/word-hour-female-33307968d880.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.18, 0.4],
+              "ends": [0.4, 0.9],
+              "length": 1.1
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "word-day",
+      "status": "generated",
+      "meaning": "day",
+      "lines": {
+        "male": {
+          "thai": "วัน",
+          "syllables": [
+            {
+              "soundSpelling": "wan",
+              "tone": "mid",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["day"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/minutes-hours-years/word-day-male-6f41300eab4f.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.18],
+              "ends": [0.52],
+              "length": 0.76
+            }
+          }
+        },
+        "female": {
+          "thai": "วัน",
+          "syllables": [
+            {
+              "soundSpelling": "wan",
+              "tone": "mid",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["day"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/minutes-hours-years/word-day-female-e689002dd92e.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.18],
+              "ends": [0.62],
+              "length": 0.78
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "word-week",
+      "status": "generated",
+      "meaning": "week",
+      "lines": {
+        "male": {
+          "thai": "อาทิตย์",
+          "syllables": [
+            {
+              "soundSpelling": "aa",
+              "tone": "mid",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "tít",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["week"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/minutes-hours-years/word-week-male-537047c85f5c.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.18, 0.36],
+              "ends": [0.34, 0.76],
+              "length": 1.02
+            }
+          }
+        },
+        "female": {
+          "thai": "อาทิตย์",
+          "syllables": [
+            {
+              "soundSpelling": "aa",
+              "tone": "mid",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "tít",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["week"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/minutes-hours-years/word-week-female-68f109511017.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.12, 0.3],
+              "ends": [0.28, 0.58],
+              "length": 0.63
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "word-month",
+      "status": "generated",
+      "meaning": "month",
+      "lines": {
+        "male": {
+          "thai": "เดือน",
+          "syllables": [
+            {
+              "soundSpelling": "dʉan",
+              "tone": "mid",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["month"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/minutes-hours-years/word-month-male-eef8f35abae3.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.16],
+              "ends": [0.62],
+              "length": 0.81
+            }
+          }
+        },
+        "female": {
+          "thai": "เดือน",
+          "syllables": [
+            {
+              "soundSpelling": "dʉan",
+              "tone": "mid",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["month"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/minutes-hours-years/word-month-female-572f43e59847.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.16],
+              "ends": [0.68],
+              "length": 0.86
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "word-year",
+      "status": "generated",
+      "meaning": "year",
+      "lines": {
+        "male": {
+          "thai": "ปี",
+          "syllables": [
+            {
+              "soundSpelling": "bpii",
+              "tone": "mid",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["year"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/minutes-hours-years/word-year-male-a54285341672.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.18],
+              "ends": [0.48],
+              "length": 0.81
+            }
+          }
+        },
+        "female": {
+          "thai": "ปี",
+          "syllables": [
+            {
+              "soundSpelling": "bpii",
+              "tone": "mid",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["year"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/minutes-hours-years/word-year-female-206733abfcbf.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.1],
+              "ends": [0.5],
+              "length": 0.78
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "word-morning",
+      "status": "generated",
+      "meaning": "morning",
+      "lines": {
+        "male": {
+          "thai": "เช้า",
+          "syllables": [
+            {
+              "soundSpelling": "cháao",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["morning"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/minutes-hours-years/word-morning-male-c22c9712ff1d.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.16],
+              "ends": [0.72],
+              "length": 0.99
+            }
+          }
+        },
+        "female": {
+          "thai": "เช้า",
+          "syllables": [
+            {
+              "soundSpelling": "cháao",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["morning"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/minutes-hours-years/word-morning-female-6640584dd1c2.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.16],
+              "ends": [0.8],
+              "length": 0.99
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "word-evening",
+      "status": "generated",
+      "meaning": "early evening",
+      "lines": {
+        "male": {
+          "thai": "ตอนเย็น",
+          "syllables": [
+            {
+              "soundSpelling": "dtɔɔn",
+              "tone": "mid",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "yen",
+              "tone": "mid",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["evening"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/minutes-hours-years/word-evening-male-0b3dd4a5b5c0.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.16, 0.44],
+              "ends": [0.42, 0.8],
+              "length": 1.02
+            }
+          }
+        },
+        "female": {
+          "thai": "ตอนเย็น",
+          "syllables": [
+            {
+              "soundSpelling": "dtɔɔn",
+              "tone": "mid",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "yen",
+              "tone": "mid",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["evening"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/minutes-hours-years/word-evening-female-82a1177e8642.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.08, 0.38],
+              "ends": [0.38, 0.82],
+              "length": 0.97
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "word-night",
+      "status": "generated",
+      "meaning": "night (when it is dark)",
+      "lines": {
+        "male": {
+          "thai": "กลางคืน",
+          "syllables": [
+            {
+              "soundSpelling": "glaang",
+              "tone": "mid",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "kʉʉn",
+              "tone": "mid",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["night"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/minutes-hours-years/word-night-male-efa3172f92bd.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.16, 0.56],
+              "ends": [0.54, 0.96],
+              "length": 1.2
+            }
+          }
+        },
+        "female": {
+          "thai": "กลางคืน",
+          "syllables": [
+            {
+              "soundSpelling": "glaang",
+              "tone": "mid",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "kʉʉn",
+              "tone": "mid",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["night"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/minutes-hours-years/word-night-female-a37e0d8788ee.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.1, 0.5],
+              "ends": [0.48, 0.96],
+              "length": 1.15
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "word-every-day",
+      "status": "generated",
+      "meaning": "every day",
+      "lines": {
+        "male": {
+          "thai": "ทุกวัน",
+          "syllables": [
+            {
+              "soundSpelling": "túk",
+              "tone": "high",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "wan",
+              "tone": "mid",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["every", "day"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/minutes-hours-years/word-every-day-male-c17e39a325c4.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.18, 0.52],
+              "ends": [0.5, 0.82],
+              "length": 1.02
+            }
+          }
+        },
+        "female": {
+          "thai": "ทุกวัน",
+          "syllables": [
+            {
+              "soundSpelling": "túk",
+              "tone": "high",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "wan",
+              "tone": "mid",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["every", "day"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/minutes-hours-years/word-every-day-female-a1f60f28c72c.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.12, 0.52],
+              "ends": [0.48, 0.9],
+              "length": 1.07
+            }
+          }
+        }
+      }
+    }
+  ],
+  "buildUps": []
+}

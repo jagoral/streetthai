@@ -429,6 +429,20 @@ const committedPackEntries: readonly PackEntry[] = [
     },
   },
   {
+    id: "minutes-hours-years",
+    async load() {
+      const module = await import("../../../src/content/packs/minutes-hours-years.json");
+      return module.default;
+    },
+  },
+  {
+    id: "opposites",
+    async load() {
+      const module = await import("../../../src/content/packs/opposites.json");
+      return module.default;
+    },
+  },
+  {
     id: "sound-spelling-intro",
     async load() {
       const module = await import("../../../src/content/packs/sound-spelling-intro.json");
