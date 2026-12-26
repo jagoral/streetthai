@@ -168,6 +168,7 @@ test.each([
   await mountBetween(between);
   const link = page.getByRole("link", { name: /^Previous phrase: / });
   await expectInSightByTab(link);
+  await expect.element(link).toHaveFocus();
 });
 
 test("Next phrase leads on also while the card of that phrase is not loaded", async () => {

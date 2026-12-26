@@ -74,6 +74,7 @@ describe("the offer", () => {
       await mountPaywall();
       await expectInSightByTab(page.getByRole("link", { name: /^Your local consumer rights/ }));
       await expectInSightByTab(consent);
+      await expect.element(consent).toHaveFocus();
     },
   );
 
