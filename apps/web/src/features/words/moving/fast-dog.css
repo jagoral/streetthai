@@ -1,7 +1,7 @@
 /* At first it only looks in from the left, behind the tortoise. */
 .fast-run,
 .fast-shadow {
-  transform: translateX(-212px);
+  transform: translateX(-180px);
 
   :is([data-step="1"], [data-step="2"]) & {
     transform: none;
@@ -121,7 +121,7 @@
 
 @keyframes fast-pass {
   0% {
-    transform: translateX(-212px);
+    transform: translateX(-180px);
     animation-timing-function: cubic-bezier(0.5, 0, 0.8, 0.8);
   }
 
