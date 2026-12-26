@@ -384,6 +384,8 @@ test("the page says how dishes are found for every food, also for one that the a
     "without",
     "free",
     "none",
+    "dog",
+    "elephant",
   ];
   expect([...new Set(typed)].filter((text) => !saysHowDishesAreFound(text))).toEqual([]);
 });
@@ -408,6 +410,8 @@ test("a search that is plainly about something else does not say how dishes are 
     "goodbye",
     "monday",
     "numbers",
+    "sleep",
+    "work",
     "left and right",
     "doctor",
     "hotel",

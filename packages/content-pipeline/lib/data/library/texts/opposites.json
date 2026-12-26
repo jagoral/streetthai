@@ -1,0 +1,42 @@
+{
+  "word-is-cheap": {
+    "meaning": "cheap",
+    "line": "ถูก=tùuk:l=cheap"
+  },
+  "word-is-different": {
+    "meaning": "different (from each other)",
+    "line": "ต่าง=dtàang:l=different กัน=gan:m=each_other"
+  },
+  "word-is-expensive": {
+    "meaning": "expensive",
+    "line": "แพง=pɛɛng:m=expensive"
+  },
+  "word-is-far": {
+    "meaning": "far",
+    "line": "ไกล=glai:m=far"
+  },
+  "word-is-near": {
+    "meaning": "near",
+    "line": "ใกล้=glâi:f=near"
+  },
+  "word-is-noisy": {
+    "meaning": "noisy",
+    "line": "เสียง=sǐang:r=noise ดัง=dang:m=loud"
+  },
+  "word-is-quiet": {
+    "meaning": "quiet",
+    "line": "เงียบ=ngîap:f=quiet"
+  },
+  "word-is-strong": {
+    "meaning": "strong (a person)",
+    "line": "แข็งแรง=kɛ̌ng:r-rɛɛng:m=strong"
+  },
+  "word-is-the-same": {
+    "meaning": "the same (as each other)",
+    "line": "เหมือนกัน=mʉ̌an:r-gan:m=the_same"
+  },
+  "word-is-weak": {
+    "meaning": "weak (a person)",
+    "line": "อ่อนแอ=ɔ̀ɔn:l-ɛɛ:m=weak"
+  }
+}
