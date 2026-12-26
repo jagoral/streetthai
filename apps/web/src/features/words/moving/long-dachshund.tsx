@@ -3,7 +3,7 @@ const shade = "#a15e31";
 const belly = "#b26a38";
 const paw = "#efc48c";
 
-/** Its front half walks away while the back stands still. Then it walks on, and the picture has to draw back. */
+/** Its front half walks away while the back stands still. Then it walks on, as far as the row goes. */
 export function LongDachshund() {
   return (
     <g className="long-size">

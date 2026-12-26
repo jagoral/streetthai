@@ -9,7 +9,7 @@ import { useLearnerSession } from "../../billing/use-entitlement.ts";
 import { useStreetThaiDb } from "../../db/use-street-thai-db.ts";
 import { supportEmail } from "../../legal/refund.ts";
 import { cn } from "../../lib/utils.ts";
-import { desktopSignInCopy } from "../account/sign-in-copy.ts";
+import { accountKeeps, desktopSignInCopy } from "../account/sign-in-copy.ts";
 import { SignInDialog } from "../account/sign-in-dialog.tsx";
 import {
   EmailField,
@@ -87,7 +87,7 @@ function SignedIn({ title, session, billingApi, db, clock }: SignedInProps) {
         Signed in with email
       </p>
       <p className={cn(settingsTextClassName, "pt-5 snug:pt-6 roomy:pt-7 grand:pt-8")}>
-        Your pass is saved to your account, so it works on any device.
+        {accountKeeps.device}
       </p>
       <button
         type="button"

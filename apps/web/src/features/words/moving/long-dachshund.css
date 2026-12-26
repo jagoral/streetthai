@@ -1,19 +1,19 @@
 .long-size {
-  transform: translate(26px, -5px) scale(0.72);
+  transform: translate(23px, -5px) scale(0.5);
 }
 
-/* The front and the middle move by the same numbers: 32 units of body at rest, and 1/32 of scale for each more. */
+/* Its height never changes. The front and the middle move by the same numbers: 32 units of body at rest, and 1/32 of scale for each more. */
 .long-middle {
   transform-origin: 14px -30px;
 }
 
 [data-step="1"] {
   & .long-front {
-    transform: translateX(68px);
+    transform: translateX(72px);
   }
 
   & .long-middle {
-    transform: scaleX(3.125);
+    transform: scaleX(3.25);
   }
 
   & .long-head {
@@ -22,16 +22,12 @@
 }
 
 [data-step="2"] {
-  & .long-size {
-    transform: translate(30px, -5px) scale(0.37);
-  }
-
   & .long-front {
-    transform: translateX(236px);
+    transform: translateX(158px);
   }
 
   & .long-middle {
-    transform: scaleX(8.375);
+    transform: scaleX(5.9375);
   }
 }
 
@@ -71,28 +67,24 @@
   }
 
   [data-step="2"] {
-    & .long-size {
-      animation: long-draw-back 1500ms linear;
-    }
-
     & .long-front {
-      animation: long-front-on 1500ms linear;
+      animation: long-front-on 1200ms linear;
     }
 
     & .long-middle {
-      animation: long-middle-on 1500ms linear;
+      animation: long-middle-on 1200ms linear;
     }
 
     & .long-step {
-      animation: long-step 107ms linear 14 alternate;
+      animation: long-step 100ms linear 12 alternate;
     }
 
     & .long-tail {
-      animation: long-wag 120ms ease-in-out 1550ms 4 alternate;
+      animation: long-wag 120ms ease-in-out 1250ms 4 alternate;
     }
 
     & .long-eye {
-      animation: moving-blink 200ms linear 1800ms;
+      animation: moving-blink 200ms linear 1500ms;
     }
   }
 
@@ -104,16 +96,12 @@
 /* As one still picture it has to be far too long at once. */
 @media (prefers-reduced-motion: reduce) {
   .moving-picture {
-    & .long-size {
-      transform: translate(30px, -5px) scale(0.37);
-    }
-
     & .long-front {
-      transform: translateX(236px);
+      transform: translateX(158px);
     }
 
     & .long-middle {
-      transform: scaleX(8.375);
+      transform: scaleX(5.9375);
     }
   }
 }
@@ -124,7 +112,7 @@
   }
 
   88% {
-    transform: translateX(73px);
+    transform: translateX(77px);
   }
 }
 
@@ -134,34 +122,19 @@
   }
 
   88% {
-    transform: scaleX(3.281);
+    transform: scaleX(3.40625);
   }
 }
 
 @keyframes long-front-on {
   0% {
-    transform: translateX(68px);
+    transform: translateX(72px);
   }
 }
 
 @keyframes long-middle-on {
   0% {
-    transform: scaleX(3.125);
-  }
-}
-
-/* The nose stays near the right edge, so the whole dog is always in the picture. */
-@keyframes long-draw-back {
-  0% {
-    transform: translate(26px, -5px) scale(0.72);
-  }
-
-  33% {
-    transform: translate(27px, -5px) scale(0.555);
-  }
-
-  66% {
-    transform: translate(29px, -5px) scale(0.445);
+    transform: scaleX(3.25);
   }
 }
 
