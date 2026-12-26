@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import type { AudioPlayer } from "../../audio/audio-player.ts";
 import type { RideMotion } from "../../ride/ride-motion.ts";
 import type { StageMemory } from "../../stage/stage-memory.ts";
+import { DEFAULT_REPLY_VOICE } from "../phrases/phrase-voices.tsx";
 import { PriceScreenFrame } from "../price-drill/price-question-screen.tsx";
 import type { PricesExit } from "../price-drill/prices-search.ts";
 import { AnswerEndScreen } from "./answer-end-screen.tsx";
@@ -76,8 +77,9 @@ function Drill({
   motion,
 }: LoadedDrillProps) {
   const navigate = useNavigate();
-  const [run, setRun] = useState<AnswerRun>(() => openRun() ?? newRun("female"));
-  const [voice, setVoice] = useState<Voice>(openAnswer(run)?.voice ?? "female");
+  const firstVoice = memory.replyVoice ?? DEFAULT_REPLY_VOICE;
+  const [run, setRun] = useState<AnswerRun>(() => openRun() ?? newRun(firstVoice));
+  const [voice, setVoice] = useState<Voice>(openAnswer(run)?.voice ?? firstVoice);
   const [playsNext, setPlaysNext] = useState(false);
   const question = openAnswer(run);
   const { round, questions } = run;
@@ -89,7 +91,7 @@ function Drill({
     const kept = keptRun(memory);
     const open = new Set(source.met.map(({ id }) => id));
     if (kept === undefined || !kept.questions.every(({ id }) => open.has(id))) return undefined;
-    return onStage ? inVoice(kept, openAnswer(kept)?.voice ?? "female") : kept;
+    return onStage ? inVoice(kept, openAnswer(kept)?.voice ?? firstVoice) : kept;
   }
 
   function newRun(stageVoice: Voice): AnswerRun {
@@ -180,17 +182,18 @@ function Drill({
   }
   if (questions.length === 0)
     return onStage ? (
-      <AnswersLaterStage exit={exit} onClose={() => leave("key")} />
+      <AnswersLaterStage exit={exit} met={source.met.length} onClose={() => leave("key")} />
     ) : (
-      <AnswersLater exit={exit} />
+      <AnswersLater exit={exit} met={source.met.length} />
     );
-  const hasMore = newRun(voice).questions.length > 0;
+  const more = newRun(voice).questions;
+  const asked = heardBefore(memory, missed.read());
   const end = {
     run,
     audio,
     exit,
     onRetry: retry,
-    onAgain: hasMore ? startAgain : undefined,
+    onAgain: more.some(({ id }) => !asked.has(id)) ? startAgain : undefined,
     motion,
   };
   return onStage ? (
