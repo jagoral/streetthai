@@ -37,10 +37,12 @@ test("Start and Play on Home lead to a clip, and Home goes on after the last phr
   ).toBeVisible();
 
   const opened = [...first.phrases, ...second.phrases.slice(0, 1)];
-  await page.evaluate(
-    (kept) => localStorage.setItem("streetthai.places.v2", kept),
-    JSON.stringify({ opened, recent: opened }),
-  );
+  await page.evaluate((ids) => {
+    const { last } = JSON.parse(localStorage.getItem("streetthai.met-days.v1") ?? "{}");
+    const lines = ids.map((id) => [id, { days: 1, last }]);
+    localStorage.setItem("streetthai.places.v2", JSON.stringify({ opened: ids, recent: ids }));
+    localStorage.setItem("streetthai.met-days.v1", JSON.stringify({ last, lines }));
+  }, opened);
   await recordScenes(page);
   await page.reload();
   await expect(
