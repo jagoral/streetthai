@@ -116,8 +116,8 @@ test("a choice by taste shows only the dishes that suit, with their taste and th
   await tasteButton("Not spicy").click();
   await tasteButton("Not fried").click();
   const title = page.getByRole("heading", { level: 2 });
-  await expect.element(title).toHaveTextContent("Not spicy and not fried: 7 dishes");
-  expect(page.getByRole("main").getByRole("link").elements()).toHaveLength(7);
+  await expect.element(title).toHaveTextContent("Not spicy and not fried: 8 dishes");
+  expect(page.getByRole("main").getByRole("link").elements()).toHaveLength(8);
   await expect
     .element(page.getByRole("link", { name: "Khao kha moo" }))
     .toHaveAccessibleDescription(
@@ -139,9 +139,20 @@ test("after a press on Not spicy the dishes with nothing hot beside them stand f
     .getByRole("main")
     .getByRole("listitem")
     .elements()
-    .map((dish) => /Spicy side sauce|Hot chilies beside it/.test(dish.textContent));
+    .map((dish) => /Spicy side sauce|beside it|Often peppery/.test(dish.textContent));
   expect(hot).toEqual(hot.toSorted((one, other) => Number(one) - Number(other)));
   expect(new Set(hot).size).toBe(2);
+});
+
+test("a mild dish with something hot beside it or on it stands under Not spicy, and says so", async () => {
+  mountFood(packDishes(), "/food");
+  await tasteButton("Not spicy").click();
+  await expect
+    .element(page.getByRole("link", { name: "Pad Thai" }))
+    .toHaveAccessibleDescription(/^not spicy · sweet and sour Chili powder beside it/i);
+  await expect
+    .element(page.getByRole("link", { name: "Rad na" }))
+    .toHaveAccessibleDescription(/^not spicy · thick gravy Often peppery/i);
 });
 
 test("the choices stay in sight down the list, and another choice starts the list again", async () => {
@@ -191,7 +202,7 @@ test("everything that can be hot says so in the whole menu, also to a screen rea
     .toHaveAccessibleDescription(/^a little spicy/i);
   await expect
     .element(page.getByRole("link", { name: "Pad Thai" }))
-    .toHaveAccessibleDescription(/^sometimes spicy/i);
+    .toHaveAccessibleDescription(/^chili powder beside it stir-fried/i);
   await expect
     .element(page.getByRole("link", { name: "Joke" }))
     .toHaveAccessibleDescription(/^often peppery/i);

@@ -62,10 +62,14 @@ test("the whole way through: ten lines, the Learner's own lines, and Talk with B
     await glide(opened.motion, 800);
   }
   expect(title()).toBe("You can introduce yourself in Thai.");
+  const text = document.querySelector("main")?.textContent;
+  expect(text).toContain(
+    "Say hello to someone today. You will find this conversation again in the Topic “Getting to know people”.",
+  );
   expect(
-    document.querySelector("main")?.textContent,
-    "the lines stand in two Topics",
-  ).not.toContain("Topic");
+    text?.match(/Topic/g),
+    "the lines stand in two Topics, so none is named for them",
+  ).toHaveLength(1);
   await pressText("Go to Home");
   expect(opened.log).toEqual(["home"]);
   expect(opened.kept.at(-1)).toEqual({
@@ -495,6 +499,13 @@ describe("the questions", () => {
     await glide(motion, 800);
     await pressText("I’m retired.");
     expect([title(), audio.stops > 0]).toEqual(["I’m retired.", true]);
+  });
+
+  test("whoever finds no answer about work reads what happens before the tap, and goes on", async () => {
+    const { motion } = await openConversation({ part: "learn", key: "ask-work" });
+    await glide(motion, 800);
+    await pressText("None of these. Go on without an answer.");
+    expect(title()).toBe("Nice to meet you.");
   });
 
   test("while one country has a recording, that one and “Another country” are there", async () => {

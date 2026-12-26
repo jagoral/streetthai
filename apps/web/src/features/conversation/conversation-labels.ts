@@ -1,11 +1,14 @@
 import { keysOf, type Choices, type Place } from "./conversation-places.ts";
 
-/** The button that leads back to the place where the conversation was left. */
+/**
+ * The button that leads back to the place where the conversation was left. It names the conversation, because
+ * whoever comes back on another day does not know what a line number belongs to.
+ */
 export function goOnLabel(place: Place, choices: Pick<Choices, "occupation">): string {
   if (!("key" in place)) return "Go on to your lines";
+  if (place.part === "learn") return "Go on with your first conversation";
   const line = keysOf(place.part, choices).indexOf(place.key) + 1;
-  if (place.part === "talk") return line === 0 ? "Go on with Bee" : `Go on with Bee, line ${line}`;
-  return line === 0 ? "Go on" : `Go on from line ${line}`;
+  return line === 0 ? "Go on with Bee" : `Go on with Bee, line ${line}`;
 }
 
 /**

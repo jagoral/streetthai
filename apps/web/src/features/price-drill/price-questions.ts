@@ -1,5 +1,6 @@
 import { voices, type PriceItem, type VendorLine, type Voice } from "@streetthai/content";
 import { reordered, shuffled, type Random } from "../../lib/shuffled.ts";
+import type { DrillPrice } from "./bare-numbers.ts";
 
 export interface PriceQuestion {
   id: string;
@@ -22,12 +23,16 @@ export const drillLength = 15;
  * places of all of them, so that only the ear can tell the price and not the memory of the last run.
  */
 export function priceQuestions(
-  prices: readonly PriceItem[],
+  prices: readonly DrillPrice[],
   vendorVoice: Voice,
   random: Random,
 ): PriceQuestion[] {
-  const playable = prices.flatMap((price) => spoken(price, vendorVoice) ?? []);
-  return withOptions(prices, inSteps(playable, random), random);
+  const playable = prices.filter((price) => spoken(price, vendorVoice) !== undefined);
+  return withOptions(
+    prices,
+    inSteps(playable, random).flatMap((price) => spoken(price, vendorVoice) ?? []),
+    random,
+  );
 }
 
 /**
@@ -35,7 +40,7 @@ export function priceQuestions(
  * whose turn it is speaks in the other one.
  */
 export function questionsInTurns(
-  prices: readonly PriceItem[],
+  prices: readonly DrillPrice[],
   first: Voice,
   random: Random,
 ): PriceQuestion[] {
@@ -98,17 +103,23 @@ function spoken({ id, amount, lines }: PriceItem, voice: Voice): SpokenPrice | u
 
 /**
  * At most `drillLength` of the prices, step by step, and inside each step in a new order. When there are more,
- * the ones that Numbers has taught are never among those left out, so that a run opens with one of them.
+ * the ones that a run opens with are never among those left out: the bare numbers, then the same amounts
+ * inside a sentence, and the ones that Numbers has taught.
  */
-function inSteps<Price extends Pick<PriceItem, "amount">>(
-  prices: readonly Price[],
-  random: Random,
-): Price[] {
+function inSteps(prices: readonly DrillPrice[], random: Random): readonly DrillPrice[] {
+  const bare = new Set(prices.flatMap(({ amount, isBare }) => (isBare ? [amount] : [])));
+  const placeOf = ({ amount, isBare }: DrillPrice) => {
+    if (isBare) return amount - bareFirst;
+    return bare.has(amount) ? -1 : stepOf(amount);
+  };
   return shuffled(prices, random)
-    .toSorted((one, other) => Number(isTaught(other.amount)) - Number(isTaught(one.amount)))
+    .toSorted((one, other) => Number(placeOf(one) > 0) - Number(placeOf(other) > 0))
     .slice(0, drillLength)
-    .toSorted((one, other) => stepOf(one.amount) - stepOf(other.amount));
+    .toSorted((one, other) => placeOf(one) - placeOf(other));
 }
+
+/** Puts the bare numbers before every other step, the smallest first. */
+const bareFirst = 1000;
 
 /**
  * How much an amount asks of somebody who has only heard the single words of the Word Set Numbers: first those

@@ -21,9 +21,9 @@ export const tasteChoices: readonly ChoiceWords[] = [
   {
     id: "not-spicy",
     name: "Not spicy",
-    says: "Usually without a chili taste. A sauce beside the dish can be spicy.",
+    says: "Usually without a chili taste. A sauce or chili beside the dish can be spicy.",
     promise: "usually without a chili taste",
-    exception: "a sauce can be spicy",
+    exception: "a sauce or chili beside it can be spicy",
     has: ({ heat }) => heat === "not-spicy",
     distance: ({ hotBeside }) => (hotBeside === undefined ? 0 : 1),
   },

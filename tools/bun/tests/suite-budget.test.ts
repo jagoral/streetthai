@@ -1,5 +1,5 @@
 import { expect, test } from "vitest";
-import { judgeRun } from "../suite-budget.ts";
+import { bunTestArgs, judgeRun } from "../suite-budget.ts";
 
 const budgetMs = 7_000;
 
@@ -38,6 +38,16 @@ test("a passing run that reports no total fails, so the budget cannot switch its
 
   expect(verdict.exitCode).toBe(1);
   expect(verdict.message).toContain("reported no total time");
+});
+
+test("the suite runs on all four cores of a CI machine, loads a module once in each, and keeps the arguments it was given", () => {
+  expect(bunTestArgs(["--test-name-pattern", "^a"])).toEqual([
+    "test",
+    "--parallel=4",
+    "--no-isolate",
+    "--test-name-pattern",
+    "^a",
+  ]);
 });
 
 function summary(total: string): string {

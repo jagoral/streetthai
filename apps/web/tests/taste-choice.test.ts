@@ -25,12 +25,13 @@ test("spicy and not spicy take each other's place, and the other choice stays", 
 
 test("the choices lead to the checked dishes, and two of them to those that have both", () => {
   expect(suiting()).toHaveLength(31);
-  expect(suiting("not-spicy")).toHaveLength(14);
+  expect(suiting("not-spicy")).toHaveLength(17);
   expect(suiting("spicy")).toHaveLength(9);
   expect(suiting("not-fried")).toHaveLength(16);
   const both = suiting("not-spicy", "not-fried");
-  expect(both).toHaveLength(7);
-  expect(both).not.toContain("joke");
+  expect(both).toHaveLength(8);
+  expect(both).toContain("joke");
+  expect(both).not.toContain("pad-thai");
 });
 
 test("after Not fried the light dishes stand first and the rich ones last", () => {
@@ -40,6 +41,7 @@ test("after Not fried the light dishes stand first and the rich ones last", () =
   expect(order("not-fried").slice(0, 2)).toEqual(["joke", "som-tam"]);
   expect(dishTastes[order("not-fried").at(-1) ?? ""]?.words).toContain("rich");
   expect(order("not-spicy", "not-fried")).toEqual([
+    "joke",
     "moo-ping",
     "sticky-rice",
     "gai-yang",
@@ -62,10 +64,10 @@ test("the heading names the choices and how many dishes suit", () => {
 });
 
 test("each choice also says what it does not promise", () => {
-  expect(chosenSays(["not-spicy"])).toContain("A sauce beside the dish can be spicy.");
+  expect(chosenSays(["not-spicy"])).toContain("A sauce or chili beside the dish can be spicy.");
   expect(chosenSays(["not-fried"])).toContain("some come with a fried topping");
   expect(chosenSays(["not-spicy", "not-fried"])).toBe(
-    "Usually without a chili taste, and the main part is not fried. A sauce can be spicy, and a topping can be fried.",
+    "Usually without a chili taste, and the main part is not fried. A sauce or chili beside it can be spicy, and a topping can be fried.",
   );
   expect(chosenSays(["spicy", "not-fried"])).toBe(
     "Usually spicy, and the main part is not fried. A topping can be fried.",

@@ -142,6 +142,17 @@ test('each country behind "Another country" has its own recorded line in both vo
   );
 });
 
+test("the words that open Listen to prices say only twenty and only sixty", async () => {
+  for (const [set, id, meaning] of [
+    ["numbers", "word-twenty", "twenty"],
+    ["building-numbers", "word-sixty", "sixty"],
+  ] as const) {
+    const word = (await catalog.loadWordSet(set))?.find((card) => card.id === id);
+    const meanings = voices.map((voice) => word?.lines[voice].wordMeanings);
+    expect(meanings).toEqual([[meaning], [meaning]]);
+  }
+});
+
 test("exactly these everyday phrases are free, and the Thailand Pass opens others", () => {
   const free = phrases.filter((card) => card.access === "free");
   const pass = phrases.filter((card) => card.access === "pass");
