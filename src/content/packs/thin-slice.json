@@ -1525,6 +1525,7 @@
       "slug": "pad-kra-pao",
       "status": "generated",
       "name": "Pad kra pao",
+      "kind": "rice",
       "description": "Minced pork stir-fried with chili and holy basil, over rice",
       "note": "A fried egg is usually not included, so ask for one and pay a little more.",
       "sentences": {
@@ -1651,13 +1652,14 @@
       }
     },
     {
-      "slug": "khao-soi",
+      "slug": "khao-man-gai",
       "status": "generated",
-      "name": "Khao soi",
-      "description": "Northern coconut curry soup with egg noodles and chicken",
+      "name": "Khao man gai",
+      "kind": "rice",
+      "description": "Poached chicken on rice cooked in chicken fat",
       "sentences": {
         "male": {
-          "thai": "ข้าวซอยไก่หนึ่งชามครับ",
+          "thai": "ข้าวมันไก่หนึ่งจานครับ",
           "particle": "kráp",
           "syllables": [
             {
@@ -1666,9 +1668,9 @@
               "joinsNext": true
             },
             {
-              "soundSpelling": "sɔɔi",
+              "soundSpelling": "man",
               "tone": "mid",
-              "joinsNext": false
+              "joinsNext": true
             },
             {
               "soundSpelling": "gài",
@@ -1681,7 +1683,7 @@
               "joinsNext": false
             },
             {
-              "soundSpelling": "chaam",
+              "soundSpelling": "jaan",
               "tone": "mid",
               "joinsNext": false
             },
@@ -1692,17 +1694,17 @@
             }
           ],
           "clip": {
-            "url": "https://audio.streetthai.app/preview/thin-slice/khao-soi-male-c8c4b1b621c5.mp3",
+            "url": "https://audio.streetthai.app/preview/thin-slice/khao-man-gai-male-45f0a3659caf.mp3",
             "source": "preview",
             "timing": {
-              "starts": [0.18, 0.6, 0.96, 1.16, 1.6, 2.04],
-              "ends": [0.6, 0.84, 1.16, 1.6, 2.04, 2.28],
-              "length": 2.38
+              "starts": [0.2, 0.5, 0.74, 1.08, 1.46, 1.82],
+              "ends": [0.5, 0.74, 1.08, 1.46, 1.82, 2.08],
+              "length": 2.22
             }
           }
         },
         "female": {
-          "thai": "ข้าวซอยไก่หนึ่งชามค่ะ",
+          "thai": "ข้าวมันไก่หนึ่งจานค่ะ",
           "particle": "kâ",
           "syllables": [
             {
@@ -1711,9 +1713,9 @@
               "joinsNext": true
             },
             {
-              "soundSpelling": "sɔɔi",
+              "soundSpelling": "man",
               "tone": "mid",
-              "joinsNext": false
+              "joinsNext": true
             },
             {
               "soundSpelling": "gài",
@@ -1726,7 +1728,7 @@
               "joinsNext": false
             },
             {
-              "soundSpelling": "chaam",
+              "soundSpelling": "jaan",
               "tone": "mid",
               "joinsNext": false
             },
@@ -1737,39 +1739,337 @@
             }
           ],
           "clip": {
-            "url": "https://audio.streetthai.app/preview/thin-slice/khao-soi-female-5d3231f660fb.mp3",
+            "url": "https://audio.streetthai.app/preview/thin-slice/khao-man-gai-female-8f86a84e5aeb.mp3",
             "source": "preview",
             "timing": {
-              "starts": [0.18, 0.58, 0.96, 1.28, 1.68, 2.16],
-              "ends": [0.58, 0.86, 1.28, 1.66, 2.16, 2.44],
-              "length": 2.64
+              "starts": [0.2, 0.52, 0.82, 1.14, 1.52, 1.94],
+              "ends": [0.52, 0.82, 1.14, 1.52, 1.94, 2.24],
+              "length": 2.43
             }
           }
         }
       }
     },
     {
-      "slug": "som-tam",
+      "slug": "khao-pad",
       "status": "generated",
-      "name": "Som tam",
-      "description": "Sweet, sour and spicy green papaya salad with dried shrimp",
+      "name": "Khao pad",
+      "kind": "rice",
+      "description": "Fried rice with pork",
       "sentences": {
         "male": {
-          "thai": "ส้มตำไทยหนึ่งจานครับ",
+          "thai": "ข้าวผัดหมูหนึ่งจานครับ",
           "particle": "kráp",
           "syllables": [
             {
-              "soundSpelling": "sôm",
+              "soundSpelling": "kâao",
               "tone": "falling",
               "joinsNext": true
             },
             {
-              "soundSpelling": "dtam",
+              "soundSpelling": "pàt",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "mǔu",
+              "tone": "rising",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "nʉ̀ng",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "jaan",
               "tone": "mid",
               "joinsNext": false
             },
             {
-              "soundSpelling": "tai",
+              "soundSpelling": "kráp",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/thin-slice/khao-pad-male-eb7b5b0eb8de.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.2, 0.58, 0.86, 1.22, 1.56, 1.9],
+              "ends": [0.58, 0.84, 1.22, 1.56, 1.9, 2.16],
+              "length": 2.32
+            }
+          }
+        },
+        "female": {
+          "thai": "ข้าวผัดหมูหนึ่งจานค่ะ",
+          "particle": "kâ",
+          "syllables": [
+            {
+              "soundSpelling": "kâao",
+              "tone": "falling",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "pàt",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "mǔu",
+              "tone": "rising",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "nʉ̀ng",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "jaan",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kâ",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/thin-slice/khao-pad-female-35f76ff62f2b.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.16, 0.56, 0.88, 1.26, 1.66, 2.08],
+              "ends": [0.56, 0.88, 1.26, 1.66, 2.08, 2.38],
+              "length": 2.56
+            }
+          }
+        }
+      }
+    },
+    {
+      "slug": "khao-kha-moo",
+      "status": "generated",
+      "name": "Khao kha moo",
+      "kind": "rice",
+      "description": "Stewed pork leg on rice",
+      "sentences": {
+        "male": {
+          "thai": "ข้าวขาหมูจานหนึ่งครับ",
+          "particle": "kráp",
+          "syllables": [
+            {
+              "soundSpelling": "kâao",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kǎa",
+              "tone": "rising",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "mǔu",
+              "tone": "rising",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "jaan",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "nʉ̀ng",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kráp",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/thin-slice/khao-kha-moo-male-21dd19d8a478.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.18, 0.62, 0.94, 1.34, 1.62, 1.94],
+              "ends": [0.62, 0.94, 1.32, 1.62, 1.94, 2.2],
+              "length": 2.32
+            }
+          }
+        },
+        "female": {
+          "thai": "ข้าวขาหมูจานหนึ่งค่ะ",
+          "particle": "kâ",
+          "syllables": [
+            {
+              "soundSpelling": "kâao",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kǎa",
+              "tone": "rising",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "mǔu",
+              "tone": "rising",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "jaan",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "nʉ̀ng",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kâ",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/thin-slice/khao-kha-moo-female-b5e601c2970c.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.16, 0.56, 0.9, 1.32, 1.62, 1.98],
+              "ends": [0.56, 0.9, 1.32, 1.62, 1.98, 2.26],
+              "length": 2.43
+            }
+          }
+        }
+      }
+    },
+    {
+      "slug": "khao-mok-gai",
+      "status": "generated",
+      "name": "Khao mok gai",
+      "kind": "rice",
+      "description": "Spiced yellow rice with chicken",
+      "sentences": {
+        "male": {
+          "thai": "ข้าวหมกไก่หนึ่งจานครับ",
+          "particle": "kráp",
+          "syllables": [
+            {
+              "soundSpelling": "kâao",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "mòk",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "gài",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "nʉ̀ng",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "jaan",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kráp",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/thin-slice/khao-mok-gai-male-2fbbd04ec81e.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.22, 0.54, 0.84, 1.18, 1.52, 1.88],
+              "ends": [0.54, 0.84, 1.18, 1.52, 1.88, 2.12],
+              "length": 2.32
+            }
+          }
+        },
+        "female": {
+          "thai": "ข้าวหมกไก่หนึ่งจานค่ะ",
+          "particle": "kâ",
+          "syllables": [
+            {
+              "soundSpelling": "kâao",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "mòk",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "gài",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "nʉ̀ng",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "jaan",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kâ",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/thin-slice/khao-mok-gai-female-e056ddee0649.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.18, 0.54, 0.84, 1.2, 1.56, 2.02],
+              "ends": [0.52, 0.84, 1.2, 1.56, 2, 2.32],
+              "length": 2.51
+            }
+          }
+        }
+      }
+    },
+    {
+      "slug": "khao-kai-jiao",
+      "status": "generated",
+      "name": "Khao kai jiao",
+      "kind": "rice",
+      "description": "Crispy Thai omelette of beaten egg, on rice",
+      "sentences": {
+        "male": {
+          "thai": "ข้าวไข่เจียวหนึ่งจานครับ",
+          "particle": "kráp",
+          "syllables": [
+            {
+              "soundSpelling": "kâao",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kài",
+              "tone": "low",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "jiao",
               "tone": "mid",
               "joinsNext": false
             },
@@ -1790,31 +2090,31 @@
             }
           ],
           "clip": {
-            "url": "https://audio.streetthai.app/preview/thin-slice/som-tam-male-6c2d07c6aefe.mp3",
+            "url": "https://audio.streetthai.app/preview/thin-slice/khao-kai-jiao-male-3f467e8ebd5f.mp3",
             "source": "preview",
             "timing": {
-              "starts": [0.24, 0.56, 0.84, 1.26, 1.66, 2],
-              "ends": [0.56, 0.84, 1.26, 1.66, 1.9, 2.3],
+              "starts": [0.18, 0.56, 0.9, 1.3, 1.7, 2.06],
+              "ends": [0.54, 0.8, 1.3, 1.68, 2.06, 2.34],
               "length": 2.46
             }
           }
         },
         "female": {
-          "thai": "ส้มตำไทยหนึ่งจานค่ะ",
+          "thai": "ข้าวไข่เจียวหนึ่งจานค่ะ",
           "particle": "kâ",
           "syllables": [
             {
-              "soundSpelling": "sôm",
+              "soundSpelling": "kâao",
               "tone": "falling",
-              "joinsNext": true
-            },
-            {
-              "soundSpelling": "dtam",
-              "tone": "mid",
               "joinsNext": false
             },
             {
-              "soundSpelling": "tai",
+              "soundSpelling": "kài",
+              "tone": "low",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "jiao",
               "tone": "mid",
               "joinsNext": false
             },
@@ -1835,12 +2135,111 @@
             }
           ],
           "clip": {
-            "url": "https://audio.streetthai.app/preview/thin-slice/som-tam-female-0e36787c759f.mp3",
+            "url": "https://audio.streetthai.app/preview/thin-slice/khao-kai-jiao-female-8d1fbd362c62.mp3",
             "source": "preview",
             "timing": {
-              "starts": [0.24, 0.58, 0.84, 1.24, 1.62, 2.04],
-              "ends": [0.58, 0.84, 1.24, 1.6, 2.02, 2.3],
-              "length": 2.48
+              "starts": [0.18, 0.5, 0.74, 1.2, 1.58, 2],
+              "ends": [0.5, 0.74, 1.2, 1.58, 2, 2.28],
+              "length": 2.46
+            }
+          }
+        }
+      }
+    },
+    {
+      "slug": "joke",
+      "status": "generated",
+      "name": "Joke",
+      "kind": "rice",
+      "description": "Rice porridge with minced pork",
+      "sentences": {
+        "male": {
+          "thai": "โจ๊กหมูสับหนึ่งชามครับ",
+          "particle": "kráp",
+          "syllables": [
+            {
+              "soundSpelling": "jóok",
+              "tone": "high",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "mǔu",
+              "tone": "rising",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "sàp",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "nʉ̀ng",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "chaam",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kráp",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/thin-slice/joke-male-83263663533c.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.18, 0.74, 1.08, 1.38, 1.74, 2.12],
+              "ends": [0.74, 1.04, 1.38, 1.74, 2.12, 2.4],
+              "length": 2.59
+            }
+          }
+        },
+        "female": {
+          "thai": "โจ๊กหมูสับหนึ่งชามค่ะ",
+          "particle": "kâ",
+          "syllables": [
+            {
+              "soundSpelling": "jóok",
+              "tone": "high",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "mǔu",
+              "tone": "rising",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "sàp",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "nʉ̀ng",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "chaam",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kâ",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/thin-slice/joke-female-62263b2782ab.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.1, 0.58, 0.92, 1.2, 1.54, 2.02],
+              "ends": [0.58, 0.9, 1.2, 1.54, 2.02, 2.32],
+              "length": 2.53
             }
           }
         }
@@ -1850,6 +2249,7 @@
       "slug": "pad-thai",
       "status": "generated",
       "name": "Pad Thai",
+      "kind": "noodles",
       "description": "Stir-fried rice noodles with fresh shrimp",
       "sentences": {
         "male": {
@@ -1955,28 +2355,29 @@
       }
     },
     {
-      "slug": "tom-yum-goong",
+      "slug": "khao-soi",
       "status": "generated",
-      "name": "Tom yum goong",
-      "description": "Hot and sour soup with shrimp",
+      "name": "Khao soi",
+      "kind": "noodles",
+      "description": "Northern coconut curry soup with egg noodles and chicken",
       "sentences": {
         "male": {
-          "thai": "ต้มยำกุ้งหนึ่งถ้วยครับ",
+          "thai": "ข้าวซอยไก่หนึ่งชามครับ",
           "particle": "kráp",
           "syllables": [
             {
-              "soundSpelling": "dtôm",
+              "soundSpelling": "kâao",
               "tone": "falling",
               "joinsNext": true
             },
             {
-              "soundSpelling": "yam",
+              "soundSpelling": "sɔɔi",
               "tone": "mid",
               "joinsNext": false
             },
             {
-              "soundSpelling": "gûng",
-              "tone": "falling",
+              "soundSpelling": "gài",
+              "tone": "low",
               "joinsNext": false
             },
             {
@@ -1985,8 +2386,8 @@
               "joinsNext": false
             },
             {
-              "soundSpelling": "tûai",
-              "tone": "falling",
+              "soundSpelling": "chaam",
+              "tone": "mid",
               "joinsNext": false
             },
             {
@@ -1996,351 +2397,27 @@
             }
           ],
           "clip": {
-            "url": "https://audio.streetthai.app/preview/thin-slice/tom-yum-goong-male-42dafbd9388b.mp3",
+            "url": "https://audio.streetthai.app/preview/thin-slice/khao-soi-male-c8c4b1b621c5.mp3",
             "source": "preview",
             "timing": {
-              "starts": [0.12, 0.42, 0.78, 1.12, 1.48, 1.84],
-              "ends": [0.42, 0.78, 1.1, 1.46, 1.84, 2.1],
-              "length": 2.19
-            }
-          }
-        },
-        "female": {
-          "thai": "ต้มยำกุ้งหนึ่งถ้วยค่ะ",
-          "particle": "kâ",
-          "syllables": [
-            {
-              "soundSpelling": "dtôm",
-              "tone": "falling",
-              "joinsNext": true
-            },
-            {
-              "soundSpelling": "yam",
-              "tone": "mid",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "gûng",
-              "tone": "falling",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "nʉ̀ng",
-              "tone": "low",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "tûai",
-              "tone": "falling",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "kâ",
-              "tone": "falling",
-              "joinsNext": false
-            }
-          ],
-          "clip": {
-            "url": "https://audio.streetthai.app/preview/thin-slice/tom-yum-goong-female-07179ffcf09a.mp3",
-            "source": "preview",
-            "timing": {
-              "starts": [0.1, 0.4, 0.74, 1.08, 1.46, 1.88],
-              "ends": [0.38, 0.74, 1.08, 1.44, 1.88, 2.1],
-              "length": 2.3
-            }
-          }
-        }
-      }
-    },
-    {
-      "slug": "tom-kha-gai",
-      "status": "generated",
-      "name": "Tom kha gai",
-      "description": "Coconut soup with chicken and galangal",
-      "sentences": {
-        "male": {
-          "thai": "ต้มข่าไก่หนึ่งถ้วยครับ",
-          "particle": "kráp",
-          "syllables": [
-            {
-              "soundSpelling": "dtôm",
-              "tone": "falling",
-              "joinsNext": true
-            },
-            {
-              "soundSpelling": "kàa",
-              "tone": "low",
-              "joinsNext": true
-            },
-            {
-              "soundSpelling": "gài",
-              "tone": "low",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "nʉ̀ng",
-              "tone": "low",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "tûai",
-              "tone": "falling",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "kráp",
-              "tone": "high",
-              "joinsNext": false
-            }
-          ],
-          "clip": {
-            "url": "https://audio.streetthai.app/preview/thin-slice/tom-kha-gai-male-a7cdc403200a.mp3",
-            "source": "preview",
-            "timing": {
-              "starts": [0.1, 0.44, 0.68, 1.14, 1.5, 1.86],
-              "ends": [0.42, 0.68, 1.14, 1.48, 1.84, 2.16],
-              "length": 2.32
-            }
-          }
-        },
-        "female": {
-          "thai": "ต้มข่าไก่หนึ่งถ้วยค่ะ",
-          "particle": "kâ",
-          "syllables": [
-            {
-              "soundSpelling": "dtôm",
-              "tone": "falling",
-              "joinsNext": true
-            },
-            {
-              "soundSpelling": "kàa",
-              "tone": "low",
-              "joinsNext": true
-            },
-            {
-              "soundSpelling": "gài",
-              "tone": "low",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "nʉ̀ng",
-              "tone": "low",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "tûai",
-              "tone": "falling",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "kâ",
-              "tone": "falling",
-              "joinsNext": false
-            }
-          ],
-          "clip": {
-            "url": "https://audio.streetthai.app/preview/thin-slice/tom-kha-gai-female-e7f6f1205926.mp3",
-            "source": "preview",
-            "timing": {
-              "starts": [0.1, 0.44, 0.68, 1.16, 1.52, 1.92],
-              "ends": [0.44, 0.68, 1.16, 1.5, 1.92, 2.16],
-              "length": 2.38
-            }
-          }
-        }
-      }
-    },
-    {
-      "slug": "green-curry",
-      "status": "generated",
-      "name": "Green curry",
-      "description": "Green coconut curry with chicken",
-      "sentences": {
-        "male": {
-          "thai": "แกงเขียวหวานไก่หนึ่งถ้วยครับ",
-          "particle": "kráp",
-          "syllables": [
-            {
-              "soundSpelling": "gɛɛng",
-              "tone": "mid",
-              "joinsNext": true
-            },
-            {
-              "soundSpelling": "kǐao",
-              "tone": "rising",
-              "joinsNext": true
-            },
-            {
-              "soundSpelling": "wǎan",
-              "tone": "rising",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "gài",
-              "tone": "low",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "nʉ̀ng",
-              "tone": "low",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "tûai",
-              "tone": "falling",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "kráp",
-              "tone": "high",
-              "joinsNext": false
-            }
-          ],
-          "clip": {
-            "url": "https://audio.streetthai.app/preview/thin-slice/green-curry-male-9e10471ac151.mp3",
-            "source": "preview",
-            "timing": {
-              "starts": [0.08, 0.36, 0.8, 1.14, 1.46, 1.8, 2.14],
-              "ends": [0.36, 0.8, 1.14, 1.46, 1.8, 2.14, 2.4],
-              "length": 2.53
-            }
-          }
-        },
-        "female": {
-          "thai": "แกงเขียวหวานไก่หนึ่งถ้วยค่ะ",
-          "particle": "kâ",
-          "syllables": [
-            {
-              "soundSpelling": "gɛɛng",
-              "tone": "mid",
-              "joinsNext": true
-            },
-            {
-              "soundSpelling": "kǐao",
-              "tone": "rising",
-              "joinsNext": true
-            },
-            {
-              "soundSpelling": "wǎan",
-              "tone": "rising",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "gài",
-              "tone": "low",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "nʉ̀ng",
-              "tone": "low",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "tûai",
-              "tone": "falling",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "kâ",
-              "tone": "falling",
-              "joinsNext": false
-            }
-          ],
-          "clip": {
-            "url": "https://audio.streetthai.app/preview/thin-slice/green-curry-female-620d004e4aa6.mp3",
-            "source": "preview",
-            "timing": {
-              "starts": [0.08, 0.34, 0.72, 1.04, 1.36, 1.68, 2.08],
-              "ends": [0.34, 0.72, 1.04, 1.36, 1.66, 2.08, 2.3],
-              "length": 2.48
-            }
-          }
-        }
-      }
-    },
-    {
-      "slug": "massaman-curry",
-      "status": "generated",
-      "name": "Massaman curry",
-      "description": "Mild, rich coconut curry with chicken",
-      "sentences": {
-        "male": {
-          "thai": "แกงมัสมั่นไก่หนึ่งถ้วยครับ",
-          "particle": "kráp",
-          "syllables": [
-            {
-              "soundSpelling": "gɛɛng",
-              "tone": "mid",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "mát",
-              "tone": "high",
-              "joinsNext": true
-            },
-            {
-              "soundSpelling": "sà",
-              "tone": "low",
-              "joinsNext": true
-            },
-            {
-              "soundSpelling": "màn",
-              "tone": "low",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "gài",
-              "tone": "low",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "nʉ̀ng",
-              "tone": "low",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "tûai",
-              "tone": "falling",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "kráp",
-              "tone": "high",
-              "joinsNext": false
-            }
-          ],
-          "clip": {
-            "url": "https://audio.streetthai.app/preview/thin-slice/massaman-curry-male-78ed39ca67ef.mp3",
-            "source": "preview",
-            "timing": {
-              "starts": [0.08, 0.38, 0.5, 0.58, 0.96, 1.28, 1.6, 1.94],
-              "ends": [0.36, 0.5, 0.58, 0.96, 1.28, 1.6, 1.94, 2.22],
+              "starts": [0.18, 0.6, 0.96, 1.16, 1.6, 2.04],
+              "ends": [0.6, 0.84, 1.16, 1.6, 2.04, 2.28],
               "length": 2.38
             }
           }
         },
         "female": {
-          "thai": "แกงมัสมั่นไก่หนึ่งถ้วยค่ะ",
+          "thai": "ข้าวซอยไก่หนึ่งชามค่ะ",
           "particle": "kâ",
           "syllables": [
             {
-              "soundSpelling": "gɛɛng",
+              "soundSpelling": "kâao",
+              "tone": "falling",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "sɔɔi",
               "tone": "mid",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "mát",
-              "tone": "high",
-              "joinsNext": true
-            },
-            {
-              "soundSpelling": "sà",
-              "tone": "low",
-              "joinsNext": true
-            },
-            {
-              "soundSpelling": "màn",
-              "tone": "low",
               "joinsNext": false
             },
             {
@@ -2354,203 +2431,7 @@
               "joinsNext": false
             },
             {
-              "soundSpelling": "tûai",
-              "tone": "falling",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "kâ",
-              "tone": "falling",
-              "joinsNext": false
-            }
-          ],
-          "clip": {
-            "url": "https://audio.streetthai.app/preview/thin-slice/massaman-curry-female-76d84b5cd785.mp3",
-            "source": "preview",
-            "timing": {
-              "starts": [0.1, 0.42, 0.56, 0.66, 1.08, 1.38, 1.76, 2.14],
-              "ends": [0.4, 0.56, 0.64, 1.08, 1.38, 1.72, 2.14, 2.38],
-              "length": 2.51
-            }
-          }
-        }
-      }
-    },
-    {
-      "slug": "panang-curry",
-      "status": "generated",
-      "name": "Panang curry",
-      "description": "Thick, creamy coconut curry with pork",
-      "sentences": {
-        "male": {
-          "thai": "พะแนงหมูหนึ่งถ้วยครับ",
-          "particle": "kráp",
-          "syllables": [
-            {
-              "soundSpelling": "pá",
-              "tone": "high",
-              "joinsNext": true
-            },
-            {
-              "soundSpelling": "nɛɛng",
-              "tone": "mid",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "mǔu",
-              "tone": "rising",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "nʉ̀ng",
-              "tone": "low",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "tûai",
-              "tone": "falling",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "kráp",
-              "tone": "high",
-              "joinsNext": false
-            }
-          ],
-          "clip": {
-            "url": "https://audio.streetthai.app/preview/thin-slice/panang-curry-male-5795572ad72f.mp3",
-            "source": "preview",
-            "timing": {
-              "starts": [0.12, 0.26, 0.7, 1.08, 1.48, 1.88],
-              "ends": [0.26, 0.68, 0.92, 1.48, 1.88, 2.2],
-              "length": 2.32
-            }
-          }
-        },
-        "female": {
-          "thai": "พะแนงหมูหนึ่งถ้วยค่ะ",
-          "particle": "kâ",
-          "syllables": [
-            {
-              "soundSpelling": "pá",
-              "tone": "high",
-              "joinsNext": true
-            },
-            {
-              "soundSpelling": "nɛɛng",
-              "tone": "mid",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "mǔu",
-              "tone": "rising",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "nʉ̀ng",
-              "tone": "low",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "tûai",
-              "tone": "falling",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "kâ",
-              "tone": "falling",
-              "joinsNext": false
-            }
-          ],
-          "clip": {
-            "url": "https://audio.streetthai.app/preview/thin-slice/panang-curry-female-9566eb015b9d.mp3",
-            "source": "preview",
-            "timing": {
-              "starts": [0.12, 0.28, 0.7, 1.04, 1.46, 1.88],
-              "ends": [0.28, 0.7, 1.04, 1.44, 1.88, 2.14],
-              "length": 2.3
-            }
-          }
-        }
-      }
-    },
-    {
-      "slug": "khao-man-gai",
-      "status": "generated",
-      "name": "Khao man gai",
-      "description": "Poached chicken on rice cooked in chicken fat",
-      "sentences": {
-        "male": {
-          "thai": "ข้าวมันไก่หนึ่งจานครับ",
-          "particle": "kráp",
-          "syllables": [
-            {
-              "soundSpelling": "kâao",
-              "tone": "falling",
-              "joinsNext": true
-            },
-            {
-              "soundSpelling": "man",
-              "tone": "mid",
-              "joinsNext": true
-            },
-            {
-              "soundSpelling": "gài",
-              "tone": "low",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "nʉ̀ng",
-              "tone": "low",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "jaan",
-              "tone": "mid",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "kráp",
-              "tone": "high",
-              "joinsNext": false
-            }
-          ],
-          "clip": {
-            "url": "https://audio.streetthai.app/preview/thin-slice/khao-man-gai-male-45f0a3659caf.mp3",
-            "source": "preview",
-            "timing": {
-              "starts": [0.2, 0.5, 0.74, 1.08, 1.46, 1.82],
-              "ends": [0.5, 0.74, 1.08, 1.46, 1.82, 2.08],
-              "length": 2.22
-            }
-          }
-        },
-        "female": {
-          "thai": "ข้าวมันไก่หนึ่งจานค่ะ",
-          "particle": "kâ",
-          "syllables": [
-            {
-              "soundSpelling": "kâao",
-              "tone": "falling",
-              "joinsNext": true
-            },
-            {
-              "soundSpelling": "man",
-              "tone": "mid",
-              "joinsNext": true
-            },
-            {
-              "soundSpelling": "gài",
-              "tone": "low",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "nʉ̀ng",
-              "tone": "low",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "jaan",
+              "soundSpelling": "chaam",
               "tone": "mid",
               "joinsNext": false
             },
@@ -2561,796 +2442,12 @@
             }
           ],
           "clip": {
-            "url": "https://audio.streetthai.app/preview/thin-slice/khao-man-gai-female-8f86a84e5aeb.mp3",
+            "url": "https://audio.streetthai.app/preview/thin-slice/khao-soi-female-5d3231f660fb.mp3",
             "source": "preview",
             "timing": {
-              "starts": [0.2, 0.52, 0.82, 1.14, 1.52, 1.94],
-              "ends": [0.52, 0.82, 1.14, 1.52, 1.94, 2.24],
-              "length": 2.43
-            }
-          }
-        }
-      }
-    },
-    {
-      "slug": "khao-pad",
-      "status": "generated",
-      "name": "Khao pad",
-      "description": "Fried rice with pork",
-      "sentences": {
-        "male": {
-          "thai": "ข้าวผัดหมูหนึ่งจานครับ",
-          "particle": "kráp",
-          "syllables": [
-            {
-              "soundSpelling": "kâao",
-              "tone": "falling",
-              "joinsNext": true
-            },
-            {
-              "soundSpelling": "pàt",
-              "tone": "low",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "mǔu",
-              "tone": "rising",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "nʉ̀ng",
-              "tone": "low",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "jaan",
-              "tone": "mid",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "kráp",
-              "tone": "high",
-              "joinsNext": false
-            }
-          ],
-          "clip": {
-            "url": "https://audio.streetthai.app/preview/thin-slice/khao-pad-male-eb7b5b0eb8de.mp3",
-            "source": "preview",
-            "timing": {
-              "starts": [0.2, 0.58, 0.86, 1.22, 1.56, 1.9],
-              "ends": [0.58, 0.84, 1.22, 1.56, 1.9, 2.16],
-              "length": 2.32
-            }
-          }
-        },
-        "female": {
-          "thai": "ข้าวผัดหมูหนึ่งจานค่ะ",
-          "particle": "kâ",
-          "syllables": [
-            {
-              "soundSpelling": "kâao",
-              "tone": "falling",
-              "joinsNext": true
-            },
-            {
-              "soundSpelling": "pàt",
-              "tone": "low",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "mǔu",
-              "tone": "rising",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "nʉ̀ng",
-              "tone": "low",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "jaan",
-              "tone": "mid",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "kâ",
-              "tone": "falling",
-              "joinsNext": false
-            }
-          ],
-          "clip": {
-            "url": "https://audio.streetthai.app/preview/thin-slice/khao-pad-female-35f76ff62f2b.mp3",
-            "source": "preview",
-            "timing": {
-              "starts": [0.16, 0.56, 0.88, 1.26, 1.66, 2.08],
-              "ends": [0.56, 0.88, 1.26, 1.66, 2.08, 2.38],
-              "length": 2.56
-            }
-          }
-        }
-      }
-    },
-    {
-      "slug": "khao-kha-moo",
-      "status": "generated",
-      "name": "Khao kha moo",
-      "description": "Stewed pork leg on rice",
-      "sentences": {
-        "male": {
-          "thai": "ข้าวขาหมูจานหนึ่งครับ",
-          "particle": "kráp",
-          "syllables": [
-            {
-              "soundSpelling": "kâao",
-              "tone": "falling",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "kǎa",
-              "tone": "rising",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "mǔu",
-              "tone": "rising",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "jaan",
-              "tone": "mid",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "nʉ̀ng",
-              "tone": "low",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "kráp",
-              "tone": "high",
-              "joinsNext": false
-            }
-          ],
-          "clip": {
-            "url": "https://audio.streetthai.app/preview/thin-slice/khao-kha-moo-male-21dd19d8a478.mp3",
-            "source": "preview",
-            "timing": {
-              "starts": [0.18, 0.62, 0.94, 1.34, 1.62, 1.94],
-              "ends": [0.62, 0.94, 1.32, 1.62, 1.94, 2.2],
-              "length": 2.32
-            }
-          }
-        },
-        "female": {
-          "thai": "ข้าวขาหมูจานหนึ่งค่ะ",
-          "particle": "kâ",
-          "syllables": [
-            {
-              "soundSpelling": "kâao",
-              "tone": "falling",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "kǎa",
-              "tone": "rising",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "mǔu",
-              "tone": "rising",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "jaan",
-              "tone": "mid",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "nʉ̀ng",
-              "tone": "low",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "kâ",
-              "tone": "falling",
-              "joinsNext": false
-            }
-          ],
-          "clip": {
-            "url": "https://audio.streetthai.app/preview/thin-slice/khao-kha-moo-female-b5e601c2970c.mp3",
-            "source": "preview",
-            "timing": {
-              "starts": [0.16, 0.56, 0.9, 1.32, 1.62, 1.98],
-              "ends": [0.56, 0.9, 1.32, 1.62, 1.98, 2.26],
-              "length": 2.43
-            }
-          }
-        }
-      }
-    },
-    {
-      "slug": "moo-ping",
-      "status": "generated",
-      "name": "Moo ping",
-      "description": "Grilled pork skewers, five sticks",
-      "sentences": {
-        "male": {
-          "thai": "หมูปิ้งห้าไม้ครับ",
-          "particle": "kráp",
-          "syllables": [
-            {
-              "soundSpelling": "mǔu",
-              "tone": "rising",
-              "joinsNext": true
-            },
-            {
-              "soundSpelling": "bpîng",
-              "tone": "falling",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "hâa",
-              "tone": "falling",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "máai",
-              "tone": "high",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "kráp",
-              "tone": "high",
-              "joinsNext": false
-            }
-          ],
-          "clip": {
-            "url": "https://audio.streetthai.app/preview/thin-slice/moo-ping-male-bd2f8b35d4ef.mp3",
-            "source": "preview",
-            "timing": {
-              "starts": [0.28, 0.68, 1.2, 1.5, 1.92],
-              "ends": [0.54, 1.2, 1.5, 1.92, 2.24],
-              "length": 2.38
-            }
-          }
-        },
-        "female": {
-          "thai": "หมูปิ้งห้าไม้ค่ะ",
-          "particle": "kâ",
-          "syllables": [
-            {
-              "soundSpelling": "mǔu",
-              "tone": "rising",
-              "joinsNext": true
-            },
-            {
-              "soundSpelling": "bpîng",
-              "tone": "falling",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "hâa",
-              "tone": "falling",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "máai",
-              "tone": "high",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "kâ",
-              "tone": "falling",
-              "joinsNext": false
-            }
-          ],
-          "clip": {
-            "url": "https://audio.streetthai.app/preview/thin-slice/moo-ping-female-65e440ff0067.mp3",
-            "source": "preview",
-            "timing": {
-              "starts": [0.16, 0.54, 1, 1.3, 1.76],
-              "ends": [0.44, 0.98, 1.3, 1.76, 2.06],
-              "length": 2.22
-            }
-          }
-        }
-      }
-    },
-    {
-      "slug": "gai-yang",
-      "status": "generated",
-      "name": "Gai yang",
-      "description": "Grilled chicken",
-      "sentences": {
-        "male": {
-          "thai": "ไก่ย่างหนึ่งจานครับ",
-          "particle": "kráp",
-          "syllables": [
-            {
-              "soundSpelling": "gài",
-              "tone": "low",
-              "joinsNext": true
-            },
-            {
-              "soundSpelling": "yâang",
-              "tone": "falling",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "nʉ̀ng",
-              "tone": "low",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "jaan",
-              "tone": "mid",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "kráp",
-              "tone": "high",
-              "joinsNext": false
-            }
-          ],
-          "clip": {
-            "url": "https://audio.streetthai.app/preview/thin-slice/gai-yang-male-5edb575ddedf.mp3",
-            "source": "preview",
-            "timing": {
-              "starts": [0.08, 0.5, 0.88, 1.26, 1.66],
-              "ends": [0.46, 0.88, 1.26, 1.66, 1.92],
-              "length": 2.12
-            }
-          }
-        },
-        "female": {
-          "thai": "ไก่ย่างหนึ่งจานค่ะ",
-          "particle": "kâ",
-          "syllables": [
-            {
-              "soundSpelling": "gài",
-              "tone": "low",
-              "joinsNext": true
-            },
-            {
-              "soundSpelling": "yâang",
-              "tone": "falling",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "nʉ̀ng",
-              "tone": "low",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "jaan",
-              "tone": "mid",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "kâ",
-              "tone": "falling",
-              "joinsNext": false
-            }
-          ],
-          "clip": {
-            "url": "https://audio.streetthai.app/preview/thin-slice/gai-yang-female-f21cc77d000a.mp3",
-            "source": "preview",
-            "timing": {
-              "starts": [0.08, 0.5, 0.86, 1.24, 1.68],
-              "ends": [0.48, 0.86, 1.22, 1.68, 1.96],
-              "length": 2.14
-            }
-          }
-        }
-      }
-    },
-    {
-      "slug": "larb-moo",
-      "status": "generated",
-      "name": "Larb moo",
-      "description": "Spicy minced pork salad from Isan",
-      "sentences": {
-        "male": {
-          "thai": "ลาบหมูหนึ่งจานครับ",
-          "particle": "kráp",
-          "syllables": [
-            {
-              "soundSpelling": "lâap",
-              "tone": "falling",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "mǔu",
-              "tone": "rising",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "nʉ̀ng",
-              "tone": "low",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "jaan",
-              "tone": "mid",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "kráp",
-              "tone": "high",
-              "joinsNext": false
-            }
-          ],
-          "clip": {
-            "url": "https://audio.streetthai.app/preview/thin-slice/larb-moo-male-dcff961ca8f1.mp3",
-            "source": "preview",
-            "timing": {
-              "starts": [0.24, 0.58, 0.86, 1.24, 1.6],
-              "ends": [0.58, 0.86, 1.24, 1.6, 1.88],
-              "length": 2.06
-            }
-          }
-        },
-        "female": {
-          "thai": "ลาบหมูหนึ่งจานค่ะ",
-          "particle": "kâ",
-          "syllables": [
-            {
-              "soundSpelling": "lâap",
-              "tone": "falling",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "mǔu",
-              "tone": "rising",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "nʉ̀ng",
-              "tone": "low",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "jaan",
-              "tone": "mid",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "kâ",
-              "tone": "falling",
-              "joinsNext": false
-            }
-          ],
-          "clip": {
-            "url": "https://audio.streetthai.app/preview/thin-slice/larb-moo-female-d0cd89f332de.mp3",
-            "source": "preview",
-            "timing": {
-              "starts": [0.26, 0.58, 0.84, 1.22, 1.64],
-              "ends": [0.58, 0.84, 1.22, 1.64, 1.94],
-              "length": 2.09
-            }
-          }
-        }
-      }
-    },
-    {
-      "slug": "nam-tok-moo",
-      "status": "generated",
-      "name": "Nam tok moo",
-      "description": "Spicy grilled pork salad from Isan",
-      "sentences": {
-        "male": {
-          "thai": "น้ำตกหมูหนึ่งจานครับ",
-          "particle": "kráp",
-          "syllables": [
-            {
-              "soundSpelling": "nám",
-              "tone": "high",
-              "joinsNext": true
-            },
-            {
-              "soundSpelling": "dtòk",
-              "tone": "low",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "mǔu",
-              "tone": "rising",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "nʉ̀ng",
-              "tone": "low",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "jaan",
-              "tone": "mid",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "kráp",
-              "tone": "high",
-              "joinsNext": false
-            }
-          ],
-          "clip": {
-            "url": "https://audio.streetthai.app/preview/thin-slice/nam-tok-moo-male-fb3f4250e13a.mp3",
-            "source": "preview",
-            "timing": {
-              "starts": [0.2, 0.52, 0.84, 1.18, 1.54, 1.94],
-              "ends": [0.52, 0.84, 1.18, 1.54, 1.92, 2.2],
-              "length": 2.38
-            }
-          }
-        },
-        "female": {
-          "thai": "น้ำตกหมูหนึ่งจานค่ะ",
-          "particle": "kâ",
-          "syllables": [
-            {
-              "soundSpelling": "nám",
-              "tone": "high",
-              "joinsNext": true
-            },
-            {
-              "soundSpelling": "dtòk",
-              "tone": "low",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "mǔu",
-              "tone": "rising",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "nʉ̀ng",
-              "tone": "low",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "jaan",
-              "tone": "mid",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "kâ",
-              "tone": "falling",
-              "joinsNext": false
-            }
-          ],
-          "clip": {
-            "url": "https://audio.streetthai.app/preview/thin-slice/nam-tok-moo-female-361b6b62b1fb.mp3",
-            "source": "preview",
-            "timing": {
-              "starts": [0.2, 0.52, 0.82, 1.12, 1.5, 1.96],
-              "ends": [0.5, 0.8, 1.12, 1.5, 1.96, 2.24],
-              "length": 2.43
-            }
-          }
-        }
-      }
-    },
-    {
-      "slug": "pad-see-ew",
-      "status": "generated",
-      "name": "Pad see ew",
-      "description": "Wide noodles stir-fried with dark soy sauce and pork",
-      "sentences": {
-        "male": {
-          "thai": "ผัดซีอิ๊วหมูหนึ่งจานครับ",
-          "particle": "kráp",
-          "syllables": [
-            {
-              "soundSpelling": "pàt",
-              "tone": "low",
-              "joinsNext": true
-            },
-            {
-              "soundSpelling": "sii",
-              "tone": "mid",
-              "joinsNext": true
-            },
-            {
-              "soundSpelling": "íu",
-              "tone": "high",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "mǔu",
-              "tone": "rising",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "nʉ̀ng",
-              "tone": "low",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "jaan",
-              "tone": "mid",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "kráp",
-              "tone": "high",
-              "joinsNext": false
-            }
-          ],
-          "clip": {
-            "url": "https://audio.streetthai.app/preview/thin-slice/pad-see-ew-male-5deda7f765db.mp3",
-            "source": "preview",
-            "timing": {
-              "starts": [0.14, 0.46, 0.68, 0.98, 1.28, 1.64, 2],
-              "ends": [0.46, 0.68, 0.96, 1.28, 1.64, 2, 2.26],
-              "length": 2.48
-            }
-          }
-        },
-        "female": {
-          "thai": "ผัดซีอิ๊วหมูหนึ่งจานค่ะ",
-          "particle": "kâ",
-          "syllables": [
-            {
-              "soundSpelling": "pàt",
-              "tone": "low",
-              "joinsNext": true
-            },
-            {
-              "soundSpelling": "sii",
-              "tone": "mid",
-              "joinsNext": true
-            },
-            {
-              "soundSpelling": "íu",
-              "tone": "high",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "mǔu",
-              "tone": "rising",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "nʉ̀ng",
-              "tone": "low",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "jaan",
-              "tone": "mid",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "kâ",
-              "tone": "falling",
-              "joinsNext": false
-            }
-          ],
-          "clip": {
-            "url": "https://audio.streetthai.app/preview/thin-slice/pad-see-ew-female-d09f25a64078.mp3",
-            "source": "preview",
-            "timing": {
-              "starts": [0.14, 0.46, 0.68, 1, 1.32, 1.7, 2.16],
-              "ends": [0.44, 0.68, 0.98, 1.32, 1.7, 2.14, 2.44],
-              "length": 2.61
-            }
-          }
-        }
-      }
-    },
-    {
-      "slug": "rad-na",
-      "status": "generated",
-      "name": "Rad na",
-      "description": "Wide noodles in thick gravy with pork",
-      "sentences": {
-        "male": {
-          "thai": "ราดหน้าเส้นใหญ่หมูหนึ่งจานครับ",
-          "particle": "kráp",
-          "syllables": [
-            {
-              "soundSpelling": "râat",
-              "tone": "falling",
-              "joinsNext": true
-            },
-            {
-              "soundSpelling": "nâa",
-              "tone": "falling",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "sên",
-              "tone": "falling",
-              "joinsNext": true
-            },
-            {
-              "soundSpelling": "yài",
-              "tone": "low",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "mǔu",
-              "tone": "rising",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "nʉ̀ng",
-              "tone": "low",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "jaan",
-              "tone": "mid",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "kráp",
-              "tone": "high",
-              "joinsNext": false
-            }
-          ],
-          "clip": {
-            "url": "https://audio.streetthai.app/preview/thin-slice/rad-na-male-2599c7ff62d9.mp3",
-            "source": "preview",
-            "timing": {
-              "starts": [0.24, 0.56, 0.88, 1.16, 1.48, 1.76, 2.16, 2.52],
-              "ends": [0.54, 0.82, 1.16, 1.48, 1.76, 2.16, 2.4, 2.78],
-              "length": 2.95
-            }
-          }
-        },
-        "female": {
-          "thai": "ราดหน้าเส้นใหญ่หมูหนึ่งจานค่ะ",
-          "particle": "kâ",
-          "syllables": [
-            {
-              "soundSpelling": "râat",
-              "tone": "falling",
-              "joinsNext": true
-            },
-            {
-              "soundSpelling": "nâa",
-              "tone": "falling",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "sên",
-              "tone": "falling",
-              "joinsNext": true
-            },
-            {
-              "soundSpelling": "yài",
-              "tone": "low",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "mǔu",
-              "tone": "rising",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "nʉ̀ng",
-              "tone": "low",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "jaan",
-              "tone": "mid",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "kâ",
-              "tone": "falling",
-              "joinsNext": false
-            }
-          ],
-          "clip": {
-            "url": "https://audio.streetthai.app/preview/thin-slice/rad-na-female-42e1a38ee406.mp3",
-            "source": "preview",
-            "timing": {
-              "starts": [0.18, 0.54, 0.86, 1.18, 1.52, 1.78, 2.14, 2.58],
-              "ends": [0.52, 0.82, 1.18, 1.52, 1.76, 2.14, 2.56, 2.84],
-              "length": 3.03
+              "starts": [0.18, 0.58, 0.96, 1.28, 1.68, 2.16],
+              "ends": [0.58, 0.86, 1.28, 1.66, 2.16, 2.44],
+              "length": 2.64
             }
           }
         }
@@ -3360,6 +2457,7 @@
       "slug": "boat-noodles",
       "status": "generated",
       "name": "Boat noodles",
+      "kind": "noodles",
       "description": "Noodle soup with pork in a dark, spiced broth, usually with pork balls and thickened with blood",
       "sentences": {
         "male": {
@@ -3465,224 +2563,34 @@
       }
     },
     {
-      "slug": "khao-mok-gai",
+      "slug": "pad-see-ew",
       "status": "generated",
-      "name": "Khao mok gai",
-      "description": "Spiced yellow rice with chicken",
+      "name": "Pad see ew",
+      "kind": "noodles",
+      "description": "Wide noodles stir-fried with dark soy sauce and pork",
       "sentences": {
         "male": {
-          "thai": "ข้าวหมกไก่หนึ่งจานครับ",
-          "particle": "kráp",
-          "syllables": [
-            {
-              "soundSpelling": "kâao",
-              "tone": "falling",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "mòk",
-              "tone": "low",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "gài",
-              "tone": "low",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "nʉ̀ng",
-              "tone": "low",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "jaan",
-              "tone": "mid",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "kráp",
-              "tone": "high",
-              "joinsNext": false
-            }
-          ],
-          "clip": {
-            "url": "https://audio.streetthai.app/preview/thin-slice/khao-mok-gai-male-2fbbd04ec81e.mp3",
-            "source": "preview",
-            "timing": {
-              "starts": [0.22, 0.54, 0.84, 1.18, 1.52, 1.88],
-              "ends": [0.54, 0.84, 1.18, 1.52, 1.88, 2.12],
-              "length": 2.32
-            }
-          }
-        },
-        "female": {
-          "thai": "ข้าวหมกไก่หนึ่งจานค่ะ",
-          "particle": "kâ",
-          "syllables": [
-            {
-              "soundSpelling": "kâao",
-              "tone": "falling",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "mòk",
-              "tone": "low",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "gài",
-              "tone": "low",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "nʉ̀ng",
-              "tone": "low",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "jaan",
-              "tone": "mid",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "kâ",
-              "tone": "falling",
-              "joinsNext": false
-            }
-          ],
-          "clip": {
-            "url": "https://audio.streetthai.app/preview/thin-slice/khao-mok-gai-female-e056ddee0649.mp3",
-            "source": "preview",
-            "timing": {
-              "starts": [0.18, 0.54, 0.84, 1.2, 1.56, 2.02],
-              "ends": [0.52, 0.84, 1.2, 1.56, 2, 2.32],
-              "length": 2.51
-            }
-          }
-        }
-      }
-    },
-    {
-      "slug": "khao-kai-jiao",
-      "status": "generated",
-      "name": "Khao kai jiao",
-      "description": "Crispy Thai omelette of beaten egg, on rice",
-      "sentences": {
-        "male": {
-          "thai": "ข้าวไข่เจียวหนึ่งจานครับ",
-          "particle": "kráp",
-          "syllables": [
-            {
-              "soundSpelling": "kâao",
-              "tone": "falling",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "kài",
-              "tone": "low",
-              "joinsNext": true
-            },
-            {
-              "soundSpelling": "jiao",
-              "tone": "mid",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "nʉ̀ng",
-              "tone": "low",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "jaan",
-              "tone": "mid",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "kráp",
-              "tone": "high",
-              "joinsNext": false
-            }
-          ],
-          "clip": {
-            "url": "https://audio.streetthai.app/preview/thin-slice/khao-kai-jiao-male-3f467e8ebd5f.mp3",
-            "source": "preview",
-            "timing": {
-              "starts": [0.18, 0.56, 0.9, 1.3, 1.7, 2.06],
-              "ends": [0.54, 0.8, 1.3, 1.68, 2.06, 2.34],
-              "length": 2.46
-            }
-          }
-        },
-        "female": {
-          "thai": "ข้าวไข่เจียวหนึ่งจานค่ะ",
-          "particle": "kâ",
-          "syllables": [
-            {
-              "soundSpelling": "kâao",
-              "tone": "falling",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "kài",
-              "tone": "low",
-              "joinsNext": true
-            },
-            {
-              "soundSpelling": "jiao",
-              "tone": "mid",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "nʉ̀ng",
-              "tone": "low",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "jaan",
-              "tone": "mid",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "kâ",
-              "tone": "falling",
-              "joinsNext": false
-            }
-          ],
-          "clip": {
-            "url": "https://audio.streetthai.app/preview/thin-slice/khao-kai-jiao-female-8d1fbd362c62.mp3",
-            "source": "preview",
-            "timing": {
-              "starts": [0.18, 0.5, 0.74, 1.2, 1.58, 2],
-              "ends": [0.5, 0.74, 1.2, 1.58, 2, 2.28],
-              "length": 2.46
-            }
-          }
-        }
-      }
-    },
-    {
-      "slug": "pad-pak-boong",
-      "status": "generated",
-      "name": "Pad pak boong",
-      "description": "Morning glory, a leafy green vegetable, stir-fried with garlic and chili in a savoury sauce",
-      "sentences": {
-        "male": {
-          "thai": "ผัดผักบุ้งหนึ่งจานครับ",
+          "thai": "ผัดซีอิ๊วหมูหนึ่งจานครับ",
           "particle": "kráp",
           "syllables": [
             {
               "soundSpelling": "pàt",
               "tone": "low",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "pàk",
-              "tone": "low",
               "joinsNext": true
             },
             {
-              "soundSpelling": "bûng",
-              "tone": "falling",
+              "soundSpelling": "sii",
+              "tone": "mid",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "íu",
+              "tone": "high",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "mǔu",
+              "tone": "rising",
               "joinsNext": false
             },
             {
@@ -3702,140 +2610,37 @@
             }
           ],
           "clip": {
-            "url": "https://audio.streetthai.app/preview/thin-slice/pad-pak-boong-male-1b6d4ebbde9a.mp3",
+            "url": "https://audio.streetthai.app/preview/thin-slice/pad-see-ew-male-5deda7f765db.mp3",
             "source": "preview",
             "timing": {
-              "starts": [0.22, 0.54, 0.86, 1.16, 1.52, 1.92],
-              "ends": [0.54, 0.84, 1.16, 1.52, 1.9, 2.18],
-              "length": 2.3
-            }
-          }
-        },
-        "female": {
-          "thai": "ผัดผักบุ้งหนึ่งจานค่ะ",
-          "particle": "kâ",
-          "syllables": [
-            {
-              "soundSpelling": "pàt",
-              "tone": "low",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "pàk",
-              "tone": "low",
-              "joinsNext": true
-            },
-            {
-              "soundSpelling": "bûng",
-              "tone": "falling",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "nʉ̀ng",
-              "tone": "low",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "jaan",
-              "tone": "mid",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "kâ",
-              "tone": "falling",
-              "joinsNext": false
-            }
-          ],
-          "clip": {
-            "url": "https://audio.streetthai.app/preview/thin-slice/pad-pak-boong-female-5d22a04b41e6.mp3",
-            "source": "preview",
-            "timing": {
-              "starts": [0.14, 0.52, 0.86, 1.18, 1.54, 2],
-              "ends": [0.5, 0.86, 1.16, 1.54, 2, 2.28],
+              "starts": [0.14, 0.46, 0.68, 0.98, 1.28, 1.64, 2],
+              "ends": [0.46, 0.68, 0.96, 1.28, 1.64, 2, 2.26],
               "length": 2.48
             }
           }
-        }
-      }
-    },
-    {
-      "slug": "mango-sticky-rice",
-      "status": "generated",
-      "name": "Mango sticky rice",
-      "description": "Ripe mango with sweet sticky rice in coconut cream",
-      "sentences": {
-        "male": {
-          "thai": "ข้าวเหนียวมะม่วงหนึ่งกล่องครับ",
-          "particle": "kráp",
-          "syllables": [
-            {
-              "soundSpelling": "kâao",
-              "tone": "falling",
-              "joinsNext": true
-            },
-            {
-              "soundSpelling": "nǐao",
-              "tone": "rising",
-              "joinsNext": true
-            },
-            {
-              "soundSpelling": "má",
-              "tone": "high",
-              "joinsNext": true
-            },
-            {
-              "soundSpelling": "mûang",
-              "tone": "falling",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "nʉ̀ng",
-              "tone": "low",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "glɔ̀ng",
-              "tone": "low",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "kráp",
-              "tone": "high",
-              "joinsNext": false
-            }
-          ],
-          "clip": {
-            "url": "https://audio.streetthai.app/preview/thin-slice/mango-sticky-rice-male-e06579d10bdb.mp3",
-            "source": "preview",
-            "timing": {
-              "starts": [0.18, 0.42, 0.8, 0.96, 1.44, 1.78, 2.14],
-              "ends": [0.42, 0.8, 0.96, 1.44, 1.78, 2.14, 2.4],
-              "length": 2.53
-            }
-          }
         },
         "female": {
-          "thai": "ข้าวเหนียวมะม่วงหนึ่งกล่องค่ะ",
+          "thai": "ผัดซีอิ๊วหมูหนึ่งจานค่ะ",
           "particle": "kâ",
           "syllables": [
             {
-              "soundSpelling": "kâao",
-              "tone": "falling",
+              "soundSpelling": "pàt",
+              "tone": "low",
               "joinsNext": true
             },
             {
-              "soundSpelling": "nǐao",
-              "tone": "rising",
+              "soundSpelling": "sii",
+              "tone": "mid",
               "joinsNext": true
             },
             {
-              "soundSpelling": "má",
+              "soundSpelling": "íu",
               "tone": "high",
-              "joinsNext": true
+              "joinsNext": false
             },
             {
-              "soundSpelling": "mûang",
-              "tone": "falling",
+              "soundSpelling": "mǔu",
+              "tone": "rising",
               "joinsNext": false
             },
             {
@@ -3844,8 +2649,8 @@
               "joinsNext": false
             },
             {
-              "soundSpelling": "glɔ̀ng",
-              "tone": "low",
+              "soundSpelling": "jaan",
+              "tone": "mid",
               "joinsNext": false
             },
             {
@@ -3855,502 +2660,12 @@
             }
           ],
           "clip": {
-            "url": "https://audio.streetthai.app/preview/thin-slice/mango-sticky-rice-female-146389f27ce0.mp3",
+            "url": "https://audio.streetthai.app/preview/thin-slice/pad-see-ew-female-d09f25a64078.mp3",
             "source": "preview",
             "timing": {
-              "starts": [0.18, 0.42, 0.78, 0.96, 1.42, 1.76, 2.18],
-              "ends": [0.42, 0.78, 0.96, 1.42, 1.76, 2.18, 2.42],
+              "starts": [0.14, 0.46, 0.68, 1, 1.32, 1.7, 2.16],
+              "ends": [0.44, 0.68, 0.98, 1.32, 1.7, 2.14, 2.44],
               "length": 2.61
-            }
-          }
-        }
-      }
-    },
-    {
-      "slug": "sticky-rice",
-      "status": "generated",
-      "name": "Sticky rice",
-      "description": "Plain sticky rice, one small pack",
-      "sentences": {
-        "male": {
-          "thai": "ข้าวเหนียวหนึ่งห่อครับ",
-          "particle": "kráp",
-          "syllables": [
-            {
-              "soundSpelling": "kâao",
-              "tone": "falling",
-              "joinsNext": true
-            },
-            {
-              "soundSpelling": "nǐao",
-              "tone": "rising",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "nʉ̀ng",
-              "tone": "low",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "hɔ̀ɔ",
-              "tone": "low",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "kráp",
-              "tone": "high",
-              "joinsNext": false
-            }
-          ],
-          "clip": {
-            "url": "https://audio.streetthai.app/preview/thin-slice/sticky-rice-male-a19c92bd8be3.mp3",
-            "source": "preview",
-            "timing": {
-              "starts": [0.16, 0.42, 0.92, 1.3, 1.64],
-              "ends": [0.42, 0.86, 1.26, 1.64, 1.94],
-              "length": 2.09
-            }
-          }
-        },
-        "female": {
-          "thai": "ข้าวเหนียวหนึ่งห่อค่ะ",
-          "particle": "kâ",
-          "syllables": [
-            {
-              "soundSpelling": "kâao",
-              "tone": "falling",
-              "joinsNext": true
-            },
-            {
-              "soundSpelling": "nǐao",
-              "tone": "rising",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "nʉ̀ng",
-              "tone": "low",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "hɔ̀ɔ",
-              "tone": "low",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "kâ",
-              "tone": "falling",
-              "joinsNext": false
-            }
-          ],
-          "clip": {
-            "url": "https://audio.streetthai.app/preview/thin-slice/sticky-rice-female-e3525f06267a.mp3",
-            "source": "preview",
-            "timing": {
-              "starts": [0.16, 0.42, 0.92, 1.34, 1.74],
-              "ends": [0.42, 0.92, 1.34, 1.72, 2.02],
-              "length": 2.19
-            }
-          }
-        }
-      }
-    },
-    {
-      "slug": "sai-krok-isan",
-      "status": "generated",
-      "name": "Sai krok Isan",
-      "description": "Sour, fermented sausage from Isan, usually pork",
-      "sentences": {
-        "male": {
-          "thai": "ไส้กรอกอีสานหนึ่งไม้ครับ",
-          "particle": "kráp",
-          "syllables": [
-            {
-              "soundSpelling": "sâi",
-              "tone": "falling",
-              "joinsNext": true
-            },
-            {
-              "soundSpelling": "grɔ̀ɔk",
-              "tone": "low",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "ii",
-              "tone": "mid",
-              "joinsNext": true
-            },
-            {
-              "soundSpelling": "sǎan",
-              "tone": "rising",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "nʉ̀ng",
-              "tone": "low",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "máai",
-              "tone": "high",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "kráp",
-              "tone": "high",
-              "joinsNext": false
-            }
-          ],
-          "clip": {
-            "url": "https://audio.streetthai.app/preview/thin-slice/sai-krok-isan-male-fd2eb8be19ec.mp3",
-            "source": "preview",
-            "timing": {
-              "starts": [0.22, 0.54, 0.9, 1.12, 1.48, 1.78, 2.16],
-              "ends": [0.54, 0.9, 1.1, 1.48, 1.76, 2.16, 2.44],
-              "length": 2.69
-            }
-          }
-        },
-        "female": {
-          "thai": "ไส้กรอกอีสานหนึ่งไม้ค่ะ",
-          "particle": "kâ",
-          "syllables": [
-            {
-              "soundSpelling": "sâi",
-              "tone": "falling",
-              "joinsNext": true
-            },
-            {
-              "soundSpelling": "grɔ̀ɔk",
-              "tone": "low",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "ii",
-              "tone": "mid",
-              "joinsNext": true
-            },
-            {
-              "soundSpelling": "sǎan",
-              "tone": "rising",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "nʉ̀ng",
-              "tone": "low",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "máai",
-              "tone": "high",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "kâ",
-              "tone": "falling",
-              "joinsNext": false
-            }
-          ],
-          "clip": {
-            "url": "https://audio.streetthai.app/preview/thin-slice/sai-krok-isan-female-1605db184b4f.mp3",
-            "source": "preview",
-            "timing": {
-              "starts": [0.2, 0.56, 0.92, 1.14, 1.52, 1.86, 2.36],
-              "ends": [0.56, 0.92, 1.12, 1.52, 1.86, 2.36, 2.6],
-              "length": 2.8
-            }
-          }
-        }
-      }
-    },
-    {
-      "slug": "hoi-tod",
-      "status": "generated",
-      "name": "Hoi tod",
-      "description": "Crispy pan-fried batter with mussels and egg",
-      "sentences": {
-        "male": {
-          "thai": "หอยทอดหนึ่งจานครับ",
-          "particle": "kráp",
-          "syllables": [
-            {
-              "soundSpelling": "hɔ̌ɔi",
-              "tone": "rising",
-              "joinsNext": true
-            },
-            {
-              "soundSpelling": "tɔ̂ɔt",
-              "tone": "falling",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "nʉ̀ng",
-              "tone": "low",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "jaan",
-              "tone": "mid",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "kráp",
-              "tone": "high",
-              "joinsNext": false
-            }
-          ],
-          "clip": {
-            "url": "https://audio.streetthai.app/preview/thin-slice/hoi-tod-male-be232110831b.mp3",
-            "source": "preview",
-            "timing": {
-              "starts": [0.2, 0.6, 1.02, 1.4, 1.78],
-              "ends": [0.58, 1.02, 1.4, 1.78, 2.06],
-              "length": 2.22
-            }
-          }
-        },
-        "female": {
-          "thai": "หอยทอดหนึ่งจานค่ะ",
-          "particle": "kâ",
-          "syllables": [
-            {
-              "soundSpelling": "hɔ̌ɔi",
-              "tone": "rising",
-              "joinsNext": true
-            },
-            {
-              "soundSpelling": "tɔ̂ɔt",
-              "tone": "falling",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "nʉ̀ng",
-              "tone": "low",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "jaan",
-              "tone": "mid",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "kâ",
-              "tone": "falling",
-              "joinsNext": false
-            }
-          ],
-          "clip": {
-            "url": "https://audio.streetthai.app/preview/thin-slice/hoi-tod-female-9b28418da07b.mp3",
-            "source": "preview",
-            "timing": {
-              "starts": [0.16, 0.56, 0.98, 1.34, 1.78],
-              "ends": [0.54, 0.96, 1.34, 1.76, 2.08],
-              "length": 2.22
-            }
-          }
-        }
-      }
-    },
-    {
-      "slug": "joke",
-      "status": "generated",
-      "name": "Joke",
-      "description": "Rice porridge with minced pork",
-      "sentences": {
-        "male": {
-          "thai": "โจ๊กหมูสับหนึ่งชามครับ",
-          "particle": "kráp",
-          "syllables": [
-            {
-              "soundSpelling": "jóok",
-              "tone": "high",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "mǔu",
-              "tone": "rising",
-              "joinsNext": true
-            },
-            {
-              "soundSpelling": "sàp",
-              "tone": "low",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "nʉ̀ng",
-              "tone": "low",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "chaam",
-              "tone": "mid",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "kráp",
-              "tone": "high",
-              "joinsNext": false
-            }
-          ],
-          "clip": {
-            "url": "https://audio.streetthai.app/preview/thin-slice/joke-male-83263663533c.mp3",
-            "source": "preview",
-            "timing": {
-              "starts": [0.18, 0.74, 1.08, 1.38, 1.74, 2.12],
-              "ends": [0.74, 1.04, 1.38, 1.74, 2.12, 2.4],
-              "length": 2.59
-            }
-          }
-        },
-        "female": {
-          "thai": "โจ๊กหมูสับหนึ่งชามค่ะ",
-          "particle": "kâ",
-          "syllables": [
-            {
-              "soundSpelling": "jóok",
-              "tone": "high",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "mǔu",
-              "tone": "rising",
-              "joinsNext": true
-            },
-            {
-              "soundSpelling": "sàp",
-              "tone": "low",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "nʉ̀ng",
-              "tone": "low",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "chaam",
-              "tone": "mid",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "kâ",
-              "tone": "falling",
-              "joinsNext": false
-            }
-          ],
-          "clip": {
-            "url": "https://audio.streetthai.app/preview/thin-slice/joke-female-62263b2782ab.mp3",
-            "source": "preview",
-            "timing": {
-              "starts": [0.1, 0.58, 0.92, 1.2, 1.54, 2.02],
-              "ends": [0.58, 0.9, 1.2, 1.54, 2.02, 2.32],
-              "length": 2.53
-            }
-          }
-        }
-      }
-    },
-    {
-      "slug": "kana-moo-krob",
-      "status": "generated",
-      "name": "Kana moo krob",
-      "description": "Chinese kale stir-fried with crispy pork",
-      "sentences": {
-        "male": {
-          "thai": "คะน้าหมูกรอบหนึ่งจานครับ",
-          "particle": "kráp",
-          "syllables": [
-            {
-              "soundSpelling": "ká",
-              "tone": "high",
-              "joinsNext": true
-            },
-            {
-              "soundSpelling": "náa",
-              "tone": "high",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "mǔu",
-              "tone": "rising",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "grɔ̀ɔp",
-              "tone": "low",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "nʉ̀ng",
-              "tone": "low",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "jaan",
-              "tone": "mid",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "kráp",
-              "tone": "high",
-              "joinsNext": false
-            }
-          ],
-          "clip": {
-            "url": "https://audio.streetthai.app/preview/thin-slice/kana-moo-krob-male-add343950992.mp3",
-            "source": "preview",
-            "timing": {
-              "starts": [0.14, 0.3, 0.56, 0.78, 1.16, 1.48, 1.8],
-              "ends": [0.3, 0.56, 0.72, 1.16, 1.48, 1.8, 2.04],
-              "length": 2.22
-            }
-          }
-        },
-        "female": {
-          "thai": "คะน้าหมูกรอบหนึ่งจานค่ะ",
-          "particle": "kâ",
-          "syllables": [
-            {
-              "soundSpelling": "ká",
-              "tone": "high",
-              "joinsNext": true
-            },
-            {
-              "soundSpelling": "náa",
-              "tone": "high",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "mǔu",
-              "tone": "rising",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "grɔ̀ɔp",
-              "tone": "low",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "nʉ̀ng",
-              "tone": "low",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "jaan",
-              "tone": "mid",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "kâ",
-              "tone": "falling",
-              "joinsNext": false
-            }
-          ],
-          "clip": {
-            "url": "https://audio.streetthai.app/preview/thin-slice/kana-moo-krob-female-6aae3991c4ea.mp3",
-            "source": "preview",
-            "timing": {
-              "starts": [0.12, 0.28, 0.52, 0.76, 1.1, 1.4, 1.78],
-              "ends": [0.28, 0.52, 0.7, 1.1, 1.4, 1.78, 2.06],
-              "length": 2.19
             }
           }
         }
@@ -4360,6 +2675,7 @@
       "slug": "tom-yum-noodles",
       "status": "generated",
       "name": "Tom yum noodles",
+      "kind": "noodles",
       "description": "Hot and sour noodle soup with pork",
       "sentences": {
         "male": {
@@ -4475,9 +2791,1723 @@
       }
     },
     {
+      "slug": "rad-na",
+      "status": "generated",
+      "name": "Rad na",
+      "kind": "noodles",
+      "description": "Wide noodles in thick gravy with pork",
+      "sentences": {
+        "male": {
+          "thai": "ราดหน้าเส้นใหญ่หมูหนึ่งจานครับ",
+          "particle": "kráp",
+          "syllables": [
+            {
+              "soundSpelling": "râat",
+              "tone": "falling",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "nâa",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "sên",
+              "tone": "falling",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "yài",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "mǔu",
+              "tone": "rising",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "nʉ̀ng",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "jaan",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kráp",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/thin-slice/rad-na-male-2599c7ff62d9.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.24, 0.56, 0.88, 1.16, 1.48, 1.76, 2.16, 2.52],
+              "ends": [0.54, 0.82, 1.16, 1.48, 1.76, 2.16, 2.4, 2.78],
+              "length": 2.95
+            }
+          }
+        },
+        "female": {
+          "thai": "ราดหน้าเส้นใหญ่หมูหนึ่งจานค่ะ",
+          "particle": "kâ",
+          "syllables": [
+            {
+              "soundSpelling": "râat",
+              "tone": "falling",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "nâa",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "sên",
+              "tone": "falling",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "yài",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "mǔu",
+              "tone": "rising",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "nʉ̀ng",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "jaan",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kâ",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/thin-slice/rad-na-female-42e1a38ee406.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.18, 0.54, 0.86, 1.18, 1.52, 1.78, 2.14, 2.58],
+              "ends": [0.52, 0.82, 1.18, 1.52, 1.76, 2.14, 2.56, 2.84],
+              "length": 3.03
+            }
+          }
+        }
+      }
+    },
+    {
+      "slug": "tom-yum-goong",
+      "status": "generated",
+      "name": "Tom yum goong",
+      "kind": "curries-soups",
+      "description": "Hot and sour soup with shrimp",
+      "sentences": {
+        "male": {
+          "thai": "ต้มยำกุ้งหนึ่งถ้วยครับ",
+          "particle": "kráp",
+          "syllables": [
+            {
+              "soundSpelling": "dtôm",
+              "tone": "falling",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "yam",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "gûng",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "nʉ̀ng",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "tûai",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kráp",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/thin-slice/tom-yum-goong-male-42dafbd9388b.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.12, 0.42, 0.78, 1.12, 1.48, 1.84],
+              "ends": [0.42, 0.78, 1.1, 1.46, 1.84, 2.1],
+              "length": 2.19
+            }
+          }
+        },
+        "female": {
+          "thai": "ต้มยำกุ้งหนึ่งถ้วยค่ะ",
+          "particle": "kâ",
+          "syllables": [
+            {
+              "soundSpelling": "dtôm",
+              "tone": "falling",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "yam",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "gûng",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "nʉ̀ng",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "tûai",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kâ",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/thin-slice/tom-yum-goong-female-07179ffcf09a.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.1, 0.4, 0.74, 1.08, 1.46, 1.88],
+              "ends": [0.38, 0.74, 1.08, 1.44, 1.88, 2.1],
+              "length": 2.3
+            }
+          }
+        }
+      }
+    },
+    {
+      "slug": "green-curry",
+      "status": "generated",
+      "name": "Green curry",
+      "kind": "curries-soups",
+      "description": "Green coconut curry with chicken",
+      "sentences": {
+        "male": {
+          "thai": "แกงเขียวหวานไก่หนึ่งถ้วยครับ",
+          "particle": "kráp",
+          "syllables": [
+            {
+              "soundSpelling": "gɛɛng",
+              "tone": "mid",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "kǐao",
+              "tone": "rising",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "wǎan",
+              "tone": "rising",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "gài",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "nʉ̀ng",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "tûai",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kráp",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/thin-slice/green-curry-male-9e10471ac151.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.08, 0.36, 0.8, 1.14, 1.46, 1.8, 2.14],
+              "ends": [0.36, 0.8, 1.14, 1.46, 1.8, 2.14, 2.4],
+              "length": 2.53
+            }
+          }
+        },
+        "female": {
+          "thai": "แกงเขียวหวานไก่หนึ่งถ้วยค่ะ",
+          "particle": "kâ",
+          "syllables": [
+            {
+              "soundSpelling": "gɛɛng",
+              "tone": "mid",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "kǐao",
+              "tone": "rising",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "wǎan",
+              "tone": "rising",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "gài",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "nʉ̀ng",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "tûai",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kâ",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/thin-slice/green-curry-female-620d004e4aa6.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.08, 0.34, 0.72, 1.04, 1.36, 1.68, 2.08],
+              "ends": [0.34, 0.72, 1.04, 1.36, 1.66, 2.08, 2.3],
+              "length": 2.48
+            }
+          }
+        }
+      }
+    },
+    {
+      "slug": "massaman-curry",
+      "status": "generated",
+      "name": "Massaman curry",
+      "kind": "curries-soups",
+      "description": "Mild, rich coconut curry with chicken",
+      "sentences": {
+        "male": {
+          "thai": "แกงมัสมั่นไก่หนึ่งถ้วยครับ",
+          "particle": "kráp",
+          "syllables": [
+            {
+              "soundSpelling": "gɛɛng",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "mát",
+              "tone": "high",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "sà",
+              "tone": "low",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "màn",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "gài",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "nʉ̀ng",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "tûai",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kráp",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/thin-slice/massaman-curry-male-78ed39ca67ef.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.08, 0.38, 0.5, 0.58, 0.96, 1.28, 1.6, 1.94],
+              "ends": [0.36, 0.5, 0.58, 0.96, 1.28, 1.6, 1.94, 2.22],
+              "length": 2.38
+            }
+          }
+        },
+        "female": {
+          "thai": "แกงมัสมั่นไก่หนึ่งถ้วยค่ะ",
+          "particle": "kâ",
+          "syllables": [
+            {
+              "soundSpelling": "gɛɛng",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "mát",
+              "tone": "high",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "sà",
+              "tone": "low",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "màn",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "gài",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "nʉ̀ng",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "tûai",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kâ",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/thin-slice/massaman-curry-female-76d84b5cd785.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.1, 0.42, 0.56, 0.66, 1.08, 1.38, 1.76, 2.14],
+              "ends": [0.4, 0.56, 0.64, 1.08, 1.38, 1.72, 2.14, 2.38],
+              "length": 2.51
+            }
+          }
+        }
+      }
+    },
+    {
+      "slug": "tom-kha-gai",
+      "status": "generated",
+      "name": "Tom kha gai",
+      "kind": "curries-soups",
+      "description": "Coconut soup with chicken and galangal",
+      "sentences": {
+        "male": {
+          "thai": "ต้มข่าไก่หนึ่งถ้วยครับ",
+          "particle": "kráp",
+          "syllables": [
+            {
+              "soundSpelling": "dtôm",
+              "tone": "falling",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "kàa",
+              "tone": "low",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "gài",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "nʉ̀ng",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "tûai",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kráp",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/thin-slice/tom-kha-gai-male-a7cdc403200a.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.1, 0.44, 0.68, 1.14, 1.5, 1.86],
+              "ends": [0.42, 0.68, 1.14, 1.48, 1.84, 2.16],
+              "length": 2.32
+            }
+          }
+        },
+        "female": {
+          "thai": "ต้มข่าไก่หนึ่งถ้วยค่ะ",
+          "particle": "kâ",
+          "syllables": [
+            {
+              "soundSpelling": "dtôm",
+              "tone": "falling",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "kàa",
+              "tone": "low",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "gài",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "nʉ̀ng",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "tûai",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kâ",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/thin-slice/tom-kha-gai-female-e7f6f1205926.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.1, 0.44, 0.68, 1.16, 1.52, 1.92],
+              "ends": [0.44, 0.68, 1.16, 1.5, 1.92, 2.16],
+              "length": 2.38
+            }
+          }
+        }
+      }
+    },
+    {
+      "slug": "panang-curry",
+      "status": "generated",
+      "name": "Panang curry",
+      "kind": "curries-soups",
+      "description": "Thick, creamy coconut curry with pork",
+      "sentences": {
+        "male": {
+          "thai": "พะแนงหมูหนึ่งถ้วยครับ",
+          "particle": "kráp",
+          "syllables": [
+            {
+              "soundSpelling": "pá",
+              "tone": "high",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "nɛɛng",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "mǔu",
+              "tone": "rising",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "nʉ̀ng",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "tûai",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kráp",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/thin-slice/panang-curry-male-5795572ad72f.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.12, 0.26, 0.7, 1.08, 1.48, 1.88],
+              "ends": [0.26, 0.68, 0.92, 1.48, 1.88, 2.2],
+              "length": 2.32
+            }
+          }
+        },
+        "female": {
+          "thai": "พะแนงหมูหนึ่งถ้วยค่ะ",
+          "particle": "kâ",
+          "syllables": [
+            {
+              "soundSpelling": "pá",
+              "tone": "high",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "nɛɛng",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "mǔu",
+              "tone": "rising",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "nʉ̀ng",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "tûai",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kâ",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/thin-slice/panang-curry-female-9566eb015b9d.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.12, 0.28, 0.7, 1.04, 1.46, 1.88],
+              "ends": [0.28, 0.7, 1.04, 1.44, 1.88, 2.14],
+              "length": 2.3
+            }
+          }
+        }
+      }
+    },
+    {
+      "slug": "som-tam",
+      "status": "generated",
+      "name": "Som tam",
+      "kind": "grilled-salads",
+      "description": "Sweet, sour and spicy green papaya salad with dried shrimp",
+      "sentences": {
+        "male": {
+          "thai": "ส้มตำไทยหนึ่งจานครับ",
+          "particle": "kráp",
+          "syllables": [
+            {
+              "soundSpelling": "sôm",
+              "tone": "falling",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "dtam",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "tai",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "nʉ̀ng",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "jaan",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kráp",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/thin-slice/som-tam-male-6c2d07c6aefe.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.24, 0.56, 0.84, 1.26, 1.66, 2],
+              "ends": [0.56, 0.84, 1.26, 1.66, 1.9, 2.3],
+              "length": 2.46
+            }
+          }
+        },
+        "female": {
+          "thai": "ส้มตำไทยหนึ่งจานค่ะ",
+          "particle": "kâ",
+          "syllables": [
+            {
+              "soundSpelling": "sôm",
+              "tone": "falling",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "dtam",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "tai",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "nʉ̀ng",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "jaan",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kâ",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/thin-slice/som-tam-female-0e36787c759f.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.24, 0.58, 0.84, 1.24, 1.62, 2.04],
+              "ends": [0.58, 0.84, 1.24, 1.6, 2.02, 2.3],
+              "length": 2.48
+            }
+          }
+        }
+      }
+    },
+    {
+      "slug": "moo-ping",
+      "status": "generated",
+      "name": "Moo ping",
+      "kind": "grilled-salads",
+      "description": "Grilled pork skewers, five sticks",
+      "sentences": {
+        "male": {
+          "thai": "หมูปิ้งห้าไม้ครับ",
+          "particle": "kráp",
+          "syllables": [
+            {
+              "soundSpelling": "mǔu",
+              "tone": "rising",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "bpîng",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "hâa",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "máai",
+              "tone": "high",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kráp",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/thin-slice/moo-ping-male-bd2f8b35d4ef.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.28, 0.68, 1.2, 1.5, 1.92],
+              "ends": [0.54, 1.2, 1.5, 1.92, 2.24],
+              "length": 2.38
+            }
+          }
+        },
+        "female": {
+          "thai": "หมูปิ้งห้าไม้ค่ะ",
+          "particle": "kâ",
+          "syllables": [
+            {
+              "soundSpelling": "mǔu",
+              "tone": "rising",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "bpîng",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "hâa",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "máai",
+              "tone": "high",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kâ",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/thin-slice/moo-ping-female-65e440ff0067.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.16, 0.54, 1, 1.3, 1.76],
+              "ends": [0.44, 0.98, 1.3, 1.76, 2.06],
+              "length": 2.22
+            }
+          }
+        }
+      }
+    },
+    {
+      "slug": "gai-yang",
+      "status": "generated",
+      "name": "Gai yang",
+      "kind": "grilled-salads",
+      "description": "Grilled chicken",
+      "sentences": {
+        "male": {
+          "thai": "ไก่ย่างหนึ่งจานครับ",
+          "particle": "kráp",
+          "syllables": [
+            {
+              "soundSpelling": "gài",
+              "tone": "low",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "yâang",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "nʉ̀ng",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "jaan",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kráp",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/thin-slice/gai-yang-male-5edb575ddedf.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.08, 0.5, 0.88, 1.26, 1.66],
+              "ends": [0.46, 0.88, 1.26, 1.66, 1.92],
+              "length": 2.12
+            }
+          }
+        },
+        "female": {
+          "thai": "ไก่ย่างหนึ่งจานค่ะ",
+          "particle": "kâ",
+          "syllables": [
+            {
+              "soundSpelling": "gài",
+              "tone": "low",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "yâang",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "nʉ̀ng",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "jaan",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kâ",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/thin-slice/gai-yang-female-f21cc77d000a.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.08, 0.5, 0.86, 1.24, 1.68],
+              "ends": [0.48, 0.86, 1.22, 1.68, 1.96],
+              "length": 2.14
+            }
+          }
+        }
+      }
+    },
+    {
+      "slug": "larb-moo",
+      "status": "generated",
+      "name": "Larb moo",
+      "kind": "grilled-salads",
+      "description": "Spicy minced pork salad from Isan",
+      "sentences": {
+        "male": {
+          "thai": "ลาบหมูหนึ่งจานครับ",
+          "particle": "kráp",
+          "syllables": [
+            {
+              "soundSpelling": "lâap",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "mǔu",
+              "tone": "rising",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "nʉ̀ng",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "jaan",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kráp",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/thin-slice/larb-moo-male-dcff961ca8f1.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.24, 0.58, 0.86, 1.24, 1.6],
+              "ends": [0.58, 0.86, 1.24, 1.6, 1.88],
+              "length": 2.06
+            }
+          }
+        },
+        "female": {
+          "thai": "ลาบหมูหนึ่งจานค่ะ",
+          "particle": "kâ",
+          "syllables": [
+            {
+              "soundSpelling": "lâap",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "mǔu",
+              "tone": "rising",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "nʉ̀ng",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "jaan",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kâ",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/thin-slice/larb-moo-female-d0cd89f332de.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.26, 0.58, 0.84, 1.22, 1.64],
+              "ends": [0.58, 0.84, 1.22, 1.64, 1.94],
+              "length": 2.09
+            }
+          }
+        }
+      }
+    },
+    {
+      "slug": "nam-tok-moo",
+      "status": "generated",
+      "name": "Nam tok moo",
+      "kind": "grilled-salads",
+      "description": "Spicy grilled pork salad from Isan",
+      "sentences": {
+        "male": {
+          "thai": "น้ำตกหมูหนึ่งจานครับ",
+          "particle": "kráp",
+          "syllables": [
+            {
+              "soundSpelling": "nám",
+              "tone": "high",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "dtòk",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "mǔu",
+              "tone": "rising",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "nʉ̀ng",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "jaan",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kráp",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/thin-slice/nam-tok-moo-male-fb3f4250e13a.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.2, 0.52, 0.84, 1.18, 1.54, 1.94],
+              "ends": [0.52, 0.84, 1.18, 1.54, 1.92, 2.2],
+              "length": 2.38
+            }
+          }
+        },
+        "female": {
+          "thai": "น้ำตกหมูหนึ่งจานค่ะ",
+          "particle": "kâ",
+          "syllables": [
+            {
+              "soundSpelling": "nám",
+              "tone": "high",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "dtòk",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "mǔu",
+              "tone": "rising",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "nʉ̀ng",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "jaan",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kâ",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/thin-slice/nam-tok-moo-female-361b6b62b1fb.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.2, 0.52, 0.82, 1.12, 1.5, 1.96],
+              "ends": [0.5, 0.8, 1.12, 1.5, 1.96, 2.24],
+              "length": 2.43
+            }
+          }
+        }
+      }
+    },
+    {
+      "slug": "sai-krok-isan",
+      "status": "generated",
+      "name": "Sai krok Isan",
+      "kind": "grilled-salads",
+      "description": "Sour, fermented sausage from Isan, usually pork",
+      "sentences": {
+        "male": {
+          "thai": "ไส้กรอกอีสานหนึ่งไม้ครับ",
+          "particle": "kráp",
+          "syllables": [
+            {
+              "soundSpelling": "sâi",
+              "tone": "falling",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "grɔ̀ɔk",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "ii",
+              "tone": "mid",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "sǎan",
+              "tone": "rising",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "nʉ̀ng",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "máai",
+              "tone": "high",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kráp",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/thin-slice/sai-krok-isan-male-fd2eb8be19ec.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.22, 0.54, 0.9, 1.12, 1.48, 1.78, 2.16],
+              "ends": [0.54, 0.9, 1.1, 1.48, 1.76, 2.16, 2.44],
+              "length": 2.69
+            }
+          }
+        },
+        "female": {
+          "thai": "ไส้กรอกอีสานหนึ่งไม้ค่ะ",
+          "particle": "kâ",
+          "syllables": [
+            {
+              "soundSpelling": "sâi",
+              "tone": "falling",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "grɔ̀ɔk",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "ii",
+              "tone": "mid",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "sǎan",
+              "tone": "rising",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "nʉ̀ng",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "máai",
+              "tone": "high",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kâ",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/thin-slice/sai-krok-isan-female-1605db184b4f.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.2, 0.56, 0.92, 1.14, 1.52, 1.86, 2.36],
+              "ends": [0.56, 0.92, 1.12, 1.52, 1.86, 2.36, 2.6],
+              "length": 2.8
+            }
+          }
+        }
+      }
+    },
+    {
+      "slug": "hoi-tod",
+      "status": "generated",
+      "name": "Hoi tod",
+      "kind": "grilled-salads",
+      "description": "Crispy pan-fried batter with mussels and egg",
+      "sentences": {
+        "male": {
+          "thai": "หอยทอดหนึ่งจานครับ",
+          "particle": "kráp",
+          "syllables": [
+            {
+              "soundSpelling": "hɔ̌ɔi",
+              "tone": "rising",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "tɔ̂ɔt",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "nʉ̀ng",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "jaan",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kráp",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/thin-slice/hoi-tod-male-be232110831b.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.2, 0.6, 1.02, 1.4, 1.78],
+              "ends": [0.58, 1.02, 1.4, 1.78, 2.06],
+              "length": 2.22
+            }
+          }
+        },
+        "female": {
+          "thai": "หอยทอดหนึ่งจานค่ะ",
+          "particle": "kâ",
+          "syllables": [
+            {
+              "soundSpelling": "hɔ̌ɔi",
+              "tone": "rising",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "tɔ̂ɔt",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "nʉ̀ng",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "jaan",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kâ",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/thin-slice/hoi-tod-female-9b28418da07b.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.16, 0.56, 0.98, 1.34, 1.78],
+              "ends": [0.54, 0.96, 1.34, 1.76, 2.08],
+              "length": 2.22
+            }
+          }
+        }
+      }
+    },
+    {
+      "slug": "pad-pak-boong",
+      "status": "generated",
+      "name": "Pad pak boong",
+      "kind": "vegetables-sides",
+      "description": "Morning glory, a leafy green vegetable, stir-fried with garlic and chili in a savoury sauce",
+      "sentences": {
+        "male": {
+          "thai": "ผัดผักบุ้งหนึ่งจานครับ",
+          "particle": "kráp",
+          "syllables": [
+            {
+              "soundSpelling": "pàt",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "pàk",
+              "tone": "low",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "bûng",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "nʉ̀ng",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "jaan",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kráp",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/thin-slice/pad-pak-boong-male-1b6d4ebbde9a.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.22, 0.54, 0.86, 1.16, 1.52, 1.92],
+              "ends": [0.54, 0.84, 1.16, 1.52, 1.9, 2.18],
+              "length": 2.3
+            }
+          }
+        },
+        "female": {
+          "thai": "ผัดผักบุ้งหนึ่งจานค่ะ",
+          "particle": "kâ",
+          "syllables": [
+            {
+              "soundSpelling": "pàt",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "pàk",
+              "tone": "low",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "bûng",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "nʉ̀ng",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "jaan",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kâ",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/thin-slice/pad-pak-boong-female-5d22a04b41e6.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.14, 0.52, 0.86, 1.18, 1.54, 2],
+              "ends": [0.5, 0.86, 1.16, 1.54, 2, 2.28],
+              "length": 2.48
+            }
+          }
+        }
+      }
+    },
+    {
+      "slug": "kana-moo-krob",
+      "status": "generated",
+      "name": "Kana moo krob",
+      "kind": "vegetables-sides",
+      "description": "Chinese kale stir-fried with crispy pork",
+      "sentences": {
+        "male": {
+          "thai": "คะน้าหมูกรอบหนึ่งจานครับ",
+          "particle": "kráp",
+          "syllables": [
+            {
+              "soundSpelling": "ká",
+              "tone": "high",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "náa",
+              "tone": "high",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "mǔu",
+              "tone": "rising",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "grɔ̀ɔp",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "nʉ̀ng",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "jaan",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kráp",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/thin-slice/kana-moo-krob-male-add343950992.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.14, 0.3, 0.56, 0.78, 1.16, 1.48, 1.8],
+              "ends": [0.3, 0.56, 0.72, 1.16, 1.48, 1.8, 2.04],
+              "length": 2.22
+            }
+          }
+        },
+        "female": {
+          "thai": "คะน้าหมูกรอบหนึ่งจานค่ะ",
+          "particle": "kâ",
+          "syllables": [
+            {
+              "soundSpelling": "ká",
+              "tone": "high",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "náa",
+              "tone": "high",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "mǔu",
+              "tone": "rising",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "grɔ̀ɔp",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "nʉ̀ng",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "jaan",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kâ",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/thin-slice/kana-moo-krob-female-6aae3991c4ea.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.12, 0.28, 0.52, 0.76, 1.1, 1.4, 1.78],
+              "ends": [0.28, 0.52, 0.7, 1.1, 1.4, 1.78, 2.06],
+              "length": 2.19
+            }
+          }
+        }
+      }
+    },
+    {
+      "slug": "sticky-rice",
+      "status": "generated",
+      "name": "Sticky rice",
+      "kind": "vegetables-sides",
+      "description": "Plain sticky rice, one small pack",
+      "sentences": {
+        "male": {
+          "thai": "ข้าวเหนียวหนึ่งห่อครับ",
+          "particle": "kráp",
+          "syllables": [
+            {
+              "soundSpelling": "kâao",
+              "tone": "falling",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "nǐao",
+              "tone": "rising",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "nʉ̀ng",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "hɔ̀ɔ",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kráp",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/thin-slice/sticky-rice-male-a19c92bd8be3.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.16, 0.42, 0.92, 1.3, 1.64],
+              "ends": [0.42, 0.86, 1.26, 1.64, 1.94],
+              "length": 2.09
+            }
+          }
+        },
+        "female": {
+          "thai": "ข้าวเหนียวหนึ่งห่อค่ะ",
+          "particle": "kâ",
+          "syllables": [
+            {
+              "soundSpelling": "kâao",
+              "tone": "falling",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "nǐao",
+              "tone": "rising",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "nʉ̀ng",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "hɔ̀ɔ",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kâ",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/thin-slice/sticky-rice-female-e3525f06267a.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.16, 0.42, 0.92, 1.34, 1.74],
+              "ends": [0.42, 0.92, 1.34, 1.72, 2.02],
+              "length": 2.19
+            }
+          }
+        }
+      }
+    },
+    {
+      "slug": "mango-sticky-rice",
+      "status": "generated",
+      "name": "Mango sticky rice",
+      "kind": "sweets",
+      "description": "Ripe mango with sweet sticky rice in coconut cream",
+      "sentences": {
+        "male": {
+          "thai": "ข้าวเหนียวมะม่วงหนึ่งกล่องครับ",
+          "particle": "kráp",
+          "syllables": [
+            {
+              "soundSpelling": "kâao",
+              "tone": "falling",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "nǐao",
+              "tone": "rising",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "má",
+              "tone": "high",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "mûang",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "nʉ̀ng",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "glɔ̀ng",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kráp",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/thin-slice/mango-sticky-rice-male-e06579d10bdb.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.18, 0.42, 0.8, 0.96, 1.44, 1.78, 2.14],
+              "ends": [0.42, 0.8, 0.96, 1.44, 1.78, 2.14, 2.4],
+              "length": 2.53
+            }
+          }
+        },
+        "female": {
+          "thai": "ข้าวเหนียวมะม่วงหนึ่งกล่องค่ะ",
+          "particle": "kâ",
+          "syllables": [
+            {
+              "soundSpelling": "kâao",
+              "tone": "falling",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "nǐao",
+              "tone": "rising",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "má",
+              "tone": "high",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "mûang",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "nʉ̀ng",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "glɔ̀ng",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kâ",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/thin-slice/mango-sticky-rice-female-146389f27ce0.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.18, 0.42, 0.78, 0.96, 1.42, 1.76, 2.18],
+              "ends": [0.42, 0.78, 0.96, 1.42, 1.76, 2.18, 2.42],
+              "length": 2.61
+            }
+          }
+        }
+      }
+    },
+    {
       "slug": "thai-iced-tea",
       "status": "generated",
       "name": "Thai iced tea",
+      "kind": "drinks",
       "description": "Iced milk tea, sweet and orange in colour",
       "sentences": {
         "male": {
@@ -4566,6 +4596,7 @@
       "slug": "mango-smoothie",
       "status": "generated",
       "name": "Mango smoothie",
+      "kind": "drinks",
       "description": "Cold, sweet drink of ripe mango blended with ice",
       "sentences": {
         "male": {

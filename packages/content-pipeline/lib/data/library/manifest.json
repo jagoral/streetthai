@@ -12469,187 +12469,218 @@
           "kind": "dish",
           "id": "pad-kra-pao",
           "name": "Pad kra pao",
+          "dishKind": "rice",
           "description": "Minced pork stir-fried with chili and holy basil, over rice",
           "note": "A fried egg is usually not included, so ask for one and pay a little more."
         },
         {
           "kind": "dish",
-          "id": "khao-soi",
-          "name": "Khao soi",
-          "description": "Northern coconut curry soup with egg noodles and chicken"
-        },
-        {
-          "kind": "dish",
-          "id": "som-tam",
-          "name": "Som tam",
-          "description": "Sweet, sour and spicy green papaya salad with dried shrimp"
-        },
-        {
-          "kind": "dish",
-          "id": "pad-thai",
-          "name": "Pad Thai",
-          "description": "Stir-fried rice noodles with fresh shrimp"
-        },
-        {
-          "kind": "dish",
-          "id": "tom-yum-goong",
-          "name": "Tom yum goong",
-          "description": "Hot and sour soup with shrimp"
-        },
-        {
-          "kind": "dish",
-          "id": "tom-kha-gai",
-          "name": "Tom kha gai",
-          "description": "Coconut soup with chicken and galangal"
-        },
-        {
-          "kind": "dish",
-          "id": "green-curry",
-          "name": "Green curry",
-          "description": "Green coconut curry with chicken"
-        },
-        {
-          "kind": "dish",
-          "id": "massaman-curry",
-          "name": "Massaman curry",
-          "description": "Mild, rich coconut curry with chicken"
-        },
-        {
-          "kind": "dish",
-          "id": "panang-curry",
-          "name": "Panang curry",
-          "description": "Thick, creamy coconut curry with pork"
-        },
-        {
-          "kind": "dish",
           "id": "khao-man-gai",
           "name": "Khao man gai",
+          "dishKind": "rice",
           "description": "Poached chicken on rice cooked in chicken fat"
         },
         {
           "kind": "dish",
           "id": "khao-pad",
           "name": "Khao pad",
+          "dishKind": "rice",
           "description": "Fried rice with pork"
         },
         {
           "kind": "dish",
           "id": "khao-kha-moo",
           "name": "Khao kha moo",
+          "dishKind": "rice",
           "description": "Stewed pork leg on rice"
-        },
-        {
-          "kind": "dish",
-          "id": "moo-ping",
-          "name": "Moo ping",
-          "description": "Grilled pork skewers, five sticks"
-        },
-        {
-          "kind": "dish",
-          "id": "gai-yang",
-          "name": "Gai yang",
-          "description": "Grilled chicken"
-        },
-        {
-          "kind": "dish",
-          "id": "larb-moo",
-          "name": "Larb moo",
-          "description": "Spicy minced pork salad from Isan"
-        },
-        {
-          "kind": "dish",
-          "id": "nam-tok-moo",
-          "name": "Nam tok moo",
-          "description": "Spicy grilled pork salad from Isan"
-        },
-        {
-          "kind": "dish",
-          "id": "pad-see-ew",
-          "name": "Pad see ew",
-          "description": "Wide noodles stir-fried with dark soy sauce and pork"
-        },
-        {
-          "kind": "dish",
-          "id": "rad-na",
-          "name": "Rad na",
-          "description": "Wide noodles in thick gravy with pork"
-        },
-        {
-          "kind": "dish",
-          "id": "boat-noodles",
-          "name": "Boat noodles",
-          "description": "Noodle soup with pork in a dark, spiced broth, usually with pork balls and thickened with blood"
         },
         {
           "kind": "dish",
           "id": "khao-mok-gai",
           "name": "Khao mok gai",
+          "dishKind": "rice",
           "description": "Spiced yellow rice with chicken"
         },
         {
           "kind": "dish",
           "id": "khao-kai-jiao",
           "name": "Khao kai jiao",
+          "dishKind": "rice",
           "description": "Crispy Thai omelette of beaten egg, on rice"
         },
         {
           "kind": "dish",
-          "id": "pad-pak-boong",
-          "name": "Pad pak boong",
-          "description": "Morning glory, a leafy green vegetable, stir-fried with garlic and chili in a savoury sauce"
+          "id": "joke",
+          "name": "Joke",
+          "dishKind": "rice",
+          "description": "Rice porridge with minced pork"
         },
         {
           "kind": "dish",
-          "id": "mango-sticky-rice",
-          "name": "Mango sticky rice",
-          "description": "Ripe mango with sweet sticky rice in coconut cream"
+          "id": "pad-thai",
+          "name": "Pad Thai",
+          "dishKind": "noodles",
+          "description": "Stir-fried rice noodles with fresh shrimp"
         },
         {
           "kind": "dish",
-          "id": "sticky-rice",
-          "name": "Sticky rice",
-          "description": "Plain sticky rice, one small pack"
+          "id": "khao-soi",
+          "name": "Khao soi",
+          "dishKind": "noodles",
+          "description": "Northern coconut curry soup with egg noodles and chicken"
+        },
+        {
+          "kind": "dish",
+          "id": "boat-noodles",
+          "name": "Boat noodles",
+          "dishKind": "noodles",
+          "description": "Noodle soup with pork in a dark, spiced broth, usually with pork balls and thickened with blood"
+        },
+        {
+          "kind": "dish",
+          "id": "pad-see-ew",
+          "name": "Pad see ew",
+          "dishKind": "noodles",
+          "description": "Wide noodles stir-fried with dark soy sauce and pork"
+        },
+        {
+          "kind": "dish",
+          "id": "tom-yum-noodles",
+          "name": "Tom yum noodles",
+          "dishKind": "noodles",
+          "description": "Hot and sour noodle soup with pork"
+        },
+        {
+          "kind": "dish",
+          "id": "rad-na",
+          "name": "Rad na",
+          "dishKind": "noodles",
+          "description": "Wide noodles in thick gravy with pork"
+        },
+        {
+          "kind": "dish",
+          "id": "tom-yum-goong",
+          "name": "Tom yum goong",
+          "dishKind": "curries-soups",
+          "description": "Hot and sour soup with shrimp"
+        },
+        {
+          "kind": "dish",
+          "id": "green-curry",
+          "name": "Green curry",
+          "dishKind": "curries-soups",
+          "description": "Green coconut curry with chicken"
+        },
+        {
+          "kind": "dish",
+          "id": "massaman-curry",
+          "name": "Massaman curry",
+          "dishKind": "curries-soups",
+          "description": "Mild, rich coconut curry with chicken"
+        },
+        {
+          "kind": "dish",
+          "id": "tom-kha-gai",
+          "name": "Tom kha gai",
+          "dishKind": "curries-soups",
+          "description": "Coconut soup with chicken and galangal"
+        },
+        {
+          "kind": "dish",
+          "id": "panang-curry",
+          "name": "Panang curry",
+          "dishKind": "curries-soups",
+          "description": "Thick, creamy coconut curry with pork"
+        },
+        {
+          "kind": "dish",
+          "id": "som-tam",
+          "name": "Som tam",
+          "dishKind": "grilled-salads",
+          "description": "Sweet, sour and spicy green papaya salad with dried shrimp"
+        },
+        {
+          "kind": "dish",
+          "id": "moo-ping",
+          "name": "Moo ping",
+          "dishKind": "grilled-salads",
+          "description": "Grilled pork skewers, five sticks"
+        },
+        {
+          "kind": "dish",
+          "id": "gai-yang",
+          "name": "Gai yang",
+          "dishKind": "grilled-salads",
+          "description": "Grilled chicken"
+        },
+        {
+          "kind": "dish",
+          "id": "larb-moo",
+          "name": "Larb moo",
+          "dishKind": "grilled-salads",
+          "description": "Spicy minced pork salad from Isan"
+        },
+        {
+          "kind": "dish",
+          "id": "nam-tok-moo",
+          "name": "Nam tok moo",
+          "dishKind": "grilled-salads",
+          "description": "Spicy grilled pork salad from Isan"
         },
         {
           "kind": "dish",
           "id": "sai-krok-isan",
           "name": "Sai krok Isan",
+          "dishKind": "grilled-salads",
           "description": "Sour, fermented sausage from Isan, usually pork"
         },
         {
           "kind": "dish",
           "id": "hoi-tod",
           "name": "Hoi tod",
+          "dishKind": "grilled-salads",
           "description": "Crispy pan-fried batter with mussels and egg"
         },
         {
           "kind": "dish",
-          "id": "joke",
-          "name": "Joke",
-          "description": "Rice porridge with minced pork"
+          "id": "pad-pak-boong",
+          "name": "Pad pak boong",
+          "dishKind": "vegetables-sides",
+          "description": "Morning glory, a leafy green vegetable, stir-fried with garlic and chili in a savoury sauce"
         },
         {
           "kind": "dish",
           "id": "kana-moo-krob",
           "name": "Kana moo krob",
+          "dishKind": "vegetables-sides",
           "description": "Chinese kale stir-fried with crispy pork"
         },
         {
           "kind": "dish",
-          "id": "tom-yum-noodles",
-          "name": "Tom yum noodles",
-          "description": "Hot and sour noodle soup with pork"
+          "id": "sticky-rice",
+          "name": "Sticky rice",
+          "dishKind": "vegetables-sides",
+          "description": "Plain sticky rice, one small pack"
+        },
+        {
+          "kind": "dish",
+          "id": "mango-sticky-rice",
+          "name": "Mango sticky rice",
+          "dishKind": "sweets",
+          "description": "Ripe mango with sweet sticky rice in coconut cream"
         },
         {
           "kind": "dish",
           "id": "thai-iced-tea",
           "name": "Thai iced tea",
+          "dishKind": "drinks",
           "description": "Iced milk tea, sweet and orange in colour"
         },
         {
           "kind": "dish",
           "id": "mango-smoothie",
           "name": "Mango smoothie",
+          "dishKind": "drinks",
           "description": "Cold, sweet drink of ripe mango blended with ice"
         }
       ],
