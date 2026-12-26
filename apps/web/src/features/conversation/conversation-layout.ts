@@ -90,6 +90,7 @@ const besidesLine = 382;
 /** The room for the note under a line on a phone. */
 function noteHeight(step: ConversationStep | undefined): number {
   if (step?.key === "hello") return 84;
+  if (step?.key === "own-ask-price") return 78;
   return step?.key === "nice" ? 62 : 40;
 }
 
@@ -168,8 +169,12 @@ interface LowLineOptions extends Pick<LayoutOptions, "step"> {
 function besidesLowLine({ step, hasTwoRows }: LowLineOptions): number {
   if (step?.key === "ask-work" && hasTwoRows) return 526;
   if (step?.key === "own-hello") return 486;
+  if (step?.key === "own-ask-price") return 468 + newsHeight;
   return step?.key === "hello" ? 476 : 468;
 }
+
+/** What happened since the line before stands over the turn, in frame px. */
+const newsHeight = 44;
 
 function besidesHighLine(run: ConversationRun, step: ConversationStep | undefined): number {
   return (
@@ -178,6 +183,7 @@ function besidesHighLine(run: ConversationRun, step: ConversationStep | undefine
     120 +
     268 +
     (step?.key === "hello" ? 30 : 0) +
+    (step?.key === "own-ask-price" ? newsHeight : 0) +
     (step?.key === "own-name" || isFromMemory(run) ? 46 : 0)
   );
 }

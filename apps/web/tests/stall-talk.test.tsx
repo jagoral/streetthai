@@ -6,6 +6,7 @@ import { ball, largeWords, openTalk, title, voice, type Opened } from "./convers
 import { useRidePage } from "./ball-ride-harness.tsx";
 import { act, glide } from "./build-up-harness.tsx";
 import {
+  boxOf,
   expectNoOverlap,
   expectReadable,
   expectTargets,
@@ -46,6 +47,28 @@ test("the note goes along with the sound, and the first line explains the polite
     .toBeVisible();
 });
 
+test("a woman reads why kâ becomes ká in her first question", async () => {
+  const { audio, motion } = await openTalk({ part: "stall", key: "own-ask-price" }, stall, {
+    voice: "female",
+  });
+  await page.getByRole("button", { name: "Play", exact: true }).click();
+  await glide(motion, 400);
+  await hearAll({ audio, motion });
+  await expect.element(page.getByText(/In a question, kâ becomes ká\.$/).first()).toBeVisible();
+});
+
+test("on the lowest phone the note is in sight once the line was heard, and the next line is at the top", async () => {
+  await page.viewport(320, 568);
+  const { audio, motion } = await open();
+  await page.getByRole("button", { name: "Play", exact: true }).click();
+  await glide(motion, 400);
+  await hearAll({ audio, motion });
+  const player = document.querySelector('[data-slot="conversation-player"]');
+  await expect.poll(noteBottom).toBeLessThanOrEqual(player?.getBoundingClientRect().top ?? 0);
+  await next();
+  await expect.poll(() => window.scrollY).toBe(0);
+});
+
 test("the seller is heard before the English shows, and then stands small over the next line", async () => {
   const { audio, motion } = await open();
   await next();
@@ -59,8 +82,28 @@ test("the seller is heard before the English shows, and then stands small over t
   await glide(motion, 1500);
   await expect.element(page.getByRole("button", { name: /Seller: Wait a moment/ })).toBeVisible();
   expect(title()).toBe("How much is this?");
-  await expect.element(page.getByText("Your tea is ready. Your turn").first()).toBeVisible();
+  await expect.element(page.getByText("Your tea is ready.", { exact: true }).first()).toBeVisible();
   expect(ball().isSeen).toBe(true);
+});
+
+test.each([
+  [1024, 600],
+  [1280, 633],
+  [1280, 720],
+  [1440, 800],
+  [1440, 900],
+])("a laptop of %i x %i shows each own line whole, with what to do", async (width, height) => {
+  await page.viewport(width, height);
+  const opened = await open(true);
+  for (let line = 0; line < 4; line += 1) {
+    expect(document.documentElement.scrollHeight).toBeLessThanOrEqual(height);
+    const player = document.querySelector('[data-slot="conversation-player"]');
+    const words = page.getByRole("button", { name: "Show the words" }).element();
+    expect(boxOf(words).bottom).toBeLessThanOrEqual(player?.getBoundingClientRect().top ?? 0);
+    if (line === 3) break;
+    await goOn(opened);
+    await goOn(opened);
+  }
 });
 
 test("the talk has eight lines and ends on the four of the Learner, which play", async () => {
@@ -136,6 +179,12 @@ async function playAll({ audio, motion }: Opened): Promise<readonly string[]> {
   return titles;
 }
 
+async function goOn(opened: Opened): Promise<void> {
+  await hearAll(opened);
+  await next();
+  await glide(opened.motion, 1500);
+}
+
 /** Lets the clip end, and Next rest for a moment, as it does after each clip. */
 async function hearAll({ audio, motion }: Pick<Opened, "audio" | "motion">): Promise<void> {
   await act(() => audio.finish());
@@ -144,4 +193,8 @@ async function hearAll({ audio, motion }: Pick<Opened, "audio" | "motion">): Pro
 
 async function next(): Promise<void> {
   await page.getByRole("button", { name: /^Next/ }).click();
+}
+
+function noteBottom(): number | undefined {
+  return document.querySelector("#conversation-note")?.getBoundingClientRect().bottom;
 }

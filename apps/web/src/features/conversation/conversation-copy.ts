@@ -98,6 +98,11 @@ export interface Scene {
   readonly text: string;
 }
 
+/** What happened since the line before, over the turn of the Learner. */
+export function newsOf(place: Place): string | undefined {
+  return "key" in place && place.key === "own-ask-price" ? "Your tea is ready." : undefined;
+}
+
 /** English as the screens write it, with a curly apostrophe. */
 export function asCopy(text: string): string {
   return text.replaceAll("'", "’");
@@ -105,10 +110,7 @@ export function asCopy(text: string): string {
 
 /** Who has the turn, in words. */
 export function turnLabel(place: Place, speaker: Speaker): string {
-  if (speaker === "you")
-    return "key" in place && place.key === "own-ask-price"
-      ? "Your tea is ready. Your turn"
-      : "Your turn";
+  if (speaker === "you") return "Your turn";
   if (place.part === "stall") return `The ${seller} says`;
   return `${knowsName(place) ? other.name : other.stranger} says`;
 }
@@ -213,7 +215,7 @@ export function noteOf(
   if (run.isWriting)
     return { text: "Your name stays on this device. The recording does not say it." };
   const isPlaying = run.saying?.what === "line";
-  if (isFromMemory(run)) return talkNote(run, step, isPlaying);
+  if (isFromMemory(run)) return talkNote(run, step, { isPlaying, voice });
   const isNow = run.isHeard && !isPlaying;
   const listenFirst: Note = isNow ? { now: "Now say it.", text: "" } : { text: "Listen first." };
   switch (key) {
@@ -304,7 +306,9 @@ export function statusOf(run: ConversationRun, step: ConversationStep, voice: Vo
   if (run.isWriting) return "";
   const note = noteOf(run, step, voice);
   const label = turnLabel(run.place, step.speaker);
+  const news = newsOf(run.place);
   return [
+    ...(news === undefined ? [] : [news]),
     `${label}: ${titleOfStep(run, step)}`,
     ...(hidesWords(run) ? [] : [`${spokenLine(run, step)}.`]),
     ...(note === undefined ? [] : [plainNote(note)]),
@@ -332,18 +336,31 @@ function knowsName(place: Place): boolean {
   return keys.indexOf(place.key) >= keys.indexOf("name");
 }
 
+interface TalkNoteOptions {
+  readonly isPlaying: boolean;
+  readonly voice: Voice;
+}
+
 function talkNote(
   { isHeard, choices, place }: ConversationRun,
-  { key, speaker, card }: ConversationStep,
-  isPlaying: boolean,
+  step: ConversationStep,
+  { isPlaying, voice }: TalkNoteOptions,
 ): Note | undefined {
+  const { key, speaker, card } = step;
   if (speaker === "neighbour") return undefined;
   if (isPlaying && key === "own-name") return { text: "Sam is an example." };
   if (isPlaying && gapAt(key, choices) !== undefined)
     return { text: `${countryName(card.meaning)} is an example.` };
   if (isPlaying && place.part === "stall") return { text: "Listen and compare." };
-  if (isHeard)
-    return { text: `Say it once more, or go on.${key === "own-to-go" ? ` ${politeHelp}` : ""}` };
+  if (isHeard) {
+    const help =
+      key === "own-to-go"
+        ? ` ${politeHelp}`
+        : key === "own-ask-price" && voice === "female"
+          ? ` In a question, ${female} becomes ${lastSound(step)}.`
+          : "";
+    return { text: `Say it once more, or go on.${help}` };
+  }
   if (key === "own-name")
     return { text: "Say your name, lips spread for", sound: newVowel.letter, after: "." };
   return { text: tasks[key] ?? "Say it aloud, then press Play." };

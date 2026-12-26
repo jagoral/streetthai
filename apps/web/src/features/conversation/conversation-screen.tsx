@@ -25,6 +25,7 @@ import {
   failedText,
   gapWord,
   hiddenLine,
+  newsOf,
   hintsOf,
   noteId,
   noteOf,
@@ -54,6 +55,7 @@ import { SmallPlayer } from "./small-player.tsx";
 import { useConversationFocus } from "./use-conversation-focus.ts";
 import { useConversationMotion } from "./use-conversation-motion.ts";
 import { useConversation } from "./use-conversation.ts";
+import { useNoteInSight } from "./use-note-in-sight.ts";
 import { usePageRoom } from "./use-page-room.ts";
 import { useTextRuler } from "./use-text-ruler.ts";
 import { nameWords } from "./word-names.ts";
@@ -182,6 +184,7 @@ export function ConversationScreen({
     onLanded: () => send({ type: "landed" }),
   });
   const { heading, words } = useConversationFocus({ root, main, next, run, isSettled });
+  useNoteInSight(run, motion);
 
   const told = useRef<Place | undefined>(undefined);
   useEffect(() => {
@@ -226,6 +229,7 @@ export function ConversationScreen({
 
   const isHelpOver = !isWide && look.isLow && hidesWords(run);
   const noteNow = step && noteOf(run, step, voice);
+  const news = newsOf(place);
   const note = <NoteText run={run} note={noteNow} name={placeName} isWide={isWide} />;
   const letterHelp = noteNow?.letter && (
     <LetterHelpText help={noteNow.letter} name={`${placeName}-letter`} isWide={isWide} />
@@ -335,6 +339,17 @@ export function ConversationScreen({
                   : undefined
               }
             >
+              {news !== undefined && (
+                <Text
+                  name={`${placeName}-news`}
+                  className={cn(
+                    "self-start pb-3 text-left",
+                    isWide ? "text-ui-lead-lg" : "text-ui-lead",
+                  )}
+                >
+                  {news}
+                </Text>
+              )}
               <Text
                 name={`${placeName}-who${isListening(run) ? "-waits" : ""}`}
                 className={cn(
