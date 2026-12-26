@@ -28,7 +28,7 @@ import {
   hintsOf,
   noteId,
   noteOf,
-  spokenLine,
+  spokenLineTones,
   statusOf,
   titleOfStep,
   turnLabel,
@@ -391,7 +391,7 @@ export function ConversationScreen({
               ) : (
                 <>
                   <p ref={words} tabIndex={-1} className="sr-only">
-                    {hidesWords(run) ? hiddenLine(step) : spokenLine(run, step)}
+                    {hidesWords(run) ? hiddenLine(step) : spokenLineTones(run, step)}
                   </p>
                   <div
                     onClick={talk.toggle}

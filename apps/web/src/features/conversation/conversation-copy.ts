@@ -1,3 +1,4 @@
+import { spokenTones } from "../../lib/spoken-tones.ts";
 import { conversationTopicTitle, politeWords, type Voice } from "@streetthai/content";
 import {
   hidesWords,
@@ -145,6 +146,13 @@ export function spokenLine({ isOpen, choices }: SpokenLook, { key, words }: Conv
   return words
     .map((word) => (isOpen && word.isGap ? gapWord(key, choices) : spelled(word.syllables)))
     .join(" ");
+}
+
+/** The line for whoever reads it word by word: each syllable with its tone, and the own word in the gap without. */
+export function spokenLineTones({ isOpen, choices }: SpokenLook, { key, words }: ConversationStep) {
+  return words
+    .map((word) => (isOpen && word.isGap ? gapWord(key, choices) : spokenTones(word.syllables)))
+    .join(", ");
 }
 
 export type SpokenLook = Pick<ConversationRun, "isOpen" | "choices">;
