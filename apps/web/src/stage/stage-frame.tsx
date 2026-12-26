@@ -59,6 +59,10 @@ export function StageFrame({
 }
 
 export interface StageHeadingProps {
+  /** What the title means, under it. */
+  detail?: string;
+  /** A quiet line under `detail`, or more of them. */
+  remark?: string;
   /** Who says it, or what it is. */
   label: ReactNode;
   note?: string | undefined;
@@ -78,7 +82,7 @@ export interface HeadingRow {
 }
 
 /** The label and the title over the large words. Its place depends on the window alone. */
-export function StageHeading({ label, note, title, row }: StageHeadingProps) {
+export function StageHeading({ label, note, title, detail, remark, row }: StageHeadingProps) {
   return (
     <div
       className={cn("flex shrink-0 flex-col gap-1", row?.isBeside === true ? "mb-3.25" : "mb-4.5")}
@@ -91,6 +95,12 @@ export function StageHeading({ label, note, title, row }: StageHeadingProps) {
         <h2 className={titleClassName}>{title}</h2>
       ) : (
         <TitleWithRow title={title} row={row} />
+      )}
+      {detail !== undefined && (
+        <p className="text-ui-lead text-pretty wrap-anywhere grand:text-ui-lead-lg">{detail}</p>
+      )}
+      {remark !== undefined && (
+        <p className="text-ui-md text-pretty whitespace-pre-line grand:text-ui-lead">{remark}</p>
       )}
     </div>
   );
