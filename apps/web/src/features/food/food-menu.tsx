@@ -270,7 +270,7 @@ function MenuItem({ dish, isStar, isStop, onFocus }: MenuItemProps) {
         data-dish={slug}
         tabIndex={isStop ? 0 : -1}
         onFocus={onFocus}
-        className="group/dish block rounded-3xl outline-offset-6 touch-control"
+        className="group/dish block scroll-mt-20 scroll-mb-4 rounded-3xl outline-offset-6 touch-control"
       >
         {isStar ? (
           <span data-kind={kind} data-cloth={slug} className="tablecloth menu-cloth">
