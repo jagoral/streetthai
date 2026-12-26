@@ -151,7 +151,9 @@ function Words({ words, clip, audio, name }: WordsProps) {
                     />
                   ))}
                 </span>
-                <span className={cn("block font-interface text-foreground", meaningType)}>
+                <span
+                  className={cn("block text-center font-interface text-foreground", meaningType)}
+                >
                   {word.meaning}
                 </span>
               </>
