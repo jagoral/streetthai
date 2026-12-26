@@ -10,6 +10,8 @@ import type { RideMotion } from "../../ride/ride-motion.ts";
 import { useBallRide } from "../../ride/use-ball-ride.ts";
 import { ignoreHeldKey, keepFocus } from "../../stage/stage-keys.ts";
 import type { RowCard } from "../phrases/phrase-row.tsx";
+import { MovingWord } from "./moving/moving-word.tsx";
+import { isMovingWord } from "./moving/moving-words.ts";
 import type { PlayAllPlace } from "./play-all.ts";
 import { rowLabel } from "./set-words.ts";
 import { swatches } from "./swatches.ts";
@@ -127,6 +129,9 @@ export const WordRow = memo(function WordRow({
             ring={isTurn}
           />
         </div>
+        {isPlayable && isLast && step === undefined && isMovingWord(id) && (
+          <MovingWord id={id} phase={ride.phase} isPlaying={playback.status === "playing"} />
+        )}
         {from === undefined ? (
           <YourTurn isOn={isTurn} />
         ) : (
