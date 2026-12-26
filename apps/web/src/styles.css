@@ -802,6 +802,23 @@ html[data-hydrated="false"]:has([data-early][data-pressed]) body::after {
   animation: scroll-fade-in 200ms 8s linear forwards;
 }
 
+/** The line of `watch-loading.ts` after a tap that came too early. It is empty for its first second. */
+#late {
+  @apply pointer-events-none fixed inset-x-0 top-[calc(8px+env(safe-area-inset-top,0px))] z-30 mx-auto w-fit max-w-[min(20rem,calc(100%-24px))] rounded-2xl bg-card px-4 py-2.5 text-center text-ui-sm text-balance text-card-foreground shadow-lg;
+
+  &[data-low="true"] {
+    @apply top-auto bottom-[150px];
+  }
+
+  &:empty {
+    opacity: 0;
+  }
+
+  html[data-hydrated="true"] & {
+    display: none;
+  }
+}
+
 /**
  * What a page repeats many times has one short class here, because the phone stores every page. A page with
  * 40 phrases holds about 200 of these syllables. The layer lets any utility on the element win.
