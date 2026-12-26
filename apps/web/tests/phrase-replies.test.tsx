@@ -95,6 +95,14 @@ test("a tap makes a line large and plays it, the rows stay in place, and your li
   expect(places()).toEqual(before);
 });
 
+test("the replies are loaded before a tap, because an iPhone needs up to two seconds after it", async () => {
+  const { audio } = await mount();
+  expect(audio.loaded).toEqual(
+    expect.arrayContaining([firstReply.lines.male.clip?.url, secondReply.lines.male.clip?.url]),
+  );
+  expect(audio.started).toEqual([]);
+});
+
 test("a screen reader hears which reply is large, after its Thai and not over it", async () => {
   const { audio } = await mount();
   expect(saidAfterSound()).toBe("");

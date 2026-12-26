@@ -163,6 +163,13 @@ test("1 puts what they may say in the large place and plays it, and 1 again trad
   expect(audio.started.at(-1)).toBe(howMuch.lines.male.clip?.url);
 });
 
+test("both replies are loaded before a click", async () => {
+  const { audio } = mount("how-much");
+  await expect.element(heading(howMuch.meaning)).toBeVisible();
+  const replies = howMuch.replyVariants.slice(0, 2).map(({ lines }) => lines.male.clip?.url);
+  expect(audio.loaded).toEqual(expect.arrayContaining(replies));
+});
+
 test("a screen reader hears who says the large line, after its Thai and not over it", async () => {
   const { audio } = mount("how-much");
   const [reply] = howMuch.replyVariants;

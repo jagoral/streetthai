@@ -33,6 +33,21 @@ describe("the list", () => {
     expect(main.textContent).not.toMatch(/\bPro\b|\bplans?\b|monthly|annual|offline/i);
   });
 
+  test("closing the sign-in sheet gives the focus back to its row, also where a tap focuses nothing, as in Safari", async () => {
+    await mountSettings();
+    const signIn = row("Sign in An account keeps your Thailand Pass");
+    await expect.element(signIn).toBeVisible();
+    row("Polite word Not set").element().focus();
+    document.addEventListener("mousedown", staysUnfocused, { capture: true });
+    try {
+      await signIn.click();
+    } finally {
+      document.removeEventListener("mousedown", staysUnfocused, { capture: true });
+    }
+    await page.getByRole("button", { name: "Close sign in" }).click();
+    await expect.element(signIn).toHaveFocus();
+  });
+
   test("signing in on the row replaces it with the account", async () => {
     await mountSettings();
     await row("Sign in An account keeps your Thailand Pass").click();
@@ -114,3 +129,7 @@ describe("the polite word", () => {
       .toBe("kráp");
   });
 });
+
+function staysUnfocused(event: MouseEvent): void {
+  event.preventDefault();
+}

@@ -2,6 +2,7 @@ import type { PhraseCard, PhraseLine, VendorLine } from "@streetthai/content";
 import { useRef, useState } from "react";
 import type { AudioPlayer } from "../../audio/audio-player.ts";
 import { useSlower, type SlowerStore } from "../../audio/slower-store.ts";
+import { useRepliesAhead } from "../../audio/use-clips-ahead.ts";
 import { useClipPlayback, type ClipPlayback } from "../../audio/use-clip-playback.ts";
 import { slowerRate } from "../../components/slower-toggle.tsx";
 import type { RideMotion } from "../../ride/ride-motion.ts";
@@ -74,6 +75,7 @@ export function useLargeLine({
     autoPlay: url !== undefined && chosen.url === url,
     playbackRate: isSlower ? slowerRate : 1,
   });
+  useRepliesAhead(audio, card, voices.replyVoice);
   const ride = useBallRide({ playback, line, motion, carry: audio });
 
   return {
