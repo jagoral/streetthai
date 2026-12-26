@@ -72,7 +72,7 @@ describe.each(["Escape", "the cross"])("%s", (way) => {
     async (address) => {
       const app = await open(address);
       await expect.element(onStage()).toBeInTheDocument();
-      await scrollTo(stage(), address.startsWith("/topics") ? 40 : stage().scrollHeight);
+      await scrollTo(stage(), address.startsWith("/topics") ? 64 : stage().scrollHeight);
       const place = stage().scrollTop;
       expect(place).toBeGreaterThan(20);
       await onStage().click();

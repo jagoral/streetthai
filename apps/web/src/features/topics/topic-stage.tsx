@@ -6,7 +6,8 @@ import {
   type WordSetSummary,
 } from "@streetthai/content";
 import { Link, useHydrated, useNavigate, useRouter } from "@tanstack/react-router";
-import { useId, useState, type ReactNode } from "react";
+import { useId, useRef, useState, type ReactNode, type Ref } from "react";
+import { Chevron } from "../../components/chevron.tsx";
 import type { AudioPlayer } from "../../audio/audio-player.ts";
 import type { ListAccess } from "../../billing/last-access.ts";
 import { asTitle } from "../../lib/as-title.ts";
@@ -29,7 +30,7 @@ import { lockedLabel, type RowCard } from "../phrases/phrase-row.tsx";
 import { VoiceSwitch } from "../phrases/voice-switch.tsx";
 import { PricesLine } from "../price-drill/prices-row.tsx";
 import { SetRow } from "../words/set-row.tsx";
-import { wordsTitle } from "../words/set-words.ts";
+import { countSets, wordsTitle } from "../words/set-words.ts";
 import { BestLine, useBestLine, type BestLineSource } from "./best-line.tsx";
 import { CultureNotes } from "./culture-notes.tsx";
 import { FinishedNote } from "./finished-note.tsx";
@@ -95,6 +96,7 @@ export function TopicStage({
   motion,
 }: TopicStageProps) {
   const window = useStageWindow();
+  const wordsHeading = useRef<HTMLHeadingElement>(null);
   const navigate = useNavigate();
   const gate = phraseGate(topic, access);
   const settled = useHydrated();
@@ -132,7 +134,7 @@ export function TopicStage({
 
   const row = ({ id, meaning }: RowPhrase) => {
     if (gate === "unknown") {
-      return <span className={cn(rowClassName, "text-muted-foreground")}>{asTitle(meaning)}</span>;
+      return <span className={rowClassName}>{asTitle(meaning)}</span>;
     }
     const opener = openerIn(phrasesOf(topic.id), id);
     return gate === "locked" ? (
@@ -142,7 +144,7 @@ export function TopicStage({
         ref={(element) => focusReturn.returnFocus(opener, element)}
         onClick={() => focusReturn.opened(opener)}
         aria-label={lockedLabel(meaning)}
-        className={cn(rowClassName, linkClassName, "text-muted-foreground")}
+        className={cn(rowClassName, linkClassName)}
       >
         {asTitle(meaning)}
       </Link>
@@ -197,6 +199,19 @@ export function TopicStage({
           <div className="min-w-[min(100%,15rem)] flex-1">
             <p className="flex flex-wrap items-center gap-x-3.5 text-ui-sm text-muted-foreground grand:text-ui-md">
               <TopicSize topic={topic} gate={gate} progress={progressIn(topic, places)} />
+              {sets.length > 0 && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    wordsHeading.current?.scrollIntoView({ block: "start" });
+                    wordsHeading.current?.focus({ preventScroll: true });
+                  }}
+                  className="-my-2 flex items-center gap-1 py-2 text-ui-lead font-medium text-foreground underline underline-offset-4 roomy:hidden"
+                >
+                  {countSets(sets, "word set")}
+                  <Chevron direction="down" className="size-4.5" />
+                </button>
+              )}
             </p>
             <h2 className="pt-1 text-ui-xl font-medium text-balance grand:text-ui-xl-wide">
               {topic.title}
@@ -253,14 +268,14 @@ export function TopicStage({
           list={phrasesOf(topic.id)}
           search={{ topic: topic.id }}
           focusReturn={focusReturn}
-          className="mt-4"
+          className="mt-8 -ml-4"
         />
       )}
       <div
         className={cn(
-          "grid shrink-0 gap-x-20 gap-y-12 pb-16",
+          "grid shrink-0 gap-x-7 gap-y-12 pb-16",
           hasPrices ? "pt-6" : "pt-7.5",
-          sets.length > 0 && "roomy:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]",
+          sets.length > 0 && "roomy:grid-cols-[minmax(0,5fr)_minmax(0,3fr)]",
         )}
       >
         <div
@@ -268,12 +283,14 @@ export function TopicStage({
             "grid grid-cols-2 content-start gap-x-12 gap-y-7.5",
             topic.scenes.length === 3 && "snug:grid-cols-3",
             topic.scenes.length === 3 && sets.length > 0 && "roomy:grid-cols-2",
+            sets.length > 0 && "roomy:pr-6",
           )}
         >
           {topic.scenes.map(({ id, title, phrases, buildUps }) => (
             <SceneColumn
               key={id}
               title={title}
+              className={cn("flex flex-col", gate !== "open" && "text-muted-foreground")}
               first={
                 buildUps.length > 0 && (
                   <ul className="-mx-4 flex flex-col gap-2 pt-1 pb-2">
@@ -299,6 +316,8 @@ export function TopicStage({
         {sets.length > 0 && (
           <SceneColumn
             title={wordsTitle}
+            headingRef={wordsHeading}
+            detail={countSets(sets)}
             className="grid grid-cols-2 gap-x-12 roomy:grid-cols-1 [&>[data-slot=set-row]]:-ml-3"
           >
             {sets.map((set) => (
@@ -363,18 +382,39 @@ interface SceneColumnProps {
   title: string;
   /** What stands between the title and the list, so that all titles of a row start at the same height. */
   first?: ReactNode;
-  /** How the list lays out its rows, when they do not stand under each other. */
-  className?: string;
+  /** What stands beside the title, in small. */
+  detail?: string;
+  headingRef?: Ref<HTMLHeadingElement>;
+  /** How the list lays out its rows, and their colour. */
+  className: string;
   children: ReactNode;
 }
 
-function SceneColumn({ title, first, className = "flex flex-col", children }: SceneColumnProps) {
+function SceneColumn({ title, first, detail, headingRef, className, children }: SceneColumnProps) {
   const headingId = useId();
+  const heading = (
+    <h3
+      id={headingId}
+      ref={headingRef}
+      tabIndex={headingRef === undefined ? undefined : -1}
+      className={cn(
+        "pb-1 text-ui-lead font-medium grand:text-ui-lead-lg",
+        headingRef !== undefined && "scroll-mt-10 outline-none",
+      )}
+    >
+      {title}
+    </h3>
+  );
   return (
     <section aria-labelledby={headingId}>
-      <h3 id={headingId} className="pb-1 text-ui-lead font-medium grand:text-ui-lead-lg">
-        {title}
-      </h3>
+      {detail === undefined ? (
+        heading
+      ) : (
+        <div className="flex items-baseline gap-3">
+          {heading}
+          <p className="text-ui-sm text-muted-foreground">{detail}</p>
+        </div>
+      )}
       {first}
       <ul className={className}>{children}</ul>
     </section>

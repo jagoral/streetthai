@@ -105,6 +105,16 @@ test.each([1280, 1440])(
   },
 );
 
+test("where the sets of a Topic stand under its Scenes, its head leads down to them", async () => {
+  await page.viewport(1280, 500);
+  await open(`/topics/${topicOf("numbers").id}`);
+  const words = page.getByRole("heading", { level: 3, name: "Words" });
+  await expect.element(words).not.toBeInViewport();
+  await page.getByRole("button", { name: /^\d+ word sets?$/ }).click();
+  await expect.element(words).toBeInViewport({ ratio: 1 });
+  await expect.element(words).toHaveFocus();
+});
+
 test("an app without sets shows no way in", async () => {
   const content = catalogOf(wordSetPacks.filter(({ wordSet }) => wordSet === undefined));
   await open(`/topics/${topicOf("numbers").id}`, { content });

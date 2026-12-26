@@ -44,7 +44,7 @@ export interface PricesLineProps extends Omit<PricesRowProps, "onStage"> {
   className?: string;
 }
 
-/** The same way in as one line of text, for a desktop stage beside a list that has the row. */
+/** The same way in as a box of one line, for a desktop stage beside a list that has the row. */
 export function PricesLine({ access, list, search = {}, focusReturn, className }: PricesLineProps) {
   const opener = useOpener(focusReturn, openerIn(list, "prices"));
   return (
@@ -54,14 +54,12 @@ export function PricesLine({ access, list, search = {}, focusReturn, className }
       {...opener}
       aria-label={pricesLabel(access)}
       className={cn(
-        "group flex min-h-11 w-fit shrink-0 flex-wrap items-center gap-x-2.5 rounded-lg wrap-anywhere",
+        "flex min-h-11 w-fit shrink-0 flex-wrap items-center gap-x-2.5 rounded-[1.25rem] bg-card px-4 py-2 wrap-anywhere transition-colors duration-120 hover:bg-muted active:bg-tab-pill",
         className,
       )}
     >
-      <span className="text-ui-lead font-medium underline-offset-4 group-hover:underline grand:text-ui-lead-lg">
-        {pricesTitle}
-      </span>
-      <span className="flex items-center gap-2.5 text-ui-note text-muted-foreground grand:text-ui-lead">
+      <span className="text-ui-note font-medium grand:text-ui-lead">{pricesTitle}</span>
+      <span className="flex items-center gap-2.5 text-ui-sm text-muted-foreground">
         {pricesDetail(access)}
         <Chevron direction="forward" className="size-4.5 shrink-0" />
       </span>
