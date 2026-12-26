@@ -9,6 +9,7 @@ on:
       - packages/db/**
       - packages/api/**
       - apps/web/src/features/saved/**
+      - apps/web/src/db/use-street-thai-db.ts
       - apps/web/src/lib/in-turn.ts
       - apps/web/src/router.tsx
       - apps/web/tests/map-storage.ts
@@ -27,6 +28,7 @@ on:
       - packages/db/**
       - packages/api/**
       - apps/web/src/features/saved/**
+      - apps/web/src/db/use-street-thai-db.ts
       - apps/web/src/lib/in-turn.ts
       - apps/web/src/router.tsx
       - apps/web/tests/map-storage.ts
