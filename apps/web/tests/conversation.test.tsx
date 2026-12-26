@@ -501,6 +501,13 @@ describe("the questions", () => {
     expect([title(), audio.stops > 0]).toEqual(["I’m retired.", true]);
   });
 
+  test("whoever finds no answer about work reads what happens before the tap, and goes on", async () => {
+    const { motion } = await openConversation({ part: "learn", key: "ask-work" });
+    await glide(motion, 800);
+    await pressText("None of these. Go on without an answer.");
+    expect(title()).toBe("Nice to meet you.");
+  });
+
   test("while one country has a recording, that one and “Another country” are there", async () => {
     await openConversation({ part: "learn", key: "ask-country" }, { conversation: oneCountry });
     expect(answers()).toEqual(["The UK", "Another country"]);
