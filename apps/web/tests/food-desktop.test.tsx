@@ -144,7 +144,8 @@ test("the menu is one stop for Tab, the arrows move to the nearest plate and Ent
     ["{ArrowRight}", "Khao man gai"],
     ["{ArrowDown}", "Khao kai jiao"],
     ["{ArrowUp}", "Khao man gai"],
-    ["{ArrowLeft}{ArrowLeft}", "Khao mok gai"],
+    ["{ArrowLeft}", "Pad kra pao"],
+    ["{ArrowLeft}", "Khao mok gai"],
     ["{ArrowLeft}", "Khao mok gai"],
     ["{ArrowUp}", "Khao mok gai"],
   ] as const;
@@ -177,7 +178,7 @@ test("an open dish has the others of its kind under it, and the arrows go on to 
   const [rice] = dishGroups(dishes);
   expect(same.getByRole("link").elements()).toHaveLength((rice?.others.length ?? 0) + 1);
   await userEvent.keyboard("{ArrowDown}");
-  await expect.element(heading("Pad Thai")).toBeVisible();
+  await expect.element(heading("Khao soi")).toBeVisible();
   await expect.element(page.getByRole("list", { name: "Noodles" })).toBeVisible();
   expect(router.history.length).toBe(1);
 });

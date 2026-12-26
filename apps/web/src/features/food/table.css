@@ -410,7 +410,7 @@ html:active-view-transition-type(dish) {
 }
 
 .dish-plate-phone {
-  width: min(52vw, 26dvh);
+  width: min(52%, 26dvh);
   filter: drop-shadow(0 0.5rem 0.625rem rgb(20 30 50 / 0.22));
 
   &.stall-sign {

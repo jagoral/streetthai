@@ -6,7 +6,7 @@ import { beforeAll, describe, expect, test } from "vitest";
 import { page, userEvent } from "vitest/browser";
 import { ClipPlaybackError } from "../src/audio/audio-player.ts";
 import { DishScreen } from "../src/features/food/dish-screen.tsx";
-import { notEverything, notEverythingInDishes } from "../src/features/food/dish-words.ts";
+import { notEverything } from "../src/features/food/dish-words.ts";
 import { FoodMenu } from "../src/features/food/food-menu.tsx";
 import { createStageMemory } from "../src/stage/stage-memory.ts";
 import { ThaiToShow } from "../src/components/thai-to-show.tsx";
@@ -60,7 +60,7 @@ test("/food lists every loaded dish and each row opens /food/$slug", async () =>
     dishes.map(({ slug }) => `/food/${slug}`),
   );
 
-  expect(document.body.textContent).toContain(notEverythingInDishes);
+  expect(document.body.textContent).toContain(notEverything);
   await page.getByRole("link", { name: "Khao soi" }).click();
 
   await expect.element(page.getByRole("heading", { level: 1, name: "Khao soi" })).toBeVisible();

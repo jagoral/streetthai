@@ -22,7 +22,7 @@ import { dishListName } from "./dish-desktop.tsx";
 import { dishGroups, inMenuOrder, type DishGroup } from "./dish-groups.ts";
 import { DishPlate, isSign } from "./dish-plate.tsx";
 import { DishTune, type TuneSize } from "./dish-tune.tsx";
-import { notEverythingInDishes } from "./dish-words.ts";
+import { notEverything } from "./dish-words.ts";
 import { nearestDish } from "./nearest-dish.ts";
 import { orderParts } from "./order-parts.ts";
 
@@ -92,7 +92,7 @@ export function FoodMenu({ dishes, connection, memory }: FoodMenuProps) {
         </h1>
         {dishes.length > 0 && (
           <p className="max-w-140 text-ui-md text-pretty lg:pt-2.25 grand:max-w-170 grand:pt-3.5 grand:text-[1.1875rem] grand:leading-6.75">
-            {notEverythingInDishes}
+            {notEverything}
           </p>
         )}
       </header>
