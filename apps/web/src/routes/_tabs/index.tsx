@@ -214,6 +214,7 @@ function HomePage() {
           voice={voice}
           onVoiceChange={choose}
           focusReturn={focusReturn}
+          memory={stage}
         />
       }
     />

@@ -1,4 +1,9 @@
-import type { PhraseSummary } from "@streetthai/content";
+import {
+  lineWords,
+  type ContentCatalog,
+  type PhraseLine,
+  type PhraseSummary,
+} from "@streetthai/content";
 import { useState } from "react";
 import { afterEach, expect, test } from "vitest";
 import { page, userEvent } from "vitest/browser";
@@ -24,11 +29,13 @@ import {
 import { FakeAudioPlayer } from "./fake-audio-player.ts";
 import { FakeRideMotion } from "./fake-ride-motion.ts";
 import { courseUpTo, homeSource } from "./home-source.ts";
-import { frozenCatalog } from "./frozen-pack.ts";
+import { frozenCatalog, frozenPack } from "./frozen-pack.ts";
 import { asTitle } from "../src/lib/as-title.ts";
+import { createStageMemory } from "../src/stage/stage-memory.ts";
 import { boxOf, expectReadable, saidAfterSound, settle, soundBegins } from "./screen-checks.ts";
 
 const content = await loadHomeContent(frozenCatalog);
+const wordSwitch = page.getByRole("button", { name: "Word by word" });
 
 useRidePage([1280, 800]);
 
@@ -337,6 +344,22 @@ test("Home has no link to Food or to the prices, and reads the line as Thai", as
   );
 });
 
+test("Word by word shows what each word means, by click and by key, and stays on for the next phrase", async () => {
+  const { audio } = mountHome({ catalog: withMeanings });
+  await expect.element(wordSwitch).toHaveAttribute("aria-pressed", "false");
+  const meanings = page.getByRole("list", { name: "Word by word" });
+  expect(meanings.query()).toBeNull();
+  await wordSwitch.click();
+  await expect.element(meanings).toBeInTheDocument();
+  expect(audio.started).toEqual([]);
+  await userEvent.keyboard("{ArrowRight}");
+  await expect.element(phrase("Not spicy, please.")).not.toBeInTheDocument();
+  await expect.element(meanings).toBeInTheDocument();
+  await userEvent.keyboard("w");
+  await expect.element(wordSwitch).toHaveAttribute("aria-pressed", "false");
+  expect(meanings.query()).toBeNull();
+});
+
 test.each([1024, 1280, 1920])(
   "at %i px Next phrase stands at the right margin, also beside a sound error",
   async (width) => {
@@ -357,13 +380,15 @@ test.each([1024, 1280, 1920])(
   },
 );
 
-test("Tab goes from Play to Slower to Next phrase", async () => {
-  mountHome();
+test("Tab goes from Play to Slower to Word by word to Next phrase", async () => {
+  mountHome({ catalog: withMeanings });
   await expect.element(phrase("Not spicy, please.")).toBeVisible();
   const stop = play("Not spicy, please.").element();
   if (stop instanceof HTMLElement) stop.focus();
   await userEvent.keyboard("{Tab}");
   await expect.element(page.getByRole("button", { name: "Slower" })).toHaveFocus();
+  await userEvent.keyboard("{Tab}");
+  await expect.element(wordSwitch).toHaveFocus();
   await userEvent.keyboard("{Tab}");
   await expect.element(nextPhrase()).toHaveFocus();
 });
@@ -399,10 +424,11 @@ interface MountedHome {
 interface HomeSetup {
   /** The phrases the Learner has opened, the last one last. */
   opened?: readonly string[];
+  catalog?: ContentCatalog;
 }
 
-function mountHome({ opened = [] }: HomeSetup = {}): MountedHome {
-  const source = homeSource(frozenCatalog, opened);
+function mountHome({ opened = [], catalog = frozenCatalog }: HomeSetup = {}): MountedHome {
+  const source = homeSource(catalog, opened);
   const audio = new FakeAudioPlayer();
   const motion = new FakeRideMotion();
   const slower = createSlowerStore();
@@ -423,6 +449,7 @@ function mountHome({ opened = [] }: HomeSetup = {}): MountedHome {
               voice={voice}
               onVoiceChange={setVoice}
               focusReturn={focusReturn}
+              memory={createStageMemory()}
               motion={motion}
             />
           );
@@ -431,6 +458,25 @@ function mountHome({ opened = [] }: HomeSetup = {}): MountedHome {
     ],
   });
   return { audio, motion, places: source.places };
+}
+
+const explainedCards = new Map(
+  frozenPack.phrases.map((card) => {
+    const { male, female } = card.lines;
+    const lines = { male: explained(male), female: explained(female) };
+    return [card.id, { ...card, lines }] as const;
+  }),
+);
+
+/** The frozen library, with a meaning for each word of the learner's lines. */
+const withMeanings: ContentCatalog = {
+  ...frozenCatalog,
+  peekPhrase: (id) => explainedCards.get(id),
+};
+
+function explained(line: PhraseLine): PhraseLine {
+  const words = lineWords(line).filter(({ isParticle }) => !isParticle);
+  return { ...line, wordMeanings: words.map((_, index) => `word ${index + 1}`) };
 }
 
 function firstPhrase() {
