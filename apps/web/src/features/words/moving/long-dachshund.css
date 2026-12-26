@@ -1,0 +1,192 @@
+/* The front and the middle move by the same numbers: 32 units of body at rest, and 1/32 of scale for each more. */
+.long-middle {
+  transform-origin: 14px -30px;
+}
+
+[data-step="1"] {
+  & .long-front {
+    transform: translateX(75px);
+  }
+
+  & .long-middle {
+    transform: scaleX(3.344);
+  }
+
+  & .long-head {
+    transform: rotate(-5deg);
+  }
+}
+
+[data-step="2"] {
+  & .long-front {
+    transform: translateX(300px);
+  }
+
+  & .long-middle {
+    transform: scaleX(10.375);
+  }
+
+  & .long-back {
+    transform: translateX(112px);
+  }
+}
+
+.long-return {
+  transform: translateX(-190px);
+
+  [data-step="2"] & {
+    transform: translateX(-46px);
+  }
+}
+
+.long-head {
+  transform-origin: 62px -56px;
+}
+
+.long-tail {
+  transform-origin: 4px -37px;
+}
+
+.long-eye {
+  transform-origin: 80px -73px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-step="1"] {
+    & .long-front {
+      animation: long-front 1100ms linear;
+    }
+
+    & .long-middle {
+      animation: long-middle 1100ms linear;
+    }
+
+    & .long-step {
+      animation: long-step 110ms linear 10 alternate;
+    }
+
+    & .long-head {
+      animation: long-look 380ms var(--ease-spring) 1200ms backwards;
+    }
+
+    & .long-eye {
+      animation: long-blink 200ms linear 1480ms;
+    }
+  }
+
+  [data-step="2"] {
+    & .long-front {
+      animation: long-front-on 900ms linear;
+    }
+
+    & .long-middle {
+      animation: long-middle-on 900ms linear;
+    }
+
+    & .long-back {
+      animation: long-back 760ms var(--ease-settle) 180ms backwards;
+    }
+
+    & .long-return {
+      animation: long-return 760ms var(--ease-settle) 820ms backwards;
+    }
+
+    & .long-step {
+      animation: long-step 100ms linear 14 alternate;
+    }
+
+    & .long-tail {
+      animation: long-wag 130ms ease-in-out 1500ms 4 alternate;
+    }
+
+    & .long-eye {
+      animation: long-blink 200ms linear 1650ms;
+    }
+  }
+
+  [data-step] .long-step-far {
+    animation-direction: alternate-reverse;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-step="0"] .long-front {
+    transform: translateX(75px);
+  }
+
+  [data-step="0"] .long-middle {
+    transform: scaleX(3.344);
+  }
+}
+
+@keyframes long-front {
+  0% {
+    transform: none;
+  }
+
+  88% {
+    transform: translateX(80px);
+  }
+}
+
+@keyframes long-middle {
+  0% {
+    transform: none;
+  }
+
+  88% {
+    transform: scaleX(3.5);
+  }
+}
+
+@keyframes long-front-on {
+  0% {
+    transform: translateX(75px);
+  }
+}
+
+@keyframes long-middle-on {
+  0% {
+    transform: scaleX(3.344);
+  }
+}
+
+@keyframes long-back {
+  0% {
+    transform: none;
+  }
+}
+
+@keyframes long-return {
+  0% {
+    transform: translateX(-190px);
+  }
+}
+
+@keyframes long-step {
+  from {
+    transform: rotate(-16deg);
+  }
+
+  to {
+    transform: rotate(16deg);
+  }
+}
+
+@keyframes long-look {
+  0% {
+    transform: none;
+  }
+}
+
+@keyframes long-blink {
+  50% {
+    transform: scaleY(0.1);
+  }
+}
+
+@keyframes long-wag {
+  to {
+    transform: rotate(-20deg);
+  }
+}

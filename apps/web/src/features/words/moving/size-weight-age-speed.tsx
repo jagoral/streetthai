@@ -1,11 +1,21 @@
+import { Elephant } from "./elephant.tsx";
+import lightStyles from "./light-elephant.css?inline";
+import { LightElephant } from "./light-elephant.tsx";
+import longStyles from "./long-dachshund.css?inline";
+import { LongDachshund } from "./long-dachshund.tsx";
 import type { SetPictures } from "./moving-pictures.ts";
 import frameStyles from "./moving-picture.css?inline";
 import styles from "./size-weight-age-speed.css?inline";
 
 /** Every drawing stands on the lower edge of its row, on the line 0. One unit is one pixel at full size. */
 export const sizeWeightAgeSpeed: SetPictures = {
-  drawings: { "word-big": BigElephant, "word-fast": FastDog },
-  styles: frameStyles + styles,
+  drawings: {
+    "word-big": BigElephant,
+    "word-long-length": LongDachshund,
+    "word-light-weight": LightElephant,
+    "word-fast": FastDog,
+  },
+  styles: frameStyles + styles + longStyles + lightStyles,
 };
 
 function BigElephant() {
@@ -120,64 +130,3 @@ function DogHead() {
 }
 
 const dogEar = "M-17 -14C-31 -18 -36 -2 -33 13C-31 21 -23 19 -20 9Z";
-
-/** The elephant of the Topic pictures in its parts. */
-function Elephant() {
-  return (
-    <>
-      <g className="big-tail">
-        <path
-          d="M132 82C147 82 151 93 148.5 106"
-          fill="none"
-          stroke="#76869f"
-          strokeWidth="5"
-          strokeLinecap="round"
-        />
-        <ellipse cx="148" cy="110" rx="4.2" ry="7.5" fill="#4f5c74" transform="rotate(8 148 110)" />
-      </g>
-      <path
-        d="M84 106H99V137C99 139.5 97.5 141 95 141H88C85.5 141 84 139.5 84 137ZM108 106H123V137C123 139.5 121.5 141 119 141H112C109.5 141 108 139.5 108 137Z"
-        fill="#5f6d85"
-      />
-      <path
-        d="M56 84C60 70 78 64 98 64C126 64 142 78 143 102V136C143 139 141 141 138 141H127C124 141 122 139 122 136V118C112 121 98 121 88 118V136C88 139 86 141 83 141H72C69 141 67 139 67 136V112C58 104 54 94 56 84Z"
-        fill="#93a2b8"
-      />
-      <path
-        d="M118 67.5C134 73 142.5 84 143 102V136C143 139 141 141 138 141H131C133 118 134 88 118 67.5Z"
-        fill="#76869f"
-      />
-      <g className="big-head">
-        <path
-          d="M30 84C30 70 40 62 53 62C67 62 76 72 75 87C74 101 64 109 52 109C46 109 44 112 43 118C42 128 37 136 28 137C20 138 13 132 13 125C13 120 19 118 22 121C25 125 29 124 30 118C31 108 30 96 30 84Z"
-          fill="#93a2b8"
-        />
-        <path
-          d="M44 103C42 112 35.5 116.5 26 116.5C32.5 112 35 108 35.5 102.5C37 98 44 98.5 44 103Z"
-          fill="#fff6e0"
-        />
-        <path
-          d="M48 103.5C51 106 55 105.5 57.5 103"
-          fill="none"
-          stroke="#5f6d85"
-          strokeWidth="2.2"
-          strokeLinecap="round"
-        />
-        <g className="big-ear">
-          <path
-            d="M57 72C68 60 87 66 89 83C91 100 80 112 69 109C59 105 52 84 57 72Z"
-            fill="#76869f"
-          />
-          <path
-            d="M63 76C70 69 81 73 82 84C83 95 77 102 71 101C65 98 60 85 63 76Z"
-            fill="#d8a7a2"
-          />
-        </g>
-        <g className="moving-eye">
-          <circle cx="43" cy="83" r="3.6" fill="#33201c" />
-          <circle cx="42" cy="81.8" r="1.1" fill="#ffffff" />
-        </g>
-      </g>
-    </>
-  );
-}
