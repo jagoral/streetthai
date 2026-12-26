@@ -99,7 +99,13 @@ test("a tap on Play before the app runs brings one line, which goes when Play wo
   await expect(alert(page)).toBeHidden();
   const plays = page.evaluate(
     () =>
-      new Promise((resolve) => addEventListener("play", resolve, { capture: true, once: true })),
+      new Promise<void>((resolve) => {
+        const start = HTMLMediaElement.prototype.play;
+        HTMLMediaElement.prototype.play = function playAndTell(this: HTMLMediaElement) {
+          resolve();
+          return start.call(this);
+        };
+      }),
   );
   await play.click();
   await plays;
