@@ -8,7 +8,7 @@ export const aboutMe: MapTopic = {
   promise: "Talk about your stay, your family and your Thai.",
   bestKnown: "im-thirty",
   story:
-    "Two of Nat's friends join you. They want to know how long you are staying, how old you are and who you came with. Then they praise your Thai.",
+    "Two of Nat's friends join you. They want to know how long you are staying, how old you are and who you came with. They praise your Thai and ask what you eat.",
   cultureNotes: [],
   scenes: [
     {

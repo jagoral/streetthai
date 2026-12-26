@@ -25,25 +25,25 @@
       {
         "id": "a-table-for-tonight",
         "title": "A table for tonight",
-        "phrases": ["any-free-table", "book-a-table", "for-tonight", "for-four-people"]
+        "phrases": ["book-a-table", "for-tonight", "for-four-people", "any-free-table"]
+      },
+      {
+        "id": "way-to-dinner",
+        "title": "On the way to dinner",
+        "phrases": ["on-my-way", "where-are-you-now", "in-front-of-7-eleven", "sorry-im-late"]
       },
       {
         "id": "at-dinner",
         "title": "At dinner",
         "phrases": [
-          "on-my-way",
-          "where-are-you-now",
-          "in-front-of-7-eleven",
-          "sorry-im-late",
           "cheers",
+          "what-did-you-do-yesterday",
           "so-full",
-          "what-did-you-do-yesterday"
+          "want-to-go-to-the-sea",
+          "want-to-come-along",
+          "add-on-line",
+          "that-was-fun"
         ]
-      },
-      {
-        "id": "the-next-plan",
-        "title": "Before you say goodbye",
-        "phrases": ["want-to-go-to-the-sea", "want-to-come-along", "add-on-line", "that-was-fun"]
       }
     ],
     "bestKnown": "lets-go-eat"
@@ -1962,272 +1962,6 @@
       ]
     },
     {
-      "id": "any-free-table",
-      "status": "generated",
-      "meaning": "Do you have a free table?",
-      "tip": "If they ask gìi kon, how many people, say the number and then kon: sɔ̌ɔng kon, two people.",
-      "lines": {
-        "male": {
-          "thai": "มีโต๊ะว่างไหมครับ",
-          "particle": "kráp",
-          "syllables": [
-            {
-              "soundSpelling": "mii",
-              "tone": "mid",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "dtó",
-              "tone": "high",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "wâang",
-              "tone": "falling",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "mái",
-              "tone": "high",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "kráp",
-              "tone": "high",
-              "joinsNext": false
-            }
-          ],
-          "wordMeanings": ["have", "table", "free", "or not?"],
-          "clip": {
-            "url": "https://audio.streetthai.app/preview/plans/any-free-table-male-8bbe1bac0d6e.mp3",
-            "source": "preview",
-            "timing": {
-              "starts": [0.34, 0.56, 1.18, 1.46, 1.64],
-              "ends": [0.56, 1.12, 1.46, 1.64, 1.96],
-              "length": 2.19
-            }
-          }
-        },
-        "female": {
-          "thai": "มีโต๊ะว่างไหมคะ",
-          "particle": "ká",
-          "syllables": [
-            {
-              "soundSpelling": "mii",
-              "tone": "mid",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "dtó",
-              "tone": "high",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "wâang",
-              "tone": "falling",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "mái",
-              "tone": "high",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "ká",
-              "tone": "high",
-              "joinsNext": false
-            }
-          ],
-          "wordMeanings": ["have", "table", "free", "or not?"],
-          "clip": {
-            "url": "https://audio.streetthai.app/preview/plans/any-free-table-female-9ab5f531da84.mp3",
-            "source": "preview",
-            "timing": {
-              "starts": [0.18, 0.4, 0.9, 1.2, 1.4],
-              "ends": [0.4, 0.9, 1.2, 1.4, 1.66],
-              "length": 1.88
-            }
-          }
-        }
-      },
-      "replyVariants": [
-        {
-          "meaning": "How many of you?",
-          "lines": {
-            "male": {
-              "thai": "มากี่คนครับ",
-              "particle": "kráp",
-              "syllables": [
-                {
-                  "soundSpelling": "maa",
-                  "tone": "mid",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "gìi",
-                  "tone": "low",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "kon",
-                  "tone": "mid",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "kráp",
-                  "tone": "high",
-                  "joinsNext": false
-                }
-              ],
-              "wordMeanings": ["come", "how many", "people"],
-              "clip": {
-                "url": "https://audio.streetthai.app/preview/thin-slice/admission-fee-reply-2-male-a00eb852bf81.mp3",
-                "source": "preview",
-                "timing": {
-                  "starts": [0.38, 0.6, 0.92, 1.24],
-                  "ends": [0.52, 0.9, 1.22, 1.54],
-                  "length": 1.75
-                }
-              }
-            },
-            "female": {
-              "thai": "มากี่คนคะ",
-              "particle": "ká",
-              "syllables": [
-                {
-                  "soundSpelling": "maa",
-                  "tone": "mid",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "gìi",
-                  "tone": "low",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "kon",
-                  "tone": "mid",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "ká",
-                  "tone": "high",
-                  "joinsNext": false
-                }
-              ],
-              "wordMeanings": ["come", "how many", "people"],
-              "clip": {
-                "url": "https://audio.streetthai.app/preview/thin-slice/admission-fee-reply-2-female-0b0b5a68a270.mp3",
-                "source": "preview",
-                "timing": {
-                  "starts": [0.28, 0.5, 0.76, 1.1],
-                  "ends": [0.48, 0.74, 1.1, 1.36],
-                  "length": 1.62
-                }
-              }
-            }
-          }
-        },
-        {
-          "meaning": "We are full. Can you wait?",
-          "lines": {
-            "male": {
-              "thai": "เต็มแล้ว รอได้ไหมครับ",
-              "particle": "kráp",
-              "syllables": [
-                {
-                  "soundSpelling": "dtem",
-                  "tone": "mid",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "lɛ́ɛo",
-                  "tone": "high",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "rɔɔ",
-                  "tone": "mid",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "dâai",
-                  "tone": "falling",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "mái",
-                  "tone": "high",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "kráp",
-                  "tone": "high",
-                  "joinsNext": false
-                }
-              ],
-              "wordMeanings": ["full", "already", "wait", "can", "or not?"],
-              "clip": {
-                "url": "https://audio.streetthai.app/preview/plans/any-free-table-reply-2-male-367f09fb1fea.mp3",
-                "source": "preview",
-                "timing": {
-                  "starts": [0.14, 0.42, 1.68, 1.86, 2.04, 2.22],
-                  "ends": [0.42, 0.92, 1.86, 2.04, 2.2, 2.48],
-                  "length": 2.56
-                }
-              }
-            },
-            "female": {
-              "thai": "เต็มแล้ว รอได้ไหมคะ",
-              "particle": "ká",
-              "syllables": [
-                {
-                  "soundSpelling": "dtem",
-                  "tone": "mid",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "lɛ́ɛo",
-                  "tone": "high",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "rɔɔ",
-                  "tone": "mid",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "dâai",
-                  "tone": "falling",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "mái",
-                  "tone": "high",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "ká",
-                  "tone": "high",
-                  "joinsNext": false
-                }
-              ],
-              "wordMeanings": ["full", "already", "wait", "can", "or not?"],
-              "clip": {
-                "url": "https://audio.streetthai.app/preview/plans/any-free-table-reply-2-female-d97365cfa3e7.mp3",
-                "source": "preview",
-                "timing": {
-                  "starts": [0.06, 0.34, 1.56, 1.74, 1.94, 2.12],
-                  "ends": [0.34, 0.88, 1.74, 1.94, 2.12, 2.36],
-                  "length": 2.56
-                }
-              }
-            }
-          }
-        }
-      ]
-    },
-    {
       "id": "book-a-table",
       "status": "generated",
       "meaning": "I'd like to book a table.",
@@ -3008,6 +2742,272 @@
                   "starts": [0.1, 0.2, 1.58, 1.82, 2.04, 2.24, 2.4, 2.54],
                   "ends": [0.2, 0.44, 1.8, 2.04, 2.24, 2.4, 2.54, 2.8],
                   "length": 3.03
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "any-free-table",
+      "status": "generated",
+      "meaning": "Do you have a free table?",
+      "tip": "If they ask gìi kon, how many people, say the number and then kon: sɔ̌ɔng kon, two people.",
+      "lines": {
+        "male": {
+          "thai": "มีโต๊ะว่างไหมครับ",
+          "particle": "kráp",
+          "syllables": [
+            {
+              "soundSpelling": "mii",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "dtó",
+              "tone": "high",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "wâang",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "mái",
+              "tone": "high",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kráp",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["have", "table", "free", "or not?"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/plans/any-free-table-male-8bbe1bac0d6e.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.34, 0.56, 1.18, 1.46, 1.64],
+              "ends": [0.56, 1.12, 1.46, 1.64, 1.96],
+              "length": 2.19
+            }
+          }
+        },
+        "female": {
+          "thai": "มีโต๊ะว่างไหมคะ",
+          "particle": "ká",
+          "syllables": [
+            {
+              "soundSpelling": "mii",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "dtó",
+              "tone": "high",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "wâang",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "mái",
+              "tone": "high",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "ká",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["have", "table", "free", "or not?"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/plans/any-free-table-female-9ab5f531da84.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.18, 0.4, 0.9, 1.2, 1.4],
+              "ends": [0.4, 0.9, 1.2, 1.4, 1.66],
+              "length": 1.88
+            }
+          }
+        }
+      },
+      "replyVariants": [
+        {
+          "meaning": "How many of you?",
+          "lines": {
+            "male": {
+              "thai": "มากี่คนครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "maa",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "gìi",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kon",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["come", "how many", "people"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/thin-slice/admission-fee-reply-2-male-a00eb852bf81.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.38, 0.6, 0.92, 1.24],
+                  "ends": [0.52, 0.9, 1.22, 1.54],
+                  "length": 1.75
+                }
+              }
+            },
+            "female": {
+              "thai": "มากี่คนคะ",
+              "particle": "ká",
+              "syllables": [
+                {
+                  "soundSpelling": "maa",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "gìi",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kon",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ká",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["come", "how many", "people"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/thin-slice/admission-fee-reply-2-female-0b0b5a68a270.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.28, 0.5, 0.76, 1.1],
+                  "ends": [0.48, 0.74, 1.1, 1.36],
+                  "length": 1.62
+                }
+              }
+            }
+          }
+        },
+        {
+          "meaning": "We are full. Can you wait?",
+          "lines": {
+            "male": {
+              "thai": "เต็มแล้ว รอได้ไหมครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "dtem",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "lɛ́ɛo",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "rɔɔ",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "dâai",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "mái",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["full", "already", "wait", "can", "or not?"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/plans/any-free-table-reply-2-male-367f09fb1fea.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.14, 0.42, 1.68, 1.86, 2.04, 2.22],
+                  "ends": [0.42, 0.92, 1.86, 2.04, 2.2, 2.48],
+                  "length": 2.56
+                }
+              }
+            },
+            "female": {
+              "thai": "เต็มแล้ว รอได้ไหมคะ",
+              "particle": "ká",
+              "syllables": [
+                {
+                  "soundSpelling": "dtem",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "lɛ́ɛo",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "rɔɔ",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "dâai",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "mái",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ká",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["full", "already", "wait", "can", "or not?"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/plans/any-free-table-reply-2-female-d97365cfa3e7.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.06, 0.34, 1.56, 1.74, 1.94, 2.12],
+                  "ends": [0.34, 0.88, 1.74, 1.94, 2.12, 2.36],
+                  "length": 2.56
                 }
               }
             }
@@ -4192,238 +4192,6 @@
       "replyVariants": []
     },
     {
-      "id": "so-full",
-      "status": "generated",
-      "meaning": "I'm so full!",
-      "tip": "It also works as a friendly no when someone offers you more food.",
-      "lines": {
-        "male": {
-          "thai": "อิ่มมากเลยครับ",
-          "particle": "kráp",
-          "syllables": [
-            {
-              "soundSpelling": "ìm",
-              "tone": "low",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "mâak",
-              "tone": "falling",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "ləəi",
-              "tone": "mid",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "kráp",
-              "tone": "high",
-              "joinsNext": false
-            }
-          ],
-          "wordMeanings": ["full", "very", "really"],
-          "clip": {
-            "url": "https://audio.streetthai.app/preview/street-food/so-full-male-0dc471eada05.mp3",
-            "source": "preview",
-            "timing": {
-              "starts": [0.2, 0.64, 1.02, 1.24],
-              "ends": [0.6, 1, 1.24, 1.64],
-              "length": 1.88
-            }
-          }
-        },
-        "female": {
-          "thai": "อิ่มมากเลยค่ะ",
-          "particle": "kâ",
-          "syllables": [
-            {
-              "soundSpelling": "ìm",
-              "tone": "low",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "mâak",
-              "tone": "falling",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "ləəi",
-              "tone": "mid",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "kâ",
-              "tone": "falling",
-              "joinsNext": false
-            }
-          ],
-          "wordMeanings": ["full", "very", "really"],
-          "clip": {
-            "url": "https://audio.streetthai.app/preview/street-food/so-full-female-ba30c756e6d6.mp3",
-            "source": "preview",
-            "timing": {
-              "starts": [0.12, 0.52, 0.9, 1.16],
-              "ends": [0.48, 0.9, 1.16, 1.46],
-              "length": 1.72
-            }
-          }
-        }
-      },
-      "replyVariants": [
-        {
-          "meaning": "Have a little more!",
-          "lines": {
-            "male": {
-              "thai": "กินอีกนิดนึงสิ",
-              "syllables": [
-                {
-                  "soundSpelling": "gin",
-                  "tone": "mid",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "ìik",
-                  "tone": "low",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "nít",
-                  "tone": "high",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "nʉng",
-                  "tone": "mid",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "sì",
-                  "tone": "low",
-                  "joinsNext": false
-                }
-              ],
-              "wordMeanings": ["eat", "some more", "bit", "one", "go on"],
-              "clip": {
-                "url": "https://audio.streetthai.app/preview/street-food/so-full-reply-1-male-66813582e558.mp3",
-                "source": "preview",
-                "timing": {
-                  "starts": [0.2, 0.42, 0.64, 0.88, 1.14],
-                  "ends": [0.42, 0.64, 0.86, 1.14, 1.4],
-                  "length": 1.78
-                }
-              }
-            },
-            "female": {
-              "thai": "กินอีกนิดนึงสิ",
-              "syllables": [
-                {
-                  "soundSpelling": "gin",
-                  "tone": "mid",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "ìik",
-                  "tone": "low",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "nít",
-                  "tone": "high",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "nʉng",
-                  "tone": "mid",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "sì",
-                  "tone": "low",
-                  "joinsNext": false
-                }
-              ],
-              "wordMeanings": ["eat", "some more", "bit", "one", "go on"],
-              "clip": {
-                "url": "https://audio.streetthai.app/preview/street-food/so-full-reply-1-female-cfcdd63ea576.mp3",
-                "source": "preview",
-                "timing": {
-                  "starts": [0.1, 0.36, 0.6, 0.84, 1.12],
-                  "ends": [0.34, 0.6, 0.84, 1.12, 1.4],
-                  "length": 1.78
-                }
-              }
-            }
-          }
-        },
-        {
-          "meaning": "Was it good?",
-          "lines": {
-            "male": {
-              "thai": "อร่อยไหม",
-              "syllables": [
-                {
-                  "soundSpelling": "à",
-                  "tone": "low",
-                  "joinsNext": true
-                },
-                {
-                  "soundSpelling": "rɔ̀i",
-                  "tone": "low",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "mái",
-                  "tone": "high",
-                  "joinsNext": false
-                }
-              ],
-              "wordMeanings": ["delicious", "or not?"],
-              "clip": {
-                "url": "https://audio.streetthai.app/preview/street-food/so-full-reply-2-male-0a9147ccccc6.mp3",
-                "source": "preview",
-                "timing": {
-                  "starts": [0.2, 0.3, 0.64],
-                  "ends": [0.3, 0.64, 1],
-                  "length": 1.36
-                }
-              }
-            },
-            "female": {
-              "thai": "อร่อยไหม",
-              "syllables": [
-                {
-                  "soundSpelling": "à",
-                  "tone": "low",
-                  "joinsNext": true
-                },
-                {
-                  "soundSpelling": "rɔ̀i",
-                  "tone": "low",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "mái",
-                  "tone": "high",
-                  "joinsNext": false
-                }
-              ],
-              "wordMeanings": ["delicious", "or not?"],
-              "clip": {
-                "url": "https://audio.streetthai.app/preview/street-food/so-full-reply-2-female-4e12b41a9849.mp3",
-                "source": "preview",
-                "timing": {
-                  "starts": [0.14, 0.22, 0.6],
-                  "ends": [0.22, 0.6, 0.78],
-                  "length": 1.38
-                }
-              }
-            }
-          }
-        }
-      ]
-    },
-    {
       "id": "what-did-you-do-yesterday",
       "status": "generated",
       "meaning": "What did you do yesterday?",
@@ -4672,6 +4440,238 @@
                   "starts": [0.08, 0.32, 0.44, 0.78, 1.08],
                   "ends": [0.3, 0.44, 0.62, 1.06, 1.44],
                   "length": 1.62
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "so-full",
+      "status": "generated",
+      "meaning": "I'm so full!",
+      "tip": "It also works as a friendly no when someone offers you more food.",
+      "lines": {
+        "male": {
+          "thai": "อิ่มมากเลยครับ",
+          "particle": "kráp",
+          "syllables": [
+            {
+              "soundSpelling": "ìm",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "mâak",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "ləəi",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kráp",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["full", "very", "really"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/street-food/so-full-male-0dc471eada05.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.2, 0.64, 1.02, 1.24],
+              "ends": [0.6, 1, 1.24, 1.64],
+              "length": 1.88
+            }
+          }
+        },
+        "female": {
+          "thai": "อิ่มมากเลยค่ะ",
+          "particle": "kâ",
+          "syllables": [
+            {
+              "soundSpelling": "ìm",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "mâak",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "ləəi",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kâ",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["full", "very", "really"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/street-food/so-full-female-ba30c756e6d6.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.12, 0.52, 0.9, 1.16],
+              "ends": [0.48, 0.9, 1.16, 1.46],
+              "length": 1.72
+            }
+          }
+        }
+      },
+      "replyVariants": [
+        {
+          "meaning": "Have a little more!",
+          "lines": {
+            "male": {
+              "thai": "กินอีกนิดนึงสิ",
+              "syllables": [
+                {
+                  "soundSpelling": "gin",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ìik",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "nít",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "nʉng",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "sì",
+                  "tone": "low",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["eat", "some more", "bit", "one", "go on"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/street-food/so-full-reply-1-male-66813582e558.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.2, 0.42, 0.64, 0.88, 1.14],
+                  "ends": [0.42, 0.64, 0.86, 1.14, 1.4],
+                  "length": 1.78
+                }
+              }
+            },
+            "female": {
+              "thai": "กินอีกนิดนึงสิ",
+              "syllables": [
+                {
+                  "soundSpelling": "gin",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ìik",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "nít",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "nʉng",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "sì",
+                  "tone": "low",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["eat", "some more", "bit", "one", "go on"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/street-food/so-full-reply-1-female-cfcdd63ea576.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.1, 0.36, 0.6, 0.84, 1.12],
+                  "ends": [0.34, 0.6, 0.84, 1.12, 1.4],
+                  "length": 1.78
+                }
+              }
+            }
+          }
+        },
+        {
+          "meaning": "Was it good?",
+          "lines": {
+            "male": {
+              "thai": "อร่อยไหม",
+              "syllables": [
+                {
+                  "soundSpelling": "à",
+                  "tone": "low",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "rɔ̀i",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "mái",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["delicious", "or not?"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/street-food/so-full-reply-2-male-0a9147ccccc6.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.2, 0.3, 0.64],
+                  "ends": [0.3, 0.64, 1],
+                  "length": 1.36
+                }
+              }
+            },
+            "female": {
+              "thai": "อร่อยไหม",
+              "syllables": [
+                {
+                  "soundSpelling": "à",
+                  "tone": "low",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "rɔ̀i",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "mái",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["delicious", "or not?"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/street-food/so-full-reply-2-female-4e12b41a9849.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.14, 0.22, 0.6],
+                  "ends": [0.22, 0.6, 0.78],
+                  "length": 1.38
                 }
               }
             }

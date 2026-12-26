@@ -8,7 +8,7 @@ export const health: MapTopic = {
   promise: "Say what is wrong and get help.",
   bestKnown: "dont-feel-well",
   story:
-    "Too much sun, too much chili. A pharmacy is still open, and you say where it hurts. You also learn what to say after an accident, or when your phone is gone.",
+    "Too much sun, too much chili. A pharmacy is still open, and you say where it hurts. You also learn what to say after an accident, or when a friend has bad news.",
   cultureNotes: [],
   scenes: [
     {
@@ -94,7 +94,7 @@ export const health: MapTopic = {
     },
     {
       id: "when-it-goes-wrong",
-      title: "Trouble and accidents",
+      title: "Trouble and bad news",
       phrases: [
         {
           id: "lost-my-phone",
@@ -146,18 +146,6 @@ export const health: MapTopic = {
           localUse: "The tourist police answer in English on 1155.",
         },
         {
-          id: "that-hurts",
-          meaning: "Ow, that hurts!",
-          intent:
-            "Say it at once when something that somebody does to you hurts, such as a strong massage.",
-          hint: "It is a cry and still polite. The tip says only when to say it.",
-          sentence: "statement",
-          to: "staff",
-          verbs: [],
-          warnings: [],
-          replies: ["Sorry! I will be gentler.", "Where does it hurt?"],
-        },
-        {
           id: "my-friend-is-ill",
           meaning: "My friend is ill.",
           intent:
@@ -169,6 +157,31 @@ export const health: MapTopic = {
           warnings: [],
           replies: ["What's wrong?", "Since when?"],
           swapIn: "Another person, such as my child or my partner.",
+        },
+        {
+          id: "get-well-soon",
+          meaning: "Get well soon!",
+          intent:
+            "Wish a friend who has a cold that they feel better soon: recover, quickly. Only the wish, no advice and nothing about medicine.",
+          hint: "Keep the line, the Word Meanings and the replies. The tip, in exactly these words: Hǎai also means missing, but here it means that an illness goes away. It fits a friend and an older person.",
+          sentence: "statement",
+          to: "friend",
+          verbs: [],
+          warnings: [],
+          replies: ["Thank you.", "I feel better already."],
+        },
+        {
+          id: "sorry-for-your-loss",
+          meaning: "I'm so sorry for your loss.",
+          intent:
+            "Tell a friend that you feel for them when somebody has died or something very sad has happened: feel sad, too, softener (sǐa-jai dûai ná). Quiet and sincere.",
+          hint: "Keep the line and the Word Meanings. The tip, in exactly these words: Say it quietly, and do not smile. At a funeral, put your palms together (a wai) as you say it.",
+          sentence: "statement",
+          to: "friend",
+          verbs: [],
+          warnings: [],
+          replies: [],
+          cue: "A friend tells you that their grandmother has died.",
         },
       ],
     },

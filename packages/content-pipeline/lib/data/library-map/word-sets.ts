@@ -324,7 +324,7 @@ export const wordSets: readonly MapWordSet[] = [
   },
   {
     id: "counting-words",
-    title: "Words you need after a number",
+    title: "Counting people, plates, bottles",
     endsOnPhraseId: "bottle-of-water",
     buildsOn: "numbers",
     note: "Say the thing, the number, then the counting word: dtǔa sɔ̌ɔng bai, two tickets.",
