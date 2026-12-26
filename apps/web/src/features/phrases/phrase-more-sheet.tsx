@@ -24,6 +24,7 @@ import { OpensSounds, soundsTitle, useSoundsOpener } from "../sounds/sounds-link
 import type { MeaningsSetting } from "./meanings-setting.ts";
 import { meantWords } from "./word-meanings.ts";
 import { WordByWordRow, type LineLabel } from "./word-by-word-row.tsx";
+import { inWholeNames } from "../../lib/in-whole-names.ts";
 
 export interface PhraseMoreSheetProps {
   card: PhraseCard;
@@ -154,7 +155,7 @@ export function PhraseMoreSheet({
             </RowIcon>
             <div className="flex min-w-0 flex-1 flex-col gap-0.5">
               <p>Tip</p>
-              <p className="text-ui-md text-muted-foreground">{card.tip}</p>
+              <p className="text-ui-md text-muted-foreground">{inWholeNames(card.tip)}</p>
             </div>
           </div>
         </BottomSheetContent>
