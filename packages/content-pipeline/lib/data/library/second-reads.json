@@ -10355,6 +10355,50 @@
         }
       ],
       "date": "2026-12-26"
+    },
+    {
+      "textHash": "2989ff69f3147c88f626b5158bb645c9cd6aea2dfebe8a314c6ec170da91391e",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "สวัสดีครับ",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "สวัสดีครับ",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "ไปไหนมาครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-26"
+    },
+    {
+      "textHash": "2989ff69f3147c88f626b5158bb645c9cd6aea2dfebe8a314c6ec170da91391e",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "Hello / Goodbye; fine.",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "Hello / Goodbye; fine.",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "Hello, what's your name?; fine.",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-26"
     }
   ],
   "help-me": [

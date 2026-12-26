@@ -4619,10 +4619,14 @@
     "date": "2026-12-25"
   },
   "hello": {
-    "textHash": "b6c6d97239805b0b643f8b03563b925e1efd7dc50635865a21cdd0b569c23da1",
+    "textHash": "2989ff69f3147c88f626b5158bb645c9cd6aea2dfebe8a314c6ec170da91391e",
     "verdict": "approve",
-    "risk": "low",
-    "reasons": [],
+    "risk": "medium",
+    "reasons": [
+      "Minor: the Word Meanings list only \"hello\" and leave out the polite particle, so only the tip explains the last syllable.",
+      "Minor: the tip's last sentence, about the particle women use in a question, is correct but does not apply to this line, which is not a question. It is extra load on a first card.",
+      "Minor: in reply 2 the hello has no polite particle of its own; the one at the end covers the whole reply. That is natural and friendly, but a little more casual than the line it answers."
+    ],
     "scores": {
       "meaning": 2,
       "naturalness": 2,

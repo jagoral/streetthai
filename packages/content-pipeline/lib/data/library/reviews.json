@@ -8344,6 +8344,29 @@
       "problems": [],
       "better": null,
       "date": "2026-12-26"
+    },
+    {
+      "textHash": "2989ff69f3147c88f626b5158bb645c9cd6aea2dfebe8a314c6ec170da91391e",
+      "backTranslation": {
+        "line": "Hello. (polite, male speaker)",
+        "replies": ["Hello. (polite, male speaker)", "Hi, what's your name? (polite, male speaker)"]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [
+        "Minor: the Word Meanings list only \"hello\" and leave out the polite particle, so only the tip explains the last syllable.",
+        "Minor: the tip's last sentence, about the particle women use in a question, is correct but does not apply to this line, which is not a question. It is extra load on a first card.",
+        "Minor: in reply 2 the hello has no polite particle of its own; the one at the end covers the whole reply. That is natural and friendly, but a little more casual than the line it answers."
+      ],
+      "better": null,
+      "date": "2026-12-26"
     }
   ],
   "help-me": [
