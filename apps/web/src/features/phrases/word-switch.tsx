@@ -20,7 +20,7 @@ export function WordSwitch({ isOn, onSwitch, ref }: WordSwitchProps) {
       pressed={isOn}
       onPressedChange={onSwitch}
       onMouseDown={keepFocus}
-      className="h-11 shrink-0 rounded-full bg-card px-4.5 text-ui-md font-medium text-card-foreground transition-[scale,background-color] duration-120 ease-settle hover:bg-muted active:scale-96 aria-pressed:bg-secondary aria-pressed:hover:bg-secondary motion-reduce:active:scale-100"
+      className="h-11 shrink-0 rounded-full bg-card px-3.5 text-ui-md snug:px-4.5 font-medium text-card-foreground transition-[scale,background-color] duration-120 ease-settle hover:bg-muted active:scale-96 aria-pressed:bg-secondary aria-pressed:hover:bg-secondary motion-reduce:active:scale-100"
     >
       Word meanings
     </Toggle>
