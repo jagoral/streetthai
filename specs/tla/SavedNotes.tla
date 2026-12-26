@@ -20,7 +20,7 @@
         Reopen           = load, the first call of a new tab
 
   Last confirmed sync commit:
-    SYNC_COMMIT
+    6a957b94ed292d05a71f4682b45e8a3eb5f9e8e7
 
   Bounds (SavedNotes.cfg): two tabs, four taps, two crashes, one phrase.
 
