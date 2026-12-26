@@ -16,16 +16,6 @@ export const hotel: MapTopic = {
       title: "Is there a room?",
       phrases: [
         {
-          id: "have-a-booking",
-          meaning: "I have a booking.",
-          intent: "Say at a hotel, guesthouse or bus counter that you have already booked.",
-          sentence: "statement",
-          to: "staff",
-          verbs: ["have"],
-          warnings: [],
-          replies: ["What name is it under?", "Can I see your passport?"],
-        },
-        {
           id: "have-a-room",
           meaning: "Do you have a room?",
           intent:
@@ -92,6 +82,16 @@ export const hotel: MapTopic = {
           verbs: [],
           warnings: [],
           replies: ["Yes, from seven o'clock.", "No, breakfast is extra."],
+        },
+        {
+          id: "have-a-booking",
+          meaning: "I have a booking.",
+          intent: "Say at a hotel, guesthouse or bus counter that you have already booked.",
+          sentence: "statement",
+          to: "staff",
+          verbs: ["have"],
+          warnings: [],
+          replies: ["What name is it under?", "Can I see your passport?"],
         },
       ],
     },
