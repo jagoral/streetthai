@@ -11,7 +11,7 @@ import { parseMetDays } from "../src/features/old-lines/met-days.parse.ts";
 import { metDaysKey } from "../src/features/old-lines/met-days.ts";
 import { politeWordKey, startedKey } from "../src/db/learner-voice-store.ts";
 import { mountApp, useAppPage } from "./app-harness.tsx";
-import { conversationCatalog as content } from "./conversation-library.ts";
+import { conversationCatalog as content, jobCatalog } from "./conversation-library.ts";
 
 useAppPage("conversation-route");
 
@@ -429,6 +429,22 @@ describe("the ways in", () => {
     expect([app.address(), app.router.history.canGoBack()]).toEqual(["/", false]);
     expect([local.has(startedKey), local.get(placeKey)]).toEqual([true, ""]);
   });
+
+  test.for([390, 1440])(
+    "a job from the second list stands in the row of the Topic too, at %s px",
+    async (width) => {
+      await page.viewport(width, 900);
+      const local = new Map([
+        [
+          conversationKey,
+          JSON.stringify({ name: "", country: "from-uk", occupation: "im-a-nurse" }),
+        ],
+      ]);
+      await mountApp("/topics/introducing-yourself", { content: jobCatalog, local });
+      const row = page.getByRole("link", { name: "Your first conversation" });
+      await expect.element(row).toHaveAccessibleDescription(/^I'm a nurse\s*rian mid tone/);
+    },
+  );
 
   test.for([
     { at: "/topics/introducing-yourself", width: 390 },

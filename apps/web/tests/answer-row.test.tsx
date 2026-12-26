@@ -7,7 +7,9 @@ import {
 import { expect, test } from "vitest";
 import { page } from "vitest/browser";
 import fixture from "../../../src/content/fixtures/first-conversation.json";
+import { conversationKey } from "../src/features/conversation/conversation-store.ts";
 import { mountApp, useAppPage } from "./app-harness.tsx";
+import { jobCatalog } from "./conversation-library.ts";
 
 useAppPage("answer-row", [360, 640]);
 
@@ -55,6 +57,32 @@ test("an answer that needs the Thailand Pass is not there without it", async () 
   await page.getByRole("button", { name: /And you\?/ }).click();
   await expect.element(page.getByRole("heading", { name: /And you\?/ })).toBeVisible();
   await expect.element(row).not.toBeInTheDocument();
+});
+
+test.each([
+  ["im-a-nurse", "I'm a nurse"],
+  ["my-own-business", "I run my own business"],
+  ["retired", "I'm retired"],
+])("whoever chose %s in the talk reads and hears that job", async (occupation, sentence) => {
+  const choices = JSON.stringify({ name: "", country: "from-uk", occupation });
+  const local = new Map([[conversationKey, choices]]);
+  const app = await mountApp("/phrases/nice-to-meet-you", { content: jobCatalog, local });
+  await page.getByRole("button", { name: /What do you do\?/ }).click();
+  await expect.element(row).toHaveAccessibleName(`You can say: ${sentence}. Play`);
+  await row.click();
+  const { words = [], phrases = [] } = (await jobCatalog.loadTopic("introducing-yourself")) ?? {};
+  const card = [...words, ...phrases].find(({ id }) => id === occupation);
+  await expect.poll(() => app.audio.started.at(-1)).toBe(card?.lines.male.clip?.url);
+});
+
+test("a job without its recording gives way to the example", async () => {
+  const choices = JSON.stringify({ name: "", country: "from-uk", occupation: "im-a-nurse" });
+  await mountApp("/phrases/nice-to-meet-you", {
+    content: { ...jobCatalog, peekTopic: () => undefined },
+    local: new Map([[conversationKey, choices]]),
+  });
+  await page.getByRole("button", { name: /What do you do\?/ }).click();
+  await expect.element(row).toHaveAccessibleName("You can say: I work online, for example. Play");
 });
 
 function shownInRow(): string | undefined {

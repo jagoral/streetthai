@@ -1,4 +1,8 @@
-import { conversationOccupations, type Voice } from "@streetthai/content";
+import {
+  conversationOccupations,
+  moreConversationOccupations,
+  type Voice,
+} from "@streetthai/content";
 import { useHydrated, useRouteContext } from "@tanstack/react-router";
 import { useId } from "react";
 import { Chevron } from "../../components/chevron.tsx";
@@ -10,7 +14,7 @@ import { ConversationLink, conversationTitle } from "./conversation-link.tsx";
 export interface ConversationRowProps {
   /** Names the row, so that it takes the focus back. */
   name: string;
-  /** The card of a phrase of the Topic, once it is loaded. */
+  /** The card of a phrase of the Topic, or of a job behind "Another job", once it is loaded. */
   cardOf: (id: string) => RowCard | undefined;
   voice: Voice;
 }
@@ -50,11 +54,13 @@ export function ConversationRow({ name, cardOf, voice }: ConversationRowProps) {
   );
 }
 
-/** The phrase that the Learner chose for their work, or `undefined` when they skipped it or chose none. */
+/** The line that the Learner chose for their work, or `undefined` when they skipped it or chose none. */
 function useChosenWork(): string | undefined {
   const { conversationStore } = useRouteContext({ strict: false });
   const isHydrated = useHydrated();
   if (!isHydrated || conversationStore === undefined) return undefined;
   const { occupation } = conversationStore.read();
-  return conversationOccupations.find((id) => id === occupation);
+  return [...conversationOccupations, ...moreConversationOccupations].find(
+    (id) => id === occupation,
+  );
 }

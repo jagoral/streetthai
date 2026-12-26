@@ -3,6 +3,7 @@ import {
   conversationTopic,
   currentPhraseId,
   moreConversationCountries,
+  moreConversationOccupations,
   type ContentCatalog,
   type PhraseAccess,
 } from "@streetthai/content";
@@ -28,7 +29,10 @@ export interface OldPhrase extends OldLineBase {
   readonly meaning: string;
 }
 
-/** The country that the Learner named in the first conversation, such as "I'm from Canada." It has no page. */
+/**
+ * The country or the job that the Learner named in the first conversation, such as "I'm from Canada." It has no
+ * page.
+ */
 export interface OldWord extends OldLineBase {
   readonly kind: "word";
   /** The Topic that holds its card, among the `words` of `loadTopic`. */
@@ -90,19 +94,18 @@ interface KnownLine {
 }
 
 function linesOf({ phrases, topics }: OldLinesQuestion["content"]): Map<string, KnownLine> {
-  const countries = topics
+  const words = topics
     .filter(({ id }) => id === conversationTopic)
     .flatMap(({ id: topicId, access }) =>
-      [...conversationCountries, ...moreConversationCountries].map((id): [string, KnownLine] => [
-        id,
-        { line: { kind: "word", id, topicId }, access },
-      ]),
+      [...conversationCountries, ...moreConversationCountries, ...moreConversationOccupations].map(
+        (id): [string, KnownLine] => [id, { line: { kind: "word", id, topicId }, access }],
+      ),
     );
   const said = phrases.map(({ id, meaning, access }): [string, KnownLine] => [
     id,
     { line: { kind: "phrase", id, meaning }, access },
   ]);
-  return new Map([...countries, ...said]);
+  return new Map([...words, ...said]);
 }
 
 function compare(one: string, other: string): number {

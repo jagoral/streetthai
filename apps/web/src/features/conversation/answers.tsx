@@ -14,13 +14,13 @@ export interface AnswersProps {
   chosen: string | undefined;
   /** What they wrote for a country that no list has. */
   ownCountry: string;
-  /** Whether the second list of countries stands in the place of the first. */
+  /** Whether the second list of countries or jobs stands in the place of the first. */
   showsMore: boolean;
   conversation: FirstConversation;
   isWide: boolean;
   motion: RideMotion;
   onCountry: (id: string) => void;
-  /** Hears "Another country" while there is a second list. */
+  /** Hears "Another country" or "Another job" while there is a second list. */
   onMore: () => void;
   onOccupation: (id: string) => void;
 }
@@ -43,11 +43,13 @@ export function Answers({
 }: AnswersProps) {
   const [isOpen, setOpen] = useState(false);
   useEffect(() => afterTime(motion, opensAfter, () => setOpen(true)), [motion]);
-  const label = !asksCountry
-    ? "Choose your answer"
-    : showsMore
-      ? "More countries"
-      : "Choose your country";
+  const { occupations, moreOccupations } = conversation;
+  const [first, more] = asksCountry
+    ? ["Choose your country", "More countries"]
+    : ["Choose your answer", "More jobs"];
+  const hasMore = moreOccupations.length > 0;
+  const label = showsMore ? more : first;
+  const name = `answers-${asksCountry ? "country" : "work"}${showsMore ? "-more" : ""}`;
   return (
     <div
       role="group"
@@ -57,7 +59,7 @@ export function Answers({
       onClickCapture={(event) => {
         if (!isOpen) event.stopPropagation();
       }}
-      data-glide={asksCountry ? `answers-country${showsMore ? "-more" : ""}` : "answers-work"}
+      data-glide={name}
       data-enters=""
       className={cn("relative z-2 shrink-0", isWide ? "pb-4" : asksCountry ? "pb-5" : "pb-1.5")}
     >
@@ -91,27 +93,37 @@ export function Answers({
         />
       ) : (
         <>
-          <div className={cn("flex pt-1", isWide ? "flex-wrap gap-3 pt-3" : "flex-col gap-1.5")}>
-            {conversation.occupations.map(({ id, meaning }, index) => (
+          <div
+            className={cn(
+              "flex pt-1",
+              isWide
+                ? cn("flex-wrap", hasMore ? "gap-2 pt-2" : "gap-3 pt-3")
+                : "@container flex-col gap-1.5",
+            )}
+          >
+            {(showsMore ? moreOccupations : occupations).map(({ id, meaning }, index) => (
               <button
                 key={id}
                 type="button"
                 aria-keyshortcuts={isWide ? `${index + 1}` : undefined}
                 onClick={() => onOccupation(id)}
-                className={cn(
-                  answerClassName,
-                  "justify-between gap-3.5 text-left",
-                  isWide ? "min-h-17 rounded-3xl px-4.5" : "pr-3.5 pl-4",
-                )}
+                className={jobClassName(isWide, hasMore)}
               >
                 {asCopy(meaning)}
-                {isWide ? (
-                  <KeyHint>{`${index + 1}`}</KeyHint>
-                ) : (
-                  <Chevron direction="forward" className="size-5 shrink-0 text-muted-foreground" />
-                )}
+                {isWide ? <KeyHint>{`${index + 1}`}</KeyHint> : forward}
               </button>
             ))}
+            {!showsMore && hasMore && (
+              <button
+                type="button"
+                data-slot="more-answers"
+                onClick={onMore}
+                className={jobClassName(isWide, hasMore)}
+              >
+                Another job
+                {forward}
+              </button>
+            )}
           </div>
           <button
             type="button"
@@ -182,7 +194,7 @@ function Countries({
       ) : (
         <button
           type="button"
-          data-slot="another-country"
+          data-slot="more-answers"
           onClick={onMore}
           className={button(isAnother || further !== undefined, "col-span-full gap-1.5 px-1.5")}
         >
@@ -201,6 +213,23 @@ function nameIn(isMore: boolean, meaning: ConversationCard["meaning"]): string {
   const name = countryName(meaning);
   return isMore ? name.replace(/^The /u, "") : name;
 }
+
+/** Two rows of answers are lower than one, so that they fit a laptop. */
+function jobClassName(isWide: boolean, hasMore: boolean): string {
+  return cn(
+    answerClassName,
+    "justify-between gap-3.5 text-left",
+    isWide ? cn("rounded-3xl px-4.5", !hasMore && "min-h-17") : "pr-[14px] pl-[16px]",
+  );
+}
+
+/** It gives its room to the words where large text leaves none for both. */
+const forward = (
+  <Chevron
+    direction="forward"
+    className="size-5 shrink-0 text-muted-foreground @max-[160px]:hidden"
+  />
+);
 
 /** In ms, as Start on the landing page. */
 const opensAfter = 740;
