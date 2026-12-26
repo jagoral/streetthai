@@ -21,7 +21,7 @@ describe("the list", () => {
   test("signed out and Free, it shows only what exists, one row each", async () => {
     await mountSettings();
 
-    await expect.element(row("Sign in Your progress is only on this phone")).toBeVisible();
+    await expect.element(row("Sign in An account keeps your Thailand Pass")).toBeVisible();
     await expect.element(row("Free See the Thailand Pass")).toHaveAttribute("href", "/plans");
     await expect.element(row("Polite word Not set")).toBeVisible();
     await expect.element(row("Help and legal")).toHaveAttribute("href", "/settings/help");
@@ -35,7 +35,14 @@ describe("the list", () => {
 
   test("signing in on the row replaces it with the account", async () => {
     await mountSettings();
-    await row("Sign in Your progress is only on this phone").click();
+    await row("Sign in An account keeps your Thailand Pass").click();
+    await expect
+      .element(
+        page.getByText(
+          "An account keeps your Thailand Pass, so you can use it on another phone. Your saved phrases and your progress stay on this phone.",
+        ),
+      )
+      .toBeVisible();
     await page.getByLabelText("Email").fill(learner.email);
     await page.getByRole("button", { name: "Send 6-digit code" }).click();
     await page.getByLabelText("6-digit code").fill(signInCode);

@@ -1,6 +1,9 @@
+import { parseStudioPack } from "@streetthai/content";
+import frozenTalk from "../../../src/content/fixtures/first-conversation.json";
 import { afterEach, beforeEach, expect, test } from "vitest";
 import { page, userEvent } from "vitest/browser";
 import { ClipPlaybackError } from "../src/audio/audio-player.ts";
+import { hyphensIn } from "./hyphens.ts";
 import {
   explainedContent,
   landingContent,
@@ -55,6 +58,21 @@ for (const { size, ...words } of windows) {
     expectWholePage();
   });
 }
+
+test.each([360, 390, 1280])(
+  "at %i px the hyphens of the large words stand between their syllables",
+  async (width) => {
+    await page.viewport(width, 844);
+    const hello = frozenTalk
+      .flatMap((pack) => parseStudioPack(pack).phrases)
+      .find(({ id }) => id === "hello");
+    const phrase = { ...landingContent.phrase, ...hello };
+    mountLanding({ voice: "male", content: { ...landingContent, phrase } });
+    await expect.element(start).toBeVisible();
+    const word = document.querySelector('[data-glide="word-0"]');
+    expect(hyphensIn(word)).toEqual(["in the middle", "in the middle"]);
+  },
+);
 
 test("before the choice the page says what it is, how many phrases are free, and has no Start", async () => {
   await page.viewport(390, 844);
