@@ -8,7 +8,7 @@ import {
 } from "@streetthai/content";
 import { metIds } from "../topics/opened-phrases.ts";
 import type { Places } from "../topics/places.ts";
-import type { MetDaysStore } from "./met-days.ts";
+import type { MetDays, MetDaysStore } from "./met-days.ts";
 
 export interface OldLinesQuestion {
   readonly content: Pick<ContentCatalog, "phrases" | "topics">;
@@ -39,6 +39,8 @@ interface OldLineBase {
   readonly id: string;
   /** `unknown` for one that was met before the device kept days. */
   readonly lastMet: "yesterday" | "earlier" | "unknown";
+  /** On how many days it was met, and the last of them, which is empty when nobody knows it. */
+  readonly met: MetDays;
 }
 
 export interface OldLines {
@@ -73,9 +75,9 @@ export function oldLines({
     .filter(({ last }) => last < today)
     .filter(({ line, access }) => !except.includes(line.id) && (hasPaidAccess || access === "free"))
     .toSorted((one, other) => one.days - other.days || compare(one.last, other.last))
-    .map(({ line, last }): OldLine => {
+    .map(({ line, days, last }): OldLine => {
       const lastMet = last === yesterday ? "yesterday" : last === "" ? "unknown" : "earlier";
-      return { ...line, lastMet };
+      return { ...line, lastMet, met: { days, last } };
     });
   return {
     due,
@@ -85,7 +87,7 @@ export function oldLines({
 }
 
 interface KnownLine {
-  readonly line: Omit<OldPhrase, "lastMet"> | Omit<OldWord, "lastMet">;
+  readonly line: Omit<OldPhrase, "lastMet" | "met"> | Omit<OldWord, "lastMet" | "met">;
   readonly access: PhraseAccess;
 }
 

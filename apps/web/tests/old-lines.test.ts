@@ -11,6 +11,7 @@ import { afterEach, expect, test } from "vitest";
 import { noChoices } from "../src/features/conversation/conversation-places.ts";
 import { saidIds } from "../src/features/conversation/conversation-steps.ts";
 import { createMetDaysStore, metDaysKey } from "../src/features/old-lines/met-days.ts";
+import { offerFrom } from "../src/features/old-lines/offer.ts";
 import { oldLines, type OldLinesQuestion } from "../src/features/old-lines/old-lines.ts";
 import { createPlaceStore } from "../src/features/topics/places.ts";
 
@@ -45,7 +46,10 @@ test("nothing comes back on the first day, and everything of it does on the next
   expect(phone.ask()).toEqual({ due: [], heardToday: 0, daysAway: undefined });
   phone.sleepOver();
   expect(phone.due()).toEqual([a, b, c, d]);
-  expect(phone.ask().due[0]?.lastMet).toBe("yesterday");
+  expect(phone.ask().due[0]).toMatchObject({
+    lastMet: "yesterday",
+    met: { days: 1, last: "2026-01-05" },
+  });
   expect(phone.ask().daysAway).toBe(1);
 });
 
@@ -174,7 +178,54 @@ test("a Learner who has only done the talk gets the own lines back, the country 
     id: "from-canada",
     topicId: "introducing-yourself",
     lastMet: "yesterday",
+    met: { days: 1, last: "2026-01-05" },
   });
+});
+
+test("three come back: the one that waits longest, and two that were met yesterday", () => {
+  const phone = device();
+  phone.meet(...free.slice(0, 5));
+  phone.sleepOver();
+  phone.meet(...free.slice(5, 10));
+  phone.sleepOver();
+  expect(phone.offered()).toEqual([a, free[5], free[6]]);
+});
+
+test("they stay the same all day, also when one of them was heard and the app opens again", () => {
+  const phone = device();
+  phone.meet(a, b, c, d, e);
+  phone.sleepOver();
+  expect(phone.offered()).toEqual([a, b, c]);
+  phone.metDays.repeat(b);
+  phone.restart();
+  expect(phone.offered()).toEqual([a, b, c]);
+  expect(phone.due()).toEqual([a, c, d, e]);
+});
+
+test("one that was skipped comes again the next time, before newer ones, and after that waits with the rest", () => {
+  const phone = device();
+  const later = free.slice(5, 15);
+  phone.meet(a, b, c, d, e);
+  phone.sleepOver();
+  expect(phone.offered()).toEqual([a, b, c]);
+  phone.metDays.repeat(a);
+  phone.meet(...later.slice(0, 5));
+  phone.sleepOver(3);
+  expect(phone.offered()).toEqual([b, c, later[0]]);
+  phone.meet(...later.slice(5));
+  phone.sleepOver();
+  expect(phone.offered()).toEqual([later[0], b, later[5]]);
+});
+
+test("a phrase that was heard on its own page was not skipped", () => {
+  const phone = device();
+  phone.meet(a, b, c, d, e);
+  phone.sleepOver();
+  phone.offered();
+  phone.metDays.meet(a);
+  phone.metDays.meet(b);
+  phone.sleepOver();
+  expect(phone.offered()).toEqual([c, d, e]);
 });
 
 test.each(moreConversationCountries)(
@@ -296,6 +347,12 @@ function device(start = new Date(2026, 0, 5, 9)) {
     now,
     ask,
     due: (asked?: Partial<OldLinesQuestion>) => ask(asked).due.map(({ id }) => id),
+    /** What Home brings back, as it notes it. */
+    offered() {
+      const offer = offerFrom(ask().due, app.metDays.offer(), app.metDays.today());
+      app.metDays.keepOffer(offer);
+      return offer.lines;
+    },
     get metDays() {
       return app.metDays;
     },
@@ -313,3 +370,14 @@ function device(start = new Date(2026, 0, 5, 9)) {
     },
   };
 }
+
+test("a damaged note of what came back loses only itself, and not the days", () => {
+  const phone = device();
+  phone.meet(a, b);
+  phone.sleepOver();
+  const { offer: _none, ...kept } = JSON.parse(phone.storage.getItem(metDaysKey) ?? "{}");
+  phone.storage.setItem(metDaysKey, JSON.stringify({ ...kept, offer: { day: "soon", lines: 7 } }));
+  phone.restart();
+  expect(phone.metDays.offer()).toBeUndefined();
+  expect(phone.due()).toEqual([a, b]);
+});
