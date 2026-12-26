@@ -9,6 +9,7 @@ export const believableAnswers: Readonly<Record<string, readonly string[]>> = {
   "thank-you": ["It's nothing.", "See you!", "OK!"],
   sorry: ["What happened?", "Oh, sorry!", "Which one?"],
   "speak-slowly": ["I'll say it slowly.", "Just a moment, please.", "OK!"],
+  "say-that-again": ["I'll speak slowly.", "Just a moment, please.", "Sorry!"],
   "have-this-one": ["Just a moment, please.", "Which one, then?", "Sure."],
   "bottle-of-water": ["Twenty baht.", "Just a moment, please.", "OK!"],
   "where-from": ["I'm going to the market.", "I work online.", "My name's Bee."],
