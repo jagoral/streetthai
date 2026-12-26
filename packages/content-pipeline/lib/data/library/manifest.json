@@ -10462,7 +10462,7 @@
           "kind": "word",
           "id": "word-count-bottles",
           "situation": "The Word Set \"Counting people, plates, bottles\"",
-          "intent": "Say \"bottle\" on its own.",
+          "intent": "Say \"bottle (of a drink)\" on its own.",
           "sentence": "statement",
           "notes": [
             "Say the thing, the number, then the counting word: dtǔa sɔ̌ɔng bai, two tickets."
@@ -10512,7 +10512,7 @@
           "kind": "word",
           "id": "word-count-kilos",
           "situation": "The Word Set \"Counting people, plates, bottles\"",
-          "intent": "Say \"kilo\" on its own.",
+          "intent": "Say \"kilo (of fruit)\" on its own.",
           "sentence": "statement",
           "notes": [
             "Say the thing, the number, then the counting word: dtǔa sɔ̌ɔng bai, two tickets."
