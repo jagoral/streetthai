@@ -101,6 +101,38 @@ export const streetFood: MapTopic = {
           warnings: [],
           replies: ["Sure, I can do that.", "Would you like no chili at all?"],
           localUse: "For people who do like some chili. It is still spicy.",
+          orderChanges: [
+            {
+              id: "less-oil",
+              meaning: "A bit less oil, please.",
+              intent:
+                "Ask for a stir-fry or fried rice with less oil: oil, not much, a little. The same pattern as 'A bit less spicy, please.', with no verb and no opening request word.",
+            },
+            {
+              id: "less-rice",
+              meaning: "A bit less rice, please.",
+              intent:
+                "Ask for less rice with chicken rice or stewed pork leg: rice, not much, a little. The same pattern as 'A bit less spicy, please.', with no verb and no opening request word.",
+            },
+            {
+              id: "more-vegetables",
+              meaning: "Lots of vegetables, please.",
+              intent:
+                "Ask for plenty of vegetables in noodle soup or stir-fried noodles: may I have, vegetables, a lot, said twice. Not the word for adding, which can mean a paid extra.",
+            },
+            {
+              id: "no-skin",
+              meaning: "No skin, please.",
+              intent:
+                "Say that you do not want the skin, with chicken rice or stewed pork leg: not, want, skin. Not 'do not put in', because the skin is a part of the meat.",
+            },
+            {
+              id: "no-pepper",
+              meaning: "No pepper, please.",
+              intent:
+                "Ask the cook to leave out the white pepper that is shaken over rice porridge: not, put in, pepper. The same pattern as 'No coriander, please.'",
+            },
+          ],
         },
         {
           id: "can-eat-spicy",

@@ -30,6 +30,12 @@ export interface MapPhrase {
   readonly swapIn?: string;
   /** The same line with another word in it, such as another country. Each has its own clip, and none is a phrase of the Topic. */
   readonly variants?: readonly MapWord[];
+  /** Short lines a guest says after an order to change it, for the page of a dish. Each has its own clip, and none is a phrase of the Topic. */
+  readonly orderChanges?: readonly MapOrderChange[];
+}
+
+export interface MapOrderChange extends MapWord {
+  readonly intent: string;
 }
 
 export interface MapScene {

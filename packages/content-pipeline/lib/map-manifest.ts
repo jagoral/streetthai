@@ -128,6 +128,7 @@ function phraseTopic(topic: MapTopic, replacedIn: ReplacedIn): Topic {
     items: [
       ...scenes.flatMap(({ items }) => items),
       ...topic.scenes.flatMap(({ phrases }) => phrases.flatMap(variantItems)),
+      ...topic.scenes.flatMap(({ phrases }) => phrases.flatMap(orderChangeItems)),
       ...own.flatMap(({ verb, steps }) =>
         steps.flatMap((step) =>
           "id" in step ? [wordItem(step, `A step of the Build-up for "${verb}"`, [])] : [],
@@ -195,6 +196,17 @@ function variantItems({ meaning, variants = [], to }: MapPhrase): readonly Manif
       "Everything but that one word is the same as in the phrase.",
     ]),
   );
+}
+
+function orderChangeItems({ orderChanges = [], to }: MapPhrase): readonly ManifestItem[] {
+  return orderChanges.map(({ intent, ...change }) => ({
+    ...wordItem(change, "At a food stall, right after ordering a dish that is cooked to order", [
+      `It is a whole sentence, said to: ${people[to].who}. End the line with *.`,
+      `The line means: ${change.meaning}`,
+      "It is a wish about taste. It says nothing about an allergy.",
+    ]),
+    intent,
+  }));
 }
 
 function buildUp({ verb, steps }: MapBuildUp): Topic["buildUps"][number] {

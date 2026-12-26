@@ -1624,6 +1624,11 @@
       "within": 0,
       "commonerOrder": null
     },
+    "ขอผักเยอะๆ": {
+      "whole": 0,
+      "within": 2,
+      "commonerOrder": null
+    },
     "ขอผ้าเช็ดตัวหน่อย": {
       "whole": 0,
       "within": 0,
@@ -1870,6 +1875,11 @@
       "commonerOrder": null
     },
     "ข้าวซอยไก่หนึ่งชาม": {
+      "whole": 0,
+      "within": 0,
+      "commonerOrder": null
+    },
+    "ข้าวน้อยหน่อย": {
       "whole": 0,
       "within": 0,
       "commonerOrder": null
@@ -3550,6 +3560,11 @@
       "commonerOrder": null
     },
     "น้ำมันนวด": {
+      "whole": 0,
+      "within": 0,
+      "commonerOrder": null
+    },
+    "น้ำมันน้อยหน่อย": {
       "whole": 0,
       "within": 0,
       "commonerOrder": null
@@ -9389,6 +9404,11 @@
       "within": 0,
       "commonerOrder": null
     },
+    "ไม่เอาหนัง": {
+      "whole": 0,
+      "within": 7,
+      "commonerOrder": null
+    },
     "ไม่แน่ใจ": {
       "whole": 110,
       "within": 5003,
@@ -9420,6 +9440,11 @@
       "commonerOrder": null
     },
     "ไม่ใส่พริกเลยใช่ไหม": {
+      "whole": 0,
+      "within": 0,
+      "commonerOrder": null
+    },
+    "ไม่ใส่พริกไทย": {
       "whole": 0,
       "within": 0,
       "commonerOrder": null
