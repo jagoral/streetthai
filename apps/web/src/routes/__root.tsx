@@ -2,6 +2,7 @@ import { designTokens } from "@streetthai/ui";
 import {
   HeadContent,
   Outlet,
+  ScriptOnce,
   Scripts,
   useChildMatches,
   createRootRouteWithContext,
@@ -39,6 +40,7 @@ import type { MeaningsSetting } from "../features/phrases/meanings-setting.ts";
 import type { EnglishFirst } from "../features/words/english-first.ts";
 import { offerLaunchImages } from "../lib/launch-image.ts";
 import type { ListScroll } from "../lib/list-scroll.ts";
+import { loadingScript } from "../lib/watch-loading.ts";
 import type { StageMemory } from "../stage/stage-memory.ts";
 import stylesHref from "../styles.css?url";
 
@@ -131,6 +133,7 @@ function RootDocument({ children }: RootDocumentProps) {
       suppressHydrationWarning
     >
       <head>
+        <ScriptOnce>{loadingScript}</ScriptOnce>
         <HeadContent />
       </head>
       <body>
