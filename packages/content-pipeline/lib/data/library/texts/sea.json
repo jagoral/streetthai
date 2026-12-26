@@ -1,4 +1,21 @@
 {
+  "another-plate-of-rice": {
+    "meaning": "Another plate of rice, please.",
+    "tip": "For two more plates, say ìik sɔ̌ɔng jaan (more, two, plate) at the end.",
+    "line": "ขอ=kɔ̌ɔ:r=may_I_have ข้าว=kâao:f=rice อีก=ìik:l=one_more จาน=jaan:m=plate *",
+    "replies": [
+      {
+        "meaning": "One plate?",
+        "question": true,
+        "line": "จาน=jaan:m เดียว=diao:m ใช่=châi:f ไหม=mái:h *"
+      },
+      {
+        "meaning": "Sure, one moment.",
+        "question": false,
+        "line": "ได้=dâai:f _ รอ=rɔɔ:m เดี๋ยว=dǐao:r นะ=ná:h *"
+      }
+    ]
+  },
   "are-we-going-now": {
     "meaning": "Is the boat leaving now?",
     "tip": "Ask once, with a smile. Listen for a number and naa-tii, minutes.",
@@ -30,6 +47,23 @@
         "meaning": "No, I can't.",
         "question": false,
         "line": "ไม่=mâi:f เป็น=bpen:m *"
+      }
+    ]
+  },
+  "have-a-fork": {
+    "meaning": "Can I have a fork, please?",
+    "tip": "For a spoon, change sɔ̂m (fork) to chɔ́ɔn (spoon). For chopsticks, say kɔ̌ɔ dtà-gìap nɔ̀i (may I have, chopsticks, a little).",
+    "line": "ขอ=kɔ̌ɔ:r=may_I_have ส้อม=sɔ̂m:f=fork คัน=kan:m=utensil นึง=nʉng:m=one *",
+    "replies": [
+      {
+        "meaning": "Here you are.",
+        "question": false,
+        "line": "นี่=nîi:f *"
+      },
+      {
+        "meaning": "And a spoon?",
+        "question": true,
+        "line": "เอา=ao:m ช้อน=chɔ́ɔn:h ด้วย=dûai:f ไหม=mái:h *"
       }
     ]
   },
@@ -67,6 +101,40 @@
       }
     ]
   },
+  "is-this-fresh": {
+    "meaning": "Is this fresh?",
+    "tip": "Point at the fish as you ask. If the seller says sòt (fresh), the answer is yes.",
+    "line": "อัน=an:m=thing นี้=níi:h=this สด=sòt:l=fresh ไหม=mái:h=or_not? *",
+    "replies": [
+      {
+        "meaning": "It came in this morning.",
+        "question": false,
+        "line": "มา=maa:m เมื่อเช้า=mʉ̂a:f-cháao:h นี้=níi:h เอง=eeng:m *"
+      },
+      {
+        "meaning": "Yes, choose one!",
+        "question": false,
+        "line": "สด=sòt:l _ เลือก=lʉ̂ak:f ได้=dâai:f เลย=ləəi:m *"
+      }
+    ]
+  },
+  "is-this-one-spicy": {
+    "meaning": "Is this one spicy?",
+    "tip": "Point at the dish as you ask. If the answer is mâi pèt (not spicy), it can still taste spicy to you.",
+    "line": "อัน=an:m=thing นี้=níi:h=this เผ็ด=pèt:l=spicy ไหม=mái:h=or_not? *",
+    "replies": [
+      {
+        "meaning": "Yes, very spicy.",
+        "question": false,
+        "line": "เผ็ด=pèt:l มาก=mâak:f *"
+      },
+      {
+        "meaning": "Only a little.",
+        "question": false,
+        "line": "นิดเดียว=nít:h-diao:m *"
+      }
+    ]
+  },
   "lets-go-swimming": {
     "meaning": "Let's go swimming!",
     "tip": "Bpai ... gan means let's go and do it. Put any activity in the middle.",
@@ -81,6 +149,40 @@
         "meaning": "You go first.",
         "question": false,
         "line": "ไป=bpai:m ก่อน=gɔ̀ɔn:l เลย=ləəi:m *"
+      }
+    ]
+  },
+  "one-coconut": {
+    "meaning": "One coconut, please.",
+    "tip": "Thai counts fruit with the word lûuk (fruit). For two coconuts, say sɔ̌ɔng lûuk (two fruit) at the end.",
+    "line": "ขอ=kɔ̌ɔ:r=may_I_have มะพร้าว=má:h-práao:h=coconut ลูก=lûuk:f=fruit นึง=nʉng:m=one *",
+    "replies": [
+      {
+        "meaning": "Would you like it cold?",
+        "question": true,
+        "line": "เอา=ao:m แบบ=bɛ̀ɛp:l เย็น=yen:m ไหม=mái:h *"
+      },
+      {
+        "meaning": "Fifty baht.",
+        "question": false,
+        "line": "ห้าสิบ=hâa:f-sìp:l บาท=bàat:l *"
+      }
+    ]
+  },
+  "one-grilled-fish": {
+    "meaning": "One grilled fish, please.",
+    "tip": "On a menu, bplaa-pǎo (grilled fish) is a whole fish grilled over charcoal. Thai counts fish with the word dtua (animal).",
+    "line": "ขอ=kɔ̌ɔ:r=may_I_have ปลาเผา=bplaa:m-pǎo:r=grilled_fish ตัว=dtua:m=animal นึง=nʉng:m=one *",
+    "replies": [
+      {
+        "meaning": "Big or small?",
+        "question": true,
+        "line": "ตัว=dtua:m ใหญ่=yài:l หรือ=rʉ̌ʉ:r ตัว=dtua:m เล็ก=lék:h *"
+      },
+      {
+        "meaning": "With rice?",
+        "question": true,
+        "line": "เอา=ao:m ข้าว=kâao:f ด้วย=dûai:f ไหม=mái:h *"
       }
     ]
   },
@@ -135,6 +237,57 @@
       }
     ]
   },
+  "sit-in-the-shade": {
+    "meaning": "Can we sit in the shade?",
+    "tip": "To say the sun is strong, say dɛ̀ɛt rɛɛng (sun, strong).",
+    "line": "นั่ง=nâng:f=sit ใน=nai:m=in ที่=tîi:f=place ร่ม=rôm:f=shade ได้=dâai:f=can ไหม=mái:h=or_not? *",
+    "replies": [
+      {
+        "meaning": "Of course. Over there, under the trees.",
+        "question": false,
+        "line": "ได้=dâai:f เลย=ləəi:m _ ตรงโน้น=dtrong:m-nóon:h _ ใต้=dtâai:f ต้นไม้=dtôn:f-máai:h *"
+      },
+      {
+        "meaning": "The shade is full now.",
+        "question": false,
+        "line": "ตอนนี้=dtɔɔn:m-níi:h ที่=tîi:f ร่ม=rôm:f เต็ม=dtem:m แล้ว=lɛ́ɛo:h *"
+      }
+    ]
+  },
+  "some-ice": {
+    "meaning": "Can I have some ice, please?",
+    "tip": "To ask for water instead, change nám-kɛ̌ng (ice) to náam (water).",
+    "line": "ขอ=kɔ̌ɔ:r=may_I_have น้ำแข็ง=nám:h-kɛ̌ng:r=ice หน่อย=nɔ̀i:l=a_little *",
+    "replies": [
+      {
+        "meaning": "One glass or a bucket?",
+        "question": true,
+        "line": "เอา=ao:m เป็น=bpen:m แก้ว=gɛ̂ɛo:f หรือ=rʉ̌ʉ:r ถัง=tǎng:r *"
+      },
+      {
+        "meaning": "Sure, one moment.",
+        "question": false,
+        "line": "ได้=dâai:f _ รอ=rɔɔ:m เดี๋ยว=dǐao:r นะ=ná:h *"
+      }
+    ]
+  },
+  "table-by-the-sea": {
+    "meaning": "Do you have a table by the sea?",
+    "tip": "For a table by the window, change tá-lee (sea) to nâa-dtàang (window).",
+    "line": "มี=mii:m=have โต๊ะ=dtó:h=table ริม=rim:m=by ทะเล=tá:h-lee:m=sea ไหม=mái:h=or_not? *",
+    "replies": [
+      {
+        "meaning": "Yes. How many of you?",
+        "question": true,
+        "line": "มี=mii:m _ มา=maa:m กี่=gìi:l คน=kon:m *"
+      },
+      {
+        "meaning": "Not now. Can you wait a little?",
+        "question": true,
+        "line": "ตอนนี้=dtɔɔn:m-níi:h ยัง=yang:m ไม่=mâi:f มี=mii:m _ รอ=rɔɔ:m หน่อย=nɔ̀i:l ได้=dâai:f ไหม=mái:h *"
+      }
+    ]
+  },
   "water-is-cold": {
     "meaning": "The water is so cold!",
     "tip": "Yen is cold to the touch, and pleasantly cool in the air. When you feel cold yourself, say nǎao.",
@@ -149,6 +302,23 @@
         "meaning": "I think it's nice.",
         "question": false,
         "line": "กำลัง=gam:m-lang:m ดี=dii:m เลย=ləəi:m *"
+      }
+    ]
+  },
+  "well-share-everything": {
+    "meaning": "We'll share everything.",
+    "tip": "In Thailand, people often order a few dishes for the table. Everybody takes a little at a time.",
+    "line": "แบ่ง=bɛ̀ng:l=share กัน=gan:m=together กิน=gin:m=eat ทุกอย่าง=túk:h-yàang:l=everything *",
+    "replies": [
+      {
+        "meaning": "How many plates?",
+        "question": true,
+        "line": "เอา=ao:m จาน=jaan:m กี่=gìi:l ใบ=bai:m *"
+      },
+      {
+        "meaning": "I will put it in the middle.",
+        "question": false,
+        "line": "วาง=waang:m ตรงกลาง=dtrong:m-glaang:m ให้=hâi:f นะ=ná:h *"
       }
     ]
   },

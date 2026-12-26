@@ -44,6 +44,7 @@ test.each([
   ["two silent letters", "จันทร์", "jan", "จันทร์"],
   ["ร that is not said", "โทรสามารถ", "too sǎa mâat", "โทร|สา|มารถ"],
   ["รร said as an, with ร said again", "ภรรยา", "pan rá yaa", "ภรร|ร|ยา"],
+  ["ใ said long in the word for under", "ใต้ต้นไม้", "dtâai dtôn máai", "ใต้|ต้น|ไม้"],
   ["a silent ร in one word and a spoken ร in the next", "โทรศัพท์", "too rá sàp", "โท|ร|ศัพท์"],
 ])("finds the Thai of each syllable: %s", (_rule, thai, spelled, expected) => {
   const spans = thaiSyllables(thai, syllablesOf(spelled));
@@ -54,6 +55,7 @@ test.each([
   ["a syllable too few", "ไม่เผ็ด", "mâi"],
   ["a syllable too many", "ไม่เผ็ด", "mâi pèt pèt"],
   ["another sound", "ไม่เผ็ด", "mâi gèt"],
+  ["ใ said long in any other word", "ใกล้", "glâai"],
 ])("refuses a line whose Sound Spelling has %s", (_problem, thai, spelled) => {
   expect(() => thaiSyllables(thai, syllablesOf(spelled))).toThrow(SyllableSplitError);
 });

@@ -236,6 +236,29 @@
     ],
     "date": "2026-12-25"
   },
+  "another-plate-of-rice": {
+    "textHash": "35e96bac80d972545780e43bbdd3c48f62cfda54b2d7b5479d0b66a3de4202fe",
+    "verdict": "approve",
+    "risk": "medium",
+    "reasons": ["Street reader (Claude Sonnet 5.6) would say \"ขอข้าวเปล่าเพิ่มจานนึงครับ\"."],
+    "scores": {
+      "meaning": 2,
+      "naturalness": 2,
+      "wordOrder": 2,
+      "register": 2,
+      "brevity": 2,
+      "replies": 2,
+      "consistency": 2
+    },
+    "reviewers": [
+      "Text and tone checks",
+      "Dictionary (Wiktionary) and film subtitles (OpenSubtitles)",
+      "Blind reviewer (Claude Opus)",
+      "Street reader (Claude Sonnet 5.6)",
+      "Blind reader (Gemini 4 Neon)"
+    ],
+    "date": "2026-12-26"
+  },
   "any-free-table": {
     "textHash": "3e2bf7f4ed18750cf663f39057e4b100c8b77a97abfb5570262f9ab3907a0172",
     "verdict": "approve",
@@ -3755,6 +3778,29 @@
     ],
     "date": "2026-12-25"
   },
+  "have-a-fork": {
+    "textHash": "1fa5351a2c1ad1e9e653bf5ab208efa6a13fc0b3834f1eaa0404602e75e40b11",
+    "verdict": "approve",
+    "risk": "medium",
+    "reasons": ["No dictionary we have knows \"นึง\", which we spell nʉng."],
+    "scores": {
+      "meaning": 2,
+      "naturalness": 2,
+      "wordOrder": 2,
+      "register": 2,
+      "brevity": 2,
+      "replies": 2,
+      "consistency": 2
+    },
+    "reviewers": [
+      "Text and tone checks",
+      "Dictionary (Wiktionary) and film subtitles (OpenSubtitles)",
+      "Blind reviewer (Claude Opus)",
+      "Street reader (Claude Sonnet 5.6)",
+      "Blind reader (Gemini 4 Neon)"
+    ],
+    "date": "2026-12-26"
+  },
   "have-a-helmet": {
     "textHash": "f26972c06e5a1f9436bada369e854b6372056142c85d65583d0935e2271ce809",
     "verdict": "approve",
@@ -5418,6 +5464,54 @@
       "Street reader (Claude Sonnet 5.6)"
     ],
     "date": "2026-12-25"
+  },
+  "is-this-fresh": {
+    "textHash": "771eb6a7c79248e431ff67895e19ffe6f653b4e22d212c60fd24ea201f7e3bb7",
+    "verdict": "approve",
+    "risk": "medium",
+    "reasons": [
+      "Film subtitles have these words far more often in the order \"สด ได้ เลือก เลย\"."
+    ],
+    "scores": {
+      "meaning": 2,
+      "naturalness": 2,
+      "wordOrder": 2,
+      "register": 2,
+      "brevity": 2,
+      "replies": 2,
+      "consistency": 2
+    },
+    "reviewers": [
+      "Text and tone checks",
+      "Dictionary (Wiktionary) and film subtitles (OpenSubtitles)",
+      "Blind reviewer (Claude Opus)",
+      "Street reader (Claude Sonnet 5.6)",
+      "Blind reader (Gemini 4 Neon)"
+    ],
+    "date": "2026-12-26"
+  },
+  "is-this-one-spicy": {
+    "textHash": "1e69b1062dd20e50c1feddbe3d810964aa136b2963d55be671e6de55af8a2307",
+    "verdict": "approve",
+    "risk": "low",
+    "reasons": [],
+    "scores": {
+      "meaning": 2,
+      "naturalness": 2,
+      "wordOrder": 2,
+      "register": 2,
+      "brevity": 2,
+      "replies": 2,
+      "consistency": 2
+    },
+    "reviewers": [
+      "Text and tone checks",
+      "Dictionary (Wiktionary) and film subtitles (OpenSubtitles)",
+      "Blind reviewer (Claude Opus)",
+      "Street reader (Claude Sonnet 5.6)",
+      "Blind reader (Gemini 4 Neon)"
+    ],
+    "date": "2026-12-26"
   },
   "it-hurts-here": {
     "textHash": "665036f15b3fc7d2bc282d5945e6e6617199f925e5c06f2c10d5466fa765e9a0",
@@ -7434,6 +7528,58 @@
     ],
     "date": "2026-12-25"
   },
+  "one-coconut": {
+    "textHash": "8277a826dce4d4a385de6089a3aaa964a6e6bf0677eecd6c26210144d8e1c8f7",
+    "verdict": "approve",
+    "risk": "medium",
+    "reasons": [
+      "No dictionary we have knows \"นึง\", which we spell nʉng.",
+      "Street reader (Claude Sonnet 5.6) would say \"เอามะพร้าวลูกนึงครับ\"."
+    ],
+    "scores": {
+      "meaning": 2,
+      "naturalness": 2,
+      "wordOrder": 2,
+      "register": 2,
+      "brevity": 2,
+      "replies": 2,
+      "consistency": 2
+    },
+    "reviewers": [
+      "Text and tone checks",
+      "Dictionary (Wiktionary) and film subtitles (OpenSubtitles)",
+      "Blind reviewer (Claude Opus)",
+      "Street reader (Claude Sonnet 5.6)",
+      "Blind reader (Gemini 4 Neon)"
+    ],
+    "date": "2026-12-26"
+  },
+  "one-grilled-fish": {
+    "textHash": "7c9b55df7e02afb1cf56d42a13b0d02967404d0f8d14527c96cdf6fb921e392b",
+    "verdict": "approve",
+    "risk": "medium",
+    "reasons": [
+      "No dictionary we have knows \"นึง\", which we spell nʉng.",
+      "Street reader (Claude Sonnet 5.6) would say \"เอาปลาเผาตัวนึงครับ\"."
+    ],
+    "scores": {
+      "meaning": 2,
+      "naturalness": 2,
+      "wordOrder": 2,
+      "register": 2,
+      "brevity": 2,
+      "replies": 2,
+      "consistency": 2
+    },
+    "reviewers": [
+      "Text and tone checks",
+      "Dictionary (Wiktionary) and film subtitles (OpenSubtitles)",
+      "Blind reviewer (Claude Opus)",
+      "Street reader (Claude Sonnet 5.6)",
+      "Blind reader (Gemini 4 Neon)"
+    ],
+    "date": "2026-12-26"
+  },
   "one-hour-massage": {
     "textHash": "55799b899d119ae3271b4dd581e9efbf215be106a791b29ad8ffea04a81baa3e",
     "verdict": "approve",
@@ -8650,6 +8796,29 @@
     ],
     "date": "2026-12-25"
   },
+  "sit-in-the-shade": {
+    "textHash": "af86ee1065380450d02e70c063f8b3d3edc8294e6149be9e656bc86302e8a458",
+    "verdict": "approve",
+    "risk": "medium",
+    "reasons": ["Street reader (Claude Sonnet 5.6) would say \"นั่งในร่มได้ไหมครับ\"."],
+    "scores": {
+      "meaning": 2,
+      "naturalness": 2,
+      "wordOrder": 2,
+      "register": 2,
+      "brevity": 2,
+      "replies": 2,
+      "consistency": 2
+    },
+    "reviewers": [
+      "Text and tone checks",
+      "Dictionary (Wiktionary) and film subtitles (OpenSubtitles)",
+      "Blind reviewer (Claude Opus)",
+      "Street reader (Claude Sonnet 5.6)",
+      "Blind reader (Gemini 4 Neon)"
+    ],
+    "date": "2026-12-26"
+  },
   "slept-well": {
     "textHash": "a06a7372b4200ed258b5bf86013a6ffeb14be0a91c9d5912ed7ce9d7054f5224",
     "verdict": "approve",
@@ -8847,6 +9016,29 @@
     "verdict": "approve",
     "risk": "medium",
     "reasons": ["Street reader (Claude Sonnet 5.6) would say \"เบาหน่อยครับ\"."],
+    "scores": {
+      "meaning": 2,
+      "naturalness": 2,
+      "wordOrder": 2,
+      "register": 2,
+      "brevity": 2,
+      "replies": 2,
+      "consistency": 2
+    },
+    "reviewers": [
+      "Text and tone checks",
+      "Dictionary (Wiktionary) and film subtitles (OpenSubtitles)",
+      "Blind reviewer (Claude Opus)",
+      "Street reader (Claude Sonnet 5.6)",
+      "Blind reader (Gemini 4 Neon)"
+    ],
+    "date": "2026-12-26"
+  },
+  "some-ice": {
+    "textHash": "e30cb129058abeefc5c8010f78dc89c6edd4e6f67aa19ff19e28defc10672578",
+    "verdict": "approve",
+    "risk": "low",
+    "reasons": [],
     "scores": {
       "meaning": 2,
       "naturalness": 2,
@@ -9229,6 +9421,29 @@
       "Street reader (Claude Sonnet 5.6)"
     ],
     "date": "2026-12-25"
+  },
+  "table-by-the-sea": {
+    "textHash": "86a7d446ea0c052b96f461579865e18c0b4c7b2867cf6774656ed0a465245d46",
+    "verdict": "approve",
+    "risk": "low",
+    "reasons": [],
+    "scores": {
+      "meaning": 2,
+      "naturalness": 2,
+      "wordOrder": 2,
+      "register": 2,
+      "brevity": 2,
+      "replies": 2,
+      "consistency": 2
+    },
+    "reviewers": [
+      "Text and tone checks",
+      "Dictionary (Wiktionary) and film subtitles (OpenSubtitles)",
+      "Blind reviewer (Claude Opus)",
+      "Street reader (Claude Sonnet 5.6)",
+      "Blind reader (Gemini 4 Neon)"
+    ],
+    "date": "2026-12-26"
   },
   "table-for-two": {
     "textHash": "060cc2e8f035158a2a7a7bbe218dc50680625e62627aeef40044a6bb0a6a4165",
@@ -10546,6 +10761,29 @@
       "Street reader (Claude Sonnet 5.6)"
     ],
     "date": "2026-12-25"
+  },
+  "well-share-everything": {
+    "textHash": "fe6603f621cea4a8697f5ebbdce5a7835fb985f1a6f319f8658f61786c340d38",
+    "verdict": "approve",
+    "risk": "medium",
+    "reasons": ["Street reader (Claude Sonnet 5.6) would say \"กินด้วยกันหมดครับ\"."],
+    "scores": {
+      "meaning": 2,
+      "naturalness": 2,
+      "wordOrder": 2,
+      "register": 2,
+      "brevity": 2,
+      "replies": 2,
+      "consistency": 2
+    },
+    "reviewers": [
+      "Text and tone checks",
+      "Dictionary (Wiktionary) and film subtitles (OpenSubtitles)",
+      "Blind reviewer (Claude Opus)",
+      "Street reader (Claude Sonnet 5.6)",
+      "Blind reader (Gemini 4 Neon)"
+    ],
+    "date": "2026-12-26"
   },
   "what-a-pity": {
     "textHash": "0d510e864b5e8970f6308a1f0984603e14b967e0b8578493f109c51ccd968e48",
