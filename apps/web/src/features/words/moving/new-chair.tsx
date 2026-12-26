@@ -5,12 +5,8 @@ import { Spark } from "./spark.tsx";
 const newSparks = [
   [136, -64, 7],
   [84, -66, 5.5],
-  [142, -32, 4.5],
 ] as const;
-const duckSparks = [
-  [12, -48, 6],
-  [58, -44, 5],
-] as const;
+const duckSparks = [[14, -46, 6]] as const;
 
 /** The duck uncovers a shining chair with its label still on. Then it turns round, and has one too. */
 export function NewChair() {
@@ -25,11 +21,23 @@ export function NewChair() {
           <Label />
         </g>
       </g>
-      <path
-        d="M52 -5Q55 -17 65 -13Q72 -20 79 -10Q85 -9 85 -5Z"
-        fill="#c9d7ea"
-        className="new-heap"
-      />
+      <g className="new-heap">
+        <path
+          d="M52 -5L56 -13L64 -10L69 -16L78 -11L86 -12L89 -5L82 -3L75 -5L67 -3L60 -5Z"
+          fill="#c9d7ea"
+          stroke="#c9d7ea"
+          strokeWidth="2"
+          strokeLinejoin="round"
+        />
+        <path
+          d="M57 -12L62 -5M69 -15L67 -6L73 -9M79 -10L77 -6"
+          fill="none"
+          stroke="#8fa5c6"
+          strokeWidth="1.6"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+      </g>
       <g className="new-cloth">
         <path
           d="M88 -66Q108 -74 128 -66Q132 -38 133 -4Q127 -9 121 -4Q114 -9 108 -4Q102 -9 95 -4Q89 -9 83 -4Q84 -38 88 -66Z"

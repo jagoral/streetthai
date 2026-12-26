@@ -52,20 +52,17 @@ test("a set has a picture for each of its words or for none, and the page is emp
 test("a tap on every word, one right after the other, leaves only the last picture", async () => {
   const app = await open();
   for (const { meaning } of moving) await word(meaning).click();
-  await expect
-    .poll(() => rowOf(moving.at(-1)?.meaning ?? "").querySelector(picture))
-    .not.toBeNull();
-  expect(shown()).toHaveLength(1);
-  expect(step()).toBe("0");
+  expect(shown()).toHaveLength(0);
   await say(app);
   await expect.poll(step).toBe("1");
   expect(shown()).toHaveLength(1);
+  expect(rowOf(moving.at(-1)?.meaning ?? "").querySelector(picture)).not.toBeNull();
 });
 
 test("a word without a picture shows none", async () => {
-  await open({ movingPictures: { load: () => Promise.resolve(undefined) } });
+  const app = await open({ movingPictures: { load: () => Promise.resolve(undefined) } });
   await word("big").click();
-  await expect.element(word("big")).toHaveAttribute("aria-current", "true");
+  await say(app);
   expect(shown()).toHaveLength(0);
 });
 
@@ -74,27 +71,26 @@ test("pictures that do not load leave the words as they are", async () => {
     movingPictures: { load: () => Promise.reject(new Error("no connection")) },
   });
   await word("big").click();
+  await say(app);
   expect(app.audio.started).toHaveLength(1);
   expect(shown()).toHaveLength(0);
 });
 
-test("the picture waits until the word was said, and goes one step further the next time", async () => {
+test("no picture is there while the voice speaks, and it goes one step further the next time", async () => {
   const app = await open();
-  await word("big").click();
-  await expect.poll(step).toBe("0");
-  app.audio.setClipTime({ position: 0.05, length: longestClip });
-  await framesPassed();
-  expect(step()).toBe("0");
-  await say(app);
-  await expect.poll(step).toBe("1");
-  await end(app, "big");
-  await word("big").click();
-  expect(step()).toBe("1");
-  await say(app);
-  await expect.poll(step).toBe("2");
+  for (const wanted of ["1", "2", "1"]) {
+    await word("big").click();
+    app.audio.setClipTime({ position: 0.05, length: longestClip });
+    await framesPassed();
+    expect(shown()).toHaveLength(0);
+    await say(app);
+    await expect.poll(step).toBe(wanted);
+    await end(app, "big");
+    expect(step()).toBe(wanted);
+  }
 });
 
-test("a word that is stopped before its end moves nothing", async () => {
+test("a word that is stopped before its end shows no picture", async () => {
   const app = await open();
   await word("big").click();
   app.audio.setClipTime({ position: 0.05, length: longestClip });
@@ -102,7 +98,7 @@ test("a word that is stopped before its end moves nothing", async () => {
   await word("big").click();
   await expect.element(word("big")).not.toHaveAttribute("aria-current");
   await framesPassed();
-  expect(step()).toBe("0");
+  expect(shown()).toHaveLength(0);
 });
 
 test("once both steps were seen, there is only the first, also on another day", async () => {
@@ -114,22 +110,23 @@ test("once both steps were seen, there is only the first, also on another day", 
     await expect.poll(step).toBe(wanted);
     await end(app, "big");
   }
-  await word("fast").click();
-  await say(app);
-  await end(app, "fast");
-  await word("fast").click();
-  await say(app);
-  await expect.poll(step).toBe("2");
+  for (const wanted of ["1", "2"]) {
+    await word("fast").click();
+    await say(app);
+    await expect.poll(step).toBe(wanted);
+    await end(app, "fast");
+  }
   expect([...local.values()]).toContain("word-big word-fast");
 });
 
 test("only the word that played last has a picture", async () => {
-  await open();
-  await word("big").click();
-  await expect.poll(() => shown().length).toBe(1);
-  await word("fast").click();
-  await expect.poll(() => rowOf("fast").querySelector(picture)).not.toBeNull();
-  expect(shown()).toHaveLength(1);
+  const app = await open();
+  for (const meaning of ["big", "fast"]) {
+    await word(meaning).click();
+    await say(app);
+    await expect.poll(() => rowOf(meaning).querySelector(picture)).not.toBeNull();
+    expect(shown()).toHaveLength(1);
+  }
 });
 
 test("with reduced motion nothing moves on both steps", async () => {
@@ -147,7 +144,6 @@ test("without that wish the picture moves, and stands still in the end", async (
   await setMotion("no-preference");
   const app = await open();
   await word("fast").click();
-  await expect.poll(step).toBe("0");
   await say(app);
   await expect.poll(movements).not.toEqual([]);
   await expect.poll(movements, { timeout: 3000 }).toEqual([]);
@@ -194,9 +190,10 @@ test.each([
 });
 
 test("the row keeps its height and its words their place when a picture comes", async () => {
-  await open();
+  const app = await open();
   const before = places();
   await word("big").click();
+  await say(app);
   await expect.poll(() => shown().length).toBe(1);
   expect(places()).toEqual(before);
 });
@@ -204,8 +201,9 @@ test("the row keeps its height and its words their place when a picture comes", 
 test("with text twice as large there is no room, so no picture shows", async () => {
   await page.viewport(360, 740);
   await zoomText(2);
-  await open();
+  const app = await open();
   await word("big").click();
+  await say(app);
   await expect.poll(() => shown().length).toBe(1);
   expect(shown()[0]?.checkVisibility()).toBe(false);
 });

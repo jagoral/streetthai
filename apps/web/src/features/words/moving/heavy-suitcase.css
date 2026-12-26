@@ -6,12 +6,11 @@
   }
 }
 
-.heavy-dent {
-  transform: scaleY(0.01);
-  transform-origin: 44px -19px;
-
+/* The earth of the hollow goes down with the case, and is out of sight in the ground below. */
+.heavy-earth {
   :is([data-step="1"], [data-step="2"]) & {
-    transform: none;
+    opacity: 0;
+    transform: translateY(15px);
   }
 }
 
@@ -35,12 +34,6 @@
   }
 }
 
-.heavy-flat {
-  :is([data-step="1"], [data-step="2"]) & {
-    opacity: 0;
-  }
-}
-
 .heavy-handle {
   [data-step="2"] & {
     opacity: 0;
@@ -53,12 +46,12 @@
       animation: heavy-fall 620ms;
     }
 
-    & .heavy-dent {
-      animation: heavy-dent 620ms;
+    & .heavy-earth {
+      animation: heavy-earth 620ms;
     }
 
-    & .heavy-flat {
-      animation: heavy-flat 620ms step-end;
+    & .heavy-top {
+      animation: heavy-top 620ms step-end;
     }
 
     & .heavy-elephant {
@@ -100,11 +93,11 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .moving-picture :is(.heavy-case, .heavy-dent) {
+  .moving-picture .heavy-case {
     transform: none;
   }
 
-  .heavy-flat {
+  .moving-picture .heavy-earth {
     opacity: 0;
   }
 }
@@ -121,11 +114,11 @@
   }
 
   72% {
-    transform: translateY(3px);
+    transform: translateY(-1px);
   }
 }
 
-@keyframes heavy-flat {
+@keyframes heavy-top {
   0% {
     opacity: 1;
   }
@@ -135,15 +128,18 @@
   }
 }
 
-@keyframes heavy-dent {
+@keyframes heavy-earth {
   0%,
   54% {
-    transform: scaleY(0.01);
+    opacity: 1;
+    transform: none;
     animation-timing-function: var(--ease-settle);
   }
 
-  72% {
-    transform: scaleY(1.23);
+  80%,
+  99% {
+    opacity: 1;
+    transform: translateY(15px);
   }
 }
 

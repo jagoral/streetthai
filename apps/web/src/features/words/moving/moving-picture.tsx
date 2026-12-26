@@ -13,11 +13,13 @@ export function MovingPicture({ drawing: Drawing, ...options }: MovingPicturePro
   const step = usePictureStep(options);
   return (
     <span aria-hidden="true" className="moving-picture-room">
-      <span data-slot="moving-picture" data-step={step} className="moving-picture">
-        <svg viewBox="0 -86 166 86" className="moving-drawing">
-          <Drawing />
-        </svg>
-      </span>
+      {step !== undefined && (
+        <span data-slot="moving-picture" data-step={step} className="moving-picture">
+          <svg viewBox="0 -86 166 86" className="moving-drawing">
+            <Drawing />
+          </svg>
+        </span>
+      )}
     </span>
   );
 }

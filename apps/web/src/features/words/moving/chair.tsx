@@ -4,7 +4,7 @@ export interface ChairProps {
   isOld?: boolean;
 }
 
-/** It stands with its feet on the point 0, 0. The old one has cracks, and a spider lived under it. */
+/** It stands with its feet on the point 0, 0. The old one has cracks. */
 export function Chair({ seat, frame, isOld = false }: ChairProps) {
   return (
     <>
@@ -16,23 +16,14 @@ export function Chair({ seat, frame, isOld = false }: ChairProps) {
       <rect x="-19" y="-22" width="38" height="3.5" rx="1.7" fill={frame} />
       <path d="M-15 -19V-1M15 -19V-1" stroke={seat} strokeWidth="5" strokeLinecap="round" />
       {isOld && (
-        <>
-          <path
-            d="M-15 -53L-8 -52L-5 -54L2 -52M-18 -24L-11 -23L-8 -25L-2 -23.500"
-            fill="none"
-            stroke="#6f625b"
-            strokeWidth="1.6"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          />
-          <path
-            d="M12 -19L0 -3M12 -19L-6 -13M12 -19L11 -2M5 -16.500Q4.500 -11 11.500 -11M-1 -14.500Q-1 -6 11 -6"
-            fill="none"
-            stroke="#8e98a6"
-            strokeWidth="1.1"
-            className="old-web"
-          />
-        </>
+        <path
+          d="M-15 -53L-8 -52L-5 -54L2 -52M-18 -24L-11 -23L-8 -25L-2 -23.500"
+          fill="none"
+          stroke="#6f625b"
+          strokeWidth="1.6"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
       )}
     </>
   );

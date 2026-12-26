@@ -3,7 +3,7 @@
   transform-origin: 83px -5px;
 
   :is([data-step="1"], [data-step="2"]) & {
-    transform: scale(0.16);
+    transform: scale(0.2);
   }
 }
 
@@ -15,16 +15,8 @@
   }
 }
 
-.small-look {
-  transform-origin: 6px -9px;
-
-  [data-step="2"] & {
-    transform: rotate(26deg);
-  }
-}
-
-.small-eye {
-  transform-origin: 9.5px -10.5px;
+[data-step="2"] .small-ant .ant-head {
+  transform: rotate(26deg);
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -37,15 +29,11 @@
       animation: small-walk 900ms linear;
     }
 
-    & .small-leg {
-      animation: small-stride 90ms linear 10 alternate;
+    & .small-ant .ant-leg {
+      animation: ant-stride 90ms linear 10 alternate;
     }
 
-    & g:nth-of-type(2) > .small-leg {
-      animation-direction: alternate-reverse;
-    }
-
-    & .small-look {
+    & .small-ant .ant-head {
       animation: small-look 420ms var(--ease-spring) 1000ms backwards;
     }
 
@@ -53,7 +41,7 @@
       animation: small-hop 260ms var(--ease-settle) 1350ms;
     }
 
-    & .small-eye {
+    & .small-ant .ant-eye {
       animation: moving-blink 200ms linear 1750ms;
     }
   }
@@ -61,14 +49,14 @@
 
 @media (prefers-reduced-motion: reduce) {
   .moving-picture .small-size {
-    transform: scale(0.16);
+    transform: scale(0.2);
   }
 
   .moving-picture .small-ant {
     transform: none;
   }
 
-  .moving-picture .small-look {
+  .moving-picture .small-ant .ant-head {
     transform: rotate(26deg);
   }
 }
@@ -96,23 +84,13 @@
   }
 
   88% {
-    transform: scale(0.16, 0.13);
+    transform: scale(0.2, 0.165);
   }
 }
 
 @keyframes small-walk {
   0% {
     transform: translateX(80px);
-  }
-}
-
-@keyframes small-stride {
-  from {
-    transform: rotate(-22deg);
-  }
-
-  to {
-    transform: rotate(22deg);
   }
 }
 
@@ -124,6 +102,6 @@
 
 @keyframes small-hop {
   45% {
-    transform: translateY(-7px) scale(0.16);
+    transform: translateY(-7px) scale(0.2);
   }
 }

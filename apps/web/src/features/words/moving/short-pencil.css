@@ -34,6 +34,22 @@
   }
 }
 
+.short-ant {
+  transform: translateX(172px);
+
+  [data-step="2"] & {
+    transform: none;
+  }
+}
+
+.short-lift {
+  transform-origin: 34px -16px;
+
+  [data-step="2"] & {
+    transform: translateY(-15px) rotate(-5deg);
+  }
+}
+
 @media (prefers-reduced-motion: no-preference) {
   [data-step="1"] {
     & .short-body {
@@ -62,8 +78,20 @@
       animation: short-again-shadow 500ms;
     }
 
-    & .short-hop {
-      animation: short-hop 300ms 750ms 2;
+    & .short-ant {
+      animation: short-come 1000ms linear;
+    }
+
+    & .short-ant .ant-leg {
+      animation: ant-stride 90ms linear 11 alternate;
+    }
+
+    & .short-lift {
+      animation: short-lift 560ms var(--ease-settle) 1100ms backwards;
+    }
+
+    & .short-ant .ant-eye {
+      animation: moving-blink 200ms linear 1950ms;
     }
   }
 }
@@ -247,14 +275,22 @@
   }
 }
 
-@keyframes short-hop {
+@keyframes short-come {
+  0% {
+    transform: translateX(172px);
+  }
+}
+
+@keyframes short-lift {
   0% {
     transform: none;
-    animation-timing-function: cubic-bezier(0.2, 0.6, 0.4, 1);
   }
 
-  50% {
-    transform: translateY(-9px);
-    animation-timing-function: cubic-bezier(0.6, 0, 0.8, 0.4);
+  40% {
+    transform: translateY(-7px) rotate(4deg);
+  }
+
+  55% {
+    transform: translateY(-4px);
   }
 }

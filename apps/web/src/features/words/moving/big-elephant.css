@@ -6,15 +6,7 @@
   }
 
   [data-step="2"] & {
-    transform: translate(4px, 4px) scale(2);
-  }
-}
-
-.big-trunk {
-  transform: translateY(70px);
-
-  [data-step="2"] & {
-    transform: none;
+    transform: translate(8px, 20px) scale(1.62);
   }
 }
 
@@ -31,7 +23,7 @@
 }
 
 [data-step="2"] .big-size .big-head {
-  transform: translate(3px, 29px);
+  transform: translate(2px, 14px);
   transition: transform 520ms var(--ease-settle) 700ms;
 }
 
@@ -54,10 +46,6 @@
 
   [data-step="1"] .big-size .moving-eye {
     animation: moving-blink 200ms linear 1050ms;
-  }
-
-  [data-step="2"] .big-trunk {
-    animation: big-trunk 520ms var(--ease-settle) 860ms backwards;
   }
 
   [data-step="2"] .big-size .moving-eye {
@@ -116,7 +104,7 @@
   }
 
   78% {
-    transform: translate(4px, 4px) scale(2.04, 2.12);
+    transform: translate(8px, 20px) scale(1.65, 1.71);
   }
 }
 
@@ -133,11 +121,5 @@
 
   65% {
     transform: rotate(14deg);
-  }
-}
-
-@keyframes big-trunk {
-  0% {
-    transform: translateY(70px);
   }
 }

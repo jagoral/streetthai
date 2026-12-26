@@ -6,18 +6,21 @@ const handle = "M-5 -18V-23H5V-18";
 export function HeavySuitcase() {
   return (
     <>
-      <path d="M-5 -19H10.500V20H-5ZM77.500 -19H200V20H77.500Z" fill="#cbdcc4" />
-      <path d="M-5 -19H10M78 -19H200" stroke="#9db492" strokeWidth="2.4" />
-      <path d="M10 -19H78" stroke="#9db492" strokeWidth="2.4" className="heavy-flat" />
-      <g className="heavy-dent">
-        <path d="M10 -19C21 -19 19 -6 29 -6H59C69 -6 67 -19 78 -19V4000H10Z" fill="#cbdcc4" />
+      <path d="M-5 -19H10C21 -19 19 -6 29 -6H59C69 -6 67 -19 78 -19H200V20H-5Z" fill="#cbdcc4" />
+      <path
+        d="M-5 -19H10C21 -19 19 -6 29 -6H59C69 -6 67 -19 78 -19H200"
+        fill="none"
+        stroke="#9db492"
+        strokeWidth="2.4"
+      />
+      <g className="heavy-earth">
         <path
-          d="M10 -19C21 -19 19 -6 29 -6H59C69 -6 67 -19 78 -19"
-          fill="none"
-          stroke="#9db492"
-          strokeWidth="2.4"
-          vectorEffect="non-scaling-stroke"
+          d="M9 -19H79C67 -17 69 -4 59 -4H29C19 -4 21 -17 9 -19Z"
+          fill="#cbdcc4"
+          stroke="#cbdcc4"
+          strokeWidth="1.5"
         />
+        <path d="M8 -19H80" stroke="#9db492" strokeWidth="2.4" className="heavy-top" />
       </g>
       <g className="heavy-case">
         <g transform="translate(47 -6)">

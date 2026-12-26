@@ -16,7 +16,7 @@
 
 .slow-walk {
   :is([data-step="1"], [data-step="2"]) & {
-    transform: translateX(7px);
+    transform: translateX(15px);
   }
 }
 
@@ -83,13 +83,13 @@
 
   45%,
   55% {
-    transform: translateX(3.5px);
+    transform: translateX(7.5px);
   }
 }
 
 @keyframes slow-foot {
   40% {
-    transform: translate(2.5px, -4px) rotate(-14deg);
+    transform: translate(4px, -5px) rotate(-14deg);
   }
 
   80% {

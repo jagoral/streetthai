@@ -17,14 +17,6 @@
   }
 }
 
-.old-web {
-  opacity: 0;
-
-  :is([data-step="1"], [data-step="2"]) & {
-    opacity: 1;
-  }
-}
-
 .old-dust {
   fill: #cfc8c0;
   opacity: 0;
@@ -50,10 +42,6 @@
 
     & .old-spark {
       animation: old-fade 400ms linear;
-    }
-
-    & .old-web {
-      animation: old-web 1300ms linear;
     }
 
     & .old-lean {
@@ -85,10 +73,6 @@
     opacity: 0;
   }
 
-  .moving-picture .old-web {
-    opacity: 1;
-  }
-
   .moving-picture:not([data-step="2"]) .old-lean {
     transform: rotate(4deg);
   }
@@ -97,13 +81,6 @@
 @keyframes old-fade {
   0% {
     opacity: 1;
-  }
-}
-
-@keyframes old-web {
-  0%,
-  50% {
-    opacity: 0;
   }
 }
 

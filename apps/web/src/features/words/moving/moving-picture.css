@@ -48,7 +48,7 @@
   bottom: 0;
   width: 100%;
   overflow: visible;
-  transition: opacity 140ms var(--ease-settle);
+  transition: opacity 220ms var(--ease-settle);
 
   @starting-style {
     opacity: 0;
@@ -79,5 +79,29 @@
 @keyframes moving-blink {
   50% {
     transform: scaleY(0.1);
+  }
+}
+
+.ant-head {
+  transform-origin: 6px -9px;
+}
+
+.ant-eye {
+  transform-origin: 9.5px -10.5px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-step] g:nth-of-type(even) > .ant-leg {
+    animation-direction: alternate-reverse !important;
+  }
+}
+
+@keyframes ant-stride {
+  from {
+    transform: rotate(-18deg);
+  }
+
+  to {
+    transform: rotate(18deg);
   }
 }

@@ -7,7 +7,7 @@ export function SlowTortoise() {
       <path d="M146 -5V-32" stroke="#8f6038" strokeWidth="2" strokeLinecap="round" />
       <path d="M146 -32L159 -27.500L146 -22Z" fill="#e2583e" />
       <g className="slow-walk">
-        <g transform="translate(42 -5)">
+        <g transform="translate(38 -5)">
           <Tortoise hasHeadband />
         </g>
       </g>

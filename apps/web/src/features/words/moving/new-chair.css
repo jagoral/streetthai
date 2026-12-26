@@ -70,10 +70,6 @@
       animation-delay: 850ms;
     }
 
-    & .new-spark + .new-spark + .new-spark .moving-spark {
-      animation-delay: 1000ms;
-    }
-
     & .duck-eye {
       animation: moving-blink 200ms linear 1500ms;
     }
@@ -81,7 +77,7 @@
 
   [data-step="2"] {
     & .new-turn {
-      animation: new-turn 420ms ease-in-out 150ms backwards;
+      animation: new-turn 420ms 150ms backwards;
     }
 
     & .new-own-label {
@@ -90,10 +86,6 @@
 
     & .new-duck-spark .moving-spark {
       animation: new-spark 420ms var(--ease-spring) 650ms backwards;
-    }
-
-    & .new-duck-spark + .new-duck-spark .moving-spark {
-      animation-delay: 800ms;
     }
 
     & .duck-eye {
@@ -167,9 +159,20 @@
   }
 }
 
+/* It turns at the top of a small hop, so that nobody sees it from the front. */
 @keyframes new-turn {
   0% {
     transform: none;
+    animation-timing-function: cubic-bezier(0.2, 0.6, 0.4, 1);
+  }
+
+  49.9% {
+    transform: translateY(-12px);
+  }
+
+  50% {
+    transform: translateY(-12px) scaleX(-1);
+    animation-timing-function: cubic-bezier(0.6, 0, 0.8, 0.4);
   }
 }
 

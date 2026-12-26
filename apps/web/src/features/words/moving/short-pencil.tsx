@@ -1,4 +1,6 @@
-/** Two pencils of the same length, until one of them is only a rubber and a point. */
+import { Ant } from "./ant.tsx";
+
+/** Two pencils of the same length, until one of them is so short that an ant can lift it. */
 export function ShortPencil() {
   return (
     <>
@@ -11,7 +13,12 @@ export function ShortPencil() {
       <g className="short-shadow">
         <ellipse cx="82" cy="-7" rx="66" ry="2.4" className="moving-shadow" />
       </g>
-      <g className="short-hop">
+      <g className="short-ant">
+        <g transform="translate(31 -4) scale(-1.05 1.05)">
+          <Ant />
+        </g>
+      </g>
+      <g className="short-lift">
         <g transform="translate(16 -16)">
           <g className="short-body">
             <Body coat="#ffd257" shade="#dfa93a" />

@@ -1,5 +1,5 @@
 .long-size {
-  transform: translate(21px, -5px) scale(0.72);
+  transform: translate(26px, -5px) scale(0.72);
 }
 
 /* The front and the middle move by the same numbers: 32 units of body at rest, and 1/32 of scale for each more. */
@@ -9,11 +9,11 @@
 
 [data-step="1"] {
   & .long-front {
-    transform: translateX(75px);
+    transform: translateX(68px);
   }
 
   & .long-middle {
-    transform: scaleX(3.344);
+    transform: scaleX(3.125);
   }
 
   & .long-head {
@@ -31,7 +31,7 @@
   }
 
   & .long-back {
-    transform: translateX(112px);
+    transform: translateX(106px);
   }
 }
 
@@ -39,7 +39,7 @@
   transform: translateX(-190px);
 
   [data-step="2"] & {
-    transform: translateX(-46px);
+    transform: translateX(-52px);
   }
 }
 
@@ -117,7 +117,7 @@
 @media (prefers-reduced-motion: reduce) {
   .moving-picture:not([data-step="2"]) {
     & .long-size {
-      transform: translate(10px, -5px) scale(0.42);
+      transform: translate(12px, -5px) scale(0.42);
     }
 
     & .long-front {
@@ -136,7 +136,7 @@
   }
 
   88% {
-    transform: translateX(80px);
+    transform: translateX(73px);
   }
 }
 
@@ -146,19 +146,19 @@
   }
 
   88% {
-    transform: scaleX(3.5);
+    transform: scaleX(3.281);
   }
 }
 
 @keyframes long-front-on {
   0% {
-    transform: translateX(75px);
+    transform: translateX(68px);
   }
 }
 
 @keyframes long-middle-on {
   0% {
-    transform: scaleX(3.344);
+    transform: scaleX(3.125);
   }
 }
 

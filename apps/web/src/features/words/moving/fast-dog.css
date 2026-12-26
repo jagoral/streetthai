@@ -61,7 +61,7 @@
     }
 
     & .fast-shadow {
-      animation: fast-shadow 1900ms;
+      animation: fast-shadow 1700ms linear;
     }
 
     & .fast-lines {
@@ -169,22 +169,20 @@
   }
 }
 
-/* It stays behind when the dog leaves, looks for it, and slides under it when it has long stopped. */
+/* It leaves with the dog, and slides under it when the dog has long stopped. */
 @keyframes fast-shadow {
-  0%,
-  22% {
+  0% {
     transform: none;
-    animation-timing-function: ease-in;
   }
 
-  40% {
+  10.6% {
     transform: translateX(150px);
   }
 
-  40.01%,
-  58% {
+  10.61%,
+  60% {
     transform: translateX(-300px);
-    animation-timing-function: ease-in-out;
+    animation-timing-function: cubic-bezier(0.4, 0, 0.3, 1);
   }
 
   90% {
