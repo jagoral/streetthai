@@ -1,4 +1,9 @@
-import type { ContentCatalog, PhraseSummary, WordSetSummary } from "@streetthai/content";
+import {
+  conversationPhrases,
+  type ContentCatalog,
+  type PhraseSummary,
+  type WordSetSummary,
+} from "@streetthai/content";
 import type { SetOrigin } from "../saved/list-search.ts";
 
 /** The way from a phrase to the Word Set that helps with it. */
@@ -22,7 +27,8 @@ export function wordsOfPhrase(
   const way = ways.find(({ phrase }) => phrase === id);
   const set = wordSets.find((one) => one.id === way?.set);
   if (way === undefined || set === undefined || fullerVersion(id) !== undefined) return undefined;
-  return { label: way.label, set };
+  const isOwn = way.phrase === conversationPhrases.exampleCountry && set.phrase.meaning !== theUk;
+  return { label: isOwn ? "To name another country" : way.label, set };
 }
 
 /** The phrase whose page opened the Word Set `id`, by the origin that its address names. */
@@ -43,6 +49,9 @@ export function leadsInCircle(
 ): boolean {
   return from === "phrase" && ways.some((way) => way.set === id && way.phrase === phrase.id);
 }
+
+/** What the card says until the Learner has named another country in the first conversation. */
+const theUk = "I'm from the UK.";
 
 const ways = [
   { phrase: "how-much", label: "To understand the price", set: "numbers" },
