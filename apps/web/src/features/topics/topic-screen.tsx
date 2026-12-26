@@ -10,7 +10,6 @@ import { Link, useHydrated, useNavigate } from "@tanstack/react-router";
 import { Fragment, useId, useState, type ReactNode } from "react";
 import type { AudioPlayer } from "../../audio/audio-player.ts";
 import type { ListAccess } from "../../billing/last-access.ts";
-import { textPressClassName } from "../../components/action-class.ts";
 import { Chevron } from "../../components/chevron.tsx";
 import { DeviceMarks, hiddenForPlace } from "../../components/device-marks.tsx";
 import { ScreenFrame, stayingHeaderClassName } from "../../components/screen-frame.tsx";
@@ -37,6 +36,7 @@ import { FinishedNote } from "./finished-note.tsx";
 import type { StrokeLook } from "./line-strokes.tsx";
 import { doneIds, progressIn } from "./opened-phrases.ts";
 import type { Places } from "./places.ts";
+import { RepeatLink, quietLinkClassName } from "./repeat-link.tsx";
 import { pressAct, topicAct, type TopicAct } from "./topic-act.ts";
 import { NotOpenedLine } from "./not-opened-line.tsx";
 import { TopicActWords } from "./topic-act-words.tsx";
@@ -285,15 +285,14 @@ export function TopicScreen({
                   </p>
                 </>
               )}
-              <Link
-                to="/"
-                className={cn(
-                  textPressClassName,
-                  "touch-control mt-1 inline-flex min-h-11 items-center text-ui-md font-medium underline underline-offset-4",
+              <div className="flex flex-wrap gap-x-6 pt-1">
+                {act.repeat && (
+                  <RepeatLink repeat={act.repeat} list={list} focusReturn={focusReturn} />
                 )}
-              >
-                Go to Home
-              </Link>
+                <Link to="/" className={quietLinkClassName}>
+                  Go to Home
+                </Link>
+              </div>
             </div>
           </div>
         )}
