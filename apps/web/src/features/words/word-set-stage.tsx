@@ -141,9 +141,7 @@ export function WordSetStage({
               ) : (
                 <span>{countSetWords(set)}</span>
               )}
-              {set.hasPreviewAudio && (state === "ready" || isWaiting) && (
-                <span>AI voice</span>
-              )}
+              {set.hasPreviewAudio && (state === "ready" || isWaiting) && <span>AI voice</span>}
               <span aria-live="polite">{playAll.message}</span>
               <SaidLine playAll={playAll} />
             </p>

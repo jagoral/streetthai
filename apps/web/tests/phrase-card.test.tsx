@@ -397,9 +397,9 @@ test("Show to a local fills the screen with the Thai of the chosen voice and pla
   expect(thai.textContent).toBe(card.lines.male.thai);
   expect(Number.parseFloat(getComputedStyle(thai).fontSize)).toBeGreaterThanOrEqual(48);
 
-  await full.getByRole("button", { name: "Play it out loud Preview Audio" }).click();
+  await full.getByRole("button", { name: "Play it out loud AI voice" }).click();
   expect(audio.started).toEqual([fixtureClipUrl]);
-  await expect.element(full.getByRole("button", { name: "Stop Preview Audio" })).toBeVisible();
+  await expect.element(full.getByRole("button", { name: "Stop AI voice" })).toBeVisible();
 });
 
 test("a finger pulls the More sheet down, and letting go closes it", async () => {

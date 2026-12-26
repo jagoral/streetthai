@@ -158,7 +158,7 @@ export function DishScreen({
           <WhoSaysWhich className="text-ui-md text-pretty" />
           <p className="text-ui-md text-pretty [@media(height>=50rem)]:hidden">{whatTheLinesAre}</p>
           {sentence.clip?.source === "preview" && (
-            <p className="text-ui-sm text-muted-foreground">Preview Audio</p>
+            <p className="text-ui-sm text-muted-foreground">AI voice</p>
           )}
         </div>
       </div>
