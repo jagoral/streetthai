@@ -188,7 +188,7 @@ export function PriceQuestionStage({
         className="flex w-full max-w-415 flex-1 shrink-0 flex-col pt-4.5 outline-none snug:pt-5.5 roomy:pt-8.5 grand:pt-13"
       >
         <p className="min-h-5 shrink-0 text-ui-sm text-muted-foreground grand:text-ui-md">
-          {line.clip?.source === "preview" && "Preview Audio"}
+          {line.clip?.source === "preview" && "AI voice"}
         </p>
         <h1
           ref={title}

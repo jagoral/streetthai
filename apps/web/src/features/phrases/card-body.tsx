@@ -168,7 +168,7 @@ export function CardBody({
               <span className="text-ui-md font-medium text-foreground">
                 {large === undefined ? "You say" : "They may say"}
               </span>{" "}
-              {line.clip?.source === "preview" && <span>Preview Audio</span>}
+              {line.clip?.source === "preview" && <span>AI voice</span>}
             </p>
             <h1
               tabIndex={-1}

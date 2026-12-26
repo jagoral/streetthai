@@ -223,7 +223,7 @@ function Order({ dish, audio, slower, voice, onVoiceChange, memory, motion }: Or
   });
   const ride = useBallRide({ playback, line: sentence, motion, carry: audio });
   useStageKeys({ " ": url === undefined ? undefined : playback.toggle });
-  const note = sentence.clip?.source === "preview" ? "Preview Audio" : undefined;
+  const note = sentence.clip?.source === "preview" ? "AI voice" : undefined;
 
   return (
     <div

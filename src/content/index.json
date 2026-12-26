@@ -2417,7 +2417,7 @@
       {
         "id": "no-bag",
         "status": "generated",
-        "meaning": "I don't need a bag.",
+        "meaning": "I don't want a bag.",
         "tones": {
           "male": "falling",
           "female": "falling"

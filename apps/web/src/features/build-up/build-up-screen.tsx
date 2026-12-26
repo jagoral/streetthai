@@ -273,7 +273,7 @@ export function BuildUpScreen({
                                 You say{" "}
                               </span>
                             )}
-                            {lines[voice].clip?.source === "preview" && <span>Preview Audio</span>}
+                            {lines[voice].clip?.source === "preview" && <span>AI voice</span>}
                           </p>
                           <Title
                             tabIndex={-1}

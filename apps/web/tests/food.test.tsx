@@ -101,7 +101,7 @@ test("the dish page shows the name, the polite word, the strokes, Show the vendo
   mountDish(dish);
 
   await expect.element(page.getByRole("heading", { level: 1, name: dish.name })).toBeVisible();
-  await expect.element(page.getByText("Preview Audio")).toBeVisible();
+  await expect.element(page.getByText("AI voice")).toBeVisible();
   const main = page.getByRole("main").element();
   expectStrokes(dish.sentences.male);
   expect(controlNames(main)).toEqual([
@@ -117,7 +117,7 @@ test("the dish page shows the name, the polite word, the strokes, Show the vendo
 
   await openVendor();
   const vendor = page.getByRole("dialog").element();
-  expect(controlNames(vendor)).toEqual(["Close", "Play it out loudPreview Audio"]);
+  expect(controlNames(vendor)).toEqual(["Close", "Play it out loudAI voice"]);
   for (const screen of [main, vendor]) {
     const besideTheWarning = screen.textContent.split(notEverything);
     expect(besideTheWarning, "the warning stands there once, word for word").toHaveLength(2);
@@ -334,7 +334,7 @@ test.each(["light", "dark"] as const)(
 
     await openVendor();
     expect(inkButtons(page.getByRole("dialog").element(), primary)).toEqual([
-      "Play it out loudPreview Audio",
+      "Play it out loudAI voice",
     ]);
   },
 );
