@@ -102,10 +102,10 @@ function packOf(topic: (typeof topics)[number]) {
     prices: [],
     dishes: [],
     words: [
+      ...phrases.flatMap(({ moreLines }) => (moreLines?.lines ?? []).map(wordOf)),
       ...own.flatMap(({ steps }) =>
         steps.flatMap((step, index) => ("id" in step ? [wordOf(step, index)] : [])),
       ),
-      ...phrases.flatMap(({ moreLines }) => (moreLines?.lines ?? []).map(wordOf)),
     ],
     buildUps: own.map(({ verb, steps }) => ({
       id: `build-up-${verb}`,
