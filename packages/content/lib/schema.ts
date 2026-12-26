@@ -318,7 +318,13 @@ export const studioPackSchema = z
     ),
   );
 
-export type Syllable = z.infer<typeof syllableSchema>;
+export type Syllable = z.infer<typeof syllableSchema> & {
+  /**
+   * Only on a word that the Learner wrote, such as their name, which no pack holds: how large it stands beside the
+   * Sound Spelling. The app knows no tone for it.
+   */
+  readonly ownScale?: number;
+};
 
 export type Clip = z.infer<typeof clipSchema>;
 

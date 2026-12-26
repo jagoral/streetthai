@@ -3,7 +3,7 @@ import { getRouteApi, useNavigate } from "@tanstack/react-router";
 import { useEffect, useRef } from "react";
 import { useAccess } from "../../billing/access-store.ts";
 import { forgetListStart } from "../../lib/list-start.ts";
-import { useCountryHint } from "../conversation/own-country.ts";
+import { useOwnHint } from "../conversation/own-words.ts";
 import { listSearch } from "../saved/list-search.ts";
 import { openRowBeside } from "../saved/saved-rows.ts";
 import { useSetBehind, useSimpleBehind } from "../saved/use-list-name.ts";
@@ -53,7 +53,7 @@ export function PhrasePageOnPhone({ onMeet }: Pick<PhraseCardScreenProps, "onMee
   const { list } = saved;
   const navigate = useNavigate();
   const opensWithReply = useAtReplies();
-  const countryHint = useCountryHint();
+  const ownHint = useOwnHint();
   const set = useSetBehind(content.wordSets);
   const simple = useSimpleBehind(content, card.id);
   useReturnToRow(simple, stage);
@@ -80,8 +80,13 @@ export function PhrasePageOnPhone({ onMeet }: Pick<PhraseCardScreenProps, "onMee
   if (topic === undefined) return null;
   const isInTopic = !standsAlone && list !== "saved";
   const aside = ({ id }: Pick<PhraseCard, "id">) => {
-    const hint = countryHint(id);
-    if (hint !== undefined) return <p className="text-ui-md text-muted-foreground">{hint}</p>;
+    const hint = ownHint(id);
+    if (hint !== undefined)
+      return (
+        <p data-slot="own-hint" className="text-ui-md text-muted-foreground">
+          {hint}
+        </p>
+      );
     if (!isInTopic) return undefined;
     const buildUp = topic.scenes
       .flatMap(({ buildUps }) => buildUps)

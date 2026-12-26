@@ -1,14 +1,15 @@
 import { wordsOfPhrase } from "../features/words/phrase-words.ts";
-import { conversationPhrases, phraseGate, type TopicPhrase } from "@streetthai/content";
+import { phraseGate, type TopicPhrase } from "@streetthai/content";
 import { Navigate, ScriptOnce, createFileRoute, notFound, redirect } from "@tanstack/react-router";
 import { useEffect } from "react";
 import { useAccess } from "../billing/access-store.ts";
 import { ScreenFrame } from "../components/screen-frame.tsx";
 import {
-  countryMark,
-  useCountryHint,
-  useCountryMark,
-} from "../features/conversation/own-country.ts";
+  ownMark,
+  useOwnHint,
+  useOwnMark,
+  withoutName,
+} from "../features/conversation/own-words.ts";
 import { useLearnerVoiceChoice } from "../features/learner/use-learner-voice.ts";
 import { PhrasePageOnPhone } from "../features/phrases/phrase-page-on-phone.tsx";
 import { PhraseVoicesProvider, usePhraseVoices } from "../features/phrases/phrase-voices.tsx";
@@ -39,14 +40,19 @@ export const Route = createFileRoute("/phrases/$id")({
     if (card === undefined) throw notFound();
     return { card };
   },
-  head: ({ loaderData }) => pageTitle(loaderData && asTitle(loaderData.card.meaning)),
+  head: ({ params, match }) => {
+    const { phrases } = withoutName(match.context.content);
+    const meaning = phrases.find(({ id }) => id === params.id)?.meaning;
+    return pageTitle(meaning && asTitle(meaning));
+  },
   component: PhrasePages,
 });
 
 function PhrasePages() {
   const { card } = Route.useLoaderData();
   const { content, db, stage, saved, firstSave, clock, listScroll } = Route.useRouteContext();
-  useCountryMark(card);
+  useOwnMark(card);
+  const mark = ownMark(card);
   const list = useListName();
   const { list: otherList, set, simple } = Route.useSearch();
   const onMeet = useRememberPlace(card, (otherList ?? set ?? simple) === undefined);
@@ -61,7 +67,7 @@ function PhrasePages() {
         phraseId={card.id}
         onFirstSave={() => listScroll.forget("phrases")}
       >
-        {card.id === conversationPhrases.exampleCountry && <ScriptOnce>{countryMark}</ScriptOnce>}
+        {mark !== undefined && <ScriptOnce>{mark}</ScriptOnce>}
         <ByWidth
           phone={<PhraseOnPhone onMeet={onMeet} />}
           desktop={<PhraseOnDesktop onMeet={onMeet} />}
@@ -127,7 +133,7 @@ function PhraseOnDesktop({ onMeet }: PhrasePageProps) {
   const fuller = content.fullerVersion(card.id);
   const standsAlone = saved.list !== undefined || set !== undefined || simple !== undefined;
   const opensReplies = useAtReplies();
-  const countryHint = useCountryHint();
+  const ownHint = useOwnHint();
   if (phraseGate(card, access) === "locked") {
     const search = { phrase: card.id, ...listSearch(saved.list), ...simpleSearch(simple) };
     return <Navigate to="/plans" search={search} replace />;
@@ -150,7 +156,7 @@ function PhraseOnDesktop({ onMeet }: PhrasePageProps) {
       set={set}
       simple={simple}
       words={standsAlone ? undefined : wordsOfPhrase(content, card.id)}
-      hint={countryHint(card.id)}
+      hint={ownHint(card.id)}
       fuller={
         fuller && {
           id: fuller.id,
