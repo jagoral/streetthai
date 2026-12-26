@@ -17,7 +17,7 @@ export function TasteLine({ slug, className }: DishTasteProps) {
       data-slot="taste"
       className={cn("font-medium text-pretty first-letter:uppercase", className)}
     >
-      {taste.heat !== "unsure" && "Usually "}
+      Usually{" "}
       {wordsOf(taste).map((word, index) => (
         <span key={word}>
           {index > 0 && <span className="px-1 text-muted-foreground"> · </span>}
@@ -45,7 +45,7 @@ export function adviceFor(slug: string): readonly string[] {
   return dishTastes[slug]?.advice ?? [];
 }
 
-/** The words in the order of a sentence: what is hot beside a mild dish stands last, right after "not spicy". */
+/** The words in the order of a sentence: what can taste hot with a mild dish stands last, right after "not spicy". */
 function wordsOf({ words, hotBeside }: DishTaste): readonly string[] {
   const [first, ...others] = words;
   return hotBeside === undefined ? words : [...others, first + butHot[hotBeside]];
@@ -54,4 +54,6 @@ function wordsOf({ words, hotBeside }: DishTaste): readonly string[] {
 const butHot = {
   sauce: ", but the sauce is",
   chilies: ", but the chilies beside it are",
+  "chili-powder": ", but the chili powder beside it is",
+  pepper: ", but often peppery",
 } as const;
