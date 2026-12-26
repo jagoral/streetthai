@@ -46,6 +46,10 @@ export interface Toy {
   striding: number;
   /** From 1 to 0 after it was touched. */
   touched: number;
+  /** From 1 to 0 while it shakes its head. */
+  refusing: number;
+  /** Where it goes, always to the right, because it looks to the right. */
+  walkTo: number | undefined;
   /** 1 while it is afraid of something. */
   fear: number;
   fearTo: number;
@@ -106,6 +110,8 @@ export interface ToyWorld {
   selected: ToyId | undefined;
   /** The picture stays with the chosen thing until somebody pulls the street. */
   isFollowing: boolean;
+  /** Who wants something, and until when they speak. */
+  speaker: { readonly id: ToyId; readonly until: number } | undefined;
 }
 
 export interface Camera {
@@ -133,6 +139,17 @@ export interface ToyStreet {
   /** Does to a thing what the word says, for as long as no opposite word comes. */
   change(id: ToyId, quality: Quality): void;
   pokeDuck(): void;
+  /** Changes a thing without anybody touching it. */
+  put(id: ToyId, quality: Quality): void;
+  /** Makes a thing as it was at the start, wherever it is. */
+  calm(id: ToyId): void;
+  /** Shakes the head: this word does not fit, or this is not what was wanted. */
+  refuse(id: ToyId): void;
+  walk(id: ToyId, to: number): void;
+  /** Shows a thing, or another place along the street while the picture is as wide as the thing needs. */
+  watch(id: ToyId, place?: number): void;
+  /** Somebody says something for some seconds. They stay the speaker until `undefined` comes. */
+  speak(id: ToyId | undefined, seconds?: number): void;
   /** Moves the street under the finger, in units of the street. */
   drag(distance: number): void;
   release(): void;
@@ -151,7 +168,7 @@ export const toySizes: Readonly<Record<ToyId, ToySize>> = {
   dog: { width: 60, height: 50, big: 5.2, long: 150 },
   elephant: { width: 66, height: 50, big: 5.2, long: 150 },
   tuktuk: { width: 84, height: 76, big: 2.9, long: 210 },
-  chair: { width: 34, height: 30, big: 5, long: 225 },
+  chair: { width: 34, height: 30, big: 5, long: 150 },
   tree: { width: 90, height: 140, big: 2.5, long: 190 },
   shirt: { width: 38, height: 38, big: 4.4, long: 96 },
   mango: { width: 26, height: 38, big: 6, long: 110 },
@@ -334,6 +351,17 @@ export function createToyStreet({ random, makeNoise, isCalm }: ToyStreetOptions)
     });
   };
 
+  const calm = (id: ToyId) => {
+    const toy = toys[id];
+    toy.qualities.clear();
+    for (const quality of ["heavy", "long", "fast"] as const) settle(toy, quality);
+    toy.grow.target = 1;
+    toy.length.target = 0;
+    toy.eyes.openTo = 1;
+    toy.eyes.wideTo = 0;
+    look(toy, 0, 0);
+  };
+
   const effects: Readonly<Record<Quality, (toy: Toy) => void>> = {
     big: growBig,
     small(toy) {
@@ -396,7 +424,13 @@ export function createToyStreet({ random, makeNoise, isCalm }: ToyStreetOptions)
       toy.length.speed = 0;
       if (share === 1) toy.stretching = undefined;
     }
-    toy.pace = mix(toy.pace, toy.paceTo, follow(3, seconds));
+    if (toy.walkTo === undefined) toy.pace = mix(toy.pace, toy.paceTo, follow(3, seconds));
+    else {
+      const left = toy.walkTo - toy.x;
+      toy.pace = clamp(left * 5, 0, 360);
+      if (left < 1) toy.walkTo = undefined;
+    }
+    toy.refusing = Math.max(0, toy.refusing - seconds * 1.1);
     if (toy.kind !== "sun") toy.x += toy.pace * seconds;
     const isStretchingCat = toy.id === "cat" && toy.stretching !== undefined;
     const speed = Math.abs(toy.pace);
@@ -480,9 +514,10 @@ export function createToyStreet({ random, makeNoise, isCalm }: ToyStreetOptions)
       return;
     }
     if (isDragged) return;
-    if (chosen !== undefined && world.isFollowing && chosen.paceTo < 50) {
+    if (chosen !== undefined && world.isFollowing) {
       const isLongCat = chosen === cat && cat.length.target > 0.5;
-      camera.goal = nearest(isLongCat ? headOf(cat) : middleOf(chosen), camera.x);
+      const middle = isLongCat ? headOf(cat) : middleOf(chosen);
+      camera.goal = nearest(middle + chosen.pace / 3.6, camera.x);
     }
     if (camera.goal !== undefined) {
       camera.x = mix(camera.x, camera.goal, follow(3.6, seconds));
@@ -561,20 +596,40 @@ export function createToyStreet({ random, makeNoise, isCalm }: ToyStreetOptions)
     release() {
       isDragged = false;
     },
+    put(id, quality) {
+      toys[id].qualities.delete(oppositeOf(quality));
+      toys[id].qualities.add(quality);
+      effects[quality](toys[id]);
+    },
+    calm,
+    refuse(id) {
+      toys[id].refusing = 1;
+      toys[id].touched = 1;
+      makeNoise("boop", 0.6);
+    },
+    walk(id, to) {
+      const toy = toys[id];
+      const away = (((to - toy.x) % streetLength) + streetLength) % streetLength;
+      toy.walkTo = toy.x + (away > streetLength - 12 ? 0 : away);
+    },
+    watch(id, place) {
+      world.selected = id;
+      world.isFollowing = place === undefined && id !== "sun";
+      if (place !== undefined) camera.goal = nearest(place, camera.x);
+    },
+    speak(id, seconds = 0) {
+      world.speaker = id === undefined ? undefined : { id, until: world.time + seconds };
+    },
     reset() {
       waiting = [];
+      world.speaker = undefined;
       world.selected = undefined;
       world.isFollowing = false;
       makeNoise("sweep", 1);
       for (const toy of everything) {
-        toy.qualities.clear();
-        for (const quality of ["heavy", "long", "fast"] as const) settle(toy, quality);
-        toy.grow.target = 1;
-        toy.length.target = 0;
+        calm(toy.id);
+        toy.walkTo = undefined;
         toy.x = nearest(toy.home, toy.x);
-        toy.eyes.openTo = 1;
-        toy.eyes.wideTo = 0;
-        look(toy, 0, 0);
       }
       camera.goal = nearest(0, camera.x);
     },
@@ -638,7 +693,7 @@ function fitOf(toy: Toy, width: number, ground: number): number {
   if (toy.kind === "sun") return 1;
   const size = toySizes[toy.id];
   const unit = streetScale(width, ground);
-  const isWide = toy.kind === "animal" || toy.id === "tuktuk";
+  const isWide = toy.kind === "animal" || toy.id === "tuktuk" || toy.id === "chair";
   const extra = toy.length.target > 0.5 && toy.id !== "cat" ? size.long : 0;
   const grown = toy.grow.target;
   const high = (toy.hangs + size.height * grown + (isWide ? 0 : extra)) * unit;
@@ -681,6 +736,7 @@ function newWorld(): ToyWorld {
     camera: { x: 0, goal: undefined, speed: 0, zoom: 0, zoomSpeed: 0 },
     selected: undefined,
     isFollowing: false,
+    speaker: undefined,
   };
 }
 
@@ -702,6 +758,8 @@ function newToy(id: ToyId, kind: Toy["kind"], home: number, hangs = 0): Toy {
     stride: 0,
     striding: 0,
     touched: 0,
+    refusing: 0,
+    walkTo: undefined,
     fear: 0,
     fearTo: 0,
     flick: 0,

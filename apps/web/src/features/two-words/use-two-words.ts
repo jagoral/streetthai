@@ -12,6 +12,8 @@ export interface TwoWordsOptions {
   /** The words at the bottom, which cover the street. */
   readonly tray: RefObject<HTMLElement | null>;
   readonly library: SpokenLibrary;
+  /** The voice of the others in the street, so that the learner hears who speaks. */
+  readonly others: SpokenLibrary;
   readonly random: () => number;
 }
 
@@ -25,8 +27,8 @@ export interface TwoWords {
   readonly retry: () => void;
 }
 
-export function useTwoWords({ canvas, tray, library, random }: TwoWordsOptions): TwoWords {
-  const [parts] = useState(() => createParts(library, random));
+export function useTwoWords({ canvas, tray, library, others, random }: TwoWordsOptions): TwoWords {
+  const [parts] = useState(() => createParts(library, others, random));
   const [state, setState] = useState<TwoWords["state"]>("loading");
   const [attempt, setAttempt] = useState(0);
   const { story, street, sound, frames } = parts;
@@ -41,7 +43,7 @@ export function useTwoWords({ canvas, tray, library, random }: TwoWordsOptions):
     const start = async () => {
       const [drawings] = await Promise.all([
         loadDrawings(drawingsUrl),
-        sound.load([...library.values()]),
+        sound.load([...library.values(), ...others.values()]),
       ]);
       if (isOver) return;
       const painter = createToyPainter(context, drawings, street.world);
@@ -64,7 +66,7 @@ export function useTwoWords({ canvas, tray, library, random }: TwoWordsOptions):
       isOver = true;
       for (const stop of stops) stop();
     };
-  }, [attempt, canvas, tray, library, parts, frames, sound, street, story]);
+  }, [attempt, canvas, tray, library, others, parts, frames, sound, street, story]);
 
   useEffect(() => () => sound.end(), [sound]);
 
@@ -94,7 +96,7 @@ interface Parts {
   readonly frames: Set<() => void>;
 }
 
-function createParts(library: SpokenLibrary, random: () => number): Parts {
+function createParts(library: SpokenLibrary, others: SpokenLibrary, random: () => number): Parts {
   const sound = createStreetSound();
   const isCalm =
     typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -106,9 +108,14 @@ function createParts(library: SpokenLibrary, random: () => number): Parts {
   return {
     sound,
     street,
-    story: createTwoWordsStory({ street, sound, library }),
+    story: createTwoWordsStory({ street, sound, library, others }),
     frames: new Set(),
   };
+}
+
+interface FingerPlace {
+  readonly x: number;
+  readonly y: number;
 }
 
 /** A touch says the name of a thing, and a pull to the side walks along the street. */
@@ -119,13 +126,13 @@ function watchFingers(
 ): () => void {
   const watching = new AbortController();
   const { signal } = watching;
-  let from: number | undefined;
+  let from: FingerPlace | undefined;
   let last = 0;
   let isPulling = false;
   canvas.addEventListener(
     "pointerdown",
-    ({ clientX, pointerId }) => {
-      from = clientX;
+    ({ clientX, clientY, pointerId }) => {
+      from = { x: clientX, y: clientY };
       last = clientX;
       isPulling = false;
       canvas.setPointerCapture(pointerId);
@@ -136,7 +143,7 @@ function watchFingers(
     "pointermove",
     ({ clientX }) => {
       if (from === undefined) return;
-      if (Math.abs(clientX - from) > pullsAfter) isPulling = true;
+      if (Math.abs(clientX - from.x) > pullsAfter) isPulling = true;
       if (isPulling) street.drag((clientX - last) / painter.scale());
       last = clientX;
     },
@@ -144,15 +151,17 @@ function watchFingers(
   );
   canvas.addEventListener(
     "pointerup",
-    ({ clientX, clientY }) => {
+    () => {
+      const touched = from;
       from = undefined;
       street.release();
-      if (isPulling) return;
-      const what = painter.at(clientX, clientY);
+      if (isPulling || touched === undefined) return;
+      const what = painter.at(touched.x, touched.y);
       if (what === "duck") {
         sound.unlock();
         street.pokeDuck();
-      } else if (what !== undefined) story.touch(what);
+      } else if (what === "wish") story.hearAgain();
+      else if (what !== undefined) story.touch(what);
     },
     { signal },
   );

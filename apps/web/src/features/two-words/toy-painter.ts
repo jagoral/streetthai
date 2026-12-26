@@ -24,7 +24,7 @@ export interface ToyPainter {
   /** `hint` is the thing that the ball jumps over, so that somebody touches it. */
   paint(view: CanvasView, hint: ToyId | undefined): void;
   /** What somebody touches at a place on the screen. */
-  at(x: number, y: number): ToyId | "duck" | undefined;
+  at(x: number, y: number): ToyId | "duck" | "wish" | undefined;
   /** How many CSS px one unit of the street has now. */
   scale(): number;
 }
@@ -88,7 +88,8 @@ export function createToyPainter(
     const raceY = ground - Math.sin(share * Math.PI) * (ground - 245);
     const lowX = width / 2 + (nearest(sun.x, camera.x) - camera.x) * scale;
     const lowY = ground + (24 + sinkAt(sun.x)) * scale - radius * 0.86 - sun.hop * scale;
-    const x = mix(mix(highX, raceX, isRacing), lowX, down);
+    const refusal = Math.sin(world.time * 19) * 9 * sun.refusing;
+    const x = mix(mix(highX, raceX, isRacing), lowX, down) + refusal;
     const y = mix(mix(highY, raceY, isRacing), lowY, down * down);
     const pressed = sun.press.value * 0.2;
     const long = sun.length.value;
@@ -161,6 +162,8 @@ export function createToyPainter(
     }
   };
 
+  const isSpeaking = (id: ToyId) => world.speaker?.id === id && world.time < world.speaker.until;
+
   const poseOf = (toy: Toy, animal: Animal): AnimalPose => ({
     animal,
     time: world.time + toy.home,
@@ -174,6 +177,8 @@ export function createToyPainter(
     ears: toy.ears.value,
     eyes: toy.eyes,
     hasSunglasses: weather.hot > 0.5,
+    refusing: toy.refusing,
+    speaking: isSpeaking(toy.id) ? 0.5 + 0.5 * Math.sin(world.time * 21) : 0,
   });
 
   const paintPet = (toy: Toy, animal: Animal, x: number) => {
@@ -322,6 +327,56 @@ export function createToyPainter(
     context.globalAlpha = 1;
   };
 
+  /** Who wants something has a bubble over the head. A touch on it says the sentence again. */
+  const paintBubble = (id: ToyId) => {
+    const places = boxes.filter((box) => box.id === id);
+    const middle = view.width / 2;
+    const box = places.toSorted(
+      (one, other) =>
+        Math.abs(one.x + one.width / 2 - middle) - Math.abs(other.x + other.width / 2 - middle),
+    )[0];
+    if (box === undefined) return;
+    const x = clamp(box.x + box.width * 0.72, 40, view.width - 40);
+    const y = Math.max(250, box.y - 34);
+    const beat = isSpeaking(id) ? 1 + Math.sin(world.time * 14) * 0.06 : 1;
+    context.save();
+    context.translate(x, y);
+    context.scale(beat, beat);
+    context.fillStyle = "#ffffff";
+    context.beginPath();
+    context.moveTo(-14, 18);
+    context.lineTo(-20, 38);
+    context.lineTo(4, 24);
+    context.fill();
+    ellipse(context, 0, 0, 28, 26, "#ffffff");
+    context.fillStyle = "#112d4e";
+    context.beginPath();
+    context.moveTo(-14, -5);
+    context.lineTo(-8, -5);
+    context.lineTo(0, -12);
+    context.lineTo(0, 12);
+    context.lineTo(-8, 5);
+    context.lineTo(-14, 5);
+    context.fill();
+    context.strokeStyle = "#112d4e";
+    context.lineWidth = 3;
+    context.lineCap = "round";
+    for (const [index, radius] of [7, 13].entries()) {
+      context.globalAlpha = isSpeaking(id) ? clamp(Math.sin(world.time * 9 - index) + 0.8) : 1;
+      context.beginPath();
+      context.arc(1, 0, radius, -0.8, 0.8);
+      context.stroke();
+    }
+    context.restore();
+    boxes.push({ id: "wish", x: x - 32, y: y - 32, width: 64, height: 70 });
+  };
+
+  /** Somebody who touches the ball means the thing under it. */
+  const paintHintBall = (hint: ToyId, x: number, y: number) => {
+    paintBall(context, x, y);
+    boxes.push({ id: hint, x: x - 24, y: y - 24, width: 48, height: 48 });
+  };
+
   const paintHint = (hint: ToyId) => {
     const box = boxes.find(({ id }) => id === hint);
     const { width, ground } = view;
@@ -329,12 +384,12 @@ export function createToyPainter(
     if (box !== undefined && box.x + box.width > 30 && box.x < width - 30) {
       const isUnderWords = box.y < 230;
       const top = isUnderWords ? box.y + box.height + 34 : box.y - 16;
-      paintBall(context, clamp(box.x + box.width / 2, 24, width - 24), top - jump);
+      paintHintBall(hint, clamp(box.x + box.width / 2, 24, width - 24), top - jump);
       return;
     }
     const toy = toys[hint];
     const isRight = nearest(toy.x, camera.x) > camera.x;
-    paintBall(context, isRight ? width - 26 + jump * 0.6 : 26 - jump * 0.6, ground - 60);
+    paintHintBall(hint, isRight ? width - 26 + jump * 0.6 : 26 - jump * 0.6, ground - 60);
   };
 
   return {
@@ -366,20 +421,23 @@ export function createToyPainter(
       context.restore();
       if (isDown) paintSun();
       paintSnowfall();
+      if (world.speaker !== undefined) paintBubble(world.speaker.id);
       if (hint !== undefined) paintHint(hint);
     },
     at(x, y) {
       const isIn = (box: Box) =>
         x >= box.x && x <= box.x + box.width && y >= box.y && y <= box.y + box.height;
-      const duck = boxes.find((box) => box.id === "duck" && isIn(box));
-      return duck?.id ?? boxes.findLast(isIn)?.id;
+      const first = ["wish", "duck"].flatMap((id) =>
+        boxes.filter((box) => box.id === id && isIn(box)),
+      )[0];
+      return first?.id ?? boxes.findLast(isIn)?.id;
     },
     scale: () => scale,
   };
 }
 
 interface Box {
-  readonly id: ToyId | "duck";
+  readonly id: ToyId | "duck" | "wish";
   readonly x: number;
   readonly y: number;
   readonly width: number;
@@ -421,11 +479,10 @@ const stillLooks: Readonly<Record<StillId, StillLook>> = {
   },
   chair: {
     name: "stool",
-    isSquashed: true,
     scale: 0.52,
-    axis: "y",
-    cut: 34,
-    shorter: 26,
+    axis: "x",
+    cut: 0,
+    shorter: 0,
     middle: 0,
     foot: 56,
     floor: 10,

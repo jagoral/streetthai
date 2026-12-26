@@ -3,7 +3,7 @@ import { useCallback, useRef } from "react";
 import { CloseIcon } from "../../components/close-icon.tsx";
 import { Caption } from "./two-words-caption.tsx";
 import { sceneWords, twoWordsCopy, twoWordsTitle } from "./two-words-copy.ts";
-import { spokenWord, type SpokenLibrary } from "./two-words-library.ts";
+import { pairKind, spokenWord, type SpokenLibrary } from "./two-words-library.ts";
 import { qualityOrder } from "./two-words-story.ts";
 import { useTwoWords } from "./use-two-words.ts";
 
@@ -19,7 +19,8 @@ export function TwoWordsScreen({ libraries, voice, random, onClose }: TwoWordsSc
   const canvas = useRef<HTMLCanvasElement>(null);
   const tray = useRef<HTMLDivElement>(null);
   const library = libraries[voice];
-  const parts = useTwoWords({ canvas, tray, library, random });
+  const others = libraries[voice === "male" ? "female" : "male"];
+  const parts = useTwoWords({ canvas, tray, library, others, random });
   const { state, view, story, street, onFrame, retry } = parts;
   const now = useCallback(() => street.world.time, [street]);
   const isChosen = view.toy !== undefined;
@@ -58,17 +59,20 @@ export function TwoWordsScreen({ libraries, voice, random, onClose }: TwoWordsSc
         <fieldset disabled={!isChosen}>
           <legend className="sr-only">{twoWordsCopy.words}</legend>
           {qualityOrder.map((quality) => {
-            const { syllables } = spokenWord(library, quality);
+            const { syllables, meaning } = spokenWord(library, quality);
+            const isFitting = view.toy === undefined || pairKind(view.toy, quality) !== "never";
             return (
               <button
                 key={quality}
                 type="button"
                 className="two-word"
                 data-tone={syllables[0]?.tone}
+                data-fitting={isFitting}
                 aria-pressed={view.qualities.includes(quality)}
                 onClick={() => story.say(quality)}
               >
-                {syllables.map(({ spelling }) => spelling).join("")}
+                <span>{syllables.map(({ spelling }) => spelling).join("-")}</span>
+                {view.known.has(quality) && <small>{meaning}</small>}
                 {view.hint?.quality === quality && <span className="two-hint" aria-hidden="true" />}
               </button>
             );

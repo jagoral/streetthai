@@ -26,11 +26,21 @@ export function Caption({ words, now, onFrame }: CaptionProps) {
     <p className="two-caption" aria-live="polite">
       <span ref={strokes} className="two-caption-words">
         {words.map(({ spoken, isKnown }) => (
-          <span key={spoken.id} className="two-caption-word" lang="en">
+          <span
+            key={spoken.id}
+            className="two-caption-word"
+            data-long={spoken.syllables.length > 3}
+            lang="en"
+          >
             <span className="two-spelling">
-              {spoken.syllables.map(({ spelling, tone }, index) => (
-                <span key={`${spelling}-${index}`} className="two-syllable" data-tone={tone}>
-                  {spelling}
+              {spoken.syllables.map(({ spelling, tone, joinsNext }, index) => (
+                <span
+                  key={`${spelling}-${index}`}
+                  className="two-syllable"
+                  data-tone={tone}
+                  data-joins={joinsNext}
+                >
+                  {joinsNext ? `${spelling}-` : spelling}
                   <svg viewBox="0 0 1 1.1" preserveAspectRatio="none" aria-hidden="true">
                     <path d={toneStrokePath(tone)} vectorEffect="non-scaling-stroke" />
                   </svg>

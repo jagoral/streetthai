@@ -26,7 +26,7 @@ export function createStreetSound({
 }: StreetSoundOptions = {}): StreetSound {
   let room: Room | undefined;
   const clips = new Map<string, AudioBuffer>();
-  let words: AudioBufferSourceNode[] = [];
+  let words: SaidWord[] = [];
 
   return {
     async load(spoken) {
@@ -48,15 +48,21 @@ export function createStreetSound({
       const buffer = clips.get(url);
       if (room === undefined || buffer === undefined) return;
       const source = new AudioBufferSourceNode(room.context, { buffer });
-      source.connect(room.out);
-      source.start(room.context.currentTime + afterSeconds);
-      words.push(source);
+      const volume = new GainNode(room.context);
+      source.connect(volume).connect(room.out);
+      source.start(Math.max(room.context.currentTime, room.context.currentTime + afterSeconds));
+      words.push({ source, volume });
     },
     make(noise, strength) {
       if (room !== undefined) noises[noise](room, room.context.currentTime + 0.01, strength);
     },
     hush() {
-      for (const word of words) word.stop();
+      if (room === undefined) return;
+      const { currentTime } = room.context;
+      for (const { source, volume } of words) {
+        volume.gain.setTargetAtTime(0, currentTime, 0.012);
+        source.stop(currentTime + 0.06);
+      }
       words = [];
     },
     end() {
@@ -64,6 +70,11 @@ export function createStreetSound({
       room = undefined;
     },
   };
+}
+
+interface SaidWord {
+  readonly source: AudioBufferSourceNode;
+  readonly volume: GainNode;
 }
 
 interface Room {

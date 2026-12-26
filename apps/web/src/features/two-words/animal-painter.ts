@@ -21,6 +21,10 @@ export interface AnimalPose {
   readonly ears: number;
   readonly eyes: Eyes;
   readonly hasSunglasses: boolean;
+  /** From 1 to 0 while it shakes its head. */
+  readonly refusing: number;
+  /** 1 while its mouth is open to speak. */
+  readonly speaking: number;
 }
 
 export interface Eyes {
@@ -67,11 +71,13 @@ export function paintAnimal(
   context.translate(x, y);
   const nod = clamp(pose.ears * 0.12, -0.2, 0.2);
   context.rotate(Math.sin(pose.time * 1.3) * 0.02 + pose.eyes.x * 0.05 + nod);
+  context.translate(Math.sin(pose.time * 19) * 7 * pose.refusing, 0);
   context.scale(look.head, look.head);
   paint(context, heads[pose.animal]);
   if (pose.hasSunglasses) paintSunglasses(context, look);
   else paintEyes(context, pose, look);
-  if (look.mouth !== undefined) paintMouth(context, pose.eyes.wide, look.mouth);
+  if (look.mouth !== undefined)
+    paintMouth(context, Math.max(pose.eyes.wide, pose.speaking), look.mouth);
   context.restore();
   context.restore();
   return { x: x * (1 - squash * 0.75), y: (y - look.crown) * (1 + squash) };
