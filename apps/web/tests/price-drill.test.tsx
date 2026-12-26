@@ -1,7 +1,7 @@
 import type { PriceItem } from "@streetthai/content";
 import { StrictMode } from "react";
 import { expect, test } from "vitest";
-import { page } from "vitest/browser";
+import { page, userEvent } from "vitest/browser";
 import { ClipPlaybackError } from "../src/audio/audio-player.ts";
 import { PriceDrillScreen } from "../src/features/price-drill/price-drill-screen.tsx";
 import { createStageMemory, type StageMemory } from "../src/stage/stage-memory.ts";
@@ -13,6 +13,8 @@ import { packPrices, seedPrices } from "./price-content.ts";
 import {
   boxOf,
   expectNoHorizontalOverflow,
+  expectInSightByTab,
+  expectOnTop,
   expectReadable,
   expectTargets,
   settle,
@@ -210,6 +212,26 @@ test.each([
   await settle(mainOf());
   expectNoHorizontalOverflow(mainOf());
   expectTargets(mainOf());
+});
+
+test("on a low screen a keyboard finds each amount over Play, and the result and the next question at the top", async () => {
+  await page.viewport(640, 360);
+  const { audio } = mountDrill();
+  await hear(audio, "female");
+  for (const tile of tiles()) {
+    const name = tile.getAttribute("aria-label") ?? "";
+    await expectInSightByTab(page.getByRole("button", { name, exact: true }));
+  }
+  expect(window.scrollY).toBeGreaterThan(0);
+  await userEvent.keyboard("{Enter}");
+  const result = page.getByRole("heading", { level: 1 });
+  await expect.element(result).toHaveFocus();
+  await expectOnTop(result);
+
+  window.scrollTo(0, 200);
+  await page.getByRole("button", { name: "Next" }).click();
+  await expect.element(heading(question)).toBeVisible();
+  await expect.poll(() => window.scrollY).toBe(0);
 });
 
 test("a tap on Play just after the clip started by itself does not stop it", async () => {
