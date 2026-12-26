@@ -4043,6 +4043,29 @@
     ],
     "date": "2026-12-25"
   },
+  "how-long-here": {
+    "textHash": "cb851b9b09e268d369a8b8816eafeed82efeb1341f096cc6bbfd3f7102955e82",
+    "verdict": "approve",
+    "risk": "medium",
+    "reasons": ["Street reader (Claude Sonnet 5.6) would say \"อยู่นานแค่ไหนแล้วครับ\"."],
+    "scores": {
+      "meaning": 2,
+      "naturalness": 2,
+      "wordOrder": 2,
+      "register": 2,
+      "brevity": 2,
+      "replies": 2,
+      "consistency": 2
+    },
+    "reviewers": [
+      "Text and tone checks",
+      "Dictionary (Wiktionary) and film subtitles (OpenSubtitles)",
+      "Blind reviewer (Claude Opus)",
+      "Street reader (Claude Sonnet 5.6)",
+      "Blind reader (Gemini 4 Neon)"
+    ],
+    "date": "2026-12-26"
+  },
   "how-long-stop": {
     "textHash": "5498d49a506088ae3951c72557be6aa4d2f2e01941c794cbbf7eb5411e161d3c",
     "verdict": "approve",
@@ -7152,6 +7175,29 @@
       "Street reader (Claude Sonnet 5.6)"
     ],
     "date": "2026-12-25"
+  },
+  "one-more-please": {
+    "textHash": "2e757148ec8788edc14725d72acd5108c62c03c62d2de48cebd45fca74576ac8",
+    "verdict": "approve",
+    "risk": "low",
+    "reasons": [],
+    "scores": {
+      "meaning": 2,
+      "naturalness": 2,
+      "wordOrder": 2,
+      "register": 2,
+      "brevity": 2,
+      "replies": 2,
+      "consistency": 2
+    },
+    "reviewers": [
+      "Text and tone checks",
+      "Dictionary (Wiktionary) and film subtitles (OpenSubtitles)",
+      "Blind reviewer (Claude Opus)",
+      "Street reader (Claude Sonnet 5.6)",
+      "Blind reader (Gemini 4 Neon)"
+    ],
+    "date": "2026-12-26"
   },
   "one-more-round": {
     "textHash": "fa20f9451763ec3d7edfb20516c3f093334169797a1df09e84f14a9a68049e8e",
@@ -10672,6 +10718,31 @@
       "Street reader (Claude Sonnet 5.6)"
     ],
     "date": "2026-12-25"
+  },
+  "where-do-you-live": {
+    "textHash": "502c805f54c52045ff87fa153c20da0af2c7d84b6bafbfc8c6ae81d70d0090b2",
+    "verdict": "approve",
+    "risk": "medium",
+    "reasons": [
+      "The dictionary says \"แถว\" as tɛ̌o and \"ไหน\" as nǎi, and we spell \"แถวไหน\" tɛ̌ɛo-nǎi: its letters write a long vowel, and the dictionary gives the short one of fast speech."
+    ],
+    "scores": {
+      "meaning": 2,
+      "naturalness": 2,
+      "wordOrder": 2,
+      "register": 2,
+      "brevity": 2,
+      "replies": 2,
+      "consistency": 2
+    },
+    "reviewers": [
+      "Text and tone checks",
+      "Dictionary (Wiktionary) and film subtitles (OpenSubtitles)",
+      "Blind reviewer (Claude Opus)",
+      "Street reader (Claude Sonnet 5.6)",
+      "Blind reader (Gemini 4 Neon)"
+    ],
+    "date": "2026-12-26"
   },
   "where-from": {
     "textHash": "617628d86b061551838541fbee5d2eaeb50eea8b6e878518f6b97fe8b2caa8fc",

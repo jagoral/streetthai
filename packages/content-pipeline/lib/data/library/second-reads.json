@@ -8173,6 +8173,52 @@
       "date": "2026-12-25"
     }
   ],
+  "how-long-here": [
+    {
+      "textHash": "cb851b9b09e268d369a8b8816eafeed82efeb1341f096cc6bbfd3f7102955e82",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "อยู่นานแค่ไหนแล้วครับ",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "เพิ่งมาครับ",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "สองเดือนแล้วครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-26"
+    },
+    {
+      "textHash": "cb851b9b09e268d369a8b8816eafeed82efeb1341f096cc6bbfd3f7102955e82",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "How long have you lived/been here already?; fine.",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "Two years already; fine.",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "I just arrived / just got here; fine.",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-26"
+    }
+  ],
   "how-long-stop": [
     {
       "textHash": "5498d49a506088ae3951c72557be6aa4d2f2e01941c794cbbf7eb5411e161d3c",
@@ -15099,6 +15145,52 @@
         }
       ],
       "date": "2026-12-25"
+    }
+  ],
+  "one-more-please": [
+    {
+      "textHash": "2e757148ec8788edc14725d72acd5108c62c03c62d2de48cebd45fca74576ac8",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "ขออีกแก้วครับ",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "ได้ครับ",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "สักครู่นะครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-26"
+    },
+    {
+      "textHash": "2e757148ec8788edc14725d72acd5108c62c03c62d2de48cebd45fca74576ac8",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "Another glass/cup, please; fine.",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "The same as before? / Same again?; fine.",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "Sure, wait a moment, okay?; fine.",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-26"
     }
   ],
   "one-more-round": [
@@ -22657,6 +22749,52 @@
         }
       ],
       "date": "2026-12-25"
+    }
+  ],
+  "where-do-you-live": [
+    {
+      "textHash": "502c805f54c52045ff87fa153c20da0af2c7d84b6bafbfc8c6ae81d70d0090b2",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "อยู่แถวไหนครับ",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "อยู่ใกล้ ๆ นี่เองครับ",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "อยู่ซอยเดียวกันเลยครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-26"
+    },
+    {
+      "textHash": "502c805f54c52045ff87fa153c20da0af2c7d84b6bafbfc8c6ae81d70d0090b2",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "What area / Roughly where do you live (or stay)?; fine.",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "Near the market; fine.",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "In this lane / soi; fine.",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-26"
     }
   ],
   "where-from": [
