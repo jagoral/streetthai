@@ -75,7 +75,8 @@ export interface MeaningsUnder {
 }
 
 export interface FittedPhrase {
-  readonly size: PhraseSize;
+  /** Leave it out for a line that keeps the size of its list. */
+  readonly size?: PhraseSize;
   readonly width: number | undefined;
   /** The words that start a row, where the width alone would break the rows somewhere else. */
   readonly starts?: readonly number[] | undefined;
@@ -104,7 +105,7 @@ export function ToneSyllables({
   const [measured, setMeasured] = useState<PhraseSizeName | undefined>(undefined);
   const sizeName = measured ?? fittingSize(estimatedWidths(phrase), typicalRowWidth, largest);
   const size = fitted?.size ?? phraseSizes[sizeName];
-  const isFitted = fitted !== undefined;
+  const isFitted = fitted?.size !== undefined;
 
   useLayoutEffect(() => {
     const element = container.current;

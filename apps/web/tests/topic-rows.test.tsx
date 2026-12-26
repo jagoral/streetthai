@@ -32,6 +32,7 @@ import {
   expectNoHorizontalOverflow,
   expectReadable,
   expectTargets,
+  loadFonts,
   settle,
 } from "./screen-checks.ts";
 import { TopicPage } from "./topic-page.tsx";
@@ -42,6 +43,13 @@ const shortList = ["less-spicy", "pay-by-scan", "order-holy-basil", "turn-left-h
 );
 const [first, second, longest, last] = shortList;
 if (!first || !second || !longest || !last) throw new Error("the list is too short");
+
+/** Lines that took a second row for the polite word alone. */
+const phrasesWithTwoRows = [
+  ["slower", "chûai pûut cháa cháa nɔ̀i kráp"],
+  ["water", "kɔ̌ɔ nám-bplào kùat nʉng kráp"],
+  ["safe-trip", "dəən taang bplɔ̀ɔt-pai ná kráp"],
+].map(([id = "", spelling = ""]) => saidAs(first, id, spelling));
 
 useRidePage();
 
@@ -253,6 +261,25 @@ test("a second line that Start covers scrolls into view when its row plays", asy
   }
 });
 
+test("a line that needs one row stays in one, and one that needs two has them even", async () => {
+  await mountList(phrasesWithTwoRows);
+  await loadFonts();
+  for (let width = 320; width <= 430; width += 10) {
+    await page.viewport(width, 844);
+    await settle(page.getByRole("main").element());
+    for (const line of document.querySelectorAll('li [data-slot="tone-syllables"]')) {
+      const words = [...line.querySelectorAll('[data-slot="tone-word"]')];
+      const tops = words.map((word) => Math.round(word.getBoundingClientRect().top));
+      const wide = words.reduce((total, word) => total + word.getBoundingClientRect().width, 0);
+      const inOneRow = wide + 0.36 * 23 * (words.length - 1);
+      const full = line.parentElement?.getBoundingClientRect().width ?? 0;
+      expect(new Set(tops).size, `${line.textContent} at ${width}`).toBe(inOneRow > full ? 2 : 1);
+      const inLastRow = tops.filter((top) => top === tops.at(-1)).length;
+      expect(inLastRow, `${line.textContent} at ${width}`).toBeGreaterThan(1);
+    }
+  }
+});
+
 describe.each(["light", "dark"] as const)("in %s at 360px", (theme) => {
   test.each([1, 2])("at zoom %s nothing is cut and every target is 44px", async (zoom) => {
     document.documentElement.classList.toggle("dark", theme === "dark");
@@ -305,6 +332,18 @@ async function mountList(
   });
   await expect.element(page.getByRole("heading", { level: 1, name: "First days" })).toBeVisible();
   return { audio, motion };
+}
+
+function saidAs(card: TopicPhrase, id: string, spelling: string): TopicPhrase {
+  const syllables = spelling.split(" ").flatMap((word) =>
+    word.split("-").map((soundSpelling, index, { length }) => ({
+      soundSpelling,
+      tone: "mid" as const,
+      joinsNext: index < length - 1,
+    })),
+  );
+  const line = { ...card.lines.male, syllables };
+  return { ...card, id, meaning: id, lines: { male: line, female: line } };
 }
 
 function play({ meaning }: TopicPhrase) {
