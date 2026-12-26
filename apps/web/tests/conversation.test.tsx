@@ -2,7 +2,7 @@ import { beforeEach, describe, expect, test } from "vitest";
 import { page, userEvent } from "vitest/browser";
 import { ClipPlaybackError } from "../src/audio/audio-player.ts";
 import type { LandingMotion } from "../src/features/landing/landing-motion.ts";
-import { useRidePage } from "./ball-ride-harness.tsx";
+import { strokeOpacities, useRidePage } from "./ball-ride-harness.tsx";
 import { act, glide, key, press } from "./build-up-harness.tsx";
 import { ball, largeWords, openConversation, title, voice } from "./conversation-harness.tsx";
 import { oneCountry } from "./conversation-library.ts";
@@ -113,6 +113,9 @@ describe("the ball and the voice", () => {
     expect(audio.started, "the ball is in the air").toEqual([]);
     await glide(motion, 250);
     expect(audio.started).toHaveLength(1);
+    const asOnAPhrase = strokeOpacities().map(() => "0.75");
+    expect(asOnAPhrase).not.toEqual([]);
+    await expect.poll(strokeOpacities).toEqual(asOnAPhrase);
     await act(() => audio.finish());
     expect(ball().look, "Bee's ball never opens").toBe("ball");
   });

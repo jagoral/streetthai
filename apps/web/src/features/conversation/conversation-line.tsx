@@ -1,7 +1,7 @@
 import type { Syllable } from "@streetthai/content";
 import { lineJoinGap, soundWidth, toneStrokePath } from "@streetthai/ui";
 import type { ReactNode } from "react";
-import { LineHyphen, toneText } from "../../components/tone-syllables.tsx";
+import { LineHyphen, strokeAhead, toneText } from "../../components/tone-syllables.tsx";
 import { cn } from "../../lib/utils.ts";
 import type { FittedConversationLine, PlacedWord } from "./line-fit.ts";
 import { WrittenWord } from "./written-word.tsx";
@@ -92,7 +92,7 @@ export function ConversationLine({
                         vectorEffect="non-scaling-stroke"
                         className={cn(
                           "transition-opacity duration-160 motion-reduce:transition-none",
-                          isFilling && "opacity-30",
+                          isFilling && strokeAhead,
                         )}
                       />
                       <path data-slot="tone-fill" vectorEffect="non-scaling-stroke" />
