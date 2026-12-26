@@ -5,11 +5,11 @@ import food
 from food import C,E,P,S,G,T,f1,wob,spread,plate,bowl,rice,swirl,across,slab,slices,spoon,wholeleg,lime,oil,coriander,baton,crispy,bunch
 def pal2(p):
     return {**p,'gls':'#8fa3c0' if p['bg']!='#060607' else '#b9b9c6','gap':'#c9d5e6' if p['bg']!='#060607' else '#bdbdc9','mas':'#a05432','mas2':'#cf8a5c','oni':'#fbeedd','oni2':'#d3a988','legm':'#dd9a66','mas3':'#913b22','pot':'#efc76c','pot2':'#c08a3c','pot3':'#fae3a4','oilr':'#f3e4bd','oilr2':'#c9a96c','oilr3':'#fbf1d6','hen':'#fffaf2','hen2':'#cda27c','hskin':'#edcb90','hskin2':'#f1dcc2','sauce2':'#6b3a2e',
-     'fr':'#f6dda9','fr2':'#cf9f5e','fr3':'#fff3d6','fr4':'#eac68b','bits':'#b4694c','bits2':'#7f3f34','kha':'#9c4a30','kha2':'#5e241c','kha3':'#cf7e58','ksau':'#d9ab7c','kskin':'#7b3026','khaf':'#eab796','yr':'#efcd3b','yr2':'#b98a06','yr4':'#cead12','yr3':'#ffe48c',
+     'fr':'#f6dda9','fr2':'#cf9f5e','fr3':'#fff3d6','fr4':'#eac68b','bits':'#b4694c','bits2':'#7f3f34','kha':'#9c4a30','kha2':'#5e241c','kha3':'#cf7e58','ksau':'#d9ab7c','gsau':'#b07a4a','kskin':'#7b3026','khaf':'#eab796','yr':'#efcd3b','yr2':'#b98a06','yr4':'#cead12','yr3':'#ffe48c',
      'bir':'#d58933','bir2':'#9b5020','bir3':'#f7be6e','shal':'#a8562c','shal2':'#d38a4c','mint':'#86a544','mint2':'#b3c878','jok':'#fbf7ef','jok2':'#e9dcc4','jok3':'#dccfb5','mpork':'#c98f78','mpork2':'#8d5a49','mpork3':'#e3baa6','mpork4':'#ad725c','gin':'#f3e3a0','gin2':'#c7ad5a',
      'ping':'#c4653c','ping2':'#6e2820','ping3':'#efb079','tynd':'#b98f78','tyb':'#d8582c','tyb2':'#ee8a55','tea':'#cb6530','tea2':'#e39159','tea3':'#fbd5b0',
-     'shi':'#f7dbe3','mnt':'#7fae3c','mnt2':'#4d7420','mnt3':'#cfe39a','lar':'#d3a588','lar2':'#8f5a48','lar3':'#e2bfa2','lar4':'#c08d70','cab':'#edf3cf','cab2':'#a9be6a','cab3':'#c3d392','let':'#c4d87e','ntm':'#c68a69','ntm2':'#6b352a','ntm3':'#f0ccb0','ntm4':'#8f5240',
-     'grv':'#b87f4c','grv3':'#e3b27a','rn':'#f7e6c6','rn2':'#8a5446','rn3':'#ffffff','rn4':'#eed6ae','pbs':'#7c9f36','pbs2':'#95b54a','pbl':'#56782a','pbd':'#34501a','pbh':'#c4da86','gar2':'#c9a660','gar3':'#f7e9c0','skr':'#bf5c36','skr2':'#8f3b26','trp':'#f0c56c','ging':'#fbf3d2','cab4':'#f7f9e6','rnb':'#cf9a62','ntm5':'#d8a180','rpk':'#b9785f','pbs3':'#b3cc6c','bel':'#a8674c','bel2':'#5a2a24','bel3':'#cf9478'}
+     'shi':'#f7dbe3','mnt':'#7fae3c','mnt2':'#4d7420','mnt3':'#cfe39a','lar':'#c4917c','lar2':'#8f5a48','lar3':'#d2a593','lar4':'#ad7965','cab':'#edf3cf','cab2':'#a9be6a','cab3':'#c3d392','let':'#c4d87e','ntm':'#c68a69','ntm2':'#6b352a','ntm3':'#f0ccb0','ntm4':'#8f5240',
+     'grv':'#b87f4c','grv3':'#e3b27a','rn':'#f7e6c6','rn2':'#8a5446','rn3':'#ffffff','rn4':'#eed6ae','pbs':'#7c9f36','pbs2':'#95b54a','pbl':'#56782a','pbd':'#34501a','pbh':'#c4da86','gar2':'#b9b48f','gar3':'#fbf9ea','skr':'#bf5c36','skr2':'#8f3b26','ging':'#fbf3d2','cab4':'#f7f9e6','rnb':'#cf9a62','ntm5':'#d8a180','rpk':'#b9785f','pbs3':'#b3cc6c','bel':'#a8674c','bel2':'#5a2a24','bel3':'#cf9478'}
 def cucumber(L,p,lo,s=1):
     return G('Cucumber',*(T(x,y,a,E(0,0,14,13,p['cuke2'])+E(0,0,11.600,10.600,p['cuke3'])+('' if lo else ''.join(E(5*math.cos(t),4.700*math.sin(t),1.300,2.100,p['cuke'],math.degrees(t)+90) for t in(0,1.26,2.51,3.77,5.03))),s) for x,y,a in L))
 def cup(x,y,r,c,p,c2='gloss'):return G('Sauce',C(x,y+1,r,p['plate2']),C(x,y,r*.88,p['white']),C(x,y+.6,r*.72,p[c]),S(f'M{f1(x-r*.4)} {f1(y-r*.2)}Q{f1(x-r*.25)} {f1(y-r*.45)} {f1(x+r*.05)} {f1(y-r*.45)}',p[c2],2.600))
@@ -121,7 +121,7 @@ def short(d,x,y,a):
     for m in pt[4::2]:u,v=round(m[0]-X,1),round(m[1]-Y,1);t+=[u,v];X+=u;Y+=v
     return (x+pt[0][0],y+pt[0][1]),'q'+join(q)+'t'+join(t)
 def larb(p,lo):
-    "minced pork with lime, chili and toasted rice powder: a loose heap of small crumbs, mint, shallots; raw beans and cabbage beside it"
+    "minced pork with lime and chili: a loose heap of small crumbs, mint, shallots; raw beans and cabbage beside it. Its toasted rice powder is not drawn, because specks read as sesame or chopped nuts"
     R=random.Random(4);o=P(wob(110,100,60,56,6,22,.05,.06),p['lar2']);near=[];layers=[]   # a crumb lies one layer above the last crumb it touches; a layer has one path per colour
     for i,(x,y) in enumerate(sorted(spread(9,110,98,57,52,8 if not lo else 14.500,140 if not lo else 42),key=lambda q:q[1])):
         r=R.uniform(4.200,8.200)*(1 if not lo else 1.600);d=wob(0,0,r,r*R.uniform(.55,.8),i,7,.12,.24);a=R.uniform(-60,60);m,q=short(d,x,y,a);u,v=turn(.6,2.2,a);c=('lar','lar3','lar','lar4','lar3')[i%5]
@@ -129,30 +129,30 @@ def larb(p,lo):
         if k==len(layers):layers.append({'':''})
         layers[k]['']+=f'M{f1(m[0]+u)} {f1(m[1]+v)}{q}';layers[k][c]=layers[k].get(c,'')+f'M{f1(m[0])} {f1(m[1])}{q}'
     o+=''.join(P(d,p[c]) if c else f'<path d="{d}"/>' for l in layers for c,d in l.items())
-    pw=ricepowder(110,98,52,48,p,lo,5)
     bn=G('Long beans',*(baton(x,y,a,66 if not lo else 70,p,lo=lo,w=8 if not lo else 11) for x,y,a in((42,88,-74),(52,86,-70),(36,100,-80))[:3 if not lo else 2]),*(T(x,y,a,S('M-28 -1.500H26',p['bas3'],2.200 if not lo else 3.200)) for x,y,a in((42,88,-74),(52,86,-70),(36,100,-80))[:3 if not lo else 2]))
-    return plate(p)+bn+G('Cabbage',cabbage(62,146,-34,p,lo,.95 if not lo else 1.05))+'<g data-n="Pork" fill="'+p['lar2']+'">'+o+'</g>'+pw+G('Shallots',*(shallot(x,y,a,p,lo) for x,y,a in(((84,84,20),(134,72,-30),(106,130,160),(150,108,60),(82,118,-50),(108,64,10)) if not lo else ((88,116,20),(142,112,-40)))))+onionbits(((116,54),(152,88),(92,102),(128,136),(72,96),(140,124),(94,68)) if not lo else ((92,70),(112,138)),p,lo)+slices([(146,96,20),(92,142,-30),(74,76,40)] if not lo else [(146,86,20)],p,lo,3)+G('Mint',*(mint(x,y,a,p,lo,1.15) for x,y,a in(((108,86,-28),(128,94,28),(112,106,96),(124,76,-70)) if not lo else ((106,86,-24),(120,104,44)))))
+    return plate(p)+bn+G('Cabbage',cabbage(62,146,-34,p,lo,.95 if not lo else 1.05))+'<g data-n="Pork" fill="'+p['lar2']+'">'+o+'</g>'+G('Shallots',*(shallot(x,y,a,p,lo) for x,y,a in(((84,84,20),(134,72,-30),(106,130,160),(150,108,60),(82,118,-50),(108,64,10)) if not lo else ((88,116,20),(142,112,-40)))))+onionbits(((116,54),(152,88),(92,102),(128,136),(72,96),(140,124),(94,68)) if not lo else ((92,70),(112,138)),p,lo)+slices([(146,96,20),(92,142,-30),(74,76,40)] if not lo else [(146,86,20)],p,lo,3)+G('Mint',*(mint(x,y,a,p,lo,1.15) for x,y,a in(((108,86,-28),(128,94,28),(112,106,96),(124,76,-70)) if not lo else ((106,86,-24),(120,104,44)))))
 def cabbage(x,y,a,p,lo,s=1):
     "a cupped raw cabbage leaf: a frilled edge, a broad white rib that branches"
     d='M-4 26C-16 24 -22 16 -29 14C-37 8 -33 0 -38 -7C-36 -16 -27 -15 -24 -23C-15 -30 -9 -24 -1 -29C8 -31 13 -24 22 -25C31 -21 28 -12 36 -7C38 2 32 6 31 13C24 19 17 22 6 26Z'
     o=P(d,p['cab2'])+T(0,-.500,0,P(d,p['cab']),.88)+S('M-1 6L-19 -9M2 4L19 -11M0 -4L0 -19'+('' if lo else 'M-3 14L-22 6M4 13L22 5M-12 -3L-13 -15M12 -5L11 -17'),p['cab3'],3.400 if not lo else 5)+P('M-7 25C-7 15 -4 8 -2 -4Q0 -8 2 -4C4 8 8 15 8 25Q0 28 -7 25Z',p['cab4'])
     return T(x,y,a,o,s)
-def ricepowder(x,y,rx,ry,p,lo,seed):
-    "toasted rice powder: fine golden specks"
-    return G('Toasted rice',S(''.join(f'M{f1(u)} {f1(v)}l{f1(1.4 if i%2 else -1.2)} .8' for i,(u,v) in enumerate(spread(seed,x,y,rx,ry,9 if not lo else 17,44 if not lo else 13))),p['trp'],2.800 if not lo else 4.400))
+def clove(x,y,a,p,s=1):
+    "a clove of garlic: white, straight, a pointed tip and a tan root end; an oval in cream reads as a nut, a bent one as a cashew"
+    d='M-7 -3.500C-3 -6 3 -4.500 11 0C3 4.500 -3 6 -7 3.500Q-8.500 0 -7 -3.500Z'
+    return T(x,y,a,T(.4,1.500,0,P(d,p['gar2']))+P(d,p['gar3'])+S('M-4 -1.800L5 -.500M-4 1.800L5 .700',p['gar2'],.900)+S('M-7.200 -2.500V2.500',p['rnb'],2.200),s)
 def namtok(p,lo):
-    "grilled pork in thin slices, pale inside with a charred edge, dressed with lime, chili and toasted rice; mint and shallots on top, cucumber beside it"
+    "grilled pork in thin slices, pale inside with a charred edge, dressed with lime and chili; mint and shallots on top, cucumber beside it"
     def cut(x,y,a,k,i):
         R=random.Random(i*5+2);q=lambda u,v:f'{f1(u+R.uniform(-2,2))} {f1(v+R.uniform(-1.500,1.500))}';A=[q(-20,-8),q(-7,-11),q(9,-10),q(20,-6)];d='M'+'L'.join(A+[q(21,5),q(7,10),q(-8,9),q(-21,7)])+'Z';j=lambda f,w=4:f'<path d="{d}" fill="{f}" stroke="{f}" stroke-width="{w}" stroke-linejoin="round"/>'
         return T(x,y,a,T(1,4,0,j(p['ntm2']))+j(p['ntm'],5)+T(.500,1.500,0,j(p['ntm5'],1),.72)+S('M'+'L'.join(A),p['char'],3.200)+S('M-12 3L-2 1M3 5L12 3',p['ntm4'],2.200 if not lo else 2.800),k)
     R=random.Random(12);L=sorted(((x,y,R.choice((-36,-16,14,34,60))+R.uniform(-8,8)) for x,y in spread(21,110,98,48,46,21 if not lo else 31,17 if not lo else 8)),key=lambda v:v[1])
-    return plate(p)+G('Dressing',P(wob(110,102,54,52,14,14,.07),p['ntm2']))+cucumber([(40,112,0),(46,136,14),(62,155,20)] if not lo else [(42,122,0),(60,150,20)],p,lo,1.1 if not lo else 1.35)+G('Pork',*(cut(x,y,a,1 if not lo else 1.3,i) for i,(x,y,a) in enumerate(L)))+ricepowder(110,98,48,46,p,lo,7)+G('Shallots',*(shallot(x,y,a,p,lo) for x,y,a in(((116,62,20),(152,112,-50),(82,92,160),(124,144,20)) if not lo else ((112,76,20),(146,108,-50)))))+slices([(82,70,20),(102,122,-30),(140,82,50)] if not lo else [(102,140,-20)],p,lo,3)+G('Mint',*(mint(x,y,a,p,lo,1.1) for x,y,a in(((104,94,-28),(126,98,28),(110,112,96)) if not lo else ((96,100,-28),(114,114,40)))))
+    return plate(p)+G('Dressing',P(wob(110,102,54,52,14,14,.07),p['ntm2']))+cucumber([(40,112,0),(46,136,14),(62,155,20)] if not lo else [(42,122,0),(60,150,20)],p,lo,1.1 if not lo else 1.35)+G('Pork',*(cut(x,y,a,1 if not lo else 1.3,i) for i,(x,y,a) in enumerate(L)))+G('Shallots',*(shallot(x,y,a,p,lo) for x,y,a in(((116,62,20),(152,112,-50),(82,92,160),(124,144,20)) if not lo else ((112,76,20),(146,108,-50)))))+slices([(82,70,20),(102,122,-30),(140,82,50)] if not lo else [(102,140,-20)],p,lo,3)+G('Mint',*(mint(x,y,a,p,lo,1.1) for x,y,a in(((104,94,-28),(126,98,28),(110,112,96)) if not lo else ((96,100,-28),(114,114,40)))))
 def stemleaf(x,y,a,p,lo,k=1):
     "Chinese broccoli: a thick pale stem and a dark soft leaf"
     return T(x,y,a,S('M-38 4Q-18 -2 6 0',p['kale2'],11)+S('M-38 3Q-18 -3 6 -1',p['kale3'],7.500)+P('M-4 -2C4 -17 24 -20 38 -10C46 -6 50 -1 53 3C44 13 28 17 14 14C4 11 -3 6 -4 2Z',p['kale'])+P('M53 3C44 13 28 17 14 14C5 11 1 8 -1 4C18 9 38 7 53 3Z',p['kale2'])+('' if lo else S('M0 0Q20 -3 42 1M13 -2L20 -11M24 -2L32 -9',p['kale3'],2)),k)
 def boong(p,lo):
     "morning glory fried fast: long pale hollow stems with the open end showing, slim limp leaves, garlic, red chili, a thin pool of sauce"
-    R=random.Random(6);o=G('Sauce',P(wob(100,108,66,54,14,14,.05),p['ksau']))+P(wob(100,100,58,46,5,16,.06,.05),p['pbd']);st=''
+    R=random.Random(6);o=G('Sauce',P(wob(100,108,66,54,14,14,.05),p['gsau']))+P(wob(100,100,58,46,5,16,.06,.05),p['pbd']);st=''
     def stem(x,y,a,l,b,i):
         w=7.400 if not lo else 12;d=f'M{f1(-l/2)} 0C{f1(-l/6)} {f1(b)} {f1(l/6)} {f1(-b)} {f1(l/2)} 0';t=math.degrees(math.atan2(b,l/3))
         return T(x,y,a,S(d,p['pbd'],w+2.600)+S(d,p[('pbs2','pbs3')[i%2]],w)+T(0,-w*.2,0,S(d,p['pbh'],1.800 if not lo else 2.800,' stroke-dasharray="22 24"'))+T(l/2+1,0,t,E(0,0,3.400 if not lo else 5.200,w*.62,p['pbh'])+E(.600,0,1.800 if not lo else 2.800,w*.36,p['pbd'])))
@@ -169,7 +169,7 @@ def boong(p,lo):
         return T(x,y,a,T(.600,3,0,P(d,p['pbd']))+P(d,p['pbl'])+S('M-18 1C-6 -2 12 0 25 12',p['pbh'],2.200 if not lo else 3.200),z)
     under=''.join(bent(*v) for v in([(72,86,-160,1),(130,72,-10,1),(138,126,20,1),(88,132,170,.95)] if not lo else [(128,112,6,1.350)]))
     st+=under+''.join(stem(x,y,a,l,8*(-1)**i,i) for i,(x,y,a,l) in enumerate([(84,80,-22,40),(124,86,-16,42),(122,128,-26,40),(98,122,-12,42)] if not lo else [(104,104,-20,54)]))
-    ga=G('Garlic',*(T(x,y,a,P(wob(1,2,8,5.500,i,7,.12),p['gar2'])+P(wob(0,0,8,5.500,i,7,.12),p['gar3']),1 if not lo else 1.5) for i,(x,y,a) in enumerate(((84,80,20),(112,126,-30),(134,92,50),(78,138,0)) if not lo else ((86,92,20),(116,124,-30)))))
+    ga=G('Garlic',*(clove(x,y,a,p,1.100 if not lo else 1.600) for x,y,a in(((84,80,20),(112,126,-30),(134,92,50),(78,138,0)) if not lo else ((86,92,20),(116,124,-30)))))
     return plate(p)+o+G('Morning glory',st)+ga+G('Chili',*(chilli(x,y,a,p,lo) for x,y,a in(((108,72,-20),(68,112,40),(136,118,70)) if not lo else ((106,80,-20),(80,126,30)))))
 def chilli(x,y,a,p,lo,s=1):
     "half a long red chili"
@@ -183,8 +183,8 @@ def kanakrob(p,lo):
     "Chinese broccoli fried with crispy pork belly, garlic and chili"
     ks=G('Chinese broccoli',*(stemleaf(x,y,a,p,lo,z) for x,y,a,z in([(74,66,-30,1),(126,62,24,.95),(146,104,70,.9),(56,112,60,.9),(118,146,-8,1.05),(74,142,18,1),(98,100,-14,1.1)] if not lo else [(80,66,-22,1.2),(130,84,62,.95),(66,116,40,1.2),(84,144,8,1.2),(120,130,-20,1)])))
     pk=G('Crispy pork',*(belly(x,y,a,p,lo,z,i) for i,(x,y,a,z) in enumerate([(92,74,-16,1),(130,86,18,1),(66,102,-10,1),(104,114,10,1.05),(136,124,-20,1),(82,140,14,1)] if not lo else [(90,78,-14,1.35),(128,102,18,1.35),(84,118,-8,1.35)])))
-    ga=G('Garlic',*(T(x,y,a,P(wob(1,2,7,5,i,7,.12),p['gar2'])+P(wob(0,0,7,5,i,7,.12),p['gar3'])) for i,(x,y,a) in enumerate(((110,92,20),(84,120,-30),(116,134,50))))) if not lo else ''
-    return plate(p)+G('Sauce',P(wob(101,110,50,46,14,14,.05),p['ksau']))+ks+pk+ga+G('Chili',*(chilli(x,y,a,p,lo,.95) for x,y,a in(((108,60,24),(58,82,-50),(122,106,-30)) if not lo else ((114,66,24),(108,142,-20)))))
+    ga=G('Garlic',*(clove(x,y,a,p) for x,y,a in((110,92,20),(84,120,-30),(116,134,50)))) if not lo else ''
+    return plate(p)+G('Sauce',P(wob(101,110,50,46,14,14,.05),p['gsau']))+ks+pk+ga+G('Chili',*(chilli(x,y,a,p,lo,.95) for x,y,a in(((108,60,24),(58,82,-50),(122,106,-30)) if not lo else ((114,66,24),(108,142,-20)))))
 def saikrok(p,lo):
     "one stick of plump sour sausages, grilled and shiny, tied into links; a cabbage leaf, young ginger and small chilies beside it"
     o=P('M-92 -2.600H98L102 0L98 2.600H-92Z',p['stk']);X=[(-54,28.500,19.500,-5),(0,29,21,3),(54,28.500,19.500,5)]
