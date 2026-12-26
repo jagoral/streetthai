@@ -510,7 +510,31 @@ describe("what a screen reader hears", () => {
     expect(voice()).toBe("Your turn: I work online. Say what you do.");
     await pressText("Show the words");
     expect(largeWords()).toHaveLength(3);
-    expect(document.activeElement?.textContent).toBe("tam-ngaan ɔɔn-laai kráp");
+    expect(document.activeElement?.textContent).toBe(
+      "tam mid tone, ngaan mid tone, ɔɔn mid tone, laai mid tone, kráp high tone",
+    );
+  });
+
+  test("the line names the tone of each syllable", async () => {
+    await openConversation({ part: "learn", key: "hello" });
+    expect(section()?.textContent).toContain(
+      "sà low tone, wàt low tone, dii mid tone, kâ falling tone",
+    );
+    expect(voice(), "the status line stays short").not.toContain("tone,");
+  });
+
+  test("hidden words name no tone", async () => {
+    await openConversation(
+      { part: "talk", key: "own-work" },
+      { choices: { occupation: "work-online" } },
+    );
+    expect(section()?.textContent).not.toMatch(/ (?:mid|low|falling|high|rising) tone/);
+  });
+
+  test("the Learner's own name in the gap has no tone", async () => {
+    await openConversation({ part: "talk", key: "own-name" }, { choices: { name: "Kasia" } });
+    await pressText("Show the words");
+    expect(section()?.textContent).toMatch(/tone, Kasia, /);
   });
 });
 

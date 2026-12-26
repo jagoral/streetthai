@@ -22,6 +22,30 @@ export type StepKey = (typeof stepKeys)[number];
 /** `learn`: line by line. `talk`: the same conversation from memory, which the Learner begins. */
 export type Part = "learn" | "talk";
 
+/** A page with the Learner's lines. `lines`: before Talk with Bee. `done`: after it. */
+export type EndPage = "lines" | "done";
+
+/** How the lines of a part are said, and what stands around them. */
+export interface TalkPart {
+  readonly first: StepKey;
+  /** Whether the Learner remembers the words, and hears the other one before the English shows. */
+  readonly isFromMemory: boolean;
+  /** The page that Back opens from the first line. Without one Back leaves. */
+  readonly before?: EndPage;
+  readonly end: EndPage;
+}
+
+export const talkParts: Readonly<Record<Part, TalkPart>> = {
+  learn: { first: "hello", isFromMemory: false, end: "lines" },
+  talk: { first: "own-hello", isFromMemory: true, before: "lines", end: "done" },
+};
+
+/** The part that ends on a page, and the part that the page leads to. */
+export const endPages: Readonly<Record<EndPage, { readonly after: Part; readonly next: Part }>> = {
+  lines: { after: "learn", next: "talk" },
+  done: { after: "talk", next: "talk" },
+};
+
 export type Speaker = "you" | "neighbour";
 
 export interface StepWord {

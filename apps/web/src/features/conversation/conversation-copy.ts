@@ -1,7 +1,9 @@
-import { politeWords, type Voice } from "@streetthai/content";
+import { spokenTones } from "../../lib/spoken-tones.ts";
+import { conversationTopicTitle, politeWords, type Voice } from "@streetthai/content";
 import {
   hidesWords,
   isAsking,
+  isFromMemory,
   isListening,
   keyOf,
   type ConversationRun,
@@ -13,6 +15,7 @@ import {
   spelled,
   type Choices,
   type ConversationStep,
+  type EndPage,
   type Speaker,
   type StepKey,
 } from "./conversation-steps.ts";
@@ -40,6 +43,38 @@ export const noteId = "conversation-note";
 /** What the page says about a clip that did not load. */
 export const failedText = "This recording did not load. You can read the line and go on.";
 
+/** What a page with the Learner's lines says, and its two buttons. */
+export interface EndPageCopy {
+  readonly title: string;
+  readonly text: string;
+  /** The filled button, and then the quiet one. */
+  readonly buttons: readonly [EndPageButton, EndPageButton];
+}
+
+export interface EndPageButton {
+  readonly leads: "to-talk" | "away";
+  readonly label: string;
+}
+
+export const endPageCopy: Readonly<Record<EndPage, EndPageCopy>> = {
+  lines: {
+    title: "These are your lines.",
+    text: "Now talk with Bee from memory. You can show the words at any time.",
+    buttons: [
+      { leads: "to-talk", label: "Talk with Bee" },
+      { leads: "away", label: "Go to Home" },
+    ],
+  },
+  done: {
+    title: "You can introduce yourself in Thai.",
+    text: `Say hello to someone today. Your lines are in the Topic “${conversationTopicTitle}”.`,
+    buttons: [
+      { leads: "away", label: "Go to Home" },
+      { leads: "to-talk", label: "Talk with Bee again" },
+    ],
+  },
+};
+
 /** English as the screens write it, with a curly apostrophe. */
 export function asCopy(text: string): string {
   return text.replaceAll("'", "’");
@@ -48,7 +83,7 @@ export function asCopy(text: string): string {
 /** Who has the turn, in words. */
 export function turnLabel(place: Place, speaker: Speaker): string {
   if (speaker === "you") return "Your turn";
-  return knowsBee(place) ? "Bee says" : "Your neighbour says";
+  return `${knowsName(place) ? other.name : other.stranger} says`;
 }
 
 /** The button that leads back to the place where the conversation was left. */
@@ -88,14 +123,14 @@ export function meaningOfStep({ key, card }: ConversationStep, choices: Choices)
 
 /** The title of the open line. */
 export function titleOfStep(run: ConversationRun, step: ConversationStep): string {
-  if (isListening(run)) return "Listen to Bee.";
+  if (isListening(run)) return `Listen to ${other.name}.`;
   return run.isOpen ? meaningOfStep(step, run.choices) : asCopy(step.card.meaning);
 }
 
 /** What stands over the small line, such as "Bee: What do you do?". While it sounds it says what the clip says. */
 export function labelBefore(run: ConversationRun, before: ConversationStep): string {
-  const neighbour = before.key === "hello" && run.place.part === "learn" ? "Your neighbour" : "Bee";
-  const who = before.speaker === "you" ? "You" : neighbour;
+  const isStranger = before.key === "hello" && run.place.part === "learn";
+  const who = before.speaker === "you" ? "You" : isStranger ? other.stranger : other.name;
   const isPlaying = run.saying?.what === "before";
   const meaning = isPlaying ? asCopy(before.card.meaning) : meaningOfStep(before, run.choices);
   return `${who}: ${meaning}`;
@@ -112,6 +147,13 @@ export function spokenLine({ isOpen, choices }: SpokenLook, { key, words }: Conv
   return words
     .map((word) => (isOpen && word.isGap ? gapWord(key, choices) : spelled(word.syllables)))
     .join(" ");
+}
+
+/** The line for whoever reads it word by word: each syllable with its tone, and the own word in the gap without. */
+export function spokenLineTones({ isOpen, choices }: SpokenLook, { key, words }: ConversationStep) {
+  return words
+    .map((word) => (isOpen && word.isGap ? gapWord(key, choices) : spokenTones(word.syllables)))
+    .join(", ");
 }
 
 export type SpokenLook = Pick<ConversationRun, "isOpen" | "choices">;
@@ -142,7 +184,7 @@ export function noteOf(
   if (run.isWriting)
     return { text: "Your name stays on this device. The recording does not say it." };
   const isPlaying = run.saying?.what === "line";
-  if (run.place.part === "talk") return talkNote(run, step, isPlaying);
+  if (isFromMemory(run)) return talkNote(run, step, isPlaying);
   const isNow = run.isHeard && !isPlaying;
   const listenFirst: Note = isNow ? { now: "Now say it.", text: "" } : { text: "Listen first." };
   switch (key) {
@@ -253,18 +295,19 @@ export function countryName(meaning: string): string {
   return name.replace(/^the /u, "The ");
 }
 
-function knowsBee(place: Place): boolean {
+/** Whether the neighbour has said their name. */
+function knowsName(place: Place): boolean {
   if (place.part !== "learn") return true;
   const keys = keysOf("learn", { occupation: undefined });
   return keys.indexOf(place.key) >= keys.indexOf("name");
 }
 
 function talkNote(
-  { isHeard, place, choices }: ConversationRun,
+  { isHeard, choices }: ConversationRun,
   { key, speaker, card }: ConversationStep,
   isPlaying: boolean,
 ): Note | undefined {
-  if (speaker === "neighbour" || place.part !== "talk") return undefined;
+  if (speaker === "neighbour") return undefined;
   if (isPlaying && key === "own-name") return { text: "Sam is an example." };
   if (isPlaying && gapAt(key, choices) !== undefined)
     return { text: `${countryName(card.meaning)} is an example.` };
@@ -280,6 +323,9 @@ const newVowel: LetterHelp = {
   letter: "ʉ",
   text: "This letter is a vowel. Say “oo” as in “food”, with your lips spread, not round.",
 };
+/** The one who talks with the Learner, before and after they said their name. */
+const other = { stranger: "Your neighbour", name: "Bee" } as const;
+
 const male = politeWords.male.syllable.soundSpelling;
 const female = politeWords.female.syllable.soundSpelling;
 

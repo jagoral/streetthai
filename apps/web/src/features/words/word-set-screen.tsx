@@ -215,7 +215,7 @@ export function WordSetScreen({
         {state === "ready" || state === "loading" || state === "failed" ? (
           <>
             <Hint line={hint} state={state} hasSound={playAll.canPlay} />
-            {(state === "loading" || playAll.canPlay) && <SetNote set={set} cards={words.cards} />}
+            {(state === "loading" || playAll.canPlay) && <SetNote set={set} />}
           </>
         ) : null}
         {state === "ready" ? (

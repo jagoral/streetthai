@@ -1,17 +1,18 @@
 import type { StepButtons } from "../steps/step-buttons.ts";
 import {
+  endPages,
   gapAt,
   keysOf,
   speakerOf,
+  talkParts,
   type Choices,
+  type EndPage,
   type Part,
   type StepKey,
 } from "./conversation-steps.ts";
 
 /** What the page shows: a line, the Learner's own lines, or the same page after Talk with Bee. */
-export type Place =
-  | { readonly part: Part; readonly key: StepKey }
-  | { readonly part: "lines" | "done" };
+export type Place = { readonly part: Part; readonly key: StepKey } | { readonly part: EndPage };
 
 /** Where the Learner is in the first conversation, and what is said. */
 export interface ConversationRun {
@@ -156,7 +157,7 @@ export function conversationRun(run: ConversationRun, event: ConversationEvent):
     case "wrote":
       return stayed({ ...run, isWriting: false, choices: { ...choices, name: event.name.trim() } });
     case "talks":
-      return went(run, { part: "talk", key: "own-hello" }, "next");
+      return "key" in run.place ? run : went(run, startOf(endPages[run.place.part].next), "next");
   }
 }
 
@@ -170,7 +171,7 @@ export function conversationButtons(run: ConversationRun): StepButtons {
   const isSaid = run.saying?.what === "line";
   return {
     main: isSaid ? "stop" : "play",
-    isReady: !isSaid && (run.isHeard || run.isOpen || run.place.part === "talk"),
+    isReady: !isSaid && (run.isHeard || run.isOpen || isFromMemory(run)),
   };
 }
 
@@ -179,11 +180,23 @@ export function isAsking({ place }: Pick<ConversationRun, "place">): boolean {
   return place.part === "learn" && (place.key === "ask-country" || place.key === "ask-work");
 }
 
+/** Whether the Learner says their lines from memory. */
+export function isFromMemory({ place }: Pick<ConversationRun, "place">): boolean {
+  return "key" in place && talkParts[place.part].isFromMemory;
+}
+
+/** Whether nothing of the talk stands before this place. */
+export function isFirstPlace(place: Place): boolean {
+  if (!("key" in place)) return false;
+  const { first, before } = talkParts[place.part];
+  return before === undefined && place.key === first;
+}
+
 /** Whether the Learner has to remember the words of the line. */
 export function hidesWords(run: ConversationRun): boolean {
   const key = keyOf(run);
   return (
-    run.place.part === "talk" &&
+    isFromMemory(run) &&
     key !== undefined &&
     speakerOf(key) === "you" &&
     !run.showsWords &&
@@ -196,7 +209,7 @@ export function hidesWords(run: ConversationRun): boolean {
 export function isListening(run: ConversationRun): boolean {
   const key = keyOf(run);
   return (
-    run.place.part === "talk" &&
+    isFromMemory(run) &&
     key !== undefined &&
     speakerOf(key) === "neighbour" &&
     run.saying?.what === "line"
@@ -238,7 +251,7 @@ function placesOf(part: Part, choices: Pick<Choices, "occupation">): readonly Pl
 /** Whether the line of the recording has not yet given way to the Learner's own word. */
 function opensFirst(run: ConversationRun): boolean {
   const key = keyOf(run);
-  if (key === undefined || run.place.part === "talk" || run.isOpen) return false;
+  if (key === undefined || isFromMemory(run) || run.isOpen) return false;
   return gapAt(key, run.choices) !== undefined;
 }
 
@@ -285,18 +298,22 @@ function nextPlace({ place, choices }: ConversationRun): Place | undefined {
   const { part, key } = place;
   const next = keysOf(part, choices)[keysOf(part, choices).indexOf(key) + 1];
   if (next !== undefined) return { part, key: next };
-  return { part: part === "learn" ? "lines" : "done" };
+  return { part: talkParts[part].end };
 }
 
 function placeBefore({ place, choices }: ConversationRun): Place | undefined {
   if (!("key" in place)) {
-    const part = place.part === "lines" ? "learn" : "talk";
-    return placesOf(part, choices).at(-1);
+    return placesOf(endPages[place.part].after, choices).at(-1);
   }
   const { part, key } = place;
   const before = keysOf(part, choices)[keysOf(part, choices).indexOf(key) - 1];
   if (before !== undefined) return { part, key: before };
-  return part === "talk" ? { part: "lines" } : undefined;
+  const page = talkParts[part].before;
+  return page && { part: page };
+}
+
+function startOf(part: Part): Place {
+  return { part, key: talkParts[part].first };
 }
 
 function went(run: ConversationRun, to: Place | undefined, way: "next" | "back"): ConversationRun {
@@ -325,7 +342,7 @@ function arrived(run: ConversationRun): ConversationRun {
   const hasGap = gapAt(key, run.choices) !== undefined;
   return {
     ...run,
-    isOpen: hasGap && (run.place.part === "talk" || run.change.way === "back"),
+    isOpen: hasGap && (isFromMemory(run) || run.change.way === "back"),
     ...(speaks && { saying: { what: "line", part: "waits" } }),
   };
 }
