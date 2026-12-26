@@ -41,6 +41,31 @@ export const conversationCountries = [
   "from-the-us",
 ] as const;
 
+/**
+ * The countries behind "Another country", in the order of the alphabet. One without both clips is left out.
+ */
+export const moreConversationCountries = [
+  "from-austria",
+  "from-belgium",
+  "from-china",
+  "from-denmark",
+  "from-finland",
+  "from-ireland",
+  "from-israel",
+  "from-italy",
+  "from-south-korea",
+  "from-malaysia",
+  "from-the-netherlands",
+  "from-new-zealand",
+  "from-norway",
+  "from-the-philippines",
+  "from-russia",
+  "from-singapore",
+  "from-spain",
+  "from-sweden",
+  "from-switzerland",
+] as const;
+
 /** What the Learner may say about their work, in the order it is shown. */
 export const conversationOccupations = [
   "work-online",

@@ -113,12 +113,15 @@ export interface StepLook {
 
 /** What was kept, without the countries and occupations that this conversation does not have. */
 export function knownChoices(
-  { countries, occupations }: FirstConversation,
+  { countries, moreCountries, occupations }: FirstConversation,
   { name, country, occupation }: Choices,
 ): Choices {
   return {
     name,
-    country: country === undefined || knows(countries, country) ? country : "another",
+    country:
+      country === undefined || knows([...countries, ...moreCountries], country)
+        ? country
+        : "another",
     occupation: occupation === undefined || knows(occupations, occupation) ? occupation : "none",
   };
 }
@@ -164,7 +167,7 @@ function knows(cards: readonly ConversationCard[], id: string): boolean {
 }
 
 function cardOf(
-  { lines, countries, occupations }: FirstConversation,
+  { lines, countries, moreCountries, occupations }: FirstConversation,
   key: StepKey,
   { country, occupation }: Choices,
 ): ConversationCard {
@@ -181,7 +184,9 @@ function cardOf(
     case "ask-country":
       return lines.askCountry;
     case "own-country":
-      return countries.find(({ id }) => id === country) ?? lines.exampleCountry;
+      return (
+        [...countries, ...moreCountries].find(({ id }) => id === country) ?? lines.exampleCountry
+      );
     case "ask-work":
       return lines.askWork;
     case "own-work":

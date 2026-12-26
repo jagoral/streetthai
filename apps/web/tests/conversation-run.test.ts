@@ -24,7 +24,7 @@ import {
   stepOf,
   type Choices,
 } from "../src/features/conversation/conversation-steps.ts";
-import { conversation } from "./conversation-library.ts";
+import { conversation, manyCountries } from "./conversation-library.ts";
 
 const polish: Choices = { name: "Jo", country: "from-poland", occupation: "studying" };
 
@@ -68,6 +68,19 @@ describe("line by line", () => {
     expect(step(answered).card.meaning).toBe("I'm from the UK.");
     expect(plain(answered)).toContain("This is an example.");
     expect(after(answered, "next").isOpen).toBe(true);
+  });
+
+  test("the second list of countries closes with Back, and an answer from it goes on", () => {
+    const asks = at({ part: "learn", key: "ask-country" });
+    const open = conversationRun(asks, { type: "showed-countries" });
+    expect([open.showsMoreCountries, open.place]).toEqual([true, asks.place]);
+    const back = after(open, "back");
+    expect([back.showsMoreCountries, back.place]).toEqual([false, asks.place]);
+    const irish = conversationRun(open, { type: "chose-country", country: "from-ireland" });
+    expect([keyOf(irish), irish.showsMoreCountries]).toEqual(["own-country", false]);
+    expect(after(irish, "back").showsMoreCountries).toBe(false);
+    const work = at({ part: "learn", key: "ask-work" });
+    expect(conversationRun(work, { type: "showed-countries" })).toBe(work);
   });
 
   test("“None of these” takes the question back, and Back shows it again", () => {
@@ -252,6 +265,9 @@ test("a kept country or occupation that is not there any more counts as another 
     occupation: "none",
   });
   expect(knownChoices(conversation, polish)).toEqual(polish);
+  const irish = { ...polish, country: "from-ireland" };
+  expect(knownChoices(manyCountries, irish)).toEqual(irish);
+  expect(knownChoices(conversation, irish).country).toBe("another");
 });
 
 test("every place has its own address, also one that the choices leave out", () => {

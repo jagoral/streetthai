@@ -1,4 +1,4 @@
-import type { FirstConversation } from "@streetthai/content";
+import type { ConversationCard, FirstConversation } from "@streetthai/content";
 import { useEffect, useState } from "react";
 import type { RideMotion } from "../../ride/ride-motion.ts";
 import { Chevron } from "../../components/chevron.tsx";
@@ -10,10 +10,16 @@ import { asCopy, countryName } from "./conversation-copy.ts";
 export interface AnswersProps {
   /** Whether Bee asks for the country, and not for the work. */
   asksCountry: boolean;
+  /** The country that the Learner said before, when they come back to the question. */
+  chosen: string | undefined;
+  /** Whether the second list of countries stands in the place of the first. */
+  showsMore: boolean;
   conversation: FirstConversation;
   isWide: boolean;
   motion: RideMotion;
   onCountry: (id: string) => void;
+  /** Hears "Another country" while there is a second list. */
+  onMore: () => void;
   onOccupation: (id: string) => void;
 }
 
@@ -23,15 +29,22 @@ export interface AnswersProps {
  */
 export function Answers({
   asksCountry,
-  conversation: { countries, occupations },
+  chosen,
+  showsMore,
+  conversation,
   isWide,
   motion,
   onCountry,
+  onMore,
   onOccupation,
 }: AnswersProps) {
   const [isOpen, setOpen] = useState(false);
   useEffect(() => afterTime(motion, opensAfter, () => setOpen(true)), [motion]);
-  const label = asksCountry ? "Choose your country" : "Choose your answer";
+  const label = !asksCountry
+    ? "Choose your answer"
+    : showsMore
+      ? "More countries"
+      : "Choose your country";
   return (
     <div
       role="group"
@@ -41,48 +54,41 @@ export function Answers({
       onClickCapture={(event) => {
         if (!isOpen) event.stopPropagation();
       }}
-      data-glide={asksCountry ? "answers-country" : "answers-work"}
+      data-glide={asksCountry ? `answers-country${showsMore ? "-more" : ""}` : "answers-work"}
       data-enters=""
       className={cn("relative z-2 shrink-0", isWide ? "pb-4" : asksCountry ? "pb-5" : "pb-1.5")}
     >
-      <p className="text-ui-sm text-muted-foreground lg:text-ui-md">{label}</p>
-      {asksCountry ? (
-        <div
-          className={cn(
-            "gap-2 pt-2 lg:pt-3",
-            isWide
-              ? "flex flex-wrap lg:gap-1.5 xl:gap-2"
-              : "grid grid-cols-[repeat(auto-fit,minmax(min(100%,5.5rem),1fr))]",
-          )}
+      <div className="flex flex-wrap items-center justify-between gap-x-4">
+        <p
+          data-slot="answers-title"
+          tabIndex={-1}
+          className="text-ui-sm text-muted-foreground outline-none lg:text-ui-md"
         >
-          {countries.map(({ id, meaning }) => (
-            <button
-              key={id}
-              type="button"
-              onClick={() => onCountry(id)}
-              className={cn(
-                answerClassName,
-                isWide ? "rounded-[1.25rem] px-2.5 xl:px-4" : "px-1.5",
-              )}
-            >
-              {countryName(meaning)}
-            </button>
-          ))}
+          {label}
+        </p>
+        {showsMore && (
           <button
             type="button"
             onClick={() => onCountry("another")}
-            className={cn(
-              answerClassName,
-              isWide ? "rounded-[1.25rem] px-2.5 xl:px-4" : "col-span-full px-1.5",
-            )}
+            className="-my-2 flex min-h-11 touch-control items-center text-ui-md underline underline-offset-4"
           >
-            Another country
+            My country is not here
           </button>
-        </div>
+        )}
+      </div>
+      {asksCountry ? (
+        <Countries
+          conversation={conversation}
+          chosen={chosen}
+          showsMore={showsMore}
+          isWide={isWide}
+          onCountry={onCountry}
+          onMore={onMore}
+        />
       ) : (
         <>
           <div className={cn("flex pt-1", isWide ? "flex-wrap gap-3 pt-3" : "flex-col gap-1.5")}>
-            {occupations.map(({ id, meaning }, index) => (
+            {conversation.occupations.map(({ id, meaning }, index) => (
               <button
                 key={id}
                 type="button"
@@ -114,6 +120,80 @@ export function Answers({
       )}
     </div>
   );
+}
+
+interface CountriesProps extends Pick<
+  AnswersProps,
+  "conversation" | "chosen" | "showsMore" | "isWide" | "onCountry" | "onMore"
+> {}
+
+function Countries({
+  conversation: { countries, moreCountries },
+  chosen,
+  showsMore,
+  isWide,
+  onCountry,
+  onMore,
+}: CountriesProps) {
+  const further = moreCountries.find(({ id }) => id === chosen);
+  const isAnother = chosen === "another";
+  const button = (isChosen: boolean, className: string) =>
+    cn(
+      answerClassName,
+      isWide ? "rounded-[1.25rem] px-2.5 xl:px-4" : className,
+      isChosen && "inset-ring-2 inset-ring-primary",
+    );
+  return (
+    <div
+      className={cn(
+        "gap-2 pt-2 lg:pt-3",
+        isWide
+          ? "flex flex-wrap lg:gap-1.5 xl:gap-2"
+          : showsMore
+            ? "grid grid-cols-[repeat(auto-fit,minmax(min(100%,6.75rem),1fr))]"
+            : "grid grid-cols-[repeat(auto-fit,minmax(min(100%,5.5rem),1fr))]",
+      )}
+    >
+      {(showsMore ? moreCountries : countries).map(({ id, meaning }) => (
+        <button
+          key={id}
+          type="button"
+          aria-pressed={id === chosen}
+          onClick={() => onCountry(id)}
+          className={button(id === chosen, "px-1.5")}
+        >
+          {nameIn(showsMore, meaning)}
+        </button>
+      ))}
+      {showsMore ? null : moreCountries.length === 0 ? (
+        <button
+          type="button"
+          onClick={() => onCountry("another")}
+          className={button(isAnother, "col-span-full px-1.5")}
+        >
+          Another country
+        </button>
+      ) : (
+        <button
+          type="button"
+          data-slot="another-country"
+          onClick={onMore}
+          className={button(isAnother || further !== undefined, "col-span-full gap-1.5 px-1.5")}
+        >
+          {further === undefined
+            ? "Another country"
+            : `Another country: ${countryName(further.meaning)}`}
+          <Chevron direction="forward" className="size-4.5 shrink-0 text-muted-foreground" />
+        </button>
+      )}
+    </div>
+  );
+}
+
+/** The second list is long and in the order of the alphabet, so "the Netherlands" stands there under N. */
+function nameIn(isMore: boolean, meaning: ConversationCard["meaning"]): string {
+  const name = countryName(meaning);
+  return isMore ? name.replace(/^The /u, "") : name;
 }
 
 /** In ms, as Start on the landing page. */

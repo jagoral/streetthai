@@ -444,11 +444,15 @@ export function ConversationScreen({
             <span className="min-h-3 flex-1" />
             {asks ? (
               <Answers
+                key={run.showsMoreCountries ? "more-countries" : step.key}
                 asksCountry={step.key === "ask-country"}
+                chosen={step.key === "ask-country" ? choices.country : undefined}
+                showsMore={run.showsMoreCountries}
                 conversation={conversation}
                 isWide={isWide}
                 motion={motion}
                 onCountry={(country) => send({ type: "chose-country", country })}
+                onMore={() => send({ type: "showed-countries" })}
                 onOccupation={(occupation) => send({ type: "chose-occupation", occupation })}
               />
             ) : run.isWriting ? (

@@ -19,6 +19,7 @@ import {
 import {
   conversationButtons,
   conversationRun,
+  hasInnerPage,
   isAsking,
   isFirstPlace,
   isSlowed,
@@ -227,7 +228,7 @@ export function useConversation({
     goOn,
     send(event) {
       const isFirst = isFirstPlace(place) || (place.part === "lines" && leavesFromLines);
-      const leavesLine = event.type === "back" && !run.isWriting;
+      const leavesLine = event.type === "back" && !hasInnerPage(run);
       if (leavesLine && onStepBack()) return;
       if (leavesLine && isFirst) {
         stop();

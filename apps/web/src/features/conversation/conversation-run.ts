@@ -25,6 +25,8 @@ export interface ConversationRun {
   /** Whether the hidden words of a line in Talk with Bee were asked for. */
   readonly showsWords: boolean;
   readonly isWriting: boolean;
+  /** Whether the second list of countries is open. */
+  readonly showsMoreCountries: boolean;
   readonly saying: Saying | undefined;
   /** Counts the times that something was asked for, so that a line can be said again while it sounds. */
   readonly turn: number;
@@ -63,6 +65,8 @@ export type ConversationEvent =
   | { readonly type: "landed" }
   | { readonly type: "said"; readonly failed: boolean }
   | { readonly type: "stopped" }
+  /** "Another country" opens the second list of countries. */
+  | { readonly type: "showed-countries" }
   | { readonly type: "chose-country"; readonly country: string }
   | { readonly type: "chose-occupation"; readonly occupation: string }
   /** The clip has waited after the first word of the longest line. */
@@ -88,6 +92,7 @@ export function openConversation(
     isOpen: false,
     showsWords: false,
     isWriting: false,
+    showsMoreCountries: false,
     saying: undefined,
     turn: 0,
     hasFailed: false,
@@ -108,7 +113,7 @@ export function conversationRun(run: ConversationRun, event: ConversationEvent):
       return went(run, nextPlace(run), "next");
     }
     case "back": {
-      if (run.isWriting) return stayed({ ...run, isWriting: false });
+      if (hasInnerPage(run)) return stayed({ ...run, isWriting: false, showsMoreCountries: false });
       if (choices.occupation === "none" && run.place.part === "learn" && keyOf(run) === "nice")
         return went(run, { part: "learn", key: "ask-work" }, "back");
       return went(run, placeBefore(run), "back");
@@ -144,6 +149,8 @@ export function conversationRun(run: ConversationRun, event: ConversationEvent):
       return stayed({ ...run, saying: undefined });
     case "paused":
       return { ...run, hasPaused: true };
+    case "showed-countries":
+      return keyOf(run) === "ask-country" ? stayed({ ...run, showsMoreCountries: true }) : run;
     case "chose-country":
       return chose(run, "ask-country", { ...choices, country: event.country });
     case "chose-occupation":
@@ -178,6 +185,14 @@ export function conversationButtons(run: ConversationRun): StepButtons {
 /** Whether the neighbour waits for the Learner to choose an answer. */
 export function isAsking({ place }: Pick<ConversationRun, "place">): boolean {
   return place.part === "learn" && (place.key === "ask-country" || place.key === "ask-work");
+}
+
+/** Whether something stands over the open line that Back closes, without leaving the line. */
+export function hasInnerPage({
+  isWriting,
+  showsMoreCountries,
+}: Pick<ConversationRun, "isWriting" | "showsMoreCountries">): boolean {
+  return isWriting || showsMoreCountries;
 }
 
 /** Whether the Learner says their lines from memory. */
@@ -325,6 +340,7 @@ function went(run: ConversationRun, to: Place | undefined, way: "next" | "back")
     isOpen: false,
     showsWords: false,
     isWriting: false,
+    showsMoreCountries: false,
     hasFailed: false,
     turn: run.turn + 1,
     saying: undefined,
