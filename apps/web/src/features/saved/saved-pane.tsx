@@ -15,6 +15,7 @@ import {
 import { KeyHint } from "../../stage/stage-controls.tsx";
 import { useStageKeys } from "../../stage/stage-keys.ts";
 import type { StageMemory } from "../../stage/stage-memory.ts";
+import { warningOf } from "../phrases/phrase-warnings.ts";
 import { passHeading } from "../phrases/pass-heading.ts";
 import { phraseLink } from "../phrases/phrase-link.ts";
 import {
@@ -139,7 +140,7 @@ export function SavedPane({
             key={item.id}
             link={linkTo(item)}
             title={asTitle(item.meaning)}
-            detail={locked ? passHeading : undefined}
+            detail={locked ? passHeading : warningOf(item)}
             open={open}
             tabStop={item.id === tabStop}
             locked={locked}
