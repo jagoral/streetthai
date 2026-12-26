@@ -1,6 +1,6 @@
 import type { ContentCatalog, PhraseSummary, Voice } from "@streetthai/content";
 import { useHydrated } from "@tanstack/react-router";
-import { useRef, useState, type ReactNode } from "react";
+import { useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import type { AudioPlayer } from "../../audio/audio-player.ts";
 import { useClipPlayback } from "../../audio/use-clip-playback.ts";
 import { useHeard } from "../../audio/use-heard.ts";
@@ -34,8 +34,6 @@ export interface OldPhrasesProps extends OldPhrasesSource {
   isWaiting: boolean;
   /** The phrase that Home stands at. Once all old ones were heard, they go with the next one. */
   next: string | undefined;
-  /** Whether Home also says that something is finished, and so has room for one phrase fewer. */
-  isCrowded?: boolean;
   playbackRate?: number;
   /** What stands here on a day without old phrases. */
   children?: ReactNode;
@@ -61,7 +59,6 @@ function ChosenPhrases({
   voice,
   hasPaidAccess,
   next,
-  isCrowded = false,
   playbackRate = 1,
   children,
 }: OldPhrasesProps) {
@@ -72,10 +69,19 @@ function ChosenPhrases({
       metDays,
       hasPaidAccess: hasPaidAccess === true,
       next,
-      room: roomFor(look) - (isCrowded && look === "phone" ? 1 : 0),
+      room: roomFor(look),
     }),
   );
-  const phrases = chosen.filter(({ access }) => hasPaidAccess === true || access === "free");
+  const [room, setRoom] = useState(chosen.length);
+  const [isTight, setTight] = useState(false);
+  const phrases = chosen
+    .filter(({ access }) => hasPaidAccess === true || access === "free")
+    .slice(0, room);
+  useLayoutEffect(() => {
+    if (look !== "phone" || room === 0 || !isTooTall()) return;
+    if (room === 1 && !isTight) setTight(true);
+    else setRoom(room - 1);
+  }, [isTight, look, room]);
   const [heard, setHeard] = useState<ReadonlySet<string>>(new Set());
   const [at, setAt] = useState(next);
   const [isGone, setGone] = useState(false);
@@ -103,6 +109,7 @@ function ChosenPhrases({
     <section
       aria-labelledby="old-phrases"
       data-slot="old-phrases"
+      data-tight={isTight}
       className={cn("shrink-0", look === "phone" ? "pb-3 tall:pb-5" : "pb-6 tall:pb-9")}
     >
       <div className={cn(look === "stage" && "flex flex-wrap items-baseline gap-x-4 pb-3")}>
@@ -242,6 +249,11 @@ function OldPhrase({
 }
 
 const rowLook = { length: 26, gap: 4, line: 5, high: 16 };
+
+/** Whether the page has to scroll, so that its button would stand under the tab bar. */
+function isTooTall(): boolean {
+  return document.documentElement.scrollHeight > window.innerHeight;
+}
 
 /** A phone that is not tall shows fewer, and a very low one none: Home has to stay calm. */
 function roomFor(look: OldPhrasesProps["look"]): number {

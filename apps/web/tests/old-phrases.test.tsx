@@ -1,3 +1,5 @@
+import { createContentCatalog, type ContentCatalog, type TopicSummary } from "@streetthai/content";
+import { committedLibrary } from "@streetthai/content/committed";
 import { expect, test } from "vitest";
 import { page, userEvent } from "vitest/browser";
 import { createSlowerStore } from "../src/audio/slower-store.ts";
@@ -14,6 +16,8 @@ import { FakeAudioPlayer } from "./fake-audio-player.ts";
 import { frozenCatalog } from "./frozen-pack.ts";
 import { courseUpTo, homeSource } from "./home-source.ts";
 import { boxOf, expectNoHorizontalOverflow, expectTargets } from "./screen-checks.ts";
+
+const library = createContentCatalog("user-testing", committedLibrary);
 
 useRidePage([390, 844]);
 
@@ -45,8 +49,8 @@ test.each([
     await page.viewport(width, height);
     mountHome("phone");
     await expect.poll(rows).toHaveLength(count);
-    const wayOn = page.getByRole("link", { name: /^Continue: / });
-    expect(boxOf(wayOn.element()).bottom).toBeLessThan(height - 80);
+    const button = page.getByRole("link", { name: /^Continue: / });
+    expect(boxOf(button.element()).bottom).toBeLessThan(height - 80);
     expectNoHorizontalOverflow(page.getByRole("main").element());
     expectTargets(page.getByRole("main").element());
   },
@@ -72,12 +76,46 @@ test.each(
   ),
 )("$state, Home fits $width x $height without scrolling", async ({ met, width, height }) => {
   await page.viewport(width, height);
-  mountHome("phone", met);
+  mountHome("phone", { met });
   await expect
     .element(page.getByRole("link", { name: /^(Continue|Start|Repeat): / }))
     .toBeVisible();
   expect(document.documentElement.scrollHeight).toBeLessThanOrEqual(height);
 });
+
+test.each(
+  library.topics
+    .filter(({ access }) => access === "free")
+    .flatMap(({ id, title }, index, free) =>
+      [
+        [360, 640],
+        [360, 740],
+        [390, 720],
+        [390, 780],
+        [390, 844],
+        [414, 896],
+      ].map(([width = 0, height = 0]) => ({
+        id,
+        title,
+        width,
+        height,
+        met: free.slice(0, index + 1).flatMap(idsOf),
+      })),
+    ),
+)(
+  "once $title is finished, the old phrases fit $width x $height",
+  async ({ met, width, height }) => {
+    await page.viewport(width, height);
+    const without = mountHome("phone", { met, content: library, hasOldPhrases: false });
+    await expect.element(wayOn()).toBeVisible();
+    const before = document.documentElement.scrollHeight;
+    without.unmount();
+    mountHome("phone", { met, content: library });
+    await expect.element(wayOn()).toBeVisible();
+    expect(document.documentElement.scrollHeight).toBeLessThanOrEqual(Math.max(height, before));
+    expect(rows().length).toBeGreaterThanOrEqual(height >= 844 ? 1 : 0);
+  },
+);
 
 test("a very low phone keeps Home as it is", async () => {
   await page.viewport(360, 568);
@@ -113,12 +151,28 @@ test("on a laptop they stay with Next phrase until all were heard", async () => 
 });
 
 function firstTopicIds(): string[] {
-  const [topic] = frozenCatalog.topics;
-  return topic?.scenes.flatMap(({ phrases }) => phrases.map(({ id }) => id)) ?? [];
+  return frozenCatalog.topics.slice(0, 1).flatMap(idsOf);
 }
 
-function mountHome(look: "phone" | "stage", met: readonly string[] = opened) {
-  const source = homeSource(frozenCatalog, met);
+function idsOf({ scenes }: Pick<TopicSummary, "scenes">): string[] {
+  return scenes.flatMap(({ phrases }) => phrases.map(({ id }) => id));
+}
+
+function wayOn() {
+  return page.getByRole("link", { name: /^(Continue|Start|Repeat): / });
+}
+
+interface HomeSetup {
+  met?: readonly string[];
+  content?: ContentCatalog;
+  hasOldPhrases?: boolean;
+}
+
+function mountHome(
+  look: "phone" | "stage",
+  { met = opened, content = frozenCatalog, hasOldPhrases = true }: HomeSetup = {},
+) {
+  const source = homeSource(content, met);
   const audio = new FakeAudioPlayer();
   const kept = new Map<string, string>();
   const storage = () => ({
@@ -140,7 +194,7 @@ function mountHome(look: "phone" | "stage", met: readonly string[] = opened) {
     voice: "male",
     memory: createStageMemory(),
     focusReturn: createFocusReturn(),
-    oldPhrases,
+    ...(hasOldPhrases && { oldPhrases }),
   } as const;
   const screen =
     look === "phone" ? (
@@ -154,7 +208,7 @@ function mountHome(look: "phone" | "stage", met: readonly string[] = opened) {
         onVoiceChange={() => {}}
       />
     );
-  mountPaths({
+  const { unmount } = mountPaths({
     initialPath: "/",
     routes: [
       { path: "/", component: () => screen },
@@ -162,7 +216,7 @@ function mountHome(look: "phone" | "stage", met: readonly string[] = opened) {
       { path: "/sounds", component: () => null },
     ],
   });
-  return { audio, metDays, places: source.places };
+  return { audio, metDays, places: source.places, unmount };
 }
 
 async function hear(audio: FakeAudioPlayer, id: string) {

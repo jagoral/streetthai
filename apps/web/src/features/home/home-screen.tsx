@@ -154,7 +154,7 @@ function SceneOnHome({
       data-slot="home-scene"
       data-settled={useHydrated() && !isWaiting}
       className={cn(
-        "flex flex-1 flex-col pb-4 sideways:pb-0",
+        "group/home flex flex-1 flex-col pb-4 sideways:pb-0",
         hiddenForPlace,
         seen !== undefined && seen.scene !== name && "motion-safe:animate-home-scene",
       )}
@@ -239,7 +239,7 @@ function SceneOnHome({
         />
       </div>
       {(done.size === 0 || finishedTopic !== undefined) && !isRepeat && (
-        <p className="shrink-0 pb-3 text-ui-sm text-pretty text-muted-foreground short:hidden sideways:hidden">
+        <p className="shrink-0 pb-3 text-ui-sm text-pretty text-muted-foreground group-has-data-[tight=true]/home:hidden short:hidden sideways:hidden">
           Each line is one phrase. Its shape shows how your voice moves in the first sound.
         </p>
       )}
@@ -254,7 +254,6 @@ function SceneOnHome({
             hasPaidAccess={hasPaidAccess}
             isWaiting={isWaiting}
             next={phrase.id}
-            isCrowded={isRepeat || finishedTopic !== undefined}
           >
             {soundsRow}
           </OldPhrases>
