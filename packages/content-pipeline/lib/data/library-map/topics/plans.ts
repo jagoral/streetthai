@@ -230,7 +230,7 @@ export const plans: MapTopic = {
     },
     {
       id: "the-next-plan",
-      title: "The next plan",
+      title: "Before you say goodbye",
       phrases: [
         {
           id: "want-to-go-to-the-sea",

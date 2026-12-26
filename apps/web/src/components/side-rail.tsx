@@ -14,7 +14,7 @@ export interface SideRailProps {
 }
 
 /**
- * The desktop rail, on every screen from 64rem: each root tab is an icon over its name with a soft pill
+ * The desktop rail, on every screen from 1024px: each root tab is an icon over its name with a soft pill
  * behind the current one, which swells and plays its icon once when it opens.
  */
 export function SideRail({ foot }: SideRailProps) {

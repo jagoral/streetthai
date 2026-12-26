@@ -1,9 +1,9 @@
-import { createContentCatalog } from "@streetthai/content";
+import { createContentCatalog, wordGroups } from "@streetthai/content";
 import { committedLibrary } from "@streetthai/content/committed";
 import { expect, test } from "vitest";
 import { dishKinds, findDishes } from "../src/features/words/dish-search.ts";
 import { extraDishWords, extraSetWords, extraWords } from "../src/features/words/extra-words.ts";
-import { foods, namesFood } from "../src/features/words/foods.ts";
+import { foods, isPlainlyNoFood, namesFood } from "../src/features/words/foods.ts";
 import { findWords, isNothing } from "../src/features/words/find-words.ts";
 
 const {
@@ -327,6 +327,95 @@ test("a food, a diet and a refusal are known, so the line on dishes stands over 
   expect(others.filter(namesFood)).toEqual([]);
 });
 
+test("the page says how dishes are found for every food, also for one that the app does not know", () => {
+  const moreFoods = [
+    "abalone anchovy apricot artichoke asparagus aubergine avocado bamboo barley beetroot biscuit blueberry",
+    "bouillon broccoli buckwheat cabbage caffeine calamari caramel carp cauliflower caviar cereal cherry chestnut",
+    "chives chocolate cinnamon clove cocoa cod corn courgette couscous crayfish cucumber cumin custard dates",
+    "dill eel endive fennel fenugreek fig flour frog gelatin ghee ginger goat grapefruit ham hazelnut herring",
+    "jackfruit jelly ketchup kidney kiwi lactose lamb lemongrass lentil lettuce linseed lychee macadamia",
+    "mackerel margarine mayonnaise millet mint miso mustard mutton nutmeg oats octopus okra olive oregano",
+    "ostrich parsley pasta peach pear peas pecan pistachio plum pomegranate poppy prune pumpkin quinoa rabbit",
+    "radish raisin raspberry rye saffron salmon sardine scallop seaweed seitan snail soybean spinach strawberry",
+    "sulphite sunflower taro thyme trout tuna turkey turmeric turnip vanilla veal vinegar walnut wasabi",
+    "whey yeast yoghurt zucchini",
+  ].flatMap((line) => line.split(" "));
+  const inFoodSets = wordGroups
+    .filter(({ title }) => title === "Food and drink")
+    .flatMap(({ setIds }) => sets.filter(({ id }) => setIds.includes(id)))
+    .flatMap(({ title, words }) => [title, ...words.map(({ meaning }) => meaning)]);
+  expect(inFoodSets.length).toBeGreaterThan(moreFoods.length / 4);
+  const onPlates = dishes.flatMap(
+    ({ description }) => description.toLowerCase().match(/\p{L}{2,}/gu) ?? [],
+  );
+  const alone = [...foods, ...moreFoods, ...inFoodSets, ...onPlates];
+  const typed = [
+    ...alone,
+    ...foods.flatMap((food) => [food.slice(0, 2), food.slice(0, 3)]),
+    ...[...foods, ...moreFoods].flatMap((food) => [
+      ...bothForms(food),
+      `no ${food}`,
+      `${food} free`,
+      `without ${food}`,
+      `is there ${food}`,
+      `my friend and ${food}`,
+      `where is the ${food}`,
+    ]),
+    "vegetarian",
+    "vegan",
+    "halal",
+    "kosher",
+    "diet",
+    "keto",
+    "coeliac",
+    "lactose intolerant",
+    "allergy",
+    "allergic",
+    "my friend is allergic",
+    "ingredients",
+    "what is inside",
+    "food",
+    "restaurant",
+    "menu",
+    "i am hungry",
+    "is it safe",
+    "no",
+    "not",
+    "without",
+    "free",
+    "none",
+  ];
+  expect([...new Set(typed)].filter((text) => !saysHowDishesAreFound(text))).toEqual([]);
+});
+
+test("a search that is plainly about something else does not say how dishes are found", () => {
+  const typed = [
+    "friend",
+    "friends",
+    "toilet",
+    "bathroom",
+    "where is the toilet",
+    "thank you",
+    "thanks",
+    "how are you",
+    "my name is",
+    "how much",
+    "i'm lost",
+    "bus stop",
+    "taxi",
+    "airport",
+    "hello",
+    "goodbye",
+    "monday",
+    "numbers",
+    "left and right",
+    "doctor",
+    "hotel",
+    "passport",
+  ];
+  expect(typed.filter(saysHowDishesAreFound)).toEqual([]);
+});
+
 test("a food still finds its word, and the phrases that say it", () => {
   expect(wordsFor("shrimp")).toContain("shrimp");
   expect(wordsFor("egg")).toContain("egg");
@@ -443,6 +532,10 @@ test("a question about what is in the food finds words, and no phrase that looks
   expect(typed.flatMap((text) => [...phraseIds(text), ...slugs(text)])).toEqual([]);
   expect(find("does this have egg").words.map(({ word }) => word.meaning)).toContain("egg");
 });
+
+function saysHowDishesAreFound(text: string): boolean {
+  return !isPlainlyNoFood(text, { sets, phrases, dishes });
+}
 
 function findsDish(text: string): boolean {
   return dishSlugs(text).length > 0;

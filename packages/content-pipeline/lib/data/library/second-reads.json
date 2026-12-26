@@ -13331,6 +13331,50 @@
         }
       ],
       "date": "2026-12-25"
+    },
+    {
+      "textHash": "45de17a821d4541bba6e1510b40f43c0050007a06f8d5086f6d2550cc9d38747",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "เกิดเดือนพฤษภาครับ",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "วันที่เท่าไหร่ครับ",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "เหมือนกันเลยครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-26"
+    },
+    {
+      "textHash": "45de17a821d4541bba6e1510b40f43c0050007a06f8d5086f6d2550cc9d38747",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "My birthday is in May.",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "Same here / Me too.",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "It's already next month!",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-26"
     }
   ],
   "my-friend-is-ill": [

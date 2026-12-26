@@ -91,7 +91,7 @@ export const greetings: MapTopic = {
     },
     {
       id: "when-you-are-stuck",
-      title: "When you are stuck",
+      title: "When it gets difficult",
       phrases: [
         {
           id: "sorry",
@@ -220,7 +220,7 @@ export const greetings: MapTopic = {
     },
     {
       id: "yes-and-no",
-      title: "Yes and no",
+      title: "Short answers",
       phrases: [
         {
           id: "thats-right",

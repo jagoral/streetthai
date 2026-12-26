@@ -3,6 +3,7 @@ import { currentPhraseId } from "./current-phrase-id.ts";
 import { conversationTopic, helloTopic } from "./data/first-conversation.ts";
 import { notYetLive } from "./data/not-yet-live.ts";
 import { soundIntroPack, soundIntroScreens } from "./data/sound-intro.ts";
+import { wordGroups } from "./data/word-groups.ts";
 import { retiredPhrases } from "./data/retired-phrases.ts";
 import { firstConversationFrom, type FirstConversation } from "./first-conversation.ts";
 import {
@@ -161,7 +162,7 @@ export interface ContentCatalog {
   readonly topics: readonly TopicSummary[];
   /** Every phrase in the order of the Topics and their Scenes. */
   readonly phrases: readonly PhraseSummary[];
-  /** Every Word Set with sound, in the order of the Topics. */
+  /** Every Word Set with sound, in the order of `wordGroups`. */
   readonly wordSets: readonly WordSetSummary[];
   /** Every dish of Food. */
   readonly dishes: readonly DishSummary[];
@@ -225,10 +226,11 @@ export function createContentCatalog(
       Object.entries(topic?.fullerVersions ?? {}).map(([fuller, simple]) => [simple, fuller]),
     ),
   );
-  const topicIds = topics.map(({ id }) => id);
   const wordSets = admitted
     .flatMap((pack) => wordSetOf(pack, shows, phrases))
-    .toSorted((one, other) => topicIds.indexOf(one.topicId) - topicIds.indexOf(other.topicId));
+    .map((set) => ({ set, place: placeOf(set) }))
+    .toSorted((one, other) => one.place - other.place)
+    .map(({ set }) => set);
   const load = packLoader(entries);
   const introWords = admitted.find(({ id }) => id === soundIntroPack)?.words.filter(shows) ?? [];
   const hasSoundIntro = soundIntroScreens
@@ -460,6 +462,12 @@ function summaryOf(
 }
 
 /** The Word Set of a pack without words that lack sound, or nothing while its phrase is not there. */
+/** The place of a set in the list, and the end for one that no group has. */
+function placeOf({ id }: WordSetSummary): number {
+  const place = wordGroups.flatMap(({ setIds }) => setIds).indexOf(id);
+  return place < 0 ? Number.MAX_SAFE_INTEGER : place;
+}
+
 function wordSetOf(
   { id, wordSet, words }: IndexedPack,
   shows: ShowsItem,

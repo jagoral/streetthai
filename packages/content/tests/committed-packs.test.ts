@@ -7,6 +7,7 @@ import {
   indexOf,
   parseStudioPack,
   voices,
+  wordGroups,
   type DishKind,
 } from "../index.ts";
 import { committedLibrary } from "../committed.ts";
@@ -18,6 +19,19 @@ const [phrases, prices, dishes] = await Promise.all([
   catalog.listPrices(),
   catalog.listDishes(),
 ]);
+
+test("in every group of Word Sets the free ones stand first, before those of the Thailand Pass", () => {
+  const free = new Set(
+    catalog.wordSets.flatMap(({ id, access }) => (access === "free" ? [id] : [])),
+  );
+  const shown = new Set(catalog.wordSets.map(({ id }) => id));
+  const wrong = wordGroups.filter(({ setIds }) => {
+    const access = setIds.filter((id) => shown.has(id)).map((id) => free.has(id));
+    return access.lastIndexOf(true) > access.indexOf(false) && access.includes(false);
+  });
+  expect(free.size).toBeGreaterThan(0);
+  expect(wrong.map(({ title }) => title)).toEqual([]);
+});
 
 test("invited testers get phrases, prices and dishes, each generated and under its own id", async () => {
   for (const items of [phrases, prices, dishes]) expect(items.length).toBeGreaterThan(0);

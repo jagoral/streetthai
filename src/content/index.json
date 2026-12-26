@@ -17,7 +17,7 @@
         },
         {
           "id": "when-you-are-stuck",
-          "title": "When you are stuck",
+          "title": "When it gets difficult",
           "phrases": ["sorry", "no-worries", "dont-understand", "speak-slowly", "im-off-see-you"]
         },
         {
@@ -27,7 +27,7 @@
         },
         {
           "id": "yes-and-no",
-          "title": "Yes and no",
+          "title": "Short answers",
           "phrases": ["thats-right", "it-isnt", "dont-know", "ok-can-do", "learning-thai"]
         }
       ],
@@ -313,7 +313,7 @@
             "table-for-two",
             "so-hot-today",
             "where-toilet",
-            "help-me"
+            "delicious"
           ]
         },
         {
@@ -522,12 +522,12 @@
         "replies": 2
       },
       {
-        "id": "help-me",
+        "id": "delicious",
         "status": "generated",
-        "meaning": "Please help me!",
+        "meaning": "It was really delicious.",
         "tones": {
-          "male": "falling",
-          "female": "falling"
+          "male": "low",
+          "female": "low"
         },
         "replies": 2
       },
@@ -721,37 +721,23 @@
     "topic": {
       "title": "First days",
       "access": "free",
-      "story": "You ask people to say things again and order at Lek's, just how you like it. You pay, get lost and take a taxi home. Next morning your friend Nat arrives by night bus.",
+      "story": "People talk fast, and you ask them to say it again. You order at Lek's, just how you like it, pay and take a taxi home. Next morning your friend Nat arrives by night bus.",
       "cultureNotes": [],
       "scenes": [
         {
           "id": "more-ways-to-ask-again",
-          "title": "More ways to ask again",
+          "title": "When people talk fast",
           "phrases": ["say-that-again", "sorry-what", "speak-a-little-thai", "thank-you-so-much"]
         },
         {
           "id": "just-how-you-like-it",
           "title": "Just how you like it",
-          "phrases": [
-            "not-spicy",
-            "no-chili",
-            "less-sweet",
-            "takeaway",
-            "delicious",
-            "really-really-delicious"
-          ]
+          "phrases": ["not-spicy", "no-chili", "less-sweet", "really-really-delicious"]
         },
         {
           "id": "pay-and-get-around",
-          "title": "Pay and get around",
-          "phrases": [
-            "pay-by-scan",
-            "pay-cash",
-            "stop-here",
-            "im-lost",
-            "to-hospital",
-            "call-an-ambulance"
-          ]
+          "title": "Pay and go home",
+          "phrases": ["takeaway", "pay-by-scan", "pay-cash", "stop-here"]
         },
         {
           "id": "friends-and-neighbours",
@@ -764,6 +750,11 @@
             "awesome",
             "take-care"
           ]
+        },
+        {
+          "id": "when-something-goes-wrong",
+          "title": "When something goes wrong",
+          "phrases": ["im-lost", "help-me", "to-hospital", "call-an-ambulance"]
         }
       ],
       "bestKnown": "not-spicy",
@@ -874,26 +865,6 @@
         "replies": 2
       },
       {
-        "id": "takeaway",
-        "status": "generated",
-        "meaning": "I'll take it to go, please.",
-        "tones": {
-          "male": "mid",
-          "female": "mid"
-        },
-        "replies": 2
-      },
-      {
-        "id": "delicious",
-        "status": "generated",
-        "meaning": "It was really delicious.",
-        "tones": {
-          "male": "low",
-          "female": "low"
-        },
-        "replies": 2
-      },
-      {
         "id": "really-really-delicious",
         "status": "generated",
         "meaning": "Really, really delicious!",
@@ -903,6 +874,16 @@
         },
         "replies": 0,
         "cue": "Lek, who runs the food stall, gives you a spoon to taste the new soup."
+      },
+      {
+        "id": "takeaway",
+        "status": "generated",
+        "meaning": "I'll take it to go, please.",
+        "tones": {
+          "male": "mid",
+          "female": "mid"
+        },
+        "replies": 2
       },
       {
         "id": "pay-by-scan",
@@ -931,36 +912,6 @@
         "tones": {
           "male": "low",
           "female": "low"
-        },
-        "replies": 2
-      },
-      {
-        "id": "im-lost",
-        "status": "generated",
-        "meaning": "I'm lost.",
-        "tones": {
-          "male": "rising",
-          "female": "rising"
-        },
-        "replies": 2
-      },
-      {
-        "id": "to-hospital",
-        "status": "generated",
-        "meaning": "Please take me to hospital.",
-        "tones": {
-          "male": "mid",
-          "female": "mid"
-        },
-        "replies": 2
-      },
-      {
-        "id": "call-an-ambulance",
-        "status": "generated",
-        "meaning": "Please call an ambulance!",
-        "tones": {
-          "male": "falling",
-          "female": "falling"
         },
         "replies": 2
       },
@@ -1022,6 +973,46 @@
         "tones": {
           "male": "mid",
           "female": "mid"
+        },
+        "replies": 2
+      },
+      {
+        "id": "im-lost",
+        "status": "generated",
+        "meaning": "I'm lost.",
+        "tones": {
+          "male": "rising",
+          "female": "rising"
+        },
+        "replies": 2
+      },
+      {
+        "id": "help-me",
+        "status": "generated",
+        "meaning": "Please help me!",
+        "tones": {
+          "male": "falling",
+          "female": "falling"
+        },
+        "replies": 2
+      },
+      {
+        "id": "to-hospital",
+        "status": "generated",
+        "meaning": "Please take me to hospital.",
+        "tones": {
+          "male": "mid",
+          "female": "mid"
+        },
+        "replies": 2
+      },
+      {
+        "id": "call-an-ambulance",
+        "status": "generated",
+        "meaning": "Please call an ambulance!",
+        "tones": {
+          "male": "falling",
+          "female": "falling"
         },
         "replies": 2
       }
@@ -1174,33 +1165,23 @@
     "topic": {
       "title": "Everyday reactions",
       "access": "pass",
-      "story": "Nat is awake and comes over for coffee. First the photos: a puppy, a beach, a bad haircut. Then the news: lost sunglasses, a driving test, a new baby.",
+      "story": "Nat is awake and comes over. First the photos: a puppy, a beach, a bad haircut. Then the news: lost sunglasses, a driving test, a new baby. Over coffee, you spill some.",
       "cultureNotes": [],
       "scenes": [
         {
           "id": "nats-photos",
           "title": "Nat's photos",
-          "phrases": [
-            "so-cute",
-            "so-beautiful",
-            "so-funny",
-            "so-good-at-this",
-            "really",
-            "me-too",
-            "up-to-you"
-          ]
+          "phrases": ["so-cute", "so-beautiful", "so-funny", "so-good-at-this"]
         },
         {
           "id": "nats-news",
           "title": "Nat's news",
-          "phrases": [
-            "oh-no",
-            "what-a-pity",
-            "sorry-for-your-loss",
-            "didnt-mean-to",
-            "you-can-do-it",
-            "congratulations"
-          ]
+          "phrases": ["oh-no", "what-a-pity", "you-can-do-it", "congratulations"]
+        },
+        {
+          "id": "over-coffee",
+          "title": "Over coffee",
+          "phrases": ["really", "me-too", "up-to-you", "didnt-mean-to"]
         }
       ],
       "bestKnown": "so-cute",
@@ -1290,6 +1271,50 @@
         "cue": "You find out that Nat took all these photos."
       },
       {
+        "id": "oh-no",
+        "status": "generated",
+        "meaning": "Oh no!",
+        "tones": {
+          "male": "falling",
+          "female": "falling"
+        },
+        "replies": 0,
+        "cue": "Nat's sunglasses fell into the sea."
+      },
+      {
+        "id": "what-a-pity",
+        "status": "generated",
+        "meaning": "What a pity!",
+        "tones": {
+          "male": "rising",
+          "female": "rising"
+        },
+        "replies": 0,
+        "cue": "Your favourite noodle shop has closed for good."
+      },
+      {
+        "id": "you-can-do-it",
+        "status": "generated",
+        "meaning": "You can do it!",
+        "tones": {
+          "male": "falling",
+          "female": "falling"
+        },
+        "replies": 0,
+        "cue": "Nat has a driving test this week."
+      },
+      {
+        "id": "congratulations",
+        "status": "generated",
+        "meaning": "Congratulations!",
+        "tones": {
+          "male": "mid",
+          "female": "mid"
+        },
+        "replies": 0,
+        "cue": "Nat's sister has a new baby."
+      },
+      {
         "id": "really",
         "status": "generated",
         "meaning": "Really?",
@@ -1322,39 +1347,6 @@
         "replies": 2
       },
       {
-        "id": "oh-no",
-        "status": "generated",
-        "meaning": "Oh no!",
-        "tones": {
-          "male": "falling",
-          "female": "falling"
-        },
-        "replies": 0,
-        "cue": "Nat's sunglasses fell into the sea."
-      },
-      {
-        "id": "what-a-pity",
-        "status": "generated",
-        "meaning": "What a pity!",
-        "tones": {
-          "male": "rising",
-          "female": "rising"
-        },
-        "replies": 0,
-        "cue": "Your favourite noodle shop has closed for good."
-      },
-      {
-        "id": "sorry-for-your-loss",
-        "status": "generated",
-        "meaning": "I'm so sorry for your loss.",
-        "tones": {
-          "male": "rising",
-          "female": "rising"
-        },
-        "replies": 0,
-        "cue": "A friend tells you that their grandmother has died."
-      },
-      {
         "id": "didnt-mean-to",
         "status": "generated",
         "meaning": "I didn't mean to.",
@@ -1363,28 +1355,6 @@
           "female": "falling"
         },
         "replies": 2
-      },
-      {
-        "id": "you-can-do-it",
-        "status": "generated",
-        "meaning": "You can do it!",
-        "tones": {
-          "male": "falling",
-          "female": "falling"
-        },
-        "replies": 0,
-        "cue": "Nat has a driving test this week."
-      },
-      {
-        "id": "congratulations",
-        "status": "generated",
-        "meaning": "Congratulations!",
-        "tones": {
-          "male": "mid",
-          "female": "mid"
-        },
-        "replies": 0,
-        "cue": "Nat's sister has a new baby."
       }
     ],
     "words": [],
@@ -1419,18 +1389,18 @@
         {
           "id": "getting-to-know-you",
           "title": "Getting to know you",
-          "phrases": ["im-thirty", "came-with-partner", "not-married-yet", "younger-brother"]
+          "phrases": [
+            "im-thirty",
+            "what-to-call-you",
+            "came-with-partner",
+            "not-married-yet",
+            "younger-brother"
+          ]
         },
         {
           "id": "your-thai",
           "title": "Your Thai",
-          "phrases": [
-            "what-to-call-you",
-            "not-that-good-yet",
-            "difficult-but-fun",
-            "said-that-right",
-            "like-thailand"
-          ]
+          "phrases": ["not-that-good-yet", "difficult-but-fun", "said-that-right", "like-thailand"]
         },
         {
           "id": "what-you-eat",
@@ -1569,6 +1539,16 @@
         "replies": 2
       },
       {
+        "id": "what-to-call-you",
+        "status": "generated",
+        "meaning": "What should I call you?",
+        "tones": {
+          "male": "falling",
+          "female": "falling"
+        },
+        "replies": 2
+      },
+      {
         "id": "came-with-partner",
         "status": "generated",
         "meaning": "I came with my partner.",
@@ -1595,16 +1575,6 @@
         "tones": {
           "male": "mid",
           "female": "mid"
-        },
-        "replies": 2
-      },
-      {
-        "id": "what-to-call-you",
-        "status": "generated",
-        "meaning": "What should I call you?",
-        "tones": {
-          "male": "falling",
-          "female": "falling"
         },
         "replies": 2
       },
@@ -2086,7 +2056,7 @@
         },
         {
           "id": "who-is-paying",
-          "title": "Who is paying?",
+          "title": "Money and bills",
           "phrases": [
             "where-atm",
             "change-for-thousand",
@@ -2737,7 +2707,7 @@
       "scenes": [
         {
           "id": "yes-no-or-maybe",
-          "title": "Yes, no or maybe",
+          "title": "Give your opinion",
           "phrases": [
             "why",
             "because-its-fun",
@@ -3514,7 +3484,7 @@
         },
         {
           "id": "buy-by-the-kilo",
-          "title": "Buy by the kilo",
+          "title": "Buy fruit and a shake",
           "phrases": [
             "price-per-kilo",
             "pick-them-myself",
@@ -3743,7 +3713,7 @@
     "topic": {
       "title": "Colours and clothes",
       "access": "pass",
-      "story": "Two rows on, you and Nat both need a shirt for the temple. You cannot agree on a colour. The first one is too small, and the red one wins.",
+      "story": "At the market, you and Nat both need a shirt for the temple. You cannot agree on a colour. The first one is too small, and the red one wins.",
       "cultureNotes": [],
       "scenes": [
         {
@@ -3983,8 +3953,16 @@
         },
         {
           "id": "tickets",
-          "title": "Tickets",
-          "phrases": ["return-ticket", "window-seat", "missed-my-bus", "how-long-stop"]
+          "title": "A longer trip",
+          "phrases": [
+            "ticket-to-chiang-mai",
+            "return-ticket",
+            "window-seat",
+            "what-time-leave",
+            "which-platform",
+            "missed-my-bus",
+            "how-long-stop"
+          ]
         }
       ],
       "bestKnown": "getting-off-here",
@@ -4140,6 +4118,16 @@
         "replies": 2
       },
       {
+        "id": "ticket-to-chiang-mai",
+        "status": "generated",
+        "meaning": "One ticket to Chiang Mai, please.",
+        "tones": {
+          "male": "rising",
+          "female": "rising"
+        },
+        "replies": 2
+      },
+      {
         "id": "return-ticket",
         "status": "generated",
         "meaning": "A return ticket, please.",
@@ -4156,6 +4144,26 @@
         "tones": {
           "male": "rising",
           "female": "rising"
+        },
+        "replies": 2
+      },
+      {
+        "id": "what-time-leave",
+        "status": "generated",
+        "meaning": "What time does it leave?",
+        "tones": {
+          "male": "low",
+          "female": "low"
+        },
+        "replies": 2
+      },
+      {
+        "id": "which-platform",
+        "status": "generated",
+        "meaning": "Which platform?",
+        "tones": {
+          "male": "mid",
+          "female": "mid"
         },
         "replies": 2
       },
@@ -4193,7 +4201,7 @@
     "topic": {
       "title": "At a hotel",
       "access": "pass",
-      "story": "You arrive in a small town after dark, without a booking. You look at a room first, then ask for a quieter one. In the morning you leave your bag at the desk.",
+      "story": "You arrive in a small town after dark. You look at a room first, then ask for a quieter one. In the morning you leave your bag at the desk.",
       "cultureNotes": [],
       "scenes": [
         {
@@ -4205,7 +4213,8 @@
             "how-much-a-night",
             "a-cheaper-one",
             "see-the-room",
-            "breakfast-included"
+            "breakfast-included",
+            "have-a-booking"
           ]
         },
         {
@@ -4328,6 +4337,16 @@
         "replies": 2
       },
       {
+        "id": "have-a-booking",
+        "status": "generated",
+        "meaning": "I have a booking.",
+        "tones": {
+          "male": "mid",
+          "female": "mid"
+        },
+        "replies": 2
+      },
+      {
         "id": "a-towel",
         "status": "generated",
         "meaning": "A towel, please.",
@@ -4431,7 +4450,7 @@
     "topic": {
       "title": "Out and about",
       "access": "pass",
-      "story": "You and Nat see the temple and its small museum. Then you find a cafe, charge your phone, and end the afternoon with a massage. Between cities is for travel days.",
+      "story": "You and Nat see the temple and its small museum. Then you find a cafe, charge your phone, and end the afternoon with a massage and a cup of ginger tea.",
       "cultureNotes": [],
       "scenes": [
         {
@@ -4456,19 +4475,14 @@
           "id": "massage-shop",
           "title": "At the massage shop",
           "phrases": [
-            "whats-this",
-            "whats-this-in-thai",
-            "what-time-close",
             "one-hour-massage",
             "softer-please",
             "harder-please",
-            "please-stop"
+            "please-stop",
+            "whats-this",
+            "whats-this-in-thai",
+            "what-time-close"
           ]
-        },
-        {
-          "id": "between-cities",
-          "title": "Between cities",
-          "phrases": ["have-a-booking", "ticket-to-chiang-mai", "what-time-leave", "which-platform"]
         }
       ],
       "bestKnown": "take-photo",
@@ -4636,36 +4650,6 @@
         "replies": 2
       },
       {
-        "id": "whats-this",
-        "status": "generated",
-        "meaning": "What's this?",
-        "tones": {
-          "male": "mid",
-          "female": "mid"
-        },
-        "replies": 2
-      },
-      {
-        "id": "whats-this-in-thai",
-        "status": "generated",
-        "meaning": "What's this called in Thai?",
-        "tones": {
-          "male": "mid",
-          "female": "mid"
-        },
-        "replies": 2
-      },
-      {
-        "id": "what-time-close",
-        "status": "generated",
-        "meaning": "What time do you close?",
-        "tones": {
-          "male": "low",
-          "female": "low"
-        },
-        "replies": 2
-      },
-      {
         "id": "one-hour-massage",
         "status": "generated",
         "meaning": "A one-hour Thai massage, please.",
@@ -4706,9 +4690,9 @@
         "replies": 2
       },
       {
-        "id": "have-a-booking",
+        "id": "whats-this",
         "status": "generated",
-        "meaning": "I have a booking.",
+        "meaning": "What's this?",
         "tones": {
           "male": "mid",
           "female": "mid"
@@ -4716,32 +4700,22 @@
         "replies": 2
       },
       {
-        "id": "ticket-to-chiang-mai",
+        "id": "whats-this-in-thai",
         "status": "generated",
-        "meaning": "One ticket to Chiang Mai, please.",
+        "meaning": "What's this called in Thai?",
         "tones": {
-          "male": "rising",
-          "female": "rising"
+          "male": "mid",
+          "female": "mid"
         },
         "replies": 2
       },
       {
-        "id": "what-time-leave",
+        "id": "what-time-close",
         "status": "generated",
-        "meaning": "What time does it leave?",
+        "meaning": "What time do you close?",
         "tones": {
           "male": "low",
           "female": "low"
-        },
-        "replies": 2
-      },
-      {
-        "id": "which-platform",
-        "status": "generated",
-        "meaning": "Which platform?",
-        "tones": {
-          "male": "mid",
-          "female": "mid"
         },
         "replies": 2
       }
@@ -5101,7 +5075,7 @@
     "topic": {
       "title": "At the shop, bank and hairdresser's",
       "access": "pass",
-      "story": "Your phone needs a Thai SIM card, a parcel has to go home, and your hair is too long. You do all three in one morning, on the same street.",
+      "story": "Your phone needs a Thai SIM card, you change money, a parcel has to go home, and your hair is too long. You do it all in one morning, on the same street.",
       "cultureNotes": [],
       "scenes": [
         {
@@ -5377,7 +5351,7 @@
         },
         {
           "id": "the-next-plan",
-          "title": "The next plan",
+          "title": "Before you say goodbye",
           "phrases": ["want-to-go-to-the-sea", "want-to-come-along", "add-on-line", "that-was-fun"]
         }
       ],
@@ -5930,7 +5904,7 @@
         },
         {
           "id": "time-to-go",
-          "title": "Time to go",
+          "title": "Say goodbye",
           "phrases": [
             "have-to-go-now",
             "thank-you-for-today",
@@ -6152,14 +6126,15 @@
       "scenes": [
         {
           "id": "good-wishes",
-          "title": "Good wishes",
+          "title": "Holidays and wishes",
           "phrases": [
             "happy-birthday",
             "happy-new-year",
             "happy-songkran",
             "dont-splash-me",
             "good-luck",
-            "get-well-soon"
+            "get-well-soon",
+            "sorry-for-your-loss"
           ]
         },
         {
@@ -6286,6 +6261,17 @@
         "replies": 2
       },
       {
+        "id": "sorry-for-your-loss",
+        "status": "generated",
+        "meaning": "I'm so sorry for your loss.",
+        "tones": {
+          "male": "rising",
+          "female": "rising"
+        },
+        "replies": 0,
+        "cue": "A friend tells you that their grandmother has died."
+      },
+      {
         "id": "when-is-your-birthday",
         "status": "generated",
         "meaning": "When is your birthday?",
@@ -6359,7 +6345,7 @@
     "topic": {
       "title": "Health and help",
       "access": "pass",
-      "story": "Too much sun, too much chili. A pharmacy is still open, and you say where it hurts. When it goes wrong is not part of the day: learn it before you need it.",
+      "story": "Too much sun, too much chili. A pharmacy is still open, and you say where it hurts. You also learn what to say after an accident, or when your phone is gone.",
       "cultureNotes": [],
       "scenes": [
         {
@@ -6377,7 +6363,7 @@
         },
         {
           "id": "when-it-goes-wrong",
-          "title": "When it goes wrong",
+          "title": "Trouble and accidents",
           "phrases": [
             "lost-my-phone",
             "leave-me-alone",
@@ -6589,7 +6575,7 @@
         },
         {
           "id": "catch-your-breath",
-          "title": "Catch your breath",
+          "title": "Rest and say goodbye",
           "phrases": [
             "worn-out",
             "get-some-water",
@@ -6903,13 +6889,31 @@
     "isWhole": true,
     "wordSet": {
       "title": "Building numbers",
-      "note": "Prices often drop the last “ten” or “hundred”: rɔ́ɔi yîi is 120, pan sɔ̌ɔng is 1,200.",
+      "note": "Said short: rɔ́ɔi yîi 120, rɔ́ɔi hâa 150, pan sɔ̌ɔng 1,200. In full: nʉ̀ng rɔ́ɔi hâa bàat 105.",
       "endsOn": "how-much",
       "hasPreviewAudio": true,
       "specialLetters": ["ʉ", "ɔ"]
     },
     "phrases": [],
     "words": [
+      {
+        "id": "word-eleven",
+        "status": "generated",
+        "meaning": "eleven",
+        "isVoiced": true
+      },
+      {
+        "id": "word-twelve",
+        "status": "generated",
+        "meaning": "twelve",
+        "isVoiced": true
+      },
+      {
+        "id": "word-twenty-one",
+        "status": "generated",
+        "meaning": "twenty-one",
+        "isVoiced": true
+      },
       {
         "id": "word-thirty-five",
         "status": "generated",
@@ -6932,24 +6936,6 @@
         "id": "word-hundred-and-twenty",
         "status": "generated",
         "meaning": "a hundred and twenty",
-        "isVoiced": true
-      },
-      {
-        "id": "word-eleven",
-        "status": "generated",
-        "meaning": "eleven",
-        "isVoiced": true
-      },
-      {
-        "id": "word-twelve",
-        "status": "generated",
-        "meaning": "twelve",
-        "isVoiced": true
-      },
-      {
-        "id": "word-twenty-one",
-        "status": "generated",
-        "meaning": "twenty-one",
         "isVoiced": true
       },
       {
@@ -7645,7 +7631,7 @@
     "spotCheck": null,
     "isWhole": true,
     "wordSet": {
-      "title": "Days",
+      "title": "Days and weeks",
       "note": "The card gives the full name of Thursday. People often say just wan pá-rʉ́-hàt.",
       "endsOn": "cant-go-today",
       "saidWordId": "word-today",
@@ -8609,7 +8595,7 @@
     "spotCheck": null,
     "isWhole": true,
     "wordSet": {
-      "title": "Good, bad, easy, difficult",
+      "title": "What things are like",
       "note": "For something that is only a little bad, people say mâi-kɔ̂i dii, not very good.",
       "endsOn": "its-easy",
       "saidWordId": "word-easy",
@@ -9324,7 +9310,6 @@
     "isWhole": true,
     "wordSet": {
       "title": "Clothes",
-      "note": "Wear a swimsuit only on the beach or at a pool. Put on a shirt before you go to a shop.",
       "endsOn": "try-this-shirt",
       "saidWordId": "word-shirt",
       "hasPreviewAudio": true,
