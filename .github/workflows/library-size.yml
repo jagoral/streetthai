@@ -76,13 +76,13 @@ jobs:
 
   # Vitest fails a part that takes over 90 s (`tools/vitest/suite-budget-reporter.ts`), as in ci.yml.
   browser:
-    name: "Every phrase: browser tests, part ${{ matrix.part }} of 2"
+    name: "Every phrase: browser tests, part ${{ matrix.part }} of 3"
     runs-on: ubuntu-latest
     timeout-minutes: 10
     strategy:
       fail-fast: false
       matrix:
-        part: [1, 2]
+        part: [1, 2, 3]
     steps:
       - uses: actions/checkout@v6
       - uses: oven-sh/setup-bun@v2
@@ -107,7 +107,7 @@ jobs:
       - if: steps.playwright-cache.outputs.cache-hit != 'true'
         run: bun x playwright install chromium
       - run: bun tools/library-size/fill-library.ts
-      - run: bun run test:browser --shard=${{ matrix.part }}/2
+      - run: bun run test:browser --shard=${{ matrix.part }}/3
 
   whole-map:
     name: The app with every phrase of the map
