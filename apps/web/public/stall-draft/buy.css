@@ -199,3 +199,213 @@ h2 ~ .line {
     grid-template-columns: repeat(3, 1fr);
   }
 }
+
+.buy .small {
+  font-size: 14px;
+  line-height: 20px;
+  margin-top: 8px;
+}
+.buy .things {
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-top: 10px;
+}
+.buy .things button {
+  min-height: 118px;
+  padding: 12px 6px 10px;
+  font-size: 14px;
+  line-height: 18px;
+  align-content: space-between;
+}
+.buy .things svg {
+  height: 62px;
+}
+.baht {
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.03em;
+  white-space: nowrap;
+}
+.baht small {
+  font:
+    400 0.85em "Noto Sans Thai",
+    sans-serif;
+}
+.line .baht {
+  width: 74px;
+  font-size: 26px;
+}
+.sum {
+  margin-top: 3px;
+  color: var(--dim);
+  font-size: 14px;
+  line-height: 19px;
+}
+.hear .sum {
+  font-size: 18px;
+  line-height: 26px;
+}
+.hear {
+  min-height: 150px;
+}
+.tiles {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.tiles button {
+  min-height: 84px;
+  padding: 14px 20px;
+  border-radius: 26px;
+  background: var(--card);
+  font-size: 36px;
+  line-height: 44px;
+}
+.tiles [data-is] {
+  pointer-events: none;
+}
+.tiles [data-is="right"] {
+  background: var(--sec);
+}
+.tiles [data-is="picked"],
+.tiles [data-is="out"] {
+  color: var(--dim);
+}
+.tiles [data-is="picked"] {
+  box-shadow: inset 0 0 0 2px var(--lock);
+}
+.foot2.two {
+  grid-template-columns: 1fr 56px;
+  align-items: center;
+  min-height: 78px;
+}
+.again {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: var(--sec);
+}
+.again .ear {
+  margin: 0;
+  width: 24px;
+  height: 24px;
+  opacity: 1;
+}
+#app.card {
+  padding-bottom: calc(12px + env(safe-area-inset-bottom));
+  height: 100dvh;
+  min-height: 520px;
+}
+.card .two-lines {
+  flex: 1;
+  display: grid;
+  grid-auto-rows: 1fr;
+  gap: 10px;
+}
+.card .two-lines button {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 8px;
+  padding: 14px 20px;
+  border-radius: 28px;
+  background: var(--card);
+  box-shadow: inset 0 0 0 2px var(--fg);
+}
+.card .two-lines span {
+  font-size: 21px;
+  line-height: 27px;
+  font-weight: 500;
+}
+.card .two-lines em {
+  font:
+    700 clamp(30px, 9.4vw, 44px)/1.3 "Noto Sans",
+    sans-serif;
+}
+.card s {
+  text-decoration: none;
+  color: var(--c);
+  margin-right: 0.26em;
+}
+.card s.j {
+  margin-right: 0;
+}
+.card .two-lines .ear {
+  position: absolute;
+  top: 16px;
+  right: 18px;
+  width: 26px;
+  height: 26px;
+  opacity: 1;
+}
+.card .hearing {
+  background: var(--sec);
+}
+.rescue p {
+  margin: 14px 0 7px;
+  font-size: 15px;
+  line-height: 20px;
+}
+.rescue div {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 7px;
+}
+.rescue button {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 4px;
+  min-height: 92px;
+  padding: 10px;
+  border-radius: 18px;
+  background: var(--sec);
+}
+.rescue span {
+  font-size: 14px;
+  line-height: 17px;
+  font-weight: 500;
+}
+.rescue em {
+  font:
+    600 13px/17px "Noto Sans",
+    sans-serif;
+}
+.foot2.ends {
+  grid-template-columns: 1fr 1.6fr;
+  margin-top: 0;
+  padding-top: 12px;
+}
+.foot2.ends button {
+  min-height: 54px;
+  text-align: center;
+  font-weight: 500;
+}
+
+.line s,
+.card s {
+  margin-right: 0;
+}
+.line > .baht {
+  flex: none;
+}
+.rescue div {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.card .two-lines em {
+  font-size: clamp(27px, 8.3vw, 44px);
+}
+.buy .polite {
+  margin-top: 16px;
+}
+.dim + .dim {
+  margin-top: 12px;
+}
+@media (min-width: 900px) {
+  .card .two-lines em {
+    font-size: 40px;
+  }
+}
