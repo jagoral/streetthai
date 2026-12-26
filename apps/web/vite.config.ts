@@ -42,6 +42,7 @@ export const prerenderedRoutes: readonly string[] = [
   ...wordSets.map(({ id }) => `/phrases/words/${id}`),
   ...(catalog.hasSoundIntro ? ["/sounds"] : []),
   ...(catalog.hasFirstConversation ? ["/hello"] : []),
+  ...(catalog.hasStallTalk ? ["/stall"] : []),
   "/saved",
   "/food",
   ...dishes.map(({ slug }) => `/food/${slug}`),
@@ -102,6 +103,7 @@ export const tanstackStartOptions = {
     filter: ({ path }) =>
       (path !== "/sounds" || catalog.hasSoundIntro) &&
       (path !== "/hello" || catalog.hasFirstConversation) &&
+      (path !== "/stall" || catalog.hasStallTalk) &&
       (!/^\/phrases\/words\/?$/.test(path) || wordSets.length > 0),
   },
   pages: prerenderedRoutes.map((path) => ({ path })),
@@ -232,12 +234,29 @@ const filesTogether = [
   },
 ];
 
+/**
+ * A page names dozens of files, so a piece of code that screens share has no other name than
+ * its hash. A screen, a file of content and the code of the database keep their names, because a page
+ * asks for few of them.
+ */
+function shortName({ facadeModuleId }: ChunkPlace): string {
+  return /\/src\/(?:content|routes)\/|\/packages\/db\/|\/storage-dexie\//.test(facadeModuleId ?? "")
+    ? "assets/[name]-[hash].js"
+    : "assets/[hash].js";
+}
+
+interface ChunkPlace {
+  readonly facadeModuleId?: string | null;
+}
+
 export default defineConfig({
   define: buildModeDefine,
   environments: {
     client: {
       build: {
-        rolldownOptions: { output: { codeSplitting: { groups: filesTogether } } },
+        rolldownOptions: {
+          output: { chunkFileNames: shortName, codeSplitting: { groups: filesTogether } },
+        },
       },
     },
   },

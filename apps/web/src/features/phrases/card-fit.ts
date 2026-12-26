@@ -15,6 +15,8 @@ export interface CardRoom {
   readonly width: number;
   /** The height that is left on the screen with the title in its large and in its small size. */
   readonly heights: Readonly<Record<CardTitle, number>>;
+  /** How much the page may scroll so that a new sentence still starts a row, in px. */
+  readonly slack?: number;
 }
 
 /** The meanings under the words of the line, one for each word. */
@@ -49,13 +51,51 @@ export interface CardFit {
  * fits it. When the last word would have a row to itself, the words get smaller too, down to 34 px, as long as
  * that brings it to the others and leaves the title as it is. With `meanings` a word takes at least the width
  * of what stands under it. `sentences` are the words that open a new sentence: a row starts there when the
- * words stay as large and in as many rows.
+ * words stay as large and in as many rows. That may make the page scroll by the `slack` of the room.
  */
 export function fitCardLine(
   syllables: readonly Syllable[],
-  room: CardRoom,
+  { slack = 0, ...room }: CardRoom,
   meanings?: CardMeanings,
   sentences: readonly number[] = [],
+): CardFit {
+  const fit = fitInRoom(syllables, room, meanings, sentences);
+  if (slack === 0 || sentences.length === 0 || fit.starts !== undefined) return fit;
+  const { large, small } = room.heights;
+  const heights = { large: large + slack, small: small + slack };
+  const looser = fitInRoom(syllables, { ...room, heights }, meanings, sentences);
+  if (looser.starts === undefined) return fit;
+  const height = looser.meant ? heightOf(looser.meant) : looser.rows * looser.size.rowHeight;
+  return { ...looser, fits: looser.fits && height <= room.heights[looser.title] };
+}
+
+/**
+ * The width in px that makes the rows of a line even, or `undefined` for a line in one row. It is for a list,
+ * where every line keeps its size: `words` are as wide as they stand there, so it never brings a row more.
+ */
+export function evenRowsWidth(line: LineAtSize, full: number): number | undefined {
+  return evenWidth(line, rowsOf(line, full), full);
+}
+
+/**
+ * The least width of a word of `letters` px, so that its meaning keeps its space to the next one, or `undefined`
+ * without a meaning. The words have a space of their own between them.
+ */
+export function leastWidth(
+  meanings: Pick<CardMeanings, "widths" | "gap"> | undefined,
+  index: number,
+  letters: number,
+): number | undefined {
+  const width = meanings?.widths[index];
+  if (meanings === undefined || width === undefined) return undefined;
+  return width + Math.max(0, meanings.gap - phraseGaps.word * letters);
+}
+
+function fitInRoom(
+  syllables: readonly Syllable[],
+  room: CardRoom,
+  meanings: CardMeanings | undefined,
+  sentences: readonly number[],
 ): CardFit {
   const words = wordsOfLine(syllables);
   const at = (letters: number): LineAtSize => ({
@@ -105,7 +145,12 @@ export function fitCardLine(
     const isHigher = height > heightOf(fit.meant) && height > room.heights[fit.title];
     if (isHigher) return fit;
     const width = Math.min(room.width, Math.ceil(Math.max(...rowWidths(line, starts))) + 1);
-    return { ...fit, starts, width, ...(meant !== undefined && { meant }) };
+    return {
+      ...fit,
+      starts,
+      width,
+      ...(meant !== undefined && { meant }),
+    };
   };
   const found = largest(inWidth);
   if (found === undefined) return bySentence(fitted(smallest, "small", false));
@@ -117,28 +162,6 @@ export function fitCardLine(
     }),
   );
   return bySentence(together?.title === found.title ? together : found);
-}
-
-/**
- * The width in px that makes the rows of a line even, or `undefined` for a line in one row. It is for a list,
- * where every line keeps its size: `words` are as wide as they stand there, so it never brings a row more.
- */
-export function evenRowsWidth(line: LineAtSize, full: number): number | undefined {
-  return evenWidth(line, rowsOf(line, full), full);
-}
-
-/**
- * The least width of a word of `letters` px, so that its meaning keeps its space to the next one, or `undefined`
- * without a meaning. The words have a space of their own between them.
- */
-export function leastWidth(
-  meanings: Pick<CardMeanings, "widths" | "gap"> | undefined,
-  index: number,
-  letters: number,
-): number | undefined {
-  const width = meanings?.widths[index];
-  if (meanings === undefined || width === undefined) return undefined;
-  return width + Math.max(0, meanings.gap - phraseGaps.word * letters);
 }
 
 const smallest = 23;

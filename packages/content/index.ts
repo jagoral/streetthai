@@ -21,6 +21,8 @@ export {
   type ConversationSource,
   type FirstConversation,
 } from "./lib/first-conversation.ts";
+export { stallPhrases, stallTopic } from "./lib/data/stall-talk.ts";
+export type { StallLineId, StallPrice, StallTalk } from "./lib/stall-talk.ts";
 export {
   dishTastes,
   orderChanges,
@@ -56,6 +58,7 @@ export {
   type SpecialLetter,
   type Stroke,
 } from "./lib/library-index.ts";
+export type { OrderChange } from "./lib/order-lines.ts";
 export { lineWords, matchWords, type LineWord, type WordedLine } from "./lib/line-words.ts";
 export { parseStudioPack, StudioPackError } from "./lib/parse/studio-pack.ts";
 export { phraseGate, type PaidAccess, type PhraseGate } from "./lib/phrase-gate.ts";

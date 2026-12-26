@@ -93,23 +93,25 @@ export function firstConversationFrom(source: ConversationSource): FirstConversa
   };
 }
 
+/** Whether a card is more than a placeholder. */
+export function isReal({ status }: Pick<PhraseCard, "status">): boolean {
+  return status !== "placeholder";
+}
+
+/** The card without what the conversation does not need, or `undefined` when a voice has no clip of it. */
+export function voiced(card: ConversationCard | undefined): ConversationCard | undefined {
+  if (card === undefined || voices.some((voice) => card.lines[voice].clip === undefined))
+    return undefined;
+  const { id, meaning, lines } = card;
+  return { id, meaning, lines };
+}
+
 type ConversationLineId = keyof typeof conversationPhrases | keyof typeof conversationReplies;
 
 interface NeighbourLine {
   readonly to: string;
   readonly place: number;
   readonly wordMeanings: readonly string[];
-}
-
-function isReal({ status }: Pick<PhraseCard, "status">): boolean {
-  return status !== "placeholder";
-}
-
-function voiced(card: ConversationCard | undefined): ConversationCard | undefined {
-  if (card === undefined || voices.some((voice) => card.lines[voice].clip === undefined))
-    return undefined;
-  const { id, meaning, lines } = card;
-  return { id, meaning, lines };
 }
 
 /** Whether every word of the line but the polite one has a meaning. */

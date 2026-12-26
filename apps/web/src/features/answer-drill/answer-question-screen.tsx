@@ -22,7 +22,14 @@ import { useFirstHearing } from "../price-drill/use-first-hearing.ts";
 import { AnswerChoices, PickNow } from "./answer-choices.tsx";
 import { lineOf, type AskedAnswer } from "./answer-run.ts";
 import { AnswerWords } from "./answer-words.tsx";
-import { asks, couldNotPlay, howItWorks, leadIn, spokenResult } from "./answers-words.ts";
+import {
+  asks,
+  couldNotPlay,
+  howItWorks,
+  leadIn,
+  spokenResult,
+  theyAnswered,
+} from "./answers-words.ts";
 import { OwnLine } from "./own-line.tsx";
 import { useSlowerEnd, useSlowReplay } from "./use-slow-replay.ts";
 
@@ -51,7 +58,8 @@ export interface AnswerQuestionScreenProps {
  * answer is a thin straight line, and nothing of its words is in the page. The choices wait until the clip was heard
  * once, and then come into sight where large text had pushed them down. After the pick the line bends into the strokes, each word gets its meaning, and Play opens into
  * Next with a small Play beside it, and the own line of the Learner shows under the title. A failed clip changes the buttons, and the one in their place takes the
- * focus. Key it by the question.
+ * focus. After a wrong pick both choices come into sight, and the right one when there is no room for both. Key it by
+ * the question.
  */
 export function AnswerQuestionScreen({
   question,
@@ -145,7 +153,11 @@ export function AnswerQuestionScreen({
     if (isLow || screen.scrollHeight > screen.clientHeight) setIsCrowded(true);
     const { current: large } = largeResult;
     if (large !== null && large.offsetParent !== null) large.scrollIntoView({ block: "start" });
-    else area.current?.querySelector('[data-result="right"]')?.scrollIntoView({ block: "nearest" });
+    else
+      for (const state of ["picked", "right"])
+        area.current
+          ?.querySelector(`[data-result="${state}"]`)
+          ?.scrollIntoView({ block: "nearest" });
   }
 
   function choose(picked: string) {
@@ -202,14 +214,19 @@ export function AnswerQuestionScreen({
           <div
             ref={foot}
             key="asked"
-            className="scroll-fade-bottom relative flex min-h-23 items-center justify-center @max-[10rem]:min-h-19 @max-[10rem]:[&_button]:size-15 @max-[10rem]:[&_svg]:size-7"
+            className="scroll-fade-bottom relative grid min-h-23 grid-cols-[1fr_auto_1fr] items-center gap-5 @max-[10rem]:min-h-19 @max-[10rem]:[&_button]:size-15 @max-[10rem]:[&_svg]:size-7"
           >
-            <PlayButton
-              playback={{ ...playback, toggle: play }}
-              label={playLabel}
-              size="full"
-              ride={{ home: ride.home, ballIsOut: sound.ballIsOut }}
-            />
+            <div className="col-start-2">
+              <PlayButton
+                playback={{ ...playback, toggle: play }}
+                label={playLabel}
+                size="full"
+                ride={{ home: ride.home, ballIsOut: sound.ballIsOut }}
+              />
+            </div>
+            <div className="@max-[13rem]:hidden">
+              <SlowerToggle {...slower} />
+            </div>
             {mayBeSilent && <SilentHint place="under Play" />}
           </div>
         )
@@ -222,7 +239,7 @@ export function AnswerQuestionScreen({
         className="@container flex flex-1 flex-col px-6 outline-none"
       >
         <div className="flex flex-wrap items-baseline justify-between gap-x-3 pt-4">
-          <p className="text-ui-md text-muted-foreground">{leadIn(said)}</p>
+          <p className="text-ui-md text-muted-foreground">{leadIn(question)}</p>
           <p className="min-h-5 text-ui-sm text-muted-foreground">
             {line.clip?.source === "preview" && !isSilent && "AI voice"}
           </p>
@@ -233,7 +250,15 @@ export function AnswerQuestionScreen({
         >
           {said}
         </h1>
-        {isAnswered && <OwnLine line={own} said={said} audio={audio} isLast={isCrowded} />}
+        {isAnswered && (
+          <OwnLine
+            line={own}
+            lead={leadIn(question)}
+            said={said}
+            audio={audio}
+            isLast={isCrowded}
+          />
+        )}
         {isAnswered && (
           <p
             ref={largeResult}
@@ -267,6 +292,9 @@ export function AnswerQuestionScreen({
             </div>
           ) : isAnswered ? (
             <>
+              <p className="pb-2 text-ui-md text-muted-foreground [@media(height<43.5rem)]:pb-1">
+                {theyAnswered}
+              </p>
               <AnswerWords line={line} largest={30} ride={ride} />
               {note !== undefined && (
                 <p className="pt-4 text-ui-md text-muted-foreground [@media(height<43.5rem)]:pt-2 [@media(height<43.5rem)]:text-ui-sm">

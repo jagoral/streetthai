@@ -75,6 +75,8 @@ export interface PhraseCardScreenProps {
   foot?: ((card: PhraseCard) => ReactNode) | undefined;
   /** What stands at the end of the line over the title of a card. */
   aside?: ((card: PhraseCard) => ReactNode) | undefined;
+  /** What the Learner can say to a reply of a card, such as an `AnswerRow`. */
+  answerTo?: ((card: PhraseCard, reply: string) => ReactNode) | undefined;
   /** Hears a tap on the arrow back to the list. */
   onBack?: () => void;
   /** Hears that the learner has met the phrase: they heard their own line, or went on with Next or Done, unless its clip failed. */
@@ -121,6 +123,7 @@ export function PhraseCardScreen({
   also,
   foot,
   aside,
+  answerTo,
   onBack,
   onMeet,
   onDone,
@@ -289,6 +292,7 @@ export function PhraseCardScreen({
           also={also?.(card)}
           foot={foot?.(card)}
           aside={aside?.(card)}
+          answer={large && answerTo?.(card, large.meaning)}
         />
       </PhraseSwipe>
       <SaidAfterSound

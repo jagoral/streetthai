@@ -9,6 +9,8 @@ export interface PackEntry {
 
 /** Packs that load on demand, and an index that is there at once. */
 export interface PackLibrary {
+  /** Loads the lines that a Learner says after ordering a dish. */
+  loadOrderLines(): Promise<unknown>;
   readonly index: LibraryIndex;
   readonly entries: readonly PackEntry[];
 }
@@ -483,4 +485,8 @@ const committedPackEntries: readonly PackEntry[] = [
 export const committedLibrary: PackLibrary = {
   index: parseLibraryIndex(committedIndex),
   entries: committedPackEntries,
+  async loadOrderLines() {
+    const module = await import("../../../src/content/order-lines.json");
+    return module.default;
+  },
 };

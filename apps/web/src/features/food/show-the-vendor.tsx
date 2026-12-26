@@ -12,6 +12,9 @@ export interface ShowTheVendorProps {
   name: string;
   description: string;
   sentence: DishSentence;
+  /** What the Learner asks for after the order, on rows of its own, and what it means. */
+  after?: DishSentence | undefined;
+  afterMeaning?: string | undefined;
   /** The dish page's own playback, so a clip goes on when the screen opens or closes. */
   playback: ClipPlayback;
 }
@@ -21,7 +24,14 @@ export interface ShowTheVendorProps {
  * as the phone allows, the dish name for the learner, and Play. Only the words scroll. Closing gives
  * the focus back to the button. The browser's Back closes it too.
  */
-export function ShowTheVendor({ name, description, sentence, playback }: ShowTheVendorProps) {
+export function ShowTheVendor({
+  name,
+  description,
+  sentence,
+  after,
+  afterMeaning,
+  playback,
+}: ShowTheVendorProps) {
   return (
     <Sheet {...useShownInHistory("vendor")}>
       <SheetTrigger
@@ -29,8 +39,19 @@ export function ShowTheVendor({ name, description, sentence, playback }: ShowThe
       >
         Show the vendor
       </SheetTrigger>
-      <ShowThaiSheet title="Show the vendor" playback={playback} clipSource={sentence.clip?.source}>
-        <VendorWords name={name} description={description} sentence={sentence} />
+      <ShowThaiSheet
+        title="Show the vendor"
+        playback={playback}
+        clipSource={sentence.clip?.source}
+        {...(after !== undefined && { playLabel: playBoth })}
+      >
+        <VendorWords
+          name={name}
+          description={description}
+          sentence={sentence}
+          after={after}
+          afterMeaning={afterMeaning}
+        />
       </ShowThaiSheet>
     </Sheet>
   );
@@ -40,9 +61,11 @@ interface VendorWordsProps {
   name: string;
   description: string;
   sentence: DishSentence;
+  after: DishSentence | undefined;
+  afterMeaning: string | undefined;
 }
 
-function VendorWords({ name, description, sentence }: VendorWordsProps) {
+function VendorWords({ name, description, sentence, after, afterMeaning }: VendorWordsProps) {
   const page = useRef<HTMLDivElement>(null);
   const end = useRef<HTMLDivElement>(null);
   const [moreBelow, setMoreBelow] = useState(false);
@@ -68,8 +91,14 @@ function VendorWords({ name, description, sentence }: VendorWordsProps) {
       >
         <p className="text-ui-sm text-muted-foreground">In Thai (for the vendor)</p>
         <ThaiToShow line={sentence} />
+        {after !== undefined && (
+          <div className="pt-5">
+            <ThaiToShow line={after} />
+          </div>
+        )}
         <p className="pt-7 text-ui-sm text-muted-foreground">Your order (for you)</p>
         <p className="pt-1 text-ui-md font-medium wrap-anywhere">{name}</p>
+        {afterMeaning !== undefined && <p className="text-ui-md font-medium">{afterMeaning}</p>}
         <p className="text-ui-md text-pretty wrap-anywhere">{description}</p>
         <p className="pt-1 text-ui-md text-pretty">{notEverything}</p>
         <div ref={end} className="h-px" />
@@ -98,6 +127,9 @@ function VendorWords({ name, description, sentence }: VendorWordsProps) {
     </div>
   );
 }
+
+/** What Play says when it says the order and a change. */
+export const playBoth = "Play both out loud";
 
 /** Words that were scrolled past are not below. */
 const everythingAbove = "100000px 0px 0px 0px";

@@ -14,7 +14,10 @@ export interface AnswerChoicesProps {
   onPick: (meaning: string) => void;
 }
 
-/** The meanings to pick from on a phone, one under the other. After a wrong pick, two of them say whose they are. */
+/**
+ * The meanings to pick from on a phone, one under the other. After a wrong pick, two of them say whose they are. A
+ * low screen then shows only these two, so that the Learner can compare them without scrolling.
+ */
 export function AnswerChoices({
   labelledBy,
   choices,
@@ -44,6 +47,7 @@ export function AnswerChoices({
             className={cn(
               "flex min-h-16 min-w-0 scroll-mt-4 scroll-mb-40 items-center justify-between gap-3 rounded-3xl px-5 py-2 text-left [@media(height<43.5rem)]:min-h-13 [@media(height<43.5rem)]:py-1 text-ui-lead font-medium transition-[background-color,color,opacity,scale] duration-200 ease-settle select-none @max-[15rem]:flex-col-reverse @max-[15rem]:items-start @max-[15rem]:justify-center forced-colors:outline-1",
               looks[state],
+              state === "out" && pick !== answer && "[@media(height<43.5rem)]:hidden",
             )}
           >
             <span className="flex min-w-0 flex-col text-balance">
@@ -98,7 +102,7 @@ export function choiceState(
 export const choiceWords = {
   dim: { spoken: "", said: "" },
   live: { spoken: "", said: "" },
-  right: { spoken: " Correct answer", said: "They answered" },
+  right: { spoken: " Correct answer", said: "The answer" },
   picked: { spoken: " Your pick, not right", said: "You picked" },
   out: { spoken: "", said: "" },
 } as const;

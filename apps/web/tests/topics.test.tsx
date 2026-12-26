@@ -44,7 +44,7 @@ describe("the list on a phone", () => {
     await expect.element(link("The Topic shopping, 2 phrases, locked")).toBeVisible();
     expect(headings(2)).toEqual(["Free", "With the Thailand Pass"]);
     expect(rowNames()).toEqual([
-      "Listen to answers. Opens after your first phrases",
+      "Listen to answers. Opens after eight phrases",
       "The Topic greetings, 3 phrases",
       "The Topic first-days, 1 phrase",
       "The Topic shopping, 2 phrases, locked",
@@ -805,6 +805,7 @@ function slowPacks() {
     arrive: () => network.resolve(),
     fail: () => network.reject(new TypeError("offline")),
     content: createContentCatalog("internal", {
+      loadOrderLines: async () => [],
       index: libraryFrom(topicLibrary).index,
       entries: topicLibrary.map((pack) => ({
         id: pack.id,
@@ -827,6 +828,7 @@ interface Network {
 /** Paid packs load only while the network is not offline. */
 function flakyPacks(network: Network) {
   return createContentCatalog("internal", {
+    loadOrderLines: async () => [],
     index: libraryFrom(topicLibrary).index,
     entries: topicLibrary.map((pack) => ({
       id: pack.id,

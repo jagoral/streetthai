@@ -6,6 +6,7 @@ import { soundIntroPack, soundIntroScreens } from "./data/sound-intro.ts";
 import { wordGroups } from "./data/word-groups.ts";
 import { retiredPhrases } from "./data/retired-phrases.ts";
 import { firstConversationFrom, type FirstConversation } from "./first-conversation.ts";
+import { stallTalkFrom, type StallTalk } from "./stall-talk.ts";
 import {
   indexOf,
   stepId,
@@ -14,6 +15,7 @@ import {
   type Stroke,
 } from "./library-index.ts";
 import { isLiveReady } from "./live-ready.ts";
+import type { OrderChange } from "./order-lines.ts";
 import type { PackEntry, PackLibrary } from "./packs.ts";
 import { parseStudioPack } from "./parse/studio-pack.ts";
 import type {
@@ -176,6 +178,8 @@ export interface ContentCatalog {
   readonly hasSoundIntro: boolean;
   /** Whether this build has every line that the first conversation needs, each with both clips. */
   readonly hasFirstConversation: boolean;
+  /** Whether this build has every line of the talk at the drinks stall, each with both clips. */
+  readonly hasStallTalk: boolean;
   /**
    * The longer or more polite version of a simple phrase. Nothing when it has none, or when this build does
    * not show it.
@@ -197,10 +201,14 @@ export interface ContentCatalog {
   getSoundIntro(): Promise<SoundIntro | undefined>;
   /** Loads the first conversation, or `undefined` while a line that it needs is missing. */
   getFirstConversation(): Promise<FirstConversation | undefined>;
+  /** Loads the talk at the drinks stall, or `undefined` while a line that it needs is missing. */
+  getStallTalk(): Promise<StallTalk | undefined>;
   listPrices(): Promise<readonly PriceItem[]>;
   listDishes(): Promise<readonly Dish[]>;
   /** Loads one dish by its slug. */
   getDish(slug: string): Promise<Dish | undefined>;
+  /** What a Learner can ask for after the order of a dish, only with sound. Often nothing. */
+  getOrderChanges(this: void, slug: string): Promise<readonly OrderChange[]>;
 }
 
 /**
@@ -209,7 +217,7 @@ export interface ContentCatalog {
  */
 export function createContentCatalog(
   mode: BuildMode,
-  { index, entries }: PackLibrary,
+  { index, entries, loadOrderLines }: PackLibrary,
   waiting: readonly string[] = notYetLive,
   retired: ReadonlyMap<string, string> = retiredPhrases,
 ): ContentCatalog {
@@ -244,6 +252,10 @@ export function createContentCatalog(
   const hasFirstConversation =
     admitted.some(({ holdsFirstConversation }) => holdsFirstConversation === true) &&
     admitted.some(({ id }) => id === helloTopic);
+  const stallTalkPacks = admitted.flatMap(({ stallTalkPacks: ids = [] }) => ids);
+  const hasStallTalk =
+    stallTalkPacks.length > 0 &&
+    stallTalkPacks.every((id) => admitted.some((pack) => pack.id === id));
   const opened = new Map<string, LoadedTopic>();
 
   async function loadTopic(id: string): Promise<LoadedTopic | undefined> {
@@ -356,6 +368,34 @@ export function createContentCatalog(
     });
   }
 
+  let dishChanges: Promise<(slug: string) => readonly OrderChange[]> | undefined;
+
+  async function loadDishChanges() {
+    const [{ orderChangesOf }, lines] = await Promise.all([
+      import("./order-lines.ts"),
+      loadOrderLines(),
+    ]);
+    return orderChangesOf(
+      lines,
+      (line) => shows(line) && admitted.some(({ id }) => id === line.packId),
+    );
+  }
+
+  /** Loads the lines once, so that the arrow keys go from dish to dish without a wait. */
+  async function getOrderChanges(slug: string): Promise<readonly OrderChange[]> {
+    dishChanges ??= loadDishChanges().catch((error: unknown) => {
+      dishChanges = undefined;
+      throw error;
+    });
+    return (await dishChanges)(slug);
+  }
+
+  async function getStallTalk(): Promise<StallTalk | undefined> {
+    if (!hasStallTalk) return undefined;
+    const packs = await Promise.all(stallTalkPacks.map((id) => load(id)));
+    return stallTalkFrom(packs.flatMap(({ phrases: said }) => said));
+  }
+
   const listDishes = () =>
     loadAll(
       ({ dishes }) => dishes,
@@ -383,6 +423,8 @@ export function createContentCatalog(
     getSoundIntro,
     hasFirstConversation,
     getFirstConversation,
+    hasStallTalk,
+    getStallTalk,
     listPrices: () =>
       loadAll(
         ({ prices }) => prices,
@@ -392,6 +434,7 @@ export function createContentCatalog(
     async getDish(slug) {
       return (await listDishes()).find((dish) => dish.slug === slug);
     },
+    getOrderChanges,
   };
 }
 
@@ -400,6 +443,10 @@ export function libraryFrom(packs: readonly StudioPack[]): PackLibrary {
   return {
     index: indexOf(packs),
     entries: packs.map((pack) => ({ id: pack.id, load: async () => pack })),
+    async loadOrderLines() {
+      const { orderLinesOf } = await import("./order-lines.ts");
+      return orderLinesOf(packs);
+    },
   };
 }
 

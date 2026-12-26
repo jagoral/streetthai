@@ -7,6 +7,7 @@ import {
   createHtmlAudioPlayer,
   type AudioPlayer,
 } from "../src/audio/audio-player.ts";
+import { networkClips, type KeptClips } from "../src/audio/kept-clips.ts";
 import { FakeAudioPlayer } from "./fake-audio-player.ts";
 
 beforeAll(async () => {
@@ -154,6 +155,51 @@ test.concurrent("a clip that cannot load rejects, and the next clip still plays"
 
   await tap(() => player.play(clipUrl));
   expect(elements[0]?.ended).toBe(true);
+});
+
+test.concurrent("a clip that the network does not bring plays from the device", async () => {
+  const kept = await (await fetch(clipUrl)).blob();
+  const { player, elements } = recordingPlayer({
+    ...networkClips,
+    find: async (url) => (url === "/kept.mp3" ? kept : undefined),
+  });
+  await tap(() => player.play("/kept.mp3"));
+  expect(elements[0]?.src).toMatch(/^blob:/);
+  expect(elements[0]?.ended).toBe(true);
+  await expect(tap(() => player.play("/not-kept.mp3"))).rejects.toThrow(ClipPlaybackError);
+});
+
+test.concurrent("a damaged clip from the device is forgotten, and the network brings it", async () => {
+  const forgotten: string[] = [];
+  const { player, elements } = recordingPlayer({
+    load: async () => new Blob(["not a sound"], { type: "audio/mpeg" }),
+    find: async () => undefined,
+    forget: async (url) => void forgotten.push(url),
+  });
+  await player.load(clipUrl);
+  await tap(() => player.play(clipUrl));
+  expect(forgotten).toEqual([clipUrl]);
+  expect(elements[0]?.src).toContain(clipUrl);
+  expect(elements[0]?.ended).toBe(true);
+});
+
+test.concurrent("stop while the device is asked ends the clip in silence", async () => {
+  const asked = Promise.withResolvers<void>();
+  const answer = Promise.withResolvers<undefined>();
+  const { player } = recordingPlayer({
+    ...networkClips,
+    find: () => {
+      asked.resolve();
+      return answer.promise;
+    },
+  });
+  await tap(async () => {
+    const playing = player.play("/missing.mp3");
+    await asked.promise;
+    player.stop();
+    answer.resolve(undefined);
+    await expect(playing).resolves.toBeUndefined();
+  });
 });
 
 test.concurrent("a clip replaced by another resolves, and only the new clip reports its failure", async () => {
@@ -510,13 +556,14 @@ interface RecordingPlayer {
   elements: HTMLAudioElement[];
 }
 
-function recordingPlayer(): RecordingPlayer {
+function recordingPlayer(clips?: KeptClips): RecordingPlayer {
   const elements: HTMLAudioElement[] = [];
-  const player = createHtmlAudioPlayer(() => {
+  const createElement = () => {
     const element = new Audio();
     elements.push(element);
     return element;
-  });
+  };
+  const player = createHtmlAudioPlayer(createElement, undefined, clips);
   return { player, elements };
 }
 
