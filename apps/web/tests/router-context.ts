@@ -23,6 +23,7 @@ import type { RouterContext } from "../src/routes/__root.tsx";
 import { FakeAudioPlayer } from "./fake-audio-player.ts";
 import { FakeClickSounds, clickSoundsSetting } from "./fake-click-sounds.ts";
 import { placeStore } from "./home-source.ts";
+import { mapStorage } from "./map-storage.ts";
 
 /** What the loaders and titles of the pages need, on a device without a network or storage. */
 export function routerContext(content: ContentCatalog): RouterContext {
@@ -44,7 +45,12 @@ export function routerContext(content: ContentCatalog): RouterContext {
     paddle: createBrowserPaddleAdapter(),
     access: createAccessStore({ connection: db, billingApi, clock }),
     lastAccess: { read: () => undefined },
-    saved: createSavedStore({ connection: db, clock }),
+    saved: createSavedStore({
+      connection: db,
+      clock,
+      openStorage: () => mapStorage(),
+      inTurn: (work) => work(),
+    }),
     places: placeStore(),
     metDays: createMetDaysStore(() => window.localStorage, clock),
     missedAnswers: createMissedStore(() => window.localStorage),

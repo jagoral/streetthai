@@ -33,6 +33,7 @@ import { movingPictures } from "./features/words/moving/moving-pictures.ts";
 import { createSeenPictures } from "./features/words/moving/seen-pictures.ts";
 import { changeVersionCalmly, createAsking, createSurroundings } from "./lib/change-version.ts";
 import { createFocusReturn } from "./lib/focus-return.ts";
+import { inTurnAcrossTabs } from "./lib/in-turn.ts";
 import { createListScroll } from "./lib/list-scroll.ts";
 import { createScreenChange, landScreen } from "./lib/screen-change.ts";
 import { createConnection, stayWithoutSignal } from "./lib/stay-without-signal.ts";
@@ -85,7 +86,12 @@ export function getRouter() {
       session,
       clock,
     }),
-    saved: createSavedStore({ connection: db, clock }),
+    saved: createSavedStore({
+      connection: db,
+      clock,
+      openStorage: () => window.localStorage,
+      inTurn: inTurnAcrossTabs("streetthai.saved"),
+    }),
     firstSave: createFirstSave(() => window.localStorage),
     places: createPlaceStore(() => window.localStorage, metDays),
     metDays,

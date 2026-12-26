@@ -1,0 +1,144 @@
+import { createDb } from "@streetthai/db";
+import { getRxStorageMemory } from "rxdb/plugins/storage-memory";
+import { expect, test } from "vitest";
+import { inTurnAcrossTabs } from "../src/lib/in-turn.ts";
+import { SavedDevice, finish, type Tab } from "./saved-device.ts";
+
+test("a phrase saved before the database is open is there at the next start, from the first moment", async () => {
+  await withDevice("closed-early", async (device) => {
+    const first = device.open();
+    void first.store.save("how-much");
+    first.crash();
+
+    const next = device.open();
+    void next.store.load();
+    expect(ids(next)).toEqual(["how-much"]);
+
+    await finish(next);
+    expect(ids(next)).toEqual(["how-much"]);
+    expect(device.local.size).toBe(0);
+  });
+});
+
+test("a browser that keeps no notes saves as soon as the database is open", async () => {
+  await withDevice("full", async (device) => {
+    device.isStorageFull = true;
+    const tab = device.open();
+    const saving = tab.store.save("how-much");
+    await finish(tab);
+    await saving;
+
+    expect(ids(tab)).toEqual(["how-much"]);
+    expect(await afterRestart(device)).toEqual(["how-much"]);
+  });
+});
+
+test("a removal that could not be noted is not undone by the older note of the save", async () => {
+  await withDevice("full-later", async (device) => {
+    const tab = device.open();
+    const saving = tab.store.save("how-much");
+    device.isStorageFull = true;
+    const removing = tab.store.remove(tab.store.read().phrases);
+    expect(device.local.size).toBe(0);
+    await finish(tab);
+    await Promise.all([saving, removing]);
+
+    expect(await afterRestart(device)).toEqual([]);
+  });
+});
+
+test("a save that the device refused says so, and does not come back at the next start", async () => {
+  await withDevice("refused", async (device) => {
+    device.isDiskFull = true;
+    const tab = device.open();
+    const answer = tab.store.save("how-much").then(
+      () => "saved",
+      (error) => String(error),
+    );
+    await finish(tab);
+    expect(await answer).toBe("Error: the disk is full");
+
+    expect(ids(tab)).toEqual([]);
+    device.isDiskFull = false;
+    expect(await afterRestart(device)).toEqual([]);
+  });
+});
+
+test("a note that the next start cannot carry out stays in sight, and the start after it does", async () => {
+  await withDevice("refused-later", async (device) => {
+    const first = device.open();
+    void first.store.save("how-much");
+    first.crash();
+    device.isDiskFull = true;
+
+    expect(await afterRestart(device)).toEqual(["how-much"]);
+    expect(device.local.size).toBe(1);
+
+    device.isDiskFull = false;
+    expect(await afterRestart(device)).toEqual(["how-much"]);
+    expect(device.local.size).toBe(0);
+  });
+});
+
+test("a note that this version cannot read changes nothing and does not stop the others", async () => {
+  await withDevice("unreadable", async (device) => {
+    const first = device.open();
+    void first.store.save("how-much");
+    first.crash();
+    device.local.set("streetthai.saved-note.v1:pay-cash", "saved");
+    device.local.set("streetthai.saved-note.v1:check-bill", '{"at":1}');
+
+    expect(await afterRestart(device)).toEqual(["how-much"]);
+  });
+});
+
+test("the last saved phrase stands first, also after the device's clock went back", async () => {
+  await withDevice("clock", async (device) => {
+    const tab = device.open();
+    void tab.store.save("how-much");
+    device.now -= 1_000_000;
+    void tab.store.save("pay-cash");
+    await finish(tab);
+
+    expect(await afterRestart(device)).toEqual(["pay-cash", "how-much"]);
+  });
+});
+
+test("without locks the work starts at once, and work that fails is not done twice", async () => {
+  const inTurn = inTurnAcrossTabs("test", () => {
+    throw new DOMException("blocked", "SecurityError");
+  });
+  let runs = 0;
+  const failing = inTurn(() => {
+    runs += 1;
+    return Promise.reject(new Error("the disk is full"));
+  });
+
+  await expect(failing).rejects.toThrow("the disk is full");
+  expect(runs).toBe(1);
+});
+
+async function withDevice(
+  name: string,
+  check: (device: SavedDevice) => Promise<void>,
+): Promise<void> {
+  const db = await createDb({ storage: getRxStorageMemory(), name: `saved-notes-${name}` });
+  try {
+    await check(new SavedDevice(db));
+  } finally {
+    await db.close();
+  }
+}
+
+/** What a new start of the app shows once it is at rest. */
+async function afterRestart(device: SavedDevice): Promise<readonly string[]> {
+  const tab = device.open();
+  void tab.store.load();
+  await finish(tab);
+  tab.crash();
+  return ids(tab);
+}
+
+function ids({ store }: Tab): readonly string[] {
+  return store.read().phrases.map(({ id }) => id);
+}
