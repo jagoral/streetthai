@@ -75,6 +75,11 @@ export function explainsStrokes(setId: string): boolean {
   return setsThatExplain.has(setId);
 }
 
+/** Whether the word is one of the pair that differs only by its tone, near and far. */
+export function isToneTwin(id: string): boolean {
+  return toneTwins.has(id);
+}
+
 /** What a screen reader says for a word: its English, then each syllable with its tone. */
 export function rowLabel(meaning: string, syllables: readonly Syllable[]): string {
   return `${meaning}, ${spokenTones(syllables)}`;
@@ -158,5 +163,7 @@ function hasMark(text: string | undefined): boolean {
 }
 
 const setsThatExplain: ReadonlySet<string> = new Set(["everyday-actions", "opposites"]);
+
+const toneTwins: ReadonlySet<string> = new Set(["word-is-near", "word-is-far"]);
 
 const verbSets: ReadonlySet<string> = new Set(["everyday-actions"]);

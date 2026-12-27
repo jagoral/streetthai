@@ -94,7 +94,7 @@ export function checkMovingSet(id: string, more: MoreSizes = {}): void {
       const sizes: string[] = [];
       for (const { meaning } of wordsIn(id)) {
         await hear(app, meaning);
-        expectWhole(meaning, height);
+        expectWhole(meaning, [width, height]);
         for (let look = 0; look < 4; look += 1) {
           await new Promise(requestAnimationFrame);
           const thai = rowOf(meaning).querySelector('.open-word-thai [data-slot="tone-syllables"]');
@@ -107,7 +107,7 @@ export function checkMovingSet(id: string, more: MoreSizes = {}): void {
   );
 }
 
-function expectWhole(meaning: string, height: number): void {
+function expectWhole(meaning: string, [width, height]: PageSize): void {
   const row = rowOf(meaning);
   const [english, drawn, thai] = [".word-lanes-english span", picture, ".open-word-thai"].map(
     (part) => row.querySelector(part),
@@ -115,10 +115,10 @@ function expectWhole(meaning: string, height: number): void {
   if (!english || !drawn || !thai) throw new Error("a row without its parts");
   const ground = boxOf(row);
   const seen = boxOf(drawn);
-  expect(seen.right - seen.left).toBeCloseTo(
-    Math.min(ground.right - ground.left, height * 0.58),
-    0,
-  );
+  const wide = ground.right - ground.left;
+  const isBeside = width >= 1024 && row.querySelector('[data-slot="tone-twins"]') !== null;
+  const room = isBeside ? Math.min(272, wide - 196, wide * 0.6) : Math.min(wide, height * 0.58);
+  expect(seen.right - seen.left).toBeCloseTo(room, 0);
   expectNoOverlap([english, thai, drawn]);
   expect(boxOf(thai).bottom).toBeLessThanOrEqual(ground.bottom);
   expect(boxOf(thai).right).toBeLessThanOrEqual(ground.right);

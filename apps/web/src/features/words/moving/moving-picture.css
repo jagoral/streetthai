@@ -17,7 +17,7 @@
 
 /* On a desktop the word stands beside a smaller picture where lines follow, so that a low window shows them all. */
 @media (min-width: 1024px) {
-  .open-word-seen:has(+ .verb-uses) {
+  .open-word-seen:has(+ :is(.verb-uses, .tone-twins)) {
     display: grid;
     grid-template-columns: minmax(0, 3fr) minmax(12.25rem, 2fr);
     align-items: end;
@@ -143,7 +143,12 @@
 }
 
 /* How people use the word: quiet lines under it, each one a button as wide as the row. */
-.verb-uses {
+.tone-twins {
+  padding-bottom: 8px;
+}
+
+.verb-uses,
+.tone-twins {
   position: relative;
   margin: 2px 16px 0;
   border-top: 1px solid var(--border);
@@ -195,6 +200,26 @@
 
 .verb-use-line > :first-child > .verb-use-verb {
   margin-left: -6px;
+}
+
+.tone-twin {
+  position: relative;
+}
+
+.tone-twin-play {
+  justify-content: flex-end;
+  align-items: flex-start;
+  width: 100%;
+  min-height: 100px;
+  margin-inline: 0;
+  padding-top: 8px;
+  background: color-mix(in oklab, var(--secondary) 45%, transparent);
+}
+
+.tone-twin-word {
+  position: absolute;
+  inset: 6px 8px auto 12px;
+  display: grid;
 }
 
 .verb-use-sign {

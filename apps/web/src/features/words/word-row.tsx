@@ -17,6 +17,7 @@ import type { PlayAllPlace } from "./play-all.ts";
 import { rowLabel } from "./set-words.ts";
 import { swatches } from "./swatches.ts";
 import type { PlayAllHere } from "./use-play-all.ts";
+import { ToneTwins } from "./tone-twin.tsx";
 import { VerbUses } from "./verb-uses.tsx";
 
 export interface WordRowProps {
@@ -44,6 +45,8 @@ export interface WordRowProps {
   drawing?: ComponentType | undefined;
   /** How people use the word, which stands under its picture. */
   uses?: readonly VerbUse[] | undefined;
+  /** This word and the one that differs from it only by its tone. Both stand under the picture. */
+  twins?: readonly RowCard[] | undefined;
   /** The frames in which an opening row waits for its voice. */
   openingMotion?: RideMotion | undefined;
   /** Closes the row again, which a tap on a word with a drawing opens. */
@@ -76,6 +79,7 @@ export const WordRow = memo(function WordRow({
   lanes,
   drawing,
   uses = noUses,
+  twins,
   openingMotion,
   onClose,
   isLate,
@@ -199,6 +203,15 @@ export const WordRow = memo(function WordRow({
             audio={audio}
             onPlay={opening.giveWay}
           />
+          {twins !== undefined && (
+            <ToneTwins
+              cards={twins}
+              voice={voice}
+              audio={audio}
+              motion={motion}
+              onPlay={opening.giveWay}
+            />
+          )}
         </OpenWord>
       )}
       {hasFailed && (

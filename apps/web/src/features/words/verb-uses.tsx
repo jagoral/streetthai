@@ -65,6 +65,19 @@ export function VerbUses({ meaning, uses, ...line }: VerbUsesProps) {
   );
 }
 
+export interface LineSignProps {
+  isPlaying: boolean;
+}
+
+/** The sign at the end of a line that plays or stops at a tap. */
+export function LineSign({ isPlaying }: LineSignProps) {
+  return (
+    <svg aria-hidden="true" viewBox="0 0 24 24" className="verb-use-sign">
+      <path d={isPlaying ? stopSign : playSign} />
+    </svg>
+  );
+}
+
 interface VerbLineProps extends Pick<VerbUsesProps, "voice" | "audio" | "onPlay"> {
   use: VerbUse;
 }
@@ -111,9 +124,7 @@ function VerbLine({ use, voice, audio, onPlay }: VerbLineProps) {
             ))}
           </span>
         </span>
-        <svg aria-hidden="true" viewBox="0 0 24 24" className="verb-use-sign">
-          <path d={isPlaying ? stopSign : playSign} />
-        </svg>
+        <LineSign isPlaying={isPlaying} />
       </button>
       <div id={errorId} className="empty:hidden">
         <ClipError playback={playback} className="pb-2 text-left text-pretty" />
