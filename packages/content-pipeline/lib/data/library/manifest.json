@@ -8601,6 +8601,7 @@
               "fell-off-scooter",
               "lost-my-phone",
               "leave-me-alone",
+              "dont-know-this-person",
               "sorry-for-your-loss"
             ]
           }
@@ -8796,6 +8797,22 @@
             "The wrong register can offend or mislead here.",
             "How locals use it: Only when \"No, thank you\" did not work. Firm and steady, not angry. Say it once, then walk towards other people.",
             "From an earlier review: The tip says that the Thai is blunter than the English \"please\"."
+          ]
+        },
+        {
+          "kind": "phrase",
+          "id": "dont-know-this-person",
+          "situation": "Health and help, Trouble and bad news",
+          "intent": "Tell people nearby that the person who follows or bothers you is a stranger to you, so that they can step in: not, know a person, this person. No word for I.",
+          "sentence": "statement",
+          "replies": 1,
+          "notes": [
+            "The line means: I don't know this person.",
+            "Said to: A stranger. Address: Older sibling when you need to get their attention.",
+            "They may reply: What happened?",
+            "The wrong register can offend or mislead here.",
+            "How locals use it: Said loudly to the people around, not to the stranger. For somebody who keeps following or bothering you, not for a pushy seller.",
+            "From an earlier review: The tip, in exactly these words: Say it loudly to people near you, and go to them or to an open shop. Use it when a stranger keeps following or bothering you, not for a pushy seller. In danger, shout chûai dûai, help! The reply has the same Thai as 'What happened?' after 'Please help me!'."
           ]
         },
         {
