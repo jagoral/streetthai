@@ -1136,7 +1136,7 @@
       "id": "three-days",
       "status": "generated",
       "meaning": "Three days.",
-      "tip": "Change sǎam for your own number: sɔ̌ɔng wan, two days. The question is gìi wan, how many days, or naan rʉ̌ʉ yang, long yet?",
+      "tip": "Change sǎam for your own number: sɔ̌ɔng wan, two days. It answers gìi wan, how many days, and also “Have you been here long?”.",
       "lines": {
         "male": {
           "thai": "สามวันครับ",
@@ -1202,93 +1202,6 @@
         }
       },
       "replyVariants": [
-        {
-          "meaning": "Do you like Thailand?",
-          "lines": {
-            "male": {
-              "thai": "ชอบเมืองไทยไหมครับ",
-              "particle": "kráp",
-              "syllables": [
-                {
-                  "soundSpelling": "chɔ̂ɔp",
-                  "tone": "falling",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "mʉang",
-                  "tone": "mid",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "tai",
-                  "tone": "mid",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "mái",
-                  "tone": "high",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "kráp",
-                  "tone": "high",
-                  "joinsNext": false
-                }
-              ],
-              "wordMeanings": ["like", "country", "Thai", "or not?"],
-              "clip": {
-                "url": "https://audio.streetthai.app/preview/about-me/here-a-week-reply-1-male-14eedbfa4106.mp3",
-                "source": "preview",
-                "timing": {
-                  "starts": [0.22, 0.62, 0.94, 1.24, 1.42],
-                  "ends": [0.62, 0.94, 1.24, 1.42, 1.72],
-                  "length": 2.01
-                }
-              }
-            },
-            "female": {
-              "thai": "ชอบเมืองไทยไหมคะ",
-              "particle": "ká",
-              "syllables": [
-                {
-                  "soundSpelling": "chɔ̂ɔp",
-                  "tone": "falling",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "mʉang",
-                  "tone": "mid",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "tai",
-                  "tone": "mid",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "mái",
-                  "tone": "high",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "ká",
-                  "tone": "high",
-                  "joinsNext": false
-                }
-              ],
-              "wordMeanings": ["like", "country", "Thai", "or not?"],
-              "clip": {
-                "url": "https://audio.streetthai.app/preview/about-me/here-a-week-reply-1-female-e6fd838c0f99.mp3",
-                "source": "preview",
-                "timing": {
-                  "starts": [0.2, 0.52, 0.82, 1.1, 1.3],
-                  "ends": [0.52, 0.82, 1.1, 1.3, 1.54],
-                  "length": 1.72
-                }
-              }
-            }
-          }
-        },
         {
           "meaning": "You speak really well!",
           "lines": {
@@ -1371,6 +1284,93 @@
                   "starts": [0.14, 0.46, 1, 1.32, 1.58],
                   "ends": [0.46, 1, 1.32, 1.58, 1.9],
                   "length": 2.09
+                }
+              }
+            }
+          }
+        },
+        {
+          "meaning": "Do you like Thailand?",
+          "lines": {
+            "male": {
+              "thai": "ชอบเมืองไทยไหมครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "chɔ̂ɔp",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "mʉang",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "tai",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "mái",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["like", "country", "Thai", "or not?"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/about-me/here-a-week-reply-1-male-14eedbfa4106.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.22, 0.62, 0.94, 1.24, 1.42],
+                  "ends": [0.62, 0.94, 1.24, 1.42, 1.72],
+                  "length": 2.01
+                }
+              }
+            },
+            "female": {
+              "thai": "ชอบเมืองไทยไหมคะ",
+              "particle": "ká",
+              "syllables": [
+                {
+                  "soundSpelling": "chɔ̂ɔp",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "mʉang",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "tai",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "mái",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ká",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["like", "country", "Thai", "or not?"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/about-me/here-a-week-reply-1-female-e6fd838c0f99.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.2, 0.52, 0.82, 1.1, 1.3],
+                  "ends": [0.52, 0.82, 1.1, 1.3, 1.54],
+                  "length": 1.72
                 }
               }
             }

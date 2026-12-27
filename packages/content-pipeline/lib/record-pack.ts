@@ -40,7 +40,8 @@ export interface RecordedPack {
  * Gives every approved line of a Topic its Preview Audio, using a published clip again where the same
  * voice says the same Thai, and stages the result as a draft. A clip that fails is made again, up to
  * `maxAttempts` times. The recorded pack holds only items with every clip, in the order of the text,
- * and one failing item never loses the others.
+ * and one failing item never loses the others. The report of an item is saved after every take, with what
+ * the check heard, so a run that ends early loses neither a passed clip nor the reason for a refusal.
  */
 export async function recordPack(
   { library, topicId, maxAttempts, earlierReports = [], only, retakes = [] }: RecordingRequest,
@@ -59,16 +60,33 @@ export async function recordPack(
     const earlierTakes = earlierReports.find((report) => report.id === id)?.takes ?? {};
     let recorded: Item | undefined;
     let failure: string | null = null;
+    let saved = Promise.resolve();
+    const save = (report: () => ItemReport) => {
+      saved = saved.then(() =>
+        adapters.save(`reports/${id}.json`, `${JSON.stringify(report(), null, 2)}\n`),
+      );
+      return saved;
+    };
+    const keepTakes = () =>
+      save(() => ({ id, failure: unfinished, takes: { ...earlierTakes, ...takes } }));
     try {
       recorded = await mapLines(item, (line, place) =>
-        voiceLine(line, place, { adapters, maxAttempts, takes, earlierTakes, retakes, isWord }),
+        voiceLine(line, place, {
+          adapters,
+          maxAttempts,
+          takes,
+          keepTakes,
+          earlierTakes,
+          retakes,
+          isWord,
+        }),
       );
     } catch (error) {
       failure = error instanceof Error ? error.message : String(error);
     }
     const report = { id, failure, takes };
     reports.push(report);
-    await adapters.save(`reports/${id}.json`, `${JSON.stringify(report, null, 2)}\n`);
+    await save(() => report);
     return recorded;
   }
 
@@ -89,6 +107,9 @@ export async function recordPack(
   await adapters.save("pack.json", `${JSON.stringify(recorded, null, 2)}\n`);
   return { pack: recorded, reports };
 }
+
+/** The failure in a report that is saved while its item is still recorded. */
+const unfinished = "The run ended before every line had its clip.";
 
 function onlyItems(pack: StudioPack, only: readonly string[] | undefined): StudioPack {
   if (only === undefined) return pack;

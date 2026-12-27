@@ -1,3 +1,4 @@
+import { politeWords } from "@streetthai/content";
 import { designTokens, toneStrokePath, tones } from "@streetthai/ui";
 import { describe, expect, test } from "vitest";
 import { page, userEvent } from "vitest/browser";
@@ -8,7 +9,7 @@ import { useBallRide } from "../src/ride/use-ball-ride.ts";
 import { FakeAudioPlayer } from "./fake-audio-player.ts";
 import { FakeRideMotion } from "./fake-ride-motion.ts";
 import { cardWithClip } from "./phrase-content.ts";
-import { rgb } from "./screen-checks.ts";
+import { choosePoliteWord, rgb } from "./screen-checks.ts";
 import { zoomText } from "./zoom-text.ts";
 import {
   firstSound,
@@ -363,46 +364,42 @@ test("without a clip the strokes show and there is no Play, ring or ball", async
   expect(document.querySelector('[data-slot="ring"], [data-slot="ball"]')).toBeNull();
 });
 
-test("changing the voice mid-ride stops the clip and leaves no stray ball", async () => {
+test("another polite word mid-ride stops the clip, plays the line with that word and leaves no stray ball", async () => {
   const { audio, motion, line } = await mountCard(shortCard());
   await startRiding({ audio, motion, line });
 
   await page.getByRole("button", { name: "More" }).click();
-  await page.getByRole("button", { name: "Your voice Male" }).click();
-
-  await expect.element(page.getByRole("button", { name: "Your voice Female" })).toBeVisible();
-  await expectPhase("home");
-  expect(audio.stops).toBe(1);
-  expectAtRest(motion);
+  await choosePoliteWord("female");
+  expect(audio.started.at(-1)).toBe(shortCard().lines.female.clip?.url);
+  audio.finish();
   await userEvent.keyboard("{Escape}");
+  await expect.element(page.getByRole("dialog")).not.toBeInTheDocument();
+  await expectPhase("home");
+  expectAtRest(motion);
   await expect.element(play()).toHaveAttribute("aria-pressed", "false");
 
   await startRiding({ audio, motion, line });
   expect(audio.started.at(-1)).toBe(shortCard().lines.female.clip?.url);
 });
 
-test("changing the voice away and back mid-ride leaves Play ready, not playing", async () => {
+test("another polite word and back mid-ride leaves Play ready, not playing", async () => {
   const { audio, motion, line } = await mountCard(shortCard());
   await startRiding({ audio, motion, line });
 
   await page.getByRole("button", { name: "More" }).click();
-  for (const [from, to] of [
-    ["Male", "Female"],
-    ["Female", "Male"],
-  ]) {
-    await page.getByRole("button", { name: `Your voice ${from}` }).click();
-    await expect.element(page.getByRole("button", { name: `Your voice ${to}` })).toBeVisible();
-  }
+  await choosePoliteWord("female");
+  await page.getByRole("radio", { name: politeWords.male.thai }).click();
+  await expect.poll(() => audio.started.at(-1)).toBe(shortCard().lines.male.clip?.url);
+  audio.finish();
   await userEvent.keyboard("{Escape}");
   await expect.element(page.getByRole("dialog")).not.toBeInTheDocument();
 
   await expect.element(play()).toHaveAttribute("aria-pressed", "false");
   await expectPhase("home");
   expectAtRest(motion);
-  expect([audio.started.length, audio.stops]).toEqual([1, 1]);
 
   await startRiding({ audio, motion, line });
-  expect(audio.started).toEqual([line.clip?.url, line.clip?.url]);
+  expect(audio.started.at(-1)).toBe(line.clip?.url);
 });
 
 test.each([1, 0.75])("at %sx the ball moves on at the speed of the voice", async (speed) => {

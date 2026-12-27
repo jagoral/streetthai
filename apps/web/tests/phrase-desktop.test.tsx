@@ -20,7 +20,7 @@ import { FakeRideMotion } from "./fake-ride-motion.ts";
 import { frozenCatalog } from "./frozen-pack.ts";
 import type { MountedRoutes } from "./router-harness.tsx";
 import { free, paid } from "./topic-page.tsx";
-import { expectReadable, rgb, saidAfterSound, settle } from "./screen-checks.ts";
+import { changeTheirVoice, expectReadable, rgb, saidAfterSound, settle } from "./screen-checks.ts";
 
 const howMuch = phraseCard("how-much");
 
@@ -171,7 +171,7 @@ test("1 puts what they may say in the large place and plays it, and 1 again trad
     .element(page.getByRole("button", { name: `You say: ${howMuch.meaning}` }))
     .toBeVisible();
 
-  await page.getByRole("button", { name: "Female" }).click();
+  await changeTheirVoice("Female");
   expect(audio.started).toHaveLength(1);
   await userEvent.keyboard(" ");
   expect(audio.started.at(-1)).toBe(reply?.lines.female.clip?.url);
@@ -234,11 +234,12 @@ test("the voice picked for a reply stays for the next phrase", async () => {
   mount("pay-cash");
   await expect.element(heading("I'll pay in cash.")).toBeVisible();
   await userEvent.keyboard("1");
-  await page.getByRole("button", { name: "Female" }).click();
+  await changeTheirVoice("Female");
   await row("How much is this?").click();
   await expect.element(heading(howMuch.meaning)).toBeVisible();
   await userEvent.keyboard("1");
-  await expect.element(page.getByRole("button", { name: "Female", pressed: true })).toBeVisible();
+  await page.getByRole("button", { name: "More" }).click();
+  await expect.element(page.getByRole("button", { name: "Their voice Female" })).toBeVisible();
 });
 
 test("a click with Cmd is left to the browser and plays nothing here", async () => {
