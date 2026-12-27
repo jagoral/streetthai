@@ -1,5 +1,6 @@
 import { SaidLine } from "./said-line.tsx";
 import { StallButton, StallFrame, StallGoal } from "./stall-frame.tsx";
+import { isTriedFromMemory } from "./stall-plan.ts";
 import { countOf, turnOf } from "./stall-run.ts";
 import type { StallPageProps } from "./stall-talk.tsx";
 
@@ -19,7 +20,9 @@ export function SayPage({
 }: StallPageProps) {
   if (run.way === undefined) return null;
   const { own } = run.way;
-  const isDecision = turnOf(plan, run).ways.length > 1;
+  const turn = turnOf(plan, run);
+  const isDecision = turn.ways.length > 1;
+  const wasTried = isTriedFromMemory(plan, turn) && plan.known.has(own.id);
   const goOn = () => send({ type: "said-line" });
 
   return (
@@ -31,9 +34,12 @@ export function SayPage({
       keys={{ Enter: goOn }}
       next={
         <>
-          <StallGoal>{isDecision ? "" : "Right. "}Say it aloud with the voice.</StallGoal>
+          <StallGoal>
+            {isDecision ? "" : "Right. "}
+            {wasTried ? "Compare yours with the voice." : "Say it aloud with the voice."}
+          </StallGoal>
           <StallButton isWide={isWide} onClick={goOn}>
-            I said it
+            {wasTried ? "Go on" : "I said it"}
           </StallButton>
         </>
       }

@@ -40,7 +40,7 @@ export function FindPage({
     autoPlay: wrong !== undefined,
   });
   /** Nobody can decide between words that they don't understand. */
-  const showsMeanings = (plan.isFirst && isDecision) || choices.some(({ id }) => !plan.met.has(id));
+  const showsMeaning = (id: string) => (plan.isFirst && isDecision) || !plan.known.has(id);
   const showsChoices = isHeard && !run.isFromMemory;
   const [isShown, setIsShown] = useState(false);
   const showChoices = () => {
@@ -75,12 +75,16 @@ export function FindPage({
           <StallGoal takesFocus={isShown}>{goal}</StallGoal>
           <p role="status" className="pb-2 text-ui-md text-muted-foreground">
             {run.isFromMemory ? (
-              "Say it aloud first, from memory."
+              isDecision ? (
+                "Decide, and say one of these from memory."
+              ) : (
+                "Say it aloud first, from memory."
+              )
             ) : wrong === undefined ? (
               isDecision ? (
                 "Which phrase says what you want?"
               ) : (
-                "Which of your phrases says that?"
+                "Which phrase says that?"
               )
             ) : (
               <>
@@ -91,6 +95,13 @@ export function FindPage({
               </>
             )}
           </p>
+          {run.isFromMemory && isDecision && (
+            <ul className="flex flex-col gap-1 pb-3 text-ui-lead">
+              {ways.map(({ own }) => (
+                <li key={own.id}>{own.meaning}</li>
+              ))}
+            </ul>
+          )}
           {run.isFromMemory ? (
             <StallButton isWide={isWide} onClick={showChoices}>
               Now find it
@@ -122,7 +133,7 @@ export function FindPage({
                         <span className="flex flex-wrap gap-x-[0.4em] font-sound font-semibold">
                           <SpelledLine syllables={card.lines[voice].syllables} />
                         </span>
-                        {(isRuledOut || showsMeanings) && (
+                        {(isRuledOut || showsMeaning(card.id)) && (
                           <span className="block text-ui-sm text-muted-foreground">
                             {isRuledOut ? card.meaning : meaningsOf(card.lines[voice])}
                           </span>

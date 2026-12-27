@@ -40,7 +40,12 @@ const everything = new Set<string>([
   ...Object.values(stallWishes),
   ...Object.values(stallOthers).flat(),
 ]);
-const before: LastVisit = { visits: 1, drink: "A Thai iced tea", baht: 20 };
+const before: LastVisit = {
+  visits: 1,
+  drink: "A Thai iced tea",
+  baht: 20,
+  said: drinks.map(({ card }) => card.id),
+};
 
 useRidePage([390, 844]);
 
@@ -135,20 +140,33 @@ test("the Learner orders, wishes, understands and pays, and the seller comes bac
     `A Thai iced tea, less sweet, ${right.baht} baht, in cash. You understood 2 of 3 answers.`,
   );
   expect(text()).toContain("Next time, say that you take it to go.");
-  expect(opened.visits.last()).toEqual({ visits: 1, drink: "A Thai iced tea", baht: right.baht });
+  expect(opened.visits.last()).toEqual({
+    visits: 1,
+    drink: "A Thai iced tea",
+    baht: right.baht,
+    said: [
+      "dish: thai-iced-tea",
+      "less-sweet",
+      "how-much",
+      "can-i-pay-by-card",
+      "no-worries",
+      "thats-right",
+      "thank-you",
+    ],
+  });
 
   await press("Play. How much is this?");
   expect(opened.audio.started.at(-1)).toBe(lines.askPrice.lines.male.clip?.url);
   await press("Again");
   expect(heading()).toBe("It is your turn.");
   expect(text()).toContain("Last time you had a Thai iced tea.");
-  await expect.element(page.getByText("Say it aloud first, from memory.")).toBeVisible();
+  await expect.element(page.getByText("Decide, and say one of these from memory.")).toBeVisible();
   expect(opened.left).toBe(0);
 });
 
 test("from the second talk on the phrases come after the line was said from memory", async () => {
   await open({ last: before });
-  await expect.element(page.getByText("Say it aloud first, from memory.")).toBeVisible();
+  await expect.element(page.getByText("Decide, and say one of these from memory.")).toBeVisible();
   expect(text()).not.toContain("chaa");
   await press("Now find it");
   expect(text()).toContain("chaa");
@@ -323,10 +341,10 @@ test("the second tap of a double tap presses nothing on the next page", async ()
   expect(hasButton("Now find it")).toBe(true);
   await press("Now find it");
   await choose(tea.card.lines.male, 2);
-  expect(hasButton("I said it")).toBe(false);
+  expect(hasButton("Go on")).toBe(false);
   await choose(tea.card.lines.male);
-  await press("I said it", 2);
-  expect(hasButton("I said it")).toBe(true);
+  await press("Go on", 2);
+  expect(hasButton("Go on")).toBe(true);
 });
 
 test("the focus goes to the goal once the phrases show", async () => {

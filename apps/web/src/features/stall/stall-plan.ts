@@ -19,8 +19,8 @@ export interface StallPlan {
   readonly lastDrink: string | undefined;
   readonly price: StallPrice;
   readonly takesCards: boolean;
-  /** The ids of the phrases that the Learner met. */
-  readonly met: ReadonlySet<string>;
+  /** The ids of the phrases that the Learner met, and of the lines that they said here before. */
+  readonly known: ReadonlySet<string>;
   /** Mixes the choices of each step in the same way each time the page asks for them. */
   readonly mix: Readonly<Record<StallStep, readonly number[]>>;
 }
@@ -90,7 +90,7 @@ export function planVisit({ talk, met, last, random }: StallPlanOptions): StallP
   const mixOf = () => Array.from({ length: 8 }, random);
   return {
     talk,
-    met,
+    known: new Set([...met, ...(last?.said ?? [])]),
     visits: (last?.visits ?? 0) + 1,
     isFirst: last === undefined,
     lastDrink: last?.drink,
@@ -241,6 +241,11 @@ export function turnAt(plan: StallPlan, step: StallStep, story: StallStory): Sta
   }
 }
 
+/** Whether the Learner tries the line from memory first. Nobody can remember a line that they never met. */
+export function isTriedFromMemory({ isFirst, known }: StallPlan, { ways }: StallTurn): boolean {
+  return !isFirst && ways.some(({ own }) => known.has(own.id));
+}
+
 export function inBaht({ baht }: Pick<StallPrice, "baht">): string {
   return `${baht} baht`;
 }
@@ -330,12 +335,12 @@ function asksAbout(card: ConversationCard, right: StallSubject): StallAnswer {
  * shortest of the three alone, so that nobody finds it by its length.
  */
 function oneOfThree(
-  { talk, met }: StallPlan,
+  { talk, known }: StallPlan,
   own: StallOwnLine,
   random: Random,
 ): readonly ConversationCard[] {
   const right = talk.lines[own];
-  const others = talk.others[own].filter(({ id }) => met.has(id) || isInTalk(talk.lines, id));
+  const others = talk.others[own].filter(({ id }) => known.has(id) || isInTalk(talk.lines, id));
   const pairs = others
     .flatMap((one, at) => others.slice(at + 1).map((other) => [one, other]))
     .filter((pair) => !pair.every(({ id }) => thanks.has(id)));

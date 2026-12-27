@@ -88,6 +88,7 @@ function OneVisit({ plan, visits, onAgain, motion = browserMotion, ...shared }: 
           visits: plan.visits,
           drink: run.story.drink?.name ?? "",
           baht: plan.price.baht,
+          said: [...new Set([...(visits.last()?.said ?? []), ...run.said.map(({ id }) => id)])],
         });
       change(event);
     },

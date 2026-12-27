@@ -1,6 +1,7 @@
 import type { ConversationCard } from "@streetthai/content";
 import type { StallCount } from "./stall-frame.tsx";
 import {
+  isTriedFromMemory,
   turnAt,
   type StallAnswer,
   type StallPlan,
@@ -56,13 +57,13 @@ export type StallEvent =
   | { readonly type: "skipped" }
   | { readonly type: "went-on" };
 
-export function startStall({ isFirst }: StallPlan): StallRun {
+export function startStall(plan: StallPlan): StallRun {
   return {
-    page: isFirst ? "prices" : "find",
+    page: plan.isFirst ? "prices" : "find",
     step: "order",
     opened: 0,
     story: {},
-    isFromMemory: !isFirst,
+    isFromMemory: isTriedFromMemory(plan, turnAt(plan, "order", {})),
     ruledOut: [],
     way: undefined,
     listensTo: undefined,
@@ -158,16 +159,16 @@ function understood(
   if (way === undefined) return { ...run, page: "find", listensTo: undefined, heard };
   if (way.next === undefined) return { ...run, page: "reply", heard };
   const story = { ...run.story, ...way.decides };
-  const { opens } = turnAt(plan, way.next, story);
+  const turn = turnAt(plan, way.next, story);
   return {
     ...run,
-    page: opens === undefined ? "find" : "reply",
+    page: turn.opens === undefined ? "find" : "reply",
     step: way.next,
     story,
     heard,
     way: undefined,
     listensTo: undefined,
-    isFromMemory: !plan.isFirst,
+    isFromMemory: isTriedFromMemory(plan, turn),
     ruledOut: [],
   };
 }

@@ -44,7 +44,7 @@ export function PaidPage({
       next={
         <>
           <p className="pb-2 text-ui-md text-muted-foreground [@media(height<39rem)]:hidden">
-            {nextTime[run.story.wish ?? "lessSweet"]}
+            Next time, {otherWish(run)}. The seller will ask you something else.
           </p>
           <div className="flex flex-row-reverse flex-wrap gap-x-2.5">
             <div className="flex-[2_1_9rem]">
@@ -119,9 +119,9 @@ function howItWent({ asked, understood }: StallRun): string {
   return `You understood ${understood} of ${asked} ${asked === 1 ? "answer" : "answers"}.`;
 }
 
-/** Another wish than this time, because the seller comes back to it. */
-const nextTime = {
-  lessSweet: "Next time, say that you take it to go. The seller will ask you something else.",
-  toGo: "Next time, say that you do not want a bag. The seller will ask you something else.",
-  noBag: "Next time, ask for less sugar. The seller will ask you something else.",
-} as const;
+/** A wish that the Learner did not say in this talk, because the seller comes back to each of them. */
+function otherWish({ story: { wish, took } }: StallRun): string {
+  if (wish === "lessSweet") return "say that you take it to go";
+  if (wish === "toGo" && took === true) return "say that you do not want a bag";
+  return "ask for less sugar";
+}

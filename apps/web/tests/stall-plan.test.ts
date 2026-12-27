@@ -35,7 +35,12 @@ const numbers = array(double({ min: 0, max: 1, maxExcluded: true, noNaN: true })
   minLength: 70,
   maxLength: 70,
 });
-const last: LastVisit = { visits: 1, drink: "A Thai iced tea", baht: 20 };
+const last: LastVisit = {
+  visits: 1,
+  drink: "A Thai iced tea",
+  baht: 20,
+  said: ["dish: thai-iced-tea"],
+};
 /** Any talk, with what the Learner decides in it. */
 const talks = record({
   values: numbers,
@@ -186,6 +191,17 @@ describe("the talk", () => {
     expect(next).toMatchObject({ step: "wish", isFromMemory: true });
   });
 
+  test("asks from memory only for a line that the Learner has met or said here before", () => {
+    const { turns } = played({
+      last,
+      met: new Set(["how-much"]),
+      wish: "takeaway",
+      offer: "yes-please",
+    });
+    const tried = turns.filter(({ run }) => run.isFromMemory).map(({ run }) => run.step);
+    expect(tried).toEqual(["order", "price"]);
+  });
+
   test("a wrong phrase is ruled out once and stays on the page of its line", () => {
     const { turns, plan: of } = played({});
     const run = turns.find((one) => one.run.step === "price")?.run ?? startStall(of);
@@ -227,7 +243,7 @@ describe("the talk", () => {
 });
 
 describe("the last talk on the device", () => {
-  const visit: LastVisit = { visits: 3, drink: "A mango smoothie", baht: 50 };
+  const visit: LastVisit = { visits: 3, drink: "A mango smoothie", baht: 50, said: ["how-much"] };
 
   test("comes back after a reload", () => {
     const storage = mapStorage();
