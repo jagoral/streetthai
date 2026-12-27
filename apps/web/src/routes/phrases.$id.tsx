@@ -17,6 +17,8 @@ import { PhraseVoicesProvider, usePhraseVoices } from "../features/phrases/phras
 import { PhrasesDesktop } from "../features/phrases/phrases-desktop.tsx";
 import { useAtReplies } from "../features/phrases/use-at-replies.ts";
 import { readListSearch } from "../features/saved/list-search.parse.ts";
+import { openAnswerTo } from "../features/phrases/answers-to-questions.ts";
+import { StageAnswer } from "../features/phrases/stage-answer.tsx";
 import { listSearch, simpleSearch } from "../features/saved/list-search.ts";
 import { useListName, useSetBehind, useSimpleBehind } from "../features/saved/use-list-name.ts";
 import { SavedProvider, useSavedHere } from "../features/saved/use-saved.tsx";
@@ -122,6 +124,7 @@ function PhraseOnDesktop({ onMeet }: PhrasePageProps) {
     access: store,
     content,
     audio,
+    conversationStore,
     focusReturn,
     places,
     slower,
@@ -161,6 +164,11 @@ function PhraseOnDesktop({ onMeet }: PhrasePageProps) {
       simple={simple}
       words={standsAlone ? undefined : wordsOfPhrase(content, card.id, ownHint(card.id))}
       hint={ownHint(card.id)}
+      answerTo={(question) => {
+        const { occupation } = conversationStore.read();
+        const answer = openAnswerTo(content, { occupation, access }, card.id, question);
+        return answer && <StageAnswer key={question} answer={answer} voice={voices.voice} />;
+      }}
       fuller={
         fuller && {
           id: fuller.id,
