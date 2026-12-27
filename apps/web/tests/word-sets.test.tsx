@@ -360,7 +360,7 @@ test.each([320, 390, 430])(
   async (width) => {
     await page.viewport(width, 844);
     await open("/phrases/words/numbers", withPass);
-    const act = page.getByRole("button", { name: "Play all", exact: true });
+    const act = page.getByRole("button", { name: "Play all words", exact: true });
     await expect.element(act).toBeVisible();
     const main = page.getByRole("main").element();
     const boxes = [
@@ -380,6 +380,30 @@ test.each([320, 390, 430])(
     for (const text of texts) expect(boxOf(text).left).toBeCloseTo(24, 0);
   },
 );
+
+test.each([
+  [320, 640, 1],
+  [320, 640, 2],
+  [390, 844, 1],
+  [1024, 768, 1],
+  [640, 400, 1],
+  [1280, 800, 1],
+])("at %i x %i with text %ix as large, “Play all words” is whole on one row", async (...size) => {
+  const [width, height, zoom] = size;
+  await page.viewport(width, height);
+  await zoomText(zoom);
+  await open("/phrases/words/numbers", withPass);
+  const act = page.getByRole("button", { name: "Play all words", exact: true });
+  await expect.element(act).toBeVisible();
+  await settle(act.element());
+  const label = document.createRange();
+  label.selectNodeContents(act.element());
+  const [words, box] = [label.getBoundingClientRect(), boxOf(act.element())];
+  expect(label.getClientRects().length).toBe(2);
+  expect(words.left).toBeGreaterThan(box.left);
+  expect(words.right).toBeLessThan(box.right);
+  expect(box.right).toBeLessThanOrEqual(width);
+});
 
 test("the button of a locked set is as wide as its boxes would be", async () => {
   await page.viewport(390, 844);

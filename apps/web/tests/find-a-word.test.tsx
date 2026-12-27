@@ -583,12 +583,12 @@ test("on a desktop a found word ends Play all, also during the Learner's turn", 
   await field().fill("mang");
   const mango = page.getByRole("button", { name: /^mango,.*Fruit$/ });
   await expect.element(mango).toBeVisible();
-  await page.getByRole("button", { name: "Play all" }).click();
+  await page.getByRole("button", { name: "Play all words" }).click();
   const release = clock.hold();
   audio.finish();
   await expect.poll(() => shownTurns()).toBe(1);
   await mango.click();
-  await expect.element(page.getByRole("button", { name: "Play all" })).toBeVisible();
+  await expect.element(page.getByRole("button", { name: "Play all words" })).toBeVisible();
   release();
   expect(audio.started.at(-1)).toBe(clipOf("word-mango"));
   await expect.element(mango).toHaveAttribute("aria-current", "true");

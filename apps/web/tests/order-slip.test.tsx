@@ -320,6 +320,37 @@ test.each([
   },
 );
 
+test("on a laptop the meat under the mouse does not look like the chosen one", async () => {
+  await page.viewport(1280, 800);
+  await mountApp("/food/pad-kra-pao", { content: recorded });
+  await change("minced pork").click();
+  const chosen = meats().getByRole("button", { name: /Minced pork$/ });
+  const other = meats().getByRole("button", { name: /Chicken$/ });
+  await other.hover();
+  await settle(meats().element());
+  expect(ground(other.element())).not.toBe(ground(chosen.element()));
+  const marked = [...meats().element().querySelectorAll('[data-slot="chosen-mark"]')];
+  expect(marked.map((mark) => mark.closest("button"))).toEqual([chosen.element()]);
+});
+
+test.each([
+  [1024, 768],
+  [1100, 800],
+  [1280, 660],
+  [1280, 800],
+])("at %i x %i the arrow on the meat lies clear of the longer way", async (width, height) => {
+  await page.viewport(width, height);
+  await mountApp("/food/pad-kra-pao", { content: recorded });
+  await expect.element(change("minced pork")).toBeVisible();
+  await settle(page.getByRole("main").element());
+  const arrow = change("minced pork").element().querySelector("svg");
+  if (arrow === null) throw new Error("the word for the meat has no arrow");
+  const over = boxOf(arrow);
+  const link = boxOf(page.getByRole("button", { name: "A longer way to say it" }).element());
+  const isBeside = over.right <= link.left || over.left >= link.right;
+  expect(isBeside || over.top >= link.bottom || over.bottom <= link.top).toBe(true);
+});
+
 test("a dish offers no meat whose plate is not drawn, and keeps its own description", async () => {
   const { description } = packDish("khao-pad");
   await mountApp("/food/khao-pad", { content: recorded });
@@ -513,6 +544,10 @@ test("a dish without a recorded short order has its full line on the slip, and n
     order.thai,
   );
 });
+
+function ground(element: Element): string {
+  return getComputedStyle(element).backgroundColor;
+}
 
 function paleLines(): readonly boolean[] {
   return [...document.querySelectorAll('[data-slot="order-line"] > div:first-child')].map(

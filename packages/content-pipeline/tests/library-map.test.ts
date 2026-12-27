@@ -1,8 +1,10 @@
 import { expect, test } from "vitest";
 import {
+  conversationCountries,
   conversationOccupations,
   conversationPhrases,
   conversationReplies,
+  moreConversationCountries,
   parseStudioPack,
   soundIntroScreens,
   setsOfPairs,
@@ -346,6 +348,28 @@ test("each Word Set stands in the Topic it was given", () => {
   `);
 });
 
+/** The owner's choice of 27 December 2026. Germany was left to us. */
+const firstCountries = ["UK", "US", "Poland", "Australia", "Germany"];
+
+test('every list of countries has the five first ones, and then the alphabet without "the"', () => {
+  const { words = [] } = wordSets.find(({ id }) => id === "countries") ?? {};
+  const names = words.map(({ meaning }) => countryIn(meaning));
+  expect(names).toEqual(inOrder(names));
+  expect(names.slice(0, 5)).toEqual(firstCountries);
+
+  const card = phrases.find(({ id }) => id === "from-uk");
+  const lines = new Map([card, ...(card?.variants ?? [])].map((line) => [line?.id, line?.meaning]));
+  const said = (id: string) => countryIn(lines.get(id) ?? "");
+  const shown = conversationCountries.map(said);
+  expect(shown).toEqual(inOrder(shown));
+  expect(shown.slice(0, 5)).toEqual(firstCountries);
+  const further = moreConversationCountries.map(said);
+  expect(further).toEqual(further.toSorted());
+  expect([...shown, ...further].toSorted()).toEqual(
+    [...lines.values()].map((line) => countryIn(line ?? "")).toSorted(),
+  );
+});
+
 test("the set Bigger numbers goes up, from eleven to twelve thousand", () => {
   const { words = [] } = wordSets.find(({ id }) => id === "building-numbers") ?? {};
   expect(words.map(({ meaning }) => meaning)).toEqual([
@@ -415,4 +439,17 @@ function wordSetsInOrder() {
       .filter(({ endsOnPhraseId }) => own.has(endsOnPhraseId))
       .map(({ id, buildsOn }) => ({ id, buildsOn, topicId: topic.id }));
   });
+}
+
+/** The country in "I'm from the Netherlands." or "the Netherlands", as it stands in the alphabet. */
+function countryIn(text: string): string {
+  return text
+    .replace(/^I'm from /u, "")
+    .replace(/^the /u, "")
+    .replace(/\.$/u, "");
+}
+
+function inOrder(names: readonly string[]): readonly string[] {
+  const rest = names.filter((name) => !firstCountries.includes(name));
+  return [...firstCountries, ...rest.toSorted()];
 }

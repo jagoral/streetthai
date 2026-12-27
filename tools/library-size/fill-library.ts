@@ -4,6 +4,7 @@ import {
   indexOf,
   lineWords,
   parseStudioPack,
+  retiredPhrases,
   type PhraseCard,
   type PhraseLine,
   type StudioPack,
@@ -20,7 +21,7 @@ import {
   fullerVersionsOf,
   goodToKnowOf,
   introWords,
-  topics,
+  topics as mapTopics,
   wordSets,
   type MapPhrase,
   type MapWord,
@@ -43,12 +44,20 @@ class WorkingCopyError extends Error {
  * "Less oil" belongs to "Less spicy", gets its own id, meaning and clip addresses and the lines of a published
  * card, its own if it has one, so nothing here is new Thai. So does each word of the Sound Spelling intro and
  * of each Word Set, which keeps its own card too. A line without Word Meanings gets some of
- * usual length. The result is measured and never committed.
+ * usual length. A phrase that left the app stays out, although the map still holds it. The result is measured
+ * and never committed.
  */
 const repoRoot = resolve(import.meta.dirname, "../..");
 const root = resolve(process.argv[2] ?? repoRoot);
 if (root === repoRoot && process.env["CI"] !== "true") throw new WorkingCopyError();
 
+const topics = mapTopics.map((topic) => ({
+  ...topic,
+  scenes: topic.scenes.map((scene) => ({
+    ...scene,
+    phrases: scene.phrases.filter(({ id }) => !retiredPhrases.has(id)),
+  })),
+}));
 const usualMeanings = ["or not?", "scan", "holy basil", "pay"];
 const packsFolder = join(root, "src/content/packs");
 const names = (await readdir(packsFolder)).toSorted();

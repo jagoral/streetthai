@@ -26,6 +26,7 @@ import { leadsInCircle } from "./phrase-words.ts";
 import {
   closingTitle,
   hasLanes,
+  explainsStrokes,
   hasVerbUses,
   keepWordWhole,
   letterParts,
@@ -121,7 +122,12 @@ export function Hint({ set, line, state, hasSound, className }: HintProps) {
 
 /** What the lines and colours of the words mean, or the note of the set. */
 export function SetNote({ set }: SetProps) {
-  const { note = "Each line and colour shows how your voice moves." } = set;
+  const note =
+    set.note === undefined
+      ? strokesNote
+      : explainsStrokes(set.id)
+        ? `${strokesNote} ${set.note}`
+        : set.note;
   return (
     <p className="text-[14px] leading-5.5 text-pretty text-muted-foreground lg:text-[0.875rem] grand:text-ui-md">
       {noteParts(note).map(({ text, tone }, index) =>
@@ -293,6 +299,8 @@ function useCloseKey(isOpen: boolean, close: () => void): void {
 
 /** Where Escape belongs to something else. */
 const blocksKeys = '[role="dialog"], input:focus, textarea:focus';
+
+const strokesNote = "Each line and colour shows how your voice moves.";
 
 const root = getRouteApi("__root__");
 
