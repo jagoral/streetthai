@@ -35,10 +35,9 @@ function whereNow(memory: FoodMemory, wish: OrderChangeId, slug: string): string
   const isElsewhere = [...memory.orders].some(
     ([other, { chosen }]) => other !== slug && chosen.includes(wish),
   );
-  return plateIn(memory, slug).chosen.includes(wish) && !isElsewhere
-    ? "Now only in this dish."
-    : "No longer in every dish.";
+  if (!plateIn(memory, slug).chosen.includes(wish)) return "No longer in every dish.";
+  return isElsewhere ? "No longer in every dish, but still in this one." : "Now only in this dish.";
 }
 
-/** Long enough to look up from the box and read five words, in ms. */
+/** Long enough to look up from the box and read nine words, in ms. */
 const newsTime = 5000;

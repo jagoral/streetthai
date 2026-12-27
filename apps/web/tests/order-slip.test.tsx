@@ -199,6 +199,26 @@ test("Play says every line once, one after the other, and the others go pale", a
   expect(audio.started).toHaveLength(2);
 });
 
+test("Slower says again what was said last, a sentence or the whole order", async () => {
+  const { audio } = await mountApp("/food/pad-kra-pao", { content: recorded });
+  const changes = await todaysCatalog.getOrderChanges("pad-kra-pao");
+  const egg = changes.find(({ id }) => id === "fried-egg")?.lines.male.clip?.url;
+  const meat = shortOrdersOf("pad-kra-pao")?.orders[0].lines.male.clip?.url;
+  const slower = page.getByRole("button", { name: "Slower" });
+  const sentence = page.getByRole("button", { name: "Play: Add a fried egg, please." });
+  await page.getByRole("button", { name: "Fried egg" }).click();
+  await slower.click();
+  await expect.poll(() => audio.started).toEqual([meat]);
+  await play().click();
+  await slower.click();
+  await sentence.click();
+  await expect.poll(() => audio.started).toEqual([meat, egg]);
+  await sentence.click();
+  await expect.element(play()).toHaveAttribute("aria-pressed", "false");
+  await slower.click();
+  await expect.poll(() => audio.started).toEqual([meat, egg, egg]);
+});
+
 test("Play always says the whole order, also after a new choice and after it was cut short", async () => {
   const { audio } = await mountApp("/food/pad-kra-pao", { content: recorded });
   const [, chicken] = shortOrdersOf("pad-kra-pao")?.orders ?? [];

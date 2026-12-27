@@ -9,6 +9,7 @@ import {
   type FoodMemory,
   type FoodMemoryStore,
 } from "./food-memory.ts";
+import { mildSentence } from "./taste-line.tsx";
 import { useEndedWish } from "./use-ended-wish.ts";
 import type { DishOrder } from "./use-dish-order.ts";
 
@@ -60,7 +61,9 @@ export function InEveryDish({ dish, said, store, pressed, onPress }: InEveryDish
           ))}
         </div>
       )}
-      {without.length > 0 && <p>{withoutSentence(without)}</p>}
+      {whyWithout(dish.slug, without).map((sentence) => (
+        <p key={sentence}>{sentence}</p>
+      ))}
       {turnedOff.map((id) => (
         <div key={id} className="flex flex-wrap items-center justify-center gap-x-2">
           <p>{turnedOffHere(id)}</p>
@@ -75,11 +78,16 @@ export function InEveryDish({ dish, said, store, pressed, onPress }: InEveryDish
   );
 }
 
-/** That an order stays, once somebody changed it, or else what the buttons do. Nothing where a dish has no buttons. */
+/**
+ * That an order stays, once somebody changed it, or else what the buttons do. Nothing where a dish has no
+ * buttons, or for somebody who has used them.
+ */
 export function howItStays(said: DishOrder, memory: FoodMemory, slug: string): string | undefined {
   if (said.chosen.length > 0 || said.otherMeat !== undefined || memory.orders.has(slug))
     return "This order stays until you change it.";
-  return said.changes.length > 0 ? "Each button adds a Thai sentence." : undefined;
+  return said.changes.length > 0 && memory.everywhere.length === 0
+    ? "Each button adds a Thai sentence."
+    : undefined;
 }
 
 export interface NotInThisOrderProps {
@@ -100,7 +108,9 @@ export function NotInThisOrder({ dish, said, store }: NotInThisOrderProps) {
       data-slot="not-in-this-order"
       className="mt-3 flex flex-col gap-1 border-t-2 border-dashed border-border pt-2.5 text-ui-md text-pretty text-muted-foreground"
     >
-      {without.length > 0 && <p>{withoutSentence(without)}</p>}
+      {whyWithout(dish.slug, without).map((sentence) => (
+        <p key={sentence}>{sentence}</p>
+      ))}
       {turnedOff.map((id) => (
         <div key={id} className="flex flex-wrap items-center gap-x-3">
           <p>{turnedOffHere(id)}</p>
@@ -211,10 +221,24 @@ function missingIn(dish: Dish, said: DishOrder, memory: FoodMemory): MissingWish
   };
 }
 
-/** Says whose wish it is and that there is no sentence, and never that a cook cannot do it. */
-function withoutSentence(wishes: readonly OrderChangeId[]): string {
-  const them = wishes.length === 1 ? "it" : "them";
-  return `You ask for ${quoted(wishes)} in every dish. We have no sentence for ${them} with this dish.`;
+/**
+ * Says whose wishes they are and why they are not in the order: that the dish is not spicy anyway, or that there is no
+ * sentence, and never that a cook cannot do it.
+ */
+function whyWithout(slug: string, wishes: readonly OrderChangeId[]): readonly string[] {
+  const mild = wishes.includes("less-spicy") ? mildSentence(slug) : undefined;
+  const others = mild === undefined ? wishes : wishes.filter((id) => id !== "less-spicy");
+  const them = others.length === 1 ? "it" : "them";
+  return [
+    ...(mild === undefined ? [] : [`${askedFor(["less-spicy"])} ${mild}`]),
+    ...(others.length === 0
+      ? []
+      : [`${askedFor(others)} We have no sentence for ${them} with this dish.`]),
+  ];
+}
+
+function askedFor(wishes: readonly OrderChangeId[]): string {
+  return `You ask for ${quoted(wishes)} in every dish.`;
 }
 
 function turnedOffHere(wish: OrderChangeId): string {

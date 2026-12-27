@@ -36,6 +36,8 @@ export interface OrderSound {
   readonly practise: (at: number) => void;
   /** Says a line once. A second press ends it. */
   readonly sayOnce: (at: number) => void;
+  /** Says again what was said last, a line or the whole order. The whole order when nothing was said yet. */
+  readonly repeat: () => void;
   readonly stop: () => void;
   /** Takes every line as heard, after the screen for the vendor said them. */
   readonly heardAll: () => void;
@@ -44,6 +46,15 @@ export interface OrderSound {
 }
 
 type Part = "all" | "once" | "first" | "your-turn" | "again";
+
+/** How something begins to be said. */
+type StartPart = Extract<Part, "all" | "once" | "first">;
+
+/** The line that was said last, alone. */
+interface SaidAlone {
+  readonly name: string;
+  readonly part: Exclude<StartPart, "all">;
+}
 
 interface Said {
   readonly at: number;
@@ -68,6 +79,7 @@ export function useOrderSound({
   );
   const [last, setLast] = useState(0);
   const [turn, setTurn] = useState(0);
+  const [alone, setAlone] = useState<SaidAlone | undefined>();
   const now = said !== undefined && said.url === urlAt(said.at) ? said : undefined;
   if (said !== undefined && now === undefined) setSaid(undefined);
   const at = now?.at ?? (last < lines.length ? last : 0);
@@ -108,14 +120,16 @@ export function useOrderSound({
     setSaid(undefined);
     playback.stop();
   };
-  const say = (next: number, part: Part, url: string | undefined) => {
+  const say = (next: number, part: StartPart, url: string | undefined) => {
     if (url === undefined) return stop();
+    const name = names[next];
+    setAlone(part === "all" || name === undefined ? undefined : { name, part });
     playback.prepare(url);
     setTurn((before) => before + 1);
     setSaid({ at: next, part, url });
   };
 
-  const sayAlone = (next: number, part: Part) =>
+  const sayAlone = (next: number, part: SaidAlone["part"]) =>
     now?.at === next && now.part !== "all" ? stop() : say(next, part, urlAt(next));
 
   return {
@@ -138,8 +152,16 @@ export function useOrderSound({
     isYourTurn,
     practise: (next) => sayAlone(next, "first"),
     sayOnce: (next) => sayAlone(next, "once"),
+    repeat() {
+      const place = alone === undefined ? -1 : names.indexOf(alone.name);
+      if (alone === undefined || place === -1) say(0, "all", urlAt(0));
+      else say(place, alone.part, urlAt(place));
+    },
     stop,
-    heardAll: () => setKnown((before) => new Set([...before, ...names])),
+    heardAll() {
+      setAlone(undefined);
+      setKnown((before) => new Set([...before, ...names]));
+    },
     rest: () => setLast(0),
   };
 }

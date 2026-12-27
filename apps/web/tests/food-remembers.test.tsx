@@ -106,6 +106,28 @@ test("a dish says why a wish for every dish is not in its order", async () => {
   await expect.element(page.getByText(notEverything)).toBeInTheDocument();
 });
 
+test("a dish that is not spicy anyway says so, with what is hot beside it", async () => {
+  await openDish("Pad kra pao");
+  for (const name of ["Less spicy", "Less oil"]) await wish(name).click();
+  for (const name of ["less spicy", "less oil"]) await everyDish(name).click();
+  await backToFood();
+  await dish("Khao man gai").click();
+  await expect
+    .element(
+      page.getByText(
+        "You ask for “Less spicy” in every dish. This dish is usually not spicy, but the sauce is.",
+      ),
+    )
+    .toBeVisible();
+  await expect
+    .element(
+      page.getByText(
+        "You ask for “Less oil” in every dish. We have no sentence for it with this dish.",
+      ),
+    )
+    .toBeVisible();
+});
+
 test("a wish that was chosen by hand stays when it is no longer asked for in every dish", async () => {
   await openDish("Pad kra pao");
   await wish("Less oil").click();
@@ -180,7 +202,9 @@ test.each([
     await backToFood();
     await dish("Khao pad").click();
     await everyDish("less oil").click();
-    await expect.element(page.getByText("No longer in every dish.")).toBeVisible();
+    await expect
+      .element(page.getByText("No longer in every dish, but still in this one."))
+      .toBeVisible();
   },
 );
 

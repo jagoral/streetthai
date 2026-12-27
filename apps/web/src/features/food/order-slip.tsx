@@ -149,7 +149,7 @@ export function OrderSlip({
                     slowerThatPlays(slower, {
                       audio,
                       isSounding: play.status === "playing",
-                      play: play.toggle,
+                      play: sound.repeat,
                     }).set
                   }
                 />
