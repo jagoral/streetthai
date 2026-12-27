@@ -264,6 +264,30 @@ test.each([
   expectReadable(main);
 });
 
+test.each([
+  ["massaman-curry", 360],
+  ["khao-kai-jiao", 390],
+  ["pad-thai", 360],
+  ["sai-krok-isan", 320],
+])("no row of the taste of %s begins or ends with a dot at %i px", async (slug, width) => {
+  await page.viewport(width, 844);
+  await mountApp(`/food/${slug}`);
+  await expect.poll(tasteWords).not.toEqual([]);
+  const words = tasteWords();
+  expect(new Set(words.map((word) => boxOf(word).top)).size).toBeGreaterThan(1);
+  const edge = boxOf(words[0]?.closest('[data-slot="taste"]') ?? document.body).left;
+  const dots = words.slice(1).map((word, index) => {
+    const before = words[index];
+    const dot = word.querySelector("span");
+    if (before === undefined || dot === null) throw new Error("a word has no dot");
+    return {
+      isInRow: boxOf(before).top === boxOf(word).top,
+      isInSight: boxOf(dot).right > edge + 0.5,
+    };
+  });
+  expect(dots.filter(({ isInRow, isInSight }) => isInRow !== isInSight)).toEqual([]);
+});
+
 test("without the Pass a dish says a line of a paid Topic, and its Phrase Card stays behind the Pass", async () => {
   const { address, router } = await mountApp("/food/som-tam");
   await changeButton("Less spicy").click();
@@ -273,7 +297,7 @@ test("without the Pass a dish says a line of a paid Topic, and its Phrase Card s
 });
 
 test.each([
-  ["pad-see-ew", "More vegetables"],
+  ["pad-see-ew", "Lots of vegetables"],
   ["khao-pad", "Less oil"],
 ])("on a phone the meanings of %s, %s, stay on the screen", async (slug, name) => {
   await page.viewport(360, 740);
@@ -285,6 +309,10 @@ test.each([
   await expect.poll(() => endsOfMeanings().length).toBeGreaterThan(3);
   await expect.poll(() => Math.max(...endsOfMeanings())).toBeLessThanOrEqual(360 - 16);
 });
+
+function tasteWords(): readonly Element[] {
+  return [...document.querySelectorAll('[data-slot="taste"] > span > span > span')];
+}
 
 function added(): string {
   return document.querySelector('[data-slot="added"]')?.textContent.trim() ?? "no line for it";
