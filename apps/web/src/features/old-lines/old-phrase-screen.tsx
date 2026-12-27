@@ -234,7 +234,7 @@ function Header({ old, voices, after, onEnd, isHeard = false }: HeaderProps) {
         onClick={onEnd}
         className={cn(
           "min-h-11 min-w-11 touch-control rounded-full px-2.5 text-right text-ui-md transition-colors duration-120 ease-settle active:bg-muted",
-          (old.isLast || old.isAfter) && "invisible",
+          old.isLast && "invisible",
         )}
       >
         {after}

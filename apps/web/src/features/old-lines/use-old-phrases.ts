@@ -4,8 +4,8 @@ import { useState } from "react";
 import { nextOnHome } from "../topics/next-phrase.ts";
 import type { PlaceStore } from "../topics/places.ts";
 import type { MetDaysStore } from "./met-days.ts";
-import { firstLeft, isOpenWith, oldLinesBefore, pass, phrasesOf } from "./end-of-day.ts";
-import { offerFrom } from "./offer.ts";
+import { firstLeft, isOpenWith, pass, phrasesOf } from "./end-of-day.ts";
+import { offerFrom, offerToday, oldLinesBefore } from "./offer.ts";
 import { oldLines } from "./old-lines.ts";
 
 export interface OldPhrasesSource {
@@ -102,8 +102,8 @@ function runFrom({ content, places, metDays, hasPaidAccess }: OldPhrasesSource):
   const isOpen = hasPaidAccess === true;
   const { due } = oldLines({ content, metDays, places: places.read(), hasPaidAccess: isOpen });
   const old = due.filter(({ kind }) => kind === "phrase");
-  const kept = metDays.offer();
-  let offer = offerFrom(old, metDays.missed(), kept, metDays.today());
+  const kept = offerToday(metDays);
+  let offer = kept ?? offerFrom(old, metDays.missed(), metDays.today());
   if (offer !== kept && offer.lines.length > 0) {
     const next = nextOnHome(content.topics, places.read(), isOpen);
     offer = { ...offer, until: next?.scene.phrases.at(-1)?.id };
@@ -112,7 +112,7 @@ function runFrom({ content, places, metDays, hasPaidAccess }: OldPhrasesSource):
   const before = phrasesOf(content, offer.lines.slice(0, oldLinesBefore), hasPaidAccess);
   const first = { isAfter: false, phrases: before, at: firstLeft(metDays, before, 0) };
   const isEnd =
-    offer.until !== undefined && metDays.read().get(offer.until)?.last === metDays.today();
+    offer.until !== undefined && metDays.isToday(metDays.read().get(offer.until)?.last ?? "");
   if (first.at !== undefined || !isEnd) return { ...first, hadPass: isOpen };
   const after = phrasesOf(content, offer.lines.slice(oldLinesBefore), hasPaidAccess);
   return { isAfter: true, phrases: after, at: firstLeft(metDays, after, 0), hadPass: isOpen };

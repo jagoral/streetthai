@@ -28,7 +28,7 @@ export interface MetRecord {
 export interface Offer {
   readonly day: LocalDay;
   readonly lines: readonly string[];
-  /** Those of them that the Learner has left behind today, heard or not. */
+  /** Those that the Learner has left behind today, heard or not. It only grows, and may hold others than `lines`. */
   readonly passed: readonly string[];
   /** The last phrase of the Scene that the day began with. Once it is met, the second part comes. */
   readonly until?: string | undefined;
@@ -43,8 +43,6 @@ export interface DayEnd {
   readonly until: string;
   /** Whether only one old phrase is left for it. */
   readonly isOne: boolean;
-  /** The first phrase of what follows, and the name of its Scene or Topic. */
-  readonly next: { readonly id: string; readonly name: string } | undefined;
 }
 
 /**
@@ -56,6 +54,11 @@ export interface MetDaysStore {
   /** Every line that was met since the device keeps days. */
   read(): ReadonlyMap<string, MetDays>;
   today(): LocalDay;
+  /**
+   * Whether a day is today, or tomorrow for a Learner who has flown west. A day after that comes from a clock
+   * that was wrong, and does not count.
+   */
+  isToday(day: LocalDay): boolean;
   yesterday(): LocalDay;
   /** How many days ago the Learner last met a line on another day than today, or `undefined` when they never did. */
   daysAway(): number | undefined;
@@ -69,6 +72,7 @@ export interface MetDaysStore {
   miss(id: string, isMissed: boolean): void;
   /** The lines that came back last. */
   offer(): Offer | undefined;
+  /** Keeps the lines that come back today. Once there are some for today they stay, and only `passed` grows. */
   keepOffer(offer: Offer): void;
 }
 
@@ -80,30 +84,31 @@ export function createMetDaysStore(
   clock: Pick<Clock, "now">,
 ): MetDaysStore {
   let known: MetRecord | undefined;
+  let text: string | null | undefined;
   let isFull = false;
 
-  function readKept(): MetRecord | undefined {
+  /** What the storage holds now, because another tab may have written there. It is read again only when it changed. */
+  function record(): MetRecord | undefined {
+    if (isFull) return known;
     try {
-      return parseMetDays(openStorage().getItem(metDaysKey));
+      const now = openStorage().getItem(metDaysKey);
+      if (now === text) return known;
+      text = now;
+      known = parseMetDays(now) ?? known;
     } catch {
-      return undefined;
+      return known;
     }
+    return known;
   }
 
-  const record = () => (known ??= readKept());
   const today = () => dayFrom(clock.now(), 0);
 
-  /**
-   * Whether a day is today, or tomorrow for a Learner who has flown west. A day after that comes from a clock
-   * that was wrong, and does not count.
-   */
   function isNow(day: LocalDay): boolean {
     return day === today() || day === dayFrom(clock.now(), 1);
   }
 
   function meet(id: string, wasMet = false): void {
-    const kept = (isFull ? undefined : readKept()) ?? record();
-    known = kept;
+    const kept = record();
     const before = kept?.lines.get(id);
     if (before !== undefined && isNow(before.last)) return;
     const now = today();
@@ -117,7 +122,7 @@ export function createMetDaysStore(
   }
 
   function miss(id: string, isMissed: boolean): void {
-    const kept = (isFull ? undefined : readKept()) ?? record();
+    const kept = record();
     const others = kept?.missed?.filter((one) => one !== id) ?? [];
     if (kept === undefined || (!isMissed && others.length === (kept.missed?.length ?? 0))) return;
     keep({ ...kept, missed: isMissed ? [...others, id] : others });
@@ -145,6 +150,7 @@ export function createMetDaysStore(
   return {
     read: () => record()?.lines ?? new Map<string, MetDays>(),
     today,
+    isToday: isNow,
     yesterday: () => dayFrom(clock.now(), -1),
     daysAway() {
       const kept = record();
@@ -161,8 +167,10 @@ export function createMetDaysStore(
     miss,
     offer: () => record()?.offer,
     keepOffer(offer) {
-      const kept = (isFull ? undefined : readKept()) ?? record();
-      keep({ ...(kept ?? { last: today(), lines: new Map() }), offer });
+      const kept = record();
+      const made = kept?.offer !== undefined && isNow(kept.offer.day) ? kept.offer : offer;
+      const passed = [...new Set([...made.passed, ...offer.passed])];
+      keep({ ...(kept ?? { last: today(), lines: new Map() }), offer: { ...made, passed } });
     },
   };
 }

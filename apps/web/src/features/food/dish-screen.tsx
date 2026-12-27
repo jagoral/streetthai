@@ -61,7 +61,7 @@ export function DishScreen({
   const { chosen, lines, longer } = said;
   const playbackRate = useSlower(slower) ? slowerRate : 1;
   const spoken = useSpokenLines({ audio, urls: clipsOf(lines), playbackRate });
-  const sound = useOrderSound({ audio, lines, playbackRate });
+  const sound = useOrderSound({ audio, lines, playbackRate, motion });
   const [isLonger, setIsLonger] = useState(false);
 
   return (

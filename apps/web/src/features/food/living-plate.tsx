@@ -1,4 +1,5 @@
-import type { Dish, DishMeat, OrderChangeId } from "@streetthai/content";
+import type { Dish, OrderChangeId } from "@streetthai/content";
+import type { DishMeat } from "@streetthai/content/dish-orders";
 import { cn } from "../../lib/utils.ts";
 import { DishPlate, EmptyPlate } from "./dish-plate.tsx";
 import { livingPlateFiles, meatPlateFiles } from "./pictures/files.ts";

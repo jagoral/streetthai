@@ -6,13 +6,8 @@ import { soundIntroPack, soundIntroScreens } from "./data/sound-intro.ts";
 import { wordGroups } from "./data/word-groups.ts";
 import { retiredPhrases } from "./data/retired-phrases.ts";
 import { firstConversationFrom, type FirstConversation } from "./first-conversation.ts";
-import {
-  indexOf,
-  stepId,
-  type IndexedPack,
-  type SpecialLetter,
-  type Stroke,
-} from "./library-index.ts";
+import { indexOf, isVoiced, stepId, type IndexedPack, type Stroke } from "./library-index.ts";
+import type { SpecialLetter, StoredLists } from "./library-lists.ts";
 import { isLiveReady } from "./live-ready.ts";
 import type { DishLines, OrderChange, ShortOrders } from "./order-lines.ts";
 import type { PackEntry, PackLibrary } from "./packs.ts";
@@ -94,17 +89,23 @@ export interface WordSummary {
   readonly meaning: string;
 }
 
-/** What the app knows about a Word Set without loading its pack. */
+/** What a list shows of a Word Set, which is there at once. */
 export interface WordSetSummary {
   readonly id: string;
   readonly title: string;
-  readonly note?: string;
   /** The Topic of its phrase, which also decides its access. */
   readonly topicId: string;
   readonly access: PhraseAccess;
   /** The Phrase Card it ends on. */
   readonly phrase: PhraseSummary;
-  /** Its words with both clips, in the order they are said. There is at least one. */
+  /** How many words it has with both clips. There is at least one. */
+  readonly wordCount: number;
+}
+
+/** A Word Set with what only its page and the search show. */
+export interface WholeWordSet extends WordSetSummary {
+  readonly note?: string;
+  /** Its words with both clips, in the order they are said. */
   readonly words: readonly WordSummary[];
   /** The id of the word that the phrase says as it is. */
   readonly saidWordId?: string;
@@ -112,6 +113,14 @@ export interface WordSetSummary {
   readonly hasPreviewAudio: boolean;
   /** The letters of its Sound Spelling that English does not have. */
   readonly specialLetters: readonly SpecialLetter[];
+}
+
+/** The part of the lists that loads on demand. */
+export interface LibraryLists {
+  /** The Word Sets of the catalog, in the same order. */
+  readonly wordSets: readonly WholeWordSet[];
+  /** Every dish of Food. */
+  readonly dishes: readonly DishSummary[];
 }
 
 /** One line of a Build-up. */
@@ -170,8 +179,7 @@ export interface ContentCatalog {
   readonly phrases: readonly PhraseSummary[];
   /** Every Word Set with sound, in the order of `wordGroups`. */
   readonly wordSets: readonly WordSetSummary[];
-  /** Every dish of Food. */
-  readonly dishes: readonly DishSummary[];
+  readonly dishCount: number;
   readonly priceCount: number;
   /** Whether this build has every word of the Sound Spelling intro, each with both clips. */
   readonly hasSoundIntro: boolean;
@@ -186,6 +194,12 @@ export interface ContentCatalog {
   loadTopic(id: string): Promise<LoadedTopic | undefined>;
   /** The Topic when its pack is loaded already. */
   peekTopic(this: void, id: string): LoadedTopic | undefined;
+  /** What a word that a Topic says means, such as "I'm from Canada.". Nothing for a word of a Word Set. */
+  wordMeaning(this: void, id: string): string | undefined;
+  /** Loads the words of every Word Set and the names of the dishes, in one small file. */
+  loadLists(this: void): Promise<LibraryLists>;
+  /** The lists when they are loaded already. */
+  peekLists(this: void): LibraryLists | undefined;
   /** Loads the words that a Word Set shows, or `undefined` when this build has no such set. */
   loadWordSet(id: string): Promise<readonly WordCard[] | undefined>;
   /** The id a phrase has today, so that an old link leads to the phrase that replaced it. */
@@ -216,7 +230,7 @@ export interface ContentCatalog {
  */
 export function createContentCatalog(
   mode: BuildMode,
-  { index, entries, loadOrderLines }: PackLibrary,
+  { index, entries, loadOrderLines, loadLists: loadStoredLists }: PackLibrary,
   waiting: readonly string[] = notYetLive,
   retired: ReadonlyMap<string, string> = retiredPhrases,
 ): ContentCatalog {
@@ -243,6 +257,11 @@ export function createContentCatalog(
     .map((set) => ({ set, place: placeOf(set) }))
     .toSorted((one, other) => one.place - other.place)
     .map(({ set }) => set);
+  const topicWords = new Map(
+    admitted
+      .filter(({ topic }) => topic !== undefined)
+      .flatMap(({ words }) => words.filter(shows).map(({ id, meaning }) => [id, meaning] as const)),
+  );
   const load = packLoader(entries);
   const introWords = admitted.find(({ id }) => id === soundIntroPack)?.words.filter(shows) ?? [];
   const hasSoundIntro = soundIntroScreens
@@ -338,12 +357,44 @@ export function createContentCatalog(
     return loaded.flatMap(itemsOf).filter(shows);
   }
 
+  let lists: LibraryLists | undefined;
+  let comingLists: Promise<LibraryLists> | undefined;
+
+  async function readLists(): Promise<LibraryLists> {
+    const [{ parseLibraryLists }, input] = await Promise.all([
+      import("./library-lists.ts"),
+      loadStoredLists(),
+    ]);
+    lists = listsOf(parseLibraryLists(input));
+    return lists;
+  }
+
+  function listsOf(stored: StoredLists): LibraryLists {
+    const listed = new Map(stored.wordSets.map((set) => [set.id, set]));
+    const packIds = new Set(admitted.map(({ id }) => id));
+    return {
+      wordSets: wordSets.flatMap((set) => {
+        const found = listed.get(set.id);
+        return found === undefined ? [] : [wholeSet(set, found, shows)];
+      }),
+      dishes: stored.dishes
+        .filter((dish) => packIds.has(dish.packId) && shows(dish))
+        .map(({ slug, name, kind, description }) => ({ slug, name, kind, description })),
+    };
+  }
+
+  function loadLists(): Promise<LibraryLists> {
+    comingLists ??= readLists().catch((error: unknown) => {
+      comingLists = undefined;
+      throw error;
+    });
+    return comingLists;
+  }
+
   async function loadWordSet(id: string): Promise<readonly WordCard[] | undefined> {
-    const set = wordSets.find((candidate) => candidate.id === id);
-    if (set === undefined) return undefined;
+    if (!wordSets.some((set) => set.id === id)) return undefined;
     const { words } = await load(id);
-    const shown = new Set(set.words.map((word) => word.id));
-    return words.filter((word) => shown.has(word.id));
+    return words.filter((word) => shows(word) && isVoiced(word));
   }
 
   async function getSoundIntro(): Promise<SoundIntro | undefined> {
@@ -395,15 +446,14 @@ export function createContentCatalog(
     topics,
     phrases: [...phrases.values()],
     wordSets,
-    dishes: admitted.flatMap((pack) =>
-      pack.dishes
-        .filter(shows)
-        .map(({ slug, name, kind, description }) => ({ slug, name, kind, description })),
-    ),
+    dishCount: admitted.flatMap(({ dishes }) => dishes.filter(shows)).length,
     priceCount: admitted.flatMap(({ prices }) => prices.filter(shows)).length,
     fullerVersion: (id) => phrases.get(fullerIds.get(id) ?? ""),
     loadTopic,
     peekTopic: (id) => opened.get(id),
+    wordMeaning: (id) => topicWords.get(id),
+    loadLists,
+    peekLists: () => lists,
     loadWordSet,
     currentId: (id) => currentPhraseId(id, retired),
     getPhrase,
@@ -435,6 +485,10 @@ export function libraryFrom(packs: readonly StudioPack[]): PackLibrary {
     async loadOrderLines() {
       const { orderLinesOf } = await import("./order-lines.ts");
       return orderLinesOf(packs);
+    },
+    async loadLists() {
+      const { listsOf } = await import("./library-lists.ts");
+      return listsOf(packs);
     },
   };
 }
@@ -519,32 +573,35 @@ function placeOf({ id }: WordSetSummary): number {
 }
 
 function wordSetOf(
-  { id, wordSet, words }: IndexedPack,
+  { id, wordSet }: IndexedPack,
   shows: ShowsItem,
   phrases: ReadonlyMap<string, PhraseSummary>,
 ): readonly WordSetSummary[] {
-  if (wordSet === undefined) return [];
-  const phrase = phrases.get(wordSet.endsOn);
-  const voiced = words
-    .filter((word) => word.isVoiced && shows(word))
-    .map((word) => ({ id: word.id, meaning: word.meaning }));
-  const saidWord = voiced.find((word) => word.id === wordSet.saidWordId);
-  if (phrase === undefined || voiced.length === 0) return [];
-  const { title, note, hasPreviewAudio, specialLetters } = wordSet;
-  return [
-    {
-      id,
-      title,
-      ...(note === undefined ? {} : { note }),
-      topicId: phrase.topicId,
-      access: phrase.access,
-      phrase,
-      words: voiced,
-      ...(saidWord === undefined ? {} : { saidWordId: saidWord.id }),
-      hasPreviewAudio,
-      specialLetters,
-    },
-  ];
+  const phrase = phrases.get(wordSet?.endsOn ?? "");
+  if (wordSet === undefined || phrase === undefined) return [];
+  const { title, voiced } = wordSet;
+  const wordCount = voiced.filter((status) => shows({ status })).length;
+  if (wordCount === 0) return [];
+  return [{ id, title, topicId: phrase.topicId, access: phrase.access, phrase, wordCount }];
+}
+
+/** A Word Set with its stored words, without those that this build hides. */
+function wholeSet(
+  set: WordSetSummary,
+  { note, saidWordId, hasPreviewAudio, specialLetters, words }: StoredLists["wordSets"][number],
+  shows: ShowsItem,
+): WholeWordSet {
+  const shown = words.filter(shows).map(({ id, meaning }) => ({ id, meaning }));
+  return {
+    ...set,
+    ...(note === undefined ? {} : { note }),
+    words: shown,
+    ...(saidWordId !== undefined && shown.some(({ id }) => id === saidWordId)
+      ? { saidWordId }
+      : {}),
+    hasPreviewAudio,
+    specialLetters,
+  };
 }
 
 function admitsPack(pack: IndexedPack, mode: BuildMode, waiting: readonly string[]): boolean {

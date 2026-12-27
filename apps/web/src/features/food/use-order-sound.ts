@@ -1,7 +1,8 @@
 import type { DishSentence } from "@streetthai/content";
-import { useEffect, useState } from "react";
+import { useLayoutEffect, useState } from "react";
 import type { AudioPlayer } from "../../audio/audio-player.ts";
 import { useClipPlayback, type ClipPlayback } from "../../audio/use-clip-playback.ts";
+import { browserMotion, type RideMotion } from "../../ride/ride-motion.ts";
 import { repeatTimeOf } from "../sounds/sounds-run.ts";
 
 export interface OrderSoundOptions {
@@ -11,6 +12,8 @@ export interface OrderSoundOptions {
   readonly playbackRate: number;
   /** Says the order once as soon as it is there, as after a click that opened its dish. */
   readonly playsAtOnce?: boolean;
+  /** Its frames count the time to say a line. */
+  readonly motion?: RideMotion | undefined;
 }
 
 /** Everything that the slip of an order says, of which one line sounds at a time. */
@@ -50,6 +53,7 @@ export function useOrderSound({
   lines,
   playbackRate,
   playsAtOnce = false,
+  motion = browserMotion,
 }: OrderSoundOptions): OrderSound {
   const urlAt = (at: number) => lines[at]?.clip?.url;
   const [said, setSaid] = useState<Said | undefined>(() => {
@@ -80,14 +84,17 @@ export function useOrderSound({
   });
   const silence = repeatTimeOf(lines[at]?.clip?.timing?.length ?? 2, playbackRate);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     if (!isYourTurn) return undefined;
-    const timer = setTimeout(
-      () => setSaid((before) => before && { ...before, part: "again" }),
-      silence,
-    );
-    return () => clearTimeout(timer);
-  }, [isYourTurn, silence]);
+    let cancel = motion.nextFrame((start) => {
+      const wait = (time: number) => {
+        if (time - start >= silence) setSaid((before) => before && { ...before, part: "again" });
+        else cancel = motion.nextFrame(wait);
+      };
+      cancel = motion.nextFrame(wait);
+    });
+    return () => cancel();
+  }, [isYourTurn, motion, silence]);
 
   const stop = () => {
     setSaid(undefined);

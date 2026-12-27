@@ -1,5 +1,4 @@
 import {
-  dishOrders,
   politeWords,
   voices,
   type Dish,
@@ -9,6 +8,7 @@ import {
   type Syllable,
   type Voice,
 } from "@streetthai/content";
+import { dishOrders } from "@streetthai/content/dish-orders";
 import { packDish } from "./dish-content.ts";
 
 interface OrderText {

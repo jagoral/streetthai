@@ -271,7 +271,7 @@ function Order({ dish, said, sound: handle, audio, slower, voice, memory, motion
   const { slug, note } = dish;
   const playbackRate = useSlower(slower) ? slowerRate : 1;
   const [playsAtOnce] = useState(() => memory.takePlay(slug));
-  const sound = useOrderSound({ audio, lines: said.lines, playbackRate, playsAtOnce });
+  const sound = useOrderSound({ audio, lines: said.lines, playbackRate, playsAtOnce, motion });
   useImperativeHandle(handle, () => sound);
   useStageKeys({ " ": said.order.clip === undefined ? undefined : sound.play.toggle });
   return (

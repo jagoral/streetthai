@@ -1,6 +1,5 @@
 import type {
   Dish,
-  DishMeat,
   DishSentence,
   OrderChange,
   OrderChangeId,
@@ -8,6 +7,7 @@ import type {
   ShortOrders,
   Voice,
 } from "@streetthai/content";
+import type { DishMeat } from "@streetthai/content/dish-orders";
 import { useState } from "react";
 import { amountOf } from "./order-amount.ts";
 import { orderParts } from "./order-parts.ts";

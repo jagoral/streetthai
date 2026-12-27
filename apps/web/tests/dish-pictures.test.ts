@@ -1,6 +1,7 @@
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
-import { createContentCatalog, dishOrders } from "@streetthai/content";
+import { createContentCatalog } from "@streetthai/content";
+import { dishOrders } from "@streetthai/content/dish-orders";
 import { committedLibrary } from "@streetthai/content/committed";
 import { describe, expect, test } from "vitest";
 
@@ -22,8 +23,8 @@ const plates = files
 const css = readFileSync(join(directory, "colours.css"), "utf8");
 const index = readFileSync(join(directory, "files.ts"), "utf8");
 
-test("each picture belongs to a dish of the app, and the list names every file", () => {
-  const { dishes } = createContentCatalog("internal", committedLibrary);
+test("each picture belongs to a dish of the app, and the list names every file", async () => {
+  const { dishes } = await createContentCatalog("internal", committedLibrary).loadLists();
   const slugs = new Set(dishes.map(({ slug }) => slug));
   expect(pictures.length).toBeGreaterThan(0);
   expect(pictures.map(({ slug }) => slug).filter((slug) => !slugs.has(slug))).toEqual([]);

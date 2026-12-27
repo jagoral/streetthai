@@ -26,6 +26,7 @@ const content = catalogOf([
   endingOn(parseStudioPack(frozenSet), "see-you-at-seven"),
   endingOn(parseStudioPack(frozenActions), "see-you-at-seven"),
 ]);
+const { wordSets: wholeSets } = await content.loadLists();
 const drawnSets = new Map([
   [setId, sizeWeightAgeSpeed],
   [actionsId, everydayActions],
@@ -57,7 +58,7 @@ beforeEach(async () => {
 afterEach(() => setMotion("reduce"));
 
 test("a set has a picture for each of its words or for none, and no row is open before a tap", async () => {
-  const { wordSets } = createContentCatalog("internal", committedLibrary);
+  const { wordSets } = await createContentCatalog("internal", committedLibrary).loadLists();
   const sets = await Promise.all(
     wordSets.map(async ({ id, words }) => ({
       words: words.map((each) => each.id),
@@ -375,7 +376,7 @@ test("with text twice as large the open row still fits", async () => {
 });
 
 function wordsIn(id: string) {
-  return content.wordSets.filter((set) => set.id === id).flatMap(({ words }) => words);
+  return wholeSets.filter((set) => set.id === id).flatMap(({ words }) => words);
 }
 
 /** The phrase that the set ends on in the library is not in the small one. */
