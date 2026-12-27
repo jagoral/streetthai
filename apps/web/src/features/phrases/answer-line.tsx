@@ -52,20 +52,42 @@ export function useAnswerLine({ answer, voice }: AnswerRowProps): AnswerLine | u
   };
 }
 
-/** How a line sounds, each syllable in the colour of its tone. */
+/** How a line sounds, each syllable in the colour of its tone. The element around it sets the gaps. */
 export function ColouredWords({ syllables }: Pick<VendorLine, "syllables">) {
+  return wordsOfLine(syllables).map((word, index) => <ColouredWord key={index} word={word} />);
+}
+
+/** The same words where they may need two lines: the polite word at the end never stands alone on the second. */
+export function WrappingWords({ syllables }: Pick<VendorLine, "syllables">) {
+  const words = wordsOfLine(syllables);
+  const gaps = "flex flex-wrap gap-x-[0.25em]";
   return (
-    <>
-      {wordsOfLine(syllables).map((word, index) => (
-        <span key={index}>
-          {word.map(({ soundSpelling, tone }, place) => (
-            <span key={place} className={toneText[tone]}>
-              {place > 0 && <span className="text-muted-foreground">-</span>}
-              {soundSpelling}
-            </span>
-          ))}
+    <span className={gaps}>
+      {words.slice(0, -2).map((word, index) => (
+        <ColouredWord key={index} word={word} />
+      ))}
+      <span className={gaps}>
+        {words.slice(-2).map((word, index) => (
+          <ColouredWord key={index} word={word} />
+        ))}
+      </span>
+    </span>
+  );
+}
+
+interface ColouredWordProps {
+  word: VendorLine["syllables"];
+}
+
+function ColouredWord({ word }: ColouredWordProps) {
+  return (
+    <span>
+      {word.map(({ soundSpelling, tone }, place) => (
+        <span key={place} className={toneText[tone]}>
+          {place > 0 && <span className="text-muted-foreground">-</span>}
+          {soundSpelling}
         </span>
       ))}
-    </>
+    </span>
   );
 }
