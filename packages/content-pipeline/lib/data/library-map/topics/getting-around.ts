@@ -107,16 +107,6 @@ export const gettingAround: MapTopic = {
       title: "In the taxi",
       phrases: [
         {
-          id: "to-this-place",
-          meaning: "To this place, please.",
-          intent: "Show the driver a map or an address and ask to go there.",
-          sentence: "statement",
-          to: "driver",
-          verbs: ["go"],
-          warnings: [],
-          replies: ["Which lane is it?", "OK, get in."],
-        },
-        {
           id: "use-meter",
           meaning: "Will you use the meter?",
           intent: "Getting into a taxi. Ask whether the driver will use the meter.",

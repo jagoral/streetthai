@@ -41,6 +41,16 @@ export const visiting: MapTopic = {
           replies: ["Yes! Come in.", "One moment, please."],
         },
         {
+          id: "long-time-no-see",
+          meaning: "Long time no see!",
+          intent: "Greet a friend you have not met for months.",
+          sentence: "statement",
+          to: "friend",
+          verbs: [],
+          warnings: [],
+          replies: ["It really has been a long time!", "I've been up north."],
+        },
+        {
           id: "brought-you-something",
           meaning: "I've brought you something.",
           intent:
