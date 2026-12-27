@@ -623,8 +623,10 @@ test("a verb without lines opens as before", async () => {
 });
 
 test("lines that do not load leave the words as they are", async () => {
-  const getVerbUses = () => Promise.reject(new Error("no connection"));
-  const app = await open({ content: { ...content, getVerbUses } }, actionsId);
+  const app = await open(
+    { content: { ...content, getVerbUses: () => Promise.reject(new Error("no connection")) } },
+    actionsId,
+  );
   await hear(app, "work");
   expect(shown()).toHaveLength(1);
   expect(lines()).toEqual([]);
