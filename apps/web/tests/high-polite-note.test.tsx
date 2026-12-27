@@ -114,7 +114,7 @@ test.each([
 
 test("on Home of a laptop it stands over the player until the answer comes", async () => {
   await page.viewport(...laptop);
-  const opened = ["hello", "my-name-sam"];
+  const opened = ["hello", "my-name-sam", "from-uk"];
   const last = daysAfter(0).toISOString().slice(0, 10);
   const local = woman([
     [placesKey, JSON.stringify({ opened, recent: opened })],
