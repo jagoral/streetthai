@@ -66,7 +66,7 @@ test("likes are kept on the device and come back when the app loads again", () =
 
 test("the next person on the same device does not see the likes of the one before", () => {
   const values = new Map<string, string>();
-  const all = { ...mapStorage(values), key: () => null, length: 0 };
+  const all = mapStorage(values);
   createFoodLikes(createArea(() => all).openStorage).set(mildChicken);
   all.setItem(areaKey, "area-two:");
   const next = createFoodLikes(createArea(() => all).openStorage);
