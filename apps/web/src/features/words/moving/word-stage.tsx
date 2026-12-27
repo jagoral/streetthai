@@ -172,7 +172,13 @@ function StageWord({
       <MovingPicture drawing={drawing} timing={line.clip?.timing} state={state} />
       <span className="flex w-full flex-col items-center gap-2 px-6">
         <span className="text-ui-xl font-medium text-balance">{meaning}</span>
-        <ToneSyllables syllables={line.syllables} size="phrase" ride={ride} ring={isTurn} />
+        <ToneSyllables
+          syllables={line.syllables}
+          size="phrase"
+          rows={1}
+          ride={ride}
+          ring={isTurn}
+        />
         <span
           data-slot="your-turn"
           className={cn(
