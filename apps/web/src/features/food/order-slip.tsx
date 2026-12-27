@@ -2,6 +2,7 @@ import type { ShortOrder, Voice } from "@streetthai/content";
 import { useEffect, useRef, useState } from "react";
 import type { AudioPlayer } from "../../audio/audio-player.ts";
 import { ClipError, PlayButton } from "../../components/play-button.tsx";
+import { prefersReducedMotion } from "../../lib/reduced-motion.ts";
 import { cn } from "../../lib/utils.ts";
 import type { RideMotion } from "../../ride/ride-motion.ts";
 import { useBallRide } from "../../ride/use-ball-ride.ts";
@@ -61,8 +62,18 @@ export function OrderSlip({
     if (isResting) rest();
   }, [isResting, rest]);
   const button = useRef<HTMLButtonElement>(null);
+  const list = useRef<HTMLOListElement>(null);
+  const [count, setCount] = useState(lines.length);
+  useEffect(() => {
+    setCount(lines.length);
+    if (isPhone || lines.length <= count) return;
+    list.current?.lastElementChild?.scrollIntoView({
+      block: "nearest",
+      behavior: scrollBehavior(),
+    });
+  }, [count, isPhone, lines.length]);
   const canPlay = order.clip !== undefined;
-  const { large, extra } = isPhone ? phoneWords : largestWords(window);
+  const { large, extra } = isPhone ? phoneWords : largestWords(window, chosen.length);
   const isTwoRows = isPhone && longer === undefined;
   const says = [said.says, ...chosen.map(({ meaning }) => meaning)];
   const meats = (box: WordsBox | undefined) =>
@@ -127,12 +138,12 @@ export function OrderSlip({
         {[`${said.says}.`, ...says.slice(1)].join(" ")}
       </p>
       <ClipError playback={play} className="pb-2 text-left" />
-      <ol aria-label="Your order, line by line">
+      <ol ref={list} aria-label="Your order, line by line">
         {lines.map((line, index) => (
           <li
             key={chosen[index - 1]?.id ?? "order"}
             data-slot="order-line"
-            className={cn("relative", index > 0 && "added-word tall:pt-1")}
+            className={cn("relative scroll-mb-8", index > 0 && "added-word tall:pt-1")}
           >
             <div
               className={cn(
@@ -180,7 +191,7 @@ export function OrderSlip({
               />
             </div>
             {index > 0 && noteOf(slug, chosen[index - 1]?.id) !== undefined && (
-              <p className="pb-2 text-ui-md text-pretty text-muted-foreground">
+              <p className="pt-1 pb-3 text-ui-md text-pretty text-muted-foreground">
                 {noteOf(slug, chosen[index - 1]?.id)}
               </p>
             )}
@@ -200,6 +211,10 @@ export function OrderSlip({
       </ol>
     </section>
   );
+}
+
+function scrollBehavior(): ScrollBehavior {
+  return prefersReducedMotion() ? "instant" : "smooth";
 }
 
 /** What Play says first, for somebody who cannot see its mark. */
@@ -245,7 +260,8 @@ interface LargestWords {
 const phoneWords = { large: 36, extra: 25, inTwoRows: 32 } as const;
 
 /** The largest words on a desktop, so that a dish with two changes stands in the window without a scroll. */
-function largestWords({ width, height }: StageWindow): LargestWords {
+function largestWords({ width, height }: StageWindow, wishes: number): LargestWords {
   if (width >= 1800 && height >= 900) return { large: 88, extra: 48 };
-  return height > 800 ? { large: 62, extra: 32 } : { large: 48, extra: 22 };
+  if (height <= 800) return { large: 48, extra: 22 };
+  return wishes > 2 ? { large: 54, extra: 22 } : { large: 62, extra: 32 };
 }

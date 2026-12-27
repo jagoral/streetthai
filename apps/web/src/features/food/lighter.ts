@@ -10,7 +10,7 @@ const lighter: Readonly<Record<string, readonly OrderChangeId[]>> = {
   "khao-man-gai": ["chicken-breast", "less-rice"],
   "khao-pad": ["less-rice"],
   "khao-kha-moo": ["no-fat", "boiled-egg"],
-  "pad-thai": ["more-shrimp", "fewer-noodles", "no-sugar"],
+  "pad-thai": ["no-sugar", "more-shrimp", "fewer-noodles"],
   "boat-noodles": ["boiled-egg"],
   "pad-see-ew": ["fewer-noodles"],
   "tom-yum-noodles": ["fewer-noodles"],
