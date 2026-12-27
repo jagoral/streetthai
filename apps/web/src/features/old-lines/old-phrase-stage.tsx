@@ -8,6 +8,7 @@ import type { Clock } from "../../billing/clock.ts";
 import { Chevron } from "../../components/chevron.tsx";
 import { ClipError, PlayButton } from "../../components/play-button.tsx";
 import { slowerRate } from "../../components/slower-toggle.tsx";
+import { slowerThatPlays } from "../../components/slower-that-plays.ts";
 import { asTitle } from "../../lib/as-title.ts";
 import { cn } from "../../lib/utils.ts";
 import type { RideMotion } from "../../ride/ride-motion.ts";
@@ -232,7 +233,16 @@ function OpenPhrase({
             />
           }
         >
-          <StageSlower slower={isSlower} onSlowerChange={slower.set} />
+          <StageSlower
+            slower={isSlower}
+            onSlowerChange={
+              slowerThatPlays(slower, {
+                audio,
+                isSounding: playback.status === "playing",
+                play: playback.toggle,
+              }).set
+            }
+          />
           <ClipError playback={playback} className="max-w-60 text-left" />
         </StagePlayer>
         <div className="flex shrink-0 gap-2">

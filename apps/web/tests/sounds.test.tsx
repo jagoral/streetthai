@@ -326,7 +326,7 @@ test("with less motion the ball stands at the end of a full line while the word 
 test("a word said with Slower leaves more time to repeat it", async () => {
   const { audio, motion } = await open(3);
   await press("Slower");
-  await press("Play");
+  expect(audio.started).toHaveLength(1);
   await act(() => audio.finish());
   await glide(motion, 2350);
   expect(audio.started).toHaveLength(1);

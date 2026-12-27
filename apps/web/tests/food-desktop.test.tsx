@@ -229,15 +229,18 @@ test("the polite word changes the order, its Thai and its clip, silently", async
   expect(audio.started).toEqual([first.sentences.female.clip?.url]);
 });
 
-test("Slower slows the order and Space still plays it", async () => {
+test("Slower says the order slowly at once, and Space still stops and plays it", async () => {
   const { audio } = mount(`/food/${first.slug}`);
-  await page.getByRole("button", { name: "Slower" }).click();
-  await expect
-    .element(page.getByRole("button", { name: "Slower" }))
-    .toHaveAttribute("aria-pressed", "true");
-  await userEvent.keyboard(" ");
-  expect(audio.started).toHaveLength(1);
+  const slower = page.getByRole("button", { name: "Slower" });
+  await slower.click();
+  await expect.element(slower).toHaveAttribute("aria-pressed", "true");
   await expect.element(play()).toHaveAttribute("aria-pressed", "true");
+  expect([audio.started.length, audio.speed]).toEqual([1, 0.75]);
+  await userEvent.keyboard(" ");
+  await expect.element(play()).toHaveAttribute("aria-pressed", "false");
+  await userEvent.keyboard(" ");
+  await expect.element(play()).toHaveAttribute("aria-pressed", "true");
+  expect([audio.started.length, audio.speed]).toEqual([2, 0.75]);
 });
 
 test("Show the vendor shows the order in two rows, and Escape closes only that", async () => {

@@ -8,6 +8,7 @@ import { iconButtonClassName } from "../../components/action-class.ts";
 import { CloseIcon } from "../../components/close-icon.tsx";
 import { ClipError } from "../../components/play-button.tsx";
 import { ScreenFrame } from "../../components/screen-frame.tsx";
+import { slowerThatPlays } from "../../components/slower-that-plays.ts";
 import { cn } from "../../lib/utils.ts";
 import { browserMotion, type RideMotion } from "../../ride/ride-motion.ts";
 import { nextAct } from "../steps/step-buttons.ts";
@@ -142,7 +143,11 @@ export function SoundsScreen({
             onMain={sounds.pressMain}
             onNext={sounds.pressNext}
             onPressStart={sounds.pressStarts}
-            slower={slower}
+            slower={slowerThatPlays(slower, {
+              audio,
+              isSounding: sounds.buttons.main === "stop",
+              play: sounds.pressMain,
+            })}
           />
         }
       >

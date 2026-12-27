@@ -459,6 +459,18 @@ test.each([1024, 1280, 1920])(
   },
 );
 
+test("on Home Slower plays the phrase slowly at once, and turned off it plays nothing", async () => {
+  const { audio } = mountHome();
+  const slower = page.getByRole("button", { name: "Slower" });
+  await slower.click();
+  await expect.element(slower).toHaveAttribute("aria-pressed", "true");
+  expect([audio.started.length, audio.speed]).toEqual([1, 0.75]);
+  audio.finish();
+  await slower.click();
+  await expect.element(slower).toHaveAttribute("aria-pressed", "false");
+  expect(audio.started).toHaveLength(1);
+});
+
 test("Tab goes from Play to Slower to Next phrase", async () => {
   mountHome({ catalog: withMeanings });
   await expect.element(phrase("Not spicy, please.")).toBeVisible();
