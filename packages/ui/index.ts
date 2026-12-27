@@ -30,6 +30,7 @@ export {
   lineSize,
   lineWidth,
   lineWordGap,
+  placeMeanings,
   spokenWords,
   widthWithMeanings,
   wordAdvances,
@@ -37,6 +38,7 @@ export {
   type FittedLine,
   type FittedRow,
   type LineLook,
+  type MeantPlaces,
   type LineSyllable,
   type MeaningsBelow,
 } from "./lib/word-line.ts";

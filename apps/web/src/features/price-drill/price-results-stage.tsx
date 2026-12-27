@@ -1,5 +1,5 @@
 import { lineWords, numberWords, type PriceItem, type SpokenLine } from "@streetthai/content";
-import { largestFitting, lineSize } from "@streetthai/ui";
+import { largestFitting, lineSize, placeMeanings } from "@streetthai/ui";
 import {
   useEffect,
   useId,
@@ -19,7 +19,7 @@ import { useBallRide } from "../../ride/use-ball-ride.ts";
 import { KeyHint } from "../../stage/stage-controls.tsx";
 import { useStageKeys } from "../../stage/stage-keys.ts";
 import { useStageWindow } from "../../stage/stage-window.ts";
-import { markedType, WordRow } from "../../stage/stage-words.tsx";
+import { markedType, meaningGap, WordRow } from "../../stage/stage-words.tsx";
 import { StageClipError } from "../phrases/phrase-stage.tsx";
 import { stagePill, stageQuiet } from "../answer-drill/answer-end-stage.tsx";
 import { keepOnDoubleTap, unlessDoubleTap } from "../answer-drill/missed-answers.tsx";
@@ -383,7 +383,17 @@ function MissedCard({
           ride={ride}
           isFirst={false}
           meanings={
-            sum && { texts: numbers, widths, marks: numbers.map(() => true), scale: window.scale }
+            sum && {
+              texts: numbers,
+              places: placeMeanings(
+                line.syllables,
+                word,
+                { widths, gap: meaningGap },
+                Number.POSITIVE_INFINITY,
+              ),
+              marks: numbers.map(() => true),
+              scale: window.scale,
+            }
           }
         />
         <RidingBall ride={ride} size={size} />

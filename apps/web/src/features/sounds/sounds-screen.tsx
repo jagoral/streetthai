@@ -102,7 +102,7 @@ export function SoundsScreen({
   useWordInSight(page, run, motion);
 
   return (
-    <div ref={page}>
+    <div ref={page} data-may-end={sounds.mayEnd}>
       <ScreenFrame
         slot="sounds"
         headerClassName="justify-start gap-3 px-3"

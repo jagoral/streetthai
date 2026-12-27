@@ -100,7 +100,7 @@ test("a phone shows three dishes before the first scroll", async () => {
   expect(boxOf(plate).bottom).toBeLessThan(844 - 88);
 });
 
-test("a choice by taste shows only the dishes that suit, with their taste and the warning over them", async () => {
+test("a choice by taste shows only the dishes that suit, with their taste and the warning under them", async () => {
   mountFood(packDishes(), "/food");
   await tasteButton("Not spicy").click();
   await tasteButton("Not fried").click();
@@ -112,7 +112,10 @@ test("a choice by taste shows only the dishes that suit, with their taste and th
     .toHaveAccessibleDescription(
       /^not spicy · rich · slightly sweet Spicy side sauce Stewed pork leg/i,
     );
-  await expect.element(page.getByText(notEverything)).toBeVisible();
+  const warning = page.getByText(notEverything);
+  await expect.element(warning).toBeVisible();
+  const lowest = Math.max(...chosenPlates().map((plate) => boxOf(plate).bottom));
+  expect(boxOf(warning.element()).top).toBeGreaterThan(lowest);
   expect(page.getByRole("navigation", { name: "Kinds of food" }).elements()).toEqual([]);
   await tasteButton("Spicy").click();
   await expect.element(tasteButton("Not spicy")).toHaveAttribute("aria-pressed", "false");

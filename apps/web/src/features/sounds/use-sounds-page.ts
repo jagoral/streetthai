@@ -3,6 +3,13 @@ import { useCallback, useRef } from "react";
 import { useOpenStep, type OpenStep } from "../steps/use-open-step.ts";
 import { soundScreens } from "./sound-screens.ts";
 
+declare module "@tanstack/react-router" {
+  interface HistoryState {
+    /** Whether a link opened the sound intro after its first screens. It goes with the first step to another. */
+    readonly skipsScreens?: boolean;
+  }
+}
+
 export interface SoundsPage {
   /** Changes when the intro has to start again at `opensAt`. */
   readonly key: string;
@@ -15,7 +22,10 @@ export interface SoundsPage {
    * because the intro stays on the screen until a slow page has loaded.
    */
   readonly close: () => void;
-  /** Closes it after its last screen, so that Home no longer offers it. */
+  /**
+   * Closes it after its last screen, so that Home no longer offers it. Home still does when a link opened the
+   * last screen and the Learner saw no other.
+   */
   readonly finish: () => void;
 }
 
@@ -56,7 +66,7 @@ export function useSoundsPage(): SoundsPage {
     keepScreen,
     close,
     finish() {
-      soundsMark.set();
+      if (history.location.state.skipsScreens !== true) soundsMark.set();
       close();
     },
   };

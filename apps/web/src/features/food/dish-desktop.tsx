@@ -462,6 +462,7 @@ function Order({
           )}{" "}
           <SoundsLink
             name="dish-sounds"
+            toVowels={vowel !== undefined}
             className="whitespace-nowrap underline underline-offset-4 hover:text-foreground"
           >
             {soundsTitle}

@@ -165,7 +165,10 @@ export function StepLine({
                       meaningClassOf(index),
                       isNew || isChanged ? "font-medium text-foreground" : "text-muted-foreground",
                     )}
-                    style={{ left: word?.x, top: (word?.y ?? 0) + (word?.meaningTop ?? 0) }}
+                    style={{
+                      left: (word?.x ?? 0) + (word?.meaningLeft ?? 0),
+                      top: (word?.y ?? 0) + (word?.meaningTop ?? 0),
+                    }}
                   >
                     {meaning}
                   </li>
