@@ -91,6 +91,17 @@ function stoppingWhen(isTheEnd: (key: string) => boolean) {
   };
 }
 
+/** The storage of a browser that has no room left when the mark of a removal is written. */
+function refusingMark() {
+  return {
+    ...stoppingWhen(() => false),
+    setItem: (key: string, value: string) => {
+      if (key.endsWith(removedKey)) throw new DOMException("full", "QuotaExceededError");
+      localStorage.setItem(key, value);
+    },
+  };
+}
+
 const nothing = { keys: [], databases: 0 };
 
 async function clear() {
@@ -251,6 +262,25 @@ test("progress of nobody cannot be removed, nor from a tab that is not in the cu
   expect(await removeLeftProgress(browser, session)).toBe(false);
   expect(localStorage.getItem(areaKey)).toBe(old);
   expect(localStorage.getItem(old + removedKey)).toBeNull();
+});
+
+test.each([
+  ["the first area", ""],
+  ["a later area", old],
+])("when the browser refuses to write the mark, %s stays as it was", async (_, prefix) => {
+  await leaveBehind(prefix);
+  if (prefix === "") localStorage.removeItem(areaKey);
+  else localStorage.setItem(areaKey, prefix);
+  const { browser, session } = openTab();
+  session.write(null);
+  const before = { ...localStorage };
+
+  await expect(removeLeftProgress({ ...browser, openAll: refusingMark }, session)).rejects.toThrow(
+    "full",
+  );
+
+  expect({ ...localStorage }).toEqual(before);
+  expect(await removeLeftProgress(browser, session)).toBe(true);
 });
 
 test.each([

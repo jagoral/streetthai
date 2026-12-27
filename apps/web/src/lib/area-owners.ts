@@ -85,7 +85,8 @@ export function showsLeftProgress(area: Area, session: Pick<SessionStore, "read"
 /**
  * Removes the progress of an account from this device, after somebody has confirmed it. A new, empty area becomes the
  * current one at once. The old one is deleted at a start of the app, also when not all of it was sent. Answers whether
- * it was done: not when somebody has signed in meanwhile, and never in an area of nobody. The step is `Remove` of the
+ * it was done: not when somebody has signed in meanwhile, and never in an area of nobody. When the browser refuses to
+ * write, it rejects, and everything is as before. The step is `Remove` of the
  * model.
  */
 export async function removeLeftProgress(
@@ -96,9 +97,16 @@ export async function removeLeftProgress(
   await inTurn(async () => {
     const all = openAll();
     const prefix = area.prefix();
-    if ((all.getItem(areaKey) ?? "") !== prefix || !showsLeftProgress(area, session)) return;
+    const before = all.getItem(areaKey);
+    if ((before ?? "") !== prefix || !showsLeftProgress(area, session)) return;
     all.setItem(areaKey, `area-${newName()}:`);
-    all.setItem(prefix + removedKey, "1");
+    try {
+      all.setItem(prefix + removedKey, "1");
+    } catch (error) {
+      if (before === null) all.removeItem(areaKey);
+      else all.setItem(areaKey, before);
+      throw error;
+    }
     isRemoved = true;
   });
   return isRemoved;

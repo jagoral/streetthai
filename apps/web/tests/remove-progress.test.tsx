@@ -12,8 +12,6 @@ import { mountSettings, useSettingsPage } from "./settings-harness.tsx";
 useSettingsPage("streetthai-remove-progress");
 
 const phone: PageSize = [390, 844];
-const isLost = "it is lost for good";
-const mayBeLost = "What has not reached the account is lost for good";
 
 interface Left {
   readonly isThere?: boolean;
@@ -50,10 +48,10 @@ test.each([
     const { question } = await ask(size, { isAllSent: async () => false });
     const words = question.element().textContent;
     expect(words).toContain(
-      `The phrases that were opened and saved, the name, the country and the food choices are removed from this ${device}. What has reached the account stays in the account.`,
+      `The phrases that were opened and saved, the name, the country and the food choices are removed from this ${device}. If the account still exists, it keeps the phrases that have reached it. If it was deleted, nothing is kept.`,
     );
     expect(words).toContain(
-      "Some progress has not reached the account yet. If you remove it, it is lost for good. To keep it, sign in to that account first.",
+      "Some progress has not reached the account yet. If you remove it, it is lost for good. To keep it, sign in to the account first, if it still exists.",
     );
     expectNoHorizontalOverflow(question.element());
     expectTargets(question.element());
@@ -61,16 +59,17 @@ test.each([
   },
 );
 
-test("it speaks of a loss only when there is one, or when the phone cannot tell", async () => {
+test("it speaks of a loss only when there is one, or when the phone cannot check", async () => {
   const { question } = await ask(phone);
+  expect(question.element().textContent).toContain("If it was deleted, nothing is kept.");
   expect(question.element().textContent).not.toContain("lost");
 });
 
-test("when the phone cannot tell, it says so", async () => {
+test("when the phone cannot check it, it says so", async () => {
   const { question } = await ask(phone, { isAllSent: () => Promise.reject(new Error("no locks")) });
-  expect(question.element().textContent).toContain("This phone cannot tell whether that is all.");
-  expect(question.element().textContent).toContain(mayBeLost);
-  expect(question.element().textContent).not.toContain(isLost);
+  expect(question.element().textContent).toContain(
+    "This phone cannot check whether everything has reached the account. What has not reached it is lost for good. To keep it, sign in to the account first, if it still exists.",
+  );
 });
 
 test("only the answer removes: not Keep, not Close and not Escape", async () => {

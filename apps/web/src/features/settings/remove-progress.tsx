@@ -59,8 +59,8 @@ export function RemoveProgressRow({ leftProgress, device, className }: RemovePro
             {sent !== "all" && (
               <strong className="mt-3 block font-medium text-foreground">
                 {sent === "some"
-                  ? lost
-                  : `This ${device} cannot tell whether that is all. ${mayBeLost}`}
+                  ? "Some progress has not reached the account yet. If you remove it, it is lost for good."
+                  : `This ${device} cannot check whether everything has reached the account. What has not reached it is lost for good.`}
                 {signInFirst}
               </strong>
             )}
@@ -92,11 +92,10 @@ export function RemoveProgressRow({ leftProgress, device, className }: RemovePro
 type Step = "closed" | "looking" | "asking" | "removing" | "failed";
 type Sent = "all" | "some" | "unknown";
 
-const kept = "What has reached the account stays in the account.";
-const lost =
-  "Some progress has not reached the account yet. If you remove it, it is lost for good.";
-const mayBeLost = "What has not reached the account is lost for good.";
-const signInFirst = " To keep it, sign in to that account first.";
+/** This device often cannot know that an account was deleted, so the words are true in both cases. */
+const kept =
+  "If the account still exists, it keeps the phrases that have reached it. If it was deleted, nothing is kept.";
+const signInFirst = " To keep it, sign in to the account first, if it still exists.";
 
 async function howMuchWasSent(leftProgress: LeftProgress): Promise<Sent> {
   try {
