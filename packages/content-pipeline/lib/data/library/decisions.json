@@ -23,6 +23,18 @@
       "answer": "Ok"
     }
   },
+  "leave-me-alone": {
+    "decision": "cut",
+    "textHash": null,
+    "note": null,
+    "said": null,
+    "date": "2026-12-27",
+    "chat": {
+      "thread": "Orchestrator: a small conversation after one week (mcp:launch:6c9c11de9401c2b84548343a601c2df415abb7f71be09e400029c0f6a8bf2c01)",
+      "question": "May we replace the phrase \"Please leave me alone!\" (90-Day Pass, Topic \"Health\")? The other choice is to take the phrase out of the app until then.",
+      "answer": "Yes to all three, remove leave me alone"
+    }
+  },
   "medium-spicy": {
     "decision": "cut",
     "textHash": null,
