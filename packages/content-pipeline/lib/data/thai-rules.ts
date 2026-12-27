@@ -40,6 +40,7 @@ export const spokenVariants: readonly (readonly [heard: string, written: string]
   ["ชลแก้ว", "ชนแก้ว"],
   ["ก้าว", "เก้า"],
   ["ซ่อม", "ส้อม"],
+  ["Friend", "เฟรนด์"],
 ];
 
 /**
