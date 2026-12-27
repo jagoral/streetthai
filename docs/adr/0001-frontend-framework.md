@@ -57,7 +57,7 @@ The mobile app changes what the web app owes it:
 
 - **No static bundle requirement.** `NITRO_PRESET=static` and the SPA shell are no longer needed for mobile. Keep them only where the PWA uses them.
 - **Shared code lives in framework-free packages.** The NitroUI app cannot import React DOM components or TanStack Router routes. Domain logic such as `ts-fsrs` scheduling, Sound Spelling and tone rules, and allergy card assembly belongs in workspace packages that import neither, so `apps/web` and a future `apps/mobile` both use them.
-- **Storage differs per platform.** `@streetthai/db` uses `getRxStorageDexie()`, which needs IndexedDB. The native app needs a different RxDB storage behind the same collections and the same replication routes ([ADR-0008](0008-better-auth-and-rxdb-sync.md)).
+- **Storage differs per platform.** `@streetthai/db` uses `getRxStorageDexie()`, which needs IndexedDB. The native app needs a different RxDB storage behind the same collections and the same progress route ([ADR-0008](0008-better-auth-and-rxdb-sync.md)).
 - **The API is called by absolute URL.** The native app calls the deployed API directly. Browser CORS rules do not apply to a native HTTP client, so the CORS question the Capacitor plan raised goes away.
 
 ## Consequences

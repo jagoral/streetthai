@@ -1,4 +1,4 @@
-import { dishOrders, type DishOrder } from "@streetthai/content";
+import { dishOrders, type DishOrder } from "@streetthai/content/dish-orders";
 import { newVerbLines, type NewVerbLine } from "@streetthai/content/verb-lines";
 import { buildUps } from "./data/library-map/build-ups.ts";
 import { introWords } from "./data/library-map/intro-words.ts";

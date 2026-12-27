@@ -85,7 +85,7 @@ test("after the last new phrase of the Scene Next leads to the other two, and th
   await goToTheLastNewOne(app);
   const old = page.getByRole("link", { name: "Next phrase" });
   await expect.element(page.getByText("Next: phrases from earlier days")).toBeVisible();
-  await expect.element(page.getByRole("link", { name: /^Go on to / })).toBeVisible();
+  await expect.element(page.getByRole("link", { name: /^Go on to / })).not.toBeInTheDocument();
   for (const caption of document.querySelectorAll('[data-slot="key-caption"]')) {
     expect(boxOf(caption).right).toBeLessThanOrEqual(window.innerWidth);
   }
@@ -93,41 +93,81 @@ test("after the last new phrase of the Scene Next leads to the other two, and th
   await expect.poll(app.address).toBe("/earlier");
   await expect.element(title()).toHaveTextContent(meaningOf(met[4]));
   await expect.element(trail(1, 2)).toBeInTheDocument();
-  await expect.element(page.getByRole("button", { name: "New phrases" })).not.toBeInTheDocument();
+  await expect.element(page.getByRole("button", { name: "Finish" })).toBeVisible();
   await page.getByRole("button", { name: "Next phrase" }).click();
   await expect.element(title()).toHaveTextContent(meaningOf(met[5]));
-  await page.getByRole("button", { name: "Home" }).click();
+  await page.getByRole("button", { name: "Finish" }).click();
   await expect.poll(app.address).toBe("/");
-  await expect
-    .element(page.getByRole("link", { name: `Continue: ${meaningOf(nextScene)}` }))
-    .toBeVisible();
+  await expect.element(page.getByText("That is all for today")).toBeVisible();
   await expect.element(page.getByText(/come first/)).not.toBeInTheDocument();
 });
 
-test("the next Scene stays one tap away, and then no old phrase comes any more today", async () => {
+test("then Home says that the day is done, shows its Scene, and leads on, also after a visit elsewhere", async () => {
+  const app = await openHome();
+  await finishTheDay(app);
+  const heading = page.getByRole("heading", { level: 2, name: "That is all for today" });
+  await expect.element(heading).toBeVisible();
+  await expect
+    .element(page.getByText("The next phrases can wait until tomorrow, or you can go on now."))
+    .toBeVisible();
+  await expect.element(page.getByText("Today The Scene snack")).toBeVisible();
+  expect(document.querySelectorAll('[data-slot="path-stroke-done"]')).toHaveLength(5);
+  await expect.element(page.getByText(/\d/)).not.toBeInTheDocument();
+  expectTargets(page.getByRole("main").element());
+  expectDoneFits();
+  expect(document.documentElement.scrollHeight).toBeLessThanOrEqual(window.innerHeight);
+  const ball = boxOf(only('[data-slot="path-ball"]'));
+  const wayOnBox = boxOf(page.getByRole("link", { name: /^Go on to / }).element());
+  expect(ball.bottom).toBeLessThanOrEqual(wayOnBox.top);
+  await zoomText(2);
+  expectDoneFits();
+  await resetZoom();
+  await app.router.navigate({ to: "/phrases" });
+  await app.router.navigate({ to: "/" });
+  await expect.element(heading).toBeVisible();
+  await page.getByRole("link", { name: "Go on to “The Scene way”" }).click();
+  await expect.poll(app.address).toBe(`/phrases/${nextScene}`);
+  await hear(app);
+  await app.router.navigate({ to: "/" });
+  await expect.element(page.getByRole("link", { name: /^Continue: / })).toBeVisible();
+  await expect.element(heading).not.toBeInTheDocument();
+});
+
+test("a phone that was closed overnight starts the next day when it is opened again", async () => {
+  const app = await openHome();
+  await finishTheDay(app);
+  await expect.element(page.getByText("That is all for today")).toBeVisible();
+  await app.clock.sleep(24 * 60 * 60 * 1000);
+  document.dispatchEvent(new Event("visibilitychange"));
+  await expect.element(page.getByText("That is all for today")).not.toBeInTheDocument();
+  await expect.element(page.getByText(/come(s)? first/)).toBeVisible();
+});
+
+test("Finish over the first of the two leaves both, and no old phrase comes any more today", async () => {
   const app = await openHome();
   await leaveFirstPart();
   await goToTheLastNewOne(app);
-  await page.getByRole("link", { name: /^Go on to / }).click();
+  await page.getByRole("link", { name: "Next phrase" }).click();
+  await expect.element(trail(1, 2)).toBeInTheDocument();
+  await page.getByRole("button", { name: "Finish" }).click();
+  await expect.poll(app.address).toBe("/");
+  await page.getByRole("link", { name: "Go on to “The Scene way”" }).click();
   await expect.poll(app.address).toBe(`/phrases/${nextScene}`);
-  await expect.element(page.getByRole("link", { name: "Next phrase" })).toBeVisible();
   await app.router.navigate({ to: "/" });
   await expect.element(page.getByRole("link", { name: /^Continue: / })).toBeVisible();
   await expect.element(page.getByText(/come first/)).not.toBeInTheDocument();
 });
 
-test("where the Topic ends too, the next new Topic stays one tap away", async () => {
-  const [topic, following] = content.topics;
-  const ids = topic?.scenes.flatMap(({ phrases }) => phrases.map(({ id }) => id)) ?? [];
-  const last = ids.at(-1) ?? "";
-  const app = await openHome(ids.slice(0, -1));
+test("where the Topic ends too, the end of the day leads to the next new Topic", async () => {
+  const following = content.topics[1];
+  const app = await openHome(course.slice(0, -1));
   await wayOn().click();
   await page.getByRole("button", { name: "New phrases" }).click();
-  await expect.element(title()).toHaveTextContent(meaningOf(last));
-  await expect.element(page.getByText("Next: phrases from earlier days")).toBeVisible();
+  await expect.element(title()).toHaveTextContent(meaningOf(course.at(-1)));
+  await page.getByRole("link", { name: "Next phrase" }).click();
+  await page.getByRole("button", { name: "Finish" }).click();
   await page.getByRole("link", { name: `Go on to “${following?.title}”` }).click();
   await expect.poll(app.address).toBe(`/phrases/${following?.scenes[0]?.phrases[0]?.id}`);
-  await expect.element(page.getByRole("link", { name: "Next phrase" })).toBeVisible();
 });
 
 test("the same phrase opened from Phrases, a link or Saved leads on as always", async () => {
@@ -219,6 +259,23 @@ async function leaveFirstPart() {
   await wayOn().click();
   await page.getByRole("button", { name: "New phrases" }).click();
   await expect.element(title()).toHaveTextContent(meaningOf(next));
+}
+
+/** The ball stands over the end of its stroke, so the path is not asked. */
+function expectDoneFits() {
+  for (const part of only('[data-slot="day-done"]').children) {
+    if (!part.matches('[data-slot="day-path"]')) expectNoHorizontalOverflow(part);
+  }
+}
+
+async function finishTheDay(app: MountedApp) {
+  await leaveFirstPart();
+  await goToTheLastNewOne(app);
+  await page.getByRole("link", { name: "Next phrase" }).click();
+  await expect.poll(app.address).toBe("/earlier");
+  await page.getByRole("button", { name: "Next phrase" }).click();
+  await page.getByRole("button", { name: "Finish" }).click();
+  await expect.poll(app.address).toBe("/");
 }
 
 async function goToTheLastNewOne(app: MountedApp) {

@@ -28,8 +28,8 @@ import { useWordMeanings } from "../phrases/word-meanings.ts";
 import { usePhraseCards } from "../phrases/use-phrase-cards.ts";
 import type { FocusReturn } from "../../lib/focus-return.ts";
 import { SkippedNote } from "../conversation/skipped-note.tsx";
-import { earlierTitle, nameOfNext } from "../old-lines/names.ts";
-import type { EndOfDay } from "../old-lines/end-of-day.ts";
+import { earlierTitle } from "../old-lines/names.ts";
+import type { DayEnd } from "../old-lines/met-days.ts";
 import { HomeSave } from "../saved/save-button.tsx";
 import { SavedProvider, useSavedHere, type Saving } from "../saved/use-saved.tsx";
 import { FinishedNote } from "../topics/finished-note.tsx";
@@ -62,7 +62,7 @@ export interface HomeStageProps extends HomeSource, HomeContent {
   hasSaidLines?: boolean;
   motion?: RideMotion | undefined;
   /** What ends the day after the last phrase of its Scene: phrases from earlier days, which `onOpen` shows here. */
-  endOfDay?: (EndOfDay & { readonly onOpen: () => void }) | undefined;
+  endOfDay?: (DayEnd & { readonly onOpen: () => void }) | undefined;
   /** Lets the Learner save the phrase here, as on its page. */
   saving?: Saving | undefined;
 }
@@ -405,20 +405,6 @@ export function HomeStage({
                 onPress={openPrevious}
                 onLeave={() => nextKey.current?.focus({ preventScroll: true })}
               />
-            )}
-            {endsDay !== undefined && following !== undefined && (
-              <button
-                type="button"
-                data-practice=""
-                onMouseDown={keepFocus}
-                onClick={() => {
-                  endsDay.skip();
-                  openNext();
-                }}
-                className={cn(wayClassName, "px-5 text-foreground")}
-              >
-                {nameOfNext(following)}
-              </button>
             )}
             <button
               ref={nextKey}

@@ -6,7 +6,14 @@ import { mountApp, useAppPage, type AppSetup, type MountedApp } from "./app-harn
 import { daysAfter, learner } from "./billing-harness.ts";
 import { buildUpCatalog } from "./build-up-library.ts";
 import { boxOf, expectNoOverlap, expectReadable, settle } from "./screen-checks.ts";
-import { catalogOf, clipOf, wordSetCatalog, wordSetPacks } from "./word-set-library.ts";
+import {
+  catalogOf,
+  clipOf,
+  wholeSets,
+  withLists,
+  wordSetCatalog,
+  wordSetPacks,
+} from "./word-set-library.ts";
 
 const withPass: AppSetup = {
   signedInAs: learner,
@@ -136,10 +143,10 @@ test("the words read down and then across, and twelve of them fit without a scro
 });
 
 test("two words that belong together stay in one column", async () => {
-  const [set] = wordSetCatalog.wordSets.filter(({ id }) => id === "fruits");
+  const set = wholeSets.find(({ id }) => id === "fruits");
   if (set === undefined) throw new Error("the library has no Fruit");
   const pairs = { ...set, id: "opposites", title: "Opposites", words: set.words.slice(0, 10) };
-  const content = { ...wordSetCatalog, wordSets: [...wordSetCatalog.wordSets, pairs] };
+  const content = withLists(wordSetCatalog, { wordSets: [...wholeSets, pairs], dishes: [] });
   await open("/phrases/words/opposites", { content });
   await expect.element(heading("Opposites")).toBeVisible();
   const lefts = [...document.querySelectorAll('[data-slot="text-word-row"]')].map(

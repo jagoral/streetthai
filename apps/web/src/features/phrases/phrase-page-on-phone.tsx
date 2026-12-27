@@ -86,7 +86,9 @@ export function PhrasePageOnPhone({ onMeet }: Pick<PhraseCardScreenProps, "onMee
   const isInTopic = !standsAlone && list !== "saved";
   const offer = metDays.offer();
   const hasOldLeft =
-    offer?.day === metDays.today() && offer.lines.some((id) => !offer.passed.includes(id));
+    offer !== undefined &&
+    metDays.isToday(offer.day) &&
+    offer.lines.some((id) => !offer.passed.includes(id));
   const endsDay =
     isHydrated && isInTopic && hasOldLeft && dayEnd?.until === card.id ? dayEnd : undefined;
   const aside = ({ id }: Pick<PhraseCard, "id">) => {
@@ -120,15 +122,7 @@ export function PhrasePageOnPhone({ onMeet }: Pick<PhraseCardScreenProps, "onMee
         isInTopic
           ? (other) =>
               endsDay !== undefined && other.id === card.id ? (
-                <DayEndLine
-                  topic={topic}
-                  card={other}
-                  end={endsDay}
-                  onSkip={() => {
-                    onMeet?.();
-                    if (offer) metDays.keepOffer({ ...offer, passed: offer.lines });
-                  }}
-                />
+                <DayEndLine topic={topic} card={other} end={endsDay} />
               ) : (
                 <SceneLine topic={topic} card={other} />
               )

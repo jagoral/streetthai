@@ -5,7 +5,7 @@ import { useNextOnHome } from "../features/home/use-next-on-home.ts";
 import { AskPoliteWord } from "../features/learner/ask-polite-word.tsx";
 import { useLearnerVoiceChoice } from "../features/learner/use-learner-voice.ts";
 import { endOfDay } from "../features/old-lines/end-of-day.ts";
-import { earlierTitle, nameOfNext } from "../features/old-lines/names.ts";
+import { earlierTitle, finishName, nameOfNext } from "../features/old-lines/names.ts";
 import { EmptyScreen, OldPhraseScreen } from "../features/old-lines/old-phrase-screen.tsx";
 import { useOldPhrases } from "../features/old-lines/use-old-phrases.ts";
 import { PhraseVoicesProvider, usePhraseVoices } from "../features/phrases/phrase-voices.tsx";
@@ -70,11 +70,10 @@ function EarlierOnPhone() {
           firstSave,
           onFirstSave: () => listScroll.forget("phrases"),
         }}
-        after={old.isAfter ? "Home" : nameOfNext(next)}
+        after={old.isAfter ? finishName : nameOfNext(next)}
         onEnd={() => {
           old.leave();
-          const end = endOfDay({ ...source, metDays, places: places.read() });
-          const dayEnd = end && { until: end.until, isOne: end.isOne, next: end.next };
+          const dayEnd = endOfDay({ ...source, metDays });
           if (old.isAfter || next === undefined) {
             void navigate({ to: "/", replace: true });
             return;

@@ -17,7 +17,7 @@ export interface FindInPaneOptions {
   /** Without it there is no field. */
   source: FoundWordsSource | undefined;
   /** The search. While it loads, the Learner can type already. When it failed to load, there is no field. */
-  finder: Pick<Finder, "findWords" | "isNothing" | "FoundStatus"> | "failed" | undefined;
+  finder: Pick<Finder, "find" | "isNothing" | "FoundStatus"> | "failed" | undefined;
   memory: StageMemory;
   scroller: RefObject<HTMLDivElement | null>;
 }
@@ -51,7 +51,7 @@ export function useFindInPane({
   const [text, setText] = useState(first);
   const hasField = source !== undefined && sets.length >= manySets && finder !== "failed";
   const search = hasField ? finder : undefined;
-  const found = hasField ? search?.findWords({ sets, ...source.content }, text) : undefined;
+  const found = hasField ? search?.find(text) : undefined;
   const isFinding = found !== undefined && search?.isNothing(found) === false;
   const change = (next: string) => {
     if (!isFinding) placeBefore.current = scroller.current?.scrollTop;

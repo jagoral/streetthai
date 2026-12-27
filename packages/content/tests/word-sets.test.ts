@@ -1,6 +1,7 @@
 import { describe, expect, test } from "vitest";
 import {
   createContentCatalog,
+  indexOf,
   libraryFrom,
   parseStudioPack,
   StudioPackError,
@@ -22,8 +23,8 @@ const like = { soundSpelling: "chɔ̂ɔp", tone: "falling" } as const;
 const fruitWords = [word("word-banana", "banana", banana), word("word-mango", "mango", mango)];
 
 describe("the Word Sets of a build", () => {
-  test("a set has its words, and the access of the Topic of the phrase it ends on", () => {
-    const [set] = catalogOf([topicPack({ access: "pass" }), fruitSet()]).wordSets;
+  test("a set has its words, and the access of the Topic of the phrase it ends on", async () => {
+    const [set] = await wholeSets([topicPack({ access: "pass" }), fruitSet()]);
     expect(set).toMatchObject({
       id: "fruits",
       title: "Fruit",
@@ -38,39 +39,75 @@ describe("the Word Sets of a build", () => {
     });
   });
 
-  test("a set knows the letters that English does not have, in the order of the intro", () => {
+  test("a list has the count of the words at once, and the words once they are loaded", async () => {
+    const silent = word("word-banana", "banana", banana, {});
+    const catalog = catalogOf([topicPack(), fruitSet({ words: [silent, fruitWords[1]] })]);
+    expect(catalog.wordSets[0]).toMatchObject({ id: "fruits", wordCount: 1 });
+    expect(catalog.wordSets[0]).not.toHaveProperty("words");
+    expect(catalog.peekLists()).toBeUndefined();
+    const lists = await catalog.loadLists();
+    expect(catalog.peekLists()).toBe(lists);
+    expect(lists.wordSets[0]).toMatchObject({
+      ...catalog.wordSets[0],
+      words: [{ meaning: "mango" }],
+    });
+  });
+
+  test("the index has the words of a Topic, and none of a Word Set or of a pack with dishes", () => {
+    const orders = parseStudioPack({
+      ...pack({ id: "orders", phrases: [], prices: [], dishes: [] }),
+      words: [word("order-mango", "Mango", mango)],
+    });
+    const index = indexOf([{ ...topicPack(), words: orders.words }, fruitSet(), orders]);
+    expect(index.map(({ words }) => words.map(({ id }) => id))).toEqual([["order-mango"], [], []]);
+  });
+
+  test("lists that did not load are asked for again", async () => {
+    let isOffline = true;
+    const library = libraryFrom([topicPack(), fruitSet()]);
+    const catalog = createContentCatalog("internal", {
+      ...library,
+      async loadLists() {
+        if (isOffline) throw new TypeError("offline");
+        return library.loadLists();
+      },
+    });
+    await expect(catalog.loadLists()).rejects.toThrow("offline");
+    isOffline = false;
+    expect((await catalog.loadLists()).wordSets).toHaveLength(1);
+  });
+
+  test("a set knows the letters that English does not have, in the order of the intro", async () => {
     const words = [
       word("word-sour", "sour", [{ soundSpelling: "sɔ̂m", tone: "falling" }]),
       word("word-night", "night", [{ soundSpelling: "kʉʉn", tone: "mid" }]),
     ];
-    const [set] = catalogOf([topicPack(), fruitSet({ words })]).wordSets;
+    const [set] = await wholeSets([topicPack(), fruitSet({ words })]);
     expect(set?.specialLetters).toEqual(["ʉ", "ɔ"]);
   });
 
-  test("a set knows which of its words the phrase says", () => {
-    expect(catalogOf([topicPack(), fruitSet()]).wordSets[0]?.saidWordId).toBe("word-mango");
+  test("a set knows which of its words the phrase says", async () => {
+    expect((await wholeSets([topicPack(), fruitSet()]))[0]?.saidWordId).toBe("word-mango");
   });
 
-  test("of two words the phrase says, a set names the one its English has too", () => {
+  test("of two words the phrase says, a set names the one its English has too", async () => {
     const words = [word("word-like", "be into", [like]), ...fruitWords];
-    expect(catalogOf([topicPack(), fruitSet({ words })]).wordSets[0]?.saidWordId).toBe(
-      "word-mango",
-    );
+    expect((await wholeSets([topicPack(), fruitSet({ words })]))[0]?.saidWordId).toBe("word-mango");
   });
 
-  test("a set does not name a word without sound, even when the phrase says it", () => {
+  test("a set does not name a word without sound, even when the phrase says it", async () => {
     const words = [word("word-like", "be into", [like]), word("word-mango", "mango", mango, {})];
-    expect(catalogOf([topicPack(), fruitSet({ words })]).wordSets[0]?.saidWordId).toBe("word-like");
+    expect((await wholeSets([topicPack(), fruitSet({ words })]))[0]?.saidWordId).toBe("word-like");
   });
 
-  test("a set whose phrase says none of its words names no word", () => {
+  test("a set whose phrase says none of its words names no word", async () => {
     const set = fruitSet({ words: [word("word-banana", "banana", banana)] });
-    expect(catalogOf([topicPack(), set]).wordSets[0]).not.toHaveProperty("saidWordId");
+    expect((await wholeSets([topicPack(), set]))[0]).not.toHaveProperty("saidWordId");
   });
 
-  test("a word without both clips is left out, and the set stays", () => {
+  test("a word without both clips is left out, and the set stays", async () => {
     const silent = word("word-banana", "banana", banana, {});
-    const [set] = catalogOf([topicPack(), fruitSet({ words: [silent, fruitWords[1]] })]).wordSets;
+    const [set] = await wholeSets([topicPack(), fruitSet({ words: [silent, fruitWords[1]] })]);
     expect(set?.words.map(({ id }) => id)).toEqual(["word-mango"]);
   });
 
@@ -136,6 +173,10 @@ const passed = { passed: true, reviewer: "A native speaker", date: "2026-12-25" 
 
 function catalogOf(packs: readonly StudioPack[], mode: BuildMode = "user-testing") {
   return createContentCatalog(mode, libraryFrom(packs), []);
+}
+
+async function wholeSets(packs: readonly StudioPack[]) {
+  return (await catalogOf(packs).loadLists()).wordSets;
 }
 
 interface Sound {

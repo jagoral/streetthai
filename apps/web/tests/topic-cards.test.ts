@@ -1,4 +1,4 @@
-import { createContentCatalog, indexOf } from "@streetthai/content";
+import { createContentCatalog, libraryFrom } from "@streetthai/content";
 import { expect, test } from "vitest";
 import type { EntitlementView } from "../src/billing/use-entitlement.ts";
 import { PACK_WAIT_MS, loadTopicCards } from "../src/features/topics/topic-cards.ts";
@@ -57,9 +57,7 @@ function open(id: string, access: EntitlementView | undefined) {
   const time = Promise.withResolvers<void>();
   const waits: number[] = [];
   const content = createContentCatalog("internal", {
-    loadOrderLines: async () => [],
-    loadVerbLines: async () => [],
-    index: indexOf(frozenPacks),
+    ...libraryFrom(frozenPacks),
     entries: frozenPacks.map((pack) => ({
       id: pack.id,
       async load() {

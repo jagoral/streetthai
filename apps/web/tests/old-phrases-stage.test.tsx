@@ -63,12 +63,12 @@ test("New phrases leaves them at once, and their own address leads to Home on a 
   await expect.element(page.getByText("2 of 5 phrases done")).toBeVisible();
 });
 
-test("after the last new phrase the others stand there, and then Home stands at the next Scene", async () => {
+test("after the last new phrase the others stand there, then the day is done, and a press leads to the next Scene", async () => {
   const app = await openHome(course.slice(0, 9));
   await page.getByRole("button", { name: "New phrases" }).click();
   const old = page.getByRole("button", { name: "Phrases from earlier days" });
   await expect.element(old).toBeVisible();
-  await expect.element(page.getByRole("button", { name: "New phrases" })).toBeVisible();
+  await expect.element(page.getByRole("button", { name: "New phrases" })).not.toBeInTheDocument();
   const main = page.getByRole("main").element();
   expect(main.scrollWidth).toBeLessThanOrEqual(main.clientWidth);
   const row = document.querySelector('[aria-label="Player"]')?.parentElement;
@@ -79,7 +79,15 @@ test("after the last new phrase the others stand there, and then Home stands at 
   expect(isHidden()).toBe(true);
   await page.getByRole("button", { name: "Next phrase" }).click();
   await expect.element(trail(2)).toBeInTheDocument();
-  await page.getByRole("button", { name: "New phrases" }).click();
+  await page.getByRole("button", { name: "Finish" }).click();
+  const done = page.getByRole("heading", { level: 2, name: "That is all for today" });
+  await expect.element(done).toHaveFocus();
+  await expect.element(page.getByText("Today The Scene snack")).toBeVisible();
+  const end = page.getByRole("main").element();
+  expect(end.scrollHeight).toBeLessThanOrEqual(end.clientHeight);
+  expectNoHorizontalOverflow(end);
+  expect(app.audio.started).toEqual([]);
+  await page.getByRole("button", { name: "Go on to “The Scene way”" }).click();
   await expect
     .element(page.getByRole("heading", { level: 2, name: "I'm learning Thai." }))
     .toBeVisible();

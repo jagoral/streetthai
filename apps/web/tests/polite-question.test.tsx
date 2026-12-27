@@ -10,7 +10,7 @@ import { expectNoHorizontalOverflow, framesPassed, type PageSize } from "./scree
 
 const phone: PageSize = [390, 844];
 const laptop: PageSize = [1280, 800];
-const [dish] = frozenCatalog.dishes;
+const [dish] = (await frozenCatalog.loadLists()).dishes;
 const [topic] = frozenCatalog.topics;
 const phrasePath = "/phrases/less-sweet";
 

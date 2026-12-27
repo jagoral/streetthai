@@ -1,5 +1,5 @@
 import { expect, test } from "vitest";
-import { createContentCatalog, indexOf, libraryFrom, parseStudioPack } from "../index.ts";
+import { createContentCatalog, libraryFrom, parseStudioPack } from "../index.ts";
 import { femaleLine, maleLine, pack, phraseCard, scene, topic } from "./builders.ts";
 
 const taxi = parseStudioPack(
@@ -73,9 +73,7 @@ test("a phrase that a build hides leaves its Scene, and an empty Scene and Topic
 test("a pack that did not load is asked for again", async () => {
   let isOffline = true;
   const catalog = createContentCatalog("internal", {
-    loadOrderLines: async () => [],
-    loadVerbLines: async () => [],
-    index: indexOf([taxi]),
+    ...libraryFrom([taxi]),
     entries: [
       {
         id: "taxi",
@@ -93,9 +91,7 @@ test("a pack that did not load is asked for again", async () => {
 
 test("the whole library is there at once, in the order of its Topics, before a pack loads", () => {
   const catalog = createContentCatalog("internal", {
-    loadOrderLines: async () => [],
-    loadVerbLines: async () => [],
-    index: indexOf([taxi, market]),
+    ...libraryFrom([taxi, market]),
     entries: [],
   });
   expect(catalog.topics.map(({ id, title, access }) => [id, title, access])).toEqual([

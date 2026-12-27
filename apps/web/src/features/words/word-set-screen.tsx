@@ -1,9 +1,4 @@
-import {
-  phraseGate,
-  type TopicSummary,
-  type Voice,
-  type WordSetSummary,
-} from "@streetthai/content";
+import { phraseGate, type TopicSummary, type Voice, type WholeWordSet } from "@streetthai/content";
 import { Link, linkOptions } from "@tanstack/react-router";
 import { useLayoutEffect, useRef, type RefObject } from "react";
 import type { AudioPlayer } from "../../audio/audio-player.ts";
@@ -30,10 +25,18 @@ import { countSetWords, wordsOf, wordsTitle } from "./set-words.ts";
 import { closingRowOf, rowsOf, usePlayAll, type PlayAllHere } from "./use-play-all.ts";
 import type { SetWords } from "./use-set-words.ts";
 import { WaitingWordRow } from "./word-row.tsx";
-import { ClosingRow, Hint, LettersLink, SaidLine, SetNote, WordRows } from "./word-set-parts.tsx";
+import {
+  ClosingRow,
+  Hint,
+  LettersLink,
+  SaidLine,
+  SetNote,
+  useWordPictures,
+  WordRows,
+} from "./word-set-parts.tsx";
 
 export interface WordSetScreenProps {
-  set: WordSetSummary;
+  set: WholeWordSet;
   words: SetWords;
   /** Where the set was opened, unless it is the list of Phrases. */
   from: SetOrigin | undefined;
@@ -83,6 +86,7 @@ export function WordSetScreen({
   const hint = useRef<HTMLParagraphElement>(null);
   const page = useRef<HTMLDivElement>(null);
   const smallStop = useRef<HTMLButtonElement>(null);
+  const pictures = useWordPictures({ set });
   const playAll = usePlayAll({
     cards: words.cards,
     voice,
@@ -91,6 +95,7 @@ export function WordSetScreen({
     englishFirst,
     motion,
     page,
+    hasPictures: pictures !== undefined,
   });
   const isOn = playAll.state.at !== undefined;
   const isWaiting = state === "loading";
@@ -226,6 +231,7 @@ export function WordSetScreen({
             <WordRows
               set={set}
               cards={words.cards}
+              pictures={pictures}
               isLate={words.isLate}
               playAll={playAll}
               audio={audio}

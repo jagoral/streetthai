@@ -1,0 +1,83 @@
+[data-picture="word-do-work"] {
+  .cat-asleep,
+  .work-sheet {
+    opacity: 0;
+  }
+
+  .work-sheet-0,
+  :is([data-step="1"], [data-step="2"]) :is(.work-sheet-1, .work-sheet-2, .work-sheet-3),
+  [data-step="2"] .work-sheet {
+    opacity: 1;
+  }
+
+  .work-head {
+    transform-origin: 66px -46px;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    :is([data-step="1"], [data-step="2"]):not([data-next]) {
+      & .work-paw {
+        animation: work-type 130ms ease-in-out var(--voice-at) 14 alternate;
+      }
+
+      & .work-paw-right {
+        animation-direction: alternate-reverse;
+      }
+
+      & .work-head {
+        animation: work-nod 260ms ease-in-out var(--voice-at) 6 alternate;
+      }
+    }
+
+    [data-step="1"]:not([data-next]) :is(.work-sheet-1, .work-sheet-2, .work-sheet-3),
+    [data-step="2"]:not([data-next])
+      :is(.work-sheet-4, .work-sheet-5, .work-sheet-6, .work-sheet-7, .work-sheet-8) {
+      animation: work-land 300ms cubic-bezier(0.4, 0, 0.7, 1) var(--voice-at) backwards;
+    }
+
+    [data-step]:not([data-next]) {
+      & :is(.work-sheet-2, .work-sheet-5) {
+        animation-delay: calc(var(--voice-at) + 380ms);
+      }
+
+      & :is(.work-sheet-3, .work-sheet-6) {
+        animation-delay: calc(var(--voice-at) + 760ms);
+      }
+
+      & .work-sheet-7 {
+        animation-delay: calc(var(--voice-at) + 1060ms);
+      }
+
+      & .work-sheet-8 {
+        animation-delay: calc(var(--voice-at) + 1360ms);
+      }
+    }
+
+    [data-step="2"]:not([data-next]) :is(.work-sheet-1, .work-sheet-2, .work-sheet-3) {
+      animation: none;
+    }
+  }
+}
+
+@keyframes work-type {
+  to {
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes work-nod {
+  to {
+    transform: rotate(2.5deg);
+  }
+}
+
+@keyframes work-land {
+  from {
+    opacity: 0;
+    transform: translate(-26px, -30px) rotate(-16deg);
+  }
+
+  30% {
+    opacity: 1;
+  }
+}

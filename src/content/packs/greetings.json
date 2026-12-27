@@ -18,7 +18,14 @@
       {
         "id": "when-you-are-stuck",
         "title": "When it gets difficult",
-        "phrases": ["sorry", "no-worries", "dont-understand", "speak-slowly", "say-that-again"]
+        "phrases": [
+          "sorry",
+          "no-worries",
+          "dont-understand",
+          "speak-slowly",
+          "say-that-again",
+          "how-do-you-say"
+        ]
       },
       {
         "id": "buy-something",
@@ -2335,6 +2342,282 @@
       ]
     },
     {
+      "id": "how-do-you-say",
+      "status": "generated",
+      "meaning": "How do you say “friend” in Thai?",
+      "tip": "Put your own word in place of freen. For a thing in front of you, say an níi rîak wâa à-rai, what is this called?",
+      "lines": {
+        "male": {
+          "thai": "เฟรนด์ภาษาไทยพูดว่ายังไงครับ",
+          "particle": "kráp",
+          "syllables": [
+            {
+              "soundSpelling": "freen",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "paa",
+              "tone": "mid",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "sǎa",
+              "tone": "rising",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "tai",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "pûut",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "wâa",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "yang",
+              "tone": "mid",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "ngai",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kráp",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["friend", "language", "Thai", "speak", "as", "how"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/greetings/how-do-you-say-male-1941b713ffd2.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.26, 1.24, 1.38, 1.6, 2.14, 2.42, 2.54, 2.66, 2.88],
+              "ends": [1.24, 1.38, 1.6, 2.14, 2.4, 2.54, 2.66, 2.88, 3.1],
+              "length": 3.16
+            }
+          }
+        },
+        "female": {
+          "thai": "เฟรนด์ภาษาไทยพูดว่ายังไงคะ",
+          "particle": "ká",
+          "syllables": [
+            {
+              "soundSpelling": "freen",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "paa",
+              "tone": "mid",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "sǎa",
+              "tone": "rising",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "tai",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "pûut",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "wâa",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "yang",
+              "tone": "mid",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "ngai",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "ká",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["friend", "language", "Thai", "speak", "as", "how"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/greetings/how-do-you-say-female-481d665b971b.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.24, 1.56, 1.66, 1.82, 2.24, 2.44, 2.56, 2.68, 2.88],
+              "ends": [1.56, 1.66, 1.82, 2.24, 2.44, 2.56, 2.66, 2.88, 3.06],
+              "length": 3.19
+            }
+          }
+        }
+      },
+      "replyVariants": [
+        {
+          "meaning": "Friend.",
+          "lines": {
+            "male": {
+              "thai": "เพื่อนครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "pʉ̂an",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["friend"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/greetings/how-do-you-say-reply-1-male-4115bae682e6.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.1, 0.7],
+                  "ends": [0.68, 1.1],
+                  "length": 1.44
+                }
+              }
+            },
+            "female": {
+              "thai": "เพื่อนค่ะ",
+              "particle": "kâ",
+              "syllables": [
+                {
+                  "soundSpelling": "pʉ̂an",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kâ",
+                  "tone": "falling",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["friend"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/greetings/how-do-you-say-reply-1-female-b8cd647e8f81.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.08, 0.74],
+                  "ends": [0.72, 1.12],
+                  "length": 1.41
+                }
+              }
+            }
+          }
+        },
+        {
+          "meaning": "I'll write it down for you.",
+          "lines": {
+            "male": {
+              "thai": "เดี๋ยวเขียนให้นะครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "dǐao",
+                  "tone": "rising",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kǐan",
+                  "tone": "rising",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "hâi",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ná",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["in a moment", "write", "for you", "okay?"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/thin-slice/wifi-password-reply-2-male-33bf525db869.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.2, 0.48, 1, 1.24, 1.38],
+                  "ends": [0.48, 1, 1.24, 1.38, 1.78],
+                  "length": 2.01
+                }
+              }
+            },
+            "female": {
+              "thai": "เดี๋ยวเขียนให้นะคะ",
+              "particle": "ká",
+              "syllables": [
+                {
+                  "soundSpelling": "dǐao",
+                  "tone": "rising",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kǐan",
+                  "tone": "rising",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "hâi",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ná",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ká",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["in a moment", "write", "for you", "okay?"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/thin-slice/wifi-password-reply-2-female-5d91754ae0ce.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.2, 0.44, 0.92, 1.16, 1.34],
+                  "ends": [0.44, 0.92, 1.16, 1.32, 1.62],
+                  "length": 1.93
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
       "id": "how-much",
       "status": "generated",
       "meaning": "How much is this?",
@@ -3585,15 +3868,15 @@
       },
       "replyVariants": [
         {
-          "meaning": "Twenty baht.",
+          "meaning": "Thirty baht.",
           "lines": {
             "male": {
-              "thai": "ยี่สิบบาทครับ",
+              "thai": "สามสิบบาทครับ",
               "particle": "kráp",
               "syllables": [
                 {
-                  "soundSpelling": "yîi",
-                  "tone": "falling",
+                  "soundSpelling": "sǎam",
+                  "tone": "rising",
                   "joinsNext": true
                 },
                 {
@@ -3612,24 +3895,24 @@
                   "joinsNext": false
                 }
               ],
-              "wordMeanings": ["twenty", "baht"],
+              "wordMeanings": ["thirty", "baht"],
               "clip": {
-                "url": "https://audio.streetthai.app/preview/greetings/check-bill-reply-1-male-578736ff563e.mp3",
+                "url": "https://audio.streetthai.app/preview/greetings/check-bill-reply-1-male-6784190af168.mp3",
                 "source": "preview",
                 "timing": {
-                  "starts": [0.24, 0.54, 0.9, 1.26],
-                  "ends": [0.54, 0.9, 1.26, 1.58],
-                  "length": 1.8
+                  "starts": [0.22, 0.54, 0.84, 1.16],
+                  "ends": [0.54, 0.84, 1.16, 1.48],
+                  "length": 1.67
                 }
               }
             },
             "female": {
-              "thai": "ยี่สิบบาทค่ะ",
+              "thai": "สามสิบบาทค่ะ",
               "particle": "kâ",
               "syllables": [
                 {
-                  "soundSpelling": "yîi",
-                  "tone": "falling",
+                  "soundSpelling": "sǎam",
+                  "tone": "rising",
                   "joinsNext": true
                 },
                 {
@@ -3648,14 +3931,14 @@
                   "joinsNext": false
                 }
               ],
-              "wordMeanings": ["twenty", "baht"],
+              "wordMeanings": ["thirty", "baht"],
               "clip": {
-                "url": "https://audio.streetthai.app/preview/greetings/check-bill-reply-1-female-ff4e84c7f14c.mp3",
+                "url": "https://audio.streetthai.app/preview/greetings/check-bill-reply-1-female-a301d6f55b81.mp3",
                 "source": "preview",
                 "timing": {
-                  "starts": [0.2, 0.48, 0.82, 1.22],
-                  "ends": [0.48, 0.82, 1.22, 1.54],
-                  "length": 1.72
+                  "starts": [0.22, 0.58, 0.92, 1.32],
+                  "ends": [0.58, 0.92, 1.32, 1.6],
+                  "length": 1.78
                 }
               }
             }
