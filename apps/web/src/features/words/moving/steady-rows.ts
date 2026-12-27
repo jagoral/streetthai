@@ -53,7 +53,8 @@ export function useSteadyRows(
       const row = parts.find((part) => part.getAttribute("data-word") === (at ?? wasOpen.current));
       if (row !== undefined) {
         const top = before(row);
-        const away = open === undefined ? 0 : outOfSight(row, top);
+        const away =
+          open === undefined ? 0 : outOfSight(row, top, scroller !== document.scrollingElement);
         scroller.scrollTop = placeOf(row) - top + away;
       }
       scrolled.current = scroller.scrollTop;
@@ -68,19 +69,19 @@ export function useSteadyRows(
 }
 
 /** How far the list must scroll to show the whole row whose top is at `top`. Its top matters most. */
-function outOfSight(row: Element, top: number): number {
+function outOfSight(row: Element, top: number, isOnStage: boolean): number {
   const head = document.querySelector('[data-slot="stage-head"]')?.getBoundingClientRect().bottom;
   const foot = document.querySelector('[data-slot="screen-footer"]')?.getBoundingClientRect().top;
   const first = (head ?? 0) + edge;
-  const last = (foot ?? window.innerHeight) - (head === undefined ? edge : stageFade);
+  const last = (foot ?? window.innerHeight) - (isOnStage ? stageFade : edge);
   const bottom = top + row.getBoundingClientRect().height;
   if (bottom > last) return Math.min(bottom - last, top - first);
   return Math.min(top - first, 0);
 }
 
 const edge = 12;
-/** The rows fade out over the foot of a stage. */
-const stageFade = 40;
+/** How high the rows fade out over the foot of a stage, in px. */
+export const stageFade = 40;
 
 /** Where an element stands once it has come to rest, although it may still slide. */
 function layoutTop(part: Element): number {

@@ -670,6 +670,25 @@ test.each([
   expect(boxOf(parts[0] ?? row).right - boxOf(parts[0] ?? row).left).toBeGreaterThan(200);
 });
 
+test.each([
+  [1366, 650],
+  [1280, 720],
+  [1280, 600],
+])("in a low window of %i by %i px the last line stands above the fade", async (width, height) => {
+  await page.viewport(width, height);
+  const app = await open({ content: withUses }, actionsId);
+  await hear(app, "work");
+  const last = [...rowOf("work").querySelectorAll(".verb-use")].at(-1);
+  const foot = document.querySelector('[data-slot="screen-footer"]');
+  if (last === undefined || foot === null) throw new Error("no line or no foot");
+  const free = () => {
+    const end = foot.querySelector(".bottom-full") ?? foot;
+    return boxOf(end).top - boxOf(last).bottom;
+  };
+  await expect.poll(free).toBeGreaterThanOrEqual(0);
+  expect(boxOf(rowOf("work")).top).toBeGreaterThanOrEqual(0);
+});
+
 test("on a desktop the last line of the last verb stands free above the foot of the page", async () => {
   await page.viewport(1440, 900);
   await setMotion("no-preference");
