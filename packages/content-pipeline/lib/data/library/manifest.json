@@ -12112,6 +12112,16 @@
         },
         {
           "kind": "word",
+          "id": "word-sing",
+          "situation": "The Word Set \"Hobbies\"",
+          "intent": "Say \"sing\" on its own.",
+          "sentence": "statement",
+          "notes": [
+            "Say chɔ̂ɔp, like, before the hobby, or mâi chɔ̂ɔp, don't like. Mâi-kɔ̂i chɔ̂ɔp is softer."
+          ]
+        },
+        {
+          "kind": "word",
           "id": "word-football",
           "situation": "The Word Set \"Hobbies\"",
           "intent": "Say \"play football\" on its own.",
@@ -12235,16 +12245,6 @@
           "id": "word-taking-photos",
           "situation": "The Word Set \"Hobbies\"",
           "intent": "Say \"take photos\" on its own.",
-          "sentence": "statement",
-          "notes": [
-            "Say chɔ̂ɔp, like, before the hobby, or mâi chɔ̂ɔp, don't like. Mâi-kɔ̂i chɔ̂ɔp is softer."
-          ]
-        },
-        {
-          "kind": "word",
-          "id": "word-sing",
-          "situation": "The Word Set \"Hobbies\"",
-          "intent": "Say \"sing\" on its own.",
           "sentence": "statement",
           "notes": [
             "Say chɔ̂ɔp, like, before the hobby, or mâi chɔ̂ɔp, don't like. Mâi-kɔ̂i chɔ̂ɔp is softer."
@@ -15752,6 +15752,30 @@
         },
         {
           "kind": "word",
+          "id": "hobby-like-singing",
+          "situation": "Somebody you have just met asks what you like to do.",
+          "intent": "Say that you like singing: like, then the everyday words for the activity, as its word card says them.",
+          "sentence": "statement",
+          "notes": [
+            "It is a whole sentence. End the line with *.",
+            "The line means: I like singing",
+            "Use only these words. It is the shortest line that people really say here."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "hobby-not-really-singing",
+          "situation": "Somebody you have just met talks about singing. It is not for you, and you say so gently.",
+          "intent": "Say that you do not like singing much: not really, like, then the everyday words for the activity, as its word card says them.",
+          "sentence": "statement",
+          "notes": [
+            "It is a whole sentence. End the line with *.",
+            "The line means: I don't really like singing",
+            "Use only these words. It is the shortest line that people really say here."
+          ]
+        },
+        {
+          "kind": "word",
           "id": "hobby-like-football",
           "situation": "Somebody you have just met asks what you like to do.",
           "intent": "Say that you like playing football: like, then the everyday words for the activity, as its word card says them.",
@@ -16095,30 +16119,6 @@
           "notes": [
             "It is a whole sentence. End the line with *.",
             "The line means: I don't really like taking photos",
-            "Use only these words. It is the shortest line that people really say here."
-          ]
-        },
-        {
-          "kind": "word",
-          "id": "hobby-like-singing",
-          "situation": "Somebody you have just met asks what you like to do.",
-          "intent": "Say that you like singing: like, then the everyday words for the activity, as its word card says them.",
-          "sentence": "statement",
-          "notes": [
-            "It is a whole sentence. End the line with *.",
-            "The line means: I like singing",
-            "Use only these words. It is the shortest line that people really say here."
-          ]
-        },
-        {
-          "kind": "word",
-          "id": "hobby-not-really-singing",
-          "situation": "Somebody you have just met talks about singing. It is not for you, and you say so gently.",
-          "intent": "Say that you do not like singing much: not really, like, then the everyday words for the activity, as its word card says them.",
-          "sentence": "statement",
-          "notes": [
-            "It is a whole sentence. End the line with *.",
-            "The line means: I don't really like singing",
             "Use only these words. It is the shortest line that people really say here."
           ]
         }

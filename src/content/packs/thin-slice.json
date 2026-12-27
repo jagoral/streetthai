@@ -12377,6 +12377,184 @@
       }
     },
     {
+      "id": "hobby-like-singing",
+      "status": "generated",
+      "meaning": "I like singing.",
+      "lines": {
+        "male": {
+          "thai": "ชอบร้องเพลงครับ",
+          "particle": "kráp",
+          "syllables": [
+            {
+              "soundSpelling": "chɔ̂ɔp",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "rɔ́ɔng",
+              "tone": "high",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "pleeng",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kráp",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["like", "sing", "song"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/thin-slice/hobby-like-singing-male-2a04a8f6f942.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.28, 0.6, 0.8, 1.14],
+              "ends": [0.58, 0.8, 1.14, 1.36],
+              "length": 1.52
+            }
+          }
+        },
+        "female": {
+          "thai": "ชอบร้องเพลงค่ะ",
+          "particle": "kâ",
+          "syllables": [
+            {
+              "soundSpelling": "chɔ̂ɔp",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "rɔ́ɔng",
+              "tone": "high",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "pleeng",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kâ",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["like", "sing", "song"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/thin-slice/hobby-like-singing-female-1123b71ba32c.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.2, 0.52, 0.74, 1.16],
+              "ends": [0.5, 0.74, 1.16, 1.4],
+              "length": 1.54
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "hobby-not-really-singing",
+      "status": "generated",
+      "meaning": "I don't really like singing.",
+      "lines": {
+        "male": {
+          "thai": "ไม่ค่อยชอบร้องเพลงครับ",
+          "particle": "kráp",
+          "syllables": [
+            {
+              "soundSpelling": "mâi",
+              "tone": "falling",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "kɔ̂i",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "chɔ̂ɔp",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "rɔ́ɔng",
+              "tone": "high",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "pleeng",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kráp",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["not very", "like", "sing", "song"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/thin-slice/hobby-not-really-singing-male-b05df38e09f2.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.28, 0.46, 0.7, 0.94, 1.14, 1.5],
+              "ends": [0.46, 0.68, 0.94, 1.14, 1.5, 1.7],
+              "length": 1.96
+            }
+          }
+        },
+        "female": {
+          "thai": "ไม่ค่อยชอบร้องเพลงค่ะ",
+          "particle": "kâ",
+          "syllables": [
+            {
+              "soundSpelling": "mâi",
+              "tone": "falling",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "kɔ̂i",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "chɔ̂ɔp",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "rɔ́ɔng",
+              "tone": "high",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "pleeng",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kâ",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["not very", "like", "sing", "song"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/thin-slice/hobby-not-really-singing-female-170c675d1157.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.22, 0.4, 0.62, 0.86, 1.06, 1.48],
+              "ends": [0.4, 0.6, 0.86, 1.06, 1.48, 1.74],
+              "length": 1.88
+            }
+          }
+        }
+      }
+    },
+    {
       "id": "hobby-like-football",
       "status": "generated",
       "meaning": "I like playing football.",
@@ -15002,184 +15180,6 @@
               "starts": [0.18, 0.36, 0.56, 0.8, 1.08, 1.36],
               "ends": [0.36, 0.56, 0.8, 1.06, 1.36, 1.6],
               "length": 1.78
-            }
-          }
-        }
-      }
-    },
-    {
-      "id": "hobby-like-singing",
-      "status": "generated",
-      "meaning": "I like singing.",
-      "lines": {
-        "male": {
-          "thai": "ชอบร้องเพลงครับ",
-          "particle": "kráp",
-          "syllables": [
-            {
-              "soundSpelling": "chɔ̂ɔp",
-              "tone": "falling",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "rɔ́ɔng",
-              "tone": "high",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "pleeng",
-              "tone": "mid",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "kráp",
-              "tone": "high",
-              "joinsNext": false
-            }
-          ],
-          "wordMeanings": ["like", "sing", "song"],
-          "clip": {
-            "url": "https://audio.streetthai.app/preview/thin-slice/hobby-like-singing-male-2a04a8f6f942.mp3",
-            "source": "preview",
-            "timing": {
-              "starts": [0.28, 0.6, 0.8, 1.14],
-              "ends": [0.58, 0.8, 1.14, 1.36],
-              "length": 1.52
-            }
-          }
-        },
-        "female": {
-          "thai": "ชอบร้องเพลงค่ะ",
-          "particle": "kâ",
-          "syllables": [
-            {
-              "soundSpelling": "chɔ̂ɔp",
-              "tone": "falling",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "rɔ́ɔng",
-              "tone": "high",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "pleeng",
-              "tone": "mid",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "kâ",
-              "tone": "falling",
-              "joinsNext": false
-            }
-          ],
-          "wordMeanings": ["like", "sing", "song"],
-          "clip": {
-            "url": "https://audio.streetthai.app/preview/thin-slice/hobby-like-singing-female-1123b71ba32c.mp3",
-            "source": "preview",
-            "timing": {
-              "starts": [0.2, 0.52, 0.74, 1.16],
-              "ends": [0.5, 0.74, 1.16, 1.4],
-              "length": 1.54
-            }
-          }
-        }
-      }
-    },
-    {
-      "id": "hobby-not-really-singing",
-      "status": "generated",
-      "meaning": "I don't really like singing.",
-      "lines": {
-        "male": {
-          "thai": "ไม่ค่อยชอบร้องเพลงครับ",
-          "particle": "kráp",
-          "syllables": [
-            {
-              "soundSpelling": "mâi",
-              "tone": "falling",
-              "joinsNext": true
-            },
-            {
-              "soundSpelling": "kɔ̂i",
-              "tone": "falling",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "chɔ̂ɔp",
-              "tone": "falling",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "rɔ́ɔng",
-              "tone": "high",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "pleeng",
-              "tone": "mid",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "kráp",
-              "tone": "high",
-              "joinsNext": false
-            }
-          ],
-          "wordMeanings": ["not very", "like", "sing", "song"],
-          "clip": {
-            "url": "https://audio.streetthai.app/preview/thin-slice/hobby-not-really-singing-male-b05df38e09f2.mp3",
-            "source": "preview",
-            "timing": {
-              "starts": [0.28, 0.46, 0.7, 0.94, 1.14, 1.5],
-              "ends": [0.46, 0.68, 0.94, 1.14, 1.5, 1.7],
-              "length": 1.96
-            }
-          }
-        },
-        "female": {
-          "thai": "ไม่ค่อยชอบร้องเพลงค่ะ",
-          "particle": "kâ",
-          "syllables": [
-            {
-              "soundSpelling": "mâi",
-              "tone": "falling",
-              "joinsNext": true
-            },
-            {
-              "soundSpelling": "kɔ̂i",
-              "tone": "falling",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "chɔ̂ɔp",
-              "tone": "falling",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "rɔ́ɔng",
-              "tone": "high",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "pleeng",
-              "tone": "mid",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "kâ",
-              "tone": "falling",
-              "joinsNext": false
-            }
-          ],
-          "wordMeanings": ["not very", "like", "sing", "song"],
-          "clip": {
-            "url": "https://audio.streetthai.app/preview/thin-slice/hobby-not-really-singing-female-170c675d1157.mp3",
-            "source": "preview",
-            "timing": {
-              "starts": [0.22, 0.4, 0.62, 0.86, 1.06, 1.48],
-              "ends": [0.4, 0.6, 0.86, 1.06, 1.48, 1.74],
-              "length": 1.88
             }
           }
         }

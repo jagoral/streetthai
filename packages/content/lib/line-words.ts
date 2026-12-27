@@ -60,18 +60,19 @@ export function matchWords(
 
 /** Whether `line` says all words of `part`, one after another. */
 export function saysWords(line: WordedLine, part: WordedLine): boolean {
-  const wanted = lineWords(part).map(sameWordKey);
-  const said = lineWords(line).map(sameWordKey);
-  return said.some((_, start) => wanted.every((key, index) => said[start + index] === key));
+  return placeOfWords(lineWords(line), lineWords(part)) !== undefined;
 }
 
-/** The place among `words` of the first one that is the single word `wanted`, or `undefined`. */
-export function placeOfWord(
+/** The place among `words` where all of `part` begins, one word after another, or `undefined`. */
+export function placeOfWords(
   words: readonly LineWord[],
-  [wanted]: readonly LineWord[],
+  part: readonly LineWord[],
 ): number | undefined {
-  if (wanted === undefined) return undefined;
-  const at = words.findIndex((word) => sameWordKey(word) === sameWordKey(wanted));
+  const wanted = part.map(sameWordKey);
+  const said = words.map(sameWordKey);
+  const at = said.findIndex((_, start) =>
+    wanted.every((key, index) => said[start + index] === key),
+  );
   return at === -1 ? undefined : at;
 }
 
