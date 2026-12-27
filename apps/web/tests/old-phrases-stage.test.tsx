@@ -68,7 +68,7 @@ test("after the last new phrase the others stand there, then the day is done, an
   await page.getByRole("button", { name: "New phrases" }).click();
   const old = page.getByRole("button", { name: "Phrases from earlier days" });
   await expect.element(old).toBeVisible();
-  await expect.element(page.getByRole("button", { name: "New phrases" })).toBeVisible();
+  await expect.element(page.getByRole("button", { name: "New phrases" })).not.toBeInTheDocument();
   const main = page.getByRole("main").element();
   expect(main.scrollWidth).toBeLessThanOrEqual(main.clientWidth);
   const row = document.querySelector('[aria-label="Player"]')?.parentElement;

@@ -122,16 +122,7 @@ export function PhrasePageOnPhone({ onMeet }: Pick<PhraseCardScreenProps, "onMee
         isInTopic
           ? (other) =>
               endsDay !== undefined && other.id === card.id ? (
-                <DayEndLine
-                  topic={topic}
-                  card={other}
-                  end={endsDay}
-                  onSkip={() => {
-                    onMeet?.();
-                    if (offer)
-                      metDays.keepOffer({ ...offer, passed: [...offer.passed, ...offer.lines] });
-                  }}
-                />
+                <DayEndLine topic={topic} card={other} end={endsDay} />
               ) : (
                 <SceneLine topic={topic} card={other} />
               )

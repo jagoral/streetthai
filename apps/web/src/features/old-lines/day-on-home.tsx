@@ -3,8 +3,9 @@ import { useIsDesktop } from "../../stage/stage-window.ts";
 import { useNextOnHome } from "../home/use-next-on-home.ts";
 import { doneDay, type DoneDay } from "./day-done.ts";
 import { DayDoneScreen, DayDoneStage } from "./day-done-parts.tsx";
-import { endOfDay, type EndOfDay } from "./end-of-day.ts";
-import { nameOfNext } from "./names.ts";
+import { endOfDay } from "./end-of-day.ts";
+import type { DayEnd } from "./met-days.ts";
+import { finishName, nameOfNext } from "./names.ts";
 import type { OldPhraseStageProps } from "./old-phrase-stage.tsx";
 import { useOldPhrases, type OldPhrasesSource } from "./use-old-phrases.ts";
 
@@ -15,7 +16,7 @@ export interface DayOnHome {
   /** What stands there in place of Home: an old phrase on a desktop, or the end of the day. */
   readonly instead: ReactNode;
   /** What ends the day, and `onOpen` shows it on a desktop. */
-  readonly end: (EndOfDay & { readonly onOpen: () => void }) | undefined;
+  readonly end: (DayEnd & { readonly onOpen: () => void }) | undefined;
 }
 
 export interface DayOnHomeProps {
@@ -37,7 +38,7 @@ export function WithOldPhrases({ source, stage, children }: DayOnHomeProps) {
   const isDesktop = useIsDesktop();
   const { next } = useNextOnHome(source);
   const left = old.at === undefined ? 0 : old.phrases.length - old.at;
-  const end = old.isKnown ? endOfDay({ ...source, places: source.places.read() }) : undefined;
+  const end = old.isKnown ? endOfDay(source) : undefined;
   const askDone = () => doneDay({ ...source, places: source.places.read() });
   /** Asked only when Home opens and when the last old phrase goes, so that nothing changes under a sound. */
   const [done, setDone] = useState<AskedDone | undefined>(undefined);
@@ -59,7 +60,7 @@ export function WithOldPhrases({ source, stage, children }: DayOnHomeProps) {
           {...stage}
           old={old}
           content={source.content}
-          after={old.isAfter ? "Finish" : nameOfNext(next)}
+          after={old.isAfter ? finishName : nameOfNext(next)}
           onEnd={() => {
             hasBegun.current = true;
             old.leave();

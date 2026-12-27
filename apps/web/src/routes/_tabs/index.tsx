@@ -255,7 +255,7 @@ function HomePage() {
             focusReturn={focusReturn}
             soundsMark={soundsMark}
             oldPhrases={day?.left ?? 0}
-            dayEnd={day?.end && { until: day.end.until, isOne: day.end.isOne, next: day.end.next }}
+            dayEnd={day?.end && { until: day.end.until, isOne: day.end.isOne }}
           />
         }
         desktop={
