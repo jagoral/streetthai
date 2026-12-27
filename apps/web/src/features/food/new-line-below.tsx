@@ -9,7 +9,7 @@ export interface NewLineBelowProps {
 }
 
 /**
- * Names the new line of an order over the button at the foot of a phone, while that button hides the line. A choice
+ * Names the new line of an order over the button at the foot of a phone, while the name of the line cannot be seen. A choice
  * is silent, so without it nobody would see what a tap did. A press brings the line into the middle. It makes room for the open list of meats.
  */
 export function NewLineBelow({ place, says }: NewLineBelowProps) {
@@ -17,8 +17,8 @@ export function NewLineBelow({ place, says }: NewLineBelowProps) {
   const [isHidden, setIsHidden] = useState(false);
 
   useEffect(() => {
-    const line = lineAt(place);
-    if (line === undefined) return setIsHidden(false);
+    const name = lineAt(place)?.querySelector('[data-slot="order-line-name"]') ?? undefined;
+    if (name === undefined) return setIsHidden(false);
     const foot = Math.ceil(
       root.current?.closest('[data-slot="screen-footer"]')?.getBoundingClientRect().height ?? 0,
     );
@@ -26,7 +26,7 @@ export function NewLineBelow({ place, says }: NewLineBelowProps) {
       ([entry]) => setIsHidden(entry !== undefined && entry.intersectionRatio < 0.9),
       { rootMargin: `100000px 0px -${foot}px 0px`, threshold: [0, 0.9] },
     );
-    observer.observe(line);
+    observer.observe(name);
     return () => observer.disconnect();
   }, [place, says]);
 

@@ -272,6 +272,27 @@ test("on a small phone a new line under the vendor button is named over it, and 
   expect(boxOf(line).bottom).toBeLessThanOrEqual(boxOf(slot("screen-footer")).top);
 });
 
+test.each([
+  ["pad-kra-pao", "Fried egg"],
+  ["pad-thai", "No chili"],
+])(
+  "on a phone the name of a new line in %s stands there once, and nothing covers it",
+  async (slug, choice) => {
+    await page.viewport(390, 844);
+    await mountApp(`/food/${slug}`, { content: recorded });
+    await page.getByRole("button", { name: choice }).click();
+    await expect
+      .poll(() => document.querySelectorAll('[data-slot="order-line-name"]').length)
+      .toBe(2);
+    await settle(page.getByRole("main").element());
+    const name = document.querySelectorAll('[data-slot="order-line-name"]')[1];
+    if (name === undefined) throw new Error("The choice has no line");
+    expect(boxOf(name).bottom).toBeLessThanOrEqual(boxOf(slot("screen-footer")).top);
+    await whatIsInSight(name);
+    expect(document.querySelector('[data-slot="new-line-below"]')).toBeNull();
+  },
+);
+
 test("a tap on a choice before the app runs counts, as one on Play does", async () => {
   await mountApp("/food/pad-kra-pao", { content: recorded });
   for (const name of ["Fried egg", "Less spicy", "Play your order"])
@@ -799,4 +820,15 @@ function mountSlip(dish: Dish, motion?: FakeRideMotion, short?: ShortOrders) {
     );
   });
   return { audio };
+}
+
+/** Waits until the browser has told every observer from before what is in sight, and React has shown it. */
+async function whatIsInSight(element: Element): Promise<void> {
+  await new Promise<void>((done) => {
+    const observer = new IntersectionObserver(() => {
+      observer.disconnect();
+      requestAnimationFrame(() => requestAnimationFrame(() => done()));
+    });
+    observer.observe(element);
+  });
 }

@@ -140,6 +140,7 @@ export function OrderSlip({
               )}
             >
               <div
+                data-slot="order-line-name"
                 className={cn(
                   "flex flex-wrap items-center gap-x-3 tall:mb-1",
                   index === 0 && choice !== undefined && !isPhone && "max-[1199px]:mb-3",
