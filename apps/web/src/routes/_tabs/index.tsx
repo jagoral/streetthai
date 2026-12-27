@@ -12,7 +12,11 @@ import { HomeStage } from "../../features/home/home-stage.tsx";
 import { loadLandingContent, type LandingContent } from "../../features/landing/landing-content.ts";
 import { LandingMarks, takeEarlyPress } from "../../features/landing/landing-marks.tsx";
 import { LandingPage } from "../../features/landing/landing-page.tsx";
-import { useLearner, useLearnerVoiceChoice } from "../../features/learner/use-learner-voice.ts";
+import {
+  useLacksPoliteWord,
+  useLearner,
+  useLearnerVoiceChoice,
+} from "../../features/learner/use-learner-voice.ts";
 import { useOpener } from "../../lib/focus-return.ts";
 import { ByWidth } from "../../stage/by-width.tsx";
 
@@ -182,6 +186,7 @@ function HomePage() {
   } = Route.useRouteContext();
   const access = useAccess(context.access);
   const { voice, choose } = useLearnerVoiceChoice(db);
+  const asksVoice = useLacksPoliteWord(db);
   const [hasSkipped] = useState(() => conversationStore.left() === "skipped");
   const [hasSaidLines] = useState(() => conversationStore.hasSaidLines());
   useEffect(() => conversationStore.forgetLeft(), [conversationStore]);
@@ -214,6 +219,7 @@ function HomePage() {
           audio={audio}
           slower={slower}
           voice={voice}
+          asksVoice={asksVoice}
           onVoiceChange={choose}
           focusReturn={focusReturn}
           memory={stage}
