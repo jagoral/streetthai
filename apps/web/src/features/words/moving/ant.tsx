@@ -6,9 +6,9 @@ export function Ant() {
     <>
       <ellipse cx="0" cy="0" rx="14" ry="1.6" className="moving-shadow" />
       {[-4, -2, 0, 2, 4, 6].map((x) => (
-        <g key={x} transform={`translate(${x / 1.4} -6)`}>
+        <g key={x} transform={`translate(${x / 2} -6)`}>
           <path
-            d={`M0 0L${(x - 1) * 0.9} 6`}
+            d={`M0 0L${x * 1.114 - 0.9} 6`}
             stroke={coat}
             strokeWidth="1.1"
             strokeLinecap="round"
@@ -17,7 +17,7 @@ export function Ant() {
         </g>
       ))}
       <ellipse cx="-8" cy="-8" rx="5.5" ry="4.2" fill={coat} />
-      <ellipse cx="0" cy="-7.500" rx="3.5" ry="3" fill="#854b40" />
+      <ellipse cx="0" cy="-7.500" rx="4.6" ry="3" fill="#854b40" />
       <g className="ant-head">
         <circle cx="8" cy="-10" r="4.2" fill={coat} />
         <path

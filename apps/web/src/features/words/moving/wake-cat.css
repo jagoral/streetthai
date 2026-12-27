@@ -1,0 +1,112 @@
+[data-picture="word-do-wake-up"] {
+  .cat-awake,
+  .wake-ring {
+    opacity: 0;
+  }
+
+  .lying-head {
+    transform: translate(-2px, 3px) rotate(-5deg);
+    transform-origin: -28px -26px;
+  }
+
+  .lying-body {
+    transform-origin: 8px -14px;
+  }
+
+  .wake-clock {
+    transform-origin: 144px -6px;
+  }
+
+  :is([data-step="1"], [data-step="2"]) {
+    & .cat-awake,
+    & .wake-ring {
+      opacity: 1;
+    }
+
+    & .cat-asleep,
+    & .wake-z {
+      opacity: 0;
+    }
+
+    & .lying-head {
+      transform: translate(0, -17px);
+    }
+
+    & .lying-body {
+      transform: scale(1, 1.12);
+    }
+  }
+
+  [data-step="2"] {
+    & .wake-ring {
+      opacity: 0;
+    }
+
+    & .lying-head {
+      transform: translate(4px, -30px) rotate(8deg);
+    }
+
+    & .lying-body {
+      transform: scale(0.96, 1.5);
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    :is([data-step="1"], [data-step="2"]):not([data-next]) {
+      & .lying-head,
+      & .lying-body {
+        transition: transform 420ms cubic-bezier(0.3, 1.5, 0.5, 1) calc(var(--voice-at) + 160ms);
+      }
+
+      & :is(.cat-awake, .cat-asleep, .wake-z) {
+        transition: opacity 60ms linear calc(var(--voice-at) + 160ms);
+      }
+    }
+
+    [data-step="0"] .lying-body {
+      animation: wake-breath 1200ms ease-in-out infinite alternate;
+    }
+
+    [data-step="1"]:not([data-next]) {
+      & .wake-clock {
+        animation: wake-shake 70ms linear var(--voice-at) 16 alternate;
+      }
+
+      & .wake-ring {
+        animation: wake-ring 230ms linear var(--voice-at) 5 backwards;
+      }
+    }
+
+    [data-step="2"]:not([data-next]) .lying-tail {
+      animation: wake-tail 260ms ease-in-out calc(var(--voice-at) + 400ms) 6 alternate;
+    }
+  }
+}
+
+@keyframes wake-breath {
+  to {
+    transform: scale(1.02, 1.08);
+  }
+}
+
+@keyframes wake-shake {
+  from {
+    transform: rotate(-7deg);
+  }
+
+  to {
+    transform: rotate(7deg);
+  }
+}
+
+@keyframes wake-ring {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes wake-tail {
+  to {
+    transform: translateY(-4px);
+  }
+}

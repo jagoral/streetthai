@@ -1,0 +1,57 @@
+[data-picture="word-do-drink"] {
+  .drink-water {
+    opacity: 0.72;
+  }
+
+  [data-step="1"] .drink-water {
+    transform: translateY(13px);
+  }
+
+  [data-step="2"] .drink-water {
+    transform: translateY(27px);
+  }
+
+  .big-ear {
+    transform-origin: 62px 74px;
+  }
+
+  .moving-eye {
+    transform-origin: 43px 83px;
+  }
+
+  .big-head {
+    transform-origin: 66px 90px;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    :is([data-step="1"], [data-step="2"]):not([data-next]) {
+      & .drink-water {
+        transition: transform 1700ms linear var(--voice-at);
+      }
+
+      & .big-head {
+        animation: drink-gulp 420ms ease-in-out var(--voice-at) 4;
+      }
+
+      & .moving-eye {
+        animation: moving-blink 260ms linear calc(var(--voice-at) + 1750ms);
+      }
+    }
+
+    [data-step="2"]:not([data-next]) .big-ear {
+      animation: drink-ear 240ms ease-in-out calc(var(--voice-at) + 1700ms) 4 alternate;
+    }
+  }
+}
+
+@keyframes drink-gulp {
+  50% {
+    transform: translateY(1.6px) rotate(-1.6deg);
+  }
+}
+
+@keyframes drink-ear {
+  to {
+    transform: rotate(-9deg);
+  }
+}
