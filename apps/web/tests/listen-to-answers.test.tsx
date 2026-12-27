@@ -16,7 +16,7 @@ import { catalogOf } from "./word-set-library.ts";
 import { resetZoom, zoomText } from "./zoom-text.ts";
 
 const freeName = "Listen to answers. Free. Pick what it means";
-const laterName = "Listen to answers. Opens after eight phrases";
+const laterName = "Listen to answers. Opens after six phrases";
 /** As many phrases as open the exercise. The last two are never asked. */
 const enoughIds = [...askedIds, "bottle-of-water", "how-much"];
 const phone: PageSize = [390, 640];

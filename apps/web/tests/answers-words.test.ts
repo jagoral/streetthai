@@ -29,15 +29,15 @@ test.each([
 
 test("the page and the row say when it opens and how many phrases are done", () => {
   const what = "You say something, a Thai person answers, and you pick what the answer means.";
-  expect([0, 3, 7, 8].map(opensLater)).toEqual([
-    `${what} It opens after eight phrases.`,
-    `${what} It opens after eight phrases. You have listened to three so far.`,
-    `${what} It opens after eight phrases. You have listened to seven so far.`,
+  expect([0, 3, 5, 6].map(opensLater)).toEqual([
+    `${what} It opens after six phrases.`,
+    `${what} It opens after six phrases. You have listened to three so far.`,
+    `${what} It opens after six phrases. You have listened to five so far.`,
     `${what} Listen to a few more phrases first.`,
   ]);
-  expect([0, 2, 8].map((met) => answersDetail(undefined, met))).toEqual([
-    "Opens after eight phrases",
-    "Opens after eight phrases. Two done",
+  expect([0, 2, 6].map((met) => answersDetail(undefined, met))).toEqual([
+    "Opens after six phrases",
+    "Opens after six phrases. Two done",
     "Free. Pick what it means",
   ]);
 });

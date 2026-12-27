@@ -45,8 +45,3 @@ export const believableAnswers: Readonly<Record<string, readonly string[]>> = {
   "to-this-place": ["It's one hundred baht.", "Just a moment, please."],
   "call-the-police": ["Just a moment, please.", "Wait a moment, please."],
 };
-
-/** Where the Learner says a phrase, when its answer fits only one place. A seller says "Come again!", and a friend does not. */
-export const saidWhere: Readonly<Record<string, string>> = {
-  "thank-you": "You say to a seller",
-};

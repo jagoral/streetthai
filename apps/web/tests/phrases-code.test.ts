@@ -4,7 +4,7 @@ import { expect, test } from "vitest";
 import { believableAnswers } from "../src/features/answer-drill/believable-answers.ts";
 
 const publicDir = join(import.meta.dirname, "../.output/public");
-const questionMaker = believableAnswers["long-time-no-see"]?.[1] ?? "";
+const questionMaker = believableAnswers["where-toilet"]?.[0] ?? "";
 const stepPlayer = "@max-[172px]:px-0.5";
 
 test.each(["phrases", "topics/greetings"])(

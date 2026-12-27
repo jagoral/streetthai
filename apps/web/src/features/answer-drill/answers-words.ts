@@ -1,6 +1,5 @@
 import type { ListAccess } from "../../billing/last-access.ts";
 import type { AnswerQuestion } from "./answer-questions.ts";
-import { saidWhere } from "./believable-answers.ts";
 
 /** What the screens call the exercise. */
 export const answersTitle = "Listen to answers";
@@ -44,8 +43,13 @@ export function answersLabel(access: ListAccess | undefined, met: number): strin
   return `${answersTitle}. ${answersDetail(access, met)}`;
 }
 
+/** Where the Learner says a phrase, when its answer fits only one place. A seller says "Come again!", and a friend does not. */
+export const saidWhere: Readonly<Record<string, string>> = {
+  "thank-you": "You say to a seller",
+};
+
 /** After this many phrases the first run opens. */
-export const firstPhrases = 8;
+export const firstPhrases = 6;
 
 /** What stands over the phrase that the Learner says first. Only where the answer needs one, it names the place. */
 export function leadIn({ id, said }: Pick<AnswerQuestion, "id" | "said">): string {
