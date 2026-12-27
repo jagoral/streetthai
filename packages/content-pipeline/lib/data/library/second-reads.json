@@ -18037,6 +18037,50 @@
         }
       ],
       "date": "2026-12-27"
+    },
+    {
+      "textHash": "cf1aa6d4adc43a5ce14f5bdc2b5becef424f1b4e068fc624aa964284a25faa9f",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "สามสิบครับ",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "หน้าเด็กจังเลยค่ะ",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "อ๋อ เท่ากันเลยค่ะ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    },
+    {
+      "textHash": "cf1aa6d4adc43a5ce14f5bdc2b5becef424f1b4e068fc624aa964284a25faa9f",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "Says \"Age is thirty\" — with the subject omitted as usual in Thai, naturally \"I'm thirty\" (answering how old you are). Completely natural everyday spoken Thai; dropping ปี and using ครับ / ค่ะ for a statement are both right. Nothing wrong or odd.",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "Says \"You look so young!\" (literally \"face is so young\"). Very natural, idiomatic everyday spoken Thai compliment; จัง with ครับ / ค่ะ is warm and polite-casual, and both endings are right. Nothing wrong or odd.",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "Says \"Then you're older than me!\" / \"So you're my senior (phii) then!\" (subject is omitted, so it could also mean \"then I'm the older one\" depending on context, though most naturally \"you\"). Natural, friendly everyday spoken Thai: งั้น is standard casual speech for อย่างนั้น, and both สิครับ and สิคะ (with high-tone คะ after สิ) are right. Nothing wrong or odd.",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
     }
   ],
   "in-front-of-7-eleven": [

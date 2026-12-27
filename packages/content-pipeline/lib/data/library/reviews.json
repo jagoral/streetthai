@@ -13165,6 +13165,28 @@
       ],
       "better": null,
       "date": "2026-12-27"
+    },
+    {
+      "textHash": "cf1aa6d4adc43a5ce14f5bdc2b5becef424f1b4e068fc624aa964284a25faa9f",
+      "backTranslation": {
+        "line": "I'm thirty years old.",
+        "replies": [
+          "You look so young!",
+          "Then you're older than me, so I should call you \"pii\" (older brother or sister)."
+        ]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-27"
     }
   ],
   "in-front-of-7-eleven": [
