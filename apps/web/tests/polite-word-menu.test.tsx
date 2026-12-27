@@ -22,7 +22,7 @@ test("More on a phrase says the polite word, and its row changes it for the whol
   await choosePoliteWord("female");
   await expect.element(sheet.getByText(card.meaning)).toBeVisible();
   expect(audio.started).toEqual([card.lines.female.clip?.url]);
-  expect(local.get(politeWordKey)).toBe("ka");
+  await expect.poll(() => local.get(politeWordKey)).toBe("ka");
 
   await page.getByRole("button", { name: "Close" }).click();
   await expect.element(more).toHaveFocus();
