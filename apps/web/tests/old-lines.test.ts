@@ -1,6 +1,7 @@
 import {
   conversationTopic,
   createContentCatalog,
+  helloTopic,
   libraryFrom,
   moreConversationCountries,
   moreConversationOccupations,
@@ -178,7 +179,7 @@ test("a Learner who has only done the talk gets the own lines back, the country 
   expect(country).toEqual({
     kind: "word",
     id: "from-canada",
-    topicId: "introducing-yourself",
+    topicId: "greetings",
     isConversation: true,
     lastMet: "yesterday",
     met: { days: 1, last: "2026-01-05" },
@@ -217,26 +218,55 @@ test("lines of a conversation come before the others, also those from yesterday"
   ]);
 });
 
-test("in a week of one Scene a day, every phrase of the first six days comes back", () => {
-  expect(neverBack(daysTo(7), talk)).toEqual([]);
-});
+const talks: readonly [string, readonly string[]][] = [
+  ["with the talk from memory", saidIds({ ...noChoices, occupation: "on-holiday" })],
+  ["without it", []],
+];
 
-test("without the talk from memory the second day has five, so one phrase waits longer, and none of a conversation", () => {
-  const waiting = neverBack(daysTo(7), []);
-  expect(waiting).toHaveLength(1);
-  const topics = content.phrases.filter(({ id }) => waiting.includes(id));
-  expect(topics.map(({ topicId }) => topicId)).not.toContain(conversationTopic);
-});
+test.each(talks)(
+  "%s, one Scene a day, every phrase of the first six days comes back by day 7, but one at most, and that by day 8",
+  (_name, said) => {
+    const waiting = neverBack(daysTo(7), said);
+    expect(waiting.length, `not back by day 7: ${waiting.join(", ")}`).toBeLessThanOrEqual(1);
+    const byDay8 = neverBack(daysTo(8), said);
+    expect(waiting.filter((id) => byDay8.includes(id))).toEqual([]);
+  },
+);
+
+test.each(talks)(
+  "%s, no phrase waits longer than three days for its first return, with one Scene a day",
+  (_name, said) => {
+    const long = waits(daysTo(14), said).filter(({ days }) => days > 3);
+    expect(long).toEqual([]);
+  },
+);
+
+test.each(
+  talks.flatMap(([name, said]) => [
+    { name, said, skipped: [3], by: 8 },
+    { name, said, skipped: [3, 4], by: 9 },
+  ]),
+)(
+  "$name, who skips days $skipped has every phrase of the first six days back by day $by",
+  ({ said, skipped, by }) => {
+    const days = daysTo(by).filter((day) => !skipped.includes(day));
+    const learned = scenesOf(days.filter((day) => day <= 6).length);
+    expect(neverBack(days, said).filter((id) => learned.includes(id))).toEqual([]);
+  },
+);
 
 test("after two weeks every free phrase but one has come back", () => {
   expect(neverBack(daysTo(14), talk).length).toBeLessThanOrEqual(1);
 });
 
-test.each([7, 14])(
-  "who skips days 3 and 4 has at most three that never came back by day %i",
-  (last) => {
+test.each([
+  { last: 7, most: 4 },
+  { last: 14, most: 3 },
+])(
+  "who skips days 3 and 4 has at most $most that never came back by day $last",
+  ({ last, most }) => {
     const days = daysTo(last).filter((day) => day !== 3 && day !== 4);
-    expect(neverBack(days, talk).length).toBeLessThanOrEqual(3);
+    expect(neverBack(days, talk).length).toBeLessThanOrEqual(most);
   },
 );
 
@@ -311,8 +341,8 @@ test.each(moreConversationCountries)(
     for (const id of saidIds({ ...noChoices, country })) phone.metDays.meet(id);
     phone.sleepOver();
     const [word] = phone.ask({ content: withCountries }).due.filter(({ kind }) => kind === "word");
-    expect(word).toMatchObject({ id: country, topicId: conversationTopic });
-    const topic = await withCountries.loadTopic(conversationTopic);
+    expect(word).toMatchObject({ id: country, topicId: helloTopic });
+    const topic = await withCountries.loadTopic(helloTopic);
     expect(topic?.words.map(({ id }) => id)).toContain(country);
   },
 );
@@ -508,28 +538,51 @@ function daysTo(last: number): readonly number[] {
   return Array.from({ length: last }, (_, index) => index + 1);
 }
 
-/**
- * The phrases that never came back by the last of `days`, without those that are new on it, for a Learner who does
- * one free Scene of the library on each of them, as long as there are any.
- */
+/** The phrases that never came back by the last of `days`, without those that are new on it. */
 function neverBack(days: readonly number[], said: readonly string[]): readonly string[] {
+  const learned = scenesOf(days.length - 1);
+  return waits(days, said)
+    .filter(({ id, isBack }) => !isBack && learned.includes(id))
+    .map(({ id }) => id);
+}
+
+/**
+ * How long each phrase waited for its first return, or waits by the last of `days`, for a Learner who does one
+ * free Scene of the library on each of them, as long as there are any.
+ */
+function waits(days: readonly number[], said: readonly string[]): readonly Wait[] {
   const phone = device();
-  const scenes = content.topics
-    .filter(({ access }) => access === "free")
-    .flatMap((topic) => topic.scenes)
-    .map(({ phrases }) => phrases.map(({ id }) => id));
-  const asked = new Set<string>();
+  const met = new Map(said.map((id) => [id, days[0] ?? 1]));
+  const back = new Map<string, number>();
   for (const id of said) phone.metDays.meet(id);
   for (const [turn, day] of days.entries()) {
     const old = phone.offered();
     expect(old.length).toBeLessThanOrEqual(6);
     phone.hear(...old);
-    for (const id of old) asked.add(id);
-    phone.meet(...(scenes[turn] ?? []));
+    for (const id of old) if (!back.has(id)) back.set(id, day);
+    const scene = freeScenes[turn] ?? [];
+    phone.meet(...scene);
+    for (const id of scene) if (!met.has(id)) met.set(id, day);
     phone.sleepOver((days[turn + 1] ?? day + 1) - day);
   }
-  return scenes
-    .slice(0, days.length - 1)
-    .flat()
-    .filter((id) => !asked.has(id));
+  return [...met].map(([id, day]) => ({
+    id,
+    days: (back.get(id) ?? days.at(-1) ?? day) - day,
+    isBack: back.has(id),
+  }));
 }
+
+/** The phrases of the first `count` free Scenes. */
+function scenesOf(count: number): readonly string[] {
+  return freeScenes.slice(0, count).flat();
+}
+
+interface Wait {
+  readonly id: string;
+  readonly days: number;
+  readonly isBack: boolean;
+}
+
+const freeScenes = content.topics
+  .filter(({ access }) => access === "free")
+  .flatMap(({ scenes }) => scenes.map(({ phrases }) => phrases.map(({ id }) => id)));

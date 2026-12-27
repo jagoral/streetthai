@@ -14,7 +14,7 @@
         {
           "id": "say-hello",
           "title": "Say hello",
-          "phrases": ["hello", "my-name-sam", "whats-your-name", "and-you", "thank-you"]
+          "phrases": ["hello", "my-name-sam", "from-uk", "whats-your-name", "and-you", "thank-you"]
         },
         {
           "id": "when-you-are-stuck",
@@ -111,6 +111,16 @@
         "tones": {
           "male": "falling",
           "female": "falling"
+        },
+        "replies": 2
+      },
+      {
+        "id": "from-uk",
+        "status": "generated",
+        "meaning": "I'm from the UK.",
+        "tones": {
+          "male": "mid",
+          "female": "mid"
         },
         "replies": 2
       },
@@ -320,381 +330,6 @@
     ],
     "words": [
       {
-        "id": "build-speak",
-        "status": "generated",
-        "meaning": "speak",
-        "isVoiced": true
-      },
-      {
-        "id": "build-speak-thai",
-        "status": "generated",
-        "meaning": "speak Thai",
-        "isVoiced": true
-      },
-      {
-        "id": "build-can-speak-thai",
-        "status": "generated",
-        "meaning": "can speak Thai",
-        "isVoiced": true
-      }
-    ],
-    "prices": [],
-    "dishes": [],
-    "buildUps": [
-      {
-        "id": "build-up-speak",
-        "steps": [
-          {
-            "word": "build-speak"
-          },
-          {
-            "word": "build-speak-thai"
-          },
-          {
-            "word": "build-can-speak-thai"
-          },
-          {
-            "phrase": "speak-a-little-thai"
-          }
-        ],
-        "meaning": "speak",
-        "tones": {
-          "male": ["falling", "mid", "falling", "high"],
-          "female": ["falling", "mid", "falling", "high"]
-        }
-      }
-    ]
-  },
-  {
-    "id": "introducing-yourself",
-    "automatedChecksPassed": true,
-    "spotCheck": null,
-    "isWhole": true,
-    "topic": {
-      "title": "Getting to know people",
-      "access": "free",
-      "story": "You and Bee tell each other where you are from and how you are. In “Your first conversation” you get to know each other in one talk. Later you eat together and talk about work.",
-      "canSay": "You can say where you are from and what you do, and ask the same, in Thai.",
-      "cultureNotes": [],
-      "scenes": [
-        {
-          "id": "where-you-are-from",
-          "title": "Meeting somebody new",
-          "phrases": [
-            "where-from",
-            "from-uk",
-            "live-here",
-            "on-holiday",
-            "three-days",
-            "nice-to-meet-you"
-          ]
-        },
-        {
-          "id": "how-are-you",
-          "title": "Small talk",
-          "phrases": ["hows-it-going", "im-good", "do-you-like-thailand", "yes-i-like-it"]
-        },
-        {
-          "id": "out-with-bee",
-          "title": "Out with Bee",
-          "phrases": [
-            "eaten-yet",
-            "eaten-already",
-            "not-yet-hungry",
-            "so-hot-today",
-            "table-for-two",
-            "delicious",
-            "where-toilet"
-          ]
-        },
-        {
-          "id": "what-you-do",
-          "title": "What you do",
-          "phrases": [
-            "what-do-you-do",
-            "work-online",
-            "im-a-teacher",
-            "work-at-a-company",
-            "studying",
-            "retired"
-          ]
-        }
-      ],
-      "bestKnown": "where-from",
-      "strokes": {
-        "male": [
-          {
-            "tone": "mid",
-            "joinsNext": false
-          },
-          {
-            "tone": "low",
-            "joinsNext": false
-          },
-          {
-            "tone": "rising",
-            "joinsNext": false
-          },
-          {
-            "tone": "high",
-            "joinsNext": false
-          }
-        ],
-        "female": [
-          {
-            "tone": "mid",
-            "joinsNext": false
-          },
-          {
-            "tone": "low",
-            "joinsNext": false
-          },
-          {
-            "tone": "rising",
-            "joinsNext": false
-          },
-          {
-            "tone": "high",
-            "joinsNext": false
-          }
-        ]
-      },
-      "hasPreviewAudio": true
-    },
-    "phrases": [
-      {
-        "id": "where-from",
-        "status": "generated",
-        "meaning": "Where are you from?",
-        "tones": {
-          "male": "mid",
-          "female": "mid"
-        },
-        "replies": 2
-      },
-      {
-        "id": "from-uk",
-        "status": "generated",
-        "meaning": "I'm from the UK.",
-        "tones": {
-          "male": "mid",
-          "female": "mid"
-        },
-        "replies": 2
-      },
-      {
-        "id": "live-here",
-        "status": "generated",
-        "meaning": "I live here.",
-        "tones": {
-          "male": "low",
-          "female": "low"
-        },
-        "replies": 2
-      },
-      {
-        "id": "on-holiday",
-        "status": "generated",
-        "meaning": "I'm here on holiday.",
-        "tones": {
-          "male": "mid",
-          "female": "mid"
-        },
-        "replies": 2
-      },
-      {
-        "id": "three-days",
-        "status": "generated",
-        "meaning": "Three days.",
-        "tones": {
-          "male": "rising",
-          "female": "rising"
-        },
-        "replies": 2
-      },
-      {
-        "id": "nice-to-meet-you",
-        "status": "generated",
-        "meaning": "Nice to meet you.",
-        "tones": {
-          "male": "mid",
-          "female": "mid"
-        },
-        "replies": 2
-      },
-      {
-        "id": "hows-it-going",
-        "status": "generated",
-        "meaning": "How's it going?",
-        "tones": {
-          "male": "mid",
-          "female": "mid"
-        },
-        "replies": 2
-      },
-      {
-        "id": "im-good",
-        "status": "generated",
-        "meaning": "I'm good.",
-        "tones": {
-          "male": "low",
-          "female": "low"
-        },
-        "replies": 2
-      },
-      {
-        "id": "do-you-like-thailand",
-        "status": "generated",
-        "meaning": "Do you like Thailand?",
-        "tones": {
-          "male": "falling",
-          "female": "falling"
-        },
-        "replies": 2
-      },
-      {
-        "id": "yes-i-like-it",
-        "status": "generated",
-        "meaning": "Yes, I like it.",
-        "tones": {
-          "male": "falling",
-          "female": "falling"
-        },
-        "replies": 2
-      },
-      {
-        "id": "eaten-yet",
-        "status": "generated",
-        "meaning": "Have you eaten yet?",
-        "tones": {
-          "male": "mid",
-          "female": "mid"
-        },
-        "replies": 2
-      },
-      {
-        "id": "eaten-already",
-        "status": "generated",
-        "meaning": "I've eaten already.",
-        "tones": {
-          "male": "mid",
-          "female": "mid"
-        },
-        "replies": 2
-      },
-      {
-        "id": "not-yet-hungry",
-        "status": "generated",
-        "meaning": "Not yet. I'm hungry!",
-        "tones": {
-          "male": "mid",
-          "female": "mid"
-        },
-        "replies": 2
-      },
-      {
-        "id": "so-hot-today",
-        "status": "generated",
-        "meaning": "It's so hot today!",
-        "tones": {
-          "male": "mid",
-          "female": "mid"
-        },
-        "replies": 2
-      },
-      {
-        "id": "table-for-two",
-        "status": "generated",
-        "meaning": "There are two of us.",
-        "tones": {
-          "male": "rising",
-          "female": "rising"
-        },
-        "replies": 2
-      },
-      {
-        "id": "delicious",
-        "status": "generated",
-        "meaning": "It was really delicious.",
-        "tones": {
-          "male": "low",
-          "female": "low"
-        },
-        "replies": 2
-      },
-      {
-        "id": "where-toilet",
-        "status": "generated",
-        "meaning": "Where is the restroom?",
-        "tones": {
-          "male": "falling",
-          "female": "falling"
-        },
-        "replies": 2
-      },
-      {
-        "id": "what-do-you-do",
-        "status": "generated",
-        "meaning": "What do you do?",
-        "tones": {
-          "male": "mid",
-          "female": "mid"
-        },
-        "replies": 2
-      },
-      {
-        "id": "work-online",
-        "status": "generated",
-        "meaning": "I work online.",
-        "tones": {
-          "male": "mid",
-          "female": "mid"
-        },
-        "replies": 2
-      },
-      {
-        "id": "im-a-teacher",
-        "status": "generated",
-        "meaning": "I'm a teacher.",
-        "tones": {
-          "male": "mid",
-          "female": "mid"
-        },
-        "replies": 2
-      },
-      {
-        "id": "work-at-a-company",
-        "status": "generated",
-        "meaning": "I work at a company.",
-        "tones": {
-          "male": "mid",
-          "female": "mid"
-        },
-        "replies": 2
-      },
-      {
-        "id": "studying",
-        "status": "generated",
-        "meaning": "I'm studying.",
-        "tones": {
-          "male": "mid",
-          "female": "mid"
-        },
-        "replies": 2
-      },
-      {
-        "id": "retired",
-        "status": "generated",
-        "meaning": "I'm retired.",
-        "tones": {
-          "male": "low",
-          "female": "low"
-        },
-        "replies": 2
-      }
-    ],
-    "words": [
-      {
         "id": "from-australia",
         "status": "generated",
         "meaning": "I'm from Australia.",
@@ -856,6 +491,363 @@
         "meaning": "I'm from the US.",
         "isVoiced": true
       },
+      {
+        "id": "build-speak",
+        "status": "generated",
+        "meaning": "speak",
+        "isVoiced": true
+      },
+      {
+        "id": "build-speak-thai",
+        "status": "generated",
+        "meaning": "speak Thai",
+        "isVoiced": true
+      },
+      {
+        "id": "build-can-speak-thai",
+        "status": "generated",
+        "meaning": "can speak Thai",
+        "isVoiced": true
+      }
+    ],
+    "prices": [],
+    "dishes": [],
+    "buildUps": [
+      {
+        "id": "build-up-speak",
+        "steps": [
+          {
+            "word": "build-speak"
+          },
+          {
+            "word": "build-speak-thai"
+          },
+          {
+            "word": "build-can-speak-thai"
+          },
+          {
+            "phrase": "speak-a-little-thai"
+          }
+        ],
+        "meaning": "speak",
+        "tones": {
+          "male": ["falling", "mid", "falling", "high"],
+          "female": ["falling", "mid", "falling", "high"]
+        }
+      }
+    ]
+  },
+  {
+    "id": "introducing-yourself",
+    "automatedChecksPassed": true,
+    "spotCheck": null,
+    "isWhole": true,
+    "topic": {
+      "title": "Getting to know people",
+      "access": "free",
+      "story": "You and Bee tell each other where you are from and how you are. In “Your first conversation” you get to know each other in one talk. Later you eat together and talk about work.",
+      "canSay": "You can say where you are from and what you do, and ask the same, in Thai.",
+      "cultureNotes": [],
+      "scenes": [
+        {
+          "id": "where-you-are-from",
+          "title": "Meeting somebody new",
+          "phrases": ["where-from", "live-here", "on-holiday", "three-days", "nice-to-meet-you"]
+        },
+        {
+          "id": "how-are-you",
+          "title": "Small talk",
+          "phrases": [
+            "hows-it-going",
+            "im-good",
+            "do-you-like-thailand",
+            "yes-i-like-it",
+            "what-do-you-do"
+          ]
+        },
+        {
+          "id": "out-with-bee",
+          "title": "Out with Bee",
+          "phrases": [
+            "eaten-yet",
+            "eaten-already",
+            "not-yet-hungry",
+            "so-hot-today",
+            "table-for-two",
+            "delicious",
+            "where-toilet"
+          ]
+        },
+        {
+          "id": "what-you-do",
+          "title": "What you do",
+          "phrases": ["work-online", "im-a-teacher", "work-at-a-company", "studying", "retired"]
+        }
+      ],
+      "bestKnown": "where-from",
+      "strokes": {
+        "male": [
+          {
+            "tone": "mid",
+            "joinsNext": false
+          },
+          {
+            "tone": "low",
+            "joinsNext": false
+          },
+          {
+            "tone": "rising",
+            "joinsNext": false
+          },
+          {
+            "tone": "high",
+            "joinsNext": false
+          }
+        ],
+        "female": [
+          {
+            "tone": "mid",
+            "joinsNext": false
+          },
+          {
+            "tone": "low",
+            "joinsNext": false
+          },
+          {
+            "tone": "rising",
+            "joinsNext": false
+          },
+          {
+            "tone": "high",
+            "joinsNext": false
+          }
+        ]
+      },
+      "hasPreviewAudio": true
+    },
+    "phrases": [
+      {
+        "id": "where-from",
+        "status": "generated",
+        "meaning": "Where are you from?",
+        "tones": {
+          "male": "mid",
+          "female": "mid"
+        },
+        "replies": 2
+      },
+      {
+        "id": "live-here",
+        "status": "generated",
+        "meaning": "I live here.",
+        "tones": {
+          "male": "low",
+          "female": "low"
+        },
+        "replies": 2
+      },
+      {
+        "id": "on-holiday",
+        "status": "generated",
+        "meaning": "I'm here on holiday.",
+        "tones": {
+          "male": "mid",
+          "female": "mid"
+        },
+        "replies": 2
+      },
+      {
+        "id": "three-days",
+        "status": "generated",
+        "meaning": "Three days.",
+        "tones": {
+          "male": "rising",
+          "female": "rising"
+        },
+        "replies": 2
+      },
+      {
+        "id": "nice-to-meet-you",
+        "status": "generated",
+        "meaning": "Nice to meet you.",
+        "tones": {
+          "male": "mid",
+          "female": "mid"
+        },
+        "replies": 2
+      },
+      {
+        "id": "hows-it-going",
+        "status": "generated",
+        "meaning": "How's it going?",
+        "tones": {
+          "male": "mid",
+          "female": "mid"
+        },
+        "replies": 2
+      },
+      {
+        "id": "im-good",
+        "status": "generated",
+        "meaning": "I'm good.",
+        "tones": {
+          "male": "low",
+          "female": "low"
+        },
+        "replies": 2
+      },
+      {
+        "id": "do-you-like-thailand",
+        "status": "generated",
+        "meaning": "Do you like Thailand?",
+        "tones": {
+          "male": "falling",
+          "female": "falling"
+        },
+        "replies": 2
+      },
+      {
+        "id": "yes-i-like-it",
+        "status": "generated",
+        "meaning": "Yes, I like it.",
+        "tones": {
+          "male": "falling",
+          "female": "falling"
+        },
+        "replies": 2
+      },
+      {
+        "id": "what-do-you-do",
+        "status": "generated",
+        "meaning": "What do you do?",
+        "tones": {
+          "male": "mid",
+          "female": "mid"
+        },
+        "replies": 2
+      },
+      {
+        "id": "eaten-yet",
+        "status": "generated",
+        "meaning": "Have you eaten yet?",
+        "tones": {
+          "male": "mid",
+          "female": "mid"
+        },
+        "replies": 2
+      },
+      {
+        "id": "eaten-already",
+        "status": "generated",
+        "meaning": "I've eaten already.",
+        "tones": {
+          "male": "mid",
+          "female": "mid"
+        },
+        "replies": 2
+      },
+      {
+        "id": "not-yet-hungry",
+        "status": "generated",
+        "meaning": "Not yet. I'm hungry!",
+        "tones": {
+          "male": "mid",
+          "female": "mid"
+        },
+        "replies": 2
+      },
+      {
+        "id": "so-hot-today",
+        "status": "generated",
+        "meaning": "It's so hot today!",
+        "tones": {
+          "male": "mid",
+          "female": "mid"
+        },
+        "replies": 2
+      },
+      {
+        "id": "table-for-two",
+        "status": "generated",
+        "meaning": "There are two of us.",
+        "tones": {
+          "male": "rising",
+          "female": "rising"
+        },
+        "replies": 2
+      },
+      {
+        "id": "delicious",
+        "status": "generated",
+        "meaning": "It was really delicious.",
+        "tones": {
+          "male": "low",
+          "female": "low"
+        },
+        "replies": 2
+      },
+      {
+        "id": "where-toilet",
+        "status": "generated",
+        "meaning": "Where is the restroom?",
+        "tones": {
+          "male": "falling",
+          "female": "falling"
+        },
+        "replies": 2
+      },
+      {
+        "id": "work-online",
+        "status": "generated",
+        "meaning": "I work online.",
+        "tones": {
+          "male": "mid",
+          "female": "mid"
+        },
+        "replies": 2
+      },
+      {
+        "id": "im-a-teacher",
+        "status": "generated",
+        "meaning": "I'm a teacher.",
+        "tones": {
+          "male": "mid",
+          "female": "mid"
+        },
+        "replies": 2
+      },
+      {
+        "id": "work-at-a-company",
+        "status": "generated",
+        "meaning": "I work at a company.",
+        "tones": {
+          "male": "mid",
+          "female": "mid"
+        },
+        "replies": 2
+      },
+      {
+        "id": "studying",
+        "status": "generated",
+        "meaning": "I'm studying.",
+        "tones": {
+          "male": "mid",
+          "female": "mid"
+        },
+        "replies": 2
+      },
+      {
+        "id": "retired",
+        "status": "generated",
+        "meaning": "I'm retired.",
+        "tones": {
+          "male": "low",
+          "female": "low"
+        },
+        "replies": 2
+      }
+    ],
+    "words": [
       {
         "id": "im-a-nurse",
         "status": "generated",

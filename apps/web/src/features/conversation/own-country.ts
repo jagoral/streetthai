@@ -1,7 +1,7 @@
 import {
   conversationCountries,
   conversationPhrases,
-  conversationTopic,
+  helloTopic,
   moreConversationCountries,
   type ContentCatalog,
   type LibraryLists,
@@ -31,7 +31,7 @@ export function contentWithCountry(
 
   const own = withOwnCards(
     content,
-    conversationTopic,
+    helloTopic,
     new Map([
       [
         exampleCountry,

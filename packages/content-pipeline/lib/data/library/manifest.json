@@ -12,7 +12,14 @@
           {
             "id": "say-hello",
             "title": "Say hello",
-            "phrases": ["hello", "my-name-sam", "whats-your-name", "and-you", "thank-you"]
+            "phrases": [
+              "hello",
+              "my-name-sam",
+              "from-uk",
+              "whats-your-name",
+              "and-you",
+              "thank-you"
+            ]
           },
           {
             "id": "when-you-are-stuck",
@@ -91,6 +98,22 @@
             "They may reply: Where are you from?",
             "What a Learner swaps in: your first name or nickname",
             "From an earlier review: Keep the line, the Word Meanings and the replies. The tip, in exactly these words: Put your own first name or nickname in place of sɛɛm. Thai often leaves out I, my and you."
+          ]
+        },
+        {
+          "kind": "phrase",
+          "id": "from-uk",
+          "situation": "First words, Say hello",
+          "intent": "Tell a new neighbour who lives in the same small lane which country you are from.",
+          "sentence": "statement",
+          "replies": 2,
+          "notes": [
+            "The line means: I'm from the UK.",
+            "Said to: A neighbour. Address: A family word by age (older or younger sibling, aunt or uncle), or no word for \"you\" at all.",
+            "They may reply: What's your name?",
+            "They may reply: I'm from Chiang Mai.",
+            "What a Learner swaps in: your country, from the Countries Word Set",
+            "From an earlier review: Keep the line, the Word Meanings and the tip. The first reply is the reply 'What's your name?' of the card 'Sorry, what?', word for word, because the learner knows the answer from the first day. The second is the first reply of the card 'Where are you from?'."
           ]
         },
         {
@@ -406,479 +429,6 @@
         },
         {
           "kind": "word",
-          "id": "build-speak",
-          "situation": "A step of the Build-up for \"speak\"",
-          "intent": "Say \"speak\" on its own.",
-          "sentence": "statement"
-        },
-        {
-          "kind": "word",
-          "id": "build-speak-thai",
-          "situation": "A step of the Build-up for \"speak\"",
-          "intent": "Say \"speak Thai\" on its own.",
-          "sentence": "statement"
-        },
-        {
-          "kind": "word",
-          "id": "build-can-speak-thai",
-          "situation": "A step of the Build-up for \"speak\"",
-          "intent": "Say \"can speak Thai\" on its own.",
-          "sentence": "statement"
-        }
-      ],
-      "buildUps": [
-        {
-          "id": "build-up-speak",
-          "steps": [
-            {
-              "word": "build-speak"
-            },
-            {
-              "word": "build-speak-thai"
-            },
-            {
-              "word": "build-can-speak-thai"
-            },
-            {
-              "phrase": "speak-a-little-thai"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "introducing-yourself",
-      "title": "Getting to know people",
-      "about": {
-        "access": "free",
-        "story": "You and Bee tell each other where you are from and how you are. In “Your first conversation” you get to know each other in one talk. Later you eat together and talk about work.",
-        "canSay": "You can say where you are from and what you do, and ask the same, in Thai.",
-        "cultureNotes": [],
-        "scenes": [
-          {
-            "id": "where-you-are-from",
-            "title": "Meeting somebody new",
-            "phrases": [
-              "where-from",
-              "from-uk",
-              "live-here",
-              "on-holiday",
-              "three-days",
-              "nice-to-meet-you"
-            ]
-          },
-          {
-            "id": "how-are-you",
-            "title": "Small talk",
-            "phrases": ["hows-it-going", "im-good", "do-you-like-thailand", "yes-i-like-it"]
-          },
-          {
-            "id": "out-with-bee",
-            "title": "Out with Bee",
-            "phrases": [
-              "eaten-yet",
-              "eaten-already",
-              "not-yet-hungry",
-              "so-hot-today",
-              "table-for-two",
-              "delicious",
-              "where-toilet"
-            ]
-          },
-          {
-            "id": "what-you-do",
-            "title": "What you do",
-            "phrases": [
-              "what-do-you-do",
-              "work-online",
-              "im-a-teacher",
-              "work-at-a-company",
-              "studying",
-              "retired"
-            ]
-          }
-        ],
-        "bestKnown": "where-from",
-        "goodToKnow": {
-          "live-here": {
-            "title": "The Thai name of Bangkok",
-            "text": "In Thai, Bangkok has another name: grung-têep. That is what most Thai people say when they talk about the city. In English letters you will also see it as Krung Thep.",
-            "confirmedBy": "ai"
-          },
-          "eaten-already": {
-            "title": "Older than hello",
-            "text": "As a greeting, sà-wàt-dii, hello, is less than a hundred years old: a scholar introduced it in the 1930s. Before that, people asked questions such as “Have you eaten yet?”, and many still do.",
-            "confirmedBy": "ai"
-          }
-        }
-      },
-      "nativeReads": "sample",
-      "isTestOnly": false,
-      "items": [
-        {
-          "kind": "phrase",
-          "id": "where-from",
-          "situation": "Getting to know people, Meeting somebody new",
-          "intent": "Ask which country or province someone comes from.",
-          "sentence": "question",
-          "replies": 2,
-          "notes": [
-            "The line means: Where are you from?",
-            "Said to: Someone you have just met. Address: Their nickname once you know it. Before that, older sibling when unsure.",
-            "They may reply: I'm from Chiang Mai.",
-            "They may reply: I'm from Bangkok. And you?",
-            "A word-for-word translation goes wrong here.",
-            "From an earlier review: The line is maa jàak nǎi, with the same Thai and Word Meanings as the question that the neighbour asks on the card 'My name's Sam.', because the learner answers with maa jàak and a country. The first reply answers with the same words: maa jàak and Chiang Mai. The second is the old second reply, word for word. The tip, in exactly these words: You will also hear bpen kon tîi-nǎi, which asks the same. Maa jàak nǎi can also mean “Where have you just been?”"
-          ]
-        },
-        {
-          "kind": "phrase",
-          "id": "from-uk",
-          "situation": "Getting to know people, Meeting somebody new",
-          "intent": "Tell a new neighbour who lives in the same small lane which country you are from.",
-          "sentence": "statement",
-          "replies": 2,
-          "notes": [
-            "The line means: I'm from the UK.",
-            "Said to: A neighbour. Address: A family word by age (older or younger sibling, aunt or uncle), or no word for \"you\" at all.",
-            "They may reply: What's your name?",
-            "They may reply: I'm from Chiang Mai.",
-            "What a Learner swaps in: your country, from the Countries Word Set",
-            "From an earlier review: Keep the line, the Word Meanings and the tip. The first reply is the reply 'What's your name?' of the card 'Sorry, what?', word for word, because the learner knows the answer from the first day. The second is the first reply of the card 'Where are you from?', so two cards in a row do not open with the same answer."
-          ]
-        },
-        {
-          "kind": "phrase",
-          "id": "live-here",
-          "situation": "Getting to know people, Meeting somebody new",
-          "intent": "Say that you live in this place and are not a tourist. The opposite of being here on holiday.",
-          "sentence": "statement",
-          "replies": 2,
-          "notes": [
-            "The line means: I live here.",
-            "Said to: Someone you have just met. Address: Their nickname once you know it. Before that, older sibling when unsure.",
-            "They may reply: Where are you from?",
-            "They may reply: Have you been here long?",
-            "From an earlier review: Keep the line and the Word Meanings. The first reply is word for word the reply 'Where are you from?' of the phrase on-holiday; the second is the line of the card 'How long have you been here?', word for word, with English that is closer to it, because it starts with the same words as this card, and the card 'Three days.' answers it. The tip, in exactly these words: Here yùu means “live”. The line can also mean that you are here now. To name the city, say yùu grung-têep, I live in Bangkok."
-          ]
-        },
-        {
-          "kind": "phrase",
-          "id": "on-holiday",
-          "situation": "Getting to know people, Meeting somebody new",
-          "intent": "Say why you came to Thailand: to travel.",
-          "sentence": "statement",
-          "replies": 2,
-          "notes": [
-            "The line means: I'm here on holiday.",
-            "Said to: Someone you have just met. Address: Their nickname once you know it. Before that, older sibling when unsure.",
-            "They may reply: Where are you from?",
-            "They may reply: How many days have you been here?",
-            "What a Learner swaps in: work, or to study",
-            "From an earlier review: Keep the line and the Word Meanings, the tip and the first reply. The second reply asks how many days the visitor has been here so far, in the short spoken form: come, how many, day, already. The card 'Three days.' answers it."
-          ]
-        },
-        {
-          "kind": "phrase",
-          "id": "three-days",
-          "situation": "Getting to know people, Meeting somebody new",
-          "intent": "Answer \"How many days have you been here?\" with the shortest natural line: the number and day.",
-          "sentence": "statement",
-          "replies": 2,
-          "notes": [
-            "The line means: Three days.",
-            "Said to: Someone you have just met. Address: Their nickname once you know it. Before that, older sibling when unsure.",
-            "They may reply: You speak really well!",
-            "They may reply: Do you like Thailand?",
-            "What a Learner swaps in: any number, from the Numbers Word Set",
-            "From an earlier review: The line is the line of the card 'For three days.', word for word. The first reply is the reply 'You speak really well!' of the card 'I can speak a little Thai.', word for word, because the learner knows its words by then. The second is the question of the card 'Do you like Thailand?', word for word. The tip, in exactly these words: Change sǎam for your own number: sɔ̌ɔng wan, two days. It answers gìi wan, how many days, and also “Have you been here long?”."
-          ]
-        },
-        {
-          "kind": "phrase",
-          "id": "nice-to-meet-you",
-          "situation": "Getting to know people, Meeting somebody new",
-          "intent": "Say you are pleased to meet someone, once names are known.",
-          "sentence": "statement",
-          "replies": 2,
-          "notes": [
-            "The line means: Nice to meet you.",
-            "Said to: Someone you have just met. Address: Their nickname once you know it. Before that, older sibling when unsure.",
-            "They may reply: Nice to meet you too.",
-            "They may reply: What do you do?",
-            "The wrong register can offend or mislead here.",
-            "How locals use it: More formal than in English. A smile and a hello often do the job.",
-            "From an earlier review: Keep the line, the Word Meanings, the tip and the first reply. The second reply is tam-ngaan à-rai, with the same Thai as the card 'What do you do?'."
-          ]
-        },
-        {
-          "kind": "phrase",
-          "id": "hows-it-going",
-          "situation": "Getting to know people, Small talk",
-          "intent": "A casual \"How have you been?\" to a friend, not the textbook \"How are you?\".",
-          "sentence": "question",
-          "replies": 2,
-          "notes": [
-            "The line means: How's it going?",
-            "Said to: A Thai friend, such as Nat. Address: Their nickname.",
-            "They may reply: I'm good.",
-            "They may reply: Busy with work.",
-            "A word-for-word translation goes wrong here.",
-            "How locals use it: For friends you have not seen for some days. Thais say it less often than English speakers do.",
-            "From an earlier review: Keep the line, the Word Meanings and the replies. The tip: keep it for friends you have not seen for some days, and learn it as one piece, because the words do not match the English."
-          ]
-        },
-        {
-          "kind": "phrase",
-          "id": "im-good",
-          "situation": "Getting to know people, Small talk",
-          "intent": "The short, relaxed answer to \"How's it going?\".",
-          "sentence": "statement",
-          "replies": 2,
-          "notes": [
-            "The line means: I'm good.",
-            "Said to: A Thai friend, such as Nat. Address: Their nickname.",
-            "They may reply: Good to hear!",
-            "They may reply: Have you eaten yet?",
-            "From an earlier review: Keep the line and the Word Meanings, the tip and the first reply. The second reply is the question of the card 'Have you eaten yet?', word for word, because the learner can answer it."
-          ]
-        },
-        {
-          "kind": "phrase",
-          "id": "do-you-like-thailand",
-          "situation": "Getting to know people, Small talk",
-          "intent": "Ask the simple question that everybody asks a visitor: like, Thailand, or not. The learner hears it often and can ask it about another place.",
-          "sentence": "question",
-          "replies": 2,
-          "notes": [
-            "The line means: Do you like Thailand?",
-            "Said to: Someone you have just met. Address: Their nickname once you know it. Before that, older sibling when unsure.",
-            "They may reply: Yes, I like it.",
-            "They may reply: I really like it.",
-            "From an earlier review: Keep the line, the Word Meanings and the replies. The tip, in exactly these words: Mái makes this a yes or no question. It is neutral, not impatient like the English “or not?”. With another place: chɔ̂ɔp chiang-mài mái."
-          ]
-        },
-        {
-          "kind": "phrase",
-          "id": "yes-i-like-it",
-          "situation": "Getting to know people, Small talk",
-          "intent": "Answer yes to \"Do you like Thailand?\" the way Thai does it: say the verb again, and nothing else. There is no word for yes in the line.",
-          "sentence": "statement",
-          "replies": 2,
-          "notes": [
-            "The line means: Yes, I like it.",
-            "Said to: Someone you have just met. Address: Their nickname once you know it. Before that, older sibling when unsure.",
-            "They may reply: Thank you!",
-            "They may reply: I'm so glad!",
-            "A word-for-word translation goes wrong here.",
-            "From an earlier review: Keep the line and the Word Meanings. The first reply is a simple thank you, kɔ̀ɔp-kun, as people say it when a visitor likes their country, with the same Thai as the card 'Thank you.'. The second is the present second reply, word for word. The tip, in exactly these words: To this question, yes is just chɔ̂ɔp and no is mâi chɔ̂ɔp. Thai often says yes by repeating the main word of the question."
-          ]
-        },
-        {
-          "kind": "phrase",
-          "id": "eaten-yet",
-          "situation": "Getting to know people, Out with Bee",
-          "intent": "The everyday greeting about eating. It must sound like hello, not like a dinner invitation. Use the short form that people say every day: eat, meal, or, not yet. Leave out the word for \"already\".",
-          "sentence": "question",
-          "replies": 2,
-          "notes": [
-            "The line means: Have you eaten yet?",
-            "Said to: A food vendor, such as Lek. Address: Older sibling, or aunt or uncle for someone your parents' age.",
-            "They may reply: I've eaten already.",
-            "They may reply: Not yet. Have you?",
-            "A word-for-word translation goes wrong here.",
-            "How locals use it: A greeting between people who know each other. It is not an invitation to eat.",
-            "From an earlier review: Keep the line, the Word Meanings and the replies. The tip, in exactly these words: Gin kâao means to eat any meal, though kâao is rice. People often say this as a hello, not as an invitation."
-          ]
-        },
-        {
-          "kind": "phrase",
-          "id": "eaten-already",
-          "situation": "Getting to know people, Out with Bee",
-          "intent": "The short, friendly answer to \"Have you eaten yet?\".",
-          "sentence": "statement",
-          "replies": 2,
-          "notes": [
-            "The line means: I've eaten already.",
-            "Said to: A food vendor, such as Lek. Address: Older sibling, or aunt or uncle for someone your parents' age.",
-            "They may reply: What did you have?",
-            "They may reply: Good to hear!",
-            "From an earlier review: Keep the line and the Word Meanings and the first reply. The second reply is the first reply of the card 'I'm good.', word for word. The tip, in exactly these words: In gin kâao lɛ́ɛo, lɛ́ɛo means already. In lɛ́ɛo pîi lâ, and you?, it means and. If asked what you had, name a dish: pàt tai."
-          ]
-        },
-        {
-          "kind": "phrase",
-          "id": "not-yet-hungry",
-          "situation": "Getting to know people, Out with Bee",
-          "intent": "The other answer to \"Have you eaten yet?\": not yet, and hungry.",
-          "sentence": "statement",
-          "replies": 2,
-          "notes": [
-            "The line means: Not yet. I'm hungry!",
-            "Said to: A food vendor, such as Lek. Address: Older sibling, or aunt or uncle for someone your parents' age.",
-            "They may reply: Come and eat!",
-            "They may reply: What would you like?",
-            "From an earlier review: Use the meaning \"now\" for the last word, because the hunger is new. The tip, in exactly these words: Lɛ́ɛo says that it has happened: gin lɛ́ɛo, I've eaten; hǐu lɛ́ɛo, I've got hungry. Not hungry? Say only yang ləəi, not yet."
-          ]
-        },
-        {
-          "kind": "phrase",
-          "id": "so-hot-today",
-          "situation": "Getting to know people, Out with Bee",
-          "intent": "The safest small talk in Thailand: today's heat.",
-          "sentence": "statement",
-          "replies": 2,
-          "notes": [
-            "The line means: It's so hot today!",
-            "Said to: A neighbour. Address: A family word by age (older or younger sibling, aunt or uncle), or no word for \"you\" at all.",
-            "They may reply: It really is!",
-            "They may reply: I think it'll rain later.",
-            "From an earlier review: Keep the line, the Word Meanings and the replies. The tip, in exactly these words: Jang, so, fits other words too: à-rɔ̀i jang, so delicious! The weather is an easy way to start a chat with anyone."
-          ]
-        },
-        {
-          "kind": "phrase",
-          "id": "table-for-two",
-          "situation": "Getting to know people, Out with Bee",
-          "intent": "Tell the staff how many people need a table.",
-          "sentence": "statement",
-          "replies": 2,
-          "notes": [
-            "The line means: There are two of us.",
-            "Said to: A food vendor, such as Lek. Address: Older sibling, or aunt or uncle for someone your parents' age.",
-            "They may reply: Two people, right?",
-            "They may reply: Sit anywhere you like.",
-            "A word-for-word translation goes wrong here.",
-            "From an earlier review: Keep the line and the Word Meanings. The first reply repeats the number to check it, short: sɔ̌ɔng kon and ná. The second is the old first reply, word for word. The tip, in exactly these words: Swap in your own number, such as sǎam kon for three people. Alone? Kon diao, only one person, says that nobody else is coming."
-          ]
-        },
-        {
-          "kind": "phrase",
-          "id": "delicious",
-          "situation": "Getting to know people, Out with Bee",
-          "intent": "Finished eating at a street food stall. Tell the cook the food was very good.",
-          "sentence": "statement",
-          "replies": 2,
-          "notes": [
-            "The line means: It was really delicious.",
-            "Said to: A food vendor, such as Lek. Address: Older sibling, or aunt or uncle for someone your parents' age.",
-            "They may reply: Come back again next time!",
-            "They may reply: Would you like another plate?",
-            "How locals use it: The polite version, for any cook.",
-            "From an earlier review: Keep the line, the Word Meanings and the replies. The tip, in exactly these words: Say it when you finish eating. Offered another plate? Say ao with your polite word to take it, or ìm lɛ́ɛo, I'm full."
-          ]
-        },
-        {
-          "kind": "phrase",
-          "id": "where-toilet",
-          "situation": "Getting to know people, Out with Bee",
-          "intent": "In a restaurant or shopping mall. Ask where the toilet is.",
-          "sentence": "question",
-          "replies": 2,
-          "notes": [
-            "The line means: Where is the restroom?",
-            "Said to: A stranger. Address: Older sibling when you need to get their attention.",
-            "They may reply: It's on the second floor.",
-            "They may reply: Go straight, then turn right.",
-            "From an earlier review: Keep the line, the Word Meanings and the replies. The tip, in exactly these words: Put yùu nǎi after any place to ask where it is. The answer can be fast, so watch where they point."
-          ]
-        },
-        {
-          "kind": "phrase",
-          "id": "what-do-you-do",
-          "situation": "Getting to know people, What you do",
-          "intent": "Ask about someone's job.",
-          "sentence": "question",
-          "replies": 2,
-          "notes": [
-            "The line means: What do you do?",
-            "Said to: Someone you have just met. Address: Their nickname once you know it. Before that, older sibling when unsure.",
-            "They may reply: I work online.",
-            "They may reply: I sell clothes at the market.",
-            "From an earlier review: Keep the line, the Word Meanings and the tip. The first reply is the line of the next card, 'I work online.', with the same Thai. The second is the one about selling clothes, word for word."
-          ]
-        },
-        {
-          "kind": "phrase",
-          "id": "work-online",
-          "situation": "Getting to know people, What you do",
-          "intent": "Say you work on your laptop over the internet.",
-          "sentence": "statement",
-          "replies": 2,
-          "notes": [
-            "The line means: I work online.",
-            "Said to: Someone you have just met. Address: Their nickname once you know it. Before that, older sibling when unsure.",
-            "They may reply: What kind of work?",
-            "They may reply: That's great, you can work anywhere!",
-            "What a Learner swaps in: your job",
-            "From an earlier review: Keep the line, the Word Meanings and the tip. Keep both replies word for word, but put the question about the kind of work first, because it is the easier one."
-          ]
-        },
-        {
-          "kind": "phrase",
-          "id": "im-a-teacher",
-          "situation": "Getting to know people, What you do",
-          "intent": "Answer the question about your job with the name of the job: be, then the job.",
-          "sentence": "statement",
-          "replies": 2,
-          "notes": [
-            "The line means: I'm a teacher.",
-            "Said to: Someone you have just met. Address: Their nickname once you know it. Before that, older sibling when unsure.",
-            "They may reply: Do you teach in Thailand?",
-            "They may reply: Great!",
-            "A word-for-word translation goes wrong here.",
-            "What a Learner swaps in: your job",
-            "From an earlier review: Keep the line and the Word Meanings. The tip, in exactly these words: Is your job not listed here? Say it in English, then ask paa-sǎa tai pûut wâa yang-ngai, how do you say it in Thai? The first reply is the present second one, word for word. The second is the reply 'Great!' of the card 'The rain has stopped.', word for word."
-          ]
-        },
-        {
-          "kind": "phrase",
-          "id": "work-at-a-company",
-          "situation": "Getting to know people, What you do",
-          "intent": "Answer the question about your job when you are employed in an office. Two words are enough: work and company.",
-          "sentence": "statement",
-          "replies": 2,
-          "notes": [
-            "The line means: I work at a company.",
-            "Said to: Someone you have just met. Address: Their nickname once you know it. Before that, older sibling when unsure.",
-            "They may reply: Whereabouts is your company?",
-            "They may reply: What kind of work?",
-            "What a Learner swaps in: the place you work at",
-            "From an earlier review: Keep the line and the Word Meanings, the tip and the first reply. The second reply is the reply 'What kind of work?' of the card 'I work online.', word for word, because the learner can answer it with a job. Not 'You live here, right?', which would ask where the company is, and not 'Great!', which is too strong for a plain office job."
-          ]
-        },
-        {
-          "kind": "phrase",
-          "id": "studying",
-          "situation": "Getting to know people, What you do",
-          "intent": "Answer the question about your job when you are a student. Say only that you are studying at the moment, in two short words, without the subject.",
-          "sentence": "statement",
-          "replies": 2,
-          "notes": [
-            "The line means: I'm studying.",
-            "Said to: Someone you have just met. Address: Their nickname once you know it. Before that, older sibling when unsure.",
-            "They may reply: What are you studying?",
-            "They may reply: Which year are you in?",
-            "From an earlier review: The Word Meaning of rian is learn, as on the card about learning Thai. The second reply asks with rian bpii nǎi. Keep the rest of the first version: rian and yùu. The tip, in exactly these words: Yùu after the action means it is going on now, or these days. Bpii sɔ̌ɔng is second year, but sɔ̌ɔng bpii is two years."
-          ]
-        },
-        {
-          "kind": "phrase",
-          "id": "retired",
-          "situation": "Getting to know people, What you do",
-          "intent": "Answer the question about your job when you have stopped working because of your age.",
-          "sentence": "statement",
-          "replies": 2,
-          "notes": [
-            "The line means: I'm retired.",
-            "Said to: Someone you have just met. Address: Their nickname once you know it. Before that, older sibling when unsure.",
-            "They may reply: What did you do before?",
-            "They may reply: You don't look old enough to be retired!",
-            "From an earlier review: Keep the line, the Word Meanings and the tip. The first reply is a short question about the old job, with the words for work and what that the learner knows. Keep it word for word. The second says that the learner does not look old enough yet: a reader found the line stiff without yang, not yet, after the word for look."
-          ]
-        },
-        {
-          "kind": "word",
           "id": "from-australia",
           "situation": "The phrase \"I'm from the UK.\" with another word in it",
           "intent": "Say \"I'm from Australia.\" on its own.",
@@ -1172,6 +722,455 @@
           "notes": [
             "It is a whole sentence, said to: A neighbour. End the line with *.",
             "Everything but that one word is the same as in the phrase."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "build-speak",
+          "situation": "A step of the Build-up for \"speak\"",
+          "intent": "Say \"speak\" on its own.",
+          "sentence": "statement"
+        },
+        {
+          "kind": "word",
+          "id": "build-speak-thai",
+          "situation": "A step of the Build-up for \"speak\"",
+          "intent": "Say \"speak Thai\" on its own.",
+          "sentence": "statement"
+        },
+        {
+          "kind": "word",
+          "id": "build-can-speak-thai",
+          "situation": "A step of the Build-up for \"speak\"",
+          "intent": "Say \"can speak Thai\" on its own.",
+          "sentence": "statement"
+        }
+      ],
+      "buildUps": [
+        {
+          "id": "build-up-speak",
+          "steps": [
+            {
+              "word": "build-speak"
+            },
+            {
+              "word": "build-speak-thai"
+            },
+            {
+              "word": "build-can-speak-thai"
+            },
+            {
+              "phrase": "speak-a-little-thai"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "introducing-yourself",
+      "title": "Getting to know people",
+      "about": {
+        "access": "free",
+        "story": "You and Bee tell each other where you are from and how you are. In “Your first conversation” you get to know each other in one talk. Later you eat together and talk about work.",
+        "canSay": "You can say where you are from and what you do, and ask the same, in Thai.",
+        "cultureNotes": [],
+        "scenes": [
+          {
+            "id": "where-you-are-from",
+            "title": "Meeting somebody new",
+            "phrases": ["where-from", "live-here", "on-holiday", "three-days", "nice-to-meet-you"]
+          },
+          {
+            "id": "how-are-you",
+            "title": "Small talk",
+            "phrases": [
+              "hows-it-going",
+              "im-good",
+              "do-you-like-thailand",
+              "yes-i-like-it",
+              "what-do-you-do"
+            ]
+          },
+          {
+            "id": "out-with-bee",
+            "title": "Out with Bee",
+            "phrases": [
+              "eaten-yet",
+              "eaten-already",
+              "not-yet-hungry",
+              "so-hot-today",
+              "table-for-two",
+              "delicious",
+              "where-toilet"
+            ]
+          },
+          {
+            "id": "what-you-do",
+            "title": "What you do",
+            "phrases": ["work-online", "im-a-teacher", "work-at-a-company", "studying", "retired"]
+          }
+        ],
+        "bestKnown": "where-from",
+        "goodToKnow": {
+          "live-here": {
+            "title": "The Thai name of Bangkok",
+            "text": "In Thai, Bangkok has another name: grung-têep. That is what most Thai people say when they talk about the city. In English letters you will also see it as Krung Thep.",
+            "confirmedBy": "ai"
+          },
+          "eaten-already": {
+            "title": "Older than hello",
+            "text": "As a greeting, sà-wàt-dii, hello, is less than a hundred years old: a scholar introduced it in the 1930s. Before that, people asked questions such as “Have you eaten yet?”, and many still do.",
+            "confirmedBy": "ai"
+          }
+        }
+      },
+      "nativeReads": "sample",
+      "isTestOnly": false,
+      "items": [
+        {
+          "kind": "phrase",
+          "id": "where-from",
+          "situation": "Getting to know people, Meeting somebody new",
+          "intent": "Ask which country or province someone comes from.",
+          "sentence": "question",
+          "replies": 2,
+          "notes": [
+            "The line means: Where are you from?",
+            "Said to: Someone you have just met. Address: Their nickname once you know it. Before that, older sibling when unsure.",
+            "They may reply: I'm from Chiang Mai.",
+            "They may reply: I'm from Bangkok. And you?",
+            "A word-for-word translation goes wrong here.",
+            "From an earlier review: The line is maa jàak nǎi, with the same Thai and Word Meanings as the question that the neighbour asks on the card 'My name's Sam.', because the learner answers with maa jàak and a country. The first reply answers with the same words: maa jàak and Chiang Mai. The second is the old second reply, word for word. The tip, in exactly these words: You will also hear bpen kon tîi-nǎi, which asks the same. Maa jàak nǎi can also mean “Where have you just been?”"
+          ]
+        },
+        {
+          "kind": "phrase",
+          "id": "live-here",
+          "situation": "Getting to know people, Meeting somebody new",
+          "intent": "Say that you live in this place and are not a tourist. The opposite of being here on holiday.",
+          "sentence": "statement",
+          "replies": 2,
+          "notes": [
+            "The line means: I live here.",
+            "Said to: Someone you have just met. Address: Their nickname once you know it. Before that, older sibling when unsure.",
+            "They may reply: Where are you from?",
+            "They may reply: Have you been here long?",
+            "From an earlier review: Keep the line and the Word Meanings. The first reply is word for word the reply 'Where are you from?' of the phrase on-holiday; the second is the line of the card 'How long have you been here?', word for word, with English that is closer to it, because it starts with the same words as this card, and the card 'Three days.' answers it. The tip, in exactly these words: Here yùu means “live”. The line can also mean that you are here now. To name the city, say yùu grung-têep, I live in Bangkok."
+          ]
+        },
+        {
+          "kind": "phrase",
+          "id": "on-holiday",
+          "situation": "Getting to know people, Meeting somebody new",
+          "intent": "Say why you came to Thailand: to travel.",
+          "sentence": "statement",
+          "replies": 2,
+          "notes": [
+            "The line means: I'm here on holiday.",
+            "Said to: Someone you have just met. Address: Their nickname once you know it. Before that, older sibling when unsure.",
+            "They may reply: Where are you from?",
+            "They may reply: How many days have you been here?",
+            "What a Learner swaps in: work, or to study",
+            "From an earlier review: Keep the line and the Word Meanings, the tip and the first reply. The second reply asks how many days the visitor has been here so far, in the short spoken form: come, how many, day, already. The card 'Three days.' answers it."
+          ]
+        },
+        {
+          "kind": "phrase",
+          "id": "three-days",
+          "situation": "Getting to know people, Meeting somebody new",
+          "intent": "Answer \"How many days have you been here?\" with the shortest natural line: the number and day.",
+          "sentence": "statement",
+          "replies": 2,
+          "notes": [
+            "The line means: Three days.",
+            "Said to: Someone you have just met. Address: Their nickname once you know it. Before that, older sibling when unsure.",
+            "They may reply: You speak really well!",
+            "They may reply: Do you like Thailand?",
+            "What a Learner swaps in: any number, from the Numbers Word Set",
+            "From an earlier review: The line is the line of the card 'For three days.', word for word. The first reply is the reply 'You speak really well!' of the card 'I can speak a little Thai.', word for word, because the learner knows its words by then. The second is the question of the card 'Do you like Thailand?', word for word. The tip, in exactly these words: Change sǎam for your own number: sɔ̌ɔng wan, two days. It answers gìi wan, how many days, and also “Have you been here long?”."
+          ]
+        },
+        {
+          "kind": "phrase",
+          "id": "nice-to-meet-you",
+          "situation": "Getting to know people, Meeting somebody new",
+          "intent": "Say you are pleased to meet someone, once names are known.",
+          "sentence": "statement",
+          "replies": 2,
+          "notes": [
+            "The line means: Nice to meet you.",
+            "Said to: Someone you have just met. Address: Their nickname once you know it. Before that, older sibling when unsure.",
+            "They may reply: Nice to meet you too.",
+            "They may reply: What do you do?",
+            "The wrong register can offend or mislead here.",
+            "How locals use it: More formal than in English. A smile and a hello often do the job.",
+            "From an earlier review: Keep the line, the Word Meanings, the tip and the first reply. The second reply is tam-ngaan à-rai, with the same Thai as the card 'What do you do?'."
+          ]
+        },
+        {
+          "kind": "phrase",
+          "id": "hows-it-going",
+          "situation": "Getting to know people, Small talk",
+          "intent": "A casual \"How have you been?\" to a friend, not the textbook \"How are you?\".",
+          "sentence": "question",
+          "replies": 2,
+          "notes": [
+            "The line means: How's it going?",
+            "Said to: A Thai friend, such as Nat. Address: Their nickname.",
+            "They may reply: I'm good.",
+            "They may reply: Busy with work.",
+            "A word-for-word translation goes wrong here.",
+            "How locals use it: For friends you have not seen for some days. Thais say it less often than English speakers do.",
+            "From an earlier review: Keep the line, the Word Meanings and the replies. The tip: keep it for friends you have not seen for some days, and learn it as one piece, because the words do not match the English."
+          ]
+        },
+        {
+          "kind": "phrase",
+          "id": "im-good",
+          "situation": "Getting to know people, Small talk",
+          "intent": "The short, relaxed answer to \"How's it going?\".",
+          "sentence": "statement",
+          "replies": 2,
+          "notes": [
+            "The line means: I'm good.",
+            "Said to: A Thai friend, such as Nat. Address: Their nickname.",
+            "They may reply: Good to hear!",
+            "They may reply: Have you eaten yet?",
+            "From an earlier review: Keep the line and the Word Meanings, the tip and the first reply. The second reply is the question of the card 'Have you eaten yet?', word for word, because the learner can answer it."
+          ]
+        },
+        {
+          "kind": "phrase",
+          "id": "do-you-like-thailand",
+          "situation": "Getting to know people, Small talk",
+          "intent": "Ask the simple question that everybody asks a visitor: like, Thailand, or not. The learner hears it often and can ask it about another place.",
+          "sentence": "question",
+          "replies": 2,
+          "notes": [
+            "The line means: Do you like Thailand?",
+            "Said to: Someone you have just met. Address: Their nickname once you know it. Before that, older sibling when unsure.",
+            "They may reply: Yes, I like it.",
+            "They may reply: I really like it.",
+            "From an earlier review: Keep the line, the Word Meanings and the replies. The tip, in exactly these words: Mái makes this a yes or no question. It is neutral, not impatient like the English “or not?”. With another place: chɔ̂ɔp chiang-mài mái."
+          ]
+        },
+        {
+          "kind": "phrase",
+          "id": "yes-i-like-it",
+          "situation": "Getting to know people, Small talk",
+          "intent": "Answer yes to \"Do you like Thailand?\" the way Thai does it: say the verb again, and nothing else. There is no word for yes in the line.",
+          "sentence": "statement",
+          "replies": 2,
+          "notes": [
+            "The line means: Yes, I like it.",
+            "Said to: Someone you have just met. Address: Their nickname once you know it. Before that, older sibling when unsure.",
+            "They may reply: Thank you!",
+            "They may reply: I'm so glad!",
+            "A word-for-word translation goes wrong here.",
+            "From an earlier review: Keep the line and the Word Meanings. The first reply is a simple thank you, kɔ̀ɔp-kun, as people say it when a visitor likes their country, with the same Thai as the card 'Thank you.'. The second is the present second reply, word for word. The tip, in exactly these words: To this question, yes is just chɔ̂ɔp and no is mâi chɔ̂ɔp. Thai often says yes by repeating the main word of the question."
+          ]
+        },
+        {
+          "kind": "phrase",
+          "id": "what-do-you-do",
+          "situation": "Getting to know people, Small talk",
+          "intent": "Ask about someone's job.",
+          "sentence": "question",
+          "replies": 2,
+          "notes": [
+            "The line means: What do you do?",
+            "Said to: Someone you have just met. Address: Their nickname once you know it. Before that, older sibling when unsure.",
+            "They may reply: I work online.",
+            "They may reply: I sell clothes at the market.",
+            "From an earlier review: Keep the line, the Word Meanings and the tip. The first reply is the line of the card 'I work online.', with the same Thai. The second is the one about selling clothes, word for word."
+          ]
+        },
+        {
+          "kind": "phrase",
+          "id": "eaten-yet",
+          "situation": "Getting to know people, Out with Bee",
+          "intent": "The everyday greeting about eating. It must sound like hello, not like a dinner invitation. Use the short form that people say every day: eat, meal, or, not yet. Leave out the word for \"already\".",
+          "sentence": "question",
+          "replies": 2,
+          "notes": [
+            "The line means: Have you eaten yet?",
+            "Said to: A food vendor, such as Lek. Address: Older sibling, or aunt or uncle for someone your parents' age.",
+            "They may reply: I've eaten already.",
+            "They may reply: Not yet. Have you?",
+            "A word-for-word translation goes wrong here.",
+            "How locals use it: A greeting between people who know each other. It is not an invitation to eat.",
+            "From an earlier review: Keep the line, the Word Meanings and the replies. The tip, in exactly these words: Gin kâao means to eat any meal, though kâao is rice. People often say this as a hello, not as an invitation."
+          ]
+        },
+        {
+          "kind": "phrase",
+          "id": "eaten-already",
+          "situation": "Getting to know people, Out with Bee",
+          "intent": "The short, friendly answer to \"Have you eaten yet?\".",
+          "sentence": "statement",
+          "replies": 2,
+          "notes": [
+            "The line means: I've eaten already.",
+            "Said to: A food vendor, such as Lek. Address: Older sibling, or aunt or uncle for someone your parents' age.",
+            "They may reply: What did you have?",
+            "They may reply: Good to hear!",
+            "From an earlier review: Keep the line and the Word Meanings and the first reply. The second reply is the first reply of the card 'I'm good.', word for word. The tip, in exactly these words: In gin kâao lɛ́ɛo, lɛ́ɛo means already. In lɛ́ɛo pîi lâ, and you?, it means and. If asked what you had, name a dish: pàt tai."
+          ]
+        },
+        {
+          "kind": "phrase",
+          "id": "not-yet-hungry",
+          "situation": "Getting to know people, Out with Bee",
+          "intent": "The other answer to \"Have you eaten yet?\": not yet, and hungry.",
+          "sentence": "statement",
+          "replies": 2,
+          "notes": [
+            "The line means: Not yet. I'm hungry!",
+            "Said to: A food vendor, such as Lek. Address: Older sibling, or aunt or uncle for someone your parents' age.",
+            "They may reply: Come and eat!",
+            "They may reply: What would you like?",
+            "From an earlier review: Use the meaning \"now\" for the last word, because the hunger is new. The tip, in exactly these words: Lɛ́ɛo says that it has happened: gin lɛ́ɛo, I've eaten; hǐu lɛ́ɛo, I've got hungry. Not hungry? Say only yang ləəi, not yet."
+          ]
+        },
+        {
+          "kind": "phrase",
+          "id": "so-hot-today",
+          "situation": "Getting to know people, Out with Bee",
+          "intent": "The safest small talk in Thailand: today's heat.",
+          "sentence": "statement",
+          "replies": 2,
+          "notes": [
+            "The line means: It's so hot today!",
+            "Said to: A neighbour. Address: A family word by age (older or younger sibling, aunt or uncle), or no word for \"you\" at all.",
+            "They may reply: It really is!",
+            "They may reply: I think it'll rain later.",
+            "From an earlier review: Keep the line, the Word Meanings and the replies. The tip, in exactly these words: Jang, so, fits other words too: à-rɔ̀i jang, so delicious! The weather is an easy way to start a chat with anyone."
+          ]
+        },
+        {
+          "kind": "phrase",
+          "id": "table-for-two",
+          "situation": "Getting to know people, Out with Bee",
+          "intent": "Tell the staff how many people need a table.",
+          "sentence": "statement",
+          "replies": 2,
+          "notes": [
+            "The line means: There are two of us.",
+            "Said to: A food vendor, such as Lek. Address: Older sibling, or aunt or uncle for someone your parents' age.",
+            "They may reply: Two people, right?",
+            "They may reply: Sit anywhere you like.",
+            "A word-for-word translation goes wrong here.",
+            "From an earlier review: Keep the line and the Word Meanings. The first reply repeats the number to check it, short: sɔ̌ɔng kon and ná. The second is the old first reply, word for word. The tip, in exactly these words: Swap in your own number, such as sǎam kon for three people. Alone? Kon diao, only one person, says that nobody else is coming."
+          ]
+        },
+        {
+          "kind": "phrase",
+          "id": "delicious",
+          "situation": "Getting to know people, Out with Bee",
+          "intent": "Finished eating at a street food stall. Tell the cook the food was very good.",
+          "sentence": "statement",
+          "replies": 2,
+          "notes": [
+            "The line means: It was really delicious.",
+            "Said to: A food vendor, such as Lek. Address: Older sibling, or aunt or uncle for someone your parents' age.",
+            "They may reply: Come back again next time!",
+            "They may reply: Would you like another plate?",
+            "How locals use it: The polite version, for any cook.",
+            "From an earlier review: Keep the line, the Word Meanings and the replies. The tip, in exactly these words: Say it when you finish eating. Offered another plate? Say ao with your polite word to take it, or ìm lɛ́ɛo, I'm full."
+          ]
+        },
+        {
+          "kind": "phrase",
+          "id": "where-toilet",
+          "situation": "Getting to know people, Out with Bee",
+          "intent": "In a restaurant or shopping mall. Ask where the toilet is.",
+          "sentence": "question",
+          "replies": 2,
+          "notes": [
+            "The line means: Where is the restroom?",
+            "Said to: A stranger. Address: Older sibling when you need to get their attention.",
+            "They may reply: It's on the second floor.",
+            "They may reply: Go straight, then turn right.",
+            "From an earlier review: Keep the line, the Word Meanings and the replies. The tip, in exactly these words: Put yùu nǎi after any place to ask where it is. The answer can be fast, so watch where they point."
+          ]
+        },
+        {
+          "kind": "phrase",
+          "id": "work-online",
+          "situation": "Getting to know people, What you do",
+          "intent": "Say you work on your laptop over the internet.",
+          "sentence": "statement",
+          "replies": 2,
+          "notes": [
+            "The line means: I work online.",
+            "Said to: Someone you have just met. Address: Their nickname once you know it. Before that, older sibling when unsure.",
+            "They may reply: What kind of work?",
+            "They may reply: That's great, you can work anywhere!",
+            "What a Learner swaps in: your job",
+            "From an earlier review: Keep the line, the Word Meanings and the tip. Keep both replies word for word, but put the question about the kind of work first, because it is the easier one."
+          ]
+        },
+        {
+          "kind": "phrase",
+          "id": "im-a-teacher",
+          "situation": "Getting to know people, What you do",
+          "intent": "Answer the question about your job with the name of the job: be, then the job.",
+          "sentence": "statement",
+          "replies": 2,
+          "notes": [
+            "The line means: I'm a teacher.",
+            "Said to: Someone you have just met. Address: Their nickname once you know it. Before that, older sibling when unsure.",
+            "They may reply: Do you teach in Thailand?",
+            "They may reply: Great!",
+            "A word-for-word translation goes wrong here.",
+            "What a Learner swaps in: your job",
+            "From an earlier review: Keep the line and the Word Meanings. The tip, in exactly these words: Is your job not listed here? Say it in English, then ask paa-sǎa tai pûut wâa yang-ngai, how do you say it in Thai? The first reply is the present second one, word for word. The second is the reply 'Great!' of the card 'The rain has stopped.', word for word."
+          ]
+        },
+        {
+          "kind": "phrase",
+          "id": "work-at-a-company",
+          "situation": "Getting to know people, What you do",
+          "intent": "Answer the question about your job when you are employed in an office. Two words are enough: work and company.",
+          "sentence": "statement",
+          "replies": 2,
+          "notes": [
+            "The line means: I work at a company.",
+            "Said to: Someone you have just met. Address: Their nickname once you know it. Before that, older sibling when unsure.",
+            "They may reply: Whereabouts is your company?",
+            "They may reply: What kind of work?",
+            "What a Learner swaps in: the place you work at",
+            "From an earlier review: Keep the line and the Word Meanings, the tip and the first reply. The second reply is the reply 'What kind of work?' of the card 'I work online.', word for word, because the learner can answer it with a job. Not 'You live here, right?', which would ask where the company is, and not 'Great!', which is too strong for a plain office job."
+          ]
+        },
+        {
+          "kind": "phrase",
+          "id": "studying",
+          "situation": "Getting to know people, What you do",
+          "intent": "Answer the question about your job when you are a student. Say only that you are studying at the moment, in two short words, without the subject.",
+          "sentence": "statement",
+          "replies": 2,
+          "notes": [
+            "The line means: I'm studying.",
+            "Said to: Someone you have just met. Address: Their nickname once you know it. Before that, older sibling when unsure.",
+            "They may reply: What are you studying?",
+            "They may reply: Which year are you in?",
+            "From an earlier review: The Word Meaning of rian is learn, as on the card about learning Thai. The second reply asks with rian bpii nǎi. Keep the rest of the first version: rian and yùu. The tip, in exactly these words: Yùu after the action means it is going on now, or these days. Bpii sɔ̌ɔng is second year, but sɔ̌ɔng bpii is two years."
+          ]
+        },
+        {
+          "kind": "phrase",
+          "id": "retired",
+          "situation": "Getting to know people, What you do",
+          "intent": "Answer the question about your job when you have stopped working because of your age.",
+          "sentence": "statement",
+          "replies": 2,
+          "notes": [
+            "The line means: I'm retired.",
+            "Said to: Someone you have just met. Address: Their nickname once you know it. Before that, older sibling when unsure.",
+            "They may reply: What did you do before?",
+            "They may reply: You don't look old enough to be retired!",
+            "From an earlier review: Keep the line, the Word Meanings and the tip. The first reply is a short question about the old job, with the words for work and what that the learner knows. Keep it word for word. The second says that the learner does not look old enough yet: a reader found the line stiff without yang, not yet, after the word for look."
           ]
         },
         {
