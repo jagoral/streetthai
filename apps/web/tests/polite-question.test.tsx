@@ -48,7 +48,7 @@ test.each([
 ])("on %s, neither Escape nor a press beside it closes the question", async (_, size) => {
   await page.viewport(...size);
   const { address } = await open(phrasePath);
-  await expect.element(question()).toBeVisible();
+  await expect.element(question().getByRole("heading")).toHaveFocus();
   for (const voice of ["male", "female", "male"] as const) {
     await userEvent.tab();
     await expect.element(card(voice)).toHaveFocus();

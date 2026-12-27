@@ -105,6 +105,19 @@ export const shopping: MapTopic = {
           swapIn: "a SIM card, a charger, anything you need",
         },
         {
+          id: "heat-it-up",
+          meaning: "Yes, heat it up, please.",
+          intent:
+            "Answer the question every 7-Eleven asks about a toastie or a ready meal: shall I heat it up?",
+          hint: "The tip gives both questions to listen for at the till: ùn mái and wéep mái (shall I heat it up?).",
+          sentence: "statement",
+          to: "shop",
+          verbs: [],
+          warnings: [],
+          replies: ["Just a moment.", "Do you want a spoon?"],
+          localUse: 'The cashier asks first: "Shall I heat it up?"',
+        },
+        {
           id: "no-bag",
           meaning: "I don't want a bag.",
           intent:
@@ -157,19 +170,6 @@ export const shopping: MapTopic = {
           verbs: ["ask-for"],
           warnings: [],
           replies: ["Here you are.", "One moment, please."],
-        },
-        {
-          id: "heat-it-up",
-          meaning: "Yes, heat it up, please.",
-          intent:
-            "Answer the question every 7-Eleven asks about a toastie or a ready meal: shall I heat it up?",
-          hint: "The tip gives both questions to listen for at the till: ùn mái and wéep mái (shall I heat it up?).",
-          sentence: "statement",
-          to: "shop",
-          verbs: [],
-          warnings: [],
-          replies: ["Just a moment.", "Do you want a spoon?"],
-          localUse: 'The cashier asks first: "Shall I heat it up?"',
         },
       ],
     },
