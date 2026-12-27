@@ -3,7 +3,7 @@ import { StandingCat } from "./standing-cat.tsx";
 /** The cat beside the drum. It holds its ears shut and squints, without a smile, while the drum is loud. */
 export function ListeningCat() {
   return (
-    <g transform="translate(132 -1) scale(.9)" className="listening-cat">
+    <g transform="translate(137 -1) scale(.9)" className="listening-cat">
       <StandingCat>
         <g className="listening-squint">
           <ellipse cy="9" rx="5.500" ry="2.800" fill="#fdf0d8" />
