@@ -8,6 +8,7 @@ import {
   movements,
   next,
   open,
+  placesId,
   playAll,
   setId,
   setMotion,
@@ -49,6 +50,21 @@ test("Play all gives each word the whole screen: one voice, one movement, the Le
   await expect.element(stage()).not.toBeInTheDocument();
   expect(app.audio.started).toHaveLength(clips + wordsIn(setId).length);
   await expect.element(playAll()).toHaveFocus();
+});
+
+test("the word follows the width of a phone that is turned during the Learner's turn", async () => {
+  await page.viewport(640, 390);
+  const app = await open({}, placesId);
+  await playAll().click();
+  await expect.poll(() => app.audio.started.length).toBe(1);
+  app.clock.hold();
+  app.audio.finish();
+  await expect.element(yourTurn()).toBeVisible();
+  expect(sizeOfWord()).toBe("phrase");
+  await page.viewport(320, 640);
+  await expect.poll(sizeOfWord).toBe("long");
+  const popup = stage().element();
+  expect(popup.scrollWidth).toBeLessThanOrEqual(popup.clientWidth);
 });
 
 test("the picture of the first word is there before its voice, which starts without sound inside the tap", async () => {
@@ -141,3 +157,7 @@ test("a Learner whose screen reader names the words hears them in the list", asy
   await expect.element(word("big")).toHaveAttribute("aria-current", "true");
   await expect.element(stage()).not.toBeInTheDocument();
 });
+
+function sizeOfWord(): string | null | undefined {
+  return stage().element().querySelector('[data-slot="tone-syllables"]')?.getAttribute("data-size");
+}

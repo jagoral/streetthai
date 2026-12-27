@@ -1,0 +1,107 @@
+[data-picture="word-over-there"] {
+  .cat-asleep,
+  .there-back,
+  :is([data-step="0"], [data-step="1"]) .there-far,
+  [data-step="2"] .there-near {
+    opacity: 0;
+  }
+
+  .there-pin {
+    transform: translateY(-60px);
+  }
+
+  [data-step="1"] .there-pin {
+    transform: none;
+  }
+
+  [data-step="2"] .there-pin {
+    transform: translateY(-20px);
+  }
+
+  .cat-arm-right {
+    transform-box: view-box;
+    transform-origin: 0 0;
+  }
+
+  [data-step="1"] .there-near .cat-arm-right {
+    transform: rotate(-108deg) scaleY(1.3);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    [data-step="1"]:not([data-next]) {
+      & .cat-arm-right {
+        transition: transform 260ms var(--ease-settle) var(--voice-at);
+      }
+
+      & .there-pin {
+        transition: transform 460ms cubic-bezier(0.5, 0, 0.7, 1.2) calc(var(--voice-at) + 80ms);
+      }
+    }
+
+    [data-step="2"]:not([data-next]) {
+      & .there-near {
+        animation: there-go 1300ms ease-in-out var(--voice-at) backwards;
+      }
+
+      & .there-back {
+        animation: there-turn 1300ms linear var(--voice-at) backwards;
+      }
+
+      & .there-walk {
+        transform-box: view-box;
+        transform-origin: 0 0;
+        animation: there-step 260ms ease-in-out var(--voice-at) 5;
+      }
+
+      & .there-far {
+        transition: opacity 60ms linear calc(var(--voice-at) + 1240ms);
+      }
+
+      & .there-pin {
+        transition: transform 300ms var(--ease-settle) calc(var(--voice-at) + 900ms);
+      }
+    }
+  }
+}
+
+@keyframes there-go {
+  from {
+    opacity: 1;
+    transform: none;
+  }
+
+  50% {
+    transform: translate(66px, -9px) scale(0.66);
+  }
+
+  99% {
+    opacity: 1;
+    transform: translate(129.4px, -40.5px) scale(0.311);
+  }
+
+  to {
+    opacity: 0;
+    transform: translate(129.4px, -40.5px) scale(0.311);
+  }
+}
+
+@keyframes there-turn {
+  from {
+    opacity: 0;
+  }
+
+  8%,
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes there-step {
+  25% {
+    transform: rotate(-5deg);
+  }
+
+  75% {
+    transform: rotate(5deg);
+  }
+}
