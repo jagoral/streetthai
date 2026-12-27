@@ -20,6 +20,7 @@ export const stallWishes = {
   lessSweet: "less-sweet",
   noBag: "no-bag",
   payCash: "pay-cash",
+  allRightThen: "ok-can-do",
   yes: "yes-please",
   no: "no-thank-you",
   right: "thats-right",
@@ -37,7 +38,6 @@ export const stallHelp = {
  * change places.
  */
 export const stallReplies = {
-  oneMoment: { to: "one-more-please", meaning: "Sure, one moment." },
   onlyCash: { to: "can-i-pay-by-card", meaning: "I only take cash." },
   cardIsFine: { to: "can-i-pay-by-card", meaning: "Yes, you can." },
   comeAgain: { to: "thank-you", meaning: "Come again!" },
@@ -49,7 +49,7 @@ export const stallReplies = {
   isLessSweet: { to: "same-again", meaning: "Less sweet, right?" },
   wantsBag: { to: "take-two", meaning: "Would you like a bag?" },
   wantsReceipt: { to: "no-bag", meaning: "Would you like a receipt?" },
-  isThisOne: { to: "have-this-one", meaning: "This one, right?" },
+  hereYouAre: { to: "yes-please", meaning: "Here you are." },
   moreSlowly: { to: "speak-slowly", meaning: "I'll speak slower." },
 } as const;
 

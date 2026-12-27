@@ -79,8 +79,7 @@ export function turnOf(plan: StallPlan, { step, story }: StallRun): StallTurn {
 
 /** How many lines the talk has. A seller who takes no cards makes it one longer. */
 export function linesIn({ talk: { lines } }: StallPlan, { step, said }: StallRun): number {
-  const askedForCard = said.includes(lines.askToPay);
-  return step === "cash" || (askedForCard && said.includes(lines.payCash)) ? 7 : 6;
+  return step === "cash" || said.includes(lines.allRightThen) ? 7 : 6;
 }
 
 /** How far the talk is, for the dashes. */

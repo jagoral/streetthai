@@ -162,11 +162,12 @@ describe("the talk", () => {
         const expected = {
           [stallWishes.lessSweet]: "Less sweet, right?",
           [stallPhrases.toGo]: "Would you like a bag?",
-          [stallWishes.noBag]: of.takesCards ? "Would you like a receipt?" : "This one, right?",
+          [stallWishes.noBag]: of.takesCards
+            ? "Would you like a receipt?"
+            : "Would you like a bag?",
         }[setup.wish];
         expect(asked?.card.meaning).toBe(expected);
         expect(asked?.question?.options).toContain(asked?.question?.right);
-        expect(asked?.question?.options.includes("A receipt")).toBe(of.takesCards);
       }),
       seeded,
     );

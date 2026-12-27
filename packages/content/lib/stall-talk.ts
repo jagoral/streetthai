@@ -74,6 +74,7 @@ export function stallTalkFrom(packs: readonly StallSource[]): StallTalk | undefi
     lessSweet: phrase(stallWishes.lessSweet),
     noBag: phrase(stallWishes.noBag),
     payCash: phrase(stallWishes.payCash),
+    allRightThen: phrase(stallWishes.allRightThen),
     yes: phrase(stallWishes.yes),
     no: phrase(stallWishes.no),
     right: phrase(stallWishes.right),
@@ -87,7 +88,6 @@ export function stallTalkFrom(packs: readonly StallSource[]): StallTalk | undefi
     thanks: phrase(stallPhrases.thanks),
     again: phrase(stallHelp.again),
     slowly: phrase(stallHelp.slowly),
-    oneMoment: reply(stallReplies.oneMoment),
     onlyCash: reply(stallReplies.onlyCash),
     cardIsFine: reply(stallReplies.cardIsFine),
     comeAgain: reply(stallReplies.comeAgain),
@@ -99,7 +99,7 @@ export function stallTalkFrom(packs: readonly StallSource[]): StallTalk | undefi
     isLessSweet: reply(stallReplies.isLessSweet),
     wantsBag: reply(stallReplies.wantsBag),
     wantsReceipt: reply(stallReplies.wantsReceipt),
-    isThisOne: reply(stallReplies.isThisOne),
+    hereYouAre: reply(stallReplies.hereYouAre),
     moreSlowly: reply(stallReplies.moreSlowly),
   };
   const [price, ...otherPrices] = stallPrices.flatMap(({ baht, ...line }) => {

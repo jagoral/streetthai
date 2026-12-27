@@ -104,8 +104,8 @@ test("the Learner orders, wishes, understands and pays, and the seller comes bac
   expect(text()).toContain("Not quite. You chose “Yes”.");
   expect(text()).toContain("Many small stalls take no cards, so carry some cash.");
   await hear(opened);
-  await expectGoal("Then tell the seller how you pay.");
-  await choose(lines.payCash.lines.male);
+  await expectGoal("That is no problem. Say so.");
+  await choose(lines.allRightThen.lines.male);
   await press("I said it");
   expect(heading()).toBe("Thank you!");
   await press("Go on");
@@ -157,7 +157,7 @@ test("from the second talk on the phrases come after the line was said from memo
 test.each([
   ["toGo", undefined, "Would you like a bag?", "to go, without a bag"],
   ["toGo", before, "Would you like a bag?", "to go, without a bag"],
-  ["noBag", undefined, "This one, right?", "without a bag"],
+  ["noBag", undefined, "Would you like a bag?", "without a bag"],
   ["noBag", before, "Would you like a receipt?", "without a bag, without a receipt"],
   ["lessSweet", before, "Less sweet, right?", "less sweet"],
 ] as const)(
@@ -527,9 +527,9 @@ const goals = [
   ["Tell the seller one more"],
   ["Your drink is ready", "askPrice"],
   ["How would you like to pay", "askToPay", "payCash"],
-  ["Then tell the seller", "payCash"],
+  ["That is no problem", "allRightThen"],
   ["That is what you asked", "right"],
-  ["The seller points", "right"],
+  ["You do not want a bag", "noBag"],
   ["Do you want a bag", "noBag", "yes"],
   ["Do you want a receipt", "no", "yes"],
   ["You have your drink", "thanks"],

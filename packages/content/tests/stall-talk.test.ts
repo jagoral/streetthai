@@ -21,6 +21,7 @@ describe("the talk at the drinks stall", () => {
       "Less sweet, please.",
       "I don't want a bag.",
       "I'll pay in cash.",
+      "OK, no problem.",
       "Yes, please.",
       "No, thank you.",
       "That's right!",
@@ -31,7 +32,6 @@ describe("the talk at the drinks stall", () => {
       "Thank you.",
       "Sorry, what was that?",
       "Please speak a bit slower.",
-      "Sure, one moment.",
       "I only take cash.",
       "Yes, you can.",
       "Come again!",
@@ -43,7 +43,7 @@ describe("the talk at the drinks stall", () => {
       "Less sweet, right?",
       "Would you like a bag?",
       "Would you like a receipt?",
-      "This one, right?",
+      "Here you are.",
       "I'll speak slower.",
     ]);
     const prices = talk?.prices ?? [];
@@ -154,9 +154,8 @@ const replies = {
   "no-thank-you": ["OK!", "Just have a look!"],
   "thats-right": ["OK!", "Good."],
   "it-isnt": ["Oh, sorry!", "Which one, then?"],
-  "have-this-one": ["This one, right?", "It's a bit spicy, OK?"],
   "same-again": ["Less sweet, right?", "Which one?"],
-  "one-more-please": ["The same again?", "Sure, one moment."],
+  "ok-can-do": ["OK!", "I'm good."],
   "take-two": ["Same colour?", "Would you like a bag?"],
 } as const;
 
@@ -176,10 +175,10 @@ function catalogOf({ checked = [], mode = "user-testing", ...setup }: Setup = {}
         "no-thank-you",
         "thats-right",
         "it-isnt",
-        "have-this-one",
+        "ok-can-do",
       ],
     ],
-    ["street-food", ["same-again", "one-more-please"]],
+    ["street-food", ["same-again"]],
     ["shopping", ["take-two"]],
     ["sea", ["one-mat"]],
     ["food", []],
