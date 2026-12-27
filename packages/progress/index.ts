@@ -32,3 +32,22 @@ export {
   type KnownSave,
   type KnownSaveState,
 } from "./lib/saves.ts";
+export {
+  emptyAccount,
+  exchangeProgress,
+  maxHeldEntries,
+  type AccountProgress,
+  type ExchangeResult,
+} from "./lib/exchange.ts";
+export {
+  maxSentEntries,
+  parseHeldProgress,
+  parseProgressRequest,
+  progressAnswerSchema,
+  type HeldEntry,
+  type HeldProgress,
+  type ProgressAnswer,
+  type ProgressRequest,
+  type ReadRequest,
+  type SentEntry,
+} from "./lib/parse/entries.ts";
