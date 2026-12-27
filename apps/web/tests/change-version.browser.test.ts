@@ -1,6 +1,10 @@
 import { createBrowserHistory } from "@tanstack/react-router";
 import { afterEach, describe, expect, test } from "vitest";
-import { changeVersionCalmly, createSurroundings } from "../src/lib/change-version.ts";
+import {
+  changeVersionCalmly,
+  createSurroundings,
+  type Workers,
+} from "../src/lib/change-version.ts";
 
 const start = window.location.href;
 /** Tells the app that was opened last that a file is gone. It says whether it takes care of that. */
@@ -135,6 +139,38 @@ describe("a page that nobody has touched", () => {
     app.time = 12_000;
     app.takeOver();
     expect(app.loads).toEqual([path]);
+  });
+
+  test("waits until the new version is ready to answer, and a touch before that keeps the page", () => {
+    const app = openAt("/", { isTouched: false });
+    changeWorker();
+    changeWorker();
+    expect(app.loads).toEqual([]);
+    app.beReady();
+    expect(app.loads).toEqual(["/"]);
+    const touched = openAt("/", { isTouched: false });
+    changeWorker();
+    changeWorker();
+    touch("pointerdown");
+    touched.beReady();
+    expect(touched.loads).toEqual([]);
+  });
+
+  test("the browser tells once that a version is ready, also when it already is", () => {
+    const next = Object.assign(new EventTarget(), startingWorker);
+    const workers = Object.assign(new EventTarget(), { controller: next });
+    let told = 0;
+    plainSurroundings(workers).onReady(() => {
+      told += 1;
+    });
+    workers.dispatchEvent(new Event("controllerchange"));
+    expect(told).toBe(0);
+    next.state = "activated";
+    next.dispatchEvent(new Event("statechange"));
+    next.dispatchEvent(new Event("statechange"));
+    expect(told).toBe(1);
+    workers.dispatchEvent(new Event("controllerchange"));
+    expect(told).toBe(2);
   });
 
   test("stays when the new version comes late", () => {
@@ -403,9 +439,11 @@ function openAt(path: string, { isReload = false, isTouched = true, notes = crea
       app.time += absence;
       app.show(true);
     },
+    beReady: () => {},
     takeOver: () => {
       changeWorker();
       changeWorker();
+      app.beReady();
     },
   };
   changeVersionCalmly(history, {
@@ -426,6 +464,9 @@ function openAt(path: string, { isReload = false, isTouched = true, notes = crea
       }),
     isReload: () => isReload,
     now: () => app.time,
+    onReady: (tell) => {
+      app.beReady = tell;
+    },
     onSight: (tell) => {
       app.show = tell;
     },
@@ -445,14 +486,21 @@ function openAt(path: string, { isReload = false, isTouched = true, notes = crea
   return app;
 }
 
+interface WorkerState {
+  state: ServiceWorkerState;
+}
+
+const startingWorker: WorkerState = { state: "activating" };
+
 /** What the browser itself tells, for a page where the app does nothing. */
-function plainSurroundings() {
-  return createSurroundings({
+function plainSurroundings(workers?: Workers) {
+  const app = {
     isSounding: () => false,
     onArrival: () => {},
     doesServerAnswer: () => Promise.resolve(true),
     onAsking: () => {},
-  });
+  };
+  return createSurroundings(app, workers);
 }
 
 function touch(type: string): void {

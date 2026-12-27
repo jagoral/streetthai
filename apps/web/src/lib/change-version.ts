@@ -5,6 +5,8 @@ import { isTab } from "./screen-change.ts";
 export interface Surroundings {
   /** Tells when a new version has taken over from the one that is open, before the files of that one go. */
   readonly onTakeover: (tell: () => void) => void;
+  /** Tells when the version that took over is ready to answer. Until then a full load would wait for it. */
+  readonly onReady: (tell: () => void) => void;
   /**
    * Tells when a file of the open version could not be loaded, because the new one replaced it. `true` as the
    * answer says that this is taken care of, so that the router does not load the page anew as well.
@@ -134,8 +136,8 @@ export function changeVersionCalmly(history: RouterHistory, surroundings: Surrou
   });
   surroundings.onTakeover(() => {
     isWaiting = true;
-    changeUntouched();
   });
+  surroundings.onReady(changeUntouched);
   surroundings.onTouch(() => {
     openedAt = undefined;
   });
@@ -182,9 +184,15 @@ export function createAsking(): Asking {
   };
 }
 
+/** What the page knows of the workers of the browser. */
+export interface Workers extends EventTarget {
+  readonly controller: (EventTarget & Pick<ServiceWorker, "state">) | null;
+}
+
 /** Listens to the browser. The first version that takes over an open page is the one the page came with. */
 export function createSurroundings(
   app: Pick<Surroundings, "isSounding" | "onArrival" | "doesServerAnswer" | "onAsking">,
+  worker: Workers | undefined = navigator.serviceWorker,
 ): Surroundings {
   return {
     ...app,
@@ -196,7 +204,6 @@ export function createSurroundings(
     openWindow: () => document.querySelector("[role=dialog]"),
     openField: () => document.activeElement?.closest("input, textarea") ?? null,
     onTakeover: (tell) => {
-      const worker = navigator.serviceWorker;
       if (worker === undefined) return;
       let isFirst = worker.controller === null;
       worker.addEventListener("controllerchange", () => {
@@ -204,6 +211,17 @@ export function createSurroundings(
         isFirst = false;
       });
     },
+    onReady: (tell) =>
+      worker?.addEventListener("controllerchange", () => {
+        const next = worker.controller;
+        const tellOnceActive = () => {
+          if (next?.state !== "activated") return;
+          next.removeEventListener("statechange", tellOnceActive);
+          tell();
+        };
+        next?.addEventListener("statechange", tellOnceActive);
+        tellOnceActive();
+      }),
     holdsText: () => [...document.querySelectorAll(textFields)].some(hasWords),
     now: () => Date.now(),
     onTouch: (tell) => {
