@@ -9562,10 +9562,10 @@
     "date": "2026-12-26"
   },
   "no-sugar": {
-    "textHash": "3dc568d1f76d6ae6c3c8646126f5e7e13272021446baa9dd396809fdda13a802",
+    "textHash": "9ef1627ccb1e84fc075e2231f272a84830c67825c77e5ad09628e0a8c9009a4c",
     "verdict": "approve",
-    "risk": "medium",
-    "reasons": ["Street reader (Claude Sonnet 5.6) would say \"ไม่ใส่น้ำตาลนะครับ\"."],
+    "risk": "low",
+    "reasons": [],
     "scores": {
       "meaning": 2,
       "naturalness": 2,

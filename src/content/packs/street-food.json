@@ -4087,7 +4087,7 @@
       "id": "no-sugar",
       "status": "generated",
       "meaning": "Don't add sugar, please.",
-      "tip": "Say it before they start making the drink, because many are sweet by default.",
+      "tip": "Say it as you order. Milky iced coffee and tea often have sweet condensed milk, and sellers may still add it.",
       "lines": {
         "male": {
           "thai": "ไม่ใส่น้ำตาลครับ",

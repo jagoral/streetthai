@@ -17521,6 +17521,25 @@
       "problems": [],
       "better": null,
       "date": "2026-12-27"
+    },
+    {
+      "textHash": "9ef1627ccb1e84fc075e2231f272a84830c67825c77e5ad09628e0a8c9009a4c",
+      "backTranslation": {
+        "line": "No sugar, please. (literally: \"Not putting sugar in\"; said by a customer ordering)",
+        "replies": ["Do you want milk in it?", "This one is already sweet."]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-27"
     }
   ],
   "no-thank-you": [
