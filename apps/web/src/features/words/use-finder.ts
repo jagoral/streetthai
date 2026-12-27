@@ -11,7 +11,10 @@ export interface Finder extends Omit<FinderCode, "findWords"> {
 }
 
 /** What the search looks through. The words and the dishes load with it. */
-export type Searched = Pick<ContentCatalog, "loadLists" | "peekLists" | "phrases" | "topics">;
+export type Searched = Pick<
+  ContentCatalog,
+  "hasSoundIntro" | "loadLists" | "peekLists" | "phrases" | "topics"
+>;
 
 /**
  * The search in `content`, `undefined` while it loads and without `content`, or `"failed"`. It loads after the
@@ -41,11 +44,11 @@ export function useFinder(content: Searched | undefined): Finder | "failed" | un
   return finderIn(content) ?? (failedFor === content ? "failed" : undefined);
 }
 
-function finderIn({ phrases, topics, peekLists }: Searched): Finder | undefined {
+function finderIn({ hasSoundIntro, phrases, topics, peekLists }: Searched): Finder | undefined {
   const lists = peekLists();
   if (code === undefined || lists === undefined) return undefined;
   const { findWords, ...parts } = code;
-  const where = { phrases, topics, sets: lists.wordSets, dishes: lists.dishes };
+  const where = { hasSoundIntro, phrases, topics, sets: lists.wordSets, dishes: lists.dishes };
   return { ...parts, find: (text) => findWords(where, text) };
 }
 

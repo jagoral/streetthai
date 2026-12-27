@@ -25,6 +25,7 @@ import { notEverything } from "../food/dish-words.ts";
 import { chosenName } from "../food/taste-choice.ts";
 import { phraseLink } from "../phrases/phrase-link.ts";
 import { warningOf } from "../phrases/phrase-warnings.ts";
+import { soundsTitle } from "../sounds/sounds-link.tsx";
 import { TopicPicture } from "../topics/topic-picture.tsx";
 import { countWords } from "../topics/topic-words.ts";
 import { countFound, isNothing, type Found, type FoundPhrase } from "./find-words.ts";
@@ -37,7 +38,7 @@ import { WaitingWordRow, WordRow } from "./word-row.tsx";
 export interface FoundWordsSource {
   readonly content: Pick<
     ContentCatalog,
-    "loadWordSet" | "loadLists" | "peekLists" | "phrases" | "topics"
+    "hasSoundIntro" | "loadWordSet" | "loadLists" | "peekLists" | "phrases" | "topics"
   >;
   readonly memory: StageMemory;
   readonly focusReturn: FocusReturn;
@@ -69,7 +70,8 @@ export interface FoundWordsProps {
  * before the words when no word has the text itself. When nothing over them is open, the open phrases go
  * first and then the dishes, which are all free. What is locked shows no Thai and leads to the Thailand Pass,
  * and a line under the first part with a lock says so. For "food" or "menu" the page of all dishes goes
- * first, and for "spicy" the same page with that choice made.
+ * first, and for "spicy" the same page with that choice made. For "tones" the way to "How to read the sounds"
+ * goes first.
  */
 export function FoundWords({
   found,
@@ -233,6 +235,22 @@ export function FoundWords({
       </ul>
     </FoundPart>
   );
+  const sounds = found.leadsToSounds && (
+    <FoundPart heading="Sounds">
+      <ul>
+        <SilentRow
+          list={list}
+          way={{ to: "/sounds" }}
+          name="sounds"
+          title={soundsTitle}
+          from="1 min"
+          isLocked={false}
+          focusReturn={focusReturn}
+          hasArrow
+        />
+      </ul>
+    </FoundPart>
+  );
   const sets = found.sets.length > 0 && (
     <FoundPart heading="Sets" note={firstLocked === "sets" ? lockLine : undefined}>
       {children}
@@ -254,6 +272,7 @@ export function FoundWords({
 
   return (
     <>
+      {sounds}
       {lineFirst && line}
       {byTaste}
       {found.leadsToFood && dishes}
@@ -377,7 +396,7 @@ function Warning() {
 }
 
 /** The examples have to find dishes, because a reader takes them as the way to search. */
-const byName = "by name, such as Pad Thai, or by words such as soup and noodles";
+const byName = "by name, such as Pad thai, or by words such as soup and noodles";
 
 /**
  * It stands first for a food, a diet and a refusal, also over a dish that was found. It never names the food,

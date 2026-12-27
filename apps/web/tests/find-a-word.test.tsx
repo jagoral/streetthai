@@ -1,4 +1,5 @@
-import type { ContentCatalog } from "@streetthai/content";
+import { createContentCatalog, type ContentCatalog } from "@streetthai/content";
+import { committedLibrary } from "@streetthai/content/committed";
 import { useState } from "react";
 import { hydrateRoot } from "react-dom/client";
 import { renderToString } from "react-dom/server";
@@ -31,6 +32,8 @@ const withPass: AppSetup = {
   signedInAs: learner,
   serve: (server) => server.passUntil(daysAfter(30)),
 };
+
+const wholeLibrary = createContentCatalog("internal", committedLibrary);
 
 const { dishes: frozenDishes } = await frozenCatalog.loadLists();
 
@@ -86,7 +89,7 @@ test("nothing found says so, and Clear and Escape bring the list back", async ()
   await expect
     .element(page.getByRole("status"))
     .toHaveTextContent(
-      "Nothing found for “elephant”. Try another word. Dishes are found by name, such as Pad Thai, or by words such as soup and noodles, not by what is in them.",
+      "Nothing found for “elephant”. Try another word. Dishes are found by name, such as Pad thai, or by words such as soup and noodles, not by what is in them.",
     );
   expect(headings().length).toBeGreaterThan(1);
   await page.getByRole("button", { name: "Clear" }).click();
@@ -130,7 +133,7 @@ test("a food finds its word, and no dish that has it in its description", async 
   await field().fill("coconut");
   await expect.poll(headings).toEqual(["Words"]);
   const howFound = page.getByText(
-    "Dishes are found by name, such as Pad Thai, or by words such as soup and noodles, not by what is in them.",
+    "Dishes are found by name, such as Pad thai, or by words such as soup and noodles, not by what is in them.",
   );
   await expect.element(ofFoods()).toBeVisible();
   await expect.element(page.getByText(notEverything, { exact: true })).toBeVisible();
@@ -139,7 +142,7 @@ test("a food finds its word, and no dish that has it in its description", async 
   await expect
     .element(page.getByRole("status"))
     .toHaveTextContent(
-      `Nothing found for “coconut curry”. Try another word. This search cannot tell you what is in a dish. It finds dishes by name, such as Pad Thai, or by words such as soup and noodles. ${notEverything}`,
+      `Nothing found for “coconut curry”. Try another word. This search cannot tell you what is in a dish. It finds dishes by name, such as Pad thai, or by words such as soup and noodles. ${notEverything}`,
     );
   await field().fill("curry");
   await expect.poll(headings).toEqual(["How to order"]);
@@ -249,7 +252,7 @@ test("a food that finds only phrases says how dishes are found", async () => {
   await expect
     .element(
       page.getByText(
-        "This search cannot tell you what is in a dish. It finds dishes by name, such as Pad Thai, or by words such as soup and noodles.",
+        "This search cannot tell you what is in a dish. It finds dishes by name, such as Pad thai, or by words such as soup and noodles.",
       ),
     )
     .toBeVisible();
@@ -422,6 +425,39 @@ test("a phrase that was found does not move the Learner's place", async () => {
   await expect.element(page.getByRole("button", { name: "Play your line" })).toBeVisible();
   expect(local.get(placesKey)).not.toContain("table-for-two");
 });
+
+test.each([
+  [390, "/phrases"],
+  [1280, "/phrases"],
+  [390, "/phrases/words"],
+])("at %i px a Thai word in Latin letters finds its phrase in %s", async (width, path) => {
+  await page.viewport(width, 844);
+  const app = await mountApp(path, { content: wholeLibrary });
+  await field().fill("sawatdee krap");
+  await expect.element(page.getByRole("status")).toHaveTextContent("1 phrase");
+  expect(headings().slice(0, 1)).toEqual(["Phrases"]);
+  expect(document.body.textContent).not.toMatch(/sawatdee/i);
+  await page.getByRole("link", { name: /^Hello!, / }).click();
+  await expect.poll(app.address).toMatch(/^\/phrases\/hello/);
+});
+
+test.each([
+  [390, "/phrases"],
+  [1280, "/phrases"],
+])(
+  "at %i px “tones” leads to How to read the sounds, and Back to the search",
+  async (width, path) => {
+    await page.viewport(width, 844);
+    const app = await mountApp(path, { content: wholeLibrary });
+    await field().fill("tones");
+    const sounds = page.getByRole("link", { name: "How to read the sounds, 1 min" });
+    await sounds.click();
+    await expect.poll(app.address).toBe("/sounds");
+    app.router.history.back();
+    await expect.element(field()).toHaveValue("tones");
+    await expect.element(sounds).toHaveFocus();
+  },
+);
 
 test("a locked phrase says so, opens the Thailand Pass page, and Back gives the focus to it", async () => {
   const app = await open({ content: manySetsCatalog });
@@ -698,7 +734,7 @@ async function open(setup: AppSetup): Promise<MountedApp> {
 /** The line that stands first when somebody looks for a food. */
 function ofFoods() {
   return page.getByText(
-    "This search cannot tell you what is in a dish. It finds dishes by name, such as Pad Thai, or by words such as soup and noodles.",
+    "This search cannot tell you what is in a dish. It finds dishes by name, such as Pad thai, or by words such as soup and noodles.",
   );
 }
 
