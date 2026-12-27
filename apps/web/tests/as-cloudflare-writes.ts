@@ -12,7 +12,7 @@ export function asCloudflareWrites(html: string): string {
       .join("");
   };
   const parts = html.split(kept).map((part, index) => {
-    if (index % 2 === 1) return part;
+    if (index % 2 === 1 || !/[\w.+-]@[\w-]|mailto:/.test(part)) return part;
     return part
       .replace(
         /href="mailto:([^"?]+)"/g,
