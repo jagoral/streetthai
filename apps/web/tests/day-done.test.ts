@@ -10,6 +10,7 @@ import { createMetDaysStore } from "../src/features/old-lines/met-days.ts";
 import { offerFrom, offerToday } from "../src/features/old-lines/offer.ts";
 import { oldLines } from "../src/features/old-lines/old-lines.ts";
 import { untilOf } from "../src/features/old-lines/end-of-day.ts";
+import { nextOnHome } from "../src/features/topics/next-phrase.ts";
 import { createPlaceStore } from "../src/features/topics/places.ts";
 import { course, oldPhrasesCatalog as content } from "./old-phrases-library.ts";
 import { topicOf } from "./topic-library.ts";
@@ -234,6 +235,27 @@ test("the next Scene may be in another free Topic, but never in one behind the P
   expect(withPass.until()).toBe("speak-slowly");
 });
 
+test.each([
+  ["without the Pass", false],
+  ["with the Pass", true],
+])("a learned phrase that leaves for a paid Topic and a new one in its place, %s", (_, hasPass) => {
+  const before = ["how-much", "pay-by-scan", "takeaway"];
+  const after = ["how-much", "pay-by-card", "takeaway"];
+  const shop = ["split-bill", "pay-by-scan", "less-sweet"];
+  const phone = dayAfterLearning(before, library({ pay: before, way }));
+  phone.release(library({ pay: after, way }, { access: "pass", scenes: { shop } }));
+  if (hasPass) phone.buyPass();
+  phone.open();
+  expect(phone.offered()).toEqual(hasPass ? before : ["how-much", "takeaway"]);
+  expect(phone.next()).toBe("pay-by-card");
+  expect(phone.until()).toBe("speak-slowly");
+  phone.hearOld();
+  phone.meet("pay-by-card", ...way.slice(0, -1));
+  expect(phone.done()).toBeUndefined();
+  phone.meet("speak-slowly");
+  expect(phone.done()?.scene.id).toBe(hasPass ? "way" : undefined);
+});
+
 test("a day whose last phrase a release moves behind the Pass does not say that it is done", () => {
   const phone = dayAfterLearning(pay, library({ pay, way }));
   phone.open();
@@ -336,6 +358,8 @@ function device(first: ContentCatalog = content) {
       hasPaidAccess = true;
     },
     until: () => metDays.offer()?.until,
+    offered: () => metDays.offer()?.lines,
+    next: () => nextOnHome(catalog.topics, places.read(), hasPaidAccess)?.phrase.id,
     /** The clock of the phone shows this hour, counted from the start of its day. */
     at(hour: number, minute = 0) {
       time = new Date(2026, 0, firstDay, hour, minute);
