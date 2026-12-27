@@ -38,6 +38,7 @@
     "zod": "catalog:"
   },
   "devDependencies": {
+    "@electric-sql/pglite": "catalog:",
     "@fontsource/noto-sans": "catalog:",
     "@fontsource/noto-sans-thai-looped": "catalog:",
     "@fontsource/schibsted-grotesk": "catalog:",
