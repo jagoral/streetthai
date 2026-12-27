@@ -8,8 +8,13 @@ import type { PaintedTheme } from "../theme-provider.tsx";
 
 export type BottomSheetProps = Omit<Drawer.Root.Props, "swipeDirection">;
 
-export interface BottomSheetContentProps extends Pick<Drawer.Popup.Props, "finalFocus"> {
+export interface BottomSheetContentProps extends Pick<
+  Drawer.Popup.Props,
+  "finalFocus" | "initialFocus"
+> {
   children: ReactNode;
+  /** Whether the sheet stays until something in it is chosen, so that nothing says it can be pulled away. */
+  stays?: boolean;
 }
 
 /** A sheet that rises from the bottom of a phone, follows the finger down and closes when it is let go. */
@@ -22,10 +27,18 @@ export function BottomSheetTrigger(props: Drawer.Trigger.Props) {
 }
 
 /** The sheet itself: a grabber over content that scrolls when it is too tall. */
-export function BottomSheetContent({ children, finalFocus }: BottomSheetContentProps) {
+export function BottomSheetContent({
+  children,
+  finalFocus,
+  initialFocus,
+  stays = false,
+}: BottomSheetContentProps) {
   return (
     <SheetSurface
       finalFocus={finalFocus}
+      initialFocus={initialFocus}
+      isHeld={stays}
+      hasHandle={!stays}
       className="max-h-full overflow-y-auto overscroll-contain pb-[max(40px,env(safe-area-inset-bottom,0px))]"
     >
       {children}
@@ -106,13 +119,21 @@ export function BottomSheetDescription({ className, ...props }: Drawer.Descripti
   return <Drawer.Description className={cn("text-muted-foreground", className)} {...props} />;
 }
 
-interface SheetSurfaceProps extends Pick<Drawer.Popup.Props, "finalFocus"> {
+interface SheetSurfaceProps extends Pick<Drawer.Popup.Props, "finalFocus" | "initialFocus"> {
   className: string;
+  hasHandle?: boolean;
   isHeld?: boolean;
   children: ReactNode;
 }
 
-function SheetSurface({ className, finalFocus, isHeld = false, children }: SheetSurfaceProps) {
+function SheetSurface({
+  className,
+  finalFocus,
+  initialFocus,
+  isHeld = false,
+  hasHandle = true,
+  children,
+}: SheetSurfaceProps) {
   return (
     <Drawer.Portal>
       <Drawer.Backdrop
@@ -124,6 +145,7 @@ function SheetSurface({ className, finalFocus, isHeld = false, children }: Sheet
       <Drawer.Viewport className="fixed inset-0 z-50 flex items-end justify-center">
         <Drawer.Popup
           finalFocus={finalFocus}
+          initialFocus={initialFocus}
           {...(isHeld ? { "data-base-ui-swipe-ignore": "" } : {})}
           className={cn(
             "@container flex w-full max-w-140 [transform:translateY(var(--drawer-swipe-movement-y))] touch-auto flex-col rounded-t-4xl bg-popover text-popover-foreground shadow-lg outline-none wrap-anywhere transition-transform duration-500 ease-sheet data-ending-style:[transform:translateY(100%)] data-ending-style:duration-[calc(var(--drawer-swipe-strength)*400ms)] data-starting-style:[transform:translateY(100%)] data-swiping:select-none",
@@ -131,7 +153,7 @@ function SheetSurface({ className, finalFocus, isHeld = false, children }: Sheet
           )}
         >
           <div aria-hidden="true" className="flex h-7 shrink-0 items-center justify-center">
-            <div className="h-1.25 w-10 rounded-full bg-stroke-link" />
+            {hasHandle && <div className="h-1.25 w-10 rounded-full bg-stroke-link" />}
           </div>
           {children}
         </Drawer.Popup>

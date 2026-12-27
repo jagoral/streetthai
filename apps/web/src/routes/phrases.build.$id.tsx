@@ -8,6 +8,7 @@ import { BuildUpDesktop } from "../features/build-up/build-up-desktop.tsx";
 import { BuildUpScreen } from "../features/build-up/build-up-screen.tsx";
 import { PlaceMark } from "../features/steps/place-mark.tsx";
 import { useBuildUpPage } from "../features/build-up/use-build-up-page.ts";
+import { AskPoliteWord } from "../features/learner/ask-polite-word.tsx";
 import { useLearnerVoiceChoice } from "../features/learner/use-learner-voice.ts";
 import { PhraseVoicesProvider, usePhraseVoices } from "../features/phrases/phrase-voices.tsx";
 import { SavedProvider, useSavedHere } from "../features/saved/use-saved.tsx";
@@ -50,6 +51,7 @@ function BuildUpPages() {
         phraseId={card.id}
         onFirstSave={() => listScroll.forget("phrases")}
       >
+        {gate === "open" && <AskPoliteWord />}
         <PlaceMark />
         <ByWidth
           phone={

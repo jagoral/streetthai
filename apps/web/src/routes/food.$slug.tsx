@@ -3,6 +3,7 @@ import { DishDesktop } from "../features/food/dish-desktop.tsx";
 import { dishListName } from "../features/food/dish-list-name.ts";
 import { DishScreen } from "../features/food/dish-screen.tsx";
 import { readDishSearch } from "../features/food/dish-search.parse.ts";
+import { AskPoliteWord } from "../features/learner/ask-polite-word.tsx";
 import { useLearnerVoiceChoice } from "../features/learner/use-learner-voice.ts";
 import { ByWidth } from "../stage/by-width.tsx";
 import { pageTitle } from "../lib/page-title.ts";
@@ -30,9 +31,12 @@ function DishPage() {
   const onBack = () => listScroll.returnTo(search.list ?? dishListName);
   const order = { search, dish, changes, audio, slower, voice, onVoiceChange: choose, onBack };
   return (
-    <ByWidth
-      phone={<DishScreen key={dish.slug} {...order} />}
-      desktop={<DishDesktop {...order} dishes={dishes} memory={stage} />}
-    />
+    <>
+      <AskPoliteWord />
+      <ByWidth
+        phone={<DishScreen key={dish.slug} {...order} />}
+        desktop={<DishDesktop {...order} dishes={dishes} memory={stage} />}
+      />
+    </>
   );
 }

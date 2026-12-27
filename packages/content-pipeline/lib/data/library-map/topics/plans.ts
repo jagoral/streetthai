@@ -69,7 +69,7 @@ export const plans: MapTopic = {
           to: "friend",
           verbs: [],
           warnings: ["word-for-word"],
-          replies: ["Half past eight.", "Whenever you like."],
+          replies: ["Whenever you like."],
         },
         {
           id: "see-you-at-seven",

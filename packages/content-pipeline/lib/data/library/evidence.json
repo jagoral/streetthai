@@ -922,6 +922,7 @@
     "เพิ่ม": ["pə̂əm"],
     "เพื่อน": ["pʉ̂ʉan"],
     "เพื่อนบ้าน": ["pʉ̂ʉan-bâan"],
+    "เฟรนด์": [],
     "เมนู": ["mee-nuu"],
     "เมล์": ["mee"],
     "เมษา": ["mee-sǎa"],
@@ -2091,11 +2092,6 @@
       "commonerOrder": null
     },
     "ค่าห้องคืนละพันห้า": {
-      "whole": 0,
-      "within": 0,
-      "commonerOrder": null
-    },
-    "ค่าเข้าเก้าสิบห้าบาท": {
       "whole": 0,
       "within": 0,
       "commonerOrder": null
@@ -3558,11 +3554,6 @@
     "น้ำมะพร้าว": {
       "whole": 1,
       "within": 5,
-      "commonerOrder": null
-    },
-    "น้ำมันนวด": {
-      "whole": 0,
-      "within": 0,
       "commonerOrder": null
     },
     "น้ำมันน้อยหน่อย": {
@@ -5675,6 +5666,11 @@
       "within": 1966,
       "commonerOrder": null
     },
+    "สามสิบบาท": {
+      "whole": 0,
+      "within": 0,
+      "commonerOrder": null
+    },
     "สามสิบห้า": {
       "whole": 1,
       "within": 29,
@@ -7586,6 +7582,11 @@
       "commonerOrder": null
     },
     "เพื่อนไม่สบาย": {
+      "whole": 0,
+      "within": 0,
+      "commonerOrder": null
+    },
+    "เฟรนด์ภาษาไทยพูดว่ายังไง": {
       "whole": 0,
       "within": 0,
       "commonerOrder": null
