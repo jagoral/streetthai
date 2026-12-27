@@ -14,13 +14,15 @@
   Covered paths (correspondence targets):
     - apps/web/src/lib/area-owners.ts: ChooseArea and FinishSignIn = enterArea, SignOut = leaveArea,
         Remove = removeLeftProgress
+    - apps/web/src/sync/exchange.ts: Send, Apply and Receive. The model lets two tabs do it at once, which the lock there
+        forbids, and lets an answer come after a sign-out, which the code does too.
     - apps/web/src/sync/delete-old-areas.ts: Delete = deleteOldAreas
     - apps/web/src/sync/area-hold.ts: tabArea, as other tabs see it
     - apps/web/src/sync/unclaimed.ts: Claim = the yes of findUnclaimed
     Nothing calls these functions while apps/web/src/lib/area-switch.ts is off.
 
   Last confirmed sync commit:
-    the change that adds apps/web/src/sync/delete-old-areas.ts, for the functions above
+    the change that adds apps/web/src/sync/exchange.ts, for the functions above
 
   Bounds: two tabs, two accounts, four areas, one crash, one loss of localStorage and one removal. AccountAreas.cfg
   allows two facts and two sign-ins; tools/tla/rule-proofs.ts adds one fact with three sign-ins, and, for

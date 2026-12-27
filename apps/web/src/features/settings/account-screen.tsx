@@ -1,6 +1,6 @@
 import type { StreetThaiDb } from "@streetthai/db";
 import { Navigate } from "@tanstack/react-router";
-import { Suspense } from "react";
+import { Suspense, useState } from "react";
 import type { BillingApiClient } from "../../billing/api-client.ts";
 import type { Clock } from "../../billing/clock.ts";
 import { useLearnerSession } from "../../billing/use-entitlement.ts";
@@ -36,6 +36,7 @@ const signOutNoteId = "sign-out-note";
 function Account({ connection, billingApi, clock }: AccountScreenProps) {
   const { db } = useStreetThaiDb(connection);
   const session = useLearnerSession(billingApi.session);
+  const leaving = useSignOut(billingApi, db, clock);
   if (session === null) return <Navigate to="/settings" replace />;
   const isShared = browserToLeave(billingApi) !== undefined;
 
@@ -45,11 +46,12 @@ function Account({ connection, billingApi, clock }: AccountScreenProps) {
       action={
         <button
           type="button"
-          onClick={() => void signOut(billingApi, db, clock)}
+          onClick={leaving.leave}
+          aria-busy={leaving.isLeaving}
           aria-describedby={isShared ? signOutNoteId : undefined}
           className={cn(actionClassName, "bg-secondary text-secondary-foreground")}
         >
-          Sign out
+          {leaving.words}
         </button>
       }
     >
@@ -87,12 +89,12 @@ function Account({ connection, billingApi, clock }: AccountScreenProps) {
 export function browserToLeave({
   sharedBrowser,
 }: Pick<BillingApiClient, "sharedBrowser">): SharedBrowser | undefined {
-  return sharedBrowser;
+  return sharedBrowser?.sendLast === undefined ? undefined : sharedBrowser;
 }
 
 /**
- * Signs out at once, and tells the server without waiting for it. In a shared browser the next person starts
- * empty: the app loads anew in another area.
+ * Signs out at once, and tells the server without waiting for it. In a shared browser it first sends what the account
+ * does not have, for a few seconds at most, and the next person starts empty: the app loads anew in another area.
  */
 export async function signOut(
   billingApi: BillingApiClient,
@@ -103,6 +105,7 @@ export async function signOut(
   const sharedBrowser = browserToLeave(billingApi);
   const signedIn = session.read();
   if (sharedBrowser !== undefined && signedIn !== null) {
+    await runBestEffort(() => sharedBrowser.sendLast?.());
     await runBestEffort(() => leaveArea(sharedBrowser, signedIn));
     void runBestEffort(() => billingApi.signOut());
     sharedBrowser.loadAnew("/");
@@ -112,6 +115,20 @@ export async function signOut(
   session.write(null);
   await runBestEffort(() => db.clearEntitlement(clock.now()));
   await request;
+}
+
+/** The words on the button, and what a tap does. A second tap while it runs does nothing. */
+export function useSignOut(billingApi: BillingApiClient, db: StreetThaiDb, clock: Clock) {
+  const [isLeaving, setLeaving] = useState(false);
+  return {
+    isLeaving,
+    words: isLeaving ? "Signing out..." : "Sign out",
+    leave() {
+      if (isLeaving) return;
+      setLeaving(true);
+      void signOut(billingApi, db, clock).finally(() => setLeaving(false));
+    },
+  };
 }
 
 async function runBestEffort<T>(operation: () => Promise<T> | T): Promise<void> {
