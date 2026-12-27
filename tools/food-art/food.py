@@ -121,46 +121,37 @@ def birdseye(x,y,a,p,lo,s=1):
     d='M-13 -2.800C-7 -6.200 5 -5 17 3.500C6 5.400 -7 5.200 -13 2.200Z'
     return T(x,y,a,P(d,p['tom3'],' transform="translate(.6 2)"')+P(d,p['chili'])+('' if lo else S('M-8 -1.800Q0 -2.600 7 .600',p['chili2'],1.500))+S('M-14 -.400Q-18 -1 -20 -4',p['bas3'],2.600)+P('M-10.500 -4.200L-15.500 -2.600V2.200L-10.500 3.200L-12 -.400Z',p['bas3']),s*(1 if not lo else 1.6))
 def mince(p,lo,cx,cy):
-    "fried mince: small rough crumbs that stick together, each colour one path; one smooth oval reads as a bean"
-    R=random.Random(11);k=1 if not lo else 1.9;c=('pork','mince','pork','mpork4');o=''
-    def jag(u,v,q):
-        t0=R.uniform(0,6.283);L=[(round(u+q*R.uniform(.7,1.2)*math.cos(t0+1.047*i),1),round(v+q*.86*R.uniform(.7,1.2)*math.sin(t0+1.047*i),1)) for i in range(6)]
-        return f'M{f1(L[0][0])} {f1(L[0][1])}l'+' '.join(f'{f1(m-u)} {f1(n-v)}' for (u,v),(m,n) in zip(L,L[1:]))+'z'
-    L=sorted(spread(3,cx,cy,37,54,6.400 if not lo else 13,120 if not lo else 26),key=lambda q:q[1]);band=20 if not lo else 9
+    "fried mince: small rough crumbs that stick together, each colour one path; one smooth oval reads as a bean. Six shapes come again in whole numbers at half the size, so that the file stays small"
+    R=random.Random(11);k=2 if not lo else 3.8;c=('mince','minced','pork','mpork4');o=''
+    def shape(q):
+        t=R.uniform(0,6.283);L=[(round(q*R.uniform(.7,1.2)*math.cos(t+1.047*i)),round(q*.86*R.uniform(.7,1.2)*math.sin(t+1.047*i))) for i in range(6)]
+        return L[0],'l'+' '.join(f'{m-u} {n-v}' for (u,v),(m,n) in zip(L,L[1:])).replace(' -','-')+'z'
+    big=[shape(3.700*k) for _ in range(6)];tip=shape(1.300*k)
+    def put(x,y,s):(u,v),d=s;return f'M{round(x*2)+u} {round(y*2)+v}{d}'
+    L=sorted(spread(3,cx,cy,37,54,6.400 if not lo else 13,120 if not lo else 26),key=lambda q:q[1]);band=30 if not lo else 9
     for i in range(0,len(L),band):
-        by={}
+        by={};tips=''
         for j,(x,y) in enumerate(L[i:i+band]):
-            r=R.uniform(2.900,4.100)*k;t=R.uniform(0,3.142);u,v=r*.7*math.cos(t),r*.6*math.sin(t)
-            by[c[j%4]]=by.get(c[j%4],'')+jag(x+u,y+v,r)+jag(x-u,y-v,r*.85)
-            if j%3==0:by['pk1']=by.get('pk1','')+jag(x-r*.3,y-r*.4,r*.36)
-        body=''.join(by[q] for q in by if q!='pk1')
-        o+=P(body,p['sauce'],' transform="translate(.3 1.500)"')+''.join(P(by[q],p[q]) for q in (*dict.fromkeys(c),'pk1'))
-    return o
-def strip(x,y,a,p,l,h,s,sd):
-    "a thin strip of beef, bent by the heat, with its grain"
-    R=random.Random(sd);b=R.uniform(4,7)*(1 if sd%2 else -1);u=l/2
-    d=f'M{f1(-u)} {f1(-h*.4)}Q{f1(-u*.2)} {f1(b-h*.75)} {f1(u*.92)} {f1(-h*.45)}L{f1(u)} {f1(h*.35)}Q{f1(u*.1)} {f1(b+h*.55)} {f1(-u*.94)} {f1(h*.5)}Z'
-    j=lambda f:f'<path d="{d}" fill="{f}" stroke="{f}" stroke-width="3" stroke-linejoin="round"/>'
-    g=lambda k:f'M{f1(-u*.8)} {f1(h*k)}Q{f1(-u*.1)} {f1(b*.9+h*k)} {f1(u*.78)} {f1(h*k)}'
-    return T(x,y,a,T(.5,2.600,0,j('#54241a'))+j(p['beefy'])+S(g(-.12)+g(.22),p['bf3'],1.400),s)
+            r=1.700*k;t=R.uniform(0,3.142);u,v=r*.7*math.cos(t),r*.6*math.sin(t);q=c[j%4]
+            by[q]=by.get(q,'')+put(x+u,y+v,big[(i+j)%6])+put(x-u,y-v,big[(i+j*5+3)%6])
+            if j%3==0:tips+=put(x-r*.3,y-r*.4,tip)
+        o+=P(''.join(by.values()),p['sauce'],' transform="translate(0 3)"')+''.join(P(d,p[q]) for q,d in by.items())+P(tips,p['pk1'])
+    return '<g transform="scale(.5)">'+o+'</g>'
 def bite(x,y,a,p,s,sd):
-    "a bite of fried chicken breast: white meat with its fibres where it was cut, browned round the edge, sauce along its foot"
-    R=random.Random(sd+20);k=[(-15,-3),(-8,-10),(3,-9),(12,-10),(16,-1),(12,8),(1,10),(-11,8)];k=[(u+R.uniform(-1.800,1.800),v+R.uniform(-1.500,1.500)) for u,v in k]
+    "a torn bite of fried chicken breast: pale meat, browned at the edge and in one patch, sauce along its foot. Curved lines on it read as fish, and even blocks as tofu"
+    R=random.Random(sd+20);k=[(-16,-2),(-9,-9),(1,-7),(8,-11),(16,-4),(12,3),(13,9),(2,8),(-5,11),(-12,7)];k=[(u+R.uniform(-2.600,2.600),v+R.uniform(-2.200,2.200)) for u,v in k]
     j=lambda f,w,q:f'<path d="M{"L".join(f"{f1(u*q)} {f1(v*q)}" for u,v in k)}Z" fill="{f}" stroke="{f}" stroke-width="{w}" stroke-linejoin="round"/>'
-    return T(x,y,a,T(.4,3,0,j(p['glz'],4,1))+j('#c8824c',4,1)+T(0,-.6,0,j('#f0cfa4',3,.76))+S('M-7 -3.500Q-4 0 -7 4M-1 -5Q2 -.500 -1 4.500M6 -4.500Q9 -.500 6 4',p['gck3'],1.500)+S('M-10 -9Q-7 -10.500 -3 -9.500',p['gloss'],1.300),s)
-def glaze(x,y,a,p,s,sd):
-    "sauce that clings to a piece, so that it was fried in the sauce and does not lie on it"
-    return T(x,y,a,P(wob(-7,3.500,6.500,4,sd,7,.24)+wob(8,-3,4.200,3,sd+3,7,.24),p['glz'])+S('M-10 2.300Q-7.500 1 -5 1.900',p['gloss'],1.300),s)
+    return T(x,y,a,T(.4,3,0,j(p['pp2'],4,1))+j('#c8824c',4,1)+T(0,-.8,0,j('#f2d3aa',3,.78))+P(wob(6,3,5,3,sd,7,.3),'#dca06a')+S('M-9 -3L-3 -1.500M-1 -4.500L5 -3.500',p['gck'],1.500)+S('M-10 -8.500Q-7 -10 -3 -8.500',p['gloss'],1.300),s)
 def basil_rice(p,lo,meat,spice,egg,omelette):
     "holy basil the way a stall plates it: rice on one side, the stir-fry beside it, the egg on the rice; the mince is pink-brown and never tan, because pale lumps read as peanuts"
     from more import belly,clove,pal2
-    p={**pal2(p),'glz':'#8f4a3c','beefy':'#94543f','wok':'#642b22'}
+    p={**pal2(p),'minced':'#c68872'}
     cx,cy=134,103
-    m=P(wob(cx,cy+2,41,59,6,15,.07,.06),p['wok'])
+    m=P(wob(cx,cy+2,41,59,6,15,.07,.06),'#b5745c' if meat=='beef' else p['pmd'])   # dark meat needs a lighter sauce, or both run together
     if meat=='minced pork':m+=mince(p,lo,cx,cy)
     else:
-        m+=S('M104 128Q110 148 126 155M160 74Q169 90 167 108',p['glz'],5)
-        few=dict(shrimp=[(120,68,-24),(151,78,38),(125,98,8),(152,113,64),(117,126,-34),(144,144,16)],beef=[(128,58,-14),(150,72,34),(114,80,58),(137,86,-22),(158,98,72),(118,106,12),(143,112,-34),(112,130,64),(134,134,14),(156,130,-58),(131,154,-8)])
+        m+=S('M104 128Q110 148 126 155M160 74Q169 90 167 108',p['pp2'] if meat!='beef' else '#cf957a',5)
+        few=dict(shrimp=[(120,68,-24),(151,78,38),(125,98,8),(152,113,64),(117,126,-34),(144,144,16)],beef=[(133,60,10),(115,79,-24),(150,80,30),(131,99,-12),(155,106,64),(113,116,20),(142,125,-22),(121,145,-8),(148,150,34)])
         few['crispy pork']=[(130,60,-16),(153,82,26),(116,88,-34),(140,104,10),(114,122,18),(153,124,-24),(132,146,-8)]
         few['chicken']=[(134,58,14),(114,78,-26),(150,80,34),(130,98,-10),(158,106,68),(112,116,24),(142,124,-20),(120,144,-8),(149,148,30)]
         L=few[meat] if not lo and meat in few else [(134,62,8),(116,80,-18),(152,84,20),(132,102,-14),(112,122,14),(156,116,-12),(136,134,12),(120,152,-10),(150,148,24)] if not lo else [(132,68,-10),(148,104,16),(118,122,-12),(142,146,12)]
@@ -168,7 +159,7 @@ def basil_rice(p,lo,meat,spice,egg,omelette):
             y-=5
             if lo or meat not in few:m+=piece(p,lo,meat,i,x-(7 if meat in('shrimp','seafood') and x>130 else 0),y,a,.86 if not lo else 1.2)
             elif meat=='shrimp':m+=bigprawn(x-4,y,a,p,lo,.68)
-            elif meat=='beef':m+=strip(x,y,a,p,36,8.500,1,i+3)+(glaze(x,y,a,p,.8,i) if i%3==0 else '')
+            elif meat=='beef':m+=slab(x,y,a,{**p,'bf2':'#4f211b'},(31,24,28)[i%3],(15,17,13)[i%3],1,i+4,('bf','bf2','bf3','bel3'),1)
             elif meat=='crispy pork':m+=belly(x,y,a,p,lo,(.92,.8,.86)[i%3],i)
             else:m+=bite(x,y,a,p,(1,.84,.94)[i%3],i)
     ga=G('Garlic',*(clove(x,y,a,p,.68) for x,y,a in((143,68,30),(121,112,-40),(140,140,70)))) if not lo else ''
