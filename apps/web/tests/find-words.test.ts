@@ -170,6 +170,7 @@ const nothing = {
   phrases: [],
   dishes: [],
   leadsToFood: false,
+  leadsToSounds: false,
   taste: undefined,
 };
 

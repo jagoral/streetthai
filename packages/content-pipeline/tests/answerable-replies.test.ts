@@ -54,7 +54,7 @@ const ways: Readonly<Record<string, Way>> = {
   "eat-here: What would you like?": { line: "have-this-one" },
   "not-spicy: No chili at all, right?": { line: "thats-right" },
   "no-chili: Is it okay to add pepper?": { line: "ok-can-do" },
-  "less-sweet: What percent sweet?": { tip: "less-sweet", says: "what percent" },
+  "less-sweet: How sweet, in percent?": { tip: "less-sweet", says: "what percent" },
   "takeaway: Do you want a spoon and fork?": yes,
   "no-bag: Would you like a receipt?": yes,
   "pay-cash: Do you have small change?": { tip: "pay-cash", says: "Say mii" },

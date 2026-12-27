@@ -10,7 +10,9 @@ import { chosenTitle } from "../food/taste-choice.ts";
 import { findDishes } from "./dish-search.ts";
 import { answers, extraSetWords, extraWords } from "./extra-words.ts";
 import { asksForAllDishes, isPlainlyNoFood, namesFood } from "./foods.ts";
+import { latinThaiFor } from "./latin-thai.ts";
 import { endsInNo, exact, matchText, matchWords, type Matching } from "./matching.ts";
+import { asksForSounds } from "./sounds-search.ts";
 import { findTaste, type FoundTaste } from "./taste-search.ts";
 import { findTopics, type FoundTopics, type SearchedTopic } from "./topic-search.ts";
 
@@ -40,6 +42,8 @@ export interface Found extends FoundTopics {
   readonly allDishes: readonly DishSummary[];
   /** Whether the page of all dishes is an answer too, as for "menu". Never for a single food. */
   readonly leadsToFood: boolean;
+  /** Whether the page "How to read the sounds" is an answer, as for "tones". */
+  readonly leadsToSounds: boolean;
   /** The dishes of Food by a taste, for a text such as "not spicy". */
   readonly taste: FoundTaste | undefined;
   /** Whether the page says how dishes are found: for a food, and without a dish here unless the text is plainly no food. */
@@ -48,7 +52,7 @@ export interface Found extends FoundTopics {
 
 type FoundParts = Pick<
   Found,
-  "words" | "sets" | "topics" | "phrases" | "dishes" | "leadsToFood" | "taste"
+  "words" | "sets" | "topics" | "phrases" | "dishes" | "leadsToFood" | "leadsToSounds" | "taste"
 >;
 
 /** Where the field "Find a word" looks. */
@@ -58,6 +62,8 @@ export interface FindIn {
   /** The Topics, which are found too. A phrase without its Topic here is not found. */
   readonly topics: readonly SearchedTopic[];
   readonly dishes: readonly DishSummary[];
+  /** Whether the app has the page "How to read the sounds". */
+  readonly hasSoundIntro?: boolean;
 }
 
 /**
@@ -71,15 +77,42 @@ export interface FindIn {
  * "Yes" and "no" alone find first the phrase that is this answer.
  * A Topic is found by its title and by the titles of its Scenes, whatever else is found.
  * A dish is found by what it is, never by what is in it. A taste leads to Food, with that choice made there.
+ * Only when nothing has the text in English, a well-known Thai word in Latin letters is found, such as "aroy".
  */
 export function findWords(where: FindIn, text: string): Found | undefined {
+  const found = findInEnglish(where, text);
+  return found !== undefined && isNothing(found) ? withLatinThai(where, found, text) : found;
+}
+
+export function isNothing(found: Found): boolean {
+  return countFound(found) === "";
+}
+
+/** "1 word, 4 sets, 1 topic, 2 phrases, 1 dish", and nothing for a part without a result. */
+export function countFound(found: FoundParts): string {
+  const { words, sets, topics, phrases, dishes, leadsToFood, leadsToSounds, taste } = found;
+  return [
+    ...(leadsToSounds ? ["how to read the sounds"] : []),
+    ...count(words, "word"),
+    ...count(sets, "set"),
+    ...count(topics, "topic"),
+    ...count(phrases, "phrase"),
+    ...count(dishes, "dish", "dishes"),
+    ...(leadsToFood ? ["all dishes in Food"] : []),
+    ...(taste === undefined ? [] : [chosenTitle(taste.chosen, taste.dishes.length)]),
+  ].join(", ");
+}
+
+function findInEnglish(where: FindIn, text: string): Found | undefined {
   const asTyped = matchText(text);
   if (asTyped === undefined) return undefined;
   const wordByWord = matchWords(text);
   const dishes = findDishes(where.dishes, text);
   const taste = findTaste(where.dishes, text);
+  const leadsToSounds = where.hasSoundIntro === true && asksForSounds(text);
   const saysHowDishesAreFound =
     taste === undefined &&
+    !leadsToSounds &&
     (namesFood(text) || (dishes.length === 0 && !isPlainlyNoFood(text, where)));
   const leadsToFood = where.dishes.length > 0 && asksForAllDishes(text);
   const rest = {
@@ -87,6 +120,7 @@ export function findWords(where: FindIn, text: string): Found | undefined {
     dishes,
     allDishes: where.dishes,
     leadsToFood,
+    leadsToSounds,
     taste,
     saysHowDishesAreFound,
   };
@@ -100,7 +134,14 @@ export function findWords(where: FindIn, text: string): Found | undefined {
   if (wordByWord === undefined) return found;
   const isRefused = endsInNo(text) && !hasExactPhrase;
   return isRefused ||
-    isNothing({ ...found, topics: [], dishes: [], leadsToFood: false, taste: undefined })
+    isNothing({
+      ...found,
+      topics: [],
+      dishes: [],
+      leadsToFood: false,
+      leadsToSounds: false,
+      taste: undefined,
+    })
     ? {
         ...withAnswerFirst(look(where, wordByWord), answer),
         phrasesFirst: false,
@@ -110,22 +151,30 @@ export function findWords(where: FindIn, text: string): Found | undefined {
     : found;
 }
 
-export function isNothing(found: Found): boolean {
-  return countFound(found) === "";
+/** How dishes are found is said only where the English of what was found names a food, as "No chili" does. */
+function withLatinThai(where: FindIn, found: Found, text: string): Found {
+  const meant = latinThaiFor(text);
+  if (meant === undefined) return found;
+  const phrases = (meant.phrases ?? []).flatMap((wanted) =>
+    where.phrases.filter(({ id }) => id === wanted).flatMap((phrase) => inTopic(where, phrase)),
+  );
+  const words = where.sets
+    .flatMap((set) => set.words.map((word) => ({ set, word })))
+    .filter(({ word }) => meant.words?.includes(word.id));
+  const latin = { ...found, phrases, words };
+  if (isNothing(latin)) return found;
+  return {
+    ...latin,
+    saysHowDishesAreFound: phrases.some(({ phrase }) => namesFood(phrase.meaning)),
+  };
 }
 
-/** "1 word, 4 sets, 1 topic, 2 phrases, 1 dish", and nothing for a part without a result. */
-export function countFound(found: FoundParts): string {
-  const { words, sets, topics, phrases, dishes, leadsToFood, taste } = found;
-  return [
-    ...count(words, "word"),
-    ...count(sets, "set"),
-    ...count(topics, "topic"),
-    ...count(phrases, "phrase"),
-    ...count(dishes, "dish", "dishes"),
-    ...(leadsToFood ? ["all dishes in Food"] : []),
-    ...(taste === undefined ? [] : [chosenTitle(taste.chosen, taste.dishes.length)]),
-  ].join(", ");
+function inTopic(
+  { topics }: Pick<FindIn, "topics">,
+  phrase: PhraseSummary,
+): readonly FoundPhrase[] {
+  const topic = topics.find(({ id }) => id === phrase.topicId);
+  return topic === undefined ? [] : [{ phrase, topic }];
 }
 
 function look(
@@ -149,10 +198,7 @@ function look(
     phrases: phrases
       .filter(({ id, meaning }) => hasPhrases && fits(meaning, extraWords[id]))
       .toSorted(order)
-      .flatMap((phrase) => {
-        const topic = topics.find(({ id }) => id === phrase.topicId);
-        return topic === undefined ? [] : [{ phrase, topic }];
-      }),
+      .flatMap((phrase) => inTopic({ topics }, phrase)),
   };
 }
 

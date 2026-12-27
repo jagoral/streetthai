@@ -1,10 +1,4 @@
-import {
-  lineWidth,
-  lineWordGap,
-  spokenWords,
-  widthWithMeanings,
-  type LineSyllable,
-} from "@streetthai/ui";
+import { lineWidth, lineWordGap, spokenWords, type LineSyllable } from "@streetthai/ui";
 
 export interface AnswerWordSizeOptions {
   readonly syllables: readonly LineSyllable[];
@@ -29,7 +23,7 @@ export function answerWordSize({
   largest,
 }: AnswerWordSizeOptions): number {
   const fitsOneRow = (word: number) =>
-    widthWithMeanings(syllables, word, { widths: meanings, gap: meaningGap }) <= width;
+    drawnWidths({ syllables, meanings }, word).reduce((sum, each) => sum + each, 0) <= width;
   for (let word = largest; word >= leastInOneRow; word -= 1) if (fitsOneRow(word)) return word;
   const widest = Math.max(...spokenWords(syllables).map(lineWidth));
   return Math.max(least, Math.min(largest, inMoreRows, Math.floor(width / widest)));
@@ -44,11 +38,7 @@ export function spaceBeforeLastTwo(
   { syllables, meanings, width }: Omit<AnswerWordSizeOptions, "largest">,
   size: number,
 ): number | undefined {
-  const words = spokenWords(syllables).map((word, index, { length }) => {
-    const isLast = index === length - 1;
-    const spoken = (lineWidth(word) + (isLast ? 0 : lineWordGap)) * size;
-    return Math.max(spoken, (meanings[index] ?? 0) + (isLast ? 0 : meaningGap));
-  });
+  const words = drawnWidths({ syllables, meanings }, size);
   const [last = 0, before = 0] = words.toReversed();
   if (before + last > width) return undefined;
   let row = 0;
@@ -59,6 +49,18 @@ export function spaceBeforeLastTwo(
   }
   const lastIsAlone = row + last > width;
   return lastIsAlone && beforeRow > 0 ? width - beforeRow - before / 2 : undefined;
+}
+
+/** How much of a row each word takes, in px: the word or its meaning, whichever is wider, and the space after it. */
+function drawnWidths(
+  { syllables, meanings }: Pick<AnswerWordSizeOptions, "syllables" | "meanings">,
+  size: number,
+): readonly number[] {
+  return spokenWords(syllables).map((word, index, { length }) => {
+    const isLast = index === length - 1;
+    const spoken = (lineWidth(word) + (isLast ? 0 : lineWordGap)) * size;
+    return Math.max(spoken, (meanings[index] ?? 0) + (isLast ? 0 : meaningGap));
+  });
 }
 
 const leastInOneRow = 17;

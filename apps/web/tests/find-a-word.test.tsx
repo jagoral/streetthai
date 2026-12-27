@@ -1,4 +1,5 @@
-import type { ContentCatalog } from "@streetthai/content";
+import { createContentCatalog, type ContentCatalog } from "@streetthai/content";
+import { committedLibrary } from "@streetthai/content/committed";
 import { useState } from "react";
 import { hydrateRoot } from "react-dom/client";
 import { renderToString } from "react-dom/server";
@@ -32,6 +33,8 @@ const withPass: AppSetup = {
   signedInAs: learner,
   serve: (server) => server.passUntil(daysAfter(30)),
 };
+
+const wholeLibrary = createContentCatalog("internal", committedLibrary);
 
 const { dishes: frozenDishes } = await frozenCatalog.loadLists();
 
@@ -440,6 +443,39 @@ test("a phrase that was found does not move the Learner's place", async () => {
   await expect.element(page.getByRole("button", { name: "Play your line" })).toBeVisible();
   expect(local.get(placesKey)).not.toContain("table-for-two");
 });
+
+test.each([
+  [390, "/phrases"],
+  [1280, "/phrases"],
+  [390, "/phrases/words"],
+])("at %i px a Thai word in Latin letters finds its phrase in %s", async (width, path) => {
+  await page.viewport(width, 844);
+  const app = await mountApp(path, { content: wholeLibrary });
+  await field().fill("sawatdee krap");
+  await expect.element(page.getByRole("status")).toHaveTextContent("1 phrase");
+  expect(headings().slice(0, 1)).toEqual(["Phrases"]);
+  expect(document.body.textContent).not.toMatch(/sawatdee/i);
+  await page.getByRole("link", { name: /^Hello!, / }).click();
+  await expect.poll(app.address).toMatch(/^\/phrases\/hello/);
+});
+
+test.each([
+  [390, "/phrases"],
+  [1280, "/phrases"],
+])(
+  "at %i px “tones” leads to How to read the sounds, and Back to the search",
+  async (width, path) => {
+    await page.viewport(width, 844);
+    const app = await mountApp(path, { content: wholeLibrary });
+    await field().fill("tones");
+    const sounds = page.getByRole("link", { name: "How to read the sounds, 1 min" });
+    await sounds.click();
+    await expect.poll(app.address).toBe("/sounds");
+    app.router.history.back();
+    await expect.element(field()).toHaveValue("tones");
+    await expect.element(sounds).toHaveFocus();
+  },
+);
 
 test("a locked phrase says so, opens the Thailand Pass page, and Back gives the focus to it", async () => {
   const app = await open({ content: manySetsCatalog });

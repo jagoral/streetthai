@@ -3,6 +3,7 @@ import { committedLibrary } from "@streetthai/content/committed";
 import { expect, test } from "vitest";
 import { page } from "vitest/browser";
 import { placesKey } from "../src/features/topics/places.ts";
+import { stallVisitKey } from "../src/features/stall/stall-visits.ts";
 import { mountApp, useAppPage } from "./app-harness.tsx";
 import { boxOf, expectNoHorizontalOverflow, expectReadable, soundBegins } from "./screen-checks.ts";
 
@@ -65,14 +66,33 @@ test.each([
   },
 );
 
+test("once a talk was finished, the row says so", async () => {
+  const kept = { visits: 1, drink: "an iced tea", baht: 50 };
+  await open("/topics/first-days", own, [[stallVisitKey, JSON.stringify(kept)]]);
+  await expect
+    .element(
+      page.getByRole("link", {
+        name: "Talk at the drinks stall. You have done this talk. Next time you say each phrase from memory first.",
+      }),
+    )
+    .toBeVisible();
+});
+
 test("no other Topic has the row", async () => {
   await open("/topics/greetings", own);
   await expect.element(page.getByRole("heading", { name: "First words", level: 1 })).toBeVisible();
   await expect.element(row()).not.toBeInTheDocument();
 });
 
-function open(path: string, ids: readonly string[]) {
-  const local = new Map([[placesKey, JSON.stringify({ opened: ids, recent: ids })]]);
+function open(
+  path: string,
+  ids: readonly string[],
+  more: readonly (readonly [string, string])[] = [],
+) {
+  const local = new Map([
+    [placesKey, JSON.stringify({ opened: ids, recent: ids })] as const,
+    ...more,
+  ]);
   return mountApp(path, { content, local });
 }
 

@@ -23,8 +23,8 @@ export {
   type ConversationSource,
   type FirstConversation,
 } from "./lib/first-conversation.ts";
-export { stallPhrases, stallTopic } from "./lib/data/stall-talk.ts";
-export type { StallLineId, StallPrice, StallTalk } from "./lib/stall-talk.ts";
+export { stallHelp, stallOthers, stallPhrases, stallTopic } from "./lib/data/stall-talk.ts";
+export type { StallLineId, StallOwnLine, StallPrice, StallTalk } from "./lib/stall-talk.ts";
 export {
   dishTastes,
   moreOfMeat,

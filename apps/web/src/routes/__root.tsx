@@ -11,6 +11,7 @@ import {
   useRouterState,
 } from "@tanstack/react-router";
 import { lazy, Suspense, useEffect, type ReactNode } from "react";
+import type { StallVisits } from "../features/stall/stall-visits.ts";
 import type { ContentCatalog } from "@streetthai/content";
 import type { AudioPlayer } from "../audio/audio-player.ts";
 import { watchPresses } from "../audio/presses.ts";
@@ -79,6 +80,7 @@ export interface RouterContext {
   soundsMark: SoundsMark;
   highPoliteNote: HighPoliteNote;
   conversationStore: ConversationStore;
+  stallVisits: StallVisits;
   movingPictures: MovingPictures;
   /** Only while the exchange with the account is switched on. */
   progressSync?: ProgressSync | undefined;

@@ -22,6 +22,7 @@ import { createConversationStore } from "../src/features/conversation/conversati
 import { createHighPoliteNote } from "../src/features/learner/high-polite-note.ts";
 import { createSoundsMark } from "../src/features/sounds/sounds-mark.ts";
 import { createMissedStore } from "../src/features/answer-drill/missed-store.ts";
+import { createStallVisits } from "../src/features/stall/stall-visits.ts";
 import { createMetDaysStore } from "../src/features/old-lines/met-days.ts";
 import { createPlaceStore } from "../src/features/topics/places.ts";
 import { createMeaningsSetting } from "../src/features/phrases/meanings-setting.ts";
@@ -213,6 +214,7 @@ export async function mountApp(path: string, setup: AppSetup = {}): Promise<Moun
     soundsMark: createSoundsMark(() => localStorage),
     highPoliteNote: createHighPoliteNote(() => localStorage),
     conversationStore: createConversationStore(() => localStorage),
+    stallVisits: createStallVisits(() => localStorage),
     movingPictures: setup.movingPictures ?? movingPictures,
   };
   const router = createRouter({

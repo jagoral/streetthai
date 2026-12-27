@@ -1,14 +1,14 @@
 import { stallTopic } from "@streetthai/content";
 import { createFileRoute, redirect, useHydrated } from "@tanstack/react-router";
-import { useState } from "react";
-import type { Place } from "../features/conversation/conversation-places.ts";
-import { ConversationScreen } from "../features/conversation/conversation-screen.tsx";
+import { ScreenFrame } from "../components/screen-frame.tsx";
+import { AskPoliteWord } from "../features/learner/ask-polite-word.tsx";
 import { useLearnerVoice } from "../features/learner/use-learner-voice.ts";
-import { stallTitle } from "../features/conversation/conversation-title.ts";
-import { roundFrom } from "../features/stall/first-round.ts";
+import { stallTitle } from "../features/stall/stall-lines.ts";
+import { StallTalk } from "../features/stall/stall-talk.tsx";
 import { useStallPage } from "../features/stall/use-stall-page.ts";
+import { metIds } from "../features/topics/opened-phrases.ts";
 import { pageTitle } from "../lib/page-title.ts";
-import { ByWidth } from "../stage/by-width.tsx";
+import { useIsDesktop } from "../stage/stage-window.ts";
 
 export const Route = createFileRoute("/stall")({
   loader: async ({ context: { content } }) => {
@@ -19,39 +19,43 @@ export const Route = createFileRoute("/stall")({
   },
   staleTime: Number.POSITIVE_INFINITY,
   head: () => pageTitle(stallTitle),
-  component: StallOnAnyScreen,
+  component: StallPage,
 });
 
-function StallOnAnyScreen() {
-  return <ByWidth phone={<Stall isWide={false} />} desktop={<Stall isWide />} />;
-}
-
-interface StallProps {
-  isWide: boolean;
-}
-
-function Stall({ isWide }: StallProps) {
-  const { talk } = Route.useLoaderData();
-  const { audio, db } = Route.useRouteContext();
-  const leave = useStallPage();
+function StallPage() {
   const isHydrated = useHydrated();
-  const [firstRound] = useState(() => roundFrom(random, talk));
+  if (!isHydrated)
+    return (
+      <ScreenFrame slot="stall-talk">
+        <h1 aria-busy="true" className="sr-only">
+          {stallTitle}
+        </h1>
+      </ScreenFrame>
+    );
   return (
-    <ConversationScreen
-      conversation={talk}
-      voice={useLearnerVoice(db)}
-      audio={audio}
-      isWide={isWide}
-      isSettled={isHydrated}
-      firstPlace={firstLine}
-      firstRound={firstRound}
-      onLeave={leave}
-      onSkip={leave}
-      onDone={leave}
-    />
+    <>
+      <AskPoliteWord />
+      <Stall />
+    </>
   );
 }
 
-const firstLine: Place = { part: "stall", key: "own-to-go" };
+function Stall() {
+  const { talk } = Route.useLoaderData();
+  const { audio, db, places, stallVisits } = Route.useRouteContext();
+  const leave = useStallPage();
+  return (
+    <StallTalk
+      talk={talk}
+      met={metIds(places.read())}
+      visits={stallVisits}
+      voice={useLearnerVoice(db)}
+      random={random}
+      audio={audio}
+      isWide={useIsDesktop()}
+      onLeave={leave}
+    />
+  );
+}
 
 const random = () => Math.random();

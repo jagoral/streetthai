@@ -8013,11 +8013,11 @@
     "date": "2026-12-26"
   },
   "less-sweet": {
-    "textHash": "35778b464bab5c914e964f05fe8feb294e383307b25df9eac38d36b961fec1ca",
+    "textHash": "e15a3a3e8dd9a60b3050b6b05a6a465919941f4a801ab9a6895d47c7537138e3",
     "verdict": "approve",
     "risk": "medium",
     "reasons": [
-      "A shorter respectful line is common when ordering a drink: the same words without the softening particle before the polite one.",
+      "The softening particle before the polite particle is natural but optional: the same line without it is just as common when ordering a drink, and still respectful.",
       "Street reader (Claude Sonnet 5.6) would say \"หวานน้อยครับ\"."
     ],
     "scores": {
@@ -8036,7 +8036,7 @@
       "Street reader (Claude Sonnet 5.6)",
       "Blind reader (Gemini 4 Neon)"
     ],
-    "date": "2026-12-25"
+    "date": "2026-12-27"
   },
   "let-me-think": {
     "textHash": "494632c1b0c6fbba4280d9e0539af9648e27cb2c74b167028978c4b382c314cf",

@@ -1,5 +1,5 @@
 import type { TrailSize } from "../steps/trail.ts";
-import { asksOfBee, isFromMemory, type ConversationRun } from "./conversation-run.ts";
+import { isAsking, isFromMemory, type ConversationRun } from "./conversation-run.ts";
 import type { ConversationStep } from "./conversation-steps.ts";
 import type { FittedConversationLine, LineRoom } from "./line-fit.ts";
 import type { PageRoom } from "./use-page-room.ts";
@@ -41,7 +41,7 @@ export function conversationLayout(
   { width, height }: PageRoom,
   { isWide, scale, run, step }: LayoutOptions,
 ): ConversationLayout {
-  const asks = asksOfBee(run);
+  const asks = isAsking(run);
   if (isWide) return wideLayout({ width, height, scale, asks, run, step });
   const pad = width < 360 ? 20 : 24;
   const column = width - 2 * pad;
@@ -49,12 +49,11 @@ export function conversationLayout(
   const lineRoom =
     height -
     (isLow ? besidesLine - 34 : besidesLine) -
-    noteHeight(step, isLow) -
+    noteHeight(step) -
     (hasTextButton(run, step) ? 44 : 0);
-  const leastLarge = run.place.part === "stall" ? 19 : 34;
   const inRows = (rows: number) =>
     (lineRoom - rows * meaningRow - (rows - 1) * 14) / (rows * rowShare);
-  const largest = Math.min(height < 700 ? 44 : 60, Math.max(leastLarge, Math.floor(inRows(1))));
+  const largest = Math.min(height < 700 ? 44 : 60, Math.max(34, Math.floor(inRows(1))));
   return {
     pad,
     spaceAround(line) {
@@ -70,7 +69,7 @@ export function conversationLayout(
       width: column,
       largest: asks ? (height < 700 ? 44 : 60) : largest,
       largestInTwoRows: Math.min(46, Math.max(22, Math.floor(inRows(2)))),
-      smallest: asks ? 20 : leastLarge,
+      smallest: step?.key === "ask-country" || step?.key === "ask-work" ? 20 : 34,
       least: 19,
       meaningHeight: meaningRow,
     },
@@ -89,10 +88,8 @@ const meaningRow = 26;
 const besidesLine = 382;
 
 /** The room for the note under a line on a phone. */
-function noteHeight(step: ConversationStep | undefined, isLow: boolean): number {
+function noteHeight(step: ConversationStep | undefined): number {
   if (step?.key === "hello") return 84;
-  if (step?.key === "own-ask-price" && !isLow) return 78;
-  if (step?.key === "wait") return 62;
   return step?.key === "nice" ? 62 : 40;
 }
 

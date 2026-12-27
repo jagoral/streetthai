@@ -17959,6 +17959,50 @@
         }
       ],
       "date": "2026-12-25"
+    },
+    {
+      "textHash": "e15a3a3e8dd9a60b3050b6b05a6a465919941f4a801ab9a6895d47c7537138e3",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "หวานน้อยครับ",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "ได้ค่ะ",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "หวานน้อยนะคะ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    },
+    {
+      "textHash": "e15a3a3e8dd9a60b3050b6b05a6a465919941f4a801ab9a6895d47c7537138e3",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "Less sweet, please (softened with นะ so it sounds polite and friendly). Natural everyday spoken Thai; both ครับ and นะคะ are right.",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "Sure thing / You got it / No problem. Natural everyday spoken Thai for agreeing to a request; both ครับ and ค่ะ are right.",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "How many percent sweet? Natural everyday spoken Thai at a drink stall asking for a sweetness percentage; both ครับ and คะ are right for a question.",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
     }
   ],
   "let-me-think": [

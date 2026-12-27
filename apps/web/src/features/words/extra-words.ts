@@ -1,3 +1,20 @@
+/** What somebody types whom a stranger follows or bothers. */
+const bothered = [
+  "following me",
+  "someone is following me",
+  "somebody is following me",
+  "being followed",
+  "i am being followed",
+  "stranger",
+  "leave me alone",
+  "harassing",
+  "harassing me",
+  "harassment",
+  "harassed",
+  "stalker",
+  "stalking",
+];
+
 /**
  * English words that somebody types when they need this phrase, though its meaning does not say them: "taxi"
  * for what is said to the driver. They are only searched and never shown, because they are no translation. A
@@ -30,19 +47,21 @@ export const extraWords: Readonly<Record<string, readonly string[]>> = {
   "less-sweet": ["less sugar"],
   "not-spicy": ["not too hot", "too hot", "food too hot", "no spice"],
   "less-spicy": ["not too hot", "too hot", "food too hot", "not too spicy"],
+  "more-vegetables": ["more vegetables", "extra vegetables"],
   "bit-expensive": ["too expensive"],
   "stomach-hurts": ["stomachache", "stomach ache"],
   "check-bill": ["pay"],
   "how-much": ["price"],
   "pay-by-scan": ["qr code"],
-  "thats-right": ["yes", "yeah", "yep", "correct"],
+  "thats-right": ["yes", "yeah", "yep", "correct", "chai"],
   "it-isnt": ["no", "nope"],
   "ok-can-do": ["okay", "sure", "of course"],
   "stop-here": ["taxi", "driver", "stop", "stop here", "drop me off"],
   "im-lost": ["directions"],
-  "help-me": ["emergency"],
+  "help-me": ["emergency", ...bothered],
   "to-hospital": ["doctor", "emergency", "help"],
   "call-an-ambulance": ["emergency", "doctor", "accident", "hurt", "injured", "help"],
+  "dont-know-this-person": bothered,
   "call-the-police": ["emergency", "thief", "stolen", "help"],
   "dont-feel-well": ["doctor", "sick", "ill", "unwell"],
   "medicine-for-this": ["pharmacy", "chemist", "drugstore", "pills"],

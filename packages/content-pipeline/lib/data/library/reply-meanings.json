@@ -679,11 +679,6 @@
     "wordMeanings": ["tonight", "full", "already", "tomorrow", "can", "or not?"],
     "date": "2026-12-25"
   },
-  "2e5d3ece5aed238601a45874e5e106d1b6fd390e9553c8ca8dadfe865f3e4037": {
-    "thai": "หวานกี่เปอร์เซ็นต์ครับ",
-    "wordMeanings": ["sweet", "how many", "percent"],
-    "date": "2026-12-25"
-  },
   "2e70e4c8ede9f83f2de1442ed0573f24ed0e40091f74751b6c8c36ca99cf4959": {
     "thai": "สีดำหมดแล้วครับ",
     "wordMeanings": ["colour", "black", "used up", "already"],
@@ -918,6 +913,11 @@
     "thai": "ไม่ต้องถอดครับ",
     "wordMeanings": ["not", "have to", "take off"],
     "date": "2026-12-25"
+  },
+  "3c4ea70dbe4171614cd0464f20b0dbf5dc4c5fba6799cce672e980afc77181a8": {
+    "thai": "หวานกี่เปอร์เซ็นต์ครับ",
+    "wordMeanings": ["sweet", "how many", "percent"],
+    "date": "2026-12-27"
   },
   "3ce39f95ddaf53cf0b151b7c254f13123dd1499f899791cd6d45b2a8fb99eeca": {
     "thai": "ได้ เชิญเลยครับ",
