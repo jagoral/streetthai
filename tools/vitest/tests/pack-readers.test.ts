@@ -3,7 +3,7 @@ import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { expect, onTestFinished, test } from "vitest";
 import { isPackAddress } from "../pack-address.ts";
-import { importsAtRun, packReaders } from "../pack-readers.ts";
+import { TooFewReadersError, chosen, importsAtRun, packReaders } from "../pack-readers.ts";
 
 const packages = {
   "packages/content/package.json": '{"exports":{".":"./index.ts","./committed":"./committed.ts"}}',
@@ -41,6 +41,9 @@ test.each([
   ["an entry that its package does not name", 'import { a } from "@streetthai/content/secret";'],
   ["an address that is only known later", "const a = (name) => import(name);"],
   ["an address with a part that is only known later", "const a = (id) => import(`./${id}.ts`);"],
+  ["a name that stands for a folder", 'import { a } from "@/a.ts";'],
+  ["an address from the root of the server", 'import { a } from "/src/content/index.json";'],
+  ["a module that a plugin makes", 'import { a } from "virtual:packs";'],
   ["many files at once", 'const all = import.meta.glob("./*.ts");'],
 ])("a test that imports %s runs with every phrase, to be safe", (_, source) => {
   expect(readersAmong({ "tests/unsure.test.tsx": source })).toEqual(["tests/unsure.test.tsx"]);
@@ -53,8 +56,36 @@ test("an import of types is gone when the code runs, and one beside it stays", (
     export type C = string;
     import { type D, d } from "./d.ts";
     import "./e.ts";
+    const text = \`Greetings from "Another country"\`;
   `;
   expect(importsAtRun(source)).toEqual(["./d.ts", "./e.ts"]);
+});
+
+test("a list that is empty or too short is an error, and never a green run of nothing", () => {
+  expect(() => chosen([])).toThrow(TooFewReadersError);
+  expect(() => chosen(["one", "two"], 3)).toThrow("Only 2 browser test files");
+  expect(chosen(["one", "two"], 2)).toEqual(["one", "two"]);
+});
+
+test("packages from outside cannot know the packs", () => {
+  const source = [
+    "react",
+    "react-dom/client",
+    "@base-ui/react/dialog",
+    "node:path",
+    "vitest/browser",
+  ]
+    .map((name) => `import "${name}";`)
+    .join("\n");
+  expect(readersAmong({ "tests/outside.test.tsx": source })).toEqual([]);
+});
+
+test("in this repository the tests of dishes and Topics read the packs, and those of saved phrases do not", () => {
+  const readers = packReaders(join(import.meta.dirname, "../../.."));
+  expect(chosen(readers)).toEqual(
+    expect.arrayContaining(["apps/web/tests/food.test.tsx", "apps/web/tests/topics.test.tsx"]),
+  );
+  expect(readers).not.toContain("apps/web/tests/saved.test.tsx");
 });
 
 test("the browser's address of a pack is known, and that of a frozen copy is not one", () => {

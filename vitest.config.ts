@@ -3,7 +3,7 @@ import { playwright } from "@vitest/browser-playwright";
 import { configDefaults, defineConfig } from "vitest/config";
 import { EvenSequencer } from "./tools/vitest/even-sequencer.ts";
 import { importGraph } from "./tools/vitest/import-graph.ts";
-import { browserTests, packReaders } from "./tools/vitest/pack-readers.ts";
+import { browserTests, chosen, packReaders } from "./tools/vitest/pack-readers.ts";
 import { StuckSuiteReporter } from "./tools/vitest/stuck-suite-reporter.ts";
 import { SuiteBudgetReporter } from "./tools/vitest/suite-budget-reporter.ts";
 
@@ -41,7 +41,7 @@ export default defineConfig({
         extends: true,
         test: {
           name: "browser",
-          include: process.env["ONLY_PACK_READERS"] === "true" ? [...readers] : browserTests,
+          include: process.env["ONLY_PACK_READERS"] === "true" ? chosen(readers) : browserTests,
           exclude,
           setupFiles: ["tools/vitest/pack-guard.ts"],
           provide: { packReaders: readers },
