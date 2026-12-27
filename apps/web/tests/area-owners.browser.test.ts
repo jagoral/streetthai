@@ -9,10 +9,11 @@ import { wordlessScript } from "../src/features/landing/landing-marks.tsx";
 import { createSavedStore } from "../src/features/saved/saved-store.ts";
 import { signOut } from "../src/features/settings/account-screen.tsx";
 import { createPlaceStore } from "../src/features/topics/places.ts";
-import { createArea, followArea, nameOwner } from "../src/lib/area.ts";
+import { createArea, followArea, nameOwner, noteSince, unsureKey } from "../src/lib/area.ts";
 import { enterArea } from "../src/lib/area-owners.ts";
 import { inTurnAcrossTabs } from "../src/lib/in-turn.ts";
 import { holdArea } from "../src/sync/area-hold.ts";
+import { createOlderSaves } from "../src/sync/older-saves.ts";
 
 const clock = {
   now: () => new Date("2026-12-27T09:00:00.000Z"),
@@ -26,12 +27,13 @@ const open: (() => Promise<void>)[] = [];
 type Release = "before" | "first" | "second";
 
 /** The app as one load of a tab builds it, on the real storage and database of the browser. */
-function openTab(release: Release = "second") {
+function openTab(release: Release = "second", now = clock.now) {
   const loads: string[] = [];
   const asked: string[] = [];
   let hasDatabase = false;
   const area = createArea(openAll);
   const session = createBrowserSessionStore(area.openStorage);
+  if (release === "second") noteSince(area, now);
   const connection = createDbConnection({
     loadStorage: async () => {
       hasDatabase = true;
@@ -55,10 +57,14 @@ function openTab(release: Release = "second") {
     newName: () => `test-${(names += 1)}`,
     loadAnew,
   };
-  const sendLast = release === "second" ? async () => {} : undefined;
+  const second = {
+    sendLast: async () => {},
+    holdsOlder: createOlderSaves(connection, clock.sleep),
+  };
   const billingApi = createHttpBillingApiClient({
     session,
-    sharedBrowser: release === "before" ? undefined : { ...browser, sendLast },
+    sharedBrowser:
+      release === "before" ? undefined : { ...browser, ...(release === "second" && second) },
     fetch: async (url, init) => {
       asked.push(url);
       const { email = "" } = JSON.parse(String(init?.body ?? "{}"));
@@ -405,4 +411,55 @@ test("a browser that blocks storage signs in as before, and nothing throws", asy
   );
 
   expect({ mustLoad, written, loads }).toEqual({ mustLoad: false, written: [verified], loads: [] });
+});
+
+const never = () => new Promise<never>(() => {});
+const nextDay = () => new Date("2026-12-28T09:00:00.000Z");
+
+test("after the browser lost localStorage, the next person does not get the phrases that are left", async () => {
+  const first = openTab();
+  await annLearns(first);
+  await first.signIn("ann");
+  await first.close();
+  localStorage.clear();
+
+  const later = openTab("second", nextDay);
+  expect((await later.seen()).saved).toEqual(["hello"]);
+  await later.signIn("ben");
+  expect(later.loads).toHaveLength(1);
+  await later.close();
+
+  expect(localStorage.getItem(unsureKey)).toBe("1");
+  expect(await openTab().seen()).toEqual(nobody);
+});
+
+test("whoever saved phrases since the loss, or on a new device, takes them along at the sign-in", async () => {
+  const tab = openTab();
+  await annLearns(tab);
+  await tab.signIn("ann");
+  expect(tab.loads).toEqual([]);
+  expect(await tab.seen()).toEqual(ann);
+  expect(localStorage.getItem(unsureKey)).toBeNull();
+});
+
+test("the time is noted once, before other keys, and never on a device that has keys", () => {
+  noteSince(createArea(openAll), clock.now);
+  const before = { ...localStorage };
+  expect(Object.values(before)).toEqual([clock.now().toISOString()]);
+  noteSince(createArea(openAll), nextDay);
+  expect({ ...localStorage }).toEqual(before);
+
+  localStorage.clear();
+  localStorage.setItem("streetthai.started.v1", "1");
+  noteSince(createArea(openAll), nextDay);
+  expect(Object.keys(localStorage)).toEqual(["streetthai.started.v1"]);
+});
+
+test("a database that cannot be read, or not in time, counts as one that somebody has used", async () => {
+  const broken = createOlderSaves({ open: () => Promise.reject(new Error("no")) }, never);
+  expect(await broken("2026-12-27T09:00:00.000Z")).toBe(true);
+  const waits: number[] = [];
+  const slow = createOlderSaves({ open: never }, async (ms) => void waits.push(ms));
+  expect(await slow("2026-12-27T09:00:00.000Z")).toBe(true);
+  expect(waits).toEqual([10_000]);
 });

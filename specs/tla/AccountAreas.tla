@@ -40,7 +40,7 @@
     - The question is answered truthfully.
     - A loss of localStorage is remembered until the question is answered, and a sign-in that cannot read the
       database treats its area as one that somebody may have used.
-      The code does not do this yet, and hasExchange must stay off until it does.
+      In the code this is noteSince in apps/web/src/lib/area.ts and holdsOlder in enterArea, behind hasExchange.
     - Signing in holds one lock, so two sign-ins never interleave. All else runs beside it.
     - Moving the facts of a "yes" is one step here. The code copies them before it clears them. After a crash in
       between a copy is left, and the question comes once more.

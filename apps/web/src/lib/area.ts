@@ -22,6 +22,29 @@ export const ownerKey = "streetthai.owner.v1";
 /** Stands in an area whose owner removed their progress from this device. It is deleted and never opened again. */
 export const removedKey = "streetthai.removed.v1";
 
+/** Holds the time at which the first area had no keys. What its database saved before that is from before a loss. */
+export const sinceKey = "streetthai.since.v1";
+
+/** Stands in the first area when a sign-in found something from before a loss in it, so that the app asks about it. */
+export const unsureKey = "streetthai.unsure.v1";
+
+/**
+ * Notes the time in a first area without any key. Call it before anything else writes a key: a browser can drop
+ * `localStorage` and keep the database, and nothing else tells such a device from a new one.
+ */
+export function noteSince(area: Area, now: () => Date): void {
+  try {
+    const storage = area.openStorage();
+    if (area.prefix() !== "") return;
+    for (let index = 0; index < storage.length; index += 1) {
+      if (storage.key(index)?.startsWith("streetthai.") === true) return;
+    }
+    storage.setItem(sinceKey, now().toISOString());
+  } catch {
+    return;
+  }
+}
+
 /**
  * The area that is the current one when this tab first asks. The tab stays in it until it loads anew, so what
  * it still remembers of one owner never reaches the area of the next.

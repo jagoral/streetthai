@@ -36,7 +36,7 @@ import { createEnglishFirst } from "./features/words/english-first.ts";
 import { movingPictures } from "./features/words/moving/moving-pictures.ts";
 import type { SharedBrowser } from "./lib/area-owners.ts";
 import { hasExchange, hasOwnedAreas } from "./lib/area-switch.ts";
-import { createArea, followArea, nameOwner, type Area } from "./lib/area.ts";
+import { createArea, followArea, nameOwner, noteSince, type Area } from "./lib/area.ts";
 import { changeVersionCalmly, createAsking, createSurroundings } from "./lib/change-version.ts";
 import { createFocusReturn } from "./lib/focus-return.ts";
 import { inTurnAcrossTabs } from "./lib/in-turn.ts";
@@ -47,6 +47,7 @@ import { routeTree } from "./routeTree.gen.ts";
 import { focusNewTitles } from "./lib/title-focus.ts";
 import { holdArea } from "./sync/area-hold.ts";
 import { createLazySync, type ProgressSync } from "./sync/lazy-sync.ts";
+import { createOlderSaves } from "./sync/older-saves.ts";
 import { createShowNews } from "./sync/show-news.ts";
 import { createStageMemory } from "./stage/stage-memory.ts";
 import type { RouterContext } from "./routes/__root.tsx";
@@ -58,6 +59,7 @@ export function getRouter() {
   const area = createArea(openDeviceStorage);
   const session = createBrowserSessionStore(area.openStorage);
   const clock = createSystemClock();
+  if (hasExchange && typeof window !== "undefined") noteSince(area, clock.now);
   const connection = createConnection();
   const firstClip = createFirstClip({ sleep: clock.sleep, askWithin: 150, comeWithin: 2_000 });
   const lineIsFree = async () => {
@@ -76,7 +78,11 @@ export function getRouter() {
   const browser = hasOwnedAreas ? createSharedBrowser(area) : undefined;
   const sharedBrowser =
     browser && hasExchange
-      ? { ...browser, sendLast: async () => progressSync?.sendLast() }
+      ? {
+          ...browser,
+          sendLast: async () => progressSync?.sendLast(),
+          holdsOlder: createOlderSaves(db, clock.sleep),
+        }
       : browser;
   const billingApi = createHttpBillingApiClient({
     fetch: (input, init) => fetch(input, init),
@@ -171,7 +177,7 @@ export function getRouter() {
       sharedBrowser,
       session,
       async () => {
-        const { createBrowserSync } = await import("./sync/browser-sync.ts");
+        const { createBrowserSync } = await loadBrowserSync();
         return createBrowserSync({
           browser: sharedBrowser,
           session,
@@ -237,6 +243,8 @@ const loadDexieStorage = createClientOnlyFn(async () => {
   const { getRxStorageDexie } = await import("rxdb/plugins/storage-dexie");
   return getRxStorageDexie();
 });
+
+const loadBrowserSync = createClientOnlyFn(() => import("./sync/browser-sync.ts"));
 
 /** The plugin would reload the page as soon as a new version is stored. `changeVersionCalmly` waits. */
 const registerServiceWorker = createClientOnlyFn(() => {

@@ -14,7 +14,9 @@ import {
   databaseBehind,
   ownerKey,
   removedKey,
+  sinceKey,
   storageBehind,
+  unsureKey,
 } from "../src/lib/area.ts";
 import { createAreaRecord, onlyInTurn, type AreaRecord } from "../src/sync/area-record.ts";
 import { deleteOldAreas } from "../src/sync/delete-old-areas.ts";
@@ -349,4 +351,22 @@ test("a save that a forgotten tab only removes after the yes brings no question"
 
   expect(Object.keys(localStorage).filter((key) => key.startsWith(guest))).toEqual([]);
   expect(tab.saved()).toHaveLength(2);
+});
+
+test("phrases that a loss of storage has left are asked about, although nothing else tells of them", async () => {
+  await learnAsGuest("", [], ["hello"]);
+  const tab = await annIsHere();
+  localStorage.setItem(unsureKey, "1");
+  localStorage.setItem(sinceKey, "2026-12-26T09:00:00.000Z");
+  const question = await tab.find();
+  expect(question).toMatchObject({ found: { opened: 0, saved: 1 } });
+
+  await question?.yes();
+
+  expect(tab.saved()).toEqual(["hello"]);
+  expect(tab.storage.getItem(unsureKey)).toBeNull();
+  expect(tab.storage.getItem(sinceKey)).toBeNull();
+  await startAgain();
+  expect(localStorage.getItem(unsureKey)).toBeNull();
+  expect(await tab.find()).toBeUndefined();
 });

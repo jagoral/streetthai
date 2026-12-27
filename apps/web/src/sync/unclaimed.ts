@@ -7,7 +7,15 @@ import type { UnclaimedProgress } from "../features/account/claim-sheet.tsx";
 import { noteKeyPrefix } from "../features/saved/saved-notes.ts";
 import { parsePlaces } from "../features/topics/places.parse.ts";
 import { placesKey } from "../features/topics/places.ts";
-import { areaKey, ownerKey, removedKey, type Area, type AreaStorage } from "../lib/area.ts";
+import {
+  areaKey,
+  ownerKey,
+  removedKey,
+  sinceKey,
+  unsureKey,
+  type Area,
+  type AreaStorage,
+} from "../lib/area.ts";
 import type { InTurn } from "../lib/in-turn.ts";
 import { recordKey, type AreaRecord, type AreaRecordOptions } from "./area-record.ts";
 import { parseClaims, type Claims } from "./claims.parse.ts";
@@ -138,7 +146,10 @@ function areasOfNobody(all: AreaStorage): readonly string[] {
 
 function isOfNobody(all: AreaStorage, prefix: string): boolean {
   const isLearnedIn = keysIn(all, prefix).some(
-    (key) => key === prefix + placesKey || key.startsWith(prefix + noteKeyPrefix),
+    (key) =>
+      key === prefix + placesKey ||
+      key === prefix + unsureKey ||
+      key.startsWith(prefix + noteKeyPrefix),
   );
   return (
     isLearnedIn &&
@@ -189,6 +200,8 @@ const ofOneArea: ReadonlySet<string> = new Set([
   sessionKey,
   ownerKey,
   removedKey,
+  sinceKey,
+  unsureKey,
   recordKey,
   claimsKey,
   lastAccessKey,

@@ -1,7 +1,15 @@
 import type { LearnerSession, SessionStore } from "../billing/session-store.ts";
 import { sessionKey } from "../billing/session-store.ts";
 import { politeWordKey, startedKey } from "../db/learner-voice-store.ts";
-import { areaKey, ownerKey, removedKey, type Area, type AreaStorage } from "./area.ts";
+import {
+  areaKey,
+  ownerKey,
+  removedKey,
+  sinceKey,
+  unsureKey,
+  type Area,
+  type AreaStorage,
+} from "./area.ts";
 import type { InTurn } from "./in-turn.ts";
 
 /** A browser in which each owner has an area. */
@@ -19,6 +27,8 @@ export interface SharedBrowser {
    * most. Without it a sign-out empties nothing, because this device may hold the only copy.
    */
   readonly sendLast?: (() => Promise<void>) | undefined;
+  /** Whether the database of this tab may hold something from before `since`. It never rejects. */
+  readonly holdsOlder?: ((since: string) => Promise<boolean>) | undefined;
 }
 
 /**
@@ -27,7 +37,7 @@ export interface SharedBrowser {
  * tab must load anew. The steps are `ChooseArea` and `FinishSignIn` of `specs/tla/AccountAreas.tla`.
  */
 export async function enterArea(
-  { area, openAll, inTurn, newName }: SharedBrowser,
+  { area, openAll, inTurn, newName, holdsOlder }: SharedBrowser,
   session: Pick<SessionStore, "write">,
   verified: LearnerSession,
 ): Promise<boolean> {
@@ -41,14 +51,17 @@ export async function enterArea(
     const { learnerId } = verified;
     const current = all.getItem(areaKey) ?? "";
     const owner = all.getItem(current + ownerKey);
+    const since = current === "" && owner === null ? all.getItem(sinceKey) : null;
+    const isUnsure = since !== null && (await holdsOlder?.(since)) === true;
     const own = keysOf(all)
       .filter((key) => key.endsWith(ownerKey) && all.getItem(key) === learnerId)
       .map((key) => key.slice(0, -ownerKey.length))
       .filter((prefix) => all.getItem(prefix + removedKey) === null);
-    const isFree = owner === null && (current === "" || !holdsProgress(all, current));
+    const isFree = owner === null && (current === "" ? !isUnsure : !holdsProgress(all, current));
     const stays = owner === learnerId || (isFree && own.length === 0);
     const target = stays ? current : (own[0] ?? `area-${newName()}:`);
 
+    if (isUnsure) all.setItem(unsureKey, "1");
     all.setItem(target + ownerKey, learnerId);
     mustLoad = target !== area.prefix();
     if (!mustLoad) {
