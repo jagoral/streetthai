@@ -17,6 +17,7 @@ import { createHttpBillingApiClient } from "./billing/api-client.ts";
 import { createSystemClock } from "./billing/clock.ts";
 import { createLastAccess } from "./billing/last-access.ts";
 import { createBrowserPaddleAdapter } from "./billing/paddle-adapter.ts";
+import { createPaymentNotes } from "./billing/payment-note.ts";
 import { createBrowserSessionStore } from "./billing/session-store.ts";
 import { BUILD_MODE } from "./build-mode.ts";
 import { AppErrorView } from "./components/app-error-view.tsx";
@@ -143,6 +144,7 @@ export function getRouter() {
     clock,
     billingApi,
     paddle: createBrowserPaddleAdapter(),
+    payments: createPaymentNotes(openDeviceStorage),
     access,
     lastAccess: createLastAccess({
       access,

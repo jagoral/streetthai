@@ -1,17 +1,20 @@
-import type { Page } from "@playwright/test";
+import type { BrowserContext, Page } from "@playwright/test";
 
 /** The code that the fake server emails. */
 export const issuedCode = "482913";
 
 /**
- * Gives a page a fake API, which signs anyone in with `issuedCode`, and a fake Paddle, whose form
- * is one button that pays. The list it returns fills with what was sent to Paddle.
+ * Gives a page, or all tabs of a browser, a fake API, which signs anyone in with `issuedCode`, and a fake
+ * Paddle, whose form is one button that pays. The list it returns fills with what was paid. The server knows of a
+ * payment at once, or only when `message.isLate` is no longer set.
  */
-export async function fakeCheckout(page: Page): Promise<readonly FakePaddleOpenPayload[]> {
+export async function fakeCheckout(
+  page: Page | BrowserContext,
+  message: PaddleMessage = { isLate: false },
+): Promise<readonly FakePaddleOpenPayload[]> {
   const openedPayloads: FakePaddleOpenPayload[] = [];
   const sessionToken = "e2e-session-token";
   let signedInEmail: string | null = null;
-  let entitlementStatus: "free" | "thailand_pass" = "free";
   let entitlementExpiresAt: string | null = null;
 
   await page.route("**/api/v1/**", async (route) => {
@@ -113,12 +116,13 @@ export async function fakeCheckout(page: Page): Promise<readonly FakePaddleOpenP
         });
         return;
       }
+      const expiresAt = message.isLate ? null : entitlementExpiresAt;
       await route.fulfill({
         status: 200,
         contentType: "application/json",
         body: JSON.stringify({
-          status: entitlementStatus,
-          expiresAt: entitlementExpiresAt,
+          status: expiresAt === null ? "free" : "thailand_pass",
+          expiresAt,
           passEndedAt: null,
           checkedAt: new Date().toISOString(),
           subscriptionActive: false,
@@ -139,7 +143,6 @@ export async function fakeCheckout(page: Page): Promise<readonly FakePaddleOpenP
     "__e2eCompletePaddleCheckout",
     async (payload: FakePaddleOpenPayload) => {
       openedPayloads.push(payload);
-      entitlementStatus = "thailand_pass";
       entitlementExpiresAt = new Date(Date.now() + 90 * MS_PER_DAY).toISOString();
     },
   );
@@ -186,6 +189,11 @@ export function passPayload(email: string) {
     customer: { email },
     customData: { learnerId, legalTextDate: "27 Dec 2026" },
   };
+}
+
+/** Paddle's message to the server about a payment. */
+export interface PaddleMessage {
+  isLate: boolean;
 }
 
 export interface FakePaddleOpenPayload {

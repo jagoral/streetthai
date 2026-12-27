@@ -1,4 +1,5 @@
 import { BillingApiError } from "./api-client.ts";
+import { PaymentOpenError } from "../lib/payment-hold.ts";
 import { PaddleLoadError } from "./paddle-adapter.ts";
 
 /**
@@ -18,6 +19,9 @@ export type BillingErrorContext = (typeof billingErrorContexts)[number];
  * without echoing raw server or SDK `error.message` strings.
  */
 export function toBillingErrorCopy(caught: unknown, context: BillingErrorContext): string {
+  if (caught instanceof PaymentOpenError) {
+    return "A payment is open in another tab. Finish it or close it first, and then buy here.";
+  }
   if (caught instanceof PaddleLoadError) {
     return "Could not open checkout. Check your connection and try again.";
   }
