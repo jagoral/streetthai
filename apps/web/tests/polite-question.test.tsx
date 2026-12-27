@@ -59,8 +59,13 @@ test.each([
   });
   await framesPassed();
   await expect.element(question()).toBeVisible();
+  await expect.element(card("male")).toHaveFocus();
+  for (const voice of ["female", "male"] as const) {
+    await userEvent.tab({ shift: true });
+    await expect.element(card(voice)).toHaveFocus();
+  }
   await userEvent.tab();
-  expect(question().element().contains(document.activeElement)).toBe(true);
+  await expect.element(card("female")).toHaveFocus();
   expect(address()).toBe(phrasePath);
 });
 

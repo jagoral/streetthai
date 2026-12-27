@@ -87,9 +87,13 @@ describe("the popup", () => {
 describe.each(["phone", "desktop"] as const)("leaving it on a %s", (width) => {
   test("Close and Escape go back to the offer, and a press beside it does not", async () => {
     const { paddle, calls } = await openCheckout({ width });
-    const beside = document.elementFromPoint(5, 5);
-    if (beside instanceof HTMLElement) beside.click();
+    await expect.poll(() => checkout.element().contains(document.activeElement)).toBe(true);
+    const focused = document.activeElement;
+    await userEvent.click(document.elementFromPoint(5, 5) ?? document.body, {
+      position: { x: 5, y: 5 },
+    });
     await expect.element(checkout).toBeVisible();
+    expect(document.activeElement).toBe(focused);
     await userEvent.keyboard("{Escape}");
     await expect.element(checkout).not.toBeInTheDocument();
     const buy = page.getByRole("button", { name: buyWords });
