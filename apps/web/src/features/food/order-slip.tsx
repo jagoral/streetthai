@@ -136,7 +136,12 @@ export function OrderSlip({
                 sound.saysAll && at !== index && "opacity-40",
               )}
             >
-              <div className="flex flex-wrap items-center gap-x-3 tall:mb-1">
+              <div
+                className={cn(
+                  "flex flex-wrap items-center gap-x-3 tall:mb-1",
+                  index === 0 && choice !== undefined && !isPhone && "max-[1199px]:mb-3",
+                )}
+              >
                 <LineName
                   says={says[index] ?? ""}
                   canPlay={line.clip !== undefined}

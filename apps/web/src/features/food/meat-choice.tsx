@@ -99,7 +99,9 @@ export function MeatChoice({
           viewBox="0 0 24 24"
           className={cn(
             "absolute rounded-full bg-primary text-primary-foreground",
-            isFlat ? "-top-1 -right-2 size-4.5 p-0.5" : "-top-2.5 -right-2.5 size-6 p-1",
+            isFlat
+              ? "-top-1 -right-2 size-4.5 p-0.5"
+              : "-top-2.5 -right-2.5 size-6 p-1 max-[1199px]:-top-1 max-[1199px]:-right-2 max-[1199px]:size-4.5 max-[1199px]:p-0.5",
           )}
           fill="none"
           stroke="currentColor"
@@ -134,10 +136,10 @@ export function MeatChoice({
                   setIsOpen(false);
                 }}
                 className={cn(
-                  "w-full rounded-xl transition-[scale] duration-120 ease-settle hover:bg-secondary active:scale-97 aria-pressed:bg-secondary motion-reduce:active:scale-100 forced-colors:aria-pressed:outline-2",
+                  "w-full rounded-xl transition-[scale] duration-120 ease-settle hover:bg-secondary/40 active:scale-97 aria-pressed:bg-secondary motion-reduce:active:scale-100 forced-colors:aria-pressed:outline-2",
                   isFlat
                     ? "flex min-h-13 flex-col items-center justify-center px-1.5 max-[389px]:px-1"
-                    : "grid h-11 grid-cols-[7.5rem_1fr] items-center px-3.5 text-left",
+                    : "grid h-11 grid-cols-[7.5rem_1fr_1.25rem] items-center gap-x-2 px-3.5 text-left",
                 )}
               >
                 <MeatSound
@@ -148,6 +150,21 @@ export function MeatChoice({
                 <span className={isFlat ? "text-[0.8125rem] leading-4.5" : "text-ui-md"}>
                   {one.choice?.name}
                 </span>
+                {!isFlat && one.id === choice.id && (
+                  <svg
+                    aria-hidden="true"
+                    data-slot="chosen-mark"
+                    viewBox="0 0 24 24"
+                    className="size-5"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth={2.5}
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  >
+                    <path d="M5 12.5l4.5 4.5L19 7.5" />
+                  </svg>
+                )}
               </button>
             </li>
           ))}
