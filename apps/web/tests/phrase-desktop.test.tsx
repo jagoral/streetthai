@@ -1,3 +1,4 @@
+import { createMeaningsSetting } from "../src/features/phrases/meanings-setting.ts";
 import { noPlaces } from "../src/features/topics/places.ts";
 import { designTokens } from "@streetthai/ui";
 import { useParams } from "@tanstack/react-router";
@@ -376,6 +377,7 @@ function mount(
     if (topic === undefined) throw new Error(`${open} has no Topic`);
     return (
       <PhrasesDesktop
+        meanings={createMeaningsSetting(() => window.localStorage)}
         topic={topic}
         places={noPlaces}
         card={{ ...card, ...change }}

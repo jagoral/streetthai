@@ -27,6 +27,8 @@ export interface PhrasesDesktopProps {
   slower: SlowerStore;
   voices: PhraseVoices;
   memory: StageMemory;
+  /** Whether the meaning of each word stands under it. */
+  meanings: PhraseStageProps["meanings"];
   focusReturn: TopicPaneProps["focusReturn"];
   startWithReply?: number | undefined;
   motion?: RideMotion | undefined;
