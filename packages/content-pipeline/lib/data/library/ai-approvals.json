@@ -2244,12 +2244,12 @@
     "date": "2026-12-25"
   },
   "come-and-visit-me": {
-    "textHash": "51aa155be5d881feb5e3c85b940c2b2b9d56c559b026812b6468b09728402b8d",
+    "textHash": "9462b37534471799e78294f336d558dfadbdd055b791d3cee6564d72c3ac7eef",
     "verdict": "approve",
     "risk": "medium",
     "reasons": [
       "The dictionary says \"บ้าง\" as bâng, and we spell \"บ้าง\" bâang: its letters write a long vowel, and the dictionary gives the short one of fast speech.",
-      "Street reader (Claude Sonnet 5.6) would say \"ว่างๆ มาเที่ยวบ้านผมนะครับ\"."
+      "Street reader (Claude Sonnet 5.6) would say \"วันหลังมาเที่ยวบ้านผมบ้างนะครับ\"."
     ],
     "scores": {
       "meaning": 2,
@@ -2264,10 +2264,10 @@
       "Text and tone checks",
       "Dictionary (Wiktionary) and film subtitles (OpenSubtitles)",
       "Blind reviewer (Claude Opus)",
-      "Blind reader (Gemini 4 Neon)",
-      "Street reader (Claude Sonnet 5.6)"
+      "Street reader (Claude Sonnet 5.6)",
+      "Blind reader (Gemini 4 Neon)"
     ],
-    "date": "2026-12-25"
+    "date": "2026-12-27"
   },
   "coming-down": {
     "textHash": "6e26bd724d7f7c896029b267c9becbb5a500f44607ee23b8fabcb96d5074873d",
@@ -13907,18 +13907,18 @@
     "date": "2026-12-25"
   },
   "this-is-my-friend": {
-    "textHash": "4e2ee4bb7e91dd7c25af07153827f7e27d32269e00c966f1a47a3521ca111091",
+    "textHash": "d18eaddcc9ba016ddb5ca2c273848dfc432ef2bc29e6b9affd518234c1d71f69",
     "verdict": "approve",
     "risk": "medium",
     "reasons": [
-      "The casual word for 'my' (also 'our') is fine between close friends, but it sits a little oddly with the polite particle, and it is too casual if the friend's parents open the door. The tip does not say that the line is for a friend.",
-      "Film subtitles have these words far more often in the order \"สวัสดี มา เข้า เลย\"."
+      "Street reader (Claude Sonnet 5.6) would say \"นี่เพื่อนผมครับ\".",
+      "Blind reader (Gemini 4 Neon), line: Bare นี่เพื่อนครับ/ค่ะ sounds clipped and incomplete as an introduction at the door, because Thai speakers normally add a possessive such as เพื่อนผม or เพื่อนฉัน/หนู (or the friend's name)."
     ],
     "scores": {
       "meaning": 2,
       "naturalness": 2,
       "wordOrder": 2,
-      "register": 1,
+      "register": 2,
       "brevity": 2,
       "replies": 2,
       "consistency": 2
@@ -13927,10 +13927,10 @@
       "Text and tone checks",
       "Dictionary (Wiktionary) and film subtitles (OpenSubtitles)",
       "Blind reviewer (Claude Opus)",
-      "Blind reader (Gemini 4 Neon)",
-      "Street reader (Claude Sonnet 5.6)"
+      "Street reader (Claude Sonnet 5.6)",
+      "Blind reader (Gemini 4 Neon)"
     ],
-    "date": "2026-12-25"
+    "date": "2026-12-27"
   },
   "three-days": {
     "textHash": "17200380c0637520db9aa4693bc79a04d5d8ef2c8294e686ad22abaff349057b",

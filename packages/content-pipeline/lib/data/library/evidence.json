@@ -3814,9 +3814,9 @@
       "within": 1,
       "commonerOrder": "นี่ ถูก แล้ว สุด"
     },
-    "นี่เพื่อนเรา": {
-      "whole": 0,
-      "within": 6,
+    "นี่เพื่อน": {
+      "whole": 41,
+      "within": 694,
       "commonerOrder": null
     },
     "นี่ใหญ่สุดแล้ว": {
@@ -4847,6 +4847,11 @@
     "มาเที่ยว": {
       "whole": 1,
       "within": 438,
+      "commonerOrder": null
+    },
+    "มาเที่ยวบ้านผมบ้างนะ": {
+      "whole": 0,
+      "within": 0,
       "commonerOrder": null
     },
     "มาเที่ยวบ้านเราบ้างนะ": {
@@ -6013,11 +6018,6 @@
       "whole": 0,
       "within": 0,
       "commonerOrder": null
-    },
-    "สวัสดีเข้ามาเลย": {
-      "whole": 0,
-      "within": 1,
-      "commonerOrder": "สวัสดี มา เข้า เลย"
     },
     "สวิตเซอร์แลนด์": {
       "whole": 6,
@@ -7417,6 +7417,11 @@
     "เข้าข้างในกัน": {
       "whole": 10,
       "within": 47,
+      "commonerOrder": null
+    },
+    "เข้ามาเลย": {
+      "whole": 281,
+      "within": 882,
       "commonerOrder": null
     },
     "เข้ามาเลยประตูเปิดอยู่": {

@@ -66,13 +66,13 @@ export const visiting: MapTopic = {
           id: "this-is-my-friend",
           meaning: "This is my friend.",
           intent:
-            "Introduce the person who came with you: this, friend, my (rao). Without the word for my it can be heard as 'hey, mate'.",
-          hint: "The tip, in exactly these words: You can add the name at the end: nîi pʉ̂an rao chʉ̂ʉ bii, this is my friend Bee.",
+            "Introduce the person who came with you, at the door of a friend's home: this, friend, and the polite word. The person stands beside you, so Thai needs no word for my.",
+          hint: "Men and women say the same line, so there is no female line and no word for my. The first reply is only the invitation to come in, without a greeting before it. Keep the second reply. The tip, in exactly these words: Thai needs no word for “my” here. You can add the name at the end: chʉ̂ʉ bii, called Bee.",
           sentence: "statement",
           to: "friend",
           verbs: [],
           warnings: [],
-          replies: ["Hello! Come in.", "Nice to meet you."],
+          replies: ["Come in!", "Nice to meet you."],
         },
         {
           id: "lovely-home",
@@ -255,7 +255,7 @@ export const visiting: MapTopic = {
           meaning: "Come and visit me too!",
           intent:
             "Invite the host back: come, play or visit, my home, some time. A warm invitation, not a fixed plan.",
-          hint: "Give bâang the Word Meaning 'in turn'. The tip, in exactly these words: Say it to your friend. Bâang here means that it is their turn to visit you.",
+          hint: "A polite man says pǒm for my, so line has pǒm. The woman's line has rao, in female. Give bâang the Word Meaning 'in turn'. The tip, in exactly these words: Say it to your friend. Bâang here means that it is their turn to visit you.",
           sentence: "statement",
           to: "friend",
           verbs: ["come"],
