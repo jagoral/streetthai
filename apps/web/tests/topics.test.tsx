@@ -806,6 +806,7 @@ function slowPacks() {
     fail: () => network.reject(new TypeError("offline")),
     content: createContentCatalog("internal", {
       loadOrderLines: async () => [],
+      loadVerbLines: async () => [],
       index: libraryFrom(topicLibrary).index,
       entries: topicLibrary.map((pack) => ({
         id: pack.id,
@@ -829,6 +830,7 @@ interface Network {
 function flakyPacks(network: Network) {
   return createContentCatalog("internal", {
     loadOrderLines: async () => [],
+    loadVerbLines: async () => [],
     index: libraryFrom(topicLibrary).index,
     entries: topicLibrary.map((pack) => ({
       id: pack.id,

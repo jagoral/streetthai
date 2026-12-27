@@ -65,6 +65,16 @@ export function saysWords(line: WordedLine, part: WordedLine): boolean {
   return said.some((_, start) => wanted.every((key, index) => said[start + index] === key));
 }
 
+/** The place among `words` of the first one that is the single word `wanted`, or `undefined`. */
+export function placeOfWord(
+  words: readonly LineWord[],
+  [wanted]: readonly LineWord[],
+): number | undefined {
+  if (wanted === undefined) return undefined;
+  const at = words.findIndex((word) => sameWordKey(word) === sameWordKey(wanted));
+  return at === -1 ? undefined : at;
+}
+
 interface SyllableGroup {
   readonly from: number;
   readonly syllables: Syllable[];

@@ -2,6 +2,7 @@ import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { indexOf, type LibraryIndex, type StudioPack } from "@streetthai/content";
 import { orderLinesOf } from "@streetthai/content/order-lines";
+import { verbLinesOf } from "@streetthai/content/verb-lines";
 import { repoRoot, writeJson } from "./draft.ts";
 import { workingCopy } from "./library-source.ts";
 import { readLibrary, type Library } from "./library.ts";
@@ -12,16 +13,20 @@ export const indexFile = "src/content/index.json";
 /** What a Learner can say after ordering a dish, relative to the repository root. */
 export const orderLinesFile = "src/content/order-lines.json";
 
+/** How people use the verbs of a Word Set, relative to the repository root. */
+export const verbLinesFile = "src/content/verb-lines.json";
+
 /** The index of the published packs, in the order of the library map. */
 export function publishedIndex(library: Library): LibraryIndex {
   return indexOf(inMapOrder(library));
 }
 
-/** Writes the index of the packs on disk, and the lines that the dishes take out of them. Every command that writes a pack ends with it. */
+/** Writes the index of the packs on disk, and the lines that the dishes and the verbs take out of them. Every command that writes a pack ends with it. */
 export async function writeIndex(): Promise<void> {
   const library = await readLibrary(workingCopy(repoRoot));
   await writeJson(indexFile, publishedIndex(library));
   await writeJson(orderLinesFile, orderLinesOf(inMapOrder(library)));
+  await writeJson(verbLinesFile, verbLinesOf(inMapOrder(library)));
 }
 
 function inMapOrder({ manifest, published }: Library): readonly StudioPack[] {

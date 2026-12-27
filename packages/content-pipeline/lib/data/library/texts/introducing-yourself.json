@@ -415,23 +415,6 @@
       }
     ]
   },
-  "whats-your-name": {
-    "meaning": "What's your name?",
-    "tip": "With someone older, say your own name first and then ask.",
-    "line": "ชื่อ=chʉ̂ʉ:f=name อะไร=à:l-rai:m=what *",
-    "replies": [
-      {
-        "meaning": "My name's Bee.",
-        "question": false,
-        "line": "ชื่อ=chʉ̂ʉ:f บี=bii:m *"
-      },
-      {
-        "meaning": "I'm Bee. And you?",
-        "question": true,
-        "line": "ชื่อ=chʉ̂ʉ:f บี=bii:m _ แล้ว=lɛ́ɛo:h พี่=pîi:f ล่ะ=lâ:f *"
-      }
-    ]
-  },
   "where-from": {
     "meaning": "Where are you from?",
     "tip": "You will also hear bpen kon tîi-nǎi, which asks the same. Maa jàak nǎi can also mean “Where have you just been?”",

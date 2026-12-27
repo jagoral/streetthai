@@ -5,7 +5,8 @@
   "exports": {
     ".": "./index.ts",
     "./committed": "./committed.ts",
-    "./order-lines": "./order-lines.ts"
+    "./order-lines": "./order-lines.ts",
+    "./verb-lines": "./verb-lines.ts"
   },
   "scripts": {
     "typecheck": "bun check",

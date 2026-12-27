@@ -74,6 +74,7 @@ test("a pack that did not load is asked for again", async () => {
   let isOffline = true;
   const catalog = createContentCatalog("internal", {
     loadOrderLines: async () => [],
+    loadVerbLines: async () => [],
     index: indexOf([taxi]),
     entries: [
       {
@@ -93,6 +94,7 @@ test("a pack that did not load is asked for again", async () => {
 test("the whole library is there at once, in the order of its Topics, before a pack loads", () => {
   const catalog = createContentCatalog("internal", {
     loadOrderLines: async () => [],
+    loadVerbLines: async () => [],
     index: indexOf([taxi, market]),
     entries: [],
   });

@@ -1,4 +1,5 @@
 import { dishOrders, type DishOrder } from "@streetthai/content";
+import { newVerbLines, type NewVerbLine } from "@streetthai/content/verb-lines";
 import { buildUps } from "./data/library-map/build-ups.ts";
 import { introWords } from "./data/library-map/intro-words.ts";
 import { people } from "./data/library-map/people.ts";
@@ -25,7 +26,8 @@ export const beforeTheMap = "thin-slice";
 /**
  * The manifest of the approved library map, so nothing on the map can be left undecided. A phrase the
  * map replaced keeps its brief from `current` and stands right before its replacement, until the owner
- * cuts it. The prices and dishes stay in their own Topic, and the short orders of the dishes join them.
+ * cuts it. The prices and dishes stay in their own Topic, and the short orders of the dishes and the
+ * new lines of the verbs join them.
  */
 export function manifestOfMap(
   current: Manifest,
@@ -81,9 +83,12 @@ export function manifestOfMap(
       isTestOnly: true,
     },
   ];
-  const shortOrders = Object.values(dishOrders).flatMap(({ orders }) => orders.map(orderItem));
+  const joining = [
+    ...Object.values(dishOrders).flatMap(({ orders }) => orders.map(orderItem)),
+    ...newVerbLines.map(verbLineItem),
+  ];
   const onTheMap = new Set(
-    [...mapped.flatMap(({ items }) => items), ...shortOrders].map(({ id }) => id),
+    [...mapped.flatMap(({ items }) => items), ...joining].map(({ id }) => id),
   );
   const older = current.topics.filter(({ id }) => id === beforeTheMap);
   return {
@@ -91,7 +96,7 @@ export function manifestOfMap(
       ...mapped,
       ...older.map((topic) => ({
         ...topic,
-        items: [...topic.items.filter(({ id }) => !onTheMap.has(id)), ...shortOrders],
+        items: [...topic.items.filter(({ id }) => !onTheMap.has(id)), ...joining],
       })),
     ],
   };
@@ -230,6 +235,18 @@ function orderItem({ id, meaning }: DishOrder): ManifestItem {
       "It is a wish. It says nothing about what else is in the dish.",
     ]),
     intent: `Order in the shortest way that people really use at a stall: ${meaning}.`,
+  };
+}
+
+function verbLineItem({ line, meaning, sentence, situation, intent }: NewVerbLine): ManifestItem {
+  return {
+    ...wordItem({ id: line, meaning }, situation, [
+      "It is a whole sentence. End the line with *.",
+      `The line means: ${meaning}`,
+      "Use only these words. It is the shortest line that people really say here.",
+    ]),
+    intent,
+    sentence,
   };
 }
 
