@@ -439,7 +439,7 @@ export const wordSets: readonly MapWordSet[] = [
   },
   {
     id: "good-bad-easy-difficult",
-    title: "What things are like",
+    title: "Good, easy, clean, open",
     endsOnPhraseId: "its-easy",
     note: "For something that is only a little bad, people say mâi-kɔ̂i dii, not very good.",
     words: [
@@ -774,7 +774,7 @@ export const wordSets: readonly MapWordSet[] = [
   },
   {
     id: "opposites",
-    title: "Opposites",
+    title: "Near, cheap, quiet, strong",
     endsOnPhraseId: "bit-expensive",
     note: "Only your voice tells near from far: glâi, near, falls, and glai, far, stays level.",
     words: [
