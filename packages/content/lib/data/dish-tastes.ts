@@ -150,7 +150,7 @@ export const dishTastes: Readonly<Record<string, DishTaste>> = {
     changes: ["no-chili", "less-oil", "no-sugar", "more-shrimp", "fewer-noodles"],
     changeNotes: {
       "no-sugar":
-        "The sauce is usually mixed in advance and already has sugar in it, so the cook can only leave out extra sugar.",
+        "The sauce is usually made in advance with sugar in it, so the dish will still be sweet even if the cook adds no extra sugar.",
     },
     advice: ["Some cooks put a little chili in the sauce too."],
   },

@@ -127,8 +127,7 @@ function clashes(id: OrderChangeId, chosen: readonly OrderChangeId[]): boolean {
 
 /**
  * What the Learner asks for in every dish and what is not in this order, such as "less oil". Only what somebody could
- * expect there counts: less oil in a fried dish, less chili in a hot one, less rice with rice, and what the dish has a
- * line for.
+ * expect there counts: less oil and less chili in a meal, less rice with rice, and what the dish has a line for.
  */
 export function missingHere(
   { slug, kind }: Dish,
@@ -137,9 +136,10 @@ export function missingHere(
 ): readonly string[] {
   const taste = dishTastes[slug];
   if (taste === undefined) return [];
+  const isMeal = meals.has(kind);
   const isExpected: Partial<Record<OrderChangeId, boolean>> = {
-    "less-spicy": taste.heat !== "not-spicy",
-    "less-oil": taste.words.some((word) => word.includes("fried")),
+    "less-spicy": isMeal || taste.heat !== "not-spicy",
+    "less-oil": isMeal || taste.words.some((word) => word.includes("fried")),
     "more-vegetables": kind === "noodles",
     "fewer-noodles": kind === "noodles",
     "less-rice": kind === "rice",
@@ -148,6 +148,8 @@ export function missingHere(
     .filter((id) => !chosen.includes(id) && (isExpected[id] === true || hasLine(slug, id)))
     .map((id) => orderChanges[id].toLowerCase());
 }
+
+const meals: ReadonlySet<Dish["kind"]> = new Set(["rice", "noodles", "curries-soups"]);
 
 /** Wishes in a few words, such as "less spicy, less oil". */
 export function inWords(wishes: readonly OrderChangeId[]): string {

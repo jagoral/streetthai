@@ -226,7 +226,7 @@ interface ChangeNoteProps {
 function ChangeNote({ slug, change }: ChangeNoteProps) {
   const note = change && changeNote(slug, change.id);
   if (note === undefined) return null;
-  return <p className="pt-1 pb-3 text-ui-md text-pretty text-muted-foreground">{note}</p>;
+  return <p className="pt-1 pb-3 text-ui-md text-pretty">{note}</p>;
 }
 
 interface LineNameProps {

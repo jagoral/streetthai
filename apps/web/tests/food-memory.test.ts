@@ -130,9 +130,9 @@ test("a dish names each wish for every dish that is not in its order, where some
     ]),
   );
   expect(Object.fromEntries(missing)).toEqual({
-    "green-curry": ["less spicy"],
-    "khao-kai-jiao": ["less oil"],
-    "khao-soi": ["lots of vegetables", "fewer noodles"],
+    "green-curry": ["less spicy", "less oil"],
+    "khao-kai-jiao": ["less spicy", "less oil"],
+    "khao-soi": ["less oil", "lots of vegetables", "fewer noodles"],
     "pad-kra-pao": [],
     "mango-smoothie": [],
   });

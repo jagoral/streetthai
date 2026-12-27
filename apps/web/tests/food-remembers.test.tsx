@@ -36,7 +36,11 @@ test.each([
 
     await backToFood();
     await expect
-      .element(page.getByText("In every dish you ask for less oil. Open a dish to change it."))
+      .element(
+        page.getByText(
+          "You ask for less oil in every dish that has the sentence. Open a dish to change it.",
+        ),
+      )
       .toBeVisible();
     expect(cardOf("khao-pad")).toContain("You ask for: less oil");
     expect(cardOf("khao-man-gai")).not.toContain("You ask for");
@@ -53,6 +57,25 @@ test.each([
     expect(audio.started).toEqual([]);
   },
 );
+
+test("two wishes have their tick boxes side by side, and each box stays when the other changes", async () => {
+  const local = new Map<string, string>();
+  const first = await openDish("Pad kra pao", local);
+  await wish("Fried egg").click();
+  await expect.element(page.getByText("This order stays until you change it.")).toBeVisible();
+  await expect.element(page.getByRole("checkbox")).not.toBeInTheDocument();
+  await wish("Less spicy").click();
+  await wish("Less oil").click();
+  for (const name of ["less spicy", "less oil"]) await everyDish(name).click();
+  await first.close();
+  await mountApp("/food/pad-kra-pao", { content, local });
+  for (const name of ["less spicy", "less oil"])
+    await expect.element(everyDish(name)).toBeChecked();
+  await everyDish("less spicy").click();
+  await everyDish("less oil").click();
+  for (const name of ["less spicy", "less oil"])
+    await expect.element(everyDish(name)).not.toBeChecked();
+});
 
 test("a dish keeps its order when the app loads again, and it is no news on Play", async () => {
   const local = new Map<string, string>();
@@ -84,9 +107,7 @@ test("a dish without a sentence for it says that a wish for every dish is not in
 test("a wish that would sound like a diet is not offered for every dish", async () => {
   await openDish("Pad Thai");
   await wish("No sugar").click();
-  await expect
-    .element(page.getByText(/^The sauce is usually mixed in advance/))
-    .toBeInTheDocument();
+  await expect.element(page.getByText(/^The sauce is usually made in advance/)).toBeInTheDocument();
   await expect.element(page.getByRole("checkbox")).not.toBeInTheDocument();
 });
 

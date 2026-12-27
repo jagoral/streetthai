@@ -237,7 +237,7 @@ test.each([
     await page.getByRole("link", { name }).click();
     await expect.poll(app.address).toBe("/food");
     await expect.poll(pressedTastes).toEqual(pressed);
-    await expect.element(page.getByText(/^In every dish you ask for less oil\./)).toBeVisible();
+    await expect.element(page.getByText(/^You ask for less oil in every dish/)).toBeVisible();
     expect(local.get(foodMemoryKey)).toBe("not-spicy less-oil");
   },
 );
