@@ -2,6 +2,7 @@ import {
   fitLine,
   layOutSteps,
   spokenWords,
+  widthWithMeanings,
   wordAdvances,
   type LineSyllable,
   type PlacedWord,
@@ -191,15 +192,18 @@ function layOutSentence({
   });
   let y = 0;
   let said = 0;
-  const words = rows.flatMap(({ from, to, size }, row) => {
+  const words = rows.flatMap(({ from, to, size, places }, row) => {
     const part = syllables.slice(from, to);
     const count = spokenWords(part).length;
     const widths = meanings.slice(said, said + count);
     said += count;
     let x = 0;
-    const placed = wordAdvances(part, size.word, { widths, gap: meaningGap }).map(
-      (advance): PlacedWord => {
-        const place = { x, y, row, size, meaningTop: size.rowHeight + 10 * scale };
+    const own = { widths, gap: meaningGap };
+    const isTight = widthWithMeanings(part, size.word, own) > width;
+    const placed = (places?.advances ?? wordAdvances(part, size.word, own)).map(
+      (advance, index): PlacedWord => {
+        const meaningLeft = isTight ? places?.lefts[index] : undefined;
+        const place = { x, y, row, size, meaningTop: size.rowHeight + 10 * scale, meaningLeft };
         x += advance;
         return place;
       },

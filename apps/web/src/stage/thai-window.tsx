@@ -105,7 +105,9 @@ export function ThaiWindow({
               <p className="text-ui-sm text-muted-foreground">{nameLabel}</p>
               <Dialog.Title className="text-[1.25rem] leading-6.5 font-medium">{name}</Dialog.Title>
               {detail !== undefined && <p className="text-ui-md text-pretty">{detail}</p>}
-              {remark !== undefined && <p className="text-ui-md text-pretty">{remark}</p>}
+              {remark !== undefined && (
+                <p className="pt-1 text-ui-sm text-pretty text-muted-foreground">{remark}</p>
+              )}
             </div>
             {playback !== undefined && (
               <div className="flex shrink-0 items-center gap-4.5">

@@ -5,7 +5,7 @@ import { pillClassName, ShowThaiSheet, showThaiGutter } from "../../components/s
 import { ThaiToShow } from "../../components/thai-to-show.tsx";
 import { Sheet, SheetTrigger } from "../../components/ui/sheet.tsx";
 import { useStageWindow } from "../../stage/stage-window.ts";
-import { notEverything } from "./dish-words.ts";
+import { NotEverything } from "./not-everything.tsx";
 import { useShownInHistory } from "../../lib/shown-in-history.ts";
 import { cn } from "../../lib/utils.ts";
 
@@ -107,7 +107,7 @@ function VendorWords({ name, description, sentence, after, afterMeanings }: Vend
           </p>
         ))}
         <p className="text-ui-md text-pretty wrap-anywhere">{description}</p>
-        <p className="pt-1 text-ui-md text-pretty">{notEverything}</p>
+        <NotEverything className="pt-3" />
         <div ref={end} className="h-px" />
         <div className="h-4" />
       </div>

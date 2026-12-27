@@ -160,6 +160,8 @@ Each clip of a phrase line, Reply Variant or dish sentence carries `timing`: one
 
 ElevenLabs forced alignment returns a time for each Thai character, and Thai marks no syllable breaks. [`thaiSyllables`](../../packages/content/lib/thai-syllables.ts) therefore divides a line by its Sound Spelling: every syllable may only be written in the ways [`thai-spelling.ts`](../../packages/content/lib/data/thai-spelling.ts) lists, and exactly one division must fit the whole line. A line with none or several fails the text check, so a wrong time is never guessed. The fix is a new entry in that table, never an edit to the pack. Mai yamok (`ๆ`) is written out before alignment, because the mark itself gets almost no time.
 
+The alignment sometimes gives the last letter of a syllable no length, although the voice goes on: in the man's "I'm an engineer." the last syllable ended 0.24 seconds too early. Then the sound itself gives the end: the first quiet moment, more than 18 dB under the loudest moment of the clip, or the start of the next syllable when the voice does not stop. If the voice comes back in between, there is no clear end and the clip is refused. Published clips keep their times.
+
 `content:voice` times each clip it records, and each published clip whose Sound Spelling changed. It keeps every alignment in `.content-drafts/`, so no clip is paid for twice.
 
 ## Every clip is rendered on a paid ElevenLabs plan with a native Thai voice

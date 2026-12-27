@@ -15,12 +15,12 @@ import { isPlainClick } from "../../stage/list-stage.tsx";
 import { StageSlower } from "../../stage/stage-controls.tsx";
 import { dishWayBack, type DishSearch } from "./dish-way-back.ts";
 import { DishPlate } from "./dish-plate.tsx";
-import { notEverything, whatTheLinesAre } from "./dish-words.ts";
+import { whatTheLinesAre } from "./dish-words.ts";
+import { NotEverything } from "./not-everything.tsx";
 import { OrderWords } from "./order-words.tsx";
 import { OrderCard } from "./order-card.tsx";
 import { ShowTheVendor } from "./show-the-vendor.tsx";
 import { adviceFor, TasteAdvice, TasteLine } from "./taste-line.tsx";
-import { Caution } from "./taste-marks.tsx";
 import { useDishOrder } from "./use-dish-order.ts";
 import { useSpokenLines, type SpokenLines } from "./use-spoken-lines.ts";
 
@@ -41,8 +41,9 @@ export interface DishScreenProps {
 
 /**
  * The core dish page, a pushed screen, for somebody who is about to order and for somebody who learns. First the
- * dish with what it is and the warning, then the order in plain words with the polite word (kráp or kâ), which is
- * saved for the whole app, and the changes. One scroll below, all of it large as tone syllables, with Slower.
+ * dish with what it is, then the order in plain words with the polite word (kráp or kâ), which is
+ * saved for the whole app, and the changes. One scroll below, all of it large as tone syllables, with Slower,
+ * and at the end the small line on allergies.
  * At the bottom always Show the vendor, the main button, with a quiet Play beside it, which says the order and every change, and whose ball rides the strokes of all.
  * Each polite word has its own stored sentence and clip; the page never splices a particle onto a
  * shared stem. The Thai script is only in Show the vendor.
@@ -154,7 +155,6 @@ export function DishScreen({
         </p>
         <TasteLine slug={dish.slug} className="pt-1 text-ui-lead compact:text-ui-md" />
         {dish.note !== undefined && <p className="pt-1 text-ui-md text-pretty">{dish.note}</p>}
-        <Caution className="pt-2.5 text-ui-md text-pretty compact:pt-1.5">{notEverything}</Caution>
         <OrderCard
           dish={dish}
           changes={changes}
@@ -193,6 +193,7 @@ export function DishScreen({
             <p className="text-ui-sm text-muted-foreground">AI voice</p>
           )}
         </section>
+        <NotEverything className="border-t border-border pt-4 pb-6" />
       </div>
     </ScreenFrame>
   );

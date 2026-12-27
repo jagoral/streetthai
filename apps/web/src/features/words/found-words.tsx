@@ -384,7 +384,9 @@ function FoundPart({ heading, ref, before, note, children }: FoundPartProps) {
       >
         {heading}
       </h2>
-      {before !== undefined && <p className="px-4 pb-1.5 text-ui-md text-pretty">{before}</p>}
+      {before !== undefined && (
+        <p className="px-4 pb-1.5 text-ui-sm text-pretty text-muted-foreground">{before}</p>
+      )}
       {children}
       {note !== undefined && (
         <p className="px-4 pt-1.5 pb-1 text-ui-sm text-pretty text-muted-foreground">{note}</p>
