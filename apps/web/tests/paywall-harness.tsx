@@ -37,6 +37,15 @@ export const checkout = page.getByRole("dialog", { name: "90-Day Thailand Pass" 
 export const paysByCard = { type: "checkout.payment_started", inOwnWindow: false } as const;
 
 const counts = {
+  passScenes: 70,
+  passAbilities: [
+    { topicId: "getting-around", text: "Ask the way, guide a taxi driver and rent a scooter" },
+    {
+      topicId: "home",
+      text: "Talk to a delivery rider, say what is broken and ask about the rent",
+    },
+    { topicId: "plans", text: "Invite friends, agree on a time and a place, and book a table" },
+  ],
   pass: { phrases: 34, wordSets: 20, buildUps: 5 },
   passAnswered: 34,
   free: { phrases: 15, wordSets: 7, buildUps: 3 },

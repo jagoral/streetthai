@@ -14,7 +14,7 @@ import type { PhraseSave } from "../saved/use-saved.tsx";
 import { DayLine } from "./day-line.tsx";
 import { LargeLockedTune } from "./large-locked-tune.tsx";
 import type { OfferLead } from "./offer-lead.ts";
-import { passLines } from "./offer-words.ts";
+import { abilitiesTitle, offeredAbilities, passLines, passPlan } from "./offer-words.ts";
 import type { OfferCounts } from "./offer.ts";
 import { PayCard, SmallPrint, offerColumns } from "./pay-card.tsx";
 import { AfterThePass, AlwaysFree, endedWords, offerIcons, passName } from "./paywall-words.tsx";
@@ -26,6 +26,8 @@ export interface OfferStageProps {
   counts: OfferCounts;
   /** What led here, unless Settings did. */
   lead: OfferLead | undefined;
+  /** The locked Topic that led here, or the one of the locked phrase. */
+  topicId: string | undefined;
   /** Goes back to the Topic that led here. Without it there is no Back. */
   onBack: (() => void) | undefined;
   /** Removes a locked phrase from Saved. It rests while a payment runs. */
@@ -36,7 +38,7 @@ export interface OfferStageProps {
  * The offer of a Pass on a desktop stage. On top stands what led here, a locked phrase or Topic, or
  * the 90 days as outlines. Under it stands what the Learner gets, beside the act of paying.
  */
-export function OfferStage({ paywall, counts, lead, onBack, save }: OfferStageProps) {
+export function OfferStage({ paywall, counts, lead, topicId, onBack, save }: OfferStageProps) {
   const window = useStageWindow();
   const { session, message, phase, endedAt, now } = paywall;
   const compact = isCompact(window);
@@ -46,6 +48,31 @@ export function OfferStage({ paywall, counts, lead, onBack, save }: OfferStagePr
   const { gap, right } = offerColumns(window);
   const ended = lead === undefined && endedAt !== null ? endedWords(endedAt, now) : undefined;
 
+  const abilities = offeredAbilities(counts, topicId);
+  const plan = passPlan(counts);
+
+  const youLearn = abilities.length > 0 && (
+    <>
+      <section className={compact ? "flex flex-col gap-1.5" : "flex flex-col gap-2"}>
+        <h3 className="text-ui-lead font-medium roomy:text-ui-lead-lg grand:text-[1.1875rem]">
+          {abilitiesTitle}
+        </h3>
+        <ul className={compact ? "flex flex-col gap-1.5" : "flex flex-col gap-2"}>
+          {abilities.map(({ topicId: id, text }) => (
+            <OfferRow key={id} icon={offerIcons.ability}>
+              {text}
+            </OfferRow>
+          ))}
+        </ul>
+        {plan !== undefined && (
+          <p className="pt-1 text-ui-md leading-6 text-pretty roomy:text-ui-lead grand:text-ui-lead-lg">
+            {plan}
+          </p>
+        )}
+      </section>
+      <StageGap size={height < 900 ? 16 : 26} />
+    </>
+  );
   const youGet = (
     <section className={compact ? "flex flex-col gap-1.5" : "flex flex-col gap-2"}>
       <h3 className="text-ui-lead font-medium roomy:text-ui-lead-lg grand:text-[1.1875rem]">
@@ -129,6 +156,7 @@ export function OfferStage({ paywall, counts, lead, onBack, save }: OfferStagePr
           style={{ gridTemplateColumns: `minmax(0, 1fr) ${rem(right)}`, columnGap: rem(gap) }}
         >
           <div className={lead === undefined ? undefined : "pt-1"}>
+            {youLearn}
             {youGet}
             <StageGap size={height < 900 ? 16 : 26} />
             {afterwards}
@@ -137,6 +165,7 @@ export function OfferStage({ paywall, counts, lead, onBack, save }: OfferStagePr
         </div>
       ) : (
         <>
+          {youLearn}
           {youGet}
           <StageGap size={16} />
           <PayCard paywall={paywall} />
