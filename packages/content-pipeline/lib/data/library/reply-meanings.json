@@ -1994,6 +1994,11 @@
     "wordMeanings": ["country", "you", "have", "food", "Thai", "or not?"],
     "date": "2026-12-25"
   },
+  "852a324a2481b08919d53c077fcf6f7dcc0cc78a6a2e018d8e84f24c094b86d2": {
+    "thai": "ชอบไปเที่ยวครับ",
+    "wordMeanings": ["like", "go", "sightsee"],
+    "date": "2026-12-27"
+  },
   "853a23a74d06283836797fc47291f28fcd8d2cc624db5e17eac126055aaf3c26": {
     "thai": "มากี่คนครับ",
     "wordMeanings": ["come", "how many", "people"],
@@ -3073,11 +3078,6 @@
   "d17686aeda9b0eb678c406154bacd95430b8c6072f635f8c2dc1e896531717d5": {
     "thai": "แค่นี้ใช่ไหมครับ",
     "wordMeanings": ["only", "this", "right", "or not?"],
-    "date": "2026-12-25"
-  },
-  "d19fc347ddbfa7be7dd9a6d1521cae0504ca4edcb3d740d2a81b7adc5b616e55": {
-    "thai": "ชอบไปเที่ยวครับ",
-    "wordMeanings": ["like", "go", "have fun"],
     "date": "2026-12-25"
   },
   "d1de395d531b63c8a9384939ae14164133f3225d4524c0e65867fa66367f9f84": {

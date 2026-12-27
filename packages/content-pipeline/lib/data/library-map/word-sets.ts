@@ -513,10 +513,10 @@ export const wordSets: readonly MapWordSet[] = [
     id: "free-time-activities",
     title: "Hobbies",
     endsOnPhraseId: "like-cooking",
-    note: "Mâi-kɔ̂i chɔ̂ɔp, don't really like, is softer than mâi chɔ̂ɔp, don't like.",
+    note: "Say chɔ̂ɔp, like, before the hobby, or mâi chɔ̂ɔp, don't like. Mâi-kɔ̂i chɔ̂ɔp is softer.",
     words: [
-      { id: "word-travel", meaning: "go out, go on a trip" },
       { id: "word-go-to-the-sea", meaning: "go to the sea" },
+      { id: "word-travel", meaning: "go out, go on a trip" },
       { id: "word-go-to-cafes", meaning: "go to cafés" },
       { id: "word-walk-around-markets", meaning: "walk around markets" },
       { id: "word-listening-to-music", meaning: "listen to music" },

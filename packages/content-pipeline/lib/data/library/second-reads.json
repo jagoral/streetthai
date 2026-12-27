@@ -34353,6 +34353,50 @@
         }
       ],
       "date": "2026-12-25"
+    },
+    {
+      "textHash": "d3672fe6f29978e538436b06cb26cf5b126411352ce80a42d0443c4391ee6505",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "ว่างๆ ชอบทำอะไรครับ",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "ชอบดูหนังครับ",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "ชอบฟังเพลงค่ะ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    },
+    {
+      "textHash": "d3672fe6f29978e538436b06cb26cf5b126411352ce80a42d0443c4391ee6505",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "What do you like to do? (polite, subject omitted). Natural everyday spoken Thai; it is general rather than specifying free time, and the polite question endings ครับ / คะ are right.",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "I like to cook / I like cooking. (polite, subject omitted). Natural everyday spoken Thai; ทำอาหาร is standard and completely normal (slightly neater than casual ทำกับข้าว), and the statement endings ครับ / ค่ะ are right.",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "I like going out / going on trips / traveling. (polite, subject omitted). Natural everyday spoken Thai; ไปเที่ยว covers both going out for fun and taking trips, and the statement endings ครับ / ค่ะ are right.",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
     }
   ],
   "what-do-you-think": [

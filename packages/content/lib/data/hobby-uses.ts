@@ -7,15 +7,15 @@ import type { NewVerbLine, VerbUseSource } from "./verb-uses.ts";
  * met the other person says "don't really like", because a plain "don't like" can sound blunt.
  */
 export const hobbyUses: Readonly<Record<string, readonly VerbUseSource[]>> = {
-  "word-travel": [
-    { answer: "I like going out.", to: "what-do-you-like-doing" },
-    notReally("travel", "going on trips"),
-    asks("travel", "Do you like going on trips?", "like, go on a trip, and the question word"),
-  ],
   "word-go-to-the-sea": [
     likes("sea", "going to the sea"),
     notReally("sea", "going to the sea"),
     asks("sea", "Do you like going to the sea?", "like, go, sea, and the question word"),
+  ],
+  "word-travel": [
+    { answer: "I like going on trips.", to: "what-do-you-like-doing" },
+    notReally("travel", "going on trips"),
+    asks("travel", "Do you like going on trips?", "like, go on a trip, and the question word"),
   ],
   "word-go-to-cafes": [
     likes("cafes", "going to cafés"),
