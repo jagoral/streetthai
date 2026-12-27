@@ -446,7 +446,7 @@ html:active-view-transition-type(dish) {
 }
 
 .dish-plate {
-  width: min(100%, 62dvh);
+  width: min(100cqi, 100cqb - 1.5rem, 62dvh);
   filter: drop-shadow(0 0.625rem 0.75rem rgb(20 30 50 / 0.22));
 
   &.thai-name {
@@ -455,7 +455,7 @@ html:active-view-transition-type(dish) {
 }
 
 .dish-plate-phone {
-  width: min(62cqi, 29dvh);
+  width: min(62cqi, 23dvh);
   filter: drop-shadow(0 0.5rem 0.625rem rgb(20 30 50 / 0.22));
 
   &.thai-name {
@@ -579,7 +579,7 @@ html:active-view-transition-type(dish) {
 
 @media (height < 43.75rem) and (width < 1024px) {
   .dish-plate-phone {
-    width: min(62cqi, 25dvh);
+    width: min(62cqi, 20dvh);
   }
 }
 

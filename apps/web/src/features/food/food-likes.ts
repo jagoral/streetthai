@@ -3,6 +3,7 @@ import type { DishMeat } from "@streetthai/content/dish-orders";
 import { useSyncExternalStore } from "react";
 import type { SettingStorage } from "../../lib/device-switch.ts";
 import { tasteChoices, type TasteChoice } from "./taste-choice.ts";
+import { hasLine } from "./lighter.ts";
 import type { OrderedPlate } from "./use-dish-order.ts";
 
 /** The meats that somebody can like, by the names on their buttons. Only Pad kra pao has a choice of meat. */
@@ -27,11 +28,13 @@ export const meatIds = [
 /** What somebody can like to ask for with every dish that has the line. None of them says that something is not in the food. */
 export const likedWishes = [
   "less-spicy",
-  "fried-egg",
+  "no-chili",
   "less-oil",
   "more-vegetables",
   "less-rice",
+  "fewer-noodles",
   "less-sweet",
+  "no-sugar",
 ] as const satisfies readonly OrderChangeId[];
 
 /** What a Learner likes. It is a wish that Food opens with, and never a promise about what is in a dish. */
@@ -112,9 +115,9 @@ export function hasLikes({ meat, wishes }: FoodLikes): boolean {
  * Pad kra pao.
  */
 export function likedPlate(slug: string, { meat, wishes }: FoodLikes): OrderedPlate {
-  const taste = dishTastes[slug];
+  const chosen = wishes.filter((id) => hasLine(slug, id));
   return {
-    chosen: wishes.filter((id) => taste?.changes.includes(id)),
+    chosen: chosen.filter((id) => id !== "less-spicy" || !chosen.includes("no-chili")),
     ...(slug === dishWithMeats && meat !== undefined && { meat }),
   };
 }
@@ -123,17 +126,24 @@ export function likedPlate(slug: string, { meat, wishes }: FoodLikes): OrderedPl
  * What somebody likes to ask for and this dish has no line for, such as "less oil". Only what somebody could expect
  * there counts: less oil in a fried dish, less chili in a hot one, less rice with rice and more vegetables in noodles.
  */
-export function likedWithoutLine({ slug, kind }: Dish, { wishes }: FoodLikes): readonly string[] {
+export function likedWithoutLine(
+  { slug, kind }: Dish,
+  { wishes }: FoodLikes,
+  chosen: readonly OrderChangeId[],
+): readonly string[] {
   const taste = dishTastes[slug];
   if (taste === undefined) return [];
+  const isHot = taste.heat !== "not-spicy";
   const isExpected: Partial<Record<OrderChangeId, boolean>> = {
-    "less-spicy": taste.heat !== "not-spicy",
+    "less-spicy": isHot,
+    "no-chili": isHot,
+    "fewer-noodles": kind === "noodles",
     "less-oil": taste.words.some((word) => word.includes("fried")),
     "more-vegetables": kind === "noodles",
     "less-rice": kind === "rice",
   };
   return wishes
-    .filter((id) => isExpected[id] === true && !taste.changes.includes(id))
+    .filter((id) => !chosen.includes(id) && (isExpected[id] === true || hasLine(slug, id)))
     .map((id) => orderChanges[id].toLowerCase());
 }
 

@@ -10,7 +10,14 @@ import type {
 import type { DishMeat } from "@streetthai/content/dish-orders";
 import { useState } from "react";
 import { amountOf } from "./order-amount.ts";
-import { likedPlate, noLikes, ordersAfterLikes, type FoodLikes } from "./food-likes.ts";
+import {
+  isSamePlate,
+  likedPlate,
+  noLikes,
+  ordersAfterLikes,
+  type FoodLikes,
+} from "./food-likes.ts";
+import { changesOf, isMoreMeat } from "./lighter.ts";
 import { orderParts } from "./order-parts.ts";
 import { hasPlateWith } from "./living-plate.tsx";
 
@@ -46,6 +53,8 @@ export interface DishOrder {
   readonly choose: (order: ShortOrder) => void;
   /** The meat that was chosen in place of the usual one. */
   readonly otherMeat: string | undefined;
+  /** Everything that can be asked for with the chosen meat. */
+  readonly changes: readonly OrderChange[];
   /** Every change that the Learner asks for, in the order they were chosen. None for the usual plate. */
   readonly chosen: readonly OrderChange[];
   /** Adds a change to the order, or takes it back. */
@@ -84,7 +93,7 @@ export interface LongerOrder {
  * has touched has what the Learner likes.
  */
 export function useDishOrder(
-  { dish, changes = noChanges, short }: DishSpeech,
+  { dish, changes: usual = noChanges, short }: DishSpeech,
   voice: Voice,
   kept?: Map<string, OrderedPlate>,
   likes: FoodLikes = noLikes,
@@ -96,6 +105,7 @@ export function useDishOrder(
   const plateOf = (other: string) =>
     asked.get(other) ?? (other === slug ? liked : likedPlate(other, likes));
   const plate = plateOf(slug);
+  const changes = changesOf(slug, plate.meat, usual);
   const put = (now: OrderedPlate) => {
     kept?.set(slug, now);
     setAsked((last) => new Map([...last, [slug, now]]));
@@ -119,7 +129,14 @@ export function useDishOrder(
     otherMeat: isUsual ? undefined : ordered.choice?.name,
     choices,
     choice: choices.length === 0 ? undefined : ordered,
-    choose: ({ choice }) => put({ ...plate, meat: choice?.meat }),
+    choose: ({ choice }) =>
+      put({
+        chosen: plate.chosen.map((id) =>
+          isMoreMeat(id) ? (`more-${choice?.meat ?? "minced-pork"}` as OrderChangeId) : id,
+        ),
+        meat: choice?.meat,
+      }),
+    changes,
     chosen,
     toggle(id) {
       const isIn = plate.chosen.includes(id);
@@ -136,7 +153,8 @@ export function useDishOrder(
       ...liked.chosen,
     ],
     follow(next) {
-      const orders = ordersAfterLikes(asked, likes, next);
+      const orders = new Map(ordersAfterLikes(asked, likes, next));
+      if (!isSamePlate(plate, likedPlate(slug, next))) orders.set(slug, plate);
       if (kept !== undefined) keepOrders(kept, orders);
       setAsked(orders);
     },

@@ -19,6 +19,16 @@ export const orderChanges = {
   "less-ice": "Less ice",
   "fried-egg": "Fried egg",
   "sauce-on-the-side": "Sauce on the side",
+  "more-minced-pork": "More minced pork",
+  "more-chicken": "More chicken",
+  "more-crispy-pork": "More crispy pork",
+  "more-beef": "More beef",
+  "more-shrimp": "More shrimp",
+  "fewer-noodles": "Fewer noodles",
+  "no-fat": "No fat",
+  "chicken-breast": "Chicken breast",
+  "no-rice": "No rice",
+  "boiled-egg": "Boiled egg",
 } as const;
 
 export type OrderChangeId = keyof typeof orderChanges;

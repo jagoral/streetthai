@@ -1,4 +1,4 @@
-import type { Dish, OrderChange, ShortOrders, Voice } from "@streetthai/content";
+import type { Dish, OrderChange, OrderChangeId, ShortOrders, Voice } from "@streetthai/content";
 import { Link, linkOptions, useHydrated, useNavigate } from "@tanstack/react-router";
 import { cn } from "../../lib/utils.ts";
 import { hiddenUnderHeadForLikes } from "../../components/device-marks.tsx";
@@ -33,7 +33,7 @@ import { DishPlate } from "./dish-plate.tsx";
 import { dishWayBack, type DishSearch } from "./dish-way-back.ts";
 import { notEverything } from "./dish-words.ts";
 import { useFoodLikes, type FoodLikesStore } from "./food-likes.ts";
-import { LikesOnDish } from "./likes-on-dish.tsx";
+import { InEveryDish } from "./in-every-dish.tsx";
 import { NotEverything } from "./not-everything.tsx";
 import { LivingPlate } from "./living-plate.tsx";
 import { OrderSlip } from "./order-slip.tsx";
@@ -87,6 +87,7 @@ export function DishDesktop({
     useFoodLikes(likes),
   );
   const settled = useHydrated();
+  const [pressed, setPressed] = useState<{ slug: string; id: OrderChangeId }>();
   const sound = useRef<OrderSound>(null);
   const back = dishWayBack(search);
   const navigate = useNavigate();
@@ -147,7 +148,10 @@ export function DishDesktop({
             onHeard={() => sound.current?.heardAll()}
           />
         </div>
-        <div className="grid min-h-0 flex-1 place-items-center py-3" style={sideStyle(side)}>
+        <div
+          className="grid min-h-0 flex-1 place-items-center [container-type:size]"
+          style={sideStyle(side)}
+        >
           <LivingPlate
             key={slug}
             dish={dish}
@@ -157,22 +161,19 @@ export function DishDesktop({
         </div>
         <div className="pb-4 tall:pb-6">
           <AddToOrder
-            changes={changes}
+            changes={said.changes}
             chosen={said.chosen}
             onToggle={(change) => {
+              setPressed({ slug, id: change.id });
               said.toggle(change.id);
               sound.current?.stop();
             }}
           />
-          <LikesOnDish
+          <InEveryDish
             dish={dish}
-            plate={said.plateOf(slug)}
+            said={said}
             store={likes}
-            onChange={(next) => {
-              sound.current?.stop();
-              said.follow(next);
-              likes.set(next);
-            }}
+            pressed={pressed?.slug === slug ? pressed.id : undefined}
           />
         </div>
         <SameKind dishes={dishes} dish={dish} plateOf={said.plateOf} search={search} />

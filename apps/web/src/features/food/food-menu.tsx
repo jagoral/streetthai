@@ -19,22 +19,16 @@ import { useIsDesktop } from "../../stage/stage-window.ts";
 import { dishListName } from "./dish-list-name.ts";
 import { dishGroups, inMenuOrder, type DishGroup } from "./dish-groups.ts";
 import { DishPlate, isWithoutPicture } from "./dish-plate.tsx";
-import { FoodLikesLater } from "./food-likes-later.tsx";
 import {
-  foodLikesTitle,
   hasLikes,
   likedPlate,
   likedMeatFirst,
   likesInWords,
-  meatFirstSays,
-  ordersAfterLikes,
   orderInWords,
   useFoodLikes,
-  type FoodLikes,
   type FoodLikesStore,
 } from "./food-likes.ts";
-import { keepOrders, type OrderedPlate } from "./use-dish-order.ts";
-import { useShownInHistory } from "../../lib/shown-in-history.ts";
+import type { OrderedPlate } from "./use-dish-order.ts";
 import { LivingPlate } from "./living-plate.tsx";
 import { livingPlateFiles } from "./pictures/files.ts";
 import { DottedWords } from "./dotted-words.tsx";
@@ -70,7 +64,6 @@ export function FoodMenu({ dishes, memory, likes: store }: FoodMenuProps) {
   const choices = useRef<HTMLDivElement>(null);
   const likes = useFoodLikes(store);
   const groups = useMemo(() => dishGroups(likedMeatFirst(dishes, likes)), [dishes, likes]);
-  const shown = useShownInHistory("likes");
   const chosen = memory.foodChoice ?? likes.tastes;
   const found = useMemo(
     () => likedMeatFirst(suiting(inMenuOrder(dishes), chosen), likes),
@@ -104,11 +97,6 @@ export function FoodMenu({ dishes, memory, likes: store }: FoodMenuProps) {
     if (window.scrollY > start) window.scrollTo({ top: start, behavior: "instant" });
   }
 
-  function like(next: FoodLikes) {
-    keepOrders(memory.dishOrders, ordersAfterLikes(memory.dishOrders, likes, next));
-    store.set(next);
-  }
-
   const itemOf = (dish: Dish, isStar: boolean) => (
     <MenuItem
       key={dish.slug}
@@ -139,16 +127,6 @@ export function FoodMenu({ dishes, memory, likes: store }: FoodMenuProps) {
           >
             Food
           </h1>
-          {dishes.length > 0 && (
-            <button
-              type="button"
-              onClick={() => shown.onOpenChange(true)}
-              className="flex min-h-11 items-center gap-1.5 rounded-full border-[1.5px] border-border bg-card px-4 text-ui-md font-medium text-card-foreground transition-[scale] duration-120 ease-settle active:scale-97 motion-reduce:active:scale-100 max-[339px]:px-3 lg:px-5 lg:text-ui-lead"
-            >
-              {!hasLikes(likes) && <span aria-hidden="true">+</span>}
-              {foodLikesTitle}
-            </button>
-          )}
         </div>
         {dishes.length > 0 && (
           <p
@@ -159,7 +137,7 @@ export function FoodMenu({ dishes, memory, likes: store }: FoodMenuProps) {
             )}
           >
             {hasLikes(likes)
-              ? [`You like: ${likesInWords(likes)}.`, meatFirstSays(dishes, likes)].join(" ").trim()
+              ? `In every dish you ask for ${likesInWords(likes)}. Open a dish to change it.`
               : "Open a dish to learn how to order it in Thai."}
           </p>
         )}
@@ -173,7 +151,6 @@ export function FoodMenu({ dishes, memory, likes: store }: FoodMenuProps) {
         </div>
       ) : (
         <>
-          <FoodLikesLater {...shown} likes={likes} onChange={like} />
           <TasteRow row={choices} chosen={chosen} onChoose={choose} />
           {chosen.length === 0 && groups.length > 1 && (
             <KindLinks

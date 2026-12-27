@@ -1,4 +1,4 @@
-import type { Dish, OrderChange, ShortOrders, Voice } from "@streetthai/content";
+import type { Dish, OrderChange, OrderChangeId, ShortOrders, Voice } from "@streetthai/content";
 import { Link, useHydrated } from "@tanstack/react-router";
 import { useState } from "react";
 import type { AudioPlayer } from "../../audio/audio-player.ts";
@@ -16,7 +16,7 @@ import { SoundsLink, soundsTitle } from "../sounds/sounds-link.tsx";
 import { Added, AddToOrder } from "./add-to-order.tsx";
 import { dishWayBack, type DishSearch } from "./dish-way-back.ts";
 import { createFoodLikes, useFoodLikes, type FoodLikesStore } from "./food-likes.ts";
-import { LikesOnDish } from "./likes-on-dish.tsx";
+import { InEveryDish } from "./in-every-dish.tsx";
 import { LivingPlate } from "./living-plate.tsx";
 import { LongerWay, LongerWayButton } from "./longer-way.tsx";
 import { NewLineBelow } from "./new-line-below.tsx";
@@ -94,6 +94,7 @@ export function DishScreen({
   const says = [said.says, ...chosen.map(({ meaning }) => meaning)];
   const settled = useHydrated();
   const [isLonger, setIsLonger] = useState(false);
+  const [pressed, setPressed] = useState<OrderChangeId>();
   if (isLonger && !isUsual) setIsLonger(false);
 
   return (
@@ -140,23 +141,15 @@ export function DishScreen({
           </div>
           <LivingPlate dish={dish} {...said.plateOf(slug)} className="dish-plate-phone" />
           <AddToOrder
-            changes={changes}
+            changes={said.changes}
             chosen={chosen}
             onToggle={(change) => {
+              setPressed(change.id);
               said.toggle(change.id);
               sound.stop();
             }}
           />
-          <LikesOnDish
-            dish={dish}
-            plate={said.plateOf(slug)}
-            store={likes}
-            onChange={(next) => {
-              sound.stop();
-              said.follow(next);
-              likes.set(next);
-            }}
-          />
+          <InEveryDish dish={dish} said={said} store={likes} pressed={pressed} />
         </div>
       }
       footerClassName="z-20 bg-background before:pointer-events-none before:absolute before:inset-x-0 before:bottom-full before:h-4 before:bg-linear-to-t before:from-background before:to-transparent pt-2 pb-[max(20px,env(safe-area-inset-bottom,0px))] compact:pb-[max(12px,env(safe-area-inset-bottom,0px))] short:pt-1.5 short:pb-[max(8px,env(safe-area-inset-bottom,0px))]"

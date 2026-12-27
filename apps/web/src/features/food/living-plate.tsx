@@ -2,6 +2,7 @@ import type { Dish, OrderChangeId } from "@streetthai/content";
 import type { DishMeat } from "@streetthai/content/dish-orders";
 import { cn } from "../../lib/utils.ts";
 import { DishPlate, EmptyPlate } from "./dish-plate.tsx";
+import { isMoreMeat } from "./lighter.ts";
 import { livingPlateFiles, meatPlateFiles } from "./pictures/files.ts";
 
 export interface LivingPlateProps {
@@ -18,7 +19,10 @@ export interface LivingPlateProps {
  * the plate. A dish without a drawing in layers shows its picture.
  */
 export function LivingPlate({ dish, chosen, meat, className }: LivingPlateProps) {
-  const file = meatPlateFiles[dish.slug]?.[meat ?? ""] ?? livingPlateFiles[dish.slug];
+  const file =
+    sketchPlate(dish.slug, chosen, meat) ??
+    meatPlateFiles[dish.slug]?.[meat ?? ""] ??
+    livingPlateFiles[dish.slug];
   if (file === undefined) return <DishPlate dish={dish} className={cn(className)} />;
   const asksFor = (...ids: readonly OrderChangeId[]) => chosen.some((id) => ids.includes(id));
   return (
@@ -58,6 +62,27 @@ export function LivingPlate({ dish, chosen, meat, className }: LivingPlateProps)
 /** Whether there is a plate of the dish with this meat in place of the usual one. */
 export function hasPlateWith(slug: string, meat: DishMeat): boolean {
   return meatPlateFiles[slug]?.[meat] !== undefined;
+}
+
+const sketches = import.meta.glob<string>("./pictures/sketch/*.svg", {
+  query: "?url&no-inline",
+  import: "default",
+  eager: true,
+});
+
+function sketchPlate(
+  slug: string,
+  chosen: readonly OrderChangeId[],
+  meat = "minced-pork",
+): string | undefined {
+  if (slug !== "pad-kra-pao" && slug !== "pad-thai") return undefined;
+  const on = [
+    ...(chosen.includes("fewer-noodles") ? ["fewer"] : []),
+    ...(chosen.includes("less-rice") ? ["less-rice"] : []),
+    ...(chosen.some(isMoreMeat) ? ["more"] : []),
+  ];
+  const parts = [slug, ...(slug === "pad-kra-pao" ? [meat] : []), ...on];
+  return sketches[`./pictures/sketch/${parts.join("-")}.svg`];
 }
 
 const withEgg: ReadonlySet<string> = new Set(["pad-kra-pao"]);

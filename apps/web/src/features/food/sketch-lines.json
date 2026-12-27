@@ -1,0 +1,274 @@
+[
+  {
+    "id": "more-minced-pork",
+    "meaning": "More minced pork, please.",
+    "lines": {
+      "male": {
+        "thai": "เพิ่มหมูสับครับ",
+        "particle": "kráp",
+        "syllables": [
+          { "soundSpelling": "pə̂əm", "tone": "falling", "joinsNext": false },
+          { "soundSpelling": "mǔu", "tone": "rising", "joinsNext": true },
+          { "soundSpelling": "sàp", "tone": "low", "joinsNext": false },
+          { "soundSpelling": "kráp", "tone": "high", "joinsNext": false }
+        ],
+        "wordMeanings": ["add", "minced pork"]
+      },
+      "female": {
+        "thai": "เพิ่มหมูสับค่ะ",
+        "particle": "kâ",
+        "syllables": [
+          { "soundSpelling": "pə̂əm", "tone": "falling", "joinsNext": false },
+          { "soundSpelling": "mǔu", "tone": "rising", "joinsNext": true },
+          { "soundSpelling": "sàp", "tone": "low", "joinsNext": false },
+          { "soundSpelling": "kâ", "tone": "falling", "joinsNext": false }
+        ],
+        "wordMeanings": ["add", "minced pork"]
+      }
+    }
+  },
+  {
+    "id": "more-chicken",
+    "meaning": "More chicken, please.",
+    "lines": {
+      "male": {
+        "thai": "เพิ่มไก่ครับ",
+        "particle": "kráp",
+        "syllables": [
+          { "soundSpelling": "pə̂əm", "tone": "falling", "joinsNext": false },
+          { "soundSpelling": "gài", "tone": "low", "joinsNext": false },
+          { "soundSpelling": "kráp", "tone": "high", "joinsNext": false }
+        ],
+        "wordMeanings": ["add", "chicken"]
+      },
+      "female": {
+        "thai": "เพิ่มไก่ค่ะ",
+        "particle": "kâ",
+        "syllables": [
+          { "soundSpelling": "pə̂əm", "tone": "falling", "joinsNext": false },
+          { "soundSpelling": "gài", "tone": "low", "joinsNext": false },
+          { "soundSpelling": "kâ", "tone": "falling", "joinsNext": false }
+        ],
+        "wordMeanings": ["add", "chicken"]
+      }
+    }
+  },
+  {
+    "id": "more-crispy-pork",
+    "meaning": "More crispy pork, please.",
+    "lines": {
+      "male": {
+        "thai": "เพิ่มหมูกรอบครับ",
+        "particle": "kráp",
+        "syllables": [
+          { "soundSpelling": "pə̂əm", "tone": "falling", "joinsNext": false },
+          { "soundSpelling": "mǔu", "tone": "rising", "joinsNext": false },
+          { "soundSpelling": "grɔ̀ɔp", "tone": "low", "joinsNext": false },
+          { "soundSpelling": "kráp", "tone": "high", "joinsNext": false }
+        ],
+        "wordMeanings": ["add", "pork", "crispy"]
+      },
+      "female": {
+        "thai": "เพิ่มหมูกรอบค่ะ",
+        "particle": "kâ",
+        "syllables": [
+          { "soundSpelling": "pə̂əm", "tone": "falling", "joinsNext": false },
+          { "soundSpelling": "mǔu", "tone": "rising", "joinsNext": false },
+          { "soundSpelling": "grɔ̀ɔp", "tone": "low", "joinsNext": false },
+          { "soundSpelling": "kâ", "tone": "falling", "joinsNext": false }
+        ],
+        "wordMeanings": ["add", "pork", "crispy"]
+      }
+    }
+  },
+  {
+    "id": "more-beef",
+    "meaning": "More beef, please.",
+    "lines": {
+      "male": {
+        "thai": "เพิ่มเนื้อครับ",
+        "particle": "kráp",
+        "syllables": [
+          { "soundSpelling": "pə̂əm", "tone": "falling", "joinsNext": false },
+          { "soundSpelling": "nʉ́a", "tone": "high", "joinsNext": false },
+          { "soundSpelling": "kráp", "tone": "high", "joinsNext": false }
+        ],
+        "wordMeanings": ["add", "beef"]
+      },
+      "female": {
+        "thai": "เพิ่มเนื้อค่ะ",
+        "particle": "kâ",
+        "syllables": [
+          { "soundSpelling": "pə̂əm", "tone": "falling", "joinsNext": false },
+          { "soundSpelling": "nʉ́a", "tone": "high", "joinsNext": false },
+          { "soundSpelling": "kâ", "tone": "falling", "joinsNext": false }
+        ],
+        "wordMeanings": ["add", "beef"]
+      }
+    }
+  },
+  {
+    "id": "more-shrimp",
+    "meaning": "More shrimp, please.",
+    "lines": {
+      "male": {
+        "thai": "เพิ่มกุ้งครับ",
+        "particle": "kráp",
+        "syllables": [
+          { "soundSpelling": "pə̂əm", "tone": "falling", "joinsNext": false },
+          { "soundSpelling": "gûng", "tone": "falling", "joinsNext": false },
+          { "soundSpelling": "kráp", "tone": "high", "joinsNext": false }
+        ],
+        "wordMeanings": ["add", "shrimp"]
+      },
+      "female": {
+        "thai": "เพิ่มกุ้งค่ะ",
+        "particle": "kâ",
+        "syllables": [
+          { "soundSpelling": "pə̂əm", "tone": "falling", "joinsNext": false },
+          { "soundSpelling": "gûng", "tone": "falling", "joinsNext": false },
+          { "soundSpelling": "kâ", "tone": "falling", "joinsNext": false }
+        ],
+        "wordMeanings": ["add", "shrimp"]
+      }
+    }
+  },
+  {
+    "id": "fewer-noodles",
+    "meaning": "Fewer noodles, please.",
+    "lines": {
+      "male": {
+        "thai": "เส้นน้อยครับ",
+        "particle": "kráp",
+        "syllables": [
+          { "soundSpelling": "sên", "tone": "falling", "joinsNext": false },
+          { "soundSpelling": "nɔ́ɔi", "tone": "high", "joinsNext": false },
+          { "soundSpelling": "kráp", "tone": "high", "joinsNext": false }
+        ],
+        "wordMeanings": ["noodle strands", "not much"]
+      },
+      "female": {
+        "thai": "เส้นน้อยค่ะ",
+        "particle": "kâ",
+        "syllables": [
+          { "soundSpelling": "sên", "tone": "falling", "joinsNext": false },
+          { "soundSpelling": "nɔ́ɔi", "tone": "high", "joinsNext": false },
+          { "soundSpelling": "kâ", "tone": "falling", "joinsNext": false }
+        ],
+        "wordMeanings": ["noodle strands", "not much"]
+      }
+    }
+  },
+  {
+    "id": "no-fat",
+    "meaning": "No fat, please.",
+    "lines": {
+      "male": {
+        "thai": "ไม่เอามันครับ",
+        "particle": "kráp",
+        "syllables": [
+          { "soundSpelling": "mâi", "tone": "falling", "joinsNext": false },
+          { "soundSpelling": "ao", "tone": "mid", "joinsNext": false },
+          { "soundSpelling": "man", "tone": "mid", "joinsNext": false },
+          { "soundSpelling": "kráp", "tone": "high", "joinsNext": false }
+        ],
+        "wordMeanings": ["not", "take", "fat"]
+      },
+      "female": {
+        "thai": "ไม่เอามันค่ะ",
+        "particle": "kâ",
+        "syllables": [
+          { "soundSpelling": "mâi", "tone": "falling", "joinsNext": false },
+          { "soundSpelling": "ao", "tone": "mid", "joinsNext": false },
+          { "soundSpelling": "man", "tone": "mid", "joinsNext": false },
+          { "soundSpelling": "kâ", "tone": "falling", "joinsNext": false }
+        ],
+        "wordMeanings": ["not", "take", "fat"]
+      }
+    }
+  },
+  {
+    "id": "chicken-breast",
+    "meaning": "Chicken breast, please.",
+    "lines": {
+      "male": {
+        "thai": "เอาอกไก่ครับ",
+        "particle": "kráp",
+        "syllables": [
+          { "soundSpelling": "ao", "tone": "mid", "joinsNext": false },
+          { "soundSpelling": "òk", "tone": "low", "joinsNext": true },
+          { "soundSpelling": "gài", "tone": "low", "joinsNext": false },
+          { "soundSpelling": "kráp", "tone": "high", "joinsNext": false }
+        ],
+        "wordMeanings": ["take", "chicken breast"]
+      },
+      "female": {
+        "thai": "เอาอกไก่ค่ะ",
+        "particle": "kâ",
+        "syllables": [
+          { "soundSpelling": "ao", "tone": "mid", "joinsNext": false },
+          { "soundSpelling": "òk", "tone": "low", "joinsNext": true },
+          { "soundSpelling": "gài", "tone": "low", "joinsNext": false },
+          { "soundSpelling": "kâ", "tone": "falling", "joinsNext": false }
+        ],
+        "wordMeanings": ["take", "chicken breast"]
+      }
+    }
+  },
+  {
+    "id": "no-rice",
+    "meaning": "No rice, please.",
+    "lines": {
+      "male": {
+        "thai": "ไม่เอาข้าวครับ",
+        "particle": "kráp",
+        "syllables": [
+          { "soundSpelling": "mâi", "tone": "falling", "joinsNext": false },
+          { "soundSpelling": "ao", "tone": "mid", "joinsNext": false },
+          { "soundSpelling": "kâao", "tone": "falling", "joinsNext": false },
+          { "soundSpelling": "kráp", "tone": "high", "joinsNext": false }
+        ],
+        "wordMeanings": ["not", "take", "rice"]
+      },
+      "female": {
+        "thai": "ไม่เอาข้าวค่ะ",
+        "particle": "kâ",
+        "syllables": [
+          { "soundSpelling": "mâi", "tone": "falling", "joinsNext": false },
+          { "soundSpelling": "ao", "tone": "mid", "joinsNext": false },
+          { "soundSpelling": "kâao", "tone": "falling", "joinsNext": false },
+          { "soundSpelling": "kâ", "tone": "falling", "joinsNext": false }
+        ],
+        "wordMeanings": ["not", "take", "rice"]
+      }
+    }
+  },
+  {
+    "id": "boiled-egg",
+    "meaning": "A boiled egg, please.",
+    "lines": {
+      "male": {
+        "thai": "เอาไข่ต้มครับ",
+        "particle": "kráp",
+        "syllables": [
+          { "soundSpelling": "ao", "tone": "mid", "joinsNext": false },
+          { "soundSpelling": "kài", "tone": "low", "joinsNext": true },
+          { "soundSpelling": "dtôm", "tone": "falling", "joinsNext": false },
+          { "soundSpelling": "kráp", "tone": "high", "joinsNext": false }
+        ],
+        "wordMeanings": ["take", "boiled egg"]
+      },
+      "female": {
+        "thai": "เอาไข่ต้มค่ะ",
+        "particle": "kâ",
+        "syllables": [
+          { "soundSpelling": "ao", "tone": "mid", "joinsNext": false },
+          { "soundSpelling": "kài", "tone": "low", "joinsNext": true },
+          { "soundSpelling": "dtôm", "tone": "falling", "joinsNext": false },
+          { "soundSpelling": "kâ", "tone": "falling", "joinsNext": false }
+        ],
+        "wordMeanings": ["take", "boiled egg"]
+      }
+    }
+  }
+]

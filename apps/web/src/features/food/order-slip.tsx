@@ -11,6 +11,7 @@ import { StageSlower } from "../../stage/stage-controls.tsx";
 import { keepFocus } from "../../stage/stage-keys.ts";
 import { useStageWindow, type StageWindow } from "../../stage/stage-window.ts";
 import type { WordsBox } from "../../stage/stage-words.tsx";
+import { noteOf } from "./lighter.ts";
 import { LongerWay, LongerWayButton } from "./longer-way.tsx";
 import { MeatChoice } from "./meat-choice.tsx";
 import { OrderWords } from "./order-words.tsx";
@@ -178,6 +179,11 @@ export function OrderSlip({
                 }}
               />
             </div>
+            {index > 0 && noteOf(slug, chosen[index - 1]?.id) !== undefined && (
+              <p className="pb-2 text-ui-md text-pretty text-muted-foreground">
+                {noteOf(slug, chosen[index - 1]?.id)}
+              </p>
+            )}
             {index === 0 && isLonger && longer !== undefined && !isPhone && (
               <LongerWay
                 slug={slug}
