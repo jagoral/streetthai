@@ -1,4 +1,4 @@
-import { createContentCatalog } from "@streetthai/content";
+import { createContentCatalog, type PhraseCard } from "@streetthai/content";
 import { committedLibrary } from "@streetthai/content/committed";
 import { expect, test } from "vitest";
 import { page } from "vitest/browser";
@@ -9,6 +9,7 @@ import { metDaysKey } from "../src/features/old-lines/met-days.ts";
 import { placesKey } from "../src/features/topics/places.ts";
 import { mountApp, useAppPage, type MountedApp } from "./app-harness.tsx";
 import { daysAfter } from "./billing-harness.ts";
+import { courseUpTo } from "./home-source.ts";
 import type { PageSize } from "./screen-checks.ts";
 
 const phone: PageSize = [390, 844];
@@ -114,17 +115,27 @@ test.each([
 
 test("on Home of a laptop it stands over the player until the answer comes", async () => {
   await page.viewport(...laptop);
-  const opened = ["hello", "my-name-sam", "from-uk"];
+  const first = await firstInHighTone();
+  const opened = courseUpTo(content, first.id).filter((id) => id !== first.id);
   const last = daysAfter(0).toISOString().slice(0, 10);
   const local = woman([
     [placesKey, JSON.stringify({ opened, recent: opened })],
     [metDaysKey, JSON.stringify({ last, lines: opened.map((id) => [id, { days: 1, last }]) })],
   ]);
   await mountApp("/", { content, local });
-  await heading("What's your name?");
+  await heading(first.meaning);
   await expect.poll(shown).toEqual([inQuestion]);
   await expect.element(page.getByText(/^Each line shows/)).not.toBeInTheDocument();
 });
+
+/** The first phrase of the course that a woman ends in ká, wherever it stands. */
+async function firstInHighTone(): Promise<PhraseCard> {
+  for (const { id } of content.phrases) {
+    const card = await content.getPhrase(id);
+    if (card?.lines.female.syllables.at(-1)?.soundSpelling === "ká") return card;
+  }
+  throw new Error("no phrase of the course ends in ká");
+}
 
 function scrolls(): number {
   return document.documentElement.scrollHeight - innerHeight;
