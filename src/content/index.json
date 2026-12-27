@@ -14,24 +14,12 @@
         {
           "id": "say-hello",
           "title": "Say hello",
-          "phrases": [
-            "hello",
-            "my-name-sam",
-            "whats-your-name",
-            "and-you",
-            "thank-you"
-          ]
+          "phrases": ["hello", "my-name-sam", "whats-your-name", "and-you", "thank-you"]
         },
         {
           "id": "when-you-are-stuck",
           "title": "When it gets difficult",
-          "phrases": [
-            "sorry",
-            "no-worries",
-            "dont-understand",
-            "speak-slowly",
-            "say-that-again"
-          ]
+          "phrases": ["sorry", "no-worries", "dont-understand", "speak-slowly", "say-that-again"]
         },
         {
           "id": "buy-something",
@@ -354,18 +342,8 @@
         ],
         "meaning": "speak",
         "tones": {
-          "male": [
-            "falling",
-            "mid",
-            "falling",
-            "high"
-          ],
-          "female": [
-            "falling",
-            "mid",
-            "falling",
-            "high"
-          ]
+          "male": ["falling", "mid", "falling", "high"],
+          "female": ["falling", "mid", "falling", "high"]
         }
       }
     ]
@@ -397,12 +375,7 @@
         {
           "id": "how-are-you",
           "title": "Small talk",
-          "phrases": [
-            "hows-it-going",
-            "im-good",
-            "do-you-like-thailand",
-            "yes-i-like-it"
-          ]
+          "phrases": ["hows-it-going", "im-good", "do-you-like-thailand", "yes-i-like-it"]
         },
         {
           "id": "out-with-bee",
@@ -949,18 +922,8 @@
         ],
         "meaning": "eat",
         "tones": {
-          "male": [
-            "mid",
-            "falling",
-            "high",
-            "rising"
-          ],
-          "female": [
-            "mid",
-            "falling",
-            "high",
-            "rising"
-          ]
+          "male": ["mid", "falling", "high", "rising"],
+          "female": ["mid", "falling", "high", "rising"]
         }
       },
       {
@@ -978,16 +941,8 @@
         ],
         "meaning": "is at",
         "tones": {
-          "male": [
-            "low",
-            "rising",
-            "falling"
-          ],
-          "female": [
-            "low",
-            "rising",
-            "falling"
-          ]
+          "male": ["low", "rising", "falling"],
+          "female": ["low", "rising", "falling"]
         }
       }
     ]
@@ -1007,32 +962,17 @@
         {
           "id": "more-ways-to-ask-again",
           "title": "When people talk fast",
-          "phrases": [
-            "sorry-what",
-            "dont-know",
-            "learning-thai",
-            "thank-you-so-much"
-          ]
+          "phrases": ["sorry-what", "dont-know", "learning-thai", "thank-you-so-much"]
         },
         {
           "id": "just-how-you-like-it",
           "title": "Just how you like it",
-          "phrases": [
-            "not-spicy",
-            "no-chili",
-            "less-sweet",
-            "really-really-delicious"
-          ]
+          "phrases": ["not-spicy", "no-chili", "less-sweet", "really-really-delicious"]
         },
         {
           "id": "pay-and-get-around",
           "title": "Pay and go home",
-          "phrases": [
-            "takeaway",
-            "pay-by-scan",
-            "pay-cash",
-            "stop-here"
-          ]
+          "phrases": ["takeaway", "pay-by-scan", "pay-cash", "stop-here"]
         },
         {
           "id": "friends-and-neighbours",
@@ -1049,13 +989,7 @@
         {
           "id": "when-something-goes-wrong",
           "title": "When something goes wrong",
-          "phrases": [
-            "im-lost",
-            "help-me",
-            "to-hospital",
-            "call-an-ambulance",
-            "call-the-police"
-          ]
+          "phrases": ["im-lost", "help-me", "to-hospital", "call-an-ambulance", "call-the-police"]
         }
       ],
       "bestKnown": "not-spicy",
@@ -1384,16 +1318,8 @@
         ],
         "meaning": "go",
         "tones": {
-          "male": [
-            "mid",
-            "mid",
-            "falling"
-          ],
-          "female": [
-            "mid",
-            "mid",
-            "falling"
-          ]
+          "male": ["mid", "mid", "falling"],
+          "female": ["mid", "mid", "falling"]
         }
       },
       {
@@ -1411,16 +1337,8 @@
         ],
         "meaning": "can",
         "tones": {
-          "male": [
-            "falling",
-            "high",
-            "low"
-          ],
-          "female": [
-            "falling",
-            "high",
-            "low"
-          ]
+          "male": ["falling", "high", "low"],
+          "female": ["falling", "high", "low"]
         }
       },
       {
@@ -1438,16 +1356,8 @@
         ],
         "meaning": "put in",
         "tones": {
-          "male": [
-            "low",
-            "falling",
-            "high"
-          ],
-          "female": [
-            "low",
-            "falling",
-            "high"
-          ]
+          "male": ["low", "falling", "high"],
+          "female": ["low", "falling", "high"]
         }
       }
     ]
@@ -1467,32 +1377,17 @@
         {
           "id": "nats-photos",
           "title": "Nat's photos",
-          "phrases": [
-            "so-cute",
-            "so-beautiful",
-            "so-funny",
-            "so-good-at-this"
-          ]
+          "phrases": ["so-cute", "so-beautiful", "so-funny", "so-good-at-this"]
         },
         {
           "id": "nats-news",
           "title": "Nat's news",
-          "phrases": [
-            "oh-no",
-            "what-a-pity",
-            "you-can-do-it",
-            "congratulations"
-          ]
+          "phrases": ["oh-no", "what-a-pity", "you-can-do-it", "congratulations"]
         },
         {
           "id": "over-coffee",
           "title": "Over coffee",
-          "phrases": [
-            "didnt-mean-to",
-            "really",
-            "me-too",
-            "up-to-you"
-          ]
+          "phrases": ["didnt-mean-to", "really", "me-too", "up-to-you"]
         },
         {
           "id": "nats-plan",
@@ -1803,23 +1698,12 @@
         {
           "id": "your-thai",
           "title": "Your Thai",
-          "phrases": [
-            "not-that-good-yet",
-            "difficult-but-fun",
-            "said-that-right",
-            "like-thailand"
-          ]
+          "phrases": ["not-that-good-yet", "difficult-but-fun", "said-that-right", "like-thailand"]
         },
         {
           "id": "what-you-eat",
           "title": "What you eat",
-          "phrases": [
-            "dont-eat-meat",
-            "dont-eat-pork",
-            "dont-eat-beef",
-            "vegetarian",
-            "eat-jee"
-          ]
+          "phrases": ["dont-eat-meat", "dont-eat-pork", "dont-eat-beef", "vegetarian", "eat-jee"]
         }
       ],
       "bestKnown": "im-thirty",
@@ -2138,23 +2022,12 @@
         {
           "id": "coffee-and-cold-drinks",
           "title": "Coffee and cold drinks",
-          "phrases": [
-            "iced-coffee",
-            "no-sugar",
-            "less-ice",
-            "one-more-please",
-            "same-again"
-          ]
+          "phrases": ["iced-coffee", "no-sugar", "less-ice", "one-more-please", "same-again"]
         },
         {
           "id": "at-the-table",
           "title": "At the table",
-          "phrases": [
-            "food-not-here",
-            "too-spicy",
-            "not-my-order",
-            "didnt-order-this"
-          ]
+          "phrases": ["food-not-here", "too-spicy", "not-my-order", "didnt-order-this"]
         }
       ],
       "bestKnown": "less-spicy",
@@ -2492,16 +2365,8 @@
         ],
         "meaning": "want to",
         "tones": {
-          "male": [
-            "low",
-            "mid",
-            "mid"
-          ],
-          "female": [
-            "low",
-            "mid",
-            "mid"
-          ]
+          "male": ["low", "mid", "mid"],
+          "female": ["low", "mid", "mid"]
         }
       }
     ]
@@ -2533,13 +2398,7 @@
         {
           "id": "at-the-7-eleven",
           "title": "At the 7-Eleven",
-          "phrases": [
-            "have-sunscreen",
-            "heat-it-up",
-            "no-bag",
-            "paid-already",
-            "receipt-please"
-          ]
+          "phrases": ["have-sunscreen", "heat-it-up", "no-bag", "paid-already", "receipt-please"]
         },
         {
           "id": "who-is-paying",
@@ -2832,16 +2691,8 @@
         ],
         "meaning": "have",
         "tones": {
-          "male": [
-            "mid",
-            "mid",
-            "high"
-          ],
-          "female": [
-            "mid",
-            "mid",
-            "high"
-          ]
+          "male": ["mid", "mid", "high"],
+          "female": ["mid", "mid", "high"]
         }
       },
       {
@@ -2862,18 +2713,8 @@
         ],
         "meaning": "pay",
         "tones": {
-          "male": [
-            "low",
-            "falling",
-            "falling",
-            "high"
-          ],
-          "female": [
-            "low",
-            "falling",
-            "falling",
-            "high"
-          ]
+          "male": ["low", "falling", "falling", "high"],
+          "female": ["low", "falling", "falling", "high"]
         }
       }
     ]
@@ -3251,12 +3092,7 @@
         {
           "id": "between-friends",
           "title": "When Nat asks for help",
-          "phrases": [
-            "can-you-do-it",
-            "let-me-think",
-            "i-cant",
-            "just-joking"
-          ]
+          "phrases": ["can-you-do-it", "let-me-think", "i-cant", "just-joking"]
         }
       ],
       "bestKnown": "maybe",
@@ -3534,22 +3370,12 @@
         {
           "id": "whats-the-weather-like",
           "title": "What's the weather like?",
-          "phrases": [
-            "weather-today",
-            "very-sunny",
-            "very-windy",
-            "hotter-than-yesterday"
-          ]
+          "phrases": ["weather-today", "very-sunny", "very-windy", "hotter-than-yesterday"]
         },
         {
           "id": "before-the-rain",
           "title": "Before the rain",
-          "phrases": [
-            "rain-today",
-            "going-to-rain",
-            "have-an-umbrella",
-            "not-going-if-it-rains"
-          ]
+          "phrases": ["rain-today", "going-to-rain", "have-an-umbrella", "not-going-if-it-rains"]
         },
         {
           "id": "the-rain",
@@ -3772,12 +3598,7 @@
         {
           "id": "ask-bee-back",
           "title": "Ask Bee back",
-          "phrases": [
-            "at-the-weekend",
-            "what-kind-of-music",
-            "play-any-sports",
-            "finish-work-when"
-          ]
+          "phrases": ["at-the-weekend", "what-kind-of-music", "play-any-sports", "finish-work-when"]
         },
         {
           "id": "how-do-you-feel",
@@ -4292,16 +4113,8 @@
         ],
         "meaning": "like",
         "tones": {
-          "male": [
-            "falling",
-            "high",
-            "falling"
-          ],
-          "female": [
-            "falling",
-            "high",
-            "falling"
-          ]
+          "male": ["falling", "high", "falling"],
+          "female": ["falling", "high", "falling"]
         }
       }
     ]
@@ -4824,12 +4637,7 @@
         {
           "id": "in-the-room",
           "title": "In the room",
-          "phrases": [
-            "a-towel",
-            "clean-the-room",
-            "very-noisy",
-            "change-rooms"
-          ]
+          "phrases": ["a-towel", "clean-the-room", "very-noisy", "change-rooms"]
         },
         {
           "id": "a-good-night",
@@ -5461,12 +5269,7 @@
         {
           "id": "getting-it-repaired",
           "title": "Getting it repaired",
-          "phrases": [
-            "aircon-technician",
-            "room-512",
-            "time-tomorrow",
-            "works-now"
-          ]
+          "phrases": ["aircon-technician", "room-512", "time-tomorrow", "works-now"]
         },
         {
           "id": "rent-keys-laundry",
@@ -5797,13 +5600,7 @@
         {
           "id": "a-new-sim-card",
           "title": "A new SIM card",
-          "phrases": [
-            "sim-card",
-            "for-one-month",
-            "top-up",
-            "doesnt-work",
-            "set-it-up"
-          ]
+          "phrases": ["sim-card", "for-one-month", "top-up", "doesnt-work", "set-it-up"]
         },
         {
           "id": "at-the-bank-and-the-post-office",
@@ -6057,22 +5854,12 @@
         {
           "id": "a-table-for-tonight",
           "title": "A table for tonight",
-          "phrases": [
-            "any-free-table",
-            "book-a-table",
-            "for-tonight",
-            "for-four-people"
-          ]
+          "phrases": ["any-free-table", "book-a-table", "for-tonight", "for-four-people"]
         },
         {
           "id": "way-to-dinner",
           "title": "On the way to dinner",
-          "phrases": [
-            "on-my-way",
-            "where-are-you-now",
-            "in-front-of-7-eleven",
-            "sorry-im-late"
-          ]
+          "phrases": ["on-my-way", "where-are-you-now", "in-front-of-7-eleven", "sorry-im-late"]
         },
         {
           "id": "at-dinner",
@@ -6393,16 +6180,8 @@
         ],
         "meaning": "do",
         "tones": {
-          "male": [
-            "mid",
-            "low",
-            "low"
-          ],
-          "female": [
-            "mid",
-            "low",
-            "low"
-          ]
+          "male": ["mid", "low", "low"],
+          "female": ["mid", "low", "low"]
         }
       }
     ]
@@ -6433,12 +6212,7 @@
         {
           "id": "mat-in-the-shade",
           "title": "A mat in the shade",
-          "phrases": [
-            "sit-in-the-shade",
-            "one-mat",
-            "one-coconut",
-            "some-ice"
-          ]
+          "phrases": ["sit-in-the-shade", "one-mat", "one-coconut", "some-ice"]
         },
         {
           "id": "lunch-by-the-sea",
@@ -6770,12 +6544,7 @@
         {
           "id": "after-dinner",
           "title": "After dinner",
-          "phrases": [
-            "live-with-family",
-            "have-any-children",
-            "have-any-pets",
-            "everyone-is-kind"
-          ]
+          "phrases": ["live-with-family", "have-any-children", "have-any-pets", "everyone-is-kind"]
         },
         {
           "id": "time-to-go",
@@ -7056,12 +6825,7 @@
         {
           "id": "good-wishes",
           "title": "Holidays and wishes",
-          "phrases": [
-            "happy-new-year",
-            "good-luck",
-            "happy-songkran",
-            "dont-splash-me"
-          ]
+          "phrases": ["happy-new-year", "good-luck", "happy-songkran", "dont-splash-me"]
         }
       ],
       "bestKnown": "happy-birthday",
@@ -7266,12 +7030,7 @@
         {
           "id": "when-it-goes-wrong",
           "title": "Trouble and bad news",
-          "phrases": [
-            "fell-off-scooter",
-            "lost-my-phone",
-            "leave-me-alone",
-            "sorry-for-your-loss"
-          ]
+          "phrases": ["fell-off-scooter", "lost-my-phone", "leave-me-alone", "sorry-for-your-loss"]
         }
       ],
       "bestKnown": "dont-feel-well",
@@ -7468,22 +7227,12 @@
         {
           "id": "before-class",
           "title": "Before class",
-          "phrases": [
-            "first-time",
-            "borrow-gloves",
-            "how-much-a-class",
-            "next-class-time"
-          ]
+          "phrases": ["first-time", "borrow-gloves", "how-much-a-class", "next-class-time"]
         },
         {
           "id": "on-the-pads",
           "title": "On the pads",
-          "phrases": [
-            "show-me-again",
-            "like-this",
-            "go-lighter",
-            "one-more-round"
-          ]
+          "phrases": ["show-me-again", "like-this", "go-lighter", "one-more-round"]
         },
         {
           "id": "catch-your-breath",
@@ -8044,14 +7793,7 @@
     "wordSet": {
       "title": "Joining words",
       "endsOn": "because-its-fun",
-      "voiced": [
-        "generated",
-        "generated",
-        "generated",
-        "generated",
-        "generated",
-        "generated"
-      ]
+      "voiced": ["generated", "generated", "generated", "generated", "generated", "generated"]
     },
     "phrases": [],
     "words": [],

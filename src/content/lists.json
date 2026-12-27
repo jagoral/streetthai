@@ -4,11 +4,7 @@
       "id": "numbers",
       "note": "52 is “five ten two”. In 20, two becomes yîi. One at the end becomes èt, as in 11, 21 and 31.",
       "hasPreviewAudio": true,
-      "specialLetters": [
-        "ʉ",
-        "ɛ",
-        "ɔ"
-      ],
+      "specialLetters": ["ʉ", "ɛ", "ɔ"],
       "words": [
         {
           "id": "word-zero",
@@ -96,10 +92,7 @@
       "id": "building-numbers",
       "note": "Short: rɔ́ɔi yîi 120, rɔ́ɔi hâa 150, pan sɔ̌ɔng 1,200. In full: nʉ̀ng rɔ́ɔi hâa bàat, 105 baht.",
       "hasPreviewAudio": true,
-      "specialLetters": [
-        "ʉ",
-        "ɔ"
-      ],
+      "specialLetters": ["ʉ", "ɔ"],
       "words": [
         {
           "id": "word-eleven",
@@ -158,12 +151,7 @@
       "note": "Say maa jàak, come from, first: maa jàak sà-bpeen, I'm from Spain. End with kráp or kâ.",
       "saidWordId": "word-the-uk",
       "hasPreviewAudio": true,
-      "specialLetters": [
-        "ʉ",
-        "ɛ",
-        "ɔ",
-        "ə"
-      ],
+      "specialLetters": ["ʉ", "ɛ", "ɔ", "ə"],
       "words": [
         {
           "id": "word-the-uk",
@@ -317,10 +305,7 @@
       "note": "Bpâa and lung also address people older than your parents. If you are not sure, say pîi.",
       "saidWordId": "word-younger-brother",
       "hasPreviewAudio": true,
-      "specialLetters": [
-        "ɛ",
-        "ɔ"
-      ],
+      "specialLetters": ["ɛ", "ɔ"],
       "words": [
         {
           "id": "word-mother",
@@ -397,10 +382,7 @@
     {
       "id": "foods",
       "hasPreviewAudio": true,
-      "specialLetters": [
-        "ʉ",
-        "ɛ"
-      ],
+      "specialLetters": ["ʉ", "ɛ"],
       "words": [
         {
           "id": "word-rice",
@@ -473,10 +455,7 @@
       "id": "coffee",
       "saidWordId": "word-iced",
       "hasPreviewAudio": true,
-      "specialLetters": [
-        "ɛ",
-        "ɔ"
-      ],
+      "specialLetters": ["ɛ", "ɔ"],
       "words": [
         {
           "id": "word-hot",
@@ -582,10 +561,7 @@
       "id": "fruits",
       "saidWordId": "word-mango",
       "hasPreviewAudio": true,
-      "specialLetters": [
-        "ɛ",
-        "ɔ"
-      ],
+      "specialLetters": ["ɛ", "ɔ"],
       "words": [
         {
           "id": "word-mango",
@@ -649,11 +625,7 @@
       "note": "The colours show how your voice moves, not the meaning. Every name starts with sǐi, “colour”.",
       "saidWordId": "word-red",
       "hasPreviewAudio": true,
-      "specialLetters": [
-        "ʉ",
-        "ɛ",
-        "ə"
-      ],
+      "specialLetters": ["ʉ", "ɛ", "ə"],
       "words": [
         {
           "id": "word-black",
@@ -712,10 +684,7 @@
       "note": "Thais count the hours in their own way, so learn each time as one phrase.",
       "saidWordId": "word-seven-in-the-evening",
       "hasPreviewAudio": true,
-      "specialLetters": [
-        "ʉ",
-        "ɔ"
-      ],
+      "specialLetters": ["ʉ", "ɔ"],
       "words": [
         {
           "id": "word-seven-in-the-morning",
@@ -769,10 +738,7 @@
       "note": "The card gives the full name of Thursday. People often say just wan pá-rʉ́-hàt.",
       "saidWordId": "word-today",
       "hasPreviewAudio": true,
-      "specialLetters": [
-        "ʉ",
-        "ɔ"
-      ],
+      "specialLetters": ["ʉ", "ɔ"],
       "words": [
         {
           "id": "word-monday",
@@ -850,9 +816,7 @@
       "id": "question-words",
       "note": "The question word often stands at the end. After “how many”, add a counting word.",
       "hasPreviewAudio": true,
-      "specialLetters": [
-        "ʉ"
-      ],
+      "specialLetters": ["ʉ"],
       "words": [
         {
           "id": "word-what",
@@ -906,11 +870,7 @@
       "note": "Between two things, such as rice and egg, people usually say gàp.",
       "saidWordId": "word-because",
       "hasPreviewAudio": true,
-      "specialLetters": [
-        "ʉ",
-        "ɛ",
-        "ɔ"
-      ],
+      "specialLetters": ["ʉ", "ɛ", "ɔ"],
       "words": [
         {
           "id": "word-and",
@@ -949,10 +909,7 @@
       "note": "Can goes after the verb: pûut dâai, can speak. Want to goes before it: yàak bpai, want to go.",
       "saidWordId": "word-do-can",
       "hasPreviewAudio": true,
-      "specialLetters": [
-        "ɔ",
-        "ə"
-      ],
+      "specialLetters": ["ɔ", "ə"],
       "words": [
         {
           "id": "word-do-have",
@@ -1031,11 +988,7 @@
       "note": "A Thai verb never changes. For drinks, people often say gin too.",
       "saidWordId": "word-do-walk",
       "hasPreviewAudio": true,
-      "specialLetters": [
-        "ʉ",
-        "ɔ",
-        "ə"
-      ],
+      "specialLetters": ["ʉ", "ɔ", "ə"],
       "words": [
         {
           "id": "word-do-go",
@@ -1098,10 +1051,7 @@
       "id": "speaking-and-thinking",
       "saidWordId": "word-do-forget",
       "hasPreviewAudio": true,
-      "specialLetters": [
-        "ʉ",
-        "ɔ"
-      ],
+      "specialLetters": ["ʉ", "ɔ"],
       "words": [
         {
           "id": "word-do-know",
@@ -1170,9 +1120,7 @@
       "note": "Say the thing, the number, then the counting word: dtǔa sɔ̌ɔng bai, two tickets.",
       "saidWordId": "word-count-bottles",
       "hasPreviewAudio": true,
-      "specialLetters": [
-        "ɛ"
-      ],
+      "specialLetters": ["ɛ"],
       "words": [
         {
           "id": "word-count-people",
@@ -1224,12 +1172,7 @@
     {
       "id": "transport-words",
       "hasPreviewAudio": true,
-      "specialLetters": [
-        "ʉ",
-        "ɛ",
-        "ɔ",
-        "ə"
-      ],
+      "specialLetters": ["ʉ", "ɛ", "ɔ", "ə"],
       "words": [
         {
           "id": "word-taxi",
@@ -1297,9 +1240,7 @@
       "id": "places-in-town",
       "saidWordId": "word-bus-stop",
       "hasPreviewAudio": true,
-      "specialLetters": [
-        "ɛ"
-      ],
+      "specialLetters": ["ɛ"],
       "words": [
         {
           "id": "word-market",
@@ -1387,9 +1328,7 @@
       "id": "where-things-are",
       "saidWordId": "word-left-side",
       "hasPreviewAudio": true,
-      "specialLetters": [
-        "ɔ"
-      ],
+      "specialLetters": ["ɔ"],
       "words": [
         {
           "id": "word-here",
@@ -1457,9 +1396,7 @@
       "id": "toiletries",
       "saidWordId": "word-sunscreen",
       "hasPreviewAudio": true,
-      "specialLetters": [
-        "ɛ"
-      ],
+      "specialLetters": ["ɛ"],
       "words": [
         {
           "id": "word-soap",
@@ -1577,9 +1514,7 @@
       "note": "For something that is only a little bad, people say mâi-kɔ̂i dii, not very good.",
       "saidWordId": "word-easy",
       "hasPreviewAudio": true,
-      "specialLetters": [
-        "ə"
-      ],
+      "specialLetters": ["ə"],
       "words": [
         {
           "id": "word-good",
@@ -1627,10 +1562,7 @@
       "id": "in-your-room",
       "saidWordId": "word-towel",
       "hasPreviewAudio": true,
-      "specialLetters": [
-        "ɛ",
-        "ɔ"
-      ],
+      "specialLetters": ["ɛ", "ɔ"],
       "words": [
         {
           "id": "word-bed",
@@ -1698,11 +1630,7 @@
       "id": "when-and-how-often",
       "saidWordId": "word-not-yet-word",
       "hasPreviewAudio": true,
-      "specialLetters": [
-        "ɛ",
-        "ɔ",
-        "ə"
-      ],
+      "specialLetters": ["ɛ", "ɔ", "ə"],
       "words": [
         {
           "id": "word-now",
@@ -1765,9 +1693,7 @@
       "id": "feelings",
       "saidWordId": "word-sleepy",
       "hasPreviewAudio": true,
-      "specialLetters": [
-        "ʉ"
-      ],
+      "specialLetters": ["ʉ"],
       "words": [
         {
           "id": "word-happy",
@@ -1835,10 +1761,7 @@
       "id": "free-time-activities",
       "saidWordId": "word-cooking",
       "hasPreviewAudio": true,
-      "specialLetters": [
-        "ʉ",
-        "ɔ"
-      ],
+      "specialLetters": ["ʉ", "ɔ"],
       "words": [
         {
           "id": "word-cooking",
@@ -1901,9 +1824,7 @@
       "id": "i-you-we",
       "note": "Thai often leaves out “I” and “you”. Not sure of an adult's age? Say pîi, not bpâa or lung.",
       "hasPreviewAudio": true,
-      "specialLetters": [
-        "ɔ"
-      ],
+      "specialLetters": ["ɔ"],
       "words": [
         {
           "id": "word-i",
@@ -1947,9 +1868,7 @@
       "note": "You will often hear fà-ràng for a Westerner. It is casual, and usually not meant to be rude.",
       "saidWordId": "word-friend",
       "hasPreviewAudio": true,
-      "specialLetters": [
-        "ʉ"
-      ],
+      "specialLetters": ["ʉ"],
       "words": [
         {
           "id": "word-friend",
@@ -1997,9 +1916,7 @@
       "id": "animals",
       "note": "To count animals, say the animal, the number, then dtua. Two dogs are mǎa sɔ̌ɔng dtua.",
       "hasPreviewAudio": true,
-      "specialLetters": [
-        "ɛ"
-      ],
+      "specialLetters": ["ɛ"],
       "words": [
         {
           "id": "word-dog",
@@ -2053,10 +1970,7 @@
       "note": "For strong sunshine, people say dɛ̀ɛt. For a cold drink, they say yen, not nǎao.",
       "saidWordId": "word-rain",
       "hasPreviewAudio": true,
-      "specialLetters": [
-        "ɛ",
-        "ɔ"
-      ],
+      "specialLetters": ["ɛ", "ɔ"],
       "words": [
         {
           "id": "word-hot-weather",
@@ -2124,11 +2038,7 @@
       "id": "clothes",
       "saidWordId": "word-shirt",
       "hasPreviewAudio": true,
-      "specialLetters": [
-        "ʉ",
-        "ɛ",
-        "ɔ"
-      ],
+      "specialLetters": ["ʉ", "ɛ", "ɔ"],
       "words": [
         {
           "id": "word-shirt",
@@ -2187,10 +2097,7 @@
       "note": "Delicious is always praise. To the cook, some of the others can sound like a complaint.",
       "saidWordId": "word-spicy",
       "hasPreviewAudio": true,
-      "specialLetters": [
-        "ʉ",
-        "ɔ"
-      ],
+      "specialLetters": ["ʉ", "ɔ"],
       "words": [
         {
           "id": "word-spicy",
@@ -2238,10 +2145,7 @@
       "id": "thai-dishes",
       "saidWordId": "word-pad-thai",
       "hasPreviewAudio": true,
-      "specialLetters": [
-        "ɛ",
-        "ɔ"
-      ],
+      "specialLetters": ["ɛ", "ɔ"],
       "words": [
         {
           "id": "word-pad-thai",
@@ -2305,10 +2209,7 @@
       "note": "People eat rice with a spoon and a fork. A large bowl for noodles is chaam.",
       "saidWordId": "word-ice",
       "hasPreviewAudio": true,
-      "specialLetters": [
-        "ɛ",
-        "ɔ"
-      ],
+      "specialLetters": ["ɛ", "ɔ"],
       "words": [
         {
           "id": "word-spoon",
@@ -2357,12 +2258,7 @@
       "note": "Say bpen, to be, in front of the job: bpen kruu, I'm a teacher. To call people, say pîi.",
       "saidWordId": "word-teacher",
       "hasPreviewAudio": true,
-      "specialLetters": [
-        "ʉ",
-        "ɛ",
-        "ɔ",
-        "ə"
-      ],
+      "specialLetters": ["ʉ", "ɛ", "ɔ", "ə"],
       "words": [
         {
           "id": "word-teacher",
@@ -2430,10 +2326,7 @@
       "id": "minutes-hours-years",
       "saidWordId": "word-week",
       "hasPreviewAudio": true,
-      "specialLetters": [
-        "ʉ",
-        "ɔ"
-      ],
+      "specialLetters": ["ʉ", "ɔ"],
       "words": [
         {
           "id": "word-minute",
@@ -2491,10 +2384,7 @@
       "id": "more-everyday-verbs",
       "saidWordId": "word-do-meet",
       "hasPreviewAudio": true,
-      "specialLetters": [
-        "ɔ",
-        "ə"
-      ],
+      "specialLetters": ["ɔ", "ə"],
       "words": [
         {
           "id": "word-do-meet",
@@ -2543,11 +2433,7 @@
       "note": "Only your voice tells near from far: glâi, near, falls, and glai, far, stays level.",
       "saidWordId": "word-is-expensive",
       "hasPreviewAudio": true,
-      "specialLetters": [
-        "ʉ",
-        "ɛ",
-        "ɔ"
-      ],
+      "specialLetters": ["ʉ", "ɛ", "ɔ"],
       "words": [
         {
           "id": "word-is-near",
@@ -2605,9 +2491,7 @@
       "id": "fried-grilled-boiled",
       "saidWordId": "word-chili",
       "hasPreviewAudio": true,
-      "specialLetters": [
-        "ɔ"
-      ],
+      "specialLetters": ["ɔ"],
       "words": [
         {
           "id": "word-deep-fried",
