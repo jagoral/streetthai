@@ -164,24 +164,14 @@
           "meaning": "the US"
         },
         {
+          "id": "word-poland",
+          "status": "generated",
+          "meaning": "Poland"
+        },
+        {
           "id": "word-australia",
           "status": "generated",
           "meaning": "Australia"
-        },
-        {
-          "id": "word-canada",
-          "status": "generated",
-          "meaning": "Canada"
-        },
-        {
-          "id": "word-ireland",
-          "status": "generated",
-          "meaning": "Ireland"
-        },
-        {
-          "id": "word-new-zealand",
-          "status": "generated",
-          "meaning": "New Zealand"
         },
         {
           "id": "word-germany",
@@ -189,24 +179,9 @@
           "meaning": "Germany"
         },
         {
-          "id": "word-france",
+          "id": "word-austria",
           "status": "generated",
-          "meaning": "France"
-        },
-        {
-          "id": "word-spain",
-          "status": "generated",
-          "meaning": "Spain"
-        },
-        {
-          "id": "word-italy",
-          "status": "generated",
-          "meaning": "Italy"
-        },
-        {
-          "id": "word-the-netherlands",
-          "status": "generated",
-          "meaning": "the Netherlands"
+          "meaning": "Austria"
         },
         {
           "id": "word-belgium",
@@ -214,29 +189,14 @@
           "meaning": "Belgium"
         },
         {
-          "id": "word-switzerland",
+          "id": "word-canada",
           "status": "generated",
-          "meaning": "Switzerland"
+          "meaning": "Canada"
         },
         {
-          "id": "word-austria",
+          "id": "word-china",
           "status": "generated",
-          "meaning": "Austria"
-        },
-        {
-          "id": "word-poland",
-          "status": "generated",
-          "meaning": "Poland"
-        },
-        {
-          "id": "word-sweden",
-          "status": "generated",
-          "meaning": "Sweden"
-        },
-        {
-          "id": "word-norway",
-          "status": "generated",
-          "meaning": "Norway"
+          "meaning": "China"
         },
         {
           "id": "word-denmark",
@@ -249,14 +209,9 @@
           "meaning": "Finland"
         },
         {
-          "id": "word-russia",
+          "id": "word-france",
           "status": "generated",
-          "meaning": "Russia"
-        },
-        {
-          "id": "word-israel",
-          "status": "generated",
-          "meaning": "Israel"
+          "meaning": "France"
         },
         {
           "id": "word-india",
@@ -264,9 +219,19 @@
           "meaning": "India"
         },
         {
-          "id": "word-china",
+          "id": "word-ireland",
           "status": "generated",
-          "meaning": "China"
+          "meaning": "Ireland"
+        },
+        {
+          "id": "word-israel",
+          "status": "generated",
+          "meaning": "Israel"
+        },
+        {
+          "id": "word-italy",
+          "status": "generated",
+          "meaning": "Italy"
         },
         {
           "id": "word-japan",
@@ -284,14 +249,49 @@
           "meaning": "Malaysia"
         },
         {
-          "id": "word-singapore",
+          "id": "word-the-netherlands",
           "status": "generated",
-          "meaning": "Singapore"
+          "meaning": "the Netherlands"
+        },
+        {
+          "id": "word-new-zealand",
+          "status": "generated",
+          "meaning": "New Zealand"
+        },
+        {
+          "id": "word-norway",
+          "status": "generated",
+          "meaning": "Norway"
         },
         {
           "id": "word-the-philippines",
           "status": "generated",
           "meaning": "the Philippines"
+        },
+        {
+          "id": "word-russia",
+          "status": "generated",
+          "meaning": "Russia"
+        },
+        {
+          "id": "word-singapore",
+          "status": "generated",
+          "meaning": "Singapore"
+        },
+        {
+          "id": "word-spain",
+          "status": "generated",
+          "meaning": "Spain"
+        },
+        {
+          "id": "word-sweden",
+          "status": "generated",
+          "meaning": "Sweden"
+        },
+        {
+          "id": "word-switzerland",
+          "status": "generated",
+          "meaning": "Switzerland"
         },
         {
           "id": "word-thailand",
