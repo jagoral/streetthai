@@ -935,6 +935,7 @@
     "เมือง": ["mʉʉang"],
     "เมื่อ": ["mʉ̂ʉa"],
     "เมื่อก่อน": ["mʉ̂ʉa-gɔ̀ɔn"],
+    "เมื่อคืน": ["mʉ̂ʉa-kʉʉn"],
     "เมื่อวาน": ["mʉ̂ʉa-waan"],
     "เมื่อเช้า": [],
     "เมื่อไหร่": ["mʉ̂ʉa-rài"],
@@ -3047,6 +3048,11 @@
       "within": 17141,
       "commonerOrder": null
     },
+    "ตื่นหรือยัง": {
+      "whole": 9,
+      "within": 48,
+      "commonerOrder": null
+    },
     "ตื่นเต้น": {
       "whole": 70,
       "within": 5544,
@@ -4127,6 +4133,11 @@
       "within": 0,
       "commonerOrder": null
     },
+    "พรุ่งนี้ตื่นกี่โมง": {
+      "whole": 0,
+      "within": 0,
+      "commonerOrder": null
+    },
     "พรุ่งนี้มากี่โมง": {
       "whole": 0,
       "within": 0,
@@ -5145,6 +5156,11 @@
     "รองเท้าแตะ": {
       "whole": 13,
       "within": 171,
+      "commonerOrder": null
+    },
+    "รอนานไหม": {
+      "whole": 47,
+      "within": 129,
       "commonerOrder": null
     },
     "รอฝนหยุดก่อนนะ": {
@@ -7402,6 +7418,16 @@
       "within": 203,
       "commonerOrder": null
     },
+    "เดินไปได้ไหม": {
+      "whole": 0,
+      "within": 2,
+      "commonerOrder": null
+    },
+    "เดินไปไม่ได้": {
+      "whole": 0,
+      "within": 4,
+      "commonerOrder": null
+    },
     "เดี๋ยว": {
       "whole": 3174,
       "within": 65898,
@@ -7837,6 +7863,11 @@
       "within": 21,
       "commonerOrder": null
     },
+    "เพิ่งตื่น": {
+      "whole": 4,
+      "within": 98,
+      "commonerOrder": null
+    },
     "เพิ่งมา": {
       "whole": 14,
       "within": 1391,
@@ -7895,6 +7926,11 @@
     "เมื่อก่อนทำงานอะไร": {
       "whole": 0,
       "within": 1,
+      "commonerOrder": null
+    },
+    "เมื่อคืนนอนน้อย": {
+      "whole": 0,
+      "within": 0,
       "commonerOrder": null
     },
     "เมื่อวาน": {
@@ -9362,6 +9398,11 @@
       "within": 0,
       "commonerOrder": "ที่นี่ ไป เท่าไหร่"
     },
+    "ไปนอนแล้วนะ": {
+      "whole": 1,
+      "within": 19,
+      "commonerOrder": null
+    },
     "ไปนั่งในที่ร่มกัน": {
       "whole": 0,
       "within": 0,
@@ -9520,6 +9561,11 @@
     "ไม่ดี": {
       "whole": 81,
       "within": 16729,
+      "commonerOrder": null
+    },
+    "ไม่ดื่ม": {
+      "whole": 7,
+      "within": 792,
       "commonerOrder": null
     },
     "ไม่ต้องครั้งนี้ขอเลี้ยงเอง": {

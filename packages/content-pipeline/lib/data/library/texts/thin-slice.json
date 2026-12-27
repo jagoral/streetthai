@@ -301,5 +301,41 @@
   "order-tom-yum-shrimp": {
     "meaning": "Tom yum with shrimp",
     "line": "ต้มยำ=dtôm:f-yam:m=tom_yum กุ้ง=gûng:f=shrimp *"
+  },
+  "use-awake-yet": {
+    "meaning": "Are you awake yet?",
+    "line": "ตื่น=dtʉ̀ʉn:l=wake_up หรือ=rʉ̌ʉ:r=or ยัง=yang:m=not_yet *"
+  },
+  "use-can-i-walk-there": {
+    "meaning": "Can I walk there?",
+    "line": "เดิน=dəən:m=walk ไป=bpai:m=go ได้=dâai:f=can ไหม=mái:h=or_not? *"
+  },
+  "use-cant-walk-there": {
+    "meaning": "You can't walk there",
+    "line": "เดิน=dəən:m=walk ไป=bpai:m=go ไม่=mâi:f=not ได้=dâai:f=can *"
+  },
+  "use-dont-drink": {
+    "meaning": "I don't drink",
+    "line": "ไม่=mâi:f=not ดื่ม=dʉ̀ʉm:l=drink *"
+  },
+  "use-getting-up-tomorrow": {
+    "meaning": "What time are you getting up tomorrow?",
+    "line": "พรุ่งนี้=prûng:f-níi:h=tomorrow ตื่น=dtʉ̀ʉn:l=wake_up กี่โมง=gìi:l-moong:m=what_time *"
+  },
+  "use-just-woke-up": {
+    "meaning": "I've just woken up",
+    "line": "เพิ่ง=pə̂ng:f=just_now ตื่น=dtʉ̀ʉn:l=wake_up *"
+  },
+  "use-long-wait": {
+    "meaning": "Is it a long wait?",
+    "line": "รอ=rɔɔ:m=wait นาน=naan:m=long_time ไหม=mái:h=or_not? *"
+  },
+  "use-off-to-bed": {
+    "meaning": "I'm off to bed",
+    "line": "ไป=bpai:m=go นอน=nɔɔn:m=sleep แล้ว=lɛ́ɛo:h=now นะ=ná:h=friendly_word *"
+  },
+  "use-slept-little": {
+    "meaning": "I didn't sleep much last night",
+    "line": "เมื่อคืน=mʉ̂a:f-kʉʉn:m=last_night นอน=nɔɔn:m=sleep น้อย=nɔ́ɔi:h=not_much *"
   }
 }

@@ -373,6 +373,23 @@
     "line": "ใช่=châi:f=right *",
     "replies": []
   },
+  "whats-your-name": {
+    "meaning": "What's your name?",
+    "tip": "À-rai, what, stands where the name will stand in the answer. With someone older, say your own name first and then ask.",
+    "line": "ชื่อ=chʉ̂ʉ:f=name อะไร=à:l-rai:m=what *",
+    "replies": [
+      {
+        "meaning": "My name's Bee.",
+        "question": false,
+        "line": "ชื่อ=chʉ̂ʉ:f บี=bii:m *"
+      },
+      {
+        "meaning": "I'm Bee. And you?",
+        "question": true,
+        "line": "ชื่อ=chʉ̂ʉ:f บี=bii:m _ แล้ว=lɛ́ɛo:h พี่=pîi:f ล่ะ=lâ:f *"
+      }
+    ]
+  },
   "where-off-to": {
     "meaning": "Where are you off to?",
     "tip": "Keep it for people you know, because from a stranger it can sound nosy.",

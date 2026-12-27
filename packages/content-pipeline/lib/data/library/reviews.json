@@ -24826,6 +24826,155 @@
       "date": "2026-12-25"
     }
   ],
+  "use-awake-yet": [
+    {
+      "textHash": "19450741fd33cf7605f6e9571f1357f79c68ab1760efffeb22a479ccd20f5429",
+      "backTranslation": {
+        "line": "Are you awake yet? / Are you up yet?",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 1,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [
+        "Brevity: between friends, and above all in a message, people commonly drop the word for or and say only wake up plus not yet. That shorter question is just as friendly with the polite particle. The full form is also correct and natural."
+      ],
+      "better": "ตื่นยังครับ",
+      "date": "2026-12-27"
+    }
+  ],
+  "use-can-i-walk-there": [
+    {
+      "textHash": "9d4d0bc98865661f7de0e504269ba2f077d7f3b95fe64db78e97607ccc1c0fdc",
+      "backTranslation": {
+        "line": "Can I walk there? / Is it possible to get there on foot?",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-27"
+    }
+  ],
+  "use-cant-walk-there": [
+    {
+      "textHash": "c5d7d078524369cbf90c14a52dea95d91a8fee8f8f52462d114ceea14a3b89b7",
+      "backTranslation": {
+        "line": "You can't walk there. / It's not possible to get there on foot. (No subject is said; about oneself it could also mean: I can't walk there.)",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-27"
+    }
+  ],
+  "use-dont-drink": [
+    {
+      "textHash": "b671c4daca9432a1e1bfa0c39ac19ba4a55e033fff1cb8516eeea0602180d549",
+      "backTranslation": {
+        "line": "I don't drink. (usually understood as alcohol; when a drink is being offered, also: No, I won't have any.)",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-27"
+    }
+  ],
+  "use-getting-up-tomorrow": [
+    {
+      "textHash": "50f84f7b3fec90ea3ba31f3a2bc820431f2ad9583dd9931f835da125c64fe097",
+      "backTranslation": {
+        "line": "What time are you getting up tomorrow?",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-27"
+    }
+  ],
+  "use-just-woke-up": [
+    {
+      "textHash": "2b20e415122201c46b46cc52f4eecac6854e79a129895e24dc082addf418c51d",
+      "backTranslation": {
+        "line": "I just woke up.",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-27"
+    }
+  ],
+  "use-long-wait": [
+    {
+      "textHash": "67bacbf325a0dc0b21b794edbadff293799d2be5e5e4a67443494f3252b33943",
+      "backTranslation": {
+        "line": "Is it a long wait? / Will I have to wait long? (Said to someone who has been waiting, it means: Have you been waiting long?)",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-27"
+    }
+  ],
   "use-meter": [
     {
       "textHash": "9a2429975effc4c890da1f344999b27aa4df8318636a1234df28a92bce106427",
@@ -24926,6 +25075,48 @@
       "problems": [],
       "better": null,
       "date": "2026-12-25"
+    }
+  ],
+  "use-off-to-bed": [
+    {
+      "textHash": "0e18dc2ad3821bae22deefcd687707cae0f3671cf62e99ec9eabf9c15644fec8",
+      "backTranslation": {
+        "line": "I'm off to bed now, okay? (said softly, to let someone know)",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-27"
+    }
+  ],
+  "use-slept-little": [
+    {
+      "textHash": "0d1dd7abc084f07d2944a9179fb6d34b86f9b9f86f7836baa63018745ce19392",
+      "backTranslation": {
+        "line": "I didn't sleep much last night.",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-27"
     }
   ],
   "vegetarian": [
@@ -26330,6 +26521,28 @@
       ],
       "better": "ชื่ออะไรเหรอครับ",
       "date": "2026-12-25"
+    },
+    {
+      "textHash": "b43951a658b02f215f848a3c4bf205ead0a36dfdc6e760795f5cb87ab9ce059b",
+      "backTranslation": {
+        "line": "What's your name?",
+        "replies": [
+          "My name is Bee.",
+          "My name is Bee. And you? (addressing the other person politely as someone a little older)"
+        ]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-27"
     }
   ],
   "when-boat-back": [
