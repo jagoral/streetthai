@@ -151,6 +151,18 @@ export const shopping: MapTopic = {
           },
         },
         {
+          id: "can-i-pay-by-card",
+          meaning: "Can I pay by card?",
+          intent:
+            "At the till of a shop or restaurant, with a foreign bank card in your hand. Ask whether you can pay with it: pay, card, can, or not.",
+          hint: "The tip, in exactly these words: Street stalls, markets and taxis usually want cash or a Thai QR payment. Some shops take cards only above a certain amount, so carry cash.",
+          sentence: "question",
+          to: "staff",
+          verbs: ["pay", "can"],
+          warnings: [],
+          replies: ["Yes, you can.", "I only take cash."],
+        },
+        {
           id: "paid-already",
           meaning: "I've paid already.",
           intent: "Say calmly that you have already paid.",
