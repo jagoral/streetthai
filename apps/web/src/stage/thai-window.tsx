@@ -169,8 +169,14 @@ function thaiSize(thai: string, window: StageWindow): number {
 
 function rowsSize(rows: readonly string[], window: StageWindow): number {
   const largest = window.width >= 1400 ? 132 : 116;
-  return Math.min(largest, ...rows.map((row) => thaiRowSize(row, thaiWidth(window))));
+  const highest = Math.floor((window.height - aroundRows) / (rows.length * rowHeight));
+  return Math.min(largest, highest, ...rows.map((row) => thaiRowSize(row, thaiWidth(window))));
 }
+
+/** What stands over and under the rows, in frame px: Close, the label, and what the Thai means. */
+const aroundRows = 392;
+/** How high a row is, in its own size. */
+const rowHeight = 1.5;
 
 function thaiWidth({ width }: StageWindow): number {
   const side = (width < 1200 ? 40 : width < 1800 ? 56 : 88) + 40;

@@ -1,5 +1,5 @@
 import { afterEach, expect, test } from "vitest";
-import { page } from "vitest/browser";
+import { page, userEvent } from "vitest/browser";
 import { notEverything } from "../src/features/food/dish-words.ts";
 import { mountApp, useAppPage } from "./app-harness.tsx";
 import { todaysCatalog } from "./dish-content.ts";
@@ -159,6 +159,27 @@ test.each([
     for (const button of group.querySelectorAll("button"))
       expect(button.getBoundingClientRect().height).toBeGreaterThanOrEqual(44);
     expect(document.documentElement.scrollWidth).toBe(width);
+  },
+);
+
+test.each([
+  [1024, 768],
+  [1280, 660],
+  [1440, 900],
+  [1920, 1080],
+])(
+  "at %i x %i the vendor sees every sentence of the longest order at once",
+  async (width, height) => {
+    await page.viewport(width, height);
+    await openDish("Pad kra pao");
+    const group = page.getByRole("group", { name: "Change your order" });
+    for (const button of group.getByRole("button").elements()) await userEvent.click(button);
+    await page.getByRole("button", { name: /Show the vendor$/ }).click();
+    const vendor = page.getByRole("dialog");
+    await expect.element(vendor.getByText(notEverything)).toBeInViewport({ ratio: 1 });
+    const popup = vendor.element();
+    expect(popup.querySelectorAll('[lang="th"] > span')).toHaveLength(6);
+    expect(popup.scrollHeight).toBeLessThanOrEqual(popup.clientHeight);
   },
 );
 
