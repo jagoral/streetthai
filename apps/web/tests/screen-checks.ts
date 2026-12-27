@@ -1,6 +1,7 @@
+import { politeWords, type Voice } from "@streetthai/content";
 import { expect } from "vitest";
 import type { FakeAudioPlayer } from "./fake-audio-player.ts";
-import { type Locator, userEvent } from "vitest/browser";
+import { page, type Locator, userEvent } from "vitest/browser";
 
 /** The size of the page in a test, in px. */
 export type PageSize = readonly [width: number, height: number];
@@ -197,6 +198,16 @@ export async function pressButton(button: Locator): Promise<void> {
   await expect.poll(isOnTop, { interval: 4, message: "something covers the button" }).toBe(true);
   element.focus();
   element.click();
+}
+
+/** Chooses a polite word in the sheet that More opens. The sheet stays open, and the line plays with that word. */
+export async function choosePoliteWord(voice: Voice): Promise<void> {
+  await page.getByRole("button", { name: /^Polite word / }).click();
+  const word = page
+    .getByRole("dialog", { name: "Polite word" })
+    .getByRole("radio", { name: politeWords[voice].thai });
+  await word.click();
+  await expect.element(word).toBeChecked();
 }
 
 export function focusIsInside(): boolean {
