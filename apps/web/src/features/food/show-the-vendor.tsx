@@ -91,7 +91,7 @@ interface VendorWordsProps {
   readonly note: ReactNode;
 }
 
-/** The part that scrolls. While something is out of sight below, it says whether that is the order or only the note. */
+/** The part that scrolls. It says when more of the order is out of sight below. Before the note alone it only fades. */
 function VendorWords({ children, note }: VendorWordsProps) {
   const page = useRef<HTMLDivElement>(null);
   const end = useRef<HTMLDivElement>(null);
@@ -131,13 +131,20 @@ function VendorWords({ children, note }: VendorWordsProps) {
         <div ref={end} className="h-px" />
         <div className="h-4" />
       </div>
-      {(below.order || below.note) && (
+      {!below.order && below.note && (
+        <div
+          aria-hidden="true"
+          data-slot="more-below"
+          className="pointer-events-none absolute inset-x-0 bottom-0 h-10 bg-linear-to-t from-background to-transparent"
+        />
+      )}
+      {below.order && (
         <p
           aria-hidden="true"
           data-slot="more-below"
           className="pointer-events-none absolute inset-x-0 bottom-0 flex items-center justify-center gap-1.5 bg-background pt-2 text-ui-md font-medium"
         >
-          {below.order ? "More of your order below" : "About allergies, below"}
+          More of your order below
           <svg
             viewBox="0 0 24 24"
             className="size-4.5 shrink-0"
