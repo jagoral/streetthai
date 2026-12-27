@@ -1,5 +1,5 @@
 import { dishOrders, type DishOrder } from "@streetthai/content/dish-orders";
-import { newVerbLines, type NewVerbLine } from "@streetthai/content/verb-lines";
+import { newHobbyLines, newVerbLines, type NewVerbLine } from "@streetthai/content/verb-lines";
 import { buildUps } from "./data/library-map/build-ups.ts";
 import { introWords } from "./data/library-map/intro-words.ts";
 import { people } from "./data/library-map/people.ts";
@@ -85,7 +85,7 @@ export function manifestOfMap(
   ];
   const joining = [
     ...Object.values(dishOrders).flatMap(({ orders }) => orders.map(orderItem)),
-    ...newVerbLines.map(verbLineItem),
+    ...[...newVerbLines, ...newHobbyLines].map(verbLineItem),
   ];
   const onTheMap = new Set(
     [...mapped.flatMap(({ items }) => items), ...joining].map(({ id }) => id),

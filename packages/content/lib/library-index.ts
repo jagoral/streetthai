@@ -1,7 +1,9 @@
 import * as z from "zod/mini";
 import { conversationTopic, helloTopic } from "./data/first-conversation.ts";
+import { stallTopic } from "./data/stall-talk.ts";
 import { isSoundIntroWord } from "./data/sound-intro.ts";
 import { firstConversationFrom } from "./first-conversation.ts";
+import { stallPhraseIds, stallTalkFrom } from "./stall-talk.ts";
 import { lineWords, matchWords, type LineWord } from "./line-words.ts";
 import {
   buildUpSchema,
@@ -87,6 +89,8 @@ const indexedPackSchema = z.strictObject({
   dishes: z.array(countedSchema),
   /** Whether both voices have a clip of every line that the first conversation needs. */
   holdsFirstConversation: z.optional(z.literal(true)),
+  /** The packs with the lines of the talk at the drinks stall, when both voices have a clip of each. */
+  stallTalkPacks: z.optional(z.array(id)),
   /** Only those whose every step is published with a clip in both voices. */
   buildUps: z.array(indexedBuildUpSchema),
 });
@@ -108,6 +112,7 @@ export function parseLibraryIndex(input: unknown): LibraryIndex {
 export function indexOf(packs: readonly StudioPack[]): LibraryIndex {
   const said = new Map(packs.flatMap(({ words, phrases }) => [...words, ...phrases].map(spoken)));
   const isWholeConversation = holdsConversation(packs);
+  const stallTalkPacks = holdersOfStallTalk(packs);
   const steps = new Set(packs.flatMap(({ buildUps }) => buildUps.flatMap(stepIds)));
   return packs.map(({ topic, wordSet, phrases, words, prices, dishes, buildUps, ...pack }) => {
     const best = phrases.find((card) => card.id === topic?.bestKnown);
@@ -150,6 +155,7 @@ export function indexOf(packs: readonly StudioPack[]): LibraryIndex {
       ...(pack.id === conversationTopic && isWholeConversation
         ? { holdsFirstConversation: true as const }
         : {}),
+      ...(pack.id === stallTopic && stallTalkPacks !== undefined ? { stallTalkPacks } : {}),
       buildUps: buildUps.flatMap((buildUp) => indexedBuildUp(buildUp, said)),
     };
   });
@@ -171,6 +177,15 @@ function holdsConversation(packs: readonly StudioPack[]): boolean {
       words: [],
     }) !== undefined
   );
+}
+
+/** The packs whose phrases the talk at the stall needs, or `undefined` while one of its lines is missing. */
+function holdersOfStallTalk(packs: readonly StudioPack[]): string[] | undefined {
+  const holders = packs.filter(({ phrases }) =>
+    phrases.some((card) => stallPhraseIds.includes(card.id)),
+  );
+  const isWhole = stallTalkFrom(holders.flatMap(({ phrases }) => phrases)) !== undefined;
+  return isWhole ? holders.map((pack) => pack.id) : undefined;
 }
 
 /** The id of the card that a step says. */

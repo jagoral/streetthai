@@ -1,4 +1,4 @@
-import type { FirstConversation, SpokenLine, Voice } from "@streetthai/content";
+import type { SpokenLine, Voice } from "@streetthai/content";
 import { useEffect, useLayoutEffect, useMemo, useReducer, useRef, useState } from "react";
 import type { AudioPlayer } from "../../audio/audio-player.ts";
 import type { SlowerStore } from "../../audio/slower-store.ts";
@@ -39,16 +39,19 @@ import {
   stepOf,
   stopsAtGap,
   type ConversationStep,
+  type TalkLines,
 } from "./conversation-steps.ts";
 
 export interface ConversationOptions {
-  conversation: FirstConversation;
+  conversation: TalkLines;
   voice: Voice;
   audio: AudioPlayer;
   motion: RideMotion;
   soundStarts: SoundStart;
   firstPlace: Place;
   firstChoices: Choices;
+  /** Which of the prices the seller names first. */
+  firstRound: number;
   /** Whether the neighbour says the first line at once. */
   isGreeted: boolean;
   /** Whether Back leaves from the page with the lines. */
@@ -96,6 +99,7 @@ export function useConversation({
   soundStarts,
   firstPlace,
   firstChoices,
+  firstRound,
   isGreeted,
   leavesFromLines,
   onChoices,
@@ -104,27 +108,29 @@ export function useConversation({
   onBefore,
 }: ConversationOptions): Conversation {
   const [run, dispatch] = useReducer(conversationRun, undefined, () =>
-    openConversation(firstPlace, knownChoices(conversation, firstChoices), isGreeted),
+    openConversation(firstPlace, knownChoices(conversation, firstChoices), isGreeted, firstRound),
   );
-  const { choices, saying, place } = run;
+  const { choices, saying, place, round } = run;
   const key = keyOf(run);
   const keyOfBefore = keyBefore(run);
   const step = useMemo(
-    () => key && stepOf(conversation, key, { voice, choices }),
-    [choices, conversation, key, voice],
+    () => key && stepOf(conversation, key, { voice, choices, round }),
+    [choices, conversation, key, round, voice],
   );
   const before = useMemo(
-    () => keyOfBefore && stepOf(conversation, keyOfBefore, { voice, choices }),
-    [choices, conversation, keyOfBefore, voice],
-  );
-  const own = useMemo(
-    () => ownKeys(choices).map((one) => stepOf(conversation, one, { voice, choices })),
-    [choices, conversation, voice],
+    () => keyOfBefore && stepOf(conversation, keyOfBefore, { voice, choices, round }),
+    [choices, conversation, keyOfBefore, round, voice],
   );
   const part = "key" in place ? place.part : endPages[place.part].after;
+  const ownPart = "countries" in conversation ? "talk" : "stall";
+  const own = useMemo(
+    () =>
+      ownKeys(choices, ownPart).map((one) => stepOf(conversation, one, { voice, choices, round })),
+    [choices, conversation, ownPart, round, voice],
+  );
   const all = useMemo(
-    () => keysOf(part, choices).map((one) => stepOf(conversation, one, { voice, choices })),
-    [choices, conversation, part, voice],
+    () => keysOf(part, choices).map((one) => stepOf(conversation, one, { voice, choices, round })),
+    [choices, conversation, part, round, voice],
   );
   useClipsAhead(
     audio,
@@ -294,9 +300,11 @@ function lineAfter(
   run: ConversationRun,
   { conversation, voice }: Pick<ConversationOptions, "conversation" | "voice">,
 ): SpokenLine | undefined {
-  const { saying, choices } = run;
-  const key = typeof saying?.what === "number" ? ownKeys(choices)[saying.what] : keyOf(run);
-  return key && stepOf(conversation, key, { voice, choices }).line;
+  const { saying, choices, round } = run;
+  const ownPart = "countries" in conversation ? "talk" : "stall";
+  const key =
+    typeof saying?.what === "number" ? ownKeys(choices, ownPart)[saying.what] : keyOf(run);
+  return key && stepOf(conversation, key, { voice, choices, round }).line;
 }
 
 /** When the first words of a line are over, in seconds. */

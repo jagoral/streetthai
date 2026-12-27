@@ -115,7 +115,9 @@
     "คะ": ["ká"],
     "คะน้า": ["ká-náa"],
     "คัน": ["kan"],
+    "คา": ["kaa"],
     "คาว": ["kaao"],
+    "คาเฟ่": ["kaa-fêe"],
     "คิด": ["kít"],
     "คิว": ["kiu"],
     "คืน": ["kʉʉn"],
@@ -189,6 +191,7 @@
     "ซัก": ["sák"],
     "ซิม": [],
     "ซี": ["sii"],
+    "ซีรีส์": ["sii-rîi"],
     "ซีอิ๊ว": ["sii-íu"],
     "ซี่": ["sîi"],
     "ซื้อ": ["sʉ́ʉ"],
@@ -261,6 +264,7 @@
     "ตู้": ["dtûu"],
     "ตู้เย็น": ["dtûu-yen"],
     "ต่อ": ["dtɔ̀ɔ"],
+    "ต่อย": ["dtɔ̀i"],
     "ต่อไป": ["dtɔ̀ɔ-bpai"],
     "ต่าง": ["dtàang"],
     "ต่างชาติ": ["dtàang-châat"],
@@ -498,6 +502,7 @@
     "มกรา": ["má-gà-raa", "mók-gà-raa"],
     "มกราคม": ["má-gà-raa-kom", "mók-gà-raa-kom"],
     "มด": ["mót"],
+    "มวย": ["muai"],
     "มอเตอร์": ["mɔɔ-dtə̂ə"],
     "มอเตอร์ไซค์": ["mɔɔ-dtəə-sai", "mɔɔ-dtə̂ə-sai"],
     "มะ": ["má"],
@@ -543,6 +548,7 @@
     "ยำ": ["yam"],
     "ยิน": ["yin"],
     "ยินดี": ["yin-dii"],
+    "ยิม": ["yim"],
     "ยี่": ["yîi"],
     "ยี่สิบ": ["yîi-sìp"],
     "ยืด": ["yʉ̂ʉt"],
@@ -817,6 +823,7 @@
     "อ้าว": ["âao"],
     "อ๋อ": [],
     "เก": ["gee"],
+    "เกม": ["geem"],
     "เกษียณ": ["gà-sǐian"],
     "เกา": ["gao"],
     "เกาหลี": ["gao-lǐi"],
@@ -2428,9 +2435,54 @@
       "within": 74939,
       "commonerOrder": null
     },
+    "ชอบดูซีรีส์": {
+      "whole": 0,
+      "within": 0,
+      "commonerOrder": null
+    },
+    "ชอบดูซีรีส์ไหม": {
+      "whole": 0,
+      "within": 0,
+      "commonerOrder": null
+    },
+    "ชอบดูบอล": {
+      "whole": 0,
+      "within": 2,
+      "commonerOrder": null
+    },
+    "ชอบดูบอลไหม": {
+      "whole": 0,
+      "within": 0,
+      "commonerOrder": null
+    },
+    "ชอบดูมวย": {
+      "whole": 0,
+      "within": 0,
+      "commonerOrder": null
+    },
+    "ชอบดูมวยไหม": {
+      "whole": 0,
+      "within": 0,
+      "commonerOrder": null
+    },
+    "ชอบดูหนัง": {
+      "whole": 0,
+      "within": 70,
+      "commonerOrder": null
+    },
     "ชอบดูหนังไหม": {
       "whole": 1,
       "within": 2,
+      "commonerOrder": null
+    },
+    "ชอบต่อยมวย": {
+      "whole": 0,
+      "within": 0,
+      "commonerOrder": null
+    },
+    "ชอบถ่ายรูป": {
+      "whole": 0,
+      "within": 26,
       "commonerOrder": null
     },
     "ชอบทั้งคู่เลย": {
@@ -2483,6 +2535,21 @@
       "within": 177,
       "commonerOrder": null
     },
+    "ชอบร้องเพลง": {
+      "whole": 0,
+      "within": 55,
+      "commonerOrder": null
+    },
+    "ชอบวิ่ง": {
+      "whole": 0,
+      "within": 66,
+      "commonerOrder": null
+    },
+    "ชอบว่ายน้ำ": {
+      "whole": 0,
+      "within": 14,
+      "commonerOrder": null
+    },
     "ชอบหน้าฝน": {
       "whole": 0,
       "within": 0,
@@ -2501,6 +2568,31 @@
     "ชอบอันไหน": {
       "whole": 0,
       "within": 32,
+      "commonerOrder": null
+    },
+    "ชอบอ่านหนังสือ": {
+      "whole": 0,
+      "within": 53,
+      "commonerOrder": null
+    },
+    "ชอบเดินตลาด": {
+      "whole": 0,
+      "within": 0,
+      "commonerOrder": null
+    },
+    "ชอบเดินตลาดไหม": {
+      "whole": 0,
+      "within": 0,
+      "commonerOrder": null
+    },
+    "ชอบเดินป่า": {
+      "whole": 0,
+      "within": 4,
+      "commonerOrder": null
+    },
+    "ชอบเตะบอล": {
+      "whole": 0,
+      "within": 0,
       "commonerOrder": null
     },
     "ชอบเพลงเก่า": {
@@ -2523,6 +2615,21 @@
       "within": 0,
       "commonerOrder": null
     },
+    "ชอบเล่นเกม": {
+      "whole": 1,
+      "within": 67,
+      "commonerOrder": null
+    },
+    "ชอบเล่นเกมไหม": {
+      "whole": 1,
+      "within": 2,
+      "commonerOrder": null
+    },
+    "ชอบเล่นโยคะ": {
+      "whole": 0,
+      "within": 0,
+      "commonerOrder": null
+    },
     "ชอบเหมือนกัน": {
       "whole": 3,
       "within": 171,
@@ -2533,9 +2640,39 @@
       "within": 0,
       "commonerOrder": null
     },
+    "ชอบไปคาเฟ่": {
+      "whole": 0,
+      "within": 0,
+      "commonerOrder": null
+    },
+    "ชอบไปคาเฟ่ไหม": {
+      "whole": 0,
+      "within": 0,
+      "commonerOrder": null
+    },
+    "ชอบไปทะเล": {
+      "whole": 0,
+      "within": 0,
+      "commonerOrder": null
+    },
+    "ชอบไปทะเลไหม": {
+      "whole": 0,
+      "within": 0,
+      "commonerOrder": null
+    },
+    "ชอบไปยิม": {
+      "whole": 0,
+      "within": 0,
+      "commonerOrder": null
+    },
     "ชอบไปเที่ยว": {
       "whole": 0,
       "within": 15,
+      "commonerOrder": null
+    },
+    "ชอบไปเที่ยวไหม": {
+      "whole": 0,
+      "within": 0,
       "commonerOrder": null
     },
     "ชอบไหม": {
@@ -2848,9 +2985,24 @@
       "within": 0,
       "commonerOrder": null
     },
+    "ดูซีรีส์": {
+      "whole": 0,
+      "within": 8,
+      "commonerOrder": null
+    },
     "ดูนะ": {
       "whole": 129,
       "within": 2115,
+      "commonerOrder": null
+    },
+    "ดูบอล": {
+      "whole": 1,
+      "within": 58,
+      "commonerOrder": null
+    },
+    "ดูมวย": {
+      "whole": 0,
+      "within": 23,
       "commonerOrder": null
     },
     "ดูยังไม่ถึงวัยเกษียณเลย": {
@@ -3091,6 +3243,11 @@
     "ต่อคิวตรงไหน": {
       "whole": 0,
       "within": 0,
+      "commonerOrder": null
+    },
+    "ต่อยมวย": {
+      "whole": 0,
+      "within": 46,
       "commonerOrder": null
     },
     "ต่างกัน": {
@@ -3356,6 +3513,11 @@
     "ทำอาหาร": {
       "whole": 24,
       "within": 4630,
+      "commonerOrder": null
+    },
+    "ทำอาหารเป็นไหม": {
+      "whole": 0,
+      "within": 5,
       "commonerOrder": null
     },
     "ทำเองเลยเหรอ": {
@@ -7413,9 +7575,19 @@
       "within": 0,
       "commonerOrder": null
     },
+    "เดินตลาด": {
+      "whole": 0,
+      "within": 7,
+      "commonerOrder": null
+    },
     "เดินทางปลอดภัยนะ": {
       "whole": 119,
       "within": 203,
+      "commonerOrder": null
+    },
+    "เดินป่า": {
+      "whole": 2,
+      "within": 76,
       "commonerOrder": null
     },
     "เดินไปได้ไหม": {
@@ -8161,6 +8333,11 @@
     "เล่นฟุตบอล": {
       "whole": 2,
       "within": 356,
+      "commonerOrder": null
+    },
+    "เล่นเกม": {
+      "whole": 4,
+      "within": 2871,
       "commonerOrder": null
     },
     "เล่นโยคะ": {
@@ -9383,6 +9560,11 @@
       "within": 0,
       "commonerOrder": "ขึ้น ไป มา เลย"
     },
+    "ไปคาเฟ่": {
+      "whole": 0,
+      "within": 10,
+      "commonerOrder": null
+    },
     "ไปด้วย": {
       "whole": 19,
       "within": 19249,
@@ -9413,6 +9595,11 @@
       "within": 0,
       "commonerOrder": "ไป ถาม พี่ กัน เล็ก"
     },
+    "ไปทะเล": {
+      "whole": 4,
+      "within": 304,
+      "commonerOrder": null
+    },
     "ไปทะเลมา": {
       "whole": 0,
       "within": 7,
@@ -9436,6 +9623,11 @@
     "ไปนั่งในที่ร่มกัน": {
       "whole": 0,
       "within": 0,
+      "commonerOrder": null
+    },
+    "ไปยิม": {
+      "whole": 0,
+      "within": 43,
       "commonerOrder": null
     },
     "ไปรษณีย์": {
@@ -9561,6 +9753,111 @@
     "ไม่ค่อยชอบ": {
       "whole": 3,
       "within": 493,
+      "commonerOrder": null
+    },
+    "ไม่ค่อยชอบดูซีรีส์": {
+      "whole": 0,
+      "within": 0,
+      "commonerOrder": null
+    },
+    "ไม่ค่อยชอบดูบอล": {
+      "whole": 0,
+      "within": 0,
+      "commonerOrder": null
+    },
+    "ไม่ค่อยชอบดูมวย": {
+      "whole": 0,
+      "within": 0,
+      "commonerOrder": null
+    },
+    "ไม่ค่อยชอบดูหนัง": {
+      "whole": 0,
+      "within": 0,
+      "commonerOrder": null
+    },
+    "ไม่ค่อยชอบต่อยมวย": {
+      "whole": 0,
+      "within": 0,
+      "commonerOrder": null
+    },
+    "ไม่ค่อยชอบถ่ายรูป": {
+      "whole": 0,
+      "within": 0,
+      "commonerOrder": null
+    },
+    "ไม่ค่อยชอบทำอาหาร": {
+      "whole": 0,
+      "within": 0,
+      "commonerOrder": null
+    },
+    "ไม่ค่อยชอบฟังเพลง": {
+      "whole": 0,
+      "within": 0,
+      "commonerOrder": null
+    },
+    "ไม่ค่อยชอบร้องเพลง": {
+      "whole": 0,
+      "within": 0,
+      "commonerOrder": null
+    },
+    "ไม่ค่อยชอบวิ่ง": {
+      "whole": 0,
+      "within": 0,
+      "commonerOrder": null
+    },
+    "ไม่ค่อยชอบว่ายน้ำ": {
+      "whole": 0,
+      "within": 1,
+      "commonerOrder": null
+    },
+    "ไม่ค่อยชอบอ่านหนังสือ": {
+      "whole": 0,
+      "within": 0,
+      "commonerOrder": null
+    },
+    "ไม่ค่อยชอบเดินตลาด": {
+      "whole": 0,
+      "within": 0,
+      "commonerOrder": null
+    },
+    "ไม่ค่อยชอบเดินป่า": {
+      "whole": 0,
+      "within": 0,
+      "commonerOrder": null
+    },
+    "ไม่ค่อยชอบเตะบอล": {
+      "whole": 0,
+      "within": 0,
+      "commonerOrder": null
+    },
+    "ไม่ค่อยชอบเล่นเกม": {
+      "whole": 0,
+      "within": 0,
+      "commonerOrder": null
+    },
+    "ไม่ค่อยชอบเล่นโยคะ": {
+      "whole": 0,
+      "within": 0,
+      "commonerOrder": null
+    },
+    "ไม่ค่อยชอบไปคาเฟ่": {
+      "whole": 0,
+      "within": 0,
+      "commonerOrder": null
+    },
+    "ไม่ค่อยชอบไปทะเล": {
+      "whole": 0,
+      "within": 0,
+      "commonerOrder": null
+    },
+    "ไม่ค่อยชอบไปยิม": {
+      "whole": 0,
+      "within": 0,
+      "commonerOrder": null
+    },
+    "ไม่ค่อยชอบไปเที่ยว": {
+      "whole": 0,
+      "within": 0,
       "commonerOrder": null
     },
     "ไม่ค่อยดี": {

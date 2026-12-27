@@ -37,7 +37,7 @@ export const freeTime: MapTopic = {
           verbs: ["like"],
           warnings: [],
           replies: ["What can you cook?", "Me too!"],
-          swapIn: "any activity from the Word Set Free-time activities",
+          swapIn: "any activity from the Word Set Hobbies",
         },
         {
           id: "learn-to-cook",

@@ -3,13 +3,37 @@
     "meaning": "cook",
     "line": "ทำ=tam:m=make อาหาร=aa:m-hǎan:r=food"
   },
+  "word-do-muay-thai": {
+    "meaning": "do Muay Thai",
+    "line": "ต่อย=dtɔ̀i:l=punch มวย=muai:m=boxing"
+  },
   "word-football": {
     "meaning": "play football",
     "line": "เตะ=dtè:l=kick บอล=bɔn:m=ball"
   },
+  "word-go-to-cafes": {
+    "meaning": "go to cafés",
+    "line": "ไป=bpai:m=go คาเฟ่=kaa:m-fêe:f=café"
+  },
+  "word-go-to-the-gym": {
+    "meaning": "go to the gym",
+    "line": "ไป=bpai:m=go ยิม=yim:m=gym"
+  },
+  "word-go-to-the-sea": {
+    "meaning": "go to the sea",
+    "line": "ไป=bpai:m=go ทะเล=tá:h-lee:m=sea"
+  },
+  "word-hike": {
+    "meaning": "hike",
+    "line": "เดิน=dəən:m=walk ป่า=bpàa:l=forest"
+  },
   "word-listening-to-music": {
     "meaning": "listen to music",
     "line": "ฟัง=fang:m=listen เพลง=pleeng:m=song"
+  },
+  "word-play-games": {
+    "meaning": "play games",
+    "line": "เล่น=lên:f=play เกม=geem:m=game"
   },
   "word-reading": {
     "meaning": "read",
@@ -34,6 +58,22 @@
   "word-travel": {
     "meaning": "go out, go on a trip",
     "line": "ไป=bpai:m=go เที่ยว=tîao:f=sightsee"
+  },
+  "word-walk-around-markets": {
+    "meaning": "walk around markets",
+    "line": "เดิน=dəən:m=walk ตลาด=dtà:l-làat:l=market"
+  },
+  "word-watch-football": {
+    "meaning": "watch football",
+    "line": "ดู=duu:m=watch บอล=bɔn:m=ball"
+  },
+  "word-watch-muay-thai": {
+    "meaning": "watch Muay Thai",
+    "line": "ดู=duu:m=watch มวย=muai:m=boxing"
+  },
+  "word-watch-series": {
+    "meaning": "watch a series",
+    "line": "ดู=duu:m=watch ซีรีส์=sii:m-rîi:f=series"
   },
   "word-watching-films": {
     "meaning": "watch a film",

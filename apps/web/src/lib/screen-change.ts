@@ -123,7 +123,7 @@ function depthOf(path: string): number {
   const at = trimmed(path);
   if (isTab(at)) return 0;
   if (at.startsWith("/phrases/words/")) return 1.5;
-  if (at === "/prices" || at === "/answers") return 1.75;
+  if (at === "/prices" || at === "/answers" || at === "/stall") return 1.75;
   if (at === "/earlier") return 1.9;
   if (isPhrase(at)) return 2;
   if (at === "/plans" || at === "/sounds" || at === "/hello") return 4;

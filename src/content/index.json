@@ -1311,6 +1311,7 @@
     ],
     "prices": [],
     "dishes": [],
+    "stallTalkPacks": ["greetings", "first-days", "sea"],
     "buildUps": [
       {
         "id": "build-up-go",
@@ -8200,7 +8201,7 @@
     "spotCheck": null,
     "isWhole": true,
     "wordSet": {
-      "title": "Free-time activities",
+      "title": "Hobbies",
       "endsOn": "like-cooking",
       "voiced": [
         "generated",

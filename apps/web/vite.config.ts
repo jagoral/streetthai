@@ -44,6 +44,7 @@ export const prerenderedRoutes: readonly string[] = [
   ...wordSets.map(({ id }) => `/phrases/words/${id}`),
   ...(catalog.hasSoundIntro ? ["/sounds"] : []),
   ...(catalog.hasFirstConversation ? ["/hello"] : []),
+  ...(catalog.hasStallTalk ? ["/stall"] : []),
   "/saved",
   "/food",
   ...dishes.map(({ slug }) => `/food/${slug}`),
@@ -105,6 +106,7 @@ export const tanstackStartOptions = {
     filter: ({ path }) =>
       (path !== "/sounds" || catalog.hasSoundIntro) &&
       (path !== "/hello" || catalog.hasFirstConversation) &&
+      (path !== "/stall" || catalog.hasStallTalk) &&
       (!/^\/phrases\/words\/?$/.test(path) || wordSets.length > 0),
   },
   pages: prerenderedRoutes.map((path) => ({ path })),

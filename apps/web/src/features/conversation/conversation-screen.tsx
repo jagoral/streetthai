@@ -1,4 +1,4 @@
-import type { FirstConversation, Voice } from "@streetthai/content";
+import type { ConversationCard, SpokenLine, StallPrice, Voice } from "@streetthai/content";
 import { useEffect, useLayoutEffect, useMemo, useRef, type ReactNode } from "react";
 import { browserHasShown } from "../../lib/screen-change.ts";
 import type { AudioPlayer } from "../../audio/audio-player.ts";
@@ -39,29 +39,35 @@ import {
 import { ConversationLine } from "./conversation-line.tsx";
 import { conversationLayout } from "./conversation-layout.ts";
 import {
+  canHideWords,
+  hasHeardPrice,
+  hidesLetters,
   hidesWords,
   isAsking,
+  isAskingPrice,
   isFromMemory,
   isListening,
   isSlowed,
   type ConversationRun,
 } from "./conversation-run.ts";
-import { stopsAtGap, talkParts } from "./conversation-steps.ts";
-import { fitConversationLine } from "./line-fit.ts";
+import { stopsAtGap, talkParts, type TalkLines } from "./conversation-steps.ts";
+import { fitConversationLine, plainConversationLine } from "./line-fit.ts";
 import { OwnWordButtons, OwnWordField } from "./own-word-field.tsx";
 import { writtenCountry } from "./written-country.ts";
 import { footerClassName, OwnLines } from "./own-lines.tsx";
+import { PriceChoices } from "./price-choices.tsx";
 import { SmallLine } from "./small-line.tsx";
 import { SmallPlayer } from "./small-player.tsx";
 import { useConversationFocus } from "./use-conversation-focus.ts";
 import { useConversationMotion } from "./use-conversation-motion.ts";
 import { useConversation } from "./use-conversation.ts";
+import { useNoteInSight } from "./use-note-in-sight.ts";
 import { usePageRoom } from "./use-page-room.ts";
 import { useTextRuler } from "./use-text-ruler.ts";
 import { nameWords } from "./word-names.ts";
 
 export interface ConversationScreenProps {
-  conversation: FirstConversation;
+  conversation: TalkLines;
   voice: Voice;
   audio: AudioPlayer;
   motion?: RideMotion | undefined;
@@ -69,6 +75,8 @@ export interface ConversationScreenProps {
   soundStarts?: SoundStart;
   firstPlace?: Place;
   firstChoices?: Choices;
+  /** Which of the prices the seller names first. */
+  firstRound?: number;
   /** Whether the neighbour says the first line at once, because Start has just been pressed. */
   isGreeted?: boolean;
   /** Whether Back leaves from the page with the lines, because a row opened that page. */
@@ -92,8 +100,8 @@ export interface ConversationScreenProps {
 }
 
 /**
- * The First Conversation. The Learner and their neighbour pass one ball to each other, and whoever has it
- * speaks. A phone shows it in a column, and a desktop over the whole window with the same parts.
+ * The First Conversation, or the talk at the drinks stall. The Learner and the other one pass one ball to each
+ * other, and whoever has it speaks. A phone shows it in a column, and a desktop over the whole window with the same parts.
  */
 export function ConversationScreen({
   conversation,
@@ -104,6 +112,7 @@ export function ConversationScreen({
   soundStarts = appSoundStarts,
   firstPlace = theStart,
   firstChoices = noChoices,
+  firstRound = 0,
   isGreeted = false,
   leavesFromLines = false,
   visit = "",
@@ -130,6 +139,7 @@ export function ConversationScreen({
     soundStarts,
     firstPlace,
     firstChoices,
+    firstRound,
     isGreeted,
     leavesFromLines,
     onChoices,
@@ -149,9 +159,14 @@ export function ConversationScreen({
   });
   const openAt = all.findIndex(({ key }) => key === step?.key);
   const ruler = useTextRuler(look.meaningSize);
+  const isPlain = isAskingPrice(run);
   const fitted = useMemo(
-    () => step && fitConversationLine(step, run, look.line, ruler),
-    [look.line, ruler, run, step],
+    () =>
+      step &&
+      (isPlain
+        ? plainConversationLine(step, look.line)
+        : fitConversationLine(step, run, look.line, ruler)),
+    [isPlain, look.line, ruler, run, step],
   );
   const wordNames = useMemo(() => {
     const greeting = place.part === "learn" ? own.slice(0, 1) : [];
@@ -173,9 +188,22 @@ export function ConversationScreen({
     [choices, look.ownLine, own, ruler, saidRow, step],
   );
 
-  const space = look.spaceAround(fitted);
+  /** The Learner's lines at the stall as large as the open one, so that each of them starts at the same place. */
+  const steady = useMemo(
+    () =>
+      place.part === "stall"
+        ? own.map((one) => fitConversationLine(one, run, look.line, ruler))
+        : fitted === undefined
+          ? []
+          : [fitted],
+    [fitted, look.line, own, place.part, ruler, run],
+  );
+  const ownWidth = Math.max(0, ...steady.map(({ width }) => width));
+  const [tallest] = steady.toSorted((one, other) => other.height - one.height);
 
-  const goal = goalOf({ run, step, fitted, own, ownFits });
+  const space = look.spaceAround(tallest);
+
+  const goal = goalOf({ run, step, fitted, isPlain, own, ownFits });
   noteBefore.current = useConversationMotion({
     root,
     layer,
@@ -189,6 +217,7 @@ export function ConversationScreen({
     onLanded: () => send({ type: "landed" }),
   });
   const { heading, words } = useConversationFocus({ root, main, next, run, isSettled });
+  useNoteInSight(run, motion);
 
   const told = useRef<Place | undefined>(undefined);
   useEffect(() => {
@@ -209,7 +238,10 @@ export function ConversationScreen({
   const ownWordOf = {
     written: step === undefined ? "" : ownWord(step.key, choices),
     onDone(text: string) {
-      const known = step?.key === "own-country" ? writtenCountry(conversation, text) : undefined;
+      const known =
+        step?.key === "own-country" && "countries" in conversation
+          ? writtenCountry(conversation, text)
+          : undefined;
       send({ type: "wrote", text, country: known?.id });
     },
     onCancel: () => send({ type: "cancelled" }),
@@ -223,15 +255,21 @@ export function ConversationScreen({
           ArrowRight: talk.goOn,
           ArrowLeft: () => send({ type: "back" }),
           Escape: onSkip,
+          ...(isAskingPrice(run) &&
+            hasHeardPrice(run) &&
+            Object.fromEntries(
+              pricesOf(conversation).map(({ baht }, at) => [
+                `${at + 1}`,
+                () => send({ type: "picked-price", baht }),
+              ]),
+            )),
           ...(step.key === "ask-work" &&
             asks &&
             Object.fromEntries(
-              (run.showsMore ? conversation.moreOccupations : conversation.occupations).map(
-                ({ id }, at) => [
-                  `${at + 1}`,
-                  () => send({ type: "chose-occupation", occupation: id }),
-                ],
-              ),
+              occupationsOf(conversation, run.showsMore).map(({ id }, at) => [
+                `${at + 1}`,
+                () => send({ type: "chose-occupation", occupation: id }),
+              ]),
             )),
         },
     takesKey,
@@ -241,7 +279,8 @@ export function ConversationScreen({
   const tune = place.part === "learn" && place.key === "hello" ? "hello" : undefined;
   const placeName = "key" in place ? `${place.part}-${place.key}` : place.part;
 
-  const isHelpOver = !isWide && look.isLow && hidesWords(run);
+  const hides = hidesWords(run);
+  const isHelpOver = !isWide && look.isLow && hides;
   const noteNow = step && noteOf(run, step, voice);
   const note = <NoteText run={run} note={noteNow} name={placeName} isWide={isWide} />;
   const letterHelp = noteNow?.letter && (
@@ -252,10 +291,25 @@ export function ConversationScreen({
       isOwn={step?.speaker === "you"}
     />
   );
-  const showWords = hidesWords(run) && (
-    <TextButton name={`${placeName}-show`} onClick={() => send({ type: "showed-words" })}>
-      Show the words
+  const hintsFirst = place.part === "stall" && !run.showsFirstWord && (step?.words.length ?? 0) > 2;
+  const showWords = hides ? (
+    <TextButton
+      key={hintsFirst ? "first" : "all"}
+      name={`${placeName}-show${hintsFirst ? "-first" : ""}`}
+      onClick={() => send({ type: hintsFirst ? "showed-first-word" : "showed-words" })}
+    >
+      {hintsFirst
+        ? "Show the first word"
+        : run.showsFirstWord
+          ? "Show all the words"
+          : "Show the words"}
     </TextButton>
+  ) : (
+    canHideWords(run) && (
+      <TextButton name={`${placeName}-hide`} onClick={() => send({ type: "hid-words" })}>
+        Hide the words
+      </TextButton>
+    )
   );
 
   return (
@@ -281,6 +335,9 @@ export function ConversationScreen({
             "grid shrink-0 grid-cols-[1fr_auto_1fr] items-center",
             "-mx-3",
             isWide ? (look.isLow ? "min-h-16" : "min-h-22") : "min-h-13",
+            place.part === "stall" &&
+              !isWide &&
+              "sticky top-[env(safe-area-inset-top,0px)] z-3 bg-background",
           )}
         >
           <button
@@ -347,7 +404,7 @@ export function ConversationScreen({
               )}
               style={
                 isWide && step.speaker === "you"
-                  ? { width: Math.max(fitted.width, Math.min(460, look.line.width)) }
+                  ? { width: Math.max(ownWidth, Math.min(460, look.line.width)) }
                   : undefined
               }
             >
@@ -359,7 +416,7 @@ export function ConversationScreen({
                   isListening(run) && "invisible",
                 )}
               >
-                {turnLabel(place, step.speaker)}
+                {turnLabel(run, step.speaker)}
               </Text>
               <div
                 className={cn(
@@ -410,7 +467,7 @@ export function ConversationScreen({
               ) : (
                 <>
                   <p ref={words} tabIndex={-1} className="sr-only">
-                    {hidesWords(run) ? hiddenLine(step) : spokenLineTones(run, step)}
+                    {hidesLetters(run) ? hiddenLine(run, step) : spokenLineTones(run, step)}
                   </p>
                   <div
                     onClick={talk.toggle}
@@ -429,7 +486,7 @@ export function ConversationScreen({
                           : name,
                       )}
                       isFilling={saying?.what === "line" && saying.part === "sounds"}
-                      shown={hidesWords(run) ? hintsOf(step.key) : undefined}
+                      shown={hidesLetters(run) ? hintsOf(step.key, run) : undefined}
                       hasMeanings={!isListening(run)}
                       meaningClassName={isWide ? "text-[1.25rem] leading-6.75" : "text-ui-note"}
                     />
@@ -445,6 +502,14 @@ export function ConversationScreen({
                 {!isWide && !run.isOpen && letterHelp}
                 {!isHelpOver && note}
                 {!isHelpOver && showWords}
+                {run.pickedPrice !== undefined && run.pickedPrice !== step.baht && (
+                  <TextButton
+                    name={`${placeName}-another`}
+                    onClick={() => send({ type: "tried-another-price" })}
+                  >
+                    Try another price
+                  </TextButton>
+                )}
                 {step.words.some(({ isGap }) => isGap) &&
                   run.isOpen &&
                   !run.isWriting &&
@@ -461,7 +526,14 @@ export function ConversationScreen({
               </div>
             </section>
             <span className="min-h-3 flex-1" />
-            {asks ? (
+            {isAskingPrice(run) && "prices" in conversation ? (
+              <PriceChoices
+                prices={conversation.prices}
+                isOpen={hasHeardPrice(run)}
+                isWide={isWide}
+                onPick={(baht) => send({ type: "picked-price", baht })}
+              />
+            ) : asks && "countries" in conversation ? (
               <Answers
                 key={run.showsMore ? "more-answers" : step.key}
                 asksCountry={step.key === "ask-country"}
@@ -537,6 +609,18 @@ export function ConversationScreen({
 
 const theStart: Place = { part: "learn", key: "hello" };
 const ignore = () => {};
+
+/** What the Learner can answer about their work, when the talk asks for it. */
+function occupationsOf(talk: TalkLines, showsMore: boolean): readonly ConversationCard[] {
+  if (!("countries" in talk)) return [];
+  return showsMore ? talk.moreOccupations : talk.occupations;
+}
+
+/** What the tea at the stall can cost. */
+function pricesOf(talk: TalkLines): readonly StallPrice[] {
+  return "prices" in talk ? talk.prices : [];
+}
+
 const hasNoLine = () => false;
 
 interface StatusOptions extends Pick<ReturnType<typeof useConversation>, "run" | "step"> {
@@ -555,11 +639,13 @@ function takesKey(key: string): boolean {
 
 interface GoalOptions extends Pick<ReturnType<typeof useConversation>, "run" | "step" | "own"> {
   readonly fitted: BallGoal["fitted"] | undefined;
+  /** Whether the line shows as one plain stroke. */
+  readonly isPlain: boolean;
   readonly ownFits: readonly BallGoal["fitted"][];
 }
 
 /** Where the ball belongs: at the start of a line that nobody has said yet, and at its end after that. */
-function goalOf({ run, step, fitted, own, ownFits }: GoalOptions): BallGoal | undefined {
+function goalOf({ run, step, fitted, isPlain, own, ownFits }: GoalOptions): BallGoal | undefined {
   const { saying, place } = run;
   if (run.isWriting) return undefined;
   if (step === undefined || fitted === undefined) {
@@ -586,7 +672,7 @@ function goalOf({ run, step, fitted, own, ownFits }: GoalOptions): BallGoal | un
   return {
     line: "key" in place ? `${place.part}-${place.key}` : place.part,
     fitted,
-    spoken: step.line,
+    spoken: isPlain ? asOneSound(step.line) : step.line,
     stroke: isOver ? fitted.strokes.length - 1 : Math.max(0, gap),
     progress: isOver ? 1 : 0,
     isRing: step.speaker === "you" && !isOver && !isSaid,
@@ -597,18 +683,29 @@ function goalOf({ run, step, fitted, own, ownFits }: GoalOptions): BallGoal | un
   };
 }
 
+/** The ball crosses the plain stroke of a price at an even speed, however many syllables it has. */
+function asOneSound(line: SpokenLine): SpokenLine {
+  const syllables = line.syllables.slice(0, 1);
+  const { clip } = line;
+  if (clip?.timing === undefined) return { ...line, syllables };
+  const { starts, ends, length } = clip.timing;
+  const timing = { starts: starts.slice(0, 1), ends: ends.slice(-1), length };
+  return { ...line, syllables, clip: { ...clip, timing } };
+}
+
 interface TrailProps extends Pick<ReturnType<typeof useConversation>, "run" | "all"> {
   at: number;
   size: TrailSize;
   isSettled: boolean;
 }
 
+/** The strokes of the lines. The one of the price is always flat, because its tone would give the price away. */
 function Trail({ run, all, at, size, isSettled }: TrailProps) {
   const steps = useMemo(
     () =>
-      all.map(({ words, card }, index) => ({
-        name: `Line ${index + 1}, ${card.meaning}`,
-        tone: words[0]?.syllables[0]?.tone ?? "mid",
+      all.map(({ words, card, baht }, index) => ({
+        name: `Line ${index + 1}, ${baht === undefined ? card.meaning : "The price"}`,
+        tone: baht === undefined ? (words[0]?.syllables[0]?.tone ?? "mid") : "mid",
       })),
     [all],
   );
