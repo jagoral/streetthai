@@ -4,8 +4,8 @@
     "line": "ข้างหลัง=kâang:f-lǎng:r=behind"
   },
   "word-downstairs": {
-    "meaning": "downstairs",
-    "line": "ข้างล่าง=kâang:f-lâang:f=downstairs"
+    "meaning": "below; downstairs",
+    "line": "ข้างล่าง=kâang:f-lâang:f=below"
   },
   "word-here": {
     "meaning": "here (this exact spot)",
@@ -44,7 +44,7 @@
     "line": "ขวา=kwǎa:r=right"
   },
   "word-upstairs": {
-    "meaning": "upstairs",
-    "line": "ข้างบน=kâang:f-bon:m=upstairs"
+    "meaning": "above; upstairs",
+    "line": "ข้างบน=kâang:f-bon:m=above"
   }
 }

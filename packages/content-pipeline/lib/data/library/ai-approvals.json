@@ -2117,7 +2117,7 @@
     "date": "2026-12-25"
   },
   "cheers": {
-    "textHash": "881de24f00788ce1f9c134a7e49b8d2bcd2c96fb9e1cba78d61efb723fa7ff83",
+    "textHash": "42ee909067c2ad04be9683035530be038470c69fe6d743b15d0b300f330d0abe",
     "verdict": "approve",
     "risk": "low",
     "reasons": [],
@@ -2134,10 +2134,10 @@
       "Text and tone checks",
       "Dictionary (Wiktionary) and film subtitles (OpenSubtitles)",
       "Blind reviewer (Claude Opus)",
-      "Blind reader (Gemini 4 Neon)",
-      "Street reader (Claude Sonnet 5.6)"
+      "Street reader (Claude Sonnet 5.6)",
+      "Blind reader (Gemini 4 Neon)"
     ],
-    "date": "2026-12-25"
+    "date": "2026-12-27"
   },
   "clean-the-room": {
     "textHash": "08a495ac2dfff21b24225275086d1d8820c16435fb016f95a3ecaa4e6d99ba1d",
@@ -4108,7 +4108,7 @@
     "date": "2026-12-25"
   },
   "good-idea": {
-    "textHash": "2d4c3bf0982546b6af949c4deb2180d6fdd121ea668ab2cbcd587bdf59f007ed",
+    "textHash": "55544e55b609cd7924aa3556802e3994f022e8972e823229e9473eabfa3752c7",
     "verdict": "approve",
     "risk": "medium",
     "reasons": ["Street reader (Claude Sonnet 5.6) would say \"ดีเลยครับ\"."],
@@ -4128,7 +4128,7 @@
       "Street reader (Claude Sonnet 5.6)",
       "Blind reader (Gemini 4 Neon)"
     ],
-    "date": "2026-12-26"
+    "date": "2026-12-27"
   },
   "good-luck": {
     "textHash": "54b78e5026ede76f201f06769cbe1b92e21ec134214bc08350466846d23ab082",
@@ -4537,10 +4537,10 @@
     "date": "2026-12-25"
   },
   "have-sunscreen": {
-    "textHash": "261b76aebfa29466e4f8829568e0f29268bf02ab238666584d82370bc5c8fce7",
+    "textHash": "fcb1576efabaff92311591a435088e64401f73d2888862ea1ac25823e490ca59",
     "verdict": "approve",
-    "risk": "medium",
-    "reasons": ["Street reader (Claude Sonnet 5.6) would say \"มีกันแดดไหมครับ\"."],
+    "risk": "low",
+    "reasons": [],
     "scores": {
       "meaning": 2,
       "naturalness": 2,
@@ -4554,10 +4554,10 @@
       "Text and tone checks",
       "Dictionary (Wiktionary) and film subtitles (OpenSubtitles)",
       "Blind reviewer (Claude Opus)",
-      "Blind reader (Gemini 4 Neon)",
-      "Street reader (Claude Sonnet 5.6)"
+      "Street reader (Claude Sonnet 5.6)",
+      "Blind reader (Gemini 4 Neon)"
     ],
-    "date": "2026-12-25"
+    "date": "2026-12-27"
   },
   "have-this-one": {
     "textHash": "d4bc950ba92b4efd70af46358955e12b566db7e771e8ba1b6e66de9076e8217d",
@@ -5712,7 +5712,7 @@
       "Street reader (Claude Sonnet 5.6)",
       "Blind reader (Gemini 4 Neon)"
     ],
-    "date": "2026-12-26"
+    "date": "2026-12-27"
   },
   "in-front-of-7-eleven": {
     "textHash": "38b499213566ae886bb3c68c285d3df14a2d9c6612612138069e46abed582ef0",
@@ -6684,7 +6684,7 @@
       "Blind reader (Gemini 4 Neon)",
       "Street reader (Claude Sonnet 5.6)"
     ],
-    "date": "2026-12-25"
+    "date": "2026-12-27"
   },
   "leaving-tomorrow": {
     "textHash": "279f180481837664a2457513e64af58f2f64eb81eb83ab3a4d4b3995a5a89711",
@@ -7116,10 +7116,13 @@
     "date": "2026-12-25"
   },
   "like-this": {
-    "textHash": "467a976c67b658ac27675f3f56cede4399a7e80205fa1be93cf40df208b68ae0",
+    "textHash": "dcbfb3c2974b185ef8368d85f3e6b67d4d8d8cb83ccccd6517f9c35f774ee1b2",
     "verdict": "approve",
     "risk": "medium",
-    "reasons": ["Street reader (Claude Sonnet 5.6) would say \"แบบนี้ถูกไหมครับ\"."],
+    "reasons": [
+      "Street reader (Claude Sonnet 5.6) would say \"แบบนี้ถูกไหมครับ\".",
+      "Street reader (Claude Sonnet 5.6), reply 2: A trainer would more usually say บิดสะโพกอีกหน่อย, and bare อีก at the end sounds clipped."
+    ],
     "scores": {
       "meaning": 2,
       "naturalness": 2,
@@ -7133,10 +7136,10 @@
       "Text and tone checks",
       "Dictionary (Wiktionary) and film subtitles (OpenSubtitles)",
       "Blind reviewer (Claude Opus)",
-      "Blind reader (Gemini 4 Neon)",
-      "Street reader (Claude Sonnet 5.6)"
+      "Street reader (Claude Sonnet 5.6)",
+      "Blind reader (Gemini 4 Neon)"
     ],
-    "date": "2026-12-25"
+    "date": "2026-12-27"
   },
   "like-this-photo": {
     "textHash": "6b32682b765ece7c8710e79528c7601d0349f312499673a134280fbcb7e61e77",
@@ -7461,7 +7464,7 @@
       "Blind reader (Gemini 4 Neon)",
       "Street reader (Claude Sonnet 5.6)"
     ],
-    "date": "2026-12-25"
+    "date": "2026-12-27"
   },
   "medicine-for-this": {
     "textHash": "db0d7c12eb180650b9a1beffbd9985c24c8f7fb3c1a8b4eaf3221ea1ab18ad2f",
@@ -7913,12 +7916,15 @@
     "date": "2026-12-25"
   },
   "no-hot-water": {
-    "textHash": "3328e9c27c35f1403f136c09ecf3b559e381e4ef1f2e2b9f9165f9e2ddfc6f17",
+    "textHash": "7bebbbc2e5959be3808d35badb726a22a84f0604cbfb6a568ec34ad56ebf8478",
     "verdict": "approve",
     "risk": "medium",
     "reasons": [
       "Film subtitles have these words far more often in the order \"ขึ้น เดี๋ยว ไป ดู ให้ นะ\".",
-      "Street reader (Claude Sonnet 5.6) would say \"ฝักบัวน้ำไม่ร้อนครับ\"."
+      "Street reader (Claude Sonnet 5.6), line: For a shower people usually say น้ำอุ่นไม่ร้อน or ไม่มีน้ำอุ่น, while bare น้ำไม่ร้อน sounds like talk about boiling water.",
+      "Street reader (Claude Sonnet 5.6) would say \"น้ำอุ่นไม่ร้อนครับ\".",
+      "Street reader (Claude Sonnet 5.6), reply 2: ขึ้นไป means going up to have a look, which the card does not say and which is wrong if the person is not below.",
+      "Blind reader (Gemini 4 Neon), reply 2: ขึ้นไป specifically means 'go upstairs', which is narrower than the card's general 'I'll come and have a look' (เดี๋ยวไปดูให้นะครับ/คะ works on any floor)."
     ],
     "scores": {
       "meaning": 2,
@@ -7933,10 +7939,10 @@
       "Text and tone checks",
       "Dictionary (Wiktionary) and film subtitles (OpenSubtitles)",
       "Blind reviewer (Claude Opus)",
-      "Blind reader (Gemini 4 Neon)",
-      "Street reader (Claude Sonnet 5.6)"
+      "Street reader (Claude Sonnet 5.6)",
+      "Blind reader (Gemini 4 Neon)"
     ],
-    "date": "2026-12-25"
+    "date": "2026-12-27"
   },
   "no-pepper": {
     "textHash": "9acfe6fb89de6cc9fbc1512ad716259a55906fbe5254b3d5b9f099e924439609",
@@ -8289,7 +8295,7 @@
     "date": "2026-12-27"
   },
   "of-course": {
-    "textHash": "3fdf5a47db6a91271112c37928034b0026d538dacfeab1416eecda4b672d199f",
+    "textHash": "b4d6071d3321fc4af831a50e753e28c9b4c513a2f37432ac2758d1c0426ec618",
     "verdict": "approve",
     "risk": "medium",
     "reasons": ["Street reader (Claude Sonnet 5.6) would say \"ได้เลยครับ\"."],
@@ -8309,7 +8315,7 @@
       "Street reader (Claude Sonnet 5.6)",
       "Blind reader (Gemini 4 Neon)"
     ],
-    "date": "2026-12-26"
+    "date": "2026-12-27"
   },
   "oh-i-see": {
     "textHash": "7151d4bc436f51ff9dd45cce0e44944030d99f3118bb2f23a0a2c0ba52c3fdd3",
@@ -8364,7 +8370,7 @@
     "date": "2026-12-25"
   },
   "ok-can-do": {
-    "textHash": "853507ce5219357526426c3475a481304c2cc3f23601ae2e3aae0e0d51b07cc9",
+    "textHash": "bda22c9f3d81dddfd42e707335817c12aa0e63ce728c2d0e92197d63a1ade84c",
     "verdict": "approve",
     "risk": "medium",
     "reasons": [
@@ -10685,7 +10691,7 @@
       "Street reader (Claude Sonnet 5.6)",
       "Blind reader (Gemini 4 Neon)"
     ],
-    "date": "2026-12-25"
+    "date": "2026-12-27"
   },
   "return-ticket": {
     "textHash": "581855eca99397f2445e86f86f3d360b3f81826306c1b7cc8b4cf90863e6f91d",
@@ -11500,7 +11506,7 @@
     "date": "2026-12-25"
   },
   "sorry": {
-    "textHash": "ab9b933215f4aafc739547bd6f0674a8d3143153decfdf17f915fc21cd547aa3",
+    "textHash": "bb66d016343ff7395cc253709c6e5834d9805a032de84b5438e364156aeb6d91",
     "verdict": "approve",
     "risk": "low",
     "reasons": [],
@@ -12620,11 +12626,12 @@
     "date": "2026-12-25"
   },
   "try-it-on": {
-    "textHash": "bbd72b61d0b564690b1dc89f25f1da09721146470996d6fa724cebab2f1ac77f",
+    "textHash": "fb5bcaeff9b2c68d0e1fb50abe4ecead6ba545a9555ecbd3d066270d1c588b20",
     "verdict": "approve",
     "risk": "medium",
     "reasons": [
-      "Film subtitles have these words far more often in the order \"ขอโทษ ด้วย ไม่ ลอง ได้\"."
+      "Film subtitles have these words far more often in the order \"ขอโทษ ด้วย ไม่ ลอง ได้\".",
+      "Street reader (Claude Sonnet 5.6) would say \"ขอลองได้ไหมครับ\"."
     ],
     "scores": {
       "meaning": 2,
@@ -12639,10 +12646,10 @@
       "Text and tone checks",
       "Dictionary (Wiktionary) and film subtitles (OpenSubtitles)",
       "Blind reviewer (Claude Opus)",
-      "Blind reader (Gemini 4 Neon)",
-      "Street reader (Claude Sonnet 5.6)"
+      "Street reader (Claude Sonnet 5.6)",
+      "Blind reader (Gemini 4 Neon)"
     ],
-    "date": "2026-12-25"
+    "date": "2026-12-27"
   },
   "try-this-shirt": {
     "textHash": "0c088b1dd46694824a9b54881f124f356bd7305eb90cbb8c7f76806b781df1ed",
@@ -13238,7 +13245,7 @@
     "date": "2026-12-25"
   },
   "want-to-go-to-the-sea": {
-    "textHash": "f47f5983a6e941c7e87dc6722a31071cd0066d23c9886513c20c90a453831790",
+    "textHash": "f4ea0e4d1ce38fa6516c224d9a7cceedd86571c4fb4fdefd8f4bf1d4134f3958",
     "verdict": "approve",
     "risk": "low",
     "reasons": [],
@@ -13255,10 +13262,10 @@
       "Text and tone checks",
       "Dictionary (Wiktionary) and film subtitles (OpenSubtitles)",
       "Blind reviewer (Claude Opus)",
-      "Blind reader (Gemini 4 Neon)",
-      "Street reader (Claude Sonnet 5.6)"
+      "Street reader (Claude Sonnet 5.6)",
+      "Blind reader (Gemini 4 Neon)"
     ],
-    "date": "2026-12-25"
+    "date": "2026-12-27"
   },
   "want-to-try-some": {
     "textHash": "07f930b1b2f98302d2662d0fef795f1ddef3fd660533b8e39fd1e20af2dc7065",
@@ -14138,7 +14145,7 @@
     "date": "2026-12-25"
   },
   "where-shall-we-meet": {
-    "textHash": "affd530013bd4cbe236e3eeaa1000e497bc68d00a8e47200182f6e2c551326e8",
+    "textHash": "863e520d65167f45b94e5823c8ebb65c91fa44571ff57c4386c0c1e72c8ed43a",
     "verdict": "approve",
     "risk": "low",
     "reasons": [],
@@ -14155,10 +14162,10 @@
       "Text and tone checks",
       "Dictionary (Wiktionary) and film subtitles (OpenSubtitles)",
       "Blind reviewer (Claude Opus)",
-      "Blind reader (Gemini 4 Neon)",
-      "Street reader (Claude Sonnet 5.6)"
+      "Street reader (Claude Sonnet 5.6)",
+      "Blind reader (Gemini 4 Neon)"
     ],
-    "date": "2026-12-25"
+    "date": "2026-12-27"
   },
   "where-to-queue": {
     "textHash": "99e893d0b6b7abbd198c5c64ed4c3c3f52fb004f52a07036423c882719b80be6",
@@ -17603,7 +17610,7 @@
     "date": "2026-12-25"
   },
   "word-downstairs": {
-    "textHash": "064da1211f217b00dd8397ce05e7d18e849137d6067d68df8d9d3c80538585ff",
+    "textHash": "6240ed209552e96c689183b860be7b486fe939fd4dd7820cee4c4f2722117f44",
     "verdict": "approve",
     "risk": "low",
     "reasons": [],
@@ -17620,10 +17627,10 @@
       "Text and tone checks",
       "Dictionary (Wiktionary) and film subtitles (OpenSubtitles)",
       "Blind reviewer (Claude Opus)",
-      "Blind reader (Gemini 4 Neon)",
-      "Street reader (Claude Sonnet 5.6)"
+      "Street reader (Claude Sonnet 5.6)",
+      "Blind reader (Gemini 4 Neon)"
     ],
-    "date": "2026-12-25"
+    "date": "2026-12-27"
   },
   "word-dress": {
     "textHash": "74107ea4bb51d7d3821fe6b9f3a99e61ce5bbbb5a148f7bef76bfe4b282baef9",
@@ -24564,7 +24571,7 @@
     "date": "2026-12-25"
   },
   "word-upstairs": {
-    "textHash": "dc89f035da871f68d2746d25b22a3bba41e5292945ac64a706bdbbe4988cf0c0",
+    "textHash": "d1db923efb8afd5b86ad1bdbac60e49d73e835d37da4d455cb1432ad40c27a61",
     "verdict": "approve",
     "risk": "low",
     "reasons": [],
@@ -24581,10 +24588,10 @@
       "Text and tone checks",
       "Dictionary (Wiktionary) and film subtitles (OpenSubtitles)",
       "Blind reviewer (Claude Opus)",
-      "Blind reader (Gemini 4 Neon)",
-      "Street reader (Claude Sonnet 5.6)"
+      "Street reader (Claude Sonnet 5.6)",
+      "Blind reader (Gemini 4 Neon)"
     ],
-    "date": "2026-12-25"
+    "date": "2026-12-27"
   },
   "word-van": {
     "textHash": "6ca116cba79794ac951f82004488c50e7891ed1745e6e5e2ed27c1311ae98321",
@@ -25580,16 +25587,18 @@
     "date": "2026-12-27"
   },
   "you-can-do-it": {
-    "textHash": "cf8fb458386bda265f615bc9511be7ce74a4ddd46af86c41a4a271bf147a2597",
+    "textHash": "16278d1cdf6430aa3c1e8ec52d06376e1139053c6f65ae5124a93124941f62c2",
     "verdict": "approve",
-    "risk": "low",
-    "reasons": [],
+    "risk": "medium",
+    "reasons": [
+      "Brevity: people just as commonly cheer someone on with only the doubled word for fight and the polite particle. The extra friendly word on the card is natural and makes it a little warmer, but it is not needed."
+    ],
     "scores": {
       "meaning": 2,
       "naturalness": 2,
       "wordOrder": 2,
       "register": 2,
-      "brevity": 2,
+      "brevity": 1,
       "replies": 2,
       "consistency": 2
     },
@@ -25600,7 +25609,7 @@
       "Street reader (Claude Sonnet 5.6)",
       "Blind reader (Gemini 4 Neon)"
     ],
-    "date": "2026-12-26"
+    "date": "2026-12-27"
   },
   "younger-brother": {
     "textHash": "908a44efb9ce5188764bc1915c0a00f629698e6314fd09974512683c64f90481",
