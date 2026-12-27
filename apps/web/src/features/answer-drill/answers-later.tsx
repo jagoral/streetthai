@@ -12,10 +12,12 @@ import { answersPicture, answersTitle, opensLater, toNextPhrase } from "./answer
 
 export interface AnswersLaterProps {
   exit: PricesExit;
+  /** How many phrases the Learner met. */
+  met: number;
 }
 
 /** Listen to answers on a phone while the Learner met too few phrases: what it is, and the way on. */
-export function AnswersLater({ exit }: AnswersLaterProps) {
+export function AnswersLater({ exit, met }: AnswersLaterProps) {
   return (
     <PriceScreenFrame
       exit={exit}
@@ -34,7 +36,7 @@ export function AnswersLater({ exit }: AnswersLaterProps) {
           className="aspect-square h-auto w-40 max-w-full rounded-[40px] [@media(height<30rem)]:hidden"
         />
         <h1 className="pt-7 text-ui-xl font-medium">{answersTitle}</h1>
-        <p className="pt-2 text-ui-lead text-pretty text-muted-foreground">{opensLater}</p>
+        <p className="pt-2 text-ui-lead text-pretty text-muted-foreground">{opensLater(met)}</p>
       </section>
     </PriceScreenFrame>
   );
@@ -46,7 +48,7 @@ export interface AnswersLaterStageProps extends AnswersLaterProps {
 }
 
 /** The same on a desktop: the picture beside the words, in the middle of the stage. */
-export function AnswersLaterStage({ exit, onClose }: AnswersLaterStageProps) {
+export function AnswersLaterStage({ exit, met, onClose }: AnswersLaterStageProps) {
   const navigate = useNavigate();
   const title = useRef<HTMLHeadingElement>(null);
   useEffect(() => title.current?.focus({ preventScroll: true }), []);
@@ -63,7 +65,9 @@ export function AnswersLaterStage({ exit, onClose }: AnswersLaterStageProps) {
           <h1 ref={title} tabIndex={-1} className={stageTitle}>
             {answersTitle}
           </h1>
-          <p className="pt-3 text-ui-lead-lg text-pretty text-muted-foreground">{opensLater}</p>
+          <p className="pt-3 text-ui-lead-lg text-pretty text-muted-foreground">
+            {opensLater(met)}
+          </p>
           <div className="flex flex-wrap items-center gap-4 pt-9">
             <Link
               to="/"

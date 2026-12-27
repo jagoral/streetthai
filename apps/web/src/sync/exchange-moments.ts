@@ -1,0 +1,85 @@
+import type { SessionStore } from "../billing/session-store.ts";
+import type { ExchangeResult, ExchangeWish } from "./exchange.ts";
+
+/** What tells of the moments at which progress may be exchanged. */
+export interface Surroundings {
+  /** The app went to the background, or came back. */
+  readonly onSight: (tell: (isInSight: boolean) => void) => void;
+  /** The phone has a connection again. */
+  readonly onSignal: (tell: () => void) => void;
+  /** Another page of the app stands. */
+  readonly onArrival: (tell: () => void) => void;
+}
+
+export interface ExchangeMomentsOptions {
+  readonly exchange: (wish?: ExchangeWish) => Promise<ExchangeResult>;
+  readonly session: Pick<SessionStore, "read" | "subscribe">;
+  readonly surroundings: Surroundings;
+  readonly now: () => number;
+}
+
+const minute = 60_000;
+
+/** Between two exchanges, but for a start, a sign-in, and what waits when the app goes to the background. */
+const shortestPause = minute;
+/** After so long the account may know something new. */
+const newsAfter = 5 * minute;
+/** After the first, the second and every later fault of the server. */
+const pausesAfterFaults = [minute, 5 * minute, 30 * minute];
+
+/**
+ * Exchanges the progress now, and then at the moments of ADR-0008: when the app goes to the background and something
+ * waits, when it or the signal comes back, when another page stands, and after a sign-in. There is no timer.
+ */
+export async function exchangeAtMoments(options: ExchangeMomentsOptions): Promise<void> {
+  const { exchange, session, surroundings, now } = options;
+  let triedAt = -Infinity;
+  let newsAt = -Infinity;
+  let lookedAt = -Infinity;
+  let faults = 0;
+  let isRefused = false;
+  let learnerId = session.read()?.learnerId;
+
+  async function run(wish: ExchangeWish): Promise<void> {
+    if (session.read() === null) return;
+    const before = triedAt;
+    triedAt = now();
+    const result = await exchange(wish).catch((): ExchangeResult => "failed");
+    if (result === "done") {
+      newsAt = now();
+      faults = 0;
+    } else if (result === "failed") {
+      faults += 1;
+    } else if (result === "refused") {
+      isRefused = true;
+    } else {
+      triedAt = result === "offline" ? -Infinity : before;
+    }
+  }
+
+  function mayRun(pause = shortestPause): boolean {
+    const pauseNow = faults === 0 ? pause : (pausesAfterFaults[faults - 1] ?? 30 * minute);
+    return !isRefused && now() - triedAt >= pauseNow;
+  }
+
+  const isNewsDue = () => now() - newsAt >= newsAfter;
+
+  surroundings.onSight((isInSight) => {
+    if (!isInSight && mayRun(0)) void run({ onlyIfWaiting: true });
+    if (isInSight && mayRun()) void run({ onlyIfWaiting: !isNewsDue() });
+  });
+  surroundings.onSignal(() => {
+    if (mayRun()) void run({ onlyIfWaiting: !isNewsDue() });
+  });
+  surroundings.onArrival(() => {
+    if (!mayRun() || !isNewsDue() || now() - lookedAt < newsAfter) return;
+    lookedAt = now();
+    void run({ onlyIfWaiting: true });
+  });
+  session.subscribe(() => {
+    const before = learnerId;
+    learnerId = session.read()?.learnerId;
+    if (learnerId !== undefined && learnerId !== before) void run({ isWhole: true });
+  });
+  await run({ isWhole: true });
+}

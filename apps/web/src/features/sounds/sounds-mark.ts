@@ -15,6 +15,8 @@ export interface SoundsMark {
   isNew(): boolean;
   /** Call it when the Learner leaves Home, which has said it. */
   told(): void;
+  /** Reads the mark again, because progress from another device may have set it. */
+  refresh(): void;
   /** Calls `listener` after a change, until the returned function is called. */
   subscribe(listener: () => void): () => void;
 }
@@ -56,6 +58,11 @@ export function createSoundsMark(openStorage: () => SettingStorage): SoundsMark 
       isNew ||= !read();
       isSet = true;
       keep();
+      for (const listener of listeners) listener();
+    },
+    refresh() {
+      if (read() || !readKept()) return;
+      isSet = true;
       for (const listener of listeners) listener();
     },
     subscribe(listener) {
