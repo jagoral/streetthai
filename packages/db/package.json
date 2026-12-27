@@ -3,7 +3,8 @@
   "private": true,
   "type": "module",
   "exports": {
-    ".": "./index.ts"
+    ".": "./index.ts",
+    "./delete": "./delete.ts"
   },
   "scripts": {
     "typecheck": "bun check",

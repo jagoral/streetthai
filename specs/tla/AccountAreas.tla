@@ -11,10 +11,13 @@
     docs/adr/0008-better-auth-and-rxdb-sync.md, "Each owner has an area in the browser"
 
   Covered paths (correspondence targets):
-    none yet. The change that adds the areas to apps/web names its functions here and confirms them.
+    - apps/web/src/lib/area-owners.ts: ChooseArea and FinishSignIn = enterArea, SignOut = leaveArea
+    - apps/web/src/sync/delete-old-areas.ts: Delete = deleteOldAreas
+    - apps/web/src/sync/area-hold.ts: tabArea, as other tabs see it
+    Claim has no code yet, and nothing calls these functions while apps/web/src/lib/area-switch.ts is off.
 
   Last confirmed sync commit:
-    none yet: this model lands before the code
+    the change that adds apps/web/src/sync/delete-old-areas.ts, for the functions above
 
   Bounds: two tabs, two accounts, four areas, one crash and one loss of localStorage. AccountAreas.cfg
   allows two facts and two sign-ins; tools/tla/rule-proofs.ts adds one fact with three sign-ins, and, for
