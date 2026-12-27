@@ -1,5 +1,6 @@
 import {
   conversationTopic,
+  helloTopic,
   createContentCatalog,
   libraryFrom,
   moreConversationCountries,
@@ -178,7 +179,7 @@ test("a Learner who has only done the talk gets the own lines back, the country 
   expect(country).toEqual({
     kind: "word",
     id: "from-canada",
-    topicId: "introducing-yourself",
+    topicId: "greetings",
     isConversation: true,
     lastMet: "yesterday",
     met: { days: 1, last: "2026-01-05" },
@@ -299,8 +300,8 @@ test.each(moreConversationCountries)(
     for (const id of saidIds({ ...noChoices, country })) phone.metDays.meet(id);
     phone.sleepOver();
     const [word] = phone.ask({ content: withCountries }).due.filter(({ kind }) => kind === "word");
-    expect(word).toMatchObject({ id: country, topicId: conversationTopic });
-    const topic = await withCountries.loadTopic(conversationTopic);
+    expect(word).toMatchObject({ id: country, topicId: helloTopic });
+    const topic = await withCountries.loadTopic(helloTopic);
     expect(topic?.words.map(({ id }) => id)).toContain(country);
   },
 );

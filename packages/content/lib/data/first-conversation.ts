@@ -1,10 +1,10 @@
-/** The Topic whose page opens the first conversation. It holds the lines about country and work. */
+/** The Topic whose page opens the first conversation. It holds the lines about work. */
 export const conversationTopic = "introducing-yourself";
 
 /** The title of `conversationTopic`, for sentences that tell a Learner where the conversation is. */
 export const conversationTopicTitle = "Getting to know people";
 
-/** The Topic that holds "Hello!" and the lines about names. */
+/** The Topic that holds "Hello!" and the lines about names and countries. */
 export const helloTopic = "greetings";
 
 /** The phrases that the first conversation cannot do without. */
@@ -77,7 +77,7 @@ export const conversationOccupations = [
 
 /**
  * The jobs behind "Another job", in the order they are shown. One without both clips is left out. Most are whole
- * lines among the words of `conversationTopic`, as the countries are, and have no page.
+ * lines among the words of `conversationTopic`, as the countries are among those of `helloTopic`, and have no page.
  */
 export const moreConversationOccupations = [
   "im-a-nurse",

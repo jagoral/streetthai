@@ -232,7 +232,7 @@ describe("the committed library", () => {
       const words = first === undefined ? [] : wordsOf(first.lines.male);
       return words.filter((word) => !met.has(word)).map((word) => `${meaning} ${word}`);
     });
-    expect(cards).toHaveLength(32);
+    expect(cards).toHaveLength(33);
     expect(unknown).toEqual([]);
   });
 
