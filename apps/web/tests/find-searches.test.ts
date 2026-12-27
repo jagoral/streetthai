@@ -10,9 +10,17 @@ import {
 } from "../src/features/words/extra-words.ts";
 import { foods, isPlainlyNoFood, namesFood } from "../src/features/words/foods.ts";
 import { findWords, isNothing } from "../src/features/words/find-words.ts";
+import { remembered } from "../src/features/words/remembered.ts";
 
 const { phrases, topics, loadLists } = createContentCatalog("internal", committedLibrary);
 const { wordSets: sets, dishes } = await loadLists();
+
+/** What the app finds for `text`. Many tests look for the same foods, and the answer to one text is always the same. */
+const find = remembered((text: string) => {
+  const found = findWords({ sets, phrases, topics, dishes }, text);
+  if (found === undefined) throw new Error(`"${text}" is too short to look for`);
+  return found;
+});
 
 /** What beginners type, most of it from the learner tests, and the phrase that has to come first. */
 const searches: readonly (readonly [typed: string, phraseId: string])[] = [
@@ -738,12 +746,6 @@ function missed(
   return Object.entries(lists).flatMap(([id, words]) =>
     words.filter((word) => !idsOf(word).includes(id)).map((word) => `${word}: ${id}`),
   );
-}
-
-function find(text: string) {
-  const found = findWords({ sets, phrases, topics, dishes }, text);
-  if (found === undefined) throw new Error(`"${text}" is too short to look for`);
-  return found;
 }
 
 function topicIds(text: string): readonly string[] {
