@@ -37,15 +37,14 @@ export const stallHelp = {
  * change places.
  */
 export const stallReplies = {
-  wait: { to: "takeaway", meaning: "Wait a moment, please." },
+  oneMoment: { to: "same-again", meaning: "Sure, one moment." },
   onlyCash: { to: "can-i-pay-by-card", meaning: "I only take cash." },
   cardIsFine: { to: "can-i-pay-by-card", meaning: "Yes, you can." },
   comeAgain: { to: "thank-you", meaning: "Come again!" },
   thanksToo: { to: "thank-you", meaning: "Thank you!" },
   gotIt: { to: "less-sweet", meaning: "Sure, got it." },
   fine: { to: "no-bag", meaning: "Sure, okay." },
-  goAhead: { to: "pay-cash", meaning: "Sure, go ahead." },
-  hereYouAre: { to: "yes-please", meaning: "Here you are." },
+  sure: { to: "yes-please", meaning: "Sure." },
   allRight: { to: "no-thank-you", meaning: "OK!" },
   isLessSweet: { to: "same-again", meaning: "Less sweet, right?" },
   wantsBag: { to: "take-two", meaning: "Would you like a bag?" },

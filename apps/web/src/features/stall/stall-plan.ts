@@ -19,8 +19,6 @@ export interface StallPlan {
   readonly lastDrink: string | undefined;
   readonly price: StallPrice;
   readonly takesCards: boolean;
-  /** Whether the last answer is "Come again!". */
-  readonly saysComeAgain: boolean;
   /** The ids of the phrases that the Learner met. */
   readonly met: ReadonlySet<string>;
   /** Mixes the choices of each step in the same way each time the page asks for them. */
@@ -102,7 +100,6 @@ export function planVisit({ talk, met, last, random }: StallPlanOptions): StallP
       talk.prices[0],
     ),
     takesCards: last !== undefined && random() < 0.5,
-    saysComeAgain: random() < 0.5,
     mix: {
       order: mixOf(),
       wish: mixOf(),
@@ -155,7 +152,7 @@ export function turnAt(plan: StallPlan, step: StallStep, story: StallStory): Sta
           {
             own: lines.toGo,
             decides: { wish: "toGo" },
-            answer: { card: lines.wait, after: "The seller makes your drink to go." },
+            answer: { card: lines.oneMoment, after: "The seller makes your drink to go." },
             next: "price",
           },
           {
@@ -209,7 +206,7 @@ export function turnAt(plan: StallPlan, step: StallStep, story: StallStory): Sta
           {
             own: lines.payCash,
             decides: { pays: "in cash" },
-            answer: { card: lines.goAhead },
+            answer: { card: lines.thanksToo },
             next: "reply",
           },
         ],
@@ -222,7 +219,7 @@ export function turnAt(plan: StallPlan, step: StallStep, story: StallStory): Sta
           {
             own: lines.payCash,
             decides: { pays: "in cash" },
-            answer: { card: lines.goAhead },
+            answer: { card: lines.thanksToo },
             next: "reply",
           },
         ],
@@ -236,7 +233,7 @@ export function turnAt(plan: StallPlan, step: StallStep, story: StallStory): Sta
         ways: [
           {
             own: lines.thanks,
-            answer: { card: plan.saysComeAgain ? lines.comeAgain : lines.thanksToo },
+            answer: { card: lines.comeAgain },
             next: undefined,
           },
         ],
@@ -257,7 +254,7 @@ function replyTo(
   const takes: StallWay = {
     own: lines.yes,
     decides: { took: true },
-    answer: { card: lines.hereYouAre },
+    answer: { card: lines.sure },
     next: "thanks",
   };
   switch (wish) {
@@ -272,7 +269,7 @@ function replyTo(
         ways: [
           {
             own: lines.right,
-            answer: { card: lines.hereYouAre, after: "The seller gives you your drink." },
+            answer: { card: lines.allRight, after: "The seller gives you your drink." },
             next: "thanks",
           },
         ],
