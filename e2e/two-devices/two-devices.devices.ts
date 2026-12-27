@@ -186,6 +186,16 @@ test("after a session has ended the app asks whose account it is, and nothing of
   await laptop.signIn(ann);
   await laptop.page.request.get("/test/end-sessions", { params: { email: ann } });
 
+  const itsCode = /\/ended-session/;
+  await laptop.page.route(itsCode, (route) => route.abort());
+  const isMissing = laptop.page.waitForEvent("requestfailed", (request) =>
+    itsCode.test(request.url()),
+  );
+  await laptop.page.goto("/saved");
+  await isMissing;
+  await laptop.expectSaved("hello");
+  await laptop.page.unroute(itsCode);
+
   await laptop.page.goto("/saved");
   const question = laptop.page.getByRole("dialog", { name: "Is this your account?" });
   await question.getByRole("button", { name: "No, start with an empty app" }).click();

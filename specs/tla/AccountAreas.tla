@@ -2,8 +2,9 @@
 (*
   Several people can use one browser, and what one of them learned never reaches the account of another.
 
-  Promise: what was learned in the area of an account reaches that account and no other one, also when the
-  session of that account has ended by itself. What was learned in an area of nobody reaches the account that
+  Promise: what was learned while the owner of an area was signed in reaches that account and no other one. What was
+  learned there after their session had ended, or in a tab from before the areas, joins it only after the owner said
+  "yes, this is mine", and nobody else is ever asked about it. What was learned in an area of nobody reaches the account that
   signs in first, or after a sign-out, the account whose owner said "yes, this is mine". Without that yes it
   stays apart, and the next person never sees it as their own. Nothing that was learned is lost, unless
   somebody removed the progress of an account from this browser with a confirmed tap.
@@ -16,20 +17,23 @@
         Remove = removeLeftProgress
     - apps/web/src/sync/exchange.ts: Send, Apply and Receive. The model lets two tabs do it at once, which the lock there
         forbids, and lets an answer come after a sign-out, which the code does too.
+    - apps/web/src/sync/own-progress.ts: Look = find, SayYes and SayNo = its answers. vouched is vouchedKey, known is
+        what the kept record holds, and offered is offeredToKey (apps/web/src/lib/area.ts)
     - apps/web/src/sync/delete-old-areas.ts: Delete = deleteOldAreas
     - apps/web/src/sync/area-hold.ts: tabArea, as other tabs see it
     - apps/web/src/sync/unclaimed.ts: Claim = the yes of findUnclaimed
         The area stays there without its facts, and Delete asks again whether all of it was sent. In the code the
         facts stay in it with a mark, and deleteOldAreas asks whether anything is new since the yes.
     - packages/db/lib/delete-db.ts, emptyDb: the first area is emptied and its database stays, because a tab from before
-        the areas is in it without a lock. For the model it is gone. The model has no such tab.
+        the areas is in it without a lock. OldTabRemembers and OldTabWritesBack are such a tab: it keeps in its memory
+        what the first area held, and can write it back after the area was emptied.
 
   Last confirmed sync commit:
-    the change that notes an area once more after a yes, for the functions above
+    the change that asks about what was learned after a session had ended, for the functions above
 
   Bounds: two tabs, two accounts, four areas, one crash, one loss of localStorage and one removal. AccountAreas.cfg
   allows two facts and two sign-ins; tools/tla/rule-proofs.ts adds one fact with three sign-ins, and, for
-  `bun run verify:sync-wide`, two facts with three sign-ins and no removal.
+  `bun run verify:sync-wide`, two facts with three sign-ins and no removal. One more run lets an old tab write once, without a crash or a loss.
 
   Rules: WITHOUT takes rules out. AccountAreas.cfg takes none. tools/tla/check-rules.ts takes out one after
   the other and demands that the model then breaks the promise that the rule keeps.
@@ -61,8 +65,8 @@
     - A sign-in that cannot read the database keeps the person in the area, and nothing is sent from it. At the next
       start with a readable database they get an area of their own before a page sees it: partBeforeUse. The model
       goes there at once.
-    - Whoever learns while the session of another person has ended learns for that other person, when they close the
-      question whose account it is. The model does not know who it really was, so it cannot show that cost.
+    - Whoever learns before the device hears that the session has ended learns for its owner. The model ends a session
+      on the device and on the server at once, so it does not show that moment. ADR-0008 states it.
     - The server knows who asks: a token of one account never writes into another one.
 *)
 

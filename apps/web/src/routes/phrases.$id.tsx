@@ -27,6 +27,7 @@ import { usePlaces } from "../features/topics/places.ts";
 import { ByWidth } from "../stage/by-width.tsx";
 import { asTitle } from "../lib/as-title.ts";
 import { pageTitle } from "../lib/page-title.ts";
+import { isReloadOf } from "../lib/reloaded-page.ts";
 
 export const Route = createFileRoute("/phrases/$id")({
   validateSearch: readListSearch,
@@ -86,6 +87,7 @@ function PhrasePages() {
 
 /**
  * An open phrase is the Learner's new place in its Topic, unless they came from another list or it is locked.
+ * A reload opens nothing: whoever opened the phrase before it has it as their place already.
  * Call the returned function once they have met it, because only then it is done. There is none where the
  * phrase is no place.
  */
@@ -96,7 +98,7 @@ function useRememberPlace(card: TopicPhrase, isInTopic: boolean): (() => void) |
     if (stage.homeVisit?.held?.phrase.id !== card.id) stage.homeVisit = undefined;
   }, [card, stage]);
   useEffect(() => {
-    if (counts) places.open(card);
+    if (counts && !isReloadOf(`/phrases/${card.id}`)) places.open(card);
   }, [card, counts, places]);
   return counts ? () => places.meet(card) : undefined;
 }

@@ -52,7 +52,7 @@ describe("the list", () => {
     await expect
       .element(
         page.getByText(
-          "An account keeps your Thailand Pass, your saved phrases and your progress. You find them on every phone and computer where you sign in. What was learned on this phone before anybody signed in is added to your account, also if somebody else learned it. After a sign-out, the app asks you first.",
+          "An account keeps your Thailand Pass, your saved phrases and your progress. You find them on every phone and computer where you sign in. If nobody has signed in on this phone before, what was learned here is added to your account, also if somebody else learned it. Otherwise, the app asks you first.",
         ),
       )
       .toBeVisible();
