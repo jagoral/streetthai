@@ -140,7 +140,7 @@ test.each([
     expect(all("path-ball-leaving")).toHaveLength(leaves);
     const riding = ridingParts();
     expect(riding).toContain("path-stroke-done");
-    expect(riding).toContain(leaves === 1 ? "path-ball-leaving" : "path-ball");
+    expect(ridingParts("transform")).toEqual([leaves === 1 ? "path-ball-leaving" : "path-ball"]);
     for (const animation of document.getAnimations()) animation.finish();
     expectBallAt(from + 1);
     expect(memory.home).toEqual({ scene: "first-days/first-breakfast", index: from + 1 });
@@ -333,12 +333,14 @@ function expectBallAt(index: number): void {
   expect(top + height / 2).toBeLessThan(boxOf(stroke).bottom + 1);
 }
 
-/** The parts of the path that move, by their slot. */
-function ridingParts(): string[] {
+/** The parts of the path with an animation, by their slot, or only those where it changes `property`. */
+function ridingParts(property?: "transform"): string[] {
   return document.getAnimations().flatMap(({ effect }) => {
-    const target = effect instanceof KeyframeEffect ? effect.target : null;
-    const slot = target?.getAttribute("data-slot") ?? "";
-    return slot.startsWith("path-") ? [slot] : [];
+    if (!(effect instanceof KeyframeEffect)) return [];
+    const slot = effect.target?.getAttribute("data-slot") ?? "";
+    const changes =
+      property === undefined || effect.getKeyframes().some((frame) => property in frame);
+    return slot.startsWith("path-") && changes ? [slot] : [];
   });
 }
 
