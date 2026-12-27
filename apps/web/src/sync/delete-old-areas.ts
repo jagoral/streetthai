@@ -23,6 +23,8 @@ export interface OldAreasOptions extends Pick<AreaRecordOptions, "today" | "newI
   readonly inSavedTurn: InTurn;
   readonly openDatabase: (name: string) => Promise<OldDatabase>;
   readonly deleteDatabase: (name: string) => Promise<void>;
+  /** Leaves the database there, without anything in it. */
+  readonly emptyDatabase: (name: string) => Promise<void>;
 }
 
 export interface OldDatabase {
@@ -34,8 +36,7 @@ export interface OldDatabase {
  * Deletes the areas that somebody has signed out of, each once their account holds everything in it that travels and
  * no tab is in it. One whose owner removed their progress goes without the first of the two. One of nobody goes after
  * somebody took it into their account, unless something was learned in it since. Any other area without an owner and
- * the current one always stay, and the first one until `firstAreaStaysUntil`. The step is `Delete` of
- * `specs/tla/AccountAreas.tla`. An area that cannot be read or deleted stays for the next start.
+ * the current one always stay. The step is `Delete` of `specs/tla/AccountAreas.tla`. An area that cannot be read or deleted stays for the next start.
  */
 export async function deleteOldAreas(options: OldAreasOptions): Promise<void> {
   const { openAll, openLocks, inAreaTurn } = options;
@@ -45,7 +46,7 @@ export async function deleteOldAreas(options: OldAreasOptions): Promise<void> {
         inAreaTurn(async () => {
           if (!isOld(openAll(), prefix)) return;
           if (!(await mayGo(options, prefix))) return;
-          await options.deleteDatabase(databaseBehind(prefix));
+          await removeDatabase(options, prefix);
           removeKeys(openAll(), prefix);
         }),
       );
@@ -55,6 +56,16 @@ export async function deleteOldAreas(options: OldAreasOptions): Promise<void> {
   }
 }
 
+/**
+ * The database of the first area is only emptied. A tab with a version from before 27 December 2026 knows no other area
+ * and holds no lock on it. What somebody saves in such a tab after a deletion would be lost. In an empty database it
+ * stays, as progress of nobody.
+ */
+function removeDatabase(options: OldAreasOptions, prefix: string): Promise<void> {
+  const remove = prefix === "" ? options.emptyDatabase : options.deleteDatabase;
+  return remove(databaseBehind(prefix));
+}
+
 function oldAreasIn(all: AreaStorage): readonly string[] {
   return keysOf(all)
     .flatMap((key) => [ownerKey, removedKey].flatMap((end) => prefixOf(key, end) ?? []))
@@ -62,12 +73,6 @@ function oldAreasIn(all: AreaStorage): readonly string[] {
     .filter((prefix) => isOld(all, prefix))
     .filter((prefix) => isGivenUp(all, prefix) || isRecordConfirmed(all, prefix));
 }
-
-/**
- * A tab with a version from before 27 December 2026 knows only the first area and holds no lock on it. What somebody
- * saved in such a tab after a deletion would be lost, so until this day the area stays, unseen.
- */
-export const firstAreaStaysUntil = "2027-01-11";
 
 function isOld(all: AreaStorage, prefix: string): boolean {
   const isLeft = all.getItem(prefix + ownerKey) !== null || isGivenUp(all, prefix);
@@ -88,7 +93,6 @@ async function mayGo(options: OldAreasOptions, prefix: string): Promise<boolean>
   const isRemoved = isGivenUp(all, prefix);
   if (isRemoved && all.getItem(prefix + ownerKey) !== null) return true;
   if (isRemoved && !(await isAllTaken(options, prefix))) return false;
-  if (prefix === "" && options.today() < firstAreaStaysUntil) return false;
   return isRemoved || isConfirmed(await noteArea(options, prefix));
 }
 

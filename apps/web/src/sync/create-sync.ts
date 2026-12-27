@@ -1,6 +1,5 @@
 import type { StreetThaiDb } from "@streetthai/db";
 import type { SessionStore } from "../billing/session-store.ts";
-import type { LeftProgress } from "../features/settings/left-progress.ts";
 import type { SharedBrowser } from "../lib/area-owners.ts";
 import type { AreaLocks } from "./area-hold.ts";
 import { createAreaRecord, onlyInTurn } from "./area-record.ts";
@@ -18,7 +17,9 @@ import {
 } from "./unclaimed.ts";
 
 export interface SyncOptions
-  extends AskAccountOptions, Pick<OldAreasOptions, "openDatabase" | "deleteDatabase"> {
+  extends
+    AskAccountOptions,
+    Pick<OldAreasOptions, "openDatabase" | "deleteDatabase" | "emptyDatabase"> {
   readonly browser: SharedBrowser;
   readonly session: SessionStore;
   /** The database of the area of this tab. */
@@ -40,7 +41,7 @@ export interface Sync {
   sendLast(): Promise<void>;
   findUnclaimed(): Promise<UnclaimedQuestion | undefined>;
   findAllUnclaimed(): Promise<readonly UnclaimedQuestion[]>;
-  readonly left: LeftProgress;
+  readonly left: ReturnType<typeof createLeftProgress>;
 }
 
 /** Connects the parts. It has the names of the locks that the taps on Save and the sign-in take too. */
@@ -72,7 +73,7 @@ export function createSync(options: SyncOptions): Sync {
       if (session.read() !== null) await options.openDb().catch(() => undefined);
       await exchangeAtMoments({ ...options, exchange });
       await lookIntoFirst({ ...browser, inTurn: inAreaTurn }, openDatabase).catch(() => undefined);
-      await deleteOldAreas({ ...others, openLocks, deleteDatabase: options.deleteDatabase });
+      await deleteOldAreas({ ...options, ...others });
     },
     async sendLast() {
       await exchange({ onlyIfWaiting: true, afterOthers: true }).catch(() => undefined);

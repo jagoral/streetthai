@@ -27,6 +27,7 @@ import {
 import {
   enterArea,
   leaveArea,
+  leaveEndedArea,
   partFromUnsure,
   removeLeftProgress,
 } from "../src/lib/area-owners.ts";
@@ -950,4 +951,21 @@ test("an open tab notices a session that is not the owner's as soon as somebody 
   heard.dispatchEvent(new Event("focus"));
   expect(session.read()).toBeNull();
   expect(loads).toEqual([]);
+});
+
+test("who says that an ended account is not theirs starts empty, and its owner finds everything again", async () => {
+  const hers = openTab();
+  await hers.signIn("ann");
+  await annLearns(hers);
+  expect(await leaveEndedArea(hers.browser, hers.session), "while she is signed in").toBe(false);
+  hers.session.write(null);
+  expect(await leaveEndedArea(hers.browser, hers.session)).toBe(true);
+  expect(await leaveEndedArea(hers.browser, hers.session), "a second time").toBe(false);
+  await hers.close();
+
+  const guest = openTab();
+  expect(await guest.seen()).toEqual(nobody);
+  await guest.signIn("ann");
+  await guest.close();
+  expect(await openTab().seen()).not.toEqual(nobody);
 });

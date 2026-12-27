@@ -69,12 +69,12 @@ const canWait = "You can also answer later in Settings.";
 /** It speaks of the phrases, not of a somebody, who would sound like a stranger on the phone. */
 function wordsFor({ opened, saved }: UnclaimedProgress, device: "phone" | "device") {
   const isOne = Math.max(opened, saved) === 1;
-  const [ask, these, they] = isOne
-    ? ["Is this phrase yours?", "it is", "it"]
-    : ["Are these phrases yours?", "they are", "them"];
+  const [ask, these, they, stay] = isOne
+    ? ["Is this phrase yours?", "it is", "it", "it stays"]
+    : ["Are these phrases yours?", "they are", "them", "they stay"];
   return {
     title: ask,
-    text: `${whatWasDone(opened, saved)} on this ${device} without an account. Until you say yes, nothing is added to your account. If ${these} not yours, the owner can sign in here and add ${they}.`,
+    text: `${whatWasDone(opened, saved)} on this ${device} without an account. Until you say yes, nothing is added to your account. If ${these} not yours, ${stay} on this ${device}, and the owner can sign in here and add ${they}.`,
     yes: `Yes, add ${they} to my account`,
     no: `No, ${these} not mine`,
   };

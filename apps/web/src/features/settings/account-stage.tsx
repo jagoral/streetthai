@@ -16,7 +16,7 @@ import {
 } from "../account/sign-in-parts.tsx";
 import type { SignIn } from "../account/use-sign-in.ts";
 import { useSignOut } from "./account-screen.tsx";
-import type { LeftProgress } from "./left-progress.ts";
+import type { RemovableProgress } from "./left-progress.ts";
 import type { UnclaimedOffer } from "./unclaimed-rows.tsx";
 import { SettingsDesktop, type SettingsListProps } from "./settings-desktop.tsx";
 import {
@@ -32,7 +32,7 @@ import {
 export interface AccountStageProps extends SettingsListProps {
   /** Signing in, on the same place while nobody is signed in. Without it the page goes to Settings. */
   signIn?: SignIn;
-  leftProgress?: LeftProgress | undefined;
+  leftProgress?: RemovableProgress | undefined;
   unclaimed?: UnclaimedOffer | undefined;
   /** Whether this device cannot read the saved phrases, so that nothing reaches the account. */
   cannotReadSaved?: boolean;

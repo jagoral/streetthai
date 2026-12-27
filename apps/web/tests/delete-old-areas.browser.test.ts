@@ -1,4 +1,4 @@
-import { createDb, deleteDb } from "@streetthai/db";
+import { createDb, deleteDb, emptyDb } from "@streetthai/db";
 import { newDeviceRecord, writeDeviceRecord } from "@streetthai/progress";
 import { getRxStorageDexie } from "rxdb/plugins/storage-dexie";
 import { afterEach, beforeEach, expect, test } from "vitest";
@@ -9,16 +9,20 @@ import { createNumbersFirst } from "../src/features/price-drill/numbers-first.ts
 import { createPlaceStore } from "../src/features/topics/places.ts";
 import { createEnglishFirst } from "../src/features/words/english-first.ts";
 import { areaKey, createArea, databaseBehind, ownerKey, removedKey } from "../src/lib/area.ts";
-import { enterArea, removeLeftProgress, type SharedBrowser } from "../src/lib/area-owners.ts";
+import {
+  enterArea,
+  removeLeftProgress,
+  showsLeftProgress,
+  type SharedBrowser,
+} from "../src/lib/area-owners.ts";
 import { createBrowserSessionStore } from "../src/billing/session-store.ts";
 import { holdArea, whileUnheld } from "../src/sync/area-hold.ts";
 import { createAreaRecord, onlyInTurn, recordKey } from "../src/sync/area-record.ts";
-import { deleteOldAreas, firstAreaStaysUntil } from "../src/sync/delete-old-areas.ts";
+import { deleteOldAreas } from "../src/sync/delete-old-areas.ts";
 import { createLeftProgress } from "../src/sync/left-progress.ts";
 import { ProgressServer } from "./progress-server.ts";
 
-const today = firstAreaStaysUntil;
-const theDayBefore = { today: () => "2027-01-10" };
+const today = "2026-12-27";
 const openAll = () => window.localStorage;
 const openLocks = () => navigator.locks;
 const inSavedTurn = onlyInTurn("delete-old-areas-test-saved");
@@ -39,6 +43,7 @@ function deleteAll(changed: Partial<Parameters<typeof deleteOldAreas>[0]> = {}) 
     inSavedTurn,
     openDatabase,
     deleteDatabase: (name) => deleteDb({ storage: getRxStorageDexie(), name }),
+    emptyDatabase: (name) => emptyDb({ name }),
     today: () => today,
     newId,
     ...changed,
@@ -105,6 +110,27 @@ function refusingMark() {
 
 const nothing = { keys: [], databases: 0 };
 
+/** A connection as another tab has it. The browser asks it to close before it deletes the database. */
+async function holdOpen(name: string) {
+  const { promise, resolve } = Promise.withResolvers<IDBDatabase>();
+  const opening = indexedDB.open(name);
+  opening.addEventListener("success", () => resolve(opening.result));
+  const database = await promise;
+  const tab = { isAskedToClose: false, close: () => database.close() };
+  database.addEventListener("versionchange", () => {
+    tab.isAskedToClose = true;
+    database.close();
+  });
+  return tab;
+}
+
+async function savedInFirst(): Promise<readonly string[]> {
+  const { memoryBank, close } = await openDatabase(databaseBehind(""));
+  const documents = await memoryBank.documents();
+  await close();
+  return documents.map(({ id }) => id).toSorted();
+}
+
 async function clear() {
   await clearTestDatabases("streetthai");
   localStorage.clear();
@@ -146,7 +172,7 @@ test("the first area goes without the settings of the device and without another
   await deleteAll();
 
   expect(Object.keys(localStorage).toSorted()).toEqual(before);
-  expect((await leftOf("")).databases).toBe(0);
+  expect(await savedInFirst()).toEqual([]);
   const other = await openDatabase(databaseBehind(next));
   expect(await other.memoryBank.documents()).toHaveLength(1);
   await other.close();
@@ -305,10 +331,10 @@ test.each([
     session,
     record,
   );
-  expect(left.isThere()).toBe(false);
+  expect(showsLeftProgress(browser, session)).toBe(false);
   session.write(null);
 
-  expect(left.isThere()).toBe(true);
+  expect(showsLeftProgress(browser, session)).toBe(true);
   expect(await left.isAllSent()).toBe(isAllSent);
   await left.remove();
   await close();
@@ -341,7 +367,7 @@ test("what a tab from before the areas learns after the deletion stays, as progr
   const oldTab = createPlaceStore(openAll);
   oldTab.read();
   await deleteAll();
-  expect((await leftOf("")).databases).toBe(0);
+  expect(await savedInFirst()).toEqual([]);
 
   oldTab.open({ id: "bye" });
   await deleteAll();
@@ -350,28 +376,27 @@ test("what a tab from before the areas learns after the deletion stays, as progr
   expect(localStorage.getItem(ownerKey)).toBeNull();
 });
 
-test("until its day the first area stays, and what a tab from before the areas saves in it waits for its owner", async () => {
+test("the first area is emptied, and what a tab from before the areas saves in it later stays, as progress of nobody", async () => {
   await leaveBehind("");
-  await deleteAll(theDayBefore);
-  const oldTab = await openDatabase(databaseBehind(""));
-  await oldTab.memoryBank.save("bye", new Date("2027-01-10T10:00:00.000Z"));
-  await deleteAll(theDayBefore);
-  expect((await oldTab.memoryBank.documents()).map(({ id }) => id).toSorted()).toEqual([
-    "bye",
-    "hello",
-  ]);
-  await oldTab.close();
-  expect(localStorage.getItem(ownerKey)).toBe("id-of-ann");
-
+  const oldTab = await holdOpen("rxdb-dexie-streetthai--0--memory_bank");
   await deleteAll();
-  expect(localStorage.getItem(ownerKey)).toBe("id-of-ann");
+  expect(oldTab.isAskedToClose).toBe(false);
+  oldTab.close();
+  expect(await savedInFirst()).toEqual([]);
+  expect(localStorage.getItem(ownerKey)).toBeNull();
+
+  const { memoryBank, close } = await openDatabase(databaseBehind(""));
+  await memoryBank.save("bye", new Date(`${today}T10:00:00.000Z`));
+  await close();
+  await deleteAll();
+  expect(await savedInFirst()).toEqual(["bye"]);
 });
 
-test("the first area goes at once when its owner removes the progress, also before its day", async () => {
+test("the first area is also emptied when its owner removes the progress", async () => {
   await leaveBehind("", "save");
   localStorage.setItem(removedKey, "1");
-  await deleteAll(theDayBefore);
-  expect((await leftOf("")).databases).toBe(0);
+  await deleteAll();
+  expect(await savedInFirst()).toEqual([]);
   expect(localStorage.getItem(ownerKey)).toBeNull();
 });
 

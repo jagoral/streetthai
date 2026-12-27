@@ -12,7 +12,7 @@
     docs/adr/0008-better-auth-and-rxdb-sync.md, "Each owner has an area in the browser"
 
   Covered paths (correspondence targets):
-    - apps/web/src/lib/area-owners.ts: ChooseArea and FinishSignIn = enterArea, SignOut = leaveArea,
+    - apps/web/src/lib/area-owners.ts: ChooseArea and FinishSignIn = enterArea, SignOut = leaveArea and leaveEndedArea,
         Remove = removeLeftProgress
     - apps/web/src/sync/exchange.ts: Send, Apply and Receive. The model lets two tabs do it at once, which the lock there
         forbids, and lets an answer come after a sign-out, which the code does too.
@@ -21,8 +21,8 @@
     - apps/web/src/sync/unclaimed.ts: Claim = the yes of findUnclaimed
         The area stays there without its facts, and Delete asks again whether all of it was sent. In the code the
         facts stay in it with a mark, and deleteOldAreas asks whether anything is new since the yes.
-    - apps/web/src/sync/delete-old-areas.ts, firstAreaStaysUntil: until that day the code deletes less than Delete
-        allows, because a tab from before the areas is in the first one without a lock. The model has no such tab.
+    - packages/db/lib/delete-db.ts, emptyDb: the first area is emptied and its database stays, because a tab from before
+        the areas is in it without a lock. For the model it is gone. The model has no such tab.
 
   Last confirmed sync commit:
     the change that notes an area once more after a yes, for the functions above
@@ -61,8 +61,8 @@
     - A sign-in that cannot read the database keeps the person in the area, and nothing is sent from it. At the next
       start with a readable database they get an area of their own before a page sees it: partBeforeUse. The model
       goes there at once.
-    - Whoever learns while the session of another person has ended learns for that other person. The model
-      does not know who it really was, so it cannot show that cost. ADR-0008 states it.
+    - Whoever learns while the session of another person has ended learns for that other person, when they close the
+      question whose account it is. The model does not know who it really was, so it cannot show that cost.
     - The server knows who asks: a token of one account never writes into another one.
 *)
 
@@ -278,11 +278,13 @@ FinishSignIn(t) ==
   /\ signIn' = [signIn EXCEPT ![t] = NoSignIn]
   /\ UNCHANGED <<made, exists, isFirst, contents, tabArea, writing, request, truth, counts>>
 
+\* Somebody signs out, or says that the progress of an ended session is not theirs.
 \* The next person sees nothing of this one, and nothing of what somebody left unclaimed before.
 SignOut(t) ==
   LET free == {a \in exists : owner[a] = NOBODY}
       next == IF free # {} /\ ~Has("signing out opens an empty area") THEN CHOOSE a \in free : TRUE ELSE made + 1 IN
-  /\ tabArea[t] = current /\ session[current] # NOBODY /\ LockIsFree /\ next \in Areas /\ IsKept(t)
+  /\ tabArea[t] = current /\ LockIsFree /\ next \in Areas /\ IsKept(t)
+  /\ session[current] # NOBODY \/ owner[current] # NOBODY
   /\ signedOut' = TRUE
   /\ old' = learned
   /\ session' = [session EXCEPT ![current] = NOBODY]

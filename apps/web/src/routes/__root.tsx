@@ -9,7 +9,7 @@ import {
   useHydrated,
   useRouterState,
 } from "@tanstack/react-router";
-import { lazy, Suspense, useEffect, type ReactNode } from "react";
+import { lazy, Suspense, useEffect, type ReactNode, useState } from "react";
 import type { StallVisits } from "../features/stall/stall-visits.ts";
 import type { ContentCatalog } from "@streetthai/content";
 import type { AudioPlayer } from "../audio/audio-player.ts";
@@ -26,6 +26,8 @@ import { AppFrame } from "../components/app-shell.tsx";
 import { politeMark } from "../components/device-marks.tsx";
 import { ThemeProvider } from "../components/theme-provider.tsx";
 import type { DbConnection } from "../db/use-street-thai-db.ts";
+import { useLearnerSession } from "../billing/use-entitlement.ts";
+import type { EndedSessionProps } from "../features/account/ended-session.tsx";
 import { RailAccount } from "../features/account/rail-account.tsx";
 import { landingPhrases } from "../features/landing/landing-content.ts";
 import { landingPaths } from "../features/landing/landing-marks.tsx";
@@ -202,11 +204,38 @@ function RootComponent() {
           <ClaimQuestion look={progressSync.lookOnce} loadAnew={progressSync.loadAnew} />
         </Suspense>
       )}
+      {EndedSession !== undefined && isHydrated && progressSync !== undefined && (
+        <EndedSession
+          left={progressSync.left}
+          connection={db}
+          billingApi={billingApi}
+          clock={clock}
+        />
+      )}
     </AppFrame>
   );
 }
 
+/** Loads the question when a session has ended. It stays until the next load, so that a sign-in in it can finish. */
+function EndedSessionWhenLeft(props: EndedSessionProps) {
+  const session = useLearnerSession(props.billingApi.session);
+  const [hasEnded, setHasEnded] = useState(false);
+  if (!hasEnded && session === null && props.left.isToAsk()) setHasEnded(true);
+  return (
+    hasEnded && (
+      <Suspense fallback={null}>
+        <EndedSessionQuestion {...props} />
+      </Suspense>
+    )
+  );
+}
+
+const EndedSessionQuestion = lazy(async () => ({
+  default: (await import("../features/account/ended-session.tsx")).EndedSession,
+}));
+
 /** While the switch is off, the build leaves its code out. */
+const EndedSession = hasExchange ? EndedSessionWhenLeft : undefined;
 const ClaimQuestion = hasExchange
   ? lazy(async () => ({
       default: (await import("../features/account/claim-question.tsx")).ClaimQuestion,

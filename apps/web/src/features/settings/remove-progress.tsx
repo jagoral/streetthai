@@ -1,11 +1,11 @@
 import { useRef, useState } from "react";
 import { cn } from "../../lib/utils.ts";
 import { answerClassName, QuestionSheet } from "../account/question-sheet.tsx";
-import type { LeftProgress } from "./left-progress.ts";
+import type { RemovableProgress } from "./left-progress.ts";
 import { SettingsRowContent, settingsRowClassName } from "./settings-row.tsx";
 
 export interface RemoveProgressRowProps {
-  readonly leftProgress: LeftProgress;
+  readonly leftProgress: RemovableProgress;
   readonly device: "phone" | "device";
   readonly className?: string;
 }
@@ -99,7 +99,7 @@ const someComesBack = "What is in the account comes back when you sign in again.
 const unlessDeleted = "If you deleted the account, nothing comes back.";
 const signInFirst = " To keep it, sign in to the same account first.";
 
-async function howMuchWasSent(leftProgress: LeftProgress): Promise<Sent> {
+async function howMuchWasSent(leftProgress: RemovableProgress): Promise<Sent> {
   try {
     return (await leftProgress.isAllSent()) ? "all" : "some";
   } catch {

@@ -1,4 +1,4 @@
-import { createDb, deleteDb } from "@streetthai/db";
+import { createDb, deleteDb, emptyDb } from "@streetthai/db";
 import { isConfirmed } from "@streetthai/progress";
 import { getRxStorageDexie } from "rxdb/plugins/storage-dexie";
 import { afterEach, beforeEach, expect, test } from "vitest";
@@ -113,6 +113,7 @@ function startAgain(changed: Partial<Parameters<typeof deleteOldAreas>[0]> = {})
     inSavedTurn,
     openDatabase,
     deleteDatabase: (name) => deleteDb({ storage: getRxStorageDexie(), name }),
+    emptyDatabase: (name) => emptyDb({ name }),
     today,
     newId,
     ...changed,

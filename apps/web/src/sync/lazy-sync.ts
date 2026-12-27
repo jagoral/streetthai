@@ -18,21 +18,32 @@ export interface ProgressSync {
   readonly unclaimed: UnclaimedOffer;
 }
 
+/** Holds the last day on which somebody closed the question whose progress of an ended session it is. */
+const askedOwnerKey = "streetthai.asked-owner.v1";
+
 /** So long a sign-out waits for the account, and for the code that sends. */
 export const longestGoodbye = 3_000;
 
 /** `load` is called at most once at a time, and again after it failed. */
 export function createLazySync(
-  browser: Pick<SharedBrowser, "area" | "loadAnew">,
+  browser: Pick<SharedBrowser, "area" | "openAll" | "loadAnew">,
   session: Pick<SessionStore, "read">,
   load: () => Promise<Sync>,
   sleep: (ms: number) => Promise<void>,
   whenToStart: () => Promise<void>,
+  today: () => string,
 ): ProgressSync {
   let loading: Promise<Sync> | undefined;
   let hasStarted = false;
   const started = Promise.withResolvers<void>();
   const loadAnew = () => browser.loadAnew();
+  function isThere(): boolean {
+    try {
+      return showsLeftProgress(browser, session);
+    } catch {
+      return false;
+    }
+  }
 
   function sync(): Promise<Sync> {
     loading ??= load().catch((error: unknown) => {
@@ -66,9 +77,18 @@ export function createLazySync(
     },
     loadAnew,
     left: {
-      isThere: () => showsLeftProgress(browser.area, session),
+      isThere,
       isAllSent: async () => (await sync()).left.isAllSent(),
       remove: async () => (await sync()).left.remove(),
+      leave: async () => (await sync()).left.leave(),
+      isToAsk: () => isThere() && browser.area.openStorage().getItem(askedOwnerKey) !== today(),
+      noteAsked() {
+        try {
+          browser.area.openStorage().setItem(askedOwnerKey, today());
+        } catch {
+          return;
+        }
+      },
     },
     unclaimed: { look: async () => (await sync()).findAllUnclaimed(), loadAnew },
   };

@@ -41,7 +41,7 @@ export const privacyPolicy: LegalDocument = {
               "Our servers keep short-lived logs of requests, with your IP address. We do not count page visits.",
             ),
             p(
-              "What was learned on a device before anybody signed in there goes to the account that signs in first. After somebody has signed out, others can learn there without an account. The app asks the next person who signs in whether those phrases are theirs. The question says how many phrases there are, but no name and no email address. Only a yes adds them to that person's account. Without a yes, they stay hidden on that device until somebody adds them or the website data is deleted. After a yes, the name, the country, the work and the last talk at the drinks stall that were given there also show in the app on that device, if that person has given none. They are not sent to the account.",
+              "What was learned on a device before anybody signed in there goes to the account that signs in first, also if somebody else learned it. After somebody has signed out, others can learn there without an account. The app asks the next person who signs in whether those phrases are theirs. The question says how many phrases there are, but no name and no email address. Only a yes adds them to that person's account. Without a yes, they stay hidden on that device until somebody adds them or the website data is deleted. After a yes, the name, the country, the work and the last talk at the drinks stall that were given there also show in the app on that device, if that person has given none. They are not sent to the account.",
             ),
           ],
         },
@@ -60,10 +60,10 @@ export const privacyPolicy: LegalDocument = {
               "Your name, your country, your work, your last talk at the drinks stall, your other settings and the recordings stay on your device. If you open or save a phrase that names a country, we get the phrase as it stands in our list, not the country that you chose. If you open or save a phrase about work, we get that phrase, but not that it is your work.",
             ),
             p(
-              "After you sign out, the app starts empty on that device. The recordings, and settings such as the theme and the sounds, stay there for whoever uses it next. The device also keeps a hidden copy, with your name and what else stays only on your device. The app shows it to nobody else. It deletes the copy when somebody opens the app there again and everything that belongs in your account has arrived, but on some devices not before 11 January 2027. Until then, or if something could not be sent, the copy stays, and you find it when you sign in there again. To remove it at once, delete the website data of StreetThai in the browser. What was not sent is then lost.",
+              "After you sign out, the app starts empty on that device. The recordings, and settings such as the theme and the sounds, stay there for whoever uses it next. Everything else of yours is removed from the device once all of your progress has reached your account, also what was only on the device, such as your name. This happens when the app opens there again, which is usually at once. If something could not be sent, all of it stays on the device until you sign in there again, and the app shows it to nobody else. To remove it earlier, delete the website data of StreetThai in the browser. What was not sent is then lost.",
             ),
             p(
-              "If you do not open the app for 90 days, your session ends. The device goes on showing your progress, and what anybody learns there is added to your account when you sign in again. To remove your progress from the device, open Settings there.",
+              "If you do not open the app for 90 days, your session ends. The device goes on showing your progress, and the app asks whose account it is. Whoever says that it is not theirs starts with an empty app. If the question is closed without an answer, what is learned there is added to your account when you sign in again. To remove your progress from the device, open Settings there.",
             ),
           ],
         },

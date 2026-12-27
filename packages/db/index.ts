@@ -26,4 +26,4 @@ export {
   type LearnerSettingsCollection,
   type StreetThaiDb,
 } from "./lib/create-db.ts";
-export { deleteDb } from "./lib/delete-db.ts";
+export { deleteDb, emptyDb } from "./lib/delete-db.ts";

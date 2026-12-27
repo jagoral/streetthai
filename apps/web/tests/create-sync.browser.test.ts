@@ -1,4 +1,4 @@
-import { createDb, deleteDb } from "@streetthai/db";
+import { createDb, deleteDb, emptyDb } from "@streetthai/db";
 import { getRxStorageDexie } from "rxdb/plugins/storage-dexie";
 import { afterEach, beforeEach, expect, test } from "vitest";
 import { clearTestDatabases } from "../../../packages/db/tests/clear-test-databases.ts";
@@ -9,11 +9,10 @@ import { leaveArea, type SharedBrowser } from "../src/lib/area-owners.ts";
 import { holdArea } from "../src/sync/area-hold.ts";
 import { onlyInTurn } from "../src/sync/area-record.ts";
 import { createSync } from "../src/sync/create-sync.ts";
-import { firstAreaStaysUntil } from "../src/sync/delete-old-areas.ts";
 import { ProgressServer } from "./progress-server.ts";
 
 const ann = { learnerId: "id-of-ann", email: "ann", token: "token-of-ann" };
-const today = firstAreaStaysUntil;
+const today = "2026-12-27";
 const openAll = () => window.localStorage;
 const storage = getRxStorageDexie();
 const openDatabase = (name: string) => createDb({ storage, name });
@@ -50,6 +49,7 @@ async function openTab(server: ProgressServer) {
     openDb: async () => db,
     openDatabase,
     deleteDatabase: (name) => deleteDb({ storage, name }),
+    emptyDatabase: (name) => emptyDb({ name }),
     openLocks: () => navigator.locks,
     fetch: async (_, { body }) => {
       if (!line.isThere) throw new TypeError("offline");
@@ -87,8 +87,6 @@ async function signedIn(server: ProgressServer) {
   tab.session.write(ann);
   return tab;
 }
-
-const databases = async () => (await indexedDB.databases()).map(({ name }) => name ?? "");
 
 test("a start sends what is here and shows what another device did", async () => {
   const server = new ProgressServer();
@@ -139,9 +137,9 @@ test("after a sign-out the device is empty, the account has all, and the next si
 
   const left = Object.keys(localStorage).filter((key) => key !== areaKey);
   expect(left.filter((key) => !key.startsWith(next.area.prefix()))).toEqual([]);
-  expect((await databases()).filter((name) => name.startsWith("rxdb-dexie-streetthai--"))).toEqual(
-    [],
-  );
+  const first = await createDb({ storage: getRxStorageDexie(), name: "streetthai" });
+  expect(await first.memoryBank.documents()).toEqual([]);
+  await first.close();
 
   next.area.openStorage().setItem(ownerKey, ann.learnerId);
   next.session.write(ann);

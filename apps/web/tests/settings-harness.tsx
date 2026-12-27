@@ -6,7 +6,7 @@ import { page } from "vitest/browser";
 import type { LearnerSession } from "../src/billing/session-store.ts";
 import type { DbConnection } from "../src/db/use-street-thai-db.ts";
 import { AccountScreen } from "../src/features/settings/account-screen.tsx";
-import type { LeftProgress } from "../src/features/settings/left-progress.ts";
+import type { RemovableProgress } from "../src/features/settings/left-progress.ts";
 import type { UnclaimedOffer } from "../src/features/settings/unclaimed-rows.tsx";
 import { HelpScreen } from "../src/features/settings/help-screen.tsx";
 import { PassScreen } from "../src/features/settings/pass-screen.tsx";
@@ -50,7 +50,7 @@ export interface SettingsSetup {
   passUntil?: Date | undefined;
   passEndedAt?: Date | undefined;
   subscriptionUntil?: Date | undefined;
-  leftProgress?: LeftProgress | undefined;
+  leftProgress?: RemovableProgress | undefined;
   unclaimed?: UnclaimedOffer | undefined;
 }
 
@@ -100,7 +100,7 @@ export function mountRoutesFor(
   signedInAs: LearnerSession | null,
   path: string,
   serve?: (server: FakeBillingServer) => void,
-  leftProgress?: LeftProgress,
+  leftProgress?: RemovableProgress,
   unclaimed?: UnclaimedOffer,
 ): MountedRoutesFor {
   const server = new FakeBillingServer(signedInAs);

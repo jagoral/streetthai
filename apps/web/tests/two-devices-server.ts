@@ -8,7 +8,7 @@ import { createProductionApi } from "../src/server/api.ts";
 /**
  * The built app and the production API on a real Postgres, at one address. Only the sender of the emails is another one:
  * it keeps the codes, and `/test/code` answers them. `/test/hold` keeps the row of an account locked until so many
- * requests wait for it, so that they all meet at the very same moment.
+ * requests wait for it, so that they all meet at the very same moment. `/test/end-sessions` does what 90 days without a visit do.
  */
 const host = "127.0.0.1";
 const web = join(import.meta.dirname, "..");
@@ -40,6 +40,10 @@ const server = Bun.serve({
     if (pathname === "/test/hold") return hold(email, Number(searchParams.get("until")));
     if (pathname === "/test/delete-account") {
       await sql`delete from "user" where email = ${email}`;
+      return new Response();
+    }
+    if (pathname === "/test/end-sessions") {
+      await sql`delete from "session" where user_id = (select id from "user" where email = ${email})`;
       return new Response();
     }
     if (pathname.startsWith("/api/v1/")) return (api ?? makeApi()).fetch(request);

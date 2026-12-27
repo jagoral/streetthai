@@ -1,0 +1,118 @@
+import { createRoot } from "react-dom/client";
+import { afterEach, beforeEach, expect, test } from "vitest";
+import { page } from "vitest/browser";
+import { EndedSession } from "../src/features/account/ended-session.tsx";
+import {
+  clearTestDatabases,
+  FakeBillingServer,
+  FakeClock,
+  learner,
+  openFirst,
+  openTestConnection,
+  signInCode,
+} from "./billing-harness.ts";
+import {
+  expectNoHorizontalOverflow,
+  expectReadable,
+  expectTargets,
+  settle,
+  type PageSize,
+} from "./screen-checks.ts";
+import { useSettingsPage } from "./settings-harness.tsx";
+
+useSettingsPage("streetthai-ended-session");
+
+const dbName = "streetthai-ended-session-test";
+const phone: PageSize = [390, 844];
+const ends: (() => Promise<void>)[] = [];
+const question = page.getByRole("dialog", { name: "Is this your account?" });
+const button = (name: string) => page.getByRole("button", { name, exact: true });
+
+beforeEach(() => clearTestDatabases(dbName));
+
+afterEach(async () => {
+  for (const end of ends.splice(0)) await end();
+  await clearTestDatabases(dbName);
+});
+
+/** The app after the session has ended. `calls` says what the question asked it to do. */
+async function open([width, height]: PageSize = phone, leave?: () => Promise<void>) {
+  await page.viewport(width, height);
+  const calls: string[] = [];
+  const { api } = new FakeBillingServer(null);
+  const connection = openTestConnection(dbName);
+  await openFirst(connection);
+  const host = document.createElement("div");
+  document.body.append(host);
+  const root = createRoot(host);
+  ends.push(async () => {
+    root.unmount();
+    host.remove();
+    await (await connection.open()).db.close();
+  });
+  root.render(
+    <EndedSession
+      left={{
+        isToAsk: () => !calls.includes("asked"),
+        noteAsked: () => void calls.push("asked"),
+        leave: leave ?? (async () => void calls.push("leave")),
+      }}
+      connection={connection}
+      billingApi={api}
+      clock={new FakeClock()}
+    />,
+  );
+  await expect.element(question).toBeVisible();
+  await settle(question.element());
+  return { calls, api };
+}
+
+test.each([
+  ["a phone", phone, "phone"],
+  ["a narrow phone", [320, 640], "phone"],
+  ["a laptop", [1280, 800], "device"],
+] as const)("on %s it fits, and says what happens without an answer", async (_, size, device) => {
+  await open(size);
+  await expect
+    .element(
+      question.getByText(
+        `An account was signed out on this ${device}, and its phrases are still here. If you close this question, what you learn here is added to that account.`,
+      ),
+    )
+    .toBeVisible();
+  expectNoHorizontalOverflow(question.element());
+  expectTargets(question.element());
+  expectReadable(question.element());
+});
+
+test("closed it is away for today, and changes nothing", async () => {
+  const { calls } = await open();
+  await button("Close").click();
+  await expect.element(question).not.toBeInTheDocument();
+  expect(calls).toEqual(["asked"]);
+});
+
+test("a no leaves the account, and one that failed says so and can be repeated", async () => {
+  let tries = 0;
+  await open(phone, async () => {
+    tries += 1;
+    if (tries === 1) throw new Error("the disk is full");
+  });
+  await button("No, start with an empty app").click();
+  await expect.element(question.getByText("Nothing was changed. Please try again.")).toBeVisible();
+  await button("No, start with an empty app").click();
+  await expect.element(question.getByRole("alert")).not.toBeInTheDocument();
+  expect(tries).toBe(2);
+});
+
+test("a yes opens the sign-in, and after it nothing is asked", async () => {
+  const { api, calls } = await open();
+  await button("Yes, sign in").click();
+  await page.getByRole("textbox", { name: "Email" }).fill(learner.email);
+  await button("Send 6-digit code").click();
+  await page.getByLabelText("6-digit code").fill(signInCode);
+
+  await expect.poll(() => api.session.read()?.email).toBe(learner.email);
+  await expect.element(page.getByRole("dialog")).not.toBeInTheDocument();
+  expect(calls).toEqual([]);
+});

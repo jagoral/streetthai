@@ -53,7 +53,7 @@ test.each([
     await expect
       .element(signOut)
       .toHaveAccessibleDescription(
-        `After you sign out, the app starts empty on this ${device}. A hidden copy can stay here for some time, but the app shows it to nobody else. Your phrases, progress and pass come back when you sign in here again. You may have to enter your name, country, work and food choices again.`,
+        `After you sign out, the app starts empty on this ${device}. Your progress is removed once all of it is in your account. Until then it waits here, unseen. Your phrases, progress and pass come back when you sign in again. You may have to enter your name, country, work and food choices again.`,
       );
     const words = document.body.textContent;
     expect(words).toContain(

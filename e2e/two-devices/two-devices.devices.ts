@@ -177,6 +177,30 @@ test("a sign-out without a signal keeps what was not sent, and sends it after th
   await laptop.expectSaved("hello");
 });
 
+test("after a session has ended the app asks whose account it is, and nothing of somebody else joins it", async ({
+  browser,
+}) => {
+  const [phone, laptop] = await open(browser);
+  const ann = emailOf("ann");
+  await laptop.save("hello");
+  await laptop.signIn(ann);
+  await laptop.page.request.get("/test/end-sessions", { params: { email: ann } });
+
+  await laptop.page.goto("/saved");
+  const question = laptop.page.getByRole("dialog", { name: "Is this your account?" });
+  await question.getByRole("button", { name: "No, start with an empty app" }).click();
+  await laptop.expectEmptyStart();
+  await laptop.start();
+  await laptop.save("sorry");
+
+  await laptop.signIn(ann);
+  const claim = laptop.page.getByRole("dialog", { name: "Is this phrase yours?" });
+  await claim.getByRole("button", { name: "No, it is not mine" }).click();
+  await laptop.expectSaved("hello");
+  await phone.signIn(ann);
+  await phone.expectSaved("hello");
+});
+
 test("two tabs of one laptop save, and after a sign-out in one the other shows nothing of it", async ({
   browser,
 }) => {

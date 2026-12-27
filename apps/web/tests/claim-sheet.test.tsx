@@ -55,7 +55,7 @@ test.each([
   await expect
     .element(
       sheet.getByText(
-        `12 phrases were opened and 3 were saved on this ${device} without an account. ${ofMany} You can also answer later in Settings.`,
+        `12 phrases were opened and 3 were saved on this ${device} without an account. ${ofMany.replace("phone", device)} You can also answer later in Settings.`,
       ),
     )
     .toBeVisible();
@@ -65,8 +65,8 @@ test.each([
 });
 
 const nothingYet = "Until you say yes, nothing is added to your account.";
-const ofOne = `${nothingYet} If it is not yours, the owner can sign in here and add it.`;
-const ofMany = `${nothingYet} If they are not yours, the owner can sign in here and add them.`;
+const ofOne = `${nothingYet} If it is not yours, it stays on this phone, and the owner can sign in here and add it.`;
+const ofMany = `${nothingYet} If they are not yours, they stay on this phone, and the owner can sign in here and add them.`;
 
 test.each([
   [

@@ -141,9 +141,34 @@ export async function partFromUnsure({
   return mustLoad;
 }
 
-/** Whether this tab shows the progress of an account although nobody is signed in, as after a session has ended. */
-export function showsLeftProgress(area: Area, session: Pick<SessionStore, "read">): boolean {
-  return session.read() === null && isLeftHere(area);
+/**
+ * Whether this tab shows the progress of an account although nobody is signed in, as after a session has ended. In the
+ * moment between a sign-out and the load after it, another area is the current one already.
+ */
+export function showsLeftProgress(
+  { area, openAll }: Pick<SharedBrowser, "area" | "openAll">,
+  session: Pick<SessionStore, "read">,
+): boolean {
+  if (session.read() !== null || !isLeftHere(area)) return false;
+  return (openAll().getItem(areaKey) ?? "") === area.prefix();
+}
+
+/**
+ * Makes a new, empty area the current one, when somebody says that the progress of an ended session is not theirs. It
+ * stays for its owner, as after a sign-out. Answers whether it was done: not when somebody has signed in meanwhile.
+ * The step is `SignOut` of the model.
+ */
+export async function leaveEndedArea(
+  browser: SharedBrowser,
+  session: Pick<SessionStore, "read">,
+): Promise<boolean> {
+  let isLeft = false;
+  await browser.inTurn(async () => {
+    if (!showsLeftProgress(browser, session)) return;
+    browser.openAll().setItem(areaKey, `area-${browser.newName()}:`);
+    isLeft = true;
+  });
+  return isLeft;
 }
 
 /**
@@ -154,15 +179,16 @@ export function showsLeftProgress(area: Area, session: Pick<SessionStore, "read"
  * model.
  */
 export async function removeLeftProgress(
-  { area, openAll, inTurn, newName }: SharedBrowser,
+  browser: SharedBrowser,
   session: Pick<SessionStore, "read">,
 ): Promise<boolean> {
+  const { area, openAll, inTurn, newName } = browser;
   let isRemoved = false;
   await inTurn(async () => {
     const all = openAll();
     const prefix = area.prefix();
     const before = all.getItem(areaKey);
-    if ((before ?? "") !== prefix || !showsLeftProgress(area, session)) return;
+    if (!showsLeftProgress(browser, session)) return;
     all.setItem(areaKey, `area-${newName()}:`);
     try {
       all.setItem(prefix + removedKey, "1");

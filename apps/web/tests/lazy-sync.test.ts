@@ -21,15 +21,21 @@ function open(change: Partial<Sync> = {}, sleep: (ms: number) => Promise<void> =
     sendLast: say("send last"),
     findUnclaimed: async () => question,
     findAllUnclaimed: async () => [question],
-    left: { isThere: () => true, isAllSent: async () => true, remove: say("remove") },
+    left: { isAllSent: async () => true, remove: say("remove"), leave: say("leave") },
     ...change,
   };
   const session = createSessionStore();
   session.write({ learnerId: "id", email: "ann", token: "t" });
+  const all = mapStorage();
   const isFree = Promise.withResolvers<void>();
   const loads = { failures: 0, count: 0 };
+  const phone = { today: "2026-12-27" };
   const lazy = createLazySync(
-    { area: createArea(() => mapStorage()), loadAnew: () => void calls.push("load anew") },
+    {
+      area: createArea(() => all),
+      openAll: () => all,
+      loadAnew: () => void calls.push("load anew"),
+    },
     session,
     async () => {
       loads.count += 1;
@@ -38,8 +44,9 @@ function open(change: Partial<Sync> = {}, sleep: (ms: number) => Promise<void> =
     },
     sleep,
     () => isFree.promise,
+    () => phone.today,
   );
-  return { lazy, calls, loads, session, isFree: isFree.resolve };
+  return { lazy, calls, loads, session, all, phone, isFree: isFree.resolve };
 }
 
 test("nothing loads before the page is ready, and a second start does nothing", async () => {
@@ -79,4 +86,22 @@ test("a sign-out waits three seconds at most, and no fault stops it", async () =
   const broken = open();
   broken.loads.failures = 1;
   await expect(broken.lazy.sendLast()).resolves.toBeUndefined();
+});
+
+test("after a session has ended the app asks once a day whose account it is, and never a guest", () => {
+  const { lazy, session, all, phone } = open();
+  all.setItem("streetthai.owner.v1", "id");
+  expect(lazy.left.isToAsk(), "while somebody is signed in").toBe(false);
+  session.write(null);
+  expect(lazy.left.isToAsk()).toBe(true);
+  lazy.left.noteAsked();
+  expect(lazy.left.isToAsk()).toBe(false);
+  phone.today = "2026-12-28";
+  expect(lazy.left.isToAsk()).toBe(true);
+
+  all.setItem("streetthai.area.v1", "area-next:");
+  expect(lazy.left.isToAsk(), "in the moment after a sign-out").toBe(false);
+  const guest = open();
+  guest.session.write(null);
+  expect(guest.lazy.left.isToAsk()).toBe(false);
 });

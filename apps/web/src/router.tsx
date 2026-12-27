@@ -231,6 +231,7 @@ export function getRouter() {
       },
       clock.sleep,
       lineIsFree,
+      metDays.today,
     );
     router.update({ context: { ...router.options.context, progressSync } });
   }
