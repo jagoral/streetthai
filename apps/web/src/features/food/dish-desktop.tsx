@@ -1,7 +1,7 @@
 import type { Dish, OrderChange, OrderChangeId, ShortOrders, Voice } from "@streetthai/content";
 import { Link, linkOptions, useHydrated, useNavigate } from "@tanstack/react-router";
 import { cn } from "../../lib/utils.ts";
-import { hiddenUnderHeadForLikes } from "../../components/device-marks.tsx";
+import { hiddenUnderHeadForFood } from "../../components/device-marks.tsx";
 import {
   useEffect,
   useImperativeHandle,
@@ -32,7 +32,7 @@ import { dishListName } from "./dish-list-name.ts";
 import { DishPlate } from "./dish-plate.tsx";
 import { dishWayBack, type DishSearch } from "./dish-way-back.ts";
 import { notEverything } from "./dish-words.ts";
-import { useFoodLikes, type FoodLikesStore } from "./food-likes.ts";
+import type { FoodMemoryStore } from "./food-memory.ts";
 import { InEveryDish } from "./in-every-dish.tsx";
 import { NotEverything } from "./not-everything.tsx";
 import { LivingPlate } from "./living-plate.tsx";
@@ -54,8 +54,8 @@ export interface DishDesktopProps {
   slower: SlowerStore;
   voice: Voice;
   memory: StageMemory;
-  /** What the Learner likes, which every dish opens with. */
-  likes: FoodLikesStore;
+  /** Keeps the order of each dish, and what the Learner asks for in every one. */
+  food: FoodMemoryStore;
   motion?: RideMotion | undefined;
   /** Where the dish was opened. Back leads there, also from the next dish. */
   search?: DishSearch;
@@ -72,7 +72,7 @@ export function DishDesktop({
   dishes,
   dish,
   memory,
-  likes,
+  food,
   search = {},
   onBack,
   changes = noChanges,
@@ -80,12 +80,7 @@ export function DishDesktop({
   voice,
   ...rest
 }: DishDesktopProps) {
-  const said = useDishOrder(
-    { dish, changes, short },
-    voice,
-    memory.dishOrders,
-    useFoodLikes(likes),
-  );
+  const said = useDishOrder({ dish, changes, short }, voice, food);
   const settled = useHydrated();
   const [pressed, setPressed] = useState<{ slug: string; id: OrderChangeId }>();
   const sound = useRef<OrderSound>(null);
@@ -120,7 +115,7 @@ export function DishDesktop({
         data-settled={settled}
         className={cn(
           "tablecloth flex w-[46%] shrink-0 flex-col px-10 pt-4 pb-8 tall:snug:px-14 tall:pt-6 tall:pb-10 grand:px-22",
-          hiddenUnderHeadForLikes,
+          hiddenUnderHeadForFood,
         )}
       >
         <div className="-ml-3 flex min-h-11 shrink-0 items-center gap-2">
@@ -172,8 +167,9 @@ export function DishDesktop({
           <InEveryDish
             dish={dish}
             said={said}
-            store={likes}
+            store={food}
             pressed={pressed?.slug === slug ? pressed.id : undefined}
+            onPress={(id) => setPressed({ slug, id })}
           />
         </div>
         <SameKind dishes={dishes} dish={dish} plateOf={said.plateOf} search={search} />
@@ -284,7 +280,7 @@ function Order({ dish, said, sound: handle, audio, slower, voice, motion }: Orde
     audio,
     lines: said.lines,
     names: said.lineNames,
-    opensWith: said.likedNames,
+    opensWith: said.opensWith,
     playbackRate,
     motion,
   });
@@ -296,7 +292,7 @@ function Order({ dish, said, sound: handle, audio, slower, voice, motion }: Orde
       data-settled={useHydrated()}
       className={cn(
         "flex min-w-0 flex-1 flex-col overflow-y-auto px-10 pt-2 pb-2.5 tall:snug:px-14 tall:pt-7 tall:pb-6 grand:px-20 grand:pt-12",
-        hiddenUnderHeadForLikes,
+        hiddenUnderHeadForFood,
       )}
     >
       <div className="flex shrink-0 flex-wrap items-baseline justify-between gap-x-4">

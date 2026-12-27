@@ -11,13 +11,13 @@ import type { DishMeat } from "@streetthai/content/dish-orders";
 import { useState } from "react";
 import { amountOf } from "./order-amount.ts";
 import {
-  isSamePlate,
-  likedPlate,
-  noLikes,
-  ordersAfterLikes,
-  type FoodLikes,
-} from "./food-likes.ts";
-import { changesOf, isMoreMeat } from "./lighter.ts";
+  afterOrder,
+  insteadOf,
+  plateIn,
+  useFoodMemory,
+  type FoodMemoryStore,
+} from "./food-memory.ts";
+import { changesOf, isMoreMeat, moreOf } from "./lighter.ts";
 import { orderParts } from "./order-parts.ts";
 import { hasPlateWith } from "./living-plate.tsx";
 
@@ -63,10 +63,8 @@ export interface DishOrder {
   readonly lines: readonly DishSentence[];
   /** What each of `lines` is, whoever says it. */
   readonly lineNames: readonly string[];
-  /** The names of the lines that the dish opens with, because the Learner likes it that way. */
-  readonly likedNames: readonly string[];
-  /** Gives every order what the Learner likes now. What they changed by hand stays. */
-  readonly follow: (next: FoodLikes) => void;
+  /** The names of the lines that the dish opened with, and not those that a press brought in since. */
+  readonly opensWith: readonly string[];
   /** What was chosen for a dish, also for one that is not open. */
   readonly plateOf: (slug: string) => OrderedPlate;
 }
@@ -88,27 +86,29 @@ export interface LongerOrder {
 }
 
 /**
- * What a Learner says for a dish: the order, and every change after it. `kept` holds what was chosen for each dish
- * until the app is loaded again, so that a look at another dish or another page loses none of it. A dish that nobody
- * has touched has what the Learner likes.
+ * What a Learner says for a dish: the order, and every change after it. `store` keeps the order of each dish, and a dish
+ * that nobody has changed has what they ask for in every dish.
  */
 export function useDishOrder(
   { dish, changes: usual = noChanges, short }: DishSpeech,
   voice: Voice,
-  kept?: Map<string, OrderedPlate>,
-  likes: FoodLikes = noLikes,
+  store: FoodMemoryStore,
 ): DishOrder {
   const { slug } = dish;
-  const [asked, setAsked] = useState<ReadonlyMap<string, OrderedPlate>>(() => new Map(kept));
+  const memory = useFoodMemory(store);
   const choices = choicesOf(slug, short);
-  const liked = offeredOf(likedPlate(slug, likes), choices);
-  const plateOf = (other: string) =>
-    asked.get(other) ?? (other === slug ? liked : likedPlate(other, likes));
+  const plateOf = (other: string) => {
+    const plate = plateIn(memory, other);
+    return other === slug ? offeredOf(plate, choices) : plate;
+  };
   const plate = plateOf(slug);
   const changes = changesOf(slug, plate.meat, usual);
-  const put = (now: OrderedPlate) => {
-    kept?.set(slug, now);
-    setAsked((last) => new Map([...last, [slug, now]]));
+  const [brought, setBrought] = useState<Brought>({ slug, names: [] });
+  const isNew = (name: string) => brought.slug === slug && brought.names.includes(name);
+  const put = (now: OrderedPlate, name: string | undefined) => {
+    store.set(afterOrder(store.get(), slug, now));
+    if (name === undefined) return;
+    setBrought((last) => ({ slug, names: [...(last.slug === slug ? last.names : []), name] }));
   };
   const chosen = plate.chosen.flatMap((id) => changes.find((change) => change.id === id) ?? []);
   const full = dish.sentences[voice];
@@ -117,6 +117,7 @@ export function useDishOrder(
   const order = ordered?.lines[voice] ?? full;
   const about = choices.length === 0 ? undefined : short;
   const isUsual = ordered === undefined || ordered === short?.orders[0];
+  const lineNames = [ordered?.id ?? slug, ...chosen.map(({ id }) => id)];
   return {
     name: about?.name ?? dish.name,
     description: about?.description ?? dish.description,
@@ -129,49 +130,33 @@ export function useDishOrder(
     otherMeat: isUsual ? undefined : ordered.choice?.name,
     choices,
     choice: choices.length === 0 ? undefined : ordered,
-    choose: ({ choice }) =>
-      put({
-        chosen: plate.chosen.map((id) =>
-          isMoreMeat(id) ? (`more-${choice?.meat ?? "minced-pork"}` as OrderChangeId) : id,
-        ),
-        meat: choice?.meat,
-      }),
+    choose({ choice, id }) {
+      const meat = choice === choices[0]?.choice ? undefined : choice?.meat;
+      const more = moreOf(meat);
+      put({ chosen: plate.chosen.map((one) => (isMoreMeat(one) ? more : one)), meat }, id);
+    },
     changes,
     chosen,
     toggle(id) {
       const isIn = plate.chosen.includes(id);
       const others = plate.chosen.filter((other) => other !== id && other !== insteadOf.get(id));
-      put({
-        ...plate,
-        chosen: isIn ? plate.chosen.filter((other) => other !== id) : [...others, id],
-      });
+      const chosen = isIn ? plate.chosen.filter((other) => other !== id) : [...others, id];
+      put({ ...plate, chosen }, isIn ? undefined : id);
     },
     lines: [order, ...chosen.map(({ lines }) => lines[voice])],
-    lineNames: [ordered?.id ?? slug, ...chosen.map(({ id }) => id)],
-    likedNames: [
-      choices.find(({ choice }) => choice?.meat === liked.meat)?.id ?? short?.orders[0].id ?? slug,
-      ...liked.chosen,
-    ],
-    follow(next) {
-      const orders = new Map(ordersAfterLikes(asked, likes, next));
-      if (!isSamePlate(plate, likedPlate(slug, next))) orders.set(slug, plate);
-      if (kept !== undefined) keepOrders(kept, orders);
-      setAsked(orders);
-    },
+    lineNames,
+    opensWith: lineNames.filter((name) => !isNew(name)),
     plateOf,
   };
 }
 
-/** Puts `orders` in the place of everything that is kept. */
-export function keepOrders(
-  kept: Map<string, OrderedPlate>,
-  orders: ReadonlyMap<string, OrderedPlate>,
-): void {
-  kept.clear();
-  for (const [slug, order] of orders) kept.set(slug, order);
+/** What was brought into the order of the dish `slug` since it opened. */
+interface Brought {
+  readonly slug: string;
+  readonly names: readonly string[];
 }
 
-/** The liked plate without a meat that has no line, because a plate must never show another meat than the order says. */
+/** The plate without a meat that has no line, because a plate must never show another meat than the order says. */
 function offeredOf(plate: OrderedPlate, choices: readonly ShortOrder[]): OrderedPlate {
   const isOffered = choices.some(({ choice }) => choice?.meat === plate.meat);
   return isOffered ? plate : { chosen: plate.chosen };
@@ -201,9 +186,3 @@ function rowsOf(order: DishSentence): readonly ThaiRow[] {
 }
 
 const noChanges: readonly OrderChange[] = [];
-
-/** Changes that say two different things about the chili, so that one takes the place of the other. */
-const insteadOf: ReadonlyMap<OrderChangeId, OrderChangeId> = new Map([
-  ["less-spicy", "no-chili"],
-  ["no-chili", "less-spicy"],
-]);

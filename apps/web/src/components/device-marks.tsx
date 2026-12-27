@@ -2,7 +2,7 @@ import { ScriptOnce, useHydrated } from "@tanstack/react-router";
 import { useEffect } from "react";
 import { lastAccessKey } from "../billing/last-access.ts";
 import { politeWordKey } from "../db/learner-voice-store.ts";
-import { foodLikesKey } from "../features/food/food-likes.ts";
+import { foodMemoryKey } from "../features/food/food-memory.ts";
 import { soundsMarkKey } from "../features/sounds/sounds-mark.ts";
 import { placesKey } from "../features/topics/places.ts";
 import { readInArea } from "../lib/area.ts";
@@ -23,10 +23,10 @@ export function DeviceMarks() {
 export const politeMark = `try{if(/^ka/.test(${readInArea(politeWordKey)}))document.documentElement.dataset.polite="ka"}catch(e){}`;
 
 /**
- * Marks the page of a Learner who has Food Likes, before it is painted. The HTML of Food and of a dish shows the
- * usual list and the usual order, so what the likes change stays hidden, in its place, until the app has put it right.
+ * Marks the page of a Learner whose Food was kept, before it is painted. The HTML of Food and of a dish shows the
+ * usual list and the usual order, so what the app remembers stays hidden, in its place, until the app has put it right.
  */
-export const likesMark = `try{if(${readInArea(foodLikesKey)})document.documentElement.dataset.likes=""}catch(e){}`;
+export const foodMark = `try{if(${readInArea(foodMemoryKey)})document.documentElement.dataset.food=""}catch(e){}`;
 
 /** Spread it on an element whose words, sound or state depend on the Learner's voice. */
 export function useVoiced(): VoicedMark {
@@ -50,12 +50,12 @@ export const hiddenForAccess = "in-data-[had-pass]:data-[settled=false]:invisibl
 /** Hides the row of the Sound Spelling intro on a device where it was finished or hidden. */
 export const hiddenForSounds = "in-data-[sounds]:hidden";
 
-/** Hides what the Food Likes change. */
-export const hiddenForLikes = "in-data-[likes]:data-[settled=false]:invisible";
+/** Hides what the Food keeps. */
+export const hiddenForFood = "in-data-[food]:data-[settled=false]:invisible";
 
-/** Hides everything in an element that the Food Likes change, but not its first child, which is its head. */
-export const hiddenUnderHeadForLikes =
-  "in-data-[likes]:data-[settled=false]:[&>*:not(:first-child)]:invisible";
+/** Hides everything in an element that the Food keeps, but not its first child, which is its head. */
+export const hiddenUnderHeadForFood =
+  "in-data-[food]:data-[settled=false]:[&>*:not(:first-child)]:invisible";
 
 /** Once nothing waits, because the browser would look for waiting parts again with every frame of the ball. */
 function dropPoliteMark(): void {

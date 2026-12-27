@@ -32,7 +32,7 @@ export function changesOf(
   meat: DishMeat | undefined,
   changes: readonly OrderChange[],
 ): readonly OrderChange[] {
-  const more = slug === "pad-kra-pao" ? [`more-${meat ?? "minced-pork"}` as OrderChangeId] : [];
+  const more = slug === "pad-kra-pao" ? [moreOf(meat)] : [];
   return [
     ...changes,
     ...[...(lighter[slug] ?? []), ...more]
@@ -40,6 +40,10 @@ export function changesOf(
       .map(lineOf)
       .map((line) => (more.includes(line.id) ? { ...line, name: "More meat" } : line)),
   ];
+}
+
+export function moreOf(meat: DishMeat | undefined): OrderChangeId {
+  return `more-${meat ?? "minced-pork"}` as OrderChangeId;
 }
 
 export function isMoreMeat(id: OrderChangeId): boolean {

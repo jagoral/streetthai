@@ -12,7 +12,7 @@ import {
 } from "react";
 import { NavGlyph, navItems } from "../../components/nav-items.tsx";
 import { prefersReducedMotion } from "../../lib/reduced-motion.ts";
-import { hiddenForLikes, hiddenUnderHeadForLikes } from "../../components/device-marks.tsx";
+import { hiddenForFood, hiddenUnderHeadForFood } from "../../components/device-marks.tsx";
 import { cn } from "../../lib/utils.ts";
 import type { StageMemory } from "../../stage/stage-memory.ts";
 import { useIsDesktop } from "../../stage/stage-window.ts";
@@ -20,14 +20,12 @@ import { dishListName } from "./dish-list-name.ts";
 import { dishGroups, inMenuOrder, type DishGroup } from "./dish-groups.ts";
 import { DishPlate, isWithoutPicture } from "./dish-plate.tsx";
 import {
-  hasLikes,
-  likedPlate,
-  likedMeatFirst,
-  likesInWords,
+  inWords,
   orderInWords,
-  useFoodLikes,
-  type FoodLikesStore,
-} from "./food-likes.ts";
+  plateIn,
+  useFoodMemory,
+  type FoodMemoryStore,
+} from "./food-memory.ts";
 import type { OrderedPlate } from "./use-dish-order.ts";
 import { LivingPlate } from "./living-plate.tsx";
 import { livingPlateFiles } from "./pictures/files.ts";
@@ -48,8 +46,8 @@ import { Chili, SideDish } from "./taste-marks.tsx";
 export interface FoodMenuProps {
   dishes: readonly Dish[];
   memory: StageMemory;
-  /** What the Learner likes, which Food opens with. */
-  likes: FoodLikesStore;
+  /** Keeps the taste buttons, and what the Learner asks for. */
+  food: FoodMemoryStore;
 }
 
 /**
@@ -57,18 +55,15 @@ export interface FoodMenuProps {
  * plates around it. Above them a Learner chooses by taste, and then only the dishes that suit stand there, all
  * alike and with their taste. On a desktop the menu is one stop for Tab, which the arrow keys move, and coming back the focus is on the dish that was open.
  */
-export function FoodMenu({ dishes, memory, likes: store }: FoodMenuProps) {
+export function FoodMenu({ dishes, memory, food }: FoodMenuProps) {
   const settled = useHydrated();
   const isDesktop = useIsDesktop();
   const menu = useRef<HTMLDivElement>(null);
   const choices = useRef<HTMLDivElement>(null);
-  const likes = useFoodLikes(store);
-  const groups = useMemo(() => dishGroups(likedMeatFirst(dishes, likes)), [dishes, likes]);
-  const chosen = memory.foodChoice ?? likes.tastes;
-  const found = useMemo(
-    () => likedMeatFirst(suiting(inMenuOrder(dishes), chosen), likes),
-    [dishes, chosen, likes],
-  );
+  const kept = useFoodMemory(food);
+  const groups = useMemo(() => dishGroups(dishes), [dishes]);
+  const chosen = memory.foodChoice ?? kept.tastes;
+  const found = useMemo(() => suiting(inMenuOrder(dishes), chosen), [dishes, chosen]);
   const [lastStop, setStop] = useState(() => memory.lastOpen.get(dishListName));
   const stop = found.some(({ slug }) => slug === lastStop) ? lastStop : found[0]?.slug;
 
@@ -92,7 +87,7 @@ export function FoodMenu({ dishes, memory, likes: store }: FoodMenuProps) {
 
   function choose(next: readonly TasteChoice[]) {
     memory.foodChoice = undefined;
-    store.set({ ...likes, tastes: next });
+    food.set({ ...kept, tastes: next });
     const start = (menu.current?.offsetTop ?? 0) - (choices.current?.offsetHeight ?? 0);
     if (window.scrollY > start) window.scrollTo({ top: start, behavior: "instant" });
   }
@@ -104,7 +99,7 @@ export function FoodMenu({ dishes, memory, likes: store }: FoodMenuProps) {
       isStar={isStar}
       isStop={!isDesktop || dish.slug === stop}
       withTaste={chosen.length > 0}
-      order={memory.dishOrders.get(dish.slug) ?? likedPlate(dish.slug, likes)}
+      order={plateIn(kept, dish.slug)}
       onFocus={() => setStop(dish.slug)}
     />
   );
@@ -116,7 +111,7 @@ export function FoodMenu({ dishes, memory, likes: store }: FoodMenuProps) {
       data-settled={settled}
       className={cn(
         "min-h-dvh bg-background px-6 pt-[env(safe-area-inset-top,0px)] pb-(--tab-clear) text-foreground max-[359px]:px-4 lg:px-10 lg:pt-8 snug:px-14 grand:px-22 grand:pt-11",
-        hiddenUnderHeadForLikes,
+        hiddenUnderHeadForFood,
       )}
     >
       <header>
@@ -133,11 +128,11 @@ export function FoodMenu({ dishes, memory, likes: store }: FoodMenuProps) {
             data-settled={settled}
             className={cn(
               "pb-2 text-ui-lead text-pretty lg:pt-1 lg:pb-0 lg:text-ui-lead-lg grand:text-[1.4375rem] grand:leading-7.75",
-              hiddenForLikes,
+              hiddenForFood,
             )}
           >
-            {hasLikes(likes)
-              ? `In every dish you ask for ${likesInWords(likes)}. Open a dish to change it.`
+            {kept.everywhere.length > 0
+              ? `In every dish you ask for ${inWords(kept.everywhere)}. Open a dish to change it.`
               : "Open a dish to learn how to order it in Thai."}
           </p>
         )}
@@ -448,7 +443,7 @@ interface MenuItemProps {
   readonly isStop: boolean;
   /** Whether all words of its taste stand under its name. Else only what can be hot stands there. */
   readonly withTaste: boolean;
-  /** What its order asks for now, from what the Learner likes or chose. */
+  /** What its order asks for now, from what the Learner chose for it or for every dish. */
   readonly order: OrderedPlate;
   readonly onFocus: () => void;
 }

@@ -12,7 +12,7 @@ import { browserFreeSpace, createKeptClips, soundAddress } from "./audio/kept-cl
 import { createPartPlayer, unlockOnFirstTap } from "./audio/part-player.ts";
 import { createSlowerStore } from "./audio/slower-store.ts";
 import { putThaiFirst } from "./audio/thai-first.ts";
-import { createFoodLikes } from "./features/food/food-likes.ts";
+import { createFoodMemory } from "./features/food/food-memory.ts";
 import { createAccessStore } from "./billing/access-store.ts";
 import { createHttpBillingApiClient } from "./billing/api-client.ts";
 import { createSystemClock } from "./billing/clock.ts";
@@ -115,7 +115,7 @@ export function getRouter() {
     clickSoundsSetting: createClickSoundsSetting(openDeviceStorage),
     englishFirst: createEnglishFirst(openDeviceStorage),
     numbersFirst: createNumbersFirst(openDeviceStorage),
-    foodLikes: createFoodLikes(area.openStorage),
+    food: createFoodMemory(area.openStorage),
     meaningsSetting: createMeaningsSetting(openDeviceStorage),
     slower: createSlowerStore(),
     clock,

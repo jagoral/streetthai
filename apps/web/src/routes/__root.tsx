@@ -1,4 +1,4 @@
-import type { FoodLikesStore } from "../features/food/food-likes.ts";
+import type { FoodMemoryStore } from "../features/food/food-memory.ts";
 import { designTokens } from "@streetthai/ui";
 import {
   HeadContent,
@@ -23,7 +23,7 @@ import type { Clock } from "../billing/clock.ts";
 import type { LastAccess } from "../billing/last-access.ts";
 import type { PaddleCheckoutAdapter } from "../billing/paddle-adapter.ts";
 import { AppFrame } from "../components/app-shell.tsx";
-import { likesMark, politeMark } from "../components/device-marks.tsx";
+import { foodMark, politeMark } from "../components/device-marks.tsx";
 import { ThemeProvider } from "../components/theme-provider.tsx";
 import type { DbConnection } from "../db/use-street-thai-db.ts";
 import { RailAccount } from "../features/account/rail-account.tsx";
@@ -60,7 +60,7 @@ export interface RouterContext {
   clickSoundsSetting: ClickSoundsSetting;
   englishFirst: EnglishFirst;
   numbersFirst: NumbersFirst;
-  foodLikes: FoodLikesStore;
+  food: FoodMemoryStore;
   meaningsSetting: MeaningsSetting;
   slower: SlowerStore;
   clock: Clock;
@@ -161,7 +161,7 @@ function RootDocument({ children }: RootDocumentProps) {
       </head>
       <body>
         {import.meta.env.SSR && <ScriptOnce>{loadingScript}</ScriptOnce>}
-        <ThemeProvider beforePaint={import.meta.env.SSR ? `${politeMark}${likesMark}` : ""}>
+        <ThemeProvider beforePaint={import.meta.env.SSR ? `${politeMark}${foodMark}` : ""}>
           {children}
         </ThemeProvider>
         <Scripts />

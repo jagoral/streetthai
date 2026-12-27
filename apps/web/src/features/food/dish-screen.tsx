@@ -7,15 +7,14 @@ import { iconButtonClassName } from "../../components/action-class.ts";
 import { Chevron } from "../../components/chevron.tsx";
 import { ScreenFrame } from "../../components/screen-frame.tsx";
 import { slowerRate } from "../../components/slower-toggle.tsx";
-import { hiddenForLikes, hiddenUnderHeadForLikes } from "../../components/device-marks.tsx";
+import { hiddenForFood, hiddenUnderHeadForFood } from "../../components/device-marks.tsx";
 import { cn } from "../../lib/utils.ts";
 import type { RideMotion } from "../../ride/ride-motion.ts";
 import { isPlainClick } from "../../stage/list-stage.tsx";
-import type { StageMemory } from "../../stage/stage-memory.ts";
 import { SoundsLink, soundsTitle } from "../sounds/sounds-link.tsx";
 import { Added, AddToOrder } from "./add-to-order.tsx";
 import { dishWayBack, type DishSearch } from "./dish-way-back.ts";
-import { createFoodLikes, useFoodLikes, type FoodLikesStore } from "./food-likes.ts";
+import type { FoodMemoryStore } from "./food-memory.ts";
 import { InEveryDish } from "./in-every-dish.tsx";
 import { LivingPlate } from "./living-plate.tsx";
 import { LongerWay, LongerWayButton } from "./longer-way.tsx";
@@ -38,10 +37,8 @@ export interface DishScreenProps {
   slower: SlowerStore;
   voice: Voice;
   motion?: RideMotion | undefined;
-  /** Keeps the order for the way back from another page. */
-  memory?: Pick<StageMemory, "dishOrders">;
-  /** What the Learner likes, which the dish opens with. */
-  likes?: FoodLikesStore;
+  /** Keeps the order of each dish, and what the Learner asks for in every one. */
+  food: FoodMemoryStore;
   /** Where the dish was opened. Back leads there. */
   search?: DishSearch;
   /** Hears that Back leads away. */
@@ -61,26 +58,20 @@ export function DishScreen({
   slower,
   voice,
   motion,
-  memory,
-  likes = unlikely,
+  food,
   search = {},
   onBack,
 }: DishScreenProps) {
   const { slug, kind, note } = dish;
   const back = dishWayBack(search);
-  const said = useDishOrder(
-    { dish, changes, short },
-    voice,
-    memory?.dishOrders,
-    useFoodLikes(likes),
-  );
+  const said = useDishOrder({ dish, changes, short }, voice, food);
   const { chosen, lines, longer, isUsual } = said;
   const playbackRate = useSlower(slower) ? slowerRate : 1;
   const sound = useOrderSound({
     audio,
     lines,
     names: said.lineNames,
-    opensWith: said.likedNames,
+    opensWith: said.opensWith,
     playbackRate,
     motion,
   });
@@ -108,7 +99,7 @@ export function DishScreen({
           data-settled={settled}
           className={cn(
             "tablecloth @container flex flex-col items-center rounded-b-4xl pt-2 pb-3 compact:pt-1.5 short:pb-2",
-            hiddenUnderHeadForLikes,
+            hiddenUnderHeadForFood,
           )}
         >
           <div className="flex w-full flex-wrap items-center gap-y-1 pr-2.5 pl-1">
@@ -149,7 +140,13 @@ export function DishScreen({
               sound.stop();
             }}
           />
-          <InEveryDish dish={dish} said={said} store={likes} pressed={pressed} />
+          <InEveryDish
+            dish={dish}
+            said={said}
+            store={food}
+            pressed={pressed}
+            onPress={setPressed}
+          />
         </div>
       }
       footerClassName="z-20 bg-background before:pointer-events-none before:absolute before:inset-x-0 before:bottom-full before:h-4 before:bg-linear-to-t before:from-background before:to-transparent pt-2 pb-[max(20px,env(safe-area-inset-bottom,0px))] compact:pb-[max(12px,env(safe-area-inset-bottom,0px))] short:pt-1.5 short:pb-[max(8px,env(safe-area-inset-bottom,0px))]"
@@ -164,7 +161,7 @@ export function DishScreen({
         data-settled={settled}
         className={cn(
           "dish-body flex flex-1 flex-col px-6 pt-3 max-[359px]:px-4 compact:pt-2",
-          hiddenForLikes,
+          hiddenForFood,
         )}
       >
         <p data-slot="dish-description" className="pb-3 text-ui-md text-pretty">
@@ -220,5 +217,3 @@ export function DishScreen({
 }
 
 const noChanges: readonly OrderChange[] = [];
-/** For a page without a place to keep them. */
-const unlikely = createFoodLikes(() => ({ getItem: () => null, setItem: () => {} }));

@@ -27,7 +27,7 @@ export const Route = createFileRoute("/food/$slug")({
 
 function DishPage() {
   const { dish, changes, short, dishes } = Route.useLoaderData();
-  const { audio, db, foodLikes, listScroll, slower, stage } = Route.useRouteContext();
+  const { audio, db, food, listScroll, slower, stage } = Route.useRouteContext();
   const { voice } = useLearnerVoiceChoice(db);
   const learner = useLearner(db);
   useEarlyTap(learner.isKnown ? learner.voice !== undefined : undefined);
@@ -39,8 +39,8 @@ function DishPage() {
       <EarlyTapSound />
       <AskPoliteWord />
       <ByWidth
-        phone={<DishScreen key={dish.slug} {...order} memory={stage} likes={foodLikes} />}
-        desktop={<DishDesktop {...order} dishes={dishes} memory={stage} likes={foodLikes} />}
+        phone={<DishScreen key={dish.slug} {...order} food={food} />}
+        desktop={<DishDesktop {...order} dishes={dishes} memory={stage} food={food} />}
       />
     </>
   );

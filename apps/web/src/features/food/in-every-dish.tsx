@@ -1,32 +1,34 @@
 import { orderChanges, type Dish, type OrderChangeId } from "@streetthai/content";
 import {
-  afterWish,
-  likedWishes,
-  likedWithoutLine,
-  useFoodLikes,
-  type FoodLikesStore,
-} from "./food-likes.ts";
+  afterEverywhere,
+  everywhereWishes,
+  missingHere,
+  useFoodMemory,
+  type FoodMemoryStore,
+} from "./food-memory.ts";
 import type { DishOrder } from "./use-dish-order.ts";
 
 export interface InEveryDishProps {
   readonly dish: Dish;
   readonly said: DishOrder;
-  readonly store: FoodLikesStore;
+  readonly store: FoodMemoryStore;
   /** The wish that was pressed last on this dish. */
   readonly pressed: OrderChangeId | undefined;
+  /** Hears a press on a tick box, which then stays there. */
+  readonly onPress: (id: OrderChangeId) => void;
 }
 
 /**
  * Under the wishes of a dish: a tick box that asks for the last one in every dish, one for each wish that is already
  * asked for everywhere, and what of these is not in this order.
  */
-export function InEveryDish({ dish, said, store, pressed }: InEveryDishProps) {
-  const likes = useFoodLikes(store);
+export function InEveryDish({ dish, said, store, pressed, onPress }: InEveryDishProps) {
+  const memory = useFoodMemory(store);
   const chosen = said.chosen.map(({ id }) => id);
-  const asked = likedWishes.filter((id) => chosen.includes(id));
+  const asked = everywhereWishes.filter((id) => chosen.includes(id));
   const last = asked.filter((id) => id === pressed);
-  const offered = last.length > 0 ? last : asked.filter((id) => likes.wishes.includes(id));
-  const missing = likedWithoutLine(dish, likes, chosen);
+  const offered = last.length > 0 ? last : asked.filter((id) => memory.everywhere.includes(id));
+  const missing = missingHere(dish, memory, chosen);
   if (said.changes.length === 0 && missing.length === 0) return null;
   return (
     <div
@@ -40,11 +42,10 @@ export function InEveryDish({ dish, said, store, pressed }: InEveryDishProps) {
         >
           <input
             type="checkbox"
-            checked={likes.wishes.includes(id)}
+            checked={memory.everywhere.includes(id)}
             onChange={() => {
-              const next = afterWish(likes, id);
-              said.follow(next);
-              store.set(next);
+              onPress(id);
+              store.set(afterEverywhere(memory, id, dish.slug));
             }}
             className="peer relative size-5.5 appearance-none rounded-md border-2 border-[#112d4e] bg-[#fff] outline-[#112d4e] checked:bg-[#112d4e]"
           />
