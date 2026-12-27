@@ -1,5 +1,11 @@
 import { describe, expect, test } from "vitest";
-import { createContentCatalog, libraryFrom, parseStudioPack, type BuildMode } from "../index.ts";
+import {
+  createContentCatalog,
+  libraryFrom,
+  parseStudioPack,
+  stallPhrases,
+  type BuildMode,
+} from "../index.ts";
 import { committedLibrary } from "../committed.ts";
 import { pack, phraseCard } from "./builders.ts";
 
@@ -28,6 +34,14 @@ describe("the talk at the drinks stall", () => {
       expect([lines.male, lines.female].every(({ clip }) => clip !== undefined)).toBe(true);
       expect(lines.male.wordMeanings?.length).toBeGreaterThan(0);
     }
+  });
+
+  test("asks only for phrases that are free, because its row waits until all of them were opened", () => {
+    const { topics } = createContentCatalog("user-testing", committedLibrary);
+    const free = topics
+      .filter(({ access }) => access === "free")
+      .flatMap(({ scenes }) => scenes.flatMap(({ phrases }) => phrases.map(({ id }) => id)));
+    expect(Object.values(stallPhrases).filter((id) => !free.includes(id))).toEqual([]);
   });
 
   test("finds the seller's lines wherever they stand among the replies", async () => {
