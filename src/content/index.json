@@ -19,7 +19,14 @@
         {
           "id": "when-you-are-stuck",
           "title": "When it gets difficult",
-          "phrases": ["sorry", "no-worries", "dont-understand", "speak-slowly", "say-that-again"]
+          "phrases": [
+            "sorry",
+            "no-worries",
+            "dont-understand",
+            "speak-slowly",
+            "say-that-again",
+            "how-do-you-say"
+          ]
         },
         {
           "id": "buy-something",
@@ -185,6 +192,16 @@
         "tones": {
           "male": "rising",
           "female": "rising"
+        },
+        "replies": 2
+      },
+      {
+        "id": "how-do-you-say",
+        "status": "generated",
+        "meaning": "How do you say “friend” in Thai?",
+        "tones": {
+          "male": "mid",
+          "female": "mid"
         },
         "replies": 2
       },
