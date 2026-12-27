@@ -39,8 +39,11 @@ export interface StageMemory {
   home: SceneSeen | undefined;
   /** Home on a desktop as the Learner left it for the page of its phrase, until another phrase opens. */
   homeVisit: HomeVisit | undefined;
-  /** What the dishes of Food are chosen by, so that they are the same after a look at one of them. */
-  foodChoice: readonly TasteChoice[];
+  /**
+   * What the dishes of Food are chosen by, so that they are the same after a look at one of them. Until a press it is
+   * `undefined`, and Food goes by what the Learner likes.
+   */
+  foodChoice: readonly TasteChoice[] | undefined;
   /** What the Learner chose for each dish, by its slug, so that a look at another page changes no order. */
   readonly dishOrders: Map<string, OrderedPlate>;
 }
@@ -88,7 +91,7 @@ export function createStageMemory(): StageMemory {
     homeMeanings: true,
     home: undefined,
     homeVisit: undefined,
-    foodChoice: [],
+    foodChoice: undefined,
     dishOrders: new Map(),
   };
 }

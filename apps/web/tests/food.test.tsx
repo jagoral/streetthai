@@ -1,3 +1,5 @@
+import { createFoodLikes } from "../src/features/food/food-likes.ts";
+import { mapStorage } from "./map-storage.ts";
 import { voices, type Dish, type DishSentence, type Voice } from "@streetthai/content";
 import { designTokens } from "@streetthai/ui";
 import { useParams } from "@tanstack/react-router";
@@ -24,6 +26,9 @@ import {
   settle,
 } from "./screen-checks.ts";
 import { zoomText } from "./zoom-text.ts";
+
+/** Nobody likes anything yet. */
+const likes = createFoodLikes(() => mapStorage());
 
 const outOfScope = /allerg|safe|save|vegetarian|jee/i;
 const sentences = packDishes().flatMap((dish) => Object.values(dish.sentences));
@@ -495,7 +500,7 @@ function mountFood(
     routes: [
       {
         path: "/food",
-        component: () => <FoodMenu dishes={dishes} memory={memory} />,
+        component: () => <FoodMenu dishes={dishes} likes={likes} memory={memory} />,
       },
       {
         path: "/food/$slug",

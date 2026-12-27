@@ -1,3 +1,4 @@
+import type { FoodLikesStore } from "../features/food/food-likes.ts";
 import { designTokens } from "@streetthai/ui";
 import {
   HeadContent,
@@ -57,6 +58,7 @@ export interface RouterContext {
   clickSoundsSetting: ClickSoundsSetting;
   englishFirst: EnglishFirst;
   numbersFirst: NumbersFirst;
+  foodLikes: FoodLikesStore;
   meaningsSetting: MeaningsSetting;
   slower: SlowerStore;
   clock: Clock;

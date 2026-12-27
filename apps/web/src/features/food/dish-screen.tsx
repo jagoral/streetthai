@@ -14,6 +14,8 @@ import type { StageMemory } from "../../stage/stage-memory.ts";
 import { SoundsLink, soundsTitle } from "../sounds/sounds-link.tsx";
 import { Added, AddToOrder } from "./add-to-order.tsx";
 import { dishWayBack, type DishSearch } from "./dish-way-back.ts";
+import { createFoodLikes, useFoodLikes, type FoodLikesStore } from "./food-likes.ts";
+import { LikesOnDish } from "./likes-on-dish.tsx";
 import { LivingPlate } from "./living-plate.tsx";
 import { LongerWay, LongerWayButton } from "./longer-way.tsx";
 import { NewLineBelow } from "./new-line-below.tsx";
@@ -36,7 +38,9 @@ export interface DishScreenProps {
   voice: Voice;
   motion?: RideMotion | undefined;
   /** Keeps the order for the way back from another page. */
-  memory?: Pick<StageMemory, "dishOrders">;
+  memory?: Pick<StageMemory, "dishOrders" | "foodChoice">;
+  /** What the Learner likes, which the dish opens with. */
+  likes?: FoodLikesStore;
   /** Where the dish was opened. Back leads there. */
   search?: DishSearch;
   /** Hears that Back leads away. */
@@ -57,15 +61,28 @@ export function DishScreen({
   voice,
   motion,
   memory,
+  likes = unlikely,
   search = {},
   onBack,
 }: DishScreenProps) {
   const { slug, kind, note } = dish;
   const back = dishWayBack(search);
-  const said = useDishOrder({ dish, changes, short }, voice, memory?.dishOrders);
+  const said = useDishOrder(
+    { dish, changes, short },
+    voice,
+    memory?.dishOrders,
+    useFoodLikes(likes),
+  );
   const { chosen, lines, longer, isUsual } = said;
   const playbackRate = useSlower(slower) ? slowerRate : 1;
-  const sound = useOrderSound({ audio, lines, names: said.lineNames, playbackRate, motion });
+  const sound = useOrderSound({
+    audio,
+    lines,
+    names: said.lineNames,
+    opensWith: said.likedNames,
+    playbackRate,
+    motion,
+  });
   const spoken = useSpokenLines({
     audio,
     urls: clipsOf(lines),
@@ -122,6 +139,17 @@ export function DishScreen({
             onToggle={(change) => {
               said.toggle(change.id);
               sound.stop();
+            }}
+          />
+          <LikesOnDish
+            slug={slug}
+            plate={said.plateOf(slug)}
+            store={likes}
+            onChange={(next) => {
+              sound.stop();
+              said.forget();
+              if (memory !== undefined) memory.foodChoice = undefined;
+              likes.set(next);
             }}
           />
         </div>
@@ -188,3 +216,5 @@ export function DishScreen({
 }
 
 const noChanges: readonly OrderChange[] = [];
+/** For a page without a place to keep them. */
+const unlikely = createFoodLikes(() => ({ getItem: () => null, setItem: () => {} }));

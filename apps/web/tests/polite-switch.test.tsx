@@ -1,3 +1,5 @@
+import { createFoodLikes } from "../src/features/food/food-likes.ts";
+import { mapStorage } from "./map-storage.ts";
 import type { SpokenLine, Voice } from "@streetthai/content";
 import { useState, type ReactNode } from "react";
 import { afterEach, beforeEach, expect, test } from "vitest";
@@ -29,6 +31,9 @@ import { FakeRideMotion } from "./fake-ride-motion.ts";
 import { homeSource } from "./home-source.ts";
 import { changeTheirVoice, choosePoliteWord } from "./screen-checks.ts";
 import { topicCatalog } from "./topic-library.ts";
+
+/** Nobody likes anything yet. */
+const likes = createFoodLikes(() => mapStorage());
 
 const howMuch = phraseCard("how-much");
 const takeaway = phraseCard("takeaway");
@@ -241,6 +246,7 @@ function Food({ audio, motion }: ScreenProps) {
   return (
     <>
       <DishDesktop
+        likes={likes}
         dishes={[dish]}
         dish={dish}
         audio={audio}

@@ -1,3 +1,5 @@
+import { createFoodLikes } from "../src/features/food/food-likes.ts";
+import { mapStorage } from "./map-storage.ts";
 import {
   createContentCatalog,
   particles,
@@ -31,6 +33,9 @@ import {
   pressButton,
   settle,
 } from "./screen-checks.ts";
+
+/** Nobody likes anything yet. */
+const likes = createFoodLikes(() => mapStorage());
 
 const dishes = packDishes();
 const library = createContentCatalog("internal", committedLibrary);
@@ -369,6 +374,7 @@ function mount(initialPath: string, shown: readonly Dish[] = dishes): MountedFoo
     if (dish === undefined) return null;
     return (
       <DishDesktop
+        likes={likes}
         dishes={shown}
         dish={dish}
         changes={changes.get(dish.slug) ?? []}
@@ -386,7 +392,7 @@ function mount(initialPath: string, shown: readonly Dish[] = dishes): MountedFoo
     routes: [
       {
         path: "/food",
-        component: () => <FoodMenu dishes={shown} memory={memory} />,
+        component: () => <FoodMenu dishes={shown} likes={likes} memory={memory} />,
       },
       { path: "/food/$slug", component: OpenDish },
     ],

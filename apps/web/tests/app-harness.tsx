@@ -54,6 +54,7 @@ import { Route as savedRoute } from "../src/routes/saved.tsx";
 import { Route as helpRoute } from "../src/routes/settings.help.tsx";
 import { Route as soundsRoute } from "../src/routes/sounds.tsx";
 import { Route as topicRoute } from "../src/routes/topics.$id.tsx";
+import { createFoodLikes } from "../src/features/food/food-likes.ts";
 import { focusNewTitles } from "../src/lib/title-focus.ts";
 import { createStageMemory } from "../src/stage/stage-memory.ts";
 import globalCss from "../src/styles.css?inline";
@@ -179,6 +180,7 @@ export async function mountApp(path: string, setup: AppSetup = {}): Promise<Moun
     clickSoundsSetting: clickSoundsSetting(),
     englishFirst: createEnglishFirst(() => window.localStorage),
     numbersFirst: createNumbersFirst(() => localStorage),
+    foodLikes: createFoodLikes(() => localStorage),
     meaningsSetting: createMeaningsSetting(() => localStorage),
     slower: createSlowerStore(),
     clock,

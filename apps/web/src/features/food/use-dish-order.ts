@@ -10,6 +10,7 @@ import type {
 import type { DishMeat } from "@streetthai/content/dish-orders";
 import { useState } from "react";
 import { amountOf } from "./order-amount.ts";
+import { likedPlate, noLikes, type FoodLikes } from "./food-likes.ts";
 import { orderParts } from "./order-parts.ts";
 import { hasPlateWith } from "./living-plate.tsx";
 
@@ -53,6 +54,10 @@ export interface DishOrder {
   readonly lines: readonly DishSentence[];
   /** What each of `lines` is, whoever says it. */
   readonly lineNames: readonly string[];
+  /** The names of the lines that the dish opens with, because the Learner likes it that way. */
+  readonly likedNames: readonly string[];
+  /** Leaves the order of every dish to what the Learner likes. */
+  readonly forget: () => void;
   /** What was chosen for a dish, also for one that is not open. */
   readonly plateOf: (slug: string) => OrderedPlate;
 }
@@ -75,17 +80,20 @@ export interface LongerOrder {
 
 /**
  * What a Learner says for a dish: the order, and every change after it. `kept` holds what was chosen for each dish
- * until the app is loaded again, so that a look at another dish or another page loses none of it.
+ * until the app is loaded again, so that a look at another dish or another page loses none of it. A dish that nobody
+ * has touched has what the Learner likes.
  */
 export function useDishOrder(
   { dish, changes = noChanges, short }: DishSpeech,
   voice: Voice,
   kept?: Map<string, OrderedPlate>,
+  likes: FoodLikes = noLikes,
 ): DishOrder {
   const { slug } = dish;
   const [asked, setAsked] = useState<ReadonlyMap<string, OrderedPlate>>(() => new Map(kept));
-  const plateOf = (other: string) => asked.get(other) ?? usualPlate;
+  const plateOf = (other: string) => asked.get(other) ?? likedPlate(other, likes);
   const plate = plateOf(slug);
+  const liked = likedPlate(slug, likes);
   const put = (now: OrderedPlate) => {
     kept?.set(slug, now);
     setAsked((last) => new Map([...last, [slug, now]]));
@@ -122,6 +130,14 @@ export function useDishOrder(
     },
     lines: [order, ...chosen.map(({ lines }) => lines[voice])],
     lineNames: [ordered?.id ?? slug, ...chosen.map(({ id }) => id)],
+    likedNames: [
+      choices.find(({ choice }) => choice?.meat === liked.meat)?.id ?? short?.orders[0].id ?? slug,
+      ...liked.chosen,
+    ],
+    forget() {
+      kept?.clear();
+      setAsked(new Map());
+    },
     plateOf,
   };
 }
@@ -150,7 +166,6 @@ function rowsOf(order: DishSentence): readonly ThaiRow[] {
 }
 
 const noChanges: readonly OrderChange[] = [];
-const usualPlate: OrderedPlate = { chosen: [] };
 
 /** Changes that say two different things about the chili, so that one takes the place of the other. */
 const insteadOf: ReadonlyMap<OrderChangeId, OrderChangeId> = new Map([

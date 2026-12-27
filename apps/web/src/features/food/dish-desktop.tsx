@@ -30,6 +30,8 @@ import { dishListName } from "./dish-list-name.ts";
 import { DishPlate } from "./dish-plate.tsx";
 import { dishWayBack, type DishSearch } from "./dish-way-back.ts";
 import { notEverything } from "./dish-words.ts";
+import { useFoodLikes, type FoodLikesStore } from "./food-likes.ts";
+import { LikesOnDish } from "./likes-on-dish.tsx";
 import { NotEverything } from "./not-everything.tsx";
 import { LivingPlate } from "./living-plate.tsx";
 import { OrderSlip } from "./order-slip.tsx";
@@ -50,6 +52,8 @@ export interface DishDesktopProps {
   slower: SlowerStore;
   voice: Voice;
   memory: StageMemory;
+  /** What the Learner likes, which every dish opens with. */
+  likes: FoodLikesStore;
   motion?: RideMotion | undefined;
   /** Where the dish was opened. Back leads there, also from the next dish. */
   search?: DishSearch;
@@ -59,13 +63,14 @@ export interface DishDesktopProps {
 
 /**
  * An open dish on a desktop: left the dish on its tablecloth over the other dishes of its kind, right the
- * order. A click on another dish opens it and plays it, the arrow keys go through the whole menu silently, and
+ * order. A click on another dish opens it, the arrow keys go through the whole menu, and
  * Escape goes back to the menu, or to the search that found the dish.
  */
 export function DishDesktop({
   dishes,
   dish,
   memory,
+  likes,
   search = {},
   onBack,
   changes = noChanges,
@@ -73,7 +78,12 @@ export function DishDesktop({
   voice,
   ...rest
 }: DishDesktopProps) {
-  const said = useDishOrder({ dish, changes, short }, voice, memory.dishOrders);
+  const said = useDishOrder(
+    { dish, changes, short },
+    voice,
+    memory.dishOrders,
+    useFoodLikes(likes),
+  );
   const sound = useRef<OrderSound>(null);
   const back = dishWayBack(search);
   const navigate = useNavigate();
@@ -145,6 +155,17 @@ export function DishDesktop({
             onToggle={(change) => {
               said.toggle(change.id);
               sound.current?.stop();
+            }}
+          />
+          <LikesOnDish
+            slug={slug}
+            plate={said.plateOf(slug)}
+            store={likes}
+            onChange={(next) => {
+              sound.current?.stop();
+              said.forget();
+              memory.foodChoice = undefined;
+              likes.set(next);
             }}
           />
         </div>
@@ -256,6 +277,7 @@ function Order({ dish, said, sound: handle, audio, slower, voice, motion }: Orde
     audio,
     lines: said.lines,
     names: said.lineNames,
+    opensWith: said.likedNames,
     playbackRate,
     motion,
   });

@@ -12,6 +12,8 @@ export interface OrderSoundOptions {
   readonly playbackRate: number;
   /** What each line is, so that one in another voice is not a new one. */
   readonly names: readonly string[];
+  /** The names of lines that nobody has just brought in, also when they come after the first render. */
+  readonly opensWith?: readonly string[];
   /** Its frames count the time to say a line. */
   readonly motion?: RideMotion | undefined;
 }
@@ -52,6 +54,7 @@ export function useOrderSound({
   audio,
   lines,
   names,
+  opensWith = [],
   playbackRate,
   motion = browserMotion,
 }: OrderSoundOptions): OrderSound {
@@ -59,7 +62,7 @@ export function useOrderSound({
   const [said, setSaid] = useState<Said | undefined>();
   const [known, setKnown] = useState<ReadonlySet<string>>(() => new Set(names));
   const unheard = names.flatMap((name, place) =>
-    known.has(name) || urlAt(place) === undefined ? [] : place,
+    known.has(name) || opensWith.includes(name) || urlAt(place) === undefined ? [] : place,
   );
   const [last, setLast] = useState(0);
   const [turn, setTurn] = useState(0);
