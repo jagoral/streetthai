@@ -40,6 +40,8 @@ export default defineConfig({
           include: ["**/*.test.tsx", "**/*.browser.test.ts"],
           exclude,
           maxWorkers: "100%",
+          // PLATFORM: vitest@5.1.2 looks every 50 ms by default, so each wait of a test cost up to that much.
+          expect: { poll: { interval: 10 } },
           sequence: { groupOrder: 1 },
           browser: {
             enabled: true,
