@@ -27,14 +27,16 @@ export function offerFrom(
 ): Offer {
   const first = due.filter(({ id }) => missed.has(id)).slice(0, missedADay);
   const rest = due.filter((line) => !first.includes(line));
-  const isNew = ({ met }: OldLine) => met.days === 1;
   const rested = rest
-    .filter((line) => !isNew(line) && restOf(line.met.last, today) >= (line.met.days === 2 ? 2 : 4))
+    .filter(
+      (line) =>
+        !isFirstReturn(line) && restOf(line.met.last, today) >= (line.met.days === 2 ? 2 : 4),
+    )
     .toSorted((one, other) => restOf(other.met.last, today) - restOf(one.met.last, today));
   const [again, ...later] = conversationFirst(rested);
   const others = [
     ...(again === undefined ? [] : [again]),
-    ...conversationFirst(rest.filter(isNew)),
+    ...conversationFirst(rest.filter(isFirstReturn)),
     ...later,
   ];
   const lines = [
@@ -44,6 +46,11 @@ export function offerFrom(
     ...others.slice(oldLinesBefore - missedBefore),
   ];
   return { day: today, lines: lines.slice(0, oldLinesADay).map(({ id }) => id), passed: [] };
+}
+
+/** Whether a line has never come back. */
+function isFirstReturn({ met }: OldLine): boolean {
+  return met.days === 1;
 }
 
 function conversationFirst(lines: readonly OldLine[]): readonly OldLine[] {
