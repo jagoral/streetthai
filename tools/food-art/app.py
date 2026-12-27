@@ -22,6 +22,8 @@ HEX='#[0-9a-fA-F]{6}(?:[0-9a-fA-F]{2})?'   # the last two are the transparency
 # The dishes whose plate follows the order on their own page, and whether an order can add an egg to the plate.
 # Only what somebody adds and the number of chilies change. With less spicy one chili stays, because two still look like a hot dish to people who see only this plate, and with no chili every loose slice leaves, because somebody who asks for none must see that the page understood. Nothing else that belongs to the dish ever leaves the plate.
 LIVING={'pad-kra-pao':('holy-basil',True),'som-tam':('papaya-salad',False)}
+# The five plates of pad kra pao are below the bar and are here on the coordinator's word, 2026-12-27, because the owner had seen the page with them: shrimp has 8.9 (the bar is 9.0), crispy pork 7.5, minced pork 6.8, chicken 6.5, beef 5.5.
+# Side by side nobody took one for another. Alone, four of five judges took the minced pork for beef, so its name always stands in words beside the picture.
 # The other meats that a dish can be ordered with, by the name that the short orders give them, once their plates are drawn. The dish offers no other, because a plate with the wrong meat is a lie.
 MEATS={'pad-kra-pao':{'chicken':'chicken','crispy-pork':'crispy pork','beef':'beef','shrimp':'shrimp'}}
 def drawing(name,size,choices,named=False):

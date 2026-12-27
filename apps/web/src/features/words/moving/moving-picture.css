@@ -11,8 +11,6 @@
 }
 
 .open-word-thai {
-  width: max-content;
-  max-width: calc(100% - 32px);
   margin: 10px 16px 0;
   transform-origin: top left;
 }

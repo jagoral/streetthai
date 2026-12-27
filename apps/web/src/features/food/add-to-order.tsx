@@ -49,19 +49,22 @@ export function AddToOrder({ changes, chosen, onToggle }: AddToOrderProps) {
 }
 
 export interface AddedProps {
-  readonly chosen: readonly OrderChange[];
+  /** The meat that was chosen in place of the usual one. */
+  readonly meat: string | undefined;
+  readonly chosen?: readonly OrderChange[];
   readonly className: string;
 }
 
-/** What was added to the order, in a few words that go on after the name of the dish. */
-export function Added({ chosen, className }: AddedProps) {
+/** What is not as usual in the order, in a few words that go on after the name of the dish. The meat stands first, so that nobody orders pork without noticing. */
+export function Added({ meat, chosen = [], className }: AddedProps) {
+  const names = [...(meat === undefined ? [] : [meat]), ...chosen.map(({ name }) => name)];
   return (
     <p aria-live="polite" data-slot="added" className={className}>
-      {chosen.map(({ id, name }, index) => (
-        <Fragment key={id}>
+      {names.map((name, index) => (
+        <Fragment key={name}>
           <span className="added-word inline-block">
             {name.charAt(0).toLowerCase() + name.slice(1)}
-            {index < chosen.length - 1 && ","}
+            {index < names.length - 1 && ","}
           </span>{" "}
         </Fragment>
       ))}

@@ -1383,12 +1383,12 @@
         {
           "id": "word-upstairs",
           "status": "generated",
-          "meaning": "upstairs"
+          "meaning": "above; upstairs"
         },
         {
           "id": "word-downstairs",
           "status": "generated",
-          "meaning": "downstairs"
+          "meaning": "below; downstairs"
         }
       ]
     },

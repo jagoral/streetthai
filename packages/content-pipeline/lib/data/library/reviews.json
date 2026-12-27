@@ -4090,6 +4090,25 @@
       "problems": [],
       "better": null,
       "date": "2026-12-24"
+    },
+    {
+      "textHash": "42ee909067c2ad04be9683035530be038470c69fe6d743b15d0b300f330d0abe",
+      "backTranslation": {
+        "line": "Cheers! (literally: clink glasses)",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-27"
     }
   ],
   "clean-the-room": [
@@ -7593,6 +7612,25 @@
       "problems": [],
       "better": null,
       "date": "2026-12-26"
+    },
+    {
+      "textHash": "55544e55b609cd7924aa3556802e3994f022e8972e823229e9473eabfa3752c7",
+      "backTranslation": {
+        "line": "What a good idea!",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-27"
     }
   ],
   "good-luck": [
@@ -8368,6 +8406,25 @@
       ],
       "better": null,
       "date": "2026-12-25"
+    },
+    {
+      "textHash": "fcb1576efabaff92311591a435088e64401f73d2888862ea1ac25823e490ca59",
+      "backTranslation": {
+        "line": "Do you have sunscreen?",
+        "replies": ["Yes, it's over there.", "Sorry, we've run out."]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-27"
     }
   ],
   "have-this-one": [
@@ -12736,6 +12793,28 @@
       "problems": [],
       "better": null,
       "date": "2026-12-25"
+    },
+    {
+      "textHash": "dcbfb3c2974b185ef8368d85f3e6b67d4d8d8cb83ccccd6517f9c35f774ee1b2",
+      "backTranslation": {
+        "line": "Like this, right? / Is this the right way?",
+        "replies": [
+          "Yes, exactly.",
+          "Twist your hips more. (an instruction, without a polite word)"
+        ]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-27"
     }
   ],
   "like-this-photo": [
@@ -14302,6 +14381,25 @@
       "problems": [],
       "better": null,
       "date": "2026-12-24"
+    },
+    {
+      "textHash": "7bebbbc2e5959be3808d35badb726a22a84f0604cbfb6a568ec34ad56ebf8478",
+      "backTranslation": {
+        "line": "The water isn't hot. / There's no hot water.",
+        "replies": ["Since when?", "I'll come up and have a look for you in a moment."]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-27"
     }
   ],
   "no-ice": [
@@ -15132,6 +15230,25 @@
       "problems": [],
       "better": null,
       "date": "2026-12-26"
+    },
+    {
+      "textHash": "b4d6071d3321fc4af831a50e753e28c9b4c513a2f37432ac2758d1c0426ec618",
+      "backTranslation": {
+        "line": "Of course you can! / Sure!",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-27"
     }
   ],
   "oh-i-see": [
@@ -15257,6 +15374,27 @@
     },
     {
       "textHash": "853507ce5219357526426c3475a481304c2cc3f23601ae2e3aae0e0d51b07cc9",
+      "backTranslation": {
+        "line": "Sure, go ahead. / Yes, of course.",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 1,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [
+        "Brevity: to agree to a plan, people also commonly say only the word for can with the polite particle, which is shorter and just as respectful. The extra word on the card is natural and makes the answer warmer and more willing."
+      ],
+      "better": "ได้ครับ",
+      "date": "2026-12-27"
+    },
+    {
+      "textHash": "bda22c9f3d81dddfd42e707335817c12aa0e63ce728c2d0e92197d63a1ade84c",
       "backTranslation": {
         "line": "Sure, go ahead. / Yes, of course.",
         "replies": []
@@ -20968,6 +21106,28 @@
       "problems": [],
       "better": null,
       "date": "2026-12-27"
+    },
+    {
+      "textHash": "bb66d016343ff7395cc253709c6e5834d9805a032de84b5438e364156aeb6d91",
+      "backTranslation": {
+        "line": "Sorry. / Excuse me.",
+        "replies": [
+          "It's all right. / No problem.",
+          "It's all right, it's only a little. / It's nothing much."
+        ]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-27"
     }
   ],
   "sorry-for-your-loss": [
@@ -24542,6 +24702,25 @@
       "problems": [],
       "better": null,
       "date": "2026-12-25"
+    },
+    {
+      "textHash": "fb5bcaeff9b2c68d0e1fb50abe4ecead6ba545a9555ecbd3d066270d1c588b20",
+      "backTranslation": {
+        "line": "Can I try it? / Can I try it on?",
+        "replies": ["The mirror is over there.", "Sorry, you can't try it on."]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-27"
     }
   ],
   "try-this-shirt": [
@@ -25693,6 +25872,25 @@
       "problems": [],
       "better": null,
       "date": "2026-12-24"
+    },
+    {
+      "textHash": "f4ea0e4d1ce38fa6516c224d9a7cceedd86571c4fb4fdefd8f4bf1d4134f3958",
+      "backTranslation": {
+        "line": "I want to go to the sea. / I'd like to go to the beach.",
+        "replies": ["I want to go too.", "When shall we go?"]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-27"
     }
   ],
   "want-to-try-some": [
@@ -27156,6 +27354,25 @@
       "problems": [],
       "better": null,
       "date": "2026-12-24"
+    },
+    {
+      "textHash": "863e520d65167f45b94e5823c8ebb65c91fa44571ff57c4386c0c1e72c8ed43a",
+      "backTranslation": {
+        "line": "Where shall we meet?",
+        "replies": ["Let's meet in front of the market.", "I'll come and pick you up."]
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-27"
     }
   ],
   "where-to-queue": [
@@ -30649,6 +30866,25 @@
       "problems": [],
       "better": null,
       "date": "2026-12-25"
+    },
+    {
+      "textHash": "6240ed209552e96c689183b860be7b486fe939fd4dd7820cee4c4f2722117f44",
+      "backTranslation": {
+        "line": "Below. / Down there. / Downstairs.",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-27"
     }
   ],
   "word-dress": [
@@ -37387,6 +37623,25 @@
       "problems": [],
       "better": null,
       "date": "2026-12-25"
+    },
+    {
+      "textHash": "d1db923efb8afd5b86ad1bdbac60e49d73e835d37da4d455cb1432ad40c27a61",
+      "backTranslation": {
+        "line": "Above. / Up there. / Upstairs.",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 2,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [],
+      "better": null,
+      "date": "2026-12-27"
     }
   ],
   "word-van": [
@@ -38660,6 +38915,27 @@
       "problems": [],
       "better": null,
       "date": "2026-12-26"
+    },
+    {
+      "textHash": "16278d1cdf6430aa3c1e8ec52d06376e1139053c6f65ae5124a93124941f62c2",
+      "backTranslation": {
+        "line": "Keep going, you can do it! (friendly encouragement)",
+        "replies": []
+      },
+      "scores": {
+        "meaning": 2,
+        "naturalness": 2,
+        "wordOrder": 2,
+        "register": 2,
+        "brevity": 1,
+        "replies": 2,
+        "consistency": 2
+      },
+      "problems": [
+        "Brevity: people just as commonly cheer someone on with only the doubled word for fight and the polite particle. The extra friendly word on the card is natural and makes it a little warmer, but it is not needed."
+      ],
+      "better": "สู้ๆ ครับ",
+      "date": "2026-12-27"
     }
   ],
   "younger-brother": [

@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { cn } from "../../lib/utils.ts";
 import { PlayGlyph } from "../steps/step-player.tsx";
-import { ColouredWords, useAnswerLine, type AnswerRowProps } from "./answer-line.tsx";
+import { useAnswerLine, WrappingWords, type AnswerRowProps } from "./answer-line.tsx";
 import {
   LineRowParts,
   lineRowClassName,
@@ -69,11 +69,11 @@ function OneAnswer({ answer, voice, label: before }: OneAnswerProps) {
             {line !== undefined && (
               <span
                 className={cn(
-                  "flex flex-wrap gap-x-[0.4em] font-sound font-medium",
+                  "font-sound font-medium",
                   !isSoundAlone && "[@media(max-height:659px)]:hidden",
                 )}
               >
-                <ColouredWords syllables={line.syllables} />
+                <WrappingWords syllables={line.syllables} />
               </span>
             )}{" "}
             <span className={cn(isSoundAlone && "[@media(max-height:659px)]:hidden")}>

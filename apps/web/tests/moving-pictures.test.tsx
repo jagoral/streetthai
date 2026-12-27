@@ -10,6 +10,7 @@ import { afterEach, beforeEach, expect, test } from "vitest";
 import { cdp, page, userEvent } from "vitest/browser";
 import frozenActions from "../../../src/content/fixtures/everyday-actions.json";
 import frozenSet from "../../../src/content/fixtures/size-weight-age-speed.json";
+import frozenPlaces from "../../../src/content/fixtures/where-things-are.json";
 import { ClipPlaybackError } from "../src/audio/audio-player.ts";
 import { everydayActions } from "../src/features/words/moving/everyday-actions.tsx";
 import {
@@ -26,12 +27,14 @@ import { resetZoom, zoomText } from "./zoom-text.ts";
 
 const setId = "size-weight-age-speed";
 const actionsId = "everyday-actions";
+const placesId = "where-things-are";
 /** The sets as the checked library had them on 26 and 27 December 2026. */
 const content: ContentCatalog = {
   ...catalogOf([
     ...wordSetPacks,
     endingOn(parseStudioPack(frozenSet), "see-you-at-seven"),
     endingOn(parseStudioPack(frozenActions), "see-you-at-seven"),
+    endingOn(parseStudioPack(frozenPlaces), "see-you-at-seven"),
   ]),
   getVerbUses: () => Promise.resolve([]),
 };
@@ -39,6 +42,22 @@ const { wordSets: wholeSets } = await content.loadLists();
 const drawnSets = new Map([
   [setId, sizeWeightAgeSpeed],
   [actionsId, everydayActions],
+]);
+/** With a set of longer words, each under a picture of the other sets. */
+const openSets = new Map([
+  ...drawnSets,
+  [
+    placesId,
+    {
+      ...sizeWeightAgeSpeed,
+      drawings: Object.fromEntries(
+        parseStudioPack(frozenPlaces).words.flatMap(({ id }, index) => {
+          const drawing = Object.values(sizeWeightAgeSpeed.drawings)[index % 10];
+          return drawing === undefined ? [] : [[id, drawing] as const];
+        }),
+      ),
+    },
+  ],
 ]);
 /** Three lines for "go", "work" and "wait", with the sound of other words. */
 const uses: readonly VerbUse[] = parseStudioPack(frozenActions)
@@ -66,9 +85,9 @@ const steppedMotion: RideMotion = {
     }),
 };
 const pictures: MovingPictures = {
-  has: (id) => drawnSets.has(id),
+  has: (id) => openSets.has(id),
   load: (id) => {
-    const set = drawnSets.get(id);
+    const set = openSets.get(id);
     return Promise.resolve(set && { ...set, motion: steppedMotion });
   },
 };
@@ -290,7 +309,7 @@ test("with reduced motion the picture is there at once as it is in the end, and 
   }
 });
 
-test.each([...drawnSets.keys()])(
+test.each([...openSets.keys()])(
   "in %s every picture stands until the voice, moves in both steps, and rests in the end",
   async (id) => {
     await setMotion("no-preference");
@@ -432,7 +451,7 @@ test("a Learner whose screen reader names the words hears them in the list", asy
 });
 
 test.each(
-  [...drawnSets.keys()].flatMap((id) => [
+  [...openSets.keys()].flatMap((id) => [
     { id, width: 320, height: 640 },
     { id, width: 390, height: 844 },
     { id, width: 1024, height: 600 },
@@ -456,7 +475,7 @@ test.each(
 );
 
 test.each(
-  [...drawnSets.keys()].flatMap((id) => [
+  [...openSets.keys()].flatMap((id) => [
     { id, width: 320, height: 640 },
     { id, width: 1024, height: 768 },
     { id, width: 1440, height: 900 },
@@ -541,6 +560,29 @@ test("on a desktop only the words of the same column make room", async () => {
   expect(across("fast")).toBeCloseTo(before, 0);
   expect(boxOf(rowOf("small")).top).toBeGreaterThan(boxOf(rowOf("old (things, not people)")).top);
 });
+
+test.each(
+  [...openSets.keys()].flatMap((id) => [
+    { id, width: 390, height: 844 },
+    { id, width: 1024, height: 768 },
+  ]),
+)(
+  "in $id at $width px every open word comes to rest at one size",
+  async ({ id, width, height }) => {
+    await page.viewport(width, height);
+    const app = await open({}, id);
+    const sizes: string[] = [];
+    for (const { meaning } of wordsIn(id)) {
+      await hear(app, meaning);
+      for (let look = 0; look < 6; look += 1) {
+        await framesPassed();
+        const thai = rowOf(meaning).querySelector('.open-word-thai [data-slot="tone-syllables"]');
+        sizes.push(`${meaning}: ${thai?.getAttribute("data-size")}`);
+      }
+    }
+    expect([...new Set(sizes)]).toEqual(wordsIn(id).map(({ meaning }) => `${meaning}: long`));
+  },
+);
 
 test("with text twice as large the open row still fits", async () => {
   await page.viewport(360, 740);

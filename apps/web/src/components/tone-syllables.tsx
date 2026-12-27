@@ -53,6 +53,8 @@ export interface ToneSyllablesProps {
   syllables: readonly Syllable[];
   /** The largest size the phrase may take. It steps down until every word fits a row. */
   size?: PhraseSizeName;
+  /** How many rows the largest size may take, two by default. With more it steps down. */
+  rows?: number;
   /** The size that the screen has worked out itself, and the width that breaks the rows. It replaces `size`. */
   fitted?: FittedPhrase | undefined;
   /** The ball that rides these strokes. Leave it out for a phrase that has no clip. */
@@ -106,6 +108,7 @@ export interface FittedPhrase {
 export function ToneSyllables({
   syllables,
   size: largest = "phrase",
+  rows = maxPhraseRows,
   fitted,
   ride,
   ring = true,
@@ -117,7 +120,7 @@ export function ToneSyllables({
   const container = ride?.phrase ?? ownContainer;
   const phrase = wordsOfLine(syllables);
   const [measured, setMeasured] = useState<PhraseSizeName | undefined>(undefined);
-  const sizeName = measured ?? fittingSize(estimatedWidths(phrase), typicalRowWidth, largest);
+  const sizeName = measured ?? fittingSize(estimatedWidths(phrase), typicalRowWidth, largest, rows);
   const size = fitted?.size ?? phraseSizes[sizeName];
   const isFitted = fitted?.size !== undefined;
 
@@ -128,9 +131,9 @@ export function ToneSyllables({
       const rowWidth = Number.parseFloat(getComputedStyle(element).width);
       if (!(rowWidth > 0)) return;
       const widths = measuredWidths(element);
-      const steady = fittingSize(widths, rowWidth - measuringSlack, largest);
+      const steady = fittingSize(widths, rowWidth - measuringSlack, largest, rows);
       setMeasured((current) =>
-        current === steady ? current : fittingSize(widths, rowWidth, largest),
+        current === steady ? current : fittingSize(widths, rowWidth, largest, rows),
       );
     };
     fit();
@@ -138,7 +141,7 @@ export function ToneSyllables({
     observer.observe(element);
     for (const text of element.querySelectorAll(syllableText)) observer.observe(text);
     return () => observer.disconnect();
-  }, [container, isFitted, largest, syllables]);
+  }, [container, isFitted, largest, rows, syllables]);
 
   return (
     <div
@@ -428,13 +431,13 @@ function fittingSize(
   phrase: readonly (readonly number[])[],
   rowWidth: number,
   largest: PhraseSizeName,
+  rows: number,
 ): PhraseSizeName {
   const wordWidths = phrase.map((word) => word.reduce((total, width) => total + width, 0));
   const fits = (widths: readonly number[], name: PhraseSizeName) =>
     widths.every((width) => width * phraseSizes[name].word <= rowWidth);
   const candidates = sizesUpTo(largest).filter(
-    (name) =>
-      name !== "phrase" || rowCount(wordWidths, rowWidth / phraseSizes[name].word) <= maxPhraseRows,
+    (name) => name !== "phrase" || rowCount(wordWidths, rowWidth / phraseSizes[name].word) <= rows,
   );
   return (
     candidates.find((name) => fits(wordWidths, name)) ??

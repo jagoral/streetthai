@@ -9,10 +9,19 @@ import {
   type ProgressRequest,
   type SentEntry,
 } from "./parse/entries.ts";
+import { knownSaves, shownAmong, type SavesRecord } from "./record-saves.ts";
 import { isSameEntry } from "./same.ts";
+import {
+  markShown,
+  receiveSaves,
+  settleSaves,
+  toShow,
+  type BankChanges,
+  type BankPhrase,
+} from "./saves.ts";
 
 /** What one area of a browser knows of the progress of its owner, and what the account may not know yet. */
-export interface DeviceRecord extends HeldProgress {
+export interface DeviceRecord extends HeldProgress, SavesRecord {
   /** Random, given once. The account tells the areas apart by it. */
   readonly name: string;
   /** The number of the last choice that was made here. */
@@ -50,7 +59,15 @@ export const maxSentBytes = 60_000;
 
 /** The record of an area that has noted nothing. */
 export function newDeviceRecord(name: string): DeviceRecord {
-  return { name, number: 0, version: null, entries: new Map(), others: new Map(), waiting: [] };
+  return {
+    name,
+    number: 0,
+    version: null,
+    entries: new Map(),
+    others: new Map(),
+    waiting: [],
+    shown: [],
+  };
 }
 
 /**
@@ -89,6 +106,35 @@ export function noteFacts(
   return { ...record, number, entries, waiting: [...waiting] };
 }
 
+/**
+ * Notes what the Learner saved and removed in the Memory Bank. `settleSaves` says when to call it. A save that is
+ * new here gets its id from `newId`.
+ */
+export function noteSaves(
+  record: DeviceRecord,
+  bank: readonly BankPhrase[],
+  newId: () => string,
+  today: Day,
+): DeviceRecord {
+  const known = settleSaves(knownSaves(record), bank, newId);
+  const facts = known.map(({ state, ...save }): DeviceFact => ({
+    kind: "save",
+    ...save,
+    isRemoved: state === "hiding" || state === "ended",
+  }));
+  return { ...noteFacts(record, facts, today), shown: shownAmong(known) };
+}
+
+/** What the Memory Bank must change after an answer. The record goes to the disk before the Memory Bank does. */
+export function savesToShow(record: DeviceRecord, bank: readonly BankPhrase[]): BankChanges {
+  return toShow(knownSaves(record), bank);
+}
+
+/** The record once the Memory Bank has made the changes of `savesToShow`. */
+export function markSavesShown(record: DeviceRecord): DeviceRecord {
+  return { ...record, shown: shownAmong(markShown(knownSaves(record))) };
+}
+
 /** The next request: as many of the waiting entries as fit. Without any, it only asks for what is new. */
 export function nextRequest({ version, entries, waiting }: DeviceRecord): ProgressRequest {
   const sent: SentEntry[] = [];
@@ -106,7 +152,8 @@ export function nextRequest({ version, entries, waiting }: DeviceRecord): Progre
 
 /**
  * Joins an answer. An entry stops waiting when the server has read and answered it, and it has not changed since it
- * was sent. One that the server refused goes to the end, so that it never holds up the others.
+ * was sent. One that the server refused goes to the end, so that it never holds up the others. `noteFacts` and
+ * `noteSaves` go before it.
  */
 export function receiveAnswer(
   record: DeviceRecord,
@@ -142,7 +189,17 @@ export function receiveAnswer(
     entries.delete(name);
     others.set(name, other);
   }
-  return { ...record, version: answer.version, entries, others, waiting: [...waiting] };
+  const answered = [...answer.entries.values()].flatMap((entry) =>
+    entry.kind === "save" ? entry : [],
+  );
+  return {
+    ...record,
+    version: answer.version,
+    entries,
+    others,
+    waiting: [...waiting],
+    shown: shownAmong(receiveSaves(knownSaves(record), answered)),
+  };
 }
 
 /** Whether the account holds everything that this record knows. */

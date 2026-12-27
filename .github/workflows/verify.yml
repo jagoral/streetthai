@@ -9,12 +9,18 @@ on:
       - packages/db/**
       - packages/progress/**
       - packages/api/**
+      - apps/web/src/features/old-lines/met-days*.ts
       - apps/web/src/features/saved/**
+      - apps/web/src/features/topics/places*.ts
       - apps/web/src/db/use-street-thai-db.ts
       - apps/web/src/lib/in-turn.ts
       - apps/web/src/router.tsx
+      - apps/web/src/sync/**
+      - apps/web/tests/area-walks.ts
       - apps/web/tests/map-storage.ts
+      - apps/web/tests/progress-server.ts
       - apps/web/tests/saved-device.ts
+      - apps/web/tests/saved-walks.ts
       - apps/web/tests/sync.verify.test.ts
       - vitest.config.ts
       - package.json
@@ -29,12 +35,18 @@ on:
       - packages/db/**
       - packages/progress/**
       - packages/api/**
+      - apps/web/src/features/old-lines/met-days*.ts
       - apps/web/src/features/saved/**
+      - apps/web/src/features/topics/places*.ts
       - apps/web/src/db/use-street-thai-db.ts
       - apps/web/src/lib/in-turn.ts
       - apps/web/src/router.tsx
+      - apps/web/src/sync/**
+      - apps/web/tests/area-walks.ts
       - apps/web/tests/map-storage.ts
+      - apps/web/tests/progress-server.ts
       - apps/web/tests/saved-device.ts
+      - apps/web/tests/saved-walks.ts
       - apps/web/tests/sync.verify.test.ts
       - vitest.config.ts
       - package.json

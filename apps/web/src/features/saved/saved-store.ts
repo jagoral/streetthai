@@ -209,7 +209,10 @@ function withWishes(
 }
 
 /** Carries out the notes. Each phrase gets the time of its tap, so doing it twice changes nothing. */
-async function settle(memoryBank: MemoryBank, notes: readonly SavedNote[]): Promise<void> {
+export async function settle(
+  memoryBank: Pick<MemoryBank, "remove" | "restore">,
+  notes: readonly SavedNote[],
+): Promise<void> {
   const gone = goneIn(notes);
   const saved = savedIn(notes);
   if (gone.length > 0) await memoryBank.remove(gone);

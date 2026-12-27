@@ -852,7 +852,7 @@
       "id": "where-shall-we-meet",
       "status": "generated",
       "meaning": "Where shall we meet?",
-      "tip": "Ending on dii, good, asks \"where would be good?\" and leaves your friend free to suggest a place.",
+      "tip": "Ending on dii, good, asks “where would be good?” and leaves your friend free to suggest a place.",
       "lines": {
         "male": {
           "thai": "เจอกันที่ไหนดีครับ",
@@ -4047,7 +4047,7 @@
       "id": "cheers",
       "status": "generated",
       "meaning": "Cheers!",
-      "tip": "The words mean \"bump glasses\", so say it as you lift yours, whatever is in it.",
+      "tip": "The words mean “bump glasses”, so say it as you lift yours, whatever is in it.",
       "lines": {
         "male": {
           "thai": "ชนแก้วครับ",
@@ -4607,7 +4607,7 @@
       "id": "want-to-go-to-the-sea",
       "status": "generated",
       "meaning": "I want to go to the sea.",
-      "tip": "Swap tá-lee for any place, such as chiang-mài; you need no word for \"to\".",
+      "tip": "Swap tá-lee for any place, such as chiang-mài; you need no word for “to”.",
       "lines": {
         "male": {
           "thai": "อยากไปทะเลครับ",

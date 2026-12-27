@@ -1,15 +1,16 @@
-import { z } from "zod";
+import * as z from "zod/mini";
 import type { DeviceAnswer, DeviceRecord } from "../device.ts";
 import { progressAnswerSchema, readEntries } from "./entries.ts";
 
-const answerSchema = progressAnswerSchema.extend({ entries: z.array(z.unknown()) });
+const answerSchema = z.extend(progressAnswerSchema, { entries: z.array(z.unknown()) });
 
 const recordSchema = z.object({
-  name: z.string().min(1),
-  number: z.int().min(0),
-  version: z.int().min(0).nullable(),
+  name: z.string().check(z.minLength(1)),
+  number: z.int().check(z.gte(0)),
+  version: z.nullable(z.int().check(z.gte(0))),
   entries: z.array(z.unknown()),
   waiting: z.array(z.string()),
+  shown: z.array(z.string()),
 });
 
 /** Reads what the server answered, or `undefined` when it is no answer. */

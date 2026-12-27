@@ -139,6 +139,55 @@ test("a removed phrase leaves a deleted document, and saving it again makes that
   expect(await onDisk("how-much")).toMatchObject({ id: "how-much", _deleted: false });
 });
 
+test("what another device did replaces a time, brings back a removed phrase and removes one, for good", async () => {
+  const [early, late] = ["2026-12-20T12:00:00.000Z", "2026-12-26T12:00:00.000Z"];
+  await withDb(async ({ memoryBank }) => {
+    for (const phraseId of ["how-much", "pay-cash", "check-bill"]) {
+      await memoryBank.save(phraseId, NOON);
+    }
+    await memoryBank.remove(["pay-cash"]);
+    await memoryBank.change({
+      save: [
+        { id: "how-much", savedAt: late },
+        { id: "pay-cash", savedAt: early },
+        { id: "hello", savedAt: early },
+      ],
+      remove: ["check-bill", "never-saved"],
+    });
+    expect(memoryBank.phrases()).toEqual([
+      { id: "how-much", savedAt: late },
+      { id: "hello", savedAt: early },
+      { id: "pay-cash", savedAt: early },
+    ]);
+  });
+  await withDb(async ({ memoryBank }) => {
+    expect(await memoryBank.documents()).toMatchObject([
+      { id: "check-bill", isRemoved: true },
+      { id: "hello", savedAt: early, isRemoved: false },
+      { id: "how-much", savedAt: late, isRemoved: false },
+      { id: "pay-cash", savedAt: early, isRemoved: false },
+    ]);
+  });
+});
+
+test("a refused look at the documents or a refused change rejects, and works at the next try", async () => {
+  const disk: Disk = {};
+  const change = { save: [{ id: "hello", savedAt: NOON.toISOString() }], remove: ["how-much"] };
+  await withDb(async (db) => {
+    const { memoryBank } = db;
+    await memoryBank.save("how-much", NOON);
+    disk.refuses = "reads";
+    await expect(memoryBank.documents()).rejects.toThrow("the disk is full");
+    disk.refuses = "writes";
+    await expect(memoryBank.change(change)).rejects.toThrow("the disk is full");
+    disk.refuses = undefined;
+    expect(savedIds(db)).toEqual(["how-much"]);
+    await memoryBank.change(change);
+    expect(savedIds(db)).toEqual(["hello"]);
+    expect(await memoryBank.documents()).toHaveLength(2);
+  }, dexieOn(disk));
+});
+
 test("after the disk refuses a read or a write, the same tap works once there is room again", async () => {
   const disk: Disk = {};
   await withDb(async (db) => {
