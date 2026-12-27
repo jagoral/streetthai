@@ -2,7 +2,14 @@ import { createWideEventLogger } from "@streetthai/logging";
 import { getAuthTables } from "better-auth/db";
 import { getTableColumns } from "drizzle-orm";
 import { describe, expect, test } from "vitest";
-import { apiErrorBodySchema, authSchema, createTestApi, type OutgoingEmail } from "../index.ts";
+import {
+  apiErrorBodySchema,
+  authSchema,
+  createTestApi,
+  memoryAuthDatabase,
+  type MemoryAuthStore,
+  type OutgoingEmail,
+} from "../index.ts";
 
 const emailFrom = "StreetThai <sign-in@streetthai.test>";
 
@@ -53,6 +60,11 @@ const sentCode = (email: OutgoingEmail | undefined) => email?.text.match(/\b(\d{
 const requestCode = (app: ReturnType<typeof signInApi>["app"], email: string) =>
   app.handle(postJson("/auth/email-otp/send-verification-otp", { email, type: "sign-in" }));
 
+const day = 86_400_000;
+
+const sessionStart = (row: object) =>
+  "createdAt" in row && row.createdAt instanceof Date ? row.createdAt.toISOString() : "";
+
 describe("email code sign-in", () => {
   test("requesting a code sends one 6-digit code from EMAIL_FROM", async () => {
     const { app, sent } = signInApi();
@@ -83,6 +95,34 @@ describe("email code sign-in", () => {
     const body = await me.json();
     expect(body).toEqual({ learnerId: expect.any(String), email: "ann@example.com" });
     expect(body.learnerId).not.toBe("");
+  });
+
+  test("a sign-in lasts 90 days from the last visit, also one that began with fewer", async () => {
+    const store: MemoryAuthStore = { user: [], session: [], account: [], verification: [] };
+    const { emailSender, sent } = fakeEmailSender();
+    const app = createTestApi({
+      auth: { emailFrom, emailSender, database: memoryAuthDatabase(store) },
+    });
+    await requestCode(app, "ann@example.com");
+    const signIn = await app.handle(
+      postJson("/auth/sign-in/email-otp", { email: "ann@example.com", otp: sentCode(sent[0]) }),
+    );
+    const authorization = `Bearer ${signIn.headers.get("set-auth-token") ?? ""}`;
+    const daysLeft = async () => {
+      const request = new Request("http://localhost/api/v1/auth/get-session", {
+        headers: { authorization },
+      });
+      const { session } = await (await app.handle(request)).json();
+      return Math.round((Date.parse(session.expiresAt) - Date.parse(session.createdAt)) / day);
+    };
+    expect(await daysLeft()).toBe(90);
+
+    store.session = store.session.map((row) => ({
+      ...row,
+      expiresAt: new Date(Date.parse(sessionStart(row)) + 5 * day),
+    }));
+    expect((await app.handle(learnerMe(authorization))).status).toBe(200);
+    expect(await daysLeft()).toBe(90);
   });
 
   test("a wrong code is refused in the error shape", async () => {
