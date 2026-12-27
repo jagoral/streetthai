@@ -117,6 +117,27 @@ test("from the second talk on the phrases come after the line was said from memo
   expect(text()).toContain("glàp");
 });
 
+test.each([
+  ["cash", undefined, "I only take cash.", "You pay in cash. Thank the seller.", "in cash"],
+  ["a card", before, "Yes, you can.", "You pay by card. Thank the seller.", "by card"],
+] as const)(
+  "a seller who takes %s says so, and the end says the same, also after a wrong pick",
+  async (_what, last, answer, goal, paid) => {
+    const opened = await open(last && { last });
+    const headings: (string | undefined)[] = [];
+    const goals: string[] = [];
+    for (let step = 0; step < 40 && heading() !== "Your drink is paid for."; step += 1) {
+      if (hasButton("Now find it")) await press("Now find it");
+      goals.push(document.querySelector('main [role="group"]')?.ariaLabel ?? "");
+      await stumbleOn(opened, "male");
+      headings.push(heading());
+    }
+    expect(headings).toContain(answer);
+    expect(goals).toContain(goal);
+    expect(text()).toMatch(new RegExp(`baht, ${paid}\\. You missed`, "u"));
+  },
+);
+
 test("a wrong phrase sounds, says what it means and leaves the others open", async () => {
   const opened = await open();
   await press("Go to the stall");
@@ -347,7 +368,12 @@ async function stumbleOn(opened: Opened, voice: Voice): Promise<void> {
   if (heading() === "Listen.") {
     await startSound(opened);
     await hear(opened);
-    if (hasButton("By card")) return press("By card");
+    if (hasButton("By card")) {
+      const isCash = opened.audio.started.some((url) =>
+        Object.values(lines.onlyCash.lines).some(({ clip }) => clip?.url === url),
+      );
+      return press(isCash ? "By card" : "In cash");
+    }
     return press(`${priceThatSounds(opened).baht === 20 ? 50 : 20} baht`);
   }
   if (choices().length === 0) return hear(opened);
