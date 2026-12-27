@@ -10,7 +10,9 @@ import { createSavedStore } from "../src/features/saved/saved-store.ts";
 import { signOut } from "../src/features/settings/account-screen.tsx";
 import { createPlaceStore } from "../src/features/topics/places.ts";
 import { createArea, followArea, nameOwner } from "../src/lib/area.ts";
+import { enterArea } from "../src/lib/area-owners.ts";
 import { inTurnAcrossTabs } from "../src/lib/in-turn.ts";
+import { holdArea } from "../src/sync/area-hold.ts";
 
 const clock = {
   now: () => new Date("2026-12-27T09:00:00.000Z"),
@@ -20,8 +22,11 @@ const openAll = () => window.localStorage;
 let names = 0;
 const open: (() => Promise<void>)[] = [];
 
+/** The app without areas, with owners of areas but no exchange, and with both. */
+type Release = "before" | "first" | "second";
+
 /** The app as one load of a tab builds it, on the real storage and database of the browser. */
-function openTab() {
+function openTab(release: Release = "second") {
   const loads: string[] = [];
   const asked: string[] = [];
   let hasDatabase = false;
@@ -43,16 +48,17 @@ function openTab() {
     loads.push(address);
     load();
   };
+  const browser = {
+    area,
+    openAll,
+    inTurn: inTurnAcrossTabs("area-owners-test"),
+    newName: () => `test-${(names += 1)}`,
+    loadAnew,
+  };
+  const sendLast = release === "second" ? async () => {} : undefined;
   const billingApi = createHttpBillingApiClient({
     session,
-    sharedBrowser: {
-      area,
-      openAll,
-      inTurn: inTurnAcrossTabs("area-owners-test"),
-      newName: () => `test-${(names += 1)}`,
-      loadAnew,
-      sendLast: async () => {},
-    },
+    sharedBrowser: release === "before" ? undefined : { ...browser, sendLast },
     fetch: async (url, init) => {
       asked.push(url);
       const { email = "" } = JSON.parse(String(init?.body ?? "{}"));
@@ -63,7 +69,7 @@ function openTab() {
       );
     },
   });
-  nameOwner(area, session.read()?.learnerId);
+  if (release !== "before") nameOwner(area, session.read()?.learnerId);
   const saved = createSavedStore({
     connection,
     clock,
@@ -104,6 +110,11 @@ function openTab() {
   };
 }
 let lastEmail = "";
+
+/** The storage of a browser that blocks it for this site. */
+function openBlocked(): Storage {
+  throw new DOMException("blocked", "SecurityError");
+}
 
 /** What the scripts of a page decide before anything is painted. */
 function paintedFirst() {
@@ -264,4 +275,134 @@ test("a tab that is left open loads anew when another tab signs out", async () =
   heard.dispatchEvent(new StorageEvent("storage", { key: "streetthai.area.v1" }));
 
   expect(loads).toEqual(["anew"]);
+});
+
+test.each(["before", "first"] as const)(
+  "one person sees the same with and without a sign-in, and a sign-out empties nothing (%s)",
+  async (release) => {
+    const guest = openTab(release);
+    await annLearns(guest);
+    expect(await guest.seen()).toEqual(ann);
+    expect(Object.keys(localStorage).filter((key) => /area|owner/.test(key))).toEqual([]);
+
+    await guest.signIn("ann");
+    expect(await guest.seen()).toEqual(ann);
+    await guest.signOut();
+    expect(await guest.seen()).toEqual(ann);
+    expect(guest.session.read()).toBeNull();
+    expect(guest.loads).toEqual([]);
+    await guest.close();
+
+    const later = openTab(release);
+    expect(await later.seen()).toEqual(ann);
+    await later.signIn("ann");
+    expect(await later.seen()).toEqual(ann);
+    expect(later.loads).toEqual([]);
+  },
+);
+
+test("when owners of areas are switched off and on again, nobody loses anything", async () => {
+  const first = openTab("first");
+  await annLearns(first);
+  await first.signIn("ann");
+  await first.signOut();
+  await first.signIn("ben");
+  expect(first.loads).toHaveLength(1);
+  await first.close();
+  const second = openTab("first");
+  expect(await second.seen()).toEqual(nobody);
+  second.learner.choose("male");
+  second.places.open({ id: "bye" });
+  await second.saved.save("bye");
+  await second.close();
+
+  const off = openTab("before");
+  expect(await off.seen()).toEqual(ben);
+  expect(off.session.read()?.email).toBe("ben");
+  await off.signOut();
+  await off.signIn("ann");
+  expect(await off.seen()).toEqual(ben);
+  await off.close();
+
+  const on = openTab("first");
+  await on.signOut();
+  await on.signIn("ann");
+  await on.close();
+  const back = openTab("first");
+  expect(await back.seen()).toEqual(ann);
+  await back.signOut();
+  await back.signIn("ben");
+  await back.close();
+  expect(await openTab("first").seen()).toEqual(ben);
+});
+
+test("in two tabs, a second person changes the area, and a tap in the other tab stays with the first", async () => {
+  const one = openTab("first");
+  await annLearns(one);
+  await one.signIn("ann");
+  const other = openTab("first");
+  expect(other.places.read().opened).toEqual(["hello"]);
+  const heard = new EventTarget();
+  const loads: string[] = [];
+  const tab = { addEventListener: heard.addEventListener.bind(heard) };
+  followArea(tab, other.area, openAll, () => void loads.push("anew"));
+  const hear = () =>
+    heard.dispatchEvent(new StorageEvent("storage", { key: "streetthai.area.v1" }));
+
+  await one.signOut();
+  hear();
+  expect(loads).toEqual([]);
+  await one.signIn("ben");
+  other.places.open({ id: "bye" });
+  hear();
+  expect(loads).toEqual(["anew"]);
+  await one.close();
+  await other.close();
+
+  const next = openTab("first");
+  expect(await next.seen()).toEqual(nobody);
+  await next.signOut();
+  await next.signIn("ann");
+  await next.close();
+  expect(await openTab("first").seen()).toEqual({ ...ann, opened: ["hello", "bye"] });
+});
+
+test.each(["before", "first"] as const)(
+  "when the browser drops localStorage and keeps the database, the phrases are still there (%s)",
+  async (release) => {
+    const first = openTab(release);
+    await annLearns(first);
+    await first.signIn("ann");
+    await first.close();
+    localStorage.clear();
+
+    const later = openTab(release);
+    expect((await later.seen()).saved).toEqual(["hello"]);
+    await later.signIn("ann");
+    expect((await later.seen()).saved).toEqual(["hello"]);
+    expect(later.loads).toEqual([]);
+  },
+);
+
+test("a browser that blocks storage signs in as before, and nothing throws", async () => {
+  const area = createArea(openBlocked);
+  const heard = new EventTarget();
+  const tab = { addEventListener: heard.addEventListener.bind(heard) };
+  const written: unknown[] = [];
+  const loads: string[] = [];
+  const loadAnew = () => void loads.push("anew");
+  const inTurn = inTurnAcrossTabs("area-owners-test");
+  const verified = { learnerId: "id-of-ann", email: "ann", token: "t" };
+
+  nameOwner(area, "id-of-ann");
+  followArea(tab, area, openBlocked, loadAnew);
+  holdArea(tab, area, () => navigator.locks)();
+  heard.dispatchEvent(new StorageEvent("storage", { key: null }));
+  const mustLoad = await enterArea(
+    { area, openAll: openBlocked, inTurn, newName: () => "never", loadAnew },
+    { write: (session) => void written.push(session) },
+    verified,
+  );
+
+  expect({ mustLoad, written, loads }).toEqual({ mustLoad: false, written: [verified], loads: [] });
 });
