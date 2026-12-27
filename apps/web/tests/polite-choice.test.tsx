@@ -27,7 +27,7 @@ test.each([
     await expect.element(question().getByRole("status")).toHaveTextContent("You chose kâ.");
     await expect.poll(() => audio.parts.length).toBe(1);
     await expect.poll(() => local.get(politeWordKey)).toBe("ka");
-    expect(sleeps.map(({ ms }) => ms)).toEqual([800]);
+    expect(sleeps.map(({ ms }) => ms)).toEqual([1500]);
 
     sleeps[0]?.end();
     await expect.element(question()).not.toBeInTheDocument();

@@ -101,7 +101,7 @@ export function PoliteQuestionSheet({
 
 const title = "Choose your polite word";
 /** How long the chosen word stays in sight, in ms. */
-const timeToSee = 800;
+const timeToSee = 1500;
 
 /** One tap. A tap on the same word again is another one, and starts the time again. */
 interface Choice {

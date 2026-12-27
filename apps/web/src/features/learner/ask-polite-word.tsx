@@ -1,4 +1,4 @@
-import { useRouteContext } from "@tanstack/react-router";
+import { useLocation, useRouteContext } from "@tanstack/react-router";
 import { useLate } from "../../lib/use-late.ts";
 import { useLacksPoliteWord } from "./use-learner-voice.ts";
 
@@ -10,7 +10,8 @@ import { useLacksPoliteWord } from "./use-learner-voice.ts";
 export function AskPoliteWord() {
   const { audio, clock, content, db } = useRouteContext({ from: "__root__" });
   const lacksWord = useLacksPoliteWord(db);
-  const Sheet = useLate(loadSheet, lacksWord);
+  const place = useLocation({ select: ({ href }) => href });
+  const Sheet = useLate(loadSheet, lacksWord, place);
 
   if (Sheet === undefined) return null;
   return (
