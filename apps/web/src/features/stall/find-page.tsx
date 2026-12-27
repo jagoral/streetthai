@@ -40,9 +40,7 @@ export function FindPage({
     autoPlay: wrong !== undefined,
   });
   /** Nobody can decide between words that they don't understand. */
-  const showsMeanings =
-    (plan.isFirst && isDecision) ||
-    choices.some(({ id }) => !plan.met.has(id) && !isOrder(plan, id));
+  const showsMeanings = (plan.isFirst && isDecision) || choices.some(({ id }) => !plan.met.has(id));
   const showsChoices = isHeard && !run.isFromMemory;
   const [isShown, setIsShown] = useState(false);
   const showChoices = () => {
@@ -174,8 +172,4 @@ function meaningsOf(line: WordLine): string {
 
 function drinkOf({ talk }: StallPlan, id: string): StallDrink | undefined {
   return talk.drinks.find(({ card }) => card.id === id);
-}
-
-function isOrder(plan: StallPlan, id: string): boolean {
-  return !plan.isFirst && drinkOf(plan, id) !== undefined;
 }

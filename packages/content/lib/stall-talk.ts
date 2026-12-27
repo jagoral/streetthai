@@ -99,6 +99,7 @@ export function stallTalkFrom(packs: readonly StallSource[]): StallTalk | undefi
     isLessSweet: reply(stallReplies.isLessSweet),
     wantsBag: reply(stallReplies.wantsBag),
     wantsReceipt: reply(stallReplies.wantsReceipt),
+    isThisOne: reply(stallReplies.isThisOne),
     moreSlowly: reply(stallReplies.moreSlowly),
   };
   const [price, ...otherPrices] = stallPrices.flatMap(({ baht, ...line }) => {

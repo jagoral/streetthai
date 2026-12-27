@@ -49,6 +49,7 @@ export const stallReplies = {
   isLessSweet: { to: "same-again", meaning: "Less sweet, right?" },
   wantsBag: { to: "take-two", meaning: "Would you like a bag?" },
   wantsReceipt: { to: "no-bag", meaning: "Would you like a receipt?" },
+  isThisOne: { to: "have-this-one", meaning: "This one, right?" },
   moreSlowly: { to: "speak-slowly", meaning: "I'll speak slower." },
 } as const;
 

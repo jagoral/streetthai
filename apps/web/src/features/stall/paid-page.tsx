@@ -106,7 +106,10 @@ function bought({ price }: StallPlan, { story: { drink, wish, took, pays } }: St
   const parts = {
     lessSweet: ["less sweet"],
     toGo: ["to go", took === true ? "in a bag" : "without a bag"],
-    noBag: ["without a bag", took === true ? "with a receipt" : "without a receipt"],
+    noBag: [
+      "without a bag",
+      ...(took === undefined ? [] : [took ? "with a receipt" : "without a receipt"]),
+    ],
   }[wish ?? "toGo"];
   return `${[drink?.name ?? "A drink", ...parts, inBaht(price), pays ?? "in cash"].join(", ")}.`;
 }

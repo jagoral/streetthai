@@ -247,10 +247,11 @@ export function inBaht({ baht }: Pick<StallPrice, "baht">): string {
 
 /** What the seller asks at the end follows from what the Learner wished for at the beginning. */
 function replyTo(
-  { talk: { lines } }: StallPlan,
+  plan: StallPlan,
   wish: StallWish,
   mixed: (ids: readonly StallLineId[]) => readonly ConversationCard[],
 ): StallTurn {
+  const { lines } = plan.talk;
   const takes: StallWay = {
     own: lines.yes,
     decides: { took: true },
@@ -261,7 +262,7 @@ function replyTo(
     case "lessSweet":
       return {
         opens: {
-          ...asksAbout(lines.isLessSweet, "Less sugar"),
+          ...asksAbout(plan, lines.isLessSweet, "Less sugar"),
           after: "The seller remembers what you said.",
         },
         goal: "That is what you asked for. Say so.",
@@ -277,7 +278,7 @@ function replyTo(
     case "toGo":
       return {
         opens: {
-          ...asksAbout(lines.wantsBag, "A bag"),
+          ...asksAbout(plan, lines.wantsBag, "A bag"),
           after: "You said that you take it with you.",
         },
         goal: "Do you want a bag? You decide.",
@@ -293,8 +294,27 @@ function replyTo(
         ],
       };
     case "noBag":
+      if (!plan.takesCards)
+        return {
+          opens: {
+            ...asksAbout(plan, lines.isThisOne, "Which drink"),
+            after: "Without a bag, your drink stands beside the others.",
+          },
+          goal: "The seller points at your drink. Say that it is yours.",
+          choices: mixed(["right", "notRight", "no"]),
+          ways: [
+            {
+              own: lines.right,
+              answer: { card: lines.allRight, after: "The seller gives you your drink." },
+              next: "thanks",
+            },
+          ],
+        };
       return {
-        opens: { ...asksAbout(lines.wantsReceipt, "A receipt"), after: "No bag, as you said." },
+        opens: {
+          ...asksAbout(plan, lines.wantsReceipt, "A receipt"),
+          after: "No bag, as you said.",
+        },
         goal: "Do you want a receipt? You decide.",
         choices: mixed(["yes", "no", "right"]),
         ways: [
@@ -310,11 +330,18 @@ function replyTo(
   }
 }
 
-function asksAbout(card: ConversationCard, right: StallSubject): StallAnswer {
-  return {
-    card,
-    question: { asks: "What does the seller ask about?", options: subjects, right },
-  };
+/** A stall that takes only cash gives no receipts, so it never asks about one. */
+function asksAbout(
+  { takesCards }: StallPlan,
+  card: ConversationCard,
+  right: StallSubject,
+): StallAnswer {
+  const options: readonly StallSubject[] = [
+    "Less sugar",
+    "A bag",
+    takesCards ? "A receipt" : "Which drink",
+  ];
+  return { card, question: { asks: "What does the seller ask about?", options, right } };
 }
 
 /**
@@ -362,5 +389,4 @@ function inTurn(numbers: readonly number[]): Random {
 /** Two of these beside each other would be the same wrong choice twice. */
 const thanks: ReadonlySet<string> = new Set(["thank-you", "thank-you-so-much"]);
 
-type StallSubject = "Less sugar" | "A bag" | "A receipt";
-const subjects: readonly StallSubject[] = ["Less sugar", "A bag", "A receipt"];
+type StallSubject = "Less sugar" | "A bag" | "A receipt" | "Which drink";
