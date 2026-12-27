@@ -21,7 +21,7 @@ export interface OpeningWord {
 
 /**
  * Lets the voice of a word come once its row is open, so that the eye has found the picture before it moves.
- * A row that closes stops its word. The silence that a clip begins with counts, so most clips start with the tap or a moment after it.
+ * The silence that a clip begins with counts, so many clips start with the tap. A row that closes stops its word.
  */
 export function useOpeningWord({
   playback: { toggle, stop, prepare },

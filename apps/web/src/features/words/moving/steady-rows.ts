@@ -21,8 +21,9 @@ type SlideStart = { readonly transform: string } | { readonly clipPath: string }
 const wholeGround = "inset(0 round 20px)";
 
 /**
- * Lets the rows of a list make room for the open one. The row `at` that was tapped, or else the one that closes, keeps its place under the
- * finger, or moves only as far as it must to be seen whole. All others slide to their new places.
+ * Lets the rows of a list make room for the open one. The row `at` that was tapped, or else the one that
+ * closes, keeps its place under the finger, or moves only as far as it must to be seen whole. All others
+ * slide to their new places.
  */
 export function useSteadyRows(
   list: RefObject<HTMLElement | null>,

@@ -319,7 +319,7 @@ test.each(
 
 test.each([
   [390, 844, 200],
-  [1100, 880, 240],
+  [1100, 820, 215],
 ])(
   "at %s px the tapped word keeps its place when an open word before it closes",
   async (width, height, place) => {
