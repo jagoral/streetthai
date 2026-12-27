@@ -93,7 +93,7 @@ export interface HintProps extends SetProps {
 /** What to do with the words. */
 export function Hint({ set, line, state, hasSound, className }: HintProps) {
   return (
-    <p ref={line} role="status" tabIndex={-1} className={cn("text-ui-lead text-pretty", className)}>
+    <p ref={line} role="status" tabIndex={-1} className={cn("text-ui-lead text-balance", className)}>
       {state === "loading" ? (
         "Loading the Thai words."
       ) : state === "failed" ? (
