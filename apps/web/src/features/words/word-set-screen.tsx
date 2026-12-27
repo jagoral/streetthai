@@ -29,7 +29,7 @@ import { WaitingWordRow } from "./word-row.tsx";
 import {
   ClosingRow,
   Hint,
-  LettersLink,
+  ReadingLink,
   SaidLine,
   SetNote,
   useWordPictures,
@@ -199,7 +199,7 @@ export function WordSetScreen({
                 <span>AI voice</span>
               )}
             </p>
-            {(state === "ready" || state === "loading") && <LettersLink set={set} />}
+            {(state === "ready" || state === "loading") && <ReadingLink set={set} />}
           </div>
           {hasPicture(set.id) && (
             <TopicPicture
