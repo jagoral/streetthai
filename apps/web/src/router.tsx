@@ -32,7 +32,9 @@ import { createMeaningsSetting } from "./features/phrases/meanings-setting.ts";
 import { createNumbersFirst } from "./features/price-drill/numbers-first.tsx";
 import { createEnglishFirst } from "./features/words/english-first.ts";
 import { movingPictures } from "./features/words/moving/moving-pictures.ts";
-import { createArea } from "./lib/area.ts";
+import type { SharedBrowser } from "./lib/area-owners.ts";
+import { hasOwnedAreas } from "./lib/area-switch.ts";
+import { createArea, followArea, nameOwner, type Area } from "./lib/area.ts";
 import { changeVersionCalmly, createAsking, createSurroundings } from "./lib/change-version.ts";
 import { createFocusReturn } from "./lib/focus-return.ts";
 import { inTurnAcrossTabs } from "./lib/in-turn.ts";
@@ -68,7 +70,12 @@ export function getRouter() {
   const billingApi = createHttpBillingApiClient({
     fetch: (input, init) => fetch(input, init),
     session,
+    sharedBrowser: hasOwnedAreas ? createSharedBrowser(area) : undefined,
   });
+  if (hasOwnedAreas && typeof window !== "undefined") {
+    nameOwner(area, session.read()?.learnerId);
+    followArea(window, area, openDeviceStorage, loadAnew);
+  }
   const parts = createPartPlayer();
   if (typeof window !== "undefined") unlockOnFirstTap(parts, window);
   const access = createAccessStore({ connection: db, billingApi, clock });
@@ -152,6 +159,17 @@ declare module "@tanstack/react-router" {
 
 /** For the settings of the device. What belongs to a person goes through the area. */
 const openDeviceStorage = () => window.localStorage;
+
+const loadAnew = (address?: string) =>
+  address === undefined ? window.location.reload() : window.location.assign(address);
+
+const createSharedBrowser = (area: Area): SharedBrowser => ({
+  area,
+  openAll: openDeviceStorage,
+  inTurn: inTurnAcrossTabs("streetthai.area"),
+  newName: () => crypto.randomUUID(),
+  loadAnew,
+});
 
 const loadDexieStorage = createClientOnlyFn(async () => {
   const { getRxStorageDexie } = await import("rxdb/plugins/storage-dexie");

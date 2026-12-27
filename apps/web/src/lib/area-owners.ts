@@ -1,0 +1,94 @@
+import type { LearnerSession, SessionStore } from "../billing/session-store.ts";
+import { sessionKey } from "../billing/session-store.ts";
+import { politeWordKey, startedKey } from "../db/learner-voice-store.ts";
+import { areaKey, ownerKey, type Area, type AreaStorage } from "./area.ts";
+import type { InTurn } from "./in-turn.ts";
+
+/** A browser in which each owner has an area. */
+export interface SharedBrowser {
+  readonly area: Area;
+  readonly openAll: () => AreaStorage;
+  /** One sign-in or sign-out at a time, in all tabs. */
+  readonly inTurn: InTurn;
+  /** A name that no area ever had. */
+  readonly newName: () => string;
+  /** Loads the app anew, so that the tab opens the current area: at `address`, or where it is. */
+  readonly loadAnew: (address?: string) => void;
+}
+
+/**
+ * Keeps the session of somebody whose code was right, in the area that is theirs. The area of this tab becomes
+ * theirs only when nobody else can have learned there. Otherwise it stays as it is, unseen. Answers whether the
+ * tab must load anew. The steps are `ChooseArea` and `FinishSignIn` of `specs/tla/AccountAreas.tla`.
+ */
+export async function enterArea(
+  { area, openAll, inTurn, newName }: SharedBrowser,
+  session: Pick<SessionStore, "write">,
+  verified: LearnerSession,
+): Promise<boolean> {
+  let mustLoad = false;
+  await inTurn(async () => {
+    const all = open(openAll);
+    if (all === undefined) {
+      session.write(verified);
+      return;
+    }
+    const { learnerId } = verified;
+    const current = all.getItem(areaKey) ?? "";
+    const owner = all.getItem(current + ownerKey);
+    const own = keysOf(all)
+      .filter((key) => key.endsWith(ownerKey) && all.getItem(key) === learnerId)
+      .map((key) => key.slice(0, -ownerKey.length));
+    const isFree = owner === null && (current === "" || !holdsProgress(all, current));
+    const stays = owner === learnerId || (isFree && own.length === 0);
+    const target = stays ? current : (own[0] ?? `area-${newName()}:`);
+
+    all.setItem(target + ownerKey, learnerId);
+    mustLoad = target !== area.prefix();
+    if (!mustLoad) {
+      session.write(verified);
+    } else {
+      all.setItem(target + sessionKey, JSON.stringify(verified));
+      all.removeItem(current + sessionKey);
+    }
+    all.setItem(areaKey, target);
+  });
+  return mustLoad;
+}
+
+/**
+ * Makes a new, empty area the current one. What the owner of this one learned stays in theirs, and they find it
+ * after the next sign-in. The step is `SignOut` of the model.
+ */
+export function leaveArea(
+  { area, openAll, inTurn, newName }: SharedBrowser,
+  { learnerId }: Pick<LearnerSession, "learnerId">,
+): Promise<void> {
+  return inTurn(async () => {
+    const all = openAll();
+    const prefix = area.prefix();
+    all.setItem(prefix + ownerKey, learnerId);
+    if ((all.getItem(areaKey) ?? "") === prefix) all.setItem(areaKey, `area-${newName()}:`);
+  });
+}
+
+/** What somebody has before they learn anything. It may go to whoever signs in. */
+const beforeLearning: ReadonlySet<string> = new Set([startedKey, politeWordKey]);
+
+function holdsProgress(all: AreaStorage, prefix: string): boolean {
+  return keysOf(all).some(
+    (key) => key.startsWith(prefix) && !beforeLearning.has(key.slice(prefix.length)),
+  );
+}
+
+function keysOf(all: AreaStorage): readonly string[] {
+  return Array.from({ length: all.length }, (_, index) => all.key(index) ?? "");
+}
+
+function open(openAll: () => AreaStorage): AreaStorage | undefined {
+  try {
+    return openAll();
+  } catch {
+    return undefined;
+  }
+}
