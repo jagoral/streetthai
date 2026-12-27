@@ -1,7 +1,7 @@
 import { createContentCatalog, voices } from "@streetthai/content";
 import { committedLibrary } from "@streetthai/content/committed";
 import { expect, test } from "vitest";
-import { answers, answerTo } from "../src/features/phrases/answers-to-questions.ts";
+import { answers, answerTo, openAnswerTo } from "../src/features/phrases/answers-to-questions.ts";
 import { jobCatalog } from "./conversation-library.ts";
 
 const library = createContentCatalog("user-testing", committedLibrary);
@@ -19,6 +19,35 @@ test.each(answers)(
     expect(answerTo(library, nobody, card, question)?.phrase.id).toBe(answer);
   },
 );
+
+test("an offer has both answers, and every other question has one", () => {
+  const offers = answers.filter(({ card, question }) => {
+    const answer = answerTo(library, nobody, card, question);
+    if (answer?.or === undefined) return false;
+    expect([answer.phrase.id, answer.or.phrase.id]).toEqual(["yes-please", "no-thank-you"]);
+    return true;
+  });
+  expect(offers.map(({ question }) => question)).toEqual([
+    "Would you like ice with that?",
+    "Would you like another plate?",
+    "Do you want a spoon and fork?",
+    "Would you like a receipt?",
+  ]);
+});
+
+test("without the Pass an offer has only the answers that are open", () => {
+  const ice = ["bottle-of-water", "Would you like ice with that?"] as const;
+  const access = { ...nobody, access: undefined };
+  const withPaid = (id: string) => ({
+    phrases: library.phrases.map((one) =>
+      one.id === id ? { ...one, access: "pass" as const } : one,
+    ),
+  });
+  expect(openAnswerTo(library, access, ...ice)?.or?.phrase.id).toBe("no-thank-you");
+  const yes = openAnswerTo(withPaid("no-thank-you"), access, ...ice);
+  expect(yes?.phrase.id).toBe("yes-please");
+  expect(yes).not.toHaveProperty("or");
+});
 
 test("a line that asks nothing, and a question without a good answer, have none", () => {
   expect(answerTo(library, nobody, "have-this-one", "Twenty baht.")).toBeUndefined();

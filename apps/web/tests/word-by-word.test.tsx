@@ -202,6 +202,17 @@ test("on a desktop the meanings show at first, W takes them away and moves nothi
   expect(local.get(choiceKey)).toBe("on");
 });
 
+test("in a narrow and low desktop window both replies stand whole over the player, with the meanings on", async () => {
+  await page.viewport(1024, 640);
+  await mountApp("/phrases/how-much", { content: meantReplyCatalog });
+  const cards = page.getByRole("button", { name: /^They may say/ });
+  await expect.element(cards.nth(1)).toBeVisible();
+  await expect.element(row).toHaveAttribute("aria-pressed", "true");
+  const stage = row.element().closest("[data-ride-scroller]");
+  if (stage === null) throw new Error("the switch stands outside the stage");
+  await expect.poll(() => stage.scrollHeight - stage.clientHeight).toBe(0);
+});
+
 test("a desktop opens without the meanings when the Learner took them away before", async () => {
   await page.viewport(1280, 800);
   const local = new Map([[choiceKey, "off"]]);

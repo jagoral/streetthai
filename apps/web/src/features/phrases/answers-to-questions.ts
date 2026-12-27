@@ -14,6 +14,8 @@ export interface AnswerToQuestion {
   readonly isExample: boolean;
   /** The job that the Learner chose and that is no phrase, but a line of the first conversation. */
   readonly job?: string;
+  /** The other answer to an offer: "No, thank you." beside "Yes, please.". */
+  readonly or?: AnswerToQuestion;
 }
 
 /**
@@ -32,11 +34,13 @@ export function answerTo(
   const ownPhrase = phrases.find(({ id }) => id === own);
   const phrase = ownPhrase ?? phrases.find(({ id }) => id === found.answer);
   if (phrase === undefined) return undefined;
+  const no = found.isOffer === true ? phrases.find(({ id }) => id === "no-thank-you") : undefined;
   const isTheirs = ownPhrase !== undefined || phrase.meaning !== found.meaning;
   return {
     phrase,
     isExample: found.isExample === true && !isTheirs,
     ...(own !== undefined && ownPhrase === undefined && { job: own }),
+    ...(no !== undefined && { or: { phrase: no, isExample: false } }),
   };
 }
 
@@ -48,7 +52,9 @@ export function openAnswerTo(
   question: string,
 ): AnswerToQuestion | undefined {
   const answer = answerTo(content, choices, card, question);
-  return answer && phraseGate(answer.phrase, access) === "open" ? answer : undefined;
+  if (answer === undefined || phraseGate(answer.phrase, access) !== "open") return undefined;
+  const { or, ...first } = answer;
+  return or !== undefined && phraseGate(or.phrase, access) === "open" ? answer : first;
 }
 
 export interface AnswerAccess {
@@ -62,6 +68,8 @@ interface KnownAnswer {
   readonly answer: string;
   readonly meaning: string;
   readonly isExample?: true;
+  /** Whether the question offers something, so that "No, thank you." is as good an answer. */
+  readonly isOffer?: true;
 }
 
 function isOccupation(id: string | undefined): boolean {
@@ -114,6 +122,7 @@ export const answers: readonly KnownAnswer[] = [
     question: "Would you like ice with that?",
     answer: "yes-please",
     meaning: "Yes, please.",
+    isOffer: true,
   },
   {
     card: "it-isnt",
@@ -202,8 +211,9 @@ export const answers: readonly KnownAnswer[] = [
   {
     card: "delicious",
     question: "Would you like another plate?",
-    answer: "no-thank-you",
-    meaning: "No, thank you.",
+    answer: "yes-please",
+    meaning: "Yes, please.",
+    isOffer: true,
   },
   {
     card: "work-online",
@@ -255,12 +265,14 @@ export const answers: readonly KnownAnswer[] = [
     question: "Do you want a spoon and fork?",
     answer: "yes-please",
     meaning: "Yes, please.",
+    isOffer: true,
   },
   {
     card: "no-bag",
     question: "Would you like a receipt?",
     answer: "yes-please",
     meaning: "Yes, please.",
+    isOffer: true,
   },
   {
     card: "stop-here",
