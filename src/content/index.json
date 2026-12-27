@@ -139,8 +139,8 @@
         "status": "generated",
         "meaning": "And you?",
         "tones": {
-          "male": "high",
-          "female": "high"
+          "male": "mid",
+          "female": "mid"
         },
         "replies": 2
       },
