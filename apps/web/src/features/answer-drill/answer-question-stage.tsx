@@ -14,6 +14,7 @@ import { StageWords } from "../../stage/stage-words.tsx";
 import { useSentenceFit } from "../../stage/use-sentence-fit.ts";
 import { StageClipError } from "../phrases/phrase-stage.tsx";
 import { useWordMeanings } from "../phrases/word-meanings.ts";
+import { PhraseWarning } from "../phrases/phrase-warning.tsx";
 import { bendLine } from "../price-drill/bend-line.ts";
 import { ExitLink } from "../price-drill/exit-link.tsx";
 import { hopLine } from "../price-drill/hop-line.tsx";
@@ -188,6 +189,7 @@ export function AnswerQuestionStage({
         <h1 id={titleId} className={cn("mt-1", stageTitle)}>
           {said}
         </h1>
+        <PhraseWarning phrase={question} />
         {isAnswered && (
           <OwnLine line={own} lead={leadIn(question)} said={said} audio={audio} onStage />
         )}

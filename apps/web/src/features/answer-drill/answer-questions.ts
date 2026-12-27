@@ -197,7 +197,7 @@ function questionFor({
   if (answer === undefined) return undefined;
   const believable = believableAnswers[phrase.id] ?? [];
   const fitness = (other: Answer) =>
-    (believable.includes(other.meaning) ? 8 : 0) +
+    (believable.includes(other.meaning) ? 16 : 0) +
     likeness(other, answer) -
     (shown.has(other.meaning) ? 4 : 0);
   const others = shuffled(

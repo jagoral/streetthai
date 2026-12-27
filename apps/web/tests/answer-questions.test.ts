@@ -137,6 +137,30 @@ test("every phrase asked in the free Topics has a third choice that somebody cou
   expect(without.map(({ id }) => id)).toEqual([]);
 });
 
+test("on every day of the free phrases the third choice is one that somebody could well say there", async () => {
+  const content = createContentCatalog("user-testing", committedLibrary);
+  const ids = content.phrases.filter(({ access }) => access === "free").map(({ id }) => id);
+  const odd = new Set<string>();
+  for (let count = firstPhrases; count <= ids.length; count += 3) {
+    const opened = ids.slice(0, count);
+    const places = { opened, recent: opened };
+    const source = await loadAnswerSource({ content, places, access: undefined });
+    for (let seed = 1; seed <= 12; seed += 1) {
+      for (const { id, choices } of answerQuestions(source, randomFrom(seed))) {
+        const card = source.met.find((met) => met.id === id);
+        if (card === undefined || !needsTheEar(card)) continue;
+        const fitting = [
+          ...card.replyVariants.map(({ meaning }) => meaning),
+          ...(believableAnswers[id] ?? []),
+        ];
+        for (const choice of choices)
+          if (!fitting.includes(choice)) odd.add(`${id}: ${choice}, after ${count} phrases`);
+      }
+    }
+  }
+  expect([...odd]).toEqual([]);
+});
+
 test("wherever a Learner begins in the free Topics, a run opens after the phrases that its row names", async () => {
   const cards = await freeCards();
   const closed = cards.slice(firstPhrases - 1).flatMap((_, index) => {

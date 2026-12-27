@@ -7,6 +7,7 @@ import { browserMotion, type RideMotion } from "../../ride/ride-motion.ts";
 import { useBallRide } from "../../ride/use-ball-ride.ts";
 import { cn } from "../../lib/utils.ts";
 import { StageSlower } from "../../stage/stage-controls.tsx";
+import { PhraseWarning } from "../phrases/phrase-warning.tsx";
 import { bendLine } from "../price-drill/bend-line.ts";
 import type { PricesExit } from "../price-drill/prices-search.ts";
 import {
@@ -250,6 +251,7 @@ export function AnswerQuestionScreen({
         >
           {said}
         </h1>
+        <PhraseWarning phrase={question} />
         {isAnswered && (
           <OwnLine
             line={own}

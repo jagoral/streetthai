@@ -56,6 +56,24 @@ test.each([
   expectCoversNothing(hint.element());
 });
 
+test.each([false, true])(
+  "a phrase for real danger says so here as on its own page, on a desktop: %s",
+  async (onStage) => {
+    if (onStage) await page.viewport(1280, 800);
+    const [first, ...others] = cardsOf(askedIds);
+    if (first === undefined) throw new Error("no phrase to ask about");
+    const met = [{ ...first, id: "help-me", meaning: "Please help me!" }, ...others];
+    const mounted = mountAnswers({ source: { met, starters: [] }, onStage });
+    const warning = page.getByText("Only for real danger");
+    await expect.element(heading("Please help me!")).toBeVisible();
+    await expect.element(warning).toBeVisible();
+    await answer(mounted);
+    await next().click();
+    await expect.element(heading("Please help me!")).not.toBeInTheDocument();
+    await expect.element(warning).not.toBeInTheDocument();
+  },
+);
+
 test("the first answer waits silently, and nothing gives it away", async () => {
   const { audio, motion } = mountAnswers();
   await expect.element(heading("Where is the restroom?")).toBeVisible();
