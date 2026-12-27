@@ -127,6 +127,7 @@ export function DishDesktop({
             audio={rest.audio}
             slower={rest.slower}
             onOpen={() => sound.current?.stop()}
+            onHeard={() => sound.current?.heardAll()}
           />
         </div>
         <div className="grid min-h-0 flex-1 place-items-center py-3" style={sideStyle(side)}>
@@ -142,29 +143,14 @@ export function DishDesktop({
             changes={changes}
             chosen={said.chosen}
             onToggle={(change) => {
-              const line = said.toggle(change.id);
-              if (line === undefined) sound.current?.stop();
-              else sound.current?.sayNew(line, change.lines[voice]);
+              said.toggle(change.id);
+              sound.current?.stop();
             }}
           />
         </div>
-        <SameKind
-          dishes={dishes}
-          dish={dish}
-          plateOf={said.plateOf}
-          search={search}
-          memory={memory}
-        />
+        <SameKind dishes={dishes} dish={dish} plateOf={said.plateOf} search={search} />
       </div>
-      <Order
-        key={slug}
-        dish={dish}
-        said={said}
-        sound={sound}
-        voice={voice}
-        memory={memory}
-        {...rest}
-      />
+      <Order key={slug} dish={dish} said={said} sound={sound} voice={voice} {...rest} />
     </main>
   );
 }
@@ -195,11 +181,10 @@ interface SameKindProps {
   readonly dish: Dish;
   readonly plateOf: DishOrder["plateOf"];
   readonly search: DishSearch;
-  readonly memory: StageMemory;
 }
 
 /** The dishes of the same kind, one stop for Tab. The name of a dish stands under it at the pointer and the focus. */
-function SameKind({ dishes, dish, plateOf, search, memory }: SameKindProps) {
+function SameKind({ dishes, dish, plateOf, search }: SameKindProps) {
   const list = useRef<HTMLUListElement>(null);
   const { slug, kind } = dish;
   const group = dishGroups(dishes).find((candidate) => candidate.kind === kind);
@@ -236,9 +221,6 @@ function SameKind({ dishes, dish, plateOf, search, memory }: SameKindProps) {
               data-open={isOpen ? "" : undefined}
               data-stage-keys={isOpen ? "" : undefined}
               data-practice=""
-              onClick={(event) => {
-                if (isPlainClick(event) && !isOpen) memory.playNext(candidate.slug);
-              }}
               className="small-dish"
             >
               {candidate.slug in livingPlateFiles ? (
@@ -259,7 +241,7 @@ function SameKind({ dishes, dish, plateOf, search, memory }: SameKindProps) {
 
 interface OrderProps extends Pick<
   DishDesktopProps,
-  "dish" | "audio" | "slower" | "voice" | "memory" | "motion"
+  "dish" | "audio" | "slower" | "voice" | "motion"
 > {
   readonly said: DishOrder;
   /** Lets the buttons on the cloth say a line, or end the one that is said. */
@@ -267,11 +249,16 @@ interface OrderProps extends Pick<
 }
 
 /** The dish in words, and its order on a slip of paper. */
-function Order({ dish, said, sound: handle, audio, slower, voice, memory, motion }: OrderProps) {
+function Order({ dish, said, sound: handle, audio, slower, voice, motion }: OrderProps) {
   const { slug, note } = dish;
   const playbackRate = useSlower(slower) ? slowerRate : 1;
-  const [playsAtOnce] = useState(() => memory.takePlay(slug));
-  const sound = useOrderSound({ audio, lines: said.lines, playbackRate, playsAtOnce, motion });
+  const sound = useOrderSound({
+    audio,
+    lines: said.lines,
+    names: said.lineNames,
+    playbackRate,
+    motion,
+  });
   useImperativeHandle(handle, () => sound);
   useStageKeys({ " ": said.order.clip === undefined ? undefined : sound.play.toggle });
   return (
@@ -323,6 +310,8 @@ const noChanges: readonly OrderChange[] = [];
 interface ForTheVendorProps extends Pick<DishDesktopProps, "audio" | "slower"> {
   readonly said: DishOrder;
   readonly onOpen: () => void;
+  /** Hears that every line was said to the end. */
+  readonly onHeard: () => void;
 }
 
 /** Fills the window with the order as the vendor reads it. The description names the usual meat, so it is not beside another. */
@@ -331,10 +320,11 @@ function ForTheVendor({
   audio,
   slower,
   onOpen,
+  onHeard,
 }: ForTheVendorProps) {
   const shown = useShownInHistory("vendor");
   const playbackRate = useSlower(slower) ? slowerRate : 1;
-  const playback = useSpokenLines({ audio, urls: clipsOf(lines), playbackRate });
+  const playback = useSpokenLines({ audio, urls: clipsOf(lines), playbackRate, onHeard });
   useStopOnClose(shown.open, playback);
   const thai = (lines.length === 1 ? rows : lines).map((row) => row.thai);
   return (

@@ -40,11 +40,13 @@ test("on a laptop a change is said after the order, and a second press takes it 
   await expect.element(button).toHaveAttribute("aria-pressed", "false");
   await button.click();
   await expect.element(button).toHaveAttribute("aria-pressed", "true");
-  await expect.element(page.getByText(change.meaning)).toBeVisible();
+  await expect.element(lineThatSays(change.meaning)).toBeVisible();
+  expect(audio.started).toEqual([]);
+  await play().click();
   await expect.poll(() => audio.started).toEqual([after.clip?.url]);
   audio.finish();
   await button.click();
-  await expect.element(page.getByText(change.meaning)).not.toBeInTheDocument();
+  await expect.element(lineThatSays(change.meaning)).not.toBeInTheDocument();
   await play().click();
   await expect.poll(() => audio.started).toEqual([after.clip?.url, order.clip?.url]);
   audio.finish();
@@ -54,7 +56,7 @@ test("on a laptop a change is said after the order, and a second press takes it 
 
 test("on a phone a second press takes an extra back, from the page and from what the vendor hears", async () => {
   const { audio } = await mountApp("/food/som-tam");
-  const { change, order, after } = orderOf("som-tam", "less-spicy");
+  const { change, order } = orderOf("som-tam", "less-spicy");
   await changeButton("Less spicy").click();
   await expect.poll(added).toBe("less spicy");
   await changeButton("Less spicy").click();
@@ -63,18 +65,20 @@ test("on a phone a second press takes an extra back, from the page and from what
   await page.getByRole("button", { name: "Show the vendor" }).click();
   const vendor = page.getByRole("dialog");
   await vendor.getByRole("button", { name: /^Play it out loud/ }).click();
-  await expect.poll(() => audio.started).toEqual([after.clip?.url, order.clip?.url]);
+  await expect.poll(() => audio.started).toEqual([order.clip?.url]);
   await expect.element(vendor.getByText(change.meaning)).not.toBeInTheDocument();
   audio.finish();
   await expect.element(vendor.getByRole("button", { name: /^Play it out loud/ })).toBeVisible();
-  expect(audio.started).toHaveLength(2);
+  expect(audio.started).toHaveLength(1);
 });
 
-test("on a laptop Space plays the order after a click on a change, and the change stays", async () => {
+test("on a laptop Space says a new change first and then the order, and the change stays", async () => {
   await page.viewport(1280, 800);
   const { audio } = await mountApp("/food/som-tam");
   const { order, after } = orderOf("som-tam", "less-spicy");
   await changeButton("Less spicy").click();
+  await expect.element(changeButton("Less spicy")).toHaveAttribute("aria-pressed", "true");
+  await userEvent.keyboard(" ");
   await expect.poll(() => audio.started).toEqual([after.clip?.url]);
   audio.finish();
   await expect.element(play()).toHaveAttribute("aria-pressed", "false");
@@ -98,7 +102,7 @@ test.each([
   await expect.element(button).toHaveAttribute("aria-pressed", "true");
   await userEvent.keyboard(key);
   await expect.element(button).toHaveAttribute("aria-pressed", "false");
-  expect(audio.started).toHaveLength(1);
+  expect(audio.started).toEqual([]);
 });
 
 test.each([
@@ -224,6 +228,7 @@ test("on a laptop an extra that is taken back while its line runs starts nothing
   const { audio } = await mountApp("/food/som-tam");
   const { after } = orderOf("som-tam", "less-spicy");
   await changeButton("Less spicy").click();
+  await play().click();
   await expect.poll(() => audio.started).toEqual([after.clip?.url]);
   await changeButton("Less spicy").click();
   await expect.element(play()).toHaveAttribute("aria-pressed", "false");
@@ -274,12 +279,12 @@ test.each(sizes)(
     await expect.element(vendor.getByText(/A bit less spicy, please\.$/)).toBeVisible();
     const [said, asked] = [order.clip?.url, after.clip?.url];
     await vendor.getByRole("button", { name: /^Play both out loud/ }).click();
-    await expect.poll(() => audio.started).toEqual([asked, said]);
+    await expect.poll(() => audio.started).toEqual([said]);
     audio.finish();
-    await expect.poll(() => audio.started).toEqual([asked, said, asked]);
+    await expect.poll(() => audio.started).toEqual([said, asked]);
     audio.finish();
     await expect.element(vendor.getByRole("button", { name: /^Play/ })).toBeVisible();
-    expect(audio.started).toHaveLength(3);
+    expect(audio.started).toHaveLength(2);
   },
 );
 
@@ -409,6 +414,11 @@ function linesOfOrder(): readonly (string | undefined)[] {
   return [...document.querySelectorAll('[data-slot="order-line"]')].map(
     (line) => line.querySelector('[lang="th"]')?.textContent,
   );
+}
+
+/** The line of the order that says `meaning`. */
+function lineThatSays(meaning: string) {
+  return page.getByRole("button", { name: `Play: ${meaning}` });
 }
 
 function play() {

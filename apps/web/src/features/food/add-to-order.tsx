@@ -24,6 +24,7 @@ export function AddToOrder({ changes, chosen, onToggle }: AddToOrderProps) {
             key={change.id}
             type="button"
             aria-pressed={isOn}
+            data-practice=""
             onMouseDown={keepFocus}
             onClick={() => onToggle(change)}
             className="flex min-h-12 items-center gap-2 rounded-full bg-[#fff] px-4.5 text-ui-lead font-medium text-[#112d4e] shadow-[0_2px_6px_rgb(20_30_50/0.18)] outline-[#112d4e] transition-[scale,background-color,color] duration-120 ease-settle active:scale-97 aria-pressed:bg-[#112d4e] aria-pressed:text-[#fff] compact:gap-1.5 compact:px-3.5 compact:text-ui-md motion-reduce:active:scale-100 forced-colors:border forced-colors:aria-pressed:bg-[Highlight] forced-colors:aria-pressed:text-[HighlightText]"
@@ -59,7 +60,7 @@ export interface AddedProps {
 export function Added({ meat, chosen = [], className }: AddedProps) {
   const names = [...(meat === undefined ? [] : [meat]), ...chosen.map(({ name }) => name)];
   return (
-    <p aria-live="polite" data-slot="added" className={className}>
+    <p data-slot="added" className={className}>
       {names.map((name, index) => (
         <Fragment key={name}>
           <span className="added-word inline-block">
