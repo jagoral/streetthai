@@ -137,6 +137,14 @@ test("every phrase asked in the free Topics has a third choice that somebody cou
   expect(without.map(({ id }) => id)).toEqual([]);
 });
 
+test("every third choice that the code names is still an answer in the free Topics", async () => {
+  const answers = new Set((await freeCards()).flatMap(answersOf).map(({ meaning }) => meaning));
+  const gone = Object.values(believableAnswers)
+    .flat()
+    .filter((meaning) => !answers.has(meaning));
+  expect(gone).toEqual([]);
+});
+
 test("on every day of the free phrases the third choice is one that somebody could well say there", async () => {
   const content = createContentCatalog("user-testing", committedLibrary);
   const ids = content.phrases.filter(({ access }) => access === "free").map(({ id }) => id);

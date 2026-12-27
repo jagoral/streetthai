@@ -3103,7 +3103,7 @@
       "id": "have-this-one",
       "status": "generated",
       "meaning": "I'll have this one.",
-      "tip": "If they repeat it to check, say châi, that's right. If spicy food is not for you, say mâi dâai, I can't. Dâai means you can eat it.",
+      "tip": "If they repeat it to check, say châi, that's right. Asked whether a bit spicy is OK, say dâai, or mâi dâai, I can't.",
       "lines": {
         "male": {
           "thai": "เอาอันนี้ครับ",

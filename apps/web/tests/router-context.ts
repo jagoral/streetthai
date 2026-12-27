@@ -5,6 +5,7 @@ import { createAccessStore } from "../src/billing/access-store.ts";
 import { createHttpBillingApiClient } from "../src/billing/api-client.ts";
 import { createSystemClock } from "../src/billing/clock.ts";
 import { createBrowserPaddleAdapter } from "../src/billing/paddle-adapter.ts";
+import { createPaymentNotes } from "../src/billing/payment-note.ts";
 import { createSessionStore } from "../src/billing/session-store.ts";
 import { createDbConnection } from "../src/db/use-street-thai-db.ts";
 import { createConversationStore } from "../src/features/conversation/conversation-store.ts";
@@ -49,6 +50,7 @@ export function routerContext(content: ContentCatalog): RouterContext {
     clock,
     billingApi,
     paddle: createBrowserPaddleAdapter(),
+    payments: createPaymentNotes(() => window.localStorage),
     access: createAccessStore({ connection: db, billingApi, clock }),
     lastAccess: { read: () => undefined },
     saved: createSavedStore({

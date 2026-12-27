@@ -29,7 +29,7 @@ export const wordSets: readonly MapWordSet[] = [
     id: "building-numbers",
     title: "Bigger numbers",
     endsOnPhraseId: "how-much",
-    note: "Short: rɔ́ɔi yîi 120, rɔ́ɔi hâa 150, pan sɔ̌ɔng 1,200. In full: nʉ̀ng rɔ́ɔi hâa bàat, 105 baht.",
+    note: "Rɔ́ɔi hâa alone is usually 150, with bàat usually 105. Not sure? Ask to see the number.",
     buildsOn: "numbers",
     words: [
       { id: "word-eleven", meaning: "eleven" },
@@ -85,7 +85,7 @@ export const wordSets: readonly MapWordSet[] = [
     id: "family",
     title: "Family",
     endsOnPhraseId: "younger-brother",
-    note: "Bpâa and lung also address people older than your parents. If you are not sure, say pîi.",
+    note: "Bpâa and lung also mean “you” to people your parents' age or older. Not sure? Say pîi.",
     words: [
       { id: "word-mother", meaning: "mother" },
       { id: "word-father", meaning: "father" },
@@ -178,7 +178,7 @@ export const wordSets: readonly MapWordSet[] = [
     id: "colours",
     title: "Colours",
     endsOnPhraseId: "the-red-one",
-    note: "The colours show how your voice moves, not the meaning. Every name starts with sǐi, “colour”.",
+    note: "The colour of a syllable shows its tone. In this list, every name starts with sǐi, “colour”.",
     words: [
       { id: "word-black", meaning: "black" },
       { id: "word-white", meaning: "white" },
@@ -328,7 +328,7 @@ export const wordSets: readonly MapWordSet[] = [
     title: "Counting people, plates, bottles",
     endsOnPhraseId: "bottle-of-water",
     buildsOn: "numbers",
-    note: "Say the thing, the number, then the counting word: dtǔa sɔ̌ɔng bai, two tickets.",
+    note: "Thing, number, counting word: dtǔa sɔ̌ɔng bai, two tickets. One ticket is often dtǔa bai nʉng.",
     words: [
       { id: "word-count-people", meaning: "person (for counting)" },
       { id: "word-count-things", meaning: "thing (for counting)" },
@@ -423,7 +423,7 @@ export const wordSets: readonly MapWordSet[] = [
     id: "size-weight-age-speed",
     title: "Size, weight, age and speed",
     endsOnPhraseId: "have-a-bigger-one",
-    note: "Say mâi in front to make the opposite: mâi yài, not big.",
+    note: "Mâi in front means not: mâi yài, not big.",
     words: [
       { id: "word-big", meaning: "big" },
       { id: "word-small", meaning: "small" },
@@ -591,7 +591,7 @@ export const wordSets: readonly MapWordSet[] = [
     id: "weather-and-nature",
     title: "Weather and nature",
     endsOnPhraseId: "its-raining",
-    note: "For strong sunshine, people say dɛ̀ɛt. For a cold drink, they say yen, not nǎao.",
+    note: "Sunshine is dɛ̀ɛt, strong sun dɛ̀ɛt rɛɛng. For a cold drink, say yen, not nǎao.",
     words: [
       { id: "word-hot-weather", meaning: "hot" },
       { id: "word-cold-weather", meaning: "cold (weather)" },
@@ -662,7 +662,7 @@ export const wordSets: readonly MapWordSet[] = [
     id: "tastes",
     title: "Tastes",
     endsOnPhraseId: "too-spicy",
-    note: "Delicious is always praise. To the cook, some of the others can sound like a complaint.",
+    note: "Delicious is always praise. To the cook, salty or bland can sound like a complaint.",
     words: [
       { id: "word-spicy", meaning: "spicy" },
       { id: "word-sweet", meaning: "sweet" },

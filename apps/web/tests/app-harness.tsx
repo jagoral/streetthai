@@ -12,6 +12,7 @@ import { afterEach, beforeAll, beforeEach, expect, onTestFinished } from "vitest
 import { page } from "vitest/browser";
 import { createSlowerStore } from "../src/audio/slower-store.ts";
 import { createAccessStore } from "../src/billing/access-store.ts";
+import { createPaymentNotes } from "../src/billing/payment-note.ts";
 import { createLastAccess } from "../src/billing/last-access.ts";
 import type { LearnerSession } from "../src/billing/session-store.ts";
 import { politeWordKey, startedKey } from "../src/db/learner-voice-store.ts";
@@ -189,6 +190,7 @@ export async function mountApp(path: string, setup: AppSetup = {}): Promise<Moun
     clock,
     billingApi: server.api,
     paddle,
+    payments: createPaymentNotes(() => localStorage),
     access,
     lastAccess: createLastAccess({
       access,

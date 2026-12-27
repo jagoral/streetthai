@@ -91,7 +91,7 @@ The first meeting with a neighbour, Bee, made of lines the free **Topics** "Firs
 _Avoid_: onboarding, tutorial, role-play, dialogue
 
 **Talk at the Drinks Stall**:
-A short talk with a seller, made of four **Phrase Cards** the **Learner** has already opened and four **Reply Variants**: the Learner takes the drink to go, asks the price, asks to pay by card and says thank you. They find the right phrase for each of these moments, say it, and understand the price and the way to pay by ear.
+A short talk with a seller, made of recorded **Phrase Cards** and **Reply Variants** alone: the **Learner** orders a drink, asks the price, pays and says thank you, and decides some of the lines, such as the drink, a wish for it and how to pay. The seller answers what they decided. A **visit** is one talk from the order to the end, and the next visit is another talk.
 _Avoid_: role-play, dialogue, scenario, stall lesson
 
 **Fuller Version**:

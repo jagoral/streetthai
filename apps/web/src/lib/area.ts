@@ -33,6 +33,12 @@ export const removedKey = "streetthai.removed.v1";
  */
 export const storageKey = "streetthai.storage.v1:";
 
+/**
+ * Stands in front of the id of an account whose payment the server may not know of yet. It belongs to the device,
+ * because it must outlive an area: a sign-out can lead to the deletion of the one in which somebody paid.
+ */
+export const paymentNoteKey = "streetthai.payment.v1:";
+
 /** Stands on the device until somebody has looked for databases of later areas that a loss left without keys. */
 export const laterAreasKey = "streetthai.look-around.v1";
 
@@ -89,7 +95,12 @@ export function keysOf(all: AreaStorage): readonly string[] {
 
 /** The keys of the first area have nothing in front, like those that belong to the device. */
 export function isOfFirstArea(key: string): boolean {
-  return key.startsWith("streetthai.") && !key.startsWith(storageKey) && !ofTheDevice.has(key);
+  return (
+    key.startsWith("streetthai.") &&
+    !key.startsWith(storageKey) &&
+    !key.startsWith(paymentNoteKey) &&
+    !ofTheDevice.has(key)
+  );
 }
 
 /** What stays on the device, whoever uses it: the pointer, and the settings that the router opens for the device. */

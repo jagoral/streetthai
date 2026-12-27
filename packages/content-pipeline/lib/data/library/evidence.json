@@ -860,6 +860,7 @@
     "เจอ": ["jəə"],
     "เจียว": ["jiao"],
     "เจ็ด": ["jèt"],
+    "เจ็ดสิบ": ["jèt-sìp"],
     "เจ็บ": ["jèp"],
     "เจ้า": ["jâao", "jâo"],
     "เจ้าของ": ["jâo-kɔ̌ɔng", "jâao-kɔ̌ɔng"],
@@ -2244,7 +2245,7 @@
       "within": 0,
       "commonerOrder": null
     },
-    "งั้นก็อายุมากกว่าเรา": {
+    "งั้นก็เป็นพี่สิ": {
       "whole": 0,
       "within": 0,
       "commonerOrder": null
@@ -3814,9 +3815,9 @@
       "within": 1,
       "commonerOrder": "นี่ ถูก แล้ว สุด"
     },
-    "นี่เพื่อนเรา": {
-      "whole": 0,
-      "within": 6,
+    "นี่เพื่อน": {
+      "whole": 41,
+      "within": 694,
       "commonerOrder": null
     },
     "นี่ใหญ่สุดแล้ว": {
@@ -4847,6 +4848,11 @@
     "มาเที่ยว": {
       "whole": 1,
       "within": 438,
+      "commonerOrder": null
+    },
+    "มาเที่ยวบ้านผมบ้างนะ": {
+      "whole": 0,
+      "within": 0,
       "commonerOrder": null
     },
     "มาเที่ยวบ้านเราบ้างนะ": {
@@ -6014,11 +6020,6 @@
       "within": 0,
       "commonerOrder": null
     },
-    "สวัสดีเข้ามาเลย": {
-      "whole": 0,
-      "within": 1,
-      "commonerOrder": "สวัสดี มา เข้า เลย"
-    },
     "สวิตเซอร์แลนด์": {
       "whole": 6,
       "within": 77,
@@ -6432,6 +6433,11 @@
     "หกสิบ": {
       "whole": 2,
       "within": 113,
+      "commonerOrder": null
+    },
+    "หกสิบบาท": {
+      "whole": 0,
+      "within": 0,
       "commonerOrder": null
     },
     "หกโมงเย็น": {
@@ -7419,6 +7425,11 @@
       "within": 47,
       "commonerOrder": null
     },
+    "เข้ามาเลย": {
+      "whole": 281,
+      "within": 882,
+      "commonerOrder": null
+    },
     "เข้ามาเลยประตูเปิดอยู่": {
       "whole": 0,
       "within": 0,
@@ -7527,6 +7538,11 @@
     "เจ็ด": {
       "whole": 118,
       "within": 2398,
+      "commonerOrder": null
+    },
+    "เจ็ดสิบบาท": {
+      "whole": 0,
+      "within": 0,
       "commonerOrder": null
     },
     "เจ็ดโมงเช้า": {

@@ -206,8 +206,8 @@
   },
   "0dbb4b50be82afdea27ed6248bee2da320d886381fc2bd3436dc2b4b51401c8b": {
     "thai": "อยู่ เข้ามาเลยครับ",
-    "wordMeanings": ["at home", "enter", "come", "really"],
-    "date": "2026-12-25"
+    "wordMeanings": ["at home", "enter", "come", "right away"],
+    "date": "2026-12-27"
   },
   "0e1b378f3f1d531461b3796b637b1b9c2a7c61c750a5e90ded5244b180ec0c98": {
     "thai": "ซอยไหนครับ",
@@ -374,6 +374,11 @@
     "wordMeanings": ["come", "morning", "this", "only"],
     "date": "2026-12-26"
   },
+  "18b7a52d784d30e1d791df51a7d3732edec2b4c69e6d4ecb6c71b1527b693d97": {
+    "thai": "งั้นก็เป็นพี่สิครับ",
+    "wordMeanings": ["in that case", "then", "be", "older sibling", "surely"],
+    "date": "2026-12-27"
+  },
   "199c47afe1ef9983585587078ac8e4401ede61f3056a16d616330960be9a17e6": {
     "thai": "แน่ใจไหมครับ",
     "wordMeanings": ["sure", "yes or no?"],
@@ -522,11 +527,6 @@
   "25628ddbb0c4d0abfb520f1a21b088675c1663b827241ac31f1244e9f3bb40e9": {
     "thai": "โอเค พักเยอะๆ นะครับ",
     "wordMeanings": ["OK", "rest", "a lot", "a lot", "okay?"],
-    "date": "2026-12-25"
-  },
-  "2625d9fac001f7bb89f23c5823a858626832cbeddd10a2cf91869cf038d932c2": {
-    "thai": "ร้อยบาทครับ",
-    "wordMeanings": ["hundred", "baht"],
     "date": "2026-12-25"
   },
   "264667afb1d5a29a7c9b2b0ffd1e5c977bedf759c9df07e7912ecc1465387634": {
@@ -829,11 +829,6 @@
     "wordMeanings": ["fan", "or", "air conditioner"],
     "date": "2026-12-25"
   },
-  "36b74ea816e791e76e2c79c3c307af0084511899616e0abe1dd5f4379335ef35": {
-    "thai": "งั้นก็อายุมากกว่าเราครับ",
-    "wordMeanings": ["in that case", "then", "age", "much", "more than", "me"],
-    "date": "2026-12-25"
-  },
   "36f51b73d674d3757ebc4cdfd623a31206d62fa9bfda15b63eaa8bb2a0ae4d6b": {
     "thai": "ไม่เป็นไร อิ่มแล้วครับ",
     "wordMeanings": ["never mind", "full", "now"],
@@ -984,6 +979,11 @@
     "wordMeanings": ["put in", "spring onion", "can", "yes or no?"],
     "date": "2026-12-27"
   },
+  "3ffd056bc37020a683c1744f9ac9836bcc4d86647096277d071828a3b38a1356": {
+    "thai": "เจ็ดสิบบาทครับ",
+    "wordMeanings": ["seventy", "baht"],
+    "date": "2026-12-27"
+  },
   "40260b6ce1be6f155c40a2bbee3c1212d2143028afa961d055da4612f73fcab6": {
     "thai": "เอาจานกี่ใบครับ",
     "wordMeanings": ["take", "plate", "how many", "piece"],
@@ -1108,6 +1108,11 @@
     "thai": "โรงพยาบาลไหนครับ",
     "wordMeanings": ["hospital", "which"],
     "date": "2026-12-25"
+  },
+  "472375fe423db10d53d7ee23b412f15bc448514605c1e90d9d9477131916bb36": {
+    "thai": "หกสิบบาทครับ",
+    "wordMeanings": ["sixty", "baht"],
+    "date": "2026-12-27"
   },
   "472879c00411ff4a9fc8d9f6e04bea29c914ee929fa76e382b8c7a714d0ecfd3": {
     "thai": "ดีแล้วครับ",
@@ -1764,6 +1769,11 @@
     "wordMeanings": ["this", "cheap", "the most", "already"],
     "date": "2026-12-25"
   },
+  "761de7890f771ccbd3655c5395ec59dde6c98ed12e731d4584112207d82e5e73": {
+    "thai": "เข้ามาเลยครับ",
+    "wordMeanings": ["enter", "come", "right away"],
+    "date": "2026-12-27"
+  },
   "77756e9d32f82712304a61fc794e5618a16f2a6c32b5fe5cb701bcaff32084fb": {
     "thai": "พักก่อนครับ",
     "wordMeanings": ["rest", "first"],
@@ -1888,11 +1898,6 @@
     "thai": "เพิ่มห้าบาทนะครับ",
     "wordMeanings": ["add", "five", "baht", "okay?"],
     "date": "2026-12-27"
-  },
-  "80784fba47a5043c3a668dadedc2b8593cefd7468bb72ff79835e736df46772e": {
-    "thai": "สวัสดี เข้ามาเลยครับ",
-    "wordMeanings": ["hello", "enter", "come", "really"],
-    "date": "2026-12-25"
   },
   "808d446d9882e6192718d567d04c706758cb0c51da523cef0d30827e21defafb": {
     "thai": "สู้ต่อ",
@@ -3227,8 +3232,8 @@
   },
   "d8de26dacffe7c0bf4811606d4bece75446f915c59f6cb583f6ba1708ad60e27": {
     "thai": "เข้ามาเลย ประตูเปิดอยู่ครับ",
-    "wordMeanings": ["enter", "come", "really", "door", "open", "right now"],
-    "date": "2026-12-25"
+    "wordMeanings": ["enter", "come", "right away", "door", "open", "right now"],
+    "date": "2026-12-27"
   },
   "d9475e8f158d83968a4bac0c1f381bb117514008c741e7e1fceebc47b9860a98": {
     "thai": "ถอดตรงนี้เลยครับ",

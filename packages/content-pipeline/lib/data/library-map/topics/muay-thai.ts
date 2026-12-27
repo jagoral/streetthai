@@ -50,7 +50,7 @@ export const muayThai: MapTopic = {
           id: "next-class-time",
           meaning: "What time is the next class?",
           intent: "Ask when the next class starts.",
-          hint: "The tip says that in the answer cháao means morning and yen means four to six in the afternoon or evening.",
+          hint: "The tip, in exactly these words: Cháao is morning, bàai one to three, yen four to six in the afternoon. Then tûm counts from one: nʉ̀ng tûm is seven.",
           sentence: "question",
           to: "trainer",
           verbs: [],

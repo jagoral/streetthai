@@ -10,7 +10,7 @@ import { SoundLine } from "../price-drill/sound-line.tsx";
 import { useFirstHearing } from "../price-drill/use-first-hearing.ts";
 import { StallChoice } from "./stall-choice.tsx";
 import { StallButton, StallFrame, StallGoal, StallHeading } from "./stall-frame.tsx";
-import { turnOf } from "./stall-run.ts";
+import { countOf } from "./stall-run.ts";
 import type { StallPageProps } from "./stall-talk.tsx";
 
 /** What sounds after a tap on a help phrase, before the seller repeats. */
@@ -32,17 +32,16 @@ export function ListenPage({
   isWide,
   onLeave,
 }: StallPageProps) {
-  const { answer, question } = turnOf(plan, run);
-  const { asks = "", options = [] } = question ?? {};
+  const { asks = "", options = [] } = run.listensTo?.question ?? {};
   const sellerVoice = otherVoice(voice);
-  const line = answer.lines[sellerVoice];
+  const line = run.listensTo?.card.lines[sellerVoice];
   const [asking, setAsking] = useState<Asking | undefined>();
   const [replay, setReplay] = useState({ turn: 0, playbackRate: 1 });
   const [isCutOff, setIsCutOff] = useState(false);
   const [isRetried, setIsRetried] = useState(false);
   const { playback, sound, isHeard, play } = useFirstHearing({
     audio,
-    url: line.clip?.url ?? "",
+    url: line?.clip?.url ?? "",
     playsByItself: true,
     replay: { autoPlay: replay.turn > 0, ...replay },
     onBroken: (reason) => setIsCutOff(reason === "stopped"),
@@ -84,7 +83,8 @@ export function ListenPage({
 
   return (
     <StallFrame
-      count={{ line: run.at + 1, said: run.at + 1, total: plan.turns.length }}
+      count={countOf(plan, run)}
+      picture={run.story.drink?.slug}
       isWide={isWide}
       onLeave={onLeave}
       keys={{
@@ -153,7 +153,7 @@ export function ListenPage({
         )
       }
     >
-      <StallHeading over="Seller" isPreview={line.clip?.source === "preview"}>
+      <StallHeading over="Seller" isPreview={line?.clip?.source === "preview"}>
         Listen.
       </StallHeading>
       <div className="py-5 [@media(height<39rem)]:py-1">

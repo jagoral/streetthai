@@ -31,7 +31,7 @@ export const privacyPolicy: LegalDocument = {
           title: "2.1 Without an account",
           blocks: [
             p(
-              "What you do in the app stays on your device: your saved phrases, the phrases you have opened, your settings, your place in each Topic, the days on which you heard a phrase, the answers you missed, your last talk at the drinks stall, and the name, country and work you give in the first conversation. Clearing your browser data removes it, and Safari can remove it after seven days without a visit.",
+              "What you do in the app stays on your device: your saved phrases, the phrases you have opened, your settings, your place in each Topic, the days on which you heard a phrase, the answers you missed, your last talk at the drinks stall with the lines you have chosen there, and the name, country and work you give in the first conversation. Clearing your browser data removes it, and Safari can remove it after seven days without a visit.",
             ),
             p(
               "Your device also keeps the recordings that it has downloaded, up to 20 MB, so that they play without a signal. When you clear your browser data, they go too.",
@@ -51,6 +51,9 @@ export const privacyPolicy: LegalDocument = {
           blocks: [
             p(
               "Your email address, an account ID, your sign-in sessions with the IP address and the browser they came from, and your Thailand Pass: when you bought it, when it ends and when you agreed to start it straight away. Paddle collects your payment details; we never see your card.",
+            ),
+            p(
+              "When you start a payment, your device keeps a note of it, so that you do not pay twice: your account ID, the time, whether Paddle said that it is paid, and the end of your current Pass, if you have one. The app removes the note when it sees that your new Pass is on or that you were not charged. If it sees neither, for example because you closed it, it uses the note for three days at most. The note then stays on your device, also after you sign out, until you buy again or clear your browser data.",
             ),
             p(
               "Your saved phrases and your progress are not part of your account. They stay on your device, also after you sign out. The device remembers which account they belong to, so another account on the same device starts with its own, empty progress.",

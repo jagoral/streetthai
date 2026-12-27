@@ -5811,6 +5811,94 @@
         }
       ],
       "date": "2026-12-25"
+    },
+    {
+      "textHash": "9462b37534471799e78294f336d558dfadbdd055b791d3cee6564d72c3ac7eef",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "วันหลังมาเที่ยวบ้านผมบ้างนะครับ",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "ได้เลยครับ แล้วจะไปนะครับ",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "ได้ค่ะ ว่างๆ จะแวะไปนะคะ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    },
+    {
+      "textHash": "9462b37534471799e78294f336d558dfadbdd055b791d3cee6564d72c3ac7eef",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "Man: 'Come visit my house sometime, okay? (polite, warm).' Woman: 'Come visit my/our house sometime, okay? (polite, warm).' The man's version is completely natural everyday spoken Thai. The woman's version uses เรา, which is natural among peers (friendly singular 'I') or as 'our/my family's place', though unlike ผม it is ambiguous between 'my' and 'our' and is too peer-level as a singular 'I' when speaking politely to someone older.",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "'I'll definitely go / Definitely going (polite).' Completely natural, idiomatic everyday spoken Thai in both male (ครับ) and female (ค่ะ) forms.",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "'What day are you free? / Which day are you available? (polite).' Completely natural everyday spoken Thai in both forms, with the female question particle คะ used correctly.",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    },
+    {
+      "textHash": "6b6a0778d9a2c8e95ade4cc826b6ad8197fc2ae3ce4c3fd2a90a1afe77ca07fb",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "วันหลังไปเที่ยวบ้านผมบ้างนะครับ",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "ได้เลยครับ ว่างๆ จะไปนะ",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "บ้านอยู่แถวไหนคะ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    },
+    {
+      "textHash": "6b6a0778d9a2c8e95ade4cc826b6ad8197fc2ae3ce4c3fd2a90a1afe77ca07fb",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "Come visit at the house sometime, okay? (Literally: come visit/hang out at home some, [softener] [polite], with no explicit 'my'.) Natural, warm everyday spoken Thai; both นะครับ and นะคะ are correct.",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "I'll definitely go. (Literally: go definitely [polite], subject omitted.) Natural everyday spoken Thai; both ครับ and ค่ะ are correct.",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "Which day are you free? (Literally: free which day [polite], subject omitted.) Natural everyday spoken Thai; both ครับ and question คะ are correct.",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
     }
   ],
   "coming-down": [
@@ -7519,6 +7607,50 @@
         }
       ],
       "date": "2026-12-25"
+    },
+    {
+      "textHash": "b5dfab6a1ffabfb8f32339ba784091db3c87561667b6d8125066a1df7765b3e4",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "อย่าสาดนะครับ",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "ได้ครับ",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "นิดเดียวเอง",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    },
+    {
+      "textHash": "b5dfab6a1ffabfb8f32339ba784091db3c87561667b6d8125066a1df7765b3e4",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "Please don't splash (me/water), okay? (polite) — Natural spoken Thai (with water/target understood from context, e.g., Songkran).",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "Sure, you can go right ahead. (polite) — Natural spoken Thai.",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "Just a tiny bit. / It's only a little bit. (polite) — Natural everyday spoken Thai.",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
     }
   ],
   "dont-think-so": [
@@ -8276,6 +8408,50 @@
         },
         {
           "first": "That's good / Good (glad to hear it) (polite). Natural everyday spoken Thai response.",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    },
+    {
+      "textHash": "e3f974afa54ff53ab631281ecc4c505140c891c271cbe5afbce4cc992d1f2db0",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "กินแล้วครับ",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "กินอะไรมา",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "อิ่มไหม",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    },
+    {
+      "textHash": "e3f974afa54ff53ab631281ecc4c505140c891c271cbe5afbce4cc992d1f2db0",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "(I've) already eaten. (polite) — Natural everyday spoken Thai.",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "What did you eat? (lit. what did you eat before coming here) (polite) — Very natural everyday spoken Thai.",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "That's good / good then. (polite) — Natural everyday spoken Thai.",
           "marks": "22222",
           "problem": null
         }
@@ -11759,6 +11935,50 @@
         }
       ],
       "date": "2026-12-27"
+    },
+    {
+      "textHash": "5ae2ebcf98cd7d5779bdb06be1810c841c8c3c9aded8e6bae4abfd7b23d59888",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "มีห้องว่างไหมครับ",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "มีค่ะ",
+          "marks": "22221",
+          "problem": "Front desk staff normally put the polite ending on the yes too (mii khráp / mii khâ), so a bare \"mii\" to an arriving guest sounds a bit curt."
+        },
+        {
+          "first": "เต็มแล้วค่ะ",
+          "marks": "22221",
+          "problem": "Staff normally put the polite ending on the apology too (khǎw thôht dûay khráp / khâ), so without it the sorry sounds a bit flat to a guest."
+        }
+      ],
+      "date": "2026-12-27"
+    },
+    {
+      "textHash": "5ae2ebcf98cd7d5779bdb06be1810c841c8c3c9aded8e6bae4abfd7b23d59888",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "Do you have a room? (Natural everyday spoken Thai; polite question particles ครับ/คะ are correct. 'มีห้องว่างไหม' is slightly more explicit for an available room, but 'มีห้องไหม' is completely natural at a front desk.)",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "Yes, we do. How many people are staying? (Grammatical and understandable in casual spoken Thai, with correct question particles ครับ/คะ. Leaving 'มี' bare without a polite particle before the question sounds slightly clipped/blunt for front-desk staff—normally 'มีครับ/ค่ะ พักกี่คนครับ/คะ'—and 'กี่คน' is casual everyday speech rather than formal hotel 'กี่ท่าน'.)",
+          "marks": "22221",
+          "problem": "Leaving มี bare without ครับ or ค่ะ before the follow-up question sounds slightly blunt for front-desk staff."
+        },
+        {
+          "first": "I'm sorry, we're full already. (Natural everyday spoken Thai with correct statement particles ครับ/ค่ะ. Omitting 'นะ' after 'ขอโทษด้วย' makes it slightly brisk, and 'เต็มแล้ว' naturally omits the understood subject 'ห้อง'.)",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
     }
   ],
   "have-an-umbrella": [
@@ -12668,6 +12888,50 @@
         },
         {
           "first": "It's a bit spicy—can you eat it? (polite question: male ครับ / female คะ). Natural everyday spoken Thai, such as a vendor or host checking if someone can handle the heat; slightly brisk without นะ after หน่อย and กิน is casual compared to ทาน, but nothing is wrong.",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    },
+    {
+      "textHash": "89111211b7fc9124ac70a4e41d3f00b09f7aaf8447764f01d47ac68534692466",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "เอาอันนี้ครับ",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "ได้ค่ะ",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "กี่อันคะ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    },
+    {
+      "textHash": "89111211b7fc9124ac70a4e41d3f00b09f7aaf8447764f01d47ac68534692466",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "I'll take this one. (polite) — Natural everyday spoken Thai.",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "This one, right? / This one, okay? (polite) — Natural spoken Thai confirmation or soft selection.",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "(It's) a bit spicy, can you eat it? (polite) — Natural spoken Thai (often with นะ after หน่อย, though fine as written).",
           "marks": "22222",
           "problem": null
         }
@@ -17683,6 +17947,50 @@
         }
       ],
       "date": "2026-12-25"
+    },
+    {
+      "textHash": "d52a0c02755feff0bfca2e7cda4ac5b466136736f2dcfb2d1cd4ebb044469807",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "ง่วงครับ",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "ไปนอนสิ",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "เมื่อคืนนอนดึกเหรอ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    },
+    {
+      "textHash": "d52a0c02755feff0bfca2e7cda4ac5b466136736f2dcfb2d1cd4ebb044469807",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "(I'm) sleepy. (polite) — Correct, though quite bare/abrupt unless answering a direct question; casually people usually add จัง or แล้ว.",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "Go home and rest, okay? (polite, warm) — Natural everyday spoken Thai.",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "Want some coffee? (polite) — Natural everyday spoken Thai.",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
     }
   ],
   "im-thirty": [
@@ -17773,6 +18081,94 @@
         }
       ],
       "date": "2026-12-26"
+    },
+    {
+      "textHash": "6efe74ee56b49f8f39317860cfe1f9cd8ad4358ce97a1caef737cba49c0d7c3e",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "อายุสามสิบครับ",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "ดูเด็กกว่านะคะ",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "เท่ากันเลยค่ะ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    },
+    {
+      "textHash": "6efe74ee56b49f8f39317860cfe1f9cd8ad4358ce97a1caef737cba49c0d7c3e",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "(I'm) thirty years old. (polite) — Natural polite reply when asked one's age.",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "(You) look so young! (polite) — Natural compliment, though pairing casual exclamatory จัง directly with ค่ะ without เลย sounds slightly clipped.",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "Then (you're) older than me (or us). (polite) — Register clash: casual peer pronoun เรา as singular 'I' sits awkwardly with polite ครับ/ค่ะ (especially for a male speaker) and when addressing someone just learned to be older.",
+          "marks": "22121",
+          "problem": "Using the casual peer pronoun เรา (\"I\") with polite ครับ/ค่ะ toward someone you just learned is older sounds register-mismatched, especially for a male speaker."
+        }
+      ],
+      "date": "2026-12-27"
+    },
+    {
+      "textHash": "cf1aa6d4adc43a5ce14f5bdc2b5becef424f1b4e068fc624aa964284a25faa9f",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "สามสิบครับ",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "หน้าเด็กจังเลยค่ะ",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "อ๋อ เท่ากันเลยค่ะ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    },
+    {
+      "textHash": "cf1aa6d4adc43a5ce14f5bdc2b5becef424f1b4e068fc624aa964284a25faa9f",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "Says \"Age is thirty\" — with the subject omitted as usual in Thai, naturally \"I'm thirty\" (answering how old you are). Completely natural everyday spoken Thai; dropping ปี and using ครับ / ค่ะ for a statement are both right. Nothing wrong or odd.",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "Says \"You look so young!\" (literally \"face is so young\"). Very natural, idiomatic everyday spoken Thai compliment; จัง with ครับ / ค่ะ is warm and polite-casual, and both endings are right. Nothing wrong or odd.",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "Says \"Then you're older than me!\" / \"So you're my senior (phii) then!\" (subject is omitted, so it could also mean \"then I'm the older one\" depending on context, though most naturally \"you\"). Natural, friendly everyday spoken Thai: งั้น is standard casual speech for อย่างนั้น, and both สิครับ and สิคะ (with high-tone คะ after สิ) are right. Nothing wrong or odd.",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
     }
   ],
   "in-front-of-7-eleven": [
@@ -23381,6 +23777,50 @@
         }
       ],
       "date": "2026-12-25"
+    },
+    {
+      "textHash": "780e08242e98f04b27f9622731f186ac71acd0779c4a6a0a5da595a949785108",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "คลาสหน้าเริ่มกี่โมงครับ",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "สี่โมงเย็นครับ",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "อีกครึ่งชั่วโมงครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    },
+    {
+      "textHash": "780e08242e98f04b27f9622731f186ac71acd0779c4a6a0a5da595a949785108",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "What time is the next class? (polite) — Natural everyday spoken Thai.",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "Four in the afternoon (4 p.m.). (polite) — Natural everyday spoken Thai.",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "In ten minutes / ten more minutes. (polite) — Natural everyday spoken Thai.",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
     }
   ],
   "nice-and-cool": [
@@ -25677,6 +26117,50 @@
         }
       ],
       "date": "2026-12-26"
+    },
+    {
+      "textHash": "0fe8910c5fb65d219a0f020d61149126227aab645221be1d73351e63d19cc12c",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "เอามะพร้าวลูกนึงครับ",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "ได้ค่ะ รอแป๊บนะคะ",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "ลูกละหกสิบบาทค่ะ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    },
+    {
+      "textHash": "0fe8910c5fb65d219a0f020d61149126227aab645221be1d73351e63d19cc12c",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "May I have one coconut, please? Natural everyday spoken Thai (colloquial ลูกนึง for ลูกหนึ่ง, with matching statement/request particles ครับ/ค่ะ).",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "Do you want a cold/chilled one? Natural everyday spoken Thai, with matching question particles ครับ/คะ.",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "Sixty baht. Natural everyday spoken Thai, with matching statement particles ครับ/ค่ะ.",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
     }
   ],
   "one-grilled-fish": [
@@ -29150,6 +29634,50 @@
         },
         {
           "first": "I don't play, but I like watching. (polite; natural spoken Thai)",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    },
+    {
+      "textHash": "099f3595ab33b933afd1bc468eac5a5fa4329a5a5700c09032d264f74e319fa7",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "เล่นกีฬาไหมครับ",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "เล่นครับ เล่นฟุตบอล",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "ไม่ค่อยได้เล่นครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    },
+    {
+      "textHash": "099f3595ab33b933afd1bc468eac5a5fa4329a5a5700c09032d264f74e319fa7",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "Do you play sports? (polite) — Natural everyday spoken Thai.",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "I play football. (polite) — Natural everyday Thai (casually often shortened to เล่นบอล, though เล่นฟุตบอล is completely fine).",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "I don't play, but I like watching. (polite) — Natural everyday spoken Thai.",
           "marks": "22222",
           "problem": null
         }
@@ -32795,6 +33323,50 @@
         }
       ],
       "date": "2026-12-26"
+    },
+    {
+      "textHash": "3a98465643d1d724a666e5657f09a10fe617543f655edb1a67108f7161267566",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "อะไรนะครับ",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "บอกว่า หกสิบบาทค่ะ",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "ไม่มีอะไรค่ะ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    },
+    {
+      "textHash": "3a98465643d1d724a666e5657f09a10fe617543f655edb1a67108f7161267566",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "What was that? / Sorry, what did you say? Natural everyday spoken Thai asking for repetition, with matching question particles ครับ/คะ.",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "Seventy baht. Natural everyday spoken Thai, with matching statement particles ครับ/ค่ะ.",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "What's your name? (or, with subject omitted, What is it called?) Natural everyday spoken Thai, with matching question particles ครับ/คะ.",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
     }
   ],
   "speak-a-little-thai": [
@@ -33377,6 +33949,50 @@
         }
       ],
       "date": "2026-12-27"
+    },
+    {
+      "textHash": "be0d872b0c0037115128fe3e7d109b7d58530da13d598500cd9aed185ea3ed6a",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "อยู่ต่อได้ไหมครับ",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "ได้ค่ะ",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "อยู่อีกกี่เดือนคะ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    },
+    {
+      "textHash": "be0d872b0c0037115128fe3e7d109b7d58530da13d598500cd9aed185ea3ed6a",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "Can I stay longer / extend my stay? (polite) — Natural everyday spoken Thai.",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "Sure, no problem. (polite) — Natural everyday spoken Thai.",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "How much longer are you staying? (polite) — Natural everyday spoken Thai.",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
     }
   ],
   "staying-another-month": [
@@ -33644,6 +34260,50 @@
         },
         {
           "first": "What year are you in? Natural everyday Thai, correct endings.",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    },
+    {
+      "textHash": "f0ba687bef06722dcbaf7ef8be3fb7b97b3a521a06d871c11d29c839e734d1f4",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "เรียนอยู่ครับ",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "เรียนอะไรคะ",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "เรียนที่ไหนคะ",
+          "marks": "22122",
+          "problem": "People usually ask a student's year as อยู่ปีไหน or ปีอะไรแล้ว, and เรียนปีไหน sounds slightly off, as if asking in which year you studied."
+        }
+      ],
+      "date": "2026-12-27"
+    },
+    {
+      "textHash": "f0ba687bef06722dcbaf7ef8be3fb7b97b3a521a06d871c11d29c839e734d1f4",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "(I'm) studying / still in school. (polite) — Natural everyday spoken Thai.",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "What are you studying? (polite) — Natural everyday spoken Thai.",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "What year are you studying in? (polite) — Natural and clear, though อยู่ปีไหน or เรียนปีไหนแล้ว is slightly more idiomatic.",
           "marks": "22222",
           "problem": null
         }
@@ -35359,6 +36019,94 @@
         }
       ],
       "date": "2026-12-25"
+    },
+    {
+      "textHash": "9656472563c968896cceb54bc373d991d089237b0bbaf4f50c4f73167880cc2f",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "นี่เพื่อนผมครับ",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "สวัสดีครับ ยินดีที่ได้รู้จักครับ",
+          "marks": "22122",
+          "problem": "Thai people nearly always give the greeting its own ending and say sawatdee khrap or kha before asking someone in, so the bare sawatdee sounds clipped."
+        },
+        {
+          "first": "สวัสดีค่ะ เชิญเข้ามาก่อนค่ะ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    },
+    {
+      "textHash": "9656472563c968896cceb54bc373d991d089237b0bbaf4f50c4f73167880cc2f",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "Man: 'This is my friend (polite).' Woman: 'This is my/our friend (polite).' The man's version is completely natural. In the woman's version, เพื่อนเรา with polite ค่ะ is slightly awkward and ambiguous: it easily reads as 'our friend', and using peer-level เรา as singular 'I' clashes with polite ค่ะ when speaking to an older person or stranger (where หนู or a nickname would be used), whereas among peers who use เรา, bare ค่ะ sounds a bit stiff.",
+          "marks": "22122",
+          "problem": "In the woman's line, pairing peer-level เรา with bare polite ค่ะ in นี่เพื่อนเราค่ะ sounds slightly awkward, can be heard as 'our friend', and would be too casual if an older host answers the door."
+        },
+        {
+          "first": "'Hello, come right in (polite).' Slightly unnatural/clipped as spoken Thai because สวัสดี is left bare without ครับ/ค่ะ directly after it while the polite particle only appears at the end of เข้ามาเลย. In polite spoken Thai, สวัสดี almost always takes its own ครับ/ค่ะ (สวัสดีครับ/ค่ะ เข้ามาเลยครับ/ค่ะ); bare สวัสดี sounds abrupt or casual and clashes with the polite ending.",
+          "marks": "22121",
+          "problem": "Leaving สวัสดี bare without its own ครับ or ค่ะ before เข้ามาเลยครับ/ค่ะ sounds clipped and slightly abrupt when greeting a newly introduced guest, where Thai speakers would normally say สวัสดีครับ/ค่ะ เข้ามาเลยครับ/ค่ะ."
+        },
+        {
+          "first": "'Nice to meet you / Pleased to get to know you (polite).' Standard, completely natural everyday polite spoken Thai in both male (ครับ) and female (ค่ะ) forms.",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    },
+    {
+      "textHash": "d18eaddcc9ba016ddb5ca2c273848dfc432ef2bc29e6b9affd518234c1d71f69",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "นี่เพื่อนผมครับ",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "สวัสดีค่ะ เข้ามาก่อนสิคะ",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "ยินดีที่ได้รู้จักค่ะ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    },
+    {
+      "textHash": "d18eaddcc9ba016ddb5ca2c273848dfc432ef2bc29e6b9affd518234c1d71f69",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "This is a friend. (Literally: this [is] friend [polite], with no possessive 'my'.) Grammatical and usable when context makes 'my' obvious, but slightly bare/abrupt on its own as an introduction since Thai speakers normally include a possessive (e.g. เพื่อนผม / เพื่อนฉัน / เพื่อนหนู) or a name; both ครับ and ค่ะ are correct.",
+          "marks": "22122",
+          "problem": "Bare นี่เพื่อนครับ/ค่ะ sounds clipped and incomplete as an introduction at the door, because Thai speakers normally add a possessive such as เพื่อนผม or เพื่อนฉัน/หนู (or the friend's name)."
+        },
+        {
+          "first": "Come right in. (Literally: enter-come right away [polite].) Natural, welcoming everyday spoken Thai; both ครับ and ค่ะ are correct.",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "Nice to meet you. (Literally: glad to have gotten to know [you] [polite].) Natural, standard polite spoken Thai; both ครับ and ค่ะ are correct.",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
     }
   ],
   "three-days": [
@@ -36757,6 +37505,50 @@
         }
       ],
       "date": "2026-12-25"
+    },
+    {
+      "textHash": "1639080fdd270dfd5fc9b66f5521264e1fdce8e45161e7226142553ba843c5ba",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "เลี้ยวขวาครับ",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "ได้ครับ",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "ซอยนี้ใช่ไหมครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    },
+    {
+      "textHash": "1639080fdd270dfd5fc9b66f5521264e1fdce8e45161e7226142553ba843c5ba",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "Turn right. (polite) — Natural spoken Thai (e.g., giving directions to a driver).",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "This side street (soi), right? (polite) — Natural everyday spoken Thai.",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "OK. (polite) — Natural everyday spoken Thai.",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
     }
   ],
   "two-nights": [
@@ -38967,6 +39759,50 @@
         }
       ],
       "date": "2026-12-25"
+    },
+    {
+      "textHash": "c66a2c8b4c37be8950ba07d69a041d2248c7d597b48c54f1cd52a29d4fb6b1ea",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "เปิดกี่โมงครับ",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "แปดโมงครึ่งค่ะ",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "เก้าโมงค่ะ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    },
+    {
+      "textHash": "c66a2c8b4c37be8950ba07d69a041d2248c7d597b48c54f1cd52a29d4fb6b1ea",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "What time do you/they open? (polite) — Natural everyday spoken Thai.",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "Nine in the morning (9 a.m.). (polite) — Natural everyday spoken Thai.",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "Closed on Sunday. (polite) — Natural everyday spoken Thai.",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
     }
   ],
   "what-to-call-you": [
@@ -39872,6 +40708,50 @@
           "first": "I'm a Bangkok native (from Bangkok). And what about you (addressing someone older/senior, 'phi')? Natural spoken Thai, though written กรุงเทพ omits the abbreviation mark ฯ (กรุงเทพฯ) and พี่ assumes an older interlocutor.",
           "marks": "21222",
           "problem": "Bangkok is missing the standard Thai abbreviation mark ฯ (กรุงเทพฯ)."
+        }
+      ],
+      "date": "2026-12-27"
+    },
+    {
+      "textHash": "ea6bb1b82f7a6b27d3a3f13cc78397677f6df0488f8d03225c876122399f39b7",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "มาจากไหนครับ",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "มาจากเชียงใหม่ค่ะ",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "เป็นคนกรุงเทพค่ะ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    },
+    {
+      "textHash": "ea6bb1b82f7a6b27d3a3f13cc78397677f6df0488f8d03225c876122399f39b7",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "Where are you from? / Where did you just come from? (polite) — Natural everyday spoken Thai.",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "(I'm) from Chiang Mai / (I) came from Chiang Mai. (polite) — Natural everyday spoken Thai.",
+          "marks": "22222",
+          "problem": null
+        },
+        {
+          "first": "(I'm) from Bangkok (a Bangkok native). And what about you, Phi (older sibling)? (polite) — Natural spoken Thai when speaking to someone older; omits the standard ฯ on กรุงเทพฯ and commits to addressing the listener as พี่.",
+          "marks": "21222",
+          "problem": "Bangkok is missing its standard abbreviation mark ฯ (กรุงเทพฯ), and พี่ assumes the speaker is addressing an older listener."
         }
       ],
       "date": "2026-12-27"

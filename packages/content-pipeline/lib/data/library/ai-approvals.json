@@ -2244,12 +2244,12 @@
     "date": "2026-12-25"
   },
   "come-and-visit-me": {
-    "textHash": "51aa155be5d881feb5e3c85b940c2b2b9d56c559b026812b6468b09728402b8d",
+    "textHash": "9462b37534471799e78294f336d558dfadbdd055b791d3cee6564d72c3ac7eef",
     "verdict": "approve",
     "risk": "medium",
     "reasons": [
       "The dictionary says \"บ้าง\" as bâng, and we spell \"บ้าง\" bâang: its letters write a long vowel, and the dictionary gives the short one of fast speech.",
-      "Street reader (Claude Sonnet 5.6) would say \"ว่างๆ มาเที่ยวบ้านผมนะครับ\"."
+      "Street reader (Claude Sonnet 5.6) would say \"วันหลังมาเที่ยวบ้านผมบ้างนะครับ\"."
     ],
     "scores": {
       "meaning": 2,
@@ -2264,10 +2264,10 @@
       "Text and tone checks",
       "Dictionary (Wiktionary) and film subtitles (OpenSubtitles)",
       "Blind reviewer (Claude Opus)",
-      "Blind reader (Gemini 4 Neon)",
-      "Street reader (Claude Sonnet 5.6)"
+      "Street reader (Claude Sonnet 5.6)",
+      "Blind reader (Gemini 4 Neon)"
     ],
-    "date": "2026-12-25"
+    "date": "2026-12-27"
   },
   "coming-down": {
     "textHash": "6e26bd724d7f7c896029b267c9becbb5a500f44607ee23b8fabcb96d5074873d",
@@ -2736,17 +2736,15 @@
     "date": "2026-12-25"
   },
   "dont-splash-me": {
-    "textHash": "6e04449d4c54f992c86aec196413ff80384d728d373976614819ce7488c64d36",
+    "textHash": "b5dfab6a1ffabfb8f32339ba784091db3c87561667b6d8125066a1df7765b3e4",
     "verdict": "approve",
-    "risk": "medium",
-    "reasons": [
-      "It is a bare 'don't' to strangers. The softener helps and people do say it, but without a smile it can sound like an order; a line that starts with a polite request is safer."
-    ],
+    "risk": "low",
+    "reasons": [],
     "scores": {
       "meaning": 2,
       "naturalness": 2,
       "wordOrder": 2,
-      "register": 1,
+      "register": 2,
       "brevity": 2,
       "replies": 2,
       "consistency": 2
@@ -2755,10 +2753,10 @@
       "Text and tone checks",
       "Dictionary (Wiktionary) and film subtitles (OpenSubtitles)",
       "Blind reviewer (Claude Opus)",
-      "Blind reader (Gemini 4 Neon)",
-      "Street reader (Claude Sonnet 5.6)"
+      "Street reader (Claude Sonnet 5.6)",
+      "Blind reader (Gemini 4 Neon)"
     ],
-    "date": "2026-12-25"
+    "date": "2026-12-27"
   },
   "dont-think-so": {
     "textHash": "95369ebe39d44dc9e58ffc396808eebb5e7aa17b43aef731b452299503361e2e",
@@ -2904,11 +2902,11 @@
     "date": "2026-12-25"
   },
   "eaten-already": {
-    "textHash": "d491be2682cf7a5cea71fe3daaa25560bd4ad6b173b2a230ab4484ac1b168400",
+    "textHash": "e3f974afa54ff53ab631281ecc4c505140c891c271cbe5afbce4cc992d1f2db0",
     "verdict": "approve",
     "risk": "medium",
     "reasons": [
-      "Brevity: people commonly answer this question with only eat plus already and the polite particle, and leave out the word for meal. That is shorter and just as friendly. The full form is also correct and natural, and it mirrors the question.",
+      "The learner wants the short answer, but the line repeats the word for meal. After the question \"Have you eaten yet?\", only eat and already, with the polite particle, is shorter, very common and just as respectful.",
       "Street reader (Claude Sonnet 5.6) would say \"กินแล้วครับ\"."
     ],
     "scores": {
@@ -4518,12 +4516,14 @@
     "date": "2026-12-26"
   },
   "have-a-room": {
-    "textHash": "bb3b786e5abd1c5f6318ea7e55a112806d71a9e5c4e1cb827063dde7da36d8cb",
+    "textHash": "5ae2ebcf98cd7d5779bdb06be1810c841c8c3c9aded8e6bae4abfd7b23d59888",
     "verdict": "approve",
     "risk": "medium",
     "reasons": [
       "Street reader (Claude Sonnet 5.6) would say \"มีห้องว่างไหมครับ\".",
-      "Blind reader (Gemini 4 Neon), line: At a hotel front desk Thai speakers normally say มีห้องว่างไหม rather than bare มีห้องไหม."
+      "Street reader (Claude Sonnet 5.6), reply 1: Front desk staff normally put the polite ending on the yes too (mii khráp / mii khâ), so a bare \"mii\" to an arriving guest sounds a bit curt.",
+      "Street reader (Claude Sonnet 5.6), reply 2: Staff normally put the polite ending on the apology too (khǎw thôht dûay khráp / khâ), so without it the sorry sounds a bit flat to a guest.",
+      "Blind reader (Gemini 4 Neon), reply 1: Leaving มี bare without ครับ or ค่ะ before the follow-up question sounds slightly blunt for front-desk staff."
     ],
     "scores": {
       "meaning": 2,
@@ -4664,19 +4664,16 @@
     "date": "2026-12-27"
   },
   "have-this-one": {
-    "textHash": "e20a47f187ae62c2d8663de06740ab7fb67abeed4f55d8aadde077d8a705eabc",
+    "textHash": "89111211b7fc9124ac70a4e41d3f00b09f7aaf8447764f01d47ac68534692466",
     "verdict": "approve",
-    "risk": "medium",
-    "reasons": [
-      "Minor: when pointing, locals also commonly say only \"this one\" with the polite particle, without the verb \"take\". The line with the verb is still short, natural and clearer as an order.",
-      "Street reader (Claude Sonnet 5.6), reply 2: A seller would normally soften the warning with na, as in 'phet noi na', because the bare 'phet noi' can sound like a request to make it a bit spicy."
-    ],
+    "risk": "low",
+    "reasons": [],
     "scores": {
       "meaning": 2,
       "naturalness": 2,
       "wordOrder": 2,
       "register": 2,
-      "brevity": 1,
+      "brevity": 2,
       "replies": 2,
       "consistency": 2
     },
@@ -7103,12 +7100,10 @@
     "date": "2026-12-27"
   },
   "im-sleepy": {
-    "textHash": "1c46e6a5194a3650413a555b50ce04dc7e181d36911fe8c37723d0e812de22fe",
+    "textHash": "d52a0c02755feff0bfca2e7cda4ac5b466136736f2dcfb2d1cd4ebb044469807",
     "verdict": "approve",
-    "risk": "medium",
-    "reasons": [
-      "The learner's goal says \"sleepy, sleep\", but the line has only the word for sleepy. The line itself is right; the description of the goal is out of date."
-    ],
+    "risk": "low",
+    "reasons": [],
     "scores": {
       "meaning": 2,
       "naturalness": 2,
@@ -7122,16 +7117,16 @@
       "Text and tone checks",
       "Dictionary (Wiktionary) and film subtitles (OpenSubtitles)",
       "Blind reviewer (Claude Opus)",
-      "Blind reader (Gemini 4 Neon)",
-      "Street reader (Claude Sonnet 5.6)"
+      "Street reader (Claude Sonnet 5.6)",
+      "Blind reader (Gemini 4 Neon)"
     ],
-    "date": "2026-12-25"
+    "date": "2026-12-27"
   },
   "im-thirty": {
-    "textHash": "5655fc3a0c9d50f74dc77f95d8f643d9969395a63a00b8a5900b25b957cfadf6",
+    "textHash": "cf1aa6d4adc43a5ce14f5bdc2b5becef424f1b4e068fc624aa964284a25faa9f",
     "verdict": "approve",
-    "risk": "low",
-    "reasons": [],
+    "risk": "medium",
+    "reasons": ["Street reader (Claude Sonnet 5.6) would say \"สามสิบครับ\"."],
     "scores": {
       "meaning": 2,
       "naturalness": 2,
@@ -9275,7 +9270,7 @@
     "date": "2026-12-25"
   },
   "next-class-time": {
-    "textHash": "bc9ca000065917b97d7b1907cd837980429d5f94f9df9c98b3d302811e58cc0d",
+    "textHash": "780e08242e98f04b27f9622731f186ac71acd0779c4a6a0a5da595a949785108",
     "verdict": "approve",
     "risk": "medium",
     "reasons": [
@@ -9295,10 +9290,10 @@
       "Text and tone checks",
       "Dictionary (Wiktionary) and film subtitles (OpenSubtitles)",
       "Blind reviewer (Claude Opus)",
-      "Blind reader (Gemini 4 Neon)",
-      "Street reader (Claude Sonnet 5.6)"
+      "Street reader (Claude Sonnet 5.6)",
+      "Blind reader (Gemini 4 Neon)"
     ],
-    "date": "2026-12-25"
+    "date": "2026-12-27"
   },
   "nice-and-cool": {
     "textHash": "f20865e8bb09265a66c2cb9e9688ad4ff69c3787e8342e322a1a7551ecc1f777",
@@ -10013,7 +10008,7 @@
     "date": "2026-12-25"
   },
   "one-coconut": {
-    "textHash": "8277a826dce4d4a385de6089a3aaa964a6e6bf0677eecd6c26210144d8e1c8f7",
+    "textHash": "0fe8910c5fb65d219a0f020d61149126227aab645221be1d73351e63d19cc12c",
     "verdict": "approve",
     "risk": "medium",
     "reasons": [
@@ -10036,7 +10031,7 @@
       "Street reader (Claude Sonnet 5.6)",
       "Blind reader (Gemini 4 Neon)"
     ],
-    "date": "2026-12-26"
+    "date": "2026-12-27"
   },
   "one-grilled-fish": {
     "textHash": "7c9b55df7e02afb1cf56d42a13b0d02967404d0f8d14527c96cdf6fb921e392b",
@@ -12007,7 +12002,7 @@
     "date": "2026-12-27"
   },
   "play-any-sports": {
-    "textHash": "1c2d0d9f25fb39cdf427856dfab4906164abf8967113332b2d32fd5d91c44935",
+    "textHash": "099f3595ab33b933afd1bc468eac5a5fa4329a5a5700c09032d264f74e319fa7",
     "verdict": "approve",
     "risk": "low",
     "reasons": [],
@@ -13147,7 +13142,7 @@
     "date": "2026-12-25"
   },
   "sorry-what": {
-    "textHash": "5c5e7760b4d69432c2c39ddfc9bdb110972ef1e6c4bf136b87bd9cbbc994dfc0",
+    "textHash": "3a98465643d1d724a666e5657f09a10fe617543f655edb1a67108f7161267566",
     "verdict": "approve",
     "risk": "low",
     "reasons": [],
@@ -13167,7 +13162,7 @@
       "Street reader (Claude Sonnet 5.6)",
       "Blind reader (Gemini 4 Neon)"
     ],
-    "date": "2026-12-26"
+    "date": "2026-12-27"
   },
   "speak-a-little-thai": {
     "textHash": "c7f771b7874cc6d260c37072ba36ab03de8f7e6ffbbb6abcd937b9b800cc7653",
@@ -13267,7 +13262,7 @@
     "date": "2026-12-27"
   },
   "stay-another-month": {
-    "textHash": "937dd19e51bbcd4355621a85f4e4b95fec69499ba458dfe1f3169d88280da5f3",
+    "textHash": "be0d872b0c0037115128fe3e7d109b7d58530da13d598500cd9aed185ea3ed6a",
     "verdict": "approve",
     "risk": "low",
     "reasons": [],
@@ -13363,10 +13358,12 @@
     "date": "2026-12-26"
   },
   "studying": {
-    "textHash": "c45c3668f2507ca130129220f21123129cb5ddcf4057566ad1e3effdacc5a6c9",
+    "textHash": "f0ba687bef06722dcbaf7ef8be3fb7b97b3a521a06d871c11d29c839e734d1f4",
     "verdict": "approve",
-    "risk": "low",
-    "reasons": [],
+    "risk": "medium",
+    "reasons": [
+      "Street reader (Claude Sonnet 5.6), reply 2: People usually ask a student's year as อยู่ปีไหน or ปีอะไรแล้ว, and เรียนปีไหน sounds slightly off, as if asking in which year you studied."
+    ],
     "scores": {
       "meaning": 2,
       "naturalness": 2,
@@ -13910,18 +13907,18 @@
     "date": "2026-12-25"
   },
   "this-is-my-friend": {
-    "textHash": "4e2ee4bb7e91dd7c25af07153827f7e27d32269e00c966f1a47a3521ca111091",
+    "textHash": "d18eaddcc9ba016ddb5ca2c273848dfc432ef2bc29e6b9affd518234c1d71f69",
     "verdict": "approve",
     "risk": "medium",
     "reasons": [
-      "The casual word for 'my' (also 'our') is fine between close friends, but it sits a little oddly with the polite particle, and it is too casual if the friend's parents open the door. The tip does not say that the line is for a friend.",
-      "Film subtitles have these words far more often in the order \"สวัสดี มา เข้า เลย\"."
+      "Street reader (Claude Sonnet 5.6) would say \"นี่เพื่อนผมครับ\".",
+      "Blind reader (Gemini 4 Neon), line: Bare นี่เพื่อนครับ/ค่ะ sounds clipped and incomplete as an introduction at the door, because Thai speakers normally add a possessive such as เพื่อนผม or เพื่อนฉัน/หนู (or the friend's name)."
     ],
     "scores": {
       "meaning": 2,
       "naturalness": 2,
       "wordOrder": 2,
-      "register": 1,
+      "register": 2,
       "brevity": 2,
       "replies": 2,
       "consistency": 2
@@ -13930,10 +13927,10 @@
       "Text and tone checks",
       "Dictionary (Wiktionary) and film subtitles (OpenSubtitles)",
       "Blind reviewer (Claude Opus)",
-      "Blind reader (Gemini 4 Neon)",
-      "Street reader (Claude Sonnet 5.6)"
+      "Street reader (Claude Sonnet 5.6)",
+      "Blind reader (Gemini 4 Neon)"
     ],
-    "date": "2026-12-25"
+    "date": "2026-12-27"
   },
   "three-days": {
     "textHash": "17200380c0637520db9aa4693bc79a04d5d8ef2c8294e686ad22abaff349057b",
@@ -14312,7 +14309,7 @@
     "date": "2026-12-26"
   },
   "turn-right-ahead": {
-    "textHash": "2e8668340a09f9d1273d61f06cbedfb9416c4c731ed3ede7dca66a484c8e7a5a",
+    "textHash": "1639080fdd270dfd5fc9b66f5521264e1fdce8e45161e7226142553ba843c5ba",
     "verdict": "approve",
     "risk": "low",
     "reasons": [],
@@ -14329,10 +14326,10 @@
       "Text and tone checks",
       "Dictionary (Wiktionary) and film subtitles (OpenSubtitles)",
       "Blind reviewer (Claude Opus)",
-      "Blind reader (Gemini 4 Neon)",
-      "Street reader (Claude Sonnet 5.6)"
+      "Street reader (Claude Sonnet 5.6)",
+      "Blind reader (Gemini 4 Neon)"
     ],
-    "date": "2026-12-25"
+    "date": "2026-12-27"
   },
   "two-nights": {
     "textHash": "6e02abbcc20413c72e3199504fe28751f6509a8194d8f7035dd699f9efbcb488",
@@ -15309,7 +15306,7 @@
     "date": "2026-12-25"
   },
   "what-time-open": {
-    "textHash": "4835544dc521ac86b650016225f192ab956c7867387c2572755ceb47353a4fdc",
+    "textHash": "c66a2c8b4c37be8950ba07d69a041d2248c7d597b48c54f1cd52a29d4fb6b1ea",
     "verdict": "approve",
     "risk": "low",
     "reasons": [],
@@ -15326,10 +15323,10 @@
       "Text and tone checks",
       "Dictionary (Wiktionary) and film subtitles (OpenSubtitles)",
       "Blind reviewer (Claude Opus)",
-      "Blind reader (Gemini 4 Neon)",
-      "Street reader (Claude Sonnet 5.6)"
+      "Street reader (Claude Sonnet 5.6)",
+      "Blind reader (Gemini 4 Neon)"
     ],
-    "date": "2026-12-25"
+    "date": "2026-12-27"
   },
   "what-to-call-you": {
     "textHash": "e3bf138236798dd5f3b0bde4c69239aa2631e2d1872a6065fe997e120fa1c7ed",
@@ -15642,16 +15639,16 @@
     "date": "2026-12-26"
   },
   "where-from": {
-    "textHash": "0c77619fdb053d3256953687f87bfff113968802a2b119bb7158723720e3897f",
+    "textHash": "ea6bb1b82f7a6b27d3a3f13cc78397677f6df0488f8d03225c876122399f39b7",
     "verdict": "approve",
     "risk": "medium",
     "reasons": [
-      "Street reader (Claude Sonnet 5.6) would say \"มาจากจังหวัดอะไรครับ\".",
-      "Blind reader (Gemini 4 Neon), reply 2: Bangkok is missing the standard Thai abbreviation mark ฯ (กรุงเทพฯ)."
+      "Said to a Thai person, the line can also be heard as \"Where have you just come from?\". To ask about a home town, locals more often ask which place the person is a native of, which is the question that the tip gives only as an alternative.",
+      "Blind reader (Gemini 4 Neon), reply 2: Bangkok is missing its standard abbreviation mark ฯ (กรุงเทพฯ), and พี่ assumes the speaker is addressing an older listener."
     ],
     "scores": {
       "meaning": 2,
-      "naturalness": 2,
+      "naturalness": 1,
       "wordOrder": 2,
       "register": 2,
       "brevity": 2,

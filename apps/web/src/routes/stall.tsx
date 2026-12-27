@@ -42,12 +42,13 @@ function StallPage() {
 
 function Stall() {
   const { talk } = Route.useLoaderData();
-  const { audio, db, places, stallVisits } = Route.useRouteContext();
+  const { audio, conversationStore, db, places, stallVisits } = Route.useRouteContext();
   const leave = useStallPage();
   return (
     <StallTalk
       talk={talk}
       met={metIds(places.read())}
+      countryId={conversationStore.read().country}
       visits={stallVisits}
       voice={useLearnerVoice(db)}
       random={random}
