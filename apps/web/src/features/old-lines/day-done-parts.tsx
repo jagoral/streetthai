@@ -46,7 +46,7 @@ export function DayDoneScreen({ day: { topic, scene, next }, voice, onOpenScene 
           </div>
         </div>
         <p className="shrink-0 pt-3 text-ui-lead text-pretty tall:pt-5">{text}</p>
-        <LearnedToday
+        <FinishedToday
           topic={topic}
           scene={scene}
           onOpen={onOpenScene}
@@ -108,7 +108,7 @@ export function DayDoneStage({
         </div>
       </div>
       <p className="mt-5 shrink-0 text-ui-lead-lg">{text}</p>
-      <LearnedToday
+      <FinishedToday
         topic={topic}
         scene={scene}
         onOpen={onOpenScene}
@@ -132,13 +132,13 @@ export function DayDoneStage({
   );
 }
 
-interface LearnedTodayProps extends Pick<DoneDay, "topic" | "scene"> {
+interface FinishedTodayProps extends Pick<DoneDay, "topic" | "scene"> {
   onOpen: () => void;
   className: string;
 }
 
-/** Names what was learned today, and leads to it, so that the Learner can repeat it. */
-function LearnedToday({ topic, scene, onOpen, className }: LearnedTodayProps) {
+/** Names the Scene that was finished today, and leads to it, so that the Learner can repeat it. */
+function FinishedToday({ topic, scene, onOpen, className }: FinishedTodayProps) {
   return (
     <p className={`shrink-0 ${className}`}>
       <Link
@@ -149,14 +149,15 @@ function LearnedToday({ topic, scene, onOpen, className }: LearnedTodayProps) {
         }}
         className={cn(
           textPressClassName,
-          "inline-flex min-h-11 max-w-full touch-control items-center gap-1.5",
+          "inline-block min-h-11 max-w-full touch-control py-3 text-pretty wrap-anywhere",
         )}
       >
-        <span className="min-w-0 wrap-anywhere">
-          <span className="text-muted-foreground">Today</span>{" "}
-          <span className="font-medium">{inWholeNames(scene.title)}</span>
+        <span className="text-muted-foreground">You finished</span>{" "}
+        <span className="font-medium">“{inWholeNames(scene.title)}”</span>{" "}
+        <span className="whitespace-nowrap">
+          <span className="text-muted-foreground">today</span>
+          <Chevron direction="forward" className="ml-1 inline size-4.5 align-[-0.25rem]" />
         </span>
-        <Chevron direction="forward" className="size-4.5 shrink-0" />
       </Link>
     </p>
   );
