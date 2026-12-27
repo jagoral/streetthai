@@ -10,7 +10,9 @@ import { VitePWA, type VitePWAOptions, type VitePluginPWAAPI } from "vite-plugin
 import { APP_TAGLINE } from "./src/app-tagline.ts";
 import { loadBuildContent } from "./src/build-content.ts";
 import { BUILD_MODE } from "./src/build-mode.ts";
+import { startFiles } from "./src/code-files.ts";
 import { writePlatesInPage } from "./src/features/food/plates-in-page.ts";
+import { keepAddresses } from "./src/keep-addresses.ts";
 import { writePrecacheBundles } from "./src/service-worker/write-bundles.ts";
 import { sharedLinks, sharePicture, writeSharedLinks } from "./src/shared-links.ts";
 import { shortenPages } from "./src/shorter-pages.ts";
@@ -29,7 +31,7 @@ const appShell = "phrases/app-shell";
  * the root tabs, the Settings screens, one page per Topic, one Phrase Card per phrase, one page per
  * Build-up, the list of Word Sets and one page per set, the Sound
  * Spelling intro and the First Conversation when they are complete, Saved, and one dish page per dish this
- * build loads, the price drill, and the legal pages.
+ * build loads, the price drill, the phrases from earlier days, and the legal pages.
  */
 export const prerenderedRoutes: readonly string[] = [
   "/",
@@ -52,6 +54,7 @@ export const prerenderedRoutes: readonly string[] = [
   "/settings/help",
   "/prices",
   "/answers",
+  "/earlier",
   "/privacy",
   "/terms",
   "/refund",
@@ -173,24 +176,39 @@ export function indexingRules(mode: BuildMode) {
   return mode === "live" ? {} : { "/**": { headers: { "x-robots-tag": "noindex, nofollow" } } };
 }
 
+/** Files whose address stays the same when they change. The other answers are in `cache-answers.ts`. */
+export const picturesWithoutHash: readonly string[] = [
+  "/apple-touch-icon.png",
+  "/favicon-16x16.png",
+  "/favicon-32x32.png",
+  "/maskable-512x512.png",
+  "/pwa-192x192.png",
+  "/pwa-512x512.png",
+  `/${sharePicture.file}`,
+];
+
+const keptForADay = { headers: { "cache-control": "public, max-age=86400" } };
+
 /**
  * Nitro options: the standalone `bun` server preset; every prerendered route is also a Nitro
  * prerender route rule; the service worker is generated after the prerender, before the server
- * bundle, so the server serves `sw.js` as a static file that browsers always revalidate.
+ * bundle, so the server serves `sw.js` as a static file. `cache-answers.ts` makes browsers ask for it each time.
  */
 export const nitroOptions = {
   preset: "bun",
   routeRules: {
     ...indexingRules(BUILD_MODE),
     ...Object.fromEntries(prerenderedRoutes.map((path) => [path, { prerender: true }])),
-    "/sw.js": { headers: { "cache-control": "no-cache" } },
+    ...Object.fromEntries(picturesWithoutHash.map((path) => [path, keptForADay])),
   },
+  plugins: [join(import.meta.dirname, "src/server/cache-answers.ts")],
   hooks: {
     "vite:compile:before": async (app) => {
       nitroPublicDir = app.options.output.publicDir;
       if (dishes.length > 0) writePlatesInPage(nitroPublicDir);
       writeSharedLinks(nitroPublicDir, sharedLinks(catalog), BUILD_MODE);
       shortenPages(nitroPublicDir);
+      keepAddresses(nitroPublicDir);
       await pwaApi.generateSW();
       await writePrecacheBundles(nitroPublicDir);
     },
@@ -216,29 +234,14 @@ const pwaPlugins = VitePWA(pwaOptions).map(withoutCloseBundleServiceWorker);
 const pwaApi = findPwaApi(pwaPlugins);
 
 /**
- * Keeps small files together that pages need together anyway. A page names each file it needs, so a small
- * one that splits off, because one more screen uses only a part, makes every phrase page larger.
- */
-const filesTogether = [
-  {
-    name: "every-page",
-    test: /\/src\/(?:components\/(?:action-class|backdrop-class|close-icon|logo-mark|warning-icon)|lib\/(?:logo-paths|reduced-motion)|ride\/ride-motion)\.tsx?$/,
-    includeDependenciesRecursively: false,
-  },
-  {
-    name: "playback",
-    test: /\/src\/(?:components\/(?:play-button|tone-syllables)|audio\/use-clip-playback|ride\/voice-clock)\.tsx?$/,
-    includeDependenciesRecursively: false,
-  },
-];
-
-/**
  * A page names dozens of files, so a piece of code that screens share has no other name than
- * its hash. A screen, a file of content and the code of the database keep their names, because a page
- * asks for few of them.
+ * its hash. A screen, a file of content, the code of the database and the parts for the old phrases keep
+ * their names, because a page asks for few of them.
  */
 function shortName({ facadeModuleId }: ChunkPlace): string {
-  return /\/src\/(?:content|routes)\/|\/packages\/db\/|\/storage-dexie\//.test(facadeModuleId ?? "")
+  return /\/src\/(?:content|routes)\/|\/packages\/db\/|\/storage-dexie\/|\/old-lines\/(?:day-on-home|old-phrase-stage)\./.test(
+    facadeModuleId ?? "",
+  )
     ? "assets/[name]-[hash].js"
     : "assets/[hash].js";
 }
@@ -253,7 +256,7 @@ export default defineConfig({
     client: {
       build: {
         rolldownOptions: {
-          output: { chunkFileNames: shortName, codeSplitting: { groups: filesTogether } },
+          output: { chunkFileNames: shortName, codeSplitting: { groups: startFiles() } },
         },
       },
     },

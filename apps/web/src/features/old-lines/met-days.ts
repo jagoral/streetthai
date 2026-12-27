@@ -19,6 +19,32 @@ export interface MetRecord {
   readonly before?: LocalDay | undefined;
   /** The lines by their ids: phrases, and the words that the Learner says in the first conversation. */
   readonly lines: ReadonlyMap<string, MetDays>;
+  readonly offer?: Offer | undefined;
+  /** The old lines that the Learner did not remember when they last came back. */
+  readonly missed?: readonly string[] | undefined;
+}
+
+/** The old lines that Home brought back on one day. */
+export interface Offer {
+  readonly day: LocalDay;
+  readonly lines: readonly string[];
+  /** Those of them that the Learner has left behind today, heard or not. */
+  readonly passed: readonly string[];
+  /** The last phrase of the Scene that the day began with. Once it is met, the second part comes. */
+  readonly until?: string | undefined;
+}
+
+/**
+ * What ends the day after the last phrase of its Scene. Home hands it on from phrase to phrase in the history,
+ * so that the page of a phrase does not choose old phrases itself.
+ */
+export interface DayEnd {
+  /** The last phrase of the Scene that the day began with. */
+  readonly until: string;
+  /** Whether only one old phrase is left for it. */
+  readonly isOne: boolean;
+  /** The first phrase of what follows, and the name of its Scene or Topic. */
+  readonly next: { readonly id: string; readonly name: string } | undefined;
 }
 
 /**
@@ -37,6 +63,13 @@ export interface MetDaysStore {
   meet(id: string, wasMet?: boolean): void;
   /** Counts today for an old line that was heard where it came back. The Learner's place in the Topics stays. */
   repeat(id: string): void;
+  /** The old lines that the Learner did not remember. One that is heard again leaves them. */
+  missed(): ReadonlySet<string>;
+  /** Notes whether the Learner did not remember an old line. */
+  miss(id: string, isMissed: boolean): void;
+  /** The lines that came back last. */
+  offer(): Offer | undefined;
+  keepOffer(offer: Offer): void;
 }
 
 export const metDaysKey = "streetthai.met-days.v1";
@@ -75,12 +108,25 @@ export function createMetDaysStore(
     if (before !== undefined && isNow(before.last)) return;
     const now = today();
     const days = (before?.days ?? (wasMet ? 1 : 0)) + 1;
-    known = {
+    keep({
       ...daysOnce(kept, now),
       lines: new Map([...(kept?.lines ?? []), [id, { days, last: now }]]),
-    };
+      offer: kept?.offer,
+      missed: kept?.missed,
+    });
+  }
+
+  function miss(id: string, isMissed: boolean): void {
+    const kept = (isFull ? undefined : readKept()) ?? record();
+    const others = kept?.missed?.filter((one) => one !== id) ?? [];
+    if (kept === undefined || (!isMissed && others.length === (kept.missed?.length ?? 0))) return;
+    keep({ ...kept, missed: isMissed ? [...others, id] : others });
+  }
+
+  function keep(next: MetRecord): void {
+    known = next;
     try {
-      openStorage().setItem(metDaysKey, JSON.stringify({ ...known, lines: [...known.lines] }));
+      openStorage().setItem(metDaysKey, JSON.stringify({ ...next, lines: [...next.lines] }));
     } catch {
       isFull = true;
     }
@@ -107,7 +153,17 @@ export function createMetDaysStore(
       return day === undefined ? undefined : (Date.parse(now) - Date.parse(day)) / dayLength;
     },
     meet,
-    repeat: (id) => meet(id, true),
+    repeat(id) {
+      meet(id, true);
+      miss(id, false);
+    },
+    missed: () => new Set(record()?.missed),
+    miss,
+    offer: () => record()?.offer,
+    keepOffer(offer) {
+      const kept = (isFull ? undefined : readKept()) ?? record();
+      keep({ ...(kept ?? { last: today(), lines: new Map() }), offer });
+    },
   };
 }
 

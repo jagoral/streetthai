@@ -128,7 +128,7 @@ export function Answers({
           <button
             type="button"
             onClick={() => onOccupation("none")}
-            className="flex min-h-11 touch-control items-center text-left text-ui-md text-muted-foreground"
+            className="flex min-h-11 touch-control items-center text-left text-ui-md text-muted-foreground underline underline-offset-4"
           >
             None of these. Go on without an answer.
           </button>

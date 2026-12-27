@@ -15,6 +15,7 @@ import { cardWithClip, fixtureClipUrl, seedPhrases, worstCaseCard } from "./phra
 import { mountRoutes, type MountedRoutes } from "./router-harness.tsx";
 import {
   boxOf,
+  choosePoliteWord,
   expectNoHorizontalOverflow,
   expectNoOverlap,
   expectReadable,
@@ -258,7 +259,7 @@ test("without a clip for the chosen voice there is no player, and a studio clip 
   await expect.element(page.getByRole("region", { name: "Player" })).not.toBeInTheDocument();
 
   await page.getByRole("button", { name: "More" }).click();
-  await page.getByRole("button", { name: "Voice Male" }).click();
+  await choosePoliteWord("female");
   await userEvent.keyboard("{Escape}");
 
   await expect.element(page.getByRole("button", { name: "Play your line" })).toBeVisible();
@@ -266,7 +267,7 @@ test("without a clip for the chosen voice there is no player, and a studio clip 
   await expect.element(page.getByText("AI voice")).not.toBeInTheDocument();
 });
 
-test("More holds Show to a local, the voice and the Tip, and nothing for a missing feature", async () => {
+test("More holds Show to a local, the polite word and the Tip, and nothing for a missing feature", async () => {
   const card = cardWithClip("male");
   mountCard(card, new FakeAudioPlayer());
   await page.getByRole("button", { name: "More" }).click();
@@ -276,7 +277,13 @@ test("More holds Show to a local, the voice and the Tip, and nothing for a missi
   const controls = sheet.getByRole("button").elements();
   expect(
     controls.map((control) => control.getAttribute("aria-label") ?? control.textContent),
-  ).toEqual(["Close", "Show to a local", "Voice Male"]);
+  ).toEqual(["Close", "Show to a local", "Polite word kráp"]);
+});
+
+test("a Thai word in the Tip does not break at its hyphen", async () => {
+  mountCard({ ...cardWithClip("male"), tip: "Say pîi-chaai." }, new FakeAudioPlayer());
+  await page.getByRole("button", { name: "More" }).click();
+  await expect.element(page.getByText("Say pîi-\u2060chaai.")).toBeVisible();
 });
 
 test("the voice chosen in More is the one the card shows and plays", async () => {
@@ -285,14 +292,15 @@ test("the voice chosen in More is the one the card shows and plays", async () =>
   mountCard(card, audio);
   await page.getByRole("button", { name: "Slower" }).click();
   await page.getByRole("button", { name: "More" }).click();
-  await page.getByRole("button", { name: "Your voice Male" }).click();
-  await expect.element(page.getByRole("button", { name: "Your voice Female" })).toBeVisible();
+  await choosePoliteWord("female");
   await userEvent.keyboard("{Escape}");
   await expect.element(page.getByRole("dialog")).not.toBeInTheDocument();
+  expect(audio.started).toEqual([card.lines.female.clip?.url]);
+  audio.finish();
 
   await page.getByRole("button", { name: "Play your line" }).click();
 
-  expect(audio.started).toEqual([card.lines.female.clip?.url]);
+  expect(audio.started).toEqual([card.lines.female.clip?.url, card.lines.female.clip?.url]);
   expect(audio.speed).toBe(0.75);
   expect(document.querySelectorAll("main [data-tone]")).toHaveLength(
     card.lines.female.syllables.length,
@@ -433,9 +441,15 @@ test.each(["light", "dark"])(
     expectNoHorizontalOverflow(page.getByRole("main").element());
 
     await page.getByRole("button", { name: "More" }).click();
-    await page.getByRole("button", { name: "Voice Male" }).click();
-    await expect.element(page.getByRole("button", { name: "Voice Female" })).toBeVisible();
+    await choosePoliteWord("female");
+    const words = page.getByRole("dialog", { name: "Polite word" });
+    await settle(words.element());
+    expectNoHorizontalOverflow(words.element());
+    expectReadable(words.element(), '[data-slot="tone-syllables"] *');
     expectNoHorizontalOverflow(document.querySelector("main") ?? document.body);
+    await userEvent.keyboard("{Escape}");
+    await expect.element(words).not.toBeInTheDocument();
+    await page.getByRole("button", { name: "More" }).click();
     const sheet = page.getByRole("dialog", { name: "More" });
     await settle(sheet.element());
     expectNoHorizontalOverflow(sheet.element());

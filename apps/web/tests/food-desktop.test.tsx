@@ -28,6 +28,7 @@ import {
   expectNoHorizontalOverflow,
   expectReadable,
   expectTargets,
+  pressButton,
   settle,
 } from "./screen-checks.ts";
 
@@ -306,7 +307,7 @@ test.each([
       expect(stage.scrollHeight, `${slug}`).toBeLessThanOrEqual(stage.clientHeight);
       expect(rowsOfWords(), `${slug}`).toBe(2);
       for (const change of await library.getOrderChanges(slug)) {
-        await page.getByRole("button", { name: change.name }).click();
+        await pressButton(page.getByRole("button", { name: change.name }));
         await expect.element(page.getByText(change.meaning)).toBeVisible();
         expect(stage.scrollHeight, `${slug}, ${change.id}`).toBeLessThanOrEqual(stage.clientHeight);
       }

@@ -1,5 +1,5 @@
 import type { TopicSummary, Voice } from "@streetthai/content";
-import { Link, useHydrated } from "@tanstack/react-router";
+import { Link, linkOptions, useHydrated } from "@tanstack/react-router";
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, type RefObject } from "react";
 import { DeviceMarks, hiddenForPlace } from "../../components/device-marks.tsx";
 import { LogoMark } from "../../components/logo-mark.tsx";
@@ -12,6 +12,8 @@ import type { SceneSeen, StageMemory } from "../../stage/stage-memory.ts";
 import { SkippedNote } from "../conversation/skipped-note.tsx";
 import type { SoundsMark } from "../sounds/sounds-mark.ts";
 import { SoundsRow } from "../sounds/sounds-row.tsx";
+import type { DayEnd } from "../old-lines/met-days.ts";
+import { earlierTitle } from "../old-lines/names.ts";
 import { FinishedNote } from "../topics/finished-note.tsx";
 import type { NextPhrase } from "../topics/next-phrase.ts";
 import { TopicPicture } from "../topics/topic-picture.tsx";
@@ -20,6 +22,7 @@ import { KnownNote } from "./known-note.tsx";
 import { ScenePath } from "./scene-path.tsx";
 import { TopicFinishedNote } from "./topic-finished-note.tsx";
 import { useNextOnHome, type HomeSource } from "./use-next-on-home.ts";
+import { inWholeNames } from "../../lib/in-whole-names.ts";
 
 export interface HomeScreenProps extends HomeSource {
   voice: Voice;
@@ -30,6 +33,10 @@ export interface HomeScreenProps extends HomeSource {
   hasSkipped?: boolean;
   /** Whether the Learner has come to the end of the first conversation. */
   hasSaidLines?: boolean;
+  /** How many phrases from earlier days are left for today. They come before the next one. */
+  oldPhrases?: number;
+  /** What ends the day, which the pages of the phrases hand on. */
+  dayEnd?: DayEnd | undefined;
 }
 
 /**
@@ -43,6 +50,8 @@ export function HomeScreen({
   focusReturn,
   soundsMark,
   hasSkipped = false,
+  oldPhrases = 0,
+  dayEnd,
   hasSaidLines = false,
   ...source
 }: HomeScreenProps) {
@@ -75,6 +84,8 @@ export function HomeScreen({
           topics={source.content.topics}
           hasPaidAccess={source.hasPaidAccess}
           isWaiting={source.isWaiting}
+          oldPhrases={oldPhrases}
+          dayEnd={dayEnd}
         />
       )}
     </main>
@@ -91,6 +102,8 @@ interface SceneOnHomeProps extends Pick<HomeSource, "isWaiting" | "hasPaidAccess
   memory: StageMemory;
   focusReturn: FocusReturn;
   soundsMark: SoundsMark;
+  oldPhrases: number;
+  dayEnd: DayEnd | undefined;
 }
 
 function SceneOnHome({
@@ -105,6 +118,8 @@ function SceneOnHome({
   focusReturn,
   soundsMark,
   isWaiting,
+  oldPhrases,
+  dayEnd,
 }: SceneOnHomeProps) {
   const { topic, scene, phrase, index, isRepeat } = next;
   const [seen] = useState<SceneSeen | undefined>(memory.home);
@@ -119,6 +134,8 @@ function SceneOnHome({
   const isBegun = topic.scenes.some(({ phrases }) => phrases.some(({ id }) => done.has(id)));
   const goOn = isBegun ? "Continue" : "Start";
   const act = isRepeat ? "Repeat" : goOn;
+  const first =
+    oldPhrases === 1 ? "A phrase from an earlier day comes first" : `${earlierTitle} come first`;
   const opener = useOpener(focusReturn, openerIn("home", "start"));
   const start = useRef<HTMLAnchorElement>(null);
   const { ref: openerRef } = opener;
@@ -134,13 +151,24 @@ function SceneOnHome({
   const leavesFrom = useGlide(path, isRowHidden);
   useEffect(() => focusReturn.returnElsewhere("home", start.current), [focusReturn]);
 
+  const soundsRow = !isRepeat && (
+    <SoundsRow
+      mark={soundsMark}
+      start={start}
+      onHide={() => {
+        leavesFrom();
+        setRowHidden(true);
+      }}
+    />
+  );
+
   return (
     <section
       aria-labelledby="home-scene"
       data-slot="home-scene"
       data-settled={useHydrated() && !isWaiting}
       className={cn(
-        "flex flex-1 flex-col pb-4 sideways:pb-0",
+        "group/home flex flex-1 flex-col pb-4 sideways:pb-0",
         hiddenForPlace,
         seen !== undefined && seen.scene !== name && "motion-safe:animate-home-scene",
       )}
@@ -176,7 +204,7 @@ function SceneOnHome({
                 id={isFinished || finishedTopic !== undefined ? undefined : "home-scene"}
                 className="text-[20px] leading-[28px] tracking-[-0.01em] wrap-anywhere short:text-ui-lead-lg"
               >
-                {finishedTopic === undefined ? scene.title : topic.title}
+                {finishedTopic === undefined ? inWholeNames(scene.title) : topic.title}
               </p>
             </div>
           </div>
@@ -191,7 +219,7 @@ function SceneOnHome({
           <div className="min-w-[min(100%,10rem)] flex-1">
             <p className="text-ui-lead text-muted-foreground">{topic.title}</p>
             <h2 id="home-scene" className="mt-0.5 text-ui-scene text-balance wrap-anywhere">
-              {scene.title}
+              {inWholeNames(scene.title)}
             </h2>
           </div>
         </div>
@@ -202,16 +230,20 @@ function SceneOnHome({
           isRepeat && "short:pt-2 sideways:pt-3",
         )}
       >
-        <span aria-hidden="true">
-          <span className="text-muted-foreground">{lead}</span> {meaning}
-        </span>
-        {!isRepeat && (
+        {oldPhrases > 0 ? (
+          <span>{first}</span>
+        ) : (
+          <span aria-hidden="true">
+            <span className="text-muted-foreground">{lead}</span> {meaning}
+          </span>
+        )}
+        {!isRepeat && oldPhrases === 0 && (
           <span aria-hidden="true" className="whitespace-nowrap text-muted-foreground">
             {howManyDone(doneHere, scene.phrases.length)}
           </span>
         )}
         <span className="sr-only">
-          {`${lead}: ${phrase.meaning} ${index + 1} of ${scene.phrases.length}.${count}`}
+          {`${oldPhrases > 0 ? ". " : ""}${lead}: ${phrase.meaning} ${index + 1} of ${scene.phrases.length}.${count}`}
         </span>
       </p>
       <div ref={path} className="flex flex-1 flex-col">
@@ -225,31 +257,27 @@ function SceneOnHome({
         />
       </div>
       {(done.size === 0 || finishedTopic !== undefined) && !isRepeat && (
-        <p className="shrink-0 pb-3 text-ui-sm text-pretty text-muted-foreground short:hidden sideways:hidden">
+        <p className="shrink-0 pb-3 text-ui-sm text-pretty text-muted-foreground group-has-data-[tight=true]/home:hidden short:hidden sideways:hidden">
           Each line is one phrase. Its shape shows how your voice moves in the first sound.
         </p>
       )}
       <div className="contents sideways:flex sideways:shrink-0 sideways:items-stretch sideways:gap-3 sideways:[&>*]:mb-0 sideways:[&>*]:flex-1">
-        {!isRepeat && (
-          <SoundsRow
-            mark={soundsMark}
-            start={start}
-            onHide={() => {
-              leavesFrom();
-              setRowHidden(true);
-            }}
-          />
-        )}
+        {soundsRow}
         <p role="status" className="sr-only">
           {isRowHidden && "You can find it in Help."}
         </p>
         <Link
-          to="/phrases/$id"
-          params={{ id: phrase.id }}
+          {...(oldPhrases > 0
+            ? linkOptions({ to: "/earlier" })
+            : linkOptions({
+                to: "/phrases/$id",
+                params: { id: phrase.id },
+                state: { dayEnd },
+              }))}
           viewTransition={carryChange}
           ref={startRef}
           onClick={opener.onClick}
-          aria-label={`${act}: ${meaning}`}
+          aria-label={`${act}: ${oldPhrases > 0 ? earlierTitle : meaning}`}
           className="screen-act flex min-h-16 shrink-0 items-center sideways:min-h-12 justify-center rounded-full bg-primary px-5 text-ui-lead font-medium text-primary-foreground transition-[scale] duration-120 ease-settle touch-control active:scale-96 motion-reduce:active:scale-100"
         >
           {act}

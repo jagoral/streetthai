@@ -12,27 +12,33 @@ interface SpecFixtures {
   networkGuard: NetworkGuard;
   /** Whether nobody has pressed Start on the device, so that `/` is the landing page. */
   isNew: boolean;
+  /** Whether a started device has chosen a polite word, so that no page asks for it. */
+  hasPoliteWord: boolean;
   started: void;
 }
 
 /**
  * Playwright `test` whose every browser context aborts requests to non-localhost origins and
  * fails the test when any was attempted. Audio Clips, which screens load on their own, are answered
- * from a local fixture. Its device has been started, unless `isNew` is set. Specs import `test` and
- * `expect` from here.
+ * from a local fixture. Its device has been started, unless `isNew` is set, and has a polite word, unless
+ * `hasPoliteWord` is false. Specs import `test` and `expect` from here.
  */
 export const test = base.extend<SpecFixtures>({
   isNew: [false, { option: true }],
+  hasPoliteWord: [true, { option: true }],
   started: [
-    async ({ context, isNew }, use) => {
+    async ({ context, isNew, hasPoliteWord }, use) => {
       if (!isNew) {
-        await context.addInitScript(() => {
+        await context.addInitScript((hasWord) => {
+          const wordKey = "streetthai.polite-word.v1";
           try {
             localStorage.setItem("streetthai.started.v1", "1");
+            if (!hasWord || localStorage.getItem(wordKey) !== null) return;
+            localStorage.setItem(wordKey, "krap");
           } catch {
             return;
           }
-        });
+        }, hasPoliteWord);
       }
       await use();
     },

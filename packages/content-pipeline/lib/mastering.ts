@@ -1,5 +1,6 @@
 import { parseLoudness } from "./parse/loudness.ts";
 import type { CutFrom, Master, MasteredClip } from "./adapters.ts";
+import { soundRate, type ReadSound } from "./loudness.ts";
 import { targetLufs } from "./voicing.ts";
 
 export interface FfmpegOutput {
@@ -61,6 +62,14 @@ export function createCutter(run: RunFfmpeg): CutFrom {
   return async (mp3, seconds) => {
     const cut = `atrim=start=${seconds.toFixed(3)},asetpts=PTS-STARTPTS`;
     return (await run(["-i", "pipe:0", "-af", cut, "-f", "wav", "pipe:1"], mp3)).stdout;
+  };
+}
+
+export function createSoundReader(run: RunFfmpeg): ReadSound {
+  return async (mp3) => {
+    const output = ["-f", "s16le", "-ar", String(soundRate), "-ac", "1", "pipe:1"];
+    const { stdout } = await run(["-i", "pipe:0", ...output], mp3);
+    return new Int16Array(new Uint8Array(stdout).buffer);
   };
 }
 

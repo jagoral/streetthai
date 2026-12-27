@@ -1,7 +1,6 @@
 import { dishTastes, type Dish, type DishTaste } from "@streetthai/content";
 import { Link } from "@tanstack/react-router";
 import {
-  Fragment,
   useEffect,
   useLayoutEffect,
   useMemo,
@@ -19,8 +18,9 @@ import { useIsDesktop } from "../../stage/stage-window.ts";
 import { dishListName } from "./dish-list-name.ts";
 import { dishGroups, inMenuOrder, type DishGroup } from "./dish-groups.ts";
 import { DishPlate, isWithoutPicture } from "./dish-plate.tsx";
-import { notEverything } from "./dish-words.ts";
+import { DottedWords } from "./dotted-words.tsx";
 import { nearestDish } from "./nearest-dish.ts";
+import { NotEverything } from "./not-everything.tsx";
 import {
   aLittleSpicy,
   afterPress,
@@ -30,7 +30,7 @@ import {
   tasteChoices,
   type TasteChoice,
 } from "./taste-choice.ts";
-import { Caution, Chili, SideDish } from "./taste-marks.tsx";
+import { Chili, SideDish } from "./taste-marks.tsx";
 
 export interface FoodMenuProps {
   dishes: readonly Dish[];
@@ -92,24 +92,17 @@ export function FoodMenu({ dishes, memory }: FoodMenuProps) {
 
   return (
     <main className="min-h-dvh bg-background px-6 pt-[env(safe-area-inset-top,0px)] pb-(--tab-clear) text-foreground max-[359px]:px-4 lg:px-10 lg:pt-8 snug:px-14 grand:px-22 grand:pt-11">
-      <header className="flex flex-col gap-x-14 gap-y-1 lg:flex-row lg:items-start lg:justify-between">
-        <div>
-          <h1
-            tabIndex={-1}
-            className="flex min-h-13 items-center text-ui-xl outline-none lg:min-h-0 lg:text-[3.5rem] lg:leading-15 lg:tracking-[-0.035em] grand:text-[4.75rem] grand:leading-20.5"
-          >
-            Food
-          </h1>
-          {dishes.length > 0 && (
-            <p className="pb-2 text-ui-lead text-pretty lg:pt-1 lg:pb-0 lg:text-ui-lead-lg grand:text-[1.4375rem] grand:leading-7.75">
-              Open a dish to learn how to order it in Thai.
-            </p>
-          )}
-        </div>
+      <header>
+        <h1
+          tabIndex={-1}
+          className="flex min-h-13 items-center text-ui-xl outline-none lg:min-h-0 lg:text-[3.5rem] lg:leading-15 lg:tracking-[-0.035em] grand:text-[4.75rem] grand:leading-20.5"
+        >
+          Food
+        </h1>
         {dishes.length > 0 && (
-          <Caution className="max-w-140 text-ui-md text-pretty lg:pt-2 lg:text-ui-lead grand:max-w-170 grand:pt-3.5 grand:text-[1.1875rem] grand:leading-6.75">
-            {notEverything}
-          </Caution>
+          <p className="pb-2 text-ui-lead text-pretty lg:pt-1 lg:pb-0 lg:text-ui-lead-lg grand:text-[1.4375rem] grand:leading-7.75">
+            Open a dish to learn how to order it in Thai.
+          </p>
         )}
       </header>
       {dishes.length === 0 ? (
@@ -164,6 +157,7 @@ export function FoodMenu({ dishes, memory }: FoodMenuProps) {
               </>
             )}
           </div>
+          <NotEverything className="max-w-170 pt-8 grand:text-ui-md" />
         </>
       )}
     </main>
@@ -427,20 +421,10 @@ interface TasteWordsProps {
 
 /** What a dish is like. A row breaks only between two words. What is hot beside a mild dish has its own row. */
 function TasteWords({ id, taste }: TasteWordsProps) {
-  const { words } = taste;
+  const [first, ...others] = taste.words;
   return (
     <span id={id} className="block pt-0.5 text-ui-md font-medium grand:text-ui-lead">
-      <span className="block first-letter:uppercase">
-        {words.map((word, index) => (
-          <Fragment key={word}>
-            {index > 0 && " "}
-            <span className="whitespace-nowrap">
-              {word}
-              {index < words.length - 1 && <span className="text-muted-foreground"> ·</span>}
-            </span>
-          </Fragment>
-        ))}
-      </span>
+      <DottedWords words={[first.charAt(0).toUpperCase() + first.slice(1), ...others]} />
       <HotWithIt taste={taste} />
     </span>
   );
@@ -470,7 +454,7 @@ function HotWithIt({ taste: { hotBeside, isPeppery } }: Pick<TasteWordsProps, "t
   return (
     <>
       {hotBeside !== undefined && (
-        <span className="block">
+        <span className="block text-balance">
           {" "}
           <SideDish className="mr-1 size-[1.05em] -translate-y-[0.08em]" />
           {hotOnTheSide[hotBeside]}

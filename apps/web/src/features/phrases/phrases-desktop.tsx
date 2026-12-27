@@ -9,9 +9,10 @@ import type { StageMemory } from "../../stage/stage-memory.ts";
 import { useStageWindow } from "../../stage/stage-window.ts";
 import type { RideMotion } from "../../ride/ride-motion.ts";
 import { useReturnToRow, type FullerLink } from "./also-say.tsx";
-import { PhraseStage, type StagePlayback } from "./phrase-stage.tsx";
+import { PhraseStage, type PhraseStageProps, type StagePlayback } from "./phrase-stage.tsx";
 import type { PhraseVoices } from "./phrase-voices.tsx";
 import type { ListAccess } from "../../billing/last-access.ts";
+import { foundInList } from "../saved/list-search.ts";
 import { SavedPane } from "../saved/saved-pane.tsx";
 import type { PhraseSave, SavedHere } from "../saved/use-saved.tsx";
 import { TopicPane, type TopicPaneProps } from "../topics/topic-pane.tsx";
@@ -43,6 +44,8 @@ export interface PhrasesDesktopProps {
   words?: PhraseWords | undefined;
   /** A sentence under the title that tells the Learner what to say in place of the example. */
   hint?: string | undefined;
+  /** What the Learner can say to a reply that asks something back, by what the reply means. */
+  answerTo?: PhraseStageProps["answerTo"];
 }
 
 /**
@@ -85,7 +88,7 @@ export function PhrasesDesktop({
             set={set}
             simple={simple}
             onGoOn={playback?.hasFailed === true ? undefined : stage.onMeet}
-            wasFound={saved?.list === "words"}
+            foundIn={foundInList(saved?.list)}
             {...list}
           />
         )

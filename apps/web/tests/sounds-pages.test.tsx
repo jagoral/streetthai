@@ -108,7 +108,10 @@ test("Done takes the row away, and Home gives the focus to Start", async () => {
   await opened("Tone changes meaning");
   await app.router.navigate({ to: "/sounds", hash: "4", replace: true });
   await opened("Four new vowel letters");
-  await expect.poll(() => press("Done") === undefined && app.address()).toBe("/");
+  await seen(page.getByRole("button", { name: "Done" }));
+  await expect.poll(() => document.querySelector('[data-may-end="true"]')).not.toBeNull();
+  press("Done");
+  await expect.poll(app.address).toBe("/");
   await expect.element(start).toHaveFocus();
   expect([way.elements(), local.has(soundsMarkKey)]).toEqual([[], true]);
 });

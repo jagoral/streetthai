@@ -10,12 +10,15 @@ import {
   useOwnMark,
   withoutName,
 } from "../features/conversation/own-words.ts";
+import { AskPoliteWord } from "../features/learner/ask-polite-word.tsx";
 import { useLearnerVoiceChoice } from "../features/learner/use-learner-voice.ts";
 import { PhrasePageOnPhone } from "../features/phrases/phrase-page-on-phone.tsx";
 import { PhraseVoicesProvider, usePhraseVoices } from "../features/phrases/phrase-voices.tsx";
 import { PhrasesDesktop } from "../features/phrases/phrases-desktop.tsx";
 import { useAtReplies } from "../features/phrases/use-at-replies.ts";
 import { readListSearch } from "../features/saved/list-search.parse.ts";
+import { openAnswerTo } from "../features/phrases/answers-to-questions.ts";
+import { StageAnswer } from "../features/phrases/stage-answer.tsx";
 import { listSearch, simpleSearch } from "../features/saved/list-search.ts";
 import { useListName, useSetBehind, useSimpleBehind } from "../features/saved/use-list-name.ts";
 import { SavedProvider, useSavedHere } from "../features/saved/use-saved.tsx";
@@ -50,11 +53,13 @@ export const Route = createFileRoute("/phrases/$id")({
 
 function PhrasePages() {
   const { card } = Route.useLoaderData();
-  const { content, db, stage, saved, firstSave, clock, listScroll } = Route.useRouteContext();
+  const { access, content, db, stage, saved, firstSave, clock, listScroll } =
+    Route.useRouteContext();
   useOwnMark(card);
   const mark = ownMark(card);
   const list = useListName();
   const { list: otherList, set, simple } = Route.useSearch();
+  const isOpen = phraseGate(card, useAccess(access)) === "open";
   const onMeet = useRememberPlace(card, (otherList ?? set ?? simple) === undefined);
   return (
     <PhraseVoicesProvider learner={useLearnerVoiceChoice(db)} memory={stage}>
@@ -67,6 +72,7 @@ function PhrasePages() {
         phraseId={card.id}
         onFirstSave={() => listScroll.forget("phrases")}
       >
+        {isOpen && <AskPoliteWord />}
         {mark !== undefined && <ScriptOnce>{mark}</ScriptOnce>}
         <ByWidth
           phone={<PhraseOnPhone onMeet={onMeet} />}
@@ -118,6 +124,7 @@ function PhraseOnDesktop({ onMeet }: PhrasePageProps) {
     access: store,
     content,
     audio,
+    conversationStore,
     focusReturn,
     places,
     slower,
@@ -155,8 +162,13 @@ function PhraseOnDesktop({ onMeet }: PhrasePageProps) {
       saved={saved}
       set={set}
       simple={simple}
-      words={standsAlone ? undefined : wordsOfPhrase(content, card.id)}
+      words={standsAlone ? undefined : wordsOfPhrase(content, card.id, ownHint(card.id))}
       hint={ownHint(card.id)}
+      answerTo={(question) => {
+        const { occupation } = conversationStore.read();
+        const answer = openAnswerTo(content, { occupation, access }, card.id, question);
+        return answer && <StageAnswer key={question} answer={answer} voice={voices.voice} />;
+      }}
       fuller={
         fuller && {
           id: fuller.id,

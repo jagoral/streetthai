@@ -1,6 +1,6 @@
 import type { Voice } from "@streetthai/content";
 import { createFileRoute, useHydrated, useRouter } from "@tanstack/react-router";
-import { useEffect, useRef, useState, type Ref } from "react";
+import { Suspense, lazy, useEffect, useRef, useState, type Ref } from "react";
 import { soundAddress } from "../../audio/kept-clips.ts";
 import { useAccess } from "../../billing/access-store.ts";
 import { useAwaitsPaidAccess } from "../../billing/last-access.ts";
@@ -13,9 +13,15 @@ import { HomeStage } from "../../features/home/home-stage.tsx";
 import { loadLandingContent, type LandingContent } from "../../features/landing/landing-content.ts";
 import { LandingMarks, takeEarlyPress } from "../../features/landing/landing-marks.tsx";
 import { LandingPage } from "../../features/landing/landing-page.tsx";
-import { useLearner, useLearnerVoiceChoice } from "../../features/learner/use-learner-voice.ts";
+import {
+  useLacksPoliteWord,
+  useLearner,
+  useLearnerVoiceChoice,
+} from "../../features/learner/use-learner-voice.ts";
+import type { DayOnHome, DayOnHomeProps } from "../../features/old-lines/day-on-home.tsx";
 import { useOpener } from "../../lib/focus-return.ts";
 import { ByWidth } from "../../stage/by-width.tsx";
+import { isDesktopWindow } from "../../stage/stage-window.ts";
 
 export const Route = createFileRoute("/_tabs/")({
   loader: async ({ context: { content } }) => {
@@ -164,6 +170,24 @@ function LandingStates({ content, startRef, onStart, onResume }: LandingStatesPr
 
 const states: readonly (Voice | undefined)[] = [undefined, "male", "female"];
 
+/**
+ * Only a day after the first one needs it, so it is not in the code that Home starts with. Where it does not
+ * load, Home goes on with the new phrases.
+ */
+const WithOldPhrases = lazy(async () => {
+  try {
+    const [part] = await Promise.all([
+      import("../../features/old-lines/day-on-home.tsx"),
+      isDesktopWindow() && import("../../features/old-lines/old-phrase-stage.tsx"),
+    ]);
+    return { default: part.WithOldPhrases };
+  } catch {
+    return { default: ({ children }: DayOnHomeProps) => children(dayWithoutOldPhrases) };
+  }
+});
+
+const dayWithoutOldPhrases: DayOnHome = { left: 0, stage: undefined, end: undefined };
+
 function HomePage() {
   const {
     audio,
@@ -171,15 +195,21 @@ function HomePage() {
     db,
     content,
     places,
+    metDays,
     clock,
     focusReturn,
     stage,
     soundsMark,
+    saved,
+    firstSave,
+    listScroll,
     conversationStore,
     ...context
   } = Route.useRouteContext();
+  const { home } = Route.useLoaderData();
   const access = useAccess(context.access);
   const { voice, choose } = useLearnerVoiceChoice(db);
+  const asksVoice = useLacksPoliteWord(db);
   const [hasSkipped] = useState(() => conversationStore.left() === "skipped");
   const [hasSaidLines] = useState(() => conversationStore.hasSaidLines());
   useEffect(() => conversationStore.forgetLeft(), [conversationStore]);
@@ -189,34 +219,59 @@ function HomePage() {
     hasPaidAccess: access?.hasPaidAccess,
     isWaiting: useAwaitsPaidAccess(access, context.lastAccess, clock),
   };
-  return (
+  const saving = {
+    store: saved,
+    firstSave,
+    onFirstSave: () => listScroll.forget("phrases"),
+  };
+  const hydrated = useHydrated();
+  const [hasEarlier, setHasEarlier] = useState<boolean | undefined>(undefined);
+  if (hydrated && hasEarlier === undefined) {
+    const met = metDays.read();
+    const today = metDays.today();
+    const isOld = [...met.values()].some(({ last }) => last < today);
+    setHasEarlier(isOld || places.read().opened.some((id) => !met.has(id)));
+  }
+  const shared = { clock, audio, slower, voice, asksVoice, onVoiceChange: choose, saving };
+  const show = (day?: DayOnHome, isWaiting = source.isWaiting) => (
     <ByWidth
       phone={
         <HomeScreen
           {...source}
+          isWaiting={isWaiting}
           hasSkipped={hasSkipped}
           hasSaidLines={hasSaidLines}
           voice={voice}
           memory={stage}
           focusReturn={focusReturn}
           soundsMark={soundsMark}
+          oldPhrases={day?.left ?? 0}
+          dayEnd={day?.end && { until: day.end.until, isOne: day.end.isOne, next: day.end.next }}
         />
       }
       desktop={
-        <HomeStage
-          {...source}
-          hasSkipped={hasSkipped}
-          hasSaidLines={hasSaidLines}
-          {...Route.useLoaderData().home}
-          clock={clock}
-          audio={audio}
-          slower={slower}
-          voice={voice}
-          onVoiceChange={choose}
-          focusReturn={focusReturn}
-          memory={stage}
-        />
+        day?.stage || (
+          <HomeStage
+            {...source}
+            {...home}
+            {...shared}
+            isWaiting={isWaiting}
+            hasSkipped={hasSkipped}
+            hasSaidLines={hasSaidLines}
+            endOfDay={day?.end}
+            focusReturn={focusReturn}
+            memory={stage}
+          />
+        )
       }
     />
+  );
+  if (hasEarlier !== true) return show();
+  return (
+    <Suspense fallback={show(undefined, true)}>
+      <WithOldPhrases source={{ ...source, metDays }} stage={shared}>
+        {show}
+      </WithOldPhrases>
+    </Suspense>
   );
 }

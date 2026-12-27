@@ -24,12 +24,12 @@ import { dishListName } from "./dish-list-name.ts";
 import { DishPlate } from "./dish-plate.tsx";
 import { dishWayBack, type DishSearch } from "./dish-way-back.ts";
 import { notEverything, whatTheLinesAre } from "./dish-words.ts";
+import { NotEverything } from "./not-everything.tsx";
 import { orderParts } from "./order-parts.ts";
 import { OrderWords } from "./order-words.tsx";
 import { OrderChanges, SaidAfter } from "./order-changes.tsx";
 import { adviceFor, TasteAdvice, TasteLine } from "./taste-line.tsx";
-import { Caution } from "./taste-marks.tsx";
-import { playBoth } from "./show-the-vendor.tsx";
+import { playWith } from "./show-the-vendor.tsx";
 import { useDishOrder, type DishOrder } from "./use-dish-order.ts";
 import { useSpokenLines } from "./use-spoken-lines.ts";
 import { WhoSaysWhich } from "./who-says-which.tsx";
@@ -228,8 +228,9 @@ function Order({
   const window = useStageWindow();
   const playbackRate = useSlower(slower) ? slowerRate : 1;
   const said = useDishOrder(dish, changes, voice);
-  const { change, order, after } = said;
-  const sentence = after ?? order;
+  const { order, after } = said;
+  const change = said.chosen.at(-1);
+  const sentence = after.at(-1) ?? order;
   const url = sentence.clip?.url;
   const [startUrl, setStartUrl] = useState(() => (memory.takePlay(dish.slug) ? url : undefined));
   const playback = useClipPlayback({
@@ -262,32 +263,31 @@ function Order({
           {dish.note}
         </p>
       )}
-      <Caution className="pt-1 text-ui-md text-pretty tall:pt-3 grand:text-[1.1875rem] grand:leading-6.75">
-        {notEverything}
-      </Caution>
       <div className="flex flex-1 shrink-0 flex-col justify-center py-0.5 tall:py-3">
         <div className="flex flex-wrap justify-between gap-x-4 text-ui-sm text-muted-foreground tall:pb-2 grand:text-ui-md">
           {change === undefined ? (
             <p>{whatTheLinesAre}</p>
           ) : (
-            <SaidAfter order={order} change={change} />
+            <SaidAfter first={[order, ...after.slice(0, -1)]} change={change} />
           )}
           {note !== undefined && <p>{note}</p>}
         </div>
         <OrderWords
           sentence={sentence}
-          isOneRow={after !== undefined}
-          largest={largestWord(window) - (hasMore ? moreHeight : 0)}
+          isOneRow={after.length > 0}
+          largest={
+            largestWord(window) - (hasMore ? moreHeight : 0) - (after.length > 1 ? longFirst : 0)
+          }
           ride={url === undefined ? undefined : ride}
         />
         {hasMore && (
           <div className="flex flex-wrap items-center gap-x-5 gap-y-1 pt-1.5 tall:gap-y-2 tall:pt-3">
             <OrderChanges
               changes={changes}
-              chosen={change?.id}
-              onChoose={(id) => {
+              chosen={said.chosen}
+              onToggle={(id) => {
                 setStartUrl(undefined);
-                said.choose(id);
+                said.toggle(id);
               }}
             />
             <TasteAdvice
@@ -300,7 +300,7 @@ function Order({
       <ForTheVendor
         dish={dish}
         said={said}
-        playback={after === undefined ? playback : spokenLines}
+        playback={after.length === 0 ? playback : spokenLines}
         note={note}
       />
       <div className="flex shrink-0 flex-wrap items-center gap-4 pt-2.5 max-snug:gap-2 max-roomy:[&_kbd]:hidden tall:pt-4.5">
@@ -333,6 +333,7 @@ function Order({
         </div>
       </div>
       <StageClipError playback={playback} />
+      <NotEverything className="shrink-0 pt-2 tall:pt-4 grand:text-ui-md" />
     </div>
   );
 }
@@ -341,6 +342,8 @@ const politeLabel = "Polite word";
 const noChanges: readonly OrderChange[] = [];
 /** How much smaller the words are, in frame px, where changes or advice stand under them. */
 const moreHeight = 14;
+/** How much smaller they are, in frame px, where the order and a change before them stand over them. */
+const longFirst = 4;
 /** Under this height, in frame px, the words are smaller by `lowHeight`, so that Play stays in sight. */
 const lowWindow = 780;
 const lowHeight = 5;
@@ -368,24 +371,29 @@ interface ForTheVendorProps {
 }
 
 /** The order as the vendor reads it. The whole card fills the window with it. */
-function ForTheVendor({ dish, said: { order, after, change }, playback, note }: ForTheVendorProps) {
+function ForTheVendor({ dish, said: { order, after, chosen }, playback, note }: ForTheVendorProps) {
   const voiced = useVoiced();
   const shown = useShownInHistory("vendor");
   const window = useStageWindow();
-  const thai = after === undefined ? order.thai : `${order.thai} ${after.thai}`;
-  const longest = after !== undefined && after.thai.length > order.thai.length ? after : order;
+  const lines = [order.thai, ...after.map(({ thai }) => thai)];
+  const together = after.map(({ thai }) => thai).join("  ");
+  const longest = together.length > order.thai.length ? together : order.thai;
   return (
     <ThaiWindow
       {...shown}
       label="In Thai (for the vendor)"
-      thai={thai}
-      rows={after === undefined ? orderParts(order).thaiRows : [order.thai, after.thai]}
+      thai={lines.join(" ")}
+      rows={after.length === 0 ? orderParts(order).thaiRows : lines}
       nameLabel="Your order (for you)"
-      name={change === undefined ? dish.name : `${dish.name}. ${change.meaning}`}
+      name={
+        chosen.length === 0
+          ? dish.name
+          : `${dish.name}. ${chosen.map(({ meaning }) => meaning).join(" ")}`
+      }
       detail={dish.description}
       remark={notEverything}
       playback={order.clip && playback}
-      {...(after !== undefined && { playLabel: playBoth })}
+      {...(after.length > 0 && { playLabel: playWith(after.length) })}
       note={note}
       trigger={
         <button
@@ -397,10 +405,16 @@ function ForTheVendor({ dish, said: { order, after, change }, playback, note }: 
             {...voiced}
             lang="th"
             className="min-w-0 flex-1 basis-40 font-thai leading-[1.7] wrap-anywhere"
-            style={{ fontSize: `${vendorSize(longest.thai, window) / 16}rem` }}
+            style={{ fontSize: `${vendorSize(longest, window) / 16}rem` }}
           >
             {order.thai}
-            {after !== undefined && <span className="block">{after.thai}</span>}
+            {after.length > 0 && (
+              <span className="flex flex-wrap gap-x-4">
+                {after.map(({ thai }) => (
+                  <span key={thai}>{thai}</span>
+                ))}
+              </span>
+            )}
           </span>
           <span className="flex shrink-0 items-center gap-2 text-ui-md font-medium">
             Show the vendor

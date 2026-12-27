@@ -30,9 +30,9 @@ import { createSoundsMark } from "./features/sounds/sounds-mark.ts";
 import { createMetDaysStore } from "./features/old-lines/met-days.ts";
 import { createPlaceStore } from "./features/topics/places.ts";
 import { createMeaningsSetting } from "./features/phrases/meanings-setting.ts";
+import { createNumbersFirst } from "./features/price-drill/numbers-first.tsx";
 import { createEnglishFirst } from "./features/words/english-first.ts";
 import { movingPictures } from "./features/words/moving/moving-pictures.ts";
-import { createSeenPictures } from "./features/words/moving/seen-pictures.ts";
 import { changeVersionCalmly, createAsking, createSurroundings } from "./lib/change-version.ts";
 import { createFocusReturn } from "./lib/focus-return.ts";
 import { inTurnAcrossTabs } from "./lib/in-turn.ts";
@@ -90,6 +90,7 @@ export function getRouter() {
     ),
     clickSoundsSetting: createClickSoundsSetting(() => window.localStorage),
     englishFirst: createEnglishFirst(() => window.localStorage),
+    numbersFirst: createNumbersFirst(() => window.localStorage),
     meaningsSetting: createMeaningsSetting(() => window.localStorage),
     slower: createSlowerStore(),
     clock,
@@ -118,7 +119,6 @@ export function getRouter() {
     soundsMark: createSoundsMark(() => window.localStorage),
     conversationStore: createConversationStore(() => window.localStorage),
     movingPictures,
-    seenPictures: createSeenPictures(() => window.localStorage),
   };
   const { audio } = context;
   const screenChange = typeof window === "undefined" ? undefined : createScreenChange(window);

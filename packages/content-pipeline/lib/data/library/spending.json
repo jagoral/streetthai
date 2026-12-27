@@ -39,6 +39,10 @@
     "characters": 108,
     "credits": 48
   },
+  "animals 2026-12-27T03:20:58.113Z": {
+    "characters": 43,
+    "credits": 23
+  },
   "building-numbers 2026-12-25T16:30:18.803Z": {
     "characters": 554,
     "credits": 284
@@ -167,6 +171,10 @@
     "characters": 192,
     "credits": 100
   },
+  "first-days 2026-12-26T06:20:45.524Z": {
+    "characters": 57,
+    "credits": 27
+  },
   "foods 2026-12-25T09:45:20.687Z": {
     "characters": 508,
     "credits": 262
@@ -246,6 +254,22 @@
   "greetings 2026-12-26T00:47:23.130Z": {
     "characters": 423,
     "credits": 204
+  },
+  "greetings 2026-12-27T04:35:21.536Z": {
+    "characters": 200,
+    "credits": 160
+  },
+  "greetings 2026-12-27T04:36:53.946Z": {
+    "characters": 43,
+    "credits": 21
+  },
+  "greetings 2026-12-27T04:49:43.024Z": {
+    "characters": 272,
+    "credits": 119
+  },
+  "greetings 2026-12-27T04:55:42.855Z": {
+    "characters": 72,
+    "credits": 35
   },
   "health 2026-12-25T08:39:02.207Z": {
     "characters": 1489,
@@ -338,6 +362,30 @@
   "introducing-yourself 2026-12-26T02:44:34.986Z": {
     "characters": 1347,
     "credits": 650
+  },
+  "introducing-yourself 2026-12-27T03:08:26.124Z": {
+    "characters": 0,
+    "credits": 0
+  },
+  "introducing-yourself 2026-12-27T03:11:56.208Z": {
+    "characters": 107,
+    "credits": 53
+  },
+  "introducing-yourself 2026-12-27T03:12:12.693Z": {
+    "characters": 201,
+    "credits": 99
+  },
+  "introducing-yourself 2026-12-27T03:18:02.802Z": {
+    "characters": 65,
+    "credits": 32
+  },
+  "introducing-yourself 2026-12-27T03:18:07.577Z": {
+    "characters": 75,
+    "credits": 36
+  },
+  "introducing-yourself 2026-12-27T03:20:01.641Z": {
+    "characters": 33,
+    "credits": 16
   },
   "jobs 2026-12-25T10:30:58.864Z": {
     "characters": 638,
@@ -543,6 +591,10 @@
     "characters": 23,
     "credits": 12
   },
+  "size-weight-age-speed 2026-12-27T03:21:28.595Z": {
+    "characters": 23,
+    "credits": 12
+  },
   "sound-spelling-intro 2026-12-25T07:57:42.380Z": {
     "characters": 686,
     "credits": 342
@@ -619,6 +671,58 @@
     "characters": 63,
     "credits": 29
   },
+  "thin-slice 2026-12-27T04:40:51.124Z": {
+    "characters": 69,
+    "credits": 34
+  },
+  "thin-slice 2026-12-27T04:41:08.966Z": {
+    "characters": 130,
+    "credits": 64
+  },
+  "thin-slice 2026-12-27T04:41:15.551Z": {
+    "characters": 136,
+    "credits": 66
+  },
+  "thin-slice 2026-12-27T04:43:33.515Z": {
+    "characters": 130,
+    "credits": 64
+  },
+  "thin-slice 2026-12-27T04:43:43.200Z": {
+    "characters": 199,
+    "credits": 98
+  },
+  "thin-slice 2026-12-27T04:43:55.298Z": {
+    "characters": 138,
+    "credits": 68
+  },
+  "thin-slice 2026-12-27T04:44:03.476Z": {
+    "characters": 128,
+    "credits": 63
+  },
+  "thin-slice 2026-12-27T04:44:10.389Z": {
+    "characters": 134,
+    "credits": 66
+  },
+  "thin-slice 2026-12-27T04:44:17.090Z": {
+    "characters": 138,
+    "credits": 68
+  },
+  "thin-slice 2026-12-27T04:44:24.658Z": {
+    "characters": 144,
+    "credits": 69
+  },
+  "thin-slice 2026-12-27T04:44:41.014Z": {
+    "characters": 248,
+    "credits": 122
+  },
+  "thin-slice 2026-12-27T04:44:50.937Z": {
+    "characters": 270,
+    "credits": 133
+  },
+  "thin-slice 2026-12-27T04:45:18.789Z": {
+    "characters": 67,
+    "credits": 33
+  },
   "times 2026-12-25T09:46:41.640Z": {
     "characters": 496,
     "credits": 250
@@ -647,6 +751,10 @@
     "characters": 50,
     "credits": 26
   },
+  "toiletries 2026-12-27T03:21:32.634Z": {
+    "characters": 23,
+    "credits": 12
+  },
   "transport 2026-12-25T09:06:48.228Z": {
     "characters": 1785,
     "credits": 857
@@ -674,6 +782,10 @@
   "useful-verbs 2026-12-25T17:18:44.861Z": {
     "characters": 285,
     "credits": 151
+  },
+  "useful-verbs 2026-12-27T03:21:20.808Z": {
+    "characters": 63,
+    "credits": 29
   },
   "visiting 2026-12-25T09:30:09.153Z": {
     "characters": 1874,
@@ -719,8 +831,8 @@
     "characters": 63,
     "credits": 30
   },
-  "first-days 2026-12-26T06:20:45.524Z": {
-    "characters": 57,
-    "credits": 27
+  "thin-slice 2026-12-27T05:04:17.536Z": {
+    "characters": 63,
+    "credits": 31
   }
 }

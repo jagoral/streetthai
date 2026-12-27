@@ -99,7 +99,7 @@ function tileState(
 }
 
 const tileStates = {
-  dim: { spoken: "", look: "bg-card text-card-foreground opacity-45" },
+  dim: { spoken: "", look: "bg-card text-card-foreground opacity-65" },
   live: {
     spoken: "",
     look: "bg-card text-card-foreground active:scale-98 active:bg-muted motion-reduce:active:scale-100",

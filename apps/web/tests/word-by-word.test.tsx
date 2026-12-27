@@ -259,7 +259,7 @@ test.each([1024, 1280, 1920])(
     expect(before).toEqual(before.toSorted((one, other) => one - other));
 
     await userEvent.keyboard("1");
-    const label = page.getByText("Their voice", { exact: true });
+    const label = page.getByRole("button", { name: "More" });
     await expect.element(label).toBeVisible();
     expect(lefts()).toEqual(before);
     await expect.element(save).not.toBeInTheDocument();

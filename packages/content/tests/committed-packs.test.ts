@@ -3,6 +3,7 @@ import {
   conversationTopic,
   conversationTopicTitle,
   moreConversationCountries,
+  moreConversationOccupations,
   createContentCatalog,
   dishKinds,
   indexOf,
@@ -41,6 +42,13 @@ test("invited testers get phrases, prices and dishes, each generated and under i
   expect(new Set(ids).size).toBe(ids.length);
   const statuses = [...phrases, ...prices, ...dishes].map((item) => item.status);
   expect(new Set(statuses)).toEqual(new Set(["generated"]));
+});
+
+test("every word of a dish order has its meaning in both voices, also after a pack is published again", () => {
+  const unexplained = dishes.filter(({ sentences }) =>
+    voices.some((voice) => sentences[voice].wordMeanings === undefined),
+  );
+  expect(unexplained.map(({ slug }) => slug)).toEqual([]);
 });
 
 test("the dishes stand like a menu: kind after kind, the best known first", () => {
@@ -142,6 +150,14 @@ test('each country behind "Another country" has its own recorded line in both vo
   );
 });
 
+test('all seven jobs behind "Another job" stand there with their sound', async () => {
+  const jobs = (await catalog.getFirstConversation())?.moreOccupations;
+  expect(jobs?.map(({ id }) => id)).toEqual([...moreConversationOccupations]);
+  expect(jobs).toHaveLength(7);
+  for (const { lines } of jobs ?? [])
+    for (const voice of voices) expect(lines[voice].clip).toBeDefined();
+});
+
 test("the words that open Listen to prices say only twenty and only sixty", async () => {
   for (const [set, id, meaning] of [
     ["numbers", "word-twenty", "twenty"],
@@ -168,6 +184,7 @@ test("exactly these everyday phrases are free, and the Thailand Pass opens other
       "slept-well",
       "hows-it-going",
       "im-good",
+      "three-days",
       "do-you-like-thailand",
       "yes-i-like-it",
       "table-for-two",
@@ -184,6 +201,7 @@ test("exactly these everyday phrases are free, and the Thailand Pass opens other
       "whats-your-name",
       "sorry-what",
       "say-that-again",
+      "how-do-you-say",
       "nice-to-meet-you",
       "where-from",
       "from-uk",
@@ -218,6 +236,7 @@ test("exactly these everyday phrases are free, and the Thailand Pass opens other
       "no-worries",
       "have-this-one",
       "no-thank-you",
+      "yes-please",
       "thats-right",
       "it-isnt",
       "dont-know",

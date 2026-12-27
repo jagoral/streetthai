@@ -1,3 +1,4 @@
+import { dishOrders, type DishOrder } from "@streetthai/content";
 import { buildUps } from "./data/library-map/build-ups.ts";
 import { introWords } from "./data/library-map/intro-words.ts";
 import { people } from "./data/library-map/people.ts";
@@ -16,7 +17,7 @@ import { wordSets } from "./data/library-map/word-sets.ts";
 import { confirmedNotes } from "./culture-notes.ts";
 import { fullerVersionsOf } from "./fuller-versions.ts";
 import { goodToKnowOf } from "./good-to-know.ts";
-import type { Manifest, ManifestItem, Topic } from "./parse/manifest.ts";
+import type { Manifest, ManifestItem, Topic, WordBrief } from "./parse/manifest.ts";
 
 /** The Topic of the prices and dishes, which were recorded before the map. */
 export const beforeTheMap = "thin-slice";
@@ -24,7 +25,7 @@ export const beforeTheMap = "thin-slice";
 /**
  * The manifest of the approved library map, so nothing on the map can be left undecided. A phrase the
  * map replaced keeps its brief from `current` and stands right before its replacement, until the owner
- * cuts it. The prices and dishes stay in their own Topic.
+ * cuts it. The prices and dishes stay in their own Topic, and the short orders of the dishes join them.
  */
 export function manifestOfMap(
   current: Manifest,
@@ -80,17 +81,24 @@ export function manifestOfMap(
       isTestOnly: true,
     },
   ];
-  const onTheMap = new Set(mapped.flatMap(({ items }) => items.map(({ id }) => id)));
+  const shortOrders = Object.values(dishOrders).flatMap(({ orders }) => orders.map(orderItem));
+  const onTheMap = new Set(
+    [...mapped.flatMap(({ items }) => items), ...shortOrders].map(({ id }) => id),
+  );
   const older = current.topics.filter(({ id }) => id === beforeTheMap);
   return {
     topics: [
       ...mapped,
       ...older.map((topic) => ({
         ...topic,
-        items: topic.items.filter(({ id }) => !onTheMap.has(id)),
+        items: [...topic.items.filter(({ id }) => !onTheMap.has(id)), ...shortOrders],
       })),
     ],
   };
+}
+
+interface WordItem extends WordBrief {
+  kind: "word";
 }
 
 /** The older phrases of a Scene, by the id of the phrase that replaces them. */
@@ -180,7 +188,7 @@ function meaningOf(phraseId: string): string {
   return phrases.find(({ id }) => id === phraseId)?.meaning ?? phraseId;
 }
 
-function wordItem({ id, meaning }: MapWord, situation: string, notes: string[]): ManifestItem {
+function wordItem({ id, meaning }: MapWord, situation: string, notes: string[]): WordItem {
   return {
     kind: "word",
     id,
@@ -211,6 +219,18 @@ function moreLineItems({ moreLines, to }: MapPhrase): readonly ManifestItem[] {
     ]),
     intent,
   }));
+}
+
+function orderItem({ id, meaning }: DishOrder): ManifestItem {
+  return {
+    ...wordItem({ id, meaning }, "Ordering food at an ordinary stall", [
+      `It is a whole sentence, said to: ${people.vendor.who}. End the line with *.`,
+      `The line means: ${meaning}`,
+      "Only the dish, what the learner chooses for it, and the polite word: no number, no plate and no 'over rice'.",
+      "It is a wish. It says nothing about what else is in the dish.",
+    ]),
+    intent: `Order in the shortest way that people really use at a stall: ${meaning}.`,
+  };
 }
 
 function buildUp({ verb, steps }: MapBuildUp): Topic["buildUps"][number] {

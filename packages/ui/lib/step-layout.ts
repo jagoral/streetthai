@@ -40,6 +40,8 @@ export interface PlacedWord {
   readonly size: PhraseSize;
   /** Where its meaning stands under the word, from the top of the word. */
   readonly meaningTop: number;
+  /** Where its meaning starts, from the start of the word, when that is not the same place. */
+  readonly meaningLeft?: number | undefined;
 }
 
 export interface StepLayout {

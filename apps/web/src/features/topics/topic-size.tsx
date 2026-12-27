@@ -1,7 +1,7 @@
 import type { PhraseGate, TopicSummary } from "@streetthai/content";
 import type { ReactNode } from "react";
 import { LockIcon } from "../../components/lock-icon.tsx";
-import { Tick } from "../steps/step-player.tsx";
+import { Tick } from "../../components/tick.tsx";
 import { doneWords, type TopicProgress } from "./opened-phrases.ts";
 import { countWords, lockedWords } from "./topic-words.ts";
 

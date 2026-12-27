@@ -609,6 +609,11 @@
     "wordMeanings": ["skilled", "very"],
     "date": "2026-12-25"
   },
+  "2b95a4b920991deb852c5e08cdb2c3f55ed2dd92524e3309bb857d3269f539a2": {
+    "thai": "เพื่อนครับ",
+    "wordMeanings": ["friend"],
+    "date": "2026-12-27"
+  },
   "2bcd039b25fd5b986e7d871e86046b791de0a2c43d66572f41da4f5f2a8d55d1": {
     "thai": "สี่ป้ายครับ",
     "wordMeanings": ["four", "stop"],
@@ -718,6 +723,11 @@
     "thai": "ได้ ลองตรงนั้นครับ",
     "wordMeanings": ["can", "try", "there"],
     "date": "2026-12-25"
+  },
+  "31f8ac3b029adbd6b23894831a5d2af20a78babbdf247db8470d9195841c1d1f": {
+    "thai": "สามสิบบาทครับ",
+    "wordMeanings": ["thirty", "baht"],
+    "date": "2026-12-27"
   },
   "32492fa9ccb74681b4d07b89aba55d5057f76e953cf6f2e4da6f4dde27793bcb": {
     "thai": "ข้างหน้าได้ไหมครับ",
@@ -1072,11 +1082,6 @@
   "4641cb34725d2a5347705284210ca63677f093afbee408e88aec2595294478c9": {
     "thai": "ชอบเหมือนกันครับ",
     "wordMeanings": ["like", "also"],
-    "date": "2026-12-25"
-  },
-  "4672d36053493c7097659f08ea2870bc109fd380b1cf198711e9cc70f815fbdf": {
-    "thai": "น้ำมันนวดครับ",
-    "wordMeanings": ["oil", "massage"],
     "date": "2026-12-25"
   },
   "46d7a1eb5b369d4483bffdc35660d427fc291647e3eca952ece7329218b8c6da": {
@@ -1804,11 +1809,6 @@
     "wordMeanings": ["can", "go ahead", "not", "there is", "problem"],
     "date": "2026-12-25"
   },
-  "7ac8094b91f45794d1ea0f963f1e7964639885783c665f6d3e396de482f9d888": {
-    "thai": "ไปหน้าหนาวนะครับ",
-    "wordMeanings": ["go", "season", "cold", "okay?"],
-    "date": "2026-12-25"
-  },
   "7b657640ea97475335fea6939843756f23aed79df73bc378b61a5ed9ba00a2dc": {
     "thai": "พรุ่งนี้ช่างจะเข้าไปดูให้นะครับ",
     "wordMeanings": ["tomorrow", "technician", "will", "enter", "go", "look", "for you", "okay?"],
@@ -1898,11 +1898,6 @@
     "thai": "ร้อนไปไหมครับ",
     "wordMeanings": ["hot", "too much", "or not?"],
     "date": "2026-12-26"
-  },
-  "815a1289fd43bcf2f28e93a76a27d56dcb4fbf02cead7f013709c5b14ec05579": {
-    "thai": "ค่าเข้าเก้าสิบห้าบาทครับ",
-    "wordMeanings": ["admission fee", "ninety", "five", "baht"],
-    "date": "2026-12-25"
   },
   "81699dd6639e9bc5755ce34f7113c17411d6125eda122d28d0c04c23766a88e4": {
     "thai": "ตอนนี้หน้ามะม่วงพอดีครับ",
@@ -2755,6 +2750,11 @@
     "wordMeanings": ["starting from", "today", "right", "or not?"],
     "date": "2026-12-25"
   },
+  "b7caeff835e3229a3ff322c1893c79390782c81fc59ecd68f20e129fc0bc925d": {
+    "thai": "ไปหน้าหนาวนะครับ",
+    "wordMeanings": ["go", "season", "cold", "friendly word"],
+    "date": "2026-12-27"
+  },
   "b81866a3b1d1349ffa284ab1e4167026158af34071ad458c761d4a7daeb5f1e3": {
     "thai": "ได้ครับ",
     "wordMeanings": ["can"],
@@ -3398,11 +3398,6 @@
   "e5528a5288ba6686d6d053d078d599102054e9c4737df6b59dcd052fc500b556": {
     "thai": "ไม่นานครับ",
     "wordMeanings": ["not", "long time"],
-    "date": "2026-12-25"
-  },
-  "e6b7f479572a49947ef07ed341791bd477bd21926b284a638416f19a55976a82": {
-    "thai": "สองทุ่มครึ่งครับ",
-    "wordMeanings": ["two", "evening hour", "half"],
     "date": "2026-12-25"
   },
   "e74a8a4443a84901ad7c51e83d928c8f2c07ff14ea857defeb76e0be57f73288": {

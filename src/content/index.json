@@ -19,12 +19,26 @@
         {
           "id": "when-you-are-stuck",
           "title": "When it gets difficult",
-          "phrases": ["sorry", "no-worries", "dont-understand", "speak-slowly", "say-that-again"]
+          "phrases": [
+            "sorry",
+            "no-worries",
+            "dont-understand",
+            "speak-slowly",
+            "say-that-again",
+            "how-do-you-say"
+          ]
         },
         {
           "id": "buy-something",
           "title": "Buy something",
-          "phrases": ["how-much", "have-this-one", "no-thank-you", "bottle-of-water", "check-bill"]
+          "phrases": [
+            "how-much",
+            "have-this-one",
+            "no-thank-you",
+            "yes-please",
+            "bottle-of-water",
+            "check-bill"
+          ]
         },
         {
           "id": "yes-and-no",
@@ -182,6 +196,16 @@
         "replies": 2
       },
       {
+        "id": "how-do-you-say",
+        "status": "generated",
+        "meaning": "How do you say “friend” in Thai?",
+        "tones": {
+          "male": "mid",
+          "female": "mid"
+        },
+        "replies": 2
+      },
+      {
         "id": "how-much",
         "status": "generated",
         "meaning": "How much is this?",
@@ -208,6 +232,16 @@
         "tones": {
           "male": "falling",
           "female": "falling"
+        },
+        "replies": 2
+      },
+      {
+        "id": "yes-please",
+        "status": "generated",
+        "meaning": "Yes, please.",
+        "tones": {
+          "male": "mid",
+          "female": "mid"
         },
         "replies": 2
       },
@@ -346,7 +380,14 @@
         {
           "id": "where-you-are-from",
           "title": "Meeting somebody new",
-          "phrases": ["where-from", "from-uk", "live-here", "on-holiday", "nice-to-meet-you"]
+          "phrases": [
+            "where-from",
+            "from-uk",
+            "live-here",
+            "on-holiday",
+            "three-days",
+            "nice-to-meet-you"
+          ]
         },
         {
           "id": "how-are-you",
@@ -458,6 +499,16 @@
         "tones": {
           "male": "mid",
           "female": "mid"
+        },
+        "replies": 2
+      },
+      {
+        "id": "three-days",
+        "status": "generated",
+        "meaning": "Three days.",
+        "tones": {
+          "male": "rising",
+          "female": "rising"
         },
         "replies": 2
       },
@@ -803,6 +854,42 @@
         "id": "from-the-us",
         "status": "generated",
         "meaning": "I'm from the US.",
+        "isVoiced": true
+      },
+      {
+        "id": "im-a-nurse",
+        "status": "generated",
+        "meaning": "I'm a nurse.",
+        "isVoiced": true
+      },
+      {
+        "id": "im-a-doctor",
+        "status": "generated",
+        "meaning": "I'm a doctor.",
+        "isVoiced": true
+      },
+      {
+        "id": "im-a-programmer",
+        "status": "generated",
+        "meaning": "I'm a programmer.",
+        "isVoiced": true
+      },
+      {
+        "id": "im-an-engineer",
+        "status": "generated",
+        "meaning": "I'm an engineer.",
+        "isVoiced": true
+      },
+      {
+        "id": "im-a-chef",
+        "status": "generated",
+        "meaning": "I'm a chef.",
+        "isVoiced": true
+      },
+      {
+        "id": "my-own-business",
+        "status": "generated",
+        "meaning": "I run my own business.",
         "isVoiced": true
       },
       {
@@ -2328,7 +2415,7 @@
         {
           "id": "at-the-7-eleven",
           "title": "At the 7-Eleven",
-          "phrases": ["have-sunscreen", "no-bag", "paid-already", "receipt-please", "heat-it-up"]
+          "phrases": ["have-sunscreen", "heat-it-up", "no-bag", "paid-already", "receipt-please"]
         },
         {
           "id": "who-is-paying",
@@ -2461,6 +2548,16 @@
         "replies": 2
       },
       {
+        "id": "heat-it-up",
+        "status": "generated",
+        "meaning": "Yes, heat it up, please.",
+        "tones": {
+          "male": "low",
+          "female": "low"
+        },
+        "replies": 2
+      },
+      {
         "id": "no-bag",
         "status": "generated",
         "meaning": "I don't want a bag.",
@@ -2487,16 +2584,6 @@
         "tones": {
           "male": "rising",
           "female": "rising"
-        },
-        "replies": 2
-      },
-      {
-        "id": "heat-it-up",
-        "status": "generated",
-        "meaning": "Yes, heat it up, please.",
-        "tones": {
-          "male": "low",
-          "female": "low"
         },
         "replies": 2
       },
@@ -5903,7 +5990,7 @@
           "male": "low",
           "female": "low"
         },
-        "replies": 2
+        "replies": 1
       },
       {
         "id": "see-you-at-seven",
@@ -10881,7 +10968,176 @@
     "spotCheck": null,
     "isWhole": true,
     "phrases": [],
-    "words": [],
+    "words": [
+      {
+        "id": "order-pad-kra-pao-minced-pork",
+        "status": "generated",
+        "meaning": "Pad kra pao with minced pork",
+        "isVoiced": true
+      },
+      {
+        "id": "order-pad-kra-pao-chicken",
+        "status": "generated",
+        "meaning": "Pad kra pao with chicken",
+        "isVoiced": true
+      },
+      {
+        "id": "order-pad-kra-pao-crispy-pork",
+        "status": "generated",
+        "meaning": "Pad kra pao with crispy pork",
+        "isVoiced": true
+      },
+      {
+        "id": "order-pad-kra-pao-beef",
+        "status": "generated",
+        "meaning": "Pad kra pao with beef",
+        "isVoiced": true
+      },
+      {
+        "id": "order-pad-kra-pao-shrimp",
+        "status": "generated",
+        "meaning": "Pad kra pao with shrimp",
+        "isVoiced": true
+      },
+      {
+        "id": "order-khao-man-gai",
+        "status": "generated",
+        "meaning": "Khao man gai",
+        "isVoiced": true
+      },
+      {
+        "id": "order-khao-pad-pork",
+        "status": "generated",
+        "meaning": "Khao pad with pork",
+        "isVoiced": true
+      },
+      {
+        "id": "order-khao-pad-chicken",
+        "status": "generated",
+        "meaning": "Khao pad with chicken",
+        "isVoiced": true
+      },
+      {
+        "id": "order-khao-pad-shrimp",
+        "status": "generated",
+        "meaning": "Khao pad with shrimp",
+        "isVoiced": true
+      },
+      {
+        "id": "order-khao-pad-seafood",
+        "status": "generated",
+        "meaning": "Khao pad with seafood",
+        "isVoiced": true
+      },
+      {
+        "id": "order-pad-thai-fresh-shrimp",
+        "status": "generated",
+        "meaning": "Pad thai with fresh shrimp",
+        "isVoiced": true
+      },
+      {
+        "id": "order-pad-thai-plain",
+        "status": "generated",
+        "meaning": "Plain pad thai, usually with dried shrimp",
+        "isVoiced": true
+      },
+      {
+        "id": "order-pad-thai-chicken",
+        "status": "generated",
+        "meaning": "Pad thai with chicken",
+        "isVoiced": true
+      },
+      {
+        "id": "order-pad-thai-seafood",
+        "status": "generated",
+        "meaning": "Pad thai with seafood",
+        "isVoiced": true
+      },
+      {
+        "id": "order-khao-soi-chicken",
+        "status": "generated",
+        "meaning": "Khao soi with chicken",
+        "isVoiced": true
+      },
+      {
+        "id": "order-khao-soi-beef",
+        "status": "generated",
+        "meaning": "Khao soi with beef",
+        "isVoiced": true
+      },
+      {
+        "id": "order-pad-see-ew-pork",
+        "status": "generated",
+        "meaning": "Pad see ew with pork",
+        "isVoiced": true
+      },
+      {
+        "id": "order-pad-see-ew-chicken",
+        "status": "generated",
+        "meaning": "Pad see ew with chicken",
+        "isVoiced": true
+      },
+      {
+        "id": "order-pad-see-ew-shrimp",
+        "status": "generated",
+        "meaning": "Pad see ew with shrimp",
+        "isVoiced": true
+      },
+      {
+        "id": "order-pad-see-ew-beef",
+        "status": "generated",
+        "meaning": "Pad see ew with beef",
+        "isVoiced": true
+      },
+      {
+        "id": "order-tom-yum-shrimp",
+        "status": "generated",
+        "meaning": "Tom yum with shrimp",
+        "isVoiced": true
+      },
+      {
+        "id": "order-tom-yum-seafood",
+        "status": "generated",
+        "meaning": "Tom yum with seafood",
+        "isVoiced": true
+      },
+      {
+        "id": "order-tom-yum-chicken",
+        "status": "generated",
+        "meaning": "Tom yum with chicken",
+        "isVoiced": true
+      },
+      {
+        "id": "order-green-curry-chicken",
+        "status": "generated",
+        "meaning": "Green curry with chicken",
+        "isVoiced": true
+      },
+      {
+        "id": "order-green-curry-pork",
+        "status": "generated",
+        "meaning": "Green curry with pork",
+        "isVoiced": true
+      },
+      {
+        "id": "order-green-curry-beef",
+        "status": "generated",
+        "meaning": "Green curry with beef",
+        "isVoiced": true
+      },
+      {
+        "id": "order-som-tam",
+        "status": "generated",
+        "meaning": "Som tam Thai",
+        "isVoiced": true
+      },
+      {
+        "id": "order-gai-yang",
+        "status": "generated",
+        "meaning": "Grilled chicken",
+        "isVoiced": true
+      }
+    ],
     "prices": [
       {
         "id": "baht-20",

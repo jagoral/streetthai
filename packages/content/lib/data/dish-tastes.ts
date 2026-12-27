@@ -10,7 +10,7 @@ export const orderChanges = {
   "no-chili": "No chili",
   "no-pepper": "No pepper",
   "less-oil": "Less oil",
-  "more-vegetables": "More vegetables",
+  "more-vegetables": "Lots of vegetables",
   "less-rice": "Less rice",
   "no-skin": "No skin",
   "no-coriander": "No coriander",
@@ -67,7 +67,7 @@ export const dishTastes: Readonly<Record<string, DishTaste>> = {
     words: ["not spicy", "rich"],
     hotBeside: "sauce",
     isFried: false,
-    changes: ["sauce-on-the-side", "no-skin"],
+    changes: ["no-skin"],
     advice: [ownBowl],
   },
   "khao-pad": {
@@ -89,7 +89,7 @@ export const dishTastes: Readonly<Record<string, DishTaste>> = {
     words: ["not spicy", "filling"],
     hotBeside: "sauce",
     isFried: true,
-    changes: ["sauce-on-the-side", "less-rice"],
+    changes: ["less-rice"],
     advice: [ownBowl],
   },
   "khao-kai-jiao": {
@@ -199,7 +199,7 @@ export const dishTastes: Readonly<Record<string, DishTaste>> = {
     words: ["not spicy", "grilled"],
     hotBeside: "sauce",
     isFried: false,
-    changes: ["sauce-on-the-side"],
+    changes: [],
     advice: [ownBowl, "For a lighter meal, leave the skin."],
   },
   "larb-moo": {

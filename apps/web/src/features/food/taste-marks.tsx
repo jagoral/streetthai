@@ -1,4 +1,3 @@
-import type { ReactNode } from "react";
 import { cn } from "../../lib/utils.ts";
 
 interface MarkProps {
@@ -34,31 +33,5 @@ export function SideDish({ className }: MarkProps) {
       <ellipse cx={10} cy={7.6} rx={8.2} ry={3.4} fill="currentColor" />
       <ellipse cx={10} cy={7.4} rx={6.6} ry={2.1} fill="#e5533f" />
     </svg>
-  );
-}
-
-interface CautionProps {
-  readonly className?: string;
-  readonly children: ReactNode;
-}
-
-/** Words that nobody should miss, with a warning sign before them. */
-export function Caution({ className, children }: CautionProps) {
-  return (
-    <p className={cn("flex gap-2.5", className)}>
-      <svg
-        viewBox="0 0 20 20"
-        aria-hidden="true"
-        className="mt-px size-5 shrink-0"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth={1.7}
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      >
-        <path d="M10 3 18 16.5H2ZM10 8.3v3.7M10 14.3v.01" />
-      </svg>
-      <span>{children}</span>
-    </p>
   );
 }

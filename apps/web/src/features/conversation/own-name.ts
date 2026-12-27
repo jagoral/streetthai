@@ -70,12 +70,14 @@ export function fitsName(written: string, ruler: NameRuler = widthInBrowser): bo
   return scaleOf(written.trim(), ruler) !== undefined;
 }
 
+/** How large a word that the Learner wrote stands beside Sound Spelling, in em of the line. */
+export const usualScale = 0.8;
+
 const { myName } = conversationPhrases;
 
 /** The most that a name takes of a line, in em of the line. */
 const widest = 6;
 
-const usualScale = 0.8;
 const smallestScale = 0.55;
 
 /** How large the name stands in the line, or `undefined` when there is none or it would be too small to read. */
@@ -102,10 +104,8 @@ function withName(line: PhraseLine, own: Syllable): PhraseLine {
   if (word === undefined) return line;
   const { from, syllables } = word;
   const { clip } = line;
-  const [start, end] = [
-    clip?.timing?.ends[from - 1],
-    clip?.timing?.starts[from + syllables.length],
-  ];
+  const { starts = [], ends = [] } = clip?.timing ?? {};
+  const [before, example, end] = [ends[from - 1], starts[from], starts[from + syllables.length]];
   const { clip: _clip, ...silent } = line;
   return {
     ...silent,
@@ -113,14 +113,21 @@ function withName(line: PhraseLine, own: Syllable): PhraseLine {
     syllables: line.syllables.toSpliced(from, syllables.length, own),
     ...(line.wordMeanings && { wordMeanings: line.wordMeanings.with(nameAt, "your name") }),
     ...(clip !== undefined &&
-      start !== undefined &&
+      before !== undefined &&
+      example !== undefined &&
       end !== undefined && {
-        clip: { ...clip, url: withQuietPart(clip.url, { from: start, to: end }) },
+        clip: {
+          ...clip,
+          url: withQuietPart(clip.url, { from: Math.min(before, example - hiss), to: end }),
+        },
       }),
   };
 }
 
 const nameAt = 1;
+
+/** The "s" of the example sounds this long, in seconds, before the measured start of its word. */
+const hiss = 0.06;
 
 /** A tip without the sentence that is about the example. */
 function withoutSentence(tip: string, about: string | undefined): string {

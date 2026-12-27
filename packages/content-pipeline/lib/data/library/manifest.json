@@ -17,7 +17,14 @@
           {
             "id": "when-you-are-stuck",
             "title": "When it gets difficult",
-            "phrases": ["sorry", "no-worries", "dont-understand", "speak-slowly", "say-that-again"]
+            "phrases": [
+              "sorry",
+              "no-worries",
+              "dont-understand",
+              "speak-slowly",
+              "say-that-again",
+              "how-do-you-say"
+            ]
           },
           {
             "id": "buy-something",
@@ -214,6 +221,22 @@
         },
         {
           "kind": "phrase",
+          "id": "how-do-you-say",
+          "situation": "First words, When it gets difficult",
+          "intent": "Ask somebody you talk with for the Thai word of anything you can say in English. The English word stands first, said the Thai way, and is the part a learner changes.",
+          "sentence": "question",
+          "replies": 2,
+          "notes": [
+            "The line means: How do you say “friend” in Thai?",
+            "Said to: Someone you have just met. Address: Their nickname once you know it. Before that, older sibling when unsure.",
+            "They may reply: Friend.",
+            "They may reply: I'll write it down for you.",
+            "What a Learner swaps in: any English word",
+            "From an earlier review: The line, in exactly these words: freen (the English word friend), paa-sǎa, tai, pûut, wâa, yang-ngai. Do not give the Thai word for friend in the line. The first reply is only that word, pʉ̂an, with the polite word. The second is word for word the reply 'I'll write it down for you.' of the phrase wifi-password. The tip, in exactly these words: Put your own word in place of freen. For a thing in front of you, say an níi rîak wâa à-rai, what is this called?"
+          ]
+        },
+        {
+          "kind": "phrase",
           "id": "how-much",
           "situation": "First words, Buy something",
           "intent": "Looking at something on a market stall. Ask how much this is.",
@@ -224,7 +247,7 @@
             "Said to: A market seller. Address: Older sibling, or aunt or uncle for someone your parents' age.",
             "They may reply: Twenty baht.",
             "They may reply: Which one?",
-            "From an earlier review: Keep the line, the Word Meanings and the replies. The tip, in exactly these words: Yîi-sìp is twenty, and baht is the money. The answer is nearly always a number, so learn the numbers early."
+            "From an earlier review: Keep the line, the Word Meanings and the replies. The tip, in exactly these words: The answer is nearly always a price, such as yîi-sìp bàat, twenty baht. Learn the set “Numbers”, then practise with “Listen to prices”."
           ]
         },
         {
@@ -240,7 +263,7 @@
             "They may reply: This one, right?",
             "They may reply: Twenty baht.",
             "A word-for-word translation goes wrong here.",
-            "From an earlier review: Keep the line and the Word Meanings and both replies. The tip, in exactly these words: If they repeat it to check, say châi, that's right. If you want two plates of it, add sɔ̌ɔng jaan after níi."
+            "From an earlier review: Keep the line and the Word Meanings and both replies. The tip, in exactly these words: If they repeat it to check, say châi, that's right. For two plates, add sɔ̌ɔng, two, and jaan, plate, after níi."
           ]
         },
         {
@@ -257,7 +280,7 @@
             "They may reply: Just have a look!",
             "A word-for-word translation goes wrong here.",
             "How locals use it: The Thai is built on \"never mind\", so it sounds kind and still clear. It works for touts, for more food and for leaving a shop.",
-            "From an earlier review: Keep the line and the Word Meanings and both replies. The tip, in exactly these words: Use it to turn down offers. Mâi ao, don't want, sounds rude without the polite word. To accept, say ao and your polite word."
+            "From an earlier review: Keep the line and the Word Meanings and both replies. The tip, in exactly these words: Use it to turn down offers. Mâi ao, don't want, sounds rude without the polite word."
           ]
         },
         {
@@ -272,7 +295,7 @@
             "Said to: A food vendor, such as Lek. Address: Older sibling, or aunt or uncle for someone your parents' age.",
             "They may reply: Sure.",
             "They may reply: Here you are.",
-            "From an earlier review: The line is the first reply of the card 'Do you want to try some?', word for word: ao alone. The first reply is dâai alone, as on the card 'Please say that again.'. The second is nîi alone, as on the card 'Can I have the menu, please?'. The tip, in exactly these words: Ao means take. Say it when somebody offers you something, such as ice. To confirm that something is right, say châi."
+            "From an earlier review: The line is the first reply of the card 'Do you want to try some?', word for word: ao alone. The first reply is dâai alone, as on the card 'Please say that again.'. The second is nîi alone, as on the card 'Can I have the menu, please?'. The tip, in exactly these words: Ao means take. Say it when somebody offers you something, such as ice. It isn't a yes to every question."
           ]
         },
         {
@@ -287,22 +310,22 @@
             "Said to: A food vendor, such as Lek. Address: Older sibling, or aunt or uncle for someone your parents' age.",
             "They may reply: One bottle, right?",
             "They may reply: Would you like ice with that?",
-            "From an earlier review: Keep the line and the Word Meanings. The first reply repeats the order to check it: bottle, one, and the softening ná. The second is the old first reply, word for word. Keep the tip."
+            "From an earlier review: Keep the line and the Word Meanings. The first reply repeats the order to check it: bottle, one, and the softening ná. The second is the old first reply, word for word. The tip, in exactly these words: One usually comes after the bottle and is said lightly: kùat nʉng. Two or more come before it: sɔ̌ɔng kùat, two bottles."
           ]
         },
         {
           "kind": "phrase",
           "id": "check-bill",
           "situation": "First words, Buy something",
-          "intent": "Finished eating. Ask for the bill with the two short words that work everywhere, in a restaurant and at a stall. Here the learner had only a bottle of water.",
+          "intent": "Finished eating. Ask for the bill with the two short words that work everywhere, in a restaurant and at a stall. Here the learner had only a small snack and a bottle of water.",
           "sentence": "statement",
           "replies": 2,
           "notes": [
             "The line means: The bill, please.",
             "Said to: A food vendor, such as Lek. Address: Older sibling, or aunt or uncle for someone your parents' age.",
-            "They may reply: Twenty baht.",
+            "They may reply: Thirty baht.",
             "They may reply: Just a moment, please.",
-            "From an earlier review: Keep the line and the Word Meanings. The first reply is the price: yîi-sìp, twenty, and bàat. The second is the old first reply, word for word. Keep the tip in exactly these words: Catch their eye or raise a hand first. At street stalls, customers also say gèp dtang, collect the money."
+            "From an earlier review: Keep the line and the Word Meanings. The first reply is the price: sǎam-sìp, thirty, and bàat. The second is the old first reply, word for word. Keep the tip in exactly these words: Catch their eye or raise a hand first. At street stalls, customers also say gèp dtang, collect the money."
           ]
         },
         {
@@ -316,7 +339,7 @@
           "notes": [
             "The line means: That's right!",
             "Said to: A neighbour. Address: A family word by age (older or younger sibling, aunt or uncle), or no word for \"you\" at all.",
-            "From an earlier review: Keep the line and the Word Meanings. The tip, in exactly these words: You will hear châi mái, right?, at the end of such a question. Asked dâai mái, is that OK?, answer dâai, not châi."
+            "From an earlier review: Keep the line and the Word Meanings. The tip, in exactly these words: Mái makes a question, and châi mái means “right?”. To châi mái, answer châi, as when a seller checks what you want."
           ]
         },
         {
@@ -346,7 +369,7 @@
             "The line means: OK, no problem.",
             "Said to: A neighbour. Address: A family word by age (older or younger sibling, aunt or uncle), or no word for \"you\" at all.",
             "A word-for-word translation goes wrong here.",
-            "From an earlier review: The line means go ahead, so its second word is go_ahead."
+            "From an earlier review: The line means go ahead, so its second word is go_ahead. Keep the rest. The tip, in exactly these words: Say it to agree to a plan or a favour, not to say that you are fine. Asked dâai mái, is that OK?, answer dâai."
           ]
         },
         {
@@ -378,7 +401,7 @@
             "They may reply: OK!",
             "They may reply: See you!",
             "A word-for-word translation goes wrong here.",
-            "From an earlier review: Keep the line, the Word Meanings and the replies. The tip, in exactly these words: After ná, women say ká, even when it isn't a question. Say it as you leave, or to leave a talk that gets too hard."
+            "From an earlier review: Keep the line, the Word Meanings and the replies. The tip, in exactly these words: Women say ká in a question, and also after ná, as here. Say it only when you leave, also to end a hard talk politely."
           ]
         },
         {
@@ -435,18 +458,19 @@
           {
             "id": "where-you-are-from",
             "title": "Meeting somebody new",
-            "phrases": ["where-from", "from-uk", "live-here", "on-holiday", "nice-to-meet-you"]
+            "phrases": [
+              "where-from",
+              "from-uk",
+              "live-here",
+              "on-holiday",
+              "three-days",
+              "nice-to-meet-you"
+            ]
           },
           {
             "id": "how-are-you",
             "title": "Small talk",
-            "phrases": [
-              "hows-it-going",
-              "im-good",
-              "three-days",
-              "do-you-like-thailand",
-              "yes-i-like-it"
-            ]
+            "phrases": ["hows-it-going", "im-good", "do-you-like-thailand", "yes-i-like-it"]
           },
           {
             "id": "out-with-bee",
@@ -535,7 +559,7 @@
             "Said to: Someone you have just met. Address: Their nickname once you know it. Before that, older sibling when unsure.",
             "They may reply: Where are you from?",
             "They may reply: Have you been here long?",
-            "From an earlier review: Keep the line and the Word Meanings. The first reply is word for word the reply 'Where are you from?' of the phrase on-holiday; the second is the line of the card 'How long have you been here?', word for word, with English that is closer to it, because it starts with the same words as this card, and the card 'Three days.' answers it. The tip, in exactly these words: Here yùu means “live”, not “right now”. It is clearer with the city: yùu chiang-mài, I live in Chiang Mai."
+            "From an earlier review: Keep the line and the Word Meanings. The first reply is word for word the reply 'Where are you from?' of the phrase on-holiday; the second is the line of the card 'How long have you been here?', word for word, with English that is closer to it, because it starts with the same words as this card, and the card 'Three days.' answers it. The tip, in exactly these words: Here yùu means “live”. The line can also mean that you are here now. To name the city, say yùu grung-têep, I live in Bangkok."
           ]
         },
         {
@@ -552,6 +576,22 @@
             "They may reply: How many days have you been here?",
             "What a Learner swaps in: work, or to study",
             "From an earlier review: Keep the line and the Word Meanings, the tip and the first reply. The second reply asks how many days the visitor has been here so far, in the short spoken form: come, how many, day, already. The card 'Three days.' answers it."
+          ]
+        },
+        {
+          "kind": "phrase",
+          "id": "three-days",
+          "situation": "Getting to know people, Meeting somebody new",
+          "intent": "Answer \"How many days have you been here?\" with the shortest natural line: the number and day.",
+          "sentence": "statement",
+          "replies": 2,
+          "notes": [
+            "The line means: Three days.",
+            "Said to: Someone you have just met. Address: Their nickname once you know it. Before that, older sibling when unsure.",
+            "They may reply: You speak really well!",
+            "They may reply: Do you like Thailand?",
+            "What a Learner swaps in: any number, from the Numbers Word Set",
+            "From an earlier review: The line is the line of the card 'For three days.', word for word. The first reply is the reply 'You speak really well!' of the card 'I can speak a little Thai.', word for word, because the learner knows its words by then. The second is the question of the card 'Do you like Thailand?', word for word. The tip, in exactly these words: Change sǎam for your own number: sɔ̌ɔng wan, two days. It answers gìi wan, how many days, and also “Have you been here long?”."
           ]
         },
         {
@@ -605,22 +645,6 @@
         },
         {
           "kind": "phrase",
-          "id": "three-days",
-          "situation": "Getting to know people, Small talk",
-          "intent": "Answer \"How many days have you been here?\" with the shortest natural line: the number and day.",
-          "sentence": "statement",
-          "replies": 2,
-          "notes": [
-            "The line means: Three days.",
-            "Said to: Someone you have just met. Address: Their nickname once you know it. Before that, older sibling when unsure.",
-            "They may reply: Do you like Thailand?",
-            "They may reply: You speak really well!",
-            "What a Learner swaps in: any number, from the Numbers Word Set",
-            "From an earlier review: The line is the line of the card 'For three days.', word for word. The first reply is the question of the next card, 'Do you like Thailand?', word for word. The second is the reply 'You speak really well!' of the card 'I can speak a little Thai.', word for word. The tip, in exactly these words: Change sǎam for your own number: sɔ̌ɔng wan, two days. The question is gìi wan, how many days, or naan rʉ̌ʉ yang, long yet?"
-          ]
-        },
-        {
-          "kind": "phrase",
           "id": "do-you-like-thailand",
           "situation": "Getting to know people, Small talk",
           "intent": "Ask the simple question that everybody asks a visitor: like, Thailand, or not. The learner hears it often and can ask it about another place.",
@@ -631,7 +655,7 @@
             "Said to: Someone you have just met. Address: Their nickname once you know it. Before that, older sibling when unsure.",
             "They may reply: Yes, I like it.",
             "They may reply: I really like it.",
-            "From an earlier review: Keep the line, the Word Meanings and the replies. The tip, in exactly these words: People will often ask you this. Mái makes it a yes or no question. Ask a Thai about another place, as in chɔ̂ɔp chiang-mài mái."
+            "From an earlier review: Keep the line, the Word Meanings and the replies. The tip, in exactly these words: Mái makes this a yes or no question. It is neutral, not impatient like the English “or not?”. With another place: chɔ̂ɔp chiang-mài mái."
           ]
         },
         {
@@ -679,7 +703,7 @@
             "Said to: A food vendor, such as Lek. Address: Older sibling, or aunt or uncle for someone your parents' age.",
             "They may reply: What did you have?",
             "They may reply: Good to hear!",
-            "From an earlier review: Keep the line and the Word Meanings and the first reply. The second reply is the first reply of the card 'I'm good.', word for word. The tip, in exactly these words: In the question, change rʉ̌ʉ yang to lɛ́ɛo, already, and you have this answer. If asked what you had, name a dish: pàt tai."
+            "From an earlier review: Keep the line and the Word Meanings and the first reply. The second reply is the first reply of the card 'I'm good.', word for word. The tip, in exactly these words: Here lɛ́ɛo means already; gin lɛ́ɛo is enough with friends. If asked what you had, name a dish: pàt tai."
           ]
         },
         {
@@ -694,7 +718,7 @@
             "Said to: A food vendor, such as Lek. Address: Older sibling, or aunt or uncle for someone your parents' age.",
             "They may reply: Come and eat!",
             "They may reply: What would you like?",
-            "From an earlier review: Use the meaning \"now\" for the last word, because the hunger is new, and let the tip say that it shows this change."
+            "From an earlier review: Use the meaning \"now\" for the last word, because the hunger is new. The tip, in exactly these words: Lɛ́ɛo says that it has happened: gin lɛ́ɛo, I've eaten; hǐu lɛ́ɛo, I've got hungry. Not hungry? Say only yang ləəi, not yet."
           ]
         },
         {
@@ -709,7 +733,7 @@
             "Said to: A neighbour. Address: A family word by age (older or younger sibling, aunt or uncle), or no word for \"you\" at all.",
             "They may reply: It really is!",
             "They may reply: I think it'll rain later.",
-            "From an earlier review: The tip does not say to stretch jang: its vowel is short. It says to put your feeling into it."
+            "From an earlier review: Keep the line, the Word Meanings and the replies. The tip, in exactly these words: Jang, so, fits other words too: à-rɔ̀i jang, so delicious! The weather is an easy way to start a chat with anyone."
           ]
         },
         {
@@ -725,7 +749,7 @@
             "They may reply: Two people, right?",
             "They may reply: Sit anywhere you like.",
             "A word-for-word translation goes wrong here.",
-            "From an earlier review: Keep the line, the Word Meanings and the tip. The first reply repeats the number to check it, short: sɔ̌ɔng kon and ná. The second is the old first reply, word for word."
+            "From an earlier review: Keep the line and the Word Meanings. The first reply repeats the number to check it, short: sɔ̌ɔng kon and ná. The second is the old first reply, word for word. The tip, in exactly these words: Swap in your own number, such as sǎam kon for three people. Alone? Kon diao, only one person, says that nobody else is coming."
           ]
         },
         {
@@ -741,7 +765,7 @@
             "They may reply: Come back again next time!",
             "They may reply: Would you like another plate?",
             "How locals use it: The polite version, for any cook.",
-            "From an earlier review: The tip is in simple English: a smile when you finish eating, and mâak a little longer to show that you mean it."
+            "From an earlier review: Keep the line, the Word Meanings and the replies. The tip, in exactly these words: Say it when you finish eating. Offered another plate? Say ao with your polite word to take it, or ìm lɛ́ɛo, I'm full."
           ]
         },
         {
@@ -756,7 +780,7 @@
             "Said to: A stranger. Address: Older sibling when you need to get their attention.",
             "They may reply: It's on the second floor.",
             "They may reply: Go straight, then turn right.",
-            "From an earlier review: Keep the line, the Word Meanings and the replies. The tip, in exactly these words: Use yùu nǎi right after the word for any place to ask where it is."
+            "From an earlier review: Keep the line, the Word Meanings and the replies. The tip, in exactly these words: Put yùu nǎi after any place to ask where it is. The answer can be fast, so watch where they point."
           ]
         },
         {
@@ -804,7 +828,7 @@
             "They may reply: Great!",
             "A word-for-word translation goes wrong here.",
             "What a Learner swaps in: your job",
-            "From an earlier review: Keep the line and the Word Meanings and the tip. The first reply is the present second one, word for word. The second is the reply 'Great!' of the card 'The rain has stopped.', word for word."
+            "From an earlier review: Keep the line and the Word Meanings. The tip, in exactly these words: Is your job not listed here? Say it in English, then ask paa-sǎa tai pûut wâa yang-ngai, how do you say it in Thai? The first reply is the present second one, word for word. The second is the reply 'Great!' of the card 'The rain has stopped.', word for word."
           ]
         },
         {
@@ -835,7 +859,7 @@
             "Said to: Someone you have just met. Address: Their nickname once you know it. Before that, older sibling when unsure.",
             "They may reply: What are you studying?",
             "They may reply: Which year are you in?",
-            "From an earlier review: The Word Meaning of rian is learn, as on the card about learning Thai. The second reply asks with rian bpii nǎi. Keep the rest of the first version: rian and yùu, and the tip about the year."
+            "From an earlier review: The Word Meaning of rian is learn, as on the card about learning Thai. The second reply asks with rian bpii nǎi. Keep the rest of the first version: rian and yùu. The tip, in exactly these words: Yùu after the action means it is going on now, or these days. Bpii sɔ̌ɔng is second year, but sɔ̌ɔng bpii is two years."
           ]
         },
         {
@@ -1396,7 +1420,7 @@
             "Said to: A neighbour. Address: A family word by age (older or younger sibling, aunt or uncle), or no word for \"you\" at all.",
             "They may reply: I'll speak slowly.",
             "They may reply: You're really good!",
-            "From an earlier review: Keep the line, the Word Meanings and the replies. The tip, in exactly these words: Say it when people switch to English, or when they speak too fast."
+            "From an earlier review: Keep the line, the Word Meanings and the replies. The tip, in exactly these words: Say it when somebody praises your Thai, or asks what you do in Thailand."
           ]
         },
         {
@@ -1410,7 +1434,8 @@
             "The line means: Thank you so much.",
             "Said to: A neighbour. Address: A family word by age (older or younger sibling, aunt or uncle), or no word for \"you\" at all.",
             "They may reply: It's nothing.",
-            "They may reply: Come and ask any time."
+            "They may reply: Come and ask any time.",
+            "From an earlier review: Keep the line, the Word Meanings and the replies. The tip, in exactly these words: Say it when somebody really helped you, such as a stranger who showed you the way. For something small, kɔ̀ɔp-kun is enough."
           ]
         },
         {
@@ -1472,7 +1497,8 @@
           "notes": [
             "The line means: Really, really delicious!",
             "Said to: A food vendor, such as Lek. Address: Older sibling, or aunt or uncle for someone your parents' age.",
-            "How locals use it: The excited version, for people you already chat with."
+            "How locals use it: The excited version, for people you already chat with.",
+            "From an earlier review: Keep the line, the Word Meanings and the replies. The tip, in exactly these words: Sùt sùt is stronger than mâak, very. Keep it for people you already chat with; for others, à-rɔ̀i mâak is enough."
           ]
         },
         {
@@ -1502,7 +1528,7 @@
             "Said to: A market seller. Address: Older sibling, or aunt or uncle for someone your parents' age.",
             "They may reply: You can scan right here.",
             "They may reply: I only take cash.",
-            "From an earlier review: The tip, in exactly these words: Many foreign bank apps cannot pay Thai QR codes, so test yours first and carry cash. Thai often leaves out the word for \"I\"."
+            "From an earlier review: The tip, in exactly these words: Many foreign bank apps cannot pay Thai QR codes, so test yours first and carry cash. Without cash, ask before you order."
           ]
         },
         {
@@ -1549,7 +1575,7 @@
             "They may reply: Not really.",
             "A word-for-word translation goes wrong here.",
             "How locals use it: Asked to people you know well or stay with, not to a shopkeeper.",
-            "From an earlier review: Keep the line, the Word Meanings and the replies. The second reply says \"not so well\", not that the person hardly slept. The tip, in exactly these words: Ask people you know well. Mái is a neutral question word, not impatient like the English \"or not?\"."
+            "From an earlier review: Keep the line, the Word Meanings and the replies. The second reply says \"not so well\", not that the person hardly slept. The tip, in exactly these words: Ask people you know well, such as a friend you travel with, when you meet in the morning."
           ]
         },
         {
@@ -1597,7 +1623,7 @@
             "They may reply: Thank you, you take care too!",
             "A word-for-word translation goes wrong here.",
             "How locals use it: Mostly for a longer goodbye or a journey, not for every goodbye.",
-            "From an earlier review: Keep the line, the Word Meanings and the tip. Keep both replies word for word, but put the one about coming back first, because it is the easier one."
+            "From an earlier review: Keep the line and the Word Meanings. Keep both replies word for word, but put the one about coming back first, because it is the easier one. The tip, in exactly these words: Say this to someone leaving on a journey. Ná makes a line softer and friendlier, as in the goodbye bpai gɔ̀ɔn ná."
           ]
         },
         {
@@ -1627,7 +1653,7 @@
             "Said to: A Thai friend, such as Nat. Address: Their nickname.",
             "The wrong register can offend or mislead here.",
             "How locals use it: Slang for friends. Say something calmer to an official or a much older person.",
-            "From an earlier review: Use sùt-yɔ̂ɔt, which fits a friend's good news. The slang word jěng is for a thing that is cool."
+            "From an earlier review: Use sùt-yɔ̂ɔt, which fits a friend's good news. The slang word jěng is for a thing that is cool. The tip, in exactly these words: Use it for something impressive, such as great food or a friend's new job. Choose something calmer for an official or a much older person."
           ]
         },
         {
@@ -1658,7 +1684,8 @@
             "They may reply: I'm coming!",
             "A word-for-word translation goes wrong here.",
             "The wrong register can offend or mislead here.",
-            "How locals use it: Only for real trouble. For a small favour people use a softer line."
+            "How locals use it: Only for real trouble. For a small favour people use a softer line.",
+            "From an earlier review: Keep the line, the Word Meanings and the replies. The tip, in exactly these words: Only for real danger: chûai dûai alone is a shout for help. Shout it again and again, without the polite word if you must hurry."
           ]
         },
         {
@@ -1673,7 +1700,7 @@
             "Said to: A driver. Address: Older sibling, or uncle or aunt for an older driver.",
             "They may reply: Which hospital?",
             "They may reply: Get in, quick!",
-            "From an earlier review: Keep the line, the Word Meanings and the replies. The tip, in exactly these words: If they ask which hospital, say tîi glâi tîi-sùt, the nearest. Nɔ̀i means a little, but here it only softens the request."
+            "From an earlier review: Keep the line, the Word Meanings and the replies. The tip, in exactly these words: If they ask which hospital, say tîi glâi tîi-sùt, the nearest. If you know which one you want, say its name after roong-pá-yaa-baan."
           ]
         },
         {
@@ -1689,7 +1716,7 @@
             "They may reply: OK, I'll call for you.",
             "They may reply: They're on their way.",
             "How locals use it: The ambulance number is 1669.",
-            "From an earlier review: Keep the line, the Word Meanings and both replies. No medical advice. Please stands for the first and the last word on purpose, because this call is urgent. The tip, in exactly these words: Chûai and dûai both make this a polite request. The ambulance number is 1669, so show it on your phone as you say this."
+            "From an earlier review: Keep the line, the Word Meanings and both replies. No medical advice. Please stands for the first and the last word on purpose, because this call is urgent. The tip, in exactly these words: Call 1669 for an ambulance, or show someone the number. Chûai and dûai around a request make it polite, not a shout."
           ]
         },
         {
@@ -3056,11 +3083,11 @@
             "phrases": [
               "card-minimum",
               "have-sunscreen",
+              "heat-it-up",
               "no-bag",
               "pay-with-qr",
               "paid-already",
-              "receipt-please",
-              "heat-it-up"
+              "receipt-please"
             ]
           },
           {
@@ -3214,6 +3241,22 @@
         },
         {
           "kind": "phrase",
+          "id": "heat-it-up",
+          "situation": "Paying and shopping, At the 7-Eleven",
+          "intent": "Answer the question every 7-Eleven asks about a toastie or a ready meal: shall I heat it up?",
+          "sentence": "statement",
+          "replies": 2,
+          "notes": [
+            "The line means: Yes, heat it up, please.",
+            "Said to: Shop or rental staff. Address: Usually no word for \"you\". Older sibling when you need one.",
+            "They may reply: Just a moment.",
+            "They may reply: Do you want a spoon?",
+            "How locals use it: The cashier asks first: \"Shall I heat it up?\"",
+            "From an earlier review: The tip gives both questions to listen for at the till: ùn mái and wéep mái (shall I heat it up?)."
+          ]
+        },
+        {
+          "kind": "phrase",
           "id": "no-bag",
           "situation": "Paying and shopping, At the 7-Eleven",
           "intent": "Paying at a 7-Eleven. Turn down the plastic bag, in the words people really use at the till.",
@@ -3263,22 +3306,6 @@
             "They may reply: Here you are.",
             "They may reply: One moment, please.",
             "From an earlier review: The short everyday way to ask for something."
-          ]
-        },
-        {
-          "kind": "phrase",
-          "id": "heat-it-up",
-          "situation": "Paying and shopping, At the 7-Eleven",
-          "intent": "Answer the question every 7-Eleven asks about a toastie or a ready meal: shall I heat it up?",
-          "sentence": "statement",
-          "replies": 2,
-          "notes": [
-            "The line means: Yes, heat it up, please.",
-            "Said to: Shop or rental staff. Address: Usually no word for \"you\". Older sibling when you need one.",
-            "They may reply: Just a moment.",
-            "They may reply: Do you want a spoon?",
-            "How locals use it: The cashier asks first: \"Shall I heat it up?\"",
-            "From an earlier review: The tip gives both questions to listen for at the till: ùn mái and wéep mái (shall I heat it up?)."
           ]
         },
         {
@@ -4692,7 +4719,7 @@
             "The line means: I'd like to go.",
             "Said to: Someone you have just met. Address: Their nickname once you know it. Before that, older sibling when unsure.",
             "They may reply: Let's go together!",
-            "They may reply: Go in winter."
+            "They may reply: Go in the cool season."
           ]
         },
         {
@@ -6131,13 +6158,13 @@
           "kind": "phrase",
           "id": "admission-fee",
           "situation": "Temple, cafe and massage, Temple and museum",
-          "intent": "At the ticket desk of a museum or national park. Ask \"How much is the admission fee?\" One reply says \"The admission fee is 95 baht.\", with the number in full.",
+          "intent": "At the ticket desk of a museum or national park. Ask \"How much is the admission fee?\" One reply gives a round price: a hundred baht.",
           "sentence": "question",
           "replies": 2,
           "notes": [
             "The line means: How much is the admission fee?",
             "Said to: Temple, museum, cafe, massage, hotel or station staff. Address: Usually no word for \"you\". Older sibling when you need one.",
-            "They may reply: The admission fee is 95 baht.",
+            "They may reply: A hundred baht.",
             "They may reply: How many people?",
             "From an earlier review: The tip has nothing about tones. It helps at the ticket window, for example by saying what maa gìi kon (how many people?) means and to hold up fingers."
           ]
@@ -6228,7 +6255,7 @@
             "The line means: What's this?",
             "Said to: Temple, museum, cafe, massage, hotel or station staff. Address: Usually no word for \"you\". Older sibling when you need one.",
             "They may reply: It's ginger tea.",
-            "They may reply: It's massage oil.",
+            "They may reply: It's green curry.",
             "From an earlier review: The tip, in exactly these words: Point with an open hand, then repeat the name you hear. Use it only for things, not for people."
           ]
         },
@@ -7177,11 +7204,10 @@
           "situation": "Plans with friends, Nat texts",
           "intent": "Ask what time to meet. Thais count evening hours in their own way.",
           "sentence": "question",
-          "replies": 2,
+          "replies": 1,
           "notes": [
             "The line means: What time?",
             "Said to: A Thai friend, such as Nat. Address: Their nickname.",
-            "They may reply: Half past eight.",
             "They may reply: Whenever you like.",
             "A word-for-word translation goes wrong here.",
             "From an earlier review: The tip gives gìi-moong gɔ̂ɔ dâai (any time is fine). The evening hours are taught on another card."
@@ -8551,7 +8577,8 @@
             "The line means: Do you have medicine for this?",
             "Said to: A pharmacist or a nurse. Address: No word for \"you\" is needed. Keep every polite particle.",
             "They may reply: Yes, take this one.",
-            "They may reply: You should see a doctor."
+            "They may reply: You should see a doctor.",
+            "From an earlier review: Keep the line, the Word Meanings and the replies. The tip, in exactly these words: Show a photo and say pʉ̂an, friend, before the line. Or say pʉ̂an bpùat hǔa, my friend has a headache, then mii yaa mái."
           ]
         },
         {
@@ -14303,6 +14330,825 @@
           "name": "Mango smoothie",
           "dishKind": "drinks",
           "description": "Cold, sweet drink of ripe mango blended with ice"
+        },
+        {
+          "kind": "word",
+          "id": "order-pad-kra-pao-minced-pork",
+          "situation": "Ordering food at an ordinary stall",
+          "intent": "Order in the shortest way that people really use at a stall: Pad kra pao with minced pork.",
+          "sentence": "statement",
+          "notes": [
+            "It is a whole sentence, said to: A food vendor, such as Lek. End the line with *.",
+            "The line means: Pad kra pao with minced pork",
+            "Only the dish, what the learner chooses for it, and the polite word: no number, no plate and no 'over rice'.",
+            "It is a wish. It says nothing about what else is in the dish."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "order-pad-kra-pao-chicken",
+          "situation": "Ordering food at an ordinary stall",
+          "intent": "Order in the shortest way that people really use at a stall: Pad kra pao with chicken.",
+          "sentence": "statement",
+          "notes": [
+            "It is a whole sentence, said to: A food vendor, such as Lek. End the line with *.",
+            "The line means: Pad kra pao with chicken",
+            "Only the dish, what the learner chooses for it, and the polite word: no number, no plate and no 'over rice'.",
+            "It is a wish. It says nothing about what else is in the dish."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "order-pad-kra-pao-crispy-pork",
+          "situation": "Ordering food at an ordinary stall",
+          "intent": "Order in the shortest way that people really use at a stall: Pad kra pao with crispy pork.",
+          "sentence": "statement",
+          "notes": [
+            "It is a whole sentence, said to: A food vendor, such as Lek. End the line with *.",
+            "The line means: Pad kra pao with crispy pork",
+            "Only the dish, what the learner chooses for it, and the polite word: no number, no plate and no 'over rice'.",
+            "It is a wish. It says nothing about what else is in the dish."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "order-pad-kra-pao-beef",
+          "situation": "Ordering food at an ordinary stall",
+          "intent": "Order in the shortest way that people really use at a stall: Pad kra pao with beef.",
+          "sentence": "statement",
+          "notes": [
+            "It is a whole sentence, said to: A food vendor, such as Lek. End the line with *.",
+            "The line means: Pad kra pao with beef",
+            "Only the dish, what the learner chooses for it, and the polite word: no number, no plate and no 'over rice'.",
+            "It is a wish. It says nothing about what else is in the dish."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "order-pad-kra-pao-shrimp",
+          "situation": "Ordering food at an ordinary stall",
+          "intent": "Order in the shortest way that people really use at a stall: Pad kra pao with shrimp.",
+          "sentence": "statement",
+          "notes": [
+            "It is a whole sentence, said to: A food vendor, such as Lek. End the line with *.",
+            "The line means: Pad kra pao with shrimp",
+            "Only the dish, what the learner chooses for it, and the polite word: no number, no plate and no 'over rice'.",
+            "It is a wish. It says nothing about what else is in the dish."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "order-khao-man-gai",
+          "situation": "Ordering food at an ordinary stall",
+          "intent": "Order in the shortest way that people really use at a stall: Khao man gai.",
+          "sentence": "statement",
+          "notes": [
+            "It is a whole sentence, said to: A food vendor, such as Lek. End the line with *.",
+            "The line means: Khao man gai",
+            "Only the dish, what the learner chooses for it, and the polite word: no number, no plate and no 'over rice'.",
+            "It is a wish. It says nothing about what else is in the dish."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "order-khao-pad-pork",
+          "situation": "Ordering food at an ordinary stall",
+          "intent": "Order in the shortest way that people really use at a stall: Khao pad with pork.",
+          "sentence": "statement",
+          "notes": [
+            "It is a whole sentence, said to: A food vendor, such as Lek. End the line with *.",
+            "The line means: Khao pad with pork",
+            "Only the dish, what the learner chooses for it, and the polite word: no number, no plate and no 'over rice'.",
+            "It is a wish. It says nothing about what else is in the dish."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "order-khao-pad-chicken",
+          "situation": "Ordering food at an ordinary stall",
+          "intent": "Order in the shortest way that people really use at a stall: Khao pad with chicken.",
+          "sentence": "statement",
+          "notes": [
+            "It is a whole sentence, said to: A food vendor, such as Lek. End the line with *.",
+            "The line means: Khao pad with chicken",
+            "Only the dish, what the learner chooses for it, and the polite word: no number, no plate and no 'over rice'.",
+            "It is a wish. It says nothing about what else is in the dish."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "order-khao-pad-shrimp",
+          "situation": "Ordering food at an ordinary stall",
+          "intent": "Order in the shortest way that people really use at a stall: Khao pad with shrimp.",
+          "sentence": "statement",
+          "notes": [
+            "It is a whole sentence, said to: A food vendor, such as Lek. End the line with *.",
+            "The line means: Khao pad with shrimp",
+            "Only the dish, what the learner chooses for it, and the polite word: no number, no plate and no 'over rice'.",
+            "It is a wish. It says nothing about what else is in the dish."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "order-khao-pad-seafood",
+          "situation": "Ordering food at an ordinary stall",
+          "intent": "Order in the shortest way that people really use at a stall: Khao pad with seafood.",
+          "sentence": "statement",
+          "notes": [
+            "It is a whole sentence, said to: A food vendor, such as Lek. End the line with *.",
+            "The line means: Khao pad with seafood",
+            "Only the dish, what the learner chooses for it, and the polite word: no number, no plate and no 'over rice'.",
+            "It is a wish. It says nothing about what else is in the dish."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "order-pad-thai-fresh-shrimp",
+          "situation": "Ordering food at an ordinary stall",
+          "intent": "Order in the shortest way that people really use at a stall: Pad thai with fresh shrimp.",
+          "sentence": "statement",
+          "notes": [
+            "It is a whole sentence, said to: A food vendor, such as Lek. End the line with *.",
+            "The line means: Pad thai with fresh shrimp",
+            "Only the dish, what the learner chooses for it, and the polite word: no number, no plate and no 'over rice'.",
+            "It is a wish. It says nothing about what else is in the dish."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "order-pad-thai-plain",
+          "situation": "Ordering food at an ordinary stall",
+          "intent": "Order in the shortest way that people really use at a stall: Plain pad thai, usually with dried shrimp.",
+          "sentence": "statement",
+          "notes": [
+            "It is a whole sentence, said to: A food vendor, such as Lek. End the line with *.",
+            "The line means: Plain pad thai, usually with dried shrimp",
+            "Only the dish, what the learner chooses for it, and the polite word: no number, no plate and no 'over rice'.",
+            "It is a wish. It says nothing about what else is in the dish."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "order-pad-thai-chicken",
+          "situation": "Ordering food at an ordinary stall",
+          "intent": "Order in the shortest way that people really use at a stall: Pad thai with chicken.",
+          "sentence": "statement",
+          "notes": [
+            "It is a whole sentence, said to: A food vendor, such as Lek. End the line with *.",
+            "The line means: Pad thai with chicken",
+            "Only the dish, what the learner chooses for it, and the polite word: no number, no plate and no 'over rice'.",
+            "It is a wish. It says nothing about what else is in the dish."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "order-pad-thai-seafood",
+          "situation": "Ordering food at an ordinary stall",
+          "intent": "Order in the shortest way that people really use at a stall: Pad thai with seafood.",
+          "sentence": "statement",
+          "notes": [
+            "It is a whole sentence, said to: A food vendor, such as Lek. End the line with *.",
+            "The line means: Pad thai with seafood",
+            "Only the dish, what the learner chooses for it, and the polite word: no number, no plate and no 'over rice'.",
+            "It is a wish. It says nothing about what else is in the dish."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "order-khao-soi-chicken",
+          "situation": "Ordering food at an ordinary stall",
+          "intent": "Order in the shortest way that people really use at a stall: Khao soi with chicken.",
+          "sentence": "statement",
+          "notes": [
+            "It is a whole sentence, said to: A food vendor, such as Lek. End the line with *.",
+            "The line means: Khao soi with chicken",
+            "Only the dish, what the learner chooses for it, and the polite word: no number, no plate and no 'over rice'.",
+            "It is a wish. It says nothing about what else is in the dish."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "order-khao-soi-beef",
+          "situation": "Ordering food at an ordinary stall",
+          "intent": "Order in the shortest way that people really use at a stall: Khao soi with beef.",
+          "sentence": "statement",
+          "notes": [
+            "It is a whole sentence, said to: A food vendor, such as Lek. End the line with *.",
+            "The line means: Khao soi with beef",
+            "Only the dish, what the learner chooses for it, and the polite word: no number, no plate and no 'over rice'.",
+            "It is a wish. It says nothing about what else is in the dish."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "order-pad-see-ew-pork",
+          "situation": "Ordering food at an ordinary stall",
+          "intent": "Order in the shortest way that people really use at a stall: Pad see ew with pork.",
+          "sentence": "statement",
+          "notes": [
+            "It is a whole sentence, said to: A food vendor, such as Lek. End the line with *.",
+            "The line means: Pad see ew with pork",
+            "Only the dish, what the learner chooses for it, and the polite word: no number, no plate and no 'over rice'.",
+            "It is a wish. It says nothing about what else is in the dish."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "order-pad-see-ew-chicken",
+          "situation": "Ordering food at an ordinary stall",
+          "intent": "Order in the shortest way that people really use at a stall: Pad see ew with chicken.",
+          "sentence": "statement",
+          "notes": [
+            "It is a whole sentence, said to: A food vendor, such as Lek. End the line with *.",
+            "The line means: Pad see ew with chicken",
+            "Only the dish, what the learner chooses for it, and the polite word: no number, no plate and no 'over rice'.",
+            "It is a wish. It says nothing about what else is in the dish."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "order-pad-see-ew-shrimp",
+          "situation": "Ordering food at an ordinary stall",
+          "intent": "Order in the shortest way that people really use at a stall: Pad see ew with shrimp.",
+          "sentence": "statement",
+          "notes": [
+            "It is a whole sentence, said to: A food vendor, such as Lek. End the line with *.",
+            "The line means: Pad see ew with shrimp",
+            "Only the dish, what the learner chooses for it, and the polite word: no number, no plate and no 'over rice'.",
+            "It is a wish. It says nothing about what else is in the dish."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "order-pad-see-ew-beef",
+          "situation": "Ordering food at an ordinary stall",
+          "intent": "Order in the shortest way that people really use at a stall: Pad see ew with beef.",
+          "sentence": "statement",
+          "notes": [
+            "It is a whole sentence, said to: A food vendor, such as Lek. End the line with *.",
+            "The line means: Pad see ew with beef",
+            "Only the dish, what the learner chooses for it, and the polite word: no number, no plate and no 'over rice'.",
+            "It is a wish. It says nothing about what else is in the dish."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "order-tom-yum-shrimp",
+          "situation": "Ordering food at an ordinary stall",
+          "intent": "Order in the shortest way that people really use at a stall: Tom yum with shrimp.",
+          "sentence": "statement",
+          "notes": [
+            "It is a whole sentence, said to: A food vendor, such as Lek. End the line with *.",
+            "The line means: Tom yum with shrimp",
+            "Only the dish, what the learner chooses for it, and the polite word: no number, no plate and no 'over rice'.",
+            "It is a wish. It says nothing about what else is in the dish."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "order-tom-yum-seafood",
+          "situation": "Ordering food at an ordinary stall",
+          "intent": "Order in the shortest way that people really use at a stall: Tom yum with seafood.",
+          "sentence": "statement",
+          "notes": [
+            "It is a whole sentence, said to: A food vendor, such as Lek. End the line with *.",
+            "The line means: Tom yum with seafood",
+            "Only the dish, what the learner chooses for it, and the polite word: no number, no plate and no 'over rice'.",
+            "It is a wish. It says nothing about what else is in the dish."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "order-tom-yum-chicken",
+          "situation": "Ordering food at an ordinary stall",
+          "intent": "Order in the shortest way that people really use at a stall: Tom yum with chicken.",
+          "sentence": "statement",
+          "notes": [
+            "It is a whole sentence, said to: A food vendor, such as Lek. End the line with *.",
+            "The line means: Tom yum with chicken",
+            "Only the dish, what the learner chooses for it, and the polite word: no number, no plate and no 'over rice'.",
+            "It is a wish. It says nothing about what else is in the dish."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "order-green-curry-chicken",
+          "situation": "Ordering food at an ordinary stall",
+          "intent": "Order in the shortest way that people really use at a stall: Green curry with chicken.",
+          "sentence": "statement",
+          "notes": [
+            "It is a whole sentence, said to: A food vendor, such as Lek. End the line with *.",
+            "The line means: Green curry with chicken",
+            "Only the dish, what the learner chooses for it, and the polite word: no number, no plate and no 'over rice'.",
+            "It is a wish. It says nothing about what else is in the dish."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "order-green-curry-pork",
+          "situation": "Ordering food at an ordinary stall",
+          "intent": "Order in the shortest way that people really use at a stall: Green curry with pork.",
+          "sentence": "statement",
+          "notes": [
+            "It is a whole sentence, said to: A food vendor, such as Lek. End the line with *.",
+            "The line means: Green curry with pork",
+            "Only the dish, what the learner chooses for it, and the polite word: no number, no plate and no 'over rice'.",
+            "It is a wish. It says nothing about what else is in the dish."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "order-green-curry-beef",
+          "situation": "Ordering food at an ordinary stall",
+          "intent": "Order in the shortest way that people really use at a stall: Green curry with beef.",
+          "sentence": "statement",
+          "notes": [
+            "It is a whole sentence, said to: A food vendor, such as Lek. End the line with *.",
+            "The line means: Green curry with beef",
+            "Only the dish, what the learner chooses for it, and the polite word: no number, no plate and no 'over rice'.",
+            "It is a wish. It says nothing about what else is in the dish."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "order-som-tam",
+          "situation": "Ordering food at an ordinary stall",
+          "intent": "Order in the shortest way that people really use at a stall: Som tam Thai.",
+          "sentence": "statement",
+          "notes": [
+            "It is a whole sentence, said to: A food vendor, such as Lek. End the line with *.",
+            "The line means: Som tam Thai",
+            "Only the dish, what the learner chooses for it, and the polite word: no number, no plate and no 'over rice'.",
+            "It is a wish. It says nothing about what else is in the dish."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "order-gai-yang",
+          "situation": "Ordering food at an ordinary stall",
+          "intent": "Order in the shortest way that people really use at a stall: Grilled chicken.",
+          "sentence": "statement",
+          "notes": [
+            "It is a whole sentence, said to: A food vendor, such as Lek. End the line with *.",
+            "The line means: Grilled chicken",
+            "Only the dish, what the learner chooses for it, and the polite word: no number, no plate and no 'over rice'.",
+            "It is a wish. It says nothing about what else is in the dish."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "order-khao-kha-moo",
+          "situation": "Ordering food at an ordinary stall",
+          "intent": "Order in the shortest way that people really use at a stall: Khao kha moo.",
+          "sentence": "statement",
+          "notes": [
+            "It is a whole sentence, said to: A food vendor, such as Lek. End the line with *.",
+            "The line means: Khao kha moo",
+            "Only the dish, what the learner chooses for it, and the polite word: no number, no plate and no 'over rice'.",
+            "It is a wish. It says nothing about what else is in the dish."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "order-khao-mok-gai",
+          "situation": "Ordering food at an ordinary stall",
+          "intent": "Order in the shortest way that people really use at a stall: Khao mok gai.",
+          "sentence": "statement",
+          "notes": [
+            "It is a whole sentence, said to: A food vendor, such as Lek. End the line with *.",
+            "The line means: Khao mok gai",
+            "Only the dish, what the learner chooses for it, and the polite word: no number, no plate and no 'over rice'.",
+            "It is a wish. It says nothing about what else is in the dish."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "order-khao-kai-jiao-plain",
+          "situation": "Ordering food at an ordinary stall",
+          "intent": "Order in the shortest way that people really use at a stall: Plain khao kai jiao.",
+          "sentence": "statement",
+          "notes": [
+            "It is a whole sentence, said to: A food vendor, such as Lek. End the line with *.",
+            "The line means: Plain khao kai jiao",
+            "Only the dish, what the learner chooses for it, and the polite word: no number, no plate and no 'over rice'.",
+            "It is a wish. It says nothing about what else is in the dish."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "order-khao-kai-jiao-minced-pork",
+          "situation": "Ordering food at an ordinary stall",
+          "intent": "Order in the shortest way that people really use at a stall: Khao kai jiao with minced pork.",
+          "sentence": "statement",
+          "notes": [
+            "It is a whole sentence, said to: A food vendor, such as Lek. End the line with *.",
+            "The line means: Khao kai jiao with minced pork",
+            "Only the dish, what the learner chooses for it, and the polite word: no number, no plate and no 'over rice'.",
+            "It is a wish. It says nothing about what else is in the dish."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "order-khao-kai-jiao-chopped-shrimp",
+          "situation": "Ordering food at an ordinary stall",
+          "intent": "Order in the shortest way that people really use at a stall: Khao kai jiao with chopped shrimp.",
+          "sentence": "statement",
+          "notes": [
+            "It is a whole sentence, said to: A food vendor, such as Lek. End the line with *.",
+            "The line means: Khao kai jiao with chopped shrimp",
+            "Only the dish, what the learner chooses for it, and the polite word: no number, no plate and no 'over rice'.",
+            "It is a wish. It says nothing about what else is in the dish."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "order-jok-pork",
+          "situation": "Ordering food at an ordinary stall",
+          "intent": "Order in the shortest way that people really use at a stall: Jok with pork.",
+          "sentence": "statement",
+          "notes": [
+            "It is a whole sentence, said to: A food vendor, such as Lek. End the line with *.",
+            "The line means: Jok with pork",
+            "Only the dish, what the learner chooses for it, and the polite word: no number, no plate and no 'over rice'.",
+            "It is a wish. It says nothing about what else is in the dish."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "order-jok-chicken",
+          "situation": "Ordering food at an ordinary stall",
+          "intent": "Order in the shortest way that people really use at a stall: Jok with chicken.",
+          "sentence": "statement",
+          "notes": [
+            "It is a whole sentence, said to: A food vendor, such as Lek. End the line with *.",
+            "The line means: Jok with chicken",
+            "Only the dish, what the learner chooses for it, and the polite word: no number, no plate and no 'over rice'.",
+            "It is a wish. It says nothing about what else is in the dish."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "order-boat-noodles-pork",
+          "situation": "Ordering food at an ordinary stall",
+          "intent": "Order in the shortest way that people really use at a stall: Thin noodles in nam tok soup with pork.",
+          "sentence": "statement",
+          "notes": [
+            "It is a whole sentence, said to: A food vendor, such as Lek. End the line with *.",
+            "The line means: Thin noodles in nam tok soup with pork",
+            "Only the dish, what the learner chooses for it, and the polite word: no number, no plate and no 'over rice'.",
+            "It is a wish. It says nothing about what else is in the dish."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "order-boat-noodles-beef",
+          "situation": "Ordering food at an ordinary stall",
+          "intent": "Order in the shortest way that people really use at a stall: Thin noodles in nam tok soup with beef.",
+          "sentence": "statement",
+          "notes": [
+            "It is a whole sentence, said to: A food vendor, such as Lek. End the line with *.",
+            "The line means: Thin noodles in nam tok soup with beef",
+            "Only the dish, what the learner chooses for it, and the polite word: no number, no plate and no 'over rice'.",
+            "It is a wish. It says nothing about what else is in the dish."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "order-tom-yum-noodles-pork",
+          "situation": "Ordering food at an ordinary stall",
+          "intent": "Order in the shortest way that people really use at a stall: Thin tom yum noodles with pork.",
+          "sentence": "statement",
+          "notes": [
+            "It is a whole sentence, said to: A food vendor, such as Lek. End the line with *.",
+            "The line means: Thin tom yum noodles with pork",
+            "Only the dish, what the learner chooses for it, and the polite word: no number, no plate and no 'over rice'.",
+            "It is a wish. It says nothing about what else is in the dish."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "order-tom-yum-noodles-seafood",
+          "situation": "Ordering food at an ordinary stall",
+          "intent": "Order in the shortest way that people really use at a stall: Thin tom yum noodles with seafood.",
+          "sentence": "statement",
+          "notes": [
+            "It is a whole sentence, said to: A food vendor, such as Lek. End the line with *.",
+            "The line means: Thin tom yum noodles with seafood",
+            "Only the dish, what the learner chooses for it, and the polite word: no number, no plate and no 'over rice'.",
+            "It is a wish. It says nothing about what else is in the dish."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "order-rad-na-pork",
+          "situation": "Ordering food at an ordinary stall",
+          "intent": "Order in the shortest way that people really use at a stall: Rad na with pork.",
+          "sentence": "statement",
+          "notes": [
+            "It is a whole sentence, said to: A food vendor, such as Lek. End the line with *.",
+            "The line means: Rad na with pork",
+            "Only the dish, what the learner chooses for it, and the polite word: no number, no plate and no 'over rice'.",
+            "It is a wish. It says nothing about what else is in the dish."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "order-rad-na-chicken",
+          "situation": "Ordering food at an ordinary stall",
+          "intent": "Order in the shortest way that people really use at a stall: Rad na with chicken.",
+          "sentence": "statement",
+          "notes": [
+            "It is a whole sentence, said to: A food vendor, such as Lek. End the line with *.",
+            "The line means: Rad na with chicken",
+            "Only the dish, what the learner chooses for it, and the polite word: no number, no plate and no 'over rice'.",
+            "It is a wish. It says nothing about what else is in the dish."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "order-rad-na-shrimp",
+          "situation": "Ordering food at an ordinary stall",
+          "intent": "Order in the shortest way that people really use at a stall: Rad na with shrimp.",
+          "sentence": "statement",
+          "notes": [
+            "It is a whole sentence, said to: A food vendor, such as Lek. End the line with *.",
+            "The line means: Rad na with shrimp",
+            "Only the dish, what the learner chooses for it, and the polite word: no number, no plate and no 'over rice'.",
+            "It is a wish. It says nothing about what else is in the dish."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "order-rad-na-seafood",
+          "situation": "Ordering food at an ordinary stall",
+          "intent": "Order in the shortest way that people really use at a stall: Rad na with seafood.",
+          "sentence": "statement",
+          "notes": [
+            "It is a whole sentence, said to: A food vendor, such as Lek. End the line with *.",
+            "The line means: Rad na with seafood",
+            "Only the dish, what the learner chooses for it, and the polite word: no number, no plate and no 'over rice'.",
+            "It is a wish. It says nothing about what else is in the dish."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "order-massaman-curry-chicken",
+          "situation": "Ordering food at an ordinary stall",
+          "intent": "Order in the shortest way that people really use at a stall: Massaman curry with chicken.",
+          "sentence": "statement",
+          "notes": [
+            "It is a whole sentence, said to: A food vendor, such as Lek. End the line with *.",
+            "The line means: Massaman curry with chicken",
+            "Only the dish, what the learner chooses for it, and the polite word: no number, no plate and no 'over rice'.",
+            "It is a wish. It says nothing about what else is in the dish."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "order-massaman-curry-beef",
+          "situation": "Ordering food at an ordinary stall",
+          "intent": "Order in the shortest way that people really use at a stall: Massaman curry with beef.",
+          "sentence": "statement",
+          "notes": [
+            "It is a whole sentence, said to: A food vendor, such as Lek. End the line with *.",
+            "The line means: Massaman curry with beef",
+            "Only the dish, what the learner chooses for it, and the polite word: no number, no plate and no 'over rice'.",
+            "It is a wish. It says nothing about what else is in the dish."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "order-tom-kha-chicken",
+          "situation": "Ordering food at an ordinary stall",
+          "intent": "Order in the shortest way that people really use at a stall: Tom kha with chicken.",
+          "sentence": "statement",
+          "notes": [
+            "It is a whole sentence, said to: A food vendor, such as Lek. End the line with *.",
+            "The line means: Tom kha with chicken",
+            "Only the dish, what the learner chooses for it, and the polite word: no number, no plate and no 'over rice'.",
+            "It is a wish. It says nothing about what else is in the dish."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "order-tom-kha-shrimp",
+          "situation": "Ordering food at an ordinary stall",
+          "intent": "Order in the shortest way that people really use at a stall: Tom kha with shrimp.",
+          "sentence": "statement",
+          "notes": [
+            "It is a whole sentence, said to: A food vendor, such as Lek. End the line with *.",
+            "The line means: Tom kha with shrimp",
+            "Only the dish, what the learner chooses for it, and the polite word: no number, no plate and no 'over rice'.",
+            "It is a wish. It says nothing about what else is in the dish."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "order-tom-kha-seafood",
+          "situation": "Ordering food at an ordinary stall",
+          "intent": "Order in the shortest way that people really use at a stall: Tom kha with seafood.",
+          "sentence": "statement",
+          "notes": [
+            "It is a whole sentence, said to: A food vendor, such as Lek. End the line with *.",
+            "The line means: Tom kha with seafood",
+            "Only the dish, what the learner chooses for it, and the polite word: no number, no plate and no 'over rice'.",
+            "It is a wish. It says nothing about what else is in the dish."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "order-panang-curry-pork",
+          "situation": "Ordering food at an ordinary stall",
+          "intent": "Order in the shortest way that people really use at a stall: Panang curry with pork.",
+          "sentence": "statement",
+          "notes": [
+            "It is a whole sentence, said to: A food vendor, such as Lek. End the line with *.",
+            "The line means: Panang curry with pork",
+            "Only the dish, what the learner chooses for it, and the polite word: no number, no plate and no 'over rice'.",
+            "It is a wish. It says nothing about what else is in the dish."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "order-panang-curry-chicken",
+          "situation": "Ordering food at an ordinary stall",
+          "intent": "Order in the shortest way that people really use at a stall: Panang curry with chicken.",
+          "sentence": "statement",
+          "notes": [
+            "It is a whole sentence, said to: A food vendor, such as Lek. End the line with *.",
+            "The line means: Panang curry with chicken",
+            "Only the dish, what the learner chooses for it, and the polite word: no number, no plate and no 'over rice'.",
+            "It is a wish. It says nothing about what else is in the dish."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "order-panang-curry-beef",
+          "situation": "Ordering food at an ordinary stall",
+          "intent": "Order in the shortest way that people really use at a stall: Panang curry with beef.",
+          "sentence": "statement",
+          "notes": [
+            "It is a whole sentence, said to: A food vendor, such as Lek. End the line with *.",
+            "The line means: Panang curry with beef",
+            "Only the dish, what the learner chooses for it, and the polite word: no number, no plate and no 'over rice'.",
+            "It is a wish. It says nothing about what else is in the dish."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "order-larb-pork",
+          "situation": "Ordering food at an ordinary stall",
+          "intent": "Order in the shortest way that people really use at a stall: Larb with pork.",
+          "sentence": "statement",
+          "notes": [
+            "It is a whole sentence, said to: A food vendor, such as Lek. End the line with *.",
+            "The line means: Larb with pork",
+            "Only the dish, what the learner chooses for it, and the polite word: no number, no plate and no 'over rice'.",
+            "It is a wish. It says nothing about what else is in the dish."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "order-larb-chicken",
+          "situation": "Ordering food at an ordinary stall",
+          "intent": "Order in the shortest way that people really use at a stall: Larb with chicken.",
+          "sentence": "statement",
+          "notes": [
+            "It is a whole sentence, said to: A food vendor, such as Lek. End the line with *.",
+            "The line means: Larb with chicken",
+            "Only the dish, what the learner chooses for it, and the polite word: no number, no plate and no 'over rice'.",
+            "It is a wish. It says nothing about what else is in the dish."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "order-larb-duck",
+          "situation": "Ordering food at an ordinary stall",
+          "intent": "Order in the shortest way that people really use at a stall: Larb with duck.",
+          "sentence": "statement",
+          "notes": [
+            "It is a whole sentence, said to: A food vendor, such as Lek. End the line with *.",
+            "The line means: Larb with duck",
+            "Only the dish, what the learner chooses for it, and the polite word: no number, no plate and no 'over rice'.",
+            "It is a wish. It says nothing about what else is in the dish."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "order-nam-tok-pork",
+          "situation": "Ordering food at an ordinary stall",
+          "intent": "Order in the shortest way that people really use at a stall: Nam tok with pork.",
+          "sentence": "statement",
+          "notes": [
+            "It is a whole sentence, said to: A food vendor, such as Lek. End the line with *.",
+            "The line means: Nam tok with pork",
+            "Only the dish, what the learner chooses for it, and the polite word: no number, no plate and no 'over rice'.",
+            "It is a wish. It says nothing about what else is in the dish."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "order-nam-tok-beef",
+          "situation": "Ordering food at an ordinary stall",
+          "intent": "Order in the shortest way that people really use at a stall: Nam tok with beef.",
+          "sentence": "statement",
+          "notes": [
+            "It is a whole sentence, said to: A food vendor, such as Lek. End the line with *.",
+            "The line means: Nam tok with beef",
+            "Only the dish, what the learner chooses for it, and the polite word: no number, no plate and no 'over rice'.",
+            "It is a wish. It says nothing about what else is in the dish."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "order-hoi-tod",
+          "situation": "Ordering food at an ordinary stall",
+          "intent": "Order in the shortest way that people really use at a stall: Hoi tod.",
+          "sentence": "statement",
+          "notes": [
+            "It is a whole sentence, said to: A food vendor, such as Lek. End the line with *.",
+            "The line means: Hoi tod",
+            "Only the dish, what the learner chooses for it, and the polite word: no number, no plate and no 'over rice'.",
+            "It is a wish. It says nothing about what else is in the dish."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "order-pad-pak-boong",
+          "situation": "Ordering food at an ordinary stall",
+          "intent": "Order in the shortest way that people really use at a stall: Pad pak boong.",
+          "sentence": "statement",
+          "notes": [
+            "It is a whole sentence, said to: A food vendor, such as Lek. End the line with *.",
+            "The line means: Pad pak boong",
+            "Only the dish, what the learner chooses for it, and the polite word: no number, no plate and no 'over rice'.",
+            "It is a wish. It says nothing about what else is in the dish."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "order-kana-crispy-pork",
+          "situation": "Ordering food at an ordinary stall",
+          "intent": "Order in the shortest way that people really use at a stall: Kana with crispy pork.",
+          "sentence": "statement",
+          "notes": [
+            "It is a whole sentence, said to: A food vendor, such as Lek. End the line with *.",
+            "The line means: Kana with crispy pork",
+            "Only the dish, what the learner chooses for it, and the polite word: no number, no plate and no 'over rice'.",
+            "It is a wish. It says nothing about what else is in the dish."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "order-kana-salted-fish",
+          "situation": "Ordering food at an ordinary stall",
+          "intent": "Order in the shortest way that people really use at a stall: Kana with salted fish.",
+          "sentence": "statement",
+          "notes": [
+            "It is a whole sentence, said to: A food vendor, such as Lek. End the line with *.",
+            "The line means: Kana with salted fish",
+            "Only the dish, what the learner chooses for it, and the polite word: no number, no plate and no 'over rice'.",
+            "It is a wish. It says nothing about what else is in the dish."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "order-mango-sticky-rice",
+          "situation": "Ordering food at an ordinary stall",
+          "intent": "Order in the shortest way that people really use at a stall: Mango sticky rice.",
+          "sentence": "statement",
+          "notes": [
+            "It is a whole sentence, said to: A food vendor, such as Lek. End the line with *.",
+            "The line means: Mango sticky rice",
+            "Only the dish, what the learner chooses for it, and the polite word: no number, no plate and no 'over rice'.",
+            "It is a wish. It says nothing about what else is in the dish."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "order-thai-iced-tea",
+          "situation": "Ordering food at an ordinary stall",
+          "intent": "Order in the shortest way that people really use at a stall: Thai iced tea.",
+          "sentence": "statement",
+          "notes": [
+            "It is a whole sentence, said to: A food vendor, such as Lek. End the line with *.",
+            "The line means: Thai iced tea",
+            "Only the dish, what the learner chooses for it, and the polite word: no number, no plate and no 'over rice'.",
+            "It is a wish. It says nothing about what else is in the dish."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "order-mango-smoothie",
+          "situation": "Ordering food at an ordinary stall",
+          "intent": "Order in the shortest way that people really use at a stall: Mango smoothie.",
+          "sentence": "statement",
+          "notes": [
+            "It is a whole sentence, said to: A food vendor, such as Lek. End the line with *.",
+            "The line means: Mango smoothie",
+            "Only the dish, what the learner chooses for it, and the polite word: no number, no plate and no 'over rice'.",
+            "It is a wish. It says nothing about what else is in the dish."
+          ]
         }
       ],
       "buildUps": []

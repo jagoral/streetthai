@@ -1,6 +1,8 @@
 import { politeWords } from "@streetthai/content";
 import { expect, test } from "./network-guard.ts";
 
+test.use({ hasPoliteWord: false });
+
 test("a polite particle chosen offline is still selected after an offline reload", async ({
   page,
   context,

@@ -13,6 +13,7 @@ import type { ListAccess } from "../../billing/last-access.ts";
 import { Chevron } from "../../components/chevron.tsx";
 import { DeviceMarks, hiddenForPlace } from "../../components/device-marks.tsx";
 import { ScreenFrame, stayingHeaderClassName } from "../../components/screen-frame.tsx";
+import { Tick } from "../../components/tick.tsx";
 import { useListStart } from "../../lib/list-start.ts";
 import { cn } from "../../lib/utils.ts";
 import { asTitle } from "../../lib/as-title.ts";
@@ -22,16 +23,16 @@ import type { RideMotion } from "../../ride/ride-motion.ts";
 import { isPlainClick } from "../../stage/list-stage.tsx";
 import { useStageKeys } from "../../stage/stage-keys.ts";
 import type { StageMemory } from "../../stage/stage-memory.ts";
-import { conversationTopic } from "@streetthai/content";
-import { ConversationRow } from "../conversation/conversation-row.tsx";
+import { conversationTopic, helloTopic } from "@streetthai/content";
+import { ConversationAgainRow, ConversationRow } from "../conversation/conversation-row.tsx";
 import { BuildUpRow } from "../build-up/build-up-row.tsx";
 import { PhraseRow, PlainRow, lockedLabel, type RowCard } from "../phrases/phrase-row.tsx";
 import { PricesRow } from "../price-drill/prices-row.tsx";
 import { SetRow } from "../words/set-row.tsx";
-import { Tick } from "../steps/step-player.tsx";
 import { wordsTitle } from "../words/set-words.ts";
 import { BestLine, useBestLine, type BestLineSource } from "./best-line.tsx";
 import { CultureNotes } from "./culture-notes.tsx";
+import { emergencyNote, emergencyTitle } from "./emergency.ts";
 import { FinishedNote } from "./finished-note.tsx";
 import type { StrokeLook } from "./line-strokes.tsx";
 import { doneIds, progressIn } from "./opened-phrases.ts";
@@ -50,6 +51,8 @@ export interface TopicScreenProps {
   topics: readonly TopicSummary[];
   /** The Word Sets of the Topic. */
   sets?: readonly WordSetSummary[];
+  /** The free phrases that call for help, at the top of the Topic about it. */
+  emergency?: readonly PhraseSummary[];
   /** Whether the Topic leads to Listen to prices. */
   hasPrices?: boolean;
   /** The card of a phrase, once it is loaded. */
@@ -73,7 +76,7 @@ export interface TopicScreenProps {
 
 /**
  * A Topic on a phone, a pushed screen: the line it is best known by, its story, its culture notes and its
- * Scenes, whose phrases play in place. The way back to Phrases stays at the top, and Escape takes it too.
+ * Scenes, whose phrases play in place. The Topic about help has the free phrases for an emergency first. The way back to Phrases stays at the top, and Escape takes it too.
  * Start opens the next phrase. In a locked Topic everything can be read and nothing plays; its rows and its
  * button lead to the Thailand Pass. While the app does not know the Learner's access, a paid Topic shows its
  * text alone.
@@ -82,6 +85,7 @@ export function TopicScreen({
   topic,
   topics,
   sets = [],
+  emergency = [],
   hasPrices = false,
   cardOf,
   cards,
@@ -104,7 +108,8 @@ export function TopicScreen({
   const opened = doneIds(places);
   const listStart = useListStart<HTMLParagraphElement>(list);
   const [lastPlayed, setLastPlayed] = useState(memory.lastOpen.get(list));
-  const activeId = lastPlayed ?? (isFinished ? undefined : first);
+  const activeId =
+    lastPlayed ?? (gate !== "open" ? emergency[0]?.id : isFinished ? undefined : first);
   const playIn = (id: string) => {
     memory.lastOpen.set(list, id);
     setLastPlayed(id);
@@ -128,6 +133,9 @@ export function TopicScreen({
       return <LockedRow key={phrase.id} topic={topic} phrase={phrase} focusReturn={focusReturn} />;
     }
     if (gate === "unknown") return <TextRow key={phrase.id} phrase={phrase} />;
+    return openRow(phrase);
+  };
+  const openRow = (phrase: PhraseSummary) => {
     const card = cardOf(phrase.id);
     return card === undefined ? (
       <PlainRow key={phrase.id} phrase={phrase} isOpened={opened.has(phrase.id)} />
@@ -206,10 +214,26 @@ export function TopicScreen({
             onOpen={(id) => focusReturn.opened(openerIn(list, id))}
           />
         </div>
-        <p ref={listStart} className="pt-3.5 text-ui-lead">
+        {emergency.length > 0 && (
+          <Section
+            title={emergencyTitle}
+            rowGap
+            first={
+              gate !== "open" && (
+                <p className="px-3 text-ui-sm text-muted-foreground">{emergencyNote}</p>
+              )
+            }
+          >
+            {emergency.map(openRow)}
+          </Section>
+        )}
+        <p ref={listStart} className={cn("text-ui-lead", emergency.length > 0 ? "pt-7" : "pt-3.5")}>
           {topic.story}
         </p>
         <CultureNotes notes={topic.cultureNotes} className="-mx-4 pt-5" />
+        {topic.id === helloTopic && (
+          <ConversationAgainRow name={openerIn(phrasesOf(topic.id), "conversation")} />
+        )}
         {topic.id === conversationTopic && (
           <ConversationRow
             name={openerIn(phrasesOf(topic.id), "conversation")}

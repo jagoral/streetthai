@@ -20,11 +20,12 @@ import {
   originSearch,
   type SetBehind,
   type SimpleBehind,
+  foundInList,
+  wayToFound,
 } from "../saved/list-search.ts";
 import { SaveButton, SaveMessage } from "../saved/save-button.tsx";
 import type { SavedHere } from "../saved/use-saved.tsx";
 import { TrailBar } from "../steps/trail-bar.tsx";
-import { wordsTitle } from "../words/set-words.ts";
 import { CardBody } from "./card-body.tsx";
 import { noMeanings, type MeaningsSetting } from "./meanings-setting.ts";
 import type { NotedPhrase } from "./good-to-know.tsx";
@@ -83,6 +84,8 @@ export interface PhraseCardScreenProps {
   onMeet?: (() => void) | undefined;
   /** Hears a tap on Done, which leads to the list too. */
   onDone?: () => void;
+  /** Whether Next leads to the phrases from earlier days that end the day. A swipe still opens the next phrase. */
+  endsDay?: boolean;
 }
 
 export interface PhrasePlace {
@@ -127,6 +130,7 @@ export function PhraseCardScreen({
   onBack,
   onMeet,
   onDone,
+  endsDay = false,
 }: PhraseCardScreenProps) {
   const leavingId = useRef<string | undefined>(undefined);
   const swipe = useRef<PhraseSwipeHand>(null);
@@ -161,16 +165,18 @@ export function PhraseCardScreen({
     if (!hasFailed) onMeet?.();
   };
   const back = wayBack({ list, topic, set, simple });
-  const isEnd = nextId === undefined;
+  const isEnd = nextId === undefined && !endsDay;
   const onward = (
     <OnwardKey
       isEnd={isEnd}
       way={
-        isEnd
-          ? { ...back.link, resetScroll: false }
-          : { to: "/phrases/$id", params: { id: nextId }, search: listSearch(list) }
+        endsDay
+          ? { to: "/earlier" }
+          : nextId === undefined
+            ? { ...back.link, resetScroll: false }
+            : { to: "/phrases/$id", params: { id: nextId }, search: listSearch(list), state: true }
       }
-      onGo={neighbours.next === undefined ? undefined : () => swipe.current?.goOn()}
+      onGo={endsDay || neighbours.next === undefined ? undefined : () => swipe.current?.goOn()}
       onDone={() => {
         leave();
         if (isEnd) onDone?.();
@@ -357,8 +363,10 @@ function wayBack({ list, topic, set, simple }: BackProps) {
     };
   }
   if (list === "saved") return { name: "Saved", link: linkOptions({ to: "/saved" }) };
-  if (list === "words") {
-    return { name: wordsTitle, link: linkOptions({ to: "/phrases/words" }) };
+  const found = foundInList(list);
+  if (found !== undefined) {
+    const { name, link } = wayToFound(found);
+    return { name, link: linkOptions({ to: link.to }) };
   }
   if (set === undefined) {
     return {

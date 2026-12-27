@@ -14,7 +14,7 @@ import { createSlowerStore } from "../src/audio/slower-store.ts";
 import { createAccessStore } from "../src/billing/access-store.ts";
 import { createLastAccess } from "../src/billing/last-access.ts";
 import type { LearnerSession } from "../src/billing/session-store.ts";
-import { startedKey } from "../src/db/learner-voice-store.ts";
+import { politeWordKey, startedKey } from "../src/db/learner-voice-store.ts";
 import type { DbConnection } from "../src/db/use-street-thai-db.ts";
 import { createFirstSave } from "../src/features/saved/first-save.ts";
 import { createSavedStore } from "../src/features/saved/saved-store.ts";
@@ -24,12 +24,12 @@ import { createMissedStore } from "../src/features/answer-drill/missed-store.ts"
 import { createMetDaysStore } from "../src/features/old-lines/met-days.ts";
 import { createPlaceStore } from "../src/features/topics/places.ts";
 import { createMeaningsSetting } from "../src/features/phrases/meanings-setting.ts";
+import { createNumbersFirst } from "../src/features/price-drill/numbers-first.tsx";
 import { createEnglishFirst } from "../src/features/words/english-first.ts";
 import {
   movingPictures,
   type MovingPictures,
 } from "../src/features/words/moving/moving-pictures.ts";
-import { createSeenPictures } from "../src/features/words/moving/seen-pictures.ts";
 import { createFocusReturn } from "../src/lib/focus-return.ts";
 import { createListScroll } from "../src/lib/list-scroll.ts";
 import { Route as rootRoute, type RouterContext } from "../src/routes/__root.tsx";
@@ -47,6 +47,7 @@ import { Route as wordSetRoute } from "../src/routes/phrases.words.$id.tsx";
 import { Route as wordsRoute } from "../src/routes/phrases.words.index.tsx";
 import { Route as plansRoute } from "../src/routes/plans.tsx";
 import { Route as answersRoute } from "../src/routes/answers.tsx";
+import { Route as earlierRoute } from "../src/routes/earlier.tsx";
 import { Route as pricesRoute } from "../src/routes/prices.tsx";
 import { Route as savedRoute } from "../src/routes/saved.tsx";
 import { Route as helpRoute } from "../src/routes/settings.help.tsx";
@@ -107,6 +108,8 @@ export interface AppSetup {
   neverAnswers?: boolean;
   /** Whether nobody has pressed Start on this device, so that `/` is the landing page. */
   isNew?: boolean;
+  /** Whether nobody has chosen a polite word on this device, so that a page with a line asks for it. */
+  hasNoWord?: boolean;
   /** What the browser keeps for the app besides its database. */
   local?: Map<string, string>;
   /** The addresses that were open before the first one, for a page that was loaded again. */
@@ -147,6 +150,8 @@ export async function mountApp(path: string, setup: AppSetup = {}): Promise<Moun
     local = new Map<string, string>(),
   } = setup;
   if (setup.isNew !== true) local.set(startedKey, "1");
+  if (setup.isNew !== true && setup.hasNoWord !== true && !local.has(politeWordKey))
+    local.set(politeWordKey, "krap");
   const localStorage = mapStorage(local);
   const own = openTestConnection(dbName, () => localStorage);
   const { db } = await own.open();
@@ -172,6 +177,7 @@ export async function mountApp(path: string, setup: AppSetup = {}): Promise<Moun
     clickSounds,
     clickSoundsSetting: clickSoundsSetting(),
     englishFirst: createEnglishFirst(() => window.localStorage),
+    numbersFirst: createNumbersFirst(() => localStorage),
     meaningsSetting: createMeaningsSetting(() => window.localStorage),
     slower: createSlowerStore(),
     clock,
@@ -203,7 +209,6 @@ export async function mountApp(path: string, setup: AppSetup = {}): Promise<Moun
     soundsMark: createSoundsMark(() => localStorage),
     conversationStore: createConversationStore(() => localStorage),
     movingPictures: setup.movingPictures ?? movingPictures,
-    seenPictures: createSeenPictures(() => localStorage),
   };
   const router = createRouter({
     routeTree,
@@ -259,6 +264,7 @@ function joinRoutes() {
   place(wordSetRoute, rootRoute, { id: "/phrases/words/$id", path: "/phrases/words/$id" });
   place(plansRoute, rootRoute, { id: "/plans", path: "/plans" });
   place(answersRoute, rootRoute, { id: "/answers", path: "/answers" });
+  place(earlierRoute, rootRoute, { id: "/earlier", path: "/earlier" });
   place(pricesRoute, rootRoute, { id: "/prices", path: "/prices" });
   place(savedRoute, rootRoute, { id: "/saved", path: "/saved" });
   place(helpRoute, rootRoute, { id: "/settings/help", path: "/settings/help" });
@@ -274,6 +280,7 @@ function joinRoutes() {
     wordSetRoute,
     plansRoute,
     answersRoute,
+    earlierRoute,
     pricesRoute,
     savedRoute,
     helpRoute,

@@ -74,6 +74,7 @@ export function movesOnPhone(): boolean {
 
 /** The view transition types between two paths, or `false` where the screen changes at once. */
 export function screenChangeTypes(from: string, to: string): string[] | false {
+  if (trimmed(to) === "/earlier" && depthOf(from) === 2) return ["push"];
   const step = depthOf(to) - depthOf(from);
   if (step === 0) return false;
   const becomesStart = step < 0 && isPhrase(from) && (to === "/" || to.startsWith("/topics/"));
@@ -92,9 +93,11 @@ function hasAct(): boolean {
   );
 }
 
-/** Whether the path is a phrase or a Build-up, which ends in one, also with a reply large. */
+/** Whether the path is a phrase, one from earlier days, or a Build-up, which ends in one, also with a reply large. */
 function isPhrase(path: string): boolean {
-  return /^\/phrases\/(?!words(?:\/|$))(build\/)?[^/]+(\/replies)?$/.test(path);
+  return (
+    path === "/earlier" || /^\/phrases\/(?!words(?:\/|$))(build\/)?[^/]+(\/replies)?$/.test(path)
+  );
 }
 
 const tabs: readonly string[] = navItems.map(({ to }) => to);
@@ -115,12 +118,13 @@ function phoneTypes({ fromLocation, toLocation }: Navigation): string[] | false 
   return [...types, "tune", ...(to === "/" ? ["home"] : [])];
 }
 
-/** How many screens lie under this one. A Word Set lies between its list and the phrase it ends on, and Listen to prices over the set that leads there, with Listen to answers beside it. The Paywall, the intro, the first conversation and the legal pages open from any other. */
+/** How many screens lie under this one. A Word Set lies between its list and the phrase it ends on, and Listen to prices over the set that leads there, with Listen to answers beside it. The phrases from earlier days lead on to the next one. The Paywall, the intro, the first conversation and the legal pages open from any other. */
 function depthOf(path: string): number {
   const at = trimmed(path);
   if (isTab(at)) return 0;
   if (at.startsWith("/phrases/words/")) return 1.5;
   if (at === "/prices" || at === "/answers") return 1.75;
+  if (at === "/earlier") return 1.9;
   if (isPhrase(at)) return 2;
   if (at === "/plans" || at === "/sounds" || at === "/hello") return 4;
   if (/^\/(privacy|terms|refund)$/.test(at)) return 5;

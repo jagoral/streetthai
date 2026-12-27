@@ -1,5 +1,6 @@
 import type { ContentCatalog } from "@streetthai/content";
 import type { HomeSource } from "../src/features/home/use-next-on-home.ts";
+import { metDaysKey } from "../src/features/old-lines/met-days.ts";
 import { createPlaceStore, type PlaceStore } from "../src/features/topics/places.ts";
 import { FakeClock } from "./billing-harness.ts";
 
@@ -28,6 +29,12 @@ export function topicUpTo({ topics }: Pick<ContentCatalog, "topics">, id: string
     topics.filter((topic) => idsIn([topic]).includes(id)),
     id,
   );
+}
+
+/** The days of phrases that were all met today, on a device of `mountApp`, so that none of them comes back yet. */
+export function learnedToday(ids: readonly string[]): [string, string] {
+  const last = "2026-01-26";
+  return [metDaysKey, JSON.stringify({ last, lines: ids.map((id) => [id, { days: 1, last }]) })];
 }
 
 /** A device that has kept no place yet, unless `device` holds one. */

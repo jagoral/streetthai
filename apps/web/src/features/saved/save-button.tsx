@@ -63,6 +63,29 @@ export function StageSave({ save, waiting = false, isAway = false }: SaveButtonP
   );
 }
 
+/** Save beside the phrase on Home of a desktop: the bookmark alone, with its message right under it. */
+export function HomeSave({ save }: Pick<SaveButtonProps, "save">) {
+  return (
+    <div className="relative -mx-2.5 -my-1 flex shrink-0">
+      <Toggle
+        data-slot={saveSlot}
+        aria-label={saveName}
+        title={save.isSaved ? "Saved" : "Save"}
+        pressed={save.isSaved}
+        onPressedChange={save.toggle}
+        onMouseDown={keepFocus}
+        className="size-11 shrink-0 rounded-full bg-transparent p-0 text-foreground transition-[scale,background-color] duration-120 ease-settle hover:bg-muted active:scale-96 aria-pressed:bg-transparent aria-pressed:hover:bg-muted motion-reduce:active:scale-100"
+      >
+        <Bookmark saved={save.isSaved} moves={save.moves} className="size-5.5" />
+      </Toggle>
+      <SaveMessage
+        save={save}
+        className="absolute top-full left-2.5 -mt-1 bg-background text-ui-sm font-medium whitespace-nowrap"
+      />
+    </div>
+  );
+}
+
 /**
  * Shows on the learner's own line, while a reply is the large one, that the phrase is still saved. It is no
  * button, and the row or card around it says "Saved" to a screen reader.
@@ -87,7 +110,7 @@ export function StageSaveWithMessage({
       {!isMessageElsewhere && (
         <SaveMessage
           save={props.save}
-          className="absolute top-full left-3.5 pt-0.5 text-ui-sm font-medium whitespace-nowrap grand:text-ui-md"
+          className="absolute top-full right-3.5 snug:right-auto snug:left-3.5 pt-0.5 text-ui-sm font-medium whitespace-nowrap grand:text-ui-md"
         />
       )}
     </div>

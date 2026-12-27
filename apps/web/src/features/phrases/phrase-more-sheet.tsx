@@ -23,7 +23,10 @@ import type { StageMemory } from "../../stage/stage-memory.ts";
 import { OpensSounds, soundsTitle, useSoundsOpener } from "../sounds/sounds-link.tsx";
 import type { MeaningsSetting } from "./meanings-setting.ts";
 import { meantWords } from "./word-meanings.ts";
+import { TheirVoiceInMenu, otherVoice } from "./their-voice.tsx";
 import { WordByWordRow, type LineLabel } from "./word-by-word-row.tsx";
+import { ChangePoliteWord, PoliteWordInMenu } from "../learner/change-polite-word.tsx";
+import { inWholeNames } from "../../lib/in-whole-names.ts";
 
 export interface PhraseMoreSheetProps {
   card: PhraseCard;
@@ -53,10 +56,10 @@ export interface VoiceSetting {
 
 /**
  * The More button of a Phrase Card and its sheet: the switch for the meanings, each word to
- * hear, Show to a local, which opens the Thai full screen, the
- * voice of the learner's line, on a card with replies also the voice of the other person, and the Tip. A tap on
- * a voice switches it in place. A clip that plays goes on while the sheet is open. Closing either sheet
- * gives the focus back to the button, and Show to a local keeps it while it is open. A tap on the button
+ * hear, Show to a local, which opens the Thai full screen, the polite word, which opens a sheet of its own, on a
+ * card with replies also the voice of the other person, and the Tip. A tap on that voice switches it in place.
+ * A clip that plays goes on while the sheet is open. Closing any of these sheets gives the focus back to the
+ * button, and a sheet that a row opened keeps it while it is open. A tap on the button
  * before the app ran opens the sheet as soon as it runs.
  */
 export function PhraseMoreSheet({
@@ -70,7 +73,7 @@ export function PhraseMoreSheet({
   reply,
   explained,
 }: PhraseMoreSheetProps) {
-  const [open, setOpen] = useState<"more" | "local" | undefined>(undefined);
+  const [open, setOpen] = useState<"more" | "local" | "polite" | undefined>(undefined);
   const button = useRef<HTMLButtonElement>(null);
   const line = card.lines[voice];
   const large = explained?.line ?? line;
@@ -100,7 +103,9 @@ export function PhraseMoreSheet({
             <circle cx="18.5" cy="12" r="2" />
           </svg>
         </BottomSheetTrigger>
-        <BottomSheetContent finalFocus={() => (open === "local" ? false : button.current)}>
+        <BottomSheetContent
+          finalFocus={() => (open === "more" || open === undefined ? button.current : false)}
+        >
           <BottomSheetHeader title="More" />
           {meanings !== undefined && meantWords(large).length > 0 && (
             <MeaningsSwitch setting={meanings} />
@@ -141,12 +146,16 @@ export function PhraseMoreSheet({
               <Chevron direction="forward" className="size-4.5 shrink-0 text-muted-foreground" />
             </button>
           )}
-          <VoiceRow
-            label={reply === undefined ? "Voice" : "Your voice"}
-            voice={voice}
-            onVoiceChange={onVoiceChange}
-          />
-          {reply !== undefined && <VoiceRow label="Their voice" {...reply} />}
+          <button
+            type="button"
+            onClick={() => setOpen("polite")}
+            className={cn(rowClassName, pressClassName)}
+          >
+            <PersonIcon />
+            <PoliteWordInMenu voice={voice} />
+            <Chevron direction="forward" className="size-4.5 shrink-0 text-muted-foreground" />
+          </button>
+          {reply !== undefined && <TheirVoiceRow {...reply} />}
           <div className={cn(rowClassName, "items-start")}>
             <RowIcon>
               <circle cx="12" cy="12" r="9" />
@@ -154,11 +163,21 @@ export function PhraseMoreSheet({
             </RowIcon>
             <div className="flex min-w-0 flex-1 flex-col gap-0.5">
               <p>Tip</p>
-              <p className="text-ui-md text-muted-foreground">{card.tip}</p>
+              <p className="text-ui-md text-muted-foreground">{inWholeNames(card.tip)}</p>
             </div>
           </div>
         </BottomSheetContent>
       </BottomSheet>
+      <ChangePoliteWord
+        isNear={open === "more"}
+        open={open === "polite"}
+        onOpenChange={(next) => setOpen(next ? "polite" : undefined)}
+        finalFocus={button}
+        audio={audio}
+        chosen={voice}
+        onChoose={onVoiceChange}
+        sample={card}
+      />
       <Sheet open={open === "local"} onOpenChange={(next) => setOpen(next ? "local" : undefined)}>
         <ShowThaiSheet
           title={asTitle(card.meaning)}
@@ -206,32 +225,27 @@ function MeaningsSwitch({ setting }: MeaningsSwitchProps) {
   );
 }
 
-interface VoiceRowProps extends VoiceSetting {
-  label: string;
-}
-
-function VoiceRow({ label, voice, onVoiceChange }: VoiceRowProps) {
+function TheirVoiceRow({ voice, onVoiceChange }: VoiceSetting) {
   return (
     <button
       type="button"
       onClick={() => onVoiceChange(otherVoice[voice])}
       className={cn(rowClassName, pressClassName)}
     >
-      <RowIcon>
-        <circle cx="12" cy="8" r="3.75" />
-        <path d="M5 20c.8-3.6 3.6-6 7-6s6.2 2.4 7 6" />
-      </RowIcon>
-      <span className="flex min-w-0 flex-1 flex-wrap items-baseline justify-between gap-x-3">
-        <span>{label}</span>{" "}
-        <span className="text-ui-md text-muted-foreground">{voiceNames[voice]}</span>
-      </span>
+      <PersonIcon />
+      <TheirVoiceInMenu voice={voice} />
     </button>
   );
 }
 
-const otherVoice = { male: "female", female: "male" } as const satisfies Record<Voice, Voice>;
-
-const voiceNames = { male: "Male", female: "Female" } as const satisfies Record<Voice, string>;
+function PersonIcon() {
+  return (
+    <RowIcon>
+      <circle cx="12" cy="8" r="3.75" />
+      <path d="M5 20c.8-3.6 3.6-6 7-6s6.2 2.4 7 6" />
+    </RowIcon>
+  );
+}
 
 interface RowIconProps {
   children: ReactNode;

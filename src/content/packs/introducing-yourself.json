@@ -13,7 +13,14 @@
       {
         "id": "where-you-are-from",
         "title": "Meeting somebody new",
-        "phrases": ["where-from", "from-uk", "live-here", "on-holiday", "nice-to-meet-you"]
+        "phrases": [
+          "where-from",
+          "from-uk",
+          "live-here",
+          "on-holiday",
+          "three-days",
+          "nice-to-meet-you"
+        ]
       },
       {
         "id": "how-are-you",
@@ -438,93 +445,6 @@
       },
       "replyVariants": [
         {
-          "meaning": "I'm from Chiang Mai.",
-          "lines": {
-            "male": {
-              "thai": "มาจากเชียงใหม่ครับ",
-              "particle": "kráp",
-              "syllables": [
-                {
-                  "soundSpelling": "maa",
-                  "tone": "mid",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "jàak",
-                  "tone": "low",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "chiang",
-                  "tone": "mid",
-                  "joinsNext": true
-                },
-                {
-                  "soundSpelling": "mài",
-                  "tone": "low",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "kráp",
-                  "tone": "high",
-                  "joinsNext": false
-                }
-              ],
-              "wordMeanings": ["come", "from", "Chiang Mai"],
-              "clip": {
-                "url": "https://audio.streetthai.app/preview/introducing-yourself/from-uk-reply-1-male-c86019456a11.mp3",
-                "source": "preview",
-                "timing": {
-                  "starts": [0.3, 0.56, 0.78, 1.16, 1.52],
-                  "ends": [0.54, 0.78, 1.16, 1.5, 1.86],
-                  "length": 2.01
-                }
-              }
-            },
-            "female": {
-              "thai": "มาจากเชียงใหม่ค่ะ",
-              "particle": "kâ",
-              "syllables": [
-                {
-                  "soundSpelling": "maa",
-                  "tone": "mid",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "jàak",
-                  "tone": "low",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "chiang",
-                  "tone": "mid",
-                  "joinsNext": true
-                },
-                {
-                  "soundSpelling": "mài",
-                  "tone": "low",
-                  "joinsNext": false
-                },
-                {
-                  "soundSpelling": "kâ",
-                  "tone": "falling",
-                  "joinsNext": false
-                }
-              ],
-              "wordMeanings": ["come", "from", "Chiang Mai"],
-              "clip": {
-                "url": "https://audio.streetthai.app/preview/introducing-yourself/from-uk-reply-1-female-2aa16aea0040.mp3",
-                "source": "preview",
-                "timing": {
-                  "starts": [0.18, 0.4, 0.6, 0.94, 1.34],
-                  "ends": [0.4, 0.6, 0.94, 1.34, 1.58],
-                  "length": 1.75
-                }
-              }
-            }
-          }
-        },
-        {
           "meaning": "You live here, right?",
           "lines": {
             "male": {
@@ -620,6 +540,93 @@
               }
             }
           }
+        },
+        {
+          "meaning": "I'm from Chiang Mai.",
+          "lines": {
+            "male": {
+              "thai": "มาจากเชียงใหม่ครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "maa",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "jàak",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "chiang",
+                  "tone": "mid",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "mài",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["come", "from", "Chiang Mai"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/greetings/and-you-reply-2-male-59aea72cf95f.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.28, 0.54, 0.76, 1.14, 1.52],
+                  "ends": [0.52, 0.76, 1.14, 1.5, 1.8],
+                  "length": 1.96
+                }
+              }
+            },
+            "female": {
+              "thai": "มาจากเชียงใหม่ค่ะ",
+              "particle": "kâ",
+              "syllables": [
+                {
+                  "soundSpelling": "maa",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "jàak",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "chiang",
+                  "tone": "mid",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "mài",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kâ",
+                  "tone": "falling",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["come", "from", "Chiang Mai"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/greetings/and-you-reply-2-female-216df0f4bf04.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.18, 0.4, 0.62, 0.94, 1.34],
+                  "ends": [0.34, 0.58, 0.94, 1.34, 1.62],
+                  "length": 1.8
+                }
+              }
+            }
+          }
         }
       ]
     },
@@ -627,7 +634,7 @@
       "id": "live-here",
       "status": "generated",
       "meaning": "I live here.",
-      "tip": "Here yùu means “live”, not “right now”. It is clearer with the city: yùu chiang-mài, I live in Chiang Mai.",
+      "tip": "Here yùu means “live”. The line can also mean that you are here now. To name the city, say yùu grung-têep, I live in Bangkok.",
       "lines": {
         "male": {
           "thai": "อยู่ที่นี่ครับ",
@@ -781,10 +788,10 @@
           }
         },
         {
-          "meaning": "I live here too.",
+          "meaning": "Have you been here long?",
           "lines": {
             "male": {
-              "thai": "อยู่ที่นี่เหมือนกันครับ",
+              "thai": "อยู่ที่นี่นานหรือยังครับ",
               "particle": "kráp",
               "syllables": [
                 {
@@ -803,12 +810,17 @@
                   "joinsNext": false
                 },
                 {
-                  "soundSpelling": "mʉ̌an",
-                  "tone": "rising",
-                  "joinsNext": true
+                  "soundSpelling": "naan",
+                  "tone": "mid",
+                  "joinsNext": false
                 },
                 {
-                  "soundSpelling": "gan",
+                  "soundSpelling": "rʉ̌ʉ",
+                  "tone": "rising",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "yang",
                   "tone": "mid",
                   "joinsNext": false
                 },
@@ -818,19 +830,20 @@
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["live", "here", "long time", "or", "not yet"],
               "clip": {
-                "url": "https://audio.streetthai.app/preview/introducing-yourself/live-here-reply-1-male-0a0af1ca3204.mp3",
+                "url": "https://audio.streetthai.app/preview/about-me/how-long-here-male-7fd18a26a445.mp3",
                 "source": "preview",
                 "timing": {
-                  "starts": [0.32, 0.62, 0.82, 1.12, 1.48, 1.76],
-                  "ends": [0.62, 0.82, 1.12, 1.48, 1.74, 2.02],
-                  "length": 2.3
+                  "starts": [0.2, 0.44, 0.62, 1.1, 1.36, 1.52, 1.74],
+                  "ends": [0.44, 0.62, 1.06, 1.36, 1.52, 1.74, 2],
+                  "length": 2.14
                 }
               }
             },
             "female": {
-              "thai": "อยู่ที่นี่เหมือนกันค่ะ",
-              "particle": "kâ",
+              "thai": "อยู่ที่นี่นานหรือยังคะ",
+              "particle": "ká",
               "syllables": [
                 {
                   "soundSpelling": "yùu",
@@ -848,28 +861,34 @@
                   "joinsNext": false
                 },
                 {
-                  "soundSpelling": "mʉ̌an",
-                  "tone": "rising",
-                  "joinsNext": true
-                },
-                {
-                  "soundSpelling": "gan",
+                  "soundSpelling": "naan",
                   "tone": "mid",
                   "joinsNext": false
                 },
                 {
-                  "soundSpelling": "kâ",
-                  "tone": "falling",
+                  "soundSpelling": "rʉ̌ʉ",
+                  "tone": "rising",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "yang",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ká",
+                  "tone": "high",
                   "joinsNext": false
                 }
               ],
+              "wordMeanings": ["live", "here", "long time", "or", "not yet"],
               "clip": {
-                "url": "https://audio.streetthai.app/preview/introducing-yourself/live-here-reply-1-female-2c63fa100809.mp3",
+                "url": "https://audio.streetthai.app/preview/about-me/how-long-here-female-35e52e376b68.mp3",
                 "source": "preview",
                 "timing": {
-                  "starts": [0.2, 0.52, 0.74, 1.02, 1.4, 1.74],
-                  "ends": [0.5, 0.74, 1.02, 1.4, 1.74, 2.02],
-                  "length": 2.19
+                  "starts": [0.2, 0.48, 0.68, 1.16, 1.46, 1.64, 1.9],
+                  "ends": [0.48, 0.68, 1.16, 1.46, 1.64, 1.9, 2.14],
+                  "length": 2.35
                 }
               }
             }
@@ -1019,6 +1038,252 @@
                   "starts": [0.22, 0.44, 0.62, 0.96],
                   "ends": [0.44, 0.62, 0.96, 1.2],
                   "length": 1.41
+                }
+              }
+            }
+          }
+        },
+        {
+          "meaning": "How many days have you been here?",
+          "lines": {
+            "male": {
+              "thai": "มากี่วันแล้วครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "maa",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "gìi",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "wan",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "lɛ́ɛo",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["come", "how many", "day", "already"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/introducing-yourself/on-holiday-reply-2-male-2943daa98062.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.38, 0.58, 0.88, 1.06, 1.26],
+                  "ends": [0.5, 0.88, 1.06, 1.26, 1.56],
+                  "length": 1.93
+                }
+              }
+            },
+            "female": {
+              "thai": "มากี่วันแล้วคะ",
+              "particle": "ká",
+              "syllables": [
+                {
+                  "soundSpelling": "maa",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "gìi",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "wan",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "lɛ́ɛo",
+                  "tone": "high",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ká",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["come", "how many", "day", "already"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/introducing-yourself/on-holiday-reply-2-female-fa73b89aeae4.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.26, 0.5, 0.74, 0.96, 1.2],
+                  "ends": [0.42, 0.74, 0.96, 1.2, 1.46],
+                  "length": 1.72
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "three-days",
+      "status": "generated",
+      "meaning": "Three days.",
+      "tip": "Change sǎam for your own number: sɔ̌ɔng wan, two days. It answers gìi wan, how many days, and also “Have you been here long?”.",
+      "lines": {
+        "male": {
+          "thai": "สามวันครับ",
+          "particle": "kráp",
+          "syllables": [
+            {
+              "soundSpelling": "sǎam",
+              "tone": "rising",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "wan",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kráp",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["three", "day"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/getting-around/for-three-days-male-5914e608ea2d.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.26, 0.72, 1.06],
+              "ends": [0.7, 1.06, 1.44],
+              "length": 1.59
+            }
+          }
+        },
+        "female": {
+          "thai": "สามวันค่ะ",
+          "particle": "kâ",
+          "syllables": [
+            {
+              "soundSpelling": "sǎam",
+              "tone": "rising",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "wan",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kâ",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["three", "day"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/getting-around/for-three-days-female-b76fb3cbf98a.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.24, 0.72, 1.1],
+              "ends": [0.7, 1.08, 1.46],
+              "length": 1.67
+            }
+          }
+        }
+      },
+      "replyVariants": [
+        {
+          "meaning": "You speak really well!",
+          "lines": {
+            "male": {
+              "thai": "พูดเก่งมากเลยครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "pûut",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "gèng",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "mâak",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ləəi",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["speak", "skilled", "very", "really"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/about-me/speak-a-little-thai-reply-1-male-6f9637f7167f.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.16, 0.5, 1.12, 1.46, 1.68],
+                  "ends": [0.5, 1.08, 1.46, 1.68, 2],
+                  "length": 2.19
+                }
+              }
+            },
+            "female": {
+              "thai": "พูดเก่งมากเลยค่ะ",
+              "particle": "kâ",
+              "syllables": [
+                {
+                  "soundSpelling": "pûut",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "gèng",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "mâak",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ləəi",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kâ",
+                  "tone": "falling",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["speak", "skilled", "very", "really"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/about-me/speak-a-little-thai-reply-1-female-1ca896d987fd.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.14, 0.46, 1, 1.32, 1.58],
+                  "ends": [0.46, 1, 1.32, 1.58, 1.9],
+                  "length": 2.09
                 }
               }
             }
@@ -1845,7 +2110,7 @@
       "id": "do-you-like-thailand",
       "status": "generated",
       "meaning": "Do you like Thailand?",
-      "tip": "People will often ask you this. Mái makes it a yes or no question. Ask a Thai about another place, as in chɔ̂ɔp chiang-mài mái.",
+      "tip": "Mái makes this a yes or no question. It is neutral, not impatient like the English “or not?”. With another place: chɔ̂ɔp chiang-mài mái.",
       "lines": {
         "male": {
           "thai": "ชอบเมืองไทยไหมครับ",
@@ -2533,7 +2798,7 @@
       "id": "eaten-already",
       "status": "generated",
       "meaning": "I've eaten already.",
-      "tip": "In the question, change rʉ̌ʉ yang to lɛ́ɛo, already, and you have this answer. If asked what you had, name a dish: pàt tai.",
+      "tip": "Here lɛ́ɛo means already; gin lɛ́ɛo is enough with friends. If asked what you had, name a dish: pàt tai.",
       "lines": {
         "male": {
           "thai": "กินข้าวแล้วครับ",
@@ -2769,7 +3034,7 @@
       "id": "not-yet-hungry",
       "status": "generated",
       "meaning": "Not yet. I'm hungry!",
-      "tip": "Here lɛ́ɛo shows a change: you were not hungry before, and now you are. If you are not hungry, stop after yang ləəi.",
+      "tip": "Lɛ́ɛo says that it has happened: gin lɛ́ɛo, I've eaten; hǐu lɛ́ɛo, I've got hungry. Not hungry? Say only yang ləəi, not yet.",
       "lines": {
         "male": {
           "thai": "ยังเลย หิวแล้วครับ",
@@ -3035,7 +3300,7 @@
       "id": "so-hot-today",
       "status": "generated",
       "meaning": "It's so hot today!",
-      "tip": "Put your feeling into jang. It is an easy way to start a chat with anyone.",
+      "tip": "Jang, so, fits other words too: à-rɔ̀i jang, so delicious! The weather is an easy way to start a chat with anyone.",
       "lines": {
         "male": {
           "thai": "วันนี้ร้อนจังครับ",
@@ -3311,7 +3576,7 @@
       "id": "table-for-two",
       "status": "generated",
       "meaning": "There are two of us.",
-      "tip": "Swap in your own number, such as sǎam kon for three people. If you are alone, say kon diao.",
+      "tip": "Swap in your own number, such as sǎam kon for three people. Alone? Kon diao, only one person, says that nobody else is coming.",
       "lines": {
         "male": {
           "thai": "สองคนครับ",
@@ -3567,7 +3832,7 @@
       "id": "delicious",
       "status": "generated",
       "meaning": "It was really delicious.",
-      "tip": "Smile and say it when you finish eating. Make mâak a little longer to show that you mean it.",
+      "tip": "Say it when you finish eating. Offered another plate? Say ao with your polite word to take it, or ìm lɛ́ɛo, I'm full.",
       "lines": {
         "male": {
           "thai": "อร่อยมากครับ",
@@ -3833,7 +4098,7 @@
       "id": "where-toilet",
       "status": "generated",
       "meaning": "Where is the restroom?",
-      "tip": "Use yùu nǎi right after the word for any place to ask where it is.",
+      "tip": "Put yùu nǎi after any place to ask where it is. The answer can be fast, so watch where they point.",
       "lines": {
         "male": {
           "thai": "ห้องน้ำอยู่ไหนครับ",
@@ -4671,7 +4936,7 @@
       "id": "im-a-teacher",
       "status": "generated",
       "meaning": "I'm a teacher.",
-      "tip": "Swap kruu for your own job, such as mɔ̌ɔ for a doctor or pá-yaa-baan for a nurse.",
+      "tip": "Is your job not listed here? Say it in English, then ask paa-sǎa tai pûut wâa yang-ngai, how do you say it in Thai?",
       "lines": {
         "male": {
           "thai": "เป็นครูครับ",
@@ -5193,7 +5458,7 @@
       "id": "studying",
       "status": "generated",
       "meaning": "I'm studying.",
-      "tip": "If they ask which year you are in, say bpii and the number, such as bpii sɔ̌ɔng for second year.",
+      "tip": "Yùu after the action means it is going on now, or these days. Bpii sɔ̌ɔng is second year, but sɔ̌ɔng bpii is two years.",
       "lines": {
         "male": {
           "thai": "เรียนอยู่ครับ",
@@ -8293,6 +8558,530 @@
               "starts": [0.18, 0.4, 0.64, 0.7, 0.86, 1.06, 1.4],
               "ends": [0.4, 0.64, 0.7, 0.84, 1.06, 1.38, 1.66],
               "length": 1.83
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "im-a-nurse",
+      "status": "generated",
+      "meaning": "I'm a nurse.",
+      "lines": {
+        "male": {
+          "thai": "เป็นพยาบาลครับ",
+          "particle": "kráp",
+          "syllables": [
+            {
+              "soundSpelling": "bpen",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "pá",
+              "tone": "high",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "yaa",
+              "tone": "mid",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "baan",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kráp",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["be", "nurse"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/introducing-yourself/im-a-nurse-male-d5d4de806d35.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.28, 0.5, 0.58, 0.74, 1.06],
+              "ends": [0.5, 0.58, 0.74, 1.06, 1.28],
+              "length": 1.41
+            }
+          }
+        },
+        "female": {
+          "thai": "เป็นพยาบาลค่ะ",
+          "particle": "kâ",
+          "syllables": [
+            {
+              "soundSpelling": "bpen",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "pá",
+              "tone": "high",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "yaa",
+              "tone": "mid",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "baan",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kâ",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["be", "nurse"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/introducing-yourself/im-a-nurse-female-12a3fa521197.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.08, 0.28, 0.36, 0.54, 0.88],
+              "ends": [0.28, 0.36, 0.54, 0.88, 1.1],
+              "length": 1.23
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "im-a-doctor",
+      "status": "generated",
+      "meaning": "I'm a doctor.",
+      "lines": {
+        "male": {
+          "thai": "เป็นหมอครับ",
+          "particle": "kráp",
+          "syllables": [
+            {
+              "soundSpelling": "bpen",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "mɔ̌ɔ",
+              "tone": "rising",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kráp",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["be", "doctor"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/introducing-yourself/im-a-doctor-male-896abf0dadc0.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.26, 0.52, 0.88],
+              "ends": [0.52, 0.86, 1.14],
+              "length": 1.28
+            }
+          }
+        },
+        "female": {
+          "thai": "เป็นหมอค่ะ",
+          "particle": "kâ",
+          "syllables": [
+            {
+              "soundSpelling": "bpen",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "mɔ̌ɔ",
+              "tone": "rising",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kâ",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["be", "doctor"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/introducing-yourself/im-a-doctor-female-ebc713691675.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.06, 0.34, 0.76],
+              "ends": [0.34, 0.76, 1],
+              "length": 1.18
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "im-a-programmer",
+      "status": "generated",
+      "meaning": "I'm a programmer.",
+      "lines": {
+        "male": {
+          "thai": "เป็นโปรแกรมเมอร์ครับ",
+          "particle": "kráp",
+          "syllables": [
+            {
+              "soundSpelling": "bpen",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "bproo",
+              "tone": "mid",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "grɛm",
+              "tone": "mid",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "mə̂ə",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kráp",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["be", "programmer"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/introducing-yourself/im-a-programmer-male-d449acb74846.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.28, 0.48, 0.64, 0.86, 1.18],
+              "ends": [0.44, 0.64, 0.86, 1.18, 1.42],
+              "length": 1.52
+            }
+          }
+        },
+        "female": {
+          "thai": "เป็นโปรแกรมเมอร์ค่ะ",
+          "particle": "kâ",
+          "syllables": [
+            {
+              "soundSpelling": "bpen",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "bproo",
+              "tone": "mid",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "grɛm",
+              "tone": "mid",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "mə̂ə",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kâ",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["be", "programmer"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/introducing-yourself/im-a-programmer-female-f3c6aae082a8.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.06, 0.26, 0.44, 0.68, 1.02],
+              "ends": [0.26, 0.44, 0.68, 1.02, 1.18],
+              "length": 1.36
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "im-an-engineer",
+      "status": "generated",
+      "meaning": "I'm an engineer.",
+      "lines": {
+        "male": {
+          "thai": "เป็นวิศวกรครับ",
+          "particle": "kráp",
+          "syllables": [
+            {
+              "soundSpelling": "bpen",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "wít",
+              "tone": "high",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "sà",
+              "tone": "low",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "wá",
+              "tone": "high",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "gɔɔn",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kráp",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["be", "engineer"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/introducing-yourself/im-an-engineer-male-22a873f4494b.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.28, 0.48, 0.6, 0.7, 0.8, 1.2],
+              "ends": [0.48, 0.6, 0.68, 0.78, 1.16, 1.38],
+              "length": 1.44
+            }
+          }
+        },
+        "female": {
+          "thai": "เป็นวิศวกรค่ะ",
+          "particle": "kâ",
+          "syllables": [
+            {
+              "soundSpelling": "bpen",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "wít",
+              "tone": "high",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "sà",
+              "tone": "low",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "wá",
+              "tone": "high",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "gɔɔn",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kâ",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["be", "engineer"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/introducing-yourself/im-an-engineer-female-741545a24cb9.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.06, 0.28, 0.4, 0.5, 0.7, 1.04],
+              "ends": [0.26, 0.4, 0.5, 0.54, 1.04, 1.24],
+              "length": 1.36
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "im-a-chef",
+      "status": "generated",
+      "meaning": "I'm a chef.",
+      "lines": {
+        "male": {
+          "thai": "เป็นเชฟครับ",
+          "particle": "kráp",
+          "syllables": [
+            {
+              "soundSpelling": "bpen",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "chéep",
+              "tone": "high",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kráp",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["be", "chef"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/introducing-yourself/im-a-chef-male-312903e3e2e7.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.28, 0.48, 0.86],
+              "ends": [0.48, 0.86, 1.12],
+              "length": 1.28
+            }
+          }
+        },
+        "female": {
+          "thai": "เป็นเชฟค่ะ",
+          "particle": "kâ",
+          "syllables": [
+            {
+              "soundSpelling": "bpen",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "chéep",
+              "tone": "high",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kâ",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["be", "chef"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/introducing-yourself/im-a-chef-female-f6119d62a7d0.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.08, 0.28, 0.76],
+              "ends": [0.28, 0.76, 1.02],
+              "length": 1.15
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "my-own-business",
+      "status": "generated",
+      "meaning": "I run my own business.",
+      "lines": {
+        "male": {
+          "thai": "ทำธุรกิจส่วนตัวครับ",
+          "particle": "kráp",
+          "syllables": [
+            {
+              "soundSpelling": "tam",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "tú",
+              "tone": "high",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "rá",
+              "tone": "high",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "gìt",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "sùan",
+              "tone": "low",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "dtua",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kráp",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["do", "business", "private"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/introducing-yourself/my-own-business-male-e3fbc4659a32.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.28, 0.52, 0.62, 0.74, 0.96, 1.24, 1.5],
+              "ends": [0.52, 0.62, 0.74, 0.96, 1.24, 1.5, 1.74],
+              "length": 1.93
+            }
+          }
+        },
+        "female": {
+          "thai": "ทำธุรกิจส่วนตัวค่ะ",
+          "particle": "kâ",
+          "syllables": [
+            {
+              "soundSpelling": "tam",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "tú",
+              "tone": "high",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "rá",
+              "tone": "high",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "gìt",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "sùan",
+              "tone": "low",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "dtua",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kâ",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["do", "business", "private"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/introducing-yourself/my-own-business-female-82956e14877b.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.16, 0.42, 0.52, 0.68, 0.94, 1.22, 1.54],
+              "ends": [0.42, 0.52, 0.68, 0.94, 1.22, 1.54, 1.78],
+              "length": 1.88
             }
           }
         }

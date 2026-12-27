@@ -19,6 +19,9 @@ test("the phrase page shows the place in the Scene, and its last phrase says wha
   await expect
     .element(ends)
     .toHaveTextContent("“Breakfast at Lek's” ends here. Next: “Iced tea and a snack”");
+  const lastWords = ends.element().querySelector("span");
+  expect(lastWords?.textContent).toBe("ends here.");
+  expect(lastWords && getComputedStyle(lastWords).whiteSpace).toBe("nowrap");
   const heard = page.getByText(/^Phrase 5 of \d+: /);
   await expect.element(heard).toBeInTheDocument();
   expect(heard.element().parentElement?.textContent).toMatch(

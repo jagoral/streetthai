@@ -1,3 +1,4 @@
+import type { ContentCatalog } from "@streetthai/content";
 import { designTokensCss } from "@streetthai/ui";
 import { afterEach, beforeAll, beforeEach, expect, test } from "vitest";
 import { cdp, page } from "vitest/browser";
@@ -56,6 +57,13 @@ test("a first visit shows the first Scene in grey, names its first phrase and ha
   expect(page.getByRole("main").element().textContent).not.toMatch(/offline/i);
   const links = page.getByRole("main").getByRole("link").elements();
   expect(links.map((link) => link.getAttribute("href"))).toEqual([wayOn.path]);
+});
+
+test("the title of the Scene cannot break inside a name with a hyphen, which Safari does", async () => {
+  mountHome({ content: withFirstScene("At the 7-Eleven") });
+  const title = page.getByRole("heading", { level: 2 });
+  await expect.element(title).toBeVisible();
+  expect(title.element().textContent).toBe("At the 7-\u2060Eleven");
 });
 
 test("one line says what the drawing is until a phrase is done, and not on a low screen", async () => {
@@ -255,6 +263,7 @@ function noStorage(): never {
 }
 
 interface HomeSetup {
+  content?: ContentCatalog;
   /** The phrases the Learner has opened, the last one last. */
   opened?: readonly string[];
   /** The phrases that a Build-up ended in. */
@@ -262,12 +271,24 @@ interface HomeSetup {
   memory?: StageMemory;
 }
 
+/** The library with another title on the Scene that Home opens first. */
+function withFirstScene(title: string): ContentCatalog {
+  const [first, ...topics] = frozenCatalog.topics;
+  const [opening, ...scenes] = first?.scenes ?? [];
+  if (first === undefined || opening === undefined) throw new Error("the library has no Scene");
+  return {
+    ...frozenCatalog,
+    topics: [{ ...first, scenes: [{ ...opening, title }, ...scenes] }, ...topics],
+  };
+}
+
 function mountHome({
+  content = frozenCatalog,
   opened = [],
   built = [],
   memory = createStageMemory(),
 }: HomeSetup = {}): MountedRoutes {
-  const source = homeSource(frozenCatalog, opened);
+  const source = homeSource(content, opened);
   for (const id of built) source.places.build({ id });
   const focusReturn = createFocusReturn();
   const routes = mountRoutes({
