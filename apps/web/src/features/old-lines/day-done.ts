@@ -15,7 +15,7 @@ export interface DoneDay {
 /**
  * Whether the Learner has done all of today: the phrases from earlier days, and the Scene that the day began
  * with. It is worked out from what the device keeps anyway, so it is true again after a reload. The first day has
- * no phrases from earlier days, so it never ends. It is over once the Learner hears a phrase of what follows.
+ * no phrases from earlier days, so it never ends. It is over once the Learner has opened what follows.
  */
 export function doneDay({
   content,
@@ -34,9 +34,9 @@ export function doneDay({
   const next = nextOnHome(content.topics, places, hasPaidAccess === true);
   if (topic === undefined || scene === undefined) return undefined;
   if (next === undefined || next.isRepeat || next.scene === scene) return undefined;
-  const hasGoneOn = next.scene.phrases.some(
-    ({ id }) => isMetToday(id) && !offer.lines.includes(id),
-  );
+  const hasGoneOn =
+    places.opened.includes(next.phrase.id) ||
+    next.scene.phrases.some(({ id }) => isMetToday(id) && !offer.lines.includes(id));
   if (hasGoneOn) return undefined;
   const name = next.topic === topic ? next.scene.title : next.topic.title;
   return { topic, scene, next: { id: next.phrase.id, name } };

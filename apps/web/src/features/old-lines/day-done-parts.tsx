@@ -42,7 +42,7 @@ export function DayDoneScreen({ day: { topic, scene, next }, voice }: DayDonePro
         </div>
         <p className="shrink-0 pt-3 text-ui-lead text-pretty tall:pt-5">{text}</p>
         <LearnedToday scene={scene} className="pt-3 text-ui-sm tall:pt-5" />
-        <div className="flex flex-1 flex-col sideways:hidden">
+        <div data-slot="day-path" className="flex flex-1 flex-col pb-4 sideways:hidden">
           <ScenePath
             scene={scene}
             voice={voice}
