@@ -23,6 +23,7 @@ import type { StageMemory } from "../../stage/stage-memory.ts";
 import { OpensSounds, soundsTitle, useSoundsOpener } from "../sounds/sounds-link.tsx";
 import type { MeaningsSetting } from "./meanings-setting.ts";
 import { meantWords } from "./word-meanings.ts";
+import { TheirVoiceInMenu, otherVoice } from "./their-voice.tsx";
 import { WordByWordRow, type LineLabel } from "./word-by-word-row.tsx";
 import { ChangePoliteWord, PoliteWordInMenu } from "../learner/change-polite-word.tsx";
 import { inWholeNames } from "../../lib/in-whole-names.ts";
@@ -232,17 +233,10 @@ function TheirVoiceRow({ voice, onVoiceChange }: VoiceSetting) {
       className={cn(rowClassName, pressClassName)}
     >
       <PersonIcon />
-      <span className="flex min-w-0 flex-1 flex-wrap items-baseline justify-between gap-x-3">
-        <span>Their voice</span>{" "}
-        <span className="text-ui-md text-muted-foreground">{voiceNames[voice]}</span>
-      </span>
+      <TheirVoiceInMenu voice={voice} />
     </button>
   );
 }
-
-const otherVoice = { male: "female", female: "male" } as const satisfies Record<Voice, Voice>;
-
-const voiceNames = { male: "Male", female: "Female" } as const satisfies Record<Voice, string>;
 
 function PersonIcon() {
   return (
