@@ -50,7 +50,7 @@ export function EndedSession({ left, ...signIn }: EndedSessionProps) {
       open
       onClose={close}
       title="Is this your account?"
-      text={`An account was signed out on this ${device}, and its phrases are still here. If you close this question, what you learn here is added to that account.`}
+      text={`The app has signed out an account on this ${device}, and its phrases are still here. If it is not yours, they wait for the owner. If you close this question, what you learn here is added to that account.`}
     >
       {step === "failed" && (
         <p role="alert" className="pb-1 text-ui-md">
