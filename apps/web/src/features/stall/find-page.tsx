@@ -1,19 +1,22 @@
-import type { ConversationCard, WordLine } from "@streetthai/content";
+import type { ConversationCard, StallDrink, WordLine } from "@streetthai/content";
 import { useState } from "react";
 import { useClipPlayback } from "../../audio/use-clip-playback.ts";
 import { SpelledLine } from "../../components/spelled-line.tsx";
 import { cn } from "../../lib/utils.ts";
+import { DishPicture } from "../food/dish-picture.tsx";
 import { otherVoice } from "../conversation/conversation-places.ts";
 import { meantWords } from "../phrases/word-meanings.ts";
+import { PickResult } from "./pick-result.tsx";
 import { SaidLine } from "./said-line.tsx";
 import { StallChoice } from "./stall-choice.tsx";
 import { isLowScreen, StallButton, StallFrame, StallGoal, StallHeading } from "./stall-frame.tsx";
-import { turnOf } from "./stall-run.ts";
+import type { StallPlan } from "./stall-plan.ts";
+import { countOf, turnOf } from "./stall-run.ts";
 import type { StallPageProps } from "./stall-talk.tsx";
 
 /**
  * The move of the Learner: under what the seller has just said stands what they want, and they find their phrase
- * for it. From the second talk on they say it from memory before the phrases show. A wrong one says what it
+ * for it, or decide between phrases that all fit. From the second talk on they say it from memory before the phrases show. A wrong one says what it
  * means and leaves the others open.
  */
 export function FindPage({
@@ -26,17 +29,20 @@ export function FindPage({
   isWide,
   onLeave,
 }: StallPageProps) {
-  const { goal, choices } = turnOf(plan, run);
-  const before = run.at === 0 ? undefined : plan.turns[run.at - 1];
-  const [isHeard, setIsHeard] = useState(before === undefined);
+  const { goal, choices, ways } = turnOf(plan, run);
+  const { heard } = run;
+  const isDecision = ways.length > 1;
+  const [isHeard, setIsHeard] = useState(heard === undefined);
   const wrong = choices.find(({ id }) => id === run.ruledOut.at(-1));
   const { stop } = useClipPlayback({
     audio,
     url: wrong?.lines[voice].clip?.url,
     autoPlay: wrong !== undefined,
   });
-  /** The very first choice comes before the Learner knows how the talk works, so its words help. */
-  const showsMeanings = plan.isFirst && run.at === 0;
+  /** Nobody can decide between words that they don't understand. */
+  const showsMeanings =
+    (plan.isFirst && isDecision) ||
+    choices.some(({ id }) => !plan.met.has(id) && !isOrder(plan, id));
   const showsChoices = isHeard && !run.isFromMemory;
   const [isShown, setIsShown] = useState(false);
   const showChoices = () => {
@@ -50,7 +56,8 @@ export function FindPage({
 
   return (
     <StallFrame
-      count={{ line: run.at + 1, said: run.at, total: plan.turns.length }}
+      count={countOf(plan, run)}
+      picture={run.story.drink?.slug}
       isWide={isWide}
       onLeave={onLeave}
       keys={{
@@ -72,7 +79,11 @@ export function FindPage({
             {run.isFromMemory ? (
               "Say it aloud first, from memory."
             ) : wrong === undefined ? (
-              "Which of your phrases says that?"
+              isDecision ? (
+                "Which phrase says what you want?"
+              ) : (
+                "Which of your phrases says that?"
+              )
             ) : (
               <>
                 <span className="font-medium text-foreground">Not now.</span>{" "}
@@ -102,14 +113,24 @@ export function FindPage({
                     isRuledOut={isRuledOut}
                     onClick={() => choose(card)}
                   >
-                    <span className="flex flex-wrap gap-x-[0.4em] font-sound font-semibold">
-                      <SpelledLine syllables={card.lines[voice].syllables} />
-                    </span>
-                    {(isRuledOut || showsMeanings) && (
-                      <span className="block text-ui-sm text-muted-foreground">
-                        {isRuledOut ? card.meaning : meaningsOf(card.lines[voice])}
+                    <span className="flex items-center gap-3">
+                      {drinkOf(plan, card.id) !== undefined && (
+                        <DishPicture
+                          slug={drinkOf(plan, card.id)?.slug ?? ""}
+                          className="-my-1 -ml-2 size-14 max-[374px]:size-12"
+                        />
+                      )}
+                      <span className="min-w-0">
+                        <span className="flex flex-wrap gap-x-[0.4em] font-sound font-semibold">
+                          <SpelledLine syllables={card.lines[voice].syllables} />
+                        </span>
+                        {(isRuledOut || showsMeanings) && (
+                          <span className="block text-ui-sm text-muted-foreground">
+                            {isRuledOut ? card.meaning : meaningsOf(card.lines[voice])}
+                          </span>
+                        )}
                       </span>
-                    )}
+                    </span>
                   </StallChoice>
                 );
               })}
@@ -118,19 +139,27 @@ export function FindPage({
         </div>
       }
     >
-      {before === undefined ? (
-        <StallHeading over="At the drinks stall">{`You have just ordered ${plan.drink}.`}</StallHeading>
+      {heard === undefined ? (
+        <>
+          <StallHeading over="At the drinks stall">It is your turn.</StallHeading>
+          {plan.lastDrink !== undefined && (
+            <p className="pt-2 text-ui-md text-muted-foreground">
+              Last time you had {plan.lastDrink.charAt(0).toLowerCase()}
+              {plan.lastDrink.slice(1)}.
+            </p>
+          )}
+        </>
       ) : (
         <SaidLine
           who="Seller"
-          meaning={before.answer.meaning}
-          line={before.answer.lines[otherVoice(voice)]}
+          meaning={heard.card.meaning}
+          line={heard.card.lines[otherVoice(voice)]}
           audio={audio}
           motion={motion}
           isWide={isWide}
           onHeard={() => setIsHeard(true)}
         >
-          <Result picked={run.picked} right={before.question?.right} after={before.after} />
+          <PickResult heard={heard} />
         </SaidLine>
       )}
     </StallFrame>
@@ -143,23 +172,10 @@ function meaningsOf(line: WordLine): string {
   return (line.particle === undefined ? words : words.slice(0, -1)).join(", ");
 }
 
-interface ResultProps {
-  picked: string | undefined;
-  right: string | undefined;
-  after: string | undefined;
+function drinkOf({ talk }: StallPlan, id: string): StallDrink | undefined {
+  return talk.drinks.find(({ card }) => card.id === id);
 }
 
-/** Whether the last pick was right, and what the answer of the seller means for the Learner. */
-function Result({ picked, right, after }: ResultProps) {
-  if (picked === undefined && after === undefined) return null;
-  return (
-    <p className="pt-2 text-ui-md text-muted-foreground [@media(height<39rem)]:pt-1">
-      {picked !== undefined && (
-        <span className="font-medium text-foreground">
-          {picked === right ? "Right." : `Not quite. You chose “${picked}”.`}
-        </span>
-      )}{" "}
-      {after}
-    </p>
-  );
+function isOrder(plan: StallPlan, id: string): boolean {
+  return !plan.isFirst && drinkOf(plan, id) !== undefined;
 }

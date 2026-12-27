@@ -24,9 +24,9 @@ export function PaidPage({
   onLeave,
   onAgain,
 }: PaidPageProps) {
-  const own = plan.turns.map((turn) => turn.own);
+  const own = run.said;
   const [asked, setAsked] = useState({ id: "", turn: 0 });
-  const line = own.find(({ id }) => id === asked.id)?.lines[voice];
+  const line = run.said.find(({ id }) => id === asked.id)?.lines[voice];
   const playback = useClipPlayback({
     audio,
     url: line?.clip?.url,
@@ -37,15 +37,14 @@ export function PaidPage({
 
   return (
     <StallFrame
+      picture={run.story.drink?.slug}
       isWide={isWide}
       onLeave={onLeave}
       keys={{ Enter: () => isLate("Enter") && onLeave() }}
       next={
         <>
-          <p className="pb-2 text-ui-md text-muted-foreground">
-            {plan.isFirst
-              ? "Next time you say each phrase from memory first."
-              : "Next time the drink and the price are different."}
+          <p className="pb-2 text-ui-md text-muted-foreground [@media(height<39rem)]:hidden">
+            {nextTime[run.story.wish ?? "lessSweet"]}
           </p>
           <div className="flex flex-row-reverse flex-wrap gap-x-2.5">
             <div className="flex-[2_1_9rem]">
@@ -69,9 +68,9 @@ export function PaidPage({
         Your drink is paid for.
       </StallHeading>
       <p className="pt-2 text-ui-md text-muted-foreground">
-        {bought(plan)} {howItWent(plan, run)}
+        {bought(plan, run)} {howItWent(run)}
       </p>
-      <ul className="flex flex-col gap-3 pt-4 [@media(height<39rem)]:gap-0.5 [@media(height<39rem)]:pt-1.5">
+      <ul className="flex flex-col gap-1.5 pt-4 [@media(height<39rem)]:gap-0.5 [@media(height<39rem)]:pt-1.5">
         {own.map(({ id, meaning, lines }) => {
           const isPlaying = asked.id === id && playback.status === "playing";
           return (
@@ -102,14 +101,24 @@ export function PaidPage({
   );
 }
 
-/** Such as "An iced tea, 50 baht, in cash." */
-function bought({ drink, paysByCard, ...price }: StallPlan): string {
-  const what = `${drink.charAt(0).toUpperCase()}${drink.slice(1)}`;
-  return `${what}, ${inBaht(price)}, ${paysByCard ? "by card" : "in cash"}.`;
+/** What the decisions led to, such as "A Thai iced tea, to go, without a bag, 50 baht, in cash." */
+function bought({ price }: StallPlan, { story: { drink, wish, took, pays } }: StallRun): string {
+  const parts = {
+    lessSweet: ["less sweet"],
+    toGo: ["to go", took === true ? "in a bag" : "without a bag"],
+    noBag: ["without a bag", took === true ? "with a receipt" : "without a receipt"],
+  }[wish ?? "toGo"];
+  return `${[drink?.name ?? "A drink", ...parts, inBaht(price), pays ?? "in cash"].join(", ")}.`;
 }
 
-/** What the Learner did in this talk, the wrong phrases too. */
-function howItWent({ turns }: StallPlan, { found, understood }: StallRun): string {
-  const answers = turns.filter(({ question }) => question !== undefined).length;
-  return `You found ${found} of ${turns.length} phrases at the first try and understood ${understood} of ${answers} answers.`;
+function howItWent({ asked, understood }: StallRun): string {
+  if (asked === 0) return "";
+  return `You understood ${understood} of ${asked} ${asked === 1 ? "answer" : "answers"}.`;
 }
+
+/** Another wish than this time, because the seller comes back to it. */
+const nextTime = {
+  lessSweet: "Next time, say that you take it to go. The seller will ask you something else.",
+  toGo: "Next time, say that you do not want a bag. The seller will ask you something else.",
+  noBag: "Next time, ask for less sugar. The seller will ask you something else.",
+} as const;

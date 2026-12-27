@@ -9,6 +9,23 @@ export const stallPhrases = {
   thanks: "thank-you",
 } as const;
 
+/** The drinks that the Learner can order, by their dish. Each has its picture and its line. */
+export const stallDrinks = [
+  { slug: "thai-iced-tea", name: "A Thai iced tea", meaning: "One Thai iced tea, please." },
+  { slug: "mango-smoothie", name: "A mango smoothie", meaning: "One mango smoothie, please." },
+] as const;
+
+/** The phrases that the Learner may say at the stall when they decide so. All of them are free. */
+export const stallWishes = {
+  lessSweet: "less-sweet",
+  noBag: "no-bag",
+  payCash: "pay-cash",
+  yes: "yes-please",
+  no: "no-thank-you",
+  right: "thats-right",
+  notRight: "it-isnt",
+} as const;
+
 /** The phrases that help the Learner when they did not understand the seller. */
 export const stallHelp = {
   again: "sorry-what",
@@ -25,6 +42,14 @@ export const stallReplies = {
   cardIsFine: { to: "can-i-pay-by-card", meaning: "Yes, you can." },
   comeAgain: { to: "thank-you", meaning: "Come again!" },
   thanksToo: { to: "thank-you", meaning: "Thank you!" },
+  gotIt: { to: "less-sweet", meaning: "Sure, got it." },
+  fine: { to: "no-bag", meaning: "Sure, okay." },
+  goAhead: { to: "pay-cash", meaning: "Sure, go ahead." },
+  hereYouAre: { to: "yes-please", meaning: "Here you are." },
+  allRight: { to: "no-thank-you", meaning: "OK!" },
+  isLessSweet: { to: "same-again", meaning: "Less sweet, right?" },
+  wantsBag: { to: "take-two", meaning: "Would you like a bag?" },
+  wantsReceipt: { to: "no-bag", meaning: "Would you like a receipt?" },
   moreSlowly: { to: "speak-slowly", meaning: "I'll speak slower." },
 } as const;
 

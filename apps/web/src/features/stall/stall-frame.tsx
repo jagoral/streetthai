@@ -6,11 +6,14 @@ import { cn } from "../../lib/utils.ts";
 import { KeyHint } from "../../stage/stage-controls.tsx";
 import { useStageKeys, type StageKeys } from "../../stage/stage-keys.ts";
 import { unlessDoubleTap } from "../answer-drill/missed-answers.tsx";
+import { DishPicture } from "../food/dish-picture.tsx";
 import { pillLook, quietLook } from "../price-drill/price-question-screen.tsx";
 
 export interface StallFrameProps {
   /** How many of the lines were said, and of how many. Nothing before and after the talk. */
   count?: StallCount | undefined;
+  /** The dish whose picture stands over the page: the drink that the Learner ordered. A low page has no room for it. */
+  picture?: string | undefined;
   isWide: boolean;
   /** What the keys do on this page. Escape always leaves. */
   keys?: StageKeys;
@@ -34,6 +37,7 @@ const noKeys: StageKeys = {};
 /** A page of the talk at the drinks stall: what was just said stands over the next move. */
 export function StallFrame({
   count,
+  picture,
   isWide,
   keys = noKeys,
   onLeave,
@@ -69,6 +73,12 @@ export function StallFrame({
         )}
       >
         <section className="flex flex-1 flex-col justify-center [@media(height<39rem)]:justify-start">
+          {picture !== undefined && (
+            <DishPicture
+              slug={picture}
+              className="mb-4 -ml-2 size-28 max-[374px]:size-28 lg:mb-1 lg:size-20 [@media(height<46rem)]:hidden"
+            />
+          )}
           {children}
         </section>
         <section className="flex shrink-0 flex-col">{next}</section>

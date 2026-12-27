@@ -72,5 +72,5 @@ export function SaidLine({
 
 function largestWord(isWide: boolean): number {
   if (isLowScreen()) return isWide ? 36 : 25;
-  return isWide ? 46 : 32;
+  return isWide ? 42 : 32;
 }
