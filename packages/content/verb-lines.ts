@@ -4,3 +4,4 @@
  */
 export { newVerbLines, verbUses, type NewVerbLine } from "./lib/data/verb-uses.ts";
 export { verbLinesOf, verbUsesOf } from "./lib/verb-lines.ts";
+export { hobbyUses, newHobbyLines } from "./lib/data/hobby-uses.ts";

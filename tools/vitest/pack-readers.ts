@@ -29,18 +29,46 @@ export function packReaders(root: string): readonly string[] {
   });
 }
 
+/**
+ * What runs with the whole library map: `readers`, after it said how many they are. A list that is too short means
+ * that `packReaders` no longer sees the packs, and a run of almost nothing would be green.
+ */
+export function chosen(readers: readonly string[], fewest = fewestReaders): string[] {
+  if (readers.length < fewest) throw new TooFewReadersError(readers.length, fewest);
+  console.log(`${readers.length} browser test files can read the packs and run with every phrase.`);
+  return [...readers];
+}
+
+/** Thrown when fewer files read the packs than there were on purpose. */
+export class TooFewReadersError extends Error {
+  constructor(count: number, fewest: number) {
+    super(
+      `Only ${count} browser test files seem to read the packs, and at least ${fewest} should. If some left on purpose, lower fewestReaders.`,
+    );
+    this.name = "TooFewReadersError";
+  }
+}
+
 /** The files of the Vitest `browser` project. */
 export const browserTests = ["**/*.test.tsx", "**/*.browser.test.ts"];
 
 /** What a source text imports when it runs. An import of types alone is gone by then. */
 export function importsAtRun(source: string): readonly string[] {
   const code = source.replaceAll(typeImport, "");
-  const names = [...code.matchAll(importOf)].map(([, name]) => name ?? "");
+  const names = [...code.matchAll(importOf)]
+    .map(([, name]) => name ?? "")
+    .filter((name) => isName.test(name));
   return globImport.test(code) ? [...names, unknown] : names;
 }
 
 const unknown = "an import that leads to no file";
-const isSource = /\.tsx?$/;
+/** There were 23 on 27 December 2026. */
+const fewestReaders = 20;
+const isSource = /\.[cm]?[jt]sx?$/;
+/** The name of a file or a module. Text of the app, as in `from "Another country"`, is none. */
+const isName = /^(?:[./].*|[\w@#~]\S*)$/;
+/** A package from outside, such as `react-dom/client`, `@base-ui/react` or `node:path`. Any other name is an alias. */
+const isOutside = /^(?:node:)?(?:@[a-z\d][\w.-]*\/)?[a-z\d][\w.-]*(?:\/[^:]*)?$/i;
 const typeImport =
   /\b(?:import|export)\s+type\s+(?:\{[^}]*\}|\*(?:\s+as\s+\w+)?|\w+)\s+from\s*["'][^"'\n]+["']/g;
 const importOf = /\b(?:from|import)\s*\(?\s*["'`]([^"'`\n]+)["'`]/g;
@@ -59,7 +87,7 @@ function fileOf(root: string, from: string, name: string): string | undefined {
   const path = name.replace(/\?.*$/, "");
   if (path === unknown) return unknown;
   if (path.startsWith(".")) return existing(root, posix.join(dirname(from), path));
-  if (!path.startsWith("@streetthai/")) return undefined;
+  if (!path.startsWith("@streetthai/")) return isOutside.test(path) ? undefined : unknown;
   const [, folder = "", ...rest] = path.split("/");
   const manifest = join(root, "packages", folder, "package.json");
   if (!isFile(manifest)) return unknown;

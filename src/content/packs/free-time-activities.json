@@ -4,13 +4,413 @@
   "spotCheck": null,
   "isWhole": true,
   "wordSet": {
-    "title": "Free-time activities",
+    "title": "Hobbies",
+    "note": "Mâi-kɔ̂i chɔ̂ɔp, don't really like, is softer than mâi chɔ̂ɔp, don't like.",
     "endsOn": "like-cooking"
   },
   "phrases": [],
   "prices": [],
   "dishes": [],
   "words": [
+    {
+      "id": "word-travel",
+      "status": "generated",
+      "meaning": "go out, go on a trip",
+      "lines": {
+        "male": {
+          "thai": "ไปเที่ยว",
+          "syllables": [
+            {
+              "soundSpelling": "bpai",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "tîao",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["go", "sightsee"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/free-time-activities/word-travel-male-4d08e30c67e7.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.18, 0.38],
+              "ends": [0.38, 0.9],
+              "length": 1.12
+            }
+          }
+        },
+        "female": {
+          "thai": "ไปเที่ยว",
+          "syllables": [
+            {
+              "soundSpelling": "bpai",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "tîao",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["go", "sightsee"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/free-time-activities/word-travel-female-a1fdb4795025.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.08, 0.32],
+              "ends": [0.28, 0.92],
+              "length": 1.07
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "word-listening-to-music",
+      "status": "generated",
+      "meaning": "listen to music",
+      "lines": {
+        "male": {
+          "thai": "ฟังเพลง",
+          "syllables": [
+            {
+              "soundSpelling": "fang",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "pleeng",
+              "tone": "mid",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["listen", "song"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/free-time-activities/word-listening-to-music-male-0414db5243cb.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.16, 0.42],
+              "ends": [0.4, 0.98],
+              "length": 1.28
+            }
+          }
+        },
+        "female": {
+          "thai": "ฟังเพลง",
+          "syllables": [
+            {
+              "soundSpelling": "fang",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "pleeng",
+              "tone": "mid",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["listen", "song"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/free-time-activities/word-listening-to-music-female-01cfc914af18.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.16, 0.42],
+              "ends": [0.4, 1.06],
+              "length": 1.23
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "word-watching-films",
+      "status": "generated",
+      "meaning": "watch a film",
+      "lines": {
+        "male": {
+          "thai": "ดูหนัง",
+          "syllables": [
+            {
+              "soundSpelling": "duu",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "nǎng",
+              "tone": "rising",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["watch", "film"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/free-time-activities/word-watching-films-male-1bf2459c39bc.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.16, 0.34],
+              "ends": [0.34, 0.78],
+              "length": 1.07
+            }
+          }
+        },
+        "female": {
+          "thai": "ดูหนัง",
+          "syllables": [
+            {
+              "soundSpelling": "duu",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "nǎng",
+              "tone": "rising",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["watch", "film"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/free-time-activities/word-watching-films-female-ee937e46c7af.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.18, 0.4],
+              "ends": [0.4, 0.92],
+              "length": 1.1
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "word-football",
+      "status": "generated",
+      "meaning": "play football",
+      "lines": {
+        "male": {
+          "thai": "เตะบอล",
+          "syllables": [
+            {
+              "soundSpelling": "dtè",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "bɔn",
+              "tone": "mid",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["kick", "ball"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/free-time-activities/word-football-male-e929aee52d31.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.18, 0.56],
+              "ends": [0.56, 0.86],
+              "length": 1.1
+            }
+          }
+        },
+        "female": {
+          "thai": "เตะบอล",
+          "syllables": [
+            {
+              "soundSpelling": "dtè",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "bɔn",
+              "tone": "mid",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["kick", "ball"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/free-time-activities/word-football-female-433f2455846d.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.06, 0.48],
+              "ends": [0.48, 0.88],
+              "length": 1.07
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "word-run",
+      "status": "generated",
+      "meaning": "run",
+      "lines": {
+        "male": {
+          "thai": "วิ่ง",
+          "syllables": [
+            {
+              "soundSpelling": "wîng",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["run"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/free-time-activities/word-run-male-1f478962b633.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.16],
+              "ends": [0.54],
+              "length": 0.76
+            }
+          }
+        },
+        "female": {
+          "thai": "วิ่ง",
+          "syllables": [
+            {
+              "soundSpelling": "wîng",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["run"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/free-time-activities/word-run-female-ac76b3672e29.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.16],
+              "ends": [0.58],
+              "length": 0.78
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "word-swim",
+      "status": "generated",
+      "meaning": "swim",
+      "lines": {
+        "male": {
+          "thai": "ว่ายน้ำ",
+          "syllables": [
+            {
+              "soundSpelling": "wâai",
+              "tone": "falling",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "náam",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["swim"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/free-time-activities/word-swim-male-252aa8eac195.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.14, 0.48],
+              "ends": [0.46, 0.9],
+              "length": 1.07
+            }
+          }
+        },
+        "female": {
+          "thai": "ว่ายน้ำ",
+          "syllables": [
+            {
+              "soundSpelling": "wâai",
+              "tone": "falling",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "náam",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["swim"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/free-time-activities/word-swim-female-827deba3419f.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.16, 0.52],
+              "ends": [0.5, 0.96],
+              "length": 1.1
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "word-yoga",
+      "status": "generated",
+      "meaning": "do yoga",
+      "lines": {
+        "male": {
+          "thai": "เล่นโยคะ",
+          "syllables": [
+            {
+              "soundSpelling": "lên",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "yoo",
+              "tone": "mid",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "ká",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["play", "yoga"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/free-time-activities/word-yoga-male-19470307b22d.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.16, 0.46, 0.74],
+              "ends": [0.46, 0.74, 0.96],
+              "length": 1.23
+            }
+          }
+        },
+        "female": {
+          "thai": "เล่นโยคะ",
+          "syllables": [
+            {
+              "soundSpelling": "lên",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "yoo",
+              "tone": "mid",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "ká",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["play", "yoga"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/free-time-activities/word-yoga-female-a3c7930da5a6.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.18, 0.5, 0.82],
+              "ends": [0.5, 0.82, 1.12],
+              "length": 1.36
+            }
+          }
+        }
+      }
+    },
     {
       "id": "word-cooking",
       "status": "generated",
@@ -146,281 +546,6 @@
       }
     },
     {
-      "id": "word-swim",
-      "status": "generated",
-      "meaning": "swim",
-      "lines": {
-        "male": {
-          "thai": "ว่ายน้ำ",
-          "syllables": [
-            {
-              "soundSpelling": "wâai",
-              "tone": "falling",
-              "joinsNext": true
-            },
-            {
-              "soundSpelling": "náam",
-              "tone": "high",
-              "joinsNext": false
-            }
-          ],
-          "wordMeanings": ["swim"],
-          "clip": {
-            "url": "https://audio.streetthai.app/preview/free-time-activities/word-swim-male-252aa8eac195.mp3",
-            "source": "preview",
-            "timing": {
-              "starts": [0.14, 0.48],
-              "ends": [0.46, 0.9],
-              "length": 1.07
-            }
-          }
-        },
-        "female": {
-          "thai": "ว่ายน้ำ",
-          "syllables": [
-            {
-              "soundSpelling": "wâai",
-              "tone": "falling",
-              "joinsNext": true
-            },
-            {
-              "soundSpelling": "náam",
-              "tone": "high",
-              "joinsNext": false
-            }
-          ],
-          "wordMeanings": ["swim"],
-          "clip": {
-            "url": "https://audio.streetthai.app/preview/free-time-activities/word-swim-female-827deba3419f.mp3",
-            "source": "preview",
-            "timing": {
-              "starts": [0.16, 0.52],
-              "ends": [0.5, 0.96],
-              "length": 1.1
-            }
-          }
-        }
-      }
-    },
-    {
-      "id": "word-run",
-      "status": "generated",
-      "meaning": "run",
-      "lines": {
-        "male": {
-          "thai": "วิ่ง",
-          "syllables": [
-            {
-              "soundSpelling": "wîng",
-              "tone": "falling",
-              "joinsNext": false
-            }
-          ],
-          "wordMeanings": ["run"],
-          "clip": {
-            "url": "https://audio.streetthai.app/preview/free-time-activities/word-run-male-1f478962b633.mp3",
-            "source": "preview",
-            "timing": {
-              "starts": [0.16],
-              "ends": [0.54],
-              "length": 0.76
-            }
-          }
-        },
-        "female": {
-          "thai": "วิ่ง",
-          "syllables": [
-            {
-              "soundSpelling": "wîng",
-              "tone": "falling",
-              "joinsNext": false
-            }
-          ],
-          "wordMeanings": ["run"],
-          "clip": {
-            "url": "https://audio.streetthai.app/preview/free-time-activities/word-run-female-ac76b3672e29.mp3",
-            "source": "preview",
-            "timing": {
-              "starts": [0.16],
-              "ends": [0.58],
-              "length": 0.78
-            }
-          }
-        }
-      }
-    },
-    {
-      "id": "word-football",
-      "status": "generated",
-      "meaning": "play football",
-      "lines": {
-        "male": {
-          "thai": "เตะบอล",
-          "syllables": [
-            {
-              "soundSpelling": "dtè",
-              "tone": "low",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "bɔn",
-              "tone": "mid",
-              "joinsNext": false
-            }
-          ],
-          "wordMeanings": ["kick", "ball"],
-          "clip": {
-            "url": "https://audio.streetthai.app/preview/free-time-activities/word-football-male-e929aee52d31.mp3",
-            "source": "preview",
-            "timing": {
-              "starts": [0.18, 0.56],
-              "ends": [0.56, 0.86],
-              "length": 1.1
-            }
-          }
-        },
-        "female": {
-          "thai": "เตะบอล",
-          "syllables": [
-            {
-              "soundSpelling": "dtè",
-              "tone": "low",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "bɔn",
-              "tone": "mid",
-              "joinsNext": false
-            }
-          ],
-          "wordMeanings": ["kick", "ball"],
-          "clip": {
-            "url": "https://audio.streetthai.app/preview/free-time-activities/word-football-female-433f2455846d.mp3",
-            "source": "preview",
-            "timing": {
-              "starts": [0.06, 0.48],
-              "ends": [0.48, 0.88],
-              "length": 1.07
-            }
-          }
-        }
-      }
-    },
-    {
-      "id": "word-watching-films",
-      "status": "generated",
-      "meaning": "watch a film",
-      "lines": {
-        "male": {
-          "thai": "ดูหนัง",
-          "syllables": [
-            {
-              "soundSpelling": "duu",
-              "tone": "mid",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "nǎng",
-              "tone": "rising",
-              "joinsNext": false
-            }
-          ],
-          "wordMeanings": ["watch", "film"],
-          "clip": {
-            "url": "https://audio.streetthai.app/preview/free-time-activities/word-watching-films-male-1bf2459c39bc.mp3",
-            "source": "preview",
-            "timing": {
-              "starts": [0.16, 0.34],
-              "ends": [0.34, 0.78],
-              "length": 1.07
-            }
-          }
-        },
-        "female": {
-          "thai": "ดูหนัง",
-          "syllables": [
-            {
-              "soundSpelling": "duu",
-              "tone": "mid",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "nǎng",
-              "tone": "rising",
-              "joinsNext": false
-            }
-          ],
-          "wordMeanings": ["watch", "film"],
-          "clip": {
-            "url": "https://audio.streetthai.app/preview/free-time-activities/word-watching-films-female-ee937e46c7af.mp3",
-            "source": "preview",
-            "timing": {
-              "starts": [0.18, 0.4],
-              "ends": [0.4, 0.92],
-              "length": 1.1
-            }
-          }
-        }
-      }
-    },
-    {
-      "id": "word-listening-to-music",
-      "status": "generated",
-      "meaning": "listen to music",
-      "lines": {
-        "male": {
-          "thai": "ฟังเพลง",
-          "syllables": [
-            {
-              "soundSpelling": "fang",
-              "tone": "mid",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "pleeng",
-              "tone": "mid",
-              "joinsNext": false
-            }
-          ],
-          "wordMeanings": ["listen", "song"],
-          "clip": {
-            "url": "https://audio.streetthai.app/preview/free-time-activities/word-listening-to-music-male-0414db5243cb.mp3",
-            "source": "preview",
-            "timing": {
-              "starts": [0.16, 0.42],
-              "ends": [0.4, 0.98],
-              "length": 1.28
-            }
-          }
-        },
-        "female": {
-          "thai": "ฟังเพลง",
-          "syllables": [
-            {
-              "soundSpelling": "fang",
-              "tone": "mid",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "pleeng",
-              "tone": "mid",
-              "joinsNext": false
-            }
-          ],
-          "wordMeanings": ["listen", "song"],
-          "clip": {
-            "url": "https://audio.streetthai.app/preview/free-time-activities/word-listening-to-music-female-01cfc914af18.mp3",
-            "source": "preview",
-            "timing": {
-              "starts": [0.16, 0.42],
-              "ends": [0.4, 1.06],
-              "length": 1.23
-            }
-          }
-        }
-      }
-    },
-    {
       "id": "word-taking-photos",
       "status": "generated",
       "meaning": "take photos",
@@ -478,63 +603,6 @@
       }
     },
     {
-      "id": "word-travel",
-      "status": "generated",
-      "meaning": "go out, go on a trip",
-      "lines": {
-        "male": {
-          "thai": "ไปเที่ยว",
-          "syllables": [
-            {
-              "soundSpelling": "bpai",
-              "tone": "mid",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "tîao",
-              "tone": "falling",
-              "joinsNext": false
-            }
-          ],
-          "wordMeanings": ["go", "sightsee"],
-          "clip": {
-            "url": "https://audio.streetthai.app/preview/free-time-activities/word-travel-male-4d08e30c67e7.mp3",
-            "source": "preview",
-            "timing": {
-              "starts": [0.18, 0.38],
-              "ends": [0.38, 0.9],
-              "length": 1.12
-            }
-          }
-        },
-        "female": {
-          "thai": "ไปเที่ยว",
-          "syllables": [
-            {
-              "soundSpelling": "bpai",
-              "tone": "mid",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "tîao",
-              "tone": "falling",
-              "joinsNext": false
-            }
-          ],
-          "wordMeanings": ["go", "sightsee"],
-          "clip": {
-            "url": "https://audio.streetthai.app/preview/free-time-activities/word-travel-female-a1fdb4795025.mp3",
-            "source": "preview",
-            "timing": {
-              "starts": [0.08, 0.32],
-              "ends": [0.28, 0.92],
-              "length": 1.07
-            }
-          }
-        }
-      }
-    },
-    {
       "id": "word-sing",
       "status": "generated",
       "meaning": "sing",
@@ -586,73 +654,6 @@
               "starts": [0.18, 0.46],
               "ends": [0.46, 1.04],
               "length": 1.18
-            }
-          }
-        }
-      }
-    },
-    {
-      "id": "word-yoga",
-      "status": "generated",
-      "meaning": "do yoga",
-      "lines": {
-        "male": {
-          "thai": "เล่นโยคะ",
-          "syllables": [
-            {
-              "soundSpelling": "lên",
-              "tone": "falling",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "yoo",
-              "tone": "mid",
-              "joinsNext": true
-            },
-            {
-              "soundSpelling": "ká",
-              "tone": "high",
-              "joinsNext": false
-            }
-          ],
-          "wordMeanings": ["play", "yoga"],
-          "clip": {
-            "url": "https://audio.streetthai.app/preview/free-time-activities/word-yoga-male-19470307b22d.mp3",
-            "source": "preview",
-            "timing": {
-              "starts": [0.16, 0.46, 0.74],
-              "ends": [0.46, 0.74, 0.96],
-              "length": 1.23
-            }
-          }
-        },
-        "female": {
-          "thai": "เล่นโยคะ",
-          "syllables": [
-            {
-              "soundSpelling": "lên",
-              "tone": "falling",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "yoo",
-              "tone": "mid",
-              "joinsNext": true
-            },
-            {
-              "soundSpelling": "ká",
-              "tone": "high",
-              "joinsNext": false
-            }
-          ],
-          "wordMeanings": ["play", "yoga"],
-          "clip": {
-            "url": "https://audio.streetthai.app/preview/free-time-activities/word-yoga-female-a3c7930da5a6.mp3",
-            "source": "preview",
-            "timing": {
-              "starts": [0.18, 0.5, 0.82],
-              "ends": [0.5, 0.82, 1.12],
-              "length": 1.36
             }
           }
         }

@@ -39,6 +39,7 @@ const pages: Readonly<Record<string, readonly [address: string, name: string]>> 
   "/earlier": ["/earlier", "Phrases from earlier days"],
   "/sounds": ["/sounds", "How to read the sounds"],
   "/hello": ["/hello", "Your first conversation"],
+  "/stall": ["/stall", "Talk at the drinks stall"],
   "/plans": ["/plans", "90-Day Thailand Pass"],
   "/settings/account": ["/settings/account", "Account"],
   "/settings/help": ["/settings/help", "Help and legal"],

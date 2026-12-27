@@ -11,6 +11,7 @@ import {
   wordGroups,
 } from "@streetthai/content";
 import { committedLibrary } from "@streetthai/content/committed";
+import { hobbyUses } from "@streetthai/content/verb-lines";
 import frozenLibrary from "../../../src/content/fixtures/frozen-library.json";
 import greetings from "../lib/data/library/texts/greetings.json";
 import introducingYourself from "../lib/data/library/texts/introducing-yourself.json";
@@ -316,6 +317,19 @@ test("each Word Set has its place in one group of the list, and no group names a
 test("a set of pairs is in the library and has no word without its partner", () => {
   const sets = setsOfPairs.map((id) => wordSets.find((set) => set.id === id));
   expect(sets.map((set) => (set?.words.length ?? 1) % 2)).toEqual(setsOfPairs.map(() => 0));
+});
+
+test("each word of the Hobbies has two or three lines, in the order of the set, and every recorded line is there", () => {
+  const set = wordSets.find(({ id }) => id === "free-time-activities");
+  expect(Object.keys(hobbyUses)).toEqual(set?.words.map(({ id }) => id));
+  const uses = Object.values(hobbyUses);
+  expect(uses.filter(({ length }) => length < 2 || length > 3)).toEqual([]);
+  const missing = uses.flat().filter((use) => {
+    if ("line" in use) return false;
+    const phrase = phrases.find(({ id }) => id === ("phrase" in use ? use.phrase : use.to));
+    return phrase === undefined || ("answer" in use && !phrase.replies.includes(use.answer));
+  });
+  expect(missing).toEqual([]);
 });
 
 test("each Word Set stands in the Topic it was given", () => {

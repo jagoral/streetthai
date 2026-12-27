@@ -4614,7 +4614,7 @@
             "Said to: Someone you have just met. Address: Their nickname once you know it. Before that, older sibling when unsure.",
             "They may reply: What can you cook?",
             "They may reply: Me too!",
-            "What a Learner swaps in: any activity from the Word Set Free-time activities",
+            "What a Learner swaps in: any activity from the Word Set Hobbies",
             "From an earlier review: In the first reply, can means to know how to do something, which is another word than being allowed to. The tip, in exactly these words: Put any activity after chɔ̂ɔp, like."
           ]
         },
@@ -11964,90 +11964,182 @@
     },
     {
       "id": "free-time-activities",
-      "title": "Free-time activities",
+      "title": "Hobbies",
       "nativeReads": "sample",
       "isTestOnly": false,
       "items": [
         {
           "kind": "word",
-          "id": "word-cooking",
-          "situation": "The Word Set \"Free-time activities\"",
-          "intent": "Say \"cook\" on its own.",
-          "sentence": "statement"
+          "id": "word-travel",
+          "situation": "The Word Set \"Hobbies\"",
+          "intent": "Say \"go out, go on a trip\" on its own.",
+          "sentence": "statement",
+          "notes": ["Mâi-kɔ̂i chɔ̂ɔp, don't really like, is softer than mâi chɔ̂ɔp, don't like."]
         },
         {
           "kind": "word",
-          "id": "word-reading",
-          "situation": "The Word Set \"Free-time activities\"",
-          "intent": "Say \"read\" on its own.",
-          "sentence": "statement"
+          "id": "word-go-to-the-sea",
+          "situation": "The Word Set \"Hobbies\"",
+          "intent": "Say \"go to the sea\" on its own.",
+          "sentence": "statement",
+          "notes": ["Mâi-kɔ̂i chɔ̂ɔp, don't really like, is softer than mâi chɔ̂ɔp, don't like."]
         },
         {
           "kind": "word",
-          "id": "word-swim",
-          "situation": "The Word Set \"Free-time activities\"",
-          "intent": "Say \"swim\" on its own.",
-          "sentence": "statement"
+          "id": "word-go-to-cafes",
+          "situation": "The Word Set \"Hobbies\"",
+          "intent": "Say \"go to cafés\" on its own.",
+          "sentence": "statement",
+          "notes": ["Mâi-kɔ̂i chɔ̂ɔp, don't really like, is softer than mâi chɔ̂ɔp, don't like."]
         },
         {
           "kind": "word",
-          "id": "word-run",
-          "situation": "The Word Set \"Free-time activities\"",
-          "intent": "Say \"run\" on its own.",
-          "sentence": "statement"
-        },
-        {
-          "kind": "word",
-          "id": "word-football",
-          "situation": "The Word Set \"Free-time activities\"",
-          "intent": "Say \"play football\" on its own.",
-          "sentence": "statement"
-        },
-        {
-          "kind": "word",
-          "id": "word-watching-films",
-          "situation": "The Word Set \"Free-time activities\"",
-          "intent": "Say \"watch a film\" on its own.",
-          "sentence": "statement"
+          "id": "word-walk-around-markets",
+          "situation": "The Word Set \"Hobbies\"",
+          "intent": "Say \"walk around markets\" on its own.",
+          "sentence": "statement",
+          "notes": ["Mâi-kɔ̂i chɔ̂ɔp, don't really like, is softer than mâi chɔ̂ɔp, don't like."]
         },
         {
           "kind": "word",
           "id": "word-listening-to-music",
-          "situation": "The Word Set \"Free-time activities\"",
+          "situation": "The Word Set \"Hobbies\"",
           "intent": "Say \"listen to music\" on its own.",
-          "sentence": "statement"
+          "sentence": "statement",
+          "notes": ["Mâi-kɔ̂i chɔ̂ɔp, don't really like, is softer than mâi chɔ̂ɔp, don't like."]
         },
         {
           "kind": "word",
-          "id": "word-taking-photos",
-          "situation": "The Word Set \"Free-time activities\"",
-          "intent": "Say \"take photos\" on its own.",
-          "sentence": "statement"
+          "id": "word-watching-films",
+          "situation": "The Word Set \"Hobbies\"",
+          "intent": "Say \"watch a film\" on its own.",
+          "sentence": "statement",
+          "notes": ["Mâi-kɔ̂i chɔ̂ɔp, don't really like, is softer than mâi chɔ̂ɔp, don't like."]
         },
         {
           "kind": "word",
-          "id": "word-travel",
-          "situation": "The Word Set \"Free-time activities\"",
-          "intent": "Say \"go out, go on a trip\" on its own.",
-          "sentence": "statement"
+          "id": "word-watch-series",
+          "situation": "The Word Set \"Hobbies\"",
+          "intent": "Say \"watch a series\" on its own.",
+          "sentence": "statement",
+          "notes": ["Mâi-kɔ̂i chɔ̂ɔp, don't really like, is softer than mâi chɔ̂ɔp, don't like."]
         },
         {
           "kind": "word",
-          "id": "word-sing",
-          "situation": "The Word Set \"Free-time activities\"",
-          "intent": "Say \"sing\" on its own.",
-          "sentence": "statement"
+          "id": "word-football",
+          "situation": "The Word Set \"Hobbies\"",
+          "intent": "Say \"play football\" on its own.",
+          "sentence": "statement",
+          "notes": ["Mâi-kɔ̂i chɔ̂ɔp, don't really like, is softer than mâi chɔ̂ɔp, don't like."]
+        },
+        {
+          "kind": "word",
+          "id": "word-watch-football",
+          "situation": "The Word Set \"Hobbies\"",
+          "intent": "Say \"watch football\" on its own.",
+          "sentence": "statement",
+          "notes": ["Mâi-kɔ̂i chɔ̂ɔp, don't really like, is softer than mâi chɔ̂ɔp, don't like."]
+        },
+        {
+          "kind": "word",
+          "id": "word-do-muay-thai",
+          "situation": "The Word Set \"Hobbies\"",
+          "intent": "Say \"do Muay Thai\" on its own.",
+          "sentence": "statement",
+          "notes": ["Mâi-kɔ̂i chɔ̂ɔp, don't really like, is softer than mâi chɔ̂ɔp, don't like."]
+        },
+        {
+          "kind": "word",
+          "id": "word-watch-muay-thai",
+          "situation": "The Word Set \"Hobbies\"",
+          "intent": "Say \"watch Muay Thai\" on its own.",
+          "sentence": "statement",
+          "notes": ["Mâi-kɔ̂i chɔ̂ɔp, don't really like, is softer than mâi chɔ̂ɔp, don't like."]
+        },
+        {
+          "kind": "word",
+          "id": "word-go-to-the-gym",
+          "situation": "The Word Set \"Hobbies\"",
+          "intent": "Say \"go to the gym\" on its own.",
+          "sentence": "statement",
+          "notes": ["Mâi-kɔ̂i chɔ̂ɔp, don't really like, is softer than mâi chɔ̂ɔp, don't like."]
+        },
+        {
+          "kind": "word",
+          "id": "word-run",
+          "situation": "The Word Set \"Hobbies\"",
+          "intent": "Say \"run\" on its own.",
+          "sentence": "statement",
+          "notes": ["Mâi-kɔ̂i chɔ̂ɔp, don't really like, is softer than mâi chɔ̂ɔp, don't like."]
+        },
+        {
+          "kind": "word",
+          "id": "word-swim",
+          "situation": "The Word Set \"Hobbies\"",
+          "intent": "Say \"swim\" on its own.",
+          "sentence": "statement",
+          "notes": ["Mâi-kɔ̂i chɔ̂ɔp, don't really like, is softer than mâi chɔ̂ɔp, don't like."]
         },
         {
           "kind": "word",
           "id": "word-yoga",
-          "situation": "The Word Set \"Free-time activities\"",
+          "situation": "The Word Set \"Hobbies\"",
           "intent": "Say \"do yoga\" on its own.",
-          "sentence": "statement"
+          "sentence": "statement",
+          "notes": ["Mâi-kɔ̂i chɔ̂ɔp, don't really like, is softer than mâi chɔ̂ɔp, don't like."]
+        },
+        {
+          "kind": "word",
+          "id": "word-hike",
+          "situation": "The Word Set \"Hobbies\"",
+          "intent": "Say \"hike\" on its own.",
+          "sentence": "statement",
+          "notes": ["Mâi-kɔ̂i chɔ̂ɔp, don't really like, is softer than mâi chɔ̂ɔp, don't like."]
+        },
+        {
+          "kind": "word",
+          "id": "word-play-games",
+          "situation": "The Word Set \"Hobbies\"",
+          "intent": "Say \"play games\" on its own.",
+          "sentence": "statement",
+          "notes": ["Mâi-kɔ̂i chɔ̂ɔp, don't really like, is softer than mâi chɔ̂ɔp, don't like."]
+        },
+        {
+          "kind": "word",
+          "id": "word-cooking",
+          "situation": "The Word Set \"Hobbies\"",
+          "intent": "Say \"cook\" on its own.",
+          "sentence": "statement",
+          "notes": ["Mâi-kɔ̂i chɔ̂ɔp, don't really like, is softer than mâi chɔ̂ɔp, don't like."]
+        },
+        {
+          "kind": "word",
+          "id": "word-reading",
+          "situation": "The Word Set \"Hobbies\"",
+          "intent": "Say \"read\" on its own.",
+          "sentence": "statement",
+          "notes": ["Mâi-kɔ̂i chɔ̂ɔp, don't really like, is softer than mâi chɔ̂ɔp, don't like."]
+        },
+        {
+          "kind": "word",
+          "id": "word-taking-photos",
+          "situation": "The Word Set \"Hobbies\"",
+          "intent": "Say \"take photos\" on its own.",
+          "sentence": "statement",
+          "notes": ["Mâi-kɔ̂i chɔ̂ɔp, don't really like, is softer than mâi chɔ̂ɔp, don't like."]
+        },
+        {
+          "kind": "word",
+          "id": "word-sing",
+          "situation": "The Word Set \"Hobbies\"",
+          "intent": "Say \"sing\" on its own.",
+          "sentence": "statement",
+          "notes": ["Mâi-kɔ̂i chɔ̂ɔp, don't really like, is softer than mâi chɔ̂ɔp, don't like."]
         }
       ],
       "buildUps": [],
       "wordSet": {
+        "note": "Mâi-kɔ̂i chɔ̂ɔp, don't really like, is softer than mâi chɔ̂ɔp, don't like.",
         "endsOn": "like-cooking"
       }
     },
@@ -15337,6 +15429,582 @@
           "notes": [
             "It is a whole sentence. End the line with *.",
             "The line means: Is it a long wait?",
+            "Use only these words. It is the shortest line that people really say here."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "hobby-not-really-travel",
+          "situation": "Somebody you have just met talks about going on trips. It is not for you, and you say so gently.",
+          "intent": "Say that you do not like going on trips much: not really, like, then the everyday words for the activity, as its word card says them.",
+          "sentence": "statement",
+          "notes": [
+            "It is a whole sentence. End the line with *.",
+            "The line means: I don't really like going on trips",
+            "Use only these words. It is the shortest line that people really say here."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "hobby-ask-travel",
+          "situation": "You have just met somebody and ask about their free time.",
+          "intent": "Ask it as people really do: like, go on a trip, and the question word. The activity is said as on its word card.",
+          "sentence": "question",
+          "notes": [
+            "It is a whole sentence. End the line with *.",
+            "The line means: Do you like going on trips?",
+            "Use only these words. It is the shortest line that people really say here."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "hobby-like-sea",
+          "situation": "Somebody you have just met asks what you like to do.",
+          "intent": "Say that you like going to the sea: like, then the everyday words for the activity, as its word card says them.",
+          "sentence": "statement",
+          "notes": [
+            "It is a whole sentence. End the line with *.",
+            "The line means: I like going to the sea",
+            "Use only these words. It is the shortest line that people really say here."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "hobby-not-really-sea",
+          "situation": "Somebody you have just met talks about going to the sea. It is not for you, and you say so gently.",
+          "intent": "Say that you do not like going to the sea much: not really, like, then the everyday words for the activity, as its word card says them.",
+          "sentence": "statement",
+          "notes": [
+            "It is a whole sentence. End the line with *.",
+            "The line means: I don't really like going to the sea",
+            "Use only these words. It is the shortest line that people really say here."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "hobby-ask-sea",
+          "situation": "You have just met somebody and ask about their free time.",
+          "intent": "Ask it as people really do: like, go, sea, and the question word. The activity is said as on its word card.",
+          "sentence": "question",
+          "notes": [
+            "It is a whole sentence. End the line with *.",
+            "The line means: Do you like going to the sea?",
+            "Use only these words. It is the shortest line that people really say here."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "hobby-like-cafes",
+          "situation": "Somebody you have just met asks what you like to do.",
+          "intent": "Say that you like going to cafés: like, then the everyday words for the activity, as its word card says them.",
+          "sentence": "statement",
+          "notes": [
+            "It is a whole sentence. End the line with *.",
+            "The line means: I like going to cafés",
+            "Use only these words. It is the shortest line that people really say here."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "hobby-not-really-cafes",
+          "situation": "Somebody you have just met talks about going to cafés. It is not for you, and you say so gently.",
+          "intent": "Say that you do not like going to cafés much: not really, like, then the everyday words for the activity, as its word card says them.",
+          "sentence": "statement",
+          "notes": [
+            "It is a whole sentence. End the line with *.",
+            "The line means: I don't really like going to cafés",
+            "Use only these words. It is the shortest line that people really say here."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "hobby-ask-cafes",
+          "situation": "You have just met somebody and ask about their free time.",
+          "intent": "Ask it as people really do: like, go, café, and the question word. The activity is said as on its word card.",
+          "sentence": "question",
+          "notes": [
+            "It is a whole sentence. End the line with *.",
+            "The line means: Do you like going to cafés?",
+            "Use only these words. It is the shortest line that people really say here."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "hobby-like-markets",
+          "situation": "Somebody you have just met asks what you like to do.",
+          "intent": "Say that you like walking around markets: like, then the everyday words for the activity, as its word card says them.",
+          "sentence": "statement",
+          "notes": [
+            "It is a whole sentence. End the line with *.",
+            "The line means: I like walking around markets",
+            "Use only these words. It is the shortest line that people really say here."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "hobby-not-really-markets",
+          "situation": "Somebody you have just met talks about walking around markets. It is not for you, and you say so gently.",
+          "intent": "Say that you do not like walking around markets much: not really, like, then the everyday words for the activity, as its word card says them.",
+          "sentence": "statement",
+          "notes": [
+            "It is a whole sentence. End the line with *.",
+            "The line means: I don't really like walking around markets",
+            "Use only these words. It is the shortest line that people really say here."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "hobby-ask-markets",
+          "situation": "You have just met somebody and ask about their free time.",
+          "intent": "Ask it as people really do: like, walk, market, and the question word. The activity is said as on its word card.",
+          "sentence": "question",
+          "notes": [
+            "It is a whole sentence. End the line with *.",
+            "The line means: Do you like walking around markets?",
+            "Use only these words. It is the shortest line that people really say here."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "hobby-not-really-music",
+          "situation": "Somebody you have just met talks about listening to music. It is not for you, and you say so gently.",
+          "intent": "Say that you do not like listening to music much: not really, like, then the everyday words for the activity, as its word card says them.",
+          "sentence": "statement",
+          "notes": [
+            "It is a whole sentence. End the line with *.",
+            "The line means: I don't really like listening to music",
+            "Use only these words. It is the shortest line that people really say here."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "hobby-like-films",
+          "situation": "Somebody you have just met asks what you like to do.",
+          "intent": "Say that you like watching films: like, then the everyday words for the activity, as its word card says them.",
+          "sentence": "statement",
+          "notes": [
+            "It is a whole sentence. End the line with *.",
+            "The line means: I like watching films",
+            "Use only these words. It is the shortest line that people really say here."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "hobby-not-really-films",
+          "situation": "Somebody you have just met talks about watching films. It is not for you, and you say so gently.",
+          "intent": "Say that you do not like watching films much: not really, like, then the everyday words for the activity, as its word card says them.",
+          "sentence": "statement",
+          "notes": [
+            "It is a whole sentence. End the line with *.",
+            "The line means: I don't really like watching films",
+            "Use only these words. It is the shortest line that people really say here."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "hobby-like-series",
+          "situation": "Somebody you have just met asks what you like to do.",
+          "intent": "Say that you like watching series: like, then the everyday words for the activity, as its word card says them.",
+          "sentence": "statement",
+          "notes": [
+            "It is a whole sentence. End the line with *.",
+            "The line means: I like watching series",
+            "Use only these words. It is the shortest line that people really say here."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "hobby-not-really-series",
+          "situation": "Somebody you have just met talks about watching series. It is not for you, and you say so gently.",
+          "intent": "Say that you do not like watching series much: not really, like, then the everyday words for the activity, as its word card says them.",
+          "sentence": "statement",
+          "notes": [
+            "It is a whole sentence. End the line with *.",
+            "The line means: I don't really like watching series",
+            "Use only these words. It is the shortest line that people really say here."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "hobby-ask-series",
+          "situation": "You have just met somebody and ask about their free time.",
+          "intent": "Ask it as people really do: like, watch, series, and the question word. The activity is said as on its word card.",
+          "sentence": "question",
+          "notes": [
+            "It is a whole sentence. End the line with *.",
+            "The line means: Do you like watching series?",
+            "Use only these words. It is the shortest line that people really say here."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "hobby-like-football",
+          "situation": "Somebody you have just met asks what you like to do.",
+          "intent": "Say that you like playing football: like, then the everyday words for the activity, as its word card says them.",
+          "sentence": "statement",
+          "notes": [
+            "It is a whole sentence. End the line with *.",
+            "The line means: I like playing football",
+            "Use only these words. It is the shortest line that people really say here."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "hobby-not-really-football",
+          "situation": "Somebody you have just met talks about playing football. It is not for you, and you say so gently.",
+          "intent": "Say that you do not like playing football much: not really, like, then the everyday words for the activity, as its word card says them.",
+          "sentence": "statement",
+          "notes": [
+            "It is a whole sentence. End the line with *.",
+            "The line means: I don't really like playing football",
+            "Use only these words. It is the shortest line that people really say here."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "hobby-like-watch-football",
+          "situation": "Somebody you have just met asks what you like to do.",
+          "intent": "Say that you like watching football: like, then the everyday words for the activity, as its word card says them.",
+          "sentence": "statement",
+          "notes": [
+            "It is a whole sentence. End the line with *.",
+            "The line means: I like watching football",
+            "Use only these words. It is the shortest line that people really say here."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "hobby-not-really-watch-football",
+          "situation": "Somebody you have just met talks about watching football. It is not for you, and you say so gently.",
+          "intent": "Say that you do not like watching football much: not really, like, then the everyday words for the activity, as its word card says them.",
+          "sentence": "statement",
+          "notes": [
+            "It is a whole sentence. End the line with *.",
+            "The line means: I don't really like watching football",
+            "Use only these words. It is the shortest line that people really say here."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "hobby-ask-watch-football",
+          "situation": "You have just met somebody and ask about their free time.",
+          "intent": "Ask it as people really do: like, watch, ball, and the question word. The activity is said as on its word card.",
+          "sentence": "question",
+          "notes": [
+            "It is a whole sentence. End the line with *.",
+            "The line means: Do you like watching football?",
+            "Use only these words. It is the shortest line that people really say here."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "hobby-like-muay-thai",
+          "situation": "Somebody you have just met asks what you like to do.",
+          "intent": "Say that you like doing Muay Thai: like, then the everyday words for the activity, as its word card says them.",
+          "sentence": "statement",
+          "notes": [
+            "It is a whole sentence. End the line with *.",
+            "The line means: I like doing Muay Thai",
+            "Use only these words. It is the shortest line that people really say here."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "hobby-not-really-muay-thai",
+          "situation": "Somebody you have just met talks about doing Muay Thai. It is not for you, and you say so gently.",
+          "intent": "Say that you do not like doing Muay Thai much: not really, like, then the everyday words for the activity, as its word card says them.",
+          "sentence": "statement",
+          "notes": [
+            "It is a whole sentence. End the line with *.",
+            "The line means: I don't really like doing Muay Thai",
+            "Use only these words. It is the shortest line that people really say here."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "hobby-like-watch-muay-thai",
+          "situation": "Somebody you have just met asks what you like to do.",
+          "intent": "Say that you like watching Muay Thai: like, then the everyday words for the activity, as its word card says them.",
+          "sentence": "statement",
+          "notes": [
+            "It is a whole sentence. End the line with *.",
+            "The line means: I like watching Muay Thai",
+            "Use only these words. It is the shortest line that people really say here."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "hobby-not-really-watch-muay-thai",
+          "situation": "Somebody you have just met talks about watching Muay Thai. It is not for you, and you say so gently.",
+          "intent": "Say that you do not like watching Muay Thai much: not really, like, then the everyday words for the activity, as its word card says them.",
+          "sentence": "statement",
+          "notes": [
+            "It is a whole sentence. End the line with *.",
+            "The line means: I don't really like watching Muay Thai",
+            "Use only these words. It is the shortest line that people really say here."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "hobby-ask-watch-muay-thai",
+          "situation": "You have just met somebody and ask about their free time.",
+          "intent": "Ask it as people really do: like, watch, boxing, and the question word. The activity is said as on its word card.",
+          "sentence": "question",
+          "notes": [
+            "It is a whole sentence. End the line with *.",
+            "The line means: Do you like watching Muay Thai?",
+            "Use only these words. It is the shortest line that people really say here."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "hobby-like-gym",
+          "situation": "Somebody you have just met asks what you like to do.",
+          "intent": "Say that you like going to the gym: like, then the everyday words for the activity, as its word card says them.",
+          "sentence": "statement",
+          "notes": [
+            "It is a whole sentence. End the line with *.",
+            "The line means: I like going to the gym",
+            "Use only these words. It is the shortest line that people really say here."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "hobby-not-really-gym",
+          "situation": "Somebody you have just met talks about going to the gym. It is not for you, and you say so gently.",
+          "intent": "Say that you do not like going to the gym much: not really, like, then the everyday words for the activity, as its word card says them.",
+          "sentence": "statement",
+          "notes": [
+            "It is a whole sentence. End the line with *.",
+            "The line means: I don't really like going to the gym",
+            "Use only these words. It is the shortest line that people really say here."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "hobby-like-running",
+          "situation": "Somebody you have just met asks what you like to do.",
+          "intent": "Say that you like running: like, then the everyday words for the activity, as its word card says them.",
+          "sentence": "statement",
+          "notes": [
+            "It is a whole sentence. End the line with *.",
+            "The line means: I like running",
+            "Use only these words. It is the shortest line that people really say here."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "hobby-not-really-running",
+          "situation": "Somebody you have just met talks about running. It is not for you, and you say so gently.",
+          "intent": "Say that you do not like running much: not really, like, then the everyday words for the activity, as its word card says them.",
+          "sentence": "statement",
+          "notes": [
+            "It is a whole sentence. End the line with *.",
+            "The line means: I don't really like running",
+            "Use only these words. It is the shortest line that people really say here."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "hobby-like-swimming",
+          "situation": "Somebody you have just met asks what you like to do.",
+          "intent": "Say that you like swimming: like, then the everyday words for the activity, as its word card says them.",
+          "sentence": "statement",
+          "notes": [
+            "It is a whole sentence. End the line with *.",
+            "The line means: I like swimming",
+            "Use only these words. It is the shortest line that people really say here."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "hobby-not-really-swimming",
+          "situation": "Somebody you have just met talks about swimming. It is not for you, and you say so gently.",
+          "intent": "Say that you do not like swimming much: not really, like, then the everyday words for the activity, as its word card says them.",
+          "sentence": "statement",
+          "notes": [
+            "It is a whole sentence. End the line with *.",
+            "The line means: I don't really like swimming",
+            "Use only these words. It is the shortest line that people really say here."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "hobby-like-yoga",
+          "situation": "Somebody you have just met asks what you like to do.",
+          "intent": "Say that you like doing yoga: like, then the everyday words for the activity, as its word card says them.",
+          "sentence": "statement",
+          "notes": [
+            "It is a whole sentence. End the line with *.",
+            "The line means: I like doing yoga",
+            "Use only these words. It is the shortest line that people really say here."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "hobby-not-really-yoga",
+          "situation": "Somebody you have just met talks about doing yoga. It is not for you, and you say so gently.",
+          "intent": "Say that you do not like doing yoga much: not really, like, then the everyday words for the activity, as its word card says them.",
+          "sentence": "statement",
+          "notes": [
+            "It is a whole sentence. End the line with *.",
+            "The line means: I don't really like doing yoga",
+            "Use only these words. It is the shortest line that people really say here."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "hobby-like-hiking",
+          "situation": "Somebody you have just met asks what you like to do.",
+          "intent": "Say that you like hiking: like, then the everyday words for the activity, as its word card says them.",
+          "sentence": "statement",
+          "notes": [
+            "It is a whole sentence. End the line with *.",
+            "The line means: I like hiking",
+            "Use only these words. It is the shortest line that people really say here."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "hobby-not-really-hiking",
+          "situation": "Somebody you have just met talks about hiking. It is not for you, and you say so gently.",
+          "intent": "Say that you do not like hiking much: not really, like, then the everyday words for the activity, as its word card says them.",
+          "sentence": "statement",
+          "notes": [
+            "It is a whole sentence. End the line with *.",
+            "The line means: I don't really like hiking",
+            "Use only these words. It is the shortest line that people really say here."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "hobby-like-games",
+          "situation": "Somebody you have just met asks what you like to do.",
+          "intent": "Say that you like playing games: like, then the everyday words for the activity, as its word card says them.",
+          "sentence": "statement",
+          "notes": [
+            "It is a whole sentence. End the line with *.",
+            "The line means: I like playing games",
+            "Use only these words. It is the shortest line that people really say here."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "hobby-not-really-games",
+          "situation": "Somebody you have just met talks about playing games. It is not for you, and you say so gently.",
+          "intent": "Say that you do not like playing games much: not really, like, then the everyday words for the activity, as its word card says them.",
+          "sentence": "statement",
+          "notes": [
+            "It is a whole sentence. End the line with *.",
+            "The line means: I don't really like playing games",
+            "Use only these words. It is the shortest line that people really say here."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "hobby-ask-games",
+          "situation": "You have just met somebody and ask about their free time.",
+          "intent": "Ask it as people really do: like, play, game, and the question word. The activity is said as on its word card.",
+          "sentence": "question",
+          "notes": [
+            "It is a whole sentence. End the line with *.",
+            "The line means: Do you like playing games?",
+            "Use only these words. It is the shortest line that people really say here."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "hobby-not-really-cooking",
+          "situation": "Somebody you have just met talks about cooking. It is not for you, and you say so gently.",
+          "intent": "Say that you do not like cooking much: not really, like, then the everyday words for the activity, as its word card says them.",
+          "sentence": "statement",
+          "notes": [
+            "It is a whole sentence. End the line with *.",
+            "The line means: I don't really like cooking",
+            "Use only these words. It is the shortest line that people really say here."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "hobby-ask-cook",
+          "situation": "You have just met somebody and ask about their free time.",
+          "intent": "Ask it as people really do: make food, know how to, and the question word. The activity is said as on its word card.",
+          "sentence": "question",
+          "notes": [
+            "It is a whole sentence. End the line with *.",
+            "The line means: Can you cook?",
+            "Use only these words. It is the shortest line that people really say here."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "hobby-like-reading",
+          "situation": "Somebody you have just met asks what you like to do.",
+          "intent": "Say that you like reading: like, then the everyday words for the activity, as its word card says them.",
+          "sentence": "statement",
+          "notes": [
+            "It is a whole sentence. End the line with *.",
+            "The line means: I like reading",
+            "Use only these words. It is the shortest line that people really say here."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "hobby-not-really-reading",
+          "situation": "Somebody you have just met talks about reading. It is not for you, and you say so gently.",
+          "intent": "Say that you do not like reading much: not really, like, then the everyday words for the activity, as its word card says them.",
+          "sentence": "statement",
+          "notes": [
+            "It is a whole sentence. End the line with *.",
+            "The line means: I don't really like reading",
+            "Use only these words. It is the shortest line that people really say here."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "hobby-like-photos",
+          "situation": "Somebody you have just met asks what you like to do.",
+          "intent": "Say that you like taking photos: like, then the everyday words for the activity, as its word card says them.",
+          "sentence": "statement",
+          "notes": [
+            "It is a whole sentence. End the line with *.",
+            "The line means: I like taking photos",
+            "Use only these words. It is the shortest line that people really say here."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "hobby-not-really-photos",
+          "situation": "Somebody you have just met talks about taking photos. It is not for you, and you say so gently.",
+          "intent": "Say that you do not like taking photos much: not really, like, then the everyday words for the activity, as its word card says them.",
+          "sentence": "statement",
+          "notes": [
+            "It is a whole sentence. End the line with *.",
+            "The line means: I don't really like taking photos",
+            "Use only these words. It is the shortest line that people really say here."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "hobby-like-singing",
+          "situation": "Somebody you have just met asks what you like to do.",
+          "intent": "Say that you like singing: like, then the everyday words for the activity, as its word card says them.",
+          "sentence": "statement",
+          "notes": [
+            "It is a whole sentence. End the line with *.",
+            "The line means: I like singing",
+            "Use only these words. It is the shortest line that people really say here."
+          ]
+        },
+        {
+          "kind": "word",
+          "id": "hobby-not-really-singing",
+          "situation": "Somebody you have just met talks about singing. It is not for you, and you say so gently.",
+          "intent": "Say that you do not like singing much: not really, like, then the everyday words for the activity, as its word card says them.",
+          "sentence": "statement",
+          "notes": [
+            "It is a whole sentence. End the line with *.",
+            "The line means: I don't really like singing",
             "Use only these words. It is the shortest line that people really say here."
           ]
         }
