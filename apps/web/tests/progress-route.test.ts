@@ -15,7 +15,8 @@ import { migrate } from "drizzle-orm/pglite/migrator";
 import { fileURLToPath } from "node:url";
 import { beforeAll, beforeEach, describe, expect, test } from "vitest";
 
-const now = () => new Date("2026-12-27T09:00:00.000Z");
+const morning = () => new Date("2026-12-27T09:00:00.000Z");
+const evening = () => new Date("2026-12-27T19:00:00.000Z");
 const db = drizzle({ client: new PGlite() });
 
 const heard = (id: string) => ({
@@ -38,7 +39,7 @@ const post = (path: string, body: string, token?: string) =>
     body,
   });
 
-const startApi = () => {
+const startApi = (now = morning) => {
   const sent: OutgoingEmail[] = [];
   const lines: string[] = [];
   const app = createTestApi({
@@ -108,6 +109,7 @@ describe("progress of one account", () => {
     const ben = await signIn("ben@example.com");
     await exchange(ann, [heard("hello")]);
     const [annsRow] = await heldRows();
+    await exchange(ben, [heard("bye")]);
 
     const response = await app.handle(
       post(
@@ -117,7 +119,22 @@ describe("progress of one account", () => {
       ),
     );
 
-    expect(await response.json()).toMatchObject({ entries: [] });
+    expect(await response.json()).toMatchObject({ entries: [heard("bye")] });
+    expect(await (await exchange(ann, [])).json()).toMatchObject({ entries: [heard("hello")] });
+  });
+
+  test("keeps what a newer server wrote", async () => {
+    const { signIn, exchange } = startApi();
+    const token = await signIn("ann@example.com");
+    await exchange(token, []);
+    const newer = { kind: "from a newer server", id: "x" };
+    await db.update(progressSchema.learnerProgress).set({ entries: JSON.stringify([newer]) });
+
+    await exchange(token, [heard("hello")]);
+
+    expect((await heldRows()).map(({ entries }) => JSON.parse(entries))).toEqual([
+      [heard("hello"), newer],
+    ]);
   });
 
   test("is not written again when nothing is new", async () => {
@@ -126,7 +143,7 @@ describe("progress of one account", () => {
     await exchange(token, [heard("hello")]);
     const before = await heldRows();
 
-    await exchange(token, [heard("hello")]);
+    await startApi(evening).exchange(token, [heard("hello")]);
 
     expect(await heldRows()).toEqual(before);
   });
@@ -185,7 +202,7 @@ describe("after an account is deleted", () => {
     const answer = await drizzleProgressStore(db).exchange(
       row?.learnerId ?? "",
       { since: null, entries: [], unreadable: 0 },
-      now(),
+      morning(),
     );
 
     expect(row?.learnerId).toBeTruthy();
