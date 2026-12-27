@@ -1,0 +1,122 @@
+[data-picture="word-do-go"] {
+  .go-way {
+    transform: translate(83px, -3px) scale(1.15);
+  }
+
+  [data-step="1"] .go-way {
+    transform: translate(83px, -33px) scale(0.42);
+  }
+
+  [data-step="2"] .go-way {
+    opacity: 0;
+    transform: translate(83px, -50px) scale(0.24);
+  }
+
+  .go-over {
+    opacity: 0;
+    transform: translate(83px, -35px) scale(0.24);
+  }
+
+  .cat-tail {
+    transform-origin: 0 -12px;
+  }
+
+  .cat-leg {
+    transform-box: fill-box;
+    transform-origin: top;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    [data-step="0"][data-next] .cat-tail {
+      animation: cat-tail 700ms ease-in-out infinite alternate;
+    }
+
+    [data-step="1"]:not([data-next]) .go-way {
+      animation: go-away 1700ms cubic-bezier(0.3, 0.3, 0.4, 1) var(--voice-at) backwards;
+    }
+
+    [data-step="2"]:not([data-next]) .go-way {
+      animation: go-gone 1000ms linear var(--voice-at) backwards;
+    }
+
+    [data-step="2"]:not([data-next]) .go-over {
+      animation: go-over 700ms linear calc(var(--voice-at) + 1000ms);
+    }
+
+    :is([data-step="1"], [data-step="2"]):not([data-next]) {
+      & .go-gait {
+        animation: go-sway 210ms ease-in-out var(--voice-at) 8 alternate;
+      }
+
+      & .cat-leg {
+        animation: go-leg 210ms ease-in-out var(--voice-at) 8 alternate;
+      }
+
+      & .cat-leg:nth-of-type(2) {
+        animation-direction: alternate-reverse;
+      }
+
+      & .cat-tail {
+        animation: cat-tail 420ms ease-in-out var(--voice-at) 4 alternate;
+      }
+    }
+  }
+}
+
+@keyframes go-away {
+  from {
+    transform: translate(83px, -3px) scale(1.15);
+  }
+}
+
+@keyframes go-gone {
+  from {
+    opacity: 1;
+    transform: translate(83px, -33px) scale(0.42);
+  }
+
+  99% {
+    opacity: 1;
+  }
+}
+
+@keyframes go-over {
+  from {
+    opacity: 1;
+    transform: translate(83px, -50px) scale(0.24);
+  }
+
+  99% {
+    opacity: 1;
+  }
+}
+
+@keyframes go-sway {
+  from {
+    transform: rotate(-3deg);
+  }
+
+  to {
+    transform: rotate(3deg);
+  }
+}
+
+@keyframes go-leg {
+  from {
+    transform: scaleY(1);
+  }
+
+  to {
+    transform: scaleY(0.72);
+  }
+}
+
+@keyframes cat-tail {
+  from {
+    transform: rotate(-8deg);
+  }
+
+  to {
+    transform: rotate(10deg);
+  }
+}

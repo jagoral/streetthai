@@ -723,6 +723,91 @@
     "characters": 67,
     "credits": 33
   },
+  "thin-slice 2026-12-27T05:04:17.536Z": {
+    "characters": 63,
+    "credits": 31
+  },
+  "thin-slice 2026-12-27T05:14:20.234Z": {
+    "characters": 65,
+    "credits": 32
+  },
+  "thin-slice 2026-12-27T05:14:54.697Z": {
+    "characters": 233,
+    "credits": 111
+  },
+  "thin-slice 2026-12-27T05:15:24.778Z": {
+    "characters": 118,
+    "credits": 60
+  },
+  "thin-slice 2026-12-27T05:15:47.067Z": {
+    "characters": 158,
+    "credits": 75
+  },
+  "thin-slice 2026-12-27T05:16:14.113Z": {
+    "characters": 156,
+    "credits": 75
+  },
+  "thin-slice 2026-12-27T05:16:32.275Z": {
+    "characters": 264,
+    "credits": 130
+  },
+  "thin-slice 2026-12-27T05:16:46.167Z": {
+    "characters": 134,
+    "credits": 66
+  },
+  "thin-slice 2026-12-27T05:17:08.196Z": {
+    "characters": 193,
+    "credits": 95
+  },
+  "thin-slice 2026-12-27T05:17:54.320Z": {
+    "characters": 187,
+    "credits": 92,
+    "reserved": 3
+  },
+  "thin-slice 2026-12-27T05:20:20.913Z": {
+    "characters": 173,
+    "credits": 88
+  },
+  "thin-slice 2026-12-27T05:20:29.818Z": {
+    "characters": 159,
+    "credits": 76
+  },
+  "thin-slice 2026-12-27T05:20:39.930Z": {
+    "characters": 57,
+    "credits": 29
+  },
+  "thin-slice 2026-12-27T05:20:48.525Z": {
+    "characters": 65,
+    "credits": 32
+  },
+  "thin-slice 2026-12-27T05:20:57.274Z": {
+    "characters": 138,
+    "credits": 68
+  },
+  "thin-slice 2026-12-27T05:21:07.072Z": {
+    "characters": 77,
+    "credits": 37
+  },
+  "thin-slice 2026-12-27T05:21:13.952Z": {
+    "characters": 57,
+    "credits": 29
+  },
+  "thin-slice 2026-12-27T05:21:20.572Z": {
+    "characters": 65,
+    "credits": 32
+  },
+  "thin-slice 2026-12-27T05:22:18.787Z": {
+    "characters": 0,
+    "credits": 3
+  },
+  "thin-slice 2026-12-27T05:22:37.141Z": {
+    "characters": 32,
+    "credits": 16
+  },
+  "thin-slice 2026-12-27T05:22:48.745Z": {
+    "characters": 29,
+    "credits": 15
+  },
   "times 2026-12-25T09:46:41.640Z": {
     "characters": 496,
     "credits": 250
@@ -831,8 +916,8 @@
     "characters": 63,
     "credits": 30
   },
-  "thin-slice 2026-12-27T05:04:17.536Z": {
-    "characters": 63,
-    "credits": 31
+  "thin-slice 2026-12-27T05:22:56.232Z": {
+    "characters": 65,
+    "credits": 32
   }
 }

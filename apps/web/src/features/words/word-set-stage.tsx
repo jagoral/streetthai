@@ -201,6 +201,7 @@ export function WordSetStage({
             voice={voice}
             motion={motion}
             isStill={isStill}
+            hasTwoColumns={twoColumns}
             {...columns}
           />
         ) : (

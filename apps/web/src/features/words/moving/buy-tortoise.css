@@ -1,0 +1,105 @@
+[data-picture="word-do-buy"] {
+  .cat-asleep,
+  .buy-mango {
+    opacity: 0;
+  }
+
+  :is([data-step="1"], [data-step="2"]) .buy-mango-1 {
+    opacity: 1;
+    transform: translate(-106px, -9px);
+  }
+
+  [data-step="2"] .buy-mango-2 {
+    opacity: 1;
+    transform: translate(-94px, 2px);
+  }
+
+  :is([data-step="1"], [data-step="2"]):not([data-next]) .buy-coin,
+  [data-step="2"] .buy-coin {
+    opacity: 0;
+    transform: translate(15px, 1px);
+  }
+
+  :is([data-step="1"], [data-step="2"]) .buy-pile-1,
+  [data-step="2"] .buy-pile-2 {
+    opacity: 0;
+  }
+
+  .tortoise-eye {
+    transform-origin: 33px -21px;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    :is([data-step="1"], [data-step="2"]):not([data-next]) .buy-coin {
+      animation: buy-pay 800ms ease-in-out var(--voice-at) backwards;
+    }
+
+    [data-step="1"]:not([data-next]) .buy-pile-1,
+    [data-step="2"]:not([data-next]) .buy-pile-2 {
+      transition: opacity 1ms linear calc(var(--voice-at) + 860ms);
+    }
+
+    [data-step="1"]:not([data-next]) .buy-mango-1,
+    [data-step="2"]:not([data-next]) .buy-mango-2 {
+      animation: buy-get 1000ms ease-in-out calc(var(--voice-at) + 750ms) backwards;
+    }
+
+    [data-step="2"]:not([data-next]) .buy-mango-2 {
+      animation-name: buy-get-again;
+    }
+
+    :is([data-step="1"], [data-step="2"]):not([data-next]) .tortoise-eye {
+      animation: moving-blink 260ms linear calc(var(--voice-at) + 1800ms);
+    }
+  }
+}
+
+@keyframes buy-pay {
+  from {
+    opacity: 1;
+    transform: none;
+  }
+
+  50% {
+    transform: translate(6px, -9px);
+  }
+
+  92% {
+    opacity: 1;
+    transform: translate(15px, 1px);
+  }
+}
+
+@keyframes buy-get {
+  from {
+    opacity: 0;
+    transform: none;
+  }
+
+  12% {
+    opacity: 1;
+    transform: none;
+  }
+
+  55% {
+    opacity: 1;
+    transform: translate(-54px, -34px);
+  }
+}
+
+@keyframes buy-get-again {
+  from {
+    opacity: 0;
+    transform: none;
+  }
+
+  12% {
+    opacity: 1;
+    transform: none;
+  }
+
+  55% {
+    opacity: 1;
+    transform: translate(-52px, -23px);
+  }
+}
