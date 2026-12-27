@@ -2,6 +2,7 @@ import type { SpokenLine, Voice } from "@streetthai/content";
 import { useState, type ReactNode } from "react";
 import { afterEach, beforeEach, expect, test } from "vitest";
 import { cdp, page, userEvent } from "vitest/browser";
+import { createMeaningsSetting } from "../src/features/phrases/meanings-setting.ts";
 import { createSlowerStore } from "../src/audio/slower-store.ts";
 import { DishDesktop } from "../src/features/food/dish-desktop.tsx";
 import { HomeStage } from "../src/features/home/home-stage.tsx";
@@ -222,6 +223,7 @@ function Phrase({ audio, motion }: ScreenProps) {
   return (
     <PhraseStage
       memory={memory}
+      meanings={createMeaningsSetting(() => window.localStorage)}
       card={howMuch}
       audio={audio}
       slower={slower}

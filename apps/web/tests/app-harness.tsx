@@ -178,7 +178,7 @@ export async function mountApp(path: string, setup: AppSetup = {}): Promise<Moun
     clickSoundsSetting: clickSoundsSetting(),
     englishFirst: createEnglishFirst(() => window.localStorage),
     numbersFirst: createNumbersFirst(() => localStorage),
-    meaningsSetting: createMeaningsSetting(() => window.localStorage),
+    meaningsSetting: createMeaningsSetting(() => localStorage),
     slower: createSlowerStore(),
     clock,
     billingApi: server.api,

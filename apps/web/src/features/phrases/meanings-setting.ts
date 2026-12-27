@@ -5,9 +5,9 @@ import {
 } from "../../lib/device-switch.ts";
 
 /**
- * Whether the meaning of each word stands under it on the page of a phrase on a phone, on until the Learner
- * turns it off in More. Injected from the composition root (`router.tsx`) through the router context key
- * `meaningsSetting`.
+ * Whether the meaning of each word stands under it on the page of a phrase, on until the Learner turns it off:
+ * on a phone in More, on a desktop with the button "Word meanings". Injected from the composition root
+ * (`router.tsx`) through the router context key `meaningsSetting`.
  */
 export type MeaningsSetting = DeviceSwitch;
 
