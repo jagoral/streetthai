@@ -254,11 +254,13 @@ const filesTogether = [
 
 /**
  * A page names dozens of files, so a piece of code that screens share has no other name than
- * its hash. A screen, a file of content and the code of the database keep their names, because a page
- * asks for few of them.
+ * its hash. A screen, a file of content, the code of the database and the parts for the old phrases keep
+ * their names, because a page asks for few of them.
  */
 function shortName({ facadeModuleId }: ChunkPlace): string {
-  return /\/src\/(?:content|routes)\/|\/packages\/db\/|\/storage-dexie\//.test(facadeModuleId ?? "")
+  return /\/src\/(?:content|routes)\/|\/packages\/db\/|\/storage-dexie\/|\/old-lines\/(?:day-on-home|old-phrase-stage)\./.test(
+    facadeModuleId ?? "",
+  )
     ? "assets/[name]-[hash].js"
     : "assets/[hash].js";
 }
