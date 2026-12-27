@@ -1,0 +1,103 @@
+/** What proves that a model can fail: without `rule`, TLC must find the promise `breaks` broken. */
+export interface RuleProof {
+  readonly rule: string;
+  readonly breaks: string;
+  readonly bounds?: Bounds;
+}
+
+/** Constants of a model that differ from its `.cfg`, by name. */
+export type Bounds = Readonly<Record<string, number>>;
+
+/** One model: the bounds within which it must hold, and one proof for each of its rules. */
+export interface ModelProofs {
+  readonly holdsWithin: readonly Bounds[];
+  readonly rules: readonly RuleProof[];
+}
+
+/** The proofs by the name of the model in `specs/tla/`. */
+export const modelProofs: Readonly<Record<string, ModelProofs>> = {
+  SavedSync: {
+    holdsWithin: [
+      {},
+      { MAX_CRASHES: 0, MAX_LOST_BANKS: 1 },
+      { MAX_CRASHES: 0, MAX_LOST_RECORDS: 1 },
+      { MAX_CRASHES: 0, MAX_SAVES: 3 },
+    ],
+    rules: [
+      { rule: "undo is a new save", breaks: "NoneIsLost" },
+      { rule: "a removal ends only what was shown", breaks: "NoneIsLost" },
+      { rule: "a removal ends every save that was shown", breaks: "NoneReturns" },
+      { rule: "missing is not removed", breaks: "NoneIsLost", bounds: { MAX_LOST_BANKS: 1 } },
+      { rule: "the Memory Bank is written before the record says so", breaks: "NoneReturns" },
+      { rule: "taps wait for the exchange", breaks: "NoneIsLost" },
+    ],
+  },
+  AccountAreas: {
+    holdsWithin: [{}, { MAX_FACTS: 1, MAX_SIGN_INS: 3 }],
+    rules: [
+      { rule: "each area has its own names", breaks: "OnlyTheirOwn" },
+      { rule: "the owner is written before the session", breaks: "OnlyTheirOwn" },
+      { rule: "signing in reads the owner again under the lock", breaks: "OnlyTheirOwn" },
+      { rule: "what was learned after a sign-out is asked about", breaks: "OnlyTheirOwn" },
+      { rule: "the owner is also in the database", breaks: "OnlyTheirOwn" },
+      { rule: "an area is deleted only when all of it was sent", breaks: "NothingIsLost" },
+      { rule: "an area is deleted only when no tab holds it", breaks: "NothingIsLost" },
+    ],
+  },
+};
+
+/** The rules that a model names in its set `Rules`. */
+export function rulesIn(spec: string): readonly string[] {
+  const set = /^Rules == \{([^}]*)\}/m.exec(spec)?.[1];
+  if (set === undefined) throw new RuleProofError("The model has no set `Rules`.");
+  return [...set.matchAll(/"([^"]+)"/g)].flatMap(([, rule]) => rule ?? []);
+}
+
+/** The same configuration with other bounds. A constant that it does not have is an error. */
+export function withBounds(config: string, bounds: Bounds): string {
+  return Object.entries(bounds).reduce(
+    (text, [name, value]) =>
+      replaceOnce(text, new RegExp(`^  ${name} = .*$`, "m"), `  ${name} = ${value}`),
+    config,
+  );
+}
+
+/** The configuration that takes out one rule and asks only for the promise that the rule keeps. */
+export function withoutRule(config: string, { rule, breaks, bounds = {} }: RuleProof): string {
+  const promised = /^INVARIANTS\n((?: {2}\w+\n)+)/m.exec(config)?.[1]?.trim().split(/\s+/) ?? [];
+  if (!promised.includes(breaks)) {
+    throw new RuleProofError(`The configuration does not promise ${breaks}.`);
+  }
+  const taken = replaceOnce(
+    withBounds(config, bounds),
+    /^ {2}WITHOUT = \{\}$/m,
+    `  WITHOUT = {"${rule}"}`,
+  );
+  return replaceOnce(taken, /^INVARIANTS\n(?: {2}\w+\n)+/m, `INVARIANTS\n  ${breaks}\n`);
+}
+
+/**
+ * Whether TLC found the promise broken. An error in the model itself also ends TLC with a failure, and
+ * proves nothing.
+ */
+export function isBroken(exitCode: number, output: string, promise: string): boolean {
+  return exitCode === violated && output.includes(`Invariant ${promise} is violated`);
+}
+
+/** A model, its configuration and its proofs do not fit together. */
+export class RuleProofError extends Error {
+  constructor(message: string) {
+    super(message);
+    this.name = "RuleProofError";
+  }
+}
+
+/** The exit code of TLC for a broken invariant. */
+const violated = 12;
+
+function replaceOnce(text: string, pattern: RegExp, replacement: string): string {
+  if (!pattern.test(text)) {
+    throw new RuleProofError(`The configuration has no line like ${String(pattern)}.`);
+  }
+  return text.replace(pattern, () => replacement);
+}

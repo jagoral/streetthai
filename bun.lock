@@ -179,6 +179,17 @@
         "vitest": "catalog:",
       },
     },
+    "packages/progress": {
+      "name": "@streetthai/progress",
+      "devDependencies": {
+        "@streetthai/config": "workspace:*",
+        "@types/node": "catalog:",
+        "fast-check": "catalog:",
+        "oxlint": "catalog:",
+        "typescript": "catalog:",
+        "vitest": "catalog:",
+      },
+    },
     "packages/ui": {
       "name": "@streetthai/ui",
       "devDependencies": {
@@ -756,6 +767,8 @@
     "@streetthai/env": ["@streetthai/env@workspace:packages/env"],
 
     "@streetthai/logging": ["@streetthai/logging@workspace:packages/logging"],
+
+    "@streetthai/progress": ["@streetthai/progress@workspace:packages/progress"],
 
     "@streetthai/tests": ["@streetthai/tests@workspace:tests"],
 

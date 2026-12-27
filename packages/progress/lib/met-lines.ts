@@ -1,0 +1,68 @@
+/** A day of the Learner by the clock and the time zone of the device, such as `2026-12-26`. */
+export type Day = string;
+
+/** What an area of a browser had counted before it kept each day. It is written once and never changes. */
+export interface DaysBefore {
+  readonly count: number;
+  /** `null` when the line was met before anybody kept days. */
+  readonly last: Day | null;
+}
+
+/** On which days the Learner met one line. */
+export interface MetLine {
+  /** Each day once, the earliest first, and at most the latest `maxKeptDays`. */
+  readonly days: readonly Day[];
+  /** By the random name of the area. Two of them can hold the same days, so they are never added up. */
+  readonly before: ReadonlyMap<string, DaysBefore>;
+}
+
+/** So many days of a line are kept. `oldLines` asks only which lines were met on the fewest. */
+export const maxKeptDays = 30;
+
+/** All days of both sides. A day that both have counts once. */
+export function joinMetLines(one: MetLine, other: MetLine): MetLine {
+  const before = new Map(one.before);
+  for (const [area, days] of other.before) {
+    const known = before.get(area);
+    before.set(area, known === undefined ? days : largerOf(known, days));
+  }
+  return { days: latest([...one.days, ...other.days]), before };
+}
+
+/**
+ * On how many days a line was met. An old count knows only its last day, so of several counts the one that
+ * gives the most wins, together with each kept day after it. That can be too low, never too high.
+ */
+export function countMetDays({ days, before }: MetLine): number {
+  const olds = [...before.values()];
+  const known = [...new Set([...days, ...olds.flatMap(({ last }) => last ?? [])])];
+  const totals = olds.map(
+    ({ count, last }) => count + (last === null ? 0 : known.filter((day) => day > last).length),
+  );
+  return Math.max(known.length, ...totals);
+}
+
+/** The days that a clock can be right about. The others go before anything is joined, so that none pushes a real one out. */
+export function acceptedDays(days: readonly Day[], today: Day): readonly Day[] {
+  return latest(days.filter((day) => isAcceptedDay(day, today)));
+}
+
+/** Whether a day is not after tomorrow. After a flight to the west, tomorrow is a day that the Learner has seen. */
+export function isAcceptedDay(day: Day, today: Day): boolean {
+  return day <= dayAfter(today);
+}
+
+function latest(days: readonly Day[]): readonly Day[] {
+  return [...new Set(days)].toSorted().slice(-maxKeptDays);
+}
+
+function largerOf(one: DaysBefore, other: DaysBefore): DaysBefore {
+  if (one.count !== other.count) return one.count > other.count ? one : other;
+  return (one.last ?? "") >= (other.last ?? "") ? one : other;
+}
+
+function dayAfter(day: Day): Day {
+  return new Date(Date.parse(`${day}T00:00:00Z`) + dayLength).toISOString().slice(0, 10);
+}
+
+const dayLength = 86_400_000;

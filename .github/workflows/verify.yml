@@ -7,6 +7,7 @@ on:
       - tools/tla/**
       - packages/entitlements/**
       - packages/db/**
+      - packages/progress/**
       - packages/api/**
       - apps/web/src/features/saved/**
       - apps/web/src/db/use-street-thai-db.ts
@@ -26,6 +27,7 @@ on:
       - tools/tla/**
       - packages/entitlements/**
       - packages/db/**
+      - packages/progress/**
       - packages/api/**
       - apps/web/src/features/saved/**
       - apps/web/src/db/use-street-thai-db.ts
