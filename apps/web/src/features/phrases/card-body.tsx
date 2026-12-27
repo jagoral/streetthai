@@ -1,6 +1,7 @@
 import type { Voice } from "@streetthai/content";
 import { useLayoutEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { TextRuler } from "../../components/text-ruler.tsx";
+import { useStageWindow } from "../../stage/stage-window.ts";
 import { Chevron } from "../../components/chevron.tsx";
 import { ToneSyllables } from "../../components/tone-syllables.tsx";
 import { asTitle } from "../../lib/as-title.ts";
@@ -92,9 +93,10 @@ export function CardBody({
   const line = large?.lines[voices.replyVoice] ?? own;
   const texts = useWordMeanings(showsMeanings ? line : undefined);
   const [widths, setWidths] = useState<readonly number[]>([]);
+  const { scale } = useStageWindow();
   const under = useMemo(
-    () => texts && { ...widthsOf(texts, widths), gap: meaningGap, height: meaningHeight },
-    [texts, widths],
+    () => texts && { ...widthsOf(texts, widths), gap: meaningGap, height: meaningHeight * scale },
+    [scale, texts, widths],
   );
   const measured = useMemo(() => texts && [...texts, ...texts.flatMap(halvesOf)], [texts]);
   const hasAnswer = large !== undefined && answer !== undefined;
@@ -427,6 +429,7 @@ const afterFootClassName = "short:order-1";
 const meaningType = "text-[0.9375rem] leading-5 short:text-ui-sm";
 /** In px. */
 const meaningGap = 14;
+/** In px, at the usual text size. */
 const meaningHeight = 20;
 
 /** In px. On a low screen the page scrolls so much rather than bring the answer close to the replies. */

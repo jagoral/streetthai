@@ -391,7 +391,7 @@ function Section({ title, rowGap, first, children }: SectionProps) {
     <section aria-labelledby={headingId} className="-mx-3 pt-7">
       <h2
         id={headingId}
-        className="px-3 text-[20px] leading-[28px] font-medium tracking-[-0.01em] wrap-anywhere"
+        className="px-3 text-[1.25rem] leading-7 font-medium tracking-[-0.01em] wrap-anywhere"
       >
         {title}
       </h2>

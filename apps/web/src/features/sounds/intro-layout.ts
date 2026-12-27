@@ -49,11 +49,13 @@ export interface PhoneRoom {
   readonly grid: PhoneGrid;
   /** How high a label is, in px. */
   readonly label: number;
+  /** How large the text of the phone is: 1 is its usual size. */
+  readonly textScale?: number;
   /** The largest word, when another screen allows less. */
   readonly largest?: number;
 }
 
-/** How high the text of a word is on each screen of a phone, in px. The last one has four lines of it. */
+/** How high the text of a word is on each screen of a phone, in px at its usual text size. The last one has four lines of it. */
 const labelHeights: readonly number[] = [26, 26, 24, 78];
 
 /** Every screen on a phone. The first two show pairs of large words, which have the same size. */
@@ -61,13 +63,17 @@ export function layOutPhoneScreens(
   screens: readonly (readonly (readonly Syllable[])[])[],
   room: Omit<PhoneRoom, "label">,
 ): readonly IntroLook[] {
+  const { textScale = 1 } = room;
+  const labels = labelHeights.map((height) => height * textScale);
   const looks = screens.map((words, screen) =>
-    layOutPhone(screen, words, { ...room, label: labelHeights[screen] ?? 24 }),
+    layOutPhone(screen, words, { ...room, label: labels[screen] ?? 24 }),
   );
   const pair = Math.min(...looks.slice(0, 2).map(({ word }) => word));
   const paired = screens
     .slice(0, 2)
-    .map((words, screen) => layOutPhone(screen, words, { ...room, label: 26, largest: pair }));
+    .map((words, screen) =>
+      layOutPhone(screen, words, { ...room, label: labels[screen] ?? 26, largest: pair }),
+    );
   const top = Math.min(...paired.map((look) => look.top));
   const rowGap = Math.min(...paired.map((look) => look.rowGap));
   return looks.map((look, screen) => {

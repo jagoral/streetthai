@@ -47,6 +47,7 @@ import type { EnglishFirst } from "../features/words/english-first.ts";
 import { hasExchange } from "../lib/area-switch.ts";
 import type { ListScroll } from "../lib/list-scroll.ts";
 import type { OpenWords } from "../features/words/open-words.ts";
+import { phoneTextScript } from "../lib/phone-text.ts";
 import { loadingScript } from "../lib/watch-loading.ts";
 import type { ProgressSync } from "../sync/lazy-sync.ts";
 import type { StageMemory } from "../stage/stage-memory.ts";
@@ -163,7 +164,7 @@ function RootDocument({ children }: RootDocumentProps) {
       </head>
       <body>
         {import.meta.env.SSR && <ScriptOnce>{loadingScript}</ScriptOnce>}
-        <ThemeProvider beforePaint={import.meta.env.SSR ? politeMark : ""}>
+        <ThemeProvider beforePaint={import.meta.env.SSR ? politeMark + phoneTextScript : ""}>
           {children}
         </ThemeProvider>
         <Scripts />

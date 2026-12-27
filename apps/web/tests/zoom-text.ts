@@ -18,3 +18,15 @@ export async function resetZoom(): Promise<void> {
   root.style.removeProperty("zoom");
   await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
 }
+
+/**
+ * Makes the text larger as a phone does whose text size is set higher: the text grows, up to 130%, and the
+ * window and the space around the text stay. Call `resetText` after the test.
+ */
+export function growText(scale: number): void {
+  document.documentElement.style.setProperty("--text-scale", String(scale));
+}
+
+export function resetText(): void {
+  document.documentElement.style.removeProperty("--text-scale");
+}
