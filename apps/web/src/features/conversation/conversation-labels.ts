@@ -12,9 +12,9 @@ export function goOnLabel(place: Place, choices: Pick<Choices, "occupation">): s
 }
 
 /**
- * The quiet button under it, which opens the first line, or the line where a practice was left. After these
- * lines it says how many come, because the talk has a line 1 too. "Again" says that the Learner knows them,
- * and "first" that the talk still comes after them.
+ * The quiet button under it, which opens the first line, or the line where a practice was left. After the page of
+ * lines it names the whole conversation, because that page lists only the lines of the Learner. "Again" says that
+ * the Learner knows them, and "first" that the talk still comes after them.
  */
 export function startAgainLabel(
   place: Place,
@@ -28,5 +28,5 @@ export function startAgainLabel(
   }
   return place.part === "learn"
     ? "Start again from line 1"
-    : `Practise all ${lines.length} lines again first`;
+    : "Practise the conversation again first";
 }

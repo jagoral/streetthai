@@ -424,7 +424,7 @@ describe("the ways in", () => {
     hideTabBar();
     const app = await mountApp("/", { content, local, isNew: true });
     const goOn = page.getByRole("button", { name: "Go on with Bee, line 3" });
-    const again = page.getByRole("button", { name: "Practise all 10 lines again first" });
+    const again = page.getByRole("button", { name: "Practise the conversation again first" });
     await expect.element(goOn).toBeVisible();
     await again.click();
     await seen("Hello!");

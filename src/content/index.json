@@ -1311,6 +1311,7 @@
     ],
     "prices": [],
     "dishes": [],
+    "stallTalkPacks": ["greetings", "first-days", "sea"],
     "buildUps": [
       {
         "id": "build-up-go",
