@@ -10,6 +10,7 @@ import {
   ElevenLabsError,
   estimatedCredits,
   listeningPrice,
+  parseSpending,
   type Spending,
 } from "../index.ts";
 import { generatedPack, textPack } from "./builders.ts";
@@ -65,11 +66,15 @@ describe("the credit meter", () => {
       saved.push(each);
     });
     const failing = async () => {
-      expect(saved.at(-1)?.["taxi"]?.credits).toBe(20);
+      expect(saved.at(-1)?.["taxi"]).toEqual({ characters: 9, credits: 29, reserved: 20 });
       throw new TypeError("the line went dead");
     };
+    await meter.pay("speech", speaking(9), async () => ({ value: "spoken", credits: 9 }));
     await expect(meter.pay("speech", speaking(20), failing)).rejects.toThrow("the line went dead");
-    expect(meter.spent).toBe(20);
+    expect(meter.spent).toBe(29);
+    await meter.pay("speech", speaking(5), async () => ({ value: "spoken", credits: 4 }));
+    expect(saved.at(-1)?.["taxi"]).toEqual({ characters: 14, credits: 33, reserved: 20 });
+    expect(parseSpending(JSON.stringify(saved.at(-1)))).toEqual(saved.at(-1));
   });
 
   test("sends nothing when the count cannot be saved", async () => {
