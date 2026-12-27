@@ -1,15 +1,15 @@
-# Railway EU West behind Cloudflare hosts `apps/web`, Neon Postgres holds server data, and every PR gets its own preview and database branch
+# Railway EU West behind Cloudflare hosts `apps/web`, Neon Postgres holds server data, and every PR gets its own preview on the database of staging
 
-`apps/web` runs as one long-lived Bun server on Railway in `europe-west4` (Netherlands), behind the Cloudflare proxy on `streetthai.app`. Server data lives in Neon Postgres 18 in `aws-eu-central-1` (Frankfurt), reached through Drizzle on Bun's built-in Postgres client. Each pull request gets a Railway PR environment with its own Neon branch, created when the preview boots and deleted when the PR closes. The [TOM-65](https://linear.app/tomasz-goral/issue/TOM-65) spike passed every host, preview and streaming gate on this setup; the evidence comment on that issue holds the raw numbers, and no spike code was merged.
+`apps/web` runs as one long-lived Bun server on Railway in `europe-west4` (Netherlands), behind the Cloudflare proxy on `streetthai.app`. Server data lives in Neon Postgres 18 in `aws-eu-central-1` (Frankfurt), reached through Drizzle on Bun's built-in Postgres client. Each pull request gets a Railway PR environment, which goes when the PR closes. **It uses the database of staging, so a migration in an open PR changes staging before anybody has reviewed it.** The [TOM-65](https://linear.app/tomasz-goral/issue/TOM-65) spike passed every host, preview and streaming gate on this setup; the evidence comment on that issue holds the raw numbers. No spike code was merged, so what only the spike had is not in the app: a database for each preview, and sign-in on one.
 
-The setup follows the project's technology values. Bun stays the runtime in production as well as locally and in CI ([ADR-0003](0003-bun-toolchain.md)). The server never sleeps, so there is no cold start. A preview database costs one Neon branch instead of a second database server.
+The setup follows the project's technology values. Bun stays the runtime in production as well as locally and in CI ([ADR-0003](0003-bun-toolchain.md)). The server never sleeps, so there is no cold start. Staging and production are two branches of one Neon project, not two database servers.
 
 ```mermaid
 flowchart LR
   L["Learner (PWA)"] --> CF["Cloudflare proxy (streetthai.app)"]
   N["NitroUI app"] --> CF
   CF --> R["Railway europe-west4: bun apps/web/scripts/start.ts"]
-  R --> PG["Neon Postgres, Frankfurt (branch per environment)"]
+  R --> PG["Neon Postgres, Frankfurt (branches staging and main)"]
   R --> RS["Resend EU (sign-in codes)"]
   P["Paddle"] -->|"signed webhook"| CF
 ```
@@ -19,7 +19,7 @@ flowchart LR
 | ID | Gate | Result |
 | -- | -- | -- |
 | G1 | `apps/web` builds on Bun and runs on Railway behind Cloudflare, offline PWA intact | PASS: Railpack runs `bun --bun vite build` (Nitro preset `bun`, about 6 s). The offline and shell e2e specs passed 15/15 with `--repeat-each=5` through Cloudflare, and 15/15 on the bare Railway domain |
-| G2 | A PR gets a preview with its own Neon branch and migrations; closing the PR removes both | PASS: the environment appeared 3 s after the PR opened and served sign-in and sync. Closing the PR removed the environment after 11 s and the Neon branch after 12 s |
+| G2 | A PR gets a preview with its own Neon branch and migrations; closing the PR removes both | PASS in the spike, not built in the app: the environment appeared 3 s after the PR opened and served sign-in and sync. Closing the PR removed the environment after 11 s and the Neon branch after 12 s |
 | G5 | SSE arrives incrementally through Cloudflare to Eden | PASS: each event arrived 360-430 ms after its write, at the same spacing as the writes. An idle stream stayed open for 130 s with an 8 s heartbeat |
 
 | ID | Criterion | Score (0-3) | Evidence |
@@ -31,20 +31,28 @@ flowchart LR
 
 ## Railway runs the Nitro `bun` server with a boot script
 
-The service builds with `cd apps/web && bun --bun vite build` and starts with `bun apps/web/scripts/start.ts`. Before importing `.output/server/index.mjs`, the boot script resolves the database, runs the Drizzle migrations in `apps/web/drizzle/` and logs one `boot.database_ready` event. Set these on the service, not in a `railway.json`:
+The service builds with `cd apps/web && bun --bun vite build` and starts with `bun apps/web/scripts/start.ts`. Before importing `.output/server/index.mjs`, the boot script validates the environment, runs the Drizzle migrations in `apps/web/drizzle/` and logs one `boot.database_ready` event. Set these on the service, not in a `railway.json`:
 
 - **Region:** `europe-west4-drams3a` on every service. Railway ignores regions in config files, and a new service otherwise lands in US East.
 - **Health check:** `/api/v1/health`, with a 120 s window for a first migration.
 - **Port:** `PORT=3000`, which the Railway domain targets.
 - **Variables:** server keys live in Railway variables and are validated at boot ([`packages/env`](../../packages/env)), never in the repo.
 
-## Previews fork from `staging`, and each one creates its own Neon branch
+## Previews share the database of `staging` and cannot sign anybody in
 
-The project's PR base environment is `staging`, so a PR environment inherits staging's services and variables. At boot, a service whose `RAILWAY_ENVIRONMENT_NAME` ends in `-pr-<n>` finds or creates the Neon branch `preview/<environment name>` from `staging`, with a 14-day expiry as a safety net. It then sets `DATABASE_URL` to that branch's pooled connection string. Better Auth takes its base URL from `RAILWAY_PUBLIC_DOMAIN` in a PR environment, because the inherited `BETTER_AUTH_URL` points at staging. A `pull_request: closed` workflow (`.github/workflows/preview-db-cleanup.yml`) deletes the branch when the PR closes. `NEON_API_KEY` is an organization key scoped to the StreetThai Neon project only, stored in Railway `staging` and as a GitHub Actions secret.
+The project's PR base environment is `staging`, so a PR environment inherits staging's services and variables, `DATABASE_URL` and `BETTER_AUTH_URL` among them. [`start.ts`](../../apps/web/scripts/start.ts) takes both as they are. This has three effects:
+
+- **An open PR with a new file in `apps/web/drizzle/` migrates staging** as soon as its preview starts. A migration that changes or drops something would reach the testers before its review. So nobody opens such a PR, not even as a draft, without a yes from the owner or the thread that merges for them. Tests on PGlite show the migration before that.
+- **Whatever a preview writes is in staging.** Look at pages there as a guest, and never test a deletion or a payment. The Paddle webhooks go to staging in any case.
+- **A preview sends no sign-in code.** Better Auth believes that its address is staging's and refuses the request with "Invalid origin". Sign-in can be tried on staging only.
+
+The field `databaseHost` of the event `boot.database_ready` in the Railway logs shows which database a server uses.
+
+**A database for each preview is planned, and none of it is built.** At its start, a service whose `RAILWAY_ENVIRONMENT_NAME` ends in `-pr-<n>` would find or create the Neon branch `preview/<environment name>` from `staging`, with an expiry of 14 days, and take its base URL from `RAILWAY_PUBLIC_DOMAIN`. A workflow would delete the branch when the PR closes. It needs a Neon API key that is limited to this project, in Railway `staging` and in GitHub Actions.
 
 ## Staging is the long-lived environment, and production follows `main`
 
-`staging.streetthai.app` points to Railway `staging` and the Neon `staging` branch. It receives the Paddle sandbox webhooks, because PR previews come and go. Production gets its own Railway environment on the Neon `main` branch and `streetthai.app` when the app launches.
+`staging.streetthai.app` points to Railway `staging` and the Neon `staging` branch. It receives the Paddle sandbox webhooks, because PR previews come and go. Production will get its own Railway environment on the Neon `main` branch and `streetthai.app` when the app launches.
 
 ## Railway Hobby keeps launch cost near $50 a month
 
@@ -61,8 +69,8 @@ The spike's server used 0.21-0.29 GB of RAM and almost no CPU, which is about $3
 ## Consequences
 
 - **The base environment must track `main`.** Railway forks only services whose tracked branch is the PR's base branch: a PR into `main` created no environment while `staging` tracked another branch. Point `staging` at `main` once the platform code lands.
-- **Previews copy staging's data.** A preview branch starts as a copy of `staging`, users and sessions included. Before real learners exist on staging, fork previews from a seed branch that holds no learner data.
-- **Neon Free limits.** The Free plan rejects a custom `suspend_timeout_seconds` on a new branch (HTTP 412) and caps a project at 10 branches, which leaves room for about 7 open PRs. Move to Launch before more PRs than that are open at once.
+- **A database for each preview would start as a copy of `staging`,** users and sessions included. Fork previews from a branch without data of learners instead.
+- **Neon Free limits a database for each preview.** The Free plan rejects a custom `suspend_timeout_seconds` on a new branch (HTTP 412) and caps a project at 10 branches, which leaves room for about 7 open PRs. Move to Launch before more PRs than that are open at once.
 - **Migrations run at boot on one replica.** Drizzle's migrator takes no lock, so add a pre-deploy migration step before running more than one replica.
 - **SSE needs a heartbeat under 10 s.** Bun closes a connection that is idle for 10 s, and Cloudflare closes one that is idle for about 100 s. Stream routes send a `heartbeat` event every 8 s.
 - **Cloudflare must respect origin cache headers.** The zone's Browser Cache TTL was set to "Respect existing headers" after Cloudflare rewrote `sw.js` to `max-age=14400`. Nitro's route rule sends `cache-control: no-cache` for `/sw.js`, so a new service worker reaches learners on their next visit.
