@@ -167,6 +167,20 @@ export const health: MapTopic = {
             'Only when "No, thank you" did not work. Firm and steady, not angry. Say it once, then walk towards other people.',
         },
         {
+          id: "dont-know-this-person",
+          meaning: "I don't know this person.",
+          intent:
+            "Tell people nearby that the person who follows or bothers you is a stranger to you, so that they can step in: not, know a person, this person. No word for I.",
+          hint: "The tip, in exactly these words: Say it loudly to people near you, and go to them or to an open shop. Use it when a stranger keeps following or bothering you, not for a pushy seller. In danger, shout chûai dûai, help! The reply has the same Thai as 'What happened?' after 'Please help me!'.",
+          sentence: "statement",
+          to: "stranger",
+          verbs: [],
+          warnings: ["register"],
+          replies: ["What happened?"],
+          localUse:
+            "Said loudly to the people around, not to the stranger. For somebody who keeps following or bothering you, not for a pushy seller.",
+        },
+        {
           id: "sorry-for-your-loss",
           meaning: "I'm so sorry for your loss.",
           intent:

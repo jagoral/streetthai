@@ -245,6 +245,27 @@ describe("the ways in", () => {
     await expect.element(known).toBeVisible();
   });
 
+  test("a day later Home says only that phrases from earlier days come first, and the note comes with the new phrase", async () => {
+    const drawing = page.getByText(/^Each line is one phrase\./);
+    const yesterday = { days: 1, last: "2026-01-25" };
+    const lines = ["hello", "my-name-sam", "whats-your-name"].map((id) => [id, yesterday]);
+    const local = new Map([
+      [startedKey, "1"],
+      [talkedKey, "done"],
+      [conversationKey, spoken],
+      [metDaysKey, JSON.stringify({ last: yesterday.last, lines })],
+    ]);
+    const app = await mountApp("/", { content, local });
+    await expect.element(page.getByText("Phrases from earlier days come first")).toBeVisible();
+    expect([...known.elements(), ...drawing.elements()]).toEqual([]);
+    await page.getByRole("link", { name: "Start: Phrases from earlier days" }).click();
+    await page.getByRole("button", { name: "New phrases" }).click();
+    await expect.poll(app.address).toMatch(/^\/phrases\//);
+    await app.router.navigate({ to: "/" });
+    await expect.element(known).toBeVisible();
+    await expect.element(drawing).toBeVisible();
+  });
+
   test("the lines of the Learner count as met at the end of the talk", async () => {
     const local = new Map([
       [politeWordKey, "krap"],

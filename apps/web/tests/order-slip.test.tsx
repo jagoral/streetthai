@@ -1,7 +1,7 @@
 import type { Dish, PhraseLine, ShortOrders } from "@streetthai/content";
 import { useEffect, useState } from "react";
 import { expect, test } from "vitest";
-import { page, userEvent } from "vitest/browser";
+import { page, userEvent, type Locator } from "vitest/browser";
 import { createSlowerStore } from "../src/audio/slower-store.ts";
 import { notEverything } from "../src/features/food/dish-words.ts";
 import { DishScreen } from "../src/features/food/dish-screen.tsx";
@@ -831,4 +831,33 @@ async function whatIsInSight(element: Element): Promise<void> {
     });
     observer.observe(element);
   });
+}
+
+test("on a laptop the arrows move through the wishes that Tab came to, and open no other dish", async () => {
+  await page.viewport(1280, 800);
+  const { address } = await mountApp("/food/pad-kra-pao", { content: recorded });
+  const wishes = page.getByRole("group", { name: "Change your order" }).getByRole("button");
+  await expect.element(wishes.first()).toBeVisible();
+  const last = wishes.nth(wishes.elements().length - 1);
+  focusOn(wishes.first());
+  await userEvent.keyboard("{ArrowRight}");
+  await expect.element(wishes.nth(1)).toHaveFocus();
+  await userEvent.keyboard("{ArrowUp}{ArrowLeft}");
+  await expect.element(last).toHaveFocus();
+  await userEvent.keyboard("{ArrowDown}");
+  await expect.element(wishes.first()).toHaveFocus();
+  expect(address()).toBe("/food/pad-kra-pao");
+});
+
+test("on a laptop the arrows go on to the next dish after a click on a wish", async () => {
+  await page.viewport(1280, 800);
+  const { address } = await mountApp("/food/pad-kra-pao", { content: recorded });
+  await page.getByRole("button", { name: "Less spicy" }).click();
+  await userEvent.keyboard("{ArrowRight}");
+  await expect.poll(address).toMatch(/^\/food\/(?!pad-kra-pao)/);
+});
+
+function focusOn(button: Locator): void {
+  const element = button.element();
+  if (element instanceof HTMLElement) element.focus();
 }

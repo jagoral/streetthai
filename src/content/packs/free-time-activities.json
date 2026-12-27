@@ -5,70 +5,13 @@
   "isWhole": true,
   "wordSet": {
     "title": "Hobbies",
-    "note": "Mâi-kɔ̂i chɔ̂ɔp, don't really like, is softer than mâi chɔ̂ɔp, don't like.",
+    "note": "Say chɔ̂ɔp, like, before the hobby, or mâi chɔ̂ɔp, don't like. Mâi-kɔ̂i chɔ̂ɔp is softer.",
     "endsOn": "like-cooking"
   },
   "phrases": [],
   "prices": [],
   "dishes": [],
   "words": [
-    {
-      "id": "word-travel",
-      "status": "generated",
-      "meaning": "go out, go on a trip",
-      "lines": {
-        "male": {
-          "thai": "ไปเที่ยว",
-          "syllables": [
-            {
-              "soundSpelling": "bpai",
-              "tone": "mid",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "tîao",
-              "tone": "falling",
-              "joinsNext": false
-            }
-          ],
-          "wordMeanings": ["go", "sightsee"],
-          "clip": {
-            "url": "https://audio.streetthai.app/preview/free-time-activities/word-travel-male-4d08e30c67e7.mp3",
-            "source": "preview",
-            "timing": {
-              "starts": [0.18, 0.38],
-              "ends": [0.38, 0.9],
-              "length": 1.12
-            }
-          }
-        },
-        "female": {
-          "thai": "ไปเที่ยว",
-          "syllables": [
-            {
-              "soundSpelling": "bpai",
-              "tone": "mid",
-              "joinsNext": false
-            },
-            {
-              "soundSpelling": "tîao",
-              "tone": "falling",
-              "joinsNext": false
-            }
-          ],
-          "wordMeanings": ["go", "sightsee"],
-          "clip": {
-            "url": "https://audio.streetthai.app/preview/free-time-activities/word-travel-female-a1fdb4795025.mp3",
-            "source": "preview",
-            "timing": {
-              "starts": [0.08, 0.32],
-              "ends": [0.28, 0.92],
-              "length": 1.07
-            }
-          }
-        }
-      }
-    },
     {
       "id": "word-go-to-the-sea",
       "status": "generated",
@@ -131,6 +74,63 @@
               "starts": [0.08, 0.36, 0.5],
               "ends": [0.34, 0.5, 0.82],
               "length": 1.12
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "word-travel",
+      "status": "generated",
+      "meaning": "go out, go on a trip",
+      "lines": {
+        "male": {
+          "thai": "ไปเที่ยว",
+          "syllables": [
+            {
+              "soundSpelling": "bpai",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "tîao",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["go", "sightsee"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/free-time-activities/word-travel-male-4d08e30c67e7.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.18, 0.38],
+              "ends": [0.38, 0.9],
+              "length": 1.12
+            }
+          }
+        },
+        "female": {
+          "thai": "ไปเที่ยว",
+          "syllables": [
+            {
+              "soundSpelling": "bpai",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "tîao",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["go", "sightsee"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/free-time-activities/word-travel-female-a1fdb4795025.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.08, 0.32],
+              "ends": [0.28, 0.92],
+              "length": 1.07
             }
           }
         }

@@ -33,6 +33,18 @@
       }
     ]
   },
+  "dont-know-this-person": {
+    "meaning": "I don't know this person.",
+    "tip": "Say it loudly to people near you, and go to them or to an open shop. Use it when a stranger keeps following or bothering you, not for a pushy seller. In danger, shout chûai dûai, help!",
+    "line": "ไม่=mâi:f=not รู้จัก=rúu:h-jàk:l=know คน=kon:m=person นี้=níi:h=this *",
+    "replies": [
+      {
+        "meaning": "What happened?",
+        "question": true,
+        "line": "เกิด=gə̀ət:l อะไร=à:l-rai:m ขึ้น=kʉ̂n:f *"
+      }
+    ]
+  },
   "fell-off-scooter": {
     "meaning": "I fell off my scooter.",
     "tip": "This is for a bike that fell over; if there was a crash with another vehicle, say rót chon.",

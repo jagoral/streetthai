@@ -28,7 +28,12 @@
       {
         "id": "when-it-goes-wrong",
         "title": "Trouble and bad news",
-        "phrases": ["fell-off-scooter", "lost-my-phone", "sorry-for-your-loss"]
+        "phrases": [
+          "fell-off-scooter",
+          "lost-my-phone",
+          "dont-know-this-person",
+          "sorry-for-your-loss"
+        ]
       }
     ],
     "bestKnown": "dont-feel-well"
@@ -2803,6 +2808,195 @@
                   "starts": [0.18, 0.48, 0.88, 1.24],
                   "ends": [0.48, 0.88, 1.24, 1.52],
                   "length": 1.75
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "dont-know-this-person",
+      "status": "generated",
+      "meaning": "I don't know this person.",
+      "tip": "Say it loudly to people near you, and go to them or to an open shop. Use it when a stranger keeps following or bothering you, not for a pushy seller. In danger, shout chûai dûai, help!",
+      "lines": {
+        "male": {
+          "thai": "ไม่รู้จักคนนี้ครับ",
+          "particle": "kráp",
+          "syllables": [
+            {
+              "soundSpelling": "mâi",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "rúu",
+              "tone": "high",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "jàk",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kon",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "níi",
+              "tone": "high",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kráp",
+              "tone": "high",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["not", "know", "person", "this"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/health/dont-know-this-person-male-9ce2f06d8925.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.36, 0.68, 0.94, 1.18, 1.4, 1.68],
+              "ends": [0.66, 0.92, 1.18, 1.4, 1.68, 2.02],
+              "length": 2.12
+            }
+          }
+        },
+        "female": {
+          "thai": "ไม่รู้จักคนนี้ค่ะ",
+          "particle": "kâ",
+          "syllables": [
+            {
+              "soundSpelling": "mâi",
+              "tone": "falling",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "rúu",
+              "tone": "high",
+              "joinsNext": true
+            },
+            {
+              "soundSpelling": "jàk",
+              "tone": "low",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kon",
+              "tone": "mid",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "níi",
+              "tone": "high",
+              "joinsNext": false
+            },
+            {
+              "soundSpelling": "kâ",
+              "tone": "falling",
+              "joinsNext": false
+            }
+          ],
+          "wordMeanings": ["not", "know", "person", "this"],
+          "clip": {
+            "url": "https://audio.streetthai.app/preview/health/dont-know-this-person-female-f96178d79fc3.mp3",
+            "source": "preview",
+            "timing": {
+              "starts": [0.2, 0.52, 0.76, 1.02, 1.26, 1.58],
+              "ends": [0.42, 0.76, 1, 1.26, 1.58, 1.86],
+              "length": 2.12
+            }
+          }
+        }
+      },
+      "replyVariants": [
+        {
+          "meaning": "What happened?",
+          "lines": {
+            "male": {
+              "thai": "เกิดอะไรขึ้นครับ",
+              "particle": "kráp",
+              "syllables": [
+                {
+                  "soundSpelling": "gə̀ət",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "à",
+                  "tone": "low",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "rai",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kʉ̂n",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kráp",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["happen", "what", "up"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/first-days/help-me-reply-1-male-beb243f90be8.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.2, 0.52, 0.6, 0.88, 1.2],
+                  "ends": [0.52, 0.6, 0.86, 1.2, 1.48],
+                  "length": 1.72
+                }
+              }
+            },
+            "female": {
+              "thai": "เกิดอะไรขึ้นคะ",
+              "particle": "ká",
+              "syllables": [
+                {
+                  "soundSpelling": "gə̀ət",
+                  "tone": "low",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "à",
+                  "tone": "low",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "rai",
+                  "tone": "mid",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "kʉ̂n",
+                  "tone": "falling",
+                  "joinsNext": false
+                },
+                {
+                  "soundSpelling": "ká",
+                  "tone": "high",
+                  "joinsNext": false
+                }
+              ],
+              "wordMeanings": ["happen", "what", "up"],
+              "clip": {
+                "url": "https://audio.streetthai.app/preview/first-days/help-me-reply-1-female-288a29623fe7.mp3",
+                "source": "preview",
+                "timing": {
+                  "starts": [0.08, 0.4, 0.48, 0.78, 1.1],
+                  "ends": [0.4, 0.48, 0.74, 1.1, 1.34],
+                  "length": 1.57
                 }
               }
             }
