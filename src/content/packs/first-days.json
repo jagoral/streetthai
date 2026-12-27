@@ -142,15 +142,20 @@
       },
       "replyVariants": [
         {
-          "meaning": "It's one hundred baht.",
+          "meaning": "Seventy baht.",
           "lines": {
             "male": {
-              "thai": "ร้อยบาทครับ",
+              "thai": "เจ็ดสิบบาทครับ",
               "particle": "kráp",
               "syllables": [
                 {
-                  "soundSpelling": "rɔ́ɔi",
-                  "tone": "high",
+                  "soundSpelling": "jèt",
+                  "tone": "low",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "sìp",
+                  "tone": "low",
                   "joinsNext": false
                 },
                 {
@@ -164,24 +169,29 @@
                   "joinsNext": false
                 }
               ],
-              "wordMeanings": ["hundred", "baht"],
+              "wordMeanings": ["seventy", "baht"],
               "clip": {
-                "url": "https://audio.streetthai.app/preview/thin-slice/how-much-reply-1-male-7727e54a2d3a.mp3",
+                "url": "https://audio.streetthai.app/preview/first-days/sorry-what-reply-1-male-7370cd964dfa.mp3",
                 "source": "preview",
                 "timing": {
-                  "starts": [0.22, 0.64, 1.1],
-                  "ends": [0.64, 1.08, 1.42],
-                  "length": 1.67
+                  "starts": [0.08, 0.38, 0.72, 1.08],
+                  "ends": [0.38, 0.72, 1.08, 1.36],
+                  "length": 1.59
                 }
               }
             },
             "female": {
-              "thai": "ร้อยบาทค่ะ",
+              "thai": "เจ็ดสิบบาทค่ะ",
               "particle": "kâ",
               "syllables": [
                 {
-                  "soundSpelling": "rɔ́ɔi",
-                  "tone": "high",
+                  "soundSpelling": "jèt",
+                  "tone": "low",
+                  "joinsNext": true
+                },
+                {
+                  "soundSpelling": "sìp",
+                  "tone": "low",
                   "joinsNext": false
                 },
                 {
@@ -195,14 +205,14 @@
                   "joinsNext": false
                 }
               ],
-              "wordMeanings": ["hundred", "baht"],
+              "wordMeanings": ["seventy", "baht"],
               "clip": {
-                "url": "https://audio.streetthai.app/preview/thin-slice/how-much-reply-1-female-c352f5b614ec.mp3",
+                "url": "https://audio.streetthai.app/preview/first-days/sorry-what-reply-1-female-1d3436f2d99e.mp3",
                 "source": "preview",
                 "timing": {
-                  "starts": [0.2, 0.6, 1.08],
-                  "ends": [0.6, 1.08, 1.46],
-                  "length": 1.7
+                  "starts": [0.08, 0.36, 0.66, 1.06],
+                  "ends": [0.36, 0.66, 1.04, 1.32],
+                  "length": 1.59
                 }
               }
             }

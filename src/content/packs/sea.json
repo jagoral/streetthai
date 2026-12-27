@@ -2084,15 +2084,15 @@
           }
         },
         {
-          "meaning": "Fifty baht.",
+          "meaning": "Sixty baht.",
           "lines": {
             "male": {
-              "thai": "ห้าสิบบาทครับ",
+              "thai": "หกสิบบาทครับ",
               "particle": "kráp",
               "syllables": [
                 {
-                  "soundSpelling": "hâa",
-                  "tone": "falling",
+                  "soundSpelling": "hòk",
+                  "tone": "low",
                   "joinsNext": true
                 },
                 {
@@ -2111,24 +2111,24 @@
                   "joinsNext": false
                 }
               ],
-              "wordMeanings": ["fifty", "baht"],
+              "wordMeanings": ["sixty", "baht"],
               "clip": {
-                "url": "https://audio.streetthai.app/preview/sea/one-mat-reply-1-male-c7c2f6e7e51e.mp3",
+                "url": "https://audio.streetthai.app/preview/sea/one-coconut-reply-2-male-38d7bcad4da5.mp3",
                 "source": "preview",
                 "timing": {
-                  "starts": [0.22, 0.56, 0.88, 1.2],
-                  "ends": [0.56, 0.88, 1.2, 1.54],
-                  "length": 1.67
+                  "starts": [0.18, 0.54, 0.9, 1.26],
+                  "ends": [0.52, 0.9, 1.26, 1.58],
+                  "length": 1.72
                 }
               }
             },
             "female": {
-              "thai": "ห้าสิบบาทค่ะ",
+              "thai": "หกสิบบาทค่ะ",
               "particle": "kâ",
               "syllables": [
                 {
-                  "soundSpelling": "hâa",
-                  "tone": "falling",
+                  "soundSpelling": "hòk",
+                  "tone": "low",
                   "joinsNext": true
                 },
                 {
@@ -2147,14 +2147,14 @@
                   "joinsNext": false
                 }
               ],
-              "wordMeanings": ["fifty", "baht"],
+              "wordMeanings": ["sixty", "baht"],
               "clip": {
-                "url": "https://audio.streetthai.app/preview/sea/one-mat-reply-1-female-4c8e1524a8e3.mp3",
+                "url": "https://audio.streetthai.app/preview/sea/one-coconut-reply-2-female-8cea33d6f478.mp3",
                 "source": "preview",
                 "timing": {
-                  "starts": [0.22, 0.52, 0.84, 1.24],
-                  "ends": [0.52, 0.84, 1.24, 1.52],
-                  "length": 1.72
+                  "starts": [0.14, 0.48, 0.82, 1.22],
+                  "ends": [0.48, 0.82, 1.22, 1.5],
+                  "length": 1.7
                 }
               }
             }

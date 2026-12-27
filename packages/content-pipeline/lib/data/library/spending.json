@@ -31,6 +31,10 @@
     "characters": 64,
     "credits": 29
   },
+  "about-me 2026-12-27T15:07:54.316Z": {
+    "characters": 54,
+    "credits": 25
+  },
   "animals 2026-12-25T18:19:41.233Z": {
     "characters": 534,
     "credits": 270
@@ -179,6 +183,10 @@
     "characters": 57,
     "credits": 27
   },
+  "first-days 2026-12-27T15:07:34.275Z": {
+    "characters": 45,
+    "credits": 22
+  },
   "foods 2026-12-25T09:45:20.687Z": {
     "characters": 508,
     "credits": 262
@@ -254,6 +262,10 @@
   "getting-around 2026-12-25T08:29:31.483Z": {
     "characters": 2719,
     "credits": 1294
+  },
+  "getting-around 2026-12-27T13:05:55.774Z": {
+    "characters": 43,
+    "credits": 21
   },
   "good-bad-easy-difficult 2026-12-25T10:03:32.647Z": {
     "characters": 410,
@@ -582,6 +594,10 @@
   "sea 2026-12-26T02:38:29.256Z": {
     "characters": 1412,
     "credits": 670
+  },
+  "sea 2026-12-27T15:08:01.563Z": {
+    "characters": 41,
+    "credits": 20
   },
   "shopping 2026-12-25T08:28:18.477Z": {
     "characters": 1643,
@@ -1044,8 +1060,8 @@
     "characters": 63,
     "credits": 30
   },
-  "getting-around 2026-12-27T13:05:55.774Z": {
-    "characters": 43,
-    "credits": 21
+  "visiting 2026-12-27T15:08:09.079Z": {
+    "characters": 119,
+    "credits": 57
   }
 }
