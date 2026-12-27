@@ -1,11 +1,11 @@
 import { SaidLine } from "./said-line.tsx";
 import { StallButton, StallFrame, StallGoal } from "./stall-frame.tsx";
-import { isTriedFromMemory } from "./stall-plan.ts";
+import { isSaidAtOnce, isTriedFromMemory } from "./stall-plan.ts";
 import { countOf, turnOf } from "./stall-run.ts";
 import type { StallPageProps } from "./stall-talk.tsx";
 
 /**
- * The line that the Learner found, in their own voice. They say it with the voice, as often as they want, and the
+ * The line that the Learner found or said at once, in their own voice. They say it with the voice, as often as they want, and the
  * seller answers only once they press the button.
  */
 export function SayPage({
@@ -35,7 +35,7 @@ export function SayPage({
       next={
         <>
           <StallGoal>
-            {isDecision ? "" : "Right. "}
+            {isDecision || isSaidAtOnce(plan, run.step, turn) ? "" : "Right. "}
             {wasTried ? "Compare yours with the voice." : "Say it aloud with the voice."}
           </StallGoal>
           <StallButton isWide={isWide} onClick={goOn}>

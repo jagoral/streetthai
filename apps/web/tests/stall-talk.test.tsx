@@ -248,6 +248,29 @@ test("in the third talk the first drink is gone, so the Learner orders the other
   expect(pictures()).toBe(1);
 });
 
+test("the pictures of the drinks help to decide, and from the second talk on not to find the phrase", async () => {
+  await open({ last: before });
+  await expect.element(page.getByText("Say one of these from memory.")).toBeVisible();
+  expect(pictures()).toBe(2);
+  await press("Now find it");
+  expect([choices().length, pictures()]).toEqual([2, 0]);
+});
+
+test("from the second talk on the Learner says thank you with one tap less, and then compares it with the voice", async () => {
+  const opened = await open({ last: before });
+  for (let step = 0; step < 50 && !text().includes("Thank the seller."); step += 1)
+    await stumbleOn(opened, "male");
+  await hear(opened);
+  expect(text()).toContain("You have your drink. Thank the seller.Say it aloud, from memory.");
+  await press("I said it");
+  expect(heading()).toBe("Thank you.");
+  expect(opened.audio.started.at(-1)).toBe(lines.thanks.lines.male.clip?.url);
+  expect(text()).toContain("Compare yours with the voice.");
+  expect(text()).not.toContain("Right.");
+  await press("Go on");
+  expect(heading()).toBe("Your drink is paid for.");
+});
+
 test("a wrong phrase sounds, says what it means and leaves the others open", async () => {
   const opened = await openAt("askPrice", {}, "find");
   const sounded = opened.audio.started.length;

@@ -10,7 +10,7 @@ import { PickResult } from "./pick-result.tsx";
 import { SaidLine } from "./said-line.tsx";
 import { StallChoice } from "./stall-choice.tsx";
 import { isLowScreen, StallButton, StallFrame, StallGoal, StallHeading } from "./stall-frame.tsx";
-import type { StallPlan } from "./stall-plan.ts";
+import { isSaidAtOnce, type StallPlan } from "./stall-plan.ts";
 import { countOf, turnOf } from "./stall-run.ts";
 import type { StallPageProps } from "./stall-talk.tsx";
 
@@ -29,7 +29,9 @@ export function FindPage({
   isWide,
   onLeave,
 }: StallPageProps) {
-  const { goal, choices, ways } = turnOf(plan, run);
+  const turn = turnOf(plan, run);
+  const { goal, choices, ways } = turn;
+  const isAtOnce = isSaidAtOnce(plan, run.step, turn);
   const { heard } = run;
   const isDecision = ways.length > 1;
   const [isHeard, setIsHeard] = useState(heard === undefined);
@@ -43,7 +45,8 @@ export function FindPage({
   const showsMeaning = (id: string) => (plan.isFirst && isDecision) || !plan.known.has(id);
   const showsChoices = isHeard && !run.isFromMemory;
   const [isShown, setIsShown] = useState(false);
-  const showChoices = () => {
+  const goOn = () => {
+    if (isAtOnce) return send({ type: "recalled" });
     setIsShown(true);
     send({ type: "showed-choices" });
   };
@@ -64,7 +67,7 @@ export function FindPage({
       isWide={isWide}
       onLeave={onLeave}
       keys={{
-        ...(isHeard && run.isFromMemory && { Enter: showChoices }),
+        ...(isHeard && run.isFromMemory && { Enter: goOn }),
         ...(showsChoices &&
           Object.fromEntries(choices.map((card, at) => [`${at + 1}`, () => choose(card)]))),
       }}
@@ -85,6 +88,8 @@ export function FindPage({
             {run.isFromMemory ? (
               isDecision ? (
                 "Say one of these from memory."
+              ) : isAtOnce ? (
+                "Say it aloud, from memory."
               ) : (
                 "Say it aloud first, from memory."
               )
@@ -106,13 +111,16 @@ export function FindPage({
           {run.isFromMemory && isDecision && (
             <ul className="flex flex-col gap-1 pb-3 text-ui-lead">
               {ways.map(({ own }) => (
-                <li key={own.id}>{own.meaning}</li>
+                <li key={own.id} className="flex items-center gap-3 has-[svg]:py-1">
+                  <DrinkPicture plan={plan} id={own.id} />
+                  {own.meaning}
+                </li>
               ))}
             </ul>
           )}
           {run.isFromMemory ? (
-            <StallButton isWide={isWide} onClick={showChoices}>
-              Now find it
+            <StallButton isWide={isWide} onClick={goOn}>
+              {isAtOnce ? "I said it" : "Now find it"}
             </StallButton>
           ) : (
             <div
@@ -131,15 +139,7 @@ export function FindPage({
                     onClick={() => choose(card)}
                   >
                     <span className="flex items-center gap-3">
-                      {drinkOf(plan, card.id) !== undefined && (
-                        <DishPicture
-                          slug={drinkOf(plan, card.id)?.slug ?? ""}
-                          className={cn(
-                            "-my-1 -ml-2 size-[56px] max-[374px]:size-[48px] @max-[16rem]:hidden [@media(height<39rem)]:size-[44px]",
-                            run.step === "reorder" && "[@media(height<39rem)]:hidden",
-                          )}
-                        />
-                      )}
+                      {plan.isFirst && <DrinkPicture plan={plan} id={card.id} />}
                       <span className="min-w-0">
                         <span className="flex flex-wrap gap-x-[0.4em] font-sound font-semibold">
                           <SpelledLine syllables={card.lines[voice].syllables} />
@@ -183,6 +183,27 @@ export function FindPage({
         </SaidLine>
       )}
     </StallFrame>
+  );
+}
+
+interface DrinkPictureProps {
+  readonly plan: StallPlan;
+  readonly id: string;
+}
+
+/**
+ * The picture of a drink beside its line, where the Learner decides what to drink. Beside phrases that they know it
+ * would tell them the right one without the words.
+ */
+function DrinkPicture({ plan, id }: DrinkPictureProps) {
+  const drink = drinkOf(plan, id);
+  return (
+    drink !== undefined && (
+      <DishPicture
+        slug={drink.slug}
+        className="-my-1 -ml-2 size-[56px] max-[374px]:size-[48px] @max-[16rem]:hidden [@media(height<39rem)]:size-[44px]"
+      />
+    )
   );
 }
 

@@ -1,6 +1,7 @@
 import type { ConversationCard } from "@streetthai/content";
 import type { StallCount } from "./stall-frame.tsx";
 import {
+  isSaidAtOnce,
   isTriedFromMemory,
   turnAt,
   type StallAnswer,
@@ -50,6 +51,8 @@ export interface StallHeard extends StallAnswer {
 export type StallEvent =
   | { readonly type: "went-to-stall" }
   | { readonly type: "showed-choices" }
+  /** The Learner said the line from memory and has nothing to find. */
+  | { readonly type: "recalled" }
   | { readonly type: "chose-line"; readonly id: string }
   | { readonly type: "said-line" }
   | { readonly type: "picked"; readonly option: string }
@@ -118,6 +121,13 @@ function stateAfter(plan: StallPlan, run: StallRun, event: StallEvent): StallRun
       return run.page === "prices" ? { ...run, page: "find" } : run;
     case "showed-choices":
       return run.page === "find" ? { ...run, isFromMemory: false } : run;
+    case "recalled": {
+      const turn = turnOf(plan, run);
+      const [way] = turn.ways;
+      return run.page === "find" && isSaidAtOnce(plan, run.step, turn) && way !== undefined
+        ? { ...run, isFromMemory: false, page: "say", way }
+        : run;
+    }
     case "chose-line": {
       if (run.page !== "find" || run.ruledOut.includes(event.id)) return run;
       const way = turnOf(plan, run).ways.find(({ own }) => own.id === event.id);
