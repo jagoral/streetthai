@@ -55,7 +55,7 @@ export function RemoveProgressRow({ leftProgress, device, className }: RemovePro
         title={`Remove progress from this ${device}?`}
         text={
           <>
-            {`The phrases that were opened and saved, the name, the country and the food choices are removed from this ${device}. ${comesBack}`}
+            {`The phrases that were opened and saved, the name, the country and the food choices are removed from this ${device}. ${sent === "all" ? allComesBack : someComesBack} ${unlessDeleted}`}
             {sent !== "all" && (
               <strong className="mt-3 block font-medium text-foreground">
                 {sent === "some"
@@ -92,9 +92,11 @@ export function RemoveProgressRow({ leftProgress, device, className }: RemovePro
 type Step = "closed" | "looking" | "asking" | "removing" | "failed";
 type Sent = "all" | "some" | "unknown";
 
-/** This device often cannot know that an account was deleted, so the words are true in both cases. */
-const comesBack =
-  "What is in the account comes back when you sign in again. If the account was deleted, nothing comes back.";
+const allComesBack =
+  "All the phrases are also in the account and come back when you sign in again.";
+const someComesBack = "What is in the account comes back when you sign in again.";
+/** This device often cannot know that an account was deleted. */
+const unlessDeleted = "If you deleted the account, nothing comes back.";
 const signInFirst = " To keep it, sign in to the same account first.";
 
 async function howMuchWasSent(leftProgress: LeftProgress): Promise<Sent> {
