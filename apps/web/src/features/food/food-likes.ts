@@ -126,6 +126,9 @@ export function likedPlate(slug: string, { tastes, meat, wishes }: FoodLikes): O
   };
 }
 
+/** The name of the list, and of the button that opens it. */
+export const foodLikesTitle = "What you like";
+
 /** The likes in a few words, such as "not spicy, less oil, pad kra pao with chicken". */
 export function likesInWords({ tastes, meat, wishes }: FoodLikes): string {
   return [

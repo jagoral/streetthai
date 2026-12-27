@@ -1,6 +1,6 @@
 import { useShownInHistory } from "../../lib/shown-in-history.ts";
 import { cn } from "../../lib/utils.ts";
-import { FoodLikesSheet } from "./food-likes-sheet.tsx";
+import { FoodLikesLater } from "./food-likes-later.tsx";
 import { likedPlate, useFoodLikes, type FoodLikes, type FoodLikesStore } from "./food-likes.ts";
 import type { OrderedPlate } from "./use-dish-order.ts";
 
@@ -37,7 +37,7 @@ export function LikesOnDish({ slug, plate, store, onChange, className }: LikesOn
       >
         Change
       </button>
-      <FoodLikesSheet {...shown} likes={likes} onChange={onChange} />
+      <FoodLikesLater {...shown} likes={likes} onChange={onChange} />
     </p>
   );
 }

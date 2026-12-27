@@ -1,6 +1,6 @@
 import { Dialog } from "@base-ui/react/dialog";
 import { orderChanges } from "@streetthai/content";
-import type { ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import { iconButtonClassName } from "../../components/action-class.ts";
 import { CloseIcon } from "../../components/close-icon.tsx";
 import {
@@ -13,6 +13,7 @@ import { cn } from "../../lib/utils.ts";
 import { useIsDesktop } from "../../stage/stage-window.ts";
 import {
   afterMeat,
+  foodLikesTitle,
   afterTaste,
   afterWish,
   hasLikes,
@@ -36,10 +37,13 @@ export interface FoodLikesSheetProps {
 /**
  * What a Learner likes, chosen once: the taste that Food opens with, the meat on Pad kra pao, and what they ask for
  * with every dish that has the line. A sheet on a phone and a window on a desktop. It asks only what somebody
- * likes, never what they cannot eat.
+ * likes, never what they cannot eat. It is closed in its first render, so that it also moves in the first time.
  */
 export function FoodLikesSheet({ open, onOpenChange, likes, onChange }: FoodLikesSheetProps) {
   const isDesktop = useIsDesktop();
+  const [isThere, setIsThere] = useState(false);
+  useEffect(() => setIsThere(true), []);
+  const shown = { open: open && isThere, onOpenChange };
   const content = (
     <div className="flex flex-col gap-5 px-6 pt-2 max-[359px]:px-4 lg:gap-6">
       <p className="text-ui-md text-pretty">
@@ -99,7 +103,7 @@ export function FoodLikesSheet({ open, onOpenChange, likes, onChange }: FoodLike
   );
   if (isDesktop)
     return (
-      <DesktopWindow open={open} onOpenChange={onOpenChange} className="w-150 pt-4 pb-7">
+      <DesktopWindow {...shown} className="w-150 pt-4 pb-7">
         <div className="flex items-center justify-between gap-3 pr-3 pl-6">
           <Dialog.Title className="text-ui-heading">{foodLikesTitle}</Dialog.Title>
           <Dialog.Close aria-label="Close" className={cn(iconButtonClassName, "hover:bg-muted")}>
@@ -110,7 +114,7 @@ export function FoodLikesSheet({ open, onOpenChange, likes, onChange }: FoodLike
       </DesktopWindow>
     );
   return (
-    <BottomSheet open={open} onOpenChange={onOpenChange}>
+    <BottomSheet {...shown}>
       <BottomSheetContent>
         <BottomSheetHeader title={foodLikesTitle} />
         {content}
@@ -118,8 +122,6 @@ export function FoodLikesSheet({ open, onOpenChange, likes, onChange }: FoodLike
     </BottomSheet>
   );
 }
-
-export const foodLikesTitle = "What you like";
 
 interface GroupProps {
   readonly title: string;

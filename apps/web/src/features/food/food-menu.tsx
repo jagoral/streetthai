@@ -18,8 +18,9 @@ import { useIsDesktop } from "../../stage/stage-window.ts";
 import { dishListName } from "./dish-list-name.ts";
 import { dishGroups, inMenuOrder, type DishGroup } from "./dish-groups.ts";
 import { DishPlate, isWithoutPicture } from "./dish-plate.tsx";
-import { FoodLikesSheet, foodLikesTitle } from "./food-likes-sheet.tsx";
+import { FoodLikesLater } from "./food-likes-later.tsx";
 import {
+  foodLikesTitle,
   hasLikes,
   likedPlate,
   likesInWords,
@@ -154,7 +155,7 @@ export function FoodMenu({ dishes, memory, likes: store }: FoodMenuProps) {
         </div>
       ) : (
         <>
-          <FoodLikesSheet {...shown} likes={likes} onChange={like} />
+          <FoodLikesLater {...shown} likes={likes} onChange={like} />
           <TasteRow row={choices} chosen={chosen} onChoose={choose} />
           {chosen.length === 0 && groups.length > 1 && (
             <KindLinks
