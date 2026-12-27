@@ -173,17 +173,18 @@ function Drill({
   }
   if (questions.length === 0)
     return onStage ? (
-      <AnswersLaterStage exit={exit} onClose={() => leave("key")} />
+      <AnswersLaterStage exit={exit} met={source.met.length} onClose={() => leave("key")} />
     ) : (
-      <AnswersLater exit={exit} />
+      <AnswersLater exit={exit} met={source.met.length} />
     );
-  const hasMore = newRun().questions.length > 0;
+  const more = newRun().questions;
+  const asked = heardBefore(memory, missed.read());
   const end = {
     run,
     audio,
     exit,
     onRetry: retry,
-    onAgain: hasMore ? startAgain : undefined,
+    onAgain: more.some(({ id }) => !asked.has(id)) ? startAgain : undefined,
     motion,
   };
   return onStage ? (
