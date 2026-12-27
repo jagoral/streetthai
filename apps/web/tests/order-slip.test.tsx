@@ -358,6 +358,59 @@ test.each([
   },
 );
 
+test.each([
+  [320, 568],
+  [360, 640],
+])(
+  "at %i x %i a tap on each meat of the second row arrives while the order sounds",
+  async (width, height) => {
+    await page.viewport(width, height);
+    const content = { ...frozenCatalog, getShortOrders: todaysCatalog.getShortOrders };
+    const { audio } = await mountApp("/food/pad-kra-pao", { content });
+    await change("minced pork").click();
+    await settle(meats().element());
+    const buttons = meats().getByRole("button").elements();
+    const firstRow = Math.min(...buttons.map((button) => boxOf(button).top));
+    const secondRow = buttons.filter((button) => boxOf(button).top > firstRow + 10);
+    const names = secondRow.map((button) => button.lastElementChild?.textContent ?? "");
+    expect(names).toContain("Shrimp");
+    await meats()
+      .getByRole("button", { name: /Chicken$/ })
+      .click();
+    let last = "chicken";
+    for (const name of names) {
+      await expect.element(play()).toHaveAttribute("aria-pressed", "true");
+      const before = audio.started.length;
+      await change(last).click();
+      await settle(meats().element());
+      const { x, y } = centreOf(
+        meats()
+          .getByRole("button", { name: new RegExp(`${name}$`) })
+          .element(),
+      );
+      await userEvent.click(document.elementFromPoint(x, y) ?? document.body);
+      last = name.toLowerCase();
+      await expect.element(change(last)).toBeVisible();
+      await expect.poll(() => audio.started.length).toBe(before + 1);
+    }
+  },
+);
+
+test("on a laptop the vendor sees what the dish usually has only beside the usual meat", async () => {
+  await page.viewport(1280, 800);
+  await mountApp("/food/pad-kra-pao", { content: recorded });
+  const vendor = page.getByRole("dialog");
+  const usually = vendor.getByText(/usually with minced pork/);
+  const open = page.getByRole("button", { name: "Show the vendor" });
+  await open.click();
+  await expect.element(usually).toBeVisible();
+  await vendor.getByRole("button", { name: "Close" }).click();
+  await chooseMeat("minced pork", "Chicken");
+  await open.click();
+  await expect.element(vendor.getByText(/with chicken/).first()).toBeVisible();
+  await expect.element(usually).not.toBeInTheDocument();
+});
+
 test("the vendor reads the chosen meat and every extra in Thai", async () => {
   await mountApp("/food/pad-kra-pao", { content: recorded });
   await chooseMeat("minced pork", "Crispy pork");

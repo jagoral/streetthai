@@ -49,9 +49,9 @@ export function OrderSlip({
   isPhone = false,
 }: OrderSlipProps) {
   const window = useStageWindow();
-  const { order, lines, chosen, choices, choice, choose, longer, isLongerSame } = said;
+  const { order, lines, chosen, choices, choice, choose, longer, isUsual } = said;
   const [isLonger, setIsLonger] = useState(false);
-  if (isLonger && !isLongerSame) setIsLonger(false);
+  if (isLonger && !isUsual) setIsLonger(false);
   const current = lines[sound.at] ?? order;
   const ride = useBallRide({ playback: sound.clip, line: current, motion, carry: audio });
   const { play, at, rest } = sound;
@@ -149,7 +149,7 @@ export function OrderSlip({
                 {index === 0 && longer !== undefined && !isPhone && (
                   <LongerWayButton
                     isOpen={isLonger}
-                    isThere={isLongerSame}
+                    isThere={isUsual}
                     onPress={() => setIsLonger((last) => !last)}
                     className="ml-auto min-h-7"
                   />
