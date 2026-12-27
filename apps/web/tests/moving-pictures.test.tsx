@@ -487,6 +487,27 @@ test.each([
   },
 );
 
+test("while a row opens, its picture is uncovered only as far as the next word has made room", async () => {
+  const app = await open();
+  await setMotion("no-preference");
+  await word("big").click();
+  await expect.poll(() => app.audio.started.length).toBe(1);
+  const row = rowOf("big");
+  const uncovered = row.querySelector(".open-word");
+  const slides = document
+    .getAnimations()
+    .filter(({ effect }) => effect?.getTiming().duration === 300);
+  expect(slides.length).toBeGreaterThan(2);
+  for (const slide of slides) slide.pause();
+  for (const time of [0, 60, 150, 299]) {
+    for (const slide of slides) slide.currentTime = time;
+    if (uncovered === null) throw new Error("no open row");
+    const hidden = Number(/ ([\d.]+)px\)$/.exec(getComputedStyle(uncovered).clipPath)?.[1] ?? 0);
+    const edge = boxOf(uncovered).bottom - hidden;
+    expect(edge).toBeLessThanOrEqual(boxOf(rowOf("small")).top + 1);
+  }
+});
+
 test("on a desktop only the words of the same column make room", async () => {
   await page.viewport(1440, 900);
   const app = await open();

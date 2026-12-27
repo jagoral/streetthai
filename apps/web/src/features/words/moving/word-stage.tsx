@@ -101,9 +101,9 @@ export function WordStage({
               onBroken={onBroken}
             />
           )}
-          <div className="mx-auto flex w-full max-w-120 shrink-0 items-center gap-2 px-4 pt-3 pb-[max(20px,env(safe-area-inset-bottom,0px))]">
+          <div className="mx-auto flex w-full max-w-120 shrink-0 items-center gap-3 px-4 pt-3 pb-[max(20px,env(safe-area-inset-bottom,0px))]">
             <StepButton label="Word before" isOff={before === -1} onStep={() => move(before)}>
-              <Chevron direction="back" className="size-5.5" />
+              <Chevron direction="back" className="size-7" />
             </StepButton>
             <PlayAllButton
               ref={stop}
@@ -112,7 +112,7 @@ export function WordStage({
               className="min-h-16 min-w-0 flex-1 gap-2 px-5 py-2 text-ui-lead-lg"
             />
             <StepButton label="Next word" isOff={after === -1} onStep={() => move(after)}>
-              <Chevron direction="forward" className="size-5.5" />
+              <Chevron direction="forward" className="size-7" />
             </StepButton>
           </div>
         </Dialog.Popup>
@@ -203,7 +203,11 @@ function StepButton({ label, isOff, onStep, children }: StepButtonProps) {
       aria-disabled={isOff || undefined}
       onClick={onStep}
       onKeyDown={ignoreHeldKey}
-      className={cn(iconButtonClassName, isOff && "opacity-30")}
+      className={cn(
+        iconButtonClassName,
+        "size-14 bg-secondary text-secondary-foreground",
+        isOff && "opacity-40",
+      )}
     >
       {children}
     </button>

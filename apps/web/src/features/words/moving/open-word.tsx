@@ -16,7 +16,8 @@ export interface OpenWordProps extends PictureStepOptions {
 
 /**
  * The open part of a word row: a picture as wide as the row, which does what the word means together with the
- * voice, and the word under it, larger. The word glides there from its place in the row. All of it is only for
+ * voice, and the word under it, larger. The word glides there from its place in the row, and the picture is uncovered as the rows below make
+ * room, so that no word lies over it. All of it is only for
  * the eye, because the button of the row says the word.
  */
 export function OpenWord({ word, drawing, line, ride, ...options }: OpenWordProps) {
@@ -34,9 +35,10 @@ export function OpenWord({ word, drawing, line, ride, ...options }: OpenWordProp
       transform: `translate(${x}px, ${y}px) scale(${from.height / to.height})`,
     });
     const hidden = row.getBoundingClientRect().height - lanes.getBoundingClientRect().height;
-    slide(row.querySelector(".word-row-fill"), {
-      clipPath: `inset(0 0 ${hidden}px 0 round 20px)`,
-    });
+    const ground = (by: number) => ({ clipPath: `inset(0 0 ${by}px 0 round 20px)` });
+    slide(row.querySelector(".word-row-fill"), ground(hidden), ground(0));
+    const uncovered = (by: number) => ({ clipPath: `inset(-200px -20px ${by}px)` });
+    slide(element.parentElement, uncovered(hidden), uncovered(0));
   }, []);
   return (
     <div aria-hidden="true" data-picture={word} className="open-word">
