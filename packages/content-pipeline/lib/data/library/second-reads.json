@@ -17455,6 +17455,30 @@
         }
       ],
       "date": "2026-12-26"
+    },
+    {
+      "textHash": "66bcc593fae4be1d2ae0c1f9a283fbb872271caff355ec62358c96d98c1aae4b",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "มะม่วงปั่นครับ",
+          "marks": "22212",
+          "problem": "หนึ่งแก้ว is not needed when ordering a single drink, since the dish name with the polite word already gets you one glass."
+        }
+      ],
+      "date": "2026-12-27"
+    },
+    {
+      "textHash": "66bcc593fae4be1d2ae0c1f9a283fbb872271caff355ec62358c96d98c1aae4b",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "One cup of mango smoothie, please. Grammatical and natural everyday Thai with correct endings (แก้วนึง or bare มะม่วงปั่น is also common casually, and หนึ่งแก้ว is clear and natural for one cup).",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
     }
   ],
   "maybe": [
@@ -20779,6 +20803,58 @@
       "date": "2026-12-26"
     }
   ],
+  "order-boat-noodles-beef": [
+    {
+      "textHash": "1b0dbd44451aed36c43375a3cca006e3a24ecfc4f39efa295a440629f49e4f7b",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "เส้นเล็กน้ำตกเนื้อครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    },
+    {
+      "textHash": "1b0dbd44451aed36c43375a3cca006e3a24ecfc4f39efa295a440629f49e4f7b",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "Thin rice noodles with beef in spiced blood-thickened (nam tok) broth, please. Natural everyday Thai order, correct endings.",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    }
+  ],
+  "order-boat-noodles-pork": [
+    {
+      "textHash": "7a1c1e42a03178ecf0f353e427ef3fad05442bc4158b3c371613b80c2e5507d8",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "เส้นเล็กน้ำตกหมูครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    },
+    {
+      "textHash": "7a1c1e42a03178ecf0f353e427ef3fad05442bc4158b3c371613b80c2e5507d8",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "Thin rice noodles with pork in spiced blood-thickened (nam tok) broth, please. Natural everyday Thai order, correct endings.",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    }
+  ],
   "order-gai-yang": [
     {
       "textHash": "f423af04ef1b9483365d2514ad3590eb479fe64a4b259d52e71a1c72ff7e53b2",
@@ -20955,6 +21031,32 @@
       "date": "2026-12-27"
     }
   ],
+  "order-hoi-tod": [
+    {
+      "textHash": "ff3ddba85a5d447f6f640b5a11d4fb69ff793892bef2b23e2bb89bd328e56f10",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "หอยทอดครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    },
+    {
+      "textHash": "ff3ddba85a5d447f6f640b5a11d4fb69ff793892bef2b23e2bb89bd328e56f10",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "Crispy mussel omelette (hoi thot), please. Natural everyday Thai order, correct endings.",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    }
+  ],
   "order-holy-basil": [
     {
       "textHash": "dc9f44c50121c3477d13a978f0bc5e1bbe1675e30adb72ddaf3ae29aa8c4fc53",
@@ -21045,6 +21147,214 @@
       "date": "2026-12-26"
     }
   ],
+  "order-jok-chicken": [
+    {
+      "textHash": "5838da704ff630b474cc43917ce45835a128615f734358664d78be3dacae05c8",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "โจ๊กไก่ครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    },
+    {
+      "textHash": "5838da704ff630b474cc43917ce45835a128615f734358664d78be3dacae05c8",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "Chicken rice porridge (congee), please. Natural everyday Thai order, correct endings.",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    }
+  ],
+  "order-jok-pork": [
+    {
+      "textHash": "dd7a36797419867456ebfcf9cfb908b21916e3b701aedd8900c86673a6218e75",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "โจ๊กหมูครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    },
+    {
+      "textHash": "dd7a36797419867456ebfcf9cfb908b21916e3b701aedd8900c86673a6218e75",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "Pork rice porridge (congee), please. Natural everyday Thai order, correct endings.",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    }
+  ],
+  "order-kana-crispy-pork": [
+    {
+      "textHash": "4765ffd75430e8898e9f10463e3b1443e167c832d95aaed841d81ebe42ad0c44",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "คะน้าหมูกรอบครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    },
+    {
+      "textHash": "4765ffd75430e8898e9f10463e3b1443e167c832d95aaed841d81ebe42ad0c44",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "Stir-fried Chinese kale with crispy pork belly, please. Natural everyday Thai order, correct endings.",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    }
+  ],
+  "order-kana-salted-fish": [
+    {
+      "textHash": "01c4067c6b3792b485c3e4c0194da4942ff197b7b0bf9a2bde5e779d3e818612",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "คะน้าปลาเค็มครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    },
+    {
+      "textHash": "01c4067c6b3792b485c3e4c0194da4942ff197b7b0bf9a2bde5e779d3e818612",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "Stir-fried Chinese kale with salted fish, please. Natural everyday Thai order, correct endings.",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    }
+  ],
+  "order-khao-kai-jiao-chopped-shrimp": [
+    {
+      "textHash": "8f395d2d6680036e6dbbd3a8b4f15830f51b2a4fc2f07291fe3c2ce884f8edbf",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "ข้าวไข่เจียวกุ้งสับครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    },
+    {
+      "textHash": "8f395d2d6680036e6dbbd3a8b4f15830f51b2a4fc2f07291fe3c2ce884f8edbf",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "Chopped-shrimp Thai omelette over rice, please. Natural everyday Thai order, correct endings.",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    }
+  ],
+  "order-khao-kai-jiao-minced-pork": [
+    {
+      "textHash": "673ebfaaa6625353aee12ed85597f8a54aa55ff14485083ab5478176c7955f61",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "ข้าวไข่เจียวหมูสับครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    },
+    {
+      "textHash": "673ebfaaa6625353aee12ed85597f8a54aa55ff14485083ab5478176c7955f61",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "Minced-pork Thai omelette over rice, please. Natural everyday Thai order, correct endings.",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    }
+  ],
+  "order-khao-kai-jiao-plain": [
+    {
+      "textHash": "df3b03f34a363234f6881c0b117e58097fd9adc4ddc4da56837946eae648fe84",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "ข้าวไข่เจียวครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    },
+    {
+      "textHash": "df3b03f34a363234f6881c0b117e58097fd9adc4ddc4da56837946eae648fe84",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "Plain Thai omelette over rice, please. Natural everyday Thai order, correct endings.",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    }
+  ],
+  "order-khao-kha-moo": [
+    {
+      "textHash": "e6f63469cab655c4ff1bdad4b1aef241bc13b57a1d551a3aeaa726d49fd65a4a",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "ข้าวขาหมูครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    },
+    {
+      "textHash": "e6f63469cab655c4ff1bdad4b1aef241bc13b57a1d551a3aeaa726d49fd65a4a",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "Braised pork leg on rice, please. Natural everyday Thai order, correct endings.",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    }
+  ],
   "order-khao-man-gai": [
     {
       "textHash": "bac7a2d61619b9ef2af4e5907b6f9649acf4b3b6e84021df152ed08aa04e5a53",
@@ -21064,6 +21374,32 @@
       "lines": [
         {
           "first": "Hainanese chicken rice (khao man kai), please. Natural everyday Thai order, correct endings.",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    }
+  ],
+  "order-khao-mok-gai": [
+    {
+      "textHash": "caf33b1c1fceb1352b02e39374084f1118bed8e6fe19b1e3dd9bd53dd644b88a",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "ข้าวหมกไก่ครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    },
+    {
+      "textHash": "caf33b1c1fceb1352b02e39374084f1118bed8e6fe19b1e3dd9bd53dd644b88a",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "Chicken biryani (khao mok kai), please. Natural everyday Thai order, correct endings.",
           "marks": "22222",
           "problem": null
         }
@@ -21323,6 +21659,240 @@
       "date": "2026-12-27"
     }
   ],
+  "order-larb-chicken": [
+    {
+      "textHash": "1c02c4b4e3b95efcd6fffa2c24ee34ad82c501b32611fbffafd9471be943f726",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "ลาบไก่ครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    },
+    {
+      "textHash": "1c02c4b4e3b95efcd6fffa2c24ee34ad82c501b32611fbffafd9471be943f726",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "Spicy Isan minced chicken salad (larb kai), please. Natural everyday Thai order, correct endings.",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    }
+  ],
+  "order-larb-duck": [
+    {
+      "textHash": "b674261162e5eba9116f0536de723df4cdc34505a55c11b5015c542c239694fa",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "ลาบเป็ดครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    },
+    {
+      "textHash": "b674261162e5eba9116f0536de723df4cdc34505a55c11b5015c542c239694fa",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "Spicy Isan minced duck salad (larb pet), please. Natural everyday Thai order, correct endings.",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    }
+  ],
+  "order-larb-pork": [
+    {
+      "textHash": "a3a5a80c90d7d95e75b29025a0e91bbe61e73a700aa55c7248a1732a173ba98a",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "ลาบหมูครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    },
+    {
+      "textHash": "a3a5a80c90d7d95e75b29025a0e91bbe61e73a700aa55c7248a1732a173ba98a",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "Spicy Isan minced pork salad (larb mu), please. Natural everyday Thai order, correct endings.",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    }
+  ],
+  "order-mango-smoothie": [
+    {
+      "textHash": "094a8469c646c8fbf6b94917a7474468698c97efd809e11e17519be1f9ffc061",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "มะม่วงปั่นครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    },
+    {
+      "textHash": "094a8469c646c8fbf6b94917a7474468698c97efd809e11e17519be1f9ffc061",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "Mango smoothie, please. Natural everyday Thai order, correct endings.",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    }
+  ],
+  "order-mango-sticky-rice": [
+    {
+      "textHash": "59acf3803f2e89622dda3b88c588eefdea74f0ac3091368d444b009dc3bf5690",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "ข้าวเหนียวมะม่วงครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    },
+    {
+      "textHash": "59acf3803f2e89622dda3b88c588eefdea74f0ac3091368d444b009dc3bf5690",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "Mango sticky rice, please. Natural everyday Thai order, correct endings.",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    }
+  ],
+  "order-massaman-curry-beef": [
+    {
+      "textHash": "04ee7e50fe89afe394c32a88f42ecf9089291e4b5c00f52adc41b8243d0b854f",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "มัสมั่นเนื้อครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    },
+    {
+      "textHash": "04ee7e50fe89afe394c32a88f42ecf9089291e4b5c00f52adc41b8243d0b854f",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "Beef Massaman curry, please. Natural everyday Thai order, correct endings.",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    }
+  ],
+  "order-massaman-curry-chicken": [
+    {
+      "textHash": "51e714831b13237ef4790fe539bd40016e7e6d5f6a79b9d58aa5496621940d62",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "มัสมั่นไก่ครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    },
+    {
+      "textHash": "51e714831b13237ef4790fe539bd40016e7e6d5f6a79b9d58aa5496621940d62",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "Chicken Massaman curry, please. Natural everyday Thai order, correct endings.",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    }
+  ],
+  "order-nam-tok-beef": [
+    {
+      "textHash": "8f283b550cf08fe6e88bad5fe89e67213463cc862cb41831a3711ea0e9958961",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "น้ำตกเนื้อครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    },
+    {
+      "textHash": "8f283b550cf08fe6e88bad5fe89e67213463cc862cb41831a3711ea0e9958961",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "Spicy Isan grilled beef salad (nam tok nuea), please. Natural everyday Thai order, correct endings.",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    }
+  ],
+  "order-nam-tok-pork": [
+    {
+      "textHash": "a9819dbbd036f45ee9129951117207ddff1eb10a7f0c91d4c5c664c423a5a4d2",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "น้ำตกหมูครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    },
+    {
+      "textHash": "a9819dbbd036f45ee9129951117207ddff1eb10a7f0c91d4c5c664c423a5a4d2",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "Spicy Isan grilled pork salad (nam tok mu), please. Natural everyday Thai order, correct endings.",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    }
+  ],
   "order-pad-kra-pao-beef": [
     {
       "textHash": "0f04be2d0e28c57add00713a1f464d538ffa693d4e318c928050b29bc2adceb1",
@@ -21446,6 +22016,32 @@
       "lines": [
         {
           "first": "Shrimp holy basil stir-fry, please. Natural everyday Thai order, correct endings.",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    }
+  ],
+  "order-pad-pak-boong": [
+    {
+      "textHash": "e06959514ad792911d4d17dce55bad0a9e90eefcd278adce3fa4a0728d584fbd",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "ผักบุ้งไฟแดงครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    },
+    {
+      "textHash": "e06959514ad792911d4d17dce55bad0a9e90eefcd278adce3fa4a0728d584fbd",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "Stir-fried morning glory, please. Natural everyday Thai order, correct endings.",
           "marks": "22222",
           "problem": null
         }
@@ -21661,6 +22257,188 @@
       "date": "2026-12-27"
     }
   ],
+  "order-panang-curry-beef": [
+    {
+      "textHash": "07e1af2c12613a705299c2c8c5b205179c3cd41cd5bf993e2c43de42e969def2",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "พะแนงเนื้อครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    },
+    {
+      "textHash": "07e1af2c12613a705299c2c8c5b205179c3cd41cd5bf993e2c43de42e969def2",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "Beef Panang curry, please. Natural everyday Thai order, correct endings.",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    }
+  ],
+  "order-panang-curry-chicken": [
+    {
+      "textHash": "b19d509296ca10e440f333d1db3b766488bd33a7fbe26c4562424b2cef4a8e9b",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "พะแนงไก่ครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    },
+    {
+      "textHash": "b19d509296ca10e440f333d1db3b766488bd33a7fbe26c4562424b2cef4a8e9b",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "Chicken Panang curry, please. Natural everyday Thai order, correct endings.",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    }
+  ],
+  "order-panang-curry-pork": [
+    {
+      "textHash": "979c93d963e388b286e5fd3c75d947135f5d535e928e09735631b7681c56179b",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "พะแนงหมูครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    },
+    {
+      "textHash": "979c93d963e388b286e5fd3c75d947135f5d535e928e09735631b7681c56179b",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "Pork Panang curry, please. Natural everyday Thai order, correct endings.",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    }
+  ],
+  "order-rad-na-chicken": [
+    {
+      "textHash": "c89bdd43cfd66b641e497bb972700cad73f231ce17286ac15edc1676dbe10b52",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "ราดหน้าไก่ครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    },
+    {
+      "textHash": "c89bdd43cfd66b641e497bb972700cad73f231ce17286ac15edc1676dbe10b52",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "Chicken rad na (noodles in thick savory gravy with chicken), please. Natural everyday Thai order (stalls may ask which noodle type if not named), correct endings.",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    }
+  ],
+  "order-rad-na-pork": [
+    {
+      "textHash": "1f98da6bf716fa1db846d168b426dced9a415b1a26d12df788d00d0490c24200",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "ราดหน้าหมูครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    },
+    {
+      "textHash": "1f98da6bf716fa1db846d168b426dced9a415b1a26d12df788d00d0490c24200",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "Pork rad na (noodles in thick savory gravy with pork), please. Natural everyday Thai order (stalls may ask which noodle type if not named), correct endings.",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    }
+  ],
+  "order-rad-na-seafood": [
+    {
+      "textHash": "83136a2d981482ad1d99e2ab90c5dce079419d4f689647891dcfd8a37caabcd8",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "ราดหน้าทะเลครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    },
+    {
+      "textHash": "83136a2d981482ad1d99e2ab90c5dce079419d4f689647891dcfd8a37caabcd8",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "Seafood rad na (noodles in thick savory gravy with seafood), please. Natural everyday Thai order (stalls may ask which noodle type if not named), correct endings.",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    }
+  ],
+  "order-rad-na-shrimp": [
+    {
+      "textHash": "bca0abab07bb8de3873ff4cb082bf4740110b4713f062f95e91f55be18a5bfeb",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "ราดหน้ากุ้งครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    },
+    {
+      "textHash": "bca0abab07bb8de3873ff4cb082bf4740110b4713f062f95e91f55be18a5bfeb",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "Shrimp rad na (noodles in thick savory gravy with shrimp), please. Natural everyday Thai order (stalls may ask which noodle type if not named), correct endings.",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    }
+  ],
   "order-som-tam": [
     {
       "textHash": "76c95ddc4b7d4b7d5d9dca282260d6fda439bd708b56b7d847b055b599573b40",
@@ -21687,6 +22465,110 @@
       "date": "2026-12-27"
     }
   ],
+  "order-thai-iced-tea": [
+    {
+      "textHash": "a4de4e6e2de65c1d6614898c531dc8a6210b2ff0058543dae1924f856a252db7",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "ชาเย็นครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    },
+    {
+      "textHash": "a4de4e6e2de65c1d6614898c531dc8a6210b2ff0058543dae1924f856a252db7",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "Thai iced milk tea, please. Natural everyday Thai order, correct endings.",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    }
+  ],
+  "order-tom-kha-chicken": [
+    {
+      "textHash": "505d1123dfd8cfb1c87657416c2c4d7a88a82621ba3f4e13ffb42a4b87bbadac",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "ต้มข่าไก่ครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    },
+    {
+      "textHash": "505d1123dfd8cfb1c87657416c2c4d7a88a82621ba3f4e13ffb42a4b87bbadac",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "Chicken coconut galangal soup (tom kha kai), please. Natural everyday Thai order, correct endings.",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    }
+  ],
+  "order-tom-kha-seafood": [
+    {
+      "textHash": "923021eee4ac0e0b136936967d643af7dbb23a77079b7fe96364df66d421bedb",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "ต้มข่าทะเลครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    },
+    {
+      "textHash": "923021eee4ac0e0b136936967d643af7dbb23a77079b7fe96364df66d421bedb",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "Seafood coconut galangal soup (tom kha thale), please. Natural everyday Thai order, correct endings.",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    }
+  ],
+  "order-tom-kha-shrimp": [
+    {
+      "textHash": "b65438f05465f5a23884cfd0fb090367213498e9265291838dd56a68e3faccc7",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "ต้มข่ากุ้งครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    },
+    {
+      "textHash": "b65438f05465f5a23884cfd0fb090367213498e9265291838dd56a68e3faccc7",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "Shrimp coconut galangal soup (tom kha kung), please. Natural everyday Thai order, correct endings.",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    }
+  ],
   "order-tom-yum-chicken": [
     {
       "textHash": "06ada1d4df2f1a7048603657c7ae125a813be1ebca13baed1fe84e0c815edd2d",
@@ -21706,6 +22588,58 @@
       "lines": [
         {
           "first": "Chicken tom yum (hot and sour chicken soup), please. Natural everyday Thai order, correct endings.",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    }
+  ],
+  "order-tom-yum-noodles-pork": [
+    {
+      "textHash": "400530901b2514d2fdce44b1155fea72dabdc05293d67c38a6f05a77334fd04d",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "เส้นเล็กต้มยำหมูครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    },
+    {
+      "textHash": "400530901b2514d2fdce44b1155fea72dabdc05293d67c38a6f05a77334fd04d",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "Thin rice noodles in hot-and-sour tom yum broth with pork, please. Natural everyday Thai order, correct endings.",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    }
+  ],
+  "order-tom-yum-noodles-seafood": [
+    {
+      "textHash": "3e9c78fc09f6e1d0e15f6567036281cec274d41a4c1e99392b60c9ef18493227",
+      "reader": "street",
+      "lines": [
+        {
+          "first": "เส้นเล็กต้มยำทะเลครับ",
+          "marks": "22222",
+          "problem": null
+        }
+      ],
+      "date": "2026-12-27"
+    },
+    {
+      "textHash": "3e9c78fc09f6e1d0e15f6567036281cec274d41a4c1e99392b60c9ef18493227",
+      "reader": "gemini",
+      "lines": [
+        {
+          "first": "Thin rice noodles in hot-and-sour tom yum broth with seafood, please. Natural everyday Thai order, correct endings.",
           "marks": "22222",
           "problem": null
         }

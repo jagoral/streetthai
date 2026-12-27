@@ -7357,16 +7357,20 @@
     "date": "2026-12-25"
   },
   "mango-smoothie": {
-    "textHash": "a805263a36822f9e80499fa8369afab4f02cbc681ad6a9ec0c9a186cc263a705",
+    "textHash": "66bcc593fae4be1d2ae0c1f9a283fbb872271caff355ec62358c96d98c1aae4b",
     "verdict": "approve",
     "risk": "medium",
-    "reasons": ["Street reader (Claude Sonnet 5.6) would say \"มะม่วงปั่นแก้วหนึ่งครับ\"."],
+    "reasons": [
+      "A shorter respectful line is common: the name of the drink and the polite particle are enough to order one. 'One glass' is natural and correct, but it is only needed to make the number clear.",
+      "Street reader (Claude Sonnet 5.6), line: หนึ่งแก้ว is not needed when ordering a single drink, since the dish name with the polite word already gets you one glass.",
+      "Street reader (Claude Sonnet 5.6) would say \"มะม่วงปั่นครับ\"."
+    ],
     "scores": {
       "meaning": 2,
       "naturalness": 2,
       "wordOrder": 2,
       "register": 2,
-      "brevity": 2,
+      "brevity": 1,
       "replies": 2,
       "consistency": 2
     },
@@ -7377,7 +7381,7 @@
       "Street reader (Claude Sonnet 5.6)",
       "Blind reader (Gemini 4 Neon)"
     ],
-    "date": "2026-12-26"
+    "date": "2026-12-27"
   },
   "maybe": {
     "textHash": "559404923f26d7e9a411b9d95f9a98ff913c4dcf12d6dccc2fbd21d5975d1e65",
@@ -8596,6 +8600,58 @@
     ],
     "date": "2026-12-26"
   },
+  "order-boat-noodles-beef": {
+    "textHash": "1b0dbd44451aed36c43375a3cca006e3a24ecfc4f39efa295a440629f49e4f7b",
+    "verdict": "approve",
+    "risk": "medium",
+    "reasons": [
+      "Brevity: at a noodle stall, people commonly drop the word for noodle strand and say only small plus the soup and the meat. That shorter order is just as respectful with the polite particle. The full form is also correct and natural.",
+      "The dictionary says \"เส้นเล็ก\" as sêen-lék, and we spell \"เส้นเล็ก\" sên-lék: the dictionary says its first word sên when it stands alone."
+    ],
+    "scores": {
+      "meaning": 2,
+      "naturalness": 2,
+      "wordOrder": 2,
+      "register": 2,
+      "brevity": 1,
+      "replies": 2,
+      "consistency": 2
+    },
+    "reviewers": [
+      "Text and tone checks",
+      "Dictionary (Wiktionary) and film subtitles (OpenSubtitles)",
+      "Blind reviewer (Claude Opus)",
+      "Street reader (Claude Sonnet 5.6)",
+      "Blind reader (Gemini 4 Neon)"
+    ],
+    "date": "2026-12-27"
+  },
+  "order-boat-noodles-pork": {
+    "textHash": "7a1c1e42a03178ecf0f353e427ef3fad05442bc4158b3c371613b80c2e5507d8",
+    "verdict": "approve",
+    "risk": "medium",
+    "reasons": [
+      "Brevity: at a noodle stall, people commonly drop the word for noodle strand and say only small plus the soup and the meat. That shorter order is just as respectful with the polite particle. The full form is also correct and natural.",
+      "The dictionary says \"เส้นเล็ก\" as sêen-lék, and we spell \"เส้นเล็ก\" sên-lék: the dictionary says its first word sên when it stands alone."
+    ],
+    "scores": {
+      "meaning": 2,
+      "naturalness": 2,
+      "wordOrder": 2,
+      "register": 2,
+      "brevity": 1,
+      "replies": 2,
+      "consistency": 2
+    },
+    "reviewers": [
+      "Text and tone checks",
+      "Dictionary (Wiktionary) and film subtitles (OpenSubtitles)",
+      "Blind reviewer (Claude Opus)",
+      "Street reader (Claude Sonnet 5.6)",
+      "Blind reader (Gemini 4 Neon)"
+    ],
+    "date": "2026-12-27"
+  },
   "order-gai-yang": {
     "textHash": "f423af04ef1b9483365d2514ad3590eb479fe64a4b259d52e71a1c72ff7e53b2",
     "verdict": "approve",
@@ -8688,6 +8744,29 @@
     ],
     "date": "2026-12-27"
   },
+  "order-hoi-tod": {
+    "textHash": "ff3ddba85a5d447f6f640b5a11d4fb69ff793892bef2b23e2bb89bd328e56f10",
+    "verdict": "approve",
+    "risk": "low",
+    "reasons": [],
+    "scores": {
+      "meaning": 2,
+      "naturalness": 2,
+      "wordOrder": 2,
+      "register": 2,
+      "brevity": 2,
+      "replies": 2,
+      "consistency": 2
+    },
+    "reviewers": [
+      "Text and tone checks",
+      "Dictionary (Wiktionary) and film subtitles (OpenSubtitles)",
+      "Blind reviewer (Claude Opus)",
+      "Street reader (Claude Sonnet 5.6)",
+      "Blind reader (Gemini 4 Neon)"
+    ],
+    "date": "2026-12-27"
+  },
   "order-holy-basil": {
     "textHash": "9cdd93315f39a679f82b5749eea146b6606ca61d28435e22098fdb693b0cdf62",
     "verdict": "approve",
@@ -8714,8 +8793,217 @@
     ],
     "date": "2026-12-26"
   },
+  "order-jok-chicken": {
+    "textHash": "5838da704ff630b474cc43917ce45835a128615f734358664d78be3dacae05c8",
+    "verdict": "approve",
+    "risk": "low",
+    "reasons": [],
+    "scores": {
+      "meaning": 2,
+      "naturalness": 2,
+      "wordOrder": 2,
+      "register": 2,
+      "brevity": 2,
+      "replies": 2,
+      "consistency": 2
+    },
+    "reviewers": [
+      "Text and tone checks",
+      "Dictionary (Wiktionary) and film subtitles (OpenSubtitles)",
+      "Blind reviewer (Claude Opus)",
+      "Street reader (Claude Sonnet 5.6)",
+      "Blind reader (Gemini 4 Neon)"
+    ],
+    "date": "2026-12-27"
+  },
+  "order-jok-pork": {
+    "textHash": "dd7a36797419867456ebfcf9cfb908b21916e3b701aedd8900c86673a6218e75",
+    "verdict": "approve",
+    "risk": "low",
+    "reasons": [],
+    "scores": {
+      "meaning": 2,
+      "naturalness": 2,
+      "wordOrder": 2,
+      "register": 2,
+      "brevity": 2,
+      "replies": 2,
+      "consistency": 2
+    },
+    "reviewers": [
+      "Text and tone checks",
+      "Dictionary (Wiktionary) and film subtitles (OpenSubtitles)",
+      "Blind reviewer (Claude Opus)",
+      "Street reader (Claude Sonnet 5.6)",
+      "Blind reader (Gemini 4 Neon)"
+    ],
+    "date": "2026-12-27"
+  },
+  "order-kana-crispy-pork": {
+    "textHash": "4765ffd75430e8898e9f10463e3b1443e167c832d95aaed841d81ebe42ad0c44",
+    "verdict": "approve",
+    "risk": "low",
+    "reasons": [],
+    "scores": {
+      "meaning": 2,
+      "naturalness": 2,
+      "wordOrder": 2,
+      "register": 2,
+      "brevity": 2,
+      "replies": 2,
+      "consistency": 2
+    },
+    "reviewers": [
+      "Text and tone checks",
+      "Dictionary (Wiktionary) and film subtitles (OpenSubtitles)",
+      "Blind reviewer (Claude Opus)",
+      "Street reader (Claude Sonnet 5.6)",
+      "Blind reader (Gemini 4 Neon)"
+    ],
+    "date": "2026-12-27"
+  },
+  "order-kana-salted-fish": {
+    "textHash": "01c4067c6b3792b485c3e4c0194da4942ff197b7b0bf9a2bde5e779d3e818612",
+    "verdict": "approve",
+    "risk": "low",
+    "reasons": [],
+    "scores": {
+      "meaning": 2,
+      "naturalness": 2,
+      "wordOrder": 2,
+      "register": 2,
+      "brevity": 2,
+      "replies": 2,
+      "consistency": 2
+    },
+    "reviewers": [
+      "Text and tone checks",
+      "Dictionary (Wiktionary) and film subtitles (OpenSubtitles)",
+      "Blind reviewer (Claude Opus)",
+      "Street reader (Claude Sonnet 5.6)",
+      "Blind reader (Gemini 4 Neon)"
+    ],
+    "date": "2026-12-27"
+  },
+  "order-khao-kai-jiao-chopped-shrimp": {
+    "textHash": "8f395d2d6680036e6dbbd3a8b4f15830f51b2a4fc2f07291fe3c2ce884f8edbf",
+    "verdict": "approve",
+    "risk": "medium",
+    "reasons": [
+      "Naturalness: the line is clear, but people usually order this omelette with just 'shrimp'. 'Chopped' is normal for pork and less usual for shrimp."
+    ],
+    "scores": {
+      "meaning": 2,
+      "naturalness": 1,
+      "wordOrder": 2,
+      "register": 2,
+      "brevity": 2,
+      "replies": 2,
+      "consistency": 2
+    },
+    "reviewers": [
+      "Text and tone checks",
+      "Dictionary (Wiktionary) and film subtitles (OpenSubtitles)",
+      "Blind reviewer (Claude Opus)",
+      "Street reader (Claude Sonnet 5.6)",
+      "Blind reader (Gemini 4 Neon)"
+    ],
+    "date": "2026-12-27"
+  },
+  "order-khao-kai-jiao-minced-pork": {
+    "textHash": "673ebfaaa6625353aee12ed85597f8a54aa55ff14485083ab5478176c7955f61",
+    "verdict": "approve",
+    "risk": "low",
+    "reasons": [],
+    "scores": {
+      "meaning": 2,
+      "naturalness": 2,
+      "wordOrder": 2,
+      "register": 2,
+      "brevity": 2,
+      "replies": 2,
+      "consistency": 2
+    },
+    "reviewers": [
+      "Text and tone checks",
+      "Dictionary (Wiktionary) and film subtitles (OpenSubtitles)",
+      "Blind reviewer (Claude Opus)",
+      "Street reader (Claude Sonnet 5.6)",
+      "Blind reader (Gemini 4 Neon)"
+    ],
+    "date": "2026-12-27"
+  },
+  "order-khao-kai-jiao-plain": {
+    "textHash": "df3b03f34a363234f6881c0b117e58097fd9adc4ddc4da56837946eae648fe84",
+    "verdict": "approve",
+    "risk": "low",
+    "reasons": [],
+    "scores": {
+      "meaning": 2,
+      "naturalness": 2,
+      "wordOrder": 2,
+      "register": 2,
+      "brevity": 2,
+      "replies": 2,
+      "consistency": 2
+    },
+    "reviewers": [
+      "Text and tone checks",
+      "Dictionary (Wiktionary) and film subtitles (OpenSubtitles)",
+      "Blind reviewer (Claude Opus)",
+      "Street reader (Claude Sonnet 5.6)",
+      "Blind reader (Gemini 4 Neon)"
+    ],
+    "date": "2026-12-27"
+  },
+  "order-khao-kha-moo": {
+    "textHash": "e6f63469cab655c4ff1bdad4b1aef241bc13b57a1d551a3aeaa726d49fd65a4a",
+    "verdict": "approve",
+    "risk": "low",
+    "reasons": [],
+    "scores": {
+      "meaning": 2,
+      "naturalness": 2,
+      "wordOrder": 2,
+      "register": 2,
+      "brevity": 2,
+      "replies": 2,
+      "consistency": 2
+    },
+    "reviewers": [
+      "Text and tone checks",
+      "Dictionary (Wiktionary) and film subtitles (OpenSubtitles)",
+      "Blind reviewer (Claude Opus)",
+      "Street reader (Claude Sonnet 5.6)",
+      "Blind reader (Gemini 4 Neon)"
+    ],
+    "date": "2026-12-27"
+  },
   "order-khao-man-gai": {
     "textHash": "bac7a2d61619b9ef2af4e5907b6f9649acf4b3b6e84021df152ed08aa04e5a53",
+    "verdict": "approve",
+    "risk": "low",
+    "reasons": [],
+    "scores": {
+      "meaning": 2,
+      "naturalness": 2,
+      "wordOrder": 2,
+      "register": 2,
+      "brevity": 2,
+      "replies": 2,
+      "consistency": 2
+    },
+    "reviewers": [
+      "Text and tone checks",
+      "Dictionary (Wiktionary) and film subtitles (OpenSubtitles)",
+      "Blind reviewer (Claude Opus)",
+      "Street reader (Claude Sonnet 5.6)",
+      "Blind reader (Gemini 4 Neon)"
+    ],
+    "date": "2026-12-27"
+  },
+  "order-khao-mok-gai": {
+    "textHash": "caf33b1c1fceb1352b02e39374084f1118bed8e6fe19b1e3dd9bd53dd644b88a",
     "verdict": "approve",
     "risk": "low",
     "reasons": [],
@@ -8875,6 +9163,213 @@
     ],
     "date": "2026-12-27"
   },
+  "order-larb-chicken": {
+    "textHash": "1c02c4b4e3b95efcd6fffa2c24ee34ad82c501b32611fbffafd9471be943f726",
+    "verdict": "approve",
+    "risk": "low",
+    "reasons": [],
+    "scores": {
+      "meaning": 2,
+      "naturalness": 2,
+      "wordOrder": 2,
+      "register": 2,
+      "brevity": 2,
+      "replies": 2,
+      "consistency": 2
+    },
+    "reviewers": [
+      "Text and tone checks",
+      "Dictionary (Wiktionary) and film subtitles (OpenSubtitles)",
+      "Blind reviewer (Claude Opus)",
+      "Street reader (Claude Sonnet 5.6)",
+      "Blind reader (Gemini 4 Neon)"
+    ],
+    "date": "2026-12-27"
+  },
+  "order-larb-duck": {
+    "textHash": "b674261162e5eba9116f0536de723df4cdc34505a55c11b5015c542c239694fa",
+    "verdict": "approve",
+    "risk": "low",
+    "reasons": [],
+    "scores": {
+      "meaning": 2,
+      "naturalness": 2,
+      "wordOrder": 2,
+      "register": 2,
+      "brevity": 2,
+      "replies": 2,
+      "consistency": 2
+    },
+    "reviewers": [
+      "Text and tone checks",
+      "Dictionary (Wiktionary) and film subtitles (OpenSubtitles)",
+      "Blind reviewer (Claude Opus)",
+      "Street reader (Claude Sonnet 5.6)",
+      "Blind reader (Gemini 4 Neon)"
+    ],
+    "date": "2026-12-27"
+  },
+  "order-larb-pork": {
+    "textHash": "a3a5a80c90d7d95e75b29025a0e91bbe61e73a700aa55c7248a1732a173ba98a",
+    "verdict": "approve",
+    "risk": "low",
+    "reasons": [],
+    "scores": {
+      "meaning": 2,
+      "naturalness": 2,
+      "wordOrder": 2,
+      "register": 2,
+      "brevity": 2,
+      "replies": 2,
+      "consistency": 2
+    },
+    "reviewers": [
+      "Text and tone checks",
+      "Dictionary (Wiktionary) and film subtitles (OpenSubtitles)",
+      "Blind reviewer (Claude Opus)",
+      "Street reader (Claude Sonnet 5.6)",
+      "Blind reader (Gemini 4 Neon)"
+    ],
+    "date": "2026-12-27"
+  },
+  "order-mango-smoothie": {
+    "textHash": "094a8469c646c8fbf6b94917a7474468698c97efd809e11e17519be1f9ffc061",
+    "verdict": "approve",
+    "risk": "low",
+    "reasons": [],
+    "scores": {
+      "meaning": 2,
+      "naturalness": 2,
+      "wordOrder": 2,
+      "register": 2,
+      "brevity": 2,
+      "replies": 2,
+      "consistency": 2
+    },
+    "reviewers": [
+      "Text and tone checks",
+      "Dictionary (Wiktionary) and film subtitles (OpenSubtitles)",
+      "Blind reviewer (Claude Opus)",
+      "Street reader (Claude Sonnet 5.6)",
+      "Blind reader (Gemini 4 Neon)"
+    ],
+    "date": "2026-12-27"
+  },
+  "order-mango-sticky-rice": {
+    "textHash": "59acf3803f2e89622dda3b88c588eefdea74f0ac3091368d444b009dc3bf5690",
+    "verdict": "approve",
+    "risk": "low",
+    "reasons": [],
+    "scores": {
+      "meaning": 2,
+      "naturalness": 2,
+      "wordOrder": 2,
+      "register": 2,
+      "brevity": 2,
+      "replies": 2,
+      "consistency": 2
+    },
+    "reviewers": [
+      "Text and tone checks",
+      "Dictionary (Wiktionary) and film subtitles (OpenSubtitles)",
+      "Blind reviewer (Claude Opus)",
+      "Street reader (Claude Sonnet 5.6)",
+      "Blind reader (Gemini 4 Neon)"
+    ],
+    "date": "2026-12-27"
+  },
+  "order-massaman-curry-beef": {
+    "textHash": "04ee7e50fe89afe394c32a88f42ecf9089291e4b5c00f52adc41b8243d0b854f",
+    "verdict": "approve",
+    "risk": "low",
+    "reasons": [],
+    "scores": {
+      "meaning": 2,
+      "naturalness": 2,
+      "wordOrder": 2,
+      "register": 2,
+      "brevity": 2,
+      "replies": 2,
+      "consistency": 2
+    },
+    "reviewers": [
+      "Text and tone checks",
+      "Dictionary (Wiktionary) and film subtitles (OpenSubtitles)",
+      "Blind reviewer (Claude Opus)",
+      "Street reader (Claude Sonnet 5.6)",
+      "Blind reader (Gemini 4 Neon)"
+    ],
+    "date": "2026-12-27"
+  },
+  "order-massaman-curry-chicken": {
+    "textHash": "51e714831b13237ef4790fe539bd40016e7e6d5f6a79b9d58aa5496621940d62",
+    "verdict": "approve",
+    "risk": "low",
+    "reasons": [],
+    "scores": {
+      "meaning": 2,
+      "naturalness": 2,
+      "wordOrder": 2,
+      "register": 2,
+      "brevity": 2,
+      "replies": 2,
+      "consistency": 2
+    },
+    "reviewers": [
+      "Text and tone checks",
+      "Dictionary (Wiktionary) and film subtitles (OpenSubtitles)",
+      "Blind reviewer (Claude Opus)",
+      "Street reader (Claude Sonnet 5.6)",
+      "Blind reader (Gemini 4 Neon)"
+    ],
+    "date": "2026-12-27"
+  },
+  "order-nam-tok-beef": {
+    "textHash": "8f283b550cf08fe6e88bad5fe89e67213463cc862cb41831a3711ea0e9958961",
+    "verdict": "approve",
+    "risk": "low",
+    "reasons": [],
+    "scores": {
+      "meaning": 2,
+      "naturalness": 2,
+      "wordOrder": 2,
+      "register": 2,
+      "brevity": 2,
+      "replies": 2,
+      "consistency": 2
+    },
+    "reviewers": [
+      "Text and tone checks",
+      "Dictionary (Wiktionary) and film subtitles (OpenSubtitles)",
+      "Blind reviewer (Claude Opus)",
+      "Street reader (Claude Sonnet 5.6)",
+      "Blind reader (Gemini 4 Neon)"
+    ],
+    "date": "2026-12-27"
+  },
+  "order-nam-tok-pork": {
+    "textHash": "a9819dbbd036f45ee9129951117207ddff1eb10a7f0c91d4c5c664c423a5a4d2",
+    "verdict": "approve",
+    "risk": "low",
+    "reasons": [],
+    "scores": {
+      "meaning": 2,
+      "naturalness": 2,
+      "wordOrder": 2,
+      "register": 2,
+      "brevity": 2,
+      "replies": 2,
+      "consistency": 2
+    },
+    "reviewers": [
+      "Text and tone checks",
+      "Dictionary (Wiktionary) and film subtitles (OpenSubtitles)",
+      "Blind reviewer (Claude Opus)",
+      "Street reader (Claude Sonnet 5.6)",
+      "Blind reader (Gemini 4 Neon)"
+    ],
+    "date": "2026-12-27"
+  },
   "order-pad-kra-pao-beef": {
     "textHash": "0f04be2d0e28c57add00713a1f464d538ffa693d4e318c928050b29bc2adceb1",
     "verdict": "approve",
@@ -8972,6 +9467,29 @@
     "verdict": "approve",
     "risk": "low",
     "reasons": [],
+    "scores": {
+      "meaning": 2,
+      "naturalness": 2,
+      "wordOrder": 2,
+      "register": 2,
+      "brevity": 2,
+      "replies": 2,
+      "consistency": 2
+    },
+    "reviewers": [
+      "Text and tone checks",
+      "Dictionary (Wiktionary) and film subtitles (OpenSubtitles)",
+      "Blind reviewer (Claude Opus)",
+      "Street reader (Claude Sonnet 5.6)",
+      "Blind reader (Gemini 4 Neon)"
+    ],
+    "date": "2026-12-27"
+  },
+  "order-pad-pak-boong": {
+    "textHash": "e06959514ad792911d4d17dce55bad0a9e90eefcd278adce3fa4a0728d584fbd",
+    "verdict": "approve",
+    "risk": "medium",
+    "reasons": ["Street reader (Claude Sonnet 5.6) would say \"ผักบุ้งไฟแดงครับ\"."],
     "scores": {
       "meaning": 2,
       "naturalness": 2,
@@ -9178,6 +9696,167 @@
     ],
     "date": "2026-12-27"
   },
+  "order-panang-curry-beef": {
+    "textHash": "07e1af2c12613a705299c2c8c5b205179c3cd41cd5bf993e2c43de42e969def2",
+    "verdict": "approve",
+    "risk": "low",
+    "reasons": [],
+    "scores": {
+      "meaning": 2,
+      "naturalness": 2,
+      "wordOrder": 2,
+      "register": 2,
+      "brevity": 2,
+      "replies": 2,
+      "consistency": 2
+    },
+    "reviewers": [
+      "Text and tone checks",
+      "Dictionary (Wiktionary) and film subtitles (OpenSubtitles)",
+      "Blind reviewer (Claude Opus)",
+      "Street reader (Claude Sonnet 5.6)",
+      "Blind reader (Gemini 4 Neon)"
+    ],
+    "date": "2026-12-27"
+  },
+  "order-panang-curry-chicken": {
+    "textHash": "b19d509296ca10e440f333d1db3b766488bd33a7fbe26c4562424b2cef4a8e9b",
+    "verdict": "approve",
+    "risk": "low",
+    "reasons": [],
+    "scores": {
+      "meaning": 2,
+      "naturalness": 2,
+      "wordOrder": 2,
+      "register": 2,
+      "brevity": 2,
+      "replies": 2,
+      "consistency": 2
+    },
+    "reviewers": [
+      "Text and tone checks",
+      "Dictionary (Wiktionary) and film subtitles (OpenSubtitles)",
+      "Blind reviewer (Claude Opus)",
+      "Street reader (Claude Sonnet 5.6)",
+      "Blind reader (Gemini 4 Neon)"
+    ],
+    "date": "2026-12-27"
+  },
+  "order-panang-curry-pork": {
+    "textHash": "979c93d963e388b286e5fd3c75d947135f5d535e928e09735631b7681c56179b",
+    "verdict": "approve",
+    "risk": "low",
+    "reasons": [],
+    "scores": {
+      "meaning": 2,
+      "naturalness": 2,
+      "wordOrder": 2,
+      "register": 2,
+      "brevity": 2,
+      "replies": 2,
+      "consistency": 2
+    },
+    "reviewers": [
+      "Text and tone checks",
+      "Dictionary (Wiktionary) and film subtitles (OpenSubtitles)",
+      "Blind reviewer (Claude Opus)",
+      "Street reader (Claude Sonnet 5.6)",
+      "Blind reader (Gemini 4 Neon)"
+    ],
+    "date": "2026-12-27"
+  },
+  "order-rad-na-chicken": {
+    "textHash": "c89bdd43cfd66b641e497bb972700cad73f231ce17286ac15edc1676dbe10b52",
+    "verdict": "approve",
+    "risk": "low",
+    "reasons": [],
+    "scores": {
+      "meaning": 2,
+      "naturalness": 2,
+      "wordOrder": 2,
+      "register": 2,
+      "brevity": 2,
+      "replies": 2,
+      "consistency": 2
+    },
+    "reviewers": [
+      "Text and tone checks",
+      "Dictionary (Wiktionary) and film subtitles (OpenSubtitles)",
+      "Blind reviewer (Claude Opus)",
+      "Street reader (Claude Sonnet 5.6)",
+      "Blind reader (Gemini 4 Neon)"
+    ],
+    "date": "2026-12-27"
+  },
+  "order-rad-na-pork": {
+    "textHash": "1f98da6bf716fa1db846d168b426dced9a415b1a26d12df788d00d0490c24200",
+    "verdict": "approve",
+    "risk": "low",
+    "reasons": [],
+    "scores": {
+      "meaning": 2,
+      "naturalness": 2,
+      "wordOrder": 2,
+      "register": 2,
+      "brevity": 2,
+      "replies": 2,
+      "consistency": 2
+    },
+    "reviewers": [
+      "Text and tone checks",
+      "Dictionary (Wiktionary) and film subtitles (OpenSubtitles)",
+      "Blind reviewer (Claude Opus)",
+      "Street reader (Claude Sonnet 5.6)",
+      "Blind reader (Gemini 4 Neon)"
+    ],
+    "date": "2026-12-27"
+  },
+  "order-rad-na-seafood": {
+    "textHash": "83136a2d981482ad1d99e2ab90c5dce079419d4f689647891dcfd8a37caabcd8",
+    "verdict": "approve",
+    "risk": "low",
+    "reasons": [],
+    "scores": {
+      "meaning": 2,
+      "naturalness": 2,
+      "wordOrder": 2,
+      "register": 2,
+      "brevity": 2,
+      "replies": 2,
+      "consistency": 2
+    },
+    "reviewers": [
+      "Text and tone checks",
+      "Dictionary (Wiktionary) and film subtitles (OpenSubtitles)",
+      "Blind reviewer (Claude Opus)",
+      "Street reader (Claude Sonnet 5.6)",
+      "Blind reader (Gemini 4 Neon)"
+    ],
+    "date": "2026-12-27"
+  },
+  "order-rad-na-shrimp": {
+    "textHash": "bca0abab07bb8de3873ff4cb082bf4740110b4713f062f95e91f55be18a5bfeb",
+    "verdict": "approve",
+    "risk": "low",
+    "reasons": [],
+    "scores": {
+      "meaning": 2,
+      "naturalness": 2,
+      "wordOrder": 2,
+      "register": 2,
+      "brevity": 2,
+      "replies": 2,
+      "consistency": 2
+    },
+    "reviewers": [
+      "Text and tone checks",
+      "Dictionary (Wiktionary) and film subtitles (OpenSubtitles)",
+      "Blind reviewer (Claude Opus)",
+      "Street reader (Claude Sonnet 5.6)",
+      "Blind reader (Gemini 4 Neon)"
+    ],
+    "date": "2026-12-27"
+  },
   "order-som-tam": {
     "textHash": "76c95ddc4b7d4b7d5d9dca282260d6fda439bd708b56b7d847b055b599573b40",
     "verdict": "approve",
@@ -9205,6 +9884,98 @@
     ],
     "date": "2026-12-27"
   },
+  "order-thai-iced-tea": {
+    "textHash": "a4de4e6e2de65c1d6614898c531dc8a6210b2ff0058543dae1924f856a252db7",
+    "verdict": "approve",
+    "risk": "medium",
+    "reasons": ["Film subtitles have these words far more often in the order \"เย็น ชา\"."],
+    "scores": {
+      "meaning": 2,
+      "naturalness": 2,
+      "wordOrder": 2,
+      "register": 2,
+      "brevity": 2,
+      "replies": 2,
+      "consistency": 2
+    },
+    "reviewers": [
+      "Text and tone checks",
+      "Dictionary (Wiktionary) and film subtitles (OpenSubtitles)",
+      "Blind reviewer (Claude Opus)",
+      "Street reader (Claude Sonnet 5.6)",
+      "Blind reader (Gemini 4 Neon)"
+    ],
+    "date": "2026-12-27"
+  },
+  "order-tom-kha-chicken": {
+    "textHash": "505d1123dfd8cfb1c87657416c2c4d7a88a82621ba3f4e13ffb42a4b87bbadac",
+    "verdict": "approve",
+    "risk": "low",
+    "reasons": [],
+    "scores": {
+      "meaning": 2,
+      "naturalness": 2,
+      "wordOrder": 2,
+      "register": 2,
+      "brevity": 2,
+      "replies": 2,
+      "consistency": 2
+    },
+    "reviewers": [
+      "Text and tone checks",
+      "Dictionary (Wiktionary) and film subtitles (OpenSubtitles)",
+      "Blind reviewer (Claude Opus)",
+      "Street reader (Claude Sonnet 5.6)",
+      "Blind reader (Gemini 4 Neon)"
+    ],
+    "date": "2026-12-27"
+  },
+  "order-tom-kha-seafood": {
+    "textHash": "923021eee4ac0e0b136936967d643af7dbb23a77079b7fe96364df66d421bedb",
+    "verdict": "approve",
+    "risk": "low",
+    "reasons": [],
+    "scores": {
+      "meaning": 2,
+      "naturalness": 2,
+      "wordOrder": 2,
+      "register": 2,
+      "brevity": 2,
+      "replies": 2,
+      "consistency": 2
+    },
+    "reviewers": [
+      "Text and tone checks",
+      "Dictionary (Wiktionary) and film subtitles (OpenSubtitles)",
+      "Blind reviewer (Claude Opus)",
+      "Street reader (Claude Sonnet 5.6)",
+      "Blind reader (Gemini 4 Neon)"
+    ],
+    "date": "2026-12-27"
+  },
+  "order-tom-kha-shrimp": {
+    "textHash": "b65438f05465f5a23884cfd0fb090367213498e9265291838dd56a68e3faccc7",
+    "verdict": "approve",
+    "risk": "low",
+    "reasons": [],
+    "scores": {
+      "meaning": 2,
+      "naturalness": 2,
+      "wordOrder": 2,
+      "register": 2,
+      "brevity": 2,
+      "replies": 2,
+      "consistency": 2
+    },
+    "reviewers": [
+      "Text and tone checks",
+      "Dictionary (Wiktionary) and film subtitles (OpenSubtitles)",
+      "Blind reviewer (Claude Opus)",
+      "Street reader (Claude Sonnet 5.6)",
+      "Blind reader (Gemini 4 Neon)"
+    ],
+    "date": "2026-12-27"
+  },
   "order-tom-yum-chicken": {
     "textHash": "06ada1d4df2f1a7048603657c7ae125a813be1ebca13baed1fe84e0c815edd2d",
     "verdict": "approve",
@@ -9216,6 +9987,58 @@
       "wordOrder": 2,
       "register": 2,
       "brevity": 2,
+      "replies": 2,
+      "consistency": 2
+    },
+    "reviewers": [
+      "Text and tone checks",
+      "Dictionary (Wiktionary) and film subtitles (OpenSubtitles)",
+      "Blind reviewer (Claude Opus)",
+      "Street reader (Claude Sonnet 5.6)",
+      "Blind reader (Gemini 4 Neon)"
+    ],
+    "date": "2026-12-27"
+  },
+  "order-tom-yum-noodles-pork": {
+    "textHash": "400530901b2514d2fdce44b1155fea72dabdc05293d67c38a6f05a77334fd04d",
+    "verdict": "approve",
+    "risk": "medium",
+    "reasons": [
+      "Brevity: at a noodle stall, people commonly drop the word for noodle strand and say only small plus the soup and the meat. That shorter order is just as respectful with the polite particle. The full form is also correct and natural.",
+      "The dictionary says \"เส้นเล็ก\" as sêen-lék, and we spell \"เส้นเล็ก\" sên-lék: the dictionary says its first word sên when it stands alone."
+    ],
+    "scores": {
+      "meaning": 2,
+      "naturalness": 2,
+      "wordOrder": 2,
+      "register": 2,
+      "brevity": 1,
+      "replies": 2,
+      "consistency": 2
+    },
+    "reviewers": [
+      "Text and tone checks",
+      "Dictionary (Wiktionary) and film subtitles (OpenSubtitles)",
+      "Blind reviewer (Claude Opus)",
+      "Street reader (Claude Sonnet 5.6)",
+      "Blind reader (Gemini 4 Neon)"
+    ],
+    "date": "2026-12-27"
+  },
+  "order-tom-yum-noodles-seafood": {
+    "textHash": "3e9c78fc09f6e1d0e15f6567036281cec274d41a4c1e99392b60c9ef18493227",
+    "verdict": "approve",
+    "risk": "medium",
+    "reasons": [
+      "Brevity: at a noodle stall, people commonly drop the word for noodle strand and say only small plus the soup and the meat. That shorter order is just as respectful with the polite particle. The full form is also correct and natural.",
+      "The dictionary says \"เส้นเล็ก\" as sêen-lék, and we spell \"เส้นเล็ก\" sên-lék: the dictionary says its first word sên when it stands alone."
+    ],
+    "scores": {
+      "meaning": 2,
+      "naturalness": 2,
+      "wordOrder": 2,
+      "register": 2,
+      "brevity": 1,
       "replies": 2,
       "consistency": 2
     },

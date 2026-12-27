@@ -1,4 +1,3 @@
-import type { Voice } from "@streetthai/content";
 import { useNavigate } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import type { AudioPlayer } from "../../audio/audio-player.ts";
@@ -18,8 +17,7 @@ import {
   keptRun,
   retryRun,
   startRun,
-  vendorLine,
-  type PriceRun,
+  type PriceRound,
 } from "./price-run.ts";
 
 export interface PriceDrillStageProps {
@@ -50,8 +48,8 @@ export function PriceDrillStage({
   motion,
 }: PriceDrillStageProps) {
   const navigate = useNavigate();
-  const [run, setRun] = useState<PriceRun>(
-    () => keptRun(memory) ?? startRun(pricesForRun(memory, prices), firstVoice, random),
+  const [run, setRun] = useState<PriceRound>(
+    () => keptRun(memory) ?? startRun(pricesForRun(memory, prices), random),
   );
   const [playsNext, setPlaysNext] = useState(false);
   const [isStopped, setIsStopped] = useState(false);
@@ -63,7 +61,6 @@ export function PriceDrillStage({
     exit.onLeave("key");
     void navigate(exit.link);
   };
-  const chooseVoice = (voice: Voice) => setRun({ ...run, voice });
   const stop = canStop(run) ? () => setIsStopped(true) : undefined;
 
   if (isStopped) {
@@ -99,7 +96,7 @@ export function PriceDrillStage({
         }}
         onAgain={() => {
           setPlaysNext(false);
-          setRun(startRun(pricesForRun(memory, prices), run.voice, random));
+          setRun(startRun(pricesForRun(memory, prices), random));
         }}
         exit={exit}
         onClose={close}
@@ -112,11 +109,8 @@ export function PriceDrillStage({
       key={question.id}
       question={question}
       prices={prices}
-      line={vendorLine(prices, question, run.voice)}
       index={run.index}
       total={run.questions.length}
-      voice={run.voice}
-      onVoiceChange={chooseVoice}
       audio={audio}
       pick={run.picks[run.index]}
       onPick={(amount) => {
@@ -137,8 +131,6 @@ export function PriceDrillStage({
     />
   );
 }
-
-const firstVoice: Voice = "male";
 
 function NoPrices() {
   return (
