@@ -261,7 +261,11 @@ function SceneOnHome({
         <Link
           {...(oldPhrases > 0
             ? linkOptions({ to: "/earlier" })
-            : linkOptions({ to: "/phrases/$id", params: { id: phrase.id } }))}
+            : linkOptions({
+                to: "/phrases/$id",
+                params: { id: phrase.id },
+                state: { isDay: true },
+              }))}
           viewTransition={carryChange}
           ref={startRef}
           onClick={opener.onClick}

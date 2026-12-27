@@ -241,7 +241,7 @@ test("they stay the same all day, also when one of them was heard and the app op
   expect(phone.offered()).toEqual(free.slice(0, 6));
 });
 
-test("two that the Learner did not remember come first the next day, until they are heard again", () => {
+test("two that the Learner did not remember open the next day and a third ends it, until they are heard again", () => {
   const phone = device();
   phone.meet(a, b, c, d, e);
   phone.sleepOver();
@@ -252,9 +252,25 @@ test("two that the Learner did not remember come first the next day, until they 
   phone.meet(...free.slice(5, 10));
   phone.restart();
   phone.sleepOver();
-  expect(phone.offered()).toEqual([a, c, ...free.slice(5, 9)]);
+  expect(phone.offered()).toEqual([a, c, free[5], free[6], e, free[7]]);
   phone.hear(a);
   expect([...phone.metDays.missed()]).toEqual([c, e]);
+});
+
+test("somebody who forgets every second one sees each of them again the next day", () => {
+  const phone = device();
+  let count = 0;
+  let forgotten: string[] = [];
+  for (let day = 0; day < 12; day += 1) {
+    const old = phone.offered();
+    expect(old).toEqual(expect.arrayContaining(forgotten));
+    phone.hear(...old);
+    forgotten = old.filter(() => (count += 1) % 2 === 0);
+    for (const id of forgotten) phone.metDays.miss(id, true);
+    phone.meet(...free.slice(day * 5, day * 5 + 5));
+    phone.sleepOver();
+  }
+  expect(count).toBeGreaterThan(50);
 });
 
 test("after a week away the old ones are there, as many as on any day", () => {

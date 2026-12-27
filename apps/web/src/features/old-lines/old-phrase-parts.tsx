@@ -98,7 +98,11 @@ export function MissedKey({ isHeard, onMiss, className }: MissedKeyProps) {
         className,
       )}
     >
-      <OneOfTwo isSecond={isMissed} first="I didn't remember it" second="It will come back soon" />
+      <OneOfTwo
+        isSecond={isMissed}
+        first="I didn't remember it"
+        second="You'll see it again another day"
+      />
     </button>
   );
 }

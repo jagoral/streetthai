@@ -32,6 +32,7 @@ const recordSchema = z.object({
         day: daySchema,
         lines: z.array(z.string()),
         passed: z.optional(z.array(z.string())),
+        until: z.optional(z.string()),
       }),
     ),
     undefined,

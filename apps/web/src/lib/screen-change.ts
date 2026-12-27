@@ -74,6 +74,7 @@ export function movesOnPhone(): boolean {
 
 /** The view transition types between two paths, or `false` where the screen changes at once. */
 export function screenChangeTypes(from: string, to: string): string[] | false {
+  if (trimmed(to) === "/earlier" && depthOf(from) === 2) return ["push"];
   const step = depthOf(to) - depthOf(from);
   if (step === 0) return false;
   const becomesStart = step < 0 && isPhrase(from) && (to === "/" || to.startsWith("/topics/"));

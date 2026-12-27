@@ -28,6 +28,8 @@ import { WordSwitch, useWordSwitch } from "../phrases/word-switch.tsx";
 import { usePhraseCards } from "../phrases/use-phrase-cards.ts";
 import type { FocusReturn } from "../../lib/focus-return.ts";
 import { SkippedNote } from "../conversation/skipped-note.tsx";
+import { earlierTitle, nameOfNext } from "../old-lines/old-phrase-parts.tsx";
+import type { EndOfDay } from "../old-lines/use-old-phrases.ts";
 import { FinishedNote } from "../topics/finished-note.tsx";
 import { TopicPicture } from "../topics/topic-picture.tsx";
 import type { HomeContent } from "./home-content.ts";
@@ -54,6 +56,8 @@ export interface HomeStageProps extends HomeSource, HomeContent {
   /** Whether the Learner has come to the end of the first conversation. */
   hasSaidLines?: boolean;
   motion?: RideMotion | undefined;
+  /** What ends the day after the last phrase of its Scene: phrases from earlier days, which `onOpen` shows here. */
+  endOfDay?: (EndOfDay & { readonly onOpen: () => void }) | undefined;
 }
 
 /**
@@ -82,6 +86,7 @@ export function HomeStage({
   hasSkipped = false,
   hasSaidLines = false,
   motion,
+  endOfDay,
 }: HomeStageProps) {
   const [from] = useState(memory.homeVisit);
   useEffect(() => {
@@ -103,6 +108,7 @@ export function HomeStage({
     goBack,
   } = useNextOnHome({ content, places, hasPaidAccess, isWaiting, from });
   const phrase = next?.phrase;
+  const endsDay = endOfDay?.until === phrase?.id ? endOfDay : undefined;
   const [startId, setStartId] = useState<string | undefined>(undefined);
   /** The phrase that Next or Previous brought. */
   const [arrivedId, setArrivedId] = useState<string | undefined>(undefined);
@@ -172,9 +178,15 @@ export function HomeStage({
     w: hasMeanings ? words.onSwitch : undefined,
     W: hasMeanings ? words.onSwitch : undefined,
     ArrowLeft: previous && openPrevious,
-    ArrowRight: following && openNext,
+    ArrowRight: endsDay === undefined ? following && openNext : openOld,
   });
   const settled = useHydrated() && !isWaiting;
+
+  function openOld() {
+    if (isWaiting) return;
+    meet();
+    endsDay?.onOpen();
+  }
 
   function openNext() {
     if (isWaiting) return;
@@ -355,6 +367,20 @@ export function HomeStage({
                 onLeave={() => nextKey.current?.focus({ preventScroll: true })}
               />
             )}
+            {endsDay !== undefined && following !== undefined && (
+              <button
+                type="button"
+                data-practice=""
+                onMouseDown={keepFocus}
+                onClick={() => {
+                  endsDay.skip();
+                  openNext();
+                }}
+                className={cn(wayClassName, "px-5 text-foreground")}
+              >
+                {nameOfNext(following)}
+              </button>
+            )}
             <button
               ref={nextKey}
               type="button"
@@ -362,10 +388,10 @@ export function HomeStage({
               aria-keyshortcuts="ArrowRight"
               onKeyDown={ignoreHeldKey}
               onMouseDown={keepFocus}
-              onClick={openNext}
+              onClick={endsDay === undefined ? openNext : openOld}
               className={cn(wayClassName, "bg-card pr-4 pl-5 text-card-foreground")}
             >
-              Next phrase
+              {endsDay === undefined ? "Next phrase" : earlierTitle}
               <Chevron direction="forward" className="size-4.5" />
             </button>
           </div>

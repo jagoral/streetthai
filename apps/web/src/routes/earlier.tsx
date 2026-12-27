@@ -11,6 +11,7 @@ import { pageTitle } from "../lib/page-title.ts";
 import { ByWidth } from "../stage/by-width.tsx";
 
 export const Route = createFileRoute("/earlier")({
+  ssr: false,
   head: () => pageTitle(earlierTitle),
   component: EarlierPage,
 });
@@ -50,11 +51,15 @@ function EarlierOnPhone() {
       slower={slower}
       voices={voices}
       meanings={meaningsSetting}
-      after={nameOfNext(next)}
+      after={old.isAfter ? "Home" : nameOfNext(next)}
       onEnd={() => {
         old.leave();
-        if (next === undefined) void navigate({ to: "/", replace: true });
-        else void navigate({ to: "/phrases/$id", params: { id: next.phrase.id }, replace: true });
+        if (old.isAfter || next === undefined) {
+          void navigate({ to: "/", replace: true });
+          return;
+        }
+        const params = { id: next.phrase.id };
+        void navigate({ to: "/phrases/$id", params, state: { isDay: true }, replace: true });
       }}
     />
   );

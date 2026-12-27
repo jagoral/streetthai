@@ -16,7 +16,7 @@ import { LandingPage } from "../../features/landing/landing-page.tsx";
 import { useLearner, useLearnerVoiceChoice } from "../../features/learner/use-learner-voice.ts";
 import { nameOfNext } from "../../features/old-lines/old-phrase-parts.tsx";
 import { OldPhraseStage } from "../../features/old-lines/old-phrase-stage.tsx";
-import { useOldPhrases } from "../../features/old-lines/use-old-phrases.ts";
+import { endOfDay, useOldPhrases } from "../../features/old-lines/use-old-phrases.ts";
 import { useOpener } from "../../lib/focus-return.ts";
 import { ByWidth } from "../../stage/by-width.tsx";
 
@@ -197,6 +197,7 @@ function HomePage() {
   const old = useOldPhrases({ ...source, metDays });
   const { next } = useNextOnHome(source);
   const oldLeft = old.at === undefined ? 0 : old.phrases.length - old.at;
+  const day = old.isKnown ? endOfDay({ ...source, metDays }) : undefined;
   const hasBegun = useRef(false);
   useEffect(() => {
     if (oldLeft > 0 || !hasBegun.current) return;
@@ -241,6 +242,7 @@ function HomePage() {
             hasSkipped={hasSkipped}
             hasSaidLines={hasSaidLines}
             {...home}
+            endOfDay={day && { ...day, onOpen: old.refresh }}
             clock={clock}
             audio={audio}
             slower={slower}

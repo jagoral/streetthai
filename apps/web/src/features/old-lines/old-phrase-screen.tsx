@@ -40,7 +40,7 @@ export interface OldPhraseScreenProps {
   slower: SlowerStore;
   voices: PhraseVoices;
   meanings: MeaningsSetting;
-  /** What comes after them, such as “New phrases”. */
+  /** What comes after them, such as “New phrases”, or “Home” at the end of the day. */
   after: string;
   /** Goes there. */
   onEnd: () => void;
@@ -51,7 +51,7 @@ export interface OldPhraseScreenProps {
  * The phrases from earlier days on a phone, one after another. Each is the page of the phrase with its words
  * hidden: the Learner says it from its meaning, and Play shows whether it was right. The strokes at the top are
  * the phrases of today, so their end is in sight. After the last one Next leads to the new phrases, and the
- * way there is open at any time.
+ * way there is open at any time. Those at the end of the day lead to Home.
  */
 export function OldPhraseScreen(props: OldPhraseScreenProps) {
   const { old } = props;
@@ -218,7 +218,7 @@ function Header({ old, voices, after, onEnd, isHeard = false }: HeaderProps) {
         onClick={onEnd}
         className={cn(
           "min-h-11 min-w-11 touch-control rounded-full px-2.5 text-right text-ui-md transition-colors duration-120 ease-settle active:bg-muted",
-          old.isLast && "invisible",
+          (old.isLast || old.isAfter) && "invisible",
         )}
       >
         {after}

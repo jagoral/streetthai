@@ -4,7 +4,7 @@ import { recordScenes, scenesSeen } from "./scenes-seen.ts";
 
 test.use({ viewport: { width: 390, height: 844 }, serviceWorkers: "block" });
 
-test("Start and Play on Home lead to a clip, and Home goes on after the last phrase that was heard, also after a reload, and never shows the first Scene first", async ({
+test("Start and Play on Home lead to a clip, and Home goes on after the last phrase that was heard, also after a reload, and never shows the first Scene first, and an old phrase stays open after a reload", async ({
   page,
 }) => {
   const { scenes, titleOf } = firstTopic();
@@ -49,6 +49,19 @@ test("Start and Play on Home lead to a clip, and Home goes on after the last phr
     page.getByRole("link", { name: `Continue: ${titleOf(second.phrases[1])}` }),
   ).toBeVisible();
   await expect.poll(() => scenesSeen(page)).toEqual([second.title]);
+
+  await page.evaluate((ids) => {
+    const last = "2026-01-02";
+    const lines = ids.map((id) => [id, { days: 1, last }]);
+    localStorage.setItem("streetthai.met-days.v1", JSON.stringify({ last, lines }));
+  }, opened);
+  await page.reload();
+  await page.getByRole("link", { name: "Continue: Phrases from earlier days" }).click();
+  const old = page.getByRole("heading", { name: titleOf(first.phrases[0]) });
+  await expect(old).toBeVisible();
+  await page.reload();
+  await expect(old).toBeVisible();
+  expect(new URL(page.url()).pathname).toBe("/earlier");
 });
 
 /** The Topic that Home starts with, from the library this build holds. */

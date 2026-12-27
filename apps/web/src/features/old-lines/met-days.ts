@@ -30,6 +30,8 @@ export interface Offer {
   readonly lines: readonly string[];
   /** Those of them that the Learner has left behind today, heard or not. */
   readonly passed: readonly string[];
+  /** The last phrase of the Scene that the day began with. Once it is met, the second part comes. */
+  readonly until?: string | undefined;
 }
 
 /**

@@ -12,7 +12,7 @@ const content = createContentCatalog("user-testing", committedLibrary);
 
 useAppPage("old-phrases-stage", [1280, 720]);
 
-const met = courseUpTo(content, "whats-your-name").slice(0, 2);
+const firstTwo = courseUpTo(content, "whats-your-name").slice(0, 2);
 
 test("on a laptop they stand on Home itself, and after the last one Home stands at the first new phrase", async () => {
   const app = await openHome();
@@ -52,7 +52,28 @@ test("New phrases leaves them at once, and their own address leads to Home on a 
   await expect.element(page.getByText("2 of 5 phrases done")).toBeVisible();
 });
 
-function openHome() {
+test("after the last new phrase the others stand there, and then Home stands at the next Scene", async () => {
+  const learned = courseUpTo(content, "say-that-again").slice(0, 9);
+  const app = await openHome(learned);
+  await page.getByRole("button", { name: "New phrases" }).click();
+  const old = page.getByRole("button", { name: "Phrases from earlier days" });
+  await expect.element(old).toBeVisible();
+  await expect.element(page.getByRole("button", { name: "New phrases" })).toBeVisible();
+  expectNoHorizontalOverflow(page.getByRole("main").element());
+  await userEvent.keyboard("{ArrowRight}");
+  await expect.element(trail(1)).toBeInTheDocument();
+  expect(isHidden()).toBe(true);
+  await page.getByRole("button", { name: "Next phrase" }).click();
+  await expect.element(trail(2)).toBeInTheDocument();
+  await page.getByRole("button", { name: "New phrases" }).click();
+  await expect
+    .element(page.getByRole("heading", { level: 2, name: "How much is this?" }))
+    .toBeVisible();
+  await expect.element(page.getByRole("button", { name: "Next phrase" })).toBeVisible();
+  expect(app.address()).toBe("/");
+});
+
+function openHome(met: readonly string[] = firstTwo) {
   const last = "2026-01-24";
   const local = new Map([
     [placesKey, JSON.stringify({ opened: met, recent: met.toReversed() })],
