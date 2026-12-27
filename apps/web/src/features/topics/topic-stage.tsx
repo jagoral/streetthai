@@ -22,8 +22,8 @@ import { useStageKeys } from "../../stage/stage-keys.ts";
 import type { StageMemory } from "../../stage/stage-memory.ts";
 import { useStageScroll } from "../../stage/stage-scroll.ts";
 import { useStageWindow } from "../../stage/stage-window.ts";
-import { conversationTopic } from "@streetthai/content";
-import { ConversationRow } from "../conversation/conversation-row.tsx";
+import { conversationTopic, helloTopic } from "@streetthai/content";
+import { ConversationAgainRow, ConversationRow } from "../conversation/conversation-row.tsx";
 import { BuildUpRow } from "../build-up/build-up-row.tsx";
 import { OpenedTitle } from "../phrases/opened-title.tsx";
 import { PhraseWarning } from "../phrases/phrase-warning.tsx";
@@ -35,6 +35,7 @@ import { SetRow } from "../words/set-row.tsx";
 import { countSets, wordsTitle } from "../words/set-words.ts";
 import { BestLine, useBestLine, type BestLineSource } from "./best-line.tsx";
 import { CultureNotes } from "./culture-notes.tsx";
+import { emergencyNote, emergencyTitle } from "./emergency.ts";
 import { FinishedNote } from "./finished-note.tsx";
 import type { StrokeLook } from "./line-strokes.tsx";
 import { doneIds, progressIn } from "./opened-phrases.ts";
@@ -53,6 +54,8 @@ export interface TopicStageProps {
   topics: readonly TopicSummary[];
   /** The Word Sets of the Topic. They stand right of its Scenes, or under them. */
   sets: readonly WordSetSummary[];
+  /** The free phrases that call for help, at the top of the Topic about it. */
+  emergency?: readonly PhraseSummary[];
   /** Whether the Topic leads to Listen to prices. */
   hasPrices?: boolean;
   /** The card of the best-known phrase, once it is loaded. */
@@ -84,6 +87,7 @@ export function TopicStage({
   topic,
   topics,
   sets,
+  emergency = [],
   hasPrices = false,
   best: card,
   cardOf,
@@ -259,10 +263,34 @@ export function TopicStage({
           }
         />
       </div>
+      {emergency.length > 0 && (
+        <div className="shrink-0 pt-7">
+          <SceneColumn
+            title={emergencyTitle}
+            detail={gate === "open" ? undefined : emergencyNote}
+            className="grid grid-cols-2 gap-x-12"
+          >
+            {emergency.map((phrase) => (
+              <li key={phrase.id}>
+                <OpenRow
+                  phrase={phrase}
+                  isOpened={opened.has(phrase.id)}
+                  list={list}
+                  focusReturn={focusReturn}
+                  memory={memory}
+                />
+              </li>
+            ))}
+          </SceneColumn>
+        </div>
+      )}
       <CultureNotes
         notes={topic.cultureNotes}
         className="-mx-4 shrink-0 pt-6.5 snug:grid-cols-[calc(50%-0.625rem)_minmax(0,1fr)]"
       />
+      {topic.id === helloTopic && (
+        <ConversationAgainRow name={openerIn(phrasesOf(topic.id), "conversation")} />
+      )}
       {topic.id === conversationTopic && (
         <ConversationRow
           name={openerIn(phrasesOf(topic.id), "conversation")}
@@ -396,7 +424,7 @@ interface SceneColumnProps {
   /** What stands between the title and the list, so that all titles of a row start at the same height. */
   first?: ReactNode;
   /** What stands beside the title, in small. */
-  detail?: string;
+  detail?: string | undefined;
   headingRef?: Ref<HTMLHeadingElement>;
   /** How the list lays out its rows, and their colour. */
   className: string;

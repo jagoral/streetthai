@@ -14,6 +14,7 @@ import { useBallRide } from "../../ride/use-ball-ride.ts";
 import { keepFocus } from "../../stage/stage-keys.ts";
 import { plainText, type CopyPart, type WordLabel } from "./sound-screens.ts";
 import type { SaidWord } from "./use-sounds.ts";
+import { vowelHelp } from "./vowel-help.ts";
 
 export interface SoundWordProps {
   word: WordCard;
@@ -28,6 +29,10 @@ export interface SoundWordProps {
   labelTop: number | string;
   labelClassName: string;
   afterClassName: string;
+  /** How the help with a new vowel looks, which stands under the label. */
+  helpClassName?: string;
+  /** How the label and the help stand to the word. */
+  textClassName?: string;
   /** What stands right of the label, such as a key. */
   hint?: ReactNode;
   shortcut?: string | undefined;
@@ -46,6 +51,8 @@ export function SoundWord({
   labelTop,
   labelClassName,
   afterClassName,
+  helpClassName,
+  textClassName,
   hint,
   shortcut,
   className,
@@ -84,22 +91,32 @@ export function SoundWord({
         <RidingBall ride={ride} size={size} />
       </div>
       {label !== undefined && (
-        <p
-          aria-hidden="true"
-          className={cn("flex items-baseline whitespace-nowrap", labelClassName)}
-          style={{ marginTop: labelTop }}
-        >
-          <span>
-            {label.before !== undefined && (
-              <span className="text-muted-foreground">{label.before} </span>
+        <div aria-hidden="true" className={textClassName} style={{ marginTop: labelTop }}>
+          <p
+            data-slot="sound-label"
+            className={cn("flex items-baseline whitespace-nowrap", labelClassName)}
+          >
+            <span>
+              {label.before !== undefined && (
+                <span className="text-muted-foreground">{label.before} </span>
+              )}
+              <Copy parts={label.parts} />
+            </span>
+            {label.after !== undefined && (
+              <span className={cn("text-muted-foreground", afterClassName)}>{label.after}</span>
             )}
-            <Copy parts={label.parts} />
-          </span>
-          {label.after !== undefined && (
-            <span className={cn("text-muted-foreground", afterClassName)}>{label.after}</span>
+            {hint}
+          </p>
+          {label.vowel !== undefined && (
+            <p
+              data-slot="vowel-help"
+              className={cn("text-pretty text-muted-foreground", helpClassName)}
+            >
+              <span className="mr-1.5 font-sound font-semibold text-foreground">{label.vowel}</span>
+              {vowelHelp[label.vowel]}
+            </p>
           )}
-          {hint}
-        </p>
+        </div>
       )}
       <button
         type="button"
@@ -144,7 +161,8 @@ function spokenWord(word: WordCard, { line }: SaidWord, label: WordLabel | undef
   const tones = line.syllables.map(({ tone }) => tone).join(", ");
   const meaning =
     label === undefined || label.before !== undefined ? word.meaning : plainText(label.parts);
-  return [spelling, label?.spoken, `${tones} tone`, meaning]
+  const help = label?.vowel && `${label.vowel}: ${vowelHelp[label.vowel]}`;
+  return [spelling, label?.spoken, `${tones} tone`, meaning, help]
     .filter((part) => part !== undefined)
     .join(", ");
 }

@@ -1,5 +1,10 @@
-/** The lists besides Phrases that a phrase can be opened from: Saved, and what "Find a word" found. */
-export const phraseListNames = ["saved", "words"] as const;
+/** The lists that have the field "Find a word": the Word Sets, and Phrases. */
+export const foundIn = ["words", "phrases"] as const;
+
+export type FoundIn = (typeof foundIn)[number];
+
+/** The lists besides a Topic that a phrase can be opened from: Saved, and what "Find a word" found. */
+export const phraseListNames = ["saved", ...foundIn] as const;
 
 /**
  * Where a phrase was opened, and where Back leads. Swipes and the arrow keys stay inside Saved. A phrase that
@@ -11,6 +16,18 @@ export type PhraseListName = (typeof phraseListNames)[number];
 export const setOrigins = ["topic", "phrase"] as const;
 
 export type SetOrigin = (typeof setOrigins)[number];
+
+/** Where "Find a word" found the open phrase, or nothing when another list has it. */
+export function foundInList(list: PhraseListName | undefined): FoundIn | undefined {
+  return foundIn.find((name) => name === list);
+}
+
+/** Where Back leads from something that "Find a word" found, and its name. The text is still there. */
+export function wayToFound(list: FoundIn) {
+  return list === "words"
+    ? ({ name: "Words", link: { to: "/phrases/words", resetScroll: false } } as const)
+    : ({ name: "Phrases", link: { to: "/phrases", resetScroll: false } } as const);
+}
 
 /** The part of the address of a Word Set that keeps where the Learner came from. */
 export interface SetSearch {

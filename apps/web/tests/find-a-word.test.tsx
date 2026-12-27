@@ -169,7 +169,7 @@ test("on a small phone with large text the line about allergies stands in full o
   const dish = page.getByRole("link", { name: /curry/ }).first().element();
   expect(line.compareDocumentPosition(dish)).toBe(Node.DOCUMENT_POSITION_FOLLOWING);
   expect(boxOf(line).bottom).toBeLessThanOrEqual(boxOf(dish).top);
-  expect(getComputedStyle(line).color, "it is no grey print").toBe(getComputedStyle(main).color);
+  expectReadable(main);
   expectNoHorizontalOverflow(main);
 });
 

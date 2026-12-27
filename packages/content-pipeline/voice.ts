@@ -79,7 +79,7 @@ async function createRecorder(meter: CreditMeter): Promise<Recorder> {
         await writeFile(target, content);
       },
     },
-    time: createClipTimer({ ...elevenLabs, folder }),
+    time: createClipTimer({ ...elevenLabs, folder, run: runFfmpeg() }),
   };
 }
 

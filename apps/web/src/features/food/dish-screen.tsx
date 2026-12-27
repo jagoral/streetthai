@@ -38,8 +38,9 @@ export interface DishScreenProps {
 /**
  * The dish page on a phone, a pushed screen. The plate is the order: a button under it adds what somebody asks
  * for, and the plate shows it. Below stand what the dish is and is like and the note, one scroll further the
- * lesson, and at the end the small line on allergies. At the bottom always Show the vendor, the main button, and until the lesson is in sight a
- * way to it. The polite word is saved for the whole app, and each one has its own stored sentence and clip.
+ * lesson, and at the end the small line on allergies. At the bottom always Show the vendor, the main button, and
+ * until the lesson is in sight a way to it. The polite word is saved for the whole app, and each one has its own
+ * stored sentence and clip.
  */
 export function DishScreen({
   dish,

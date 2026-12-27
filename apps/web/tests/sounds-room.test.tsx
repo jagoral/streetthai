@@ -11,10 +11,10 @@ import { open } from "./sounds-harness.tsx";
 useRidePage();
 
 test.for([
-  [390, 844, [70, 70, 47, 60]],
-  [360, 780, [56, 56, 42, 52]],
-  [375, 667, [45, 45, 42, 46]],
-  [390, 664, [45, 45, 47, 46]],
+  [390, 844, [70, 70, 47, 44]],
+  [360, 780, [56, 56, 42, 39]],
+  [375, 667, [45, 45, 42, 32]],
+  [390, 664, [45, 45, 47, 32]],
 ] as const)(
   "at %i by %i px the words have the sizes of the sheet and stand over the player",
   async ([width, height, sizes]) => {
@@ -47,7 +47,7 @@ test.for([
     await open();
     const player = document.querySelector('[data-slot="screen-footer"]')?.getBoundingClientRect();
     const first: number[][] = [];
-    for (const screen of [0, 1, 2, 3]) {
+    for (const screen of [0, 1, 2]) {
       const shown = wordsOf(screen);
       const boxes = shown.map((word) => word.getBoundingClientRect());
       expect(new Set(boxes.map(({ top }) => Math.round(top))).size).toBe(1);
@@ -59,6 +59,32 @@ test.for([
     }
     expect(first[0], "screens 1 and 2 have one size and height").toEqual(first[1]);
     expect(document.documentElement.scrollHeight, "nothing scrolls").toBe(height);
+  },
+);
+
+test.for([
+  [390, 844],
+  [320, 568],
+  [195, 422],
+  [844, 390],
+  [667, 375],
+] as const)(
+  "at %i by %i px the help with a new vowel stands clear of its word and of the player",
+  async ([width, height]) => {
+    await page.viewport(width, height);
+    const { audio, motion } = await open(3, { motion: new FakeRideMotion(true) });
+    await press("Play");
+    for (const word of wordsOf(3)) {
+      expect(covered(word), `${word.dataset["word"]} is said`).toBeLessThanOrEqual(2);
+      const said = word.querySelector('[data-slot="sound-word"]')?.getBoundingClientRect();
+      const help = word.querySelector('[data-slot="vowel-help"]')?.getBoundingClientRect();
+      const isBeside = (help?.left ?? 0) >= (said?.right ?? 0);
+      expect(isBeside || (help?.top ?? 0) >= (said?.bottom ?? 0)).toBe(true);
+      expect(help?.right).toBeLessThanOrEqual(width);
+      await act(() => audio.finish());
+      await glide(motion, 2050);
+    }
+    expect(document.documentElement.scrollWidth).toBe(width);
   },
 );
 

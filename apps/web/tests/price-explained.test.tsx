@@ -118,6 +118,7 @@ test("a phone goes on at the same price after another screen", async () => {
   await page.getByRole("button", { name: "Next" }).click();
   await expect.element(page.getByText("2 of 4")).toBeVisible();
   await page.getByRole("link", { name: "Close" }).click();
+  await page.getByRole("link", { name: "Done" }).click();
   await expect.element(page.getByText("Phrases")).toBeVisible();
   const started = audio.started.length;
   routes.router.history.push("/prices");

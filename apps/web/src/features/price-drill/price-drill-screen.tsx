@@ -5,11 +5,14 @@ import type { Random } from "../../lib/shuffled.ts";
 import type { RideMotion } from "../../ride/ride-motion.ts";
 import type { StageMemory } from "../../stage/stage-memory.ts";
 import { isFirstSentence, pricesForRun, type DrillPrice } from "./bare-numbers.ts";
+import type { NumbersFirst } from "./numbers-first.tsx";
 import type { PricesExit } from "./prices-search.ts";
 import { pricesTitle } from "./prices-words.ts";
 import { PriceQuestionScreen, PriceScreenFrame } from "./price-question-screen.tsx";
 import { PriceResultsScreen } from "./price-results-screen.tsx";
+import { canStop } from "./price-run.ts";
 import {
+  answeredTurns,
   answerPrice,
   keepTurns,
   keptTurns,
@@ -28,14 +31,16 @@ export interface PriceDrillScreenProps {
   memory: StageMemory;
   /** Mixes the prices and the amounts beside them. */
   random: Random;
+  /** Offers the Word Set Numbers before the first price. */
+  numbersFirst?: NumbersFirst | undefined;
   motion?: RideMotion | undefined;
 }
 
 /**
  * The free ch.07 §3B price ear drill on a phone, a pushed screen. It opens at the first price and
  * waits silently for the first tap on Play; every later price plays by itself, in the other voice.
- * After the results the missed prices can be asked again. An unfinished run goes on at the same price until the
- * app reloads.
+ * After the results the missed prices can be asked again. Closing after an answer shows the result so far, and
+ * an unfinished run goes on at the same price until the app reloads.
  */
 export function PriceDrillScreen({
   prices,
@@ -43,6 +48,7 @@ export function PriceDrillScreen({
   exit,
   memory,
   random,
+  numbersFirst,
   motion,
 }: PriceDrillScreenProps) {
   const navigate = useNavigate();
@@ -50,6 +56,7 @@ export function PriceDrillScreen({
     () => keptTurns(memory, prices) ?? startTurns(pricesForRun(memory, prices), random),
   );
   const [playsNext, setPlaysNext] = useState(false);
+  const [isStopped, setIsStopped] = useState(false);
   const { questions, index, picks } = turns.round;
   const question = questions[index];
 
@@ -60,6 +67,24 @@ export function PriceDrillScreen({
     setTurns(next);
   }
 
+  if (isStopped) {
+    return (
+      <PriceResultsScreen
+        turns={answeredTurns(turns)}
+        prices={prices}
+        audio={audio}
+        exit={exit}
+        rest={{
+          next: picks.length + 1,
+          onGoOn: () => {
+            setIsStopped(false);
+            goOn(index < picks.length ? nextPrice(turns) : turns);
+          },
+        }}
+        motion={motion}
+      />
+    );
+  }
   if (question !== undefined) {
     return (
       <PriceQuestionScreen
@@ -71,7 +96,10 @@ export function PriceDrillScreen({
         audio={audio}
         exit={exit}
         pick={picks[index]}
-        onPick={(amount) => setTurns(answerPrice(turns, amount))}
+        onPick={(amount) => {
+          numbersFirst?.set(false);
+          setTurns(answerPrice(turns, amount));
+        }}
         onNext={() => goOn(nextPrice(turns))}
         onSkip={() => {
           const next = skipPrice(turns);
@@ -83,6 +111,8 @@ export function PriceDrillScreen({
           exit.onLeave("click");
           void navigate(exit.link);
         }}
+        onStop={canStop(turns.round) ? () => setIsStopped(true) : undefined}
+        numbersFirst={numbersFirst}
         playsByItself={playsNext}
         isFirstSentence={isFirstSentence(questions, index)}
         motion={motion}
