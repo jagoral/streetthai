@@ -12,7 +12,7 @@ export const Route = createFileRoute("/_tabs/settings")({
 
 function SettingsPage() {
   const sample = Route.useLoaderData();
-  const { db, billingApi, clock, audio, focusReturn, stage, clickSoundsSetting } =
+  const { db, billingApi, clock, audio, focusReturn, stage, clickSoundsSetting, progressSync } =
     Route.useRouteContext();
   return (
     <SettingsHome
@@ -24,6 +24,8 @@ function SettingsPage() {
       memory={stage}
       clickSoundsSetting={clickSoundsSetting}
       sample={sample}
+      leftProgress={progressSync?.left}
+      unclaimed={progressSync?.unclaimed}
     />
   );
 }
