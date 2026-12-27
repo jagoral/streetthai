@@ -30,6 +30,9 @@ describe("the offer of a locked phrase", () => {
     const words = page.getByRole("main").element().textContent;
     for (const line of [
       "$19.99 once, tax included. Never renews.",
+      "In Thai, you learn to",
+      "Ask the way, guide a taxi driver and rent a scooter",
+      "There are 70 short scenes from everyday life. With one a day, you finish in 70 days.",
       "34 more phrases, in a male and a female voice. Both are AI voices for now.",
       "Replies you may hear back to 34 of them",
       "Some of these phrases come back for practice, as the free ones do.",

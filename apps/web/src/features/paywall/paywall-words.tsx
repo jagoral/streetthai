@@ -176,6 +176,7 @@ export function UnclearWords({ linkClassName }: UnclearWordsProps) {
 }
 
 export const offerIcons = {
+  ability: <path d="M5 12.5l4.5 4.5L19 7.5" />,
   phrases: (
     <>
       <rect x="4" y="7" width="16" height="13" rx="2" />
@@ -193,7 +194,7 @@ export const offerIcons = {
       <path d="M20.2 11.1V17.5" />
     </>
   ),
-} as const satisfies Record<PassLine["icon"], ReactNode>;
+} as const satisfies Record<PassLine["icon"] | "ability", ReactNode>;
 
 const longDate = new Intl.DateTimeFormat("en-GB", {
   day: "numeric",
