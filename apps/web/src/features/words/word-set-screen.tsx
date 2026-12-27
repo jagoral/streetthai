@@ -222,7 +222,7 @@ export function WordSetScreen({
         )}
         {state === "ready" || state === "loading" || state === "failed" ? (
           <>
-            <Hint line={hint} state={state} hasSound={playAll.canPlay} />
+            <Hint set={set} line={hint} state={state} hasSound={playAll.canPlay} />
             {(state === "loading" || playAll.canPlay) && <SetNote set={set} />}
           </>
         ) : null}

@@ -621,6 +621,19 @@ test("a verb without lines opens as before", async () => {
   expect(lines()).toEqual([]);
 });
 
+test.each([
+  [actionsId, 320, 640, "a word to hear it and to see how it is used."],
+  [actionsId, 1024, 768, "a word to hear it and to see how it is used."],
+  [setId, 320, 640, "a word to hear it."],
+])("%s at %i px says what a tap brings", async (id, width, height, told) => {
+  await page.viewport(width, height);
+  await open({ content: withUses }, id);
+  const hint = page.getByText(/a word to hear it/);
+  await expect.element(hint).toBeVisible();
+  expect(hint.element().textContent).toContain(told);
+  expect(document.documentElement.scrollWidth).toBeLessThanOrEqual(width);
+});
+
 test("lines that do not load leave the words as they are", async () => {
   const app = await open(
     { content: { ...content, getVerbUses: () => Promise.reject(new Error("no connection")) } },
