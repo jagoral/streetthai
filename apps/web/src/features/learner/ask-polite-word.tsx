@@ -1,8 +1,6 @@
 import { useRouteContext } from "@tanstack/react-router";
-import { useEffect, useState } from "react";
+import { useLate } from "../../lib/use-late.ts";
 import { useLacksPoliteWord } from "./use-learner-voice.ts";
-
-type QuestionSheet = typeof import("./polite-question-sheet.tsx").PoliteQuestionSheet;
 
 /**
  * Asks somebody who has never chosen a polite word, such as after a shared link, before they read or hear a line
@@ -12,24 +10,13 @@ type QuestionSheet = typeof import("./polite-question-sheet.tsx").PoliteQuestion
 export function AskPoliteWord() {
   const { audio, content, db } = useRouteContext({ from: "__root__" });
   const lacksWord = useLacksPoliteWord(db);
-  const [Sheet, setSheet] = useState<QuestionSheet | undefined>(undefined);
-
-  useEffect(() => {
-    if (!lacksWord) return;
-    let isCurrent = true;
-    void import("./polite-question-sheet.tsx").then(
-      ({ PoliteQuestionSheet }) => {
-        if (isCurrent) setSheet(() => PoliteQuestionSheet);
-      },
-      () => {},
-    );
-    return () => {
-      isCurrent = false;
-    };
-  }, [lacksWord]);
+  const Sheet = useLate(loadSheet, lacksWord);
 
   if (Sheet === undefined) return null;
   return (
     <Sheet open={lacksWord} audio={audio} content={content} onChoose={db.learner.chooseFirst} />
   );
 }
+
+const loadSheet = () =>
+  import("./polite-question-sheet.tsx").then(({ PoliteQuestionSheet }) => PoliteQuestionSheet);
