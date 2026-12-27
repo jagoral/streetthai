@@ -1,4 +1,6 @@
+import { conversationCountries, moreConversationCountries } from "./data/first-conversation.ts";
 import {
+  stallChat,
   stallDrinks,
   stallHelp,
   stallOthers,
@@ -8,13 +10,15 @@ import {
   stallWishes,
 } from "./data/stall-talk.ts";
 import { isReal, voiced, type ConversationCard } from "./first-conversation.ts";
-import type { Dish, PhraseCard } from "./schema.ts";
+import type { Dish, PhraseCard, WordCard } from "./schema.ts";
 
 /** What the Learner and the seller say to each other at the drinks stall. */
 export interface StallTalk {
   readonly lines: Readonly<Record<StallLineId, ConversationCard>>;
   /** What the Learner can order. There is at least one. */
   readonly drinks: readonly [StallDrink, ...StallDrink[]];
+  /** What the Learner can say about where they come from: every country that has its line. */
+  readonly countries: readonly ConversationCard[];
   /** What a drink can cost, from low to high. There is at least one. */
   readonly prices: readonly [StallPrice, ...StallPrice[]];
   /** The phrases that may stand beside each line of the Learner as a wrong choice. */
@@ -42,6 +46,7 @@ export type StallOwnLine = keyof typeof stallPhrases;
 export type StallLineId =
   | StallOwnLine
   | keyof typeof stallWishes
+  | keyof typeof stallChat
   | keyof typeof stallHelp
   | keyof typeof stallReplies;
 
@@ -50,6 +55,7 @@ const stallPhraseIds: readonly string[] = [
   ...new Set([
     ...Object.values(stallPhrases),
     ...Object.values(stallWishes),
+    ...Object.values(stallChat),
     ...Object.values(stallHelp),
     ...[...Object.values(stallReplies), ...stallPrices].map(({ to }) => to),
   ]),
@@ -61,6 +67,7 @@ const stallPhraseIds: readonly string[] = [
  */
 export function stallTalkFrom(packs: readonly StallSource[]): StallTalk | undefined {
   const phrases = packs.flatMap((pack) => pack.phrases).filter(isReal);
+  const words = packs.flatMap((pack) => pack.words).filter(isReal);
   const dishes = packs.flatMap((pack) => pack.dishes).filter(isReal);
   const phrase = (id: string) => voiced(phrases.find((card) => card.id === id));
   const reply = ({ to, meaning }: SellerLine) => {
@@ -82,6 +89,9 @@ export function stallTalkFrom(packs: readonly StallSource[]): StallTalk | undefi
   };
   const lines = {
     ...wishes,
+    isHot: phrase(stallChat.isHot),
+    learning: phrase(stallChat.learning),
+    onHoliday: phrase(stallChat.onHoliday),
     toGo: phrase(stallPhrases.toGo),
     askPrice: phrase(stallPhrases.askPrice),
     askToPay: phrase(stallPhrases.askToPay),
@@ -100,6 +110,12 @@ export function stallTalkFrom(packs: readonly StallSource[]): StallTalk | undefi
     wantsBag: reply(stallReplies.wantsBag),
     wantsReceipt: reply(stallReplies.wantsReceipt),
     hereYouAre: reply(stallReplies.hereYouAre),
+    hotToo: reply(stallReplies.hotToo),
+    willRain: reply(stallReplies.willRain),
+    youAreGood: reply(stallReplies.youAreGood),
+    whereFrom: reply(stallReplies.whereFrom),
+    speakWell: reply(stallReplies.speakWell),
+    soldOut: reply(stallReplies.soldOut),
     moreSlowly: reply(stallReplies.moreSlowly),
   };
   const [price, ...otherPrices] = stallPrices.flatMap(({ baht, ...line }) => {
@@ -118,6 +134,9 @@ export function stallTalkFrom(packs: readonly StallSource[]): StallTalk | undefi
     lines,
     drinks: [drink, ...otherDrinks],
     prices: [price, ...otherPrices],
+    countries: [...conversationCountries, ...moreConversationCountries].flatMap(
+      (id) => phrase(id) ?? voiced(words.find((card) => card.id === id)) ?? [],
+    ),
     others: {
       toGo: others(stallOthers.toGo),
       askPrice: others(stallOthers.askPrice),
@@ -130,6 +149,7 @@ export function stallTalkFrom(packs: readonly StallSource[]): StallTalk | undefi
 /** The part of a pack that can hold a line of the talk. */
 export interface StallSource {
   readonly phrases: readonly PhraseCard[];
+  readonly words: readonly WordCard[];
   readonly dishes: readonly Dish[];
 }
 

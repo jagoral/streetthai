@@ -78,9 +78,19 @@ export function turnOf(plan: StallPlan, { step, story }: StallRun): StallTurn {
   return turnAt(plan, step, story);
 }
 
-/** How many lines the talk has. A seller who takes no cards makes it one longer. */
-export function linesIn({ talk: { lines } }: StallPlan, { step, said }: StallRun): number {
-  return step === "cash" || said.includes(lines.noWorries) ? 7 : 6;
+/** How many lines the talk has, as short as it can still be. A decision can make it longer. */
+export function linesIn(plan: StallPlan, run: StallRun): number {
+  const isSaid = run.way !== undefined && run.said.includes(run.way.own);
+  let story = isSaid ? { ...run.story, ...run.way?.decides } : run.story;
+  let step = isSaid ? run.way?.next : run.step;
+  let left = 0;
+  while (step !== undefined) {
+    const way: StallWay | undefined = turnAt(plan, step, story).ways.at(-1);
+    left += 1;
+    story = { ...story, ...way?.decides };
+    step = way?.next;
+  }
+  return run.said.length + left;
 }
 
 /** How far the talk is, for the dashes. */
@@ -140,9 +150,7 @@ function stateAfter(plan: StallPlan, run: StallRun, event: StallEvent): StallRun
     case "went-on": {
       if (run.page !== "reply") return run;
       const { opens } = turnOf(plan, run);
-      return run.way === undefined && opens !== undefined
-        ? { ...run, page: "listen", listensTo: opens }
-        : { ...run, page: "paid" };
+      return opens === undefined ? run : { ...run, page: "listen", listensTo: opens };
     }
   }
 }
@@ -157,7 +165,7 @@ function understood(
   const { way } = run;
   const heard = { ...answer, picked };
   if (way === undefined) return { ...run, page: "find", listensTo: undefined, heard };
-  if (way.next === undefined) return { ...run, page: "reply", heard };
+  if (way.next === undefined) return { ...run, page: "paid", heard };
   const story = { ...run.story, ...way.decides };
   const turn = turnAt(plan, way.next, story);
   return {

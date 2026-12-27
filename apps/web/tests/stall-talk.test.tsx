@@ -33,8 +33,8 @@ import { zoomText } from "./zoom-text.ts";
 const stall = await createContentCatalog("user-testing", committedLibrary).getStallTalk();
 if (stall === undefined) throw new Error("the library has no talk at the stall");
 const talk = stall;
-const { lines, prices, drinks } = talk;
-const [tea] = drinks;
+const { lines, prices, drinks, countries } = talk;
+const [tea, mango = tea] = drinks;
 const everything = new Set<string>([
   ...Object.values(stallPhrases),
   ...Object.values(stallWishes),
@@ -46,6 +46,7 @@ const before: LastVisit = {
   baht: 20,
   said: drinks.map(({ card }) => card.id),
 };
+const third: LastVisit = { ...before, visits: 2 };
 
 useRidePage([390, 844]);
 
@@ -130,16 +131,15 @@ test("the Learner orders, wishes, understands and pays, and the seller comes bac
 
   await expectGoal("You have your drink. Thank the seller.");
   await choose(lines.thanks.lines.male);
-  await press("I said it");
-  await hear(opened);
-  await glide(opened.motion, 6000);
   expect(opened.visits.last()).toBeUndefined();
-  await press("Go on");
+  await press("I said it");
   expect(heading()).toBe("Your drink is paid for.");
+  expect(text()).toContain("Seller: Thank you!");
+  expect(opened.audio.started.at(-1)).toBe(lines.thanksToo.lines.female.clip?.url);
   expect(text()).toContain(
     `A Thai iced tea, less sweet, ${right.baht} baht, in cash. You understood 2 of 3 answers.`,
   );
-  expect(text()).toContain("Next time, say that you take it to go.");
+  expect(text()).toContain("Next time you can talk a little with the seller while you wait.");
   expect(opened.visits.last()).toEqual({
     visits: 1,
     drink: "A Thai iced tea",
@@ -174,10 +174,10 @@ test("from the second talk on the phrases come after the line was said from memo
 
 test.each([
   ["toGo", undefined, "Would you like a bag?", "to go, without a bag"],
-  ["toGo", before, "Would you like a bag?", "to go, without a bag"],
+  ["toGo", third, "Would you like a bag?", "to go, without a bag"],
   ["noBag", undefined, "Would you like a bag?", "without a bag"],
-  ["noBag", before, "Would you like a receipt?", "without a bag, without a receipt"],
-  ["lessSweet", before, "Less sweet, right?", "less sweet"],
+  ["noBag", third, "Would you like a receipt?", "without a bag, without a receipt"],
+  ["lessSweet", third, "Less sweet, right?", "less sweet"],
 ] as const)(
   "the wish %s after the talk %j leads to “%s”, and the end says what the Learner got",
   async (wish, last, asked, got) => {
@@ -191,10 +191,53 @@ test.each([
     expect(headings).toContain(last === undefined ? "I only take cash." : "Yes, you can.");
     const pays = last === undefined ? "in cash" : "by card";
     expect(text()).toMatch(
-      new RegExp(`${got}, \\d+ baht, ${pays}\\. You understood 0 of 3 answers\\.`, "u"),
+      new RegExp(
+        `${got}, \\d+ baht, ${pays}\\. You understood 0 of ${last === undefined ? 3 : 4} answers\\.`,
+        "u",
+      ),
     );
   },
 );
+
+test("in the second talk the Learner chats, and the seller asks where they come from", async () => {
+  const opened = await open({ last: before, countryId: "from-germany" });
+  const germany = countries.find(({ id }) => id === "from-germany");
+  if (germany === undefined) throw new Error("no line for Germany");
+  await reach(opened, "Talk a little while you wait. You decide.");
+  expect(text()).toMatch(/hot/);
+  await choose(lines.onHoliday.lines.male);
+  await press("I said it");
+  await startSound(opened);
+  await hear(opened);
+  await press("Your country");
+  expect(heading()).toBe("Where are you from?");
+  await hear(opened);
+  await expectGoal("Say where you come from.");
+  expect(choices()).toHaveLength(3);
+  await choose(germany.lines.male);
+  await press("I said it");
+  expect(heading()).toBe("You speak really well!");
+  await hear(opened);
+  expect(text()).toContain("Your drink is ready. Ask the price.");
+});
+
+test("in the third talk the first drink is gone, so the Learner orders the other one", async () => {
+  const opened = await open({ last: third });
+  await press("Now find it");
+  await choose(tea.card.lines.male);
+  await press("Go on");
+  await startSound(opened);
+  await hear(opened);
+  await press("No");
+  expect(heading()).toBe("Sorry, we're out.");
+  expect(pictures()).toBe(0);
+  await hear(opened);
+  expect(text()).toContain("Order the other drink.");
+  await press("Now find it");
+  await choose(mango.card.lines.male);
+  await press("Go on");
+  expect(pictures()).toBe(1);
+});
 
 test("a wrong phrase sounds, says what it means and leaves the others open", async () => {
   const opened = await openAt("askPrice", {}, "find");
@@ -395,6 +438,10 @@ test("on a desktop the whole talk works with the keys", async () => {
 
 test.for([
   { width: 320, height: 568, zoom: 1, voice: "male" },
+  { width: 320, height: 568, zoom: 1, voice: "male", last: before },
+  { width: 320, height: 568, zoom: 1, voice: "female", last: third },
+  { width: 1280, height: 800, zoom: 1, voice: "male", last: before },
+  { width: 1280, height: 800, zoom: 1, voice: "male", last: third },
   { width: 320, height: 568, zoom: 1, voice: "female" },
   { width: 390, height: 844, zoom: 1, voice: "female" },
   { width: 1024, height: 600, zoom: 1, voice: "male" },
@@ -402,11 +449,11 @@ test.for([
   { width: 320, height: 640, zoom: 2, voice: "female" },
   { width: 1280, height: 800, zoom: 2, voice: "male" },
 ] as const)(
-  "at $width x $height with text at $zoom every page of the talk of a $voice fits",
-  async ({ width, height, zoom, voice }) => {
+  "at $width x $height with text at $zoom every page of the talk of a $voice after $last.visits talks fits",
+  async ({ width, height, zoom, voice, last }) => {
     await page.viewport(width, height);
     if (zoom > 1) await zoomText(zoom);
-    const opened = await open({ voice, isWide: width >= 1024 });
+    const opened = await open({ voice, isWide: width >= 1024, last });
     const seen: (string | undefined)[] = [];
     for (let step = 0; step < 60; step += 1) {
       const main = page.getByRole("main").element();
@@ -423,13 +470,14 @@ test.for([
     }
     expect(seen.at(-1)).toBe("Your drink is paid for.");
     expect(boxOf(button("Done")).width).toBeGreaterThan(80);
-    expect(text()).toContain("Next time, ");
+    expect(text()).toContain("Next time ");
   },
 );
 
 interface Setup {
   readonly voice?: Voice;
-  readonly last?: LastVisit;
+  readonly last?: LastVisit | undefined;
+  readonly countryId?: string;
   readonly isWide?: boolean;
   readonly motion?: FakeRideMotion;
 }
@@ -444,6 +492,7 @@ interface Opened {
 async function open({
   voice = "male",
   last,
+  countryId,
   isWide = false,
   motion = new FakeRideMotion(),
 }: Setup = {}): Promise<Opened> {
@@ -461,6 +510,7 @@ async function open({
           <StallTalk
             talk={talk}
             met={everything}
+            countryId={countryId}
             visits={visits}
             voice={voice}
             random={random}
@@ -515,6 +565,8 @@ async function stumbleOn(
     ...fits,
     ...(goal.startsWith("What would") ? drinks : []).map(({ card }) => card),
   ];
+  if (goal.startsWith("Order the other")) rights.push(mango.card);
+  if (goal.startsWith("Choose a country")) rights.push(...countries.slice(0, 1));
   const spellings = rights.map((card) => spelling(card.lines[voice]));
   const wrong = isOpen(goal)
     ? undefined
@@ -526,16 +578,30 @@ async function stumbleOn(
   return wrong === undefined ? choose(right.lines[voice]) : act(() => wrong.click());
 }
 
+/** Plays the talk without a mistake that matters until this goal is open. */
+async function reach(opened: Opened, goal: string): Promise<void> {
+  for (let step = 0; step < 40; step += 1) {
+    const isOpenNow = document.querySelector('main [role="group"]')?.ariaLabel === goal;
+    if (isOpenNow && choices().length > 0) return;
+    await stumbleOn(opened, "male");
+  }
+  throw new Error(`the talk never came to ${goal}`);
+}
+
 /** Whether every phrase of the page fits. */
 function isOpen(goal: string): boolean {
-  return goal.startsWith("What would") || goal.startsWith("Tell the seller one more");
+  return ["What would", "Tell the seller one more", "Talk a little", "Choose a country"].some(
+    (start) => goal.startsWith(start),
+  );
 }
 
 function wrongAnswer(opened: Opened): string {
   const sounded = opened.audio.started.at(-1);
   const says = ({ lines: spoken }: ConversationCard) =>
     Object.values(spoken).some(({ clip }) => clip?.url === sounded);
-  if (hasButton("Yes")) return says(lines.onlyCash) ? "Yes" : "No";
+  if (hasButton("Yes")) return says(lines.cardIsFine) ? "No" : "Yes";
+  if (hasButton("Your name")) return "Your name";
+  if (hasButton("It will rain")) return "You are good";
   if (hasButton("A bag")) return says(lines.isLessSweet) ? "A bag" : "Less sugar";
   return `${priceThatSounds(opened).baht === 20 ? 50 : 20} baht`;
 }
@@ -543,6 +609,9 @@ function wrongAnswer(opened: Opened): string {
 const goals = [
   ["What would you like to drink"],
   ["Tell the seller one more"],
+  ["Order the other"],
+  ["Talk a little", "onHoliday"],
+  ["Choose a country"],
   ["Your drink is ready", "askPrice"],
   ["How would you like to pay", "askToPay", "payCash"],
   ["That is no problem", "noWorries"],

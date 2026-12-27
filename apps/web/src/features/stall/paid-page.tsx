@@ -4,6 +4,7 @@ import { ClipError } from "../../components/play-button.tsx";
 import { SpelledLine } from "../../components/spelled-line.tsx";
 import { useLateEnter } from "../price-drill/use-late-enter.ts";
 import { PlayGlyph } from "../steps/step-player.tsx";
+import { otherVoice } from "../conversation/conversation-places.ts";
 import { StallButton, StallFrame, StallHeading } from "./stall-frame.tsx";
 import { inBaht, type StallPlan } from "./stall-plan.ts";
 import type { StallRun } from "./stall-run.ts";
@@ -25,12 +26,15 @@ export function PaidPage({
   onAgain,
 }: PaidPageProps) {
   const own = run.said;
-  const [asked, setAsked] = useState({ id: "", turn: 0 });
-  const line = run.said.find(({ id }) => id === asked.id)?.lines[voice];
+  const [asked, setAsked] = useState({ id: run.heard?.card.id ?? "", turn: 1 });
+  const line =
+    asked.id === run.heard?.card.id
+      ? run.heard.card.lines[otherVoice(voice)]
+      : run.said.find(({ id }) => id === asked.id)?.lines[voice];
   const playback = useClipPlayback({
     audio,
     url: line?.clip?.url,
-    autoPlay: asked.turn > 0,
+    autoPlay: true,
     turn: asked.turn,
   });
   const isLate = useLateEnter(motion);
@@ -44,7 +48,7 @@ export function PaidPage({
       next={
         <>
           <p className="pb-2 text-ui-md text-muted-foreground [@media(height<39rem)]:hidden">
-            Next time, {otherWish(run)}. The seller will ask you something else.
+            {nextTime(plan, run)}
           </p>
           <div className="flex flex-row-reverse flex-wrap gap-x-2.5">
             <div className="flex-[2_1_9rem]">
@@ -62,7 +66,7 @@ export function PaidPage({
       }
     >
       <StallHeading
-        over="At the drinks stall"
+        over={`Seller: ${run.heard?.card.meaning ?? "Thank you!"}`}
         isPreview={own.some(({ lines }) => lines[voice].clip?.source === "preview")}
       >
         Your drink is paid for.
@@ -119,9 +123,11 @@ function howItWent({ asked, understood }: StallRun): string {
   return `You understood ${understood} of ${asked} ${asked === 1 ? "answer" : "answers"}.`;
 }
 
-/** A wish that the Learner did not say in this talk, because the seller comes back to each of them. */
-function otherWish({ story: { wish, took } }: StallRun): string {
-  if (wish === "lessSweet") return "say that you take it to go";
-  if (wish === "toGo" && took === true) return "say that you do not want a bag";
-  return "ask for less sugar";
+/** What makes the next talk another one. */
+function nextTime({ event }: StallPlan, { story: { wish } }: StallRun): string {
+  if (event === "none") return "Next time you can talk a little with the seller while you wait.";
+  if (event === "chat") return "Next time something is different at the stall.";
+  return wish === "lessSweet"
+    ? "Next time you can talk about something else, and ask for something else."
+    : "Next time you can talk about something else, and ask for less sugar.";
 }

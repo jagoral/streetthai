@@ -24,6 +24,8 @@ export {
   type FirstConversation,
 } from "./lib/first-conversation.ts";
 export {
+  stallChat,
+  stallCountries,
   stallDrinks,
   stallHelp,
   stallOthers,

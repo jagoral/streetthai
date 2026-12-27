@@ -23,6 +23,8 @@ export interface StallTalkProps {
   talk: Talk;
   /** The ids of the phrases that the Learner met. */
   met: ReadonlySet<string>;
+  /** The id of the country that the Learner chose in the first conversation. */
+  countryId?: string | undefined;
   /** Keeps the last talk, so that the next one differs from it. */
   visits: StallVisits;
   /** The voice of the Learner. The seller has the other one. */
@@ -52,8 +54,8 @@ export interface StallPageProps {
  * comes back to it at the end, and the Learner understands them by ear. Mount it in the browser only, because every talk is another
  * one.
  */
-export function StallTalk({ talk, met, visits, random, ...page }: StallTalkProps) {
-  const planNext = () => planVisit({ talk, met, last: visits.last(), random });
+export function StallTalk({ talk, met, countryId, visits, random, ...page }: StallTalkProps) {
+  const planNext = () => planVisit({ talk, met, last: visits.last(), countryId, random });
   const [visit, setVisit] = useState(() => ({ number: 0, plan: planNext() }));
   return (
     <OneVisit
@@ -83,12 +85,17 @@ function OneVisit({ plan, visits, onAgain, motion = browserMotion, ...shared }: 
   );
   const send = useCallback(
     (event: StallEvent) => {
-      if (event.type === "went-on" && run.way !== undefined)
+      if (event.type === "said-line" && run.way !== undefined && run.way.next === undefined)
         visits.finished({
           visits: plan.visits,
           drink: run.story.drink?.name ?? "",
           baht: plan.price.baht,
-          said: [...new Set([...(visits.last()?.said ?? []), ...run.said.map(({ id }) => id)])],
+          said: [
+            ...new Set([
+              ...(visits.last()?.said ?? []),
+              ...[...run.said, run.way.own].map(({ id }) => id),
+            ]),
+          ],
         });
       change(event);
     },

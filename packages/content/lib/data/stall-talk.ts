@@ -27,6 +27,16 @@ export const stallWishes = {
   notRight: "it-isnt",
 } as const;
 
+/** What the Learner may say to the seller while they make the drink, from the second talk on. All of it is free. */
+export const stallChat = {
+  isHot: "so-hot-today",
+  learning: "learning-thai",
+  onHoliday: "on-holiday",
+} as const;
+
+/** The countries that stand to choose from when the app does not know where the Learner comes from. */
+export const stallCountries = ["from-uk", "from-the-us", "from-poland"] as const;
+
 /** The phrases that help the Learner when they did not understand the seller. */
 export const stallHelp = {
   again: "sorry-what",
@@ -50,6 +60,12 @@ export const stallReplies = {
   wantsBag: { to: "take-two", meaning: "Would you like a bag?" },
   wantsReceipt: { to: "no-bag", meaning: "Would you like a receipt?" },
   hereYouAre: { to: "yes-please", meaning: "Here you are." },
+  hotToo: { to: "so-hot-today", meaning: "It really is!" },
+  willRain: { to: "so-hot-today", meaning: "I think it'll rain later." },
+  youAreGood: { to: "learning-thai", meaning: "You're really good!" },
+  whereFrom: { to: "on-holiday", meaning: "Where are you from?" },
+  speakWell: { to: "speak-a-little-thai", meaning: "You speak really well!" },
+  soldOut: { to: "have-sunscreen", meaning: "Sorry, we're out." },
   moreSlowly: { to: "speak-slowly", meaning: "I'll speak slower." },
 } as const;
 

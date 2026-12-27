@@ -3,6 +3,7 @@ import {
   createContentCatalog,
   libraryFrom,
   parseStudioPack,
+  stallChat,
   stallHelp,
   stallOthers,
   stallPhrases,
@@ -26,6 +27,9 @@ describe("the talk at the drinks stall", () => {
       "No, thank you.",
       "That's right!",
       "No, it isn't.",
+      "It's so hot today!",
+      "I'm learning Thai.",
+      "I'm here on holiday.",
       "I'll take it to go, please.",
       "How much is this?",
       "Can I pay by card?",
@@ -44,6 +48,12 @@ describe("the talk at the drinks stall", () => {
       "Would you like a bag?",
       "Would you like a receipt?",
       "Here you are.",
+      "It really is!",
+      "I think it'll rain later.",
+      "You're really good!",
+      "Where are you from?",
+      "You speak really well!",
+      "Sorry, we're out.",
       "I'll speak slower.",
     ]);
     const prices = talk?.prices ?? [];
@@ -72,7 +82,9 @@ describe("the talk at the drinks stall", () => {
     const free = topics
       .filter(({ access }) => access === "free")
       .flatMap(({ scenes }) => scenes.flatMap(({ phrases }) => phrases.map(({ id }) => id)));
-    const shown = [stallPhrases, stallHelp, stallWishes].flatMap((ids) => Object.values(ids));
+    const shown = [stallPhrases, stallHelp, stallWishes, stallChat].flatMap((ids) =>
+      Object.values(ids),
+    );
     expect(shown.filter((id) => !free.includes(id))).toEqual([]);
     expect(
       Object.values(stallOthers)
@@ -156,6 +168,11 @@ const replies = {
   "it-isnt": ["Oh, sorry!", "Which one, then?"],
   "same-again": ["Less sweet, right?", "Which one?"],
   "no-worries": ["OK!", "I'm good."],
+  "so-hot-today": ["It really is!", "I think it'll rain later."],
+  "learning-thai": ["I'll speak slowly.", "You're really good!"],
+  "on-holiday": ["Where are you from?", "How many days have you been here?"],
+  "speak-a-little-thai": ["I'll speak slowly.", "You speak really well!"],
+  "have-sunscreen": ["Yes, over here.", "Sorry, we're out."],
   "take-two": ["Same colour?", "Would you like a bag?"],
 } as const;
 
@@ -163,7 +180,18 @@ function catalogOf({ checked = [], mode = "user-testing", ...setup }: Setup = {}
   const packs = [
     [
       "first-days",
-      ["takeaway", "can-i-pay-by-card", "sorry-what", "less-sweet", "no-bag", "pay-cash"],
+      [
+        "takeaway",
+        "can-i-pay-by-card",
+        "sorry-what",
+        "less-sweet",
+        "no-bag",
+        "pay-cash",
+        "learning-thai",
+        "so-hot-today",
+        "on-holiday",
+        "speak-a-little-thai",
+      ],
     ],
     [
       "greetings",
@@ -179,7 +207,7 @@ function catalogOf({ checked = [], mode = "user-testing", ...setup }: Setup = {}
       ],
     ],
     ["street-food", ["same-again"]],
-    ["shopping", ["take-two"]],
+    ["shopping", ["take-two", "have-sunscreen"]],
     ["sea", ["one-mat"]],
     ["food", []],
   ] as const;

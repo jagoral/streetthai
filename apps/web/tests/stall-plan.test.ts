@@ -1,6 +1,8 @@
 import {
   createContentCatalog,
+  stallChat,
   stallOthers,
+  stallCountries,
   stallPhrases,
   stallWishes,
   type ConversationCard,
@@ -27,7 +29,7 @@ import { mapStorage } from "./map-storage.ts";
 
 const talk = await createContentCatalog("user-testing", committedLibrary).getStallTalk();
 if (talk === undefined) throw new Error("the library has no talk at the stall");
-const { lines, drinks } = talk;
+const { lines, drinks, countries } = talk;
 
 const own = new Set<string>([...Object.values(stallPhrases), ...Object.values(stallWishes)]);
 const everything = new Set<string>([...own, ...Object.values(stallOthers).flat()]);
@@ -44,7 +46,9 @@ const last: LastVisit = {
 /** Any talk, with what the Learner decides in it. */
 const talks = record({
   values: numbers,
-  last: constantFrom(undefined, last),
+  last: constantFrom(undefined, last, { ...last, visits: 2 }),
+  countryId: constantFrom(undefined, "from-germany"),
+  chat: constantFrom(...Object.values(stallChat)),
   drink: constantFrom(...drinks.map(({ card }) => card.id)),
   wish: constantFrom(stallWishes.lessSweet, stallPhrases.toGo, stallWishes.noBag),
   pay: constantFrom(stallPhrases.askToPay, stallWishes.payCash),
@@ -53,13 +57,15 @@ const talks = record({
 const seeded = { seed: 20261227 };
 
 describe("the plan of a talk", () => {
-  test("every way to say a line is one of the choices, and at least one choice is wrong but for a drink or a wish", () => {
+  test("every way to say a line is one of the choices, and one choice is wrong wherever the Learner is not free to say all", () => {
     assert(
       property(talks, (setup) => {
         for (const { turn, run } of played(setup).turns) {
           const ids = turn.choices.map(({ id }) => id);
-          const isOpen = run.step === "order" || run.step === "wish";
-          expect(new Set(ids).size).toBe(run.step === "order" ? 2 : 3);
+          const isOpen =
+            ["order", "wish", "chat"].includes(run.step) ||
+            (run.step === "country" && setup.countryId === undefined);
+          expect(new Set(ids).size).toBe(["order", "reorder"].includes(run.step) ? 2 : 3);
           expect(turn.ways.map((way) => way.own.id).every((id) => ids.includes(id))).toBe(true);
           expect(turn.ways.length === ids.length).toBe(isOpen);
         }
@@ -72,7 +78,11 @@ describe("the plan of a talk", () => {
     assert(
       property(talks, subarray([...everything]), (setup, met) => {
         const inTalk = new Set(Object.values(lines).map(({ id }) => id));
-        const known = new Set([...met, ...drinks.map(({ card }) => card.id), ...inTalk]);
+        const known = new Set([
+          ...met,
+          ...[...drinks.map(({ card }) => card), ...countries].map(({ id }) => id),
+          ...inTalk,
+        ]);
         const shown = played({ ...setup, met: new Set(met) }).turns.flatMap(
           ({ turn }) => turn.choices,
         );
@@ -140,26 +150,55 @@ describe("the plan of a talk", () => {
 });
 
 describe("the talk", () => {
-  test("comes to its end from every decision, over six lines, or seven after a card that the stall does not take", () => {
+  test("comes to its end from every decision, and the dashes know its length at the end", () => {
     assert(
       property(talks, (setup) => {
         const { run, plan: of } = played(setup);
         const isRefused = setup.pay === stallPhrases.askToPay && !of.takesCards;
+        const isAskedWhereFrom = of.event === "chat" && setup.chat === stallChat.onHoliday;
+        const extra = [of.event === "sold-out", isRefused, isAskedWhereFrom].filter(Boolean);
         expect(run.page).toBe("paid");
-        expect(run.said).toHaveLength(isRefused ? 7 : 6);
+        expect(run.said).toHaveLength(6 + extra.length);
         expect(countOf(of, run).total).toBe(run.said.length);
+        expect(run.understood).toBe(run.asked);
         expect(run.story.pays).toBe(
           setup.pay === stallPhrases.askToPay && of.takesCards ? "by card" : "in cash",
-        );
-        expect([run.asked, run.understood]).toEqual(
-          setup.pay === stallPhrases.askToPay ? [3, 3] : [2, 2],
         );
       }),
       seeded,
     );
   });
 
-  test("the seller comes back to the wish, and asks about a receipt only where they take cards", () => {
+  test("the first three visits are three different talks", () => {
+    const events = [undefined, last, { ...last, visits: 2 }].map((before) => {
+      const { plan: of, turns } = played({ last: before });
+      return [of.event, turns.map(({ run }) => run.step).join(" ")];
+    });
+    expect(events).toEqual([
+      ["none", "order wish price pay reply thanks"],
+      ["chat", "order wish chat price pay thanks"],
+      ["sold-out", "order reorder wish price pay reply thanks"],
+    ]);
+  });
+
+  test("the Learner says the country of their first conversation, or chooses one", () => {
+    expect(countriesAfter("from-germany")).toEqual(["from-germany"]);
+    expect(countriesAfter("another")).toEqual([...stallCountries]);
+  });
+
+  test("a drink that is gone is never the one that the Learner gets", () => {
+    assert(
+      property(talks, (setup) => {
+        const { run, plan: of } = played({ ...setup, last: { ...last, visits: 2 } });
+        expect(of.event).toBe("sold-out");
+        expect(run.story.missed?.card.id).toBe(setup.drink);
+        expect(run.story.drink?.card.id).not.toBe(setup.drink);
+      }),
+      seeded,
+    );
+  });
+
+  test("without small talk the seller comes back to the wish, and asks about a receipt only where they take cards", () => {
     assert(
       property(talks, (setup) => {
         const { turns, plan: of } = played(setup);
@@ -171,8 +210,7 @@ describe("the talk", () => {
             ? "Would you like a receipt?"
             : "Would you like a bag?",
         }[setup.wish];
-        expect(asked?.card.meaning).toBe(expected);
-        expect(asked?.question?.options).toContain(asked?.question?.right);
+        expect(asked?.card.meaning).toBe(of.event === "chat" ? undefined : expected);
       }),
       seeded,
     );
@@ -285,6 +323,7 @@ interface PlanSetup {
   readonly values?: readonly number[];
   readonly met?: ReadonlySet<string>;
   readonly last?: LastVisit | undefined;
+  readonly countryId?: string | undefined;
 }
 
 interface Decisions extends PlanSetup {
@@ -292,6 +331,7 @@ interface Decisions extends PlanSetup {
   readonly wish?: string;
   readonly pay?: string;
   readonly offer?: string;
+  readonly chat?: string;
 }
 
 interface Played {
@@ -306,11 +346,11 @@ interface PlayedTurn {
   readonly run: StallRun;
 }
 
-function plan({ values = [0.5], met = everything, last: before }: PlanSetup): StallPlan {
+function plan({ values = [0.5], met = everything, last: before, countryId }: PlanSetup): StallPlan {
   if (talk === undefined) throw new Error("the library has no talk at the stall");
   let at = 0;
   const random = () => values[at++ % values.length] ?? 0;
-  return planVisit({ talk, met, last: before, random });
+  return planVisit({ talk, met, last: before, countryId, random });
 }
 
 function play(of: StallPlan, run: StallRun, events: readonly StallEvent[]): StallRun {
@@ -318,9 +358,9 @@ function play(of: StallPlan, run: StallRun, events: readonly StallEvent[]): Stal
 }
 
 /** Plays a talk to its end with these decisions, and does the right thing on every other page. */
-function played({ drink, wish, pay, offer, ...setup }: Decisions): Played {
+function played({ drink, wish, pay, offer, chat, ...setup }: Decisions): Played {
   const of = plan(setup);
-  const wants = [drink, wish, pay, offer];
+  const wants = [drink, wish, pay, offer, chat];
   const turns: PlayedTurn[] = [];
   let run = startStall(of);
   for (let step = 0; step < 60 && run.page !== "paid"; step += 1) {
@@ -355,4 +395,10 @@ function nextEvent(
 
 function syllables({ lines: spoken }: ConversationCard): number {
   return spoken.male.syllables.length;
+}
+
+/** The countries that the Learner can say when the seller asks for theirs. */
+function countriesAfter(countryId: string | undefined): readonly string[] | undefined {
+  const { turns } = played({ last, chat: stallChat.onHoliday, countryId });
+  return turns.find(({ run }) => run.step === "country")?.turn.ways.map((way) => way.own.id);
 }
