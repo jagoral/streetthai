@@ -24,11 +24,11 @@ import { dishListName } from "./dish-list-name.ts";
 import { DishPlate } from "./dish-plate.tsx";
 import { dishWayBack, type DishSearch } from "./dish-way-back.ts";
 import { notEverything, whatTheLinesAre } from "./dish-words.ts";
+import { NotEverything } from "./not-everything.tsx";
 import { orderParts } from "./order-parts.ts";
 import { OrderWords } from "./order-words.tsx";
 import { OrderChanges, SaidAfter } from "./order-changes.tsx";
 import { adviceFor, TasteAdvice, TasteLine } from "./taste-line.tsx";
-import { Caution } from "./taste-marks.tsx";
 import { playWith } from "./show-the-vendor.tsx";
 import { useDishOrder, type DishOrder } from "./use-dish-order.ts";
 import { useSpokenLines } from "./use-spoken-lines.ts";
@@ -263,9 +263,6 @@ function Order({
           {dish.note}
         </p>
       )}
-      <Caution className="pt-1 text-ui-md text-pretty tall:pt-3 grand:text-[1.1875rem] grand:leading-6.75">
-        {notEverything}
-      </Caution>
       <div className="flex flex-1 shrink-0 flex-col justify-center py-0.5 tall:py-3">
         <div className="flex flex-wrap justify-between gap-x-4 text-ui-sm text-muted-foreground tall:pb-2 grand:text-ui-md">
           {change === undefined ? (
@@ -336,6 +333,7 @@ function Order({
         </div>
       </div>
       <StageClipError playback={playback} />
+      <NotEverything className="shrink-0 pt-2 tall:pt-4 grand:text-ui-md" />
     </div>
   );
 }

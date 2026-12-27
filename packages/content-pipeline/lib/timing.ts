@@ -6,13 +6,16 @@ import {
 } from "@streetthai/content";
 import type { Align, Alignment } from "./adapters.ts";
 import { mapPackLines } from "./map-lines.ts";
+import type { ReadSound } from "./loudness.ts";
 import { clipSeconds } from "./mastering.ts";
+import { endWithVoice } from "./voice-end.ts";
 import { writeOutRepeats, type WrittenOut } from "./write-out-repeats.ts";
 
 export interface TimingAdapters {
   /** Reads a clip by the URL its line gives it: a public address, or a path in the draft folder. */
   readonly readClip: (url: string) => Promise<Uint8Array>;
   readonly align: Align;
+  readonly readSound: ReadSound;
 }
 
 /** Thrown when some clips cannot be timed. It names every one, and no timing is guessed. */
@@ -40,7 +43,11 @@ export async function timeClips(pack: StudioPack, adapters: TimingAdapters): Pro
     try {
       const mp3 = await adapters.readClip(clip.url);
       const spoken = writeOutRepeats(line.thai, thaiSyllables(line.thai, line.syllables));
-      const timing = timingOf(spoken, await adapters.align(spoken.text, mp3), clipSeconds(mp3));
+      const alignment = await adapters.align(spoken.text, mp3);
+      const aligned = timingOf(spoken, alignment, clipSeconds(mp3));
+      const timing = await endWithVoice(aligned, cutShort(spoken, alignment), () =>
+        adapters.readSound(mp3),
+      );
       return { ...line, clip: { ...clip, timing } };
     } catch (error) {
       problems.push(`${clip.url}: ${error instanceof Error ? error.message : String(error)}`);
@@ -69,6 +76,14 @@ function timingOf({ text, spans }: WrittenOut, alignment: Alignment, length: num
     throw new AlignmentError(`The alignment of "${text}" does not run forward inside the clip.`);
   }
   return timing.data;
+}
+
+/** The syllables whose last letter has no length. */
+function cutShort({ spans }: WrittenOut, alignment: Alignment): readonly number[] {
+  return spans.flatMap(({ to }, index) => {
+    const last = alignment[to - 1];
+    return last !== undefined && last.end <= last.start ? [index] : [];
+  });
 }
 
 class AlignmentError extends Error {

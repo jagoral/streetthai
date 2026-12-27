@@ -19,8 +19,8 @@ import { useIsDesktop } from "../../stage/stage-window.ts";
 import { dishListName } from "./dish-list-name.ts";
 import { dishGroups, inMenuOrder, type DishGroup } from "./dish-groups.ts";
 import { DishPlate, isWithoutPicture } from "./dish-plate.tsx";
-import { notEverything } from "./dish-words.ts";
 import { nearestDish } from "./nearest-dish.ts";
+import { NotEverything } from "./not-everything.tsx";
 import {
   aLittleSpicy,
   afterPress,
@@ -30,7 +30,7 @@ import {
   tasteChoices,
   type TasteChoice,
 } from "./taste-choice.ts";
-import { Caution, Chili, SideDish } from "./taste-marks.tsx";
+import { Chili, SideDish } from "./taste-marks.tsx";
 
 export interface FoodMenuProps {
   dishes: readonly Dish[];
@@ -92,24 +92,17 @@ export function FoodMenu({ dishes, memory }: FoodMenuProps) {
 
   return (
     <main className="min-h-dvh bg-background px-6 pt-[env(safe-area-inset-top,0px)] pb-(--tab-clear) text-foreground max-[359px]:px-4 lg:px-10 lg:pt-8 snug:px-14 grand:px-22 grand:pt-11">
-      <header className="flex flex-col gap-x-14 gap-y-1 lg:flex-row lg:items-start lg:justify-between">
-        <div>
-          <h1
-            tabIndex={-1}
-            className="flex min-h-13 items-center text-ui-xl outline-none lg:min-h-0 lg:text-[3.5rem] lg:leading-15 lg:tracking-[-0.035em] grand:text-[4.75rem] grand:leading-20.5"
-          >
-            Food
-          </h1>
-          {dishes.length > 0 && (
-            <p className="pb-2 text-ui-lead text-pretty lg:pt-1 lg:pb-0 lg:text-ui-lead-lg grand:text-[1.4375rem] grand:leading-7.75">
-              Open a dish to learn how to order it in Thai.
-            </p>
-          )}
-        </div>
+      <header>
+        <h1
+          tabIndex={-1}
+          className="flex min-h-13 items-center text-ui-xl outline-none lg:min-h-0 lg:text-[3.5rem] lg:leading-15 lg:tracking-[-0.035em] grand:text-[4.75rem] grand:leading-20.5"
+        >
+          Food
+        </h1>
         {dishes.length > 0 && (
-          <Caution className="max-w-140 text-ui-md text-pretty lg:pt-2 lg:text-ui-lead grand:max-w-170 grand:pt-3.5 grand:text-[1.1875rem] grand:leading-6.75">
-            {notEverything}
-          </Caution>
+          <p className="pb-2 text-ui-lead text-pretty lg:pt-1 lg:pb-0 lg:text-ui-lead-lg grand:text-[1.4375rem] grand:leading-7.75">
+            Open a dish to learn how to order it in Thai.
+          </p>
         )}
       </header>
       {dishes.length === 0 ? (
@@ -164,6 +157,7 @@ export function FoodMenu({ dishes, memory }: FoodMenuProps) {
               </>
             )}
           </div>
+          <NotEverything className="max-w-170 pt-8 grand:text-ui-md" />
         </>
       )}
     </main>

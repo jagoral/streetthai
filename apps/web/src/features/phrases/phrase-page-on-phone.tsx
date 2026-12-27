@@ -4,7 +4,7 @@ import { useEffect, useRef } from "react";
 import { useAccess } from "../../billing/access-store.ts";
 import { forgetListStart } from "../../lib/list-start.ts";
 import { useOwnHint } from "../conversation/own-words.ts";
-import { listSearch } from "../saved/list-search.ts";
+import { foundInList, listSearch } from "../saved/list-search.ts";
 import { openRowBeside } from "../saved/saved-rows.ts";
 import { useSetBehind, useSimpleBehind } from "../saved/use-list-name.ts";
 import { useSavedHere } from "../saved/use-saved.tsx";
@@ -64,7 +64,7 @@ export function PhrasePageOnPhone({ onMeet }: Pick<PhraseCardScreenProps, "onMee
     });
   const topic = content.topics.find(({ id }) => id === card.topicId);
   const listName = list ?? (set === undefined ? phrasesOf(card.topicId) : wordsOf(set.id));
-  const standsAlone = list === "words" || set !== undefined || simple !== undefined;
+  const standsAlone = foundInList(list) !== undefined || set !== undefined || simple !== undefined;
   const hasMoved = useRef(false);
   useEffect(() => {
     if (standsAlone) {
@@ -162,7 +162,7 @@ export function PhrasePageOnPhone({ onMeet }: Pick<PhraseCardScreenProps, "onMee
           toRow();
           return;
         }
-        if (list === "words" || (list === undefined && set !== undefined)) {
+        if (foundInList(list) !== undefined || (list === undefined && set !== undefined)) {
           listScroll.returnTo(listName);
           return;
         }

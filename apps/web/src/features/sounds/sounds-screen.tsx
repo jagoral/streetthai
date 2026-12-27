@@ -102,7 +102,7 @@ export function SoundsScreen({
   useWordInSight(page, run, motion);
 
   return (
-    <div ref={page}>
+    <div ref={page} data-may-end={sounds.mayEnd}>
       <ScreenFrame
         slot="sounds"
         headerClassName="justify-start gap-3 px-3"
@@ -236,11 +236,16 @@ export function SoundsScreen({
                         hasRing={at === 0 && !(isOpen && isSaying)}
                         onSay={() => sounds.sayOne(at)}
                         labelTop={look?.labelGaps[at] ?? 0}
-                        className={index === 2 && at === 2 ? "max-[22rem]:col-span-2" : ""}
+                        className={cn(
+                          index === 2 && at === 2 && "max-[22rem]:col-span-2",
+                          index === 3 &&
+                            "w-auto min-[16rem]:col-span-2 min-[16rem]:grid min-[16rem]:grid-cols-subgrid min-[16rem]:items-center",
+                        )}
+                        helpClassName="text-[0.875rem] leading-4.5"
                         labelClassName={labelClassNames[index] ?? ""}
                         afterClassName={cn(
                           "text-[0.875rem]",
-                          index === 3 ? "leading-4" : "ml-2.5 leading-none",
+                          index === 3 ? "" : "ml-2.5 leading-none",
                         )}
                       />
                     );
@@ -269,18 +274,21 @@ export function SoundsScreen({
   );
 }
 
-/** The labels of each screen. On the last one the tone stands under a meaning that is long. */
+/** The labels of each screen. On the last one the tone goes to the next line after a long meaning. */
 const labelClassNames: readonly string[] = [
   "text-[1.1875rem] leading-6.5",
   "text-[1.1875rem] leading-6.5",
   "leading-6",
-  "flex-col leading-5.5 sideways:leading-4.5",
+  "flex-wrap gap-x-2 leading-5.5",
 ];
 
-/** The words of a screen stand in columns. `phoneRows` has the same rows. */
+/**
+ * The words of a screen stand in columns. `phoneRows` has the same rows. The last screen is a list, with what
+ * it teaches beside each word.
+ */
 const columns: readonly string[] = [
   "flex-col sideways:flex-row",
   "flex-col sideways:flex-row",
   "grid grid-cols-[repeat(2,auto)] min-[22rem]:grid-cols-[repeat(3,auto)] sideways:flex",
-  "grid grid-cols-[repeat(2,auto)] sideways:flex",
+  "grid grid-cols-1 min-[16rem]:grid-cols-[auto_1fr] sideways:grid-cols-[auto_1fr_auto_1fr]",
 ];
