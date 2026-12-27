@@ -1,0 +1,82 @@
+<!doctype html><html lang=en><meta charset=utf-8><base href="/word-pictures/tones/"><meta name=robots content=noindex><meta name=viewport content="width=device-width,initial-scale=1"><title>One sound, two words</title><link rel=stylesheet href=look.css><script src=common.js></script><script src=animals.js></script>
+<style>
+main{padding-top:18px}[hidden]{display:none!important}
+.head{display:flex;justify-content:space-between;align-items:start;gap:12px}h1{font-size:30px;margin:0 0 4px}#ask{font-size:clamp(20px,6.7vw,27px);line-height:44px;white-space:nowrap;margin:0}.sub{font-size:16px;color:#33496b;margin-bottom:12px}
+.small{display:inline-flex;align-items:center;height:44px;padding:0 16px;border-radius:99px;background:#e4eaf2;font-size:16px;flex:none}.small[aria-pressed=true]{background:#3f72af;color:#fff}.small:active{transform:scale(.97)}
+.card{padding:0;overflow:hidden;margin:0 -8px}#pair{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:10px}
+.w{border-radius:18px;padding:8px 12px 10px;background:#eef2f7;border:2px solid transparent;transition:background .15s,border-color .15s}.w b{font:600 25px/1.25 "Noto Sans",system-ui;display:block}.w span{font-size:17px;display:block}.w.on{border-color:#3f72af;background:#fff}.ask .w{background:#fff;border-color:#b9c8dc}.w:active{transform:scale(.98)}
+#told{min-height:74px;padding:12px 2px 0;font-size:17px;color:#112d4e}#told b{font-family:"Noto Sans",system-ui}
+.row{display:flex;gap:8px;margin-top:8px}.play{height:54px;font-size:17px;margin:0;flex:1.75;padding:0 6px;white-space:nowrap}.play.soft{flex:1}
+.to{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;margin-top:18px;padding:14px 16px;border-radius:20px;background:#fff;font-size:17px}.to:active{transform:scale(.985)}.to svg{flex:none}
+.ai{font-size:15px;color:#44597a;margin:12px 0 0}
+.r{display:grid;grid-template-columns:92px 1fr;align-items:center;width:calc(100% + 24px);margin:0 -12px;padding:0 4px 0 14px;border-radius:22px;transition:background .2s;touch-action:pan-y;user-select:none;-webkit-user-select:none}.r.on{background:#fff}.r b{font:600 25px/1.25 "Noto Sans",system-ui;display:block}.r span{font-size:17px;display:block}.r i{font-style:normal;font-size:15px;color:#44597a}
+.r svg{height:116px;width:100%}.ghost{opacity:.26}.key{display:flex;align-items:center;gap:8px;font-size:15px;color:#33496b;margin:0 0 2px}
+</style>
+<main id=one><p style="margin:0 0 14px"><a href="/word-pictures" style="color:#112d4e">‹ All pictures</a> &nbsp;A try, not in the app</p><div class=head><h1 id=ask></h1><button class="small slow" aria-pressed=false>Slower</button></div><p class=sub id=lead></p>
+<div class=card id=box><svg id=stage viewBox="0 0 366 178" width=100% role=img aria-label="A picture of the word"></svg><div id=pair></div></div><div id=told role=status></div>
+<div class=row><button id=listen class=play>▶&ensp;Listen and choose</button><button id=next class="play soft">Next pair</button></div>
+<button class=to id=to2><span>See all five tones</span><svg id=five5 width=104 height=26 viewBox="0 0 104 26"></svg></button><p class=ai>The voices are AI voices.</p></main>
+<main id=two hidden><div class=head><button class=small id=to1>‹&ensp;Two words</button><button class="small slow" aria-pressed=false>Slower</button></div><h1 style="font-size:27px;margin-top:10px">Five tones, five animals</h1><p class=sub id=lead2 style="margin-bottom:6px"></p><div class=key><svg width=34 height=8><path d="M2 4H32" stroke="#6d809c" stroke-width=1.6 stroke-dasharray="2 5" stroke-linecap=round /></svg>The dotted line is the middle of the voice.</div><div id=five></div><p class=ai>The vowel ɛɛ in mɛɛo is like the a in “Sam”, only longer. The voices are AI voices.</p></main>
+<script>
+let rate=1;ready.then(()=>{const{S,tf,dog}=makeAnimals();const $$=s=>document.querySelectorAll(s);
+$$(".slow").forEach(b=>b.onclick=()=>{rate=rate===1?.6:1;$$(".slow").forEach(o=>o.setAttribute("aria-pressed",String(rate!==1)))});
+/* ---- one sound, two words ---- */
+const pairs=[["come","dog"],["far","near"],["rice","white"],["want-to","difficult"]],en=id=>W[id].en,tone=id=>W[id].s[0][1],spell=id=>W[id].s[0][0];
+const hint={mid:"The voice stays in the middle.",low:"The voice goes down and stays low.",falling:"The voice starts high and falls.",rising:"The voice drops and comes up again."};
+const white=dog.replaceAll("#e0a15e","#fdfdfb").replaceAll("#b9783c","#dfe4ec").replaceAll("#f6e3c4","#ffffff");
+const sky=`<rect width="366" height="178" fill="#e3edf7"/>`,grass=`${sky}<path d="M0 92Q90 74 190 86T366 80V178H0Z" fill="#cbdcc4"/>`;
+const sets=[`${sky}<path d="M0 74Q90 52 190 66T366 58V178H0Z" fill="#cbdcc4"/><path d="M300 62Q240 84 214 104T56 178H268Q262 124 318 62Z" fill="#e6dcc3"/>`,
+`${grass}<path d="M0 138H366V178H0Z" fill="#e6dcc3"/><path d="M12 96L44 64L76 96V146H12Z" fill="#c9705a"/><path d="M6 98L44 58L82 98" fill="none" stroke="#8f4636" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><path d="M30 146V118C30 100 58 100 58 118V146Z" fill="#5c342b"/><path id="gap" stroke="#6b7f63" stroke-width="3" stroke-dasharray="1 8" stroke-linecap="round"/>`,
+`${grass}<g id="bowl"><path d="M-25 -20C-22 -42 22 -42 25 -20Z" fill="#fff" stroke="#d9dee6" stroke-width="1"/><path d="M-13 -29l4 -2M-2 -34l4 1M8 -28l4 -2M-4 -25l4 1M15 -24l3 -1" stroke="#c9d0db" stroke-width="1.6" stroke-linecap="round"/><path d="M-29 -21H29C27 -4 16 0 0 0S-27 -4 -29 -21Z" fill="#3f72af"/><path d="M-26 -14Q0 -8 26 -14" fill="none" stroke="#8fb0d8" stroke-width="2.4"/></g>`,
+`${grass}<path d="M366 8C330 14 292 14 262 22" fill="none" stroke="#8a6a4d" stroke-width="8" stroke-linecap="round"/><path d="M300 14C290 2 306 -2 312 10ZM330 12C326 26 340 28 342 14ZM280 18C274 30 288 32 290 18Z" fill="#7fa871"/><g id="toy"><path d="M0 0V26" stroke="#8a97ab" stroke-width="2"/><circle cy="36" r="11" fill="#e2583e"/><path d="M-9 31Q0 38 9 31" fill="none" stroke="#f6b7a8" stroke-width="2.4"/></g>`];
+const rest=[{x:0,y:0,z:.5,face:-1},{x:212,y:155,s:.95,face:1},{x:214,y:163,s:1.3,face:-1},{x:196,y:166,s:1.2,face:1}];
+let pr=0,pose,heard,voice="male",answered=false;
+const figure=(k)=>`<g class="fig ${k}"><g class="tan">${dog}</g><g class="wht" opacity="0">${white}</g></g>`;
+const paint=(q,k="now")=>{const f=$(`#stage .${k}`);let{x,y,s=.6,face=1,rot=0,hop=0,sq=0,head=0,leg=0,tail=0,z,wht=0}=q;if(z!==undefined){const e=z*z;x=mix(300,166,z);y=mix(74,168,e);s=mix(.3,1.66,e)}
+ f.setAttribute("transform",`translate(${x} ${y-hop*s}) rotate(${rot}) scale(${face*s*(1+sq*.8)} ${s*(1-sq)})`);f.querySelector(".wht").setAttribute("opacity",wht);f.querySelectorAll(".fast-leg").forEach((l,i)=>l.setAttribute("transform",`rotate(${i%2?-leg:leg})`));f.querySelectorAll(".fast-tail").forEach(t=>t.setAttribute("transform",`rotate(${tail} 3 -52)`));f.querySelectorAll(".fast-look").forEach(t=>t.setAttribute("transform",head>=0?`translate(${head*.5} ${head*.55}) rotate(${head*.6})`:`translate(${head*.12} ${head*.12}) rotate(${head})`));
+ if(k==="now"){pose=q;const h=$("#shd");h.setAttribute("cx",x);h.setAttribute("cy",y);h.setAttribute("rx",25*s);h.setAttribute("ry",3.6*s);const g=$("#gap");if(g){g.setAttribute("d",`M88 168H${Math.max(90,x-36*s)}`)}}};
+const bowl=(o,x=128)=>{const b=$("#bowl");if(b){b.setAttribute("opacity",o);b.setAttribute("transform",`translate(${x} 166) scale(1.2)`)}},toy=a=>$("#toy")?.setAttribute("transform",`translate(262 22) rotate(${a})`);
+const home=()=>{bowl(0);toy(0);if(still)$("#stage .was").setAttribute("opacity",0);paint(rest[pr])};
+const toRest=()=>{const a=pose,b=rest[pr];bowl(0);toy(0);if(still)$("#stage .was").setAttribute("opacity",0);const num=(k,d)=>[a[k]??d,b[k]??d];const ks={x:0,y:0,s:.6,hop:0,rot:0,head:0,tail:0,wht:0};const far=Math.abs((a.x??0)-(b.x??0))>4||Math.abs((a.z??0)-(b.z??0))>.02;run(260,q=>{const o={face:b.face,leg:far&&q<1?Math.sin(q*12)*24:0};for(const k in ks)if(k!=="s"||b.s!==undefined){const[u,v]=num(k,ks[k]);o[k]=mix(u,v,inOut(q))}if(b.z!==undefined)o.z=mix(a.z??b.z,b.z,inOut(q));paint(o)})};
+const act={
+ come:[1000,q=>({z:mix(.5,1,inOut(q)),face:-1,leg:q<1?Math.sin(q*34)*26:0})],
+ dog:[1300,q=>{const c=Math.sin(clamp(q/.25)*Math.PI),h=Math.sin(clamp((q-.2)/.3)*Math.PI);return{...rest[0],hop:h*30,sq:.2*c-.06*h,rot:7*h,tail:q<1?Math.sin(q*40)*17*(1-q*.6):0}}],
+ far:[1200,q=>({...rest[1],x:mix(212,322,inOut(q)),face:1,leg:q<1?Math.sin(q*38)*26:0})],
+ near:[900,q=>({...rest[1],x:mix(212,124,inOut(q)),face:-1,leg:q<1?Math.sin(q*28)*26:0})],
+ rice:[1400,q=>{bowl(ease(clamp(q/.22)),mix(84,104,ease(clamp(q/.3))));const e=clamp((q-.35)/.2);return{...rest[2],head:e*(24+(q<1?Math.sin(q*34)*5:0)),tail:q<1?Math.sin(q*36)*15*e:0}}],
+ white:[1300,q=>({...rest[2],wht:ease(clamp((q-.12)/.6)),rot:q<1?Math.sin(q*52)*4*Math.sin(clamp(q/.8)*Math.PI):0,tail:q<1?Math.sin(q*40)*12*q:0})],
+ "want-to":[1500,q=>{const e=ease(clamp(q/.3));return{...rest[3],rot:-7*e,head:-20*e,tail:q<1?Math.sin(q*50)*20*e:12}}],
+ difficult:[1900,q=>{const n=q*3,i=Math.min(2,Math.floor(n)),p=n-i,h=q<1?Math.sin(clamp(p/.72)*Math.PI)*[30,36,24][i]:0;toy(h>24?Math.sin(q*60)*5:0);return{...rest[3],hop:h,rot:-14*h/40,sq:q<1&&p>.72?.12*Math.sin((p-.72)/.28*Math.PI):0,head:q<1?-20:clamp(1)*10}}]};
+const perform=id=>{const[ms,f]=act[id];if(still){const w=$("#stage .was");paint(f(0),"was");paint(f(id==="dog"?.35:id==="difficult"?.12:1));w.setAttribute("opacity",["come","far","near"].includes(id)?.28:0);return}run(ms,q=>paint(f(q)))};
+const LX=9,LL=124,LH=44;
+const btns=()=>{answered=false;heard=undefined;$("#box").classList.remove("ask");$("#stage").innerHTML=sets[pr]+`<ellipse id="shd" fill="#7c8a6d" opacity=".32"/>${still?figure("was"):""}${figure("now")}`;home();
+ $("#pair").innerHTML=pairs[pr].map(id=>{const t=tone(id),y0=7+LH*toneY(t,0);return`<button class="w" data-id="${id}"><b style="color:${ink[t]}">${spell(id)}</b><span>${en(id)}</span><svg viewBox="0 0 142 60" width="100%"><path d="M${LX-4} ${7+LH*.525}H${LX+LL+4}" stroke="#6d809c" stroke-width="1.3" stroke-dasharray="2 5" stroke-linecap="round"/><path d="${curve(t,LX,7,LL,LH)}" fill="none" stroke="${ink[t]}" stroke-opacity="${still?.75:.22}" stroke-width="7" stroke-linecap="round"/><path class="l" fill="none" stroke="${ink[t]}" stroke-width="7" stroke-linecap="round"/>${still?[0,.5].map((p,i)=>`<circle r="${4+i*1.5}" fill="#fff" stroke="${ink[t]}" stroke-width="2" cx="${LX+LL*p}" cy="${7+LH*toneY(t,p)}"/>`).join(""):""}<circle class="o" r="8" fill="#112d4e" stroke="#fff" stroke-width="2" cx="${still?LX+LL:LX}" cy="${still?7+LH*toneY(t,1):y0}"/></svg></button>`}).join("");
+ const[a,b]=pairs[pr];$("#ask").textContent=`${en(a)[0].toUpperCase()+en(a).slice(1)} or ${en(b)}?`;$("#told").textContent="Then listen to one of them and choose which word it is.";$("#lead").innerHTML=`The same sound with another tone is another word. Tap both to hear them.`;$("#listen").innerHTML="▶&ensp;Listen and choose"};
+const clear=()=>$$(".w").forEach(b=>{b.classList.remove("on");if(still)return;const t=tone(b.dataset.id);b.querySelector(".l").setAttribute("d","");b.querySelector(".o").setAttribute("cx",LX);b.querySelector(".o").setAttribute("cy",7+LH*toneY(t,0))});
+const speak=(id,then)=>{clear();const b=$(`.w[data-id="${id}"]`),t=tone(id);b.classList.add("on");const go=()=>say(id,{voice,rate,on:(p,s)=>{if(!s||still)return;b.querySelector(".l").setAttribute("d",curve(t,LX,7,LL,LH,Math.max(.01,p)));b.querySelector(".o").setAttribute("cx",LX+LL*p);b.querySelector(".o").setAttribute("cy",7+LH*toneY(t,p))},end:()=>{perform(id);if(then)after(act[id][0]+350,then)}});const g=go();toRest();return g};
+const listen=()=>{answered=false;$("#box").classList.add("ask");clear();$("#told").textContent="Which word do you hear?";$("#listen").innerHTML="▶&ensp;Hear it again";say(heard,{voice,rate});toRest()};
+$("#listen").onclick=()=>{if(!heard){heard=pairs[pr][Math.random()<.5?0:1];voice=Math.random()<.5?"male":"female"}listen()};
+$("#pair").onclick=e=>{const b=e.target.closest(".w");if(!b)return;const id=b.dataset.id;if(!heard){speak(id);return}
+ const was=heard;heard=undefined;$("#box").classList.remove("ask");$("#listen").innerHTML="▶&ensp;Listen to another";const name=x=>`<b style="color:${ink[tone(x)]}">${spell(x)}</b>, “${en(x)}”`;
+ if(id===was){$("#told").innerHTML=`Yes, that was ${name(was)}. ${hint[tone(was)]}`;speak(was)}else{$("#told").innerHTML=`That was ${name(was)}. ${hint[tone(was)]} Now compare it with ${name(id)}.`;speak(was,()=>speak(id))}};
+$("#next").onclick=()=>{current?.stop();current={stop(){}};pr=(pr+1)%pairs.length;voice="male";btns();scrollTo({top:0})};
+btns();
+/* ---- five tones, five animals ---- */
+const ids=["cat","chicken","shrimp","elephant","dog"];$("#five5").innerHTML=ids.map((id,i)=>`<path d="${curve(tone(id),2+i*21,2,15,20)}" fill="none" stroke="${ink[tone(id)]}" stroke-width="3.4" stroke-linecap="round"/>`).join("");
+$("#lead2").textContent=still?"The voice goes from the pale animal to the strong one. Tap a row to hear the name.":"Each animal moves the way its own Thai name sounds. Tap it, or pull it along its line.";
+$("#five").innerHTML=ids.map(id=>{const t=tone(id);return`<button class="r" data-id="${id}"><div><b style="color:${ink[t]}">${spell(id)}</b><span>${en(id)}</span><i>${S[id].how}</i></div><svg viewBox="0 4 252 122"><path d="M${X-6} ${T+H*.525}H${X+LW+8}" stroke="#6d809c" stroke-width="1.4" stroke-dasharray="2 5" stroke-linecap="round"/><path d="${curve(t,X,T,LW,H)}" fill="none" stroke="${ink[t]}" stroke-opacity="${still?.75:.2}" stroke-width="${SW}" stroke-linecap="round"/><path class="ln0" fill="none" stroke="${ink[t]}" stroke-width="${SW}" stroke-linecap="round"/>${still?`<g class="ghost">${S[id].art}</g>`:""}<g class="me">${S[id].art}</g></svg></button>`}).join("");
+const rows=[...$$(".r")];rows.forEach(r=>{const id=r.dataset.id,t=tone(id),scope=c=>{const f=s=>r.querySelector(`${c} ${s}`);f.all=s=>r.querySelectorAll(s.split(",").map(q=>`${c} ${q}`).join(","));return f},n=scope(".me"),line=r.querySelector(".ln0");
+ const show=(p,z=0)=>{line.setAttribute("d",p>.01?curve(t,X,T,LW,H,p):"");S[id].draw(n,p,z)},fin=()=>{if(!still)run(1350,q=>S[id].draw(n,1,q*1.05+.0001))};
+ r._rest=()=>{if(still){S[id].draw(scope(".ghost"),0,0);S[id].draw(n,1,0)}else show(0)};r._rest();
+ const alone=()=>rows.forEach(o=>{o.classList.toggle("on",o===r);if(o!==r||!r._held)o._rest()});
+ const play=()=>{r._held=false;alone();say(id,{voice:"male",rate,on:(p,b)=>{if(!still)show(b?p:0)},end:fin})};
+ const svg=r.querySelector("svg");let from,at=0,moved=false;
+ r.addEventListener("pointerdown",e=>{from={x:e.clientX,y:e.clientY};moved=false});
+ r.addEventListener("pointermove",e=>{if(!from)return;const b=svg.getBoundingClientRect(),k=122/b.height,x0=b.left+(b.width-252/k)/2;if(!moved){if(Math.abs(e.clientX-from.x)<7||Math.abs(e.clientY-from.y)>Math.abs(e.clientX-from.x))return;moved=true;r._held=true;r.setPointerCapture(e.pointerId);current?.stop();current={stop(){}};alone()}at=clamp(((e.clientX-x0)*k-X)/LW);show(at)});
+ // Let go: the animal goes on to the end of its line, and its name sounds once.
+ const drop=()=>{if(!from)return;from=undefined;if(!moved)return;const a=at;run(120+420*(1-a),q=>show(mix(a,1,inOut(q))),()=>{say(id,{rate,end:fin})})};
+ r.addEventListener("pointerup",drop);r.addEventListener("pointercancel",drop);r.onclick=()=>{if(moved){moved=false;return}play()}});
+const go=n=>{current?.stop();current={stop(){}};$("#one").hidden=n!==1;$("#two").hidden=n!==2;scrollTo(0,0);if(n===2)rows.forEach(r=>{r.classList.remove("on");r._rest()});else btns()};
+$("#to2").onclick=()=>go(2);$("#to1").onclick=()=>go(1);
+document.documentElement.dataset.ready=1});
+</script>

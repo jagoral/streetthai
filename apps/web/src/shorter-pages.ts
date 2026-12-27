@@ -10,7 +10,7 @@ import { createContext, runInContext } from "node:vm";
 export function shortenPages(publicDir: string): void {
   const files = readdirSync(publicDir, { recursive: true, encoding: "utf8" });
   for (const file of files.filter(
-    (name) => name.endsWith(".html") && !name.startsWith("ear-test"),
+    (name) => name.endsWith(".html") && !name.startsWith("ear-test") && !name.startsWith("word-pictures"),
   )) {
     const path = join(publicDir, file);
     writeFileSync(path, shorterPage(readFileSync(path, "utf8"), file));
