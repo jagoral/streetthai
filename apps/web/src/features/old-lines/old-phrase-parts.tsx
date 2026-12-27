@@ -46,17 +46,19 @@ export function OneOfTwo({ isSecond, first, second, className }: OneOfTwoProps) 
 
 export interface WhatToDoProps {
   isHeard: boolean;
+  /** What to know about the phrase, once its words are there. */
+  note?: string | undefined;
   className?: string;
 }
 
 /** What the Learner does with an old phrase, before Play and after it. */
-export function WhatToDo({ isHeard, className }: WhatToDoProps) {
+export function WhatToDo({ isHeard, note, className }: WhatToDoProps) {
   return (
     <p className={cn("text-muted-foreground", className)}>
       <OneOfTwo
         isSecond={isHeard}
         first="Say it aloud in Thai, then press Play."
-        second="Listen, then say it again."
+        second={note ?? "Listen, then say it again."}
       />
     </p>
   );

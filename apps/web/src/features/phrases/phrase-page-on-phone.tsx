@@ -3,6 +3,7 @@ import { getRouteApi, useHydrated, useLocation, useNavigate } from "@tanstack/re
 import { useEffect, useRef } from "react";
 import { useAccess } from "../../billing/access-store.ts";
 import { forgetListStart } from "../../lib/list-start.ts";
+import { useHighPoliteNote } from "../learner/high-polite-note.ts";
 import { useOwnHint } from "../conversation/own-words.ts";
 import { foundInList, listSearch } from "../saved/list-search.ts";
 import { openRowBeside } from "../saved/saved-rows.ts";
@@ -56,6 +57,7 @@ export function PhrasePageOnPhone({ onMeet }: Pick<PhraseCardScreenProps, "onMee
   const navigate = useNavigate();
   const opensWithReply = useAtReplies();
   const ownHint = useOwnHint();
+  const whyHigh = useHighPoliteNote(opensWithReply ? undefined : card);
   const set = useSetBehind(content.wordSets);
   const simple = useSimpleBehind(content, card.id);
   useReturnToRow(simple, stage);
@@ -91,15 +93,21 @@ export function PhrasePageOnPhone({ onMeet }: Pick<PhraseCardScreenProps, "onMee
     (dayEnd?.left === 0 || offer.lines.some((id) => !offer.passed.includes(id)));
   const endsDay =
     isHydrated && isInTopic && canEnd && dayEnd?.until === card.id ? dayEnd : undefined;
-  const aside = ({ id }: Pick<PhraseCard, "id">) => {
-    const hint = ownHint(id);
-    if (hint !== undefined)
-      return (
-        <p data-slot="own-hint" className="text-ui-md text-muted-foreground">
-          {hint}
-        </p>
-      );
-    if (!isInTopic) return undefined;
+  const aside = (one: PhraseCard) => {
+    const hint = ownHint(one.id) ?? whyHigh(one);
+    return (
+      <>
+        {hint !== undefined && (
+          <p data-slot="own-hint" className="text-ui-md text-muted-foreground">
+            {hint}
+          </p>
+        )}
+        {stepsTo(one)}
+      </>
+    );
+  };
+  const stepsTo = ({ id }: PhraseCard) => {
+    if (!isInTopic || ownHint(id) !== undefined) return undefined;
     const buildUp = topic.scenes
       .flatMap(({ buildUps }) => buildUps)
       .find(({ phrase: end }) => end.id === id);
