@@ -224,7 +224,7 @@
                   "joinsNext": false
                 }
               ],
-              "wordMeanings": ["have", "fever", "or not?"],
+              "wordMeanings": ["have", "fever", "yes or no?"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/health/dont-feel-well-reply-2-male-227ac6791ae8.mp3",
                 "source": "preview",
@@ -260,7 +260,7 @@
                   "joinsNext": false
                 }
               ],
-              "wordMeanings": ["have", "fever", "or not?"],
+              "wordMeanings": ["have", "fever", "yes or no?"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/health/dont-feel-well-reply-2-female-6fa69b0f64bd.mp3",
                 "source": "preview",
@@ -465,7 +465,7 @@
                   "joinsNext": false
                 }
               ],
-              "wordMeanings": ["drink", "water", "enough", "or not?"],
+              "wordMeanings": ["drink", "water", "enough", "yes or no?"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/health/headache-reply-2-male-ec8141bac7cd.mp3",
                 "source": "preview",
@@ -506,7 +506,7 @@
                   "joinsNext": false
                 }
               ],
-              "wordMeanings": ["drink", "water", "enough", "or not?"],
+              "wordMeanings": ["drink", "water", "enough", "yes or no?"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/health/headache-reply-2-female-0fddf2edbe89.mp3",
                 "source": "preview",
@@ -706,7 +706,7 @@
                   "joinsNext": false
                 }
               ],
-              "wordMeanings": ["diarrhoea", "or not?"],
+              "wordMeanings": ["diarrhoea", "yes or no?"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/health/stomach-hurts-reply-2-male-c2791e698a9e.mp3",
                 "source": "preview",
@@ -742,7 +742,7 @@
                   "joinsNext": false
                 }
               ],
-              "wordMeanings": ["diarrhoea", "or not?"],
+              "wordMeanings": ["diarrhoea", "yes or no?"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/health/stomach-hurts-reply-2-female-ca5f276a80e2.mp3",
                 "source": "preview",
@@ -1121,7 +1121,7 @@
                   "joinsNext": false
                 }
               ],
-              "wordMeanings": ["hurts", "very much", "or not?"],
+              "wordMeanings": ["hurts", "very much", "yes or no?"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/health/it-hurts-here-reply-1-male-be732668a066.mp3",
                 "source": "preview",
@@ -1157,7 +1157,7 @@
                   "joinsNext": false
                 }
               ],
-              "wordMeanings": ["hurts", "very much", "or not?"],
+              "wordMeanings": ["hurts", "very much", "yes or no?"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/health/it-hurts-here-reply-1-female-3c228431f3fc.mp3",
                 "source": "preview",
@@ -1551,7 +1551,7 @@
               "joinsNext": false
             }
           ],
-          "wordMeanings": ["be", "like this", "have", "medicine", "or not?"],
+          "wordMeanings": ["be", "like this", "have", "medicine", "yes or no?"],
           "clip": {
             "url": "https://audio.streetthai.app/preview/health/medicine-for-this-male-b3509cb6c2fe.mp3",
             "source": "preview",
@@ -1602,7 +1602,7 @@
               "joinsNext": false
             }
           ],
-          "wordMeanings": ["be", "like this", "have", "medicine", "or not?"],
+          "wordMeanings": ["be", "like this", "have", "medicine", "yes or no?"],
           "clip": {
             "url": "https://audio.streetthai.app/preview/health/medicine-for-this-female-23488c2015f8.mp3",
             "source": "preview",
@@ -2503,7 +2503,7 @@
                   "joinsNext": false
                 }
               ],
-              "wordMeanings": ["head", "hit", "or not?"],
+              "wordMeanings": ["head", "hit", "yes or no?"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/health/fell-off-scooter-reply-2-male-d31ee3922991.mp3",
                 "source": "preview",
@@ -2544,7 +2544,7 @@
                   "joinsNext": false
                 }
               ],
-              "wordMeanings": ["head", "hit", "or not?"],
+              "wordMeanings": ["head", "hit", "yes or no?"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/health/fell-off-scooter-reply-2-female-699e492660d2.mp3",
                 "source": "preview",

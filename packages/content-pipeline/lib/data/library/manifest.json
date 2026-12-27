@@ -14068,7 +14068,7 @@
           "kind": "word",
           "id": "tone-question-word",
           "situation": "A blind test of the voice, one word at a time",
-          "intent": "Say \"or not? (makes a yes-or-no question)\" on its own.",
+          "intent": "Say \"yes or no? (makes a yes-or-no question)\" on its own.",
           "sentence": "statement",
           "notes": ["Its tone is high.", "Its Sound Spelling is mái."]
         },

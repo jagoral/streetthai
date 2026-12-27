@@ -58,7 +58,7 @@ const topics = mapTopics.map((topic) => ({
     phrases: scene.phrases.filter(({ id }) => !retiredPhrases.has(id)),
   })),
 }));
-const usualMeanings = ["or not?", "scan", "holy basil", "pay"];
+const usualMeanings = ["yes or no?", "scan", "holy basil", "pay"];
 const packsFolder = join(root, "src/content/packs");
 const names = (await readdir(packsFolder)).toSorted();
 const published = await Promise.all(

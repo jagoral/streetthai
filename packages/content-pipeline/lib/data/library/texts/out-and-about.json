@@ -19,7 +19,7 @@
   "can-i-go-in": {
     "meaning": "Can I go in?",
     "tip": "Say it at the door or gate, before you step inside.",
-    "line": "เข้า=kâo:f=go_in ได้=dâai:f=can ไหม=mái:h=or_not? *",
+    "line": "เข้า=kâo:f=go_in ได้=dâai:f=can ไหม=mái:h=yes_or_no? *",
     "replies": [
       {
         "meaning": "Yes, please do.",
@@ -36,7 +36,7 @@
   "can-i-sit-here": {
     "meaning": "Can I sit here?",
     "tip": "Point to the seat and wait for the answer before you sit down.",
-    "line": "นั่ง=nâng:f=sit ตรงนี้=dtrong:m-níi:h=here ได้=dâai:f=can ไหม=mái:h=or_not? *",
+    "line": "นั่ง=nâng:f=sit ตรงนี้=dtrong:m-níi:h=here ได้=dâai:f=can ไหม=mái:h=yes_or_no? *",
     "replies": [
       {
         "meaning": "Yes, go ahead.",
@@ -53,7 +53,7 @@
   "charge-my-phone": {
     "meaning": "Can I charge my phone?",
     "tip": "Show your cable as you ask. In a cafe, order something first.",
-    "line": "ชาร์จ=cháat:h=charge มือถือ=mʉʉ:m-tʉ̌ʉ:r=phone ได้=dâai:f=can ไหม=mái:h=or_not? *",
+    "line": "ชาร์จ=cháat:h=charge มือถือ=mʉʉ:m-tʉ̌ʉ:r=phone ได้=dâai:f=can ไหม=mái:h=yes_or_no? *",
     "replies": [
       {
         "meaning": "The socket is by the window.",
@@ -104,7 +104,7 @@
   "is-the-internet-fast": {
     "meaning": "Is the internet fast here?",
     "tip": "When you look at a room to rent, swap tîi-nîi for nai hɔ̂ng, in the room.",
-    "line": "เน็ต=nét:h=internet ที่นี่=tîi:f-nîi:f=here เร็ว=reo:m=fast ไหม=mái:h=or_not? *",
+    "line": "เน็ต=nét:h=internet ที่นี่=tîi:f-nîi:f=here เร็ว=reo:m=fast ไหม=mái:h=yes_or_no? *",
     "replies": [
       {
         "meaning": "Very fast.",
@@ -138,7 +138,7 @@
   "photo-of-us": {
     "meaning": "Could you take a photo of us, please?",
     "tip": "This is the more polite version, good for a stranger. Hold out your phone with the camera already open.",
-    "line": "ถ่าย=tàai:l=take รูป=rûup:f=photo ให้=hâi:f=for_us หน่อย=nɔ̀i:l=please ได้=dâai:f=can ไหม=mái:h=or_not? *",
+    "line": "ถ่าย=tàai:l=take รูป=rûup:f=photo ให้=hâi:f=for_us หน่อย=nɔ̀i:l=please ได้=dâai:f=can ไหม=mái:h=yes_or_no? *",
     "replies": [
       {
         "meaning": "Sure. One, two, three!",
@@ -189,7 +189,7 @@
   "shoes-off-here": {
     "meaning": "Do I take my shoes off?",
     "tip": "Ask at the door and point at your shoes. If you hear mâi dtɔ̂ng (no need), keep them on.",
-    "line": "ต้อง=dtɔ̂ng:f=have_to ถอด=tɔ̀ɔt:l=take_off รองเท้า=rɔɔng:m-táao:h=shoes ไหม=mái:h=or_not? *",
+    "line": "ต้อง=dtɔ̂ng:f=have_to ถอด=tɔ̀ɔt:l=take_off รองเท้า=rɔɔng:m-táao:h=shoes ไหม=mái:h=yes_or_no? *",
     "replies": [
       {
         "meaning": "Yes, right here.",
@@ -223,7 +223,7 @@
   "take-photo": {
     "meaning": "Can I take a photo?",
     "tip": "Point with an open hand at what you want to photograph, keep your phone down, and wait for the answer.",
-    "line": "ถ่าย=tàai:l=take รูป=rûup:f=photo ได้=dâai:f=can ไหม=mái:h=or_not? *",
+    "line": "ถ่าย=tàai:l=take รูป=rûup:f=photo ได้=dâai:f=can ไหม=mái:h=yes_or_no? *",
     "replies": [
       {
         "meaning": "Yes, go right ahead.",

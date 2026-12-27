@@ -155,14 +155,14 @@ describe("checkPhrase", () => {
   test("reads a Word Meaning of two words with its question mark", () => {
     const check = checkPhrase(
       questionBrief,
-      generated({ line: "ได้=dâai:f=can ไหม=mái:h=or_not? *" }),
+      generated({ line: "ได้=dâai:f=can ไหม=mái:h=yes_or_no? *" }),
     );
     expect(check).toMatchObject({
       ok: true,
       item: {
         lines: {
-          male: { wordMeanings: ["can", "or not?"] },
-          female: { wordMeanings: ["can", "or not?"] },
+          male: { wordMeanings: ["can", "yes or no?"] },
+          female: { wordMeanings: ["can", "yes or no?"] },
         },
       },
     });

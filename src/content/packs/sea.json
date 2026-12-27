@@ -336,7 +336,7 @@
               "joinsNext": false
             }
           ],
-          "wordMeanings": ["swim", "know how", "or not?"],
+          "wordMeanings": ["swim", "know how", "yes or no?"],
           "clip": {
             "url": "https://audio.streetthai.app/preview/sea/can-you-swim-male-0ff296faa921.mp3",
             "source": "preview",
@@ -377,7 +377,7 @@
               "joinsNext": false
             }
           ],
-          "wordMeanings": ["swim", "know how", "or not?"],
+          "wordMeanings": ["swim", "know how", "yes or no?"],
           "clip": {
             "url": "https://audio.streetthai.app/preview/sea/can-you-swim-female-beacbc526ca3.mp3",
             "source": "preview",
@@ -1069,7 +1069,7 @@
               "joinsNext": false
             }
           ],
-          "wordMeanings": ["have", "place", "shower", "or not?"],
+          "wordMeanings": ["have", "place", "shower", "yes or no?"],
           "clip": {
             "url": "https://audio.streetthai.app/preview/sea/shower-here-male-24e909e02b58.mp3",
             "source": "preview",
@@ -1115,7 +1115,7 @@
               "joinsNext": false
             }
           ],
-          "wordMeanings": ["have", "place", "shower", "or not?"],
+          "wordMeanings": ["have", "place", "shower", "yes or no?"],
           "clip": {
             "url": "https://audio.streetthai.app/preview/sea/shower-here-female-e2836e7d8581.mp3",
             "source": "preview",
@@ -1350,7 +1350,7 @@
               "joinsNext": false
             }
           ],
-          "wordMeanings": ["sit", "in", "place", "shade", "can", "or not?"],
+          "wordMeanings": ["sit", "in", "place", "shade", "can", "yes or no?"],
           "clip": {
             "url": "https://audio.streetthai.app/preview/sea/sit-in-the-shade-male-141597ffa5dd.mp3",
             "source": "preview",
@@ -1401,7 +1401,7 @@
               "joinsNext": false
             }
           ],
-          "wordMeanings": ["sit", "in", "place", "shade", "can", "or not?"],
+          "wordMeanings": ["sit", "in", "place", "shade", "can", "yes or no?"],
           "clip": {
             "url": "https://audio.streetthai.app/preview/sea/sit-in-the-shade-female-949f27cb3ea0.mp3",
             "source": "preview",
@@ -1840,7 +1840,7 @@
                   "joinsNext": false
                 }
               ],
-              "wordMeanings": ["take", "umbrella", "too", "or not?"],
+              "wordMeanings": ["take", "umbrella", "too", "yes or no?"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/sea/one-mat-reply-2-male-bf90b8b83b05.mp3",
                 "source": "preview",
@@ -1881,7 +1881,7 @@
                   "joinsNext": false
                 }
               ],
-              "wordMeanings": ["take", "umbrella", "too", "or not?"],
+              "wordMeanings": ["take", "umbrella", "too", "yes or no?"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/sea/one-mat-reply-2-female-b57203a86532.mp3",
                 "source": "preview",
@@ -2029,7 +2029,7 @@
                   "joinsNext": false
                 }
               ],
-              "wordMeanings": ["take", "kind", "cold", "or not?"],
+              "wordMeanings": ["take", "kind", "cold", "yes or no?"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/sea/one-coconut-reply-1-male-4da91078e685.mp3",
                 "source": "preview",
@@ -2070,7 +2070,7 @@
                   "joinsNext": false
                 }
               ],
-              "wordMeanings": ["take", "kind", "cold", "or not?"],
+              "wordMeanings": ["take", "kind", "cold", "yes or no?"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/sea/one-coconut-reply-1-female-2935260329e5.mp3",
                 "source": "preview",
@@ -2484,7 +2484,7 @@
               "joinsNext": false
             }
           ],
-          "wordMeanings": ["have", "table", "by", "sea", "or not?"],
+          "wordMeanings": ["have", "table", "by", "sea", "yes or no?"],
           "clip": {
             "url": "https://audio.streetthai.app/preview/sea/table-by-the-sea-male-5015a1e7f8b0.mp3",
             "source": "preview",
@@ -2535,7 +2535,7 @@
               "joinsNext": false
             }
           ],
-          "wordMeanings": ["have", "table", "by", "sea", "or not?"],
+          "wordMeanings": ["have", "table", "by", "sea", "yes or no?"],
           "clip": {
             "url": "https://audio.streetthai.app/preview/sea/table-by-the-sea-female-aa09a4045582.mp3",
             "source": "preview",
@@ -2693,7 +2693,16 @@
                   "joinsNext": false
                 }
               ],
-              "wordMeanings": ["now", "still", "not", "have", "wait", "a little", "can", "or not?"],
+              "wordMeanings": [
+                "now",
+                "still",
+                "not",
+                "have",
+                "wait",
+                "a little",
+                "can",
+                "yes or no?"
+              ],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/sea/table-by-the-sea-reply-2-male-703d3c8979f8.mp3",
                 "source": "preview",
@@ -2759,7 +2768,16 @@
                   "joinsNext": false
                 }
               ],
-              "wordMeanings": ["now", "still", "not", "have", "wait", "a little", "can", "or not?"],
+              "wordMeanings": [
+                "now",
+                "still",
+                "not",
+                "have",
+                "wait",
+                "a little",
+                "can",
+                "yes or no?"
+              ],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/sea/table-by-the-sea-reply-2-female-bc21b32e3e4e.mp3",
                 "source": "preview",
@@ -3004,7 +3022,7 @@
                   "joinsNext": false
                 }
               ],
-              "wordMeanings": ["take", "rice", "too", "or not?"],
+              "wordMeanings": ["take", "rice", "too", "yes or no?"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/sea/one-grilled-fish-reply-2-male-df64d3c552f8.mp3",
                 "source": "preview",
@@ -3045,7 +3063,7 @@
                   "joinsNext": false
                 }
               ],
-              "wordMeanings": ["take", "rice", "too", "or not?"],
+              "wordMeanings": ["take", "rice", "too", "yes or no?"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/sea/one-grilled-fish-reply-2-female-28d6481e420f.mp3",
                 "source": "preview",
@@ -3096,7 +3114,7 @@
               "joinsNext": false
             }
           ],
-          "wordMeanings": ["thing", "this", "fresh", "or not?"],
+          "wordMeanings": ["thing", "this", "fresh", "yes or no?"],
           "clip": {
             "url": "https://audio.streetthai.app/preview/sea/is-this-fresh-male-5bff8d628245.mp3",
             "source": "preview",
@@ -3137,7 +3155,7 @@
               "joinsNext": false
             }
           ],
-          "wordMeanings": ["thing", "this", "fresh", "or not?"],
+          "wordMeanings": ["thing", "this", "fresh", "yes or no?"],
           "clip": {
             "url": "https://audio.streetthai.app/preview/sea/is-this-fresh-female-59ad73e45064.mp3",
             "source": "preview",
@@ -3372,7 +3390,7 @@
               "joinsNext": false
             }
           ],
-          "wordMeanings": ["thing", "this", "spicy", "or not?"],
+          "wordMeanings": ["thing", "this", "spicy", "yes or no?"],
           "clip": {
             "url": "https://audio.streetthai.app/preview/sea/is-this-one-spicy-male-f06fbd820c6e.mp3",
             "source": "preview",
@@ -3413,7 +3431,7 @@
               "joinsNext": false
             }
           ],
-          "wordMeanings": ["thing", "this", "spicy", "or not?"],
+          "wordMeanings": ["thing", "this", "spicy", "yes or no?"],
           "clip": {
             "url": "https://audio.streetthai.app/preview/sea/is-this-one-spicy-female-c6ff90a0c6d4.mp3",
             "source": "preview",
@@ -3971,7 +3989,7 @@
                   "joinsNext": false
                 }
               ],
-              "wordMeanings": ["plate", "single", "right", "or not?"],
+              "wordMeanings": ["plate", "single", "right", "yes or no?"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/sea/another-plate-of-rice-reply-1-male-321878a82f5e.mp3",
                 "source": "preview",
@@ -4012,7 +4030,7 @@
                   "joinsNext": false
                 }
               ],
-              "wordMeanings": ["plate", "single", "right", "or not?"],
+              "wordMeanings": ["plate", "single", "right", "yes or no?"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/sea/another-plate-of-rice-reply-1-female-0bb62701e801.mp3",
                 "source": "preview",
@@ -4294,7 +4312,7 @@
                   "joinsNext": false
                 }
               ],
-              "wordMeanings": ["take", "spoon", "too", "or not?"],
+              "wordMeanings": ["take", "spoon", "too", "yes or no?"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/sea/have-a-fork-reply-2-male-93e5ddb8b8e1.mp3",
                 "source": "preview",
@@ -4335,7 +4353,7 @@
                   "joinsNext": false
                 }
               ],
-              "wordMeanings": ["take", "spoon", "too", "or not?"],
+              "wordMeanings": ["take", "spoon", "too", "yes or no?"],
               "clip": {
                 "url": "https://audio.streetthai.app/preview/sea/have-a-fork-reply-2-female-eae62b1f8261.mp3",
                 "source": "preview",

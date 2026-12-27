@@ -36,7 +36,7 @@
   "help-you-carry": {
     "meaning": "Can I help you carry that?",
     "tip": "Point at the bag as you ask, and wait for the answer before you touch it.",
-    "line": "ให้=hâi:f=let_me ช่วย=chûai:f=help ถือ=tʉ̌ʉ:r=carry ไหม=mái:h=or_not? *",
+    "line": "ให้=hâi:f=let_me ช่วย=chûai:f=help ถือ=tʉ̌ʉ:r=carry ไหม=mái:h=yes_or_no? *",
     "replies": [
       {
         "meaning": "Thank you so much.",
