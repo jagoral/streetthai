@@ -12,6 +12,7 @@ import { answers, extraSetWords, extraWords } from "./extra-words.ts";
 import { asksForAllDishes, isPlainlyNoFood, namesFood } from "./foods.ts";
 import { endsInNo, exact, matchText, matchWords, type Matching } from "./matching.ts";
 import { findTaste, type FoundTaste } from "./taste-search.ts";
+import { findTopics, type FoundTopics, type SearchedTopic } from "./topic-search.ts";
 
 export interface FoundWord {
   readonly set: WordSetSummary;
@@ -23,7 +24,7 @@ export interface FoundPhrase {
   readonly topic: Pick<TopicSummary, "id" | "title">;
 }
 
-export interface Found {
+export interface Found extends FoundTopics {
   readonly words: readonly FoundWord[];
   /** The sets with a name that fits. */
   readonly sets: readonly WordSetSummary[];
@@ -31,6 +32,8 @@ export interface Found {
   readonly setsFirst: boolean;
   /** Whether the first phrase is the answer itself, as for "no", so that it stands over the words. */
   readonly phrasesFirst: boolean;
+  /** Whether the first phrase is exactly the text. */
+  readonly hasExactPhrase: boolean;
   readonly phrases: readonly FoundPhrase[];
   readonly dishes: readonly DishSummary[];
   /** Every dish of Food. */
@@ -43,14 +46,17 @@ export interface Found {
   readonly saysHowDishesAreFound: boolean;
 }
 
-type FoundParts = Pick<Found, "words" | "sets" | "phrases" | "dishes" | "leadsToFood" | "taste">;
+type FoundParts = Pick<
+  Found,
+  "words" | "sets" | "topics" | "phrases" | "dishes" | "leadsToFood" | "taste"
+>;
 
 /** Where the field "Find a word" looks. */
 export interface FindIn {
   readonly sets: readonly WholeWordSet[];
   readonly phrases: readonly PhraseSummary[];
-  /** The Topics of the phrases. A phrase without its Topic here is not found. */
-  readonly topics: readonly Pick<TopicSummary, "id" | "title">[];
+  /** The Topics, which are found too. A phrase without its Topic here is not found. */
+  readonly topics: readonly SearchedTopic[];
   readonly dishes: readonly DishSummary[];
 }
 
@@ -63,6 +69,7 @@ export interface FindIn {
  * that fit through another English word, such as "restroom" for "toilet" and a phrase for the driver for
  * "taxi". When nothing has `text` as it stands, its words are looked for one by one.
  * "Yes" and "no" alone find first the phrase that is this answer.
+ * A Topic is found by its title and by the titles of its Scenes, whatever else is found.
  * A dish is found by what it is, never by what is in it. A taste leads to Food, with that choice made there.
  */
 export function findWords(where: FindIn, text: string): Found | undefined {
@@ -75,16 +82,31 @@ export function findWords(where: FindIn, text: string): Found | undefined {
     taste === undefined &&
     (namesFood(text) || (dishes.length === 0 && !isPlainlyNoFood(text, where)));
   const leadsToFood = where.dishes.length > 0 && asksForAllDishes(text);
-  const rest = { dishes, allDishes: where.dishes, leadsToFood, taste, saysHowDishesAreFound };
+  const rest = {
+    ...findTopics(where.topics, text, [asTyped, wordByWord]),
+    dishes,
+    allDishes: where.dishes,
+    leadsToFood,
+    taste,
+    saysHowDishesAreFound,
+  };
   const answer = answers.get(text.trim().toLowerCase());
   const looked = withAnswerFirst(look(where, asTyped), answer);
   const phrasesFirst = answer !== undefined && looked.phrases[0]?.phrase.id === answer;
-  const found = { ...looked, phrasesFirst, ...rest };
-  const isExact = found.phrases.some(({ phrase }) => asTyped.rank(phrase.meaning) === exact);
+  const hasExactPhrase = looked.phrases.some(
+    ({ phrase }) => asTyped.rank(phrase.meaning) === exact,
+  );
+  const found = { ...looked, phrasesFirst, hasExactPhrase, ...rest };
   if (wordByWord === undefined) return found;
-  const isRefused = endsInNo(text) && !isExact;
-  return isRefused || isNothing({ ...found, dishes: [], leadsToFood: false, taste: undefined })
-    ? { ...withAnswerFirst(look(where, wordByWord), answer), phrasesFirst: false, ...rest }
+  const isRefused = endsInNo(text) && !hasExactPhrase;
+  return isRefused ||
+    isNothing({ ...found, topics: [], dishes: [], leadsToFood: false, taste: undefined })
+    ? {
+        ...withAnswerFirst(look(where, wordByWord), answer),
+        phrasesFirst: false,
+        hasExactPhrase,
+        ...rest,
+      }
     : found;
 }
 
@@ -92,12 +114,13 @@ export function isNothing(found: Found): boolean {
   return countFound(found) === "";
 }
 
-/** "1 word, 4 sets, 2 phrases, 1 dish", and nothing for a part without a result. */
+/** "1 word, 4 sets, 1 topic, 2 phrases, 1 dish", and nothing for a part without a result. */
 export function countFound(found: FoundParts): string {
-  const { words, sets, phrases, dishes, leadsToFood, taste } = found;
+  const { words, sets, topics, phrases, dishes, leadsToFood, taste } = found;
   return [
     ...count(words, "word"),
     ...count(sets, "set"),
+    ...count(topics, "topic"),
     ...count(phrases, "phrase"),
     ...count(dishes, "dish", "dishes"),
     ...(leadsToFood ? ["all dishes in Food"] : []),

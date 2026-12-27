@@ -52,9 +52,9 @@ test("a set with the text in its name goes first when no word has the text itsel
 test("the count leaves out a part without a result", () => {
   expect(["coc", "co", "blue", "fruit", "zz"].map(count)).toEqual([
     "1 word",
-    "2 words, 1 set",
+    "2 words, 1 set, 1 topic",
     "2 words",
-    "1 word, 1 set",
+    "1 word, 1 set, 1 topic",
     "",
   ]);
 });
@@ -164,6 +164,7 @@ function isSetFirst(text: string) {
 }
 
 const nothing = {
+  topics: [],
   words: [],
   sets: [],
   phrases: [],

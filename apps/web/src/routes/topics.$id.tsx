@@ -35,11 +35,14 @@ export const Route = createFileRoute("/topics/$id")({
 
 function TopicPage() {
   const { stage } = Route.useRouteContext();
-  useEmergencyClips(Route.useParams().id);
+  const { id } = Route.useParams();
+  useEmergencyClips(id);
   useEffect(() => {
+    if (stage.foundTopic === id) return;
+    stage.foundTopic = undefined;
     stage.findText.words = "";
     stage.findText.phrases = "";
-  }, [stage]);
+  }, [id, stage]);
   return (
     <>
       <AskPoliteWord />
